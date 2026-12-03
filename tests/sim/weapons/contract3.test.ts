@@ -442,13 +442,52 @@ describe('contract 3: the weapons the helper built', () => {
     });
   }
 
-  it('the_wild_hunt: `fire` is the arrows\' alone; a dive is told by its `land`', () => {
+  // BUILD-30, point 1 (the manager's, Dec 3, 2026): the Hunt has two attacks and each tells its own start.
+  // game-plan/SOUND.md l.318 and l.1775 (W044, "a falcon dives", the Hunt among its weapons); l.350 and l.1807
+  // (W076, "two arrows leave", the Hunt's alone); l.351 (W077 stays on `land`). What the scene is shown new on
+  // a tick is the witness: a dive's circle the tick its tell begins, an arrow's capsule the tick it leaves.
+  it('the_wild_hunt: `fire` is said once for each dive on the tick the falcon begins it, `volley` once on each tick arrows leave, and the volley\'s clock says neither', () => {
     const r = fusionRow('the_wild_hunt');
     const fx = weaponFixture('the_wild_hunt', r.rank, r.form);
     field(fx);
-    const seen = watch(fx, span(fx));
-    expect(fx.slot.own['attackNo']).toBeGreaterThan(0);
-    expect(count(seen, 'fire')).toBe(fx.slot.own['attackNo']);
+    const at = { ...fx.state.rider.pos };
+    const seen = nothing();
+    const known = new Set<number>();
+    const tally = { dives: 0, loosings: 0, clockAlone: 0 };
+    for (let i = 0; i < span(fx); i++) {
+      const volleysBefore = (fx.slot.own['attackNo'] ?? 0) as number;
+      watch(fx, 1, undefined, seen);
+      const tick = seen.ticks.at(-1)!;
+      const fresh = seen.shapes.at(-1)!.filter((s) => !known.has(s.id));
+      for (const s of fresh) known.add(s.id);
+      const began = fresh.filter((s) => s.shape.kind === 'circle');
+      const left = fresh.filter((s) => s.shape.kind === 'capsule');
+      for (const s of began) expect({ from: s.from, phase: s.phase }).toEqual({ from: tick, phase: 'tell' });
+      for (const s of left) expect({ from: s.from, flight: s.flight }).toEqual({ from: tick, flight: true });
+      const said = seen.fired.filter((b) => b.tick === tick);
+      // A dive's start, and nothing else, says `fire`; arrows leaving, and nothing else, say `volley`, once a loosing.
+      expect(said.filter((b) => b.beat === 'fire').length, `fire at tick ${tick}`).toBe(began.length);
+      expect(said.filter((b) => b.beat === 'volley').length, `volley at tick ${tick}`).toBe(Math.sign(left.length));
+      for (const b of said.filter((x) => x.beat === 'fire' || x.beat === 'volley')) expect(b.pos).toEqual(at);
+      tally.dives += began.length;
+      tally.loosings += Math.sign(left.length);
+      // A tick on which the volley's clock starts an attack (the draw) and no dive begins and no arrow leaves.
+      if ((fx.slot.own['attackNo'] as number) > volleysBefore && began.length === 0 && left.length === 0) {
+        tally.clockAlone += 1;
+        expect(said.filter((b) => b.beat !== 'land' && b.beat !== 'summon')).toEqual([]);
+      }
+    }
+    // The span holds dives, loosings and starts of the volley's clock that stand alone: each case is asked above.
+    expect(tally.dives).toBeGreaterThan(0);
+    expect(tally.loosings).toBeGreaterThan(0);
+    expect(tally.clockAlone).toBeGreaterThan(0);
+    // Every dive the flock counted began with a `fire`; every volley the clock counted loosed its arrows with a
+    // `volley`, but the last, which may still be in its draw.
+    expect(count(seen, 'fire')).toBe((fx.slot.own['flock'] as { attackNo: number }).attackNo);
+    expect(count(seen, 'fire')).toBe(tally.dives);
+    expect(count(seen, 'volley')).toBe(tally.loosings);
+    expect(count(seen, 'volley')).toBeGreaterThanOrEqual((fx.slot.own['attackNo'] as number) - 1);
+    expect(count(seen, 'volley')).toBeLessThanOrEqual(fx.slot.own['attackNo'] as number);
     expect(count(seen, 'land')).toBeGreaterThan(0);
     expect(count(seen, 'summon')).toBeGreaterThan(0);
   });

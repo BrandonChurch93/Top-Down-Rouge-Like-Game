@@ -2,6 +2,325 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: THE TREATMENTS SEEN ON THE PAGES (Dec 3, 2026, 11:57 AM MT)
+
+G's field landed (agent/screens c596ab75, `treatment?: string` on a word's item); the cast is dropped
+(36fb62e1a). Head holds origin/agent/screens 23a0ef6a and origin/main d6a3d888d.
+
+MEASURED on 105241240 (11:52 to 11:55 AM MT), the quick list: 129 files; 1,462 tests: 1,460 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,471 bytes); hostcheck PASS. No whole npm test. The commits
+after it change this file alone and merge a head whose tree it already held.
+
+SEEN on stills of the pages against the record's proofs (made on 36fb62e1a; the merge of main after it moved
+three notes under kit/ and no code; out/work/stills/screens-3/, not committed):
+
+- hud wave, upright phone, against gallery/hud/hud_wave_upright_phone.webp: 79 / 100 and 07:42 wear the dark
+  outline and the cream ramp, as the proof.
+- resume_panel panel, wide, against gallery/resume_panel/panel_computer.webp: RESUME RUN in the gold ramp
+  over its dark base and shadow; ABANDON in cream with its base; RESUME cut in, dark on the gold plate. Each
+  as the proof by eye, and in its place.
+- level_up hand_standard, wide (before the field): the words stand in the middle of their plates and tags.
+
+What the section below calls NOT SEEN on a page is seen by this. Still open from it: the line of 1.2 (G's),
+the one-colour treatments' px shadow, the three small words of the hud proof.
+
+## PAINT: A WORD IN ITS TREATMENT, AND WHERE A WORD STANDS (Dec 3, 2026, 11:50 AM MT)
+
+G's mail of 11:24 AM MT, point 2: the record draws a dark outline round the HUD's numerals, the page none.
+Head 1d3657921 holds origin/agent/screens 85a1dc33 (G's field `Item.well`; my cast on it is dropped).
+
+MEASURED on 1d3657921 (11:46 to 11:49 AM MT), the quick list: 128 files; 1,459 tests: 1,457 passed, 0 failed,
+2 skipped; tsc clean; build 0 (3,183 files, 79,232,227 bytes); hostcheck PASS. No whole npm test.
+
+What is built:
+
+- src/ui/treatment.ts (new, no Pixi) reads a row of styles.json `treatments` by its name. A row with a `fill`
+  is three copies of the word (compose.py l.1500 to 1511): the base under (colour, `base_dy_em`, a stroke
+  `base_stroke_em` wide in all, `base_shadow`), the edge (colour, `edge_dy_em`), the fill's ramp on top. A row
+  it cannot read whole is no dress: a word is never half dressed. MEASURED (tests/ui/paint-treatment.test.ts):
+  the styles hold 20 treatments; the 8 with a fill each read whole (cream, cut_in, gold, grey, outline,
+  outline_gold, red, white); 12 are one colour; 12 of 31 styles name a dressed treatment.
+- The painter lays the base and the edge under the word and fills the word with the ramp. The ramp is laid
+  again on each line of a word (compose.py l.951, RULINGS-5 L16 (a)), or once down all lines where a row writes
+  `fill_per_line` false (no row does today).
+- The treatment's NAME is read from the word's item through a cast, a STAND-IN: compose.ts tells a word one
+  colour. Asked of G (11:33 AM MT): `treatment?: string` on the text item. Until it lands no word of a page is
+  dressed. I did not touch compose.ts.
+
+SEEN, by the painter alone (`node tests/ui/stills/words3.mjs`, new; out/work/stills/screens-3/words/, the four
+windows, not committed): every dressed treatment on the styles' `ink` and `light` grounds, large, small and in
+two lines. Beside it the same words laid by the compose tool's own CSS in the same browser (a page made in
+/tmp, not committed): ramp, edge, stroke and shadow agree by eye; the letters' boxes agree within 1 px
+(MEASURED on cream, outline, white at 67 px and 22 px).
+
+A FAULT FOUND AND CURED, older than the treatments: where a word stands, top to foot.
+
+- MEASURED on the record's proof research/round7/compose/gallery/hud/hud_wave_upright_phone.webp against the
+  page's still: the clock's numerals stood 4 to 5 px lower on the page (size 63 px); on resume_panel
+  panel_computer.webp, ABANDON stood 3 to 6 px lower (proof rows 840 to 875, page 846 to 878).
+- The cause: the canvas lays a line from the rise of four letters it measures; the compose tool's page centres
+  the FACE's own rise and fall on the line. `lineBox` and `wordPlace` (paint.ts) put the canvas so the lines
+  stand as the page's; a word beside an icon is placed by its lines too.
+- MEASURED after: the clock rows 250 on the page, 249 on the proof; ABANDON 841 to 875 against 840 to 875;
+  the panel's heads 352 to 393 against 353 to 393 and 584 to 624 against 584 to 624.
+- NOT CURED, asked of G: compose.ts tells `lineHeight: el.line_height ?? 1`; the record's line is 1.2 of the
+  size where the file gives none (SCHEMA.md l.134 and l.270, compose.py l.943). A word at its room's TOP now
+  stands a tenth of its size high: MEASURED on resume_panel, the weapons' names (30 px, valign top) rows 527
+  to 546 on the page, 530 to 549 on the proof. Words in the middle of their room do not depend on it.
+- UNKNOWN: on the hud proof the three small words in plates (Level 21, 624, 2,504; 42 px) stand 3 px higher
+  than on the page, while the clock agrees. Their boxes in the carried file put the page's words where the
+  CSS would; whether the proof is of an older file I cannot tell. Told G.
+
+STATED, not measured:
+
+- A dim word draws each copy at the item's alpha, one over another; the compose tool dims the three as one
+  picture. A dressed dead label would look a little heavier than the record's.
+- The base's shadow is the canvas's own, cast by the stroke and by the letters, so it is a little denser than
+  the CSS one where the two lie over each other. By eye the two agree.
+- A dressed word is three canvases. The cost on a phone is UNKNOWN.
+
+NOT DONE:
+
+- The one-colour treatments' `shadow` (`0 1px 1px #000`): its lengths are px of the layout; the painter needs
+  the px of one layout unit on the item. Asked of G with the name.
+- Nothing dressed is SEEN on a page of the game until G's field lands; then stills of hud wave and level_up.
+- The kit's painter's rev 4 (agent/world-kit 013fa433, its mail of 11:42 AM MT; STATED by it, not in my tree):
+  `well_mask` on five tracks, bar.xp.track's `well` now [28, 9, 29, 11], `knob.round` a row. My painter reads
+  `well_mask` since 17e6a5b1e; a fill SEEN in its shaped well waits for that register on main. scroll.track's
+  mask lies as the file lies (upright) while its `well` is of the picture lying down: whether my `wellShape`
+  turns that mask rightly is UNKNOWN until I hold the file.
+
+PICK (1, with the plan line): the field is the treatment's name and the painter reads the row, rather than
+compose.ts telling a colour, a stroke and a shadow each (compose.py l.1500 to 1511 and styles.json
+`treatments` are one row a name; G's offer was `outline?: { color, widthPx }`).
+
+## PAINT: R68 SEEN, THE ICONS IN ONE INK, AND MAIN (Dec 3, 2026, 11:18 AM MT)
+
+The lead's mail of 11:02 AM MT: merge main, R68 in my next rev through G, a still of the bar's fill in its well.
+Holds origin/main 34a176cf0 (T31's 2b954df4 and kit landing 32, merged) and origin/agent/screens f4cc800e.
+
+R68, the experience bar cyan-blue by the register's row:
+
+- MEASURED (tests/ui/paint-fill-rows.test.ts, new, 2 tests): 1,218 drawn fills in the carried files; 1,159 lie
+  in a well and each asks a part the committed register draws by code, a ramp. A track, its fills:
+  bar.xp.track bar.fill.cyan 497 (row #06A5EF to #06A5EF); bar.health.track bar.fill.red 614 and bar.boss.track
+  bar.fill.red 48 (row #E00C08 to #B00806); bar.groove.track bar.fill.gold 59 (no row, no well in this
+  register). No track is asked with two fill parts.
+- SEEN (`STILL_MOMENT=wave node tests/ui/stills/screens3.mjs hud`, out/work/stills/screens-3/hud/, not
+  committed; the four windows at Text size 100): the experience bar's fill is cyan-blue with a paler band near
+  its top; MEASURED on the wide still, a column of the fill reads #06A5EF and #AAFFFF, the row's two colours.
+  The fill stands between the track's upper and lower rims.
+- SEEN, A FAULT, not mine to cure: in all four windows the fill's left end is a square edge about 10 px (at
+  1920 wide) left of the dark floor: it lies over the gold stud and the tip's rim. Two causes.
+  (1) The register's `well` of bar.xp.track is [9, 9, 29, 11] and its left looks misread. MEASURED on
+  public/assets/ui/kit/bar.xp.track.webp (2056 x 52), row 26: columns 0 to 29 are the tip's rim and the stud
+  (luminance 57 to 199), the floor (20 to 36) begins at column 30; the row's own `clear_from` is [31, 30].
+  bar.health.track and bar.boss.track agree with their pictures at the middle row (floor from column 27 and 41).
+  (2) The fill is the well's box, not its shape (rev 17e6a5b1e, below: waits for `well_mask`).
+  Both asked of the kit's painter (11:14 AM MT): the left bound re-measured and the shapes, in its rev 4.
+
+The icons in one ink (found while reading the kit's painter's answer of 11:09 AM MT on icon.tick.dark):
+
+- The committed register holds 4 rows that say `ink: true` with `ink_colour`: icon.banish.light, icon.hold.light
+  and icon.reroll.light (#f4ecd8), icon.horseshoe.ink (#070100). The painter did not read the two fields and drew
+  each in its base picture's own colours: a fault of mine. MEASURED asks in the carried files: 36, 72, 96 and 96
+  elements, in 1, 2, 3 and 3 screens.
+- `src/ui/kit-register.ts`: the row's `ink` and `ink_colour` are checked (a row that says ink and gives no
+  `#RRGGBB` is no row: no colour is made up) and the colour is carried on what `lay` tells; `inkMatrix(hex)` is
+  the matrix that gives every pixel the ink and keeps its alpha (RULINGS-G2 P2C-147 (i); compose.py l.148). A
+  well's shape is never laid in an ink.
+- `src/ui/paint.ts` `pictureOf`: a picture with an ink carries that one colour matrix.
+- tests/ui/paint-ink.test.ts (new, 7 tests), on a made register and the committed one.
+- SEEN (`STILL_MOMENT=hand_tools_used_up` and `hand_standard`, screen level_up, wide): the Hold and Banish icons
+  on the two spent plates are pale, as their dimmed words are; the horseshoe before "Your mount gains War
+  Barding." is dark on the parchment; the horseshoe on the Mutation chip stays gold.
+- STATED: the filter's cost on a phone is not measured (carried with the states' filters).
+
+Also: a comment in kit-register.ts that the well's shape had parted from its function is back over it.
+
+The kit's painter's answers of 11:09 AM MT (STATED by it, on KIT 6 rev 3, which rides WORLD 8 into t33; not
+in this tree, so NOT SEEN here): the 14 icon names are rows, kind piece (icon.tick.dark by `ink_colour`,
+drawn by this rev's code); `by_code` holds bar.fill.gold; bar.groove.track is a part with a well; scroll.thumb
+and scroll.track carry `turned: true`, read as rev 0ca0a25cf reads them; knob.round and the `well_mask`
+shapes come in its rev 4. The path `references/kit/parts/redraw/seal.seal.png` on Main's view_victory is the
+row `seal`: the layout's name is G's to change.
+
+MEASURED (11:15 to 11:17 AM MT, on acbebd1ac, niced): quick list (tests/ui, tests/app, tests/packs,
+engine-math, no-clock, scenes/level/seam-18) 127 files passed; 1,441 tests: 1,439 passed, 0 failed, 2 skipped.
+tsc clean. Build 0: dist 3,183 files, 79,226,885 bytes. hostcheck PASS. Before it, on f14fd854e (the merge of
+main and the R68 test, 11:09 to 11:12 AM MT): 126 files passed; 1,434 tests: 1,432 passed, 0 failed, 2 skipped;
+build 0, hostcheck PASS.
+
+NOT DONE: nothing of the well's shape shows until the kit holds a shape and an item names its track; the rings
+beside words stay until the tree holds the 14 rows (a PICK, with the manager); no whole npm test on this rev.
+
+## PAINT: A FILL SHOWN ONLY INSIDE ITS TRACK'S WELL (Dec 3, 2026, 10:58 AM MT)
+
+G's ask of 10:52 AM MT: the fill is the well's bounding rect, not its shape (SEEN by G on the wide hud_wave
+still, about 3 px at the pointed left tip of bar.xp.track). SCHEMA.md l.544 says the fill is "cut to the shape
+of its track's well". Rev 17e6a5b1e holds origin/agent/screens f4cc800e (merged, not rebased).
+
+What reads what:
+
+- `src/ui/kit-register.ts`: a row may say `well_mask`, a file of the pack of the track picture's own size, white
+  where the well is. It is checked with the row (a row that names a shape that is no file of the pack is no row,
+  the fault `names a well shape that is no file of the pack`) and loaded with the pack (`addressesOf`).
+  `wellShape(register, piece, rect)` is the track's own `lay` with the shape's address in the picture's place, or
+  null where the register gives the track no shape.
+- `src/ui/paint.ts`: the fill's item names its track by `well: { piece, rect }` (the TRACK's piece and whole drawn
+  rect; the field is G's to add, read here through a cast until it is in `Item`). Where the track has a shape and
+  its picture is loaded, the fill lies in a holder (`Shaped`) whose mask is the shape laid as the track is laid:
+  same box, same ends, same bleed. Order: the well's shape first, then a `flip`, then a `clip`.
+- `put` now lets a holder go with what it holds (`destroy({ children: true })`), so a shape is not left behind
+  when a screen is drawn again.
+- No fallback (the lead's ruling of 8:56 AM MT on rowOf, kept here): no track told, no shape on the row, or the
+  shape's picture not loaded, and the fill is drawn in its box as before.
+
+MEASURED (10:55 to 10:57 AM MT, on 17e6a5b1e, niced): quick list (tests/ui, tests/app, tests/packs,
+engine-math, no-clock, scenes/level/seam-18) 125 files passed; 1,432 tests: 1,430 passed, 0 failed, 2 skipped.
+tsc clean. Build 0: dist 3,181 files, 75,733,258 bytes. hostcheck PASS. tests/ui/paint-well.test.ts: 8 passed.
+The committed register holds 4 parts with a well (bar.boss.track, bar.health.track, bar.xp.track, well.art) and
+0 with a shape. No whole npm test on this rev.
+
+STATED: Pixi 8.23.0 masks by the mask's red times its alpha, so a white-on-clear shape shows the fill where it
+is white. The game cannot read the shape from the track's picture by rule the way compose.py does (l.584 to 620,
+a lift of 30 of 255, a PROPOSAL there) without typing that number, so the shape is asked as a picture.
+
+NOT SEEN: no committed row has `well_mask` and no item carries `well: { piece, rect }` yet, so on the page today
+every fill is drawn as on f4cc800e. Tested on a made register and a made item only.
+
+PICK (SCHEMA.md l.544 to 545): the well's shape is a picture of the kit named by `well_mask` on the track's row,
+not a rule in the game.
+
+ASKED: of the kit's painter (10:55 AM MT), a shape for each track with a well and `well_mask` on its row; of G
+(10:55 AM MT), the field on the fill's item.
+
+## PAINT: THE FOUR OWED, AND R58 AND THE FLIP (Dec 3, 2026, 10:31 AM MT)
+
+The lead's order of 9:54 AM MT (by_code, the two icons, the states, turned), then G's fields of 10:15 AM MT
+(R58 an icon beside words, the icon's `ink`, `flip`). Holds origin/main 261d92f5 and origin/agent/screens
+3007e3ae4 (merged, never rebased). Files: `src/ui/paint.ts` and `src/ui/kit-register.ts` (lent for PAINT), new
+`src/ui/icon-strokes.ts`, `src/ui/state-look.ts`, `src/ui/beside.ts`, and six tests under `tests/ui/`.
+
+MEASURED is on the head named in the mail (the quick list: tests/ui, tests/app, tests/packs, engine-math,
+no-clock, and tests/scenes/level/seam-18, which also uses the painter; then build and hostcheck). No whole
+`npm test` was run on it.
+
+- MEASURED on 50ca35f28 (10:29 to 10:31 AM MT): 122 files passed; 1,416 tests: 1,414 passed, 0 failed, 2 skipped;
+  tsc clean; build 0, dist 3,169 files, 75,680,869 bytes; hostcheck PASS. The commit after it holds this report only.
+- The stills named SEEN below were taken on 680e4408f (before the merge of G's CARRY 6, which holds no file of
+  the painter) and looked at.
+
+1. BY CODE (`by_code` of the register, read by the part's own name; commit aa74cbedd).
+   - A `ramp` (bar.fill.red, bar.fill.cyan): the bands of compose.py `ramp_rows` drawn in the fill's box; a
+     `dashed` plate (button.tool.spent): compose.py `dashed`. A row must give every number it is drawn by.
+   - MEASURED in the carried files: bar.fill.red 734 elements in 686 files of 24 screens; bar.fill.cyan 614 in
+     614 of 23; button.tool.spent 48 in 36 of 2; bar.fill.gold 390 in 42 of 1, which stays a stand-in: the
+     committed register has no bar.fill.gold row (the kit's).
+   - SEEN on `level_up/hand_tools_used_up_wide.png`: the cyan fill with its pale band, the red fill in two
+     bands, Hold and Banish as dashed plates. FAULT SEEN: a fill lies over its track's rims (the composer gives
+     the fill the track's whole box; `wellOf` is the composer's to call; G has taken it, 10:15 AM MT).
+2. THE TWO ICONS BY STROKES (icon.arrow, icon.plus; commits 5f8167b7a, 3f2e88609).
+   - Read from `src/data/ui/icons.json` by name (through its aliases): only a glyph that is strokes of straight
+     lines is drawn; each is two strokes (MEASURED by the test: arrow 3 and 2 points, plus 2 and 2), round at
+     ends and joins (compose.py `icon_html`), in the colour the composer tells on the icon's box (`ink`), else the
+     stand-in ring's; the ring after the box is left out. A picture of the same name in the register comes first.
+   - MEASURED: icon.arrow 102 elements alone in 90 files, icon.plus 78 in 66; none of the two beside words.
+   - SEEN on `codex_armoury/later_reveal_recipe_wide.png`: the plus and the arrow of the recipe row in cream.
+3. THE STATES OF THE STYLES (commit 5f8167b7a).
+   - `state-look.ts` reads `styles.json` `states[state].filter`, then `.effect` (a name of `effects`), as a CSS
+     filter list: `brightness`, `saturate`, `grayscale` are joined into one colour matrix (the light shares of
+     CSS Filter Effects Level 1), each `drop-shadow` is a glow. A list with any other function is not drawn.
+   - The painter lays the look on a part drawn by its own picture when the register names no other picture for
+     that state and the part is not painted dead (compose.ts `PAINTED_DEAD`, or a row's `painted_as`): the part
+     and its floor in one holder with the matrix; each glow a copy of the part in the glow's colour, blurred by
+     the blur in units of the layout, the widest lowest.
+   - MEASURED, the ten pairs in the carried files: slot filled 901 elements (no look: the styles give it none),
+     slot ready 96, key.square empty 342, key.square listening 6, button.small.gold armed 36 and selected 12,
+     card.frame.default selected 66 and held 12, button.iconbox.pause dimmed 371, button.disabled disabled 699
+     (no filter: painted dead).
+   - SEEN: `level_up/hand_held_card_wide.png` the held card with a gold rim of light;
+     `level_up/hand_pick_banish_wide.png` the armed Cancel with a red-orange glow;
+     `remap_keys/capture_wide.png` the listening key with a faint cyan glow under the prompt's dim.
+   - STATED, not measured against the compose tool's page: CSS lays each shadow on the picture with the shadows
+     before it and blurs by a Gaussian of half the blur; here each glow is a copy of the part alone, blurred by
+     the canvas's own blur at the blur's length. The plates' `.lit` overlay of glow_gold (compose.py l.1148) is
+     not built. The label and the children of a `whole` state are the composer's (not filtered here).
+   - FAULT STATED (the composer's, told G): a part in a dim state (dimmed, locked, disabled, not painted dead)
+     is still laid at half alpha, so with the state's filter it is dimmed twice (seen: the pause button at the
+     top right of Level up is nearly black).
+   - UNKNOWN: what the filters cost on a phone (a filter is one more pass a part, every frame).
+4. TURNED (R61; commit 12711e8da).
+   - A row marked `turned` is read lying down (SCHEMA.md l.459, compose.py l.146: a quarter against the clock,
+     the file's top at the left): `size` is the file's own, `caps`, `slice` and `bleed` are of the picture as
+     read (STATED: my reading, the committed register has no such row to check it against). The painter lays the
+     file in its own shape and turns it a quarter back about the read picture's left foot.
+   - MEASURED by the test on a made register: a turned row lies exactly as the same picture painted lying, the
+     file's corners land on the read picture's corners. NOT SEEN: no committed part is marked turned and
+     scroll.thumb and scroll.track have no row.
+5. AN ICON BESIDE WORDS (R58) AND THE FLIP (O539) (commit 880acbf7a).
+   - `beside.ts`: the icon's width by its picture's shape at the told height (a square with no picture), the
+     words fitted in the room less icon and gap, the group placed by align (side top: by valign), each of the two
+     standing by the other rule (compose.py l.1373 to l.1396).
+   - The icon is the kit's picture, else its strokes, else a ring in its ink. PICK (SCHEMA.md l.122: an icon
+     beside words is part of the label): the ring is the composer's own stand-in of an icon alone, so a missing
+     icon shows as missing. MEASURED: 6,590 words carry an icon, 27 names: 12 names (4,913 words) have a
+     picture, 15 names (1,677 words) are rings: icon.book, castle, close, crossed_swords, gear, hits_taken,
+     horse.gold, padlock, quit, restart, resume, tick, tick.dark, warning, and one icon named by a path
+     (`references/kit/parts/redraw/seal.seal.png`).
+   - SEEN on `resume_panel/discard_prompt_wide.png` (the menu under the dim): rings at the left of Level
+     Select, Upgrades, Stable, Codex and the notice; the coins picture at the left of Store.
+   - `flip` on an item with a part: one holder mirrored about the box's middle, under any clip. MEASURED:
+     3,650 parts carry a flip in the carried files; the mirror is tested by where the holder lands points.
+     NOT SEEN in a still looked at for it.
+
+NOT DONE: bar.fill.gold and a turned scroll bar show when the kit adds the rows; the other icons' glyphs
+(curves, circles) are not drawn by strokes; the `.lit` overlay; tint by `Item.shade`; no whole `npm test`.
+
+## BESTIARY: THE WIDE TILE, THE BUILD'S OWN LAYOUT, NOT APPROVED (Dec 3, 2026, 9:52 AM MT)
+
+The lead's ruling of 9:31 AM MT on Question 1 (YES, my pick). Holds origin/main f9595466 and origin/agent/screens
+007473e94 (G's t32 line, with G2's cure of the Upgrades red), both merged, never rebased.
+
+- WHAT: a land's page that no count of columns holds (down to the lists' two) is laid in one column of the
+  lists' wide tile: the picture at the left, the name at the picture's right, the padlock of a body not met at
+  the picture's foot. NOT APPROVED: the lists composed no land page in wide tiles; the tile itself is theirs.
+- FROM WHERE (nothing typed): the tile is read off the wide tile of `land_filter_selected_upright_phone_t125`
+  and `_t150` (the same family and Text size), which the binder is handed through `BindContext.sibling`
+  (`wideIn`); the grid's left, top and width are the page's own (`gridOf`); the tile's least height is
+  `rules.shapes[shape].sizes[row].h` of src/data/ui/rules.json; it grows until the tallest name of the page
+  holds, the same height for every tile of the page (`layWide`). Until the sibling has come the page stands in
+  its columns and the app lays it again when it has.
+- THE 10 OWED NAMES (tests/ui/binders/codex_owed.json `codex_bestiary_lands_owed`, 10 names of 8 bodies: t125 2,
+  t150 8) each fit their room on a wide tile: MEASURED by the test "THE WIDE TILE" (judge() of
+  tests/ui/fit/measure.ts on each name's box), tests/ui/binders/codex_bestiary_lands.test.ts.
+- PICK (pipeline dk/tiles.py l.67 to l.70, ruling 25 (c2) and (f); the lists' `page_plan`): the wide tile is laid
+  on EVERY land page no count of columns holds, not only on the pages of the 10 names. With every body met that
+  is 11 pages: upright_phone_t125 LA2, LA3, LA4, LA7; upright_phone_t150 LA2 to LA8. The 10 names lie on 6 of
+  them; on the other 5 a name took more lines than two before (the pick of the 5:07 AM mail, point 4), which
+  no longer applies there. The narrower reading (wide tiles only where a word is too wide) is the alternative.
+- THE APP CANNOT REACH IT TODAY (MEASURED): with Save A (5 bodies met) no page goes wide; the save's tallies
+  are G's. So two sample files, shown from outside by openScreen, the app opening no moment of their name:
+  `land_page_wide_not_approved_upright_phone_t125` and `_t150` in the lent folder
+  pipeline/compose/layouts/codex_bestiary/ (files added only, each marked not approved), carried to
+  src/ui/layouts/codex_bestiary/ (carry: 15 moments, 140 layouts, 32 the build's own). Land LA2, every second
+  body met and the bodies of the owed names met.
+- STILLS LOOKED AT (out/work/stills/screens-3/codex_bestiary/, not committed):
+  `land_page_wide_not_approved_phoneUpright_t125_wheel.png` and `_t150_wheel.png` (the pane moved down by the
+  wheel, `STILL_MOMENT=land_page_wide STILL_WHEEL=0.6:1500 node tests/ui/stills/screens3.mjs codex_bestiary`;
+  the two options are new in the stills' script). SEEN: one column of wide tiles in the frame; names centred at
+  the picture's right, one line (Briar Huntmistress, Hollowmoon Owl, Wolfmother Thane, Reliquary Hart) or two
+  (Rotcap Sporemother) with nothing cut inside a tile; the picture is the plain plate (no picture of a body is
+  cut); a body not met shows the ring where the padlock should be (icon.padlock is asked of the kit); the first
+  and last tile in sight are cut by the pane's edge, which is the pane scrolling; at the page's top only one
+  tile is in sight under the land's head. Nothing tells the eye the pane scrolls (fault 6, the manager's).
+- NOT BUILT: the two-column wide tile (a name the columns do not hold has a word wider than the tile; two
+  columns of wide tiles are narrower still).
+- MEASURED on daa0385b4 (quick list, build and hostcheck, niced, 9:49 to 9:52 AM MT): 114 files passed, 0 failed; 1,349 tests:
+  1,347 passed, 0 failed, 2 skipped; tsc --noEmit clean (run again on the merged tree after the report was
+  written); build 0, dist 2,896 files, 71,075,180 bytes; hostcheck PASS. After that only tests/ui/stills/screens3.mjs
+  (not a test) and this file changed.
+
 ## BESTIARY: THE LISTS' PAGE PLAN PORTED, AND THE PAGE OF A BODY NOT MET (Dec 3, 2026, 9:31 AM MT)
 
 The lead's mails of 8:54, 8:56, 9:06 and 9:21 AM MT. Holds origin/main d2f4fe5b (T30 landed) and

@@ -17,7 +17,7 @@ import { atan2, cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
-  addChill, aimable, animScale, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCapsule, nameOf, nearestFirst,
+  addChill, aimable, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCapsule, nameOf, nearestFirst,
   num, ownList, ownNumber, periodS, row, shotStop, show, strikeProps, wrap,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -58,11 +58,11 @@ function aims(f: Fire, marks: Mark[]): Enemy[] {
   return marked.length > 0 ? marked : nearestFirst(aimable(f.state), at, num('aim_reach_nearest_L'));
 }
 
-/** Loose the arrows of one volley. */
-function loose(f: Fire, arrows: Arrow[], marks: Mark[]): void {
+/** Loose the arrows of one volley. False when there was nothing to loose them at, and none left. */
+function loose(f: Fire, arrows: Arrow[], marks: Mark[]): boolean {
   const at = f.state.rider.pos;
   const targets = aims(f, marks);
-  if (targets.length === 0) return;
+  if (targets.length === 0) return false;
   const own = row(f, 'arrows');
   const count = own + f.d.extraCount;
   const pierce = row(f, 'pierce') + f.d.extraPierce;
@@ -81,6 +81,7 @@ function loose(f: Fire, arrows: Arrow[], marks: Mark[]): void {
       born: f.now, n: nameOf(f),
     });
   }
+  return true;
 }
 
 /** One tick of an arrow's flight. False when the arrow is spent. */
@@ -148,7 +149,7 @@ function tick(f: Fire): void {
     // flag): every dive lays Shock, as the Falcons' dives do from the rank that gives it.
     shock: true,
     // The Storm Eagles' lightning is the evolved Falcons' and is not kept (l.1121 names the dives and Shock).
-    bolt: 0, boltRadius: 0, quiet: true,
+    bolt: 0, boltRadius: 0,
     // PICK (BALANCE-weapons.md l.1122, "A falcon dive marks its target for 4.0 s", names no tick): the mark
     // is laid on the tick the dive strikes, on its target when that foe still stands; a later dive at a
     // marked foe starts the mark's time again. A dive whose target is gone before it lands marks nothing.
@@ -163,14 +164,19 @@ function tick(f: Fire): void {
 
   // The volleys.
   const cooldown = row(f, 'arrow_cooldown_s');
-  if (cycle(f, cooldown, aims(f, marks).length > 0)) f.own['loosed'] = false;
+  // The Hunt has two attacks and each tells its own start (BUILD-30, point 1; game-plan/SOUND.md l.318 and
+  // l.1775, W044 "a falcon dives", l.350 and l.1807, W076 "two arrows leave"): a dive's is the flock's `fire`,
+  // on the tick the falcon begins its dive; the arrows' is `volley`, on the tick they leave (below). The
+  // volley's clock names no beat of its own.
+  if (cycle(f, cooldown, aims(f, marks).length > 0, null)) f.own['loosed'] = false;
   const arrows = ownList<Arrow>(f.own, 'arrows');
   const startAt = ownNumber(f.own, 'startAt', -1);
   const scale = animScale(periodS(f, cooldown), num('w_longbow_anim_s'));
   if (startAt >= 0 && f.own['loosed'] === false && f.now >= startAt + f.ctx.ticks(num('w_longbow_windup_s') * scale)) {
     f.own['loosed'] = true;
-    // The arrows choose their foes on the tick they are loosed, as the Longbow's do.
-    loose(f, arrows, marks);
+    // The arrows choose their foes on the tick they are loosed, as the Longbow's do. The beat `volley`: the
+    // arrows leave the knight; a volley with nothing left to aim at looses none and says nothing.
+    if (loose(f, arrows, marks)) beat(f, 'volley', f.state.rider.pos);
   }
   // Quiver's hits on one foe in one volley: pairs of volley and foe, kept while an arrow of that volley flies.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => arrows.some((a) => a.shot === q[0]));

@@ -8,7 +8,7 @@
 //    (src/sim/rider/way-out.ts, wayOutCounts; plain data in state.rider.own).
 //  - held: the enemies' wayHeld(state) (src/sim/enemies/index.ts, ENEMIES 9): the starts told as delayed
 //    that have neither begun nor been given up.
-import * as enemiesFolder from '../../../src/sim/enemies/index';
+import { wayHeld } from '../../../src/sim/enemies/index';
 import { wayOutCounts } from '../../../src/sim/rider/way-out';
 import type { State } from '../../../src/sim/index';
 
@@ -16,16 +16,10 @@ import type { State } from '../../../src/sim/index';
 export type HeldReader = (state: State) => number;
 
 /**
- * The enemies' wayHeld, where the tree holds it. It is read by its name off the folder and not imported by
- * name: ENEMIES 9 (c7e0aeed) is listed for trial t31 and this file is cut on main d2f4fe5b, which has no
- * such export yet, so an import by name would not build here. With it the line prints the sum; without it
- * the line says so and prints no sum. To undo, once main holds ENEMIES 9: import { wayHeld } by name and
- * drop the reading by name and the `null` branch of wayLine.
+ * The reader of the held starts: the enemies' wayHeld (ENEMIES 9). A test hands another, or null for a tree
+ * that has none, which prints no sum.
  */
-export const HELD: HeldReader | null = ((): HeldReader | null => {
-  const found: unknown = Reflect.get(enemiesFolder, 'wayHeld');
-  return typeof found === 'function' ? (found as HeldReader) : null;
-})();
+export const HELD: HeldReader | null = wayHeld;
 
 export interface WayFacts {
   /** The rider's counts as the run ended. */

@@ -7,7 +7,8 @@
    "land_filter_selected_lord_entry_not_approved",
    "land_page_elite_entry_not_approved",
    "land_page_entry_not_approved",
-   "land_page_lord_entry_not_approved"
+   "land_page_lord_entry_not_approved",
+   "land_page_wide_not_approved"
   ]
  },
  "moments": [
@@ -507,6 +508,16 @@
   "land_page_upright_phone_t150.json": {
    "sha256": "abf7e8f4f7ab8f81213d316eb7ddf01681236af1096a89fd3c8026ad9079ea7d",
    "bytes": 26162
+  },
+  "land_page_wide_not_approved_upright_phone_t125.json": {
+   "sha256": "a4a57fba660508cf006ff757057c0d94cab8273bbce7a14787852066363b3b83",
+   "bytes": 26919,
+   "notApproved": true
+  },
+  "land_page_wide_not_approved_upright_phone_t150.json": {
+   "sha256": "cfb5a004bb73d022c30f2069a7608e27e11cdaad8cc25ad8c359c6081f477ede",
+   "bytes": 26913,
+   "notApproved": true
   },
   "land_rule_entry_computer.json": {
    "sha256": "b216a2589a76761e81bcf73c97757ee7d932c1d7dcd8640f04ba435104018c0f",

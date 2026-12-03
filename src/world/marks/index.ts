@@ -1,5 +1,5 @@
 // The marks on the ground (Q6; work/SAMPLE-MAP.md 3.2, P7): the painters of the scene's rows `hazard`,
-// `warning`, `arena` and `ring` (its looks `riderHit` and `going`), registered through the seam of src/world/index.ts so that the scene's
+// `warning`, `arena` and `ring` (its looks `going` and `coming`), registered through the seam of src/world/index.ts so that the scene's
 // stand-ins of those rows are no longer laid. All of it is code: nothing of this part ships as a file.
 //
 //   import { installField, installMarks } from './marks/index';
@@ -8,28 +8,72 @@
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
 import { fieldPictures, health, number } from './field';
-import { GOING_LOOK, arena, going, hazard, ring, warning } from './paint';
+import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, warning } from './paint';
 
-export { paintDanger, cardOf, strikesNow, unknownLooks, widths } from './paint';
+export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, GOING_LOOK, COMING_LOOK } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
+import { NEUTRAL } from './numbers';
 export { fieldPictures, health, healthTopL, number, paintHealth } from './field';
 
 type Register = (kind: WorldKind, look: string, form: string, painter: WorldPainter) => void;
 
+// A THROW IN A PAINTER MUST NEVER STOP THE PICTURE (the lead's order, Dec 3, 2026, 9:51 AM MT). A look the
+// marks do not know has its own case (paint.ts, cardFor: the plain circle, said once). What is caught here
+// is every other throw inside a painter of this part, whatever its cause: it is said once by console.warn,
+// kept in `painterFaults`, and the plainest mark is laid in its place where the thing is one the player must
+// see (a danger, a warning, a boss's ring): one line round the item's place at its size, in the neutral
+// cue's dark, which no table need be read for. A painter cannot give a row back to the scene's stand-in
+// (the seam has no way to), so that line is what stands in. What was laid before the throw stays.
+const PLAIN_KINDS: readonly WorldKind[] = ['hazard', 'warning', 'arena'];
+const guards = new Map<WorldPainter, WorldPainter>();
+const faults: string[] = [];
+
+/** The throws caught in this part's painters, each once, in the order they were first met: `<kind>: <message>`. */
+export function painterFaults(): readonly string[] {
+  return faults;
+}
+
+/** The painter of a row that never throws (above); the same one for the same painter every time it is asked. */
+export function guarded(kind: WorldKind, painter: WorldPainter): WorldPainter {
+  let safe = guards.get(painter);
+  if (safe) return safe;
+  safe = (it, sink) => {
+    try {
+      painter(it, sink);
+    } catch (e) {
+      try {
+        const said = `${kind}: ${e instanceof Error ? e.message : String(e)}`;
+        if (!faults.includes(said)) {
+          faults.push(said);
+          console.warn(`The marks' painter of the row ${kind} threw and the picture goes on: ${said}`);
+        }
+        if (PLAIN_KINDS.includes(kind) && it.size > 0) sink.add('edge', it.x, it.y, it.size, it.size, 0, NEUTRAL.outer, 1);
+      } catch {
+        // Nothing more can be laid or said of this item: the picture goes on without it.
+      }
+    }
+  };
+  guards.set(painter, safe);
+  return safe;
+}
+
 /**
- * The rows this part paints: its kind, its look (`ANY` for every look) and its painter, each for every form.
- * Of the row `ring` only the ring of a hit on the rider and the gold cue of an elite going off (the look
- * `going`, kit/REQUESTS.md R36, this part's request) are this part's: the rings of heal, revive, level,
- * gem, pickup and chest are the effects' (Q7; agreed by mail, Dec 3, 2026, 3:06 AM MT), so that neither
- * part names every look of the row.
+ * The rows this part paints: its kind, its look (`ANY` for every look) and its painter (guarded: it never
+ * throws), each for every form.
+ * Of the row `ring` only the gold cues of an elite going off (the look `going`, kit/REQUESTS.md R36, this
+ * part's request) and coming back (the look `coming`, R67; the lead's mail of Dec 3, 2026, 9:54 AM MT) are
+ * this part's: the rings of heal, revive, level, gem, pickup and chest are the effects' (Q7; agreed by mail,
+ * Dec 3, 2026, 3:06 AM MT), so that neither part names every look of the row. The ring of a hit on the rider
+ * was this part's until MARKS 13: the scene lists no ring at the knight's hit (its kinds.ts, RING_LOOKS, as
+ * of SCENE 29; addendum 012 rule 7), so the row and its painter are gone (the lead's order, 11:02 AM MT).
  */
 export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] = [
-  ['hazard', ANY, hazard],
-  ['warning', ANY, warning],
-  ['arena', ANY, arena],
-  ['ring', 'riderHit', ring],
-  ['ring', GOING_LOOK, going],
+  ['hazard', ANY, guarded('hazard', hazard)],
+  ['warning', ANY, guarded('warning', warning)],
+  ['arena', ANY, guarded('arena', arena)],
+  ['ring', GOING_LOOK, guarded('ring', going)],
+  ['ring', COMING_LOOK, guarded('ring', coming)],
 ];
 
 /** Registers the painters of the marks; gives how many rows it registered. */
@@ -48,7 +92,7 @@ export function installMarks(register: Register = world): number {
  */
 export function installField(register: Register = world): boolean {
   if (!fieldPictures()) return false;
-  register('number', ANY, ANY, number);
-  register('health', ANY, ANY, health);
+  register('number', ANY, ANY, guarded('number', number));
+  register('health', ANY, ANY, guarded('health', health));
   return true;
 }
