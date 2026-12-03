@@ -1,12 +1,16 @@
 // M9 (the gate's seam, GATE2): a card whose plan line names a ground mark lays it before the hit, a card set
 // to none lays none. Every card of the hands of this folder is played once in the hands' bed, all the hands
 // together, and what it lays is held against the plan's side.
-// THE PLAN'S SIDE IS A STAND-IN until the data lays pipeline/GROUND-MARKS.tsv (the list card by card, each
-// beside the plan line that names its mark or says none): today a card is `none` when its Tell opens with
-// "No ground mark" and a regular body plays it (ENEMIES-behaviours.md l.243, l.318, l.493), and has a mark
-// otherwise, the neutral marks among them (a birth circle, a rally's outline, a dead fuse's spark).
+// A GROUND MARK is a hazard first seen in its tell that is no neutral cue; a neutral cue (a birth circle, a
+// rally's outline, a dead fuse's spark, a pool's reservation) carries `own.effect: 'none'` and is no mark
+// (the plan's "No danger mark", "Neutral broken spawn circles", "Both are harmless").
+// THE PLAN'S SIDE is the data's list card by card (pipeline/GROUND-MARKS.tsv, read as the attack cards of
+// src/data/index: attackCardLaysMark) as soon as this tree holds it. Until then it is a STAND-IN: a card has
+// a mark when its Tell names one of the plan's mark terms; for a regular whose Tell opens "No ground mark"
+// only the terms outside the sentence of the stronger forms count (the Toad's pool keeps its Landing ring).
 import { describe, expect, it } from 'vitest';
 import type { Enemy, EnemyForm, Vec } from '../../../src/sim/contract/index';
+import * as dataIndex from '../../../src/data/index';
 import { enemyCards } from '../../../src/data/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { cardOf, num } from '../../../src/sim/enemies/reads';
@@ -31,6 +35,7 @@ const body = (land: string, name: string, at: (h: string) => Vec, rider: (h: str
 };
 
 const shooter = body('LA1', 'Brigand Crossbowman', (h) => ({ x: mid(h), y: 0 }));
+const toad = body('LA3', 'Venom Toad', () => ({ x: mid('Single Bolt, Skirmisher'), y: 0 }));
 const sapper = body('LA1', 'Siege Sapper', () => ({ x: num('Lit Fuse, Sapper', 'range_L'), y: 0 }));
 const rammer = body('LA1', 'Battering Rammer', () => ORIGIN, (h) => ({ x: mid(h), y: 0 }));
 const wraith = body('LA4', 'Sand Wraith', () => ORIGIN, () => ({ x: num('Shell Snap, Splitter', 'range_L') / 2, y: 0 }));
@@ -61,6 +66,7 @@ const flock = (bed: HandBed): null => {
 const PLAYS: readonly Play[] = [
   { heading: 'Single Bolt, Skirmisher', form: 'regular', lay: shooter('regular') },
   { heading: 'Fan Shot, elite Skirmisher', form: 'elite', lay: shooter('elite') },
+  { heading: 'Acid Glob and Puddle, LA3 Venom Toad', form: 'regular', lay: toad('regular') },
   { heading: 'Lit Fuse, Sapper', form: 'regular', lay: sapper('regular') },
   { heading: 'Deep Fuse, elite Sapper', form: 'elite', lay: sapper('elite') },
   { heading: 'Dead Fuse, Sapper killed by the player or by another Sapper before a live blast', form: 'regular', lay: sapper('regular'), onDeath: true },
@@ -85,15 +91,24 @@ const PLAYS: readonly Play[] = [
 ];
 
 /** The cards of the nine behaviours and the event that no hand plays yet. */
-const NOT_BUILT: readonly string[] = ['Acid Glob and Puddle, LA3 Venom Toad'];
+const NOT_BUILT: readonly string[] = [];
 
-/** The plan's side (the stand-in of this file's head). */
+/** The data's own answer, once the attack cards are on this tree (DV15). */
+const fromData = (dataIndex as unknown as Record<string, unknown>)['attackCardLaysMark'] as ((set: string, card: string, forRegular?: boolean) => boolean) | undefined;
+
+/** The plan's terms for a danger mark on the ground and the code of their family of looks (ENEMIES-behaviours.md l.40, l.217; the stand-in's alone). */
+const TERMS = ['Bolt line', 'Charge lane', 'Clamp box', 'Cone', 'Fissure strip', 'Landing ring', 'Shockwave ring', 'Stampede lane', 'FX6-'];
+
+/** The plan's side: the data's, else the stand-in of this file's head. */
 function planHasMark(heading: string, form: EnemyForm): boolean {
+  if (fromData) return fromData('behaviours', heading, form === 'regular');
   const tell = cardOf(heading).fields['Tell']?.raw ?? '';
-  return !(form === 'regular' && tell.startsWith('No ground mark'));
+  const names = (text: string): boolean => TERMS.some((t) => text.includes(t));
+  if (!(form === 'regular' && tell.startsWith('No ground mark'))) return names(tell);
+  return tell.split('. ').slice(1).some((sentence) => !sentence.startsWith('Mark when an elite') && names(sentence));
 }
 
-interface Laid { marks: number; before: boolean; hits: number }
+interface Laid { marks: number; before: boolean; hits: number; neutral: number }
 
 /** Play a card once: the marks it lays in a tell, whether each stood a tick or more before it could hurt, and the hazards that could hurt. */
 function play(p: Play): Laid {
@@ -106,8 +121,9 @@ function play(p: Play): Laid {
   bed.until(() => false);
   const attack = p.heading.split(',')[0]!.trim();
   const seen = [...bed.seen.values()].filter((s) => s.hazard.attack === attack);
-  const marks = seen.filter((s) => s.phase === 'tell');
-  return { marks: marks.length, before: marks.every((s) => s.hazard.liveAt > s.tick), hits: seen.filter((s) => (s.hazard.raw ?? 0) > 0 && s.hazard.own['effect'] !== 'none').length };
+  const marks = seen.filter((s) => s.phase === 'tell' && s.hazard.own['effect'] !== 'none');
+  const neutral = seen.filter((s) => s.hazard.own['effect'] === 'none');
+  return { marks: marks.length, before: marks.every((s) => s.hazard.liveAt > s.tick), hits: seen.filter((s) => (s.hazard.raw ?? 0) > 0 && s.hazard.own['effect'] !== 'none').length, neutral: neutral.length };
 }
 
 describe('M9: a card lays the ground mark its plan line names before the hit, and none where it says none', () => {
@@ -120,8 +136,8 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
         expect(got.marks).toBeGreaterThan(0);
         expect(got.before).toBe(true);
       } else {
-        // The hit is there, and nothing on the ground gave it away.
-        expect(got.hits).toBeGreaterThan(0);
+        // The card was played (a hit, or a harmless cue), and no danger mark lay on the ground.
+        expect(got.hits + got.neutral).toBeGreaterThan(0);
         expect(got.marks).toBe(0);
       }
     });
@@ -136,7 +152,7 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
     const without = PLAYS.filter((p) => laid.get(p.heading)?.marks === 0).length;
     const planWith = PLAYS.filter((p) => planHasMark(p.heading, p.form)).length;
     const planWithout = PLAYS.length - planWith;
-    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played, ${NOT_BUILT.length} not built; the plan's side is a stand-in until pipeline/GROUND-MARKS.tsv`);
+    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played, ${NOT_BUILT.length} not built; the plan's side is ${fromData ? 'the data\'s attack cards' : 'a stand-in until the attack cards of pipeline/GROUND-MARKS'}.tsv`);
     expect([withMark, without]).toEqual([planWith, planWithout]);
   });
 });

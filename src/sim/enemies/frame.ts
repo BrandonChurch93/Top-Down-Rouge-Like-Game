@@ -65,8 +65,8 @@ export interface Host {
   way(e: Enemy, dx: number, dy: number): number;
   /** A rally: link the targets to `by` until the tick; `speedOnly` leaves their next Graze as it is. */
   link(by: Enemy, targets: Enemy[], until: Tick, speedOnly: boolean): void;
-  /** End every link `by` holds. */
-  unlink(by: Enemy): void;
+  /** End every link `by` holds; with `targets`, its links to those bodies alone (a body that leaves a zone). */
+  unlink(by: Enemy, targets?: readonly Enemy[]): void;
   /**
    * Put a child of `parent` on the field; null when the cap is full or the place is not legal. The parent is
    * null when it is dead and gone by the birth (a Splitter's brood rises after its tell). With `small` the
