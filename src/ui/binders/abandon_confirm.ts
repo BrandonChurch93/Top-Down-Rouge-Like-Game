@@ -7,6 +7,7 @@ import type { LayoutElement } from '../layouts';
 import { saveA } from './fixtures/account';
 import type { SavedRun } from './fixtures/account';
 import { show as showResume } from './resume_panel';
+import type { Step } from '../road';
 
 export const screens = ['abandon_confirm'] as const;
 
@@ -44,3 +45,19 @@ export function show(elements: LayoutElement[], view: AbandonView): void {
 }
 
 export const bind: Binder = (elements) => show(elements, shownView(roadOf(elements)));
+
+export const CANCEL = 'menu.common.cancel';
+export const ACTION = 'menu.abandon.action';
+export const MAIN_MENU = 'main_menu';
+/** The ride's own screen in the composed lists: where the new ride starts once the saved one is dropped. */
+export const RIDE = 'hud';
+/**
+ * A press on the prompt (src/ui/road.ts; game-plan/SCREENS-menus.md l.483, the Abandon proof). CANCEL returns
+ * with the run kept. ABANDON asks the save to end the saved run and bank its share; from Resume the Main Menu
+ * follows (the receipt `menu.abandon.receipt` is its to show), from Ride the new ride.
+ */
+export function press(view: AbandonView, control: string): Step<AbandonView> | null {
+  if (control === CANCEL) return { kind: 'back', view };
+  if (control === ACTION) return { kind: 'deed', view, deed: { type: 'abandon', road: view.road }, then: { screen: view.road === 'ride' ? RIDE : MAIN_MENU } };
+  return null;
+}

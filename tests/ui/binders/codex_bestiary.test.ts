@@ -5,15 +5,24 @@ import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { rosters } from '../../../src/data/index';
 import { isDark } from '../../../src/ui/binders/codex_armoury';
-import { DETAILS, bestiaryMoment, bind, bodyIds, entryIn, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
+import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, lacks, landOf, loreOf, teachesRule, bind, bodyIds, entryIn, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
-import type { LayoutElement } from '../../../src/ui/layouts';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { each } from '../../../src/ui/bind';
+import { judge } from '../fit/measure';
+import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
+import { closed, press } from '../../../src/ui/binders/codex_bestiary';
+import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
+import { liveControls, pressFaults } from './screens3_helpers';
+import type { Dead } from './screens3_helpers';
 
 const SCREEN = 'codex_bestiary';
 const files = everyFile(SCREEN);
+/** The bodies the lists composed a page for, each with its moment: read from the files. */
+const DETAILS: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((moment) => [entryIn(fileOf(SCREEN, moment).elements)!, moment]));
 const TABS = ['menu.codex.tab_armoury', 'menu.codex.tab_bestiary', 'menu.codex.tab_achievements'];
 const a = shownView();
 const grid = bestiaryMoment(null)!;
@@ -94,7 +103,8 @@ describe('the binder of the Bestiary', () => {
         }
       }
     }
-    expect(bestiaryMoment(bodyIds().find((id) => !(id in DETAILS))!)).toBeNull();
+    for (const id of bodyIds()) expect(Object.values(PAGES), id).toContain(bestiaryMoment(id));
+    expect(bestiaryMoment(SCREEN)).toBeNull();
   });
 
   it('a body met since opens its tile and raises the count; a body the account has not met keeps the later pages as composed', () => {
@@ -135,5 +145,122 @@ describe('the binder of the Bestiary', () => {
     expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+describe('every body of the Bestiary on the composed page of its kind (the lead\'s ruling of Dec 3, 1:37 AM MT)', () => {
+  const whole = (opened: string): BestiaryView => ({ ...a, met: bodyIds(), opened });
+  const pageOf = (elements: LayoutElement[]): LayoutElement[] => [...each(pageRoots(elements))].filter((el) => el.hidden !== true);
+  const filesOf = (moment: string): LayoutFile[] => files.filter((f) => f.moment === moment).map((f) => f.file);
+
+  it('sorts the bodies by kind: a lord, a named elite, a regular that teaches its land\'s rule, every other body', () => {
+    const by = (moment: string): string[] => bodyIds().filter((id) => bestiaryMoment(id) === moment);
+    for (const [body, moment] of Object.entries(DETAILS)) expect(by(moment)).toContain(body);
+    expect(by(PAGES.lord).length).toBe(rosters.length);
+    for (const id of by(PAGES.lord)) expect(kindOf(id)).toBe(kindOf(entryIn(fileOf(SCREEN, PAGES.lord).elements)!));
+    for (const id of by(PAGES.elite)) expect(attacksOf(id).length, id).toBe(attacksOf(entryIn(fileOf(SCREEN, PAGES.elite).elements)!).length);
+    for (const id of by(PAGES.rule)) {
+      expect(teachesRule(id), id).toBe(true);
+      expect(hasWords(`menu.codex.rule_${landOf(id)!.toLowerCase()}`), id).toBe(true);
+      expect(hasWords(`run.hud.land_rule_${landOf(id)!.toLowerCase()}`), id).toBe(true);
+    }
+    expect(by(PAGES.lord).length + by(PAGES.elite).length + by(PAGES.rule).length + by(PAGES.body).length).toBe(bodyIds().length);
+  });
+
+  it('shows each body on every file of its moment: its name, its land, its pictures, its words of the data', () => {
+    for (const id of bodyIds()) {
+      const moment = bestiaryMoment(id)!;
+      const sample = entryIn(fileOf(SCREEN, moment).elements)!;
+      for (const file of filesOf(moment)) {
+        const elements = laid(file.elements, whole(id));
+        const at = `${id} on ${moment} ${file.shape} ${file.text_scale}`;
+        expect(wordFaults(elements), at).toEqual([]);
+        const page = pageOf(elements);
+        const by = (name: string): LayoutElement | undefined => page.find((el) => el.name === name);
+        expect(said(page.find((el) => el.vars?.['item_caps'] !== undefined)!), at).toBe(words('menu.codex.entry_name', { item_caps: nameOf(id).toUpperCase() }));
+        expect(said(by('land')!), at).toBe(words('menu.map.land_name', { land_caps: nameOf(landOf(id)!).toUpperCase() }));
+        expect(said(by('slain')!), at).toBe(words('menu.codex.slain', { count: NO_VALUE }));
+        const lore = loreOf(id);
+        // The body the file was composed for keeps the words the lists wrote; another shows the data's, or leaves the box out.
+        if (id !== sample) expect(by('lore') === undefined ? null : said(by('lore')!), at).toBe(lore);
+        const classes = classesOf(id);
+        if (id !== sample) expect(by('classes') === undefined, at).toBe(classes === null);
+        if (classes !== null) for (const [i, kind] of (['health', 'damage', 'speed'] as const).entries()) expect(said(by(`class ${i + 1}`)!), at).toBe(words(`menu.codex.${kind}`, { class_caps: classes[i]!.toUpperCase() }));
+        // Every picture of the page is the body's own or its land's, and no name of the body the file was composed for is left.
+        for (const el of page) {
+          if (el.picture !== undefined) expect(el.picture.includes(id) || el.picture.includes(landOf(id)!), `${at}: ${el.picture}`).toBe(true);
+          if (id !== sample && !nameOf(id).includes(nameOf(sample))) expect(el.name.includes(nameOf(sample)), `${at}: ${el.name}`).toBe(false);
+        }
+        const named_ = page.filter((el) => el.vars?.['attack'] !== undefined).map((el) => el.vars!['attack']);
+        if (id !== sample) expect(named_, at).toEqual(moment === PAGES.elite ? attacksOf(id) : []);
+        if (moment === PAGES.rule) {
+          expect(by('land rule name')!.text_key, at).toBe(`menu.codex.rule_${landOf(id)!.toLowerCase()}`);
+          expect(by('land rule words')!.text_key, at).toBe(`run.hud.land_rule_${landOf(id)!.toLowerCase()}`);
+        }
+        // On the shapes that keep the grid, the body's own tile wears the chosen look and no other does.
+        const tiles = tilesOf(elements);
+        if (tiles.length > 0) expect(entryIn(elements), at).toBe(id);
+      }
+    }
+  });
+
+  it('refuses a body on a file of another moment, and a body the account has not met', () => {
+    const file = fileOf(SCREEN, PAGES.body);
+    const other = bodyIds().find((id) => bestiaryMoment(id) === PAGES.elite)!;
+    expect(() => laid(file.elements, whole(other))).toThrow();
+    const same = bodyIds().find((id) => bestiaryMoment(id) === PAGES.body && id !== entryIn(file.elements))!;
+    expect(() => laid(file.elements, { ...a, met: a.met.filter((id) => id !== same), opened: same })).toThrow();
+  });
+
+  it('OWED: the bodies whose page the data cannot fill, and the bodies whose words do not fit the composed boxes, by name', () => {
+    const holes = bodyIds().filter((id) => lacks(id).length > 0 && DETAILS[id] === undefined).map((id) => `${id} | no ${lacks(id).join(', ')} in src/data`);
+    const misses = new Set<string>();
+    for (const id of bodyIds()) {
+      for (const file of filesOf(bestiaryMoment(id)!)) {
+        const elements = laid(file.elements, whole(id));
+        for (const el of pageOf(elements)) {
+          if (el.text_key === undefined && el.text === undefined) continue;
+          if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.startsWith('attack ') ? 'attack words' : el.name} | ${file.shape} | ${file.text_scale}`);
+        }
+      }
+    }
+    console.log(['bestiary OWED: bodies whose page the data cannot fill: ' + holes.length, ...holes, 'bestiary OWED: bodies shown on the composed page of their kind whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
+    expect(holes).toEqual(owed.codex_bestiary_holes);
+    expect([...misses].sort()).toEqual([...(owed.codex_bestiary as string[])].sort());
+  });
+});
+
+describe('the Bestiary\'s reducer', () => {
+  const DEAD: Dead[] = [
+    { is: (id) => id.startsWith(controlOf('tile unmet ')), why: 'a body not met is a silhouette with a padlock until its entry is earned (SCREENS-menus.md l.246)' },
+  ];
+
+  it('takes every control a composed moment leaves live, or names it dead', () => {
+    for (const moment of momentsOf(SCREEN)) {
+      const view = viewIn(fileOf(SCREEN, moment).elements);
+      const ids = liveControls((elements) => { if (entryIn(elements) === null || view.met.includes(entryIn(elements)!)) show(elements, view); }, SCREEN, moment);
+      expect(ids.length, moment).toBeGreaterThan(0);
+      expect(pressFaults((id) => press(view, id) !== null, ids, DEAD), moment).toEqual([]);
+    }
+  });
+
+  it('a tab stays or opens its sibling, a chip goes to its land or to all, a body met opens its page, a body not met does nothing', () => {
+    for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
+      const step = press(a, tab)!;
+      if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
+      else expect(step).toEqual({ kind: 'open', view: a, screen, with: { sibling: true } });
+    }
+    for (const land of rosters) {
+      const step = press(a, controlOf(`chip ${nameOf(land.code)}`))!;
+      expect(step, land.code).toEqual({ kind: 'stay', view: { ...a, land: land.code } });
+      expect(press(step.view, 'menu.codex.filter_all'), land.code).toEqual({ kind: 'stay', view: a });
+    }
+    for (const id of bodyIds()) {
+      const step = press(a, controlOf(`tile ${nameOf(id)}`));
+      if (!a.met.includes(id)) { expect(step, id).toBeNull(); continue; }
+      expect(step, id).toEqual({ kind: 'stay', view: { ...a, opened: id } });
+      expect(closed(step!.view), id).toEqual(a);
+    }
+    expect(press(a, SCREEN)).toBeNull();
   });
 });
