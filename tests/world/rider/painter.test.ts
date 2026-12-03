@@ -123,6 +123,28 @@ describe('the painter of the knight on the Destrier', () => {
     }
   });
 
+  it('takes a turn begun inside an unfinished turn up where that one stood, where the scene names the turn before (sinceBefore): no jump of width, and none of no width', () => {
+    const ticks = settingNumber('facing_flip_s') * hz;
+    const back = Math.floor(ticks / 2);
+    // he turns to the left at 200 and back to the right before that turn is done
+    const first = (tick: number) => poseAt(item({ facing: -1, since: 200 }), tick).width;
+    const second = (tick: number) => poseAt(item({ facing: 1, since: 200 + back, sinceBefore: 200 } as Partial<WorldItem>), tick).width;
+    const widths = [1];
+    for (let t = 200; t < 200 + back; t += 1) widths.push(first(t));
+    for (let t = 200 + back; t <= 200 + back + ticks; t += 1) widths.push(second(t));
+    for (const w of widths) expect(Math.abs(w)).toBeGreaterThan(0);
+    for (let i = 1; i < widths.length; i += 1) expect(Math.abs(widths[i]! - widths[i - 1]!)).toBeLessThanOrEqual(2 / ticks + 1e-9);
+    // he never came to face left, and he is back at his full width in the time he was away from it
+    expect(Math.min(...widths)).toBeGreaterThan(0);
+    expect(second(200 + 2 * back - 1)).toBeLessThan(1);
+    expect(second(200 + 2 * back)).toBe(1);
+    // without the name of the turn before, the second turn starts from the old facing whole (today's scene)
+    expect(poseAt(item({ facing: 1, since: 200 + back }), 200 + back).width).toBeCloseTo(-1 + 1 / ticks, 9);
+    // a turn before that was long done changes nothing
+    for (let t = 300; t <= 300 + ticks; t += 1)
+      expect(poseAt(item({ facing: 1, since: 300, sinceBefore: 300 - ticks } as Partial<WorldItem>), t).width).toBe(poseAt(item({ facing: 1, since: 300 }), t).width);
+  });
+
   it('flips at once where the scene gives no tick of the turn (Reduce motion, R18): the full width of the new facing on the first tick, the same layers, no squash', () => {
     const ticks = settingNumber('facing_flip_s') * hz;
     for (let i = 0; i <= ticks; i += 1) {

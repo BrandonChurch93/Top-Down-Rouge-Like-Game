@@ -88,9 +88,15 @@ export interface RiderMoment {
   hitAt: number | undefined;
   /** The tick the facing last changed. */
   since: number | undefined;
+  /**
+   * The tick of the facing change before `since`. Asked of the scene (the item's `sinceBefore`); absent until it
+   * is given, and then a turn begun inside an unfinished one starts from the old facing's full width again.
+   */
+  before: number | undefined;
 }
 export function momentOf(item: WorldItem): RiderMoment {
-  return { speed: item.speed, hitAt: item.hitAt, since: item.since };
+  const before = (item as { sinceBefore?: unknown }).sinceBefore;
+  return { speed: item.speed, hitAt: item.hitAt, since: item.since, before: typeof before === 'number' ? before : undefined };
 }
 
 /** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */
@@ -146,10 +152,18 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
   // It is read at the middle of the tick, so the steps stand evenly either side of nothing and no tick lays a
   // rider of no width (a blank tick in the middle of the turn is a flicker).
+  // A turn begun while the turn before it was not done starts where that one stood, and runs back at the same
+  // pace: no jump of width on the tick of the second turn.
   let width: number = item.facing;
   if (m.since !== undefined && p.flipTicks > 0) {
+    let from = -item.facing;
+    if (m.before !== undefined) {
+      const done = (m.since - m.before) / p.flipTicks;
+      if (done >= 0 && done < 1) from = item.facing * (1 - 2 * done);
+    }
     const t = (now - m.since + MID_TICK) / p.flipTicks;
-    if (t >= 0 && t < 1) width = item.facing * (2 * t - 1);
+    const w = from + item.facing * 2 * t;
+    if (t >= 0 && w * item.facing < 1) width = w;
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
   let dx = 0, dy = 0;

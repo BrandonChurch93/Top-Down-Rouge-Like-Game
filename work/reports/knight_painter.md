@@ -1,5 +1,56 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 2 (the lead's list of 3:28 AM MT, items a to e, Reduce motion and the narrow gap; branch agent/world-rider)
+
+Start: 2:32 AM MT (the lead's mail). Written at 3:57 AM MT, 85 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What changed, by the lead's list
+
+- (a) The pop at the flip's middle. Found: with `facing_flip_s` at 6 ticks the width was read at the tick's start, so the middle tick laid the whole rider at width 0, a blank tick between the two facings. Mended in `src/world/rider/index.ts`: the width is read at the middle of the tick (5/6, 3/6, 1/6, then the same on the other side), never 0; MEASURED by the test and on the clip's frames of the turn at step 382 (looked at, one by one).
+- (a), a second pop, found on the clip and NOT yet gone from it: a turn begun inside an unfinished flip (steps 552 and 555 of my ride) starts from the old facing's full width again, so the rider jumps from a sliver to nearly whole in one tick and the cape and the lance swap sides. The painter holds no memory and the item names one turn only. The painter now reads `sinceBefore` from the item where it is there and takes the second turn up where the first stood (a test holds it: no step larger than a plain flip's, none of no width); today's scene does not give it. REQUEST below.
+- (b) The knight's rise and fall. No new take: the one painted key is moved by layers. Each gallop key carries how far he rises from the saddle and how far he leans (`assets-src/rider/rig-marks.json`, `knight.ride`), and the horse's own body now sinks and rises under him (c), so he stands at six different places through a stride; the cape's collar turns with him.
+- (c) The stretched keys above the shadow. Each key that stands on a hoof (gallop 2 to 5; both halt keys) now has its own lowest hoof on the standing horse's ground line; the keys in the air (1 and 6) ride at key 2's level with their hooves above it. Before, one drop served all six. `tests/world/rider/keys.test.ts` holds it from `rig.json` (`hoof`, `touch`).
+- (d) The halt's cape. A new take, `assets-src/rider/original/t3_cape.png`: the cape painted hanging, three keys, hung by its clasp at the knight's collar and swung a little by the tick; the streaming cape turned down is gone.
+- (e) The horse's head and the lance's line. A new take, `assets-src/mount-destrier/original/t2_horse.png`: the same eight keys painted again with the neck forward and low and the head in profile, so that the lance passes above the head as in KN1-1. `t1_horse.png` stays in `original/`, untouched, and is in use no longer. The mane's poll is marked a key; the mane lies further along the crest (`mane.overhang`).
+- Reduce motion. STATED by the scene agent (3:44 AM MT): R18 is in SCENE 16 `6c866943`, in trial t24, not on main: under the setting the item carries no `since`. MEASURED on my side only: a test holds that the painter lays the new facing at its full width on the first tick where `since` is absent. Not run against SCENE 16. The edge is a painted frame, steady by its make (`game-plan/BALANCE-feel.md` l.215, last sentence).
+- The narrow gap (`game-plan/BALANCE-feel.md` l.214). `assets-src/rider/build-rig.py` now lays no edge on background that is bracketed by paint within two pixels of clearance at the reference scale (a closing by that clearance; the clearance is read from `edge_dark_L`, which the same line gives as those two pixels, so no number is typed). The script stops if an edge fills such a gap, and writes the count a key into `keys/index.json` (`openGapPx`: the horse keys 77 to 272, the hair 204 to 390, the knight 1,537 pixels of the source). Limit: a gap between two layers (the lance over the horse's head) is not seen by a key's own edge.
+
+### Takes (the tripwire's count)
+
+- Made in this rev: 2, both with `model: "gpt_image_2_6_flare"` named in the call, 3:32 AM MT; both kept. `t2_horse.png` sha256 `1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827`; `t3_cape.png` sha256 `c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789`. MEASURED on each file's `caBX` block: `gpt-image-2.6-flare`. Both looked at whole at their full size, half by half: no letter, no number.
+- In all: 7 made. `mount-destrier` 4 of 12 (4 kept in whole or in part; `t1_horse.png` out of use since `t2`); `rider` 3 of 12 (3 kept in whole or in part). The planned technique (layers, `kit/03-METHOD.md` l.96) holds; no fallback.
+- Passed in on these two, beside the three approved pictures of every take: my own kept sheet of this build (`t1_horse.png` for the horse, `t1_rider.png` for the cape), so that the tool paints the same horse and cloth again. No rejected direction.
+
+### MEASURED
+
+- Whole `npm test` (the plan's values check, `tsc --noEmit`, the replays, then vitest), started 3:49 AM MT and ended 3:57 AM MT on the working tree over the merge `d9403f4` (it holds main `1f6cef35`, T23): exit 0; 239 files: 238 passed, 0 failed, 1 skipped; 3,260 tests: 3,218 passed, 0 failed, 42 skipped. `tsc --noEmit` clean (run inside it and alone).
+- `npm run build`, right after it on the same tree: exit 0; `dist/` holds 703 files, 18,233,357 bytes; 0 paths that are not relative, 0 outside addresses.
+- After that run the tree changed only in the two `RECIPE.md` (words added; `tests/world/rider/keys.test.ts` reads them), `assets-src/rider/flip-proof.py`, `assets-src/rider/proof/` and this report; the two files of `tests/world/rider/` were run again after it: 2 files, 22 passed, 0 failed (painter 17, keys 5).
+- The proof's stills and clip were made 3:44 to 3:47 AM MT on the merge `d9403f4` with the pack built by `npm run art -- --out out/work/rider/assets` (exit 0; `out/` is not committed); the painter's reading of `sinceBefore` came after them and changes no picture while the scene does not give the field.
+- On the clip: the plain turn (step 382) lays widths 5/6, 3/6, 1/6 and the same on the other side, no blank tick (looked at, tick by tick); the hit at step 348 lays the white shape for 12 ticks; the turn at 555 inside the flip of 552 jumps (the fault above).
+
+### Proof (all in `assets-src/rider/proof/`, made again on this rev by the same scripts)
+
+- `Dusk Knight - Rider keys beside KN1-1 and MO1-1 - 3600x1900.png`.
+- Four sheets `Dusk Knight - Rider in the level beside KN1 and SC1, <window> - ...png` and the four stills they hold; `Dusk Knight - Rider at 100 and 400 percent beside KN1-1 - 2472x672.png`; the clip `Dusk Knight - Rider gallop turn and hit, own ride of la1-1-none-seed-0 steps 331 to 630 - 1920x1080.mp4`.
+- Still my own ride of the same rider and seed (said on each sheet): the committed replay is of the data set `c6ca5081`, and RIDE T22 is not landed (the lead, 3:45 AM MT).
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
+
+- Flicker or pop: the second turn inside a flip (above), until the scene names the turn before. The cut from the streaming cape to the hanging one on the tick he stops.
+- Does not match the approved picture: the mane and the tail are thinner than KN1-1's; the lance shows its butt knob; at the game's size the lance reads pale (the plan's widths, kept by the lead's word).
+- One thing reads as another: on a hit the whole rider is a flat white shape for as long as the scene's flag stands, 12 ticks on the clip (MEASURED on its frames from step 348): the painted knight is gone for that long. The flag's length is the scene's; the shape's strength is mine and is laid whole. Not changed in this rev.
+- Motion that stutters: the body's fall on gallop key 3 is the largest step between two keys. The knight's rise and lean are a shift of one painted key; his arm and leg do not give.
+- At a halt the hanging cape covers the croup and the saddle cloth's rear emblem.
+
+### REQUEST (one line for `kit/REQUESTS.md`, of the scene)
+
+- The rider's item carries `sinceBefore`: the tick of his facing change before `since`, absent where there is none and under Reduce motion; so that a turn begun inside an unfinished flip starts where the flip stood (the painter reads it already; `tests/world/rider/painter.test.ts`).
+
+### NOT DONE
+
+- The stills on RIDE's replay (waits on its landing). The proof of the contrast pass of l.216 (`research/round6/tools/mount_proof.py`). The second halt key's legs. A fall of the cape between gallop and halt.
+
 ## Dec 3, 2026, RIDER KEYS and RIDER (the knight on the Destrier, painted in layers and moved; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 3:25 AM MT, 53 working minutes. Labels: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. Built to MO1-1, which `kit/02-SUBJECT.md` marks "to confirm" (STATED, the lead's mail).
