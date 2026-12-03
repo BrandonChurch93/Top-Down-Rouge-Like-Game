@@ -6,6 +6,60 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### BUY LOOKS 1, OUTFITTER LORD 1 and STABLE STEPPER 1 (Dec 3, 2026, 10:30 AM MT): the last three rows of the audit, composed and bound
+
+Commits: `bea2f4796` (Buy confirm), `51f59bae2` (Outfitter), `4d28a3e32` (Stable), `3d8b57a2d` (merge of G's
+agent/screens 145d421c, his sha for t32, which holds main 261d92f5 and G3's f0b0d421). All files composed here
+stand in `pipeline/compose/layouts/<screen>/`, carry `not_approved` in the moment's name, and are laid by the
+planning's own modules (read, not written) through `pipeline/compose/lay.py`: lint PASS, no path from a root.
+The carry into `src/ui/layouts/` and the rows of `src/app/roads.ts` are G's and are not done here.
+
+**BUY LOOKS 1 (bea2f4796).** `pipeline/compose/moments/buy_confirm.py`: `look_<dyes|banners|card_frames|
+horse_cloth>_not_approved`, 48 files: the planning's `look` over each other tab, the tab's own stock under the
+dim. `src/ui/binders/buy_confirm.ts`: `momentOf(view, moments = [])`, `ownOf`, `BUILT`, `LOOK`; with no
+moments given, the planning's moment as before. One new test reads the 48 from where they are laid. MEASURED,
+pictures looked at: the 4 moments in the four windows at 100% (right tab picked, the tab's own stock, wallet as
+the fixture's).
+
+**OUTFITTER LORD 1 (51f59bae2).** `pipeline/compose/moments/outfitter.py`: `locked_look_lord_not_approved`, 9
+files (computer, iPad, sideways phone; the planning's `locked_look_lord` holds the upright phone alone). Both
+lines of the lock stand in all 9 (the lord's and the place's). `src/ui/binders/outfitter.ts`: `momentsOf`
+lists the planning's moment, then the build's, then `locked_look`; `momentOf(view, moments = [])` takes the
+first the window holds; `LORD_BUILT` exported. One new test. MEASURED, pictures looked at: computer at 100% and
+sideways phone at 150%.
+
+**STABLE STEPPER 1 (4d28a3e32).** `pipeline/compose/moments/stable.py`: `locked_mount_stepper_not_approved`,
+`earned_mount_stepper_not_approved`, `mutation_preview_stepper_not_approved`, 36 files: each of those moments
+of the list with the `cloths` of the module's own fixture `horse_cloth_stepper` (two owned), so the row is the
+module's stepper and the stall's column is laid by the module around it (nothing grafted).
+`src/ui/binders/stable.ts`: `momentOf(view, moments = [])`; `ownOf(view)` names the build's moment where more
+than one cloth may be worn beside a mount under its lord, a mount won and not ridden, or a line previewed;
+taken only where `moments` holds it; `BUILT` exported. One new test in `tests/ui/binders/stable.test.ts` reads
+the 36 from where they are laid: every window and text size the planning lays the moment in; each file is the
+binder's showing of the account read off it; the stepper walks the cloths and is spent at an end; every live
+control answered by `press` or named DEAD. MEASURED, pictures looked at: the 3 moments in the four windows at
+100% (the stepper row with its two arrows, EQUIP / the lord's two lock lines / the Equipped pill in place).
+
+ROWS asked of G (`src/app/roads.ts` l.81-85): outfitter, store, stable and buy_confirm each as
+`row(x, (view, where) => x.momentOf(view, where.moments))`. CARRY asked of G: store 180 new, main_menu 24
+changed, buy_confirm 48 new, outfitter 9 new, stable 36 new.
+
+MEASURED on `3d8b57a2d` (Dec 3, 2026): whole `npm test` (nice -n 15, 983 s): 584 files (582 passed, 2
+failed); 8,945 tests: 8,882 passed, 3 failed, 46 skipped, 14 todo; plan-values --check and tsc passed in it.
+`npx tsc --noEmit -p .` clean; `npm run build` exit 0; `node tools/hostcheck.mjs` last line `PASS: no outside
+address, every loaded path relative and in the site, no size line failed.`; `node --test pipeline/tests/` 139
+pass, 0 fail; `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints
+nothing; `src/data/MANIFEST.json` and `src/ui/layouts/` equal G's 145d421c. The focused suite (tests/ui
+tests/app tests/tools tests/packs and two more): 130 files, 1667 passed, 3 failed, 2 skipped. The 3 reds are
+the carry lag alone (`tests/ui/carry.test.ts` 2, `tests/ui/carry-screen.test.ts` 1: the laid files are not yet
+carried): not green alone, green when G carries. With the carry copied in by hand and taken out again (never
+committed): `tests/ui/binders` and `tests/ui/composed-paths.test.ts` 51 files, 534 passed;
+`node tests/app/page-check.mjs bound only=stable` all passed.
+
+PICKS: 0 new. NOT DONE: the audit's list is empty; one gap stays as found: the Upgrades' refund reason is not
+laid on the computer at 100% nor on the sideways phone (the planning's module lays it where the window has
+room, as in its own `refund_none`).
+
 ### STORE FORMS 1 and SEAL ROW 1 (Dec 3, 2026, 9:50 AM MT): the Store's forms without BUY on the five other tabs; the seal named by its row
 
 Commits: `f43565253` (Store), `9ed35ba1e` (merge of main f9595466, T30 and after), `23fabd292` (seal),
@@ -60,9 +114,9 @@ carried copies by the icon). The walk's 4 are gone with G's line. tsc clean; `np
 last line PASS as above; `node --test pipeline/tests/` 139 pass, 0 fail; plan-values --check passes. The whole
 `npm test` on 6f65b0f35: NOT RUN. Not green alone: it is green when G carries.
 
-NOT DONE, in order: Buy confirm's `look` stock on the four other tabs (48 files); the Outfitter's lord line on
-the computer, the iPad and the sideways phone (9 files); the Stable's stepper beside a won or locked mount or a
-previewed line.
+NOT DONE, in order (all three done since, see BUY LOOKS 1, OUTFITTER LORD 1 and STABLE STEPPER 1 above): Buy
+confirm's `look` stock on the four other tabs (48 files); the Outfitter's lord line on the computer, the iPad
+and the sideways phone (9 files); the Stable's stepper beside a won or locked mount or a previewed line.
 
 ### UPGRADES MEND 37de6ebd (Dec 3, 2026, 8:54 AM MT): the forge's `refund_none` back, the build's three moments named where held
 
@@ -101,15 +155,15 @@ and listed what each state says. MEASURED, by screen:
 | Screen | A state no composed file shows | What the game shows now | Cure |
 |---|---|---|---|
 | Stable | The cloth stepper: no moment was chosen for it | (was) the strip without arrows | CURED in the binder (0a49b054): `horse_cloth_stepper` when the mount ridden stands in the stall, no line previewed, two or more cloths; the arrows stop at the ends |
-| Stable | Two or more cloths, and a won or locked mount picked or a line previewed | the strip without the stepper | NOT DONE: needs files. The stepper's row is taller than the strip's (78 against 63 on the computer) and the strip moves in every file, so it is not grafted |
+| Stable | Two or more cloths, and a won or locked mount picked or a line previewed | the strip without the stepper | COMPOSED 4d28a3e32 (STABLE STEPPER 1): 3 moments, 36 files, the binder names them; the carry and the road's row are G's, not done |
 | Outfitter | The look worn, picked on armour, dyes, banners or card frames | (was) an empty foot | CURED in the binder (0a49b054): `tab_horse_cloth`, the one moment composed with the Equipped pill |
-| Outfitter | A lord-locked look on the computer, iPad, sideways phone | the lord's line only, not the place line | NOT DONE: `locked_look_lord` is composed for the upright phone only (3 files) |
+| Outfitter | A lord-locked look on the computer, iPad, sideways phone | the lord's line only, not the place line | COMPOSED 51f59bae2 (OUTFITTER LORD 1): `locked_look_lord_not_approved`, 9 files, the binder names it; the carry and the road's row are G's, not done |
 | Mount won | war_wolf, aurochs, sabre_cat, war_bear: no reveal | the screen kept the moment it stood on | COMPOSED, not approved (40d38c9c, 48 files), binder ready; waits G's carry |
 | Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | CURED again in 37de6ebd (see above). Before that, taken back in 1cbc62c8: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
 | Upgrades | A single purchase owned and picked | BUY dead with no reason | COMPOSED, not approved (234433c2): `single_owned_not_approved`, the module's own form (no plate, Owned in BUY's place, N11); not carried, not bound |
 | Upgrades | Nothing bought, and a single picked or a rank the wallet cannot pay | no refund reason | COMPOSED, not approved (234433c2): `single_none_bought_not_approved`, `short_none_bought_not_approved`; the reason stands in 16 of their 24 files (the module lays it where the window has room: not the computer at 100%, not the sideways phone, as in the planning's `refund_none`) |
 | Store | On banners, card frames, dyes, horse cloth, weapons: a thing short of gold, owned, or (dyes) locked by a deed | BUY dead with no line; no Owned line; no reason | COMPOSED f43565253 (STORE FORMS 1): 15 moments, 180 files, the binder names them; the carry and the road's row are G's, not done |
-| Buy confirm | `look` over a tab other than armour | the right tab picked, the armour stock under the dim | NOT DONE: 4 tabs, 48 files |
+| Buy confirm | `look` over a tab other than armour | the right tab picked, the armour stock under the dim | COMPOSED bea2f4796 (BUY LOOKS 1): 4 moments, 48 files, the binder names them; the carry and the road's row are G's, not done |
 | World map | every state of 1 to all lands open, picked open or locked, lifting | right | nothing found |
 | Refund confirm | every state | right | nothing found |
 
