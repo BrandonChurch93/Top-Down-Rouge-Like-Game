@@ -291,8 +291,15 @@ export interface WorldSink {
   /**
    * The moment of this picture in ticks of the rules: the state's tick plus the share between two ticks.
    * What a painter moves (a stride, a breath), it moves by this. Absent: 0 (a list drawn for no run).
+   * After a run's end the world stands and `now` stands with it (the lead's ruling of Dec 3, 2026, 12:58 PM MT).
    */
   readonly now?: number;
+  /**
+   * The gate's ticks since the run's end (kit/REQUESTS.md R79; State.run.gateTick, which counts on where
+   * the world stands), with the share between two steps as `now` has it: 0 at the step that ended the
+   * run. Absent while the run lives. The knight's painter times his fall by it; no other picture moves by it.
+   */
+  readonly sinceEnd?: number;
   /** The length of one point of the screen in L at this picture. Absent or 0: no floor is held. */
   readonly pointL?: number;
   /**
@@ -306,6 +313,17 @@ export interface WorldSink {
    * upright phone scales by this width over that phone's). Absent or 0: a list drawn for no screen.
    */
   readonly widthPx?: number;
+  /**
+   * The height of the window drawn, in the same device pixels, beside `widthPx` (kit/REQUESTS.md R77: with
+   * the two a painter tells an upright window from one that lies). Absent or 0: a list drawn for no screen.
+   */
+  readonly heightPx?: number;
+  /**
+   * The cap row of the run drawn (kit/REQUESTS.md R77), in the words of src/core/window.ts, capRow: the
+   * row the window rule chose at the run's start, kept to its end (State.meta.capRow.name), so that a
+   * painter tells a turned phone from a computer's window. Absent: a list drawn for no run.
+   */
+  readonly capRow?: 'phone' | 'ipad' | 'computer';
   /** The two heights of a number in the field, in points of the screen. Absent: the scene's own. */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
   /**

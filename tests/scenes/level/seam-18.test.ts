@@ -5,7 +5,7 @@
 // number is read from the state, from the data or from the window's own size; none is typed.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { enemyCards, levels, settingNumber, settingWord } from '../../../src/data/index';
-import { addHazard, parseLevelId, ticksOf } from '../../../src/sim/contract/index';
+import { CAP_ROW_NAMES, addHazard, parseLevelId, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/index';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
@@ -109,12 +109,12 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     expect(firstBody).toBeGreaterThan(lastMark);
   });
 
-  it('R30 and R47: the sink carries the player\'s two words for the marks once the app gives them, and the window\'s width in device pixels', () => {
+  it('R30, R47 and R77: the sink carries the player\'s two words for the marks once the app gives them, the window\'s width and height in device pixels, and the run\'s cap row', () => {
     for (const name of PHASE_1_WINDOWS) {
       const px = windowPx(name);
       const dev = demoScene(aspectOf(name));
-      const got: { highlight: boolean | undefined; palette: string | undefined; flashing: string | undefined; widthPx: number | undefined; pixelL: number | undefined }[] = [];
-      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, flashing: s.flashing, widthPx: s.widthPx, pixelL: s.pixelL }); });
+      const got: { highlight: boolean | undefined; palette: string | undefined; flashing: string | undefined; widthPx: number | undefined; heightPx: number | undefined; capRow: string | undefined; pixelL: number | undefined }[] = [];
+      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, flashing: s.flashing, widthPx: s.widthPx, heightPx: s.heightPx, capRow: s.capRow, pixelL: s.pixelL }); });
       const scene = new viewModule.LevelView();
       scene.resize(px.width, px.height);
       scene.tick(dev.state, dev.events);
@@ -143,11 +143,22 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
       for (const g of got) {
         expect(g.widthPx).toBe(px.width);
         expect(g.widthPx! * g.pixelL!).toBeLessThanOrEqual(dev.state.view.w * (1 + Number.EPSILON));
+        // R77: the height beside it, and the run's cap row in the rules' own word.
+        expect(g.heightPx).toBe(px.height);
+        expect(g.capRow).toBe(dev.state.meta.capRow.name);
+        expect(CAP_ROW_NAMES).toContain(g.capRow);
       }
       // A canvas of another width: the next picture says so.
       scene.resize(px.width + px.height, px.height);
       scene.draw(dev.state, 1);
       expect(got[got.length - 1]!.widthPx).toBe(px.width + px.height);
+      // A canvas of another height, and a run of another cap row: the next picture says each (the RED
+      // CONTROL of the two lines above: neither is a fixed word or the width again).
+      const otherRow = CAP_ROW_NAMES.find((n) => n !== dev.state.meta.capRow.name)!;
+      dev.state.meta.capRow = { ...dev.state.meta.capRow, name: otherRow };
+      scene.resize(px.width, px.width + px.height);
+      scene.draw(dev.state, 1);
+      expect([got[got.length - 1]!.widthPx, got[got.length - 1]!.heightPx, got[got.length - 1]!.capRow]).toEqual([px.width, px.width + px.height, otherRow]);
       scene.destroy();
     }
   });

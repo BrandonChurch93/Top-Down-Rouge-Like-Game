@@ -10,7 +10,7 @@
 import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as DrawState, STENCIL_MODES } from 'pixi.js';
 import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
-import type { SimEvent, State } from '../../sim/contract/index';
+import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
@@ -19,7 +19,7 @@ import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { layItem, standInIdsLeft } from './table';
 import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
 import { frame as worldFrame } from '../../world/index';
-import { groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
+import { endGateTick, groundAlphaMax, isGroundShape, markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
 import { inMark, shotClearL } from './in-mark';
@@ -137,13 +137,15 @@ export class LevelView implements LevelScene {
   private readonly dynamic = new Map<string, GraphicsContext>();
   private width = 0;
   private height = 0;
+  /** The gate's tick at which this view first drew an ended run whose log holds no checkpoint of the end; -1: none. */
+  private endGate = -1;
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
   /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
   private laying: readonly DrawItem[] = NO_ITEMS;
   private readonly shotClear = shotClearL();
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; heightPx: number; capRow?: CapRowName; now: number; sinceEnd?: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
@@ -152,6 +154,7 @@ export class LevelView implements LevelScene {
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
+    heightPx: 0,
     now: 0,
   };
   /** The wash's gate (wash.ts), one for both layers: a layer is drawn whole before the other. */
@@ -292,6 +295,28 @@ export class LevelView implements LevelScene {
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
     this.sink.now = state.clock.tick + alpha;
+    // After the run's end the world stands, and `now` with it; the gate counts on (kit/REQUESTS.md R79; the
+    // lead's ruling of Dec 3, 2026, 12:58 PM MT: "sink.now stands with the world; the fall is timed apart by
+    // ONE new optional field on the sink, sinceEnd ... the gate's ticks since the run's end, absent while
+    // the run lives"). The end's own gate tick is the rules': the checkpoint `end` of the state's log
+    // (src/sim/field/index.ts, endRun), so a state this view never saw a tick of says the same.
+    // PICK (the ruling counts in the gate's ticks and names no share between two): the share between two
+    // steps is added, as `now` has it, so a fall moves at every picture. To undo: `+ alpha` here.
+    // PICK (a state made by hand may hold an end and no checkpoint of it): counted then from the gate's
+    // tick at which this view first drew that end. To undo: the three lines of `endGate`.
+    if (state.run.end === null) {
+      this.endGate = -1;
+      delete this.sink.sinceEnd;
+    } else {
+      const at = endGateTick(state);
+      if (at === undefined && this.endGate < 0) this.endGate = state.run.gateTick;
+      this.sink.sinceEnd = state.run.gateTick - (at ?? this.endGate) + alpha;
+    }
+    // The run's cap row (kit/REQUESTS.md R77).
+    // PICK (R77 names "the word of src/core/window.ts"; the scene is handed no window, only its size in
+    // pixels): the rules' own word of it, the row the window rule chose at the run's start and kept to
+    // its end (src/sim/contract/types.ts, CapRow), the same three words. To undo: a word handed by the app.
+    this.sink.capRow = state.meta.capRow.name;
     this.fade(state, alpha);
     this.lay(this.world, this.model.list(state, alpha));
   }
@@ -354,6 +379,7 @@ export class LevelView implements LevelScene {
     this.sink.pixelL = 1 / k;
     // The window's width in the same pixels (kit/REQUESTS.md R47).
     this.sink.widthPx = this.width;
+    this.sink.heightPx = this.height;
     // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
     const shake = this.model.shake;
     if (shake.amplitudeL === 0) {
@@ -676,6 +702,8 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
+    this.endGate = -1;
+    delete this.sink.sinceEnd;
     this.hide(this.world, 0);
     this.world.shown = 0;
     this.world.pictures = 0;

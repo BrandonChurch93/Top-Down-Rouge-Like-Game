@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, FLASHING, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -351,6 +351,8 @@ function status(it: DrawItem, s: PartSink): void {
     // separated segments", no closed outline, no glow, no fill; the manager's BUILD-31, 8 (d)): dashes.
     case 'slowed': s.add('dash', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
     case 'stunned': s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a); break;
+    // The ice of a Freeze (kinds.ts, STATUS_FROZEN): a pale block over the body, through which it is seen.
+    case 'frozen': s.add('box', it.x, it.y, r * 2.4, r * 2.4, 0, COLOUR.ice, a * ALPHA.ice); break;
     case 'gold': s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a); break;
     default: throw new Error(`The scene has no row for the status mark "${it.look}" (body ${it.id}): its rows are ${STATUS_LOOKS.join(', ')}`);
   }
@@ -961,8 +963,16 @@ function spark(it: DrawItem, s: PartSink): void {
     s.add('box', it.x, it.y, d, d * 0.14, HALF_PI, COLOUR.sparkGuard, a);
     return;
   }
-  s.add('box', it.x, it.y, d, d * 0.14, 0.785, COLOUR.spark, a);
-  s.add('box', it.x, it.y, d, d * 0.14, -0.785, COLOUR.spark, a);
+  // A hit that took the Smite bonus (kinds.ts, SPARK_SMITE): the cross and an upright cross, pale gold.
+  // PICK (kit/REQUESTS.md R76; parts/PARTS.json): a look of the stand-in `level.weapon.spark`, with no line
+  // of its own in the stand-ins' list, since a new line stands in no register until the pipeline makes it again.
+  const colour = it.look === SPARK_SMITE ? COLOUR.sparkSmite : COLOUR.spark;
+  s.add('box', it.x, it.y, d, d * 0.14, 0.785, colour, a);
+  s.add('box', it.x, it.y, d, d * 0.14, -0.785, colour, a);
+  if (it.look === SPARK_SMITE) {
+    s.add('box', it.x, it.y, d, d * 0.14, 0, colour, a);
+    s.add('box', it.x, it.y, d, d * 0.14, HALF_PI, colour, a);
+  }
 }
 
 function burst(it: DrawItem, s: PartSink): void {
@@ -975,7 +985,9 @@ function ring(it: DrawItem, s: PartSink): void {
   const colour = COLOUR.ring[it.look as RingLook];
   if (colour === undefined) throw new Error(`The scene has no row for the ring look "${it.look}"`);
   const r = it.size * (RATIO.ringFrom + (RATIO.ringTo - RATIO.ringFrom) * it.t);
-  s.add('edgeThin', it.x, it.y, r, r, 0, colour, 1 - it.t);
+  // A harmless cue that is ring-shaped: separated segments, no closed line (game-plan/LEAD-RULINGS.md
+  // l.377, LR290 (2); BROKEN_RING_SHAPES above).
+  s.add('dash', it.x, it.y, r, r, 0, colour, 1 - it.t);
 }
 
 let numberFace: { big: number; plain: number } | null = null;
@@ -1033,6 +1045,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   // A weapon's shape shares the trace's stand-in: the two are the one stand-in of a weapon's swing.
   shape: { standIns: ['level.weapon.trace'], parts: weaponShape },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
+  // The weapon's spark (the looks '' and `smite`), then the guard's (standInsOf).
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
   // The cue of an elite's going is a look of this row (R36): its stand-in is the going's own.
@@ -1155,8 +1168,6 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
 const UNLISTED_SOLID: (typeof SOLID_CLASSES)[number] = 'pillar';
 /** The shape of a shot's hazard (model.ts, hazard). */
 const SHOT_SHAPE: HazardShape = 'capsule';
-/** The looks of a hit's spark as the model writes them, in the order of the row's stand-ins. */
-const SPARK_LOOKS: readonly string[] = ['', SPARK_GUARD];
 
 /** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
 export function wholeKindPainted(kind: ItemKind, land?: string): boolean {
@@ -1178,7 +1189,7 @@ function standInsOf(kind: ItemKind, look: string, form: string): readonly string
     case 'ground': return [ids[GROUND_LOOKS.indexOf(look)]!];
     // A pillar is drawn as a Small solid with a mark of its own (SOLID_ROW): it has no stand-in but the Small one's.
     case 'solid': return [SOLID_STAND_IN[look as (typeof SOLID_CLASSES)[number]]];
-    case 'spark': return [ids[SPARK_LOOKS.indexOf(look)]!];
+    case 'spark': return [ids[look === SPARK_GUARD ? 1 : 0]!];
     case 'ring': return [look === RING_GOING || look === RING_COMING ? GOING_STAND_IN : ids[0]!];
     case 'enemy': return ids.filter((id) => (id !== FORM_STAND_IN || form !== PLAIN_FORM) && (id !== GOING_STAND_IN || ELITE_FORMS.includes(form as EnemyForm)));
     default: return null;

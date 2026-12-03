@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
   STATUS_MARKS,
 } from './kinds';
@@ -513,7 +513,7 @@ export class SceneModel {
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
-        this.add('spark', guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
+        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
@@ -1144,10 +1144,19 @@ export class SceneModel {
       // lies over him and under the body in front of him, as the marks of his own picture did.
       const flags = it.flags;
       const facing = it.facing;
+      // The ice of the weapons' Freeze (kinds.ts, STATUS_FROZEN; R78): the rules' own word of what he
+      // shows; it stands in the place of the stun's mark, last of his marks, so the ice lies over them.
+      const frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
       for (const m of STATUS_MARKS) {
-        if ((flags & m.flag) === 0) continue;
+        if ((flags & m.flag) === 0 || (frozen && m.flag === FLAG.stunned)) continue;
         const st = this.item('status', e.id, x, y, e.radius);
         st.look = m.look;
+        st.facing = facing;
+        st.flags = flags;
+      }
+      if (frozen) {
+        const st = this.item('status', e.id, x, y, e.radius);
+        st.look = STATUS_FROZEN;
         st.facing = facing;
         st.flags = flags;
       }
@@ -1295,11 +1304,18 @@ export class SceneModel {
       // MT): equal to `x`, `y` once he is inside; while he is outside, the place on the view's edge nearest
       // him, where a painter lays the cue so that it is seen before he is.
       // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", names no
-      // rectangle): the whole view of this picture, the camera's, without the shake; not the part clear of
-      // the top HUD strip, which the scene cannot see in the field (State.view.base.hudTop is the boss's
-      // block, work/CAMERA.md; the row alone is the app's). To undo: these two lines.
+      // rectangle): the view of this picture, the camera's, without the shake, less the top HUD strip as
+      // the rules hold it (State.view.base.hudTop, in L at 1.00x, times the zoom that stands: the strip's
+      // height in L of the view shown; the lead's yes of Dec 3, 2026, 12:10 PM MT, the app's builder's
+      // word for the field). So a cue of an elite that comes from above lies under the strip, not behind
+      // it. To undo: `top` back to the view's own edge.
+      const top = cam.y - halfH + state.view.base.hudTop * state.view.zoom;
       it.x2 = Math.min(Math.max(x, cam.x - halfW), cam.x + halfW);
-      it.y2 = Math.min(Math.max(y, cam.y - halfH), cam.y + halfH);
+      it.y2 = Math.min(Math.max(y, top), cam.y + halfH);
+      // How far over his place the top of his health mark is, in L, by the painters registered now (asked
+      // by the marks' painter; the lead's yes of the same mail): a cue laid over him starts clear of it.
+      // 0 on a form with no health mark.
+      it.size2 = FORMS_WITH_HEALTH.includes(e.form) ? healthTop(bodyLook(e.body).id, e.form, e.radius) : 0;
       const side = this.moments.facingOf(e.id, now);
       it.facing = side !== 0 ? side : facingAtFirst(e, rx, x);
       it.angle = Math.atan2(c.dy, c.dx);
