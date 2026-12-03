@@ -7341,6 +7341,242 @@
     "how": "the setting's text; the length of a list is the minutes its label names",
     "line": 975
   },
+  "kitNumbers": {
+    "cards": {
+      "R1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 554,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Landing rings/ (the count word \"five\")",
+            "line": 557,
+            "read": "Tell/^(\\w+) Landing rings/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 13
+            }
+          }
+        }
+      },
+      "R2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 565,
+        "names": {
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^(\\w+) Bolt lines/ (the count word \"three\")",
+            "line": 568,
+            "read": "Tell/^(\\w+) Bolt lines/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 14
+            }
+          },
+          "Tell.fan_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /in a fan of ([\\d.]+) degrees/",
+            "line": 568,
+            "read": "Tell/in a fan of ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 15
+            }
+          }
+        }
+      },
+      "R4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 587,
+        "names": {
+          "Tell.cone_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /^Cone of ([\\d.]+) degrees/",
+            "line": 590,
+            "read": "Tell/^Cone of ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 16
+            }
+          }
+        }
+      },
+      "S1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 429,
+        "names": {
+          "Recovery.inside_L": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"standing\"",
+            "line": 435,
+            "read": "Recovery~standing",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 2
+            }
+          },
+          "Strike.leading_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"the lane's leading\"",
+            "line": 434,
+            "read": "Strike~the lane's leading",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      },
+      "S2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 439,
+        "names": {
+          "Strike.across_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"solid obstacle\"",
+            "line": 444,
+            "read": "Strike~solid obstacle",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 4
+            }
+          }
+        }
+      },
+      "S3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 450,
+        "names": {
+          "Strike.count": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /Up to (\\w+) Fliers/ (the count word \"three\")",
+            "line": 455,
+            "read": "Strike/Up to (\\w+) Fliers/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      },
+      "W1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 487,
+        "names": {
+          "Strike.count": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /up to (\\w+) guards/ (the count word \"four\")",
+            "line": 492,
+            "read": "Strike/up to (\\w+) guards/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 8
+            }
+          },
+          "Tell.clear_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"at least\"",
+            "line": 490,
+            "read": "Tell~at least",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "Tell.count": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /at (\\w+) points of the ring/ (the count word \"four\")",
+            "line": 490,
+            "read": "Tell/at (\\w+) points of the ring/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 6
+            }
+          }
+        }
+      },
+      "W3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 507,
+        "names": {
+          "Recovery.back_L": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"steps back\"",
+            "line": 513,
+            "read": "Recovery~steps back",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 10
+            }
+          },
+          "Tell.cone_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the plan's words at the group of the pattern /Cone \\(to be drawn\\) of ([\\d.]+) degrees/",
+            "line": 510,
+            "read": "Tell/Cone \\(to be drawn\\) of ([\\d.]+) degrees/",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 9
+            }
+          }
+        }
+      },
+      "W4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 519,
+        "names": {
+          "Tell.gap_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"has one gap\"",
+            "line": 522,
+            "read": "Tell~has one gap",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 11
+            }
+          },
+          "Tell.step_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-bosses.md",
+            "how": "the first number after the plan's words \"in steps of\"",
+            "line": 522,
+            "read": "Tell~in steps of",
+            "where": {
+              "file": "pipeline/kit-numbers.where.tsv",
+              "line": 12
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byCard": 0,
+      "byName": 0,
+      "byPattern": 8,
+      "byPlace": 0,
+      "byWords": 7,
+      "cards": 9,
+      "numbers": 15
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the kit cards of the where file: each key (the field's label, a point, the name) by its read (a place among the field's measures, the plan's words before the number, or the plan's words as a pattern: figures or a count in a word)",
+    "line": 429,
+    "where": "pipeline/kit-numbers.where.tsv"
+  },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",

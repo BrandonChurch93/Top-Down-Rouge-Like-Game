@@ -8,7 +8,7 @@ import path from 'node:path';
 
 // The numbers of the language from one to twelve, as words (a setting the plan writes as a word). Its own list:
 // this file uses none of the builder's.
-const WORD_NUMBERS = Object.fromEntries(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map((w, i) => [w, i + 1]));
+const WORD_NUMBERS = Object.fromEntries(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map((w, i) => [w, i]));
 
 export function verifyData(dataDir, root, overridesFile) {
   const load = (n) => JSON.parse(fs.readFileSync(path.join(dataDir, n), 'utf8'));
@@ -36,7 +36,10 @@ export function verifyData(dataDir, root, overridesFile) {
       // a setting the plan states only in its words: the line must hold the words, and the words the value's own text
       const number = typeof s.raw === 'string' ? s.raw.split(' ')[0] : null;
       if (text === undefined || !p.words || !text.includes(p.words)) differ.push({ name, why: `${p.file}:${p.line} does not hold the plan's words the setting was read from` });
-      else if (p.numberInAWord) {
+      else if (s.kind === 'colour') {
+        // a colour of the plan's words: the words hold it as the plan writes it
+        if (typeof s.raw !== 'string' || s.value !== s.raw || !p.words.includes(s.raw)) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the colour ${JSON.stringify(s.raw)}` });
+      } else if (p.numberInAWord) {
         // the plan writes this number as a word: the words hold the word, and the word is the value's number
         if (number === null || !p.words.includes(number) || WORD_NUMBERS[number.toLowerCase()] !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)} as a number in a word` });
       } else if (number === null || !p.words.includes(number) || Number(number.replace(/,/g, '')) !== s.value) differ.push({ name, why: `the words of ${p.file}:${p.line} do not hold the value ${JSON.stringify(s.raw)}` });

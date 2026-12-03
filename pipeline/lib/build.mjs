@@ -16,6 +16,7 @@ import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { readViews, readBossHelperCaps } from './views.mjs';
 import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
+import { readKitNumbers, KitNumberError } from './kitnumbers.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -292,6 +293,22 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
+  // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
+  const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
+  const kitNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'kit').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    let r;
+    try {
+      r = readKitNumbers(kitCards.values, kitCards.provenance, (code) => { if (!classes.has(code)) throw new BuildError(`${kitNumbersWhere}: the attack cards hold no kit card "${code}"`); return classes.get(code); },
+        { path: kitNumbersWhere, text: fs.readFileSync(path.join(root, kitNumbersWhere), 'utf8') });
+    } catch (e) { if (e instanceof KitNumberError) throw new BuildError(e.message); throw e; }
+    views.values.kitNumbers = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.kitNumbers = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: kitNumbersWhere, how: 'the kit cards of the where file: each key (the field\'s label, a point, the name) by its read (a place among the field\'s measures, the plan\'s words before the number, or the plan\'s words as a pattern: figures or a count in a word)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
+
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
@@ -466,5 +483,6 @@ export function buildData(root, opt = {}) {
   counts.groundMarks = groundMarks.counts;
   counts.eliteNumbers = eliteNumbers.counts;
   counts.behaviourNumbers = behaviourNumbers.counts;
+  counts.kitNumbers = kitNumbers.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

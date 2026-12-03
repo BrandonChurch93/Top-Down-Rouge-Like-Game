@@ -1968,6 +1968,112 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "kitNumbers": {
+    "cards": {
+      "R1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R1",
+        "numbers": {
+          "Tell.count": 5
+        },
+        "strikeClass": "Graze"
+      },
+      "R2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R2",
+        "numbers": {
+          "Tell.count": 3,
+          "Tell.fan_deg": 30
+        },
+        "strikeClass": "Hit"
+      },
+      "R4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "R4",
+        "numbers": {
+          "Tell.cone_deg": 120
+        },
+        "strikeClass": "Heavy"
+      },
+      "S1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S1",
+        "numbers": {
+          "Recovery.inside_L": 1,
+          "Strike.leading_L": 1.8
+        },
+        "strikeClass": "Heavy"
+      },
+      "S2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S2",
+        "numbers": {
+          "Strike.across_L": 1
+        },
+        "strikeClass": "Heavy"
+      },
+      "S3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "S3",
+        "numbers": {
+          "Strike.count": 3
+        },
+        "strikeClass": "Graze"
+      },
+      "W1": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W1",
+        "numbers": {
+          "Strike.count": 4,
+          "Tell.clear_L": 2,
+          "Tell.count": 4
+        },
+        "strikeClass": null
+      },
+      "W3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W3",
+        "numbers": {
+          "Recovery.back_L": 1.5,
+          "Tell.cone_deg": 130
+        },
+        "strikeClass": "Heavy"
+      },
+      "W4": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "W4",
+        "numbers": {
+          "Tell.gap_L": 2.1,
+          "Tell.step_L": 0.5
+        },
+        "strikeClass": "Hit"
+      }
+    },
+    "names": [
+      "Recovery.back_L",
+      "Recovery.inside_L",
+      "Strike.across_L",
+      "Strike.count",
+      "Strike.leading_L",
+      "Tell.clear_L",
+      "Tell.cone_deg",
+      "Tell.count",
+      "Tell.fan_deg",
+      "Tell.gap_L",
+      "Tell.step_L"
+    ],
+    "order": [
+      "S1",
+      "S2",
+      "S3",
+      "W1",
+      "W3",
+      "W4",
+      "R1",
+      "R2",
+      "R4"
+    ]
+  },
   "landRuleDamageShare": {
     "byLand": [
       0,

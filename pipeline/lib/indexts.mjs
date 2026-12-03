@@ -183,6 +183,11 @@ export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
 /** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
 export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
 export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
+/** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
+export type KitNumberCard =${union([...views.kitNumbers.order])};
+/** The keys of the kit cards' numbers: the field's label, a point, the name (_L in L, _deg in degrees; a name without a unit is a count). */
+export type KitNumberKey =${union([...views.kitNumbers.names])};
+export interface KitNumbers { heading: KitNumberCard; file: string; numbers: Partial<Record<KitNumberKey, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
@@ -214,6 +219,7 @@ export interface Views {
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
+  kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -324,6 +330,16 @@ export function behaviourAttackHas(card: BehaviourAttackCard, name: BehaviourAtt
 export function behaviourAttackNumber(card: BehaviourAttackCard, name: BehaviourAttackMeasure): number {
   const v = views.behaviourAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** True when the view of the kit cards' numbers holds this name for this field of this kit card. */
+export function kitNumberHas(code: string, field: string, name: string): boolean {
+  return (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey] !== undefined;
+}
+/** A number a kit card's field holds and names no measure for (what the card names itself, kitCardNumber reads). Throws when the view holds none. */
+export function kitNumber(code: string, field: string, name: string): number {
+  const v = (views.kitNumbers.cards as Record<string, KitNumbers | undefined>)[code]?.numbers[(field + '.' + name) as KitNumberKey];
+  if (v === undefined) throw new Error('the view of the numbers of the kit cards holds no ' + name + ' in ' + field + ' of the card ' + code);
   return v;
 }
 /** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
