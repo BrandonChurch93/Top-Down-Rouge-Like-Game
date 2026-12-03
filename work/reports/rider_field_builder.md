@@ -2,6 +2,17 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:29 PM MT: the whole run on the trial t33d's tip + my head (the lead's order of 2:08 PM MT): green
+
+The tree: a never-pushed scratch (local tmp/scratch-t33d, affc6c36) = origin/trial/t33d's tip 50d5c2e4 (read, never merged into a pushed branch; it holds DV24, the scene's rev 6, ELITES 13 and J2's cure) + my head 4e612fa9 (code 227ba179). The merge was clean. Research layouts the tests read: 3,914 blobs, 0 missing before the run.
+
+MEASURED, one run alone (the processes looked at before the start), `nice -n 15 npm test`, 2:09:53 to about 2:29 PM MT (the clock read at 2:09:53 at the start and 2:29:06 after the end):
+- exit 0. The plan-values check: equal. `tsc --noEmit`: no error (and alone before the run: 0 errors).
+- vitest: 658 files, 658 passed, 0 failed; tests 10,134 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo (10,196); 1,139.67 s.
+- The one expected fail is the world's own red control, on main already and not mine: tests/world/effects/mutations.test.ts l.232, `it.fails('THE CONTROL: with every stamp laid whole ...')` (STATED: read in the file; the reporter prints no name for it).
+- No red, so no name to give. In it, green: tests/sim/field/keg-standard.test.ts (4), keg-part.test.ts (1), ground.test.ts (36), tests/sim/rider/contract3.test.ts.
+- `nice -n 15 npm run build` on the same tree, after it: exit 0.
+
 ## Dec 3, 2026, 2:06 PM MT: B KEG PART 2 227ba179 (the manager's BUILD-33, point 5: the Chime-Staff under the Powder Keg; the field made to agree with contract 3A3); the merge of main 3717e06c
 
 The lead's mail of 1:58 PM MT with BUILD-33 and BUILD-33A; settled with the contract agent by one mail each way (mine; A's of 2:04 PM MT: "I READ IT AS YOU DO ... types.ts stands as it is: your file moves, mine does not").
