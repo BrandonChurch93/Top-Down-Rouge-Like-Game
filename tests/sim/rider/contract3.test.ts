@@ -353,15 +353,46 @@ describe('riderBumped (Contract 3, R6; SOUND.md M008, M009, A031, B004): the fir
       steer(f, into === 'small' ? 0 : 1, 0);
       tick(f, TWO + TWO);
       expect(told(f, 'riderBumped')).toEqual([]);
-      // The body is gone a tick and there again: a new touch.
+      // The body is gone a tick and there again while he rides: a new touch.
+      const rim = (): void => {
+        e.gone = false;
+        e.pos.x = f.state.rider.pos.x + BODY + e.radius;
+      };
       e.gone = true;
+      steer(f, 1, 0);
       tick(f);
       expect(told(f, 'riderBumped')).toEqual([]);
-      e.gone = false;
-      e.pos.x = f.state.rider.pos.x + BODY + e.radius;
+      rim();
+      tick(f);
+      expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into, id: e.id }]);
+    });
+
+    it(`${into}: a body that comes to a standing knight is not his touch: nothing then, nothing when he rides into it or off it; one when he rides back into it`, () => {
+      const f = fixture();
+      const e = body(f, BODY + over.radius!, 0, over);
+      tick(f, TWO);
+      expect(told(f, 'riderBumped')).toEqual([]);
+      // The touch began while he stood: riding into it is no first tick of it.
+      steer(f, 1, 0);
+      tick(f, TWO);
+      expect(told(f, 'riderBumped')).toEqual([]);
+      // Off it, till a whole body's width is between the two.
+      steer(f, -1, 0);
+      tick(f, reachIt(f));
+      expect(e.pos.x - f.state.rider.pos.x - (BODY + e.radius)).toBeGreaterThan(BODY);
+      expect(told(f, 'riderBumped')).toEqual([]);
+      steer(f, 1, 0);
+      tick(f, STOP + reachIt(f));
+      expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into, id: e.id }]);
+      // He stands on it; it is gone a tick and there again: nothing.
       steer(f, 0, 0);
       tick(f, STOP + 1);
-      expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into, id: e.id }]);
+      e.gone = true;
+      tick(f);
+      e.gone = false;
+      e.pos.x = f.state.rider.pos.x + BODY + e.radius;
+      tick(f, TWO);
+      expect(told(f, 'riderBumped')).toEqual([]);
     });
   }
 
@@ -394,13 +425,15 @@ describe('riderBumped (Contract 3, R6; SOUND.md M008, M009, A031, B004): the fir
 
   it('by the word: a second small body touched while the first is touched tells nothing; a heavy one then tells its own', () => {
     const f = fixture();
-    const one = body(f, BODY, 0, SMALL);
+    const at = f.state.rider.pos;
+    steer(f, 1, 0);
+    const one = body(f, at.x + BODY, at.y, SMALL);
     tick(f);
     expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into: 'small', id: one.id }]);
-    body(f, -BODY, 0, SMALL);
+    body(f, at.x - BODY, at.y, SMALL);
     tick(f);
     expect(told(f, 'riderBumped')).toEqual([]);
-    const heavy = body(f, 0, BODY, HEAVY);
+    const heavy = body(f, at.x, at.y + BODY, HEAVY);
     tick(f);
     expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into: 'heavy', id: heavy.id }]);
   });
@@ -409,10 +442,13 @@ describe('riderBumped (Contract 3, R6; SOUND.md M008, M009, A031, B004): the fir
     const f = fixture();
     f.state.clock.tick = 1;
     hit(f, NO_BODY);
+    steer(f, 1, 0);
     const e = body(f, BODY, 0, HEAVY);
+    // He rides through it and on, a tick of the touch after another, and none is told.
     tick(f, SAFETY - 1);
     expect(phasing(f.state)).toBe(true);
     expect(told(f, 'riderBumped')).toEqual([]);
+    e.pos.x = f.state.rider.pos.x + BODY;
     tick(f);
     expect(phasing(f.state)).toBe(false);
     expect(told(f, 'riderBumped')).toEqual([{ type: 'riderBumped', into: 'heavy', id: e.id }]);

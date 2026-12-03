@@ -1043,8 +1043,13 @@ const RIM = Math.sqrt(Number.EPSILON);
  * straight step from a rim ends off it, so he slides round a body a hair clear of it on every tick (MEASURED
  * Dec 3, 2026: with the bare reach, 0 events on 24 rides at a boss's middle; with the machine's own digit
  * for a rim, 1 to 5 a ride); that is one touch, not one a tick. To undo: the bare reach.
+ * PICK (the same line says "the knight's touch" and not who came to whom; SOUND.md l.255 "The mount rides
+ * through a group of small enemies", l.256 "The mount meets a heavy enemy head on", l.587 "the horse walks
+ * into a boss", l.1586 "Each time the horse is stopped by the wall"): a touch is told when it begins while
+ * he rides (his riding speed over nothing). A body that walks into a standing knight is a touch that
+ * began, kept and not told; riding into it or off it then tells nothing. To undo: take `riding` out of the telling.
  */
-function tellBumps(state: State, ctx: Ctx): void {
+function tellBumps(state: State, ctx: Ctx, riding: boolean): void {
   const r = state.rider;
   const own = ownOf(state);
   const body = ctx.data.number('rider_body_radius_L');
@@ -1081,7 +1086,7 @@ function tellBumps(state: State, ctx: Ctx): void {
     const id = ids[into];
     if (into === 'ringWall' ? !wall : id === undefined) continue;
     now.push(into);
-    if (before !== undefined && before.includes(into)) continue;
+    if (!riding || (before !== undefined && before.includes(into))) continue;
     if (id === undefined) ctx.emit({ type: 'riderBumped', into });
     else ctx.emit({ type: 'riderBumped', into, id });
   }
@@ -1122,7 +1127,7 @@ function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean,
   const riding = own.speedUnits > 0;
   if (riding !== wasRiding) ctx.emit({ type: 'riderMoved', moving: riding });
   if (r.facing !== faced) ctx.emit({ type: 'riderTurned', facing: r.facing });
-  tellBumps(state, ctx);
+  tellBumps(state, ctx, riding);
 }
 
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
