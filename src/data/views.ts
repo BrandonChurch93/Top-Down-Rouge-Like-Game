@@ -99,6 +99,14 @@ export type ProseValueName =
   | "stampede_lane_wide_L"
   | "swarmer_hooks_in_progress_max"
   | "swarmer_hooks_in_progress_max_from_land"
+  | "tell_key_curve_x1"
+  | "tell_key_curve_x2"
+  | "tell_key_curve_y1"
+  | "tell_key_curve_y2"
+  | "tell_last_key_curve_x1"
+  | "tell_last_key_curve_x2"
+  | "tell_last_key_curve_y1"
+  | "tell_last_key_curve_y2"
   | "travelling_band_thick_L"
   | "w_bell_chain_jump_later_s"
   | "w_bulwark_wave_from_L"
@@ -246,7 +254,30 @@ export type EliteAttackMeasure =
   | "core_L"
   | "duration_s"
   | "far_deg"
+  | "finalityEscapeGap_L"
+  | "finalityFadeKeys"
+  | "finalityFade_s"
+  | "finalityRadius_L"
+  | "finalityStrike_s"
+  | "finalityTell_s"
   | "gap_s"
+  | "glamourAppear_s"
+  | "glamourAt_L"
+  | "glamourClearance_L"
+  | "glamourDissolve_s"
+  | "glamourOffset_L"
+  | "glamourPopRadius_L"
+  | "glamourStep_s"
+  | "glyphAcross_L"
+  | "glyphCap"
+  | "glyphCapLater"
+  | "glyphCapLaterFromLevel"
+  | "glyphFade_s"
+  | "glyphLive_s"
+  | "glyphSiteRest_s"
+  | "glyphTell_s"
+  | "glyphToDamage_L"
+  | "glyphToSolid_L"
   | "grow_s"
   | "headDeep_L"
   | "inner_L"
@@ -262,13 +293,37 @@ export type EliteAttackMeasure =
   | "pause_s"
   | "pivot_s"
   | "plant_L"
+  | "poolCap"
+  | "poolCapLater"
+  | "poolCapLaterFromLevel"
+  | "poolDiameter_L"
+  | "poolEscapeGap_L"
+  | "poolLive_s"
+  | "poolSiteRest_s"
+  | "poolTell_s"
+  | "poolTrailSpot_L"
   | "rangeFrom_L"
   | "range_L"
   | "reach_L"
   | "recovery_s"
   | "refresh_s"
+  | "ridgeAheadOfBody_L"
+  | "ridgeAhead_L"
+  | "ridgeDeep_L"
+  | "ridgeLong_L"
+  | "ridgeSiteRest_s"
+  | "ridgeSolid_s"
+  | "ridgeTell_s"
+  | "ridgeToDamage_L"
+  | "ridgeToSolid_L"
   | "shot_L"
   | "side_L"
+  | "snagDiameter_L"
+  | "snagLive_s"
+  | "snagSiteRest_s"
+  | "snagTell_s"
+  | "snagToDamage_L"
+  | "snagToSolid_L"
   | "span_deg"
   | "splinterShot_L"
   | "splinterTell_s"
@@ -421,6 +476,20 @@ export type EliteBodyMeasure =
   | "bandTo_L"
   | "retreatInside_L";
 export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
+export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
+/** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
+export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
+/** A gate of a lord's three phases, by the plan's own name. */
+export type LordGateShareName =
+  | "lord_three_phase_gate_first_share"
+  | "lord_three_phase_gate_second_share";
+/** A gate's share of the lord's maximum health that remains when the phase ends: the plan's fraction in words, its two numbers, and the one over the other. */
+export interface LordGateShare { name: LordGateShareName; words: string; numerator: number; denominator: number; value: number }
+/** Keys of a lord's clip, in seconds from its start, inside the time of the named setting. */
+export interface LordKeys { times_s: number[]; within: SettingName }
+/** The lords' base rest: land n rests start_s less drop_s times (n - 1) over steps (byLand_s, exact); shown_s is the plan's table, rounded for display. */
+export interface LordBaseRest { start_s: number; drop_s: number; steps: number; byLand_s: number[]; shown_s: number[] }
 /** A lord whose fight the view holds, by the name of its heading in the lords' file. */
 export type LordFightName =
   | "Castellan Vane"
@@ -435,6 +504,16 @@ export type LordFightName =
 export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
 /** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
 export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
+/** A per-land factor of the plan's table (BALANCE.md), by the setting's own name. */
+export type LandMultName =
+  | "boss_hit_land_mult"
+  | "crowd_land_mult"
+  | "lord_crowd_land_mult"
+  | "lord_hit_land_mult"
+  | "lord_wave_dmg_land_mult"
+  | "wave_dmg_land_mult";
+/** One per-land factor by all the lands: byLand[land - 1]; excepted holds the earlier lands the row's own words give a number of their own. */
+export interface LandMult { name: LandMultName; byLand: number[]; excepted: Record<string, number> }
 /** A ring of the Walled Courtyard's pinned pillars, by the plan's word. */
 export type CourtyardPillarRing =
   | "inner"
@@ -444,6 +523,14 @@ export interface CourtyardPoint { x_L: number; y_L: number }
 /** One ring of pillars: how many, how far each stands from the centre along x and along y, and its points in the plan's order. */
 export interface CourtyardRing { count: number; offset_L: number; points: CourtyardPoint[] }
 export type KitNumberCard =
+  | "B4"
+  | "Bo1"
+  | "Bo3"
+  | "Bo4"
+  | "M1"
+  | "M2"
+  | "M3"
+  | "M4"
   | "R1"
   | "R2"
   | "R4"
@@ -457,15 +544,25 @@ export type KitNumberCard =
 export type KitNumberKey =
   | "Recovery.back_L"
   | "Recovery.inside_L"
+  | "Recovery.skid_s"
   | "Strike.across_L"
   | "Strike.count"
   | "Strike.leading_L"
+  | "Strike.leap_L"
+  | "Tell.apart_L"
+  | "Tell.away_L"
   | "Tell.clear_L"
   | "Tell.cone_deg"
   | "Tell.count"
   | "Tell.fan_deg"
   | "Tell.gap_L"
-  | "Tell.step_L";
+  | "Tell.gap_s"
+  | "Tell.gap_slots"
+  | "Tell.inside_L"
+  | "Tell.rider_slot"
+  | "Tell.step_L"
+  | "When.from_L"
+  | "Wind-up.before_s";
 export interface KitNumbers { heading: KitNumberCard; file: string; numbers: Partial<Record<KitNumberKey, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =
@@ -506,7 +603,11 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null> };
+  bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
+  lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
   lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
+  landMults: { lands: number[]; order: LandMultName[]; earlyLands: { from: number; to: number; value: number }; mults: Record<LandMultName, LandMult> };
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
@@ -586,6 +687,49 @@ export function eliteBodyNumber(elite: string, name: string): number {
   if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
   return v;
 }
+/** The two sentences of a body's Bestiary entry, by the catalogue's Bestiary id. Throws for an id the Bestiary does not hold. */
+export function bestiaryLore(id: string): string {
+  const e = (views.bestiaryWords.entries as Record<string, BestiaryEntryWords | undefined>)[id];
+  if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e.lore;
+}
+/** The health word in capitals of a boss, a giant or a lord of the Bestiary, by the catalogue id. Throws for an id the Bestiary does not hold and for a regular or a named elite (their class is their roster line). */
+export function bestiaryHealthCaps(id: string): string {
+  const e = (views.bestiaryWords.entries as Record<string, BestiaryEntryWords | undefined>)[id];
+  if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  if (e.healthCaps === undefined) throw new Error('the view gives the health word of bosses, giants and lords; ' + id + ' is a ' + e.kind);
+  return e.healthCaps;
+}
+/** The class word of the lords in capitals for one of the three capitals lines (the key of the text file, as menu.codex.health). Throws for another key. */
+export function lordClassCaps(line: string): string {
+  const w = (views.bestiaryWords.lordClassCaps.words as Record<string, string | undefined>)[line];
+  if (w === undefined) throw new Error('the plan gives the lords no class word for the line ' + line);
+  return w;
+}
+/** The veteran trim of a named elite, by the elite's name. Throws for a name the elites' file has no section for. */
+export function eliteTrim(elite: string): EliteTrim {
+  const t = (views.eliteTrims.elites as Record<string, EliteTrim | undefined>)[elite];
+  if (t === undefined) throw new Error('the plan names no elite called ' + elite);
+  return t;
+}
+/** The veteran trim an attack card of a named elite bears (the card by the plan's heading), or null for a card that bears none. Throws for a heading that is no attack card of a named elite. */
+export function eliteTrimOfCard(heading: string): EliteTrim | null {
+  const elite = (views.eliteTrims.cards as Record<string, string | null | undefined>)[heading];
+  if (elite === undefined) throw new Error('the plan has no attack card of a named elite headed ' + heading);
+  return elite === null ? null : eliteTrim(elite);
+}
+/** The share of a lord's maximum health that remains at a gate, by the plan's own name of the gate. Throws for another name. */
+export function lordGateShare(name: string): number {
+  const g = (views.lordRules.gateShares.shares as Record<string, LordGateShare | undefined>)[name];
+  if (g === undefined) throw new Error('the plan names no gate of a lord called ' + name);
+  return g.value;
+}
+/** The exact base rest of the lord of a land (1 is the first land), in seconds. Throws for a land the plan does not have. */
+export function lordBaseRest(land: number): number {
+  const v = Number.isInteger(land) ? views.lordRules.baseRest.byLand_s[land - 1] : undefined;
+  if (v === undefined) throw new Error('the plan has no lord of a land ' + land);
+  return v;
+}
 /** The fight of a lord by its name. Throws for a name the lords' file has no heading for. */
 export function lordFight(lord: string): LordFight {
   const f = (views.lordFights.lords as Record<string, LordFight | undefined>)[lord];
@@ -597,6 +741,14 @@ export function lordFightOfLand(land: string): LordFight {
   const name = views.lordFights.order.find((n) => views.lordFights.lords[n].land === land);
   if (name === undefined) throw new Error('the plan holds no lord for the land ' + land);
   return views.lordFights.lords[name];
+}
+/** A per-land factor in a land (1 is the first land): the column of the plan's table, or for an earlier land the sentence above it or the row's own exception. Throws for a name or a land the plan does not hold: no number is fallen back to. */
+export function landMult(name: string, land: number): number {
+  const m = (views.landMults.mults as Record<string, LandMult | undefined>)[name];
+  if (m === undefined) throw new Error('the plan names no per-land factor called ' + name);
+  const v = Number.isInteger(land) ? m.byLand[land - 1] : undefined;
+  if (v === undefined) throw new Error('the plan has no land ' + land + ' for ' + name);
+  return v;
 }
 /** One ring of the Walled Courtyard's pinned pillars (the plan's words: inner, outer). Throws for a ring the plan's line does not name. */
 export function courtyardPillarRing(ring: string): CourtyardRing {

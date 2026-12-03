@@ -2,7 +2,7 @@
 // the ring's wall, and the lord's own body as a block (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
 // boss agent's frame has it). No number of the game is typed: every length is a setting or a share of one.
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { RiderModule, Shape, ShoveWay, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
@@ -211,12 +211,12 @@ describe('the way out of a lord\'s card', () => {
 // build. The bed's rider is the stub, which has none, so each test hands the check a way of its own making (or
 // none): what is proved here is what the lords' check does with a way. The proof on the game's own movement
 // (rule 6 on the real shove, B SHOVE on main since t22) is in over-ride.test.ts.
-interface Way { x: number; y: number; at: Vec; far: number }
+type Way = ShoveWay;
 
-function shoveWayIs(f: LordFixture, way: ((state: unknown, ctx: unknown, body: Enemy, from?: Vec) => Way | null) | undefined): void {
-  const riderModule = f.ctx.modules.rider as { shoveWay?: unknown };
-  if (way === undefined) delete riderModule.shoveWay;
-  else riderModule.shoveWay = way;
+/** The contract's own method (contract 3, R12: RiderModule.shoveWay, optional), set or taken off the bed's rider. */
+function shoveWayIs(f: LordFixture, way: RiderModule['shoveWay']): void {
+  if (way === undefined) delete f.ctx.modules.rider.shoveWay;
+  else f.ctx.modules.rider.shoveWay = way;
 }
 
 describe('the way out with the knight over the lord\'s body (addendum 008, rules 3 and 4)', () => {

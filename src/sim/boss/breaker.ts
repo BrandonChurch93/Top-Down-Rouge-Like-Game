@@ -1,0 +1,72 @@
+// The seams of the Breaker's signatures (game-plan/BOSS-CARD-FORMAT.md l.46, l.47; ENEMIES-bosses.md l.674):
+// the Breaker's kit (cards B1 to B4, ENEMIES-bosses.md l.243 to l.290) is played by the frame of index.ts in
+// every land; what one land's body does that no other boss does is its signature, a file of its own beside
+// this one (`breaker-la<land>.ts`), which gives the frame an object of role.ts's Signature and nothing else.
+// The frame calls the seams at the moments named here, each of them optional, and plays the plain kit where a
+// seam is absent and in every land whose signature is not among those handed in.
+//
+// A signature keeps its state under its own key of fight.own, plain data, and reads its numbers by name.
+// No number of the game is typed here.
+import type { BossFight, Ctx, Enemy, State } from '../contract/index';
+import type { Signature } from './role';
+
+/** What the frame tells a signature of the moment it asks at. */
+export interface BreakerNow {
+  /** The attack just played, by the frame's code name ('charge', 'smash', 'quake', 'twin'). */
+  attack: string;
+  /** The seconds every tell of this loop is longer by: the first loop's extension (l.146), or nothing. */
+  extraTellS: number;
+}
+
+/** The moments at which the frame asks a Breaker's signature. */
+export interface BreakerSeams {
+  /** The fight begins: the tick the body stands in the ring. The signature lays its state. */
+  begin?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /** A tell of the kit starts, its aim locked. */
+  told?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /**
+   * Asked on every tick the Breaker rests and on every tick of a recovery that is not open, before it moves
+   * on that tick. An answer opens it for so many seconds with the opening bonus, in place of the rest: the
+   * rest is used up, and the next place's tell starts as that opening ends (LA1 l.38 "The rest is used up,
+   * so the next attack's tell starts as the opening ends"; LA2 l.36 "The graft's open hold, when earned,
+   * replaces the next plain rest"). Null: nothing happens.
+   */
+  earned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
+   * Asked on the tick the recovery of an attack ends, before the rest or the opening that follows it (not
+   * after a Wall Stun, and not after an opening the rider earned). An answer holds the loop for so many
+   * seconds: the signature's own beat, in which the Breaker stands, is not open and nothing of it hurts. A
+   * Freeze holds nothing of it, as of a tell. Null: the loop goes on.
+   */
+  after?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): { forS: number } | null;
+  /** Every tick of that beat. */
+  beat?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /**
+   * The beat is over. An answer opens the Breaker for so many seconds with the opening bonus, in place of
+   * the next plain rest, as `earned` does; null: the loop goes on as after the attack.
+   */
+  resolved?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /** The loop's own opening is over and a new loop begins. */
+  looped?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /** The rider rose again (boss.rest): every tell and strike is spent and the loop starts again. */
+  rose?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+}
+
+/**
+ * A Breaker's signature: role.ts's Signature with the Breaker's word for its role.
+ * OWED (role.ts is the roles' agent's; its RoleName lists the five roles of that hand and not the Breaker):
+ * until RoleName holds 'Breaker' the word is typed here.
+ */
+export type BreakerSignature = Omit<Signature<BreakerSeams>, 'role'> & { role: 'Breaker' };
+
+/** The seams of the Breaker's signature in a land; null where the land has none among those handed in. */
+export function breakerSeams(signs: readonly BreakerSignature[], land: number): BreakerSeams | null {
+  for (const sign of signs) if (sign.land === land) return sign.seams;
+  return null;
+}
+
+/** The signature of a land among those handed in; null where it has none. */
+export function breakerSign(signs: readonly BreakerSignature[], land: number): BreakerSignature | null {
+  for (const sign of signs) if (sign.land === land) return sign;
+  return null;
+}

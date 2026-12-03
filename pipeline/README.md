@@ -114,3 +114,23 @@ The view `lordFights` holds each lord's fight as its own section of `game-plan/E
 An attack card whose Strike names one class first and writes a later hit of another class as "<Class> once" keeps its `strikeClass` and gains `strikeClasses`, all of them in the plan's order (`pipeline/lib/attackcards.mjs`, a PICK said there).
 
 A setting the plan names after its value ("sit 1.5 L inside ... (`name`)") is a form the settings' reader does not take; a row of `pipeline/settings.prose.tsv` whose last column opens with no PICK reads it by the plan's words and holds that the plan's line names it in code marks.
+
+The view `landMults` holds the factors that go by land (`pipeline/lib/landmults.mjs`): the one sentence of `game-plan/BALANCE.md` that says the first lands are one value in every row, and each row of the table under it by the name the row bears in code marks, as `byLand`, one factor a land. The row's own tuple setting is held equal. `landMult(name, land)` gives one.
+
+The view `lordRules` holds what every lord's fight shares (`pipeline/lib/lordrules.mjs`): the two shares of health at which a three-phase lord's gates stand, each under its own name, the keys of a gate and of a death in seconds, and the base rest of each land from its own table. `lordGateShare(name)` and `lordBaseRest(land)` give them.
+
+The view `eliteTrims` holds what a named elite gains from the level the elites' file names (`elite_veteran_from_level`), as the `Changes` field of its cards writes it (`pipeline/lib/elitetrims.mjs`): the elite, the card that bears the trim, the plan's verb (adds, upgrades, widens) and the trim's own name. `eliteTrim(elite)` and `eliteTrimOfCard(heading)` give them. The numbers of a trim are not named: they are rows a build agent asks for.
+
+The view `bestiaryWords` holds the two sentences of every Bestiary entry by the catalogue's id (`pipeline/lib/bestiarywords.mjs`), each from the one place of the plan that holds it: the line "Bestiary entry" of the rosters, the row `bestiary.<id>.lore` of the text file, or, for a lord, the first two sentences under its heading in the lords' file. Beside them stand the lords' three class words in capitals by the capitals line (`lordClassCaps(line)`) and the health word of a boss, a giant and a lord (`bestiaryHealthCaps(id)`): the name of its class row in `game-plan/BALANCE.md`, a giant's the class its variant row stands on (the manager's ruling, mail BUILD-22, Dec 3, 2026, 3:39 AM MT). The damage word and the speed word of a boss and of a giant are not read yet.
+
+A kit number may be read from a field's note (`Wind-up note.before_s`): the where row names the field with the word `note`, and the reader takes the note's words in place of the field's (`pipeline/lib/kitnumbers.mjs`).
+
+A setting the not-parsed list holds as "a setting in sentences" leaves that list when a row of `pipeline/settings.prose.tsv` takes its name (`marksman.fan.angle_deg`: the role's own line gives the base value; the land card's Overrides cell that gives another for one boss stays in `bossCards`, read there).
+
+An enemy card that shoots times the shot's travel in the first sentence of its Strike. Its `strike_s` is the body's strike: the time after the words "Source strike", or the time of "the <n> s release pose sequence" in its Recovery (`pipeline/lib/attackcards.mjs`, a PICK said there; `game-plan/ENEMIES-behaviours.md` l.257, l.269).
+
+The sound triggers know two more kinds of row (`pipeline/sound-triggers.where.tsv`): `beat`, a cue keyed to a named beat of an attack, and `beatAsked`, a beat the sound asks of the simulation and no card names yet. The sound's ends know `whileLordLives` (`pipeline/sound-ends.where.tsv`). The four trigger names the sound no longer keys a cue to stay in the trigger table and in `SoundTriggerName`.
+
+What a named elite's card lays beside its strike (a pool, a snag, a glyph, a ridge, a death ring, a copy) stands on the same card of `views.eliteAttacks` under a prefix a thing (`pool...`, `snag...`, `glyph...`, `ridge...`, `finality...`, `glamour...`), each number by the plan's own words as a pattern (`pipeline/elite-numbers.where.tsv`). A cap by level is three keys: the cap, the later cap and the level the later cap holds from (`poolCap`, `poolCapLater`, `poolCapLaterFromLevel`).
+
+The curve a body travels between the keys of a tell (`game-plan/ENEMIES-animation.md` l.49) is four values of the prose a curve, the four numbers of the plan's `cubic-bezier(...)` in its order: `tell_key_curve_x1`, `_y1`, `_x2`, `_y2` between keys and `tell_last_key_curve_x1`, `_y1`, `_x2`, `_y2` into the last key, read by `proseNumber(name)`. The share of the tell at which the last key is reached is the setting `tell_last_key_share` (l.47).

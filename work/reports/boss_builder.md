@@ -1,5 +1,98 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J BOSSES P3, code f2f5851a on main 1f6cef35 (Dec 3, 2026, 4:10 AM MT)
+
+Branch agent/boss. It holds origin/main 1f6cef35 (T23; the merge 3c61e181) and origin/agent/boss-2 1ea6a8e2
+(J2's ROLE Bombardier; the merge a30e45e7), so it lands with J2's rev or after it. It does not hold T24 (not
+landed when it was measured): CONTRACT 3's follow-ups of my side are NOT in it. Built to the lead's order
+("The Breaker's eight signatures: by role.ts's Signature, its seams cut by you after t22"). Code: e62798f6
+(the seams, Wrong Foot moved onto them), 0a2f266b (the Twin Charge), ae458de2 (the beat's seams, Crossed
+Graft), f2f5851a (the Bombardier's line).
+
+### A deviation of mine that was silent, now mended
+
+Until this rev the Breaker of EVERY land could be tripped by Wrong Foot (the Hill Ogre's signature, land 1),
+and the stronger Breaker played no B4. Neither was written in a report of mine. Both are mended here:
+Wrong Foot is asked of land 1 only (tests/sim/boss/breaker.test.ts, "a Breaker of another land never
+trips": 14 first fights, plain and stronger), and the stronger Breaker plays the Twin Charge.
+
+### What it holds
+
+- THE BREAKER'S SEAMS (src/sim/boss/breaker.ts, `BreakerSeams`; `breakerSeams`, `breakerSign`): the frame
+  plays the Breaker's kit itself and asks the land's signature at eight seams. `begin` (the lock), `told`
+  (an attack's tell begins), `earned` (asked every tick of a rest and a recovery: an opening, its length and
+  what it stands in place of), `looped`, `rose` (Rise again), and for a signature with a beat of its own
+  `after` (asked the tick an attack's recovery ends: a beat of so many seconds), `beat` (every tick of it),
+  `resolved` (at its end: an opening or none). A signature is role.ts's `Signature` with the role 'Breaker'
+  (stand-in type `BreakerSignature`, until role.ts's RoleName holds the word: asked of J2). The signatures
+  built are listed in roles.ts `breakerSigns()`; the frame picks by state.meta.level.land; a land with none
+  plays the plain kit.
+- THE FRAME'S SIDE (src/sim/boss/index.ts): `signOf`, `earns`, `openBy` (one opening for every signature,
+  with `open_bonus_boss` by the frame's own damage), the phases 'earned' (was 'wrongFoot') and 'sign' (the
+  signature's beat: the body stands, closed, and is not held by the freeze rules of a tell), `signBeat`,
+  BossOwn.sign (the name of the signature that holds the phase, '' otherwise).
+- WRONG FOOT, land 1 (src/sim/boss/breaker-la1.ts, `wrongFoot`, key 'breaker.la1'): as it was, moved out of
+  the frame onto the seams begin, told, earned, rose. No rule of it changed; its two PICKs moved with it.
+- THE TWIN CHARGE, card B4 (ENEMIES-bosses.md l.286 to l.296; kit.ts `breaker.twin`; index.ts `runLane`,
+  `layTell`, `secondRun`, `lastStep`): the stronger Breaker's loop is Charge, rest, Smash, rest, Quake
+  Stomp, rest, Twin Charge, opening. Two runs on two lanes, each locked at its own tell; a first lane with
+  no way out gives way to the plain attack; a wall after the first run is a Wall Stun and the second run is
+  cancelled; a wall after the second is a Wall Stun; otherwise the skid; a second lane with no way out is
+  cancelled with the skid. tests/sim/boss/twin.test.ts (11).
+- CROSSED GRAFT, land 2 (LA2-blackwood-weald.md l.31 to l.37; src/sim/boss/breaker-la2.ts, `crossedGraft`,
+  key 'breaker.la2'): as the Quake Stomp's recovery ends a seam `sentinel.graft.seam_L` long is locked
+  `sentinel.graft.reach_L` from the rider and filled for `sentinel.graft.tell_s` (plus the first loop's
+  extension). It is neutral: no hazard, no solid, no slow; its state is in fight.own['breaker.la2']
+  (shown, seam x0 y0 x1 y1, from, until, crossings) for the picture. A ride through it and back through it
+  before the fill ends opens the Sentinel for `sentinel.graft.open_s` as the fill ends; on the stronger body
+  that hold stands in place of the rest before the Twin Charge, on the plain body the kit's opening follows
+  it. With no return, or where no seam can be offered, the plain loop plays. A Rise again takes the seam
+  off. tests/sim/boss/breaker-la2.test.ts (12).
+- THE BOMBARDIER (J2's ask 1 of 1ea6a8e): one line in roles.ts `rolesOn`; roles.test.ts takes it into BUILT
+  and its last test now holds that every role a level's row names is held by the frame or is the Breaker.
+  No fight of the game throws at its warning for its role any more.
+
+### MEASURED
+
+- On f2f5851a, worktree /tmp/wedge/tree: `npm test` exit 0, 251 files (250 passed, 1 skipped), 3,505 passed,
+  0 failed, 51 skipped, 11 todo; `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0.
+- On ae458de2 (before J2's merge), the same three commands: npm test exit 0, 250 files (249 passed, 1
+  skipped), 3,472 passed, 0 failed, 51 skipped, 8 todo; `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0.
+- `npx vitest run tests/sim/boss` on ae458de2: 32 files passed; 449 passed, 10 skipped, 8 todo.
+
+### PICKS of this rev (7 new; 2 moved)
+
+1. index.ts `lastStep`: the land's rest follows the Quake Stomp before the slotted Twin Charge
+   (ENEMIES-bosses.md l.253, l.289).
+2. kit.ts `twinSkidS`: the skid's time is read off card B4's Recovery measures (l.296 gives it no name).
+   OWED by the data: a name (asked of the pipeline's builder in one line).
+3. index.ts `secondRun`: a second lane that a solid at the Ogre's own body leaves no run of is cancelled
+   with the skid, as one with no way out (l.296).
+4. breaker-la2.ts `seamFor`: where the seam lies (square across the Sentinel-to-rider line, beyond the
+   rider first, then between the two) (LA2 l.32).
+5. breaker-la2.ts `seamFor`: what "one clear out-and-back path at base speed" measures (LA2 l.35).
+6. breaker-la2.ts `beat`: a crossing is the rider's pivot passing between the seam's two ends; the return
+   is the next crossing back to the side he left (LA2 l.33).
+7. breaker-la2.ts `resolved`: the hold begins as the fill ends; on the plain body the kit's opening follows
+   it (LA2 l.34, l.36).
+Moved, unchanged: Wrong Foot's two (breaker-la1.ts l.87, l.100).
+
+### NOT DONE
+
+- The Breaker's signatures of lands 3 to 8 (Bellside Sinkhole next; it stands a solid on the field and
+  names "radius 2 L" with no setting: a question when it is built).
+- CONTRACT 3's follow-ups on my side (helpers.ts `inside` by AnyShape, `bossEscaped` at the Runner's leave,
+  the part's form): after T24 lands.
+- F's ask of 4:03 AM MT (R19): `fight.pose` each tick, `act` on the fight's body (state, since, until, card,
+  dir), `fight.role`: with CONTRACT 3's follow-ups, after T24 lands. The words of my phases 'sign' and
+  'earned' are listed then.
+- The seam of Crossed Graft is not seen: the scene does not read fight.own (F, 4:03 AM MT), and CONTRACT 3
+  has no word for a signature's neutral ground. A QUESTION of the mail.
+- The two measures owed after B INSIDE lands (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT).
+- R19, R20 with F. Giants G2 to G4. V9 `ringFell`. D's M9 convention on my kit cards. The Marksman's shared
+  Graze clock and a solid on a bolt's line (J2's asks). J2's ask 2 of 1ea6a8e (a hand of the frame that ends
+  a boss with no weapon) waits on the manager's ruling, as J2 wrote.
+
 ## J BOSSES P2, code 29481467 on main fa0ae7a1 (Dec 3, 2026, 3:36 AM MT)
 
 Branch agent/boss. It holds origin/main fa0ae7a1 (T22; the merge 401f451) and origin/agent/boss-2 4e5128c1

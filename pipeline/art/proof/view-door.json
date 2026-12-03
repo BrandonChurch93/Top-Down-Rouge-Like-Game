@@ -1,0 +1,44 @@
+{
+  "commit": "77c3fe37aa84d7a968f7d3462bc8d8d0a8582c4e",
+  "dirty": false,
+  "machine": {
+    "platform": "linux",
+    "arch": "x64",
+    "release": "6.1.155",
+    "cpus": 4,
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "memoryGb": 7.8
+  },
+  "node": "v20.20.2",
+  "made": "node src/world/sheets/dev/view-door.mjs",
+  "joined": "a scratch join, never pushed: agent/world-sheets 59cda77e (holds main d8ad8b5b, the floors' 3a26af26, the bodies' daaa74fc) with origin/agent/screens c37771d1 (the app's WORLD BOOT)",
+  "window": "wide",
+  "replayOfReplays": "replays/la1-1-all-seed-0.json",
+  "refused": "ReplayDataSetError: This replay was made on the data set c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca; the data set here is eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327. It is refused and not played.",
+  "replay": "out/work/sheets/view-door/replay.json",
+  "seed": 20261202,
+  "step": 530,
+  "door": {
+    "level": "LA1.1",
+    "entering": false,
+    "painted": true,
+    "quality": "high",
+    "faults": []
+  },
+  "packsAsked": [
+    "200 assets/la1/pack.json",
+    "200 assets/common/common-0.webp",
+    "200 assets/la1/la1-0.webp",
+    "200 assets/la1/la1-1.webp"
+  ],
+  "pageFaults": [],
+  "view": {
+    "file": "out/work/sheets_builder/proof/Dusk Knight - npm run view through the app's door, seed 20261202 step 530 - 1920x1080.png",
+    "bytes": 4927670,
+    "sha256": "27fe3973f1d3a5bd46ec296debbe2e943d5f3e5391d070d6c9b2b7485a8434db",
+    "width": 1920,
+    "height": 1080,
+    "tick": 530
+  },
+  "painted": true
+}
