@@ -1,5 +1,73 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J NEXT handed in; J ENDS and J RAW built (Dec 3, 2026, 4:03 PM MT)
+
+Main f7c9f80a (the landing of trial t33d) is merged into agent/boss: 03a7199c. trial/t34 is 5e001e6f; J SET+
+9b08f66f rides it (the lead, 3:22 and 3:30 PM MT: the seam ruled for the stand-in, no rekey of B571 and B686).
+
+### Handed in
+
+- **J SET+ 9b08f66f**: its whole run, MEASURED 3:18 to 3:37 PM MT on the never-pushed scratch 0bc13acc
+  (trial/t33d 50d5c2e4 + d1bb9a35 + 9b08f66f), `nice -n 15 npm test`: exit 0; 663 files passed, 0 failed;
+  10,269 tests passed, 47 skipped, 14 todo, 1 expected fail; tsc 0; build 0 (dist: 3,302 files).
+  MEASURED after the hand-in (a temp test, not kept): a breath cut from her back on the first tick it is
+  live: the breath's strike said 1 time, the Call's strike 0 times, Fliers 0.
+- **J NEXT 03a7199c** (agent/boss at that sha), handed in at 4:01 PM MT for the trial after t34: the set and
+  its cure + 8b35da13 (ringSpot at a map wall, a rule mover) + 6e430767 (M9's floor tick by tick) + 1b9d1555
+  (citations) + the roles' mend of runner-ring.test.ts + main f7c9f80a.
+  MEASURED 3:41 to 4:00 PM MT on the never-pushed scratch eeb09411 (parents trial/t34 5e001e6f and 03a7199c),
+  `nice -n 15 npm test`, alone: exit 0; 708 files passed, 0 failed; 10,842 tests passed, 47 skipped, 13 todo,
+  1 expected fail; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,338 files).
+  MEASURED on 03a7199c itself, 3:38 to 3:40 PM MT: `npx vitest run tests/sim/boss`: 129 files passed; 2,311
+  tests passed, 10 skipped, 10 todo; tsc 0.
+
+### J ENDS (ec9a82a9 on branch agent/boss-ends = 03a7199c + one commit; the same change is 4b47ea13 on agent/boss)
+
+Asked by the stores' agent at 3:50 PM MT: the moth's cloud loop B314 ends at bossBeat
+`enemy_la7_deaths_head_moth|cloudGone`, a key that stands in the data's soundEnds alone. beats.ts `MOMENTS`
+reads the `bossBeat` lines of soundEnds beside those of soundTriggers, so `sayMoment` sends such a moment;
+beats.test.ts: each `bossBeat` line of the loops' ends is sent for its own body, and the reading of the
+moments the files name (`momentLines`, `known`) holds the ends' lines too, each once.
+
+- MEASURED on agent/boss (main's data: 2 such lines, none of them starts no cue): beats.test.ts and
+  moments.test.ts 31 passed; tsc 0.
+- MEASURED on the never-pushed scratch 3afde041 (trial/t34 5e001e6f + 4b47ea13; t34's data holds cloudGone):
+  beats.test.ts 27 passed; it reads 5 lines that end a loop, 1 of them starts no cue. Red control: the new
+  line of MOMENTS off, 1 failed ("B314: enemy_la7_deaths_head_moth cloudGone: expected [] ..."), 26 passed.
+- NOT MEASURED when this was written: its whole run (the run of trial/t34 + agent/boss 105196fc goes since
+  4:00 PM MT). NOT handed in.
+
+### J RAW (a9b33f2b), a rule mover
+
+Seen by the lords' agent (3:09 PM MT): `rawOf` of src/sim/boss/index.ts read neither `boss_hit_land_mult` nor
+`lord_hit_land_mult`. game-plan/BALANCE.md l.254 "lands 4 to 8 carry one extra factor each ... Lands 1 to 3
+are 1 in every row"; l.260 `boss_hit_land_mult`, "Strikes of middle and last bosses, levels 1 to 9"; l.263
+`lord_hit_land_mult`, "Strikes of the lord and of the lord level's two middle bosses (land 1: 1.08, LR58)".
+The old comment called this "outside Phase 1"; the row names land 1's lord level, so it was not.
+
+`rawOf` now multiplies by `landMult('boss_hit_land_mult', land)` on a level with no lord and by
+`landMult('lord_hit_land_mult', land)` on the level a lord fights on (the data's view of the plan's table, for
+every land). It is the one place: the giants', the Breaker's and, through `FRAME.raw`, the roles' marks.
+
+- PICK (index.ts, `rawOf`; BALANCE.md l.260, l.232): a giant's strikes take the factor too. Asked of the lead.
+- The older PICK there (BALANCE.md l.93: the two steps level_dmg_step and land_dmg_step) stands.
+- Tests: tests/sim/boss/raw.test.ts (new, 10 tests): every fight of the data that is no lord's is entered;
+  each of the four classes asked of `FRAME.raw`, and the first mark that hurts laid on a rider who stands,
+  equals the class times the two steps times the factor of its row; more than half of a land's fights lay
+  such a mark. tests/sim/boss/breaker-la6.test.ts: the crack's Graze takes the factor (land 6), with the
+  plan's line. No other test of tests/sim/boss was moved.
+- MEASURED: raw.test.ts and breaker-la6.test.ts 26 passed; tsc 0. Red control: the factor left out of
+  `rawOf`, raw.test.ts 7 failed (lands 1, 4, 5, 6, 7, 8 and the factor's own test), 3 passed. Before the test
+  was moved, breaker-la6.test.ts had 1 failed with the factor in (the crack's Graze): that is the finding.
+- NOT MEASURED when this was written: the whole run; which stored rides move. NOT handed in.
+- NOT DONE: a fight that lays no mark on a rider who stands (the Runners, some Warlords) is judged by
+  `FRAME.raw` alone.
+
+### Stamps I did not read off the clock
+
+- My mail to the sound agent stamped 3:22 PM MT was sent at 3:20 PM MT (told to him and to the lead).
+- My mails to the lead and to the contract agent stamped 4:02 PM MT were sent at 4:01 PM MT.
+
 ## The stand-in: a kit card in whose place a signature's beat plays is still told and struck (Dec 3, 2026, 3:20 PM MT)
 
 Revs: 9b08f66f on branch agent/boss-set (= THE SET d1bb9a35 + this one commit, for t34 on the lead's word),
