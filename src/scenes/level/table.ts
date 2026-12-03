@@ -41,23 +41,13 @@ export interface PartSink {
 }
 
 /**
- * The whole sink of a picture: the shapes of the stand-ins and, for a painter of src/world/, the picture part
- * (the picture seam, src/contracts/world.ts: it is the contract's WorldSink). The parts are drawn in the order
- * they were laid, shapes and pictures among each other.
+ * The whole sink of a picture: the shapes of the stand-ins and, for a painter of src/world/, the picture part,
+ * the moment and the quality's word (the picture seam, src/contracts/world.ts: the contract's WorldSink says
+ * each of them). The parts are drawn in the order they were laid, shapes and pictures among each other.
  */
 export interface PictureSink extends PartSink {
-  /**
-   * A picture: a frame of a sheet by its name. `x`, `y`: where its anchor lies, in L. `sx`, `sy`: the width and
-   * the height the whole frame (the texture as the register gives it) is drawn at, in L; a negative `sx` mirrors
-   * it left to right, a negative `sy` top to bottom. `rot` in radians, about the anchor. `tint` 0xRRGGBB.
-   * `ax`, `ay`: the anchor as shares of the frame, not held inside 0 to 1; absent, the texture's own.
-   * `add`: laid added to what lies under it (a white flash), where a tint could only darken. A frame the
-   * register does not hold is not drawn.
-   */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
-  /** The moment of this picture in ticks of the rules: the state's tick plus the share between two ticks. Absent: 0. */
+  picture: WorldSink['picture'];
   readonly now?: number;
-  /** The word of the player's graphics quality (the setting `graphics_quality`), where the one who shows the scene handed it. */
   readonly quality?: string;
 }
 
@@ -256,6 +246,8 @@ function shadow(it: DrawItem, s: PartSink, half: number): void {
 }
 
 function enemy(it: DrawItem, s: PartSink): void {
+  // A dead body has no stand-in: the burst is the stand-in's death (model.ts lists a dead body for a painter alone).
+  if (it.deadAt !== undefined) return;
   const look = bodyLook(it.look);
   const mark = FORM_MARK[it.form as EnemyForm];
   if (!mark) throw new Error(`The scene has no row for the enemy form "${it.form}" (body ${it.look}, id ${it.id})`);
@@ -305,6 +297,8 @@ function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
  * mark and the going's cue, so that no sign is lost by a painted body.
  */
 function enemyOver(it: DrawItem, s: PartSink): void {
+  // No mark of the scene's over a dead body (src/contracts/world.ts, WorldItem.deadAt).
+  if (it.deadAt !== undefined) return;
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   enemySlow(it, s, a);
   enemyMarks(it, s, a);
