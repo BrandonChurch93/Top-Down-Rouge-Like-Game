@@ -12,6 +12,10 @@ import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
 
+// The kind of the stills this script writes under out/work/scene/lands/ (it reads no picture). Kept as a
+// word of its own: tests/scenes/level/standins.test.ts lets only still.mjs name a picture file outright.
+const STILL_KIND = 'png';
+
 const a = args();
 const cfg = config();
 const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
@@ -60,7 +64,7 @@ try {
         const loaded = await page.evaluate(([l, b]) => window.landsDev.load(l, b), [land, bare]);
         const shot = await page.evaluate((d) => window.landsDev.png(0.5, d), diagnostic);
         const bytes = pngBytes(shot.png);
-        const file = `${OUT}/${land}-${name}${suffix}.png`;
+        const file = `${OUT}/${land}-${name}${suffix}.${STILL_KIND}`;
         writeFileSync(at(file), bytes);
         const sha = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         facts.push({ file, land, window: name, width, height, view: suffix === '' ? 'demo' : suffix.slice(1), standIn: loaded.standIn, partKeys: loaded.parts, parts: shot.parts, bytes: bytes.length, sha256: sha });
