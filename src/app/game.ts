@@ -29,7 +29,7 @@ import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
 import { fieldNumbersPt } from './field-numbers';
-import { Focus, takeIntent } from './inputs/intents';
+import { Focus, listsFor, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import type { KeyGround } from './inputs/keyboard';
@@ -131,6 +131,8 @@ export const createGame: CreateGame = (options): AppGame => {
   // The lists that scroll (LEAD-RULINGS.md LR363, LR377): how far each has been moved, in pixels, on the screen
   // that stands; a new screen starts each at its top. The finger or the wheel moves the list under it.
   let scrollAt: Record<string, number> = {};
+  /** The control the lists were last moved for (screen, moment, id): the focus is followed once as it comes to a control. */
+  let followed: string | null = null;
   let scrollOf = '';
   let drag: { pointer: number; name: string; y: number } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
@@ -280,7 +282,19 @@ export const createGame: CreateGame = (options): AppGame => {
     scene.root.visible = shown;
     if (shown) scene.draw(state, alpha);
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
-    const on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
+    let on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
+    // The keys' and the pad's focus on a control its list does not show whole: the list is moved to it, once as
+    // the focus comes to it (LR363: a list longer than its box scrolls; a wheel or a drag after it moves the list freely).
+    const at = id === null ? null : `${core.screen().id}/${core.screen().moment}/${id}`;
+    if (at !== followed) {
+      followed = at;
+      const moved = listsFor(on, scrollAt);
+      if (moved !== null) {
+        scrollAt = moved;
+        refresh();
+        on = composed!.controls.find((c) => c.id === id && c.enabled);
+      }
+    }
     painter.show(composed, on?.drawn ?? null, ring, on?.over);
     stage.renderer.render(root);
   }
@@ -353,7 +367,7 @@ export const createGame: CreateGame = (options): AppGame => {
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
-      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
+      if (c.enabled && !c.unseen && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
     }
     return null;
   }
@@ -451,7 +465,7 @@ export const createGame: CreateGame = (options): AppGame => {
     openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
-      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));
+      return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled && !c.unseen }));
     },
     layout() {
       const lay = core.layout();

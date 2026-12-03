@@ -24,6 +24,12 @@ const sum = (buf) => createHash('sha256').update(buf).digest('hex');
 /** The most bytes one answer of git may hold: a tool's limit, far over any screen's layouts. */
 const BATCH_BYTES = 1 << 28;
 const LINE_FEED = '\n'.charCodeAt(0);
+/**
+ * The head of a moment that is the packs' own (game-plan/PACKS.md section 2: a build made with `packs` off
+ * holds no door, no Settings row and no purchase code; src/packs/carry.mjs carries Main's so). Every file of
+ * src/ui/layouts/ is in every build, so a moment of this head is no file of it.
+ */
+export const PACKS_HEAD = 'packs_';
 const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: BATCH_BYTES });
 
 /** The tails a layout's name may end on: a family, then a text size past the first. */
@@ -85,7 +91,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (const screen of screens) {
     if (screen in shared.screens) { console.error(`carry-screen: "${screen}" is a screen of src/ui/layouts/CARRY.json; it is carried by src/ui/carry-layouts.mjs.`); bad += 1; continue; }
     const source = sourceOf(screen);
-    const layouts = source.names.filter((name) => momentOf(name) !== null);
+    // The packs' own moments are not carried here: they stand under src/packs/layouts/ (src/packs/carry.mjs).
+    const layouts = source.names.filter((name) => momentOf(name) !== null && !name.startsWith(PACKS_HEAD));
     if (layouts.length === 0) { console.error(`carry-screen: the source holds no layout of "${screen}".`); bad += 1; continue; }
     const moments = [...new Set(layouts.map(momentOf))].sort();
     const missing = moments.flatMap((moment) => TAILS.map((t) => `${moment}${t.tail}`)).filter((name) => !layouts.includes(name));

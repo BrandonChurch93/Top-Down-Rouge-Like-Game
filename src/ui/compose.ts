@@ -29,9 +29,22 @@ export type Item =
  * above its top): the ring of the focus passes under them, so no word stands on the ring.
  */
 export interface Control {
-  id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean; over: Item[];
+  id: string; name: string; drawn: Rect; hit: Rect;
+  /** The control is live: not covered, not spent, not off. One that waits out of sight in a list that scrolls is live too (`unseen`). */
+  enabled: boolean;
+  over: Item[];
   /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
   aside: boolean;
+  /**
+   * More than half of the control is outside its list's window (IN_SIGHT): no pointer reaches it and it has no
+   * hit box of its own (`hit` is `drawn`, its place under the window's edge). The keys and the pad reach it:
+   * the list is moved to `reach` first.
+   */
+  unseen: boolean;
+  /** The list that scrolls and holds the control (a Scroll's name), where one does. */
+  list?: string;
+  /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
+  reach?: number;
 }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
@@ -297,7 +310,7 @@ function crosses(part: Rect, box: Rect): boolean {
 
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[] }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number }[] = [];
   const scrolls: Scroll[] = [];
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
@@ -424,11 +437,23 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         for (let i = from; i < items.length; i++) items[i]!.rect = { ...items[i]!.rect, y: items[i]!.rect.y - at };
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         scrolls.push({ name: el.name, rect, over, at });
+        // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
+        // in the window, its top at the window's top where it is taller than the window or lies above it.
+        for (let i = foundFrom; i < found.length; i++) {
+          const f = found[i]!;
+          if (f.list !== undefined) continue;
+          f.list = el.name;
+          const above = rect.y - f.drawn.y;
+          const below = f.drawn.y + f.drawn.height - (rect.y + rect.height);
+          const to = above > 0 || f.drawn.height > rect.height ? at - above : below > 0 ? at + below : at;
+          const reach = Math.min(over, Math.max(0, to));
+          if (reach !== at) f.reach = reach;
+        }
       }
     }
     if (el.clip !== undefined && el.clip !== false) {
       cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
-      // A control of the list is the part of it in sight; one more than half out of sight takes no press.
+      // A control of the list is the part of it in sight; one more than half out of sight takes no pointer.
       for (let i = foundFrom; i < found.length; i++) {
         const f = found[i]!;
         const seen = sight(f.drawn, rect, el.clip !== 'x', el.clip !== 'y');
@@ -442,9 +467,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   readFaces(items, plainFaces);
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
-  const live = found.map((f) => !f.covered && !f.cut && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
-  const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
+  // Out of sight in a list that moves, a control waits and is live; cut by a box that never moves, it is none.
+  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const reached = found.map((f, i) => live[i]! && !f.cut);
+  const hits = hitRects(lay, found.filter((_, i) => reached[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
-  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? '') }));
+  const controls = found.map((f, i): Control => ({
+    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }),
+  }));
   return { items, controls, scrolls };
 }
