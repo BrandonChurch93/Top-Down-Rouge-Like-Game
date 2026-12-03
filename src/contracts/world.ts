@@ -60,7 +60,11 @@ export interface WorldItem {
   readonly size: number;
   /** The inner radius of a ring or a sector; the half length of the rider's mount. */
   readonly size2: number;
-  /** The direction and the half angle of a sector, in radians. */
+  /**
+   * The direction and the half angle of a sector, in radians. spark and burst: `angle` is the direction of
+   * the blow, the way it went from the one who dealt it to the place it landed (0 to the right, a quarter
+   * turn down the screen), so that what flies off flies on that way.
+   */
   readonly angle: number;
   readonly arc: number;
   /** 1: it looks to the right; -1: to the left. */
@@ -68,13 +72,14 @@ export interface WorldItem {
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
    * `<shape>.<class>` (`circle.Heavy`). warning: the shape. gem: its tier. coin: coin, pouch, purse. pickup:
-   * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark, burst: the cause.
-   * ground, rider, arena, chest, shot, trace, number: ''.
+   * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
+   * id of the data of the body that died (as enemy). ground, rider, arena, chest, shot, trace, number: ''.
    */
   readonly look: string;
   /**
-   * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). hazard and warning: the phase
-   * (tell, live). arena: warning, fight, dead. chest: its source (elite, boss, war). Else '' or a damage class.
+   * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
+   * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
+   * (elite, boss, war). Else '' or a damage class.
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
@@ -85,7 +90,7 @@ export interface WorldItem {
   readonly flags: number;
   /**
    * The moment of a body (kind enemy), so that a painter can pick its key by the rules' ticks and keep no
-   * memory. Each is absent where the scene does not know it, and on every other kind.
+   * memory. Each is absent where the scene does not know it, and on every other kind but the rider (below).
    * `speed`: how fast the rules move it, in L a second; 0 where it stands.
    * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
    * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
@@ -94,11 +99,31 @@ export interface WorldItem {
    * (game-plan/ENEMIES-behaviours.md, the table `Clip`, the row `Death`), with the look, form, facing, `since`
    * and `hitAt` it had and `speed` 0. A painter draws nothing of it once its own death is spent. The scene
    * lays no mark of its own over a dead body.
+   * The rider's item (kind rider) carries his own moments by the same names: `speed`, in L a second from the
+   * rules' `vel`, 0 at a halt; `hitAt`, the tick of his last hit, absent where he was never hit, and with it
+   * `angle`, the direction the hit threw him, in radians: away from the body that struck, or against his
+   * facing where no body did (the rules' event names no place of such a hit); `since`, the tick his facing
+   * last changed, absent while it has not.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
+  /**
+   * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
+   * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
+   * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the
+   * share of that leaving that is spent (0 at the tick it was cleared, towards 1): by rule 3 it sinks to its
+   * foot and fades, with no flash, no ring, no burst, no colour of danger and no new picture.
+   */
+  readonly clearedAt?: number | undefined;
+  /**
+   * kind prop: the tick it broke (kit/REQUESTS.md R17). Absent on a prop that stands and on every other
+   * kind. A prop that broke stays on the scene's list for a short named time from that tick, where it stood,
+   * with its look and its size and with `t` the share of that time that is spent (0 at the tick it broke,
+   * towards 1), for a painter alone: the scene lays nothing of its own for it.
+   */
+  readonly brokenAt?: number | undefined;
 }
 
 /**
@@ -137,6 +162,12 @@ export interface WorldSink {
   readonly now?: number;
   /** The length of one point of the screen in L at this picture. Absent or 0: no floor is held. */
   readonly pointL?: number;
+  /**
+   * The length of one device pixel in L in the window drawn, at this picture (the camera's zoom and the
+   * shape of the window are in it), so that a line laid by code can be a whole number of device pixels.
+   * Absent or 0: a list drawn for no screen.
+   */
+  readonly pixelL?: number;
   /** The two heights of a number in the field, in points of the screen. Absent: the scene's own. */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
   /**
@@ -144,6 +175,13 @@ export interface WorldSink {
    * scene handed it. Absent: nobody handed one, and a painter lays what it lays at the setting's own start.
    */
   readonly quality?: string;
+  /**
+   * The player's `blood_effects` (true: on) and `vfx_brightness_pct` (in hundredths, as the setting is
+   * written), as the one who shows the scene handed them, each for itself. Absent: nobody handed it, and a
+   * painter lays what it lays at the setting's own start.
+   */
+  readonly blood?: boolean;
+  readonly brightnessPct?: number;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */

@@ -1,0 +1,510 @@
+// The Skylord (game-plan/ENEMIES-bosses.md, section 2.4): one test a kit card and more, S1 Swoop, S2 Block
+// Drop, S3 Rookery Call, S4 Cross Swoop, and the loop that holds them. Every expected number is read from the
+// data (the settings `skylord.*`, the kit cards' named measures, the plan's words by the data's views), never
+// from the role's own kit.
+import { describe, expect, it } from 'vitest';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../../src/data/index';
+import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import type { SkylordKit } from '../../../src/sim/boss/skylord';
+import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+import { radians } from './helpers';
+
+type F = RoleFixture<SkylordKit>;
+
+const fixture = (strong = false): F => roleFixture(skylord, 'Skylord', strong);
+const own = (f: F) => skylordOwn(f.fight);
+const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
+/** The extra of a first loop's tell (l.146). */
+const extra = (f: F) => n(f, 'boss_first_loop_extra_tell_s');
+/** The one length a field of a card holds (the data names it not yet). */
+const lengthOf = (code: 'S1' | 'S2', field: string): number => {
+  const found = kitCard(code).fields[field]!.measures.filter((m) => m.unit === 'L');
+  expect(found).toHaveLength(1);
+  return found[0]!.value;
+};
+
+/** Run to the tell of an attack and give its hazard. */
+function toTell(f: F, attack: string) {
+  untilPhase(f, 'tell', attack);
+  return hazardById(f, own(f).hazard);
+}
+
+describe('card S2, Block Drop (l.439 to l.447)', () => {
+  it('is the first of the loop: a Landing ring of the card\'s radius at the rider\'s place, for skylord.drop.tell_s', () => {
+    const f = fixture();
+    const rider = { ...f.state.rider.pos };
+    tick(f);
+    const o = own(f);
+    expect(o.phase).toBe('tell');
+    expect(o.attack).toBe('drop');
+    const h = hazardById(f, o.hazard);
+    expect(h.attack).toBe('Block Drop');
+    expect(h.owner).toBe('boss');
+    expect(h.ownerId).toBe(f.body.id);
+    expect(h.phase).toBe('tell');
+    expect(h.class).toBe('Heavy');
+    expect(h.raw).toBe(rawOfClass(f, 'Heavy'));
+    expect(h.shape).toEqual({ kind: 'circle', x: rider.x, y: rider.y, r: kitCardNumber('S2', 'Tell', 'radius_L') });
+    // The first loop of its first fight tells longer (l.146).
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.drop.tell_s') + extra(f)));
+    // The mark is locked: it does not follow the rider (l.143, l.152).
+    const before = structuredClone(h.shape);
+    rideTo(f, at(rider, 0, kitCardNumber('S2', 'Tell', 'radius_L')));
+    ticks(f, 3);
+    expect(h.shape).toEqual(before);
+    expect(h.phase).toBe('tell');
+  });
+
+  it('flies to above the mark in the wind-up, at Run, and can be hit there', () => {
+    const f = fixture();
+    const mark = { ...f.state.rider.pos };
+    tick(f);
+    const from = { ...f.body.pos };
+    tick(f);
+    const moved = Math.hypot(f.body.pos.x - from.x, f.body.pos.y - from.y);
+    expect(moved).toBeCloseTo((n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz, 9);
+    expect(Math.hypot(f.body.pos.x - mark.x, f.body.pos.y - mark.y)).toBeLessThan(Math.hypot(from.x - mark.x, from.y - mark.y));
+    expect(f.body.targetable).toBe(true);
+    expect(own(f).air).toBe('air');
+  });
+
+  it('strikes for the card\'s strike time, Heavy, and leaves the block where it fell for skylord.block_life_s', () => {
+    const f = fixture();
+    const mark = { ...f.state.rider.pos };
+    const h = toTell(f, 'drop');
+    untilPhase(f, 'strike', 'drop');
+    expect(f.state.clock.tick).toBe(h.liveAt);
+    expect(h.phase).toBe('live');
+    expect(h.endAt - h.liveAt).toBe(Math.max(1, f.ctx.ticks(kitCardDurationS('S2', 'Strike'))));
+    // It hurts inside the ring it showed and nowhere else.
+    expect(inside(h.shape, mark)).toBe(true);
+    expect(inside(h.shape, at(mark, 1, kitCardNumber('S2', 'Tell', 'radius_L') - NEAR))).toBe(true);
+    expect(inside(h.shape, at(mark, 1, kitCardNumber('S2', 'Tell', 'radius_L') + NEAR))).toBe(false);
+    until(f, () => own(f).phase !== 'strike', 'the strike ends');
+    expect(f.state.clock.tick).toBe(h.endAt);
+    expect(h.phase).toBe('spent');
+    // The block: where the mark stood, the card's width across, for the setting's time.
+    const block = own(f).blocks[0]!;
+    expect(own(f).blocks).toHaveLength(1);
+    expect({ x: block.x, y: block.y }).toEqual(mark);
+    expect(block.r * 2).toBe(lengthOf('S2', 'Strike'));
+    expect(block.until - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.block_life_s')));
+    until(f, () => f.state.clock.tick === block.until - 1, 'the tick before the block crumbles');
+    expect(own(f).blocks).toHaveLength(1);
+    tick(f);
+    expect(own(f).blocks).toHaveLength(0);
+  });
+
+  it('has no recovery of its own: the flight to the ring wall for a new block stands for the rest, the card\'s time long', () => {
+    const f = fixture();
+    untilPhase(f, 'flight');
+    const log = phaseLog(f, () => own(f).phase !== 'flight');
+    expect(log).toHaveLength(1);
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardNumber('S2', 'Recovery', 'time_s')));
+    // The Swoop follows at once: no land's rest between (l.425).
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('swoop');
+  });
+
+  it('is the plain attack: with no way out of its own ring the Skylord rests instead (l.145)', () => {
+    const f = fixture();
+    f.answer = () => false;
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(standing(f)).toHaveLength(0);
+    const log = phaseLog(f, () => own(f).phase !== 'rest');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!));
+  });
+});
+
+describe('card S1, Swoop (l.429 to l.437)', () => {
+  /** The rider off the ring's middle, the Skylord where its flight left it: the lane is a chord of the ring. */
+  function swoop(f: F) {
+    untilPhase(f, 'flight');
+    const ring = f.fight.ring!;
+    rideTo(f, { x: ring.x - ring.r / 3, y: ring.y + ring.r / 4 });
+    until(f, () => own(f).phase !== 'flight', 'the flight ends');
+    const rider = { ...f.state.rider.pos };
+    // The move that began the tell also made the first step of the slide: where it stood before is `prev`.
+    const from = { ...f.body.prev };
+    return { h: hazardById(f, own(f).hazard), rider, from, ring };
+  }
+
+  it('shows a Stampede lane of the card\'s width from ring wall to ring wall through the rider, on the line from the Skylord through him, for skylord.swoop.tell_s', () => {
+    const f = fixture();
+    const { h, rider, from, ring } = swoop(f);
+    expect(own(f).attack).toBe('swoop');
+    expect(h.attack).toBe('Swoop');
+    expect(h.phase).toBe('tell');
+    expect(h.class).toBe('Heavy');
+    expect(h.raw).toBe(rawOfClass(f, 'Heavy'));
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.swoop.tell_s') + extra(f)));
+    const s = h.shape as Extract<typeof h.shape, { kind: 'capsule' }>;
+    expect(s.kind).toBe('capsule');
+    expect(s.r * 2).toBe(kitCardNumber('S1', 'Tell', 'wide_L'));
+    // Both ends stand on the ring wall.
+    expect(Math.hypot(s.x0 - ring.x, s.y0 - ring.y)).toBeCloseTo(ring.r, 9);
+    expect(Math.hypot(s.x1 - ring.x, s.y1 - ring.y)).toBeCloseTo(ring.r, 9);
+    // It runs along the line from the Skylord through the rider, in the direction of flight.
+    const aim = Math.atan2(rider.y - from.y, rider.x - from.x);
+    expect(Math.atan2(s.y1 - s.y0, s.x1 - s.x0)).toBeCloseTo(aim, 9);
+    // It passes through the rider's place, and it starts at the wall behind the Skylord.
+    const along = (p: { x: number; y: number }) => (p.x - s.x0) * Math.cos(aim) + (p.y - s.y0) * Math.sin(aim);
+    const off = (p: { x: number; y: number }) => -(p.x - s.x0) * Math.sin(aim) + (p.y - s.y0) * Math.cos(aim);
+    expect(off(rider)).toBeCloseTo(0, 9);
+    expect(off(from)).toBeCloseTo(0, 9);
+    expect(along(from)).toBeGreaterThanOrEqual(0);
+    expect(along(from)).toBeLessThan(along(rider));
+  });
+
+  it('climbs out of the view in the wind-up: no weapon reaches it, and its shadow slides to the start of the lane', () => {
+    const f = fixture();
+    const { h } = swoop(f);
+    expect(f.body.targetable).toBe(false);
+    expect(own(f).air).toBe('out');
+    until(f, () => f.state.clock.tick === h.liveAt - 1, 'the last tick of the tell');
+    expect(f.body.targetable).toBe(false);
+    const s = h.shape as Extract<typeof h.shape, { kind: 'capsule' }>;
+    const length = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+    const inside_ = lengthOf('S1', 'Recovery');
+    expect(f.body.pos.x).toBeCloseTo(s.x0 + ((s.x1 - s.x0) / length) * inside_, 9);
+    expect(f.body.pos.y).toBeCloseTo(s.y0 + ((s.y1 - s.y0) / length) * inside_, 9);
+  });
+
+  it('dives the lane at skylord.swoop.pace_L_per_s: the lane\'s leading part hurts, Heavy, and nothing behind or beside it', () => {
+    const f = fixture();
+    const { h } = swoop(f);
+    const lane = structuredClone(h.shape) as Extract<typeof h.shape, { kind: 'capsule' }>;
+    const length = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+    const aim = Math.atan2(lane.y1 - lane.y0, lane.x1 - lane.x0);
+    const wide = kitCardNumber('S1', 'Tell', 'wide_L');
+    untilPhase(f, 'strike', 'swoop');
+    expect(f.state.clock.tick).toBe(h.liveAt);
+    expect(h.phase).toBe('live');
+    // "a lane of 12 L ... takes 1.2 s and a shorter lane less": the lane's length at the fixed pace.
+    const dive = Math.max(1, f.ctx.ticks(length / n(f, 'skylord.swoop.pace_L_per_s')));
+    expect(h.endAt - h.liveAt).toBe(dive);
+    // It is in the view again and can be hit.
+    expect(f.body.targetable).toBe(true);
+    expect(own(f).air).toBe('air');
+    const start = { x: lane.x0, y: lane.y0 };
+    for (let k = 1; k <= dive; k++) {
+      const front = (length * k) / dive;
+      // Just behind the front, on the lane's middle and near its two sides: hurt.
+      expect(inside(h.shape, at(start, aim, front - NEAR))).toBe(true);
+      const nearFront = at(start, aim, front - wide / 2);
+      expect(inside(h.shape, at(nearFront, aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(h.shape, at(nearFront, aim - Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      // Ahead of the front, behind the leading part, and beside the lane: not hurt.
+      expect(inside(h.shape, at(start, aim, front + NEAR))).toBe(false);
+      expect(inside(h.shape, at(start, aim, front - wide - NEAR))).toBe(false);
+      expect(inside(h.shape, at(nearFront, aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+      if (k < dive) tick(f);
+    }
+    expect(h.phase).toBe('live');
+    tick(f);
+    expect(f.state.clock.tick).toBe(h.endAt);
+    expect(h.phase).toBe('spent');
+  });
+
+  it('perches at the lane\'s far end, inside the wall, open for the card\'s time; then the Rookery Call', () => {
+    const f = fixture();
+    const { h } = swoop(f);
+    const lane = structuredClone(h.shape) as Extract<typeof h.shape, { kind: 'capsule' }>;
+    const length = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+    untilPhase(f, 'perch');
+    expect(f.state.clock.tick).toBe(h.endAt);
+    expect(f.fight.open).toBe(true);
+    expect(events(f, 'bossOpen')).toMatchObject([{ type: 'bossOpen', fight: f.fight.fight, open: true }]);
+    expect(own(f).air).toBe('ground');
+    expect(f.body.targetable).toBe(true);
+    const inside_ = lengthOf('S1', 'Recovery');
+    expect(f.body.pos.x).toBeCloseTo(lane.x1 - ((lane.x1 - lane.x0) / length) * inside_, 9);
+    expect(f.body.pos.y).toBeCloseTo(lane.y1 - ((lane.y1 - lane.y0) / length) * inside_, 9);
+    const log = phaseLog(f, () => own(f).phase !== 'perch');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardNumber('S1', 'Recovery', 'time_s')));
+    expect(f.fight.open).toBe(false);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('call');
+  });
+
+  it('with no way out of its lane, the plain attack is played in its place, with its own full tell (l.144)', () => {
+    const f = fixture();
+    untilPhase(f, 'flight');
+    f.answer = (marks) => marks[0]!.kind !== 'capsule';
+    until(f, () => own(f).phase !== 'flight', 'the flight ends');
+    expect(own(f).attack).toBe('drop');
+    const h = hazardById(f, own(f).hazard);
+    expect(h.attack).toBe('Block Drop');
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.drop.tell_s') + extra(f)));
+    expect(standing(f)).toHaveLength(1);
+  });
+});
+
+describe('card S3, Rookery Call (l.450 to l.458)', () => {
+  it('shows a Shockwave ring from the Skylord out to the card\'s radius for skylord.call.tell_s, and the Fliers\' entry marks on the ring wall', () => {
+    const f = fixture();
+    const h = toTell(f, 'call');
+    expect(h.attack).toBe('Rookery Call');
+    expect(h.class).toBe('Graze');
+    expect(h.raw).toBe(rawOfClass(f, 'Graze'));
+    expect(h.phase).toBe('tell');
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.call.tell_s') + extra(f)));
+    expect(h.shape).toEqual({ kind: 'ring', x: f.body.pos.x, y: f.body.pos.y, rInner: kitCardNumber('S3', 'Tell', 'from_L'), rOuter: kitCardNumber('S3', 'Tell', 'to_L') });
+    // It is on the ground, where it perched.
+    expect(own(f).air).toBe('ground');
+    const ring = f.fight.ring!;
+    expect(own(f).marks.length).toBeGreaterThan(0);
+    expect(own(f).marks.length).toBeLessThan(bossHelperCap('Skylord'));
+    for (const m of own(f).marks) expect(Math.hypot(m.x - ring.x, m.y - ring.y)).toBeCloseTo(ring.r, 9);
+  });
+
+  it('strikes for the card\'s time: the band grows to the card\'s radius, a Graze where it is at that moment', () => {
+    const f = fixture();
+    const h = toTell(f, 'call');
+    const centre = { ...f.body.pos };
+    untilPhase(f, 'strike', 'call');
+    expect(h.phase).toBe('live');
+    const strike = f.ctx.ticks(kitCardDurationS('S3', 'Strike'));
+    expect(h.endAt - h.liveAt).toBe(strike);
+    const to = kitCardNumber('S3', 'Strike', 'to_L');
+    const band = proseNumber('travelling_band_thick_L');
+    for (let k = 1; k <= strike; k++) {
+      const outer = (to * k) / strike;
+      expect(inside(h.shape, at(centre, 2, outer - NEAR))).toBe(true);
+      expect(inside(h.shape, at(centre, 2, outer + NEAR))).toBe(false);
+      if (outer > band + NEAR) expect(inside(h.shape, at(centre, 2, outer - band - NEAR))).toBe(false);
+      if (k < strike) tick(f);
+    }
+    // The band's last place is the card's radius.
+    expect((h.shape as { rOuter: number }).rOuter).toBeCloseTo(to, 9);
+    tick(f);
+    expect(h.phase).toBe('spent');
+  });
+
+  it('brings the land\'s Fliers in at the marks as it strikes, no more than the cap leaves room for', () => {
+    const f = fixture();
+    toTell(f, 'call');
+    const marks = structuredClone(own(f).marks);
+    expect(f.calls.helpers).toHaveLength(0);
+    untilPhase(f, 'strike', 'call');
+    expect(f.calls.helpers.map((c) => c.behaviour)).toEqual(marks.map(() => 'Flier'));
+    expect(f.calls.helpers.map((c) => c.mark)).toEqual(marks);
+    const first = f.state.enemies.filter((e) => e.form === 'helper').length;
+    expect(first).toBe(marks.length);
+    // The second loop's call: the cap of the role (boss_helper_cap, Skylord) is not passed.
+    until(f, () => own(f).loop === 1 && own(f).attack === 'call' && own(f).phase === 'strike', 'the second call strikes');
+    const cap = bossHelperCap('Skylord');
+    expect(f.state.enemies.filter((e) => e.form === 'helper' && !e.gone)).toHaveLength(Math.min(cap, 2 * marks.length));
+    expect(f.calls.helpers).toHaveLength(Math.min(cap, 2 * marks.length));
+  });
+
+  it('recovers for the card\'s time, takes off, and rests the land\'s rest before the second Swoop', () => {
+    const f = fixture();
+    untilPhase(f, 'recovery');
+    const log = phaseLog(f, () => own(f).attack === 'swoop');
+    expect(log.map((l) => l.phase)).toEqual(['recovery', 'rest']);
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardDurationS('S3', 'Recovery')));
+    expect(log[1]!.ticks).toBe(f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!));
+    expect(own(f).air).toBe('out');
+    expect(own(f).phase).toBe('tell');
+  });
+});
+
+describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
+  /** Run to the Cross Swoop's first tell with the rider off the middle. */
+  function cross(f: F) {
+    until(f, () => own(f).step === 3 && own(f).phase === 'perch', 'the second Swoop\'s perch');
+    const ring = f.fight.ring!;
+    rideTo(f, { x: ring.x + ring.r / 5, y: ring.y - ring.r / 3 });
+    untilPhase(f, 'tell', 'cross');
+    const first = hazardById(f, own(f).hazard);
+    const second = hazardById(f, own(f).preview);
+    return { first, second, rider: { ...f.state.rider.pos }, ring };
+  }
+  const angleOf = (h: { shape: unknown }) => {
+    const s = h.shape as { x0: number; y0: number; x1: number; y1: number };
+    return Math.atan2(s.y1 - s.y0, s.x1 - s.x0);
+  };
+  const lengthOfLane = (h: { shape: unknown }) => {
+    const s = h.shape as { x0: number; y0: number; x1: number; y1: number };
+    return Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
+  };
+
+  it('is not in the plain form\'s loop', () => {
+    const f = fixture();
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.some((l) => l.attack === 'cross')).toBe(false);
+  });
+
+  it('shows two lanes in an X through the rider, skylord.cross.angle_deg apart, both locked from the first moment; the second is a preview', () => {
+    const f = fixture(true);
+    const { first, second, rider, ring } = cross(f);
+    expect(first.attack).toBe('Cross Swoop');
+    expect(second.attack).toBe('Cross Swoop');
+    expect(first.class).toBe('Heavy');
+    expect(second.class).toBe('Heavy');
+    const wide = kitCardNumber('S4', 'Tell', 'wide_L');
+    for (const h of [first, second]) {
+      const s = h.shape as Extract<typeof h.shape, { kind: 'capsule' }>;
+      expect(s.kind).toBe('capsule');
+      expect(s.r * 2).toBe(wide);
+      expect(Math.hypot(s.x0 - ring.x, s.y0 - ring.y)).toBeCloseTo(ring.r, 9);
+      expect(Math.hypot(s.x1 - ring.x, s.y1 - ring.y)).toBeCloseTo(ring.r, 9);
+      // Through the rider's place.
+      const a = angleOf(h);
+      expect(-(rider.x - s.x0) * Math.sin(a) + (rider.y - s.y0) * Math.cos(a)).toBeCloseTo(0, 9);
+    }
+    const turn = angleOf(second) - angleOf(first);
+    expect(Math.abs(Math.atan2(Math.sin(turn), Math.cos(turn)))).toBeCloseTo(radians(n(f, 'skylord.cross.angle_deg')), 9);
+    // The first is a tell; the second a preview that cannot hurt (l.465).
+    expect(first.phase).toBe('tell');
+    expect(first.own).toEqual({});
+    expect(second.phase).toBe('tell');
+    expect(second.own).toEqual({ mark_state: 'preview' });
+    // The timeline (l.468). The stronger form's first loop tells longer as every first loop (l.159).
+    const tell = f.ctx.ticks(n(f, 'skylord.cross.tell_s') + extra(f));
+    const pace = n(f, 'skylord.swoop.pace_L_per_s');
+    expect(first.liveAt - f.state.clock.tick).toBe(tell);
+    expect(first.endAt - first.liveAt).toBe(Math.max(1, f.ctx.ticks(lengthOfLane(first) / pace)));
+    expect(second.liveAt - first.endAt).toBe(tell);
+    expect(second.endAt - second.liveAt).toBe(Math.max(1, f.ctx.ticks(lengthOfLane(second) / pace)));
+  });
+
+  it('dives twice, one after the other and never at once; the second fills only after the first dive ends; a perch follows the second', () => {
+    const f = fixture(true);
+    const { first, second } = cross(f);
+    const secondLane = structuredClone(second.shape) as { x0: number; y0: number; x1: number; y1: number };
+    untilPhase(f, 'strike', 'cross');
+    expect(own(f).dive).toBe(1);
+    // While the first dive runs the second lane is still its preview.
+    until(f, () => f.state.clock.tick === first.endAt - 1, 'the last tick of the first dive');
+    expect(first.phase).toBe('live');
+    expect(second.phase).toBe('tell');
+    expect(second.own).toEqual({ mark_state: 'preview' });
+    tick(f);
+    // The first dive ends: the second lane's fill starts.
+    expect(first.phase).toBe('spent');
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).dive).toBe(2);
+    expect(second.own).toEqual({ mark_state: 'tell' });
+    expect(second.phase).toBe('tell');
+    expect(f.body.targetable).toBe(false);
+    until(f, () => own(f).phase === 'strike', 'the second dive');
+    expect(f.state.clock.tick).toBe(second.liveAt);
+    expect(second.phase).toBe('live');
+    expect(standing(f).filter((h) => h.phase === 'live')).toHaveLength(1);
+    until(f, () => own(f).phase === 'perch', 'the perch');
+    expect(f.state.clock.tick).toBe(second.endAt);
+    expect(second.phase).toBe('spent');
+    expect(f.fight.open).toBe(true);
+    // The perch stands at the second lane's far end.
+    const length = Math.hypot(secondLane.x1 - secondLane.x0, secondLane.y1 - secondLane.y0);
+    const inside_ = lengthOf('S1', 'Recovery');
+    expect(f.body.pos.x).toBeCloseTo(secondLane.x1 - ((secondLane.x1 - secondLane.x0) / length) * inside_, 9);
+    expect(f.body.pos.y).toBeCloseTo(secondLane.y1 - ((secondLane.y1 - secondLane.y0) / length) * inside_, 9);
+    const log = phaseLog(f, () => own(f).phase !== 'perch');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardNumber('S4', 'Recovery', 'time_s')));
+  });
+
+  it('cancels the second lane when it fails its own way-out check as its fill starts: the perch follows the first dive', () => {
+    const f = fixture(true);
+    const { first, second } = cross(f);
+    untilPhase(f, 'strike', 'cross');
+    const asked = f.calls.wayOut.length;
+    f.answer = () => false;
+    until(f, () => own(f).phase !== 'strike', 'the first dive ends');
+    expect(f.state.clock.tick).toBe(first.endAt);
+    // The check was asked once more, of the second lane, where the rider stood then.
+    expect(f.calls.wayOut).toHaveLength(asked + 1);
+    expect(f.calls.wayOut[asked]!.marks).toEqual([second.shape]);
+    expect(second.phase).toBe('spent');
+    expect(own(f).phase).toBe('perch');
+    expect(f.fight.open).toBe(true);
+    expect(standing(f)).toHaveLength(0);
+  });
+});
+
+describe('the Skylord\'s loop (l.425, l.427)', () => {
+  it('plays Block Drop, Swoop, Rookery Call, Swoop, then lands in the middle of the ring for the opening', () => {
+    const f = fixture();
+    const log = phaseLog(f, () => own(f).loop === 1);
+    const attacks = log.filter((l) => l.phase === 'strike').map((l) => l.attack);
+    expect(attacks).toEqual(['drop', 'swoop', 'call', 'swoop']);
+    expect(log.map((l) => l.phase).filter((p) => p !== 'start')).toEqual([
+      'tell', 'strike', 'flight',
+      'tell', 'strike', 'perch',
+      'tell', 'strike', 'recovery', 'rest',
+      'tell', 'strike', 'perch',
+      'toMiddle', 'opening',
+    ]);
+    const opening = log[log.length - 1]!;
+    expect(opening.ticks).toBe(f.ctx.ticks(n(f, 'boss_opening_s')));
+  });
+
+  it('is open in the opening, on the ground in the middle of the ring, and not after it', () => {
+    const f = fixture();
+    untilPhase(f, 'opening');
+    const ring = f.fight.ring!;
+    expect(f.body.pos).toEqual({ x: ring.x, y: ring.y });
+    expect(f.fight.open).toBe(true);
+    expect(own(f).air).toBe('ground');
+    until(f, () => own(f).phase !== 'opening', 'the opening ends');
+    expect(f.fight.open).toBe(false);
+    expect(own(f).loop).toBe(1);
+    // The second loop tells plain (l.146).
+    const h = hazardById(f, own(f).hazard);
+    expect(h.attack).toBe('Block Drop');
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.drop.tell_s')));
+  });
+
+  it('the stronger form adds the Cross Swoop and its perch after the second Swoop\'s perch', () => {
+    const f = fixture(true);
+    const log = phaseLog(f, () => own(f).loop === 1);
+    expect(log.filter((l) => l.phase === 'strike').map((l) => l.attack)).toEqual(['drop', 'swoop', 'call', 'swoop', 'cross', 'cross']);
+    const phases = log.map((l) => l.phase);
+    expect(phases.slice(phases.length - 7)).toEqual(['tell', 'strike', 'tell', 'strike', 'perch', 'toMiddle', 'opening']);
+  });
+
+  it('stays inside the ring wall through a whole loop, and writes a bag that can be saved', () => {
+    const f = fixture(true);
+    const ring = f.fight.ring!;
+    for (let i = 0; own(f).loop < 1; i++) {
+      tick(f);
+      expect(Math.hypot(f.body.pos.x - ring.x, f.body.pos.y - ring.y)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+      if (i % 7 === 0) expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    }
+  });
+
+  it('at a Rise again spends its marks, closes its opening, rests the seconds given and starts the loop again with plain tells', () => {
+    const f = fixture();
+    untilPhase(f, 'perch');
+    expect(f.fight.open).toBe(true);
+    const seconds = n(f, 'revive_boss_rest_s');
+    f.role.rest(f.state, f.ctx, f.fight, f.body, seconds);
+    expect(f.fight.open).toBe(false);
+    expect(standing(f)).toHaveLength(0);
+    const log = phaseLog(f, () => own(f).phase !== 'rest');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(seconds));
+    const h = hazardById(f, own(f).hazard);
+    expect(h.attack).toBe('Block Drop');
+    expect(own(f).loop).toBe(0);
+    expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.drop.tell_s')));
+  });
+
+  it('a Freeze holds its perch, which is longer by the hold, and holds no tell (LR67)', () => {
+    const f = fixture();
+    const h = toTell(f, 'drop');
+    const liveAt = h.liveAt;
+    f.body.stunUntil = f.state.clock.tick + 5;
+    untilPhase(f, 'strike', 'drop');
+    expect(f.state.clock.tick).toBe(liveAt);
+    untilPhase(f, 'perch');
+    const hold = 9;
+    // The ticks after this one and before the freeze's end are held.
+    f.body.stunUntil = f.state.clock.tick + 1 + hold;
+    const log = phaseLog(f, () => own(f).phase !== 'perch');
+    expect(log[0]!.ticks).toBe(f.ctx.ticks(kitCardNumber('S1', 'Recovery', 'time_s')) + hold);
+  });
+});

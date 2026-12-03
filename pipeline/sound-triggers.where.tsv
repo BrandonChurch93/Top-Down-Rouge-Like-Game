@@ -37,10 +37,14 @@ trigger		ringLocked.land	rules:ringLocked	land
 trigger		bossOpen	rules:bossOpen	card
 trigger		bossKilled	rules:bossKilled	card
 trigger		bossKilled.land	rules:bossKilled	land
+trigger		levelGoesOn.land	rules:bossKilled	land
 trigger		revivePrompt	rules:revivePrompt	
 trigger		revived	rules:revived	
 trigger		runEnded	rules:runEnded	route
 trigger		runEnded.mount	rules:runEnded	route|mount
+trigger		lastGone.body	rules:enemyKilled	body
+trigger		lastGone.form	rules:enemyKilled	form
+trigger		weaponLaidDown	rules	weapon
 trigger		runBegins	rules	
 trigger		runBegins.land	rules	land
 trigger		weaponFired	contract3	weapon|beat
@@ -67,6 +71,9 @@ trigger		lordWarning	contract3	card
 trigger		lordRingLocked	contract3	card
 trigger		lordPhase	contract3	card|phase
 trigger		lordKilled	contract3	card
+trigger		bossBeatEnded	contract3	body|moment
+trigger		weaponFired.last	contract3	weapon
+trigger		ringFell	contract3	
 trigger		app.pause	app	
 trigger		app.resume	app	
 trigger		app.panelOpens	app	
@@ -93,6 +100,7 @@ trigger		app.bestiaryReveal	app
 trigger		app.weaponRevealed	app	
 trigger		app.readyMark	app	
 trigger		scene.propInView	scene	the prop: its cue id until the scene names its props
+trigger		scene.propOutOfView	scene	the prop, as scene.propInView names it
 word		any		*
 word		join		|
 word		mutationPrefix		mutation_
@@ -233,6 +241,7 @@ hand	S024	Victory screen music	app.screen	victory
 hand	S025	Defeat: the run is lost and the panel arrives	runEnded	death
 hand	S026	Defeat screen music	app.screen	defeat
 hand	S027	Music: Title and menus theme	app.screen	title
+hand	S027	Music: Title and menus theme	app.screen	main
 hand	S028	Music: World Map theme	app.screen	map
 hand	S029	Music: Store theme	app.screen	store
 hand	S030	Stinger: Mount won	app.mountWon	*
