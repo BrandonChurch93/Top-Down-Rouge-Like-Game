@@ -6,36 +6,226 @@
  "sheets": [
   {
    "file": "common-0.webp",
-   "width": 128,
-   "height": 32,
-   "bytes": 632,
-   "sha256": "17a775bb3d8e0f72da91ee4d795c9a95ccaa61bbc5d9ab1feccfc39985d57e10"
+   "width": 1024,
+   "height": 288,
+   "bytes": 185988,
+   "sha256": "f119e725d888be8db91ff5915bcdc2ca200159a40cdde23592a73184a2cf9b07"
   }
  ],
  "parts": {
   "body-common": {
    "sizeL": 0.75,
    "pxPerL": 98.534446
+  },
+  "fx-steel": {
+   "sizeL": 0.2,
+   "unitL": 0.2,
+   "setting": "enemy_fodder_body_radius_L",
+   "pxPerL": 211.849059
   }
  },
  "frames": {
   "body-common/shadow": {
    "sheet": 0,
-   "x": 4,
-   "y": 4,
+   "x": 888,
+   "y": 156,
    "w": 74,
    "h": 24,
    "wL": 0.75,
    "hL": 0.240625,
    "ax": 0.5,
    "ay": 0.5
+  },
+  "fx-steel/blood-1": {
+   "sheet": 0,
+   "x": 798,
+   "y": 4,
+   "w": 130,
+   "h": 127,
+   "wL": 0.614286,
+   "hL": 0.6,
+   "ax": 0.090116,
+   "ay": 0.928571,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/blood-2": {
+   "sheet": 0,
+   "x": 4,
+   "y": 156,
+   "w": 145,
+   "h": 126,
+   "wL": 0.682143,
+   "hL": 0.596429,
+   "ax": 0.081152,
+   "ay": 0.937126,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/dust-1": {
+   "sheet": 0,
+   "x": 615,
+   "y": 156,
+   "w": 133,
+   "h": 103,
+   "wL": 0.628571,
+   "hL": 0.4875,
+   "ax": 0.5,
+   "ay": 0.553114,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/dust-2": {
+   "sheet": 0,
+   "x": 313,
+   "y": 156,
+   "w": 176,
+   "h": 115,
+   "wL": 0.832143,
+   "hL": 0.541071,
+   "ax": 0.5,
+   "ay": 0.60066,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/embers": {
+   "sheet": 0,
+   "x": 506,
+   "y": 4,
+   "w": 132,
+   "h": 136,
+   "wL": 0.621429,
+   "hL": 0.642857,
+   "ax": 0.5,
+   "ay": 0.497222,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
+  },
+  "fx-steel/grit": {
+   "sheet": 0,
+   "x": 157,
+   "y": 156,
+   "w": 148,
+   "h": 117,
+   "wL": 0.7,
+   "hL": 0.551786,
+   "ax": 0.186224,
+   "ay": 0.932039,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/guard-1": {
+   "sheet": 0,
+   "x": 756,
+   "y": 156,
+   "w": 124,
+   "h": 103,
+   "wL": 0.583929,
+   "hL": 0.483929,
+   "ax": 0.513761,
+   "ay": 0.512915,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
+  },
+  "fx-steel/guard-2": {
+   "sheet": 0,
+   "x": 497,
+   "y": 156,
+   "w": 110,
+   "h": 104,
+   "wL": 0.521429,
+   "hL": 0.491071,
+   "ax": 0.503425,
+   "ay": 0.530909,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
+  },
+  "fx-steel/shards": {
+   "sheet": 0,
+   "x": 646,
+   "y": 4,
+   "w": 144,
+   "h": 127,
+   "wL": 0.678571,
+   "hL": 0.6,
+   "ax": 0.497368,
+   "ay": 0.5,
+   "from": [
+    "assets-src/fx-steel/original/t1_matter.png"
+   ]
+  },
+  "fx-steel/spark-1": {
+   "sheet": 0,
+   "x": 335,
+   "y": 4,
+   "w": 163,
+   "h": 139,
+   "wL": 0.767857,
+   "hL": 0.655357,
+   "ax": 0.5,
+   "ay": 0.517711,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
+  },
+  "fx-steel/spark-2": {
+   "sheet": 0,
+   "x": 4,
+   "y": 4,
+   "w": 156,
+   "h": 144,
+   "wL": 0.7375,
+   "hL": 0.680357,
+   "ax": 0.491525,
+   "ay": 0.527559,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
+  },
+  "fx-steel/spark-3": {
+   "sheet": 0,
+   "x": 168,
+   "y": 4,
+   "w": 159,
+   "h": 142,
+   "wL": 0.75,
+   "hL": 0.671429,
+   "ax": 0.5,
+   "ay": 0.50266,
+   "from": [
+    "assets-src/fx-steel/original/t1_glow.png"
+   ]
   }
  },
  "looks": [],
  "sources": {
   "assets-src/body-common/part.json": "837cbec6d23d4569ee8cfe55b23c7228deb676a64157b54d0e7ff9b7ff43bbd3",
-  "assets-src/body-common/shadow.png": "916cef47a2d60f84927cbb8db6451b2adb2b2f31471af75bbac53c69a44c194e"
+  "assets-src/body-common/shadow.png": "916cef47a2d60f84927cbb8db6451b2adb2b2f31471af75bbac53c69a44c194e",
+  "assets-src/fx-steel/part.json": "6bab4491f07679fd87151a868594cf3e99387947886bd004e8e455bf03d9792e",
+  "assets-src/fx-steel/pieces/blood-1.png": "1f06dc5b23bb2b1d4f4b755f736184df290c0c20debbee4b34f828f21967c37f",
+  "assets-src/fx-steel/pieces/blood-2.png": "385f4d2f1e6dd624a6a9e0f920334f525e91f6ddd4f30a3c3877da37b70459e1",
+  "assets-src/fx-steel/pieces/dust-1.png": "d7bc3ae6d616d1ba9f93a9d69c171be14c2d11034afec5d0d46492bb269e6a55",
+  "assets-src/fx-steel/pieces/dust-2.png": "06aa755e077fcc541a178bdc481e64b8b3828cf1754ff499f0886668f2afe5d5",
+  "assets-src/fx-steel/pieces/embers.png": "68f94d6bc452d866f5b5f5c5f6e82b48a1adb3329ef1b795d580f2bcd47ea63b",
+  "assets-src/fx-steel/pieces/grit.png": "ba1d5873828cdf27b0be1fde1bfd4d6d8d42306a2554197d2a48fec269e0ecc0",
+  "assets-src/fx-steel/pieces/guard-1.png": "c29f00c3a4f246d3aa1222e84e7d5a33b8b5b57ace89136c4bd3f6c3a6754501",
+  "assets-src/fx-steel/pieces/guard-2.png": "1552406ff1b73a619f340f4767d3a5cbbd7ad0cd41a71adf59fea29e482f0824",
+  "assets-src/fx-steel/pieces/shards.png": "7249e45227727924e44f99bc37ebc372e1bbc83e53d6e01e8cb8b567c5d8d945",
+  "assets-src/fx-steel/pieces/spark-1.png": "fa7a8f0ebbe3b4093e9cf24b7a9a99644992f70a0628610c26b82f1209760ac7",
+  "assets-src/fx-steel/pieces/spark-2.png": "30b5d726e7fce66abaf97724a4b801323725f8abd30f185c86d6ad20d443ead4",
+  "assets-src/fx-steel/pieces/spark-3.png": "c10a78941328baae9f0ace3e66ba97b03cbba52d783f273b6834d70743a0904b"
  },
- "originals": {},
- "memoryBytes": 16384
+ "originals": {
+  "assets-src/fx-steel/original/t1_glow.png": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+  "assets-src/fx-steel/original/t1_matter.png": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e"
+ },
+ "memoryBytes": 1179648
 }
