@@ -1,0 +1,132 @@
+# The riders (agent H, /root/riders_builder): reports, newest on top
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
+read from `TZ=America/Boise date`.
+
+## LEVELS, H2 (Dec 3, 2026, about 2:00 AM MT), branch agent/riders
+
+The lead's order of 1:28 AM (BUILD-19) stands over the H2 of 12:27 AM: the name `probe` is the measurement
+page's, so everything of mine that bore it is named `levels`; the ride is by a test rider the ride keeps alive;
+the table is one line a level and committed.
+
+**The branch holds origin/agent/sound 4ded049b5, merged** (the sound owner's counter, at its owner's word, mails
+of 12:53 AM and 1:35 AM): `src/sound/`, `tests/sound/` and `work/reports/core_math_builder.md` ride in with a
+merge of agent/riders. Nothing of those folders is edited by me.
+
+### What it holds (new files only, as Wave 0 orders; package.json is as main has it)
+
+| File | What it is |
+| --- | --- |
+| `bots/levels-ride.ts` | The ride of the levels: one ride a level, window and seed, each to its end or to its throw; the level's line; the table; the record. A ride never throws out: the throw is caught, named by its words and by the first frame of its stack inside `src/`, `bots/`, `tools/` or `tests/` (file and line) and by whose that file is, and the next ride is played. |
+| `bots/levels.mjs` | The command, `node bots/levels.mjs` (`npm run levels` when the tools agent's line of package.json lands). Words: `--levels A,B`, `--land N`, `--windows a,b`, `--rider none/expected/all/kept-alive`, `--seeds N`, `--out FILE`, `--jobs N`. It rides side by side in child commands (one a core by default) and gathers their rides into one table, the same table for every count of commands. Exit 0 only when every level reached its own end in every ride and no sound cue fired that the list does not name. |
+| `bots/bands.ts` | The band forms of game-plan/BALANCE.md's targets table that the reader of `bots/plan.ts` refuses, read beside that reader, which is left as it is (`readTargetsMore`, `parseBandMore`, `bandFormOf`). |
+| `tests/bots/levels.test.ts`, `tests/bots/bands.test.ts` | Their tests (28 and 9; the ride's over the double sim of `tests/bots/doubles.ts`; the bands' over the plan's own text and the data's 80 levels). |
+| `bots/out/levels.md` | The table, committed: 80 levels, 4 windows, 320 rides. Its head names the test rider, the commit, the data hash and the last commit of each module it was made on. |
+
+The record the gate reads is `out/work/bots/levels.json` (not committed; `out/` is bulk): `commit`, `tree`,
+`dataHash`, `table`, `pass`, `levels` (each level's line: `level`, `seed`, `window`, `end`, `ownEnd`, `named`,
+`atS`, `ticks`, `waves`, `elites`, `fights` by giant, boss and lord with `of`, `met`, `killed`, `throws`,
+`rides`, `error`, `file`, `line`, `whose`, `cues`, `cuesFired`, `others`), `cues: { id: count }`, `cuesOutside`,
+`caps` (always six), `levelsEnded`, `thrown`, `rides`. A ride of a part of the levels writes `levels-part.json`
+beside it, never over it. The names are the tools agent's (its mails of 12:52 AM and 1:37 AM); I mailed it
+the fields.
+
+### The test rider
+
+`kept-alive` (`TEST_RIDER`): he starts and thinks as the plan's all-upgrades rider, and before every step the
+ride sets his health to his whole health (`keepAlive`, a stand-in, PICK). He is named as a test rider in the
+table's head. The command of M5's table (`bots/command.ts`, `parseArgs`) takes the plan's three riders alone
+and refuses his name: MEASURED by the test "names the test rider apart from the plan's riders, and the command
+of M5's table refuses him". The contract holds no run option to keep a rider alive, so I asked the mapper at
+1:39 AM for `RunStart.keptAlive?: boolean` in CONTRACT 3 (the rider module holds the health at 1 or more while
+it is on; a hit still lands and is sent). Until then the stand-in writes `sim.state.rider.hp` from `bots/`;
+a single hit of his whole health or more would still kill him, and the line would name that end.
+MEASURED: with the rider `all` three rides of the 320 died before their level's throw (the 1:21 AM run); with
+the test rider none does (the 1:51 AM run: 0 end another way).
+
+### MEASURED
+
+- The whole ride, `node bots/levels.mjs`, on 8c7da2501 (holds main c3d63e1de and agent/sound 4ded049b5), 4
+  commands side by side, 424.8 s of wall time: **1 of 80 levels reach their own end in every ride; 79 are
+  `not built`. Of 320 rides, 4 reach the level's own end (LA1.1 in the four windows), 0 end another way, 316
+  throw**; exit 1.
+- What each `not built` waits on (the table's second section):
+  `src/sim/boss/index.ts` l.1150, "The fight ... is no fight of Phase 1: the boss module holds the Giant
+  Swarmer and the Breaker": 200 rides, 50 levels; whose: the boss module (J: the roles' fights, J1 to J3).
+  `src/sim/enemies/bodies.ts` l.104, "The card ... holds no L measure / no s measure ... in its field When /
+  Strike": 116 rides, 29 levels; whose: the enemies module (D). STATED by D (mail of 1:35 AM): 45 roster bodies
+  throw at their spawn (Skirmisher, Sapper, Telegraphed Charger, Summoner, Plunderer, Burrower, the event's
+  crow-swarm); D1's wiring after T21 LANDED mends them; Flier, Splitter and War Banner bodies do not throw but
+  run as a wrong card.
+  A level counts under the first throw its rides meet: a level listed under the enemies' line may also hold a
+  fight the boss module does not hold, which shows only when the first is mended.
+- LA1.1's line: seed 0, the level's own end (clear at 10:00), 38,139 ticks, 10 of 10 waves, 5 of 5 elites,
+  giant met, boss met, no lord in the level, 2 of 2 fights won, 0 throws, 64 cues fired 40,167 times.
+- **The data holds elite times for 3 of the 80 levels** (LA1.1, LA1.3, LA1.10; `LevelData.eliteTimesS` is
+  empty for the other 77: lands 2 to 8 have no Elites column in `src/data/levels.json`, and LA1.2's cell reads
+  "as level 1 (two-boss times)" with no value). The line of such a level reads `no elite times in the data`,
+  not "none in the level". Whose: the data (DATA1/DATA2) or the plan; not mine to mend.
+- The same table from one process and from four (measured on the earlier name, the same code path): the whole
+  run on 6bad2aeba in one process (1,563.9 s) and on 3b757d100 with four side by side (426.4 s): `diff` of
+  the two tables gives the head's line alone. On six rides, `--jobs 3` against `--jobs 1`: `cmp`, the same bytes.
+- M6, the six caps (the highest count seen under each; all hold): phone 150 of `cap_phone` and 190 of
+  `cap_event_phone` (LA3.10, phoneUpright); ipad 185 of `cap_ipad` (LA6.9) and 211 of `cap_event_ipad`
+  (LA8.8); computer 154 of `cap_computer` (LA7.9) and 185 of `cap_event_computer` (LA3.10). The numbers are
+  the table's, copied; the caps are read by name. The phone's ordinary count reaches its cap exactly and does
+  not pass it. **A ride that throws counts only to its throw**, so 79 levels have not shown their densest
+  minute: M6 is measured for today's rides, not for the levels played whole.
+- M10, through the sound owner's `SoundCounter` and `reachOf`: 157 cues fired in 320 rides, of 353 the rules
+  of today can fire, of 1,356 in the list; 196 not reached (named in the table); **0 fired that the list does
+  not name**. STATED by the sound owner (1:46 AM): a rider who lives cannot reach the cues of a death (M013,
+  S025, M014 to M022, U006, R027); they stand among the not reached.
+- The reader of `bots/plan.ts` refuses five forms over the 80 levels, not two: BALANCE.md l.45 "may be near 0
+  (the gap to grow into)" and l.47 "near 0" (the 70 levels of lands 2 to 8), l.49 "reported, no target", l.50
+  "Many or never" and "0", l.58 "each land's kill target ..., within ... s" (the lord levels).
+  `readTargetsMore` reads all 80 levels without a throw and gives `readTargets`' own rows wherever that one
+  reads (tests/bots/bands.test.ts).
+- Tests, type check and build of the rev mailed: the mail's line holds the counts.
+
+### PICKS (10, each marked in its file with the plan line or the mail it rests on)
+
+| Where | The pick | To undo |
+| --- | --- | --- |
+| `bots/levels-ride.ts` l.55 | `keepAlive`: the ride sets the test rider's health to his whole health before every step, from outside the modules, until the contract holds a run option. | The function and its one call. |
+| `bots/levels-ride.ts` l.139 | `capRowOfFamily`: a stand-in for the app's `capRowOfWindow` (`src/app/core.ts`), which is a closure this file cannot call. | Call the app's function when it is exported. |
+| `bots/levels-ride.ts` l.257 | The windows are every window of `config/showcase.json`, each on its reference size, Text 100%; a level's line is its ride in the first (wide). | `--windows`. |
+| `bots/levels-ride.ts` l.337 | M6 counts every enemy alive; a step is an event's while a body of the form `event` lives, else ordinary. | The one place that sorts a step. |
+| `bots/levels-ride.ts` l.565 | A wave is a minute of the level's wave clock (BALANCE.md l.215), met when the ride's wave clock ran into it. | `wavesOf`. |
+| `bots/levels-ride.ts` l.599 | A fight is met when its ring locks (`ringLocked`); an elite slot when an elite arrives in it (`eliteArrived`). | `levelLine`. |
+| `bots/levels.mjs` l.151 | As many commands side by side as the machine has cores. | `--jobs N`. |
+| `bots/levels.mjs` l.169 | A ride of a part of the levels writes `levels-part.json`, not the whole one's record. | One line. |
+| `bots/bands.ts` l.99 | `near 0`, `Many or never` and `reported` are read as a band with no edge (kind `about`: printed, not judged); a number alone as itself; the lords' line as the land's own number give or take the line's "within". | The form's line of `parseBandMore`. |
+| `bots/bands.ts` l.112 | A row with a `reported` cell answers to no measure of the three riders (its rider, who skips the Revive, is not built). | Leave `measure` as plan.ts gave it. |
+
+### NOT DONE
+
+- `npm run bots` does not print the sound count (BUILD-19, 2): `bots/run.mjs` is no new file, so the line
+  waits for T21 LANDED (Wave 0, rule 2). Today `node bots/levels.mjs` prints it and fails on a cue outside the
+  list. My pick for after: `npm run bots` ends with the section "The sound events fired (M10)" read from the
+  ride of the levels (it runs that ride when the record is not of HEAD), and fails as that ride fails.
+- `npm run levels`: the line of package.json is the tools agent's (agent/gate); on my branch the command is
+  `node bots/levels.mjs`.
+- `bots/command.ts` does not yet call `readTargetsMore`; `bots/index.ts` and `bots/README.md` do not name the
+  ride of the levels: edits of files that are not new, after T21 LANDED.
+- The kept-alive rider through the contract (asked; the stand-in rides until CONTRACT 3).
+- 79 levels are `not built`: the ride can only say so. The table is made again when the modules land and when
+  the data moves.
+- RIDE T21 and addendum 007's rule 9 (the giant killed or not, the seconds the knight sat shut in): they wait
+  for the lead's `RIDE T21 <rev>`. Which "six rides" rule 9 means is UNKNOWN to me.
+- Standing from before: 300 seeds; `--model-way` rows on real modules; the rider who skips the Revive; the
+  frames half of determinism (UNKNOWN).
+
+### Things found on the way (for whoever meets them next)
+
+- `git fetch` in a sparse, partial clone of this repo starts an automatic repack that tries to copy the two
+  7 GB promisor packs and fills the disk (it leaves a `tmp_pack_*` of about 4 GB in `.git/objects/pack`, and a
+  file being written at that moment is cut short). Cure, MEASURED in my clone: remove the `tmp_pack_*` when no
+  git runs; `git config gc.auto 0`, `git config maintenance.auto false`, `git config gc.autoDetach false`.
+- A test that imports `'../../bots/probe'` got `bots/probe.mjs`, not `bots/probe.ts`: the loader tries `.mjs`
+  before `.ts`, and the whole command ran inside vitest. So the module is `bots/probe-rides.ts`. Never give a
+  `.ts` module the name of a `.mjs` beside it.
+- `tsconfig.json` includes `src` and `tests` only: a file of `bots/` is type-checked only through a test that
+  imports it.
