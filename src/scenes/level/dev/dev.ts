@@ -14,7 +14,7 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -337,6 +337,34 @@ function loadNeutral(row: string, inside: boolean): Record<string, number | stri
   return { elite: elite.id, body: elite.body, onScreenTick: elite.onScreenTick, tick: state.clock.tick, eliteX: sx(elite.pos.x), eliteY: sy(elite.pos.y), eliteR: elite.radius * px, marksX0: sx(x - r * PLACE.round * 2), marksX1: sx(x + r * PLACE.apart * 2 + r * PLACE.cut * 1.5), marksY0: sy(y - r * PLACE.cut * 1.5), marksY1: sy(y + r * PLACE.cut * 2.5), pxPerL: px };
 }
 
+/**
+ * For the still of the ground looks' layer (kit/REQUESTS.md R70; ground-still.mjs): the demo state with no
+ * hazard and, as the only shapes of the knight's weapons, `count` live circles of the first ground look, all
+ * on one place beside the knight. It is no ride of the rules, and the page enters no pack: each circle is
+ * the scene's stand-in, one flat fill. The lengths are the page's own, in the knight's radii, no number of
+ * the game. Gives the place in px of the canvas, and what the stand-in lays one circle with: its colour and
+ * its strength, read where the table reads them; and the most of the layer, read from the data.
+ */
+function loadGround(row: string, count: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const PLACE = { down: 5, aside: 10.5, round: 2 };
+  const tick = state.clock.tick;
+  const x = state.rider.pos.x - r * PLACE.aside;
+  const y = state.rider.pos.y + r * PLACE.down;
+  const slot = 0;
+  state.hazards = [];
+  state.shapes = [];
+  for (let i = 0; i < count; i++) {
+    state.shapes.push({ id: i + 1, slot, weapon: GROUND_SHAPE_LOOKS[0]!, form: 'base', from: tick, until: tick + ticksOf(settingNumber('arrival_grace_s')), phase: 'live', shape: { kind: 'circle', x, y, r: r * PLACE.round } });
+  }
+  scene.tick(state, []);
+  const v = state.view;
+  const px = Math.max(width / v.w, height / v.h);
+  return { look: GROUND_SHAPE_LOOKS[0]!, count, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, r: r * PLACE.round * px, colour: COLOUR.weapon[slot]!, asked: ALPHA.tellFill, most: groundAlphaMax(), pxPerL: px };
+}
+
 function need(): State {
   if (!shown) throw new Error('No dev scene is loaded: call sceneDev.load or sceneDev.startRun first');
   return shown;
@@ -628,6 +656,7 @@ const sceneDev = {
   loadCleared,
   loadLane,
   loadNeutral,
+  loadGround,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */
