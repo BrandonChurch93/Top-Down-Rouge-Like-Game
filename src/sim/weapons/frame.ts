@@ -365,6 +365,18 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   return { dealt: result.dealt, killed: result.killed, basis, amount, crit };
 }
 
+/**
+ * A made amount sent as it stands (a return of LR78, BALANCE-weapons.md l.103): it rolls nothing, takes no
+ * bonus and adds no status. It goes through enemies.damage, is counted by weapon, and its kill is noted.
+ */
+export function send(f: Fire, e: Enemy, amount: number): HitResult {
+  const rotted = rotOn(f.state, e) > 0;
+  const result = f.ctx.modules.enemies.damage(f.state, f.ctx, { enemyId: e.id, amount, weapon: f.id, crit: false });
+  credit(f.state, f.id, result.dealt);
+  if (result.killed) noteKill(e, rotted);
+  return { dealt: result.dealt, killed: result.killed, basis: amount, amount, crit: false };
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Statuses (BALANCE-build.md l.53 to l.77). They live in enemy.status, the weapons' own bag of a body.
 
