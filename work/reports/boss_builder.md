@@ -1,5 +1,211 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J STEER 02ac195, on main d3960359 as e4e80b6 (Dec 3, 2026, 2:35 AM MT)
+
+Branch agent/boss, over J RINGSPOT 667d43f and J OVER's first half 88532da. e4e80b6 is the merge of origin/main
+d3960359 (T21 LANDED, the bed 21B); no conflict. It moves src/sim/boss/index.ts, src/sim/boss/kit.ts and
+tests/sim/boss/solids.test.ts, and adds tests/sim/boss/steer.test.ts.
+
+### The finding (MEASURED before the mend)
+
+On the bed (seed 20261202, the every-tick rider, the Computer window, the second fight of LA1.1) the Ogre
+leaned on a Medium solid with the knight behind it for 24,104 ticks, 7.05 L from him. Two causes, each shown by
+taking its mend out again (below):
+
+1. The walk only slid along a solid's edge. Head on the slide is nothing, so a boss facing a solid with the
+   knight straight behind it stood.
+2. A Charge told into the solid had a lane of 0.000 L. It ended at once in a Wall Stun, the Wall Stun takes the
+   next rest's place, and the Ogre walks only in a rest: charge, Wall Stun, charge, Wall Stun, quake, opening,
+   for ever, its place never changing.
+
+### What it holds
+
+- THE WALK ROUND (`wayRound`, called by `walk`): a boss and a giant walk as a ground body does
+  (BALANCE-feel.md l.331 "tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the
+  clearer side"; ENEMIES-behaviours.md l.25 "keeps the nearer free side of a solid object until the goal
+  opens. If both sides are equally clear, keep the side picked on arrival"; l.326 with LR71: solids stop
+  bosses). The feelers' length and count are read from the data by name (`ground_enemy_feeler_ahead_L`,
+  `ground_enemy_feeler_rays`, in kit.ts). It is this module's own function: a module of the rules reads no
+  other module's folder, so nothing of the enemies' module is imported or copied.
+- THE CHARGE WITH NO RUN (`startTell`, 'charge'): a solid that leaves the lane shorter than one tick of the
+  run at the Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place (restInstead,
+  as where the plain attack fails its check, l.145) and walks round the solid in it. A solid farther down the
+  lane still ends the Charge in the Wall Stun (l.326; the test of solids.test.ts l.429 stands unchanged).
+- `BossOwn` gains `round` (the turn kept round a solid: +1, -1, 0 none), `roundOf` (that solid's id, -1 none)
+  and `roundTurned` (the ring's wall shut the kept side and it turned, once for that solid).
+
+### A RULE CHANGED, AND THE TESTS THAT MOVED WITH IT
+
+Three tests of solids.test.ts were rewritten, and the reason is a change of the rule, not of the test alone.
+Before J STEER the comment over them read "The walk is slid along a solid's edge and has no feelers
+(BALANCE-feel.md l.331 gives them to the ground enemies) ... The flat side of a Long solid that lies across the
+way is not [walked round]", and two of them asked no more than that the giant met the solid and never stood in
+it. That reading is what held the Ogre for 24,104 ticks. J STEER (the lead's order of 1:15 AM MT, on a boss held by a
+solid) gives the bosses the ground body's walk: l.326 with LR71 stops bosses at solids as it stops ground
+enemies, and l.25 and l.331 say how a stopped ground body goes on. The three now ask MORE than before: never in the solid on any tick, never out
+of the ring, the solid felt, AND the giant comes to the knight. A fourth is new (the kept side shut by the
+ring's wall: it turns once and comes to the knight). No other test was loosened.
+
+### PICKS (2 new, both in src/sim/boss/index.ts)
+
+- `wayRound`: l.331 gives the feelers' length and count and no more. The two feelers leave the body's two
+  sides and run level with the straight way, no longer than the walk left; the body itself is felt for over
+  the same length (a Small prop is narrower than a boss and can stand between its feelers). The nearer free
+  side is the side the solid's middle does not lie on; a tie takes the side the boss entered by. The side is
+  kept until the body, swept straight to where it would stop by the rider, no longer meets that solid. Where
+  the ring's wall holds a step round a solid, it turns to the other side, once for that solid. To undo:
+  answer the straight way.
+- The Charge with no run: one tick of the run at the Charge's pace is the measure. To undo: drop the line.
+
+### MEASURED
+
+- Whole run on e4e80b6 in its own worktree: `npm test` exit 1: 191 files, 2,621 passed, 1 FAILED, 35 skipped;
+  `npm run build` exit 0 (698 files); `npx tsc --noEmit -p .` exit 0.
+- THE ONE RED is not J STEER's: tests/sim/integration/run-wide-block.test.ts, "from the ease's end to the
+  fight's end the whole outer ring lies inside the HUD-clear rectangle" (tick 44682, cut by 0.309 L). It is
+  the red of J RINGSPOT named in the mail of 2:00 AM MT: main's camera does not yet read
+  `own.ringShownOff`, and the bed measures the wall's spot, not the shown one. With the two-file patch of
+  that mail on e4e80b6 (B's camera aim, A's line in tests/sim/integration/ring.ts):
+  `npx vitest run tests/sim/integration`: 10 files, 119 passed, 0 failed, 29 skipped.
+- With B CAMERA merged (scratch, never pushed: e4e80b6 + origin/agent/rider-field 0f2fb0e + A's one line in
+  tests/sim/integration/ring.ts): `npm test` exit 0: 194 files (193 passed, 1 skipped), 2,644 passed, 0
+  failed, 44 skipped; `npm run build` exit 0 (698 files); `npx tsc --noEmit -p .` exit 0.
+- `npx vitest run tests/sim/boss`: 18 files, 167 passed, 0 failed, 2 skipped.
+- The measured stall as a fixture (steer.test.ts, the bed's places): the way to the knight is open after 115
+  ticks, 56 of them walked (a walk once round the solid at the feelers' length: 440); phases entry, rest.
+- The grid (steer.test.ts): the giant and the Ogre; Small, Medium, the Long solid at four angles; its middle
+  on the way and off it by the boss's body to either side; leaned on and walked up to: 72 cases with the way
+  shut at the start; the longest walk round took 21% of a walk once round; never in a solid, never out of the
+  ring, no Wall Stun from a boss that starts against the solid.
+- THE BITES. With `wayRound` answering the straight way: 5 tests fail (the grid, and the four walks of
+  solids.test.ts); the measured stall still passes, in 113 walked ticks, since its places are a little off
+  head on. With the Charge's line dropped: the measured stall is back, the way never open in 36,000 ticks
+  (tell, strike, Wall Stun, for ever), and the grid fails at its first leaning Ogre. Each mend is needed.
+- On the bed's rides (scratch tree: e4e80b6 + the camera patch; the six rides below): no boss stood against a
+  solid for longer than 475 ticks in any of 12 rides (the 475 in a ride with the slide off; 0 in all six
+  rides as shipped). The ride of the finding itself cannot be ridden again: every ride differs from the
+  lock on. So the fixture built from its places is the witness, STATED as such.
+
+### MANAGER: addendum 007 rule 9, one line each (MEASURED on e4e80b6 + the camera patch, scratch, never pushed)
+
+- The six rides (seeds 20261202 and 20261203; the every-tick rider, the far rider, the straight rider).
+  RULE 1 ALONE (the slide switched off): the giant killed in 3 of 6; seconds in a pocket 165.5, 165.7, 0.0,
+  5.9, 0.0, 0.0. In the two rides of 165 s the knight stood in a pocket for 9,815 and 9,819 ticks while the
+  giant rested, took 0 hits and killed it: the safe spot rule 2 is there to close. RULES 1 AND 2: the giant
+  killed in 1 of 6; 0.0 s in a pocket in all six; the five riders that do not kill it die in its fight (19 to
+  20 hits, 0 to 1 of them the giant's own). The table of J T21 below was measured on an older tree (2 of 6 and 3 of 6); both stand as
+  measured, on their trees.
+- The locks that find no spot free of pockets, by field shape. OPEN FIELD: 0. In the rides: 6 locks of 6 found
+  a spot free of pockets. By a sweep of `ringSpot` over the field of each seed (a knight's place every 2 L
+  over 600 L by 600 L, places inside a prop left out): seed 20261202, 87,739 places, the ring slides at
+  50,547, no spot at 0, the farthest slide 3.252 L; seed 20261203, 87,716 places, slides at 50,369, no spot
+  at 0, the farthest slide 3.696 L (the reach is 4 L). WALLED COURTYARD and BRIDGE: UNKNOWN, no such field is
+  built.
+- The walled fields, the locks by the cases of rule 5: UNKNOWN, 0 locks measured. The rules' state holds no
+  map wall and LA1.1 is the Open Field; rule 5 is OWED with the first walled level.
+- The largest gap at a lock between the faint ring as drawn and the locked wall: as given with J RINGSPOT (a
+  fixture: 0.867 L, 7 ticks; the law's most 4 L, 30 ticks, STATED). In the six rides as shipped the ring slid
+  1.009 L (seed 20261202) and 0.115 L (seed 20261203) from the knight's place one tick before the lock.
+
+### J OVER, my half (88532da; not a rev yet)
+
+Addendum 008 rules 3 and 4 are built on my side: `wayOut` lets a knight whose circle lies over the boss's body
+out by the way the rider's module hands it (`ctx.modules.rider.shoveWay?.`, agreed with B; a contract ask is
+with the mapper), takes the ticks of that way from the reach, and checks on from the place where he is clear;
+null from the rider, or no reach left, fails the check (the plain attack, then the rest). tests/sim/boss/
+over.test.ts holds the cases with a way handed in by the test. T21's test of l.145 (the pinned knight) was
+REWRITTEN INTO THE TWO CASES by addendum 008 rule 3 and rule 4: he can ride out, an attack is told and can be
+escaped; he cannot, the rest. That is a change of the rule by the addendum; no other test was loosened.
+
+### NOT DONE
+
+- J OVER as a rev: waits on B SHOVE (`rider.shoveWay` is on no pushed branch at 2:35 AM MT). Owed with it:
+  rule 6's test on the real rider, and rule 8's measures (b) and (c) under MANAGER.
+- Addendum 007 rule 5 (the walled fields), rule 8 (the Runner's ring, a lord's ring): as before.
+- BOSSES P2 (the frame for J2's roles, the Breakers of lands 2 to 8, the giants G2 to G4): after t22.
+
+## J RINGSPOT e183bae (Dec 3, 2026, 2:00 AM MT)
+
+Branch agent/boss, over J T21 0de83a5. Holds origin/main c3d63e1 (addendum 008). Built to kit/addenda/007-a-
+ring-and-the-solids.md and the lead's glide pick of 1:30 AM MT. It moves src/sim/boss/index.ts and
+tests/sim/boss/ringspot.test.ts and adds tests/sim/boss/ringshown.test.ts.
+
+### What it holds
+
+- THE SWITCH ON AGAIN: `RING_SLIDES_OFF_PROPS = true` (rule 2; rule 10's lever). The tests of the slide in a
+  fight run again; the one that stood in for them with the switch off shows as skipped.
+- RULE 2 AND 4 (`ringSpot`, as J WEDGE built it): the two names are read from the data, never typed.
+  `way_out_clear_L` in src/sim/boss/kit.ts (`wayOutClearL: n('way_out_clear_L')`), handed to `ringSpot` by
+  `lockSpot`; `boss_arena_slide_keep_inside_L` by `ctx.data.number` in `lockSpot` and in `glideRing`.
+- RULE 6, THE WALL (`lockSpot`, `warning()`, `move()`): on every tick of the warning `fight.ring.x/y` is the
+  spot the ring would lock at if the warning ended on that tick, taken from the knight's place of that tick
+  and the props near him (`field.solidsNear` where the field gives it, else the state's list). It can jump as
+  he passes a prop. At the lock it locks whole and at once at that tick's spot. No rule reads a gliding
+  number: B's clamp, the entry, the way-out check and the steer read `fight.ring`.
+- RULE 6, THE SHOWN SPOT (`glideRing`; two fields in `fight.own`, the mapper's B12, until CONTRACT 3 carries
+  them). THE LAW, the lead's pick: a fixed length a tick, `knight_ride_speed_L_s x (ring.r -
+  boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L / stepHz`. The contract carries no top
+  speed of the knight for a tick, so the setting stands for it (said in the PICK).
+  - `ringShownOff {x, y}`, never null, is what the CAMERA reads: its aim is `(ring.locked ? ring : knight) +
+    ringShownOff`. Through the warning the offset moves by the length at most toward the would-be spot's
+    offset from the knight; at the lock it is counted from the locked centre; from then it moves by the
+    length toward nothing and rests there. With no prop in reach it is {0, 0} on every tick, so the shown
+    ring is centred on the knight however fast he rides.
+  - `ringShown {x, y}` is what the SCENE reads: the spot of this tick, from the warning's first tick through
+    'dead'. The camera runs before this module in a tick (the rider's step 5), so the spot of a tick is made
+    of the offset the tick before left: it is the camera's own sum of that tick to the last bit. One spot.
+    (The first form, d62006f, made the spot from this tick's offset, and the camera trailed it by one glide
+    step: MEASURED on the bed, a cut of 0.012 L and 0.0038 L in the warning.)
+- WHO READS `fight.ring` (MEASURED: `rg "boss\??\.ring|fight\.ring|ring\.locked" src` outside src/sim/boss and
+  the contract): src/sim/rider/index.ts (the camera l.185 to l.212, the knight's clamp l.533), src/sim/enemies/
+  clip.ts l.21, src/sim/field/index.ts l.533, src/ui/flow.ts l.27, src/scenes/level/model.ts l.230, l.630. So by
+  the lead's point 5 `fight.ring` stays the wall's spot and the drawn spot is the new number.
+
+### MEASURED
+
+- e183bae, in a worktree of its own: `npm test` exit 0, 169 files, 2,253 passed, 0 failed, 35 skipped;
+  `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0. (A first run of it, beside a second heavy run on
+  the same machine, had 1 failed: tests/scenes/level/going.test.ts timed out at 5,000 ms, 5,676 ms taken.
+  Run again alone it passed: the count above.)
+- tests/sim/boss alone: 16 files, 161 passed, 2 skipped.
+- Bite of "the shown spot never steps": with the glide's length made nine times as long the test fails
+  (`expected 0.9996 to be less than or equal to 0.1343`); put back, 4 passed, 1 skipped.
+- THE BED (a scratch merge of e183bae with origin/agent/integration d493141, never pushed):
+  - as it stands: 2 failed, both "from the ease's end to the fight's end the whole outer ring lies inside
+    the HUD-clear rectangle" (run-wide-block tick 42909, run-wide tick 43071): B's camera still closes a slid
+    ring by its catch-up after the lock.
+  - with two changes that are B's and A's (the camera's aim `(ring.locked ? ring : r.pos) + ringShownOff` in
+    src/sim/rider/index.ts; the bed's tests/sim/integration/ring.ts l.171 measuring `own.ringShown` in place
+    of the knight's place and the locked centre): tests/sim/integration 10 files, 0 failed. tests/sim/rider/
+    camera.test.ts then has 5 failed, all "a ring that slid at its lock is closed on by the catch-up rule":
+    the slip is gone, the test is B's to rewrite to the glide. The text of the two changes went to B, F and A
+    by mail at 1:58 AM MT.
+- Rule 9's fourth measure, in a fixture on d62006f (one prop set at the wall `back` ticks before the lock,
+  the knight still; a scratch test, not kept): a Medium prop on the lock's own tick leaves 0.867 L between the
+  shown ring and the locked wall, closed in 7 ticks; one tick before 0.733 L, 6 ticks; five ticks before
+  0.200 L, 2 ticks; a Small prop on the lock's tick 0.417 L, 4 ticks. By the law the most it can be is the
+  whole slide, ring.r - keep = 4 L, closed in 30 ticks (STATED: arithmetic of the named numbers, no ride). In
+  e183bae a jump shows a tick later, so each count is one tick more (STATED). The largest in real rides is
+  NOT MEASURED yet.
+
+### PICKS
+
+One new in src/sim/boss/index.ts: the glide (`glideRing`). Two of J WEDGE's are no longer picks: the switch
+and `ringSpot`'s rule are RULED by addendum 007 (rules 2, 4, 10) and their comments say so.
+
+### NOT DONE
+
+- Rule 5 (the walled fields): OWED. The state holds no map wall and LA1.1 is the Open Field; `ringSpot` takes
+  the props only. The order of rule 5 is written in `ringSpot`'s comment as owed.
+- Rule 7 on a walled field (the entry not counting on the 2 L): the entry walks the whole wall round and takes
+  the first free place boss_entry_min_L from the knight, so it does not need the 2 L; not tested where the
+  knight is less than 2 L inside, since no such lock exists before rule 5.
+- Rule 8: the Runner's ring and a lord's ring are not built here.
+- Rule 9's first three measures (the six rides; the locks with no spot free by field shape; the walled
+  fields' cases).
+- The bed is red with this rev alone (above): it goes green with B's camera read and A's line.
+- J OVER (addendum 008) and J STEER: the next revs.
+
 ## J T21 f45fa88 (Dec 3, 2026, 1:24 AM MT)
 
 Branch agent/boss. One rev for the three things of the lead's ruling of 12:56 AM MT, as changed by his
