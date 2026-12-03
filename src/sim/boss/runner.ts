@@ -342,7 +342,8 @@ export interface RunnerSeams extends BeatSeams {
   pace?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
   /**
    * Asked on every tick it flees with no attack under way and has not left for the gate: while true it
-   * rides on, open.
+   * rides on, open, and begins no attack of its loop (an attack under way when it would tip is played out
+   * first, and it is asked again after).
    */
   tips?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
   /**
@@ -1113,9 +1114,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           const shies = seamsFor(state)?.shies?.(state, ctx, fight, body);
           if (shies) shy(state, ctx, fight, body, shies.openS, shies.coins);
         }
-        if (own.phase === 'run') seek(state, ctx, fight, body);
-        // The land's signature may have it ride on open while it flees (RunnerSeams.tips).
+        // The land's signature may have it ride on open while it flees (RunnerSeams.tips). While it tips it
+        // begins no attack: no tell is taken away and none is begun, so the opening is whole
+        // (LA8-dawnreach-terrace.md l.199 "open ... for as long as it stays on the inner rail").
         const tips = !own.leaving && (own.phase === 'run' || own.phase === 'rest') && seamsFor(state)?.tips?.(state, ctx, fight, body) === true;
+        if (own.phase === 'run' && !tips) seek(state, ctx, fight, body);
         if (tips) {
           own.tipped = true;
           setOpen(state, ctx, fight, true, tick + 1);

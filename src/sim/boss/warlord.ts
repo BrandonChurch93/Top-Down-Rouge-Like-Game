@@ -28,6 +28,11 @@
 //   bag (`banner`); nothing is written on a guard yet. It does not hold while the Warlord is open (l.483).
 // - The guards' hold in the Warlord's own tells (l.485) [`Enemy.holdAttackUntil`]: the tick the hold ends
 //   stands in the bag (`guardsHeldUntil`); nothing is written on a guard yet.
+// - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
+//   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
+//   hold in `guardsHeldUntil`, tick for tick; nothing is written on a guard yet. A guard is the enemies'
+//   body: the contract has no word by which its boss names it a place to walk to or takes its touch away
+//   (asked of the mapper for CONTRACT 4).
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
@@ -41,6 +46,9 @@ import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The word of the standard's body, as a part of the Warlord (role.ts, partName). */
 export const STANDARD = 'standard';
+
+/** The word of the body of a land's placed target (WarlordSeams.clapper), as a part of the Warlord. */
+export const CLAPPER = 'clapper';
 
 /** The key of fight.own this role keeps its state under. */
 export const WARLORD_KEY = 'warlord';
@@ -111,6 +119,19 @@ export interface WarlordSeams extends BeatSeams {
   struck?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, left: number): { openS: number } | null;
   /** The standard stands again: raised by the Warlord, or stood up by a Rise again. */
   raised?(state: State, ctx: Ctx, fight: BossFight): void;
+  /**
+   * Asked on every tick after the walk in: a thing of the land that hangs at a place as a target of the
+   * rider's weapons (LA3-blighted-mire.md l.141, l.142: the clapper of the empty bank). With an answer the
+   * role keeps a body for it (a part of the Warlord, role.ts): a circle of `radiusL` about `at`, a target
+   * while `takes` is true. It has no health of its own: one hit counts, and its bar is filled again after
+   * every hit. Null, or no seam: there is no such body.
+   */
+  clapper?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { at: Vec; radiusL: number; takes: boolean } | null;
+  /**
+   * A weapon of the rider's struck the clapper while it was a target: once for a tick's hits. True when the
+   * hit counts: it is no target again before the next tick's `clapper` says so.
+   */
+  rung?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
 }
 
 interface Card {
@@ -275,6 +296,18 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   hasted: { id: number; until: Tick }[];
   /** The guards hold their attacks and keep their distance before this tick (l.485). */
   guardsHeldUntil: Tick;
+  /**
+   * Where a beat of the land's signature sends the living guards (Beat.guardsTo): they walk there, deal
+   * nothing and begin no attack, from the beat's first tick to the tick the Warlord leaves its beats (a
+   * beat that follows at the same joint holds them on). Null: nowhere.
+   */
+  guardsTo: { x: number; y: number } | null;
+  /**
+   * The land's placed target (WarlordSeams.clapper): the id of its body, -1 while there is none, and the
+   * health the role last saw on it.
+   */
+  clapper: number;
+  clapperHp: number;
   /** Muster Line: where along the row the gap's middle is, from the ring's middle, to the left of the march. */
   gap: number;
   /** Where it walks in this phase. */
@@ -861,6 +894,69 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     part.targetable = up && own.phase !== 'beat' && spec.takes;
   }
 
+  /**
+   * A hit on the land's placed target (WarlordSeams.clapper) since the role last looked: its health is the
+   * count, as the standard's. It has no health of its own: the bar is filled again, and the signature is
+   * told once (`rung`). A frame that kills a body of the boss's whose health is at nothing has rung it all
+   * the same; a new body hangs from the next tick's end.
+   */
+  function ringClapper(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = warlordOwn(fight);
+    const part = own.clapper < 0 ? undefined : enemyById(state, own.clapper);
+    if (!part) return;
+    const hp = part.gone ? 0 : Math.max(0, part.hp);
+    if (hp >= own.clapperHp) return;
+    if (!part.gone) part.hp = own.clapperHp;
+    if (!part.targetable && !part.gone) return;
+    if (seamsFor(state)?.rung?.(state, ctx, fight, body) === true) part.targetable = false;
+  }
+
+  /**
+   * The land's placed target as this tick leaves it: its body is made the first tick the signature answers
+   * (after the walk in), stands where the answer says, and is a target while the answer's `takes` is true.
+   * With no answer it leaves the field, with no kill and no reward.
+   * PICK (LA3-blighted-mire.md l.141, l.142 name a clapper that one hit rings and no health of it; a body of
+   * the field needs some for a weapon to strike it): its bar is the Warlord's own whole health, filled
+   * again after every hit, so that no one hit ends it.
+   */
+  function hangClapper(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = warlordOwn(fight);
+    const spec = own.phase === 'start' ? null : seamsFor(state)?.clapper?.(state, ctx, fight, body) ?? null;
+    let part = own.clapper < 0 ? undefined : enemyById(state, own.clapper);
+    if (!spec) {
+      if (part) fadePart(state, ctx, part);
+      own.clapper = -1;
+      return;
+    }
+    if (!part || part.gone) {
+      part = addPart(state, ctx, body, CLAPPER, spec.at, spec.radiusL, body.maxHp);
+      own.clapper = part.id;
+      own.clapperHp = part.hp;
+    }
+    part.prev.x = part.pos.x;
+    part.prev.y = part.pos.y;
+    part.pos.x = spec.at.x + 0;
+    part.pos.y = spec.at.y + 0;
+    part.radius = spec.radiusL;
+    part.hurtRadius = spec.radiusL;
+    part.targetable = spec.takes;
+  }
+
+  /**
+   * The guards of a beat (Beat.guardsTo): while the Warlord is in its beats and one of them named a place,
+   * the place stands in the bag and the guards' hold runs tick for tick; the tick it leaves its beats both
+   * end. A beat that follows at the same joint and names no place holds them where the last sent them.
+   */
+  function sendGuards(state: State, own: WarlordOwn): void {
+    if (own.phase !== 'beat') {
+      own.guardsTo = null;
+      return;
+    }
+    const to = own.inter?.guardsTo ?? null;
+    if (to) own.guardsTo = { x: to.x, y: to.y };
+    if (own.guardsTo) own.guardsHeldUntil = Math.max(own.guardsHeldUntil, state.clock.tick + 1);
+  }
+
   /** What the body does in its phase on this tick. */
   function act(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
@@ -961,6 +1057,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         passed: [],
         hasted: [],
         guardsHeldUntil: 0,
+        guardsTo: null,
+        clapper: -1,
+        clapperHp: 0,
         gap: 0,
         goal: { x: body.pos.x, y: body.pos.y },
         staggered: false,
@@ -977,6 +1076,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         tidy(state, own);
         // The hits on the standard since the last tick, before anything else of this one.
         tend(state, ctx, fight, body, false);
+        ringClapper(state, ctx, fight, body);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
         const part = own.inter?.part;
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
@@ -997,6 +1097,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       });
       // The standard's body, as the tick left the standard.
       tend(state, ctx, fight, body, true);
+      hangClapper(state, ctx, fight, body);
+      sendGuards(state, own);
     },
 
     /**
@@ -1035,6 +1137,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       body.vel.x = 0;
       body.vel.y = 0;
       tend(state, ctx, fight, body, true);
+      hangClapper(state, ctx, fight, body);
+      sendGuards(state, own);
     },
 
     /**
@@ -1050,6 +1154,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (!mine || mine.gone) return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
       if (body.id === own.standard) tend(state, ctx, fight, mine, false);
+      if (body.id === own.clapper) ringClapper(state, ctx, fight, mine);
     },
 
     /** The Warlord dies: its standard goes with it, with no kill and no reward. */
@@ -1058,6 +1163,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const part = own.standard < 0 ? undefined : enemyById(state, own.standard);
       if (part) fadePart(state, ctx, part);
       own.standard = -1;
+      const clapper = own.clapper < 0 ? undefined : enemyById(state, own.clapper);
+      if (clapper) fadePart(state, ctx, clapper);
+      own.clapper = -1;
     },
   };
 }

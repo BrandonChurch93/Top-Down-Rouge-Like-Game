@@ -49,6 +49,12 @@ export interface Beat {
   face: number | null;
   /** Helpers called at the end of the strike, at the role's own marks, under its cap. */
   helpers: { behaviour: string; count: number } | null;
+  /**
+   * The Warlord's alone (LA3-blighted-mire.md l.141, l.145): from the beat's first tick its living guards
+   * walk to this place, deal nothing and begin no attack, until the beat ends, and a beat that follows it at
+   * the same joint. Null, or left out: the guards go on as they are. Another role does nothing with it.
+   */
+  guardsTo?: Vec | null;
 }
 
 export interface Joint {
@@ -133,6 +139,8 @@ export type Interlude = {
   /** How the loop is taken up: what `next` names begins, or, with `instead`, what follows it. */
   next: string;
   instead: boolean;
+  /** Where a beat sends the Warlord's guards (Beat.guardsTo); null: nowhere. */
+  guardsTo: { x: number; y: number } | null;
 };
 
 /** The part of a role's bag the beats keep. */
@@ -223,7 +231,7 @@ export function beats(host: BeatHost) {
     own.inter = {
       part: 'tell', name: beat.name, began: tick, hazards, neutral, strikeS: beat.strikeS, recoveryS: beat.recoveryS,
       openS: 0, to: null, helpers: beat.helpers ? { behaviour: beat.helpers.behaviour, count: beat.helpers.count } : null,
-      next, instead,
+      next, instead, guardsTo: beat.guardsTo ? { x: beat.guardsTo.x + 0, y: beat.guardsTo.y + 0 } : null,
     };
     own.played[beat.name] = (own.played[beat.name] ?? 0) + 1;
     own.last = beat.name;
@@ -260,7 +268,7 @@ export function beats(host: BeatHost) {
     if (own.inter) spendMarks(state, own.inter);
     const it: Interlude = {
       part: 'come', name: '', began: tick, hazards: [], neutral: [], strikeS: 0, recoveryS: 0, openS,
-      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead,
+      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead, guardsTo: null,
     };
     own.inter = it;
     own.phase = 'beat';

@@ -6,13 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';
-import { ownOf } from '../../../src/sim/boss/role';
+import { PART_FORM, isPart, ownOf, partName } from '../../../src/sim/boss/role';
 import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerSeams } from '../../../src/sim/boss/runner';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
-import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import { CLAPPER, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
 import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -596,6 +596,122 @@ describe('the Warlord\'s own seams', () => {
     expect(laid.every((h) => h.phase === 'spent')).toBe(true);
     expect(own(f).ground).toEqual([]);
   });
+
+  it('clapper, rung: from its first tick after the walk in the land\'s placed target is a part of the Warlord at its place, a target while the answer says so; a hit on it is told once and its bar is full again; with no answer it leaves the field', () => {
+    const spec: { at: Vec; radiusL: number; takes: boolean } = { at: { x: 0, y: 0 }, radiusL: R, takes: true };
+    let hangs = true;
+    let counts = true;
+    let rung = 0;
+    const f = make({
+      clapper: () => (hangs ? spec : null),
+      rung: () => {
+        rung += 1;
+        return counts;
+      },
+    });
+    spec.at = { x: f.fight.ring!.x + R, y: f.fight.ring!.y - R };
+    const parts = () => f.state.enemies.filter((e) => partName(e) === CLAPPER && !e.gone);
+    // None before its first tick after the walk in.
+    expect(own(f).phase).toBe('start');
+    expect(parts()).toEqual([]);
+    tick(f);
+    expect(own(f).phase).not.toBe('start');
+    expect(parts()).toHaveLength(1);
+    const part = parts()[0]!;
+    expect(own(f).clapper).toBe(part.id);
+    expect(part).toMatchObject({ owner: 'boss', form: PART_FORM, body: f.body.body, pos: spec.at, radius: R, hurtRadius: R, targetable: true, contact: false });
+    expect(part.hp).toBe(f.body.maxHp);
+    expect(part.maxHp).toBe(f.body.maxHp);
+    expect(isPart(f.fight, part)).toBe(true);
+    // A hit the role reads off its health on the next tick: told once, the bar full again.
+    part.hp -= 1;
+    tick(f);
+    expect(rung).toBe(1);
+    expect(part.hp).toBe(part.maxHp);
+    expect(part.targetable).toBe(true);
+    tick(f);
+    expect(rung).toBe(1);
+    // A hit the frame hands over on its own tick: told at once, and it is no target for the rest of the tick.
+    part.hp -= 1;
+    f.role.hit!(f.state, f.ctx, f.fight, part, 1);
+    expect(rung).toBe(2);
+    expect(part.hp).toBe(part.maxHp);
+    expect(part.targetable).toBe(false);
+    tick(f);
+    expect(rung).toBe(2);
+    expect(part.targetable).toBe(true);
+    // A hit that does not count leaves it a target.
+    counts = false;
+    part.hp -= 1;
+    f.role.hit!(f.state, f.ctx, f.fight, part, 1);
+    expect(rung).toBe(3);
+    expect(part.targetable).toBe(true);
+    // It moves with the answer, and is no target while the answer says so.
+    spec.at = { x: f.fight.ring!.x - R, y: f.fight.ring!.y + R };
+    spec.takes = false;
+    tick(f);
+    expect(part.pos).toEqual(spec.at);
+    expect(part.targetable).toBe(false);
+    expect(JSON.parse(JSON.stringify(own(f)))).toEqual(own(f));
+    // With no answer it leaves the field, with no kill.
+    hangs = false;
+    tick(f);
+    expect(part.gone).toBe(true);
+    expect(f.calls.removed).toContain(part.id);
+    expect(own(f).clapper).toBe(-1);
+    expect(events(f, 'enemyKilled')).toEqual([]);
+    expect(rung).toBe(3);
+  });
+
+  it('clapper: it goes with the Warlord when it dies, with no kill and no reward', () => {
+    const f = make({ clapper: (_s, _c, fight) => ({ at: { x: fight.ring!.x, y: fight.ring!.y }, radiusL: R, takes: true }) });
+    until(f, () => own(f).clapper >= 0, 'the clapper');
+    const id = own(f).clapper;
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(f.calls.removed).toContain(id);
+    expect(own(f).clapper).toBe(-1);
+    expect(f.calls.xp).toEqual([]);
+    expect(f.calls.chests).toEqual([]);
+  });
+
+  it('a beat\'s guardsTo: from the beat\'s first tick the place stands in the bag and the guards\' hold runs tick for tick, through a beat that follows at the same joint, and both end the tick it leaves its beats', () => {
+    const to = { x: 1, y: 2 };
+    const f = make({
+      beat(_state, _ctx, _fight, body, joint) {
+        if (joint.next !== 'rest' || joint.loop > 0 || joint.last === 'B2') return null;
+        if (joint.last === 'B') return beatOf(body, { name: 'B2', marks: [], instead: false });
+        return beatOf(body, { marks: [], instead: false, guardsTo: to });
+      },
+    });
+    expect(own(f).guardsTo).toBeNull();
+    untilPhase(f, 'beat', 'B');
+    expect(own(f).guards.length).toBeGreaterThan(0);
+    expect(own(f).inter!.guardsTo).toEqual(to);
+    until(f, () => {
+      if (own(f).phase !== 'beat') return true;
+      expect(own(f).guardsTo).toEqual(to);
+      expect(own(f).guardsHeldUntil).toBe(f.state.clock.tick + 1);
+      return false;
+    }, 'the beats\' end');
+    expect(own(f).played['B2']).toBe(1);
+    expect(own(f).phase).toBe('rest');
+    expect(own(f).guardsTo).toBeNull();
+    // The hold ended with the last tick of the beats.
+    expect(own(f).guardsHeldUntil).toBe(f.state.clock.tick);
+    expect(JSON.parse(JSON.stringify(own(f)))).toEqual(own(f));
+  });
+
+  it('a beat\'s guardsTo: a Rise again in the beat ends the walk', () => {
+    const f = make({
+      beat: (_s, _c, _f, body, joint) => (joint.next === 'rest' && joint.last !== 'B' ? beatOf(body, { marks: [], instead: false, guardsTo: { x: 1, y: 2 } }) : null),
+    });
+    untilPhase(f, 'beat', 'B');
+    expect(own(f).guardsTo).not.toBeNull();
+    f.role.rest(f.state, f.ctx, f.fight, f.body, T.open);
+    expect(own(f).guardsTo).toBeNull();
+  });
+
+  it.todo('a beat\'s guardsTo: the living guards walk to the place, their touch deals nothing and they begin no attack (LA3-blighted-mire.md l.141): the hold waits for Enemy.holdAttackUntil (CONTRACT 3), the walk and the touch for a word of the contract by which a boss sends its helpers (asked for CONTRACT 4)');
 });
 
 // ---------------------------------------------------------------------------------------------------
@@ -713,6 +829,28 @@ describe('the Runner\'s own seams', () => {
     expect(f.fight.open).toBe(false);
     expect(own(f).tipped).toBe(false);
     expect(events(f, 'bossOpen').map((e) => (e as { open: boolean }).open)).toEqual([true, false]);
+  });
+
+  it('tips: while it tips it begins no attack of its loop, the rider at its heels; the attack begins when it tips no more', () => {
+    // With no tipping the Caltrop Spill is told after so many ticks of the chase.
+    const g = make({});
+    const plain = run(C, g, () => own(g).phase === 'tell', 'the plain Runner\'s first tell') && g.state.clock.tick;
+    let tips = true;
+    const f = make({ tips: () => tips });
+    const drive = driver(C, f);
+    // Twice as long, tipping: it flees on, open, and tells nothing.
+    for (let i = 0; i < 2 * plain; i++) {
+      drive();
+      tick(f);
+      expect(own(f).phase).toBe('run');
+      expect(own(f).step).toBe(0);
+    }
+    expect(f.fight.open).toBe(true);
+    expect(standing(f)).toEqual([]);
+    tips = false;
+    run(C, f, () => own(f).phase === 'tell', 'the tell after the tipping', drive);
+    expect(own(f).attack).toBe('caltrop');
+    expect(f.fight.open).toBe(false);
   });
 
   it('a beat\'s end spills its coins through the capped spill, and the pace it sets holds to the fight\'s end', () => {
