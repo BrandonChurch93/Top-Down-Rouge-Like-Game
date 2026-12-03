@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
-import { runner, runnerOwn } from '../../../src/sim/boss/runner';
+import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
 import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -790,8 +790,60 @@ describe('the Runner\'s escape (l.542, l.543)', () => {
     expect(own(f).lived).toBe(lived + 9);
   });
 
-  it.todo('the gate unbars in the ring wall and the Runner that got away is taken out, its helpers faded, the ring paid at runner.escape_payout_levels (l.542, l.543): waits for CONTRACT 3 (ring.gates, bossEscaped)');
-  it.todo('it steers round a solid block in its way to the gate, along the wall (l.542): waits for CONTRACT 3 (field.raise, solidsOf)');
+  it('the ring holds its two gates, up and down the screen, both barred (l.540); when the time runs out the one farthest from the knight unbars (l.542), and it is the one the Runner rides for', () => {
+    const f = fixture();
+    const ring = f.fight.ring!;
+    tick(f);
+    expect(ring.gates).toEqual(runnerGates());
+    expect(ring.gates!.map((g) => g.open)).toEqual([false, false]);
+    // Each stands on the wall straight up and straight down from the ring's middle; up is where y is least.
+    const places = ring.gates!.map((g) => ({ x: ring.x + Math.cos(g.dir) * ring.r, y: ring.y + Math.sin(g.dir) * ring.r }));
+    expect(places[0]!.x).toBeCloseTo(ring.x, 9);
+    expect(places[0]!.y).toBeCloseTo(ring.y - ring.r, 9);
+    expect(places[1]!.x).toBeCloseTo(ring.x, 9);
+    expect(places[1]!.y).toBeCloseTo(ring.y + ring.r, 9);
+    reach(f, 'caltrop');
+    expect(ring.gates!.map((g) => g.open)).toEqual([false, false]);
+    // The knight in the lower half: the gate at the top is the farthest.
+    rideTo(f, { x: ring.x, y: ring.y + ring.r / 2 });
+    lastTick(f);
+    until(f, () => own(f).phase === 'gate', 'the ride for the gate');
+    expect(ring.gates!.map((g) => g.open)).toEqual([true, false]);
+    expect(own(f).gate!.x).toBeCloseTo(places[0]!.x, 9);
+    expect(own(f).gate!.y).toBeCloseTo(places[0]!.y, 9);
+    expect(JSON.parse(JSON.stringify(ring.gates))).toEqual(ring.gates);
+
+    const g = fixture();
+    reach(g, 'caltrop');
+    rideTo(g, { x: g.fight.ring!.x, y: g.fight.ring!.y - g.fight.ring!.r / 2 });
+    lastTick(g);
+    until(g, () => own(g).phase === 'gate', 'the ride for the gate');
+    expect(g.fight.ring!.gates!.map((x) => x.open)).toEqual([false, true]);
+  });
+
+  it('the fight says the ticks left before it leaves (the escape bar, l.542): runner.escape_s less the ticks its clock has run; it stands while the Runner cannot be hit (LR63) and is nothing once the time is out', () => {
+    const f = fixture();
+    const whole = f.ctx.ticks(n(f, 'runner.escape_s'));
+    tick(f);
+    expect(f.fight.escapeLeft).toBe(whole - own(f).lived);
+    reach(f, 'caltrop');
+    const left = f.fight.escapeLeft!;
+    expect(left).toBe(whole - own(f).lived);
+    ticks(f, 9);
+    expect(f.fight.escapeLeft).toBe(left - 9);
+    f.body.targetable = false;
+    ticks(f, 9);
+    expect(f.fight.escapeLeft).toBe(left - 9);
+    f.body.targetable = true;
+    lastTick(f);
+    until(f, () => own(f).phase === 'gate', 'the ride for the gate');
+    expect(f.fight.escapeLeft).toBe(0);
+    until(f, () => own(f).phase === 'gone', 'the gate');
+    expect(f.fight.escapeLeft).toBe(0);
+    expect(own(f).escaped).toBe(true);
+  });
+
+  it.todo('it steers round a solid block in its way to the gate, along the wall (l.542): no solid stands in a Runner\'s ring today (kit/addenda/007: a ring locks clear of solid props); waits for a barrier another module lays there');
 });
 
 describe('the Runner\'s gold (l.544, l.545)', () => {
