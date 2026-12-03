@@ -187,6 +187,8 @@ export class SceneModel {
   private used = 0;
   private readonly out: DrawItem[] = [];
   private readonly bodies: Enemy[] = [];
+  /** The items of the bodies that wind up or strike in the picture being listed (their striking parts are laid over the rider). */
+  private readonly winders: DrawItem[] = [];
   /** The danger marks of a picture, in the order they are laid. */
   private readonly marks: Hazard[] = [];
   /** The moment of every body, for a painter of src/world/ (bodies.ts): its steady facing, its last hit, the dead. */
@@ -717,7 +719,7 @@ export class SceneModel {
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
     it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined;
-    it.wind = 0; it.windX = 0; it.windY = 0;
+    it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;
   }
@@ -964,6 +966,8 @@ export class SceneModel {
     // nobody, so the warning is laid on top for as long as it lasts. One key of the sort; easy to undo.
     const bodies = this.bodies;
     bodies.length = 0;
+    const winders = this.winders;
+    winders.length = 0;
     for (const e of state.enemies) if (!e.gone) bodies.push(e);
     bodies.sort((p, q) => winds(p) - winds(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
     for (const e of bodies) {
@@ -1003,6 +1007,7 @@ export class SceneModel {
           it.wind = windShare(act.state, act.since, act.until, now + a);
           it.windX = act.dir.x;
           it.windY = act.dir.y;
+          if (it.wind !== 0) winders.push(it);
         }
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
@@ -1046,6 +1051,27 @@ export class SceneModel {
     }
     if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
     if (rider.hp <= 0) r.flags |= FLAG.down;
+
+    // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second
+    // item of the body, which lays that part alone (table.ts, enemy). Only where the stand-in lays the body:
+    // a painted body's wind-up is its painter's own keys.
+    // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
+    // warning") against game-plan/BALANCE-feel.md l.19 on (the knight is the first thing read): the plan
+    // orders no part of a body over the knight; a warning that lies under him for its whole length warns
+    // nobody, so the striking part alone is laid over him, and under the shots and his weapons' shapes
+    // (the lead's ruling of Dec 3, 2026, 5:40 AM MT). One pass; easy to undo.
+    for (const b of winders) {
+      if (lookFor('enemy', b.look, b.form)) continue;
+      const it = this.item('enemy', b.id, b.x, b.y, b.size);
+      it.look = b.look;
+      it.form = b.form;
+      it.facing = b.facing;
+      it.flags = b.flags & (FLAG.flash | FLAG.untargetable);
+      it.wind = b.wind;
+      it.windX = b.windX;
+      it.windY = b.windY;
+      it.windPart = true;
+    }
 
     // Shots over the rider.
     for (const h of state.hazards) if (h.phase !== 'spent' && isShot(h)) this.hazard(h, now, a, true);

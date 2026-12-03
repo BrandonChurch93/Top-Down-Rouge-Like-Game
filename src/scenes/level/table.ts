@@ -278,13 +278,27 @@ function enemy(it: DrawItem, s: PartSink): void {
   const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
   const flash = (it.flags & FLAG.flash) !== 0;
   const r = it.size;
+  if (it.windPart) {
+    // The second item of a winding body (model.ts): its striking part alone, over the rider. On a dark rim,
+    // as every mass of a body is, so that it stays apart from the pack and from the knight.
+    const w = it.wind;
+    const share = Math.abs(w);
+    const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
+    const px = it.x + it.windX * (by + r * RATIO.windPartAt), py = it.y + it.windY * (by + r * RATIO.windPartAt);
+    const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
+    const turn = Math.atan2(it.windY, it.windX);
+    s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
+    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : look.accent, a);
+    return;
+  }
   shadow(it, s, r);
   mark(it, s, a);
   enemySlow(it, s, a);
   // The wind-up by code (kinds.ts, windShare; the manager's BUILD-24 point 1): through a tell the body is
   // drawn back along the locked aim, off its shadow and its form's mark, which keep the place the rules
   // hold; at the strike it is let go, ahead of its place, and comes back to it by the strike's end. The
-  // striking part, a point of the body's own accent colour ahead of it along the aim, grows as it winds.
+  // striking part, a point of the body's own accent colour ahead of it along the aim, grows as it winds:
+  // it is laid by the body's second item, over the rider (above; model.ts).
   // PICK, game-plan/ENEMIES-animation.md l.29 and l.50: the plan names a regular's layers (the body key and
   // "the striking part") and, for a body with no moving layer, "the code squash and tilt carry the motion";
   // a squash of 8% and a tilt of 8 degrees cannot be read on a stand-in of discs, so the lead's pick stands
@@ -299,13 +313,6 @@ function enemy(it: DrawItem, s: PartSink): void {
   }
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
   if (w !== 0) {
-    // The striking part: on a dark rim, as every mass of a body is, so that it stays apart from the pack.
-    const share = Math.abs(w);
-    const px = it.x + it.windX * r * RATIO.windPartAt, py = it.y + it.windY * r * RATIO.windPartAt;
-    const long = r * RATIO.windPartLong * share, wide = r * RATIO.windPartWide * share;
-    const turn = Math.atan2(it.windY, it.windX);
-    s.add('tri', px, py, long + 2 * r * RATIO.rim, wide + 2 * r * RATIO.rim, turn, COLOUR.rim, a);
-    s.add('tri', px, py, long, wide, turn, flash ? COLOUR.flash : look.accent, a);
     it.x = x;
     it.y = y;
     it.size = r;

@@ -241,6 +241,10 @@ function standInActs(state: State): void {
 
 /** The body whose wind-up the still waits for, by its data id; '' for any. */
 let windBody = '';
+/** True where the ride stops on a tell's first tick with no walking body asked for (the strip of a whole tell); else it stops on the wound-up pose beside a walking one. */
+let windFirst = false;
+/** The body the ride stopped on: the one `windStep` follows. */
+let windId = -1;
 
 /** The clear space the still's two bodies keep from the window's edge, and the most they stand apart, in the walking body's radii: the page's own framing. */
 const WIND_STILL = { edge: 4, apart: 14 } as const;
@@ -266,6 +270,12 @@ function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string
     for (const e of state.enemies) {
       const act = e.act;
       if (!act || act.state !== 'tell' || e.gone || !WIND_UP_FORMS.includes(e.form) || (windBody !== '' && e.body !== windBody) || !inside(state, e.pos.x, e.pos.y, e.radius)) continue;
+      if (windFirst) {
+        // A tell seen on its first tick: the rules write `since` as the tick it began, the page's stand-in as the tick it first saw it.
+        if (state.clock.tick - act.since > 1) continue;
+        pair = { tell: e.id, walk: e.id };
+        return true;
+      }
       if (state.clock.tick - act.since < (act.until - act.since) * WIND_REACHED_SHARE) continue;
       const near = state.enemies.find((o) => o.id !== e.id && o.body === e.body && !o.gone && (!o.act || o.act.state === 'move') && Math.hypot(o.vel.x, o.vel.y) > 0
         && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) < WIND_STILL.apart * e.radius && inside(state, o.pos.x, o.pos.y, o.radius));
@@ -279,12 +289,40 @@ function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string
   const tell = found ? st.enemies.find((e) => e.id === found.tell) : undefined;
   const walk = found ? st.enemies.find((e) => e.id === found.walk) : undefined;
   if (!tell || !walk || !tell.act) return { end: out.end === 'reached' ? 'stepCap' : out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, actBy };
+  windId = tell.id;
   const a = at(st, tell.pos.x, tell.pos.y);
   const b = at(st, walk.pos.x, walk.pos.y);
   return {
     end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, actBy, pxPerL: px(st), enemies: st.enemies.length,
     body: tell.body, form: tell.form, radiusL: tell.radius, card: tell.act.card, tellTicks: tell.act.until - tell.act.since, tellRun: st.clock.tick - tell.act.since,
     dirX: tell.act.dir.x, dirY: tell.act.dir.y, tellX: a.x, tellY: a.y, walkX: b.x, walkY: b.y, walkForm: walk.form, hazardsOfIt: st.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === tell.id).length,
+  };
+}
+
+/**
+ * One more tick of the ride (the rules stepped with the dev rider, the scene ticked), and where the body the
+ * ride stopped on stands on the canvas at the tick's own picture (alpha 0), with what it does: for the strip
+ * of a tell, tick by tick.
+ */
+function windStep(): Record<string, number | string | boolean> {
+  if (!run) throw new Error('windStep: no run is started');
+  const hz = settingNumber('sim_step_hz');
+  rideUntil(run, hz, 1, () => false, (state, events) => { standInActs(state); scene.tick(state, events); });
+  return windNow(run.state);
+}
+
+function windNow(st: State): Record<string, number | string | boolean> {
+  const e = st.enemies.find((o) => o.id === windId);
+  const tick = st.clock.tick;
+  if (!e || e.gone) return { tick, gone: true, state: 'gone', since: 0, until: 0, x: 0, y: 0 };
+  const px = Math.max(width / st.view.w, height / st.view.h);
+  // Alpha 0 is the picture of the tick before's place (the scene draws between `prev` and `pos`); the view is the rules' own.
+  return {
+    tick, gone: false, state: e.act ? e.act.state : 'none', since: e.act ? e.act.since : 0, until: e.act ? e.act.until : 0,
+    x: width / 2 + (e.prev.x - st.view.x) * px, y: height / 2 + (e.prev.y - st.view.y) * px, hp: e.hp, riderHp: st.rider.hp,
+    // How far the knight stands from the body, across and down the screen, in L (the strip keeps a tell he does not stand over).
+    riderDx: st.rider.pos.x - e.pos.x, riderDy: st.rider.pos.y - e.pos.y,
+    hazardsOfIt: st.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === e.id).length,
   };
 }
 
@@ -407,8 +445,15 @@ const sceneDev = {
   startRun,
   rideTo,
   /** The body whose wind-up `rideTo('windUp', ...)` waits for, by its data id; '' for any. */
-  windUpOf(body: string): void {
+  windUpOf(body: string, first = false): void {
     windBody = body;
+    windFirst = first;
+  },
+  /** One more tick of the ride, following the body `rideTo('windUp', ...)` stopped on (the strip of a tell). */
+  windStep,
+  /** The same body as it stands now, with no step. */
+  windNow(): Record<string, number | string | boolean> {
+    return windNow(need());
   },
   /** One picture on the canvas. */
   show(alpha: number, diagnostic: SceneDiagnostic): { parts: number; pool: number; dynamicShapes: number } {

@@ -5,6 +5,12 @@
 //                                                             percent, and the two bodies cut out of it at 400 percent
 //   --windows wide,ipad   only the windows named (wide where none is given)     --seed 2     --from 20
 //   --body enemy_la1_gargoyle_hound   another body than the Boar Raider (any: the first that winds up)
+//   --strip [--tells]      the strip of one whole tell and strike in the first window named, tick by tick: the ride stops
+//                          on a tell's first tick and every tick from there to four past the strike's end is a cell, cut
+//                          about the body's place (the rules' place: the cell does not follow the drawn-back body) at
+//                          200 percent, with the tick's state and count under it. One file, wind-strip-<window>. The
+//                          tell kept is the ride's first that lasts through its strike with its body not hurt in it
+//                          (a hit's white flash hides the wind-up); --tells prints every tell tried.
 // Who wrote the tell is in FACTS.json (`actBy`): `rules` where the rules write Enemy.act, `dev` where the page
 // wrote it from the body's own machine because the main it is built from writes none (dev.ts, standInActs).
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
@@ -31,6 +37,8 @@ const body = typeof a.body === 'string' ? (a.body === 'any' ? '' : a.body) : 'en
 const TIMES = 4;
 const ROOM = 5;
 const OUT = 'out/work/scene/wind';
+// The strip: how many times larger a cell is, the room it keeps about the body in its radii, cells a row, ticks kept past the strike, the most cells, the label's band in px, the most tells tried.
+const STRIP = { times: 2, room: 4.5, columns: 10, after: 4, most: 90, band: 30, tries: 60 };
 const PAGE = '/src/scenes/level/dev/index.html';
 
 const server = await createServer({
@@ -65,6 +73,73 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.sceneDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the dev page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     await page.evaluate(([s]) => window.sceneDev.startRun('computer', s), [seed]);
+    if (a.strip) {
+      // A body the knight fells or hurts in its tell gives no clean strip: the ride goes on to the next tell, up to STRIP.tries of them.
+      let got = null;
+      let strip = null;
+      let tries = 0;
+      while (tries < STRIP.tries) {
+        tries++;
+        got = await page.evaluate(([sec, b]) => { window.sceneDev.windUpOf(b, true); return window.sceneDev.rideTo('windUp', sec); }, [from, body]);
+        if (got.end !== 'reached') break;
+        strip = await page.evaluate(([g, o]) => {
+        const stage = document.getElementById('stage');
+        const half = Math.ceil(o.room * g.radiusL * g.pxPerL);
+        const side = 2 * half * o.times;
+        const cells = [];
+        let now = window.sceneDev.windNow();
+        let past = 0;
+        let attacked = false;
+        while (cells.length < o.most && !now.gone) {
+          window.sceneDev.show(0, 'none');
+          const cell = document.createElement('canvas');
+          cell.width = side;
+          cell.height = side;
+          const c = cell.getContext('2d');
+          c.imageSmoothingEnabled = false;
+          c.drawImage(stage, Math.round(now.x) - half, Math.round(now.y) - half, 2 * half, 2 * half, 0, 0, side, side);
+          cells.push({ cell, ...now });
+          if (now.state === 'tell' || now.state === 'strike') attacked = true;
+          else if (attacked && ++past >= o.after) break;
+          now = window.sceneDev.windStep();
+        }
+        const rows = Math.ceil(cells.length / o.columns);
+        const sheet = document.createElement('canvas');
+        sheet.width = o.columns * side;
+        sheet.height = rows * (side + o.band);
+        const c = sheet.getContext('2d');
+        c.fillStyle = '#101010';
+        c.fillRect(0, 0, sheet.width, sheet.height);
+        c.font = `${o.band - 8}px monospace`;
+        c.textBaseline = 'middle';
+        cells.forEach((k, i) => {
+          const x = (i % o.columns) * side, y = Math.floor(i / o.columns) * (side + o.band);
+          c.drawImage(k.cell, x, y);
+          c.fillStyle = k.state === 'tell' ? '#f0d060' : k.state === 'strike' ? '#ff7060' : '#b0b0b0';
+          const of = k.until - k.since;
+          c.fillText(k.state === 'tell' || k.state === 'strike' ? `${k.state} ${k.tick - k.since + 1}/${of}` : `${k.state}`, x + 4, y + side + o.band / 2);
+        });
+        return { url: sheet.toDataURL('image/png'), cells: cells.map(({ cell, ...rest }) => rest), side, half, whole: !now.gone && past >= o.after && cells.some((k) => k.state === 'strike') };
+        }, [got, STRIP]);
+        const near = Math.min(...strip.cells.map((k) => Math.hypot(k.riderDx, k.riderDy)));
+        const hurt = strip.cells[0].hp - strip.cells[strip.cells.length - 1].hp;
+        if (a.tells) console.log(`wind strip: tell ${tries}: ${Number(got.clockS).toFixed(2)} s, ${strip.cells.length} cells, whole ${strip.whole}, the knight no nearer than ${near.toFixed(2)} L, the body hurt by ${hurt}`);
+        if (strip.whole && hurt === 0) break;
+        strip = null;
+      }
+      if (!got || got.end !== 'reached' || !strip) { failed = true; console.error(`wind strip: ${name}: no whole tell and strike of a body not hurt was reached in ${tries} tells (${got ? got.end : 'no ride'}, ${got ? got.clockS : 0} s, acts by ${got ? got.actBy : 'none'})`); await context.close(); break; }
+      const bytes = pngBytes(strip.url);
+      const file = `${OUT}/wind-strip-${name}.${STILL_KIND}`;
+      writeFileSync(at(file), bytes);
+      const count = (st) => strip.cells.filter((k) => k.state === st).length;
+      const hazardAt = strip.cells.find((k) => k.hazardsOfIt > 0);
+      const stripFacts = { file, sha256: createHash('sha256').update(bytes).digest('hex'), window: name, width, height, seed, percent: STRIP.times * 100, cellPx: strip.side, columns: STRIP.columns, tells: tries, cells: strip.cells.length, tellCells: count('tell'), strikeCells: count('strike'), firstHazardOfIt: hazardAt ? `${hazardAt.state} ${hazardAt.tick - hazardAt.since + 1}` : 'none', ...got, ticks: strip.cells, drawing, browser: version, errors, outside };
+      writeFileSync(at(`${OUT}/STRIP-FACTS.json`), JSON.stringify(stripFacts, null, 2) + '\n');
+      console.log(`wind strip: ${file}  ${name} at ${STRIP.times * 100} percent, tell ${tries} of the ride, ${strip.cells.length} cells of ${strip.side} px, ${STRIP.columns} a row; acts by ${got.actBy}; ${got.body} (${got.form}) from ${Number(got.clockS).toFixed(2)} s; tell ${count('tell')} cells, strike ${count('strike')} cells; first hazard of the body at: ${stripFacts.firstHazardOfIt}; sha256 ${stripFacts.sha256.slice(0, 16)}`);
+      if (errors.length || outside.length) { failed = true; console.error(`wind strip: ${name}: errors ${errors.join(' | ') || 'none'}; outside ${outside.join(' ') || 'none'}`); }
+      await context.close();
+      break;
+    }
     const got = await page.evaluate(([sec, b]) => { window.sceneDev.windUpOf(b); return window.sceneDev.rideTo('windUp', sec); }, [from, body]);
     if (got.end !== 'reached') { failed = true; console.error(`wind still: ${name}: no wound-up regular beside a walking one was reached (${got.end}, ${got.clockS} s, acts by ${got.actBy})`); await context.close(); continue; }
     const shot = await page.evaluate(([g, times, room]) => {
@@ -94,7 +169,7 @@ try {
     if (errors.length || outside.length) { failed = true; console.error(`wind still: ${name}: errors ${errors.join(' | ') || 'none'}; outside ${outside.join(' ') || 'none'}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (!a.strip) writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify(facts, null, 2) + '\n');
 } finally {
   await browser.close();
   await server.close();

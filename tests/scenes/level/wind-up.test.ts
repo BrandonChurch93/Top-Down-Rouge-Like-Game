@@ -13,6 +13,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { RATIO } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
+import { register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
 
@@ -46,6 +47,12 @@ function standIn(it: DrawItem): Part[] {
   const rec = recorder();
   rowOf('enemy').parts(it, rec.sink);
   return rec.parts.map((p) => ({ ...p }));
+}
+
+/** Every living item of a body in the list's order (its own, and its striking part's where it winds up), and the parts they lay. */
+function wholeOf(b: Bed, id: number, alpha: number): { it: DrawItem; items: DrawItem[]; parts: Part[] } {
+  const items = copy(b.model.list(b.state, alpha)).filter((it) => it.kind === 'enemy' && it.id === id && it.deadAt === undefined);
+  return { it: items[0]!, items, parts: items.flatMap((it) => standIn(it)) };
 }
 
 /** One tick of the world with nothing in it but the clock. */
@@ -100,9 +107,9 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
         step(b);
         e.act = tell;
         expect(b.state.clock.tick).toBe(t);
-        const it = itemOf(b, e.id, 0.5);
-        const parts = standIn(it);
-        // Other parts than at `move`: two more (the striking part on its dark rim), and the body off its place.
+        const { it, items, parts } = wholeOf(b, e.id, 0.5);
+        // Other parts than at `move`: two more (the striking part on its dark rim, an item of its own), and the body off its place.
+        expect(items.map((o) => o.windPart)).toEqual([false, true]);
         expect(parts.length).toBe(walking.length + 2);
         expect(parts).not.toEqual(walking);
         // The shadow keeps the place the rules hold the body at.
@@ -126,6 +133,7 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
       e.act = strike;
       const first = itemOf(b, e.id, 0);
       expect(along(standIn(first), first, strike)).toBeCloseTo(first.size * RATIO.windAhead, 12);
+      expect(wholeOf(b, e.id, 0).items.length).toBe(2);
       let ahead = first.size * RATIO.windAhead;
       for (let t = strike.since + 1; t < strike.until; t++) {
         step(b);
@@ -138,8 +146,64 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
       // The recovery: the walking stand-in again, part for part.
       step(b);
       e.act = { state: 'recover', since: strike.until, until: strike.until + TELL, card: HOOK, dir };
-      expect(standIn(itemOf(b, e.id, 0))).toEqual(walking);
+      expect(wholeOf(b, e.id, 0).parts).toEqual(walking);
     }
+  });
+
+  it('lays the striking part as an item of its own over the rider and under the shots and the knight\'s weapons\' shapes: a point on a dark rim ahead of the drawn-back body, and none where a painter lays the body', () => {
+    const b = bed();
+    const tick = b.state.clock.tick;
+    const dir = { x: -Math.SQRT1_2, y: Math.SQRT1_2 };
+    const kinds = (): string[] => b.model.list(b.state, 0).map((it) => (it.kind === 'enemy' && it.windPart ? 'windPart' : it.kind));
+    const before = kinds();
+    expect(before).not.toContain('windPart');
+    // The demo state holds what the part must lie under: a shot and a weapon's shape.
+    expect(before).toContain('shot');
+    expect(before).toContain('shape');
+    b.body.act = { state: 'tell', since: tick - TELL, until: tick + 1, card: HOOK, dir };
+    b.elite.act = { state: 'strike', since: tick, until: tick + STRIKE, card: HOOK, dir };
+    const now = kinds();
+    // Two more items, right after the rider; the list is else as it was but for the bodies' own order.
+    const rider = now.indexOf('rider');
+    expect(now.slice(rider + 1, rider + 3)).toEqual(['windPart', 'windPart']);
+    expect(now.filter((k) => k !== 'windPart')).toEqual(before);
+    expect(now.indexOf('shot')).toBeGreaterThan(rider + 2);
+    expect(now.indexOf('shape')).toBeGreaterThan(rider + 2);
+    for (const [e, at] of [[b.body, -RATIO.windBack], [b.elite, RATIO.windAhead]] as const) {
+      const { it, items } = wholeOf(b, e.id, 0);
+      const part = items[1]!;
+      expect([part.windPart, part.look, part.form, part.x, part.y, part.size, part.wind]).toEqual([true, it.look, it.form, it.x, it.y, it.size, it.wind]);
+      const parts = standIn(part);
+      // The dark rim under the point, both the same shape at the same place, the point inside its rim.
+      expect(parts.map((p) => p.shape)).toEqual(['tri', 'tri']);
+      const [rim, point] = parts as [Part, Part];
+      expect([rim.x, rim.y, rim.rot]).toEqual([point.x, point.y, point.rot]);
+      expect(rim.sx).toBeGreaterThan(point.sx);
+      expect(rim.sy).toBeGreaterThan(point.sy);
+      expect(point.colour).not.toBe(rim.colour);
+      // Ahead of the body as it is drawn (back at a tell's end, ahead at a strike's start), along the aim.
+      const ahead = (point.x - it.x) * dir.x + (point.y - it.y) * dir.y;
+      expect(ahead).toBeCloseTo(it.size * (at + RATIO.windPartAt), 12);
+      expect((point.x - it.x) * dir.y - (point.y - it.y) * dir.x).toBeCloseTo(0, 12);
+      expect(point.rot).toBeCloseTo(Math.atan2(dir.y, dir.x), 12);
+      // The body's own item lays no point: its parts are the walking stand-in's, moved and swollen.
+      expect(standIn(it).filter((p) => p.shape === 'tri').length).toBe(standIn({ ...it, wind: 0 }).filter((p) => p.shape === 'tri').length);
+    }
+    // Where a painter of src/world/ lays the body, the wind-up is the painter's own keys: no second item.
+    const look = itemOf(b, b.body.id, 0).look;
+    register('enemy', look, b.body.form, () => {});
+    try {
+      const painted = wholeOf(b, b.body.id, 0);
+      expect(painted.items.length).toBe(1);
+      expect(painted.it.state).toBe('tell');
+      expect(wholeOf(b, b.elite.id, 0).items.length).toBe(look === itemOf(b, b.elite.id, 0).look && b.elite.form === b.body.form ? 1 : 2);
+    } finally {
+      unregister('enemy', look, b.body.form);
+    }
+    expect(wholeOf(b, b.body.id, 0).items.length).toBe(2);
+    // A giant or a boss in a tell lays none.
+    b.giant.act = { state: 'tell', since: tick - TELL, until: tick + 1, card: HOOK, dir };
+    expect(wholeOf(b, b.giant.id, 0).items.length).toBe(1);
   });
 
   it('lays a body that winds up or strikes after every body that does not, and back in its place by its y once it recovers', () => {

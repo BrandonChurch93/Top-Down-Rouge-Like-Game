@@ -103,10 +103,13 @@ export interface DrawItem {
    * and `until`): the wind-up a stand-in shows by code. `wind` runs from 0 to -1 through a tell (drawn back,
    * `windShare`) and from 1 to 0 through a strike (let go); 0 at every other time and on every other kind.
    * `windX`, `windY`: the locked aim of the attack (Enemy.act.dir).
+   * `windPart`: true on the second item of a winding body, which lays its striking part alone, over the
+   * rider (model.ts); false on the body's own item and on every other kind.
    */
   wind: number;
   windX: number;
   windY: number;
+  windPart: boolean;
 }
 
 export function blankItem(): DrawItem {
@@ -114,7 +117,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, lordRing: undefined,
-    wind: 0, windX: 0, windY: 0,
+    wind: 0, windX: 0, windY: 0, windPart: false,
   };
 }
 
