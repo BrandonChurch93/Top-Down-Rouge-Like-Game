@@ -1,5 +1,77 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ADDENDUM 010: a giant and the rider against its body (Dec 3, 2026, 7:57 AM MT)
+
+Branch agent/boss, on J GIANTS 2 49f641a5. Holds main 717d0290 (merge 5c7cf95f, the addendum's two files under
+kit/addenda/ and nothing else). A rule mover: src/sim/boss/index.ts; kit.ts moves a comment. Tests:
+giant-flanker, giant-charger, giant-heavy, helpers.ts (`tickWithHits`). src/data/MANIFEST.json is not moved.
+
+### What it holds (kit/addenda/010-a-giant-against-its-body.md)
+
+- Rule 1. The When of the Giant Cut-in and of the Giant Ram has no near end: `lungeHolds` reads the row's far
+  end alone, so both hold "from the row's far end down to the touch and nearer". The far end, the run, the
+  lane, the tell and the way-out check at the lock are as they were. The regulars' rows are not mine.
+- Rule 3. The data holds the two near ends only as the cards' words (Pipeline's mail of 7:53 AM MT, MEASURED on
+  DV20 08bb3421). Pipeline lays them in DV21 (t31) as `proseNumber('giant_cut_in_from_L')` and
+  `proseNumber('giant_ram_from_L')`, each with a row of pipeline/OVERRIDES.tsv (1.05 and 1.65 to 0). Until it
+  is on main the boss reads no near end at all; with DV21 the kit reads the two names and the test compares.
+- Rule 4. `beginStep`: on the first tick of the added attack's place the attack starts if its When holds
+  (`tries`); if not, the inherited move is tried there as in its own slot (its range, its run, the way-out
+  check for the mark that would lock) and told with its own full tell; if that cannot start either,
+  `restInstead`: the land's rest stands in the place, then the opening. The place is no slot: no tick of it is
+  a walk, and it is never passed. The inherited slots of addendum 005 stand as built.
+- Rule 6. The four picks on a When's measure (centre to centre) and the pick on the chain's count are the
+  addendum's words now; the pick of `restInstead` on a giant's added attack is rule 4's.
+- PICKS: 7 gone (index.ts 6, kit.ts 1), 1 new, src/sim/boss/index.ts in `beginStep`: rule 4 is read for the
+  Bulwark Slam's place as for the other two, so a rider beyond 4 L, for whom the Shove (2.5 L) cannot start
+  either, meets the land's rest in that place, where the giant walked up and tried before. To undo: one
+  condition.
+
+### MEASURED: rule 8, 300 s each (the tests of "addendum 010, rule 8" in the three giant tests print them)
+
+`npx vitest run tests/sim/boss/giant-flanker.test.ts tests/sim/boss/giant-charger.test.ts
+tests/sim/boss/giant-heavy.test.ts`: 3 files, 57 passed. The rider is the real rider (rider.move, and step 10,
+rider.takeHits, by which the hits are counted as `riderHit`); the test keeps him alive by filling his health
+after each tick. "Stays" rides at the giant and stands where the bodies touch, and never leaves a mark.
+"Stays and steps" does the same and rides each told mark's way out, the place the way-out check counted
+(BossOwn.way), at full speed. "Rides away" is the rider of addendum 005's measure.
+
+| Giant | Rider | Loops | Openings | Inherited told | Added told | Hits on him |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pack Flanker (Gargoyle Hound) | stays | 33 | 33 | 100 Cut-ins | 0 chains | 100 |
+| Pack Flanker | stays and steps | 33 | 33 | 101 Cut-ins | 0 chains | 0 |
+| Pack Flanker | rides away | 28 | 28 | 2 Cut-ins | 29 chains, 87 lanes | 0 |
+| Charger | stays | 26 | 26 | 79 Rams | 0 Wall Breakers | 79 |
+| Charger | stays and steps | 26 | 26 | 79 Rams | 0 Wall Breakers | 0 |
+| Charger | rides away | 18 | 18 | 37 Rams | 18 Wall Breakers | 0 |
+| Heavy | stays | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 102 |
+| Heavy | stays and steps | 33 | 33 | 68 Shoves, and 33 in the Slam's place | 1 Slam | 0 |
+| Heavy | rides away | 32 | 32 | 17 Shoves | 16 Slams, 16 rests in the place | 0 |
+
+- No place of an added attack was passed in any of the nine rides.
+- The rider who only rides away reads as before on the Pack Flanker (28 loops, 28 openings, 29 chains, 87
+  lanes) and on the Charger (18 loops, 37 Rams, 18 Wall Breakers). On the Heavy he does NOT: before, 29 loops,
+  30 Shoves, 29 Slams; now 32 loops, 17 Shoves, 16 Slams and 16 rests in the Slam's place. Reason, STATED:
+  before, the Slam's place was a slot in which the Ogre walked into its 4 L and then told the Slam; by rule 4
+  the place is decided on its first tick, and at that tick he is beyond 4 L in half the loops. That is the new
+  PICK above.
+- Every rush told at the rider who stays and never moves lands (100 of 100, 79 of 79, 102 of 102). Every one
+  is left in time by the way the check counted (0 hits in the three rides).
+- The addendum's UNKNOWN, "the rider whose circle lies over the body, behind the lane's start": not measured
+  apart; the rider's solid body (SOLID_INSIDE) keeps "stays" at the touch, where the lane's start is.
+
+### MEASURED: the rev
+
+- On a scratch at 5c7cf95f (the tip less one comment of index.ts, the new PICK, and this report), `npx vitest
+  run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 181 files passed, 0 failed; 2,764 passed, 0 failed, 39
+  skipped, 18 todo; `npx tsc --noEmit -p .` exit 0; `node tools/plan-values.mjs --check` exit 0;
+  `npm run build` exit 0. The same on the tip: in the rev's mail.
+
+### NOT DONE
+
+- The whole `npm test`. The two near ends as names of the data (DV21). DV20's stand-ins. LA7, LA8.
+
 ## J GIANTS 2: on T29's main, the onShield cure, the 3B line, the signatures of lands 5 and 4 (Dec 3, 2026, 7:42 AM MT)
 
 Branch agent/boss. It takes J GIANTS 57fb7bc4's place and holds all of it. On 57fb7bc4: e53319c8 (onShield),

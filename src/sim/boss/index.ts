@@ -1730,6 +1730,11 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // check: the land's rest stands in the place, and then the opening." The inherited move starts as it
     // does in its own slot, where its whole When holds on this tick (its range, its run and the way-out check
     // for the mark that would lock).
+    // PICK (addendum 010, rule 4 "The place of a giant's added attack", against its part "The fact", "nothing of it
+    // changes here", said of the Giant Heavy and the rider at its body): rule 4 is read for the Bulwark Slam's
+    // place as for the other two. For a rider beyond the Slam's range the Shove, whose range is the nearer,
+    // cannot start either, so the land's rest stands in the place where the giant walked up and tried before.
+    // To undo: keep the slot below for the Giant Heavy (one condition here).
     if (step === LAST_STEP) {
       if (tries(state, ctx, fight, boss, plainOf(own))) return;
       return restInstead(state, ctx, fight);
