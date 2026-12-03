@@ -6,6 +6,35 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### After the lead's mail of 4:25 AM MT on SCREEN ROAD 0b93eedc (no code moved)
+
+- MISSING MOMENT, Main's lock tip: Main is composed in two moments, `early_locked` and `saved`; none shows a
+  locked door pressed. Asked by game-plan/SCREENS-menus.md l.576 ("Selecting a locked entry opens the
+  `tooltip` part with its lock line (`menu.main.codex_lock`, `menu.main.stable_lock`; LR243)", and on the
+  upright phone "a notice plate with no pointer"). Missing: a moment of `main_menu` with the tip open over
+  the Codex and one over the Stable (say `lock_tip_codex`, `lock_tip_stable`), in the four windows. The
+  reducer holds the tip (`MainView.tip`); nothing is drawn by guess.
+- MISSING MOMENT, the Loadout's turn: the Loadout is composed in two moments, `save_a` and `focus_ride_out`,
+  both with the figure as it first stands. Asked by game-plan/GAME-PLAN-settings.md l.295, the table of
+  bindings by screen, the row "Store, Outfitter, Loadout, Stable | Turn the plinth" (45 deg a tap). Missing:
+  a moment of `loadout` with the figure turned (say `turned`), as the Store, the Outfitter and the Stable
+  have none either: on all four the turn is a field of the view and no picture of a turned figure is carried.
+- QUESTION 1 ruled: both doors locked until the app gives `account.doors`; the save's seat names what tells
+  the first boss kill and the first mutation. QUESTION 2 ruled: Level Select opens `world_map`; G moves the app.
+- K1's seam for the Settings with packs on (`settingsLayout(where, family, textPct)`: one of the 51 carried
+  `packs_` files, the restore row's state bound): YES. My binder lays no restore row and needs no change:
+  it finds a row by its setting's label on whatever file it is handed and the Save group holds none, so a
+  `packs_` file leaves the binder as K1 laid it (MEASURED: a test added to tests/ui/binders/settings.test.ts
+  binds every file that holds no row of a setting, the `packs_` files among them, under four views, with
+  its siblings and alone, and each is equal to the file as it came; 14 of 14 in that file pass). The press on `menu.settings.restore` is not the Settings reducer's (in its DEAD list): G hands it on.
+  I had begun the row in the binder (G's cut of 3:39, part 3) and took it out again unpushed; nothing of it
+  is on the branch.
+- MEASURED 4:35 AM MT, for K1 and G (tests/ui/binders/g2-kit.ts `pressable`, the file as composed in its
+  own window): the row `menu.settings.restore` is not a live control on three of the carried files:
+  `packs_restore_answer_sideways_phone_t125`, `packs_restore_answer_sideways_phone_t150`,
+  `packs_save_sideways_phone_t150`; on the other 21 files of `packs_save` and `packs_restore_answer` it is.
+  UNKNOWN why (I did not look further: the list's place of scroll is my guess).
+
 ### 34638bf6 (4:10 to 4:20 AM MT, trial 16): ROAD WHOLE (reducers of Main, the Title, the Land view, the Loadout), the Store's preview places
 
 G's cut of 3:39 AM MT, parts 1 and 2. Holds origin/main 1f6cef35 (T23) and origin/agent/screens 63c54853

@@ -24,6 +24,8 @@ const FILES = carried('settings');
 const ROWS = settingRows();
 const [ON, OFF] = flagWords();
 const DISABLED = 'disabled';
+/** The key of the Save group's row the packs' pages lay (game-plan/PACKS.md section 7): a text key, not words. */
+const RESTORE_ROW = 'menu.settings.restore';
 const HALF = 1 / 2; // the middle of a slider: a place a press lands, not a number of the game
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
 /** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
@@ -146,6 +148,21 @@ describe('the binder of the Settings\' rows', () => {
     }
     // Every row of the plan's table but the hidden one stands in a composed file.
     expect(ROWS.filter((r) => !held.has(r.setting)).map((r) => r.kind)).toEqual(['other']);
+  });
+
+  it('a file that holds no row of a setting (the Save group, with the packs\' row and without) leaves the binder as it came, whatever the view', () => {
+    // The Save group's rows are laid before this binder (the packs' pages lay the restore row's state): none is moved here.
+    const bare = FILES.filter((c) => rowsOn(c.file.elements).length === [].length);
+    expect(bare.length).toBeGreaterThan([].length);
+    expect(bare.some((c) => [...each(c.file.elements)].some((el) => el.text_key === RESTORE_ROW))).toBe(true);
+    const calm = viewOf({ [SHAKE.by]: ON }), other = viewOf({ [NEEDS.by]: NEEDS.choice });
+    for (const c of bare) for (const view of [viewOf({}), calm, other, { ...viewOf({}), calm: true }]) {
+      expect(shown(c, view), c.name).toEqual(c.file.elements);
+      expect(shown(c, view, true), c.name).toEqual(c.file.elements);
+    }
+    // And the row's control is not this reducer's: a press on it is handed on by the app.
+    expect(press(viewOf({}), RESTORE_ROW)).toBeNull();
+    expect(DEAD[RESTORE_ROW]).toBeDefined();
   });
 
   it('bound with the data\'s defaults, a file says what it was composed to say, but for the rows named', () => {
@@ -359,7 +376,7 @@ const DEAD: Record<string, string> = {
   'menu.settings.import': 'the Save group: the frame\'s',
   'menu.settings.delete': 'the Save group: the frame\'s',
   'menu.settings.credits': 'the Save group: the frame\'s',
-  'menu.settings.restore': 'the Save group: the frame\'s',
+  [RESTORE_ROW]: 'the Save group: the frame\'s, by the packs\' pages',
   'menu.save.export_btn': 'the Save group: the frame\'s',
   'menu.save.retry': 'the Save group: the frame\'s',
   'menu.save.take_over': 'the Save group: the frame\'s',
