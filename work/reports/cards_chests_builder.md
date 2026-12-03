@@ -2,6 +2,116 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A (J3), LA3, the Blighted Mire: three signatures. Dec 3, 2026, 3:31 AM MT
+Branch agent/signs-a, rev 1122d96: holds agent/boss-2 09be63f and main fa0ae7a1 (T22).
+
+Files (mine, and nothing else of src/sim/boss/):
+- src/sim/boss/skylord-la3.ts, tests/sim/boss/skylord-la3.test.ts: Feeding Reach, the Mosquito Queen (LA3 l.109 to l.114).
+- src/sim/boss/warlord-la3.ts, tests/sim/boss/warlord-la3.test.ts: Empty-Bank Clapper, the Drowned Bell-Captain (LA3 l.139 to l.145).
+- src/sim/boss/runner-la3.ts, tests/sim/boss/runner-la3.test.ts: Committed Landing, the Toadback Smuggler (LA3 l.167 to l.172).
+
+MEASURED on 1122d96 (the code's rev; the report's own commit changes this file only):
+- npm test exit 0: 245 files, 244 passed, 1 skipped; 3,442 tests passed, 0 failed, 51 skipped, 14 todo.
+- npm run build exit 0; npm run mathcheck exit 0.
+- The three LA3 test files alone (npx vitest run tests/sim/boss/*-la3.test.ts): 3 files, 58 passed, 4 todo.
+- Mutation check (point 9; python3 /tmp/mut/run.py, each number's name swapped for another, each rule's
+  "return null" or "continue" switched off): skylord-la3 12 of 12 caught; runner-la3 8 of 8 caught (a first
+  run: 9, 8 caught, 1 lived: a guard in `shies` that the rule after it already covers; removed); warlord-la3
+  11 of 11 caught. The script does not switch off a "return false": the three such rules of `rung`
+  (warlord-la3.ts) are each held by a named test instead (the window, the range, the second hit). STATED.
+
+The lead's question on LA2 (2:40 AM MT), which guard lived and why none stands: warlord-la2.ts, in `beat`,
+`if (!ring) return null` on `fight.ring`. A boss fight always has its ring (the role lays it before any seam
+is asked), so no test can reach the line and its mutation lived. The guard was removed before a3854b5 (the
+line reads `const ring = fight.ring!`), so the 41st mutation no longer exists: 40 of 40 stand caught. MEASURED
+at a3854b5.
+
+What each gives its role, by the seams (STATED from the files' heads; proved by the tests named above):
+- Feeding Reach: a beat at the joint after the Whine, before the rest: a Hit sector from her body's edge
+  toward the rider (queen.meal.cone_L, cone_deg), a neutral scent circle (scent_L), clearOf the rim and the
+  cone; `beatTick` smells the rider at any strike tick and, with nothing smelt, opens her queen.meal.open_s.
+- Empty-Bank Clapper: after W2 a toll's beat (neutral line to the chosen stand, neutral approach circle of
+  the empty bank's clapper; tell bellcaptain.bank.tell_s, then the window bellcaptain.clapper.window_s as
+  the beat's recovery); on expiry the second toll to the other bank; struck in the window from inside
+  bellcaptain.clapper.range_L, `beatTick` ends the toll, opens him bellcaptain.clapper.open_s and no second
+  toll shows. Through the role: MEASURED, the parts run tell, recovery, tell, recovery with the data's ticks.
+- Committed Landing: at R3's lock the end ring (smuggler.hop.radius_L, a Hit for smuggler.hop.impact_s) and
+  the neutral inside tick; `tick` watches the catch zone (smuggler.hop.catch_range_L) in the standard
+  opening after the ring stops hurting; `shies` then holds him for the rest of smuggler.hop.open_s from the
+  impact. Through the role: MEASURED, open ticks(smuggler.hop.open_s) unbroken from the impact.
+
+PICKS (each a PICK comment with the card's line in its file):
+- skylord-la3.ts: the joint is the first after the Whine before the rest (l.110); the cone's point is on her
+  body's edge toward the rider (l.112); "inside the rim" is the rider's middle, the rim's line inside (l.113).
+- warlord-la3.ts: the stands are the two ends of the ring's level line (l.140); every sequence's first toll
+  points to the first stand, the second to the other (l.140, l.135); the neutral line is one line of no
+  width from the Captain to the stand (l.140); the window is the first toll's recovery and the circle shows
+  from the toll's first tick (l.141); the opposite transfer is held bellcaptain.clapper.window_s too (l.141,
+  l.145); "cannot be reached" is the straight line at the build's riding speed (l.142); "from inside its
+  circle" is the rider's middle (l.142).
+- runner-la3.ts: the ring's middle is the lane's end (l.168); the inside tick is on the ring's rim toward
+  the arena's middle (l.168, l.170); the catch zone is a circle of catch_range_L about the tick (l.170);
+  "arrives" is his middle in the zone on a tick of the standard opening after impact_s (l.170).
+
+NOT DONE (each behind an it.todo, each named under WAITS in its file's head):
+- The Smuggler's end ring as a hazard: the Runner's role does not ask at R3's lock; `landing` is asked of J2
+  (mail 3:13 AM MT). Until then no ring is marked in the game and, by l.171, no special opening is held.
+- The Bell-Captain's guards (walk to the bank, harmless, held) and the clapper as a target with its hit
+  brought to `rung`: asked of J2 in the same mail.
+- `bellcaptain.bank.inset_L` is not in src/data on this tree (asked of the data agent, 3:13 AM MT; answered
+  3:28 AM MT: it is in DV16 d79eb59, not yet on main): the signature takes the distance by hand-in and is off
+  in the game until that rev is on main; then the hand-in goes for the named read. The same rev names the
+  three LA2 numbers (hart.bramble.reach_L, hart.bramble.clear_L, hart.unreachable_max_s): runner-la2.ts
+  reads them when it lands. STATED from the data agent's mail.
+- The clapper's size as a target: no card line gives one (LA3 l.139 to l.142; l.122 and l.125 name the
+  bells, no width in L): the manager's to name, by the lead's rule of 2:30 AM MT; handed in by the test.
+- The Queen's helpers' hold (CONTRACT 3) and her needle's weapon point (data).
+- One merge commit of this branch, a3c61b9 (the merge of agent/boss-2 09be63f), was pushed without the
+  trailer line: pushed work is not rewritten, so it stands; every other commit of mine ends with it. MEASURED:
+  git log --merges --format='%h %(trailers:only)'.
+
+## O55, the loan under the real rules: one new test file. Dec 3, 2026, 2:42 AM MT
+Branch agent/cards-chests, on 1b91a26 (holds main d3960359). Row O55 of work/OWED.md rev 1 (the mapper's mail of 2:40 AM MT).
+
+File: tests/sim/cards/loan.real.test.ts (new; no rule changed, src/ untouched).
+
+What it rides (createSim with buildModules(), the real rider, field and weapons; the hand earned by a gem of a
+level's need under the rider; every ride checked by checkReplay):
+- A3, E1: each of the eight found weapons, lent, is in the run's pool and a legal pick at Ride, takes no slot, and
+  adds nothing else to the pool; not lent and not bought it is not in the pool.
+- B2, E2, E3: on every seed the first hand holds the loan first, a new weapon at the first rank that meets the
+  guarantee, and the handOpened event of that step names it; with no loan no found weapon shows; with the weapon
+  row full the loan is not reserved and no weapon is put out.
+- J15, C2, E4: Reroll leaves the loan in its place, spends one Reroll, changes an unprotected card.
+- E4: Hold reserves it for the next hand (shown held, still new, not owned); Banish (after its confirm) takes it
+  out of this run's legal picks and out of the later hand, its place filled; Skip spends no charge, takes no loan,
+  and the loan is then an ordinary card (a later hand shows it on some seeds, not on all).
+- E2, the pick: one test a found weapon, skipped while the weapon has no file (the registry throws on a pick of
+  it); they start by themselves when the files stand.
+
+MEASURED:
+- npx vitest run tests/sim/cards/loan.real.test.ts: 24 passed, 8 skipped (the eight picks: no found weapon has a file on this tree).
+- Mutation check on src/sim/cards/hand.ts (each run on a changed copy, the file restored after; git status clean of it):
+  5 mutations (the loan not admitted to the pool; not reserved on the first hand; reserved without asking legality;
+  reserved on every hand; not kept by a Reroll), 5 caught, 0 lived.
+- The whole run on this tree (the commit adds the report's own lines after it): npm test exit 0: 193 files passed,
+  2,859 tests passed, 0 failed, 83 skipped, 3 todo (before this file: 192 files, 2,835 passed, 75 skipped).
+  npm run build exit 0. npm run mathcheck exit 0.
+
+NOT DONE, and whose:
+- STATED (rg of src/ for "loan": src/sim/cards/hand.ts, src/sim/contract/types.ts and state.ts only): nothing in
+  src/ reads the reveal schedule (E1) to write RunStart.loan at Ride; createState leaves it null. The tests give
+  the loan in the start, as the contract gives it. Who writes it at Ride is not the cards' (the run's start).
+- E3 (the reveal flag, the Armoury, the Store and Loadout sale, "Weapon revealed" on Results) and E5 (the buy) are
+  the save's and the screens': the sim's part is the handOpened event, held above.
+- E2 "the loan remains eligible later if space opens": no ride frees a weapon slot here (a fusion would); held on
+  the rig only (tests/sim/cards/weights.test.ts).
+- The pick of a loan in a real ride: UNKNOWN until a found weapon has a file (8 tests skipped).
+After it, on agent/cards-chests: the merges of main d8ad8b5b (824ae5a) and fa0ae7a1 (2eb1655). MEASURED on 2eb1655,
+3:16 to 3:23 AM MT: npm test exit 0: 236 files, 235 passed, 1 skipped; 3,371 tests passed, 0 failed, 91 skipped,
+3 todo; npm run build exit 0; npm run mathcheck exit 0. (This section is copied here from that branch's report
+so that both branches' reports agree.)
+
 ## SIGNS A (J3), LA2, the Blackwood Weald: three signatures behind the beat seams. Dec 3, 2026, 2:38 AM MT
 Branch agent/signs-a, cut from origin/agent/boss-2 7e69325, merged with it at 8781c30 (holds main d3960359).
 
