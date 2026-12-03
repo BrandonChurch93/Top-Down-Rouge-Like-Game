@@ -6,7 +6,7 @@
 // It reads the item and the moment and changes nothing; it keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/index';
-import { FLAG, lay, paint, register, unregister } from '../index';
+import { FLAG, frame, lay, paint, register, unregister } from '../index';
 import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from './look';
 import made from './things.json';
 
@@ -35,18 +35,32 @@ const TURN = 2 * Math.PI;
 const SHADOW_RGB = parseInt(made.shadow.rgb.slice(1), 16);
 const SHADOW_FLAT = made.shadow.hL / made.shadow.wL;
 const SHADOW_FEATHER = made.shadow.featherL / made.shadow.hL;
+/** The plan's most opacity, 0 to 1. */
+const SHADOW_ALPHA = made.shadow.alphaPct / PER_CENT;
 /** Each of the steps lays this much, so that all of them together reach the plan's most opacity in the middle. */
-const STEP_ALPHA = 1 - Math.pow(1 - made.shadow.alphaPct / PER_CENT, 1 / SHADOW_STEPS);
+const STEP_ALPHA = 1 - Math.pow(1 - SHADOW_ALPHA, 1 / SHADOW_STEPS);
+
+/**
+ * The soft contact shadow of the pack every land shares (assets-src/body-common/, the bodies' part: a white
+ * ellipse made by code whose alpha falls to nothing at its rim over the plan's feather; the code tints it).
+ */
+export const SHADOW_FRAME = 'body-common/shadow';
 
 /**
  * The contact shadow of a thing `wL` wide, with its middle on the ground pivot: the plan's ellipse, scaled to
- * the thing, in the plan's colour. Its soft edge is laid as steps (the sink has no soft shape): the plan's
- * feather is the same share of the short axis as on a body's shadow, cut into SHADOW_STEPS rings. `rot`: the
- * way its long axis runs (a wall's spine); `alpha`: the share of it that is left (a solid that leaves).
+ * the thing, in the plan's colour. `soft`: it is laid as the one soft-edged frame the bodies stand on (floor
+ * pass 4: one picture, an even fall to the rim), which is so wherever the shared pack stands. Where it does
+ * not (no pack on disk, a test), its soft edge is laid as steps: the plan's feather is the same share of the
+ * short axis as on a body's shadow, cut into SHADOW_STEPS rings. `rot`: the way its long axis runs (a wall's
+ * spine); `alpha`: the share of it that is left (a solid that leaves).
  */
-export function shadowOf(sink: WorldSink, x: number, y: number, wL: number, wide: number, rot = 0, alpha = 1): void {
+export function shadowOf(sink: WorldSink, x: number, y: number, wL: number, wide: number, rot = 0, alpha = 1, soft: boolean = frame(SHADOW_FRAME) !== null): void {
   const rx = 0.5 * wL * wide;
   const ry = rx * SHADOW_FLAT;
+  if (soft) {
+    sink.picture(SHADOW_FRAME, x, y, rx + rx, ry + ry, rot, SHADOW_RGB, SHADOW_ALPHA * alpha);
+    return;
+  }
   const feather = 2 * ry * SHADOW_FEATHER;
   for (let i = 0; i < SHADOW_STEPS; i++) {
     const in_ = SHADOW_STEPS > 1 ? feather * i / (SHADOW_STEPS - 1) : 0;

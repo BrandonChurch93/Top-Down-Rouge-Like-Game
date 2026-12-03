@@ -313,76 +313,76 @@
    "stance": 203.0
   },
   "rally-strike-1": {
-   "sheet": "original/t2_rallystrike.png",
-   "sheetSha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386",
+   "sheet": "original/t3_rallystrike.png",
+   "sheetSha256": "38229acb3895c70fb895e028beae1418496a53879565c647fd5678080e4ab51d",
    "sheetBox": [
-    457,
-    227,
-    842,
-    647
+    427,
+    240,
+    816,
+    701
    ],
-   "factor": 0.84615,
+   "factor": 0.76483,
    "box": [
-    337,
-    325,
-    326,
-    355
+    358,
+    327,
+    298,
+    353
    ],
-   "stance": 163.0
+   "stance": 141.5
   },
   "rally-strike-2": {
-   "sheet": "original/t2_rallystrike.png",
-   "sheetSha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386",
+   "sheet": "original/t3_rallystrike.png",
+   "sheetSha256": "38229acb3895c70fb895e028beae1418496a53879565c647fd5678080e4ab51d",
    "sheetBox": [
-    890,
-    134,
-    1286,
-    647
+    828,
+    144,
+    1211,
+    702
    ],
-   "factor": 0.84615,
+   "factor": 0.76483,
    "box": [
-    332,
-    246,
-    335,
-    434
+    358,
+    253,
+    293,
+    427
    ],
-   "stance": 168.5
+   "stance": 142.0
   },
   "rally-strike-3": {
-   "sheet": "original/t2_rallystrike.png",
-   "sheetSha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386",
+   "sheet": "original/t3_rallystrike.png",
+   "sheetSha256": "38229acb3895c70fb895e028beae1418496a53879565c647fd5678080e4ab51d",
    "sheetBox": [
-    1330,
-    13,
-    1715,
-    647
+    1246,
+    44,
+    1631,
+    702
    ],
-   "factor": 0.84615,
-   "box": [
-    326,
-    144,
-    326,
-    536
-   ],
-   "stance": 174.0
-  },
-  "rally-strike-4": {
-   "sheet": "original/t2_rallystrike.png",
-   "sheetSha256": "50aa8b124c168c1c5bce7a572ed3ddaf010de73a0b6b3064131a6fd695055386",
-   "sheetBox": [
-    1791,
-    214,
-    2121,
-    647
-   ],
-   "factor": 0.84615,
+   "factor": 0.76483,
    "box": [
     354,
-    314,
-    279,
-    366
+    177,
+    294,
+    503
    ],
-   "stance": 146.0
+   "stance": 146.5
+  },
+  "rally-strike-4": {
+   "sheet": "original/t3_rallystrike.png",
+   "sheetSha256": "38229acb3895c70fb895e028beae1418496a53879565c647fd5678080e4ab51d",
+   "sheetBox": [
+    1661,
+    213,
+    2008,
+    701
+   ],
+   "factor": 0.76483,
+   "box": [
+    367,
+    307,
+    265,
+    373
+   ],
+   "stance": 133.0
   },
   "rally-recovery-1": {
    "sheet": "original/t1_rallyrecovery.png",

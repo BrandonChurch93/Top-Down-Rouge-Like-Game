@@ -3,6 +3,70 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 16, LORD PREVIEW, the registry's trial and the reset's branch, Dec 3, 2026, 8:10 AM MT
+
+THE REV: this file's own commit, on 95e9b783 (LORD MARCH). Three things, the first alone is code of the rev.
+
+1. THE PREVIEW'S BEAT AND ITS WAY OUT (asked by the second lords' agent, mail of 7:45 AM MT, with a patch of
+   77 lines over three files of mine; taken as sent, read line by line, the head of beats.ts and a test file
+   added by me). The contract's words: types.ts HazardMark.preview "shown as an outline only and cannot hurt
+   yet ... its owner clears the key when the fill starts"; events.ts "'tell' when its tell starts (for a lane
+   shown as a preview first: when its fill starts); 'preview' when such an outline is first shown". The
+   plan's: ENEMIES-lords.md l.719, R6's later pair is shown from the first moment "so it does not close floor
+   on the first beat".
+   - beats.ts: `StoodMark.preview`; a mark first seen in its tell with `mark.preview === true` says
+     'preview' in the tell's place; a mark that stood as a preview and stands in its tell with the key
+     cleared says 'tell'; a preview cleared on the very tick it goes live says its strike and no tell.
+     The frame only looks: the card sets and clears the key.
+   - frame.ts `answerable`: a laid mark that is a preview yet is left out of the shapes the way-out check
+     counts, until its key is cleared.
+   - No card on this branch sets `mark.preview` (MEASURED: rg "preview" over src/sim/boss/lords finds
+     beats.ts, frame.ts and archon.ts; archon.ts holds the word as the kind of a prop, R6's later pair as it
+     stands today, and sets no key of a hazard's mark), so no beat and no check of a lord on main moves.
+   - tests: beats.test.ts (L2's two lines: what the state shows holds the preview and the tell at its fill);
+     preview.test.ts, new, 6 tests: the four orders of a preview's beats (shown, held, filled, struck, ended;
+     the key false as the key gone; cleared on the live tick; ended as an outline), a plain mark unchanged,
+     `answerable` with a preview over all the reachable ground (true) and with its key cleared (false), a
+     preview beside a filled mark.
+   - FAULTS BY HAND, 3, all red in preview.test.ts: the way-out counts a preview (2 red); a preview says
+     'tell' when first shown (3 red); no tell at the fill (2 red). A fourth, the fill's 'tell' not bound to
+     the tell phase, changes nothing a card can reach (the strike's line catches the live tick first): green,
+     named here so that nobody reads it as proof.
+   - PICKS: 0. L2 lands R6 on it in its own folder; it merges this rev.
+
+2. THE REGISTRY (the lead's question of 7:37 AM MT and order of 7:41 AM MT; no file of mine). MEASURED:
+   - On 95e9b783 (holds main 7fcf9876), a level 10 of each land through `buildModules()`, the clock one tick
+     before the lord's fight, the bed's AwayRider kept alive: LA1.10 to LA8.10, 8 of 8 throw at the first step
+     ("is no fight the boss module holds", src/sim/boss/index.ts `warning`). The module `lords` was imported
+     by no file outside this folder and its tests (rg; git grep on origin/main, agent/boss, agent/boss-2,
+     agent/lords-2).
+   - On a scratch of 95e9b783 with the lead's lead/lords-registry c62d4245 merged (src/sim/index.ts alone):
+     tsc 0; vitest tests/sim, tests/capture, tests/bots, tests/sound, tests/app, tests/scenes, tests/ui,
+     tests/engine-math.test.ts, tests/no-clock.test.ts: 440 files passed, 0 failed; 6,984 passed, 41 skipped,
+     21 todo. LA1.10 to LA8.10: 8 of 8 enter the lord's fight, the ring locks, no throw (on c62d4245 itself,
+     8:00 AM MT, and before on the two-line form of it).
+   - Seed 20261202, LA1.1, cap row computer, the bed's AwayRider('far'), the registry's modules against the
+     same with `boss` of ./boss/index: both ca130a47e6b9fb49, 20,903 steps, death at tick 20883. The lead's
+     own runner (b64e067340dbfbc6, 15,605 steps) is UNKNOWN to me and was not reproduced.
+   - `npm run replay`: exit 1 with and without c62d4245, the same lines: the three committed replays are
+     refused (made on data set c6ca5081..., the tree's is 941f3be4...). Not the swap's; the riders' to record.
+
+3. THE RESET (DV19/DV20: `LordFight.reset`). It compiles only over a tree that holds DV20, and I merge no
+   data branch into agent/lords, so it is its own branch: agent/lords-reset 614ad8d1 = 95e9b783 plus one
+   commit (numbers.ts: `resets: fight.reset !== null`, the pattern RESETS gone; numbers.test.ts: every lord's
+   Fight order against the view). Mailed as LORD RESET at 7:59 AM MT, to be merged after 08bb3421.
+   MEASURED on 95e9b783 + 08bb3421 + the two files: tsc 0; tests/sim/boss/lords, engine-math, no-clock: 44
+   files passed, 658 passed; the sound rows: Vane 27 lines asked, 0 not said; the Warden 27/0; the Baron
+   28/0; the Pharaoh 31/0; "lines no event can say" 0 for each (2 each before: the gates are asked as `|2`,
+   `|3` now). When DV20 is on main, agent/lords merges main and takes that one commit.
+
+MEASURED ON THIS REV'S TREE (8:00 to 8:06 AM MT, my own machine): tsc --noEmit 0. vitest tests/sim/boss,
+tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 108 files passed, 0 failed;
+1,823 passed, 10 skipped, 18 todo. vitest tests/sim/integration, tests/sim/contract, tests/sound: 27 files
+passed, 0 failed; 382 passed, 29 skipped. npm run build: exit 0. The whole npm test: NOT run on this tree.
+
+NOT DONE: the 55 cards' reads beside the plan by a second reader; the whole `npm test` on this tree.
+
 ## Rev 15, LORD MARCH and the 3B line, Dec 3, 2026, 7:40 AM MT
 
 THE REV: the head mailed as LORD MARCH (this file's own commit is that head). Since Rev 14 (6d4e9770):

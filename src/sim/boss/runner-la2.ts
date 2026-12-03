@@ -45,7 +45,7 @@
 //   barrier of the contract yet, so the wall stops nobody until the role does (runner.ts, its own WAITS).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { firstHit, placeFree, solidsOf } from '../contract/index';
-import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -76,9 +76,14 @@ function sideOf(a: Vec, b: Vec, p: Vec): number {
   return cross > 0 ? 1 : cross < 0 ? -1 : 0;
 }
 
-/** The round reach of a mark from its middle: a circle that holds the whole shape. */
-function reachOf(shape: Shape): { at: Vec; r: number } {
+/**
+ * The round reach of a mark from its middle: a circle that holds the whole shape. It takes every shape of the
+ * contract (AnyShape, src/sim/contract/types.ts l.649), so that it stands when Hazard.shape takes the box
+ * (contract 3B): a box's reach is from its middle to a corner (BoxShape: the half-length vector and the half width).
+ */
+function reachOf(shape: AnyShape): { at: Vec; r: number } {
   if (shape.kind === 'circle') return { at: { x: shape.x, y: shape.y }, r: shape.r };
+  if (shape.kind === 'box') return { at: { x: shape.x, y: shape.y }, r: Math.sqrt(shape.hx * shape.hx + shape.hy * shape.hy + shape.w * shape.w) };
   if (shape.kind === 'capsule') {
     const a = { x: shape.x0, y: shape.y0 };
     const b = { x: shape.x1, y: shape.y1 };
