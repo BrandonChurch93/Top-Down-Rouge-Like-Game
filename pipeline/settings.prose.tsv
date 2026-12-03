@@ -1,0 +1,7 @@
+setting	plan_file	pattern	why_this_name
+build_total_size_under_MB	STORES.md	The total size is tracked and stays under <n> MB	PICK: the plan names no setting; tools/hostcheck.mjs holds the built site against the value of this line and finds it by the words size or total in the name
+sprite_sheet_side_max_px	STORES.md	Sprite sheets are <n> px a side at most	PICK: the plan names no setting; tools/hostcheck.mjs finds it by the words sheet or side in the name
+picture_memory_danger_MB	STORES.md	A written ledger of picture memory, with a danger line at about <n> MB	PICK: the plan names no setting; tools/hostcheck.mjs finds it by the words memory or danger in the name
+wallet_gold_max	GAME-PLAN-exact-rules.md	The wallet's bound is seven digits, `<n>`	PICK: the plan names no setting (exact rules H10); the name is the one the saves read (the pick of the saves owner, agent/saves)
+runner.burst_s	ENEMIES-bosses.md	it bursts to Sprint for <n> s, kicking up dust	PICK: the plan names the gap (`runner.burst_every_s`) and gives the burst's length no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings
+runner.helpers_at_s	ENEMIES-bosses.md	let loose at <n> s to run at the rider's flank	PICK: the plan gives the moment the Runner's helpers are let loose no name; the name is the one the boss roles read (the pick of the boss roles owner, agent/boss-roles), beside the plan's own `runner.` settings
