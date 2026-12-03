@@ -6,6 +6,7 @@ import { bind, bossName, fightOf, fightsOf, kindKey, screens } from '../../../sr
 import { clockText, count, each, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
+import { clearLines } from '../../../src/ui/compose';
 import { words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, layout, runState, warn } from './boss_helpers';
 
@@ -35,6 +36,14 @@ describe('the binder of the boss warning', () => {
           expect(shown(elements, 'boss name in capitals')).toBe(fight.card.toUpperCase());
           expect(named(elements, 'boss kind')!.text_key).toBe(kindKey(fight));
           expect(shown(elements, 'boss kind')).toBe(words(kindKey(fight)));
+          // The name is never given a line that reaches the kind word under it.
+          const name = named(elements, 'boss name in capitals')!;
+          const kind = named(elements, 'boss kind')!;
+          const [, top, , height] = name.box as [number, number, number, number];
+          const [, kindTop] = kind.box as [number, number, number, number];
+          const lineHeight = height / name.lines!;
+          if (kindTop > top && kindTop < top + height) expect(clearLines(name, elements) * lineHeight).toBeLessThanOrEqual(Math.max(lineHeight, kindTop - top));
+          else expect(clearLines(name, elements)).toBe(name.lines);
         }
       }
     });

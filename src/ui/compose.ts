@@ -16,7 +16,10 @@ export type Item =
 
 export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean }
 
-export interface Composed { items: Item[]; controls: Control[] }
+/** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
+export interface Scroll { name: string; rect: Rect; over: number; at: number }
+
+export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
 
 export interface ComposeOptions {
   /** A run is on: the layout's own picture of the field (a stand-in of the composing) is left out; the scene is under it. */
@@ -26,6 +29,8 @@ export interface ComposeOptions {
   /** The shown name of an item of the catalogue by the layout's `name_id`. */
   nameOf(id: string): string;
   deviceScale: number;
+  /** How far each list that scrolls has been moved, in pixels, by the list's name; none is at its top. */
+  scroll?: Record<string, number>;
 }
 
 const HEX = 16;
@@ -175,7 +180,9 @@ export function controlId(el: LayoutElement, cards: number): string {
 
 /**
  * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a word or a
- * mark shows when its middle is inside. The list stands at its top: scrolling it is not built (flagged in the report).
+ * mark shows when its middle is inside. A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
+ * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
+ * as it has been scrolled, never past its last row.
  */
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
@@ -194,9 +201,34 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
   items.push(...kept);
 }
 
+/**
+ * The lines a word of the screen may take. A layout's box for a word is as tall as the lines it allows, and on
+ * some screens it reaches under the word set below it (the boss's name over its kind word in the warning's
+ * banner): a text longer than the sample's would be wrapped onto that word. The word is given only the lines
+ * that stand clear of the word below; the painter sets a longer text smaller to fit them, never onto it.
+ * PICK (no line of game-plan/SCREENS-run.md settles a name longer than the sample's in the stand-in face): set
+ * smaller on the sample's lines; the plan's own face may make the rule idle.
+ */
+export function clearLines(el: LayoutElement, siblings: readonly LayoutElement[]): number {
+  const lines = el.lines ?? 1;
+  // Only a word that keeps its size at every text size (a name in capitals, a title): reading text wraps as its box allows.
+  if (lines <= 1 || el.box === undefined || el.size === undefined || el.scales !== false) return lines;
+  const [x, top, width, height] = el.box as [number, number, number, number];
+  let clear = lines;
+  for (const other of siblings) {
+    if (other === el || other.box === undefined || other.size === undefined || other.hidden === true) continue;
+    if (other.text === undefined && other.text_key === undefined && other.name_id === undefined) continue;
+    const [ox, oTop, oWidth] = other.box as [number, number, number, number];
+    if (oTop <= top || oTop >= top + height || ox >= x + width || ox + oWidth <= x) continue;
+    clear = Math.min(clear, Math.max(1, Math.floor((oTop - top) / (height / lines))));
+  }
+  return clear;
+}
+
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean }[] = [];
+  const scrolls: Scroll[] = [];
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
@@ -267,11 +299,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (words !== null && el.size !== undefined) {
         const paint = textPaint(el.style);
         const isControl = el.role !== undefined && el.role !== 'read';
+        // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
+        const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
         items.push({
           kind: 'text', rect, text: words, color: paint.color, sizePx: el.size * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
-          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : el.lines !== undefined && el.lines > 1 && !isControl ? 'top' : 'middle',
-          lines: el.lines ?? 1, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
+          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
+          lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
         });
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
@@ -281,7 +315,20 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       }
     }
     const from = items.length;
+    const foundFrom = found.length;
     for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+    if (el.clip === 'y') {
+      let bottom = rect.y + rect.height;
+      for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
+      // Less than a pixel below the box is the stroke of a face, not a row.
+      const over = Math.max(0, bottom - (rect.y + rect.height));
+      if (over >= 1) {
+        const at = Math.min(over, Math.max(0, options.scroll?.[el.name] ?? 0));
+        for (let i = from; i < items.length; i++) items[i]!.rect = { ...items[i]!.rect, y: items[i]!.rect.y - at };
+        for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
+        scrolls.push({ name: el.name, rect, over, at });
+      }
+    }
     if (el.clip !== undefined && el.clip !== false) cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
   }
 
@@ -291,5 +338,5 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
   const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]! }));
-  return { items, controls };
+  return { items, controls, scrolls };
 }
