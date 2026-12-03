@@ -17,6 +17,7 @@ import { readViews, readBossHelperCaps } from './views.mjs';
 import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
+import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -192,6 +193,42 @@ export function buildData(root, opt = {}) {
     uiProv[name] = { file: p, sha256: sources[p].sha256 };
   }
 
+  // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
+  // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
+  // commit itself (git show <plan.commit>:<path>; a partial clone fetches the one file), so no clone needs a
+  // new line of its sparse set for the data to be made. The file's hash stands in the manifest's sources either
+  // way, and a file of the tree that is not the plan commit's is a fault below. Without git (--no-git), or
+  // when git cannot give the file, the build stops and names the sparse line that brings it.
+  const ofPlanCommitOnly = new Set();
+  const readRecord = (relPath) => {
+    ofPlanCommitOnly.add(relPath);
+    if (fs.existsSync(path.join(root, relPath))) return readSource(relPath);
+    const fault = (why) => new BuildError(`${relPath} is not in this clone and ${why}, so ${config.paths.data} cannot be made whole. In a sparse clone add it to the sparse set: git sparse-checkout add /${relPath}`);
+    if (opt.git === false) throw fault('git is not asked (--no-git)');
+    let buf;
+    try {
+      buf = execFileSync('git', ['show', `${config.plan.commit}:${relPath}`], { cwd: root, maxBuffer: 1 << 28, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, GIT_TERMINAL_PROMPT: '0' } });
+    } catch (e) {
+      throw fault(`git show ${config.plan.commit}:${relPath} failed (${String(e.stderr ?? e.message).trim().split('\n')[0]})`);
+    }
+    sources[relPath] = { sha256: sha256(buf), bytes: buf.length, gitBlob: gitBlobId(buf) };
+    return buf.toString('utf8');
+  };
+  {
+    const cardLines = readRelicCardLines(relics.values.order, words.strings, words.provenance);
+    views.values.relicCardLines = cardLines.value;
+    views.provenance.relicCardLines = cardLines.provenance;
+    views.counts.views++;
+    const sizesWhere = 'pipeline/field-numbers.where.tsv';
+    const record = new Map();
+    const sizes = readFieldNumberSizes((p) => { if (!record.has(p)) record.set(p, readRecord(p)); return record.get(p); }, Object.keys(ui.rules.shapes ?? {}),
+      { path: sizesWhere, text: fs.readFileSync(path.join(root, sizesWhere), 'utf8') });
+    views.values.fieldNumberSizes = sizes.value;
+    views.provenance.fieldNumberSizes = { ...sizes.provenance, sha256: sources[sizes.file].sha256 };
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  }
+
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
   if (opt.git !== false) {
@@ -201,7 +238,7 @@ export function buildData(root, opt = {}) {
     for (const p of Object.keys(sources)) {
       const same = map.get(p) === sources[p].gitBlob;
       sources[p].atPlanCommit = same;
-      if (!same && p.startsWith(`${planDir}/`)) moved.push(p);
+      if (!same && (p.startsWith(`${planDir}/`) || ofPlanCommitOnly.has(p))) moved.push(p);
     }
     if (moved.length) throw new BuildError(`these plan files are not the files of plan.commit ${config.plan.commit}: ${moved.join(', ')}`);
   }

@@ -163,6 +163,76 @@ describe('Pause: the three devices give the same input events', () => {
     expect(key).toBe(touch);
     expect(JSON.parse(key).map((i: { type: string }) => i.type)).toEqual(['pause', 'resume']);
   });
+  it('a stick held from the ride into a hand moves no focus; after it has been at rest a new lean moves it one place (neutral-reset)', () => {
+    const reader = new PadReader();
+    const lean: [number, number] = [1, 0];
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    // The ride: the stick steers and is no intent.
+    expect(reader.read(pad([], lean), true, false).intents).toEqual([]);
+    // A hand opens under the leaning stick: step after step, no focus.
+    for (const _ of Object.keys(PAD)) expect(reader.read(pad([], lean), false, false).intents).toEqual([]);
+    // At rest, then a new lean: one focus, and none while it is held.
+    expect(reader.read(pad(), false, false).intents).toEqual([]);
+    expect(reader.read(pad([], lean), false, false).intents).toEqual(focusRight);
+    expect(reader.read(pad([], lean), false, false).intents).toEqual([]);
+    // The same from a hand into the ride and into the next hand: the lean held through the ride is not a new one.
+    expect(reader.read(pad([], lean), true, false).intents).toEqual([]);
+    expect(reader.read(pad([], lean), false, false).intents).toEqual([]);
+    // A lean that came to rest on the ride is at rest when the screen opens: the next lean is a new one.
+    expect(reader.read(pad(), true, false).intents).toEqual([]);
+    expect(reader.read(pad([], [-1, 0]), false, false).intents).toEqual([{ kind: 'focus', step: -1 }]);
+    // Under the dead zone the stick is at rest.
+    const under = settingNumber('gamepad_deadzone') / 2;
+    expect(reader.read(pad([], [under, 0]), false, false).intents).toEqual([]);
+    expect(reader.read(pad([], lean), false, false).intents).toEqual(focusRight);
+  });
+  it('the D-pad and the buttons as before: held from the ride they are no press on the screen that opens; a fresh press is one; forget() forgets what was held', () => {
+    const reader = new PadReader();
+    const focusRight: Intent[] = [{ kind: 'focus', step: 1 }];
+    // The D-pad steers the ride; held into a hand it moves no focus; let go and pressed, it moves one place.
+    expect(reader.read(pad([PAD.right]), true, false).intents).toEqual([]);
+    expect(reader.read(pad([PAD.right]), false, false).intents).toEqual([]);
+    expect(reader.read(pad(), false, false).intents).toEqual([]);
+    expect(reader.read(pad([PAD.right]), false, false).intents).toEqual(focusRight);
+    expect(reader.read(pad([PAD.right]), false, false).intents).toEqual([]);
+    // A, X, Y, LB and RB held from the ride are no press in the hand.
+    const held = [PAD.a, PAD.x, PAD.y, PAD.lb, PAD.rb];
+    expect(reader.read(pad(held), true, false).intents).toEqual([]);
+    expect(reader.read(pad(held), false, false).intents).toEqual([]);
+    reader.read(pad(), false, false);
+    expect(reader.read(pad([PAD.a]), false, false).intents).toEqual([{ kind: 'confirm' }]);
+    // forget(): what was held is forgotten, the buttons and the stick alike.
+    expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual(focusRight);
+    expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual([]);
+    reader.forget();
+    expect(reader.read(pad([PAD.a], [1, 0]), false, false).intents).toEqual([{ kind: 'confirm' }, ...focusRight]);
+  });
+  it('the focus is read without moving it: peek answers what on() would, and stores nothing', () => {
+    const core = makeCore();
+    toHand(core);
+    const focus = new Focus();
+    const hand = composed(core).controls;
+    const screen = core.screen();
+    // Before any picture or press: the first control that takes a press, and still nothing stored.
+    const first = hand.find((c) => c.enabled && c.id !== 'pause')!.id;
+    expect(focus.peek(screen, hand)).toBe(first);
+    expect(focus.peek(screen, hand)).toBe(first);
+    // Moved one place, peek and on() agree.
+    expect(focus.move(screen, hand, 1)).toBe(true);
+    const second = focus.peek(screen, hand);
+    expect(second).not.toBe(first);
+    expect(focus.on(screen, hand)).toBe(second);
+    // Asked of another screen, peek answers that screen's first control and leaves the focus of this one where it stands.
+    const other = { id: 'pause', moment: 'pause' };
+    const others = [{ id: 'pause', enabled: true }, { id: 'run.pause.resume', enabled: true }, { id: 'run.pause.restart', enabled: true }];
+    expect(focus.peek(other, others)).toBe('run.pause.resume');
+    expect(focus.peek(screen, hand)).toBe(second);
+    expect(focus.on(screen, hand)).toBe(second);
+    // A control that no longer takes a press is not answered.
+    const gone = hand.map((c) => (c.id === second ? { ...c, enabled: false } : c));
+    expect(focus.peek(screen, gone)).toBe(first);
+    expect(focus.peek(screen, [])).toBeNull();
+  });
   it('a key that steers is no intent in live play, and a held key is not read twice by the page\'s rule', () => {
     expect(keyIntent('KeyS', 'ride')).toBeNull();
     expect(keyIntent('KeyS', 'hand')).toEqual({ kind: 'skip' });
