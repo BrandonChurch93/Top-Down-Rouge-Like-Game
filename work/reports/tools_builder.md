@@ -1,5 +1,34 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## PARTS TEST LIMIT (Dec 3, 2026, 4:05 PM MT): a named limit for the tests that run pipeline/parts.mjs
+
+The lead's mail of 3:40 PM MT: tests/tools/parts.test.ts "writes the first run's list by --first-run alone" ran
+7,119 ms against vitest's 5,000 ms in the second boss agent's whole run under load (alone 675 ms, 17 of 17).
+
+- tests/tools/parts.test.ts: `SCRIPT_LIMIT_MS = 60 * 1000`, with its ground in the comment above it, as
+  tests/sim/boss/wayout.test.ts names `SEARCH_LIMIT_MS`. It is handed to the two tests that start
+  pipeline/parts.mjs as a process of its own: the first run's (five starts) and the one of `--state` (three
+  starts), which has the same cause and would be the next to fall. No expect moved.
+- It is a test's time limit, no number of the game; a minute is a time no run came near, so it only keeps a
+  hanging script from holding the whole run.
+- MEASURED on this rev: `npx vitest run tests/tools/parts.test.ts` 1 file, 17 passed, 0 failed; `npx tsc --noEmit` exit 0.
+- No PICK.
+
+### Walk and lands on the two mains since the gate (MEASURED, my machine, niced, nothing beside them)
+
+| main | my sha | build | dist | walk | lands |
+| --- | --- | --- | --- | --- | --- |
+| 3717e06c (T32 and the kit) | ccb0ea0d | exit 0 | 2,911 files, 77,475,610 bytes, sha256 e45e0606c9a212bf... | exit 0, 932 stills, 47 of 47 screens, 4 windows, 0 failed | exit 0, 8 of 8, 3:26:47 to 3:37:52 PM MT |
+| f7c9f80a (T33D) | 924c37b9 | exit 0 | 3,302 files, 93,183,625 bytes, sha256 a96c21a23a1386695bfc498bc06c992f0d064ed9227a6daff918bcdb2329d96c | exit 0, 1,027 stills, 47 of 47 screens, 4 windows, 0 failed | exit 0, 8 of 8, 3:48:00 to 3:57:58 PM MT |
+
+On f7c9f80a's record the gate's WALK line, read by `readWalk` with tools/walk-not-owed.tsv: PASS, 180 of 180
+screens and windows, the 8 not owed each by its row (always 6, until its layout exists 2). Its red control on
+the same record: the list less its last row gives FAIL, 180 of 181; no list gives FAIL, 180 of 188.
+LA7's land ends on victory/victory_unopened_chests, the seven others on victory/victory_first_clear.
+
+NOT DONE: `node tools/playproof.mjs --gate 2` (the nine pairs) on f7c9f80a; the gate again, which waits for
+the main that t34 lands (the lead's order of 3:30 PM MT).
+
 ## GATE T31 (Dec 3, 2026, 3:20 PM MT): the Phase 2 gate, whole, on T31's main
 
 `npm run gate -- --phase 2` on agent/gate 8d4ff261 (GATE ORDER; it holds origin/main 34a176cf, which is
