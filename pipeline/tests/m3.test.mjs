@@ -14,7 +14,7 @@ const FILE_COUNT_LINE = /^(MEASURED Names scan: )\d+( Markdown files in game-pla
 const mask = (text) => text.split('\n').map((l) => l.replace(FILE_COUNT_LINE, '$1N$2N$3')).join('\n');
 
 for (const name of CHECKS) {
-  test(`M3 check script as it stands: check_${name}.py exits 0 and prints its kept output`, () => {
+  test(`M3 check script as it stands: check_${name}.py exits 0 and prints its kept output (one line may differ only in its count of files scanned, and is then printed)`, () => {
     const r = runCheck(name);
     assert.equal(r.status, 0, `check_${name}.py ended with ${r.status}: ${r.stderr.slice(-600)}`);
     if (r.stdout !== r.kept) {
