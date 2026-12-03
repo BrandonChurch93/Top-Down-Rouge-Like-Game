@@ -1,5 +1,65 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J LA7 EDGE: a strike's piece ends a rounding short of the kit's gap (Dec 3, 2026, 10:14 AM MT)
+
+Branch agent/boss, 154a53aa and this report's commit on it. Holds main 261d92f5. A rule mover:
+src/sim/boss/index.ts (quakePieces), with tests/sim/boss/breaker-la7.test.ts. src/data/MANIFEST.json is not
+moved. The order: the lead's mail of 9:51 AM MT (the edges of the tell's and the strike's pieces bit-equal,
+from one made value, and the leaving-out gone from the test).
+
+### What the order met, and what is built
+
+- The order as worded cannot hold in every Quake, on the contract's shapes. A sector holds its edges as
+  `dir` and `halfAngle`, and the rider's own test of it is `|angle - dir| <= halfAngle`: a piece's edge at
+  the kit's gap is bit-equal in two pieces only where the two have the same `dir` and the same `halfAngle`,
+  that is, where they are the same arc. A piece could be cut in two at one made angle so the part beside the
+  gap is the same arc in the tell and in the strike, but only where the gap's edge lies outside the widest
+  wedge the strip cuts (at the stone's far side). Where the edge lies inside that wedge the strike's piece
+  beside the gap runs from the gap's edge to the wedge of its tick, is new on every tick, and can be as thin
+  as nothing: no arc of one made value fits beside it. That case is in the game: the test below finds it with
+  the Boggart 1.2 L from its stone and the rider against the Boggart (the gap's edge 0.204 rad off the
+  strip's line, the widest wedge 0.568 rad).
+- Built instead, in every case: over the strike a piece that the wedge cut ends a rounding (EDGE, 2^-30 of a
+  radian, the frame's own rounding) short of the kit's gap. Its edge lies inside the tell's whatever the
+  last bit of either, so no floor the tell shows clear at the gap's edge is hurt. A band that no wedge cuts
+  (no stone, no strip, the band nearer than the strip's start, a wedge that lies wholly in the gap) is one
+  piece of the same numbers in the tell and in the strike, and keeps the kit's edge to the bit: no Quake of
+  another land moves. What it costs: floor 2^-30 rad wide at the gap's edge (5.6e-9 L at the band's outer
+  edge of 6 L) that the tell shows marked and the strike does not hurt. PICK, in index.ts above quakePieces.
+- breaker-la7.test.ts: the leaving-out is gone (`shownClear` is every place of the grid the tell does not
+  hold); the two stones' readings count the places on the gap's very edge. A new test, a strip whose widest
+  wedge holds an edge of the gap: places within 16 last bits of the angle of each edge of the gap, at every
+  radius of the grid; those the tell shows clear are never held by a live piece on any tick, with the grid's
+  and with `untold`.
+
+### MEASURED
+
+- `nice -n 15 npx vitest run tests/sim/boss tests/sim/integration tests/sim/director tests/sound tests/bots
+  tests/capture tests/scenes tests/engine-math.test.ts tests/no-clock.test.ts` at 154a53aa in a second
+  worktree: 202 files passed; 3,106 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0.
+  `node tools/plan-values.mjs --check` 0. `npm run build` 0 (dist 2,708 files). The whole `npm test` is NOT
+  run by me (the trial's).
+- breaker-la7.test.ts, 28 tests. The readings: Smash stone 67 places of the grid on the gap's very edge that
+  the tell shows clear, none hurt; nearest stone 39, none hurt; the strip on the gap's edge: 8 tell pieces,
+  3,564 places within 16 last bits of the two edges' angles, 2,414 shown clear, none hurt over 60 ticks, 41
+  different pieces ended at an edge of the gap. The other readings are as at fc760147 (overruns 0.186 and
+  0.318 L under 0.188 and 0.323; narrowest clear 1.782 and 1.608 L over 1.781 and 1.606).
+- Mutants (`python3 /tmp/mutants_edge.py`, breaker-la7.test.ts and m9.test.ts): 4 of 4 red: no rounding
+  short (2 tests red: the nearest stone and the new test); a rounding beyond the gap (3); short on one side
+  alone, each side (1 and 2).
+
+### PICKS
+
+1 new (index.ts, quakePieces: the rounding short of the gap). None gone.
+
+### NOT DONE, NOT TESTED
+
+- The cut at one made angle, for the Quakes whose gap's edge lies outside the widest wedge: not built; the
+  rounding covers them. It would add two pieces to those tells and strikes.
+- A real rider's hit at the gap's edge (the tests hold places by the contract's shapes, with the stub rider).
+- Rule 10 (addendum 012) is built and measured on a local branch over DV22 (0012a75e), not pushed: it waits
+  for DV22 on main (the lead's word of 9:45 AM MT). DV21's names in kit.ts wait for T31.
+
 ## J M9: a mark in pieces is held by the floor (Dec 3, 2026, 9:46 AM MT)
 
 Branch agent/boss, ae1932e4 and this report's commit on it. Holds main 261d92f5 (merge ae1932e4, with the trailer). Tests only:
