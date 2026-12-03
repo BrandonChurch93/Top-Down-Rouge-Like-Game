@@ -2,6 +2,12 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 2:37 AM MT, Dec 3: SEAM 2 merged (origin/agent/scene 1af14e7a), the sink's own word of quality
+
+- Merged 1af14e7a (holds d3960359), no conflict. `WorldSink.quality` is now a field of the contract (src/contracts/world.ts l.146), so `paintGround` (src/world/floors/index.ts) reads `sink.quality` with no cast, and else the setting's word as before. The line further down, "`sink.quality` is not in the contract yet", is answered by this: the word is the scene's sink's (F), set by G's `setQuality`; no line of ASKS is owed for it (the mapper's pick of 2:41 AM MT, mine too).
+- FLOOR 2 and PROPS were mailed to the lead on d69d1144 at 2:38 and 2:40 AM MT, each with its sheets.
+SEAM2_RUN
+
 ## 2:36 AM MT, Dec 3: FLOOR 2 (the second pass, by the lead's fresh eye of 2:08 AM MT) and PROPS
 
 The pass ran from 2:13 to 2:36 AM MT (the lead gave 45 minutes at most). Before it: main's trial 21 (d3960359) merged with no conflict, MEASURED on 089329e1: npm test 198 files, 2,704 passed, 0 failed, 34 skipped; tsc 0; build exit 0 (dist 698 files); mailed as ON T21. The floor's signature was mailed to Q1 (R8: the app's one door is Q1's install function in src/world/index.ts): `export function paintFloors(): void`, src/world/floors/index.ts l.29.
