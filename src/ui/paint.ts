@@ -188,21 +188,30 @@ export class ScreenPainter {
     const made: Container[] = [];
     // The part's picture in its place; a glow is a second one of it.
     const picture = (): Container => {
+      // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
+      // it a quarter against the clock, compose.py l.146): the file's left is the read picture's foot, its top the
+      // left, its right the top, its foot the right. The file is laid in its own shape and turned a quarter back
+      // about its top left corner, which lies at the read picture's left foot.
+      const turned = laid.turned === true;
       let part: Container;
+      let foot = laid.height;
       if (laid.kind === 'slices') {
-        const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
-        slices.width = laid.width;
-        slices.height = laid.height;
+        const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
+        const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
+        slices.width = turned ? laid.height : laid.width;
+        slices.height = turned ? laid.width : laid.height;
         slices.scale.set(laid.scale);
+        foot = laid.height * laid.scale;
         part = slices;
       } else {
         const whole = new Sprite(texture);
-        whole.width = laid.width;
-        whole.height = laid.height;
+        whole.width = turned ? laid.height : laid.width;
+        whole.height = turned ? laid.width : laid.height;
         part = whole;
       }
       part.label = laid.part;
-      part.position.set(laid.x, laid.y);
+      part.position.set(laid.x, turned ? laid.y + foot : laid.y);
+      if (turned) part.rotation = -QUARTER_TURN;
       part.alpha = item.alpha;
       return part;
     };

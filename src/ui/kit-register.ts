@@ -23,6 +23,8 @@ export type KitKind = 'frame' | 'plate' | 'piece';
  * is laid whole and has no floor. These are the slicing record's own keys (research/round7/compose/SCHEMA.md).
  * `bleed` is what of the picture lies outside the layout's box (a shadow, a glow): the box is the picture less it.
  * `states` names the part that draws a state of this one (a layout's `state`); a state with no name draws this part.
+ * `turned` (SCHEMA.md l.459): the picture is an upright strip (the scroll bar) and is read lying down, its top at
+ * the left; `size` is the file's own, as every row's, and `caps`, `slice` and `bleed` are of the picture as read.
  */
 export interface KitPart {
   file: string;
@@ -44,6 +46,7 @@ export interface KitPart {
   well?: [number, number, number, number];
   /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
   painted_as?: string;
+  turned?: boolean;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -115,6 +118,7 @@ function faultOf(row: unknown): string | null {
   if (row.kind === 'plate' && !isPair(row.caps)) return 'is a plate with no caps';
   if (row.states !== undefined && !(isObject(row.states) && Object.values(row.states).every((s) => typeof s === 'string'))) return 'gives states that are no names';
   if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
+  if (row.turned !== undefined && typeof row.turned !== 'boolean') return 'is turned by a word that is no yes or no';
   return null;
 }
 
@@ -196,8 +200,8 @@ export interface Piece { part: string; state?: string; pt: number; unit?: number
  */
 export type Laid =
   | { kind: 'stand_in' }
-  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number }
-  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number }
+  | { kind: 'slices'; part: string; address: string; cut: Sides; x: number; y: number; width: number; height: number; scale: number; turned?: true }
+  | { kind: 'whole'; part: string; address: string; x: number; y: number; width: number; height: number; turned?: true }
   | { kind: 'tiles'; part: string; address: string; tiles: FloorTile[] };
 
 const STAND_IN: Laid = { kind: 'stand_in' };
@@ -220,15 +224,18 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
   const { name, row } = hit;
   const address = addressOf(row.file);
   const bleed = row.bleed ?? NO_BLEED;
-  const [w, h] = row.size;
+  // A turned picture is read lying down: its file's height is its width as read. What is laid is told of the
+  // picture as read (its sides, its place and its size); `turned` tells the painter to lay the file a quarter back.
+  const turned = row.turned === true ? { turned: true as const } : {};
+  const [w, h] = row.turned === true ? [row.size[1], row.size[0]] : row.size;
   const innerW = w - bleed.left - bleed.right;
   const innerH = h - bleed.top - bleed.bottom;
   if (row.kind === 'piece') {
-    // A floor used as a part of its own is cropped to the box at its own scale.
+    // A floor used as a part of its own is cropped to the box at its own scale (a field has no top: never turned).
     if (isPlain(row.px_per_pt) && row.px_per_pt > 0) return { kind: 'tiles', part: name, address, tiles: floorTiles(row.size, piece.pt / row.px_per_pt, rect) };
     // Any other piece is laid whole at its own shape, as large as the box holds, centred (the compose tool's `object-fit: contain`).
     const s = Math.min(rect.width / innerW, rect.height / innerH);
-    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s };
+    return { kind: 'whole', part: name, address, x: rect.x + (rect.width - innerW * s) / 2 - bleed.left * s, y: rect.y + (rect.height - innerH * s) / 2 - bleed.top * s, width: w * s, height: h * s, ...turned };
   }
   const frame = row.kind === 'frame' && row.slice !== undefined && row.slice_pt !== undefined;
   const cut: Sides = frame ? row.slice! : { left: row.caps?.[0] ?? 0, top: 0, right: row.caps?.[1] ?? 0, bottom: 0 };
@@ -245,6 +252,7 @@ export function lay(register: KitRegister, piece: Piece | undefined, rect: Rect)
     cut: { left: cut.left + bleed.left, top: cut.top + bleed.top, right: cut.right + bleed.right, bottom: cut.bottom + bleed.bottom },
     x: rect.x - bleed.left * scale, y: rect.y - bleed.top * scale,
     width: rect.width / scale + bleed.left + bleed.right, height: rect.height / scale + bleed.top + bleed.bottom,
+    ...turned,
   };
 }
 
