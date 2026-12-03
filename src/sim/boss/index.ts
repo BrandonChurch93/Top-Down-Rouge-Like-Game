@@ -585,6 +585,14 @@ function arcsLess(half: number, at: number, cut: number): [number, number][] {
  * as wide as the strip at that ring's OUTER edge: the floor it leaves unfilled lies inside the strip
  * everywhere, so no floor the tell shows clear is hurt in the strike, and at a ring's inner edge the mark
  * stands in the strip by the same measure at the most. To undo: with the shape above.
+ * PICK (the same line, "whenever the strip is shown it is drawn from the first frame of the Quake's tell";
+ * the lead's word of Dec 3, 2026, 9:51 AM MT): a sector of the contract holds its edges as `dir` and
+ * `halfAngle`, so a tell's piece and a strike's piece that end at the kit's gap and at two different wedges
+ * make the gap's edge from two sums, a last bit apart, and the strike's piece beside the gap is new on
+ * every tick: no one made value can be its edge. Over the strike a piece that the wedge cut ends a rounding
+ * (EDGE, of a radian) short of the kit's gap, so its edge lies inside the tell's whatever the last bit, and
+ * no floor the tell shows clear at the gap's edge is hurt. A band that no wedge cuts is one piece of the same
+ * numbers in the tell and in the strike, and keeps the kit's edge to the bit. To undo: with the shape above.
  */
 function quakePieces(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: boolean): Shape[] {
   const q = kit.breaker.quake;
@@ -607,7 +615,13 @@ function quakePieces(boss: Enemy, own: BossOwn, kit: Kit, share: number, whole: 
   while (from < outer) {
     const to = whole ? Math.min(outer, from + q.bandL) : outer;
     const cut = asin(Math.min(1, lee.halfL / (whole ? to : from)));
-    for (const [a, b] of arcsLess(half, at, cut)) pieces.push(piece(from, to, a, b));
+    for (const [a, b] of arcsLess(half, at, cut)) {
+      // A piece of the strike that the wedge cut, where it ends at the kit's gap (the PICK above).
+      const short = !whole && !(a === -half && b === half);
+      const a1 = short && a === -half ? a + EDGE : a;
+      const b1 = short && b === half ? b - EDGE : b;
+      if (b1 > a1) pieces.push(piece(from, to, a1, b1));
+    }
     from = to;
   }
   return pieces;
