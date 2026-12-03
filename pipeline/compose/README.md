@@ -85,7 +85,7 @@ and `land_rules` were run again after two cures of `lay.py` (a third root of the
 | hud | 174 | 150 | 24 | 0 |
 | kit_swatch | 3 | 3 | 0 | 0 |
 | land_rules | 84 | 84 | 0 | 0 |
-| land_view | 142 | 82 | 0 | 60 |
+| land_view | 142 | 142 | 0 | 0 |
 | leave_prompt | 24 | 24 | 0 | 0 |
 | level_up | 228 | 168 | 60 | 0 |
 | mount_won | 48 | 24 | 24 | 0 |
@@ -100,16 +100,17 @@ and `land_rules` were run again after two cures of `lay.py` (a third root of the
 | upgrades | 108 | 108 | 0 | 0 |
 | victory | 72 | 72 | 0 | 0 |
 | world_map | 78 | 54 | 24 | 0 |
-| all 35 | 2256 | 1764 | 432 | 60 |
+| all 35 | 2256 | 1824 | 432 | 0 |
 
-`land_view`, 60 differ: in each, the `ref` line alone (MEASURED line by line). The module names its reference
-`/tmp/land_view_ref/UI71-3_m1_c.webp` (screens/land_view.py l.36) and main's files name
-`references/drafts/round-6/clean/...`: the planning's module and the planning's files disagree on main, and no
-root maps one to the other, so the gate says differ and exits 1 for this module. UNKNOWN: by what step the
-planning's files took that form. Nothing of `research/` is changed for it.
+`land_view`, measured again Dec 3, 2026 against origin/main 3717e06c (the module mended on main, `screens/land_view.py`),
+with a copy of the composer whose every file equals main's by hash: 142 files, 142 byte-equal, 0 differ, exit 0
+(the prove began 2:43 PM MT, READ from the output folder's file time). The row above is that count. The other rows
+and the two sums below are the measure of the earlier main and were not run again: on that main `land_view` was
+82 equal and 60 differ, in each the `ref` line alone (the module named `/tmp/land_view_ref/UI71-3_m1_c.webp`, main's
+files `references/drafts/round-6/clean/...`).
 
-Both gates together: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
-root of a path, 60 differ (the `ref` line of `land_view`), 0 not on origin/main.
+Both gates together, on the earlier main: 49 modules, 3913 files rebuilt, 3253 byte-equal, 600 equal but for the
+root of a path, 60 differ (the `ref` line of `land_view`, since mended: see above), 0 not on origin/main.
 
 The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 368 are equal to
 `research/round7/compose/art/CACHE-SHA256.txt` (807 listed), 0 differ, 0 are not listed there.
