@@ -195,6 +195,8 @@ describe('the death of the middle boss', () => {
     expect(f.state.stats.bossKillTicks).toEqual([f.state.clock.tick]);
     const row = f.data.level(f.state.meta.start.level).fights[0]!;
     expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 0, card: row.card, last: false, tick: f.state.clock.tick }]);
+    // The ring is over, told once (the contract's V9).
+    expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight: 0, tick: f.state.clock.tick }]);
     expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
     // Its mark on the ground is spent with it.
     expect(f.state.hazards.every((h) => h.phase === 'spent')).toBe(true);
@@ -249,6 +251,8 @@ describe('the death of the last boss', () => {
     expect(f.state.stats.bossKillTicks).toEqual([f.state.clock.tick]);
     const row = f.data.level(f.state.meta.start.level).fights[1]!;
     expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 1, card: row.card, last: true, tick: f.state.clock.tick }]);
+    // The ring is over, told once (the contract's V9).
+    expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight: 1, tick: f.state.clock.tick }]);
     expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
   });
 

@@ -13,7 +13,7 @@ import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy,
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 import { isPart } from './role';
-import type { Frame, Role, RoleName } from './role';
+import type { Frame, LoopOwn, Role, RoleName } from './role';
 import { breakerSign } from './breaker';
 import type { BreakerSignature } from './breaker';
 import { breakerSigns, rolesOn } from './roles';
@@ -90,6 +90,12 @@ export type BossOwn = {
   roundTurned: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
+  /**
+   * What the fight shows (showFight): the first tick of the phase now running, moved on with `until` by a
+   * freeze that holds it, and the words it was last shown by, so that a new phase is told from the old.
+   */
+  since: Tick;
+  shown: string;
   /**
    * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
    * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
@@ -367,7 +373,7 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   // offset counted from the locked centre from here on and no longer from the knight.
   ring.locked = true;
   own.ringShownOff = { x: own.ringShownOff.x - (ring.x - state.rider.pos.x), y: own.ringShownOff.y - (ring.y - state.rider.pos.y) };
-  ctx.emit({ type: 'ringLocked', fight: fight.fight });
+  ctx.emit({ type: 'ringLocked', fight: fight.fight, ...(fight.role !== undefined ? { role: fight.role } : {}) });
 
   const levelId = state.meta.start.level;
   const row = ctx.data.level(levelId).fights[fight.fight]!;
@@ -1185,7 +1191,7 @@ function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: At
   // A strike is at least one tick long.
   const endAt = liveAt + Math.max(1, ctx.ticks(strikeS));
   const hazard = addHazard(state, {
-    ownerId: boss.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
+    ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
     raw: rawOf(state, ctx, card.class), own: {},
   });
   own.hazard = hazard.id;
@@ -1396,6 +1402,7 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   // The clock of the rest, the recovery or the opening stands for this tick.
   own.until += 1;
   own.from += 1;
+  own.since += 1;
   if (fight.open) fight.openUntil += 1;
   return true;
 }
@@ -1798,9 +1805,8 @@ function gotAway(fight: BossFight, role: Role): boolean {
  * PICK (src/sim/contract/types.ts, Stats "the tick each boss's fight began and the tick it died, in fight
  * order", and "-1 until it happens" of its other ticks): a fight whose boss got away writes -1 where its
  * death would stand, so the two lists stay in step.
- * OWED (CONTRACT 3, the event `bossEscaped`; A's word of Dec 3, 2026, 3:26 AM MT: named on
- * origin/agent/contract-3, not on main): the contract of today has no event for it; the fight ends with the
- * checkpoint `runnerExit` and state.boss gone.
+ * The fight ends with the events `bossEscaped` (the contract's B5: `pos` is where the body left the ring) and
+ * `ringFell` (V9), the checkpoint `runnerExit` and state.boss gone.
  */
 function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const tick = state.clock.tick;
@@ -1818,6 +1824,8 @@ function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   ctx.modules.director.resume(state, ctx);
   state.clock.held = 'none';
   state.boss = null;
+  ctx.emit({ type: 'bossEscaped', fight: fight.fight, card: fight.card, pos: { x: boss.pos.x, y: boss.pos.y } });
+  ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('runnerExit');
 }
 
@@ -1867,6 +1875,8 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
       pos: { ...boss.pos },
     });
     ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: true });
+    ctx.emit({ type: 'ringFell', fight: fight.fight });
+    fight.pose = '';
     ctx.checkpoint('bossDeath');
     return;
   }
@@ -1886,6 +1896,7 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   state.clock.held = 'none';
   state.boss = null;
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: false });
+  ctx.emit({ type: 'ringFell', fight: fight.fight });
   ctx.checkpoint('bossDeath');
 }
 
@@ -1921,6 +1932,109 @@ function roleFor(state: State, ctx: Ctx, fight: BossFight): Role | null {
 /** The parts of this fight's boss that stand on the field (role.ts, isPart). */
 function partsOf(state: State, fight: BossFight): Enemy[] {
   return state.enemies.filter((e) => !e.gone && isPart(fight, e));
+}
+
+// ---------------------------------------------------------------------------------------------------
+// What the fight shows (CONTRACT 3: B7, B11, B12, E15; kit/REQUESTS.md, R19)
+
+/**
+ * The fight's role word (the contract's B7, BossFight.role): 'giant' for a giant, 'boss' for a boss of the
+ * six roles; a lord's frame writes 'lord'.
+ * PICK (src/sim/contract/types.ts, BossFight.role "an open word its owner gives ('giant', 'breaker', a lord
+ * fills 'lord')", against the lead's order of Dec 3, 2026, 4:03 AM MT, "fight.role written (giant, boss,
+ * lord)"): the order's three words. Which of the six roles a boss plays is on its body already (Enemy.role,
+ * the row's own word), so nothing is lost. To undo: the row's role word here.
+ */
+function fightRole(row: { giantOf?: string[] }): string {
+  return row.giantOf !== undefined ? 'giant' : 'boss';
+}
+
+/** The state of EnemyAct a phase of the loop reads as: a Wall Stun is a recovery; every other phase is no attack. */
+function actState(phase: string): 'move' | 'tell' | 'strike' | 'recover' {
+  if (phase === 'tell' || phase === 'strike') return phase;
+  return phase === 'recovery' || phase === 'wallStun' ? 'recover' : 'move';
+}
+
+/**
+ * Writes what the scene reads of the fight, on every tick after the loop has run and at a Rise again, so
+ * that it need not read `own`:
+ *  - BossFight.ringShown and ringShownOff (B12), as glideRing left them. They stay in `own` as well while
+ *    the camera reads them there (src/sim/rider/index.ts); OWED: that copy goes when the camera reads the fight's.
+ *  - BossFight.pose (B11): '' through the warning and from the death on. For a giant and the Breaker the
+ *    words are this file's phases: 'entry', 'approach', 'tell', 'strike', 'recovery', 'rest', 'opening',
+ *    'wallStun'; through an opening a signature earned its own word ('wrongFoot' in land 1, 'graftSplit' in
+ *    land 2, 'earned' where it names none) and through a signature's own beat its word ('graft' in land 2,
+ *    'sign' where it names none). For a role of the kit: 'entry', then the phase word of the role's own bag
+ *    (role.ts, LoopOwn.phase), which its builder lists.
+ *  - Enemy.act on the fight's body (E15): `state` is 'tell', 'strike' and 'recover' in those phases (a Wall
+ *    Stun is a recovery) and 'move' in every other; `since` is the first tick of the phase now running and
+ *    `until` the tick it ends, both moved on by a freeze that holds it (LR67); `card` is the attack's code as
+ *    Hazard.card holds it, '' in a phase of no attack; `dir` is the way the body faces, the locked aim of
+ *    its last tell.
+ * PICK (the contract's E15 names `since` and `until` for a state of an attack and nothing for 'move'; F's ask
+ * of Dec 3, 2026, 4:03 AM MT, "since, until of the pose now running"): in a phase of no attack they are that
+ * phase's own, so a rest, an opening and an entry can be drawn by their share played. A giant walking up has
+ * no end: its `until` is the tick its inherited slot closes.
+ * PICK (a role's bag carries no card code yet): the frame reads `card` of the role's bag where its builder
+ * writes one and '' where not. OWED by the roles: LoopOwn.card.
+ */
+function showFight(state: State, ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  fight.ringShown = { x: own.ringShown.x, y: own.ringShown.y };
+  fight.ringShownOff = { x: own.ringShownOff.x, y: own.ringShownOff.y };
+  const body = fight.stage === 'fight' ? enemyById(state, fight.enemyId) : undefined;
+  if (!body || body.gone) {
+    fight.pose = '';
+    return;
+  }
+  const role = roleFor(state, ctx, fight);
+  if (role && own.phase === 'role') {
+    const bag = fight.own[role.key] as unknown as LoopOwn & { card?: string };
+    fight.pose = bag.phase;
+    body.act = { state: actState(bag.phase), since: bag.from, until: bag.until, card: bag.card ?? '', dir: unitOf(bag.aim) };
+    return;
+  }
+  const sign = own.phase === 'earned' || own.phase === 'sign' ? signOf(state)?.seams.poses : undefined;
+  const pose = own.phase === 'earned' ? sign?.earned ?? 'earned' : own.phase === 'sign' ? sign?.beat ?? 'sign' : own.phase;
+  // A new phase is told by its words: the phase, its attack, and the run of a Twin Charge. A Rise again
+  // empties them (boss.rest), so that a rest laid over a rest begins anew.
+  const words = `${own.phase} ${own.attack} ${own.run}`;
+  if (own.shown !== words) {
+    own.shown = words;
+    own.since = state.clock.tick;
+  }
+  const act = actState(own.phase);
+  fight.pose = pose;
+  body.act = {
+    state: act, since: own.since, until: own.until,
+    card: act !== 'move' && own.attack !== '' ? attackOf(kitFor(state, ctx), own.attack).code : '',
+    dir: unitOf(own.face),
+  };
+}
+
+/** One tick of the fight: the warning's, then the loop's. */
+function play(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (!fight || fight.stage === 'dead') return;
+  const own = bossOwn(fight);
+  const tick = state.clock.tick;
+  if (fight.stage === 'warning') {
+    const ring = fight.ring!;
+    const spot = lockSpot(state, ctx, ring.r);
+    ring.x = spot.x;
+    ring.y = spot.y;
+    glideRing(state, ctx, fight);
+    if (!own.cleared && tick >= own.clearAt) {
+      own.cleared = true;
+      clearField(state, ctx);
+    }
+    if (tick >= fight.warningUntil) startFight(state, ctx, fight);
+    return;
+  }
+  glideRing(state, ctx, fight);
+  const body = enemyById(state, fight.enemyId);
+  if (!body || body.gone) return;
+  runLoop(state, ctx, fight, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1979,6 +2093,8 @@ export const boss: BossModule = {
       roundOf: -1,
       roundTurned: false,
       unheld: 0,
+      since: tick,
+      shown: '',
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
@@ -1997,8 +2113,12 @@ export const boss: BossModule = {
       open: false,
       openUntil: 0,
       own,
+      role: fightRole(row.row),
+      pose: '',
+      ringShown: { x: own.ringShown.x, y: own.ringShown.y },
+      ringShownOff: { x: own.ringShownOff.x, y: own.ringShownOff.y },
     };
-    ctx.emit({ type: 'bossWarning', fight: index, card: row.card });
+    ctx.emit({ type: 'bossWarning', fight: index, card: row.card, role: fightRole(row.row) });
     // The elites withdraw on the warning's first tick (the manager's ruling of Dec 2, 2026, 11:57 PM MT, on
     // ENEMIES-elites.md l.19 "The instant a boss or lord boss_warning_s 3.00 s warning begins ... every living
     // elite halts ... and withdraws", ENEMIES-behaviours.md l.697 and the contract's word at
@@ -2009,27 +2129,9 @@ export const boss: BossModule = {
   },
 
   move(state, ctx) {
-    const fight = state.boss;
-    if (!fight || fight.stage === 'dead') return;
-    const own = bossOwn(fight);
-    const tick = state.clock.tick;
-    if (fight.stage === 'warning') {
-      const ring = fight.ring!;
-      const spot = lockSpot(state, ctx, ring.r);
-      ring.x = spot.x;
-      ring.y = spot.y;
-      glideRing(state, ctx, fight);
-      if (!own.cleared && tick >= own.clearAt) {
-        own.cleared = true;
-        clearField(state, ctx);
-      }
-      if (tick >= fight.warningUntil) startFight(state, ctx, fight);
-      return;
-    }
-    glideRing(state, ctx, fight);
-    const body = enemyById(state, fight.enemyId);
-    if (!body || body.gone) return;
-    runLoop(state, ctx, fight, body);
+    play(state, ctx);
+    // What the fight shows is written last, from what the tick left (showFight).
+    if (state.boss) showFight(state, ctx, state.boss);
   },
 
   damage(state, ctx, enemy, hit): EnemyHitResult {
@@ -2096,6 +2198,7 @@ export const boss: BossModule = {
     if (role) {
       own.rose = true;
       role.rest(state, ctx, fight, body, seconds);
+      showFight(state, ctx, fight);
       return;
     }
     const tick = state.clock.tick;
@@ -2113,5 +2216,7 @@ export const boss: BossModule = {
     if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);
     body.vel.x = 0;
     body.vel.y = 0;
+    own.shown = '';
+    showFight(state, ctx, fight);
   },
 };

@@ -5,7 +5,7 @@
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
 import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
 import type { BossOwn, BossPhase } from '../../../src/sim/boss/index';
@@ -320,9 +320,17 @@ function wrapAngle(a: number): number {
   return Math.atan2(Math.sin(a), Math.cos(a));
 }
 
-/** True when a point lies in a shape. */
-export function inside(s: Shape, p: Vec): boolean {
+/** True when a point lies in a shape: any shape of the contract, the box among them (CONTRACT 3, H1). */
+export function inside(s: AnyShape, p: Vec): boolean {
   switch (s.kind) {
+    case 'box': {
+      // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
+      const half = Math.hypot(s.hx, s.hy);
+      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y) <= s.w;
+      const along = ((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half;
+      const across = ((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half;
+      return Math.abs(along) <= half && Math.abs(across) <= s.w;
+    }
     case 'circle':
       return Math.hypot(p.x - s.x, p.y - s.y) <= s.r;
     case 'ring': {

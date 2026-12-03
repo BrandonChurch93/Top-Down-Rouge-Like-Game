@@ -266,6 +266,10 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
       expect(f.state.departed.find((d) => d.enemyId === helper.id)).toMatchObject({ credit: false });
       expect(events(f, 'bossKilled')).toEqual([]);
       expect(f.state.stats.kills).toBe(0);
+      // The fight ends by its own two events (the contract's B5 and V9): the boss left, where it stood; the ring is over.
+      const row = f.data.level(f.state.meta.start.level).fights[fight]!;
+      expect(events(f, 'bossEscaped')).toEqual([{ type: 'bossEscaped', fight, card: row.card, pos: { x: b.pos.x, y: b.pos.y }, tick: f.state.clock.tick }]);
+      expect(events(f, 'ringFell')).toEqual([{ type: 'ringFell', fight, tick: f.state.clock.tick }]);
       // What it pays: gems on the ground worth the setting's share of a level, where the ring stood; nothing
       // flies to the knight, no chest and no pile.
       expect(f.calls.xp).toEqual([]);

@@ -50,6 +50,12 @@ export interface BreakerSeams {
   looped?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The rider rose again (boss.rest): every tell and strike is spent and the loop starts again. */
   rose?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
+  /**
+   * The words of BossFight.pose (the contract's B11) while this signature holds the body: `earned` through
+   * the opening it earned, `beat` through a beat of its own. The frame writes 'earned' and 'sign' where a
+   * signature names none.
+   */
+  poses?: { earned?: string; beat?: string };
 }
 
 /**
