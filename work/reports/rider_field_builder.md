@@ -2,6 +2,62 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:05 AM MT: B SHOVE built to addendum 008's five bounds on a trial; the camera reads the boss's offset alone; both wait for T21 LANDED
+
+Where it is: NOT on this branch (the rules of Wave 0 bar a change of `src/sim/rider/index.ts` and of two t21 tests until T21 LANDED). It is one patch kept outside the repo, `t22-rider.patch` (67,861 bytes: `src/sim/rider/index.ts`, `tests/sim/rider/shove.test.ts`, `tests/sim/rider/solids.test.ts`, new `tests/sim/rider/shove-round.test.ts` and `tests/sim/rider/camera-shown.test.ts`). It replaces the trial of the 1:30 AM entry below.
+
+MANAGER (addendum 008, rule 8 (a)): the ticks until he is clear of a boss's body that stands over him at a wall, with the switch on. A standing body of `enemy_boss_body_radius_L`; first the case dead in line at half depth, then the least and the most over seven cases (a quarter, a half and three quarters deep; in line and half his body's radius off it). MEASURED by a scratch test on the trial (kept outside the repo as `shove-way-measure.test.ts.txt`); 60 ticks are a second.
+
+| Where | No steer | Into the wall | Along the wall, one way | Along it, the other way | Straight away from it |
+|---|---|---|---|---|---|
+| The ring's wall | 14 (8 to 15) | 15 (8 to 16) | 8 (7 to 11) | 8 (5 to 10) | 12 (6 to 14) |
+| A map wall (stand-in: a long solid of the field) | 13 (8 to 15) | 13 (8 to 15) | 8 (6 to 11) | 8 (5 to 10) | 12 (6 to 15) |
+| A prop (a small solid of the field) | 11 (6 to 16) | 9 (6 to 14) | 8 (6 to 12) | 8 (4 to 9) | 12 (6 to 15) |
+
+- With the switch off (the t21 rule), MEASURED in the 1:30 AM entry: with no steer and with a steer into the wall he is not out at all, dead in line.
+- The bound the tests hold: under a standing body no knight is longer than the whole way under it at the soft pace, `ceil(2 x (body + his radius) / (enemy_sep_push_L_s x a tick))`, 39 ticks for a boss; MEASURED by `tests/sim/rider/shove-round.test.ts` over nine steers, thirteen places and the three walls.
+- STATED: the state holds no wall of a map (a solid's class is small, medium or long). The long solid stands in; the tests make it longer, so that the whole way under the body lies along its flat side.
+
+### What is built (STATED from the code; each bound is shown by a test, MEASURED below)
+
+The switch is `SHOVE_GOES_ROUND` in `src/sim/rider/index.ts`, and it is on. Each test reads it and is green with it on and with it off.
+
+1. The wall is rigid, the body gives. Every step along the wall is held again by the same hold as his riding. Tests: at the ring's wall, at the long solid, at a prop, and in a corner (the ring's wall and a prop, one side shut and both): never through a wall or a prop, never out of the ring, for nine steers.
+2. Which way. Each side is walked to its end first, by the very steps of the rule with the bodies standing (so a side that a solid shuts farther on is not taken). Then: his steer's side where it has a part along the wall; else the shorter way. THE TIE RULE: dead in line (the two ways the same length) he goes the side of the wall's push turned a quarter from x toward y, (x, y) to (-y, x); on the screen, where y grows down, that is clockwise of the push. The same in every replay.
+3. Soft. The step along the wall is the stopped part of the tick's share of the shove's own pace. Tests: no step of a tick over his own at full speed and the shove's pace twice; with no steer no step over the pace out and along together (0.071 L), and he ends on the rim and no farther.
+4. It adds to his riding and takes nothing. His speed and his step stand as he rode them. Only the shove's own part along the wall is taken back where it runs against the side, else the shove would work against his thumb on the long way under the body. Test: riding along a flat wall, his way along it is on every tick his own riding's at the least, both ways.
+5. Where neither side is free nothing is moved (test: a prop on each side of him at the ring's wall; he is where he was after 39 ticks, and `shoveWay` gives null).
+
+`shoveWay(state, ctx, body, from?)` is a method of the rider's module object, for the boss's way-out check (rule 3; the mapper lists it as R12): the way of a knight who does not steer, `{ x, y, at, far }`, null where neither side is free, `far` 0 where he is not over the body. It does not hang on the switch and leaves the state as it was (test: the state's hash before and after). MEASURED by its test: a standing knight rides that very way, ends on `at`, has gone `far`, in no more than `ceil(far / (enemy_sep_push_L_s x a tick)) + 1` ticks.
+
+### PICKS of this part (each marked in the code with its line)
+
+- The switch itself (addendum 008, rule 1).
+- The pace: the shove's own (`enemy_sep_push_L_s`, or the body's speed toward him where that is more). No new number (rule 2).
+- The tie rule above (rule 2).
+- "A part along the wall" is a part of his whole tilt beyond `facing_flip_deadzone` (0.15), the plan's own measure of when a sideways input is a side. MEASURED against the bound as written: with any part at all counted, a steer straight at a wall or straight away has a part of the last digit's size, the side changed with it from tick to tick, and he was not out in 156 ticks at a long solid and at a prop.
+- The wall's line is taken under the body (from one way's end to the other's), not where he stands. MEASURED: read where he stands, a steer into the ring's round wall gains a part back toward his spot with each step, and he rocked about it and was not clear.
+- His thumb's side shut and the other free: nothing is moved while he steers so (rules 2 and 5 leave it open). A step the other way would be against the thumb and his riding would take it back: he would rock in the corner. He is out the free side from the tick he lets go (test).
+- Counts of the code, not numbers of the game: `ROUND_PASSES`, `WAY_HAIR`, `WAY_TIE`.
+
+### The camera (addendum 007 rule 6; the boss builder's mail headed 1:58 AM MT)
+
+STATED: his last form writes `own.ringShownOff`, never null: the shown spot's offset for the camera's own tick, from the knight while the ring is not locked, from the locked centre once it is. The camera now reads that alone: aim = (locked ? ring : knight) + offset. So it stands on the drawn ring on every tick, in a glide too; the one-step trail of the 1:45 AM entry is gone. Where no offset is written (a stub, or a boss that glides none) the old read stands, with the catch-up at a lock that slid, so `tests/sim/rider/camera.test.ts` is unchanged and green. `tests/sim/rider/camera-shown.test.ts` plays his law and asks for the rectangle on the spot on every tick.
+
+### MEASURED
+
+- `npx vitest run tests/sim/rider` on the trial, switch on: 12 files, 291 passed, 0 failed, 7 skipped. Switch off (the one line changed, then put back): 12 files, 291 passed, 0 failed, 7 skipped. `npx tsc --noEmit -p .` clean.
+- `npx vitest run tests/sim/rider/camera` after the camera's change: 2 files, 123 passed.
+- The whole run on a scratch merge (never pushed) of main `d396035`, the boss's `667d43f` and the trial: see the next entry; it was in flight when this was written.
+
+### NOT DONE
+
+- Nothing of this is on the branch; it lands as one commit after T21 LANDED and a merge of main.
+- The Herald gives no shove while its stilts are planted wide (ENEMIES-bosses.md l.128): OWED as before. The state carries no mark of that stance; it needs a field of the contract.
+- The cost of the two walks a tick (at most 78 steps each, only while a wall stops a shove) is not timed: UNKNOWN.
+- A steer whose part along the wall is exactly `facing_flip_deadzone` at a wall it is not square to can change side with the last digit (STATED from the code, not met in a test).
+- Found beside it (MEASURED by the first form of the corner test): two solids that touch make a corner the t21 hold does not close; his riding into it left him 0.00005 L inside one. STATED: the field's solids stand `prop_min_gap_L` (3.5 L) apart, so it does not arise on the Open Field. It will on walled maps; it goes with B1.
+
 ## Dec 3, 2026, 1:45 AM MT: addendum 008 read; the path of the 107 ticks; the camera's read of the shown spot; B SHOVE in work
 
 MANAGER (the lead's ask of 1:38 AM MT, BUILD-20 point 5): the knight's path does not cross the body's middle; he slides round the flank. MEASURED on the trial with the switch off (the t21 rule), the ring's wall at his left, a boss's body over him 0.52 L deep, steering straight at the ring's middle at full tilt: he is never nearer the body's centre than the 0.44 L the pin put him at, and he comes out 0.93 L off the line, at the flank. How long it takes hangs on how far off the line he starts, since straight at the centre his steer has no part along the flank: dead on the line, not out in 300 ticks; 1e-12 L off it, 121 ticks; 1e-9 L, 92; 1e-6 L, 63; 0.001 L, 35; 0.01 L, 25. The 107 ticks of my 1:08 AM measure are that slide from a start a rounding off the line. Once he is off the line his step along the flank is his full step (0.066 L a tick). With the switch on the same seven starts are out in 12 or 13 ticks.
