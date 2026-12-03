@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 6 on T28 (Dec 3, 2026, 6:31 AM MT)
+
+Ordered by the lead at 6:11 AM MT (two mails): keep OWED at the landing; a row for each of BUILD-26's points 1 to 7 with its owner; BUILD-27; the gate's lines by owner and M9's rows by owner; J2's RUNNER RING closes rule 8's last line for the Runner's ring. `work/OWED.md` on `agent/phase2-map`, rev `c4767179`, on main `b636686e` (T28 LANDED). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
+
+### What it holds
+
+- 278 open rows of 339 ids (MEASURED by the script): nothing 102, the lead 67, another owner 66, not owed 21, CONTRACT 4 7, Brandon 7, UNKNOWN 6, the data 2. Closed 19, new 32 (O308 to O339), moved 45.
+- T28: the 18 revs it holds are on main (MEASURED by `git merge-base --is-ancestor`); 19 rows close by it or by my run on it. The lead's list for trial t29 (18 revs): a row whose rev is in it waits on the lead (26 rows moved from nothing).
+- BUILD-25: four rows (O310 D's ENEMIES BUDGET, O311 D2's ELITES 4, O312 the switch, O313 StartGap); their gate line is UNKNOWN and asked of the lead. BUILD-26: eleven rows, a row a point and an owner (O315 to O325), with the lead's order (ENEMIES 3, ENEMIES 4, B HITS, all after ENEMIES BUDGET). BUILD-27: O309 (G2 moves COMPOSER 1 to `pipeline/compose/`).
+- The gate on 4d7e88cd (GATE T26, STATED by the tools agent's report at 4c816d97): section 4.5 lays each of its 18 lines that are not PASS beside its owner and the rows; new rows where a line had none (O328 G for M12.10 and M12.11, O329 G for M7 and M8, O330 I for PLAY and LANDS, O331 the lead for M12.14, O332 the marks' painter for FLOOR). M9 by set, MEASURED on main's `pipeline/GROUND-MARKS.tsv`: behaviours (D, O326), elites (D2, O327), lords (L1 O299, L2 O300), kit (J2, O298), boss and giant (J, O187).
+- The 94 skipped and 22 todo tests of main, each by name with its reason and its row (section 4.1); six new rows for the todos that had none (O334 to O338) and the two tests skipped by design in `tests/world/bodies/keys.test.ts` (O339).
+- Section 2.7: 8 rows, all asked of the lead with my pick (O138 and O195 from rev 5; O161; O310 to O313; O329).
+
+### MEASURED
+
+- `npm test` on `agent/parts` 26b1254f (main b636686e and this file), 6:12 to 6:23 AM MT, the one whole run: **exit 1 by a fault of mine.** The plan-values check passed, `tsc --noEmit` clean; vitest 397 files, 396 passed, 0 failed; 5,812 passed, 0 failed, 94 skipped, 22 todo; 1 error: the worker of `tests/sim/integration/run-every-tick.test.ts` was stopped with SIGTERM by the sandbox when another command of mine returned beside the run. That file alone, 6:25 to 6:28 AM MT: exit 0, 14 passed, 0 failed, 4 skipped. Together 397 files, 5,826 passed, 0 failed, 94 skipped, 22 todo (the lead's t28: 5,827 passed, 93 skipped: one skip more here, by the sparse clone). No single run of mine ended with exit 0 on this main.
+- `npm run build`: exit 0, 703 files, 23,543,055 bytes. `node pipeline/parts.mjs --check`: PASS.
+- PICKS: 0 new.
+
+### Faults of mine
+
+- The spoiled run above: I ran other commands while the whole test ran detached. From now a long run stays in the foreground and nothing runs beside it.
+- Rev 5's file named O189 as closed in rev 4; it closed in rev 5. Set right in rev 6.
+
+### NOT DONE
+
+- I read no code of a rev listed for t29 and no trial's tree; BUILD-25's text is in no file I can read. The search for stand-ins that name themselves was not run again on b636686e (rev 1's rows stand).
+- Rows without `*` (145 of 278) were not read again.
+
 ## OWED rev 5 on T26: the answers (Dec 3, 2026, 5:26 AM MT)
 
 Ordered by the lead at 5:17 AM MT: mail the 2.7 questions to their owners, one mail an owner, each with my pick; the lead's eleven in one mail; place the four points of BUILD-24 in rev 5. `work/OWED.md` on `agent/phase2-map`, rev `6f9ab845`, on the same main as rev 4 (`4d7e88cd`: no landing since). ASKS stays rev 23. `src/data/MANIFEST.json` is not moved.
