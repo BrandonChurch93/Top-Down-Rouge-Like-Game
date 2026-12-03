@@ -1,5 +1,41 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## MARKS, second rev: what ships is traced to its marked original (Dec 3, 2026, 1:58 AM MT)
+
+The lead's order of 1:15 AM MT with H of the 1:28 AM mail (Partner, 1:16 AM: "the script that makes a game file writes the original's path and sha256 into that piece's row, so that each shipped file can be traced to its marked original"). The first rev's section stands below; this one says what was added and what was measured anew. Files: tools/marks.mjs, tests/tools/marks.test.ts (26 tests; the first 20 stand), tools/lib/c2pa.mjs unchanged.
+
+Rule 3, added. The row of a shipped file is the packer's `public/assets/<pack>/pack.json` (`npm run art`, pipeline/art/PACK.md on agent/world-sheets, by /root/sheets_builder's mail of 1:35 AM): `sheets[]`, `frames{}` with `sheet` and `from`, `sources{}`, `originals{}` (path to sha256). `npm run marks` now also fails, by name:
+
+- a file under public/assets/ with no pack.json in its folder, or one its pack.json does not name; a pack.json that cannot be read;
+- a sheet no frame lies on; a frame that names no original where the manifest of its part (assets-src/<part>/part.json among the pack's `sources`) does not say `"made": "code"`;
+- an original the row names with no sha256; an original that is not in the repo; one whose sha256 is not the row's ("an original is never changed"); one with no block and no line that says why (the same words as rule 2: `no content credentials` in its row or its recipe); one with no row of its own in the table Pictures.
+- No block is asked of a shipped file: no tool carries it there (H).
+
+The one reader of the ledger for what ships: `rightsOf({ pictures, sounds })`, exported by tools/marks.mjs, the call /root/sandbox_prober's tests/doorways/rights.test.ts (M12.13) makes (the lead's word of 1:46 AM to him: one reader, not two; he picked me, I agreed). It returns for each picture its originals with the line of each one's row (null where none), `originals: null` where no pack.json names the file, and `code` (the parts on the sheet made by code); for each sound the line of its row in a table under `## Sounds` (that section holds no table today, so every sound reads null).
+
+A fault of the first rev, found on the painters' newer files and mended: the reader took a row for a drop only by the word `dropped` in code marks; the bodies' painter wrote a row that begins `dropped:` with no code marks (origin/agent/world-bodies, ASSETS.md l.72), and the first reader failed its six pictures as "named and not in the tree". A row now drops its pictures by the word in code marks or by beginning its first cell with it. A test holds it.
+
+MEASURED (each command run in this clone, the branch read from git by `--rev`, nothing checked out):
+
+- `node tools/marks.mjs --rev origin/agent/world-bodies` (6432500b): exit 0, PASS; 15 pictures read (8 named by a row, 7 with no row: the takes in original/not-kept/), 15 with a block, model `gpt-image-2.6-flare` on each, 0 faults. (At 875c1de6, the first rev's run: 7 faults, each a row that named no model. The painter has since written the model into each row.)
+- `node tools/marks.mjs --rev origin/agent/world-floors` (a64f0f93): exit 1; 6 pictures (1 with a row, 5 with none), 6 with a block; 1 fault: the floor's row (ASSETS.md l.58) names no model, the file says `gpt-image`.
+- `node tools/marks.mjs` on this tree: exit 0, 0 pictures, 0 files under public/assets/.
+- Rule 3 on real files, in a throwaway worktree of origin/agent/world-sheets-painted 19dd0583 (removed after; nothing of it is committed): the painter's manifest names no `from` yet (the packer refuses it: 70 faults, nothing written), so for the trial I wrote `from` (the eight kept originals) into the boar raider's part.json and `"made": "code"` into body-common's, ran the sheets' own `node pipeline/art/pack.mjs --format png` (2 packs: la1-0.png 512 x 500 with 69 frames; common-0.png 128 x 32 with 1 frame), then `node tools/marks.mjs`: exit 0, "2 files under public/assets/, 2 traced to marked originals or to code"; la1-0.png from eight originals, each "sha256 as the row holds, block, row l.65 to l.73"; common-0.png "made by code: body-common".
+- The same tree with two faults laid: one original saved again by a program (read and written by tools/lib/png.mjs) and a stray file in the pack's folder: exit 1, 4 faults by name: the original "is not the file the row was written from (sha256 now 3f09173074ba, the row's 91cc6d366d68): an original is never changed", "carries no block and no line says why" (twice: once by rule 2 as a kept original, once by rule 3), and "public/assets/la1/stray.png: public/assets/la1/pack.json does not name it". So a second save is seen both ways: the hash and the lost block.
+- `rightsOf` on that tree: la1-0.png gave 8 originals with rows 65 to 73; common-0.png `originals: []`, `code: ["body-common"]`; a file outside any pack `originals: null`; a sound `row: null`.
+
+PICKS (3 marks in tools/marks.mjs: l.127 and l.222 of the first rev, l.278 new): the row of a shipped file is its line in `sheets[]` of the pack.json in its own folder; pack.json itself is the row and is asked for none; a frame with no `from` passes only where its part's manifest says made by code; a sheet no frame lies on is a fault. Not marked PICK, said here: an original behind a shipped file must have its own row in Pictures (a take not kept cannot stand behind a shipped file), since the row is where its model is named and held.
+
+Where it sits among the checks, unchanged from the first rev (my judgment): its own command, for the keeper before the commit that keeps a picture and for the lead with `--rev` before a painter's merge; not in `npm test` (no picture is on main yet) and not a gate line. Once packs are on main, M12.13's test calls `rightsOf` in plain `npm test`, and `npm run art -- --check` holds the packed files against pack.json (the sheets' own check); `npm run marks` is the one that opens the originals for their blocks.
+
+NOT DONE, each named:
+
+- No signature is checked: a block is read for what it says.
+- A shipped file outside public/assets/ (a picture under src/ that a module imports; a font; a sound) is not held by rule 3: H names public/assets/. `rightsOf` answers for any path it is given, so M12.13's test covers those.
+- Sounds: no file's own mark is read (the ledger's Sounds section holds no table yet); only the row's line is given to M12.13.
+- A WebP sheet is not opened (nothing is asked of a shipped file but its name in the row); whether its bytes are the row's is `npm run art -- --check`.
+- A fault of mine: my mail to /root/sandbox_prober about `rightsOf` bore the time 1:59 AM MT, typed and not read from the clock, which then read 1:57 AM. Second time; the first is in the GATE2 section. The clock is read before each mail from here on.
+
 ## HELPERS: crops, sheet, seq and pack (Dec 3, 2026, 1:50 AM MT)
 
 The lead's order of 1:28 AM MT (BUILD-19, answer A). New files: tools/crops.mjs, tools/sheet.mjs, tools/seq.mjs, tools/pack.mjs, tools/lib/png.mjs (a PNG read to its pixels and written from them, no library), tools/lib/png-text.mjs (the tools' own capitals, five by seven pixels, for the names under a sheet's cells), tools/lib/picture-files.mjs (reading files, writing a picture and its record), tests/tools/picture-helpers.test.ts (29 tests; every picture in them is made in the test). Changed by name: package.json, script lines only (lent at 1:28 AM).
