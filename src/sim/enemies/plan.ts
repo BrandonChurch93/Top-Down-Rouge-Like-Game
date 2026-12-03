@@ -64,8 +64,9 @@ let startGap: number | null = null;
 /**
  * StartGap (ENEMIES-behaviours.md l.38): "`StartGap` is 0.25 s between starts of different enemies in the same
  * behaviour, even when two places exist; do not shorten it across lands", in seconds.
- * STAND-IN (the data's views name no StartGap yet; asked of the data agent, Dec 3, 2026): the one measure in
- * seconds of the field `Attack budget` of the card of the shared rules, whose words those are.
+ * PICK (ENEMIES-behaviours.md l.38; the data's views name no StartGap yet, asked of the data agent on Dec 3,
+ * 2026): a stand-in reads the one measure in seconds of the field `Attack budget` of the card of the shared
+ * rules, whose words those are. To undo: read the data's own name here when it lands.
  */
 export function startGapS(): number {
   if (startGap === null) {
