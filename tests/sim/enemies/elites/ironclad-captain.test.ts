@@ -10,7 +10,7 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
       heading: 'Shield-Wall Rally, Ironclad Captain',
       rider: (n) => ({ x: n('reach_L'), y: 0 }),
       setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
-      marks: 1,
+      marks: () => 1,
       after: (bed, seen) => {
         expect(bed.links.length).toBe(1);
         expect(bed.links[0]!.targets.length).toBe(1);
@@ -24,7 +24,7 @@ describe('Ironclad Captain (ENEMIES-elites.md l.32)', () => {
     prove({
       heading: 'Heavy Cleave, Ironclad Captain',
       rider: (n) => ({ x: half(n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: -half(n('reach_L')), y: 0 }],
       after: (bed, seen, n) => {

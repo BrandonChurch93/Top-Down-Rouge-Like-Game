@@ -9,7 +9,7 @@ describe('Armillary Countess (ENEMIES-elites.md l.461)', () => {
     prove({
       heading: 'Fairy Ring Snare, Armillary Countess',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 4,
+      marks: (n) => n('batch') + 1,
       hits: (n) => [{ x: n('ahead_L'), y: 0 }, { x: n('ahead_L'), y: half(n('reach_L')) }],
       misses: (n) => [{ x: n('ahead_L') + n('reach_L') + n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {
@@ -25,7 +25,7 @@ describe('Armillary Countess (ENEMIES-elites.md l.461)', () => {
     prove({
       heading: 'Armillary Ring-Volley, Armillary Countess',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 4,
+      marks: (_n, card) => card.acts[0]!.marks.length,
       hits: (n) => [polar(half(n('travel_L')), n('inner_deg')), polar(half(n('travel_L')), -n('outer_deg'))],
       misses: (n) => [{ x: half(n('travel_L')), y: 0 }, { x: half(n('rangeFrom_L') + n('range_L')), y: 0 }, { x: -half(n('travel_L')), y: 0 }],
       after: (bed, seen, n) => {

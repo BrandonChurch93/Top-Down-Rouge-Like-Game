@@ -312,10 +312,12 @@ export const elites: Hand = {
     const k = keys(e);
     const tick = state.clock.tick;
     const dt = 1 / ctx.data.stepHz;
-    // A body that returns takes up the cooldowns it left with (ENEMIES-bosses.md l.71): whoever spawns it
-    // hands the remainders back in `left` on the tick it spawns.
+    // A body that returns takes up what was left of each cooldown when it left ("Health and attack cooldown
+    // remainder are preserved ... resuming cooldown after grace", ENEMIES-elites.md l.16; ENEMIES-bosses.md
+    // l.71): the remainders count from the first tick the host lets the body start a card again.
     if (bag.left.length > 0) {
-      if (tick === e.spawnTick) bag.cds = bag.cds.map((c, i) => Math.max(c, tick + (bag.left[i] ?? 0)));
+      if (!host.mayStart(e)) return 'free';
+      bag.cds = bag.left.map((left) => tick + left);
       bag.left = [];
     }
     let fresh = -1;

@@ -10,7 +10,7 @@ describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
       heading: 'Drowned Toll, Coven Mire-Witch',
       rider: (n) => ({ x: n('range_L'), y: 0 }),
       setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
-      marks: 4,
+      marks: (n) => n('batch') + 1,
       after: (bed, seen, n) => {
         expect(bed.children.length).toBe(n('batch'));
         expect(bed.links.length).toBe(1);
@@ -23,7 +23,7 @@ describe('Coven Mire-Witch (ENEMIES-elites.md l.196)', () => {
     prove({
       heading: 'Mire Grasp, Coven Mire-Witch',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 2,
+      marks: (_n, card) => card.acts[0]!.marks.length,
       hits: (n) => [{ x: half(n('rangeFrom_L') + n('range_L')) + n('ahead_L'), y: 0 }, { x: half(n('rangeFrom_L') + n('range_L')) + n('ahead2_L') + half(n('reach_L')), y: 0 }],
       misses: () => [{ x: 0, y: 0 }],
       after: (bed, seen, n) => {

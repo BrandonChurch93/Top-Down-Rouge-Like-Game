@@ -9,7 +9,7 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
     prove({
       heading: 'Triple Briar Lunge, Alpha Dire Wolf',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -28,7 +28,7 @@ describe('Alpha Dire Wolf (ENEMIES-elites.md l.98)', () => {
       heading: 'Pack Snarl, Alpha Dire Wolf',
       rider: (n) => ({ x: n('reach_L'), y: 0 }),
       setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
-      marks: 1,
+      marks: () => 1,
       after: (bed, seen) => {
         expect(bed.links.length).toBe(1);
         expect(bed.links[0]!.targets.length).toBe(1);

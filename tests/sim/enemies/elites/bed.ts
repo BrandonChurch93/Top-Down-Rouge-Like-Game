@@ -15,6 +15,7 @@ import type { CardKeys, Host } from '../../../../src/sim/enemies/frame';
 import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
+import { rider as riderModule } from '../../../../src/sim/rider/index';
 
 export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean }
 
@@ -37,9 +38,12 @@ export interface EliteBed extends Fixture {
   hazards(): Hazard[];
   /** True when a live hazard of the elite touches the rider's hurt circle at the place. */
   touched(p: Vec): boolean;
+  /** With the real rider (`takes`): every hit that landed on him, in order. */
+  hits: { tick: number; class: DamageClass; attack: string }[];
 }
 
-function idByName(name: string): { id: DataId; land: string } {
+/** The id and the land of a body by its shown name. */
+export function idByName(name: string): { id: DataId; land: string } {
   for (const group of Object.values(catalogue)) {
     for (const [id, item] of Object.entries(group.items)) {
       if (item['Shown name']?.raw === name && item['Land']?.raw) return { id, land: item['Land'].raw };
@@ -48,8 +52,13 @@ function idByName(name: string): { id: DataId; land: string } {
   throw new Error(`The catalogue holds no body "${name}"`);
 }
 
-export function makeEliteBed(elite: string): EliteBed {
-  const f = makeFixture();
+/**
+ * `takes`: the rider is the rider's own module and takes what touches him after each think (step 10 of the
+ * tick, src/sim/rider/index.ts takeHits), so that a `once` hazard is spent by the hit it lands and his safety
+ * time turns away the next. Without it the rider is a place alone and nothing is ever taken.
+ */
+export function makeEliteBed(elite: string, takes = false): EliteBed {
+  const f = takes ? makeFixture({ modules: { rider: riderModule } }) : makeFixture();
   const { state, ctx, data } = f;
   const links: Link[] = [];
   const children: Enemy[] = [];
@@ -67,10 +76,12 @@ export function makeEliteBed(elite: string): EliteBed {
   state.rider.vel = { x: 0, y: 0 };
   const e = body(found.id, 'namedElite', 0, 0, radius);
   const bed: EliteBed = {
-    ...f, e, links, children, may: true, wall: null,
+    ...f, e, links, children, may: true, wall: null, hits: [],
     cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
     host: {
       mayStart: () => bed.may,
+      // No card of the sixteen moves at a gait: a rush is a fixed travel over the strike's time (ENEMIES-elites.md l.176).
+      stride: () => { throw new Error('An elite card asked the host for a gait'); },
       raw: (cls: DamageClass) => data.number(cls.toLowerCase() as SettingName),
       step: (b, dx, dy) => {
         const to = b.pos.x + dx;
@@ -97,8 +108,22 @@ export function makeEliteBed(elite: string): EliteBed {
       for (let i = 0; i < n; i++) {
         state.clock.tick += 1;
         e.prev = { x: e.pos.x, y: e.pos.y };
-        if (state.clock.tick < e.stunUntil) elites.hold(state, ctx, e);
-        else elites.think(state, ctx, e, bed.host);
+        if (state.clock.tick < e.stunUntil) {
+          // The module's share of a held tick (src/sim/enemies/frame.ts, CardKeys): its own `until` and the
+          // hazard of its key `hz` move a tick; the hand's `hold` moves the rest.
+          const k = bed.keys();
+          k.until += 1;
+          const first = state.hazards.find((h) => h.id === k.hz);
+          if (first && first.phase !== 'spent') {
+            first.liveAt += 1;
+            first.endAt += 1;
+          }
+          elites.hold(state, ctx, e);
+        } else elites.think(state, ctx, e, bed.host);
+        if (takes) {
+          riderModule.takeHits(state, ctx);
+          for (const ev of ctx.takeEvents()) if (ev.type === 'riderHit') bed.hits.push({ tick: state.clock.tick, class: ev.class, attack: ev.attack });
+        }
         each?.();
         state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
       }
@@ -111,7 +136,7 @@ export function makeEliteBed(elite: string): EliteBed {
 
 /** What a run of one card showed. */
 export interface Seen {
-  /** Every hazard the card laid, as it stood on the tick it was laid. */
+  /** Every hazard the card laid: the tick it was laid (`at`) and its two ticks as the list last showed them. */
   laid: { id: number; form: string; cls: DamageClass; harm: boolean; group: number; at: number; liveAt: number; endAt: number }[];
   /** The ticks the body stood in each of the module's stages. */
   stages: Record<string, number>;
@@ -125,8 +150,12 @@ export interface Proof {
   rider(n: (key: string) => number): Vec;
   /** What the "When" needs beside the rider's place. */
   setup?(bed: EliteBed, n: (key: string) => number): void;
-  /** The marks on the ground on the tell's first tick. */
-  marks: number;
+  /**
+   * The marks on the ground on the tell's first tick: from the data where it names the count (a batch, a
+   * fan's span and step); else the card's own marks (a count of the card's structure, which the plan words
+   * and the data does not name: the form each must have is proved in `after`).
+   */
+  marks(n: (key: string) => number, card: Card): number;
   /** Places a live shape of the card covers at some tick, and places none covers. A neutral card names none. */
   hits?(n: (key: string) => number): Vec[];
   misses?(n: (key: string) => number): Vec[];
@@ -156,14 +185,20 @@ export function runOut(bed: EliteBed, at: number, each?: () => void): Seen {
   const seen: Seen = { laid: [], stages: { [bed.keys().st]: 1 }, end: -1 };
   const note = (): void => {
     for (const h of bed.hazards()) {
-      if (seen.laid.some((l) => l.id === h.id)) continue;
+      const known = seen.laid.find((l) => l.id === h.id);
+      // A held tick moves a hazard's two ticks: the last the list showed is kept.
+      if (known) {
+        known.liveAt = h.liveAt;
+        known.endAt = h.endAt;
+        continue;
+      }
       seen.laid.push({ id: h.id, form: String(h.own['form']), cls: h.class, harm: h.own['harm'] === true, group: Number(h.own['g']), at: bed.state.clock.tick, liveAt: h.liveAt, endAt: h.endAt });
     }
   };
   note();
   const bag = bed.bag();
-  // A bound of the test, not of the game: no card of the plan runs a minute.
-  const most = bed.ctx.ticks(60);
+  // A bound of the test, not of the game: no card runs as long as the elite's two cooldowns together.
+  const most = bed.cards.reduce((sum, c) => sum + c.cooldown, 0);
   for (let i = 0; i < most && (seen.end < 0 || bed.hazards().length > 0 || bag.later.length > 0); i++) {
     bed.step(1, () => {
       note();
@@ -201,7 +236,7 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   const at = start(bed, p.heading);
   const began = state.clock.tick;
   const first = bed.hazards();
-  expect(first.length, 'marks on the tell\'s first tick').toBe(p.marks);
+  expect(first.length, 'marks on the tell\'s first tick').toBe(p.marks(n, card));
   for (const h of first) expect(h.phase).toBe('tell');
   expect(first.some((h) => h.liveAt - began === ctx.ticks(n(tellKey))), 'a mark warns for the card\'s tell').toBe(true);
   expect(bed.keys().st).toBe('tell');

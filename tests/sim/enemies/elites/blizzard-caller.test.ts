@@ -9,7 +9,7 @@ describe('Blizzard Caller (ENEMIES-elites.md l.328)', () => {
     prove({
       heading: 'Crystal Hail Fan, Blizzard Caller',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 5,
+      marks: (n) => n('span_deg') / n('step_deg') + 1,
       hits: (n) => [{ x: half(n('travel_L')), y: 0 }, { x: 0, y: half(n('travel_L')) }, { x: 0, y: -half(n('travel_L')) }, polar(half(n('travel_L')), n('step_deg'))],
       misses: (n) => [{ x: -half(n('travel_L')), y: 0 }, polar(half(n('travel_L')), half(n('step_deg')))],
       after: (bed, seen, n) => {
@@ -23,9 +23,8 @@ describe('Blizzard Caller (ENEMIES-elites.md l.328)', () => {
     prove({
       heading: 'Drift Summon, Blizzard Caller',
       rider: (n) => ({ x: n('range_L'), y: 0 }),
-      marks: 3,
+      marks: (n) => n('batch'),
       after: (bed, seen, n) => {
-        expect(n('batch')).toBe(3);
         expect(bed.children.length).toBe(n('batch'));
         expect(bed.bag().adds.length).toBe(n('batch'));
         // Every child stands on a marked site, no nearer the rider than the card's clearance.

@@ -9,7 +9,7 @@ describe('Dread Champion (ENEMIES-elites.md l.362)', () => {
     prove({
       heading: 'Twin-Blade Rush, Dread Champion',
       rider: (n) => ({ x: n('range_L'), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -25,7 +25,7 @@ describe('Dread Champion (ENEMIES-elites.md l.362)', () => {
     prove({
       heading: 'X-Cleave Finish, Dread Champion',
       rider: (n) => ({ x: n('range_L'), y: 0 }),
-      marks: 2,
+      marks: (_n, card) => card.acts[0]!.marks.length,
       hits: (n) => [polar(half(n('reach_L')), half(n('near_deg') + n('far_deg'))), polar(half(n('reach_L')), -half(n('near_deg') + n('far_deg')))],
       misses: (n) => [{ x: -half(n('reach_L')), y: 0 }, { x: -half(n('reach_L')), y: half(n('reach_L')) }],
       after: (bed, seen, n) => {

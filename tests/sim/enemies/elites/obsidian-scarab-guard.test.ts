@@ -9,7 +9,7 @@ describe('Obsidian Scarab-Guard (ENEMIES-elites.md l.230)', () => {
     prove({
       heading: 'Obsidian Lance-Charge, Obsidian Scarab-Guard',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -26,7 +26,7 @@ describe('Obsidian Scarab-Guard (ENEMIES-elites.md l.230)', () => {
     prove({
       heading: 'Horn-Toss Fissure, Obsidian Scarab-Guard',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }, { x: -half(n('reach_L')), y: 0 }],
       after: (bed, seen, n) => {

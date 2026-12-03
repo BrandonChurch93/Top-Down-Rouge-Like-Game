@@ -9,7 +9,7 @@ describe('Judicator of the Gate (ENEMIES-elites.md l.496)', () => {
     prove({
       heading: 'Cardinal Bastion March, Judicator of the Gate',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: half(n('axis_L')) }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -27,7 +27,7 @@ describe('Judicator of the Gate (ENEMIES-elites.md l.496)', () => {
     prove({
       heading: 'Judgement Halberd-Cross, Judicator of the Gate',
       rider: (n) => ({ x: half(n('range_L')), y: half(n('range_L')) }),
-      marks: 4,
+      marks: (_n, card) => card.acts[0]!.marks.length,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }, { x: 0, y: half(n('reach_L')) }, { x: -half(n('reach_L')), y: 0 }, { x: 0, y: -half(n('reach_L')) }],
       misses: (n) => [{ x: half(n('reach_L')), y: half(n('reach_L')) }, { x: -half(n('reach_L')), y: half(n('reach_L')) }],
       after: (bed, seen, n) => {

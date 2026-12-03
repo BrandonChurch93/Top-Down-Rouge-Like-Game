@@ -9,7 +9,7 @@ describe('Bile-Belly Troll (ENEMIES-elites.md l.164)', () => {
     prove({
       heading: 'Acid Stampede, Bile-Belly Troll',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -24,7 +24,7 @@ describe('Bile-Belly Troll (ENEMIES-elites.md l.164)', () => {
     prove({
       heading: 'Belly Belch, Bile-Belly Troll',
       rider: (n) => ({ x: half(n('near_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }, { x: -half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: n('reach_L') + n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {

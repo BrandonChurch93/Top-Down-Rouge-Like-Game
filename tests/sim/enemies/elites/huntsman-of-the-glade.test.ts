@@ -9,7 +9,7 @@ describe('Huntsman of the Glade (ENEMIES-elites.md l.428)', () => {
     prove({
       heading: 'Glamour Spear-Vault, Huntsman of the Glade',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: half(n('reach_L')), y: n('reach_L') }],
       after: (bed, seen, n) => {
@@ -24,7 +24,7 @@ describe('Huntsman of the Glade (ENEMIES-elites.md l.428)', () => {
     prove({
       heading: 'Chain-Snare Orbit, Huntsman of the Glade',
       rider: (n) => ({ x: half(n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('inner_L') + n('reach_L')), y: 0 }, { x: -half(n('inner_L') + n('reach_L')), y: 0 }, { x: 0, y: half(n('inner_L') + n('reach_L')) }],
       misses: (n) => [{ x: half(n('inner_L')), y: 0 }, { x: 0, y: 0 }, { x: n('reach_L') + n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {

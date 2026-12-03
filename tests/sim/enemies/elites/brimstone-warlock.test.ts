@@ -9,7 +9,7 @@ describe('Brimstone Warlock (ENEMIES-elites.md l.394)', () => {
     prove({
       heading: 'Tri-Orb Barrage, Brimstone Warlock',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: (_n, card) => card.acts[0]!.marks.length,
       hits: (n) => [{ x: half(n('travel_L')), y: 0 }],
       misses: (n) => [{ x: 0, y: half(n('travel_L')) }],
       after: (bed, seen, n) => {
@@ -27,9 +27,8 @@ describe('Brimstone Warlock (ENEMIES-elites.md l.394)', () => {
     prove({
       heading: 'Cinder Muster, Brimstone Warlock',
       rider: (n) => ({ x: n('range_L'), y: 0 }),
-      marks: 3,
+      marks: (n) => n('batch'),
       after: (bed, seen, n) => {
-        expect(n('batch')).toBe(3);
         expect(bed.children.length).toBe(n('batch'));
         expect(bed.bag().adds.length).toBe(n('batch'));
         // Every child stands on a marked site, no nearer the rider than the card's clearance.

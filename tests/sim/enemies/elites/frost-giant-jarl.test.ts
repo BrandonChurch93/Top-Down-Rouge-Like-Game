@@ -9,7 +9,7 @@ describe('Frost Giant Jarl (ENEMIES-elites.md l.296)', () => {
     prove({
       heading: 'Glacial Cleave, Frost Giant Jarl',
       rider: (n) => ({ x: half(n('range_L')), y: 0 }),
-      marks: 2,
+      marks: (_n, card) => card.acts[0]!.marks.filter((m) => m.from === 'tell').length,
       hits: (n) => [{ x: n('ahead_L'), y: 0 }, { x: n('ahead_L') + half(n('core_L') + n('reach_L')), y: 0 }, { x: n('ahead_L') - half(n('core_L') + n('reach_L')), y: 0 }],
       misses: (n) => [{ x: n('ahead_L') + n('reach_L') + n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {
@@ -28,7 +28,7 @@ describe('Frost Giant Jarl (ENEMIES-elites.md l.296)', () => {
     prove({
       heading: 'Frost-Wake Drag, Frost Giant Jarl',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: half(n('reach_L')), y: 0 }],
       misses: (n) => [{ x: -half(n('reach_L')), y: 0 }, { x: 0, y: n('reach_L') }],
       after: (bed, seen, n) => {

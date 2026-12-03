@@ -9,7 +9,7 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
     prove({
       heading: 'Resonant Chime-Staff, Chime Caller',
       rider: (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }),
-      marks: 1,
+      marks: () => 1,
       hits: (n) => [{ x: n('plant_L') - half(n('reach_L')), y: 0 }, { x: n('plant_L'), y: half(n('reach_L')) }, { x: n('plant_L'), y: -half(n('reach_L')) }],
       misses: (n) => [{ x: n('plant_L') + half(n('reach_L')), y: 0 }, { x: n('plant_L') - n('reach_L') - n('reach_L'), y: 0 }],
       after: (bed, seen, n) => {
@@ -24,7 +24,7 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
       heading: 'Harmonic Cadence, Chime Caller',
       rider: (n) => ({ x: n('reach_L'), y: 0 }),
       setup: (bed, n) => void bed.regular(half(n('reach_L')), 0),
-      marks: 1,
+      marks: () => 1,
       after: (bed, seen) => {
         expect(bed.links.length).toBe(1);
         expect(bed.links[0]!.targets.length).toBe(1);
