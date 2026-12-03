@@ -8,7 +8,7 @@ import { pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index'
 import type { Ctx, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
 import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
-import { planTable } from '../../data/index';
+import { planTable, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 
 // ---------------------------------------------------------------------------------------------------
@@ -41,19 +41,13 @@ export function mapShape(state: State): string {
 }
 
 /**
- * The Long solid's length and depth, in L (BALANCE-feel.md l.318, "`2.60 L` long x `1.00 L` deep"), read from
- * the plan's own row: no setting holds them on main. OWED: proseNumber('prop_long_length_L') and
- * proseNumber('prop_long_depth_L') of the data views (DV11) once they are on main.
+ * The Long solid's length and depth, in L (BALANCE-feel.md l.318, "`2.60 L` long x `1.00 L` deep"), by the
+ * data's own reading of that row (the data views' prop_long_length_L and prop_long_depth_L).
  */
-const LONG: { length: number; depth: number } = (() => {
-  const table = planTable('BALANCE-feel').tables.find((t) => t.header[0] === 'Prop class');
-  const row = table?.rows.find((r) => r[0] === 'Long solid');
-  const cell = row?.[table?.header.indexOf('Start size (L)') ?? -1] ?? '';
-  const length = /`([0-9.]+) L` long/.exec(cell)?.[1];
-  const depth = /`([0-9.]+) L` deep/.exec(cell)?.[1];
-  if (length === undefined || depth === undefined) throw new Error('the plan gives the Long solid no size (BALANCE-feel.md l.318)');
-  return { length: Number(length), depth: Number(depth) };
-})();
+const LONG: { length: number; depth: number } = {
+  length: proseNumber('prop_long_length_L'),
+  depth: proseNumber('prop_long_depth_L'),
+};
 
 export function longSize(): { length: number; depth: number } {
   return { length: LONG.length, depth: LONG.depth };
