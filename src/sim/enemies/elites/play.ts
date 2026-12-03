@@ -13,7 +13,7 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from
 import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
-import { births, cardsOfElite } from './cards';
+import { births, cardsOfElite, lane } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
@@ -321,22 +321,16 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   const sweep = laid.motion;
   if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
     sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
-    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+    laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
   }
   // A shot's line is drawn as far as its first wall, and a strip's lane likewise (l.20; l.143, l.341, l.519).
   if (sweep.k === 'sweep' && sweep.walls === true && laid.shape.kind === 'capsule') {
     sweep.open = openTo(wallsOf(state, true), sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.len);
-    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+    laid.shape = lane(sweep.x, sweep.y, sweep.ux, sweep.uy, sweep.open, sweep.r + sweep.r);
   }
-  if (m.form === 'strip' && sweep.k === 'stand' && laid.shape.kind === 'capsule') {
-    const c = laid.shape;
-    const len = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
-    if (len > 0) {
-      const ux = (c.x1 - c.x0) / len;
-      const uy = (c.y1 - c.y0) / len;
-      const open = openTo(wallsOf(state, false), c.x0, c.y0, ux, uy, len);
-      laid.shape = { ...c, x1: c.x0 + ux * open, y1: c.y0 + uy * open };
-    }
+  if (m.form === 'strip' && laid.line) {
+    const c = laid.line;
+    laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
   }
   const liveAt = tick + m.tell;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
@@ -367,17 +361,35 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   if (toKeys && k.hz === -1) k.hz = h.id;
 }
 
+/**
+ * How far along its line the front edge of a sweep's head is when the `at`-th of its `n` live ticks begins.
+ * A lash's head goes the whole length in the strike's time. A shot is a round disk whose EDGE travels the
+ * length (the pick of ./cards.ts `shotLaid`): its front edge is its own width out as it leaves and at the
+ * length as it ends.
+ */
+function headAt(m: Extract<Motion, { k: 'sweep' }>, at: number, n: number): number {
+  if (m.disk !== true) return (m.len * at) / n;
+  const wide = Math.min(m.r + m.r, m.len);
+  return wide + ((m.len - wide) * at) / n;
+}
+
 /** The live shape of a mark that moves, on the `at`-th of its `n` live ticks. */
 function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, host: Host | null): Shape | null {
   if (m.k === 'body') {
     if (e === null || host === null) return null;
     // The leading box of a rush. PICK (l.111 names the box "leading" and its two sizes, not where it begins):
-    // it begins at the body's centre and reaches its depth ahead, a capsule as every lane of this folder (the
-    // PICK of ./cards.ts). "Clipped inside lane" (l.111, l.442): no further than the lane's end; and no further
-    // than the way is clear, so a solid ahead ("halt that lunge without extra wall damage") shields what is past it.
+    // its back edge is at the body's centre and it reaches its depth ahead, swept from where it was on the tick
+    // before. "Clipped inside lane" (l.111, l.442; for the four rushes that do not say it, the lead's pick of
+    // Dec 3, 2026, 6:22 AM MT): nothing past the lane's end and nothing behind its origin, the round ends set
+    // in as every lane of this folder (./cards.ts `lane`); and no further than the way is clear, so a solid
+    // ahead ("halt that lunge without extra wall damage") shields what is past it.
+    const was = (e.prev.x - m.ox) * m.ux + (e.prev.y - m.oy) * m.uy;
     const gone = (e.pos.x - m.ox) * m.ux + (e.pos.y - m.oy) * m.uy;
-    const lead = Math.max(0, Math.min(m.lead * host.way(e, m.ux * m.lead, m.uy * m.lead), m.len - gone));
-    return { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x + m.ux * lead, y1: e.pos.y + m.uy * lead, r: m.r };
+    const lead = Math.max(0, m.lead * host.way(e, m.ux * m.lead, m.uy * m.lead));
+    // The lane's line through where the body stands: its origin is the lock's, moved to the body's side of it.
+    const x = e.pos.x - m.ux * gone;
+    const y = e.pos.y - m.uy * gone;
+    return lane(x, y, m.ux, m.uy, m.len, m.r + m.r, was, gone + lead);
   }
   if (m.k === 'sweep') {
     // The head goes out at the card's own speed (its whole length over the strike's time) and stops where the
@@ -387,9 +399,9 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
     // A shot ends at a wall, and at a ridge that rose since it was warned ("an already warned Bolt ... can only
     // become shorter, never change direction", ENEMIES-behaviours.md l.564).
     if (m.walls === true) open = Math.min(open, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
-    const s1 = Math.min((m.len * (at + 1)) / n, open);
-    const s0 = Math.min(Math.max(0, (m.len * at) / n - m.back), s1);
-    return { kind: 'capsule', x0: m.x + m.ux * s0, y0: m.y + m.uy * s0, x1: m.x + m.ux * s1, y1: m.y + m.uy * s1, r: m.r };
+    const front = Math.min(headAt(m, at + 1, n), open);
+    const back = Math.min(Math.max(0, headAt(m, at, n) - (m.disk === true ? m.r + m.r : m.back)), front);
+    return lane(m.x, m.y, m.ux, m.uy, open, m.r + m.r, back, front);
   }
   if (m.k === 'grow') {
     const r0 = m.r0 + ((m.r1 - m.r0) * at) / n;
@@ -1209,10 +1221,12 @@ export const elites: Hand = {
       // A shot whose head stood at its wall when this tick began is over. "Clipped individually" (l.143,
       // l.341): it lands nothing for its group and its flock flies on, one fewer; a mark that waits on its
       // clean travel is not laid (l.286).
+      // The head is the disk's front edge (`headAt`): a shot that leaves with a wall nearer than its own width
+      // is over on the tick it leaves.
       const m = h.own['m'] as unknown as Motion;
       if (m.k === 'sweep' && m.walls === true) {
         const open = Math.min(m.open ?? m.len, openTo(wallsOf(state, true), m.x, m.y, m.ux, m.uy, m.len));
-        if (open < m.len && (m.len * (tick - h.liveAt)) / (h.endAt - h.liveAt) >= open) {
+        if (open < m.len && headAt(m, tick - h.liveAt, h.endAt - h.liveAt) >= open) {
           h.phase = 'spent';
           for (const o of state.hazards) if (o !== h && o.phase !== 'spent' && o.own['elite'] === true && o.own['form'] === 'shot' && key(o) === key(h) && (o.own['flock'] as number) > 0) o.own['flock'] = (o.own['flock'] as number) - 1;
           const bag = by?.ai['elite'] as unknown as EliteBag | undefined;

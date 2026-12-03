@@ -38,11 +38,16 @@ export type Motion =
    * shots ("projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots),
    * never at field pillars", l.20). `open` as for `clip`.
    */
-  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number; clip?: boolean; walls?: boolean; open?: number }
+  /** `disk`: the head is a round thing as wide as the lane (a shot), not a box `back` L deep (./play.ts `headAt`). */
+  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number; clip?: boolean; walls?: boolean; open?: number; disk?: boolean }
   /** A band `thick` L deep whose outer edge grows from r0 to r1 while the mark is live. */
   | { k: 'grow'; x: number; y: number; r0: number; r1: number; thick: number };
 
-export interface Laid { shape: Shape; motion: Motion }
+/** A lane as its card words it: from (x, y) along (ux, uy), `len` L long and `wide` L wide. */
+export interface Line { x: number; y: number; ux: number; uy: number; len: number; wide: number }
+
+/** `line`: the lane of a mark that stands, kept so that ./play.ts can lay it no farther than its first wall. */
+export interface Laid { shape: Shape; motion: Motion; line?: Line }
 
 /** One mark of an act. Times in ticks. `cls` null: a neutral mark that never hurts. */
 export interface Mark {
@@ -250,11 +255,29 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
   return d > 0 ? { x: x / d, y: y / d } : { x: fx, y: fy };
 }
 
-// The shapes. PICK (as the module's own lane, src/sim/enemies/index.ts startTell): a lane, a strip and a shot's
-// path are capsules on their centre line, half the width as the radius, so the round ends reach half a width
-// past both ends. To undo: change `lane`.
-function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number): Shape {
-  return { kind: 'capsule', x0: x, y0: y, x1: x + ux * len, y1: y + uy * len, r: wide / 2 };
+/**
+ * The shapes. A lane, a strip, a lash and a shot's line are capsules SET IN by half their width at both ends:
+ * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
+ * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
+ * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
+ * l.521 "strictly inside the four bars", l.86, l.440 "anchored at his boots"). The corners stay round until a
+ * hazard may hold the contract's box (types.ts, "Hazard.shape stays a Shape in this cut"): a round corner cuts
+ * the lane short there and never reaches past it. To undo: `lane`.
+ * `from` and `to` take the part of the lane between two distances, for a head that moves along it: its front
+ * edge is at `to`, and it is never less deep than it is wide, since a round head cannot be.
+ * PICK (no card words a lane shorter than it is wide; one cut by a wall may be): such a lane is a round as
+ * wide as it is long, between the origin and its end. To undo: the first line of `lane`.
+ */
+export function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number, from = 0, to = len): Shape {
+  const r = Math.max(0, Math.min(wide, len) / 2);
+  const inside = (d: number): number => Math.min(Math.max(d, r), Math.max(r, len - r));
+  const b = inside(to - r);
+  const a = Math.min(inside(from + r), b);
+  return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+}
+/** A mark that stands on a lane: its shape and the lane it was cut from. */
+function strip(x: number, y: number, ux: number, uy: number, len: number, wide: number): Laid {
+  return { shape: lane(x, y, ux, uy, len, wide), motion: STAND, line: { x, y, ux, uy, len, wide } };
 }
 function disk(x: number, y: number, r: number): Shape {
   return { kind: 'circle', x, y, r };
@@ -288,9 +311,14 @@ function mark(m: MarkInit): Mark {
  * diameter, the others say disk alone): every shot's size is read as its diameter. To undo: change `across / 2`.
  * PICK (the contract holds three hazard forms and no shot that travels, CONTRACT 3): a shot in flight is the
  * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
+ * The disk stays round, by the cards' own word, and its EDGE travels the length (the lead's pick of Dec 3,
+ * 2026, 6:22 AM MT, asked of the manager; l.143 "two 0.24 L Hit disks travel ... up to 5.20 L", l.286, l.309,
+ * l.341, l.407, l.486 name the disk and the length and not which point of the disk goes it): its back edge is
+ * at the origin as it leaves and its front edge at the length as it ends, so its centre goes the length less
+ * its own width in the card's time. To undo: `disk` on the motion (./play.ts `headAt`).
  */
 function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
-  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true } };
+  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true, disk: true } };
 }
 
 interface CardInit {
@@ -576,7 +604,7 @@ function build(ticks: Ticks): Card[] {
       ridge: ridgeOf(f, n('reach_L')),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: STAND }) })],
+        marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => strip(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')) })],
       }],
       when: (look) => (inRange(f, look) && look.cool(0) ? look.lock() : null),
     });
@@ -790,7 +818,7 @@ function build(ticks: Ticks): Card[] {
       heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: ['the Level 6 diagonal star (l.525)'],
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
-        marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')), motion: STAND }) })),
+        marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')) })),
       }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });

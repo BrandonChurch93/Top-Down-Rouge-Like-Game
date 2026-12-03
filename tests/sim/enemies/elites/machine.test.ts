@@ -2,6 +2,7 @@
 // plays, the host's refusal, a held tick, the leaving, a rush cut at a solid, a group that lands once, a
 // summoner's cap. The places and the times are the cards' own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
+import type { Shape } from '../../../../src/sim/contract/index';
 import { makeHandBed } from '../handbed';
 import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
@@ -238,14 +239,15 @@ describe('the elites\' hand', () => {
     // No solid: the lane is laid to its whole reach and the place past the wall-to-be is hurt.
     const open = lay();
     const atOpen = start(open, heading);
-    expect(open.hazards()[0]!.shape).toMatchObject({ kind: 'capsule', x1: n('reach_L') });
+    // The lane's far edge: its capsule is set in by its radius, so the edge is a radius past its last point.
+    const farOf = (s: Shape): number => (s.kind === 'capsule' ? s.x1 + s.r : NaN);
+    expect(farOf(open.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
     expect(run(open, atOpen)).toMatchObject({ nearHurt: true, pastHurt: true });
     // A solid in the lane at the lock: the mark on the ground ends at it, and so does the strike.
     const shut = lay();
     shut.wall = wall;
     const atShut = start(shut, heading);
-    const laid = shut.hazards()[0]!.shape;
-    expect(laid.kind === 'capsule' ? laid.x1 : NaN).toBeCloseTo(wall);
+    expect(farOf(shut.hazards()[0]!.shape)).toBeCloseTo(wall);
     const cut = run(shut, atShut);
     expect(cut).toMatchObject({ nearHurt: true, pastHurt: false });
     // A clipped lash is no shorter card.
