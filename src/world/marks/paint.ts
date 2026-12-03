@@ -102,6 +102,7 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     // A Disk: a fill from the centre, and the ring at its edge.
     const r = Math.min(most, diskShare(p) * painted);
     core('discBig', card.x, card.y, r, r, 0);
+    roundGlow(card, r, 0, false, sink, n, w);
     arcLine(dark, card.x, card.y, r - line / 2, 0, TURN, around);
     arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
     return;
@@ -123,11 +124,13 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   }
   if (card.kind === 'round' || build === 'round') {
     core('annulus', card.x, card.y, r, r, 0, inner);
+    roundGlow(card, r, from, false, sink, n, w);
     arcLine(dark, card.x, card.y, r - line / 2, 0, TURN, around);
     arcLine(pale, card.x, card.y, r - line / 2, 0, TURN, line);
     return;
   }
   core('sector', card.x, card.y, r, r, card.dir, card.half, inner);
+  roundGlow(card, r, from, true, sink, n, w);
   // The part of each grown side the fill has reached: a box that ends inside the fill's circle.
   const reach = Math.min(card.r, Math.sqrt(Math.max(0, r * r - under * under)));
   const start = build === 'band' ? card.hole : under / Math.tan(Math.PI - card.half);
@@ -150,6 +153,26 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
   const half = Math.min(Math.PI, card.half + more);
   arcLine(dark, card.x, card.y, mid, card.dir - half, card.dir + half, around);
   arcLine(pale, card.x, card.y, mid, card.dir - half, card.dir + half, line);
+}
+
+/**
+ * The brightening of a round front's fill toward its head (numbers.ts, `glowShare`): rings behind the head's
+ * line, side by side and never one on another, whose strength rises evenly to `glowMost` at the head. Every
+ * ring's inner radius is one fixed share of its outer and the next ring starts there, so the rings of every
+ * mark at every tick are one made shape. A ring that would reach into the hole is left out.
+ */
+function roundGlow(card: Exclude<Card, { kind: 'lane' }>, r: number, from: number, wedge: boolean, sink: WorldSink, n: PaintNumbers, w: Widths): void {
+  if (!(n.glowMost > 0)) return;
+  let outer = r - w.pale - w.surround;
+  const inner = share(Math.pow(1 - n.glowShare, 1 / GLOW_STEPS));
+  // Ring `i` counts from the head inward: the first is the strongest.
+  for (let i = 0; i < GLOW_STEPS; i++) {
+    if (!(outer * inner >= from) || !(outer > 0)) return;
+    const lay = layer(sink, n.palette.bright, (n.glowMost * (GLOW_STEPS - i)) / GLOW_STEPS);
+    if (wedge && card.kind === 'wedge') lay('sector', card.x, card.y, outer, outer, card.dir, card.half, inner);
+    else lay('annulus', card.x, card.y, outer, outer, 0, inner);
+    outer *= inner;
+  }
 }
 
 // How many slices a round end of a lane is cut into where the band's head stands inside it.

@@ -1,6 +1,9 @@
 """The contrast screen of a painted mark against its floor, on the game's own stills (Q6).
 
-    python3 src/world/marks/dev/screen.py <marked still.png> <bare still.png> [--palette default]
+    python3 src/world/marks/dev/screen.py <marked still.png> <bare still.png> [--palette default] [--edge CE1441]
+
+`--edge` names the colour of the outer edge in use when it is not the plan's `Dark outer rim` (the approved
+look's deep crimson, numbers.ts EDGE_APPROVED): the screen is the same, held on the edge that is painted.
 
 The two stills are the same step of the same replay at the same window: one with the marks painted
 (still.mjs --painted), one with the painted floor and no mark (still.mjs --bare). The screen is the one of
@@ -68,12 +71,19 @@ def main():
         i = argv.index("--palette")
         name = argv[i + 1]
         del argv[i:i + 2]
+    edge = None
+    if "--edge" in argv:
+        i = argv.index("--edge")
+        edge = np.array([int(argv[i + 1][k:k + 2], 16) for k in (0, 2, 4)], dtype=np.int16)
+        del argv[i:i + 2]
     marked, bare = argv
     out = np.array(Image.open(marked).convert("RGB"))
     base = np.array(Image.open(bare).convert("RGB"))
     if out.shape != base.shape:
         raise SystemExit("the two stills are not of one size")
     rim, bright = palette(name)
+    if edge is not None:
+        rim = edge
     changed = np.any(out != base, axis=-1)
     near = lambda c: np.all(np.abs(out.astype(np.int16) - c) <= 2, axis=-1)
     outer = changed & near(rim)
@@ -103,7 +113,7 @@ def main():
         ratios.append(float(np.percentile(np.where(valid, np.maximum(dark_ratio, bright_ratio), dark_ratio), 10)))
     paired = float(np.mean(valid))
     passed = min(ratios) >= THRESHOLD and paired >= COVERAGE_MIN
-    print(f"screen: {'PASS' if passed else 'FAIL'}  {Path(marked).name}: palette {name}; dark edge {len(xs)} px, pale edge {int(pale.sum())} px; "
+    print(f"screen: {'PASS' if passed else 'FAIL'}  {Path(marked).name}: palette {name}, outer edge #{''.join(f'{int(v):02X}' for v in rim)}; dark edge {len(xs)} px, pale edge {int(pale.sum())} px; "
           f"10th percentile {ratios[0]:.2f}:1 in colour, {ratios[1]:.2f}:1 in grey (at least {THRESHOLD}); "
           f"{paired * 100:.1f}% of the dark edge has its pale edge within {NEAR:.0f} px (at least {COVERAGE_MIN * 100:.0f}%); overflow not measured here")
     sys.exit(0 if passed else 1)

@@ -181,7 +181,11 @@ describe('a danger mark', () => {
         const core = parts.filter((p) => p.colour === pal.core);
         for (const p of wash) expect(p.alpha).toBeCloseTo(n.washFrom + n.washClimb * t, 10);
         for (const p of core) expect(p.alpha).toBe(n.coreStrength);
-        for (const p of parts) if (p.colour === n.edge || p.colour === pal.bright) expect(p.alpha).toBe(1);
+        // The brightening behind a front's head is the one translucent paint of `Bright interior motion`.
+        const glow = parts.filter((p) => p.colour === pal.bright && p.alpha < 1);
+        for (const p of parts) if (p.colour === n.edge) expect(p.alpha).toBe(1);
+        for (const p of glow) expect(p.alpha).toBeLessThanOrEqual(n.glowMost);
+        expect(glow.length).toBeLessThanOrEqual(GLOW_STEPS);
         const edge = w.dark + w.pale;
         for (const [x, y] of grid(card, o + 0.3, STEP)) {
           const d = outside(SHAPE[name]!, x, y);
@@ -190,6 +194,9 @@ describe('a danger mark', () => {
           else {
             expect(count(wash, x, y), `wash at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
             expect(count(core, x, y), `core at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
+            expect(count(glow, x, y), `glow at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeLessThanOrEqual(1);
+            // The brightening lies on the fill alone.
+            if (count(glow, x, y) > 0) expect(count(core, x, y), `glow off the fill at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
             // Inside the two edges every place wears the wash.
             if (d < o - edge - EPS) expect(count(wash, x, y), `wash at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
             // The dark edge is whole all round.

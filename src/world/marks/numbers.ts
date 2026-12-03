@@ -76,6 +76,12 @@ export interface PaintNumbers {
   readonly coreStrength: number;
   /** The brightening of a lane's fill toward its head: how far behind the head it starts, in L, and its strength at the head. */
   readonly glowReachL: number;
+  /**
+   * The same on a round front (a Disk's fill, a shockwave's). PICK (kit/00-README.md l.46; FX6-7 and FX6-9
+   * show the head's ring with a soft brightening behind it, and it is not measured off them): the lane's
+   * measured share, taken of the head's own radius, so that a front that grows makes no shape of its own.
+   */
+  readonly glowShare: number;
   readonly glowMost: number;
   /** The colour of the outer edge line and of a front's surround. */
   readonly edge: number;
@@ -109,7 +115,8 @@ const CORE_STRENGTH_PLAN = 0.82;
 //     behind the head, 0.47 to 0.49 at 0.10 to 0.08 behind, more at the head's own line. The approved lane is
 //     the fixture's 3.20 L (mark_paint.py l.74), so the reach is 0.22 x 3.20 L; it is laid in steps that rise
 //     evenly to 0.5 at the head.
-const GLOW_REACH_L = 0.22 * 3.2;
+const GLOW_REACH_SHARE = 0.22;
+const GLOW_REACH_L = GLOW_REACH_SHARE * 3.2;
 const GLOW_MOST = 0.5;
 const GLOW_PLAN = 0;
 /** How many steps the brightening is laid in. */
@@ -173,6 +180,7 @@ export function paintNumbers(): PaintNumbers {
     washClimb: WASH_CLIMB,
     coreStrength: approved ? FILL_STRENGTH : CORE_STRENGTH_PLAN,
     glowReachL: GLOW_REACH_L,
+    glowShare: GLOW_REACH_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
     edge: approved ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
     squareLanes: approved && SQUARE_LANES,
