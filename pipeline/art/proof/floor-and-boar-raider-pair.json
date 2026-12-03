@@ -12,7 +12,7 @@
       "stood": false,
       "ready": false,
       "pictures": 0,
-      "parts": 319,
+      "parts": 292,
       "standIns": 22,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
@@ -29,12 +29,12 @@
     "left": {
       "entered": false,
       "pictures": 10,
-      "parts": 297
+      "parts": 270
     },
     "bare": {
       "entered": false,
       "pictures": 0,
-      "parts": 319
+      "parts": 292
     }
   },
   "clockS": 30,
@@ -46,9 +46,9 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 294,
-    "pool": 294,
-    "dynamicShapes": 1,
+    "parts": 292,
+    "pool": 292,
+    "dynamicShapes": 0,
     "pictures": 0,
     "standIns": 25,
     "standInIds": [
@@ -86,9 +86,9 @@
     }
   },
   "after": {
-    "parts": 194,
-    "pool": 319,
-    "dynamicShapes": 9,
+    "parts": 167,
+    "pool": 292,
+    "dynamicShapes": 0,
     "pictures": 154,
     "standIns": 10,
     "standInIds": [
@@ -113,13 +113,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 99516,
-      "sha256": "a9646edca82029bd34c3417fdd6ec8e47cb8a360892dd53dfee0ea0770ed99e5"
+      "bytes": 99103,
+      "sha256": "a6eefd35cb5c7dde5bfb2be19a9d664ad8dd40890e039a3f68464bcfea645ac1"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 4982496,
-      "sha256": "746a079498e318e175fd314f759e8a71d214e9787c455971667ea9c7a1a3a496"
+      "bytes": 4985107,
+      "sha256": "540fd40648b50ee342c75a1b0265a728196a6d6a389cb84045c81d02b5dd60a2"
     }
   },
   "outside": 0,

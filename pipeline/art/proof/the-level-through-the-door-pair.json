@@ -12,7 +12,7 @@
       "stood": false,
       "ready": false,
       "pictures": 0,
-      "parts": 818,
+      "parts": 819,
       "standIns": 22,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
@@ -28,13 +28,13 @@
     "ground": true,
     "left": {
       "entered": false,
-      "pictures": 12,
-      "parts": 796
+      "pictures": 14,
+      "parts": 797
     },
     "bare": {
       "entered": false,
       "pictures": 0,
-      "parts": 818
+      "parts": 819
     }
   },
   "clockS": 120,
@@ -46,8 +46,8 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 822,
-    "pool": 822,
+    "parts": 823,
+    "pool": 823,
     "dynamicShapes": 0,
     "pictures": 0,
     "standIns": 25,
@@ -80,7 +80,7 @@
     ],
     "looks": {
       "enemy_la1_boar_raider": {
-        "count": 65,
+        "count": 64,
         "painted": false
       },
       "enemy_la1_gargoyle_hound": {
@@ -94,10 +94,10 @@
     }
   },
   "after": {
-    "parts": 410,
-    "pool": 822,
+    "parts": 420,
+    "pool": 823,
     "dynamicShapes": 0,
-    "pictures": 349,
+    "pictures": 352,
     "standIns": 10,
     "standInIds": [
       "level.enemy",
@@ -113,7 +113,7 @@
     ],
     "looks": {
       "enemy_la1_boar_raider": {
-        "count": 65,
+        "count": 64,
         "painted": true
       },
       "enemy_la1_gargoyle_hound": {
@@ -129,13 +129,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door stand-in, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 150310,
-      "sha256": "8501ac87514027505beb2040a2dd2f403281c63b73d45f1194bc32abf9ba213a"
+      "bytes": 148727,
+      "sha256": "9696cb1186e00346f4de4b19435ff0c5dc0e3cf4ca672a6e304d6b5790b8fcba"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 4965728,
-      "sha256": "f4d9c111682667977611ea3968cf01de7a91fa7a4fde0c5bbe82e90ac00db8b2"
+      "bytes": 4974043,
+      "sha256": "d7cc995b9fbf421976277e281a5d67698a5fc64ce084e6998581995dcc39e10c"
     }
   },
   "outside": 0,
