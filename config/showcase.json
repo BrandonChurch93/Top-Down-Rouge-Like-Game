@@ -153,28 +153,32 @@
           "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: the level's last boss with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the Level up hand over the field",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a chest opening",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "clip": {
           "window": null,
@@ -183,7 +187,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         }
       }
     },
@@ -198,28 +203,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a second level of the land that rides to its end beside LA1.1, which the sample holds"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land beyond the sample's"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L1 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -228,7 +237,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -243,28 +253,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L1 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -273,7 +287,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -288,28 +303,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L1 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -318,7 +337,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -333,28 +353,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L1 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -363,7 +387,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -378,28 +403,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L2 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -408,7 +437,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -423,28 +453,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L2 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -453,7 +487,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -468,28 +503,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L2 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -498,7 +537,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -513,28 +553,32 @@
           "shows": "upright phone: one of the land's levels with its crowd at its densest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D1 (the enemies' cards) and J (the bosses): a level of the land that rides to its end"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: a boss fight of the land with its marks on the ground",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "J1, J2 and J3 (the bosses and their signatures): a boss of the land that fights to its end"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the land's lord in a later phase",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "L2 (the lords): the land's lord with its phases"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a named elite, a chest dropping",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "D2 (the named elites): a named elite of the land in a ride"
         },
         "clip": {
           "window": null,
@@ -543,7 +587,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "D1 and J: a middle level of the land that rides to its end"
         }
       }
     },
@@ -558,28 +603,32 @@
           "shows": "wide screen: the knight on the first horse at a gallop in a crowd",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1"
         },
         "still2": {
           "window": "ipad",
           "shows": "iPad: the Stable with a mount shown",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "G2 (the screens helper): the Stable composed"
         },
         "still3": {
           "window": "phoneUpright",
           "shows": "upright phone: a mutation at its third stage in play",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "C (the weapons, who hold the mutations): a mutation that reaches its third stage in a ride"
         },
         "still4": {
           "window": "wide",
           "shows": "wide screen: the drake in play in another land",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "B1 (the mounts) and the land it rides in: the drake in play"
         },
         "clip": {
           "window": null,
@@ -588,7 +637,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "C: a mutation that rises through its stages in one ride"
         }
       }
     },
@@ -603,28 +653,32 @@
           "shows": "wide screen: several evolved weapons firing in a crowd",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "C1 and C2 (the weapons): several evolved weapons in one ride"
         },
         "still2": {
           "window": "phoneUpright",
           "shows": "upright phone: a fusion firing",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "C3 (the fusions): a fusion that fires in a ride"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: pickups and statuses in view",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "B1 (the pickups) and the statuses: both in view in one ride"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: one weapon at its first level against a few enemies",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1"
         },
         "clip": {
           "window": null,
@@ -633,7 +687,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "C1 and E1 (the chests): one weapon from its first level to its evolved form in one ride"
         }
       }
     },
@@ -648,28 +703,32 @@
           "shows": "wide screen: the HUD in a boss fight",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1"
         },
         "still2": {
           "window": "phoneUpright",
           "shows": "upright phone: Level up",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: Chest",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1"
         },
         "still4": {
           "window": "phoneSideways",
           "shows": "sideways phone: Results",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game, from a ride of LA1.1 in the sideways phone"
         },
         "clip": {
           "window": null,
@@ -678,7 +737,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "E1 (the chests) and C: a chest that opens into an evolution in a ride"
         }
       }
     },
@@ -693,28 +753,32 @@
           "shows": "wide screen: Main",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game (Main is composed)"
         },
         "still2": {
           "window": "phoneUpright",
           "shows": "upright phone: World map",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "G2 (the screens helper): the World map composed"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: Loadout",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set after sample and game (Loadout is composed)"
         },
         "still4": {
           "window": "phoneSideways",
           "shows": "sideways phone: Store",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "G2 (the screens helper): the Store composed"
         },
         "clip": {
           "window": null,
@@ -723,7 +787,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "G1 (the app's road from Main through the World map and the Land view) and the capture agent (a clip of the menus is not built)"
         }
       }
     },
@@ -738,28 +803,32 @@
           "shows": "upright phone: the first screen a new visitor sees",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still2": {
           "window": null,
           "shows": "the first Level up of a new save",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still3": {
           "window": "wide",
           "shows": "wide screen: the first boss",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "still4": {
           "window": "ipad",
           "shows": "iPad: the Results of the first run",
           "seed": null,
           "level": null,
-          "second": null
+          "second": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         },
         "clip": {
           "window": null,
@@ -768,7 +837,8 @@
           "level": null,
           "second": null,
           "lengthSeconds": null,
-          "replay": null
+          "replay": null,
+          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
         }
       }
     },
