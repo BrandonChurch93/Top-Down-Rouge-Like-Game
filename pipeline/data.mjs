@@ -37,7 +37,7 @@ function writeAll(dir, files) {
   }
 }
 
-let built;
+let built, groundMarksDiffer = false;
 try {
   built = buildData(root, { overridesFile, git: !args.includes('--no-git') });
 } catch (e) {
@@ -53,11 +53,12 @@ const rel = (p) => path.relative(root, p).split(path.sep).join('/') || '.';
 
 console.log(`${config.name} data: the plan at commit ${built.manifest.planCommit}${built.manifest.planCommitFull ? ` (${built.manifest.planCommitFull})` : ' (plan.commit not checked)'}`);
 console.log(`plan files read: ${c.planFilesRead}`);
-console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences)`);
+console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences, ${c.settingsFromProse} from the plan's words by a row of pipeline/settings.prose.tsv)`);
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
 console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not parsed: ${c.settingsNotParsed}`);
+for (const n of built.notParsed.filter((x) => x.what === 'setting')) console.log(`  not parsed: ${n.name} (${n.file}:${n.line})${built.viewOfSetting[n.name] ? `; read as the view ${built.viewOfSetting[n.name]}` : ''}`);
 console.log(`not parsed, all kinds: ${c.notParsed} (each by name with its file and line in ${rel(path.join(dataDir, 'provenance/not-parsed.json'))})`);
 console.log(`settings that differ between two places of the plan: ${c.differInsideThePlan}`);
 console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
@@ -66,10 +67,23 @@ console.log(`plan tables carried: ${c.planTables} (${c.planTableRows} rows); int
 console.log(`first run: ${c.firstRun.needs} needs under ${c.firstRun.sections} plan headings, ${c.firstRun.tables} tables, ${c.firstRun.settingsNamed} setting names; the level: ${c.firstRun.levelBodies} bodies, ${c.firstRun.levelFights} fights`);
 console.log(`rosters: ${c.firstRun.rosterLands} lands, ${c.firstRun.rosterBodies} bodies; levels: ${c.levels.lands} lands, ${c.levels.levels} levels, ${c.levels.fights} fights (${c.levels.fightsWithACard} with a card, ${c.levels.lordFights} of a lord); boss cards: ${c.levels.cards}; lords: ${c.levels.lords}`);
 console.log(`catalogue: ${c.catalogue.groups} tables by ID, ${c.catalogue.items} items; weapons: ${c.catalogue.weapons} (${c.catalogue.weaponsWithASection} with their section of the weapons file); fusions: ${c.catalogue.fusions} (${c.catalogue.fusionsWithASection})`);
+console.log(`tables of their own: ${c.ownTables.tables} (${c.ownTables.rows} rows, ${c.ownTables.joinedRows} rows of a second table joined, ${c.ownTables.stages} stages, ${c.ownTables.textKeys} text keys held): ${Object.entries(c.ownTables.byTable).map(([n, k]) => `${n} ${k}`).join(', ')}; rows held against their plan lines: ${v.tableRows}`);
+console.log(`attack cards: ${c.attackCards.cards} (behaviours ${c.attackCards.behaviours}, elites ${c.attackCards.elites}, lords ${c.attackCards.lords}, kit ${c.attackCards.kit}): ${c.attackCards.withMark} name a danger mark on the ground, ${c.attackCards.withoutMark} name none; boss and giant cards: ${c.attackCards.bossCards} with ${c.attackCards.bossAttacks} attacks`);
+console.log(`sound triggers: ${c.soundTriggers.cues} cues (${c.soundTriggers.music} of them the music lines) with ${c.soundTriggers.lines} lines of trigger and key; ${c.soundTriggers.loose} cues keyed by their own words; the plan's map: ${c.soundTriggers.mapRows} rows, ${c.soundTriggers.mapMemberRows} member rows, ${c.soundTriggers.mapRowsWithoutCue} with no cue, ${c.soundTriggers.unresolved} members that name no id`);
+{
+  const g = c.groundMarks, at = path.join(root, built.groundMarks.path);
+  console.log(`ground marks (${built.groundMarks.path}): ${built.groundMarks.rows} cards, one line a card: ${g.all.withMark} with a ground mark, ${g.all.withoutMark} without ` +
+    `(enemy cards ${g.enemy.cards}: ${g.enemy.withMark} with, ${g.enemy.withoutMark} without; boss and giant cards ${g.boss.cards}: ${g.boss.withMark} with, ${g.boss.withoutMark} without, their ${g.boss.attacks} attacks: ${g.boss.attacksWithMark} with, ${g.boss.attacksWithoutMark} without; ` +
+    `kit cards ${g.kit.cards}: ${g.kit.withMark} with, ${g.kit.withoutMark} without)`);
+  if (!check) fs.writeFileSync(at, built.groundMarks.text);
+  else if (!opt('--out') && (!fs.existsSync(at) || fs.readFileSync(at, 'utf8') !== built.groundMarks.text)) groundMarksDiffer = true;
+}
+console.log(`elite numbers: ${c.eliteNumbers.numbers} on ${c.eliteNumbers.cards} cards in the view of the named elites' attacks, views.eliteAttacks (${c.eliteNumbers.byName} by a named measure, ${c.eliteNumbers.byPlace} by place, ${c.eliteNumbers.byWords} by the plan's words)`);
 console.log(`data set sha256: ${built.manifest.dataSetHash}`);
 for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);
 
 let failed = v.differ.length > 0;
+if (groundMarksDiffer) { failed = true; console.error(`--check: ${built.groundMarks.path} is not what the attack cards make; run "npm run data"`); }
 if (check) {
   const made = listFiles(target), kept = listFiles(dataDir);
   const names = [...new Set([...made, ...kept])].sort();
