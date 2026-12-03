@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { NO_TICK, RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Barrier, Bounds, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -50,7 +50,19 @@ interface RiderOwn {
   cam: CameraOwn;
   /** What he remembers of the hazards' `group` and `again` (./words.ts); absent while it holds nothing. */
   words?: WordsOwn;
+  /** What he touched at the end of the last step 5 (riderBumped, tellBumps); absent while he touches nothing. */
+  bumped?: Bump[];
 }
+
+/** What a riderBumped names (Contract 3, R6), in the order the events of one tick are sent. */
+type Bump = 'small' | 'heavy' | 'ringWall' | 'boss';
+const BUMPS: readonly Bump[] = ['small', 'heavy', 'ringWall', 'boss'];
+
+/**
+ * Contract 3 (R11; src/sim/contract/types.ts l.114: "the knight's health never falls under 1"): the least
+ * health a hit leaves a knight who is kept alive. The contract's own number: the plan has no setting of it.
+ */
+const KEPT_ALIVE_HP = 1;
 
 /**
  * The camera's own part (rider.own.cam). Plain data.
@@ -1002,6 +1014,117 @@ function standingWay(state: State, ctx: Ctx, body: Enemy, from: Vec, forced: 1 |
   return out;
 }
 
+/**
+ * How near the ring's wall is a touch: the root of the machine's own step of a number, of the reach. The
+ * wall puts him on its rim to the machine's last digit, to either side of it; a tick on which he rests
+ * there is a tick of the touch.
+ */
+const RIM = Math.sqrt(Number.EPSILON);
+
+/**
+ * Contract 3 (R6; SOUND.md M008, M009, A031, B004): riderBumped on the first tick of a touch, at his place
+ * as step 5 left it. He touches
+ *  - 'small', 'heavy': a body that stands so against the mount (standOf: BALANCE-feel.md l.249, l.250) and
+ *    whose circle his body's circle reaches, or is no farther off than one step of the mount along its
+ *    flank leaves it (see the third PICK under);
+ *  - 'boss': a solid body the same way (a giant, a boss, a lord: the bodies the soft shove puts him off);
+ *  - 'ringWall': the wall of a locked ring, where his circle stands against it (holdInRing).
+ * In the post-hit grace no body binds him (l.251) and none is a touch; the ring's wall is.
+ * PICK (src/sim/contract/events.ts l.190, "the first tick of the knight's touch with a solid, the ring's
+ * wall or a boss's body", names four values of `into` and no solid of the ground among them): a prop, a
+ * pillar, a barrier and a map's wall tell nothing.
+ * PICK (the same line does not say whether a second body touched while the first is still touched is a
+ * first tick): the touch is by `into`. One event when he comes to touch any body of that word after a tick
+ * with none of it, with the id of the first such body in the list's order; the ring's wall has no id. To
+ * undo: keep the ids touched in place of the words.
+ * PICK (the same line, "the first tick of the knight's touch", does not say how near a touch is): a body
+ * is touched while the gap of the two circles is no more than a straight step of the mount along its flank
+ * opens (the reach squared and the step squared: mountSpeed by the step's seconds, no number of mine). A
+ * straight step from a rim ends off it, so he slides round a body a hair clear of it on every tick (MEASURED
+ * Dec 3, 2026: with the bare reach, 0 events on 24 rides at a boss's middle; with the machine's own digit
+ * for a rim, 1 to 5 a ride); that is one touch, not one a tick. To undo: the bare reach.
+ */
+function tellBumps(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  const body = ctx.data.number('rider_body_radius_L');
+  const step = state.build.derived.mountSpeed * stepSeconds();
+  const ids: Partial<Record<Bump, number>> = {};
+  let any = false;
+  if (state.enemies.length > 0 && !phasing(state)) {
+    for (const e of state.enemies) {
+      if (e.gone) continue;
+      const stand = standOf(state, e);
+      if (stand === 'none') continue;
+      const into: Bump = stand === 'solid' ? 'boss' : stand;
+      if (ids[into] !== undefined) continue;
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      const reach = body + e.radius;
+      if (dx * dx + dy * dy > reach * reach + step * step) continue;
+      ids[into] = e.id;
+      any = true;
+    }
+  }
+  let wall = false;
+  const fight = state.boss;
+  if (fight !== null && fight.ring !== null && fight.ring.locked && fight.stage !== 'dead') {
+    const dx = r.pos.x - fight.ring.x;
+    const dy = r.pos.y - fight.ring.y;
+    const most = Math.max(0, fight.ring.r - body) * (1 - RIM);
+    wall = dx * dx + dy * dy >= most * most;
+  }
+  if (!any && !wall && own.bumped === undefined) return;
+  const before = own.bumped;
+  const now: Bump[] = [];
+  for (const into of BUMPS) {
+    const id = ids[into];
+    if (into === 'ringWall' ? !wall : id === undefined) continue;
+    now.push(into);
+    if (before !== undefined && before.includes(into)) continue;
+    if (id === undefined) ctx.emit({ type: 'riderBumped', into });
+    else ctx.emit({ type: 'riderBumped', into, id });
+  }
+  if (now.length > 0) own.bumped = now;
+  else delete own.bumped;
+}
+
+/**
+ * The end of step 5, after his place and his facing are final (Contract 3): stats.firstSteerTick (G3),
+ * rider.rearHoof (W5) and the events riderMoved, riderTurned and riderBumped (R6), each on the change only.
+ */
+function afterStep(state: State, ctx: Ctx, steered: boolean, wasRiding: boolean, faced: 1 | -1): void {
+  const r = state.rider;
+  const own = ownOf(state);
+  // G3 (SCREENS-run.md l.907): the tick of the first steering that moved the knight.
+  if (state.stats.firstSteerTick === NO_TICK && steered && (r.pos.x !== r.prev.x || r.pos.y !== r.prev.y)) {
+    state.stats.firstSteerTick = state.clock.tick;
+  }
+  // W5 (BALANCE-build.md l.149: "Lay a trail under the rear hoof point"): behind him along his heading, which
+  // he keeps while he stands.
+  // PICK (src/sim/contract/types.ts l.310: "The offset behind his place is a named setting of the data,
+  // never typed"; BALANCE-build.md l.149 names the point and no distance, and the data holds no setting of
+  // it): the rear edge of his body's circle, rider_body_radius_L behind his place. To undo: the setting's
+  // name here, once the plan has it.
+  const back = ctx.data.number('rider_body_radius_L');
+  const hx = r.pos.x - own.dirX * back;
+  const hy = r.pos.y - own.dirY * back;
+  if (r.rearHoof === undefined) r.rearHoof = { x: hx, y: hy };
+  else {
+    r.rearHoof.x = hx;
+    r.rearHoof.y = hy;
+  }
+  // R6 (SOUND.md M004: "Input begins after the mount stood still"; M005: "the mount stops in 0.06 s and the
+  // knight stands still"). PICK (src/sim/contract/events.ts l.186, "the knight started or stopped moving",
+  // does not say whether he moves by his input or by his speed): by his riding speed, which rises from
+  // nothing on the first tick of an input and is nothing again rider_stop_s after its last. A shove moves
+  // him and is no riding; a wall that holds him does not stop it. To undo: `steered` in place of the speed.
+  const riding = own.speedUnits > 0;
+  if (riding !== wasRiding) ctx.emit({ type: 'riderMoved', moving: riding });
+  if (r.facing !== faced) ctx.emit({ type: 'riderTurned', facing: r.facing });
+  tellBumps(state, ctx);
+}
+
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
@@ -1037,8 +1160,16 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   if (hit.class === 'Crushing') taken = Math.min(taken, rider.maxHp * ctx.data.number('crushing_cap_share'));
   if (taken < 0) taken = 0;
   // Death is decided by the hit (ruling O11). Health is kept fractional and never shown under zero.
-  rider.hp = Math.max(0, rider.hp - taken);
-  rider.safetyUntil = tick + ctx.ticks(ctx.data.number('safety_after_hit_s'));
+  // Contract 3 (R11): with the start's keptAlive the hit lands, is counted and is sent as it is, and his
+  // health does not fall under KEPT_ALIVE_HP by it (health already under it is not raised).
+  const least = state.meta.start.keptAlive === true ? Math.min(rider.hp, KEPT_ALIVE_HP) : 0;
+  rider.hp = Math.max(least, rider.hp - taken);
+  // Contract 3 (H12; ENEMIES-lords.md l.34: "`lord_hit_grace_s` = 0.75 s after a hit prevents another
+  // damaging source from landing immediately"): a lord's landed hit holds him safe for lord_hit_grace_s in
+  // place of safety_after_hit_s. A lord is a body of form 'boss' with hpClass 'Lord' (modules.ts, takeHits).
+  const by = hit.from >= 0 ? enemyById(state, hit.from) : undefined;
+  const lord = by !== undefined && by.form === 'boss' && by.hpClass === 'Lord';
+  rider.safetyUntil = tick + ctx.ticks(ctx.data.number(lord ? 'lord_hit_grace_s' : 'safety_after_hit_s'));
   // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
   ownOf(state).graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
@@ -1329,6 +1460,14 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     followMaxHp(state);
     const r = state.rider;
     const own = ownOf(state);
+    // Contract 3 (R5, R10; SOUND.md R028): the revive's own safety is over, on the first tick at or past it.
+    // The run that ended first has no step 5, and so no event.
+    if (r.reviveSafetyUntil !== 0 && state.clock.tick >= r.reviveSafetyUntil) {
+      r.reviveSafetyUntil = 0;
+      ctx.emit({ type: 'auraEnded' });
+    }
+    const wasRiding = own.speedUnits > 0;
+    const faced = r.facing;
     const tx = r.steer.x / STEER_GRID;
     const ty = r.steer.y / STEER_GRID;
     const len = hypot(tx, ty);
@@ -1377,6 +1516,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
+    afterStep(state, ctx, len > 0, wasRiding, faced);
     // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
     // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
     // of Dec 2, 2026, 8:40 PM MT). The shake alone is the drawing's.
@@ -1516,6 +1656,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
+    // Contract 3 (R5; SCREENS-run.md l.1128, l.1147): the revive's own safety, for the golden aura.
+    r.reviveSafetyUntil = state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s'));
     // The event carries its source (CONTRACT 3, item 7).
     ctx.emit({ type: 'revived', source });
   },
@@ -1547,7 +1689,10 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const own = ownOf(state);
     // No world tick runs under an overlay, so a rise whose prompt (and any reward after it) has just closed
     // carries this tick.
-    const seconds = own.riseTick === state.clock.tick ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
+    const risen = own.riseTick === state.clock.tick;
+    const seconds = risen ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
+    // Contract 3 (R5): the revive's own safety is moved as safetyUntil is: it starts with live play (G2).
+    if (risen) r.reviveSafetyUntil = state.clock.tick + ctx.ticks(seconds);
     own.riseTick = -1;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(seconds));
   },
