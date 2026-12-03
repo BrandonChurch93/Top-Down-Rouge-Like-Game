@@ -9,7 +9,11 @@ import { COVER, CUE_IDS, LOOP_CUES, SoundCounter, SoundEngine, isLoop, pairing, 
 import type { ContextLike, GainLike, SourceLike } from '../../src/sound/index';
 import { madeFor } from './events';
 import { ROOT } from './gen/pairing-gen';
+import type { SimEvent } from '../../src/sim/index';
 import { start } from './ride';
+
+const AT = { x: 0, y: 0 };
+const TICK = 0;
 
 interface FakeGain extends GainLike { to: unknown[] }
 interface FakeSource extends SourceLike { to: unknown[]; started: number; stopped: number }
@@ -203,6 +207,26 @@ describe('a loop that already sounds', () => {
     expect(made[0]!.sources.filter((source) => source.loop).length).toBe(1);
   });
 
+  it('ends with the last regular: the moves of the events stop its voice in the graph, and the next regular starts one more', () => {
+    const { sound, made } = engine();
+    sound.tap();
+    sound.hold(aLoop, BUFFER);
+    const counter = new SoundCounter(start);
+    const form = pairing[aLoop]![0]!.key as 'regular';
+    const comes = (id: number): SimEvent => ({ type: 'enemySpawned', id, body: 'a body of a test', form, pos: AT, tick: TICK });
+    const goes = (id: number): SimEvent => ({ type: 'enemyKilled', id, body: 'a body of a test', form, weapon: null, credit: true, pos: AT, tick: TICK });
+    const loops = () => made[0]!.sources.filter((source) => source.loop);
+    for (const event of [comes(0), comes(1), goes(0)]) sound.hear(counter.eventMoves(event));
+    expect(loops().map((source) => source.stopped)).toEqual([0]);
+    expect(sound.sounding(aLoop)).toBe(true);
+    sound.hear(counter.eventMoves(goes(1)));
+    expect(loops().map((source) => source.stopped)).toEqual([1]);
+    expect(sound.sounding(aLoop)).toBe(false);
+    sound.hear(counter.eventMoves(comes(0)));
+    expect(loops().map((source) => source.stopped)).toEqual([1, 0]);
+    expect(sound.sounding(aLoop)).toBe(true);
+  });
+
   it('a cue played once has a voice for each firing', () => {
     const { sound, made } = engine();
     sound.tap();
@@ -290,9 +314,9 @@ describe('the sound\'s folder', () => {
   });
 
   it('counts with nothing of the app or the browser: the count, the signals and the pairing import only the data, the contract and each other', () => {
-    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'triggers.ts']) {
+    for (const name of ['count.ts', 'signals.ts', 'pairing.ts', 'triggers.ts', 'ends.ts', 'match.ts', 'loops.ts', 'lines.ts']) {
       const from = [...code(name).matchAll(/from '([^']+)'/g)].map((m) => m[1]!);
-      for (const path of from) expect(path.startsWith('./') || path === '../sim/contract/index', `${name}: ${path}`).toBe(true);
+      for (const path of from) expect(path.startsWith('./') || path === '../sim/contract/index' || path === '../data/index', `${name}: ${path}`).toBe(true);
     }
   });
 });

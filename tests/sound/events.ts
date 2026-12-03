@@ -73,6 +73,7 @@ export function madeFor(trigger: TriggerName, key: string, start: RunStart): Mad
     case 'bossOpen': return made(warning(k), { type: 'bossOpen', fight: FIGHT_NO, open: true, tick: TICK });
     case 'bossKilled': return made({ type: 'bossKilled', fight: FIGHT_NO, card: k, last: false, tick: TICK });
     case 'bossKilled.land': return { start: on(k), events: [{ type: 'bossKilled', fight: FIGHT_NO, card: ANY_WORD, last: false, tick: TICK }] };
+    case 'levelGoesOn.land': return { start: on(k), events: [{ type: 'bossKilled', fight: FIGHT_NO, card: ANY_WORD, last: false, tick: TICK }] };
     case 'revivePrompt': return made({ type: 'revivePrompt', tick: TICK });
     case 'revived': return made({ type: 'revived', tick: TICK });
     case 'runEnded': return made({ type: 'runEnded', route: k as EndRoute, bankedGold: AMOUNT, tick: TICK });

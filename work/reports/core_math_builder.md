@@ -1,5 +1,338 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 3 (what ends each of the 83 loops), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main d3960359 (T21) merged in at 5b4d97f (a merge, no rebase, no conflict). Files of mine
+(`src/sound/`, `tests/sound/`), this report, and the one edit lent to me: `src/app/core.ts` (four lines) with two
+lines of `tests/app/core.test.ts` that held `src/sound/cues.ts`, which is gone. src/data/MANIFEST.json was not
+moved by me (it moved in t21, on main). ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 7a21e760 (Dec 3, 2:14 to 2:22 AM MT); the head after it adds only this file
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 193 files passed, 0 failed; 2,660 tests
+  passed, 0 failed, 35 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 14,655,413 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run, tests/sound: 5 files, 49 tests passed (pairing 4, engine 20, count 12, ends 9, session 4);
+  tests/app/core.test.ts 7 passed.
+- Its printed lines: `SOUND cues 1356; with a trigger of today's rules 353; waiting 1003: only CONTRACT 3 922, only the
+  app 61, only the scene 20, mixed 0`. Rides of LA1.1, seed 20261202, on the modules of t21: the scripted rider 2,324
+  events, 29 cues of 353, 4 loops started and ended, none left sounding (A001 1, E027 1, M010 1, S001 1); the rider
+  who steers every tick 11,525 events, 51 cues, 5 loops started and ended, none left sounding (A001 1, E027 1, M010 1,
+  S001 2, S018 2). `loops: 83; with an end of today's events: 82; with an end that waits on CONTRACT 3: 29; ended by
+  the screens: 10; by the scene: 4`. `lines of app: 78; cues only app fires: 61; cues they fire in all: 70; loops
+  they end: 10`. `lines of scene: 24; cues only scene fires: 20; cues they fire in all: 20; loops they end: 4`.
+- Before the edit of core.ts, on 5b4d97f (the merge of main d3960359; 2:04 to 2:13 AM MT): `npm test` exit 0, 192
+  files passed, 0 failed; 2,656 tests passed, 0 failed, 35 skipped; `npm run build` exit 0, 698 files, 0 outside
+  addresses. That run still held `src/sound/cues.ts` and the test of Phase 1's 25 pairings: green.
+- UNKNOWN: the browser. Nothing of this rev was run in a browser; `npm run walk` is I's.
+
+### 0. The one edit of src/app/core.ts (the lead, 1:04 AM and 2:08 AM)
+
+- `src/sound/session.ts` (new): `SoundSession`, the count of a sitting of the app: `runBegins(start)`, `event(e)`,
+  `app(move, key)` (the trigger's name without `app.`), `signal(s)`, `loops()`, `counts()`. One memory a run, one
+  count and one set of sounding loops for the sitting: a loop of the menus ends when a run begins.
+- `src/app/core.ts`, four lines: l.18 the import (`SoundSession` from '../sound/session'), l.98 `new SoundSession()`,
+  l.159 `sounds.runBegins(start)` in place of `sounds.app('runBegins')`, l.445 `sounds.counts()`. G's own calls stand
+  (`sounds.app('pause')`, `'resume'`, `'panelOpens'`, `'destructiveConfirm'`, `sounds.event(event)`).
+- `src/sound/cues.ts` is gone. `tests/app/core.test.ts` l.5 and l.90 read `CUES_OF_TODAY` in place of `everyCue`;
+  the test of tests/sound/count.test.ts that held Phase 1's 25 pairings against mine went with the table (it was
+  green on 5b4d97f, the last rev with the table: MEASURED below).
+- G was mailed the lines at 2:14 AM, before the push.
+- What changes outside: `Game.soundCounts()` now counts every cue a run fires (353 can fire today), not Phase 1's 25.
+- The proof: tests/sound/session.test.ts (4 tests); the last one makes the app's core, starts a run, pauses and
+  resumes, and reads `soundCounts()`.
+
+### 1. What ends each loop, and what fires the end
+
+- `src/sound/ends.json`: for each of the 83 loops, the lines (trigger, key) that end it; the same form as
+  `pairing.json`. 233 lines. Made by `tests/sound/gen/ends-gen.ts` from the pairing, by one rule for each way a loop
+  starts; no end is typed into the file. Written with `SOUND_ENDS_WRITE=1 npx vitest run tests/sound/ends.test.ts`;
+  the test fails when the file and the maker differ.
+- `src/sound/ends.ts`: `ends`, `endsOf(signal)` (the loops a signal ends), `endSourcesOf(cue)`.
+- `src/sound/count.ts`: `movesOf(signals)` gives the moves of one moment, `{ end, fire }`; `SoundCounter` has
+  `beginMoves`, `eventMoves`, `signalMoves` beside `begin`, `event`, `signal`, and knows `loops()` (sounding now) and
+  `ended()`. `src/sound/engine.ts`: `hear(moves)` stops the ended loops and fires the rest. The count of a cue is as
+  before: one for every event that starts it.
+- `src/sound/signals.ts`: the memory counts the bodies alive by body id and by form, and tells `lastGone.body`,
+  `lastGone.form` when the last one is gone (a kill or a removal: `enemyKilled` fires for both), `weaponLaidDown`
+  for the weapon an `evolved` or a `fused` takes away (EXACT-RULES D4), `levelGoesOn.land` at a `bossKilled` that is
+  not the last.
+- Where the end comes from (MEASURED: a throwaway script over `ends.json` and `pairing.json`, and the line tests/sound/ends.test.ts
+  prints): 83 loops, 233 end lines. By the start: 42 loops start on today's events, 27 on events of CONTRACT 3,
+  10 on the app's lines, 4 on the scene's. By the end: 82 have an end on today's events (all but R017, the gold
+  count, which only the app ends); 40 have every end on today's events; 29 have an end line that waits on
+  CONTRACT 3 (A054 B038 B137 B314 B358 B368 B384 B443 B584 B603 B670 D061 E032 E096 E097 E098 E099 M001 M002 M003
+  S018 S020 S021 W022 W051 W058 X007 X008 X009); 10 are ended by the screens, 4 by the scene.
+  Every one of the 42 that start today has an end on today's events (a test holds it), and a ride leaves none
+  sounding at its end (a test holds it on the two rides of LA1.1).
+- The rules, each with its line of game-plan/SOUND.md:
+
+| the loop starts by | it ends by | SOUND.md |
+|---|---|---|
+| `runBegins.land` (bed, ground) | `runEnded` | l.1556 on |
+| `runBegins.land`, `levelGoesOn.land` (land music) | `ringLocked`, `runEnded` | l.1681 |
+| `scene.propInView` | `scene.propOutOfView` (same cue), `runEnded` | l.1566 |
+| `ringLocked`, `ringLocked.land` | `bossKilled`, `ringFell`, `runEnded` | l.1609, l.1689 |
+| `lordRingLocked` | `lordKilled` (same lord), `runEnded` | l.1690 |
+| `enemySpawned.body` | `lastGone.body`, `runEnded`; B038, B384 also at the Dread form's `bossBeat` | l.420, l.628, l.974 |
+| `enemySpawned.form` (the horde) | `lastGone.form` regular, `runEnded` | l.414 |
+| `bossBeat` | `lastGone.body`, `runEnded`; B314, B358, B368 first at `bossBeatEnded` | l.897, l.941, l.951 |
+| `attackBeat` | the attack's beat `end` (B137: `lock`), `lastGone.body`, `runEnded` | l.720 |
+| `enemyBeat` under | the body's beat `surface`, `lastGone.body`, `runEnded` | the burrowers' rows |
+| `enemyBeat` step (D061) | `lordKilled`, `lastGone.body`, `runEnded` | l.1345 |
+| `riderMoved.mount`, `weaponFired` fire | `riderMoved` stopped, `runEnded` | l.248, l.365 |
+| `weaponCarried` | `weaponLaidDown`, `runEnded` | l.282 |
+| `weaponFired` (W022, W051) | the weapon's beat `catch`, `end`; `runEnded` | l.297, l.326 |
+| `weaponFired` (W058) | `weaponFired.last`, `runEnded` | l.332 |
+| `app.goldCount` | `app.goldCount` end | l.1535 |
+| `app.screen` (a bed) | any other `app.screen`, `runBegins` | l.1618 on |
+| `app.screen` (music) | every `app.screen` where another music starts, `runBegins` | l.215, l.1694 |
+
+- The table of the 83 (the source of each trigger in brackets: today = an event of the contract as it stands,
+  C3 = waits on CONTRACT 3, app = a line G's code sends, scene = a line F's code sends; `*` = any key; the body ids
+  are shown without `enemy_laN_`):
+
+| cue | name | starts by | ends by |
+|---|---|---|---|
+| A001 | LA1 Borderland Keep: the air of the land (ambience bed) | `runBegins.land` LA1 (today) | `runEnded` * (today) |
+| A002 | LA2 Blackwood Weald: the air of the land (ambience bed) | `runBegins.land` LA2 (today) | `runEnded` * (today) |
+| A003 | LA3 Blighted Mire: the air of the land (ambience bed) | `runBegins.land` LA3 (today) | `runEnded` * (today) |
+| A004 | LA4 Scorched Wastes: the air of the land (ambience bed) | `runBegins.land` LA4 (today) | `runEnded` * (today) |
+| A005 | LA5 Frostpeak Pass: the air of the land (ambience bed) | `runBegins.land` LA5 (today) | `runEnded` * (today) |
+| A006 | LA6 Ashen Citadel: the air of the land (ambience bed) | `runBegins.land` LA6 (today) | `runEnded` * (today) |
+| A007 | LA7 Gloaming Glade: the air of the land (ambience bed) | `runBegins.land` LA7 (today) | `runEnded` * (today) |
+| A008 | LA8 Highdawn Terrace: the air of the land (ambience bed) | `runBegins.land` LA8 (today) | `runEnded` * (today) |
+| A011 | LA1 Borderland Keep: the stream under the stream bridge | `scene.propInView` A011 (scene) | `scene.propOutOfView` A011 (scene); `runEnded` * (today) |
+| A022 | LA6 Ashen Citadel: a blackened iron brazier burns | `scene.propInView` A022 (scene) | `scene.propOutOfView` A022 (scene); `runEnded` * (today) |
+| A024 | LA7 Gloaming Glade: the small waterfall into the lily pool | `scene.propInView` A024 (scene) | `scene.propOutOfView` A024 (scene); `runEnded` * (today) |
+| A028 | LA8 Highdawn Terrace: water in the azure pools and channel | `scene.propInView` A028 (scene) | `scene.propOutOfView` A028 (scene); `runEnded` * (today) |
+| A054 | LA4 Scorched Wastes: the whirling wall of sand while a rin | `ringLocked.land` LA4 (today) | `bossKilled` * (today); `ringFell` (C3); `runEnded` * (today) |
+| A063 | Title and Main: evening air at the keep (bed under the mus | `app.screen` title, main (app) | `app.screen` * (app); `runBegins` (today) |
+| A064 | Upgrades: forge fire (bed under the music) | `app.screen` upgrades (app) | `app.screen` * (app); `runBegins` (today) |
+| A065 | Stable: stall at night (bed under the music) | `app.screen` stable (app) | `app.screen` * (app); `runBegins` (today) |
+| B038 | Battlement Gargoyle (LA1): gargoyle_wingbeat | `enemySpawned.body` battlement_gargoyle (today) | `lastGone.body` battlement_gargoyle (today); `bossBeat` battlement_gargoyle / B045 (C3); `runEnded` * (today) |
+| B045 | Battlement Gargoyle (LA1): gargoyle_second_wings | `bossBeat` battlement_gargoyle / B045 (C3) | `lastGone.body` battlement_gargoyle (today); `runEnded` * (today) |
+| B110 | Reliquary Hart (LA2): hoofbeats | `enemySpawned.body` reliquary_hart (today) | `lastGone.body` reliquary_hart (today); `runEnded` * (today) |
+| B137 | Bloodfen Mosquito Queen (LA3): wing buzz cut | `attackBeat` bloodfen_mosquito_queen / Swoop / tell, bloodfen_mosquito_queen / Cross Swoop / tell (C3) | `attackBeat` bloodfen_mosquito_queen / Swoop / lock, bloodfen_mosquito_queen / Cross Swoop / lock (C3); `lastGone.body` bloodfen_mosquito_queen (today); `runEnded` * (today) |
+| B180 | Great Roc (LA4): la4_roc_wingbeat_loop | `enemySpawned.body` great_roc (today) | `lastGone.body` great_roc (today); `runEnded` * (today) |
+| B234 | Mammoth Bull (LA5): earth-shaking four-legged footsteps | `enemySpawned.body` mammoth_bull (today) | `lastGone.body` mammoth_bull (today); `runEnded` * (today) |
+| B235 | Mammoth Bull (LA5): timber platform creak | `enemySpawned.body` mammoth_bull (today) | `lastGone.body` mammoth_bull (today); `runEnded` * (today) |
+| B238 | Draugr Sled-Robber (LA5): Sled runner hiss on snow | `enemySpawned.body` draugr_sled_robber (today) | `lastGone.body` draugr_sled_robber (today); `runEnded` * (today) |
+| B265 | Ashen Tithe-Rider (LA6): rattling brass coin chests | `enemySpawned.body` ashen_tithe_rider (today) | `lastGone.body` ashen_tithe_rider (today); `runEnded` * (today) |
+| B310 | Death's-Head Moth (LA7): moth_wing_drone | `enemySpawned.body` deaths_head_moth (today) | `lastGone.body` deaths_head_moth (today); `runEnded` * (today) |
+| B314 | Death's-Head Moth (LA7): dust_cloud_hush | `bossBeat` deaths_head_moth / B314 (C3) | `bossBeatEnded` deaths_head_moth / B314 (C3); `lastGone.body` deaths_head_moth (today); `runEnded` * (today) |
+| B331 | Hob Horse-Thief (LA7): waterhorse_splash_stride | `enemySpawned.body` hob_horse_thief (today) | `lastGone.body` hob_horse_thief (today); `runEnded` * (today) |
+| B354 | Gold-Seam Titan (LA8): titan_seam_hum | `enemySpawned.body` gold_seam_titan (today) | `lastGone.body` gold_seam_titan (today); `runEnded` * (today) |
+| B358 | Gold-Seam Titan (LA8): drum_roll_rumble | `bossBeat` gold_seam_titan / B358 (C3) | `bossBeatEnded` gold_seam_titan / B358 (C3); `lastGone.body` gold_seam_titan (today); `runEnded` * (today) |
+| B368 | Arbiter of Rays (LA8): spark_patch_fizz | `bossBeat` arbiter_of_rays / B368 (C3) | `bossBeatEnded` arbiter_of_rays / B368 (C3); `lastGone.body` arbiter_of_rays (today); `runEnded` * (today) |
+| B384 | Seraph of the Long Watch (LA8): seraph_wingbeat_turn | `enemySpawned.body` seraph_of_the_long_watch (today) | `lastGone.body` seraph_of_the_long_watch (today); `bossBeat` seraph_of_the_long_watch / B391 (C3); `runEnded` * (today) |
+| B391 | Seraph of the Long Watch (LA8): seraph_eight_wings | `bossBeat` seraph_of_the_long_watch / B391 (C3) | `lastGone.body` seraph_of_the_long_watch (today); `runEnded` * (today) |
+| B401 | Treasury Chariot (LA8): chariot_wheel_rattle | `enemySpawned.body` treasury_chariot (today) | `lastGone.body` treasury_chariot (today); `runEnded` * (today) |
+| B415 | Giant Brazen Eye-Wheel (LA8): eyewheel_roll | `enemySpawned.body` giant_brazen_eye_wheel (today) | `lastGone.body` giant_brazen_eye_wheel (today); `runEnded` * (today) |
+| B443 | family roll_loop: a round thing rolls along its lane (Bomb | `attackBeat` powder_badger / Fuse Roll / strike, cinder_dung_roller / Fuse Roll / strike, icebound_mortarman / Fuse Roll / strike (C3) | `attackBeat` powder_badger / Fuse Roll / end, cinder_dung_roller / Fuse Roll / end, icebound_mortarman / Fuse Roll / end (C3); `lastGone.body` powder_badger, cinder_dung_roller, icebound_mortarman (today); `runEnded` * (today) |
+| B455 | family wing_leather: leathery wings beat (wyvern and wyrm) | `enemySpawned.body` crag_wyvern_matriarch, ember_wyrm (today) | `lastGone.body` crag_wyvern_matriarch, ember_wyrm (today); `runEnded` * (today) |
+| B548 | Fox Plunder-Rider (LA1): while the Fox runs (added row, ch | `enemySpawned.body` fox_plunder_rider (today) | `lastGone.body` fox_plunder_rider (today); `runEnded` * (today) |
+| B584 | Twin Forge-Wardens (LA6): rolling ingot hiss | `attackBeat` twin_forge_wardens / Fuse Roll / strike (C3) | `attackBeat` twin_forge_wardens / Fuse Roll / end (C3); `lastGone.body` twin_forge_wardens (today); `runEnded` * (today) |
+| B603 | Spore Duchess (LA7): puffball_roll | `attackBeat` spore_duchess / Fuse Roll / strike (C3) | `attackBeat` spore_duchess / Fuse Roll / end (C3); `lastGone.body` spore_duchess (today); `runEnded` * (today) |
+| B640 | Hollowmoon Owl (LA2): while the Owl flies at role pace (ad | `enemySpawned.body` hollowmoon_owl (today) | `lastGone.body` hollowmoon_owl (today); `runEnded` * (today) |
+| B670 | Smoke-Chain Bearer (LA8): censer_bowl_roll | `attackBeat` smoke_chain_bearer / Fuse Roll / strike (C3) | `attackBeat` smoke_chain_bearer / Fuse Roll / end (C3); `lastGone.body` smoke_chain_bearer (today); `runEnded` * (today) |
+| D061 | Pharaoh of Dust: march between attacks (it floats on a san | `enemyBeat` pharaoh_of_dust / step (C3) | `lordKilled` * (C3); `lastGone.body` pharaoh_of_dust (today); `runEnded` * (today) |
+| E027 | The horde on the move, heard as one mass | `enemySpawned.form` regular (today) | `lastGone.form` regular (today); `runEnded` * (today) |
+| E029 | Wings of a circling flier, feather or membrane | `enemySpawned.body` rookery_gargoyle, night_owlkin, desert_roc_chick, crag_wyvern, ash_drake, winged_sentinel (today) | `lastGone.body` rookery_gargoyle, night_owlkin, desert_roc_chick, crag_wyvern, ash_drake, winged_sentinel (today); `runEnded` * (today) |
+| E030 | Wings of a circling flier, insect | `enemySpawned.body` plague_mosquito, gorget_moth (today) | `lastGone.body` plague_mosquito, gorget_moth (today); `runEnded` * (today) |
+| E032 | A burrower travels under the ground: earth and root | `enemyBeat` root_creeper / under (C3) | `enemyBeat` root_creeper / surface (C3); `lastGone.body` root_creeper (today); `runEnded` * (today) |
+| E033 | A plunderer runs with its loot | `enemySpawned.body` camp_looter, relic_stag, sunken_peddler, gilded_hob (today) | `lastGone.body` camp_looter, relic_stag, sunken_peddler, gilded_hob (today); `runEnded` * (today) |
+| E096 | Geometric Formation: a file marches in step | `attackBeat` marble_acolyte / Geometric Formation / other (C3) | `attackBeat` marble_acolyte / Geometric Formation / end (C3); `lastGone.body` marble_acolyte (today); `runEnded` * (today) |
+| E097 | A burrower travels under the ground: mud | `enemyBeat` mud_lurker / under (C3) | `enemyBeat` mud_lurker / surface (C3); `lastGone.body` mud_lurker (today); `runEnded` * (today) |
+| E098 | A burrower travels under the ground: sand | `enemyBeat` dune_wyrmling / under (C3) | `enemyBeat` dune_wyrmling / surface (C3); `lastGone.body` dune_wyrmling (today); `runEnded` * (today) |
+| E099 | A burrower travels under the ground: ice | `enemyBeat` ice_burrower / under (C3) | `enemyBeat` ice_burrower / surface (C3); `lastGone.body` ice_burrower (today); `runEnded` * (today) |
+| M001 | Gallop, hoofed mounts | `riderMoved.mount` mount_destrier, mount_giant_boar, mount_aurochs, mount_ninth (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+| M002 | Run, pawed mounts | `riderMoved.mount` mount_war_wolf, mount_sabre_cat, mount_war_bear (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+| M003 | Run, clawed mounts | `riderMoved.mount` mount_wingless_drake, mount_gryphon (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+| M010 | Ground under the feet, by land (six thin loops, one a grou | `runBegins.land` * (today) | `runEnded` * (today) |
+| R017 | Gold counts up | `app.goldCount` run (app) | `app.goldCount` end (app) |
+| S001 | LA1 Borderland Keep: the music of a run in this land (land | `runBegins.land` LA1 (today); `levelGoesOn.land` LA1 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S002 | LA2 Blackwood Weald: the music of a run in this land (land | `runBegins.land` LA2 (today); `levelGoesOn.land` LA2 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S003 | LA3 Blighted Mire: the music of a run in this land (land t | `runBegins.land` LA3 (today); `levelGoesOn.land` LA3 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S004 | LA4 Scorched Wastes: the music of a run in this land (land | `runBegins.land` LA4 (today); `levelGoesOn.land` LA4 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S005 | LA5 Frostpeak Pass: the music of a run in this land (land  | `runBegins.land` LA5 (today); `levelGoesOn.land` LA5 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S006 | LA6 Ashen Citadel: the music of a run in this land (land t | `runBegins.land` LA6 (today); `levelGoesOn.land` LA6 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S007 | LA7 Gloaming Glade: the music of a run in this land (land  | `runBegins.land` LA7 (today); `levelGoesOn.land` LA7 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S008 | LA8 Highdawn Terrace: the music of a run in this land (lan | `runBegins.land` LA8 (today); `levelGoesOn.land` LA8 (today) | `ringLocked` * (today); `runEnded` * (today) |
+| S018 | Boss fight music (one track for every boss of every land) | `ringLocked` * (today) | `bossKilled` * (today); `ringFell` (C3); `runEnded` * (today) |
+| S020 | Lord fight music (one track for the eight lords) | `lordRingLocked` * (C3) | `lordKilled` * (C3); `runEnded` * (today) |
+| S021 | LA8 Highdawn Terrace: music of the last lord, the Dawn Arc | `lordRingLocked` The Dawn Archon (C3) | `lordKilled` The Dawn Archon (C3); `runEnded` * (today) |
+| S024 | Victory screen music | `app.screen` victory (app) | `app.screen` defeat, title, main, map, store, ending, credits (app); `runBegins` (today) |
+| S026 | Defeat screen music | `app.screen` defeat (app) | `app.screen` victory, title, main, map, store, ending, credits (app); `runBegins` (today) |
+| S027 | Music: Title and menus theme | `app.screen` title, main (app) | `app.screen` victory, defeat, map, store, ending, credits (app); `runBegins` (today) |
+| S028 | Music: World Map theme | `app.screen` map (app) | `app.screen` victory, defeat, title, main, store, ending, credits (app); `runBegins` (today) |
+| S029 | Music: Store theme | `app.screen` store (app) | `app.screen` victory, defeat, title, main, map, ending, credits (app); `runBegins` (today) |
+| S033 | Music: credits | `app.screen` credits (app) | `app.screen` victory, defeat, title, main, map, store, ending (app); `runBegins` (today) |
+| W008 | Spiked Flail: the chain turns | `weaponCarried` spiked_flail, evolved_morning_star_of_ruin, comet_flail (today) | `weaponLaidDown` spiked_flail, evolved_morning_star_of_ruin, comet_flail (today); `runEnded` * (today) |
+| W022 | Rime Glaive: the blade spins out and back | `weaponFired` rime_glaive / loop, evolved_winters_crescent / loop (C3) | `weaponFired` rime_glaive / catch, evolved_winters_crescent / catch (C3); `runEnded` * (today) |
+| W043 | Storm Falcons: the birds circle | `weaponCarried` storm_falcons, evolved_storm_eagles, the_wild_hunt (today) | `weaponLaidDown` storm_falcons, evolved_storm_eagles, the_wild_hunt (today); `runEnded` * (today) |
+| W047 | Censer: the smoke round the knight | `weaponCarried` censer, evolved_thurible_of_judgement, cathedral_of_dawn (today) | `weaponLaidDown` censer, evolved_thurible_of_judgement, cathedral_of_dawn (today); `runEnded` * (today) |
+| W051 | Saint's Ray: the beam sweeps round the rider | `weaponFired` saints_ray / loop, evolved_eye_of_dawn / loop (C3) | `weaponFired` saints_ray / end, evolved_eye_of_dawn / end (C3); `runEnded` * (today) |
+| W058 | Plague Mire: the pools seethe | `weaponFired` plague_mire / loop, evolved_drowned_fen / loop (C3) | `weaponFired.last` plague_mire, evolved_drowned_fen (C3); `runEnded` * (today) |
+| X007 | Ember Hooves: flame trail behind the mount | `weaponFired` emberhooves / fire (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+| X008 | Blazing Hooves: wider flame trail | `weaponFired` blazinghooves / fire (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+| X009 | Scorched Earth: broad lasting flame trail | `weaponFired` scorchedearth / fire (C3) | `riderMoved` stopped (C3); `runEnded` * (today) |
+
+### 2. The asks to the mapper, and its answers (rev 18 of work/CONTRACT-3-ASKS.md on origin/agent/phase2-map)
+
+STATED (the mapper's mail of 1:56 AM; I did not read its file):
+
+- 5l, `id` on attackBeat and enemyBeat: no new line, it is in the confirmed forms.
+- 5m, the burrower comes up: no new line; V2's list has `surface`. My ends are keyed `surface`.
+- 5n, the attack's `end` and `lock`: V6.
+- 5o, a lasting moment of a boss ends: V7, `hazardEnded { attack, hit, id?, body? }`. My stand-in is
+  `bossBeatEnded` keyed body and moment; I re-key it when A cuts CONTRACT 3.
+- 5p, the last of a weapon's lasting things: V8, `last?: boolean` on the beat end. My stand-in is `weaponFired.last`.
+- 5q, a ring that ends without a death: V9, `ringFell { fight }` at every end of a ring. My `ringFell` has no key.
+
+### 3. The 81 cues no ride reaches headless: whose test proves each group
+
+Neither group has a test of its owner today. MEASURED by `git grep` on origin/main 3da2954 at 2:05 AM, and again on
+d3960359 at 2:22 AM (the same):
+
+- The 61 the app's (A063 to A065, R001, R003 to R006, R014 to R021, R024, R025, R030 to R032, S024, S026 to S033,
+  U001 to U003, U008 to U035). Whose: G (`/root/screens_app_builder`), a test under tests/app/ that drives the
+  screens and asks `unsent('app', sent)` to be empty (`src/sound/lines.ts`: 78 lines, 70 cues, 10 loops ended), and
+  I's `npm run walk` in the browser. Today: `src/app/core.ts` holds code that counts four of them (U001 l.225, U002
+  l.202, U016 l.205 and l.206, U020 l.217 and l.221), but the one test that reads `soundCounts()`
+  (tests/app/core.test.ts l.88) only starts a run and asks that some cue was counted. No test of G's proves any of
+  the 61. Mine of this rev (tests/sound/session.test.ts, the last test) proves two through the core: U001 at a pause,
+  U002 at a resume.
+  (I first mailed G that the test proves the four; I had not read it. Corrected to G at 2:05 AM.)
+- The 20 the scene's (A009 to A028). Whose: F (`/root/scene_builder`), a test under tests/scenes/level/ that asks
+  `unsent('scene', sent)` to be empty (24 lines, 20 cues, 4 loops ended). Today: `git grep propInView origin/main --
+  src/scenes tests/scenes src/app` finds nothing.
+- Both mailed at 2:03 AM, one line each. UNKNOWN: whether G and F take the tests; no answer yet.
+
+### 4. PICKS of this rev (10; the 16 of SOUND and SOUND 2 stand)
+
+1. The land's music is back when a boss falls and the level goes on: `levelGoesOn.land` (SOUND.md l.1681;
+   tests/sound/gen/pairing-gen.ts l.453). It changes the pairing of S001 to S008: a ride counts the land's music once
+   more for every boss that falls and is not the last.
+2. S027 starts at Main too, not only at the Title (l.1694; pairing-gen.ts l.217).
+3. The Dread form's loop takes the plain loop's place: B038 ends at B045, B384 at B391 (l.628, l.974; ends-gen.ts l.22).
+4. A ring that ends without a death is told by `ringFell` (l.1609, l.1689; ends-gen.ts l.64).
+5. A piece of music a screen starts ends at every screen where another piece starts, and at a run's beginning
+   (l.215, l.1694; ends-gen.ts l.104).
+6. A bed of a screen ends at any other screen (l.1618; ends-gen.ts, `endsOfScreens`).
+7. A moment that both ends and starts a loop leaves it sounding (l.282, l.1618; src/sound/count.ts l.29).
+8. W058 ends with the last pool, not with each (l.332; ends-gen.ts, `WEAPON_LAST`).
+9. B137 starts at the tell and is cut at the lock (l.720; ends-gen.ts, `CUT_AT_LOCK`). The row can also be read as a
+   loop from the body's entry: open, left as it is.
+10. A loop of several kinds of body ends with the last body of one kind (l.416; ends-gen.ts l.74).
+
+A reading that is not marked PICK: D061 (l.1345, "for as long as the Pharaoh lives") ends at `lordKilled` of any key,
+since the maker does not know the Pharaoh's card name, and at the Pharaoh's own `lastGone.body`. If two lords could
+stand in one fight, the first line would be too wide.
+
+### 5. NOT DONE
+
+- Nothing plays: the engine has `hear(moves)`, and the core does not hand it the moves (`SoundSession` returns them
+  at every call; the core drops them). No file exists to play, and ElevenLabs stays 0.
+- The 29 loops with an end on CONTRACT 3 cannot end by their own line before A cuts it; until then they end by
+  `lastGone.body` or `runEnded` where they have one.
+- The stand-ins are not yet on the mapper's names (`hazardEnded`, `last` on the beat end, `ringFell { fight }`).
+- `src/sound/pairing.ts` still reads my own `pairing.json`, not the data's view (DV15 8eb5b56 is not on main). Data
+  was mailed the 9 changed cues, the 8 new triggers and the table of ends at 2:06 AM.
+- UNKNOWN: a cue outside the list in H's table over the 80 levels (H's table is not on main).
+
+### 6. QUESTION
+
+- SOUND.md l.2314 lists the Dawn Archon among the eight lords of S020, and l.2315 gives the Dawn Archon S021 as
+  well. As the pairing stands, both loops start at the Dawn Archon's ring: the count is the list's (both counted),
+  but two pieces of music would sound at once, against l.215. My pick: the count stays as the list says; when the
+  engine plays, S021 alone sounds at the Dawn Archon. Not built: it is one line of ends-gen.ts (S020 ends where
+  S021 starts) when the lead says so.
+
+## SOUND 2 (BUILD-19 and the loop rule), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main f878077 merged in (a merge, no rebase). New files, and files of mine that are not on main
+(`src/sound/engine.ts`, `count.ts`, `index.ts`, the tests); `src/sound/cues.ts` and `src/app/core.ts` are untouched
+(that swap waits for T21 LANDED). src/data/MANIFEST.json did not move. ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 4ded049 (Dec 3, 1:38 AM MT)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sound`: 3 files, 35 tests passed (pairing 4, engine 19, count 12).
+- The commit after 4ded049 (93b1117) adds this section and two comments in `src/sound/engine.ts` (a PICK, a NOT DONE).
+
+### MEASURED on 93b1117 (Dec 3, 1:43 AM MT); the head after it adds only lines of this file
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
+
+### MEASURED: H's table reads the counter (Dec 3, 1:44 AM MT)
+
+- In a scratch branch of my clone, never pushed and deleted after: origin/agent/riders f568046 merged with 93b1117 (no conflict). `node bots/probe.mjs --levels LA1.1 --windows wide --rider expected --seeds 1 --out tmp/probe-try.md`: `probe: PASS`, 1 ride, 15.3 s.
+- The table's section `The sound cues fired (M10)` reads: `The map: src/sound/count.ts, SoundCounter (last commit 93b1117), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 64 cues fired in 1 rides, of 353 the rules of today can fire, of 1356 in the sound list.` The record out/work/bots/probe-part.json holds `cues` with 64 ids (E027 3,633 askings in that one ride; W061 7,570).
+- STATED (read by `git ls-tree origin/agent/riders src/sound/`): H's own tree at f568046 holds only `src/sound/cues.ts`, so on its own tree H's probe still reads Phase 1's table; its bots/probe.mjs l.58 turns to my counter by itself as soon as `src/sound/count.ts` is in the tree (my branch merged into H's, or landed on main).
+- UNKNOWN: the count over the rides of the 80 levels (`npm run levels` is H's, not yet on origin/agent/riders).
+
+### 1. A loop that already sounds (the lead, 1:04 AM)
+
+- `src/sound/loops.ts` (new): `isLoop(cue)` reads the data's column `loop` (83 loops in src/data/sound.json: B 26, S 17, A 16, E 9, W 6, M 4, X 3, D 1, R 1), `LOOP_CUES`, and `Loops`: the loops asked for and the one voice of each.
+- `src/sound/engine.ts`: `fire(cue)` of a loop asks for it and gives it one voice; a firing while it sounds starts no second one. `stop(cue)` ends it; `sounding(cue)` says if it has its voice. The voice has `loop` set.
+- The test on the engine's own graph: tests/sound/engine.test.ts, `a loop that already sounds` (8 tests). Among them: 1,000 firings of E027 make one voice in the graph; the rules' own asking (made events of `enemySpawned.form` through `SoundCounter`) counts every asking and the graph holds one voice; a cue played once has a voice for each firing; a stop and a new firing start it once more.
+- The count does not change (Q2): a loop is counted at every event that starts it.
+- PICK 16 (SOUND.md l.15, l.414; src/sound/engine.ts at `fire`): one voice a loop; an asking before the tap or before the cue has a buffer is remembered and gets its voice when it can sound; under a cover a loop runs on unheard below the silent master and is back with the sound; a cue played once is dropped under a cover (its moment is past).
+- NOT DONE: nothing calls `stop(cue)`. The pairing names what starts a cue; what ends each of the 83 loops is in its row's own words (SOUND.md l.248 `it stops when input stops`) and most ends wait on CONTRACT 3 (a body gone from the field, the rider at rest). Until then a loop that started sounds to the run's end; with no buffer today nothing is heard of it.
+- NOT DONE: the loop points of SOUND.md l.215 (`between two loop points that a build script measures`), and `only the playing music track is held decoded`: both wait for files.
+
+### 2. The reader for H, and the list held at 1,356 (BUILD-19)
+
+- The list of every cue my code may fire from a ride: `CUES_OF_TODAY` (353). All the heard things: `CUE_IDS` (1,356).
+- The counter a headless ride reads: `new SoundCounter(start)`, `begin()`, `event(e)`, `counts()`; or `cueCounts(events, start)`. One counter a ride.
+- New: `reachOf(counts)` in `src/sound/count.ts` gives `{ fired, notReached, outside }`: what fired, what of the 353 the rides did not reach (to be named), what fired outside the list (must be empty).
+- Held at 1,356 with the music once: tests/sound/count.test.ts, `the heard things are the cues of the sound list, each once, and every music line is one of them, counted once` (MEASURED: passes; 1,356 ids, no id twice, all 24 music ids among them).
+- Mailed to /root/riders_builder at 1:35 AM MT.
+
+### 3. The cues no ride can reach headless, and what fires them
+
+A ride sends only the events of the rules. 81 cues have no trigger among them today and none in CONTRACT 3: the
+app's 61 and the scene's 20. MEASURED: counted from src/sound/pairing.json. STATED: the words under "What fires
+it" are my reading of each cue's `plays_when`. The app's are reached by the walk of the screens (I's
+`npm run walk`), once `src/app/core.ts` counts through `SoundCounter.signal` (after T21 LANDED); the scene's by
+the scene, when a prop that sounds is in view (S2 of the map).
+
+| Trigger | What fires it | Cues | The cues (key) |
+|---|---|---|---|
+| `scene.propInView` | a prop of the scene that sounds is in view (key: the cue itself, a PICK) | 20 | A009, A010, A011, A012, A013, A014, A015, A016, A017, A018, A019, A020, A021, A022, A023, A024, A025, A026, A027, A028 |
+| `app.screen` | a screen is shown (key: the screen) | 11 | A063 (title), A063 (main), A064 (upgrades), A065 (stable), S024 (victory), S026 (defeat), S027 (title), S028 (map), S029 (store), S032 (ending), S033 (credits) |
+| `app.mountWon` | a mount is won (key: the mount, or any) | 11 | M014 (mount_destrier), M015 (mount_giant_boar), M016 (mount_war_wolf), M017 (mount_aurochs), M018 (mount_sabre_cat), M019 (mount_war_bear), M020 (mount_wingless_drake), M021 (mount_ninth), M022 (mount_gryphon), S030 (*), U033 (*) |
+| `app.stablePick` | a mount is chosen in the stable (key: the mount) | 9 | M014 (mount_destrier), M015 (mount_giant_boar), M016 (mount_war_wolf), M017 (mount_aurochs), M018 (mount_sabre_cat), M019 (mount_war_bear), M020 (mount_wingless_drake), M021 (mount_ninth), M022 (mount_gryphon) |
+| `app.bestiaryReveal` | the bestiary shows a new entry | 1 | R001 |
+| `app.weaponRevealed` | a weapon is shown for the first time | 1 | R003 |
+| `app.chestShow` | a beat of the chest reward screen (key: the beat) | 8 | R004 (skip), R005 (ready), R014 (lid), R015 (rise), R016 (lock), R019 (peakThree), R020 (peakFive), R021 (summary) |
+| `app.readyMark` | the ready mark comes up on a card | 1 | R006 |
+| `app.goldCount` | the gold counts up (key: in the run, at the end) | 2 | R017 (run), R018 (end) |
+| `app.evolveShow` | a beat of the evolution show (key: the beat) | 2 | R024 (beam), R025 (card) |
+| `app.resultsLine` | a line of the results screen (key: the line) | 3 | R030 (won), R031 (stat), R032 (goldLost) |
+| `app.landOpens` | a land opens on the map | 2 | S031, U034 |
+| `app.pause` | the pause is opened | 1 | U001 |
+| `app.resume` | the pause is left | 1 | U002 |
+| `app.notice` | a notice is shown | 1 | U003 |
+| `app.focusMove` | the focus moves | 1 | U008 |
+| `app.press` | a control is pressed (key: its kind) | 9 | U009 (gold), U010 (iron), U011 (tab), U012 (toggleOn), U013 (toggleOff), U014 (slider), U015 (back), U017 (locked), U027 (plinth) |
+| `app.panelOpens` | a panel opens | 1 | U016 |
+| `app.saveFailed` | a save failed | 1 | U018 |
+| `app.taskDone` | a task is done | 1 | U019 |
+| `app.destructiveConfirm` | a destructive act is confirmed | 1 | U020 |
+| `app.purchase` | a purchase of the Store or the upgrades (key: its kind) | 4 | U021 (buy), U022 (upgrade), U023 (refund), U035 (pack) |
+| `app.equip` | a thing is put on (key: its kind) | 3 | U024 (look), U025 (starter), U026 (mount) |
+| `app.newMark` | a new mark is shown | 1 | U028 |
+| `app.codex` | the codex (key: opened, an entry) | 2 | U029 (open), U030 (entry) |
+| `app.select` | a land or a level is chosen on the map | 2 | U031 (land), U032 (level) |
+
+- M014 to M022 (the mount's voice) are in the table and in the 353 both: a ride reaches them only at a death on that mount (`runEnded.mount`), the screens at `app.mountWon` and `app.stablePick`.
+- STATED, to be measured by H's table: a rider who lives never reaches the cues of a death: M013, S025, M014 to M022 (`runEnded`, death), U006 (`revivePrompt`), R027 (`revived`). `reachOf(counts).notReached` names them and every other cue of the 353 the 80 rides do not reach.
+- The other 922 that wait have a stand-in trigger of CONTRACT 3 (the list in the section below); no ride reaches them until A cuts it.
+
 ## SOUND, wave 0 (S1 of work/PHASE-2-MAP.md), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, from main 7d93ec3d. New files only; `src/sound/cues.ts` is untouched. Nothing outside

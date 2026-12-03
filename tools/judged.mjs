@@ -1,0 +1,339 @@
+// The views of the judged list, set (kit/07-QUALITY-BAR.md l.97: "The Builder sets the seed, the level, the
+// second and the window of every view ... writes them under the unit in config/showcase.json
+// (units.<id>.views) and commits the replay they come from"). One command a unit, so that a recording
+// outgrown by the rules or the data is made again and its views are found again by the same words:
+//
+//   node tools/judged.mjs --set sample,game            ride, find, write: the replays into judged/, their lines
+//                                                      into judged/README.md, the views into the config
+//   node tools/judged.mjs --set sample --trial <dir>   the same into <dir> (the replays and a views file for
+//                                                      `node tools/views.mjs <unit> --views <dir>/<unit>.json`);
+//                                                      nothing of the repo is written
+//   node tools/judged.mjs --check                      no ride: every view of the config that this command set
+//                                                      is found again in its committed replay and held against
+//                                                      the config; exit 1 names each that moved
+//   --seed N        the first seed tried (default: `seed` of the config)
+//   --tries N       how many seeds are tried in a window before the command gives up (default below)
+//
+// For each window a unit's views name, a rider of bots/ rides the level in that window (tools/lib/
+// judged-ride.mjs), the ride is played again from its file, and each view's moment is found in it by its
+// rule (tools/lib/judged-find.mjs). A ride that never shows one of its views is not kept: the next seed is
+// ridden, and the command says so. The printed list is `npm run view -- --list`; the pictures are
+// `npm run view -- --unit <id>`.
+//
+// No number of the game is typed here: the level is the data's first, the seed the config's, the step rate
+// the data's. The length of a clip is no number of the game (kit/07 l.97: "the Builder picks it and logs it").
+import { execFileSync } from 'node:child_process';
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname } from 'node:path';
+import { args, at, mt, readJson } from './lib.mjs';
+import { ensureBuilt, launch, serveDist } from './browser.mjs';
+import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
+import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
+import { checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
+import { findMoment } from './lib/judged-find.mjs';
+import { recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
+
+/** The folder of the replays the judged views come from, and its list. */
+export const FOLDER = 'judged';
+export const README = `${FOLDER}/README.md`;
+/** How many seeds are tried in a window before the command gives up. A measure of this tool. */
+export const TRIES = 5;
+/** The places a second is written with: enough that it names one step and no other at any step rate a game runs at. */
+const SECOND_PLACES = 3;
+
+/**
+ * Which rider rides each unit's views, which rule finds each view, and how long each clip is.
+ * PICK (kit/07-QUALITY-BAR.md l.99 to l.108 gives each view its words; l.97 leaves the seed, the level, the
+ * second, a clip's length and a null window to the Builder; the lead's order of Dec 3, 2026, 1:30 AM MT sets
+ * `sample` and `game` on the first level): both units ride the data's first level as the rider who has
+ * bought nothing, the start of a new save; a view whose window the table leaves open (a clip, the first
+ * Level up of `game`) takes the window of the unit's first still; the sample's clip is 20 seconds and the
+ * game's 120, "the first minutes". A unit that is not here is set when its parts play.
+ */
+export const PLAN = {
+  sample: {
+    rider: 'none',
+    views: { still1: 'densestCrowd', still2: 'lastBossMarks', still3: 'crowdedHand', still4: 'chestOpening', clip: 'opening' },
+    clipSeconds: 20,
+  },
+  game: {
+    rider: 'none',
+    views: { still1: 'firstScreen', still2: 'firstHand', still3: 'firstBossMarks', still4: 'results', clip: 'opening' },
+    clipSeconds: 120,
+  },
+};
+/** The rule that is no moment of a ride: the screen the game's page opens on, read from the page itself. */
+const FIRST_SCREEN = 'firstScreen';
+
+const roundSecond = (step, hz) => {
+  const second = Number(secondOfStep(step, hz).toFixed(SECOND_PLACES));
+  if (stepOfSecond(second, hz) !== step) throw new Error(`Step ${step} has no second of ${SECOND_PLACES} places at ${hz} steps a second that names it alone.`);
+  return second;
+};
+
+/** The window of each planned view of a unit: the config's, or the unit's first still's where the config leaves it open. */
+export function windowsOfUnit(unit, cfg) {
+  const views = cfg.units?.[unit]?.views;
+  if (!views) throw new Error(`There is no unit "${unit}" with views in ${CONFIG}.`);
+  const first = Object.entries(views).find(([name, v]) => kindOf(name) === 'still' && v && typeof v.window === 'string');
+  if (!first) throw new Error(`No still of ${unit} names a window.`);
+  const out = {};
+  for (const name of Object.keys(PLAN[unit].views)) {
+    if (!views[name]) throw new Error(`units.${unit}.views holds no view "${name}".`);
+    out[name] = typeof views[name].window === 'string' ? views[name].window : first[1].window;
+  }
+  return out;
+}
+
+const git = (...words) => {
+  try { return execFileSync('git', words, { cwd: at('.'), encoding: 'utf8' }).trim(); } catch { return ''; }
+};
+
+/** The screen the game's page opens on in a window, read from the built page: what a new visitor sees first. */
+async function firstScreen(windowName, cfg) {
+  ensureBuilt();
+  const site = await serveDist();
+  const launched = await launch({});
+  try {
+    const [window] = windowsAsked([windowName], cfg);
+    const opened = await openGamePage(launched.browser, site.url, window, { needs: ['screen'] });
+    try {
+      const screen = await call(opened.page, 'screen');
+      if (!screen || typeof screen.id !== 'string') throw new Error('the page names no screen as it opens');
+      return { screen: screen.id, moment: typeof screen.moment === 'string' ? screen.moment : null };
+    } finally {
+      await opened.close();
+    }
+  } finally {
+    await launched.browser.close();
+    await site.close();
+  }
+}
+
+/**
+ * The rides of the units asked for, each window once: for every (level, rider, window) the first seed whose
+ * ride shows every view planned in that window. Gives the rides and, for each unit, its views as found.
+ */
+async function ride(units, cfg, rules, ask) {
+  const hz = rules.data.stepHz;
+  // The first level of the first land, as the data gives a new save's first Ride.
+  const level = rules.sim.firstRideStart(rules.data).level;
+  const io = { read: (file) => readFileSync(at(file), 'utf8') };
+  // What each window must show, over the units: [{ unit, view, rule }].
+  const wanted = new Map();
+  const windows = {};
+  for (const unit of units) {
+    windows[unit] = windowsOfUnit(unit, cfg);
+    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+      if (rule === FIRST_SCREEN) continue;
+      const key = `${PLAN[unit].rider}\n${windows[unit][view]}`;
+      if (!wanted.has(key)) wanted.set(key, []);
+      wanted.get(key).push({ unit, view, rule });
+    }
+  }
+  const rides = [];
+  const found = Object.fromEntries(units.map((u) => [u, {}]));
+  for (const [key, list] of wanted) {
+    const [rider, window] = key.split('\n');
+    const start = await windowStart(rules, cfg, window);
+    let kept = null;
+    const passed = [];
+    for (let n = 0; n < ask.tries && kept === null; n++) {
+      const seed = ask.seed + n;
+      const began = process.hrtime.bigint();
+      const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
+      const again = checkFile(rules, replay);
+      if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
+      const { trace } = traceOf(rules, replay);
+      const moments = [];
+      let lacks = null;
+      for (const want of list) {
+        try { moments.push({ ...want, ...findMoment(want.rule, trace) }); } catch (e) { lacks = `${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
+      }
+      const seconds = Number(process.hrtime.bigint() - began) / 1e9;
+      if (lacks !== null) {
+        passed.push(`seed ${seed}: ends in ${replay.end.route} at step ${replay.steps}; ${lacks}`);
+        console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: NOT KEPT (${replay.end.route} at step ${replay.steps}; ${lacks}); ${seconds.toFixed(1)} s`);
+        continue;
+      }
+      kept = { level, rider, seed, window, capRow: start.capRow, replay, moments, name: replayName(level, rider, seed, window), passedOver: passed, checkpoints: again.checkpoints };
+      console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: kept, ${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), ${again.checkpoints} checkpoints equal from its file, cap row ${start.capRow}, view ${start.view.w.toFixed(3)} by ${start.view.h.toFixed(3)}; ${seconds.toFixed(1)} s`);
+    }
+    if (kept === null) throw new Error(`No seed of ${ask.tries} from ${ask.seed} gives a ride of ${level} in ${window} (rider ${rider}) that shows every view asked of it:\n  ${passed.join('\n  ')}`);
+    rides.push(kept);
+    for (const m of kept.moments) found[m.unit][m.view] = { window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), words: m.words, rule: m.rule, ride: kept };
+  }
+  for (const unit of units) {
+    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+      if (rule !== FIRST_SCREEN) continue;
+      found[unit][view] = { window: windows[unit][view], rule, ...(await firstScreen(windows[unit][view], cfg)) };
+    }
+  }
+  return { rides, found, level, hz };
+}
+
+/** A unit's views as the config holds them once set: the table's words kept, the values found, `waitsOn` gone. */
+export function viewsSet(unit, cfg, found, folder) {
+  const out = {};
+  for (const [name, view] of Object.entries(cfg.units[unit].views)) {
+    const f = found[name];
+    if (!f) { out[name] = view; continue; }
+    const { waitsOn: _gone, ...kept } = view;
+    if (f.rule === FIRST_SCREEN) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
+    else {
+      out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: PLAN[unit].clipSeconds } : {}), replay: `${folder}/${f.ride.name}` };
+    }
+  }
+  return out;
+}
+
+/** The line of a judged replay in the folder's README. */
+const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}. Its views: ${views.join('; ')}.`;
+
+/** The lines of a README of this command by the replay each names: Map(name -> its lines, the passed-over seeds under it). */
+export function readmeEntries(text) {
+  const out = new Map();
+  let open = null;
+  for (const line of String(text).split('\n')) {
+    const m = /^- `([^`]+)`: /.exec(line);
+    if (m) { open = [line]; out.set(m[1], open); } else if (open !== null && line.startsWith('  - ')) open.push(line); else open = null;
+  }
+  return out;
+}
+
+/**
+ * The folder's README: a line a replay. `kept` are the lines of replays this run did not ride and a view of
+ * the config still names (Map(name -> lines), as readmeEntries gives them), so that setting one unit keeps
+ * the others' lines.
+ */
+export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()) {
+  const lines = [
+    '# The replays of the judged list',
+    '',
+    'The replay each fixed view of the judged list comes from (kit/07-QUALITY-BAR.md l.97; the list: `npm run view -- --list`). Each is one ride of a rider of `bots/` in the window its views are judged in, with that window\'s camera rectangle and cap row. This file and the replays are written by one command and by nothing else:',
+    '',
+    '    node tools/judged.mjs --set <unit>[,<unit>]',
+    '',
+    'It rides, finds each view\'s moment in the ride by its rule (tools/lib/judged-find.mjs), and writes the views into `units.<id>.views` of config/showcase.json. After a merge that moves the rules or the data the replays are refused: run the command again; the seconds are found again by the same rules. `node tools/judged.mjs --check` holds the config against the replays without a ride. A replay no view names any longer is taken out of the folder by the same command.',
+    '',
+  ];
+  const entries = new Map(kept);
+  for (const r of rides) {
+    const views = [];
+    for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push(`${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})`);
+    entries.set(r.name, [rideLine(r, hz, views), ...(r.passedOver.length ? [`  - Seeds passed over in this window: ${r.passedOver.join(' | ')}.`] : [])]);
+  }
+  for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
+  lines.push('', `Last recorded: ${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
+  return lines.join('\n');
+}
+
+/** The replays of `folder` that the views of a config name: the file names, sorted. */
+export function replaysNamed(cfg, folder) {
+  const out = new Set();
+  for (const unit of Object.values(cfg.units ?? {})) {
+    for (const view of Object.values(unit?.views ?? {})) {
+      if (view && typeof view.replay === 'string' && view.replay.startsWith(`${folder}/`)) out.add(view.replay.slice(folder.length + 1));
+    }
+  }
+  return [...out].sort();
+}
+
+async function set(a) {
+  const units = String(a.set).split(',').map((s) => s.trim()).filter(Boolean);
+  const unknown = units.filter((u) => !Object.hasOwn(PLAN, u));
+  if (units.length === 0 || unknown.length) throw new Error(`This command sets ${Object.keys(PLAN).join(', ')}${unknown.length ? `; it has no plan for "${unknown.join('", "')}" yet` : ''}.`);
+  const cfg = readJson(CONFIG);
+  const trial = typeof a.trial === 'string' ? a.trial.replace(/\/+$/, '') : null;
+  const folder = trial === null ? FOLDER : `${trial}/replays`;
+  const seed = a.seed === undefined ? cfg.seed : Number(a.seed);
+  const tries = a.tries === undefined ? TRIES : Number(a.tries);
+  if (!Number.isInteger(seed) || !Number.isInteger(tries) || tries < 1) throw new Error('--seed and --tries take whole numbers.');
+  const rules = await openRules();
+  try {
+    console.log(`judged: ${units.join(', ')} on data ${rules.data.hash.slice(0, 12)}, from seed ${seed}${trial === null ? '' : ` (a trial into ${trial}/: nothing of the repo is written)`}`);
+    const buildCommit = git('rev-parse', '--short', 'HEAD');
+    const made = await ride(units, cfg, rules, { seed, tries, buildCommit });
+    mkdirSync(at(folder), { recursive: true });
+    for (const r of made.rides) writeFileSync(at(folder, r.name), `${JSON.stringify(r.replay)}\n`);
+    for (const unit of units) {
+      const views = viewsSet(unit, cfg, made.found[unit], folder);
+      const before = cfg.units[unit].views;
+      const again = Object.values(before).some((v) => v && typeof v.replay === 'string');
+      cfg.units[unit].views = views;
+      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${again ? ', recorded again: the replays before it were of an earlier state of the rules or the data, and every second was found again by its rule' : ''}. First values: they may move until the unit's first round, not after.`;
+      for (const [name, f] of Object.entries(made.found[unit])) {
+        console.log(`judged:   ${unit} ${name} (${f.window}): ${f.rule === FIRST_SCREEN ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
+      }
+      if (trial !== null) {
+        mkdirSync(dirname(at(trial, `${unit}.json`)), { recursive: true });
+        writeFileSync(at(trial, `${unit}.json`), `${JSON.stringify(views, null, 2)}\n`);
+      }
+    }
+    // The folder after this run: the replays the config's views name, each with its line; the rest go.
+    const readmeFile = trial === null ? README : `${trial}/README.md`;
+    const named = replaysNamed(cfg, folder);
+    const ridden = new Set(made.rides.map((r) => r.name));
+    const earlier = existsSync(at(readmeFile)) ? readmeEntries(readFileSync(at(readmeFile), 'utf8')) : new Map();
+    const kept = new Map([...earlier].filter(([name]) => named.includes(name) && !ridden.has(name)));
+    writeFileSync(at(readmeFile), readme(made.rides, made.found, made.hz, buildCommit, rules.data.hash, kept));
+    for (const file of readdirSync(at(folder))) {
+      if (!file.endsWith('.json') || named.includes(file)) continue;
+      rmSync(at(folder, file));
+      console.log(`judged:   ${folder}/${file}: no view names it any longer, taken out`);
+    }
+    if (trial === null) writeFileSync(at(CONFIG), `${JSON.stringify(cfg, null, 2)}\n`);
+    console.log(`judged: PASS  ${units.length} units set from ${made.rides.length} rides; ${trial === null ? `${CONFIG}, ${README} and ${FOLDER}/ are written: read them, then commit them` : `the views are ${units.map((u) => `${trial}/${u}.json`).join(', ')}`}`);
+    return 0;
+  } finally {
+    await rules.close();
+  }
+}
+
+/** Every view of the config that names a replay of the folder and has a rule here: found again and compared. */
+async function check() {
+  const cfg = readJson(CONFIG);
+  const rules = await openRules();
+  const hz = rules.data.stepHz;
+  const traces = new Map();
+  const faults = [];
+  let held = 0;
+  try {
+    for (const [unit, plan] of Object.entries(PLAN)) {
+      for (const [name, rule] of Object.entries(plan.views)) {
+        const view = cfg.units?.[unit]?.views?.[name];
+        if (!view || typeof view.replay !== 'string' || rule === FIRST_SCREEN) continue;
+        try {
+          if (!traces.has(view.replay)) {
+            if (!existsSync(at(view.replay))) throw new Error(`${view.replay} is missing`);
+            traces.set(view.replay, traceOf(rules, readJson(view.replay)).trace);
+          }
+          const found = findMoment(rule, traces.get(view.replay));
+          const second = roundSecond(found.step, hz);
+          if (second !== view.second) throw new Error(`the config holds second ${view.second}, and ${rule} finds second ${second} (step ${found.step}: ${found.words}) in ${view.replay}`);
+          held += 1;
+        } catch (e) {
+          faults.push(`${unit} ${name}: ${e.message}`);
+        }
+      }
+    }
+  } finally {
+    await rules.close();
+  }
+  for (const f of faults) console.log(`judged:   FAIL  ${f}`);
+  console.log(`judged: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${held} views of the config found again at their seconds in their replays${faults.length ? `, ${faults.length} not` : ''}`);
+  return faults.length === 0 ? 0 : 1;
+}
+
+export async function main(a = args()) {
+  if (a.check !== undefined) return check();
+  if (typeof a.set === 'string') return set(a);
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>] [--trial <dir>] [--seed N] [--tries N] | --check   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+}
+
+if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {
+  main().then((code) => process.exit(code), (e) => {
+    console.error(`judged: ${e.message ?? e}`);
+    process.exit(1);
+  });
+}
