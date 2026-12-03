@@ -9,7 +9,7 @@ import { STEER_GRID, makeFixture, solidGap, solidNormal, solidTouch, stepSeconds
 import type { BossFight, Fixture, RiderHit, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { cellSide, solidsNear } from '../../../src/sim/field/solids';
-import { phasing, rider } from '../../../src/sim/rider/index';
+import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
 
@@ -296,8 +296,10 @@ describe('the knight and the solids of the field', () => {
         tick(f);
         expect(clearOf(f)).toBeGreaterThanOrEqual(-SMALL);
       }
-      // The body came on over him: he is held by the solid, not carried into it.
-      expect(clearOf(f)).toBeLessThanOrEqual(SMALL);
+      // The body came on over him: he is held by the solid, not carried into it. With the switch off he
+      // stands on its edge; with it on the part of the shove the solid stopped has taken him along the
+      // edge, round the body (tests/sim/rider/shove-round.test.ts), no farther than the shove's own way.
+      expect(clearOf(f)).toBeLessThanOrEqual(SHOVE_GOES_ROUND ? walk * boss.vel.x * DT : SMALL);
       expect(Math.abs(f.state.rider.pos.x - boss.pos.x)).toBeLessThan(wide + BODY);
       boss.vel = { x: 0, y: 0 };
       // Steering out from between them, by the way of the compass nearest to it, he is out of both.
