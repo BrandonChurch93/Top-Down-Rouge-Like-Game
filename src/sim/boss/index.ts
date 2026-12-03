@@ -6,6 +6,7 @@
 // giants (l.597 to l.633); game-plan/boss-cards/LA1-borderland-keep.md (Wrong Foot, Wall Stun);
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, noteDeparture } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
@@ -50,7 +51,7 @@ export type BossOwn = {
   step: number;
   loop: number;
   attack: AttackName | '';
-  /** The locked aim of the attack, in radians (Math.atan2(y, x)). */
+  /** The locked aim of the attack, in radians (atan2(y, x)). */
   aim: number;
   /** The id of the attack's hazard; -1 when none. */
   hazard: number;
@@ -92,12 +93,12 @@ function wrap(a: number): number {
 }
 
 function dist(a: Vec, b: Vec): number {
-  return Math.hypot(a.x - b.x, a.y - b.y);
+  return hypot(a.x - b.x, a.y - b.y);
 }
 
 /** The step of length one along an angle. */
 function unitOf(angle: number): Vec {
-  return { x: Math.cos(angle), y: Math.sin(angle) };
+  return { x: cos(angle), y: sin(angle) };
 }
 
 function kitFor(state: State, ctx: Ctx): Kit {
@@ -202,7 +203,7 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   fight.stage = 'fight';
   state.clock.held = 'fight';
   state.stats.bossStartTicks.push(state.clock.tick);
-  own.face = Math.atan2(0, -own.side);
+  own.face = atan2(0, -own.side);
   own.phase = 'entry';
   own.until = state.clock.tick + ctx.ticks(size.entryS);
 }
@@ -233,7 +234,7 @@ function front(boss: Enemy, aim: number): Vec {
 function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: number): number {
   const ox = from.x - ring.x;
   const oy = from.y - ring.y;
-  const b = ox * Math.cos(aim) + oy * Math.sin(aim);
+  const b = ox * cos(aim) + oy * sin(aim);
   const c = ox * ox + oy * oy - ring.r * ring.r;
   const disc = b * b - c;
   return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
@@ -248,11 +249,11 @@ function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
   const f = front(boss, aim);
   // The band's middle line lies half its depth behind the front; its ends stop short of the lane's sides by
   // the cap's radius, so the shape is as wide as the lane.
-  const cx = f.x - Math.cos(aim) * r;
-  const cy = f.y - Math.sin(aim) * r;
+  const cx = f.x - cos(aim) * r;
+  const cy = f.y - sin(aim) * r;
   const half = Math.max(0, boss.hurtRadius - r);
-  const sx = -Math.sin(aim) * half;
-  const sy = Math.cos(aim) * half;
+  const sx = -sin(aim) * half;
+  const sy = cos(aim) * half;
   return { kind: 'capsule', x0: cx - sx, y0: cy - sy, x1: cx + sx, y1: cy + sy, r };
 }
 
@@ -487,7 +488,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   const tick = state.clock.tick;
   const rider = state.rider.pos;
   const card = attackOf(kit, attack);
-  if (dist(rider, boss.pos) > 0) own.aim = Math.atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
+  if (dist(rider, boss.pos) > 0) own.aim = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
   else own.aim = own.face;
   own.face = own.aim;
   own.faceSet = false;
@@ -516,7 +517,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       own.marks = [];
       for (let k = 0; k < n; k++) {
         const a = own.aim + ((k + 1 / 2) * TURN) / n;
-        own.marks.push({ x: ring.x + Math.cos(a) * ring.r, y: ring.y + Math.sin(a) * ring.r });
+        own.marks.push({ x: ring.x + cos(a) * ring.r, y: ring.y + sin(a) * ring.r });
       }
       break;
     }
@@ -527,13 +528,13 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       own.toWall = wall <= c.lengthL;
       own.lane = Math.min(c.lengthL, wall);
       strikeS = own.lane / c.paceLs;
-      shape = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + Math.cos(own.aim) * own.lane, y1: f.y + Math.sin(own.aim) * own.lane, r: boss.hurtRadius };
+      shape = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
       break;
     }
     case 'smash': {
       const s = kit.breaker.smash;
       const f = front(boss, own.aim);
-      shape = { kind: 'circle', x: f.x + Math.cos(own.aim) * s.offsetL, y: f.y + Math.sin(own.aim) * s.offsetL, r: s.radiusL };
+      shape = { kind: 'circle', x: f.x + cos(own.aim) * s.offsetL, y: f.y + sin(own.aim) * s.offsetL, r: s.radiusL };
       // The way-out check (LR29): no place clear of the ring in reach, and the Ogre plays its plain attack.
       if (!clearOfRound(fight, kit, shape, rider, tellS)) return startTell(state, ctx, fight, boss, plainOf(own));
       break;
@@ -703,7 +704,7 @@ function holdRider(state: State, ctx: Ctx, fight: BossFight): void {
 
 function holdInRing(fight: BossFight, boss: Enemy): void {
   const ring = fight.ring!;
-  const out = Math.hypot(boss.pos.x - ring.x, boss.pos.y - ring.y);
+  const out = hypot(boss.pos.x - ring.x, boss.pos.y - ring.y);
   const most = ring.r - boss.radius;
   if (out > most && out > 0) {
     boss.pos.x = ring.x + ((boss.pos.x - ring.x) / out) * most;
@@ -723,7 +724,7 @@ function wrongFoot(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boole
   const wf = kit.breaker.wrongFoot;
   const rider = state.rider.pos;
   if (dist(rider, boss.pos) === 0) return false;
-  const bearing = Math.atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
+  const bearing = atan2(rider.y - boss.pos.y, rider.x - boss.pos.x);
   if (!own.faceSet) {
     // PICK (the card's "Happens" line): the turn is counted from where the rider is when the rest or the
     // recovery begins. The swing from the locked aim of the attack just played is not counted, or every
@@ -845,8 +846,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       if (own.attack === 'charge') {
         // The run: the body travels its lane at the fixed pace; only the leading edge hurts.
         const stride = own.lane / Math.max(1, own.until - own.from);
-        boss.pos.x += Math.cos(own.aim) * stride;
-        boss.pos.y += Math.sin(own.aim) * stride;
+        boss.pos.x += cos(own.aim) * stride;
+        boss.pos.y += sin(own.aim) * stride;
         if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit);
       } else if (own.attack === 'quake') {
         if (hazard) hazard.shape = quakeShape(boss, own, kit, share);
