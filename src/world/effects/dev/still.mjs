@@ -1,0 +1,190 @@
+// The stills, the strips and the clip of the effects, from their dev page (dev/index.html).
+//   node src/world/effects/dev/still.mjs --strips          the strips alone: a death with blood on and with blood off,
+//                                                          a hit and a guarded hit, moment by moment, at the wide
+//                                                          window's pixels a L, at 100 and at 400 percent
+//   node src/world/effects/dev/still.mjs --tick 3600       the real level (a run of the real rules ridden by the page's
+//                                                          own rider) at that tick in the four windows: with the
+//                                                          effects' painters and with the scene's stand-ins
+//   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
+//   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
+//   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
+//                        the rules refuse a file of another data set by name, and so does this
+//   --field own|wide     the window whose field the rules play in. Default own: each window plays its own run, as
+//                        the game does there (the field of view is a rule: another window, another run), so a tick
+//                        is found for each window. A named window: one run in every window asked, drawn larger or
+//                        smaller than the game draws it there (the scene fills the canvas with the rules' view)
+//   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
+//   --out out/work/x     another folder under out/
+// The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
+// served by the pinned Vite from the source, with no build: nothing here is in dist/. The browser is the
+// machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`effects still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const replay = typeof a.replay === 'string' ? JSON.parse(readFileSync(at(a.replay), 'utf8')) : null;
+const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) : 20261202;
+const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
+const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
+const blood = a.blood !== 'off';
+const brightness = typeof a.brightness === 'string' ? Number(a.brightness) : 100;
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/effects';
+const PAGE = '/src/world/effects/dev/index.html';
+/** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
+const field = typeof a.field !== 'string' || a.field === 'own' ? null : cfg.windows[a.field];
+if (typeof a.field === 'string' && a.field !== 'own' && (!field || typeof field !== 'object')) { console.error(`effects still: there is no window "${a.field}" in config/showcase.json`); process.exit(1); }
+/** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as the bodies' strips have it). */
+const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
+/** The moments of a strip, as shares of the effect's life: the page's own choice of what to show. */
+const SHARES = [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.95];
+
+const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--src', 'assets-src', '--out', `${OUT}/assets`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+process.stdout.write(packed.stdout);
+if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/effects/dev/index.html'] },
+  cacheDir: at(`${OUT}/.vite`),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = [];
+const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
+
+async function open(name) {
+  const { width, height } = cfg.windows[name];
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
+  const outside = [], errors = [];
+  await page.route('**/*', (route) => {
+    const url = route.request().url();
+    if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+    outside.push(url);
+    return route.abort();
+  });
+  page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  await page.goto(base + PAGE);
+  await page.waitForFunction(() => Boolean(window.effectsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the effects page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+  if (replay) {
+    const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
+    if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
+  } else await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+  const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
+  if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
+  return { context, page, outside, errors, width, height, loaded };
+}
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  if (a.strips) {
+    const w = await open('wide');
+    const px = cfg.windows.wide.width / (await w.page.evaluate(() => window.effectsDev.startRun('computer', 1).w));
+    const rows = {
+      'death-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, body: true })) },
+      'death-blood-off': { blood: false, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, body: true })) },
+      'death-alone-blood-on': { blood: true, moments: SHARES.map((t, i) => ({ what: 'death', t, id: 11 + (i % 2) })) },
+      'death-alone-blood-off': { blood: false, moments: SHARES.map((t, i) => ({ what: 'death', t, id: 11 + (i % 2) })) },
+      hit: { blood: true, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
+      guard: { blood: true, moments: SHARES.map((t) => ({ what: 'guard', t, id: 3, body: true })) },
+      'hit-half-bright': { blood: true, brightness: 50, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
+    };
+    for (const [label, r] of Object.entries(rows)) {
+      await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [r.blood, r.brightness ?? 100]);
+      for (const zoom of [1, 4]) {
+        const s = await w.page.evaluate(([m, p, z, g]) => window.effectsDev.strip(m, p, z, g), [r.moments, px, zoom, GROUND]);
+        const file = `${OUT}/strip-${label}-${zoom}x.png`;
+        facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, laid: s.laid, sha256: save(file, s.url) });
+        console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L, ${zoom}x`);
+      }
+    }
+    if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
+    if (w.outside.length) failed = true;
+    await w.context.close();
+  }
+  if (typeof a.find === 'string') {
+    const [from, to] = a.find.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.deaths());
+      const kills = [];
+      let last = { end: 'reached', tick: from, hz: 0 };
+      const STEP = 600;
+      for (let t = from + STEP; t <= to && last.end === 'reached'; t += STEP) {
+        const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, d: window.effectsDev.deaths() }; }, [t]);
+        last = got.g;
+        // a place of the window as it was when the list was asked: near enough for a search (the still says what it shows)
+        for (const d of got.d) if (d.type === 'kill' && d.inView) kills.push(d.tick);
+      }
+      // the tick with the most deaths in the `--young` ticks before it (the search's own window, default 12)
+      const young = typeof a.young === 'string' ? Number(a.young) : 12, lifeTicks = young * 2;
+      const best = [];
+      for (let t = from; t <= last.tick; t++) {
+        const n = kills.filter((k) => k < t && k >= t - young).length;
+        if (n > 0) best.push({ tick: t, n });
+      }
+      best.sort((x, y) => y.n - x.n || x.tick - y.tick);
+      const said = [];
+      for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
+      console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
+      await w.context.close();
+    }
+  }
+  if (tick > 0) {
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [blood, brightness]);
+      const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
+      if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
+      const seen = await w.page.evaluate(() => window.effectsDev.deaths());
+      const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
+      for (const mode of ['painted', 'standin']) {
+        const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
+        const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}.png`;
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, counts: shot.counts, recent, sha256: save(file, shot.url) });
+        console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
+      }
+      await w.page.evaluate(() => window.effectsDev.paint(true));
+      if (clipS > 0 && name === 'wide') {
+        const dir = `${OUT}/clip`;
+        rmSync(at(dir), { recursive: true, force: true });
+        mkdirSync(at(dir), { recursive: true });
+        for (let i = 0; i < clipS * got.hz; i++) {
+          const url = await w.page.evaluate(([t]) => { window.effectsDev.rideToTick(t); return window.effectsDev.png(0); }, [tick + i + 1]);
+          writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(url));
+        }
+        facts.push({ clip: dir, window: name, width: w.width, height: w.height, frames: clipS * got.hz, perSecond: got.hz, fromTick: tick });
+        console.log(`effects still: ${dir}: ${clipS * got.hz} frames, one a tick, from tick ${tick}`);
+      }
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      if (w.outside.length) failed = true;
+      await w.context.close();
+    }
+  }
+  // one FACTS file a tick: a later run of the same tick (another window, blood off) adds to it; a file made again replaces its line
+  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`);
+  let before = [];
+  if (existsSync(factsFile)) {
+    const old = JSON.parse(readFileSync(factsFile, 'utf8'));
+    if (old.seed === seed && (old.replay ?? null) === (typeof a.replay === 'string' ? a.replay : null)) before = old.stills.filter((o) => !facts.some((n) => (n.file ?? n.clip) === (o.file ?? o.clip)));
+  }
+  writeFileSync(factsFile, JSON.stringify({ browser: version, drawing, seed, field: typeof a.field === 'string' ? a.field : 'own', replay: typeof a.replay === 'string' ? a.replay : null, stills: [...before, ...facts] }, null, 2) + '\n');
+  console.log(`effects still: ${version}, ${drawing}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

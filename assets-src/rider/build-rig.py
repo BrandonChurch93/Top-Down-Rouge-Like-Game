@@ -1,0 +1,448 @@
+#!/usr/bin/env python3
+"""Cuts the layers of the knight on the Destrier from the tool's untouched sheets and writes all that the
+code and the pack read of them.
+
+Run: python3 assets-src/rider/build-rig.py
+
+Reads   assets-src/rider/rig-marks.json (the painter's marks, in pixels of each sheet)
+        assets-src/mount-destrier/original/*.png, assets-src/rider/original/*.png (never written)
+        src/world/bodies/plan-lines.json (the outline pair's widths and colours, read from game-plan/)
+Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys), mane (3), tail (3)
+        assets-src/rider/keys/           knight with lance (1), cape streaming (3), cape hanging (3)
+        <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323); no cape
+                                         (game-plan/BALANCE-feel.md l.212: no outline from the cape)
+        <part>/flash/<key>.png           the key's own shape in white, for the hit
+        <part>/keys/index.json           each key: the sheet it was cut from, the sheet's sha256, its box
+        <part>/part.json                 the pack's manifest (size, anchors, `from`)
+        <part>/marks.json                each made file with its original's path and sha256
+        src/world/rider/rig.json         where the layers join, in L from the rider's place on the ground
+
+The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanczos) to their part's pixels
+a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
+No number of the game is typed here.
+"""
+import hashlib, json, math, os
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+MOUNT = os.path.join(ROOT, 'assets-src', 'mount-destrier')
+RIDER = HERE
+MARKS = json.load(open(os.path.join(HERE, 'rig-marks.json')))
+LINES = json.load(open(os.path.join(ROOT, 'src/world/bodies/plan-lines.json')))['values']
+SOLID = 127  # half of a byte: the paint that counts as a shape when the sheets are cut apart
+
+
+def value(name):
+    return LINES[name]['value']
+
+
+def rgb(name):
+    h = value(name).lstrip('#')
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def sha(path):
+    return hashlib.sha256(open(path, 'rb').read()).hexdigest()
+
+
+def sheet(rel):
+    return np.array(Image.open(os.path.join(ROOT, rel)).convert('RGBA'))
+
+
+def pieces(im, least=3000):
+    """The separate painted shapes of a sheet, in reading order (rows by their middle, then left to right)."""
+    solid = im[..., 3] > SOLID
+    lab, n = ndimage.label(solid, structure=np.ones((3, 3)))
+    sizes = ndimage.sum(solid, lab, range(1, n + 1))
+    boxes = ndimage.find_objects(lab)
+    found = [(i + 1, boxes[i]) for i in range(n) if sizes[i] > least]
+    half = im.shape[0] / 2
+    found.sort(key=lambda f: ((f[1][0].start + f[1][0].stop) / 2 > half, f[1][1].start))
+    return lab, found
+
+
+def cut(im, lab, piece, pad):
+    """One shape on its own clear canvas: its box grown by `pad`, the paint of the other shapes left out."""
+    i, box = piece
+    y0, y1, x0, x1 = box[0].start - pad, box[0].stop + pad, box[1].start - pad, box[1].stop + pad
+    if y0 < 0 or x0 < 0 or y1 > im.shape[0] or x1 > im.shape[1]:
+        # the canvas reaches past the sheet: lay the sheet on a larger clear ground first
+        big = np.zeros((im.shape[0] + 2 * pad, im.shape[1] + 2 * pad, 4), np.uint8)
+        big[pad:-pad, pad:-pad] = im
+        bl = np.zeros(big.shape[:2], lab.dtype)
+        bl[pad:-pad, pad:-pad] = lab
+        out = big[y0 + pad:y1 + pad, x0 + pad:x1 + pad].copy()
+        ll = bl[y0 + pad:y1 + pad, x0 + pad:x1 + pad]
+    else:
+        out = im[y0:y1, x0:x1].copy()
+        ll = lab[y0:y1, x0:x1]
+    own = ndimage.binary_dilation(ll == i, iterations=3)
+    other = (ll != i) & (ll != 0) & ~own
+    near = ndimage.binary_dilation(ll == i, iterations=pad)
+    out[other | ~near] = 0
+    return out, (x0, y0)
+
+
+def scaled(im, factor):
+    w, h = max(1, round(im.shape[1] * factor)), max(1, round(im.shape[0] * factor))
+    # premultiplied, so that clear pixels lend no colour
+    f = im.astype(np.float64)
+    f[..., :3] *= f[..., 3:4] / 255
+    chans = [np.array(Image.fromarray(f[..., c].astype(np.float32), 'F').resize((w, h), Image.LANCZOS)) for c in range(4)]
+    a = np.clip(chans[3], 0, 255)
+    out = np.zeros((h, w, 4), np.uint8)
+    for c in range(3):
+        out[..., c] = np.clip(np.where(a > 0, chans[c] / np.maximum(a, 1e-6) * 255, 0), 0, 255).round()
+    out[..., 3] = a.round()
+    out[out[..., 3] == 0] = 0
+    return out
+
+
+GAPS = {}   # by the edge's file: how many pixels of narrow gap were left open
+
+
+def band(s, lo, hi):
+    return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
+
+
+def edge_of(im, px_per_l, hide=None):
+    """The outline pair of a key on the key's own canvas; `hide` (0..1) takes it away where a layer lies under."""
+    inside = value('edge_dark_inside_L') * px_per_l
+    outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * px_per_l
+    if outside > value('edge_dark_outside_max_L') * px_per_l + 1e-9:
+        raise SystemExit('the dark edge would stand further outside than the plan allows')
+    ivory = value('edge_ivory_L') * px_per_l
+    level = value('edge_contour_alpha_pct') / 100 * 255
+    dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
+    m = im[..., 3].astype(float) >= level
+    s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
+    cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+    # a fine tip (the lance, a hair of the plume) has no room for the companion inside: there it moves to the
+    # allowed outer strip and the dark stays inside, the outer envelope not grown (game-plan/BALANCE-feel.md l.215)
+    room = inside + ivory                                                 # under it the two companions would meet
+    half = ndimage.maximum_filter(np.where(m, s, 0), size=2 * int(math.ceil(2 * room)) + 1)   # the paint's half width near a pixel
+    near = ndimage.distance_transform_edt(~m, return_distances=False, return_indices=True)
+    fine = ((half < room) & (half > 0))[near[0], near[1]].astype(float)
+    wide = 2 * int(math.ceil(room)) + 1
+    fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
+    cd = cd * (1 - fine) + band(s, 0, inside) * fine
+    ci = ci * (1 - fine) + band(s, -outside, 0) * fine
+    # a narrow gap stays open (game-plan/BALANCE-feel.md l.214: background bracketed by foreground within two
+    # pixels of clearance at the reference scale is not filled). Two pixels there are the dark edge's own nominal
+    # width by the same line, so the clearance is read from edge_dark_L and no number is typed. Bracketed = what
+    # a disc of that clearance cannot enter from outside (a closing): there the edge lays nothing outside the paint.
+    clear = value('edge_dark_L') * px_per_l
+    grown = ndimage.distance_transform_edt(~m) <= clear / 2
+    gap = (ndimage.distance_transform_edt(grown) > clear / 2) & ~m
+    cd, ci = np.where(gap, 0, cd), np.where(gap, 0, ci)
+    edge_of.gap = int(gap.sum())
+    total = np.clip(cd + ci, 0, 1)
+    if (total[gap] > 0).any():
+        raise SystemExit('the edge fills a narrow gap')
+    if hide is not None:
+        total = total * (1 - np.clip(hide, 0, 1))
+    out = np.zeros_like(im)
+    w = np.maximum(cd + ci, 1e-9)[..., None]
+    out[..., :3] = np.round((dark * cd[..., None] + pale * ci[..., None]) / w).astype(np.uint8)
+    out[..., 3] = np.round(total * 255).astype(np.uint8)
+    out[out[..., 3] == 0] = 0
+    if out[0].any() or out[-1].any() or out[:, 0].any() or out[:, -1].any():
+        raise SystemExit('an edge touches its canvas: the pad is too small')
+    return out
+
+
+def flash_of(im):
+    fl = np.zeros_like(im)
+    fl[..., :3] = 255
+    fl[..., 3] = im[..., 3]
+    fl[fl[..., 3] == 0] = 0
+    return fl
+
+
+def save(im, *path):
+    p = os.path.join(*path)
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    Image.fromarray(im, 'RGBA').save(p, optimize=True)
+
+
+def axis_of(im):
+    """The long axis of a band of hair: its two ends (lower left, upper right) and its thickness."""
+    ys, xs = np.nonzero(im[..., 3] > SOLID)
+    pts = np.stack([xs, ys], 1).astype(float)
+    c = pts.mean(0)
+    _, _, vt = np.linalg.svd(pts - c, full_matrices=False)
+    d = vt[0] if vt[0][0] > 0 else -vt[0]
+    t = (pts - c) @ d
+    n = np.array([-d[1], d[0]])
+    across = (pts - c) @ n
+    return c + d * np.percentile(t, 1), c + d * np.percentile(t, 99), np.percentile(across, 95) - np.percentile(across, 5), d, n
+
+
+def sample(mask, at_x, at_y):
+    """A mask's value at float places, clear outside it."""
+    return ndimage.map_coordinates(mask.astype(float), [at_y, at_x], order=1, mode='constant', cval=0)
+
+
+def main():
+    ap = MARKS['approved']
+    kn_l = ap['muzzleX'] - ap['rumpX']                       # px of the approved figure a L
+    knight_l = (ap['footY'] - ap['helmTopY']) / kn_l         # the knight, helm to foot, in L
+    cape_l = (ap['capeCollarX'] - ap['capeLeftX']) / kn_l    # the cape's reach in L
+    tail_l = (ap['tailRootX'] - ap['tailLeftX']) / kn_l      # the tail's reach in L
+
+    # ---- the horse: the tool's own pixels
+    hm = MARKS['horse']
+    him = sheet(hm['sheet'])
+    lab, found = pieces(him)
+    if len(found) != len(hm['keys']):
+        raise SystemExit(f"{hm['sheet']}: {len(found)} shapes, {len(hm['keys'])} keys named")
+    red = (him[..., 0].astype(int) > 170) & (him[..., 1] < 75) & (him[..., 2] < 75) & (him[..., 0].astype(int) - him[..., 1] > 110)
+    info = {}
+    for name, (i, box) in zip(hm['keys'], found):
+        own = lab == i
+        ys, xs = np.nonzero(own & red)
+        cloth = np.array([xs.mean(), ys.mean()])             # the saddle cloth's middle: the body's fixed point
+        my, mx = np.nonzero(own)
+        info[name] = dict(i=i, box=box, cloth=cloth, own=own, w=box[1].stop - box[1].start, drop=my.max() - cloth[1])
+    mk = info[hm['markKey']]
+    horse_px = mk['w']                                       # the standing horse, rump to muzzle: 1 L
+    # the poll (the crest behind the ears) is marked on every key: with the neck stretched low at a gallop no
+    # rule of the shape finds the ears
+    polls = {k: np.array(v, float) for k, v in hm['polls'].items()}
+    off = {k: np.array(hm[k], float) - mk['cloth'] for k in ('pivot', 'seat', 'withers')}
+    # the dock: the rump's hindmost point above the cloth's middle, as far inward as the mark stands on the mark key
+    def rump(inf):
+        my, mx = np.nonzero(inf['own'])
+        lo, hi = inf['cloth'][1] - 0.12 * horse_px, inf['cloth'][1] - 0.02 * horse_px
+        sel = (my > lo) & (my < hi)
+        x = mx[sel].min()
+        return np.array([x, my[sel][mx[sel] == x].mean()])
+    dock_from_rump = np.array(hm['dock'], float) - rump(mk)
+
+    gallop = [k for k in hm['keys'] if k.startswith('gallop')]
+    touch = set(hm.get('touch', {}).get('keys', []))
+    ride = MARKS['knight'].get('ride', {})
+    reach_down = max(info[k]['drop'] for k in gallop)
+    pad_h = math.ceil(value('edge_dark_outside_max_L') * horse_px) + 4
+    mount_frames, mount_index, rig_states = [], {}, {}
+    horse_alpha, horse_cut, docks = {}, {}, {}
+    for name in hm['keys']:
+        inf = info[name]
+        im, (x0, y0) = cut(him, lab, (inf['i'], inf['box']), pad_h)
+        pivot = inf['cloth'] + off['pivot']
+        if name in touch or name not in gallop:
+            # a key that stands on a hoof: its own lowest hoof touches the ground where the standing horse's
+            # does, so the body sinks on the stride's low keys and the horse never stands above its shadow
+            pivot = pivot + (0, inf['drop'] - mk['drop'])
+        elif name in gallop:
+            # a key in the air: the body rides where it does on the key that reaches furthest down of the six
+            pivot = pivot + (0, reach_down - mk['drop'])
+        loc = lambda p: [round(float(p[0] - x0), 2), round(float(p[1] - y0), 2)]
+        save(im, MOUNT, 'keys', f'horse-{name}.png')
+        horse_cut[name] = (im, (x0, y0), pivot)
+        mount_frames.append((f'horse-{name}', loc(pivot), hm['sheet']))
+        mount_index[f'horse-{name}'] = dict(sheet=hm['sheet'], box=[int(inf['box'][1].start), int(inf['box'][0].start), int(inf['box'][1].stop), int(inf['box'][0].stop)], scale=1)
+        L = lambda p: [round(float(v), 4) for v in (np.array(p, float) - pivot) / horse_px]
+        withers, poll, dock = inf['cloth'] + off['withers'], polls[name], rump(inf) + dock_from_rump
+        rise, lean = ride.get('keys', {}).get(name, [0, 0])
+        rig_states[name] = dict(seat=L(inf['cloth'] + off['seat']), withers=L(withers), poll=L(poll), dock=L(dock),
+                                rise=rise, lean=round(lean + (ride.get('lean', 0) if name in gallop else 0), 4),
+                                # how far below the rider's place the key's lowest hoof stands (above it: less)
+                                hoof=round(float(inf['cloth'][1] + inf['drop'] - pivot[1]) / horse_px, 4),
+                                touch=name in touch or name not in gallop)
+        docks[name] = dock - (x0, y0)
+        horse_alpha[name] = (im[..., 3].astype(float) / 255, np.array(loc(pivot)))
+
+    # ---- the mane: scaled to the horse's pixels, laid from the poll back along the crest
+    mm = MARKS['mane']
+    mim = sheet(mm['sheet'])
+    mlab, mfound = pieces(mim)
+    if len(mfound) != len(mm['keys']):
+        raise SystemExit(f"{mm['sheet']}: {len(mfound)} shapes, {len(mm['keys'])} keys named")
+    crest = polls[hm['markKey']] - np.array(hm['withers'], float)
+    crest_px = float(np.hypot(*crest))
+    first, _ = cut(mim, mlab, mfound[0], 4)
+    lo, hi, thick, d, n = axis_of(first)
+    mane_factor = crest_px * mm['overhang'] / float(np.hypot(*(hi - lo)))
+    mane_axis = math.atan2(d[1], d[0])
+    for st in rig_states.values():
+        v = np.array(st['poll']) - np.array(st['withers'])
+        st['maneRot'] = round(math.atan2(v[1], v[0]) - mane_axis, 4)
+    for name, piece in zip(mm['keys'], mfound):
+        raw, _ = cut(mim, mlab, piece, 4)
+        im = np.pad(scaled(raw, mane_factor), ((pad_h, pad_h), (pad_h, pad_h), (0, 0)))
+        lo, hi, thick, d, n = axis_of(im)
+        if n[1] < 0:
+            n = -n                                           # toward the neck: below the band
+        anchor = hi - d * (mm['inset'] * thick) + n * (mm['sink'] * thick)
+        # the edge is hidden where the standing horse lies under the mane (the neck), so the rig keeps one outline
+        ha, hp = horse_alpha[hm['markKey']]
+        st = rig_states[hm['markKey']]
+        yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(float)
+        c, s = math.cos(st['maneRot']), math.sin(st['maneRot'])
+        px, py = xx - anchor[0], yy - anchor[1]
+        hx = hp[0] + st['poll'][0] * horse_px + c * px - s * py
+        hy = hp[1] + st['poll'][1] * horse_px + s * px + c * py
+        hide = sample(ha, hx, hy)
+        save(im, MOUNT, 'keys', f'{name}.png')
+        save(edge_of(im, horse_px, hide), MOUNT, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
+        save(flash_of(im), MOUNT, 'flash', f'{name}.png')
+        mount_frames.append((name, [round(float(anchor[0]), 2), round(float(anchor[1]), 2)], mm['sheet']))
+        b = piece[1]
+        mount_index[name] = dict(sheet=mm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(mane_factor, 5))
+
+    # ---- the tail: the lower row of its sheet, scaled to the horse's pixels, hung by its root
+    tm = MARKS['tail']
+    tim = sheet(tm['sheet'])
+    tlab, tfound = pieces(tim)
+    lower = [f for f in tfound if (f[1][0].start + f[1][0].stop) / 2 > tim.shape[0] / 2]
+    if len(lower) != len(tm['keys']):
+        raise SystemExit(f"{tm['sheet']}: {len(lower)} shapes in the lower row, {len(tm['keys'])} keys named")
+    widths = [f[1][1].stop - f[1][1].start for f in lower]
+    # the tail's root lies under the rump by half its inset; what shows past the dock is the approved tail's length
+    tail_factor = tail_l * horse_px / (sum(widths) / len(widths) * (1 - tm['rootInset'] / 2))
+    roots = []
+    for name, at in zip(tm['keys'], tm['order']):
+        piece = lower[at]
+        raw, _ = cut(tim, tlab, piece, 4)
+        im = np.pad(scaled(raw, tail_factor), ((pad_h, pad_h), (pad_h, pad_h), (0, 0)))
+        ys, xs = np.nonzero(im[..., 3] > SOLID)
+        right = xs.max()
+        stub = xs > right - tm['rootInset'] * (right - xs.min())
+        anchor = [float(right - tm['rootInset'] * (right - xs.min()) / 2), float(ys[stub].mean())]
+        save(im, MOUNT, 'keys', f'{name}.png')
+        save(edge_of(im, horse_px), MOUNT, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
+        save(flash_of(im), MOUNT, 'flash', f'{name}.png')
+        roots.append(float(np.ptp(ys[stub])))
+        mount_frames.append((name, [round(anchor[0], 2), round(anchor[1], 2)], tm['sheet']))
+        b = piece[1]
+        mount_index[name] = dict(sheet=tm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(tail_factor, 5))
+
+    # ---- the horse's outline: hidden where the tail's root lies under the rump, so the rig keeps one outline
+    reach = max(roots)
+    for name in hm['keys']:
+        im, _, _ = horse_cut[name]
+        yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(float)
+        far = np.hypot(xx - docks[name][0], yy - docks[name][1])
+        save(edge_of(im, horse_px, np.clip(reach - far + 0.5, 0, 1)), MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
+        save(flash_of(im), MOUNT, 'flash', f'horse-{name}.png')
+
+    # ---- the knight with his lance: the tool's own pixels
+    km = MARKS['knight']
+    kim = sheet(km['sheet'])
+    klab, kfound = pieces(kim)
+    knight = max(kfound, key=lambda f: (f[1][0].stop - f[1][0].start) * (f[1][1].stop - f[1][1].start))
+    knight_px = (km['footY'] - km['helmTop'][1]) / knight_l  # px of the knight's sheet a L
+    pad_k = math.ceil(value('edge_dark_outside_max_L') * knight_px) + 4
+    kimg, (kx0, ky0) = cut(kim, klab, knight, pad_k)
+    seat = np.array(km['seat'], float) - (kx0, ky0)
+    # the edge is hidden where the horse lies under the knight in every key (his seat and leg on the saddle)
+    yy, xx = np.mgrid[0:kimg.shape[0], 0:kimg.shape[1]].astype(float)
+    under = None
+    for name in hm['keys']:
+        ha, hp = horse_alpha[name]
+        st = rig_states[name]
+        hx = hp[0] + st['seat'][0] * horse_px + (xx - seat[0]) * horse_px / knight_px
+        hy = hp[1] + st['seat'][1] * horse_px + (yy - seat[1]) * horse_px / knight_px
+        got = sample(ha, hx, hy)
+        under = got if under is None else np.minimum(under, got)
+    save(kimg, RIDER, 'keys', 'knight.png')
+    save(edge_of(kimg, knight_px, under), RIDER, 'edge', 'knight.png'); GAPS['knight.png'] = edge_of.gap
+    save(flash_of(kimg), RIDER, 'flash', 'knight.png')
+    rider_frames = [('knight', [round(float(seat[0]), 2), round(float(seat[1]), 2)], km['sheet'])]
+    b = knight[1]
+    rider_index = {'knight': dict(sheet=km['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=1)}
+    collar_l = [round(float(v), 4) for v in (np.array(km['collar'], float) - np.array(km['seat'], float)) / knight_px]
+
+    # ---- the cape: the three shapes beside the first knight, scaled to the knight's pixels, hung by its collar
+    cm = MARKS['cape']
+    cim = sheet(cm['sheet'])
+    clab, cfound = pieces(cim)
+    capes = [f for f in cfound if not (f[1][0].start < cim.shape[0] / 2 and f[1][1].start < cim.shape[1] / 2)]
+    if len(capes) != len(cm['keys']):
+        raise SystemExit(f"{cm['sheet']}: {len(capes)} capes, {len(cm['keys'])} keys named")
+    level_cape = capes[cm['order'][cm['keys'].index(cm['widthKey'])]]
+    cape_factor = cape_l * knight_px / (level_cape[1][1].stop - level_cape[1][1].start)
+    for name, at in zip(cm['keys'], cm['order']):
+        piece = capes[at]
+        raw, _ = cut(cim, clab, piece, 4)
+        im = np.pad(scaled(raw, cape_factor), ((4, 4), (4, 4), (0, 0)))
+        ys, xs = np.nonzero(im[..., 3] > SOLID)
+        right = xs.max()
+        knot = xs > right - cm['collarInset'] * (right - xs.min())
+        anchor = [float(right - cm['collarInset'] * (right - xs.min()) / 2), float(ys[knot].mean())]
+        save(im, RIDER, 'keys', f'{name}.png')
+        save(flash_of(im), RIDER, 'flash', f'{name}.png')
+        rider_frames.append((name, [round(anchor[0], 2), round(anchor[1], 2)], cm['sheet']))
+        b = piece[1]
+        rider_index[name] = dict(sheet=cm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(cape_factor, 5))
+
+    # ---- the cape at a halt: painted hanging, scaled so that it is as long from its clasp as the level cape
+    gm = MARKS['capeHang']
+    gim = sheet(gm['sheet'])
+    glab, gfound = pieces(gim)
+    if len(gfound) != len(gm['keys']):
+        raise SystemExit(f"{gm['sheet']}: {len(gfound)} capes, {len(gm['keys'])} keys named")
+    def clasp(im):
+        ys, xs = np.nonzero(im[..., 3] > SOLID)
+        at = np.argmax(xs - ys)                                # the shape's upper right end
+        reach = np.hypot(xs - xs[at], ys - ys[at])
+        near = reach < gm['claspShare'] * reach.max()
+        return np.array([xs[near].mean(), ys[near].mean()]), reach.max()
+    first, _ = cut(gim, glab, gfound[gm['order'][0]], 4)
+    hang_factor = cape_l * knight_px / clasp(first)[1]
+    for name, at in zip(gm['keys'], gm['order']):
+        piece = gfound[at]
+        raw, _ = cut(gim, glab, piece, 4)
+        im = np.pad(scaled(raw, hang_factor), ((4, 4), (4, 4), (0, 0)))
+        anchor, _ = clasp(im)
+        save(im, RIDER, 'keys', f'{name}.png')
+        save(flash_of(im), RIDER, 'flash', f'{name}.png')
+        rider_frames.append((name, [round(float(anchor[0]), 2), round(float(anchor[1]), 2)], gm['sheet']))
+        b = piece[1]
+        rider_index[name] = dict(sheet=gm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(hang_factor, 5))
+
+    # ---- what the pack and the code read
+    line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames],
+               pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
+    write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=['knight'],
+               pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
+    rig = dict(
+        note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
+        gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
+        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l,
+        haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing']),
+    )
+    with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
+        json.dump(rig, f, indent=1)
+        f.write('\n')
+    print(f'horse {horse_px} px a L, knight {knight_px:.1f} px a L ({knight_l:.3f} L tall), cape x{cape_factor:.3f} ({cape_l:.3f} L), tail x{tail_factor:.3f} ({tail_l:.3f} L), mane x{mane_factor:.3f}')
+    print(f'{len(mount_frames)} keys of the mount, {len(rider_frames)} of the rider; edge/, flash/, part.json, marks.json, src/world/rider/rig.json written')
+
+
+def write_part(folder, part, px, frames, index, with_edge, pick):
+    rel = os.path.relpath(folder, ROOT).replace(os.sep, '/')
+    out, marks = [], {}
+    for name, anchor, sheet_rel in frames:
+        src = os.path.relpath(os.path.join(ROOT, sheet_rel), folder).replace(os.sep, '/')
+        digest = sha(os.path.join(ROOT, sheet_rel))
+        index[name]['sheetSha256'] = digest
+        if name in with_edge:
+            index[name]['openGapPx'] = GAPS[f'{name}.png']
+        for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
+            if sub == 'edge' and name not in with_edge:
+                continue
+            out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
+            marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
+    manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
+    json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
+    json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)
+    json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Every made picture with the tool\'s untouched file it comes from.', files=marks), open(os.path.join(folder, 'marks.json'), 'w'), indent=1)
+
+
+if __name__ == '__main__':
+    main()
