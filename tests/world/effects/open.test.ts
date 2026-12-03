@@ -78,10 +78,11 @@ describe('the parts name the settings the code reads', () => {
     expect(hornPieces.angles).toEqual(hornAnglesOfTheData());
     expect(hornPart.frames.map((f) => f.name).sort()).toEqual(hornAnglesOfTheData().flatMap((d) => [`after-${d}`, `gust-${d}`]).sort());
   });
-  it('none of them is named for a row of the seam yet', () => {
+  it('five of the six are named for the shapes the rules lay; the Blight Curse lays none and has no line', () => {
     const named: string[] = [];
-    installEffects({ paint: (_pack, kind) => { named.push(kind); }, frameInfo: book, ANY: '*' });
-    expect(named.filter((k) => k !== 'ring').sort()).toEqual(['burst', 'spark', 'spark']);
+    installEffects({ paint: (_pack, kind, look) => { if (kind === 'shape') named.push(look); }, frameInfo: book, ANY: '*' });
+    for (const w of ['fireball', 'frost_horn', 'iron_bulwark', 'thunder_bell', 'censer']) expect(named).toContain(w);
+    expect(named).not.toContain('blight_curse');
   });
 });
 

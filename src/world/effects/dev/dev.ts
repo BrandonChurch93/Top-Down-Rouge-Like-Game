@@ -31,7 +31,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { RING_LOOKS } from '../rings';
 import type { RingLook } from '../rings';
@@ -49,6 +49,11 @@ let door: WorldDoor | null = null;
 /** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
 const ROUND_S = 9;
 
+/** The weapons the page's rider takes at a hand where one is offered, the first named first (`want`): his way of riding. */
+let wants: string[] = [];
+/** The weapons' shapes of the rules (state.shapes) as they began, since the run's start: for the search of a tick to show. */
+let begun: { tick: number; weapon: string; form: string; kind: string; phase: string; until: number }[] = [];
+const begunIds = new Set<number>();
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
   const overlay = state.run.overlay;
@@ -62,6 +67,11 @@ function inputs(state: State, hz: number): InputBody[] {
     }
     if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
+    // The weapons the page was asked to carry (`want`), the first named first; else the first card.
+    for (const w of wants) {
+      const at = overlay.cards.findIndex((c) => c.kind === 'weapon' && c.item === w);
+      if (at >= 0) return [{ type: 'pick', position: at }];
+    }
     return [{ type: 'pick', position: 0 }];
   }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
@@ -119,6 +129,8 @@ const effectsDev = {
   /** The effects' lines out of the register (the stand-ins show) or in again. */
   paint(on: boolean): void {
     if (on) { installEffects(); return; }
+    for (const l of weaponLines(() => null)) unregister('shape', l.look, ANY);
+    unregister('trace', ANY, ANY);
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
@@ -136,6 +148,8 @@ const effectsDev = {
     replayInputs = null;
     scene.reset();
     seen = [];
+    begun = [];
+    begunIds.clear();
     return { w: run.state.view.w, h: run.state.view.h };
   },
   /**
@@ -177,10 +191,21 @@ const effectsDev = {
         else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'riderHealed' || e.type === 'levelEarned' || e.type === 'revived') seen.push({ type: e.type === 'riderHealed' ? 'heal' : e.type === 'levelEarned' ? 'level' : 'revive', tick: e.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y, guarded: false });
       }
+      for (const sh of sim.state.shapes ?? []) {
+        if (begunIds.has(sh.id)) continue;
+        begunIds.add(sh.id);
+        begun.push({ tick: sim.state.clock.tick, weapon: sh.weapon, form: sh.form, kind: sh.shape.kind, phase: sh.phase, until: sh.until });
+      }
       scene.tick(sim.state, report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
+  },
+  /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
+  want(list: string[]): string[] { wants = [...list]; return wants; },
+  /** The weapons' shapes that began since the run's start, and what the knight carries now: weapon, form, rank. */
+  shapes(): { begun: typeof begun; build: { weapon: string; form: string; rank: number }[] } {
+    return { begun, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
   deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
@@ -191,6 +216,21 @@ const effectsDev = {
       return { type: s.type, tick: s.tick, px: Math.round(px), py: Math.round(py), guarded: s.guarded, inView: px >= 0 && px < width && py >= 0 && py < height };
     });
     seen = [];
+    return out;
+  },
+  /**
+   * The bodies in this window now, each with its place as a point of the window, its radius in pixels and the
+   * statuses the rules say it shows (Enemy.shown of Contract 3): for the status marks' reference and proof.
+   */
+  bodies(): { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] {
+    const st = need().state, v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] = [];
+    for (const e of st.enemies) {
+      const px = width / 2 + (e.pos.x - v.x) * k, py = height / 2 + (e.pos.y - v.y) * k;
+      if (px < 0 || px >= width || py < 0 || py >= height) continue;
+      out.push({ id: e.id, body: String(e.body), form: e.form, px: Math.round(px), py: Math.round(py), rPx: Math.round(e.radius * k * 10) / 10, shown: [...(e.shown ?? [])] });
+    }
     return out;
   },
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {

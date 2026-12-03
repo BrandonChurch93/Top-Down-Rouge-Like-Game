@@ -393,15 +393,23 @@ describe('installEffects', () => {
     const s = settingsAtStart();
     setEffects(s.blood, s.brightness * 100);
   });
-  it('names its lines for the shared pack, twice as once, and none stands while the pack is not entered', () => {
+  it('names its lines for the shared pack, a death, a hit and a blocked hit first, twice as once, and none stands while the pack is not entered', () => {
     const lines: string[] = [];
     const reg = { paint: (pack: string, kind: string, look: string, form: string) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: every, ANY };
-    const all = DEATH_AND_HIT_LINES + RING_LOOKS.length;
-    expect(installEffects(reg as never)).toBe(all);
+    const n = installEffects(reg as never);
     expect(lines.slice(0, DEATH_AND_HIT_LINES)).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`]);
-    expect(lines.slice(DEATH_AND_HIT_LINES)).toEqual(RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`));
-    expect(installEffects()).toBe(all);
-    expect(installEffects()).toBe(all);
+    // then the weapons' lines on the kind `shape` (weapons.test.ts)
+    expect(n).toBe(lines.length);
+    const rings = RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`);
+    const weapons = lines.slice(DEATH_AND_HIT_LINES, -1 - rings.length);
+    expect(weapons.length).toBeGreaterThan(0);
+    expect(weapons.every((l) => l.startsWith(`${PACK}|shape|`) && l.endsWith(`|${ANY}`))).toBe(true);
+    // and the scene's line from the knight to a hit, which stood for the weapons, is laid no more
+    expect(lines.at(-1 - rings.length)).toBe(`${PACK}|trace|${ANY}|${ANY}`);
+    // last the field's small lights
+    expect(lines.slice(-rings.length)).toEqual(rings);
+    expect(installEffects()).toBe(n);
+    expect(installEffects()).toBe(n);
     // under Node no pack is entered: the scene keeps its stand-ins
     expect(lookFor('burst', 'regular', '')).toBeNull();
     expect(lookFor('spark', '', '')).toBeNull();

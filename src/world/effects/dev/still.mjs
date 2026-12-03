@@ -40,6 +40,9 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const replay = typeof a.replay === 'string' ? JSON.parse(readFileSync(at(a.replay), 'utf8')) : null;
 const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
+/** The weapons the page's own rider takes where a hand offers one, the first named first (another ride than without: the still says so). */
+const want = typeof a.want === 'string' ? a.want.split(',') : [];
+const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
 const brightness = typeof a.brightness === 'string' ? Number(a.brightness) : 100;
@@ -89,7 +92,10 @@ async function open(name) {
   if (replay) {
     const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
     if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
-  } else await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+  } else {
+    await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
+    await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+  }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
   return { context, page, outside, errors, width, height, loaded };
@@ -240,7 +246,18 @@ try {
     if (w.outside.length) failed = true;
     await w.context.close();
   }
-  if (a.rings) {
+  if (typeof a.shapes === 'string') {
+    // --shapes 600,15000: rides the wide window's run and says, weapon by weapon, the ticks its shapes began at
+    const [from, to] = a.shapes.split(',').map(Number);
+    const w = await open(names[0]);
+    for (let t = from; t <= to; t += 600) await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+    const got = await w.page.evaluate(() => window.effectsDev.shapes());
+    console.log(`effects still: carried at the end: ${got.build.map((b) => `${b.weapon} ${b.form} rank ${b.rank}`).join(', ')}`);
+    const by = new Map();
+    for (const b of got.begun) { const k = `${b.weapon} ${b.form} ${b.kind} ${b.phase}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
+    for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} begun, first ${ticks.slice(0, 4).join(' ')}, last ${ticks.slice(-6).join(' ')}`);
+    await w.context.close();
+  } else if (a.rings) {
     // a chest's ring is larger by the scene's own share: read of its stand-in style, typed nowhere here
     const style = readFileSync(at('src/scenes/level/standin-style.ts'), 'utf8');
     const ratio = Number(/export const RATIO = \{[\s\S]*?\n  chest: ([0-9.]+),/.exec(style)?.[1]);
@@ -304,13 +321,22 @@ try {
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
       const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
+      const bodies = await w.page.evaluate(() => window.effectsDev.bodies());
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, counts: shot.counts, recent, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => window.effectsDev.paint(true));
+      // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
+      for (const t of more) {
+        const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
+        const file = `${OUT}/level-${name}-t${t}-painted.png`;
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, inView: shot.inView, sha256: save(file, shot.url) });
+        console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
+      }
       if (clipS > 0 && name === 'wide') {
         const dir = `${OUT}/clip`;
         rmSync(at(dir), { recursive: true, force: true });

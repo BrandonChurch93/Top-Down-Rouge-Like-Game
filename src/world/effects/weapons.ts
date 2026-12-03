@@ -1,0 +1,181 @@
+// The knight's weapons on the scene's kind `shape` (kit/REQUESTS.md R24; src/contracts/world.ts,
+// WorldItem.shape): the scene lists one item for each of the rules' `state.shapes`, look = the weapon's id of
+// the data, form = base | evolved | fusion, and each painter of greatsword.ts, starters.ts and open.ts is named
+// for its weapon here. This file is the fit between the two: it turns the item the scene gives into the item
+// each painter reads (said at the painter), and lays nothing of its own.
+//
+// What the rules lay for each weapon is STATED by the weapons' builder (mail of Dec 3, 2026, 5:19 AM MT, from
+// origin/agent/weapons 406bb517) and said at each line below. A painter sees its item and the sink's `now`
+// and nothing else: no clock of the wall, no random number, no memory between two pictures (the one word
+// `left` below is set and read within one call).
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import type { EffectSettings, SettingsOf } from './steel';
+
+// PICKS of the fit, every one a share: no length or time of the game stands here.
+export const AFTER = {
+  /**
+   * A shape gone from the rules' list is listed on where it lay for a short time of the scene's, with `endAt`
+   * (R24). Its light goes out over this share of the shape's own life (`until` less `stateSince`, the rules'
+   * ticks): the afterimage of a cut is the cut itself, faded (kit/03-METHOD.md l.107), and a longer hit
+   * leaves a longer one.
+   */
+  share: 0.5,
+  /** The Fireball's ball falls onto its place from this many radii of its blast above it, where the item names no place it was thrown from. */
+  fallFrom: 2,
+} as const;
+
+/** The numbers of the data the fit needs, read by name in index.ts. */
+export interface ShapeFacts {
+  /** The ticks a Fireball's blast hurts (`w_fireball_hit_s`): the blast's shape is listed from the cast, and its last tick less these is the tick the ball lands. */
+  fireballHitTicks: number;
+  /** The share of the time from the cast to the landing in which the ball is in the air (`w_fireball_lob_s` over it and `w_fireball_windup_s`). */
+  fireballLobShare: number;
+  /** The ticks the Sunder's burst is shown from the tick its circle was laid (index.ts, `sunderLifeTicks`: the time a thrust hurts). */
+  sunderLifeTicks: number;
+}
+
+/** The painters the fit names, as index.ts builds them over the pack's frame book and a reader of the settings. */
+export interface ShapePainters {
+  greatsword(settings: SettingsOf): WorldPainter;
+  lance(settings: SettingsOf): WorldPainter;
+  sunder(settings: SettingsOf): WorldPainter;
+  flail(settings: SettingsOf): WorldPainter;
+  arrow(): WorldPainter;
+  fireballBlast(settings: SettingsOf): WorldPainter;
+  fireballFlight(settings: SettingsOf): WorldPainter;
+  horn(settings: SettingsOf): WorldPainter;
+  bulwark(settings: SettingsOf): WorldPainter;
+  bell(settings: SettingsOf): WorldPainter;
+  censer(settings: SettingsOf): WorldPainter;
+}
+
+/** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
+export interface ShapeLine { look: string; painter: WorldPainter }
+
+function clamp01(v: number): number {
+  return v < 0 ? 0 : v > 1 ? 1 : v;
+}
+
+/**
+ * How much of a shape's light is left: 1 while the rules list it; after its last tick (`endAt`) it falls to
+ * nothing over `AFTER.share` of the shape's own life, a tick at the least.
+ */
+export function lightLeft(item: WorldItem, sink: Pick<WorldSink, 'now'>): number {
+  if (item.endAt === undefined) return 1;
+  const life = (item.until ?? item.endAt) - (item.stateSince ?? item.endAt) + 1;
+  const span = Math.max(1, life * AFTER.share);
+  return clamp01(1 - ((sink.now ?? item.endAt) - item.endAt) / span);
+}
+
+/** A painter of light whose shape goes out after the rules' list let it go: its brightness is the player's times what is left. */
+function fading(settings: SettingsOf, make: (settings: SettingsOf) => WorldPainter): WorldPainter {
+  let left = 1;
+  const inner = make((sink): EffectSettings => {
+    const s = settings(sink);
+    return left === 1 ? s : { blood: s.blood, brightness: s.brightness * left };
+  });
+  return (item, sink): void => {
+    left = lightLeft(item, sink);
+    if (left > 0) inner(item, sink);
+    left = 1;
+  };
+}
+
+/** A painter that answers one geometry only: a weapon whose rules lay another shape under the same id shows nothing wrong for it. */
+function only(shape: string, painter: WorldPainter): WorldPainter {
+  return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
+}
+
+/** A thing of iron or wood that is where the rules say and nowhere after: not drawn once the list let it go. */
+function whileListed(painter: WorldPainter): WorldPainter {
+  return (item, sink): void => { if (item.endAt === undefined) painter(item, sink); };
+}
+
+/**
+ * The Longbow's arrow: the rules' capsule runs from where the arrow was at the tick's start (the item's x, y)
+ * to where it is (x2, y2), `flight`; the painter reads the arrow's place as x, y and where it was as x2, y2.
+ */
+function arrowOf(painter: WorldPainter): WorldPainter {
+  return (item, sink): void => { painter({ ...item, x: item.x2, y: item.y2, x2: item.x, y2: item.y }, sink); };
+}
+
+/**
+ * The Fireball: the rules lay ONE circle at the landing place, r the blast's, from the cast to the blast's
+ * last tick, phase `tell` while the ball is in the air and `live` while it hurts; no shape for the ball.
+ * So: in the tell the ball is drawn on its way to the place, for the last `fireballLobShare` of the tell (the
+ * windup before it shows no ball); live, and after, the blast, with the share of ITS life (the item's `t` is
+ * the share of the whole, cast to end).
+ * Where the ball comes from: the item of a circle names one place. PICK (asked of the lead for
+ * kit/REQUESTS.md, Dec 3, 2026: `x2`, `y2` of a circle = the knight's shown place): where x2, y2 is another
+ * place than x, y the ball flies from there, on the lob of the painter; where it is not, the ball falls
+ * straight onto its place from `AFTER.fallFrom` radii above it, nose down.
+ */
+function fireballOf(blast: WorldPainter, flight: WorldPainter, facts: ShapeFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'circle') return;
+    const from = item.stateSince, until = item.until;
+    if (from === undefined || until === undefined) { blast(item, sink); return; }
+    const landsAt = until + 1 - facts.fireballHitTicks;
+    const now = sink.now ?? from;
+    if (item.endAt === undefined && item.state === 'tell') {
+      const air = (landsAt - from) * facts.fireballLobShare;
+      const t = air > 0 ? (now - (landsAt - air)) / air : 1;
+      if (t < 0) return;
+      const s = clamp01(t);
+      if (item.x2 !== item.x || item.y2 !== item.y) {
+        const x = item.x2 + (item.x - item.x2) * s, y = item.y2 + (item.y - item.y2) * s;
+        flight({ ...item, x, y, x2: item.x2, y2: item.y2, t: s }, sink);
+      } else {
+        const up = AFTER.fallFrom * item.size * (1 - s) * (1 - s);
+        flight({ ...item, y: item.y - up, x2: item.x, y2: item.y - up - 1, t: 1 }, sink);
+      }
+      return;
+    }
+    const life = until + 1 - landsAt;
+    blast({ ...item, t: item.endAt !== undefined ? 1 : life > 0 ? clamp01((now - landsAt) / life) : 1 }, sink);
+  };
+}
+
+/**
+ * The Knight's Lance: a capsule is a thrust, from the knight to the lane's end, for the thrust's hit window,
+ * and goes out as every light does. A circle is the Sunder's burst at the end of the evolved line: the rules
+ * lay it for one tick (src/sim/weapons/knight_lance.ts l.90 to l.99) and the scene lists it on for a short
+ * time of its own with `endAt`; the burst's painter reads `t` as the share of its life, which is counted here
+ * from the tick the circle was laid (`stateSince`) over the life the data gives, listed or let go alike.
+ */
+function lanceOf(thrust: WorldPainter, burst: WorldPainter, facts: ShapeFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape === 'capsule') { thrust(item, sink); return; }
+    if (item.shape !== 'circle' || !(facts.sunderLifeTicks > 0)) return;
+    const laid = item.stateSince ?? item.endAt;
+    if (laid === undefined) return;
+    const t = ((sink.now ?? laid) - laid) / facts.sunderLifeTicks;
+    if (t < 1) burst({ ...item, t: t < 0 ? 0 : t }, sink);
+  };
+}
+
+/**
+ * The lines of the register: every weapon of LA1.1 that lays a shape. The Blight Curse lays none (a jump is a
+ * strike on a body): it has no line and keeps what the scene draws.
+ */
+export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
+  return [
+    // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
+    { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
+    // a capsule a thrust; a circle the burst the evolved line ends in
+    { look: 'knight_lance', painter: lanceOf(fading(settings, of.lance), of.sunder(settings), facts) },
+    // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
+    { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
+    // the arrow in flight, a capsule from where it was to where it is
+    { look: 'longbow', painter: only('capsule', whileListed(arrowOf(of.arrow()))) },
+    { look: 'fireball', painter: fireballOf(of.fireballBlast(settings), of.fireballFlight(settings), facts) },
+    // a sector at the knight, r the gust's length, for the hit window
+    { look: 'frost_horn', painter: only('sector', fading(settings, of.horn)) },
+    // the wave after a block only: a circle at the knight whose r is the wave's front on this tick
+    { look: 'iron_bulwark', painter: only('circle', fading(settings, of.bulwark)) },
+    // a circle at each strike, from the bolt's birth to its last live tick
+    { look: 'thunder_bell', painter: only('circle', fading(settings, of.bell)) },
+    // one circle at the knight for as long as the weapon is carried: its `t` stands at 1, so the smoke rests and does not pulse
+    { look: 'censer', painter: only('circle', whileListed(of.censer(settings))) },
+  ];
+}

@@ -19,6 +19,8 @@ import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
+import { shapeLines } from './weapons';
+import type { ShapeFacts, ShapeLine } from './weapons';
 
 /** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
 export const PACK = 'common';
@@ -192,6 +194,34 @@ export function deathFacts(): DeathFacts {
   return { dry: STONE, upToL: packedUpToL() };
 }
 
+/** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
+export function shapeFacts(): ShapeFacts {
+  const lob = settingNumber('w_fireball_lob_s'), windup = settingNumber('w_fireball_windup_s');
+  return { fireballHitTicks: ticksOf(settingNumber('w_fireball_hit_s')), fireballLobShare: lob + windup > 0 ? lob / (lob + windup) : 1, sunderLifeTicks: sunderLifeTicks() };
+}
+/**
+ * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:
+ * look = the weapon's id of the data, in every form.
+ */
+export function weaponLines(book: FrameBook): ShapeLine[] {
+  return shapeLines({
+    greatsword: (s) => greatswordCut(book, s, arcsOfTheData(), swingPaintedForL()),
+    lance: (s) => lanceThrust(book, s, settingNumber(LANCE_PART_SETTING)),
+    sunder: (s) => sunderBurst(book, s, settingNumber(SUNDER_PART_SETTING)),
+    flail: (s) => flailBall(book, s, settingNumber(FLAIL_PART_SETTING)),
+    arrow: () => arrowFlight(book, settingNumber(ARROW_PART_SETTING)),
+    fireballBlast: (s) => fireballBlast(book, s, settingNumber(FIREBALL_PART_SETTING)),
+    fireballFlight: (s) => fireballFlight(book, s, settingNumber(FIREBALL_PART_SETTING)),
+    horn: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
+    bulwark: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
+    bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING)),
+    censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
+  }, effects, shapeFacts());
+}
+
+/** The painter of the scene's `trace`: nothing (see `installEffects`). */
+export const noTrace: WorldPainter = () => undefined;
+
 /** What the sheets give (src/world/index.ts): read where it stands, so this file builds before and after. */
 interface Sheets {
   paint?(pack: string, kind: WorldKind, look: string, form: string, painter: WorldPainter): void;
@@ -213,9 +243,16 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
+  // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
+  const lines = weaponLines(frameInfo);
+  for (const l of lines) paint(PACK, 'shape', l.look, any, l.painter);
+  // The scene's line from the knight to each hit stood "for every weapon's swing, shot and area, which the
+  // frozen contract gives the scene no way to see" (src/scenes/level/STAND-INS.md l.25). The scene sees them
+  // now and each is painted on its shape, so the line is laid no more.
+  paint(PACK, 'trace', any, any, noTrace);
   // The field's small lights. The ring of a hit on the rider (`riderHit`) is the marks' painter's.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
-  return DEATH_AND_HIT_LINES + RING_LOOKS.length;
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length;
 }
 
 export { PART };
