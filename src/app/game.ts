@@ -27,6 +27,7 @@ import { createCore } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { fieldNumbersPt } from './field-numbers';
 import { Focus, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
@@ -147,8 +148,10 @@ export const createGame: CreateGame = (options): AppGame => {
     canvas.style.width = `${win.width * k}px`;
     canvas.style.height = `${win.height * k}px`;
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
-    scene.resize(win.width, win.height, win.deviceScale);
     const lay = core.layout();
+    // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
+    // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
+    scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
     const radius = touchStickRadiusPt() * lay.scale;
     stick.setReach(radius * win.deviceScale);
   }
