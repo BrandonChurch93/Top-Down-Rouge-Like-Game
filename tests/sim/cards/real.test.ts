@@ -91,6 +91,35 @@ describe('the cards beside the real field and rider', () => {
     expect(checkReplay(sim.replay(), modules()).equal).toBe(true);
   });
 
+  it('a hand pending at a Clear that settles no gem is dropped too: the field\'s call of the chests at Clear reaches the cards, who own the queue', () => {
+    const CLEAR = FIRST + sim0Ticks();
+    const script: Script = {
+      [CLEAR]: (state, ctx) => {
+        // A level earned in live play in the tick of the last kill, and nothing on the ground to settle.
+        ctx.modules.cards.gainXp(state, ctx, xpNeed(state.xp.level), 'gem');
+        expect(state.xp.handQueue.length).toBe(FIRST);
+        state.clock.held = 'cleared';
+      },
+    };
+    const modules = () => scripted(script);
+    const sim = createSim(firstRideStart(), FIRST, 'computer', modules());
+    const events: SimEvent[] = [];
+    run(sim, CLEAR + 1, events);
+    expect(sim.state.run.phase).toBe('settling');
+    expect(sim.state.field.gems).toEqual([]);
+    expect(of(events, 'pickupCollected')).toEqual([]);
+    // One level was earned, by the live gain alone; the hand it owed is gone and none was shown.
+    expect(of(events, 'levelEarned').length).toBe(FIRST);
+    expect(of(events, 'xpGained').length).toBe(FIRST);
+    expect(sim.state.xp.handQueue).toEqual([]);
+    expect(sim.state.run.overlay).toBeNull();
+    run(sim, sim.ctx.ticks(settingNumber('victory_settle_s')) + sim.ctx.ticks(settingNumber('card_input_delay_s')), events);
+    expect(sim.state.run.end?.route).toBe('clear');
+    expect(of(events, 'handOpened')).toEqual([]);
+    expect(sim.state.xp.handQueue).toEqual([]);
+    expect(checkReplay(sim.replay(), modules()).equal).toBe(true);
+  });
+
   it('a level earned in live play opens its hand at step 13 of the same tick: the rule of Clear holds only from Clear on', () => {
     const script: Script = { [FIRST]: (state, ctx) => ctx.modules.field.place(state, ctx, { kind: 'gem', pos: { ...state.rider.pos }, xp: xpNeed(state.xp.level) }) };
     const sim = createSim(firstRideStart(), FIRST, 'computer', scripted(script));
