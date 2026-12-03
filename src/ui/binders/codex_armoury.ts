@@ -363,6 +363,8 @@ export function tabStep<V>(view: V, control: string, here: string): Step<V> | nu
 export const SECTION_CHIPS: Readonly<Record<string, Section>> = {
   'menu.codex.section_weapons': 'weapon', 'menu.codex.section_evolved': 'evolved', 'menu.codex.section_relics': 'relic', 'menu.codex.section_fusions': 'fusion',
 };
+/** The road's own arrow, as a control's id (src/ui/road.ts). */
+export const BACK = 'back';
 /** The view with no entry chosen: what the road's Back from a phone's detail lays (SCREENS-menus.md l.586, "Back from a detail restores the same tab and scroll"). */
 export function closed(view: ArmouryView): ArmouryView {
   const { chosen: _chosen, ...rest } = view;
@@ -372,8 +374,11 @@ export function closed(view: ArmouryView): ArmouryView {
  * A press on the Armoury (src/ui/road.ts). A tab; a section's chip (the list goes to that section); the tile
  * of an entry met, or a link to one in a recipe's box (its detail, on the moment `armouryMoment` names). Null for a tile not met (a silhouette
  * with a padlock has no detail, SCREENS-menus.md l.246) and for what is no control of the tab.
+ * The road's Back comes here first (G's mail of Dec 3, 2:23 AM) and is null: in every window the lists composed
+ * the detail beside or under its list in one file, so there is no page to close and the road leaves the screen.
  */
 export function press(view: ArmouryView, control: string): Step<ArmouryView> | null {
+  if (control === BACK) return null;
   const tab = tabStep(view, control, screens[0]);
   if (tab !== null) return tab;
   const section = SECTION_CHIPS[control];
