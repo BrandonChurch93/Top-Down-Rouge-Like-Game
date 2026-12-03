@@ -1,0 +1,9 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:40 AM MST" (the reminder that came with it); saved by root, clock read 11:40:34 AM MT, Wed Dec 2 2026]
+PAB81 received at 11:40 AM MT. My record agrees with yours, so I am starting.
+
+MEASURED: none of my folders holds a production or a reading of AT4-3_m1, m2 or m3, or of their masks. The only hits are these:
+- my PCD47 look-up of records in marks/out/pab61/
+- hard links of your order files under kit/out/pab78/land_r24/src/briefs/ and kit/out/pab79/land_r26/src/briefs/, made for the record landings. Only their names, bytes and sha256 were read.
+
+None of them is one of the five barred orders.
+[no attachments]

@@ -1,0 +1,13 @@
+part	item	value	label
+a K7	plants: one offset everywhere / 1 px off / one band of 1534 px off by 1 in B: px matching the best single offset	7464 of 7464 / 7463 / 5930: proved	MEASURED
+a K7	third file: best single offset (joint mode) and px equal to m7 + it at shift (0,0)	(-3, -6, -5); 2785 of 7464	MEASURED
+a K7	offset (-3, -6, -5)	2785 px in 1 places; [1185,437,1263,479) 2785	MEASURED
+a K7	offset (-3, -5, -4)	1476 px in 1 places; [1340,439,1382,478) 1476	MEASURED
+a K7	offset (-4, -6, -4)	914 px in 1 places; [1275,437,1299,478) 914	MEASURED
+a K7	offset (-3, -6, -4)	827 px in 2 places; [1263,438,1275,479) 481; [1299,438,1308,477) 346	MEASURED
+a K7	offset (-3, -6, -3)	782 px in 1 places; [1308,437,1328,479) 782	MEASURED
+a K7	offset (-3, -5, -3)	445 px in 1 places; [1328,440,1340,478) 445	MEASURED
+a K7	offset (-1, -6, -5)	161 px in 1 places; [349,438,360,458) 161	MEASURED
+a K7	offset (-2, -6, -5)	74 px in 2 places; [370,476,394,480) 66; [360,438,361,446) 8	MEASURED
+a K7	per channel range of third file - m7 on K7 (R, G, B)	[-4, -6, -5] .. [-1, -5, -3]	MEASURED
+a K7	second file take 2 equals the third file on K7	7464 of 7464	MEASURED

@@ -1,0 +1,39 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 9:54 AM MST" (the reminder that came with it); saved by root, clock read 9:55:04 AM MT, Wed Dec 2 2026]
+LDA-P24-11 job 2, row 39, AT22-4_m1_t1: the mask set is frozen at 09:54:21 MT, due 11:35. Free disk: 1,294,872,576 B on / (nothing written there) and 3,884,580,864 B on /dev/shm. The set is in /dev/shm/lda/P24-11/j2/hand/.
+
+Counts (MEASURED; native half-open boxes; 1672x941 mode L 0/255):
+- body_matte: 63,697 px, [170,353,627,573) (the wolf; its head lies over the mark's left end)
+- old_mark: 29,053 px, [543,484,1456,572)
+- paint_fp: 40,180 px, [537,476,1464,580)
+- unsupported_floor: 50,455 px, [790,475,1462,580)
+- unresolved: 346 px, [535,481,629,574)
+- no staying cue (STATED)
+- Body, footprint and cue share 0 px pairwise.
+
+Registration (MEASURED): both witnesses at (0,0), 10 anchors each.
+- m3_t2 (primary): max residual 0.814 px, quiet-floor error 0.719/255.
+- m3_t1 (supplemental): max residual 0.886 px, quiet-floor error 0.917/255.
+
+Controls, run before the result (MEASURED):
+- Mark, must-fail: the core box [630,495,1440,560) is 100.0% detected (10,712 of 10,712 supported px).
+- Mark, must-pass: 0 of 116,000 clean-floor px.
+- Body: 2,800 of 2,800 interior px in body; 0 of 8,000 floor px.
+- Support: all 5 points as expected.
+
+UNKNOWN:
+- The middle of the mark, [790,475,1462,580), 50,455 px. There the primary witness shows its own wolf, its snow spray and ice, and its prongs, and the supplemental witness shows its own three prongs, so neither shows floor.
+- Supplemental support is kept separate: 17,854 px of the zone (the top and bottom borders between its prongs).
+- The unresolved px are the ring where the wolf's head and jaw meet the mark.
+- The parent-only pink reading (not proved) is kept apart: 46,393 px.
+
+STATED: the shadowed floor under the belly is inside the body matte. It lies outside the widened zone, so no footprint px is touched.
+
+Runner changes for this job, with the v1 files kept beside them:
+- p2411_wguard_v2.py: the witness mark guard is now the witness's own a* above 6, dilated 16. A hull of the V-shaped prongs would have covered the floor between them.
+- Eye boxes (STATED) cover the witness spray, ice and cracks that a* cannot see.
+- p2411_report_v2.py writes the MD.
+
+My first SHA256SUMS (09:54:03) went with an MD that still had a placeholder line. Before sending, I moved that SUMS, its zip and a copy of the MD to j2/drafts/ and froze again. No _w1 file changed.
+
+Both of my jobs are done; job 3 (row 41) was not started, as you ordered. stamp.py has never been run.
+[attachments (9), as they reached root under /home/user/.perplexity/attachments/61cf57b2ed8741da8db2c3874cd1a7a0/: AT22-4_m1_t1_body_matte_w1.png; AT22-4_m1_t1_old_mark_w1.png; AT22-4_m1_t1_paint_fp_w1.png; AT22-4_m1_t1_unsupported_floor_w1.png; AT22-4_m1_t1_unresolved_w1.png; LDA-P24-11 AT22-4_m1_t1.md; LDA-P24-11 AT22-4_m1_t1.tsv; AT22-4_m1_t1_not_told_200pc_w1.png; LDA-P24-11 AT22-4_m1_t1 runner+SHA256SUMS.zip]

@@ -1,0 +1,36 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:01 PM MST" (the reminder that came with it); saved by root, clock read 4:03:01 PM MT, Wed Dec 2 2026]
+HBA-P24-18 AT97-1_m6_c_t1, hand-in (stage 2). Clock 16:01:13 MT. Free disk: / 10,989,568 B and /dev/shm 15,278,080 B. This is a record, not an approval. I paint nothing and propose no retake.
+
+Independent freeze, unchanged since stage 1:
+- FREEZE_controls.txt was written 15:51:54. It is 5,218 B, sha b2a81e2a659f467b7b74d361793bcbc7db098221e31fb0ef6046c745e60597c4.
+- The stage 1 freeze mail was stamped 15:55:19; you hold its 7 files.
+- The painter's 3 records match your bytes and SHA-256 (MEASURED at 15:59:52). I read the md and the tsv. I did not run hbb_p24_9.py, and I used none of its code.
+
+Frozen bins, none moved:
+- Comparator: PASS.
+- a: PASSED. 5,403 changed px, all inside the laid set of 5,408 px [480,334,672,418). No px changed outside it, in any class. The key equals will_be_keyed, 3,997 px [413,335,662,418).
+- a-src: NOT JUDGED, by your pick. My rint version is kept as a diagnostic, not a fault. Truncation reproduces 5,408 of 5,408 px.
+- a2: not judged.
+- b: NOT JUDGED, because POS2 scored 0.889 against a minimum of 0.95.
+- c: measured, not judged.
+- d: NOT JUDGED in part. d3, the body/edge test, passed; d2 rests on b.
+
+Side-by-side, written after the lock (MEASURED on my side):
+- These agree exactly with the painter's record: E, K and C; eligible px within E (3,988, 2,716 and 3,930, with the same boxes); the realized split (3,988, 1,291 and 129, m9 not used); changed and equal px per source (3,984/4, 1,291/0, 128/1); the 8 key pieces; zero changes outside the laid set; the retained old mark (1,301 px: 553 unsupported, 748 unresolved); the laid old mark (550 px); and contact (320 px, with the 26-piece list equal entry for entry).
+- Only my version 1 differs: rint, against his stated truncation. His statement matches c13_render.py (sha 7b104c7a…c1d2fc68, the same as his binding table) and my version 2.
+- His box [515,394,575,414) holds the red fringe beside the parent toe, by his eye. My unproved b metric flags 198 of the 722 held px there, 163 of them retained mark, and 0 of the 331 laid px. Both versions put the red in held px, not laid ones. b stays not judged.
+- I did not compare registration or the donor proof; both are outside a.–d. His binding table lists two md files I do not hold and did not use.
+
+The painter's records change the scope or confidence of none of my lines.
+
+Copies are in r6/p24/hba_p24_18/s2/.
+
+Attachments (bytes, sha256):
+- HBA-P24-18 AT97-1_m6_c_t1.md, 8,105 B, bd0ffbeb64c26bff6c4e0097ea8cfb9ee19b07f7bdf227d3cb4a201d7e5d1349
+- p18_stage2.json, 1,696 B, caf4f25a82f21a6f49c8bd5bc5a49502931c4cbfdfe4ae0e6d27eef600810a38
+- hba_p24_18_s2.py, 2,918 B, 97d2241c89cea59cf7932fec0fd715238cb0cf550491b714d39749929672d82e
+- hba_p24_18_check.py, 16,775 B, 5b31d0e7ef710a5c0880c63ca64dbe8108f0dc3fd175b80dca3c7a5d0c5edaa7
+- hba_p24_18_diag.py, 2,035 B, 4b81eb79edef50b677b36e3cf028b98d46409a107af34f856815c6088426d078
+- HBA-P24-18 FREEZE_controls.txt, 5,218 B, b2a81e2a659f467b7b74d361793bcbc7db098221e31fb0ef6046c745e60597c4
+- SHA256SUMS, 528 B, 5b14ae4789ed445c44b0c619278e9729db25ae07ed5647c776e8785ccb657571
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/823a48a6f005426b848d20e2e6672c84/: HBA-P24-18 AT97-1_m6_c_t1.md; p18_stage2.json; hba_p24_18_s2.py; hba_p24_18_check.py; hba_p24_18_diag.py; HBA-P24-18 FREEZE_controls.txt; SHA256SUMS]

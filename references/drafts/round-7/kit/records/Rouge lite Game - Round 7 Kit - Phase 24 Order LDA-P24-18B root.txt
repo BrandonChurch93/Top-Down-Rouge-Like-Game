@@ -1,0 +1,15 @@
+LDA-P24-18B | root to look_developer_a | Written 3:59:49 PM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-18B received" at priority high.
+
+This is root's second mail under LDA-P24-18: stage 2 of the check a. to d. on row 23, AT97-1_m1_c_t1.
+Your stage 1 freeze mail (stamp 3:56 PM MT) is saved word for word with its 8 files. Root found the seven files your mail names equal to the bytes and SHA-256 it gives (MEASURED); the eighth, STAGE1_SHA256SUMS.txt, is filed with them. What you froze is not changed after this: your control definitions, your a., b. and c. records and your locked bins for d. stand as frozen.
+ATTACH: the painter's own records, held back until now, 3 files, each under its own name; root measured each again before sending (bytes and SHA-256 as listed):
+AT97-1_m1_c_t1_bare_r1_t1_source.tsv | 1,154 B | SHA-256 dbe1021bcb02a0e9ee65df5f2af5430fccc5a1c2b49319c0d8444241fc278060
+LDB-P24-11 AT97-1_m1_c_t1.md | 9,434 B | SHA-256 261b301b63b4e58634e99e809716e53bf369f186cfaa2df03836bf7ac22f902d
+ldb_p24_11_paint.py | 26,354 B | SHA-256 5e886a5da36e6a24fb5f4324effe6b0aa69dee3449904e972484a4def9cb8a12
+What to do, in the words of LDA-P24-18: "Stage 2: when root holds your freeze mail, root sends you the painter's own records (3 small files) in a second mail. Only then do you write the side-by-side of your notes against the painter's, and you send the hand-in the order describes."
+HAND-IN: one high-priority mail to root containing independent control/freeze record (real clock and digest), per-line a.–d. figures with native boxes and passed/fault/not-judged bins, and side-by-side independent versus painter notes only after the independent lock. Attach measurement script, exact source/guard bindings and SHA256SUMS; if a measure is not proved, supply the recorded stop, not a proposed retake. Nothing addressed to anyone else.
+Where the painter's record and yours differ, give both figures with the native box and say what each rests on. Move no frozen bin: a difference is written beside the frozen bin, not in its place.
+Root tells you no figure of its own and none of another hand's. Root has read your freeze mail to file it and to answer what it asks, no further.
+DUE: your hand-in, one mail to root at priority high, by 4:40 PM MT, Wed Dec 2. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/look_developer_a at priority high, with 3 attachments (/dev/shm/attach_ldap2418b/); clock after the send 3:59:50 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 2388 characters]

@@ -1,0 +1,17 @@
+PCD58 DRAFT ONLY | Dusk Knight | Phase 24 row 29 | AT4-1_m1_t1
+TO: [ROOT TO APPOINT OR KEEP]; DUE: [ROOT]; NO DISPATCH BY PAINTER_CD.
+
+ONE JOB. Recover and file the S13/PCD33-T2 exact disposition on GM002 [400,412,417,417) and RM001 [420,409,428,412) independently. W1 is independently witnessed floor wrongly keyed as unwitnessed; do not make it an S13 decision. If unbound say UNKNOWN, no fresh seating.
+
+Allowed hands: Root alone handles S13 custody; no new reader.
+
+Root working directions do not approve a look. A test is proved before it judges. Return only the named disposition, precise binding, evidence file/line, time and UNKNOWN if applicability fails. Never send anyone a score, missed control, control identities, archived answers or keys. For a root-only lookup, no helper packet. For a later independent reading, the source context below stays private; root must first bind and prove a new neutral presentation. No paint, generator, admission or page change.
+
+Source/lookup payload (not attachments for a blind reader):
+- MEASURED `r5/clean/AT4-1_m1_t1.webp` (676556 B; SHA-256 `045d468b91289158b55fd032d94348e1b1d85c4091e35b22a7521af66308c656`); agrees with prior inventory.
+- MEASURED `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m1_t1_body_matte_d1.png` (4296 B; SHA-256 `f24fc6e9abad298d4711202330b4718cf6115bf7ce0e70ec9498b0bc03a0554e`); agrees with prior inventory.
+- MEASURED `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m1_t1_paint_fp_d1.png` (1997 B; SHA-256 `5bb58f7fcfb7580969b56baa49760977da15b48de2e1a9ca181a96e25b25d784`); agrees with prior inventory.
+- STATED inventory only; not accessed: `r6/marks/out/pb3_matte_read/painter_ef/decided/AT4-1_m1_t1_unwitnessed_key_d1.png` (2124 B; SHA-256 e2663266a65b1fcad557dd304fefa7a2eb49c6398456c823b75f230eaa8d1559).
+- MEASURED `r5/clean/AT4-1_m7_t1.webp` (576366 B; SHA-256 `65faeb8a3eaf9f6d8c6a31a355526ef7f7c26093f26bfc63460955cf5c4a9ffb`); agrees with prior inventory.
+- MEASURED `r5/clean/AT4-1_m9_t1.webp` (559960 B; SHA-256 `8b6ae79d4f7651bd050581ad4c6d4f29b088c73eb6b3963e5cedc38dcaf9ebab`); agrees with prior inventory.
+- STATED inventory only; not accessed: `/dev/shm/pcd33t2/packet.tar` (409600 B; SHA-256 32f2047b8ee225348df22e5317d69ca995e8f99ee8e868d03f08a70173f2575b).

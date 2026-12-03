@@ -1,0 +1,37 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:03 PM MST" (the reminder that came with it); saved by root, clock read 3:04:07 PM MT, Wed Dec 2 2026]
+HBA-P24-17 AT97-1_m4_c_t1, hand-in. Clock 15:03:12 MT. Free disk: / 13,934,592 B and /dev/shm 15,454,208 B. This is a record, not an approval. I do not judge my own take, and lines a. to d. are left for the appointed reader.
+
+Seat: as stated in my receipt, I hold no record of this still. I did not open horse_builder_b_round6_M1.tsv, and I opened none of my moment-3 or moment-2 files except the four witnesses. All inputs were read in place; both zips were read in memory, and nothing was extracted or copied.
+
+Order of work: controls were frozen at 15:00:18 (FREEZE sha 25615eb1…30e9ebb1), before any code ran on this still. There was one run, 15:01:28 to 15:01:56.
+
+Reconfirmation (MEASURED), all with the resolver's own code run in memory:
+- R0 bytes: all 7 inputs match the order. E is 12,330 px and keyed is 6,682 px, with 0 in common. C equals disc8(old mark) less body and cue. Keyed equals unsupported 6,076 plus unresolved 606.
+- R1 fit: register() re-run from S0 reproduces reg.json exactly for all four witnesses, with a lane displacement of 0.00000 px. At the filed parameters, max residuals are 0.17–0.27 and MAE is 3.7–4.5.
+- R2 proof: v3 re-run gives the same τ values and the same fractions to 4 decimals. The proof passes for all four witnesses: positives 0.9858–0.9981, negatives ≤0.13.
+- R3 eligibility: my maps equal the filed maps for every witness, with 0 px different either way. The counts are 12,086, 1,212, 11,833 and 7,810.
+- R4 valid tap support: 0 px fail. That covers the valid domain, all 4×4 cubic taps inside the source, and a distance over 10 source px from the donor's pose box. The 10 px budget is STATED: the cubic prefilter acts on the whole image, so I could not prove a finite footprint.
+- Comparator: PASS on all four checks. An equal pair gives 0; one px inside E gives 1; one px outside gives 1; the key and body plants register in their own classes.
+
+Take (MEASURED):
+- Realized selector equals the first-eligible selector at every px. Laid: m7_t1 12,086 px, m8_t1 84, m8_t2 72, m9_t1 88.
+- Written 12,330 px, of which 1 px was already equal to the parent and 12,329 changed. Added holds: 0.
+- Keyed 6,682 px. The key file is byte-identical to will_be_keyed_ir1 (sha f7f48b34…3bcb4bb8).
+- Changes outside the laid px: 0 in every class, namely outside E, key, body, cue, unsupported, unresolved and the 20 px halo.
+- 12,330 of 12,330 laid px equal their registered donor render. The webp read-back equals the composite at every px.
+- Contact recount: 236 px in 9 pieces, equal to the fixed seam piece for piece, all laid. 5,130 px of the old mark are retained in 8 pieces, all keyed.
+
+What I saw at 200% (STATED, not judged): the panel is gone from x≈515 to 673. The left part, x 405–515, keeps the pink panel under the legs and ends at a vertical edge at x≈515. About seven small pink specks of retained mark remain inside the laid area, all keyed.
+
+Copies of everything except the webp are in r6/p24/hba_p24_17/. The webp stays in /dev/shm/hba_p24_17/send to spare /.
+
+Attachments (bytes, sha256):
+- AT97-1_m4_c_t1_bare_r1_t1.webp, 1,067,604 B, 04094de786227c0b17e893ed9517c94057b6025905e4bd316af058865760414a
+- AT97-1_m4_c_t1_bare_r1_t1_key.png, 1,625 B, f7f48b34f80bdc7d3463eeaf27df51187187b3e9744c7d686f9fb5723bcb4bb8
+- AT97-1_m4_c_t1_bare_r1_t1_sourcemap.png, 1,453 B, 463fbe6316e18277bd45df29ce1498aab418ef02dddc79b5f6a37a742f7e517e
+- AT97-1_m4_c_t1_bare_r1_t1_source.tsv, 831 B, 284825e7e76f6cbd10d6ceedc15b3950736b18d6fc4e8f70572744951804ba00
+- HBA-P24-17 AT97-1_m4_c_t1.md, 8,775 B, 4385c2d3dcf97b7d2d998ea1f168edcf17cff392a23560962b1467e4f7fc3e3f
+- hba_p24_17_run.py, 12,712 B, eda364923630efeb392543e2893be83cb38f0486273fb302d1d7e3b4b9ca20d3
+- HBA-P24-17 FREEZE_controls.txt, 2,983 B, 25615eb129bbfd717fb423fbe97dcbc7bb83f56c7fae3cfd0e32a5b330e9ebb1
+- SHA256SUMS, 682 B, 87c8ee22bbeaf3be6763518435415b93869dd9a6f215a7f8218533e944cfba7f
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/ce5ab8e5c95e49a8abfa8a05829f1c5b/: AT97-1_m4_c_t1_bare_r1_t1.webp; AT97-1_m4_c_t1_bare_r1_t1_key.png; AT97-1_m4_c_t1_bare_r1_t1_sourcemap.png; AT97-1_m4_c_t1_bare_r1_t1_source.tsv; HBA-P24-17 AT97-1_m4_c_t1.md; hba_p24_17_run.py; HBA-P24-17 FREEZE_controls.txt; SHA256SUMS]

@@ -1,0 +1,25 @@
+KBA-REDRAW-64 | root to knight_builder_a | Written 9:33:22 AM MT, Wed Dec 2 2026
+Receipt first: answer "KBA-REDRAW-64 received" at priority high.
+
+Your KBA-REDRAW-63 hand-in of 9:14 AM MT is saved word for word and its seven files are filed. Root read your 20 takes with code of its own, not yours, each against the file on main (e6d2e408). MEASURED by root: on the files on main 24 outside lines fault and 56 pass by the rule you state; your takes change 24 sides, in every picture the faulted sides and no other, each wholly (0, 0, 0, 0); 24,497 px selected and 2,909 changed; the 7,080,770 px off those lines are equal in all four channels and 0 differ; all 80 outside lines of the takes pass; of the 24 lines the clears expose, 22 pass and 2 fault (banner red, top: 56 px in 7 runs against 450 inward; parchment corner, left: 11 px in 4 runs against 31 inward). Each figure equals yours.
+
+Root's working picks, which follow your proposal. A pick is not an approval and moves no bin.
+- The 18 takes whose exposed lines all pass go to another hand, who builds the landing; root lands it.
+- The two stopped takes, banner red and the parchment corner, are filed as evidence. They are not picks and do not land.
+- The three inner lines stay not judged.
+
+JOB, by code only: the proof you proposed. Your words: "Hold the two stopped takes as evidence, not as picks. Before ordering another clear or judging any of the three inner lines, establish which line is an exposed body edge versus intentional feather or ornament behind existing ink. Prove that distinction on a must-pass intact stepped or antialiased edge and a must-fail planted interrupted interior line, with the outer ink held, and prove that the proposed mask never crosses intact material. Until then these inner lines are not judged and no smaller take is proposed under this order."
+01. The rule. Write in one paragraph, before any kit picture is read with it, the rule that tells an intact edge that steps or fades (feather, antialiasing, ornament behind ink) from a broken body edge (specks a cut left), as a test on a line at any depth with the ink outside it held.
+02. The proof, before the rule judges. A must-pass (an intact stepped or antialiased edge) and a must-fail (a planted interrupted interior line with the outer ink held), both placed before any result, with the boundary cases the rule's numbers imply. And the mask: on the must-pass the mask the rule proposes is empty; on the must-fail it holds the planted line and no px of intact material.
+03. The reading, only if 02 holds. Banner red, top, depths 0 to 3. Cosmetic frame 5 t2, top, depths 0 to 2. Parchment corner, left, depths 0 to 3. One line for each: passed, fault, or not judged and why.
+04. The control on what already passed. Run the proved rule on the lines your 18 other takes expose and on the gold frame's take A of KBA-REDRAW-62. If it faults one of them, that is a result: say which, and do not change the rule to fit.
+05. The cure, only where the proved rule faults a line: one take of that picture, built on the file on main and not on take A, clearing the lines your unchanged REDRAW-62 test faulted and the proved mask, to (0, 0, 0, 0), size unchanged, lossless, under a name of its own. Read your file back: every px off the cleared set keeps its RGBA. Then the unchanged REDRAW-62 test on its four outside lines and the proved rule on what the clear exposes. On banner red and the parchment corner this is the second and last try of a clear (two tries the same way at most, LR229): if it faults in its turn, say so and stop.
+06. If the distinction cannot be proved by code on these pictures, say so in one paragraph, with what a second hand would have to see. The lines then stay not judged.
+
+Limits. A take is judged only by your checks, never by taste. Keep every take. Project Planner's words: "A test is proved before it judges". No check is scored by this order and nothing moves in any bin. The order of twelve composed reads is not this order; it follows when his third K record is on main.
+
+Hand in by one mail to root at priority high, as attachments (at most 10 files, each at most 3,400,000 B): any takes in one stored zip; KBA-REDRAW-64.md; KBA-REDRAW-64.tsv (the rule's numbers, the must-pass and the must-fail with their readings, the boundary cases, each line read, each take's name, bytes, SHA-256, size in px and proof figures); your runner; SHA256SUMS. Say the clock and your free disk in bytes. Labels MEASURED / STATED / UNKNOWN. No Git, no generator, no paint, nothing under game/, nothing addressed to Brandon, to Project Planner or to another helper. Due 10:20 AM MT; if you need longer, say so in the receipt.
+
+End of KBA-REDRAW-64.
+
+[sent by root with message_agent to /root/knight_builder_a at priority high, no attachments; clock after the send 9:33:35 AM MT, Wed Dec 2 2026; result: {"target":"/root/knight_builder_a","delivered":true}; 4711 characters]

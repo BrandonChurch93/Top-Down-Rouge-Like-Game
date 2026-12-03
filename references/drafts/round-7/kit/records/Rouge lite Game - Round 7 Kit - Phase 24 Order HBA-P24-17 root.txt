@@ -1,0 +1,46 @@
+HBA-P24-17 | root to horse_builder_a | Written 2:58:42 PM MT, Wed Dec 2 2026
+Reply “HBA-P24-17 received”. Due: 4:30 PM MT, Wed Dec 2.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. The order below was drafted by the helper who keeps the path table (his job 4 of PCD60, handed in at 2:48 PM MT today) and is routed by root word for word. Root filled three places in it: the order id, the written clock and the due time. This head is root's. Nothing here is Brandon's rule.
+
+What this order is. This still is moment 4 of the strip whose moments 3 and 2 you mapped today. It gets one first pass and no more. Its resolver (look_developer_a, order LDA-P24-14, handed in at 2:33 PM MT today) mapped the px that the witness pictures support as bare floor; his mail says his test was proved for all four witnesses. Root's working pick 468 (not an approval, and not a ruling of Project Planner on this still): the proved px, once your own check has reconfirmed them, are painted from the witnesses; every other px of the footprint keeps the parent's colour and is keyed as not painted; and the picture goes to the page as a recorded stand-in with its numbers on its tile. No generator call is made on this order, and none follows it. A small painted count is a sound result here, and so is a finding that nothing can be laid: neither is a fault of yours.
+
+What root checked by code before sending (MEASURED by root): the draft against its author's mail, by bytes and SHA-256; each of the three attached files, by bytes and SHA-256, against the place the keeper names for it; the four witness pictures against the copies that went to you with HBA-P24-15 and HBA-P24-16; and the draft's figures against root's own count of the masks: E 12,330 px, 6,682 px keyed, E and the keyed px with no px in common; 5,130 px of the old mark outside E; 6,076 px unsupported and 606 px unresolved, which together are the keyed px; the seam, 236 px in 9 pieces, each piece with the px and box the draft gives. Taking the first eligible source in the order the draft gives, E splits by root's count as m7_t1 12,086 px, m8_t1 84 px, m8_t2 72 px, m9_t1 88 px. What root did not measure again: the resolver's registration, his proof of donor support and his controls. Your own reconfirmation, which the order asks for before any paint, decides what is laid.
+
+Where things are. In the order, <stem> is AT97-1_m4_c_t1. E is AT97-1_m4_c_t1_paint_fp_ir1.png and the keyed px are AT97-1_m4_c_t1_will_be_keyed_ir1.png, both in the attached archive LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip; C is the two together. Where the order says runner.zip, it means the attached LDA-P24-14 runner.zip, with reg.json and code/c14_reg.py inside. This is the only transport mail. The four witness pictures are not attached: you hold them from HBA-P24-15 and HBA-P24-16.
+
+Your seat (root's working pick, not an approval). Root searched its own files (orders and notes sent, mails saved, hand-ins filed) for this still under your name and found nothing (MEASURED by root), and the keeper's table has no record of you on it (STATED by him). Your maps of moments 3 and 2 do not bar you: a hand is kept off a still it has drawn, masked, read or painted, not off the whole strip (root's working pick 465). If you hold a record on this exact still that root's search did not find, say so in your receipt and do not start. Beyond the four witness pictures, open none of your files of moments 3 and 2 for this work.
+
+Your room. You stated 14,180,352 B free at 2:27 PM MT. Read your free bytes first, as the order says. The three attached files are 1,605,989 B together. If the work and its return do not fit with a safe margin, stop before any extraction and tell root the figure.
+
+Lines a. to d. of the order describe how another hand will check the picture afterwards. They are not steps for you.
+
+What you send back, in one mail to root at priority high (root names the files): AT97-1_m4_c_t1_bare_r1_t1.webp, lossless, 1100x619, the picture; AT97-1_m4_c_t1_bare_r1_t1_key.png, mode L, 1100x619, values 0 and 255 only, white on every keyed px and on every px of E that you leave as the parent has it, black elsewhere; AT97-1_m4_c_t1_bare_r1_t1_sourcemap.png, mode L, 1100x619, 0 where nothing is laid and 1, 2, 3, 4 for m7_t1, m8_t1, m8_t2, m9_t1; AT97-1_m4_c_t1_bare_r1_t1_source.tsv, one line a source with the px laid from it, then the px held, with boxes; your record "HBA-P24-17 AT97-1_m4_c_t1.md" with your reconfirmation and its controls, the counts the order asks for and the contact as you recount it after any added hold; your script; SHA256SUMS. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+
+The order, as its author drafted it:
+
+Dusk Knight | row 26 | AT97-1_m4_c_t1 | one witness-only first pass
+Verify exact bytes and SHA-256 before opening for work. If the binding fails, or if you have drawn, masked, read, or painted this exact still already, stop and tell root. No generator. No retake, independent approval or page edit is assigned here. One exact still only; do not open neighbouring moments.
+Read / free bytes first. Use existing files in place; no additional copies or unapproved cleanup. If the needed work and return cannot fit with a safe margin, stop before extraction and report.
+
+witness-only first paint on E=12330 px [501,332,673,418) and nowhere else. Use the corrected measured isotropic s, tx, ty from runner.zip!reg.json and the very same antialias/cubic map and valid domain as code/c14_reg.py:8–15, no stretch of m8_t2, synthesized rim, series of resamplings, filter crossing a guard or retouch. Choose the first eligible source in m7_t1, m8_t1, m8_t2, m9_t1 and record the realized source selector; no source not proved by v3, no transfer from v1. Preserve exact parent RGB outside E, including key, body, cue, unsupported, unresolved and outer halo. Revalidate each source’s exact bytes, fit, eligibility and valid tap support; if any binding or support cannot be reproduced, keep the parent at those px, key them inside C and disclose them, do not widen E. Output a lossless native RGB <stem>_bare_r1_t1.webp and native binary key plus source accounting and own contact measurements; report actual written/equal/keyed counts and uncertainty.
+
+FIXED SEAM: 236 px [506,340,624,411); 9 pieces: 72 px [513,340,516,410); 30 px [544,367,553,375); 28 px [589,375,597,383); 26 px [601,371,609,378); 24 px [617,343,624,350); 18 px [589,369,595,374); 17 px [527,406,537,411); 14 px [574,373,578,378); 7 px [506,409,512,411). Contact is a measured geometric count, not a quality pass. If any additional hold, measure actual laid contact separately.
+HELD: 6682 px [403,333,623,418) in C stay as parent and are exactly the filed will_be_keyed_ir1 mask before any additional held E px. Retained old mark 5130 px [405,341,623,410), including 5017 px [405,341,515,410); unsupported 6076 px [403,333,621,418), unresolved 606 px [404,337,623,418). Keep parent shadow; the 20-px outer halo is outside E.
+a. Prove comparator (equal, one-px deliberate change inside and outside, and keyed/guard plants). Require zero differences outside E, in key/body/cue/unsupported/unresolved, and verify exact registered donor for all actually laid px. Adjacency alone is not a fault.
+b. Test leftover old mark/tint on proved controls, separating held panel and held seam from changed px and external ring. a2 not judged. c. Measure contrast at x≈514, the boundary and any join against yardsticks; c is not judged. d. Separate unchanged panel/shadow from proved newly attributable difference or body-colour intrusion; location alone is not proof; state failed controls as not judged. No look approval. Return full figures and source binding for a distinct no-record checker.
+
+Return the take, exact realized donor selector, binary key and scoped guard or mask bindings; include bytes and SHA-256, native size, written/equal/keyed counts, diagnostic bins and not-judged lines. Root separately appoints an independent a.–d. reader.
+
+Exact attachments in first transport mail (3):
+- AT97-1_m4_before_overlay.png | 1469181 B | SHA-256 6a5ed4e953edf748cb56074849e5fbf1e7fa0654bfd3193b74265f17afa62505
+- LDA-P24-14 AT97-1_m4_c_t1 masks_ir1.zip | 20340 B | SHA-256 8a5c0c2fa3a7f455cc91f1415c2dc3ab222247670d4bddcaab8e12c726e0692c
+- LDA-P24-14 runner.zip | 116468 B | SHA-256 ce2e25e2cf39eb23ae2966c80d08d137bcbf324a2a5535588450178fd25e8251
+
+Already held per HBA-P24-16 custody; not attached again. Verify bytes/SHA-256 from the existing files before using them. Stop and report if any is absent or mismatched.
+- AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+- AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+- AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+- AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+
+[sent by root with message_agent to /root/horse_builder_a at priority high, with 3 attachments (/dev/shm/attach_hbap2417/); clock after the send 2:58:44 PM MT, Wed Dec 2 2026; result: {"target":"/root/horse_builder_a","delivered":true}; 9074 characters]

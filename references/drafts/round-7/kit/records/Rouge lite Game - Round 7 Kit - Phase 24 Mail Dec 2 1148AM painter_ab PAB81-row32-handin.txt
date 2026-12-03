@@ -1,0 +1,26 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 11:48 AM MST" (the reminder that came with it); saved by root, clock read 11:48:28 AM MT, Wed Dec 2 2026]
+PAB81 job 1 (row 32, AT4-3_m1_t1_bare_r1_t1) handed in, 11:48 AM MT (clock). Folder r6/marks/out/pab81/.
+
+Bins (definition 02, MEASURED):
+- a. passed. 0 changed px outside fp, in body, in unresolved and in UF; 34,491 of 34,492 changed inside. Counters proved by plants in each mask. The one fp px equal to the parent is [1154,475); the key has 0 px.
+- b. passed for lane, stroke and tint, each proved on this parent. Still hits: 0 in fp and 0 in the no-mask ring. Counted apart: UF holds the far end (lane 2,409 still / 2,410 parent, all unchanged px). m12 itself has 359 lane px in fp around [1082,440,1186,479); the still shows m9 there, with 0 lane hits.
+- c. not judged. Measured: the steps by side, the join step (−0.37 L*, against yardsticks 1.85 and 0.60), and the texture ratio (0.853, against 1.034 and 0.961).
+- d. not judged. The proved readers find 0 novel-colour px and one dark place, [707,471,715,476), 28 px. STATED, my 400% look: a floor crevice that the parent and m12 also show at those px.
+
+Join (MEASURED): m12 only 28,888, m9 only 5,070, both 511, neither 23. The laid offset, still − m12, has mean −3.80/−5.04/−5.08 and largest |.| 52/21/28.
+
+Definition 03: both moments are registered at 0,0 (m12 from 4 anchors with residual 0; m9 from 33 anchors with residual 1).
+
+MEASURED, not in your list: unresolved and UF share 20 px.
+
+The first run (job81.py) failed its own a.-proof because one plant sat on that shared px. Its tsv and 4 crops are kept, renamed _NOT-PROVED-a-plants-overlapped-unresolved-and-UF. The new runner, job81r.py, is used from here on.
+
+Files (bytes, sha256):
+- PAB81-ROW32.md: 7,772 B, a42a9ce5f21e5330ee8d50bd40eb9aa53f9816510551711efa296e5af429ea54
+- PAB81-ROW32.tsv: 21,264 B, 1544de9fc3b2e1a381ff4a474e7492f65c6cf93974910ec5d6d86e6fbbcfe3c9
+- job81r.py: 24,934 B, 82b73ac992284b8949ec4178e8dd7058317387ac44ad7a538128af8c8ebede02
+- load81.py: 4,265 B, 9e5e9f4cb0de3d710830b7150221326ad827fa6382081fe744cbcdcf3ee272e3
+- SHA256SUMS-ROW32: 2,455 B, ee84487f20af93495b16a2d310985817c2cea9ec931adf61a89e7d37952525cc. It covers all 19 files, including 5 crops, job81.py, the probes and 2 run logs.
+
+Folder total 299,113 B. Free disk on / 1,499,246,592 B, still under the floor. Nothing was written outside r6/ for this job. Starting row 33.
+[no attachments]

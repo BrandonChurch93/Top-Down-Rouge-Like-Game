@@ -1,0 +1,38 @@
+[ROOT: ORDER HEADER, HAND, WRITTEN CLOCK AND RECEIPT LINE]
+PCD60 | Dusk Knight | Row 24 | AT97-1_m2_c_t1 | DRAFT, NOT SENT
+HAND: [ROOT APPOINTS; horse_builder_a resolved this still and cannot paint or independently read a.–d.]
+DUE: [ROOT]
+ATTACH: [ROOT FILLS PACK NAME(S), BYTES AND SHA-256]
+
+Working pick, not approval. No generator. Use only native before-overlay input, not display JPEG. Limit each mail to ten files and each file to 3400000 B; attach the named native member, never its entire oversize container. For horse_builder_a do not resend held files; identify each by name, bytes and SHA-256, with fresh recipient verification instead.
+
+ONE JOB: do not paint. Freeze and prove one newly named, changed bare-floor method on row 24 before applying it to any target px. B3 failed two independent gating checks even aside from its post-run disclosed mixed NEG_mark. Separate pure planted-mark from plain floor in the controls, use separately frozen source-specific body/shadow and invalid-support exclusion and an independently planted all-witness shadow challenge, enforce valid calibrated support on known floor in each used source, and show each clean must-pass and all body, mark, separate shadow, shared shadow and invalid must-fail pass their intended gate before judging. Use an independently verified geometry transform; no proof by borrowed row 25, retuning B3, eye-map reuse as ground truth, or assuming a common darkness is bare floor. Declare limits, boxes, validity, thresholds and stop before the target run. Preserve failed B3 and eye-only selectors. Return exact proved support and separate holds, count, component boxes, failed/not-run controls and file bindings. If zero px proved, record stand-in with no paint and no further test under root pick 467. If nonzero, stop and give root the proved coverage; a later paint order would be separate. No image alteration or fresh look request.
+
+MEASURED input bindings (listed archive members stay members until authorized packaging):
+r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_01.tar::AT97-1_m2_before_overlay.png | 1459338 B | SHA-256 526e4332bc76f18f16f99289a4d39c44069a23cace73f87fc8b0807333a69c5c
+r5/clean/AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+r5/clean/AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+r5/clean/AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+r5/clean/AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip | 17027 B | SHA-256 80ce503083754bc1b4ada9655a0fd689d649daa81f8fa6d734e2e977e0b6be79
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_body_matte_ir1.png | 3328 B | SHA-256 6728b80acff5dc737a4c67a6701b5c5c7520fcff7d8d247c0a02c4eafcfcf89f
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_eligible_m7_t1_ir1.png | 1297 B | SHA-256 90d970b016ce4f3440ee437e2fb6418bab8c45439ce0689c1b7d94025989c79a
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_eligible_m8_t1_ir1.png | 1240 B | SHA-256 e00a6dea2cc6238ea6e7e7a5c6eaaef1870c6de2d66f29f2391331c095e29d71
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_eligible_m8_t2_ir1.png | 1338 B | SHA-256 22b0035a12aafc6626d5fb2b34fbe2f009a11e60066e62fad0bfd2609d6b7afa
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_eligible_m9_t1_ir1.png | 1340 B | SHA-256 5c9207fea3b83605c0e4f71d3bf343ec0ae435bc1d2e8d7c117153fe178925a5
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_old_mark_ir1.png | 1481 B | SHA-256 b5cecd5455c91c1ae365cba0fefba63439f3df9b0d8c4c07f5e9d92657b4c03b
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_paint_fp_ir1.png | 1291 B | SHA-256 4e9f5157aed6bf8656a72ded43c76af7ec5096841e6f3fc9ff7aee6409eaabed
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_staying_cue_ir1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_unresolved_ir1.png | 1293 B | SHA-256 151a739a6a5df08ab521d8ea82d0924e23eb62c26dbc214854152fe11c86de4c
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16-ir1-masks.zip!AT97-1_m2_c_t1_unsupported_floor_ir1.png | 1677 B | SHA-256 284e53456093def4cfce5d138fef11cfb3d53b9e9f7c6faa93ff19f643320879
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_body_matte_d1.png | 3328 B | SHA-256 6728b80acff5dc737a4c67a6701b5c5c7520fcff7d8d247c0a02c4eafcfcf89f
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_staying_cue_d1.png | 740 B | SHA-256 0babcc1875546ce44cf314c51a64bd0db4e1db8677446f63905daa0aa7ae3b27
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_paint_fp_d1.png | 1830 B | SHA-256 810e1f8a98d7ef1d6566b19539aeb1c5edcef9b3b492ff8ada86c6eeda0947e6
+r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m2_paint_fp_d2.png | 1814 B | SHA-256 68e52f3eb02e53d9a9446ccfe72a4cc8752c39515786bab1df6ba78af60aea98
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_unwitnessed_d1.png | 1542 B | SHA-256 78d8d8bd53fcc65c0cfe7a8e0a6d9d2783692ebf5e4cfacb7709fa928ddc7bf3
+r6/marks/inbox/x_kbb_KBB40_job2/AT97-1_m2_unwitnessed_d2.png | 1526 B | SHA-256 3eee5a69b7090778b1fc70e8acab245086cd3c8334b2be6423713d656e672133
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_cannot_tell_dec.png | 1262 B | SHA-256 86c13786d94855655ae8c70b15de6392b3c5f3acac137535b67c8a735d18d548
+r6/marks/inbox/x_kbb38_decided/kbb38-decided-masks.tar.xz::AT97-1_m2_old_mark_dec.png | 1481 B | SHA-256 b5cecd5455c91c1ae365cba0fefba63439f3df9b0d8c4c07f5e9d92657b4c03b
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16 FREEZE_controls.txt | 2437 B | SHA-256 b72d4bc865675b0b71c190c6766b6046f47de00f112ef4cdb1d12ba04dbbc2f3
+r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16 controls.json | 8733 B | SHA-256 12196183f614bd920fd7440c1928f30a7e359297599af0052ab38ef2356ad624
+Evidence: r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16 AT97-1_m2_c_t1.md; r6/marks/inbox/x_hba_P24_16_row24/HBA-P24-16 AT97-1_m2_c_t1.tsv; r6/kit/redraw/inbox/x_mail_dec2/MAIL-0232PM-horse_builder_a-HBA-P24-16-handin.txt; r6/marks/briefs/dec01_p24/HBA-P24-16_sent.txt; r6/kit/ROOT-PICKS-376-ON.md:137.

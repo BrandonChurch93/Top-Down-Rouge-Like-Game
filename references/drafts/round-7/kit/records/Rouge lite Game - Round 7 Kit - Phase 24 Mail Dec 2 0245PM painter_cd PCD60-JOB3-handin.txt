@@ -1,0 +1,10 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:45 PM MST" (the reminder that came with it); saved by root, clock read 2:46:52 PM MT, Wed Dec 2 2026]
+PCD60 JOB 3 HAND-IN, PATH-12 frozen 14:45:49 MST. 82 physical rows / 70 owners / 12 aliases / 56 unfinished; picks 461–469 and both resolver hand-ins incorporated. LDB-P24-11, HBB-P24-9 and KBA-P24-6 no sent/receipt/return found in scope at freeze. Rows 38/39 root page actions only; 38 decoded equality pending. Manifest 6/6 in r6/marks/out/pcd60/:
+SHA256SUMS-JOB3 533 B 20ed80ea32d1e59a36bb54fe8b5621c7d0c68361baf57e27003d5a658f3322f9
+PHASE24-PATH-12.tsv 184266 B 7b7993555dbb82a95612bc37cfc08f156b1482180fa05db6002de05b542b2d7e
+PATH-12-CHANGES.md 19166 B cb840841c25b66555396e1fa4bf5825c3c9ca5bc48da00c8568cf90808d440f7
+PHASE24-PATH-TO-DONE-AT-PATH-12.tsv 70689 B 97dddacf9bf2c7278f037efb3f989701d0b1bdfb0c93b5665660ea61309b441b
+PHASE24-PATH-TO-DONE-AT-PATH-12.md 75205 B f679f6f76b68195fa86c9f1da56cc52926379a171b25bd433d5bd9036e5fe2d4
+PATH-12-FREEZE.tsv 3324 B 553af9b107b2955a4a9c93f37a4722c994873dd6c84005c5a4549d232569e56c
+job3.py 15329 B 955889a4f2d412479a808ca5ec73a52fb0c164d0e61b4f5c4e3df37898e217c5
+[no attachments]

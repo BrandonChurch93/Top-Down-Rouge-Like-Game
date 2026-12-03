@@ -1,0 +1,42 @@
+[mail from /root/knight_builder_b to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 10:55 AM MST" (the reminder that came with it); saved by root, clock read 10:56:15 AM MT, Wed Dec 2 2026]
+KBB-P24-12, AT4-3_m3_t1 bare floor (row 34). Take laid at 10:51 MT, mail at 10:55 MT.
+
+The take is AT4-3_m3_t1_bare_r1_t1.webp, lossless, 2,056,046 B, sha256 9e3f89d879456f371bfa95893dec27551a4d531eeb9dc41ab4f7d9630afd0172.
+
+The witness covers 99.68% of the footprint. 114 px have no witness; they keep the parent's RGB and wait for your word.
+- 82 px at [361,467,391,477), inside both witnesses' toad guards.
+- 32 px at [1197,437,1204,447), inside m12's ellipse guard and m9's splash guard.
+- The key is AT4-3_m3_t1_unwitnessed_key_r1.png.
+- Per step 4, I made no generator call (0 calls, 0 takes) and changed no mask.
+
+Step 6 on the decoded take (MEASURED):
+- Inside the footprint, 35,054 px changed and 158 equal the parent (the 114 plus 44 laid px).
+- Outside it, and in body, unresolved and unsupported: 0 changed each. The planted must-fail read 2.
+
+Sources (MEASURED):
+- m12: 29,847 px [363,435,1075,482). ECC −0.2069, +0.0244, 18 anchors, max residual 0.32 px, quiet floor 1.46/255.
+- m9: 5,251 px [1070,436,1198,481). ECC −0.1517, −0.0119, 19 anchors, max residual 0.14 px, quiet floor 1.06/255.
+- Both are laid at integer (0,0): no resample, no stretch, no blur. (0,0) is the best integer offset on the band just outside the footprint.
+
+Guard widths come from a falloff rule I wrote before reading them:
+- m12: toad 12 px, ellipse hull 12 px.
+- m9: toad 24 px, splash 16 px.
+- Weak spot: m12's toad width rests on sparse near rings, so it takes the 12 px minimum.
+
+Step 7: both detectors are proved on the parent. Lane colour gave 10,231 hits on the must-fail and 0 on three clean-floor boxes; white line gave 1,571 and 0.
+- Inside the footprint: 0 and 0. In the unmasked ring within 12 px: 0 and 0, so no stop for masks.
+- In unsupported within 12 px: 303 and 29, and in the retained old mark: 3,659 and 527. Both are the stub you ordered kept; I report them without judgment.
+
+Step 8 (figures MEASURED, readings STATED, not an approval):
+- The m12/m9 join steps 0.86/255, and I see no seam there.
+- The worst edge span steps 38.3/255 at [880,458,920,482), where a pale stone from m12 sits on the bottom edge; the far-floor maximum is 17.3.
+- The 82 no-witness px read as a faint warm strip at the lane start.
+
+One working pick: m12 and m9 differ on 556 px inside the footprint, beyond a cross-check I wrote beforehand. That check is not proved (it flags 0.5% of real floor by design), and by eye the places are pebble differences. So I laid m12 there, not the parent and not m9.
+
+Cannot be done as written: the plan expects every footprint px witnessed; after my own guards, 114 are not. They stay the parent's, and I am waiting for root.
+
+All files are in /dev/shm/p24l/hand, raw take included. Free disk: / 342,626,304 B; /dev/shm 3,877,855,232 B.
+
+No git, no generator, and nothing addressed to Brandon, another helper or any seat. The only paint is this ordered witness copy.
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/f47167ccb6de40948ab3ea19144fb79c/: AT4-3_m3_t1_bare_r1_t1.webp; AT4-3_m3_t1_unwitnessed_key_r1.png; AT4-3_m3_t1_qa_200_r1.jpg; AT4-3_m3_t1_sources_r1.tsv; KBB-P24-12 AT4-3_m3_t1.txt; KBB-P24-12-scripts.zip; SHA256SUMS]

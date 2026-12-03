@@ -1,0 +1,7 @@
+part	item	value	label
+clock	start	Wed Dec  2 14:10:04 MST 2026	MEASURED
+d edge	laid px 8-adjacent to body_matte: px / box	1 [375,346,376,347)	MEASURED
+d edge	of them, parent L* < 30 (dark outline-like in the parent)	0 px in 0 places; 	MEASURED
+d edge	of those, take L* minus parent L* > 15 (outline made lighter)	0 px in 0 places; 	MEASURED
+d dark	dark patch box [1238,357,1248,364): mean L* parent / take / m3_t1; laid px equal m3_t1	21.1 / 16.4 / 16.4; 70 of 70	MEASURED
+clock	end	Wed Dec  2 14:10:05 MST 2026	MEASURED

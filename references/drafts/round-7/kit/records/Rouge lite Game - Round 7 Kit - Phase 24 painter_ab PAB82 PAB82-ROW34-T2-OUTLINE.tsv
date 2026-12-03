@@ -1,0 +1,9 @@
+part	item	value	label
+d outline	ring 1 px outside the matte: px in masks / parent L* < 25 there, in masks / outside masks (share)	1 / 1 px in 1 places; [354,476,355,477) 1 / 978 of 1244 (0.79)	MEASURED
+d outline	ring 2 px outside the matte: px in masks / parent L* < 25 there, in masks / outside masks (share)	2 / 2 px in 1 places; [355,476,356,478) 2 / 913 of 1218 (0.75)	MEASURED
+d outline	ring 3 px outside the matte: px in masks / parent L* < 25 there, in masks / outside masks (share)	6 / 5 px in 3 places; [362,467,363,469) 2; [358,473,360,475) 2; [356,477,357,478) 1 / 853 of 1414 (0.60)	MEASURED
+d outline	ring 4 px outside the matte: px in masks / parent L* < 25 there, in masks / outside masks (share)	10 / 3 px in 1 places; [361,468,364,471) 3 / 572 of 1151 (0.50)	MEASURED
+d outline	dark parent px within 4 px of the matte, key K7: places; parent / first-pass / third-file mean L* there	0 px in 0 places; -; [None, None, None]	MEASURED
+d outline	dark parent px within 4 px of the matte, key KC: places; parent / first-pass / third-file mean L* there	5 px in 3 places; [361,468,364,471) 3; [359,473,360,474) 1; [356,477,357,478) 1; [22.2, 22.2, 24.0]	MEASURED
+d outline	dark parent px within 4 px of the matte, key KL: places; parent / first-pass / third-file mean L* there	6 px in 3 places; [354,476,356,478) 3; [362,467,363,469) 2; [358,474,359,475) 1; [8.7, 8.7, 8.7]	MEASURED
+d outline	the px (x, y, key, parent L*, third L*)	[(362, 467, 'KL', 4.0, 4.0), (362, 468, 'KL', 14.0, 14.0), (363, 468, 'KC', 22.0, 32.0), (362, 469, 'KC', 24.0, 27.0), (361, 470, 'KC', 20.0, 25.0), (359, 473, 'KC', 24.0, 21.0), (358, 474, 'KL', 19.0, 19.0), (354, 476, 'KL', 12.0, 12.0), (355, 476, 'KL', 0.0, 0.0), (355, 477, 'KL', 4.0, 4.0), (356, 477, 'KC', 22.0, 16.0)]	MEASURED

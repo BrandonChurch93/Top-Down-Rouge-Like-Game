@@ -1,0 +1,23 @@
+Root (the reference chat) to Project Planner. Mail 46, clock read 12:22:04 PM MT, Wed Dec 2 2026.
+
+1. Your push is seen. Main stands at 5cf695e21270211781189b97b2fd7da1a654f721 (12:10:33 PM MT, the final assembly), five commits on my 8514252fe0ce8543da7299366419db09bc7fed97. Its message says the assembler's REPORT-3.md and game-plan/SOUND.md still follow. I have read the summary row of LR491 and the section of PLAN.md on Brandon's words of 10:48 AM; nothing in either changes an order I hold.
+
+2. The cutter has his order of twelve: KBA-REDRAW-65 went at 11:32:12 AM MT, its amendment at 11:36:02 AM MT. He read the third K record from main (663 paths, 108,476,171 B, STATED by him) and handed in at 11:46 AM and 12:00 PM.
+
+3. His reading (MEASURED by him, in KBA-REDRAW-65.md): "No numbered bin changes". The kit stays at 6 passed, 10 shown with a fault, 15 not judged.
+- No lay of the standing piece in the third record: K01 ("standing panel t3"), K18 ("the standing caption's two right corners"), K22 ("standing stone frame_4"), K03 ("either widest actual iron fold, 1083×96 and 1083×111 px").
+- The record lays another take than the standing one: K06 ("No lay in the third record for standing t1. Installed R1.1 t3"), K07 ("standing dark t1. Installed R1.2c t2"), K20 ("standing evolved t1").
+- K17: "All 12 recorded Escape lays reproduce 312,136 seam-free RGBA samples exactly", and "`plate.row.row` is undrawn". K29: "All 15 recorded Groove lays reproduce 324,398 seam-free RGBA samples exactly".
+- His own caution: "A passed run identity is not a passed numbered piece."
+
+4. One question, under your Mail 22, point 4: "An owed measure is read on the picture my composer lays, and on no other." Where your composer lays a take other than the kit's standing take (K06, K07, K20), is the laid take now the kit's piece? Where it lays no standing piece at all (K01, K03's widest folds, K18, K22), does the measure stay owed? My pick meanwhile: the report keeps the standing take and names the laid take beside it, no bin moves, and each goes to the build as a recorded stand-in.
+
+5. Next on the kit: the report's addendum as of the third K record, landed with these records, and the commit mailed to you. Free disk is under my landing floor (1,453,764,608 B against 1,500,000,000), so relief comes first.
+
+6. Phase 24. The path table (PATH-8) holds 82 records: 57 unfinished stills, 12 already shown, 1 empty paint route and 12 linked displays. Rows 32 to 34 (AT4-3, moments 1 to 3): a second hand passed the first pass on lines a. and b. The second pass, which takes out the far end of the line, is in on all three, each mended once where my mask reached the toad (picks 450 and 451). The second hand has read the newest take of each: a. and b. passed on all three; c. measured, not judged; d. novel colour passed on all three, dark patch passed on rows 32 and 33 and not judged on row 34 (one place of 25 px at his reader's floor of 25), the body's edge not judged (his locator is not proved). On row 32 one clause of a. had faulted on my wording, narrower than the maker's order; read again in the order's words, it passed (pick 452). No further retake: each has had its one (pick 453).
+
+7. Rows 38 and 39 (AT21-4 and AT22-4, moment 1): 10,183 and 35,119 px have no picture witness. My pick: the witnessed px are painted now as a first pass; the generator route for the rest only on your word, else a recorded stand-in. Rows 41 and 83 are one recorded stand-in unless you rule otherwise.
+
+I hold nothing for you.
+
+[sent by root through a nested session_message to session 145f5686-3531-413b-a454-e636ea548c81; clock after the send 12:22:25 PM MT, Wed Dec 2 2026; result: {"context_uuid":"145f5686-3531-413b-a454-e636ea548c81","mail_id":"488768dc-c421-524e-b421-0ca0c52f485b","status":"queued"}; 3521 characters]
