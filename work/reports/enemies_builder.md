@@ -1,5 +1,112 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 12:05 PM MT. ENEMIES 16: a shot ends at the first wall and at a standing Sand Ridge; the free line; BUILD-30 2(b). ENEMIES 17: the plan's lines cited where they stand (comments only)
+
+BUILD-30 point 2(b) (the lead, 10:35 AM MT) and L1's open line of 11:31 AM MT ("a regular Skirmisher's
+shot does not read stopsShots at a crest; a warned Bolt made shorter"). Code c45aad6b on ENEMIES 15
+94c6dd2a; merged with origin/main c406e7bc as 6963dedb; one comment's cite mended as b1038a35, where the
+whole run below was measured. ENEMIES 17 b203f5dc on top of it changes comments alone (the check is below);
+merged with origin/main d6a3d888 (three files of kit/, no code) as 5b60c352.
+MANIFEST not moved. Nothing of the contract asked: the stop reads contract 3's `Barrier.stopsShots` and the
+solids' class 'wall' (src/sim/contract/types.ts l.885: "An enemy's shot ends at the first 'wall'").
+3B (3619d19e) is not on main and is not in this rev.
+
+**What ENEMIES 16 holds**
+
+- `src/sim/enemies/skirmisher.ts`, `shotStops(state)`: what ends a shot of this hand: the solids of the
+  class 'wall' and the barriers that say `stopsShots: true`. No prop, no pillar and no other barrier
+  (BALANCE-feel.md l.326: solids "never block shots").
+- `openLen(stops, x, y, ux, uy, len, r)`: how far a disk of radius r flies before its rim meets the first
+  of them (the contract's `firstHit`).
+- The Bolt, each ray of the Fan Shot and the Toad's glob in flight (the hand's `tick`): each step is cut
+  at the first stop that stands on that tick, one that rose after the lock as well (l.564, "an already
+  warned Bolt or Ram can only become shorter, never change direction"; l.246, "stopped at first wall or
+  rider impact"; l.268, "At wall, rider impact or maximum range stop"). The shot stays live for the tick
+  of that last step (it can still land beside the edge) and is spent on the next, alone ("clipped
+  individually at walls", l.257): the rays that flew with it count one ray fewer, so "one Hit maximum"
+  holds as before. A stop within the first step, on the tick of release, ends it there.
+- What follows a shot's end follows it where it stopped, with no line added: the Toad's pool fills its
+  ring there, a Thorn Archer's snag is left there (l.539, "bolt terminal ground point"), and the land
+  rules are told the end (Host.ended) with that tip.
+- The lines of a tell (the Bolt line and the Fan's, locked at the tell; the shapes asked of the way out)
+  are cut where a wall or a ridge would end the shot on that tick; a ridge that rises later moves no
+  line (l.519, "Never slide a locked mark").
+- `lineFree(state, e, heading, aim)`, asked where the hand takes its aim: no shot's tell begins while a
+  wall or a standing ridge lies between the body and the rider ("Only in `FireBand` with a visible free
+  line", l.242; l.37; l.564, "New attack previews treat the ridge as solid terrain"). PICK, below.
+- BUILD-30 2(b) needed no line of code: every ground body of the module moves, rushes and tests its lane
+  through the contract's `solidsOf` (the field's solids and its barriers), a body that flies through
+  none. The tests are new: see below. `ground bodies pass barriers` and `fliers stopped` are among the
+  rule-offs.
+
+**CHANGE OF THE GAME**: on today's fields no solid is of the class 'wall' (the walled maps are to add
+them), so the change is at a standing ridge alone (a barrier with `stopsShots`: D2's elite hands lay
+them, L1's Sand Ridges will): a regular Skirmisher's Bolt, an elite's Fan ray and a Toad's glob end at
+its near edge, and a Skirmisher behind one begins no shot until the line is free.
+
+**Tests** (tests/sim/enemies/shot-stops.test.ts, new, 20 tests; tests/sim/enemies/lanes.test.ts, 2 more)
+
+- One hand's bed: the classes that stop; openLen; a Bolt against a ridge risen after the lock (ends at
+  the near edge, on its line, place for place as with no ridge until then; the rider behind is not hit
+  and is hit with no ridge; the last step lands, gone the next tick; a wall as a ridge; a prop and a
+  barrier that stops no shot do not; a ridge on the first step); the free line (no tell with a ridge or
+  a wall between, a tell on the tick after it is gone; a ridge behind or beside, a prop, a barrier that
+  stops no shot hide nothing); the Fan (a line cut at the lock alone; the stopped ray goes alone; one Hit
+  maximum after); the Toad's pool where the glob stopped.
+- The module itself (the driver's bed): a Thorn Archer's snag where its bolt stopped; a Ram against a
+  ridge risen in its tell (stops at first contact, never off its line, the card's own Recovery from the
+  stop, no hit left); no Ram begins across a ridge and it begins on the tick the ridge is gone; a ground
+  body walks round a ridge and is never in it; a body that flies passes over it place for place.
+- lanes.test.ts: "at a solid it stops on its line, its hit is spent, and its Recovery runs from the
+  stop" is played twice a card now, the solid as a prop and as a ridge that stands (a barrier).
+- The ridge's two lengths are read from the card "Sand Ridges, LA4 Flanker, Heavy Shieldbearer and
+  Charger" (Tell: 1.50 L, 0.45 L); every other number from the cards and the settings.
+
+**MEASURED** (this machine, niced)
+
+- On b1038a35 (ENEMIES 16, whole): `npm test` exit 0: 602 files passed, 9,282 tests passed, 0 failed, 47
+  skipped, 15 todo, 979.78 s. `npm run build` exit 0.
+- On 5b60c352 (ENEMIES 16 and 17 with main d6a3d888; from b1038a35 it differs by the comments of ENEMIES
+  17 and three files of kit/): `node tools/plan-values.mjs --check` exit 0; `npx tsc --noEmit` exit 0;
+  tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts: 83 files
+  passed, 1,244 tests passed, 0 failed; `npm run build` exit 0. No whole `npm test` was run on 5b60c352.
+- Rule-offs of ENEMIES 16 (/tmp/mut16.py, each alone against shot-stops.test.ts and lanes.test.ts, on the
+  tree of c45aad6b): 21 red of 21: nothing stops a shot; no wall stops; no ridge stops; any barrier
+  stops; every solid stops; openLen without the radius; openLen whole; flight not clipped; flight
+  clipped and not marked; flight without the radius; release not clipped; release clipped and not
+  marked; spent on the tick of the stop; siblings not told; stopped never spent; no free line asked;
+  free line to the reach; free line always; lines not clipped; ground bodies pass barriers; fliers
+  stopped. `git diff --stat` the same before and after.
+- The M9 line, unchanged: with a ground mark 25, without 8; 33 cards played.
+- STATED, not run here: the trial in a fresh clone.
+
+**PICKS**: one new, 100 lines in 19 files of src/sim/enemies and src/sim/director (elites' apart).
+
+- src/sim/enemies/skirmisher.ts, lineFree (l.242 names the free line and no test of it): the line is
+  the centre ray's, with the shot's own width, from the body to the rider's place along the aim (its
+  reach at the most); a wall behind the rider hides nothing. To undo: the call in the hand's think.
+
+**ENEMIES 17** (comments only): the cards' lines cited where they stand in the plan now, each by the
+quoted words looked up in game-plan/ENEMIES-behaviours.md: banner.ts (When l.414, Tell l.415, Strike
+l.417, Recovery l.418; the elite's l.425, l.428, l.429), charger.ts (Strike l.208 and l.219, Recovery
+l.220, the family's end l.223, Giant Ram l.225; the quoted words "One place for both legs" as l.216 has
+them), flier.ts (the elite's When l.451, its Wind-up l.453; "Reserve one place for both dives" as l.451
+has it), plunderer.ts (every line two on: l.486 to l.500), summoner.ts (the cards' lines two on; the
+family's end l.406), and the first line of charger.test.ts and plunderer.test.ts. A script paired the
+66 changed lines: the code of each pair is the same text.
+
+**NOT DONE**
+
+- The siteFree bar for a hazard with the effect `solid` (the lead's ruling of 11:34 AM MT): waits for 3B
+  on main, with its red control; my three readers of Hazard.effect are looked at again then.
+- The Toad's ring "clipped against solid terrain" (l.266); "when the safe gap remains" (l.242); a "small
+  sand puff" (l.564) is a picture and no event of the contract names it.
+- A ridge that rises on a body or on a shot already inside it: not played by a test.
+- Older, unchanged: attackBeat preview/lock/end; hazardEnded; `Hand.settle?`; form 'child'; Hazard.mark;
+  landRuleMet; helperRemoved; eliteArrived.veteran; root/push in the travel of Dive, Crow Sweep, Erupt;
+  a ride test with two lesson beats; Briar Snags through DV23's `landRuleAttackNumber`; "no contact
+  double-count with the leech" (l.553).
+
 ## Dec 3, 2026, 11:30 AM MT. ENEMIES 15: the director sends the Marble Acolytes' file (LA8, Geometric Formation)
 
 The lead's ruling of 10:16 AM MT (the sending is the director's, a rev of its own after Lingering Bile's
