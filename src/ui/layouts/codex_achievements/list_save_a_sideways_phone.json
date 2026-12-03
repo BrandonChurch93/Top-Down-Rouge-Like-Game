@@ -1,0 +1,1290 @@
+{
+ "screen": "Codex: Achievements, list_save_a",
+ "screen_id": "codex_achievements",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The nine tasks stand in the order of the painted Round 6 list (Dawnbringer first), not the catalogue's. Why: the tasks a new save moves first stand first.",
+  "A finished task: the bar full in gold, a tick before the count, and the gold DONE badge astride the foot of the prize's tile, where the padlock stood. Every tile keeps the badge's room, so no word moves when a task is done (G2R-9 (2)). Why: one look tells done from not done without a claim button (M73).",
+  "A count no checked save states is a dash and an empty bar (rule FX); the painted Round 6 rows wrote 0.",
+  "The row keeps the painted order of its columns where every word holds whole: the reward at the right on the upright phone and the computer, under the tile on the iPad. Where a word does not hold, the next form: the reward under the tile, then the tile and the reward under the words. Why: the type does not give way (RULINGS-3 T1)."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    59.0,
+    12.0,
+    199.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    67.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "header seal",
+   "box": [
+    125.0,
+    17.0,
+    42.0,
+    42.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      11.0,
+      10.5,
+      20.0,
+      21.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    175.0,
+    26.0,
+    72.0,
+    24.0
+   ],
+   "style": "title",
+   "size": 20.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    268.0,
+    12.0,
+    412.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      118.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 3, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 20.0 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      126.5,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      249.5,
+      0.0,
+      162.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    690.0,
+    21.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "chosen task",
+   "box": [
+    573.0,
+    86.0,
+    220.0,
+    283.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "chosen task words",
+   "clip": "y",
+   "box": [
+    592.0,
+    105.0,
+    182.0,
+    245.0
+   ],
+   "content_h": 245.0,
+   "children": [
+    {
+     "name": "chosen prize armour_crowned_marshal",
+     "box": [
+      0.0,
+      0.0,
+      182.0,
+      94.0
+     ],
+     "picture": "art/cache/armour_crowned_marshal.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "chosen prize locked",
+     "box": [
+      40.5,
+      75.5,
+      101.0,
+      37.0
+     ],
+     "icon": "icon.laurel_padlock",
+     "icon_h": 37.0
+    },
+    {
+     "name": "chosen name",
+     "box": [
+      0.0,
+      120.5,
+      182.0,
+      25.5
+     ],
+     "style": "item_name",
+     "size": 21,
+     "scales": true,
+     "lines": 2,
+     "name_id": "achievement_dawnbringer"
+    },
+    {
+     "name": "chosen goal and count",
+     "box": [
+      0.0,
+      146.0,
+      182.0,
+      38.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 8,
+     "own_words": true,
+     "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+     "text_key": "menu.store.achievement_task",
+     "vars": {
+      "goal": "Win all 80 levels.",
+      "done": "3",
+      "count": "80"
+     }
+    },
+    {
+     "name": "chosen rule 1",
+     "box": [
+      0.0,
+      184.5,
+      182.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "chosen rule 1 left",
+       "box": [
+        0.0,
+        3.5,
+        83.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "chosen rule 1 right",
+       "box": [
+        99.0,
+        3.5,
+        83.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "chosen rule 1 diamond",
+       "box": [
+        87.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "chosen bar",
+     "box": [
+      0.0,
+      192.5,
+      182.0,
+      12.0
+     ],
+     "role": "read",
+     "part": "bar.groove.track",
+     "children": [
+      {
+       "name": "chosen bar fill",
+       "box": [
+        0.0,
+        0.0,
+        182.0,
+        12.0
+       ],
+       "part": "bar.fill.gold",
+       "well": true,
+       "amount": 0.0375
+      }
+     ]
+    },
+    {
+     "name": "chosen rule 2",
+     "box": [
+      0.0,
+      204.5,
+      182.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "chosen rule 2 left",
+       "box": [
+        0.0,
+        3.5,
+        83.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "chosen rule 2 right",
+       "box": [
+        99.0,
+        3.5,
+        83.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "chosen rule 2 diamond",
+       "box": [
+        87.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    },
+    {
+     "name": "chosen reward label",
+     "box": [
+      0.0,
+      212.5,
+      182.0,
+      17.0
+     ],
+     "style": "small_gold",
+     "size": 14,
+     "scales": true,
+     "text_key": "menu.achievements.reward_label"
+    },
+    {
+     "name": "chosen reward",
+     "box": [
+      0.0,
+      229.5,
+      182.0,
+      15.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "lines": 3,
+     "line_height": 1.1,
+     "name_id": "armour_crowned_marshal"
+    }
+   ]
+  },
+  {
+   "name": "tasks panel",
+   "box": [
+    59.0,
+    86.0,
+    504.0,
+    283.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "tasks",
+   "clip": "y",
+   "box": [
+    78.0,
+    105.0,
+    466.0,
+    240.5
+   ],
+   "content_h": 478.0,
+   "children": [
+    {
+     "name": "row Dawnbringer",
+     "box": [
+      7.0,
+      7.0,
+      216.0,
+      75.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "state": "selected",
+     "children": [
+      {
+       "name": "emblem achievement_dawnbringer",
+       "box": [
+        10.0,
+        13.5,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.dawnbringer",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Dawnbringer hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        59.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Dawnbringer name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_dawnbringer"
+      },
+      {
+       "name": "Dawnbringer bar",
+       "box": [
+        74.0,
+        31.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Dawnbringer bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0375
+        }
+       ]
+      },
+      {
+       "name": "Dawnbringer count",
+       "box": [
+        74.0,
+        47.5,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "3",
+        "count": "80"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Rider of Every Beast",
+     "box": [
+      7.0,
+      90.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_rider_of_every_beast",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.rider_of_every_beast",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Rider of Every Beast hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Rider of Every Beast name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        38.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_rider_of_every_beast"
+      },
+      {
+       "name": "Rider of Every Beast bar",
+       "box": [
+        74.0,
+        50.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Rider of Every Beast bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Rider of Every Beast count",
+       "box": [
+        74.0,
+        66.5,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "0",
+        "count": "9"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Unbroken Oath",
+     "box": [
+      7.0,
+      192.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_unbroken_oath",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.unbroken_oath",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Unbroken Oath hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Unbroken Oath name",
+       "box": [
+        74.0,
+        17.5,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_unbroken_oath"
+      },
+      {
+       "name": "Unbroken Oath bar",
+       "box": [
+        74.0,
+        41.0,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Unbroken Oath bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Unbroken Oath count",
+       "box": [
+        74.0,
+        57.0,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "0",
+        "count": "8"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Forge Master",
+     "box": [
+      7.0,
+      294.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_forge_master",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.forge_master",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Forge Master hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Forge Master name",
+       "box": [
+        74.0,
+        17.5,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_forge_master"
+      },
+      {
+       "name": "Forge Master bar",
+       "box": [
+        74.0,
+        41.0,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Forge Master bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Forge Master count",
+       "box": [
+        74.0,
+        57.0,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "18"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Bound in Union",
+     "box": [
+      7.0,
+      396.0,
+      216.0,
+      75.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_bound_in_union",
+       "box": [
+        10.0,
+        13.5,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.bound_in_union",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Bound in Union hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        59.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Bound in Union name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_bound_in_union"
+      },
+      {
+       "name": "Bound in Union bar",
+       "box": [
+        74.0,
+        31.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Bound in Union bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bound in Union count",
+       "box": [
+        74.0,
+        47.5,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "6"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Unscathed",
+     "box": [
+      233.0,
+      7.0,
+      216.0,
+      75.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_unscathed",
+       "box": [
+        10.0,
+        13.5,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.unscathed",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Unscathed hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        59.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Unscathed name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_unscathed"
+      },
+      {
+       "name": "Unscathed bar",
+       "box": [
+        74.0,
+        31.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Unscathed bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Unscathed count",
+       "box": [
+        74.0,
+        47.5,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "1"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row All Six Ablaze",
+     "box": [
+      233.0,
+      90.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_all_six_ablaze",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.all_six_ablaze",
+       "icon_h": 48.0
+      },
+      {
+       "name": "All Six Ablaze hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "All Six Ablaze name",
+       "box": [
+        74.0,
+        17.5,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_all_six_ablaze"
+      },
+      {
+       "name": "All Six Ablaze bar",
+       "box": [
+        74.0,
+        41.0,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "All Six Ablaze bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "All Six Ablaze count",
+       "box": [
+        74.0,
+        57.0,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "6"
+       }
+      }
+     ]
+    },
+    {
+     "name": "row Slayer of Hosts",
+     "box": [
+      233.0,
+      192.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_slayer_of_hosts",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.slayer_of_hosts",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Slayer of Hosts hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Slayer of Hosts name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        19.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_slayer_of_hosts"
+      },
+      {
+       "name": "Slayer of Hosts bar",
+       "box": [
+        74.0,
+        31.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Slayer of Hosts bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Slayer of Hosts count",
+       "box": [
+        74.0,
+        47.5,
+        132.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "250,000"
+       },
+       "valign": "top"
+      }
+     ]
+    },
+    {
+     "name": "row Keeper of the Bestiary",
+     "box": [
+      233.0,
+      294.0,
+      216.0,
+      94.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_keeper_of_the_bestiary",
+       "box": [
+        10.0,
+        23.0,
+        48.0,
+        48.0
+       ],
+       "icon": "icon.achievement.keeper_of_the_bestiary",
+       "icon_h": 48.0
+      },
+      {
+       "name": "Keeper of the Bestiary hairline",
+       "box": [
+        65.5,
+        8.0,
+        1.0,
+        78.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Keeper of the Bestiary name",
+       "box": [
+        74.0,
+        8.0,
+        132.0,
+        38.5
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_keeper_of_the_bestiary"
+      },
+      {
+       "name": "Keeper of the Bestiary bar",
+       "box": [
+        74.0,
+        50.5,
+        132.0,
+        12.0
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Keeper of the Bestiary bar fill",
+         "box": [
+          0.0,
+          0.0,
+          132.0,
+          12.0
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Keeper of the Bestiary count",
+       "box": [
+        74.0,
+        66.5,
+        132.0,
+        19.5
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words",
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "176"
+       }
+      }
+     ]
+    }
+   ],
+   "note": "FOOT ROSE 4.5: at the list's first place the foot of this window would show a sliver of a line of words (some of its ink, under half of its capitals): it stands 4.5 higher than its room (245) at every place of the list; the band under it is bare floor (the lead, Dec 1, 9:41 PM MT)"
+  },
+  {
+   "name": "count",
+   "box": [
+    472.0,
+    72.0,
+    72.0,
+    28.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.achievements.count",
+   "vars": {
+    "granted": "0",
+    "total": "9"
+   }
+  }
+ ]
+}

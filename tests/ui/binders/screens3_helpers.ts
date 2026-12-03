@@ -1,0 +1,72 @@
+// What the tests of the screens of package G3 share: every carried file of a screen's folder, the binder run
+// over a copy of one, what an element says, and the screen composed in the four judged windows.
+// No number of the game is typed: every expectation is read from the data or from the file as carried.
+import { readdirSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import showcase from '../../../config/showcase.json';
+import { each } from '../../../src/ui/bind';
+import type { Binder } from '../../../src/ui/bind';
+import { compose } from '../../../src/ui/compose';
+import type { Composed } from '../../../src/ui/compose';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import type { State } from '../../../src/sim/contract/index';
+import { layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
+import { hasWords, nameOf, words } from '../../../src/ui/words';
+
+export const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
+export const TEXT_SIZES = ['', '_t125', '_t150'] as const;
+const windows = showcase.windows as unknown as Record<string, { width: number; height: number }>;
+/** The four judged windows (config/showcase.json; the window rule LR515). */
+export const WINDOWS = Object.keys(windows).filter((name) => typeof windows[name] === 'object');
+
+/** A carried file, with where it stands: its moment, its family and its text size. */
+export interface Carried { moment: string; family: string; size: string; file: LayoutFile }
+const folder = (screen: string): string => fileURLToPath(new URL(`../../../src/ui/layouts/${screen}/`, import.meta.url));
+const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);
+
+/** Every file of a screen's folder, as carried. */
+export function everyFile(screen: string): Carried[] {
+  return readdirSync(folder(screen)).sort().map((name) => {
+    const m = NAME.exec(name);
+    if (m === null) throw new Error(`"${name}" of ${screen} is not a file of a moment, a family and a text size`);
+    return { moment: m[1]!, family: m[2]!, size: m[3] ?? '', file: JSON.parse(readFileSync(`${folder(screen)}${name}`, 'utf8')) as LayoutFile };
+  });
+}
+export const momentsOf = (screen: string): string[] => [...new Set(everyFile(screen).map((c) => c.moment))];
+export const fileOf = (screen: string, moment: string, family: string = FAMILIES[0], size = ''): LayoutFile =>
+  JSON.parse(readFileSync(`${folder(screen)}${moment}_${family}${size}.json`, 'utf8')) as LayoutFile;
+
+/** A copy of a file's elements with the binder's content. */
+export function boundBy(bind: Binder, screen: string, file: LayoutFile, state: State | null = null): LayoutElement[] {
+  const elements = structuredClone(file.elements);
+  bind(elements, { screen, state, ui: freshRunUi(), file });
+  return elements;
+}
+/** What an element says. */
+export const said = (el: LayoutElement): string => (el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : el.text ?? '');
+/** The elements that show: none under a hidden one. */
+export function* showing(elements: LayoutElement[]): Generator<LayoutElement> {
+  for (const el of elements) { if (el.hidden === true) continue; yield el; if (el.children) yield* showing(el.children); }
+}
+/** The text keys of a tree that the data does not hold, and the blanks a shown line leaves open. */
+export function wordFaults(elements: LayoutElement[]): string[] {
+  const out: string[] = [];
+  for (const el of showing(elements)) {
+    if (el.text_key === undefined) continue;
+    if (!hasWords(el.text_key)) out.push(`${el.name}: no words for ${el.text_key}`);
+    else if (/\{\w+\}/.test(words(el.text_key, el.vars))) out.push(`${el.name}: ${words(el.text_key, el.vars)}`);
+  }
+  return out;
+}
+export const keysOf = (elements: LayoutElement[]): Set<string> => new Set([...each(elements)].flatMap((el) => (el.text_key === undefined ? [] : [el.text_key])));
+
+/** A screen's moment composed in one of the four judged windows, with the binder's content: as the page composes it. */
+export function inWindow(bind: Binder, screen: string, moment: string, window: string, state: State | null = null): Composed | null {
+  const win = referenceWindow(window, windows[window]!);
+  const lay = layoutWindow(win);
+  let file: LayoutFile;
+  try { file = fileOf(screen, moment, lay.family); } catch { return null; }
+  const laid: LayoutFile = { ...file, elements: boundBy(bind, screen, file, state) };
+  return compose(laid, lay, { overScene: state !== null, words, nameOf, deviceScale: win.deviceScale });
+}

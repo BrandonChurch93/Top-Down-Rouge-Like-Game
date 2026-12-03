@@ -1,0 +1,1824 @@
+{
+ "screen": "Codex: Achievements, one_done",
+ "screen_id": "codex_achievements",
+ "shape": "computer",
+ "proposals": [
+  "The nine tasks stand in the order of the painted Round 6 list (Dawnbringer first), not the catalogue's. Why: the tasks a new save moves first stand first.",
+  "A finished task: the bar full in gold, a tick before the count, and the gold DONE badge astride the foot of the prize's tile, where the padlock stood. Every tile keeps the badge's room, so no word moves when a task is done (G2R-9 (2)). Why: one look tells done from not done without a claim button (M73).",
+  "A count no checked save states is a dash and an empty bar (rule FX); the painted Round 6 rows wrote 0.",
+  "The row keeps the painted order of its columns where every word holds whole: the reward at the right on the upright phone and the computer, under the tile on the iPad. Where a word does not hold, the next form: the reward under the tile, then the tile and the reward under the words. Why: the type does not give way (RULINGS-3 T1)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    48.0,
+    48.0,
+    507.0,
+    128.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    68.0,
+    74.0,
+    76.0,
+    76.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 38.0
+  },
+  {
+   "name": "header seal",
+   "box": [
+    164.0,
+    62.0,
+    100.0,
+    100.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      26.0,
+      25.0,
+      48.0,
+      50.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    275.0,
+    69.0,
+    254.0,
+    86.5
+   ],
+   "style": "title",
+   "size": 72.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    575.0,
+    74.5,
+    976.0,
+    75.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      283.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 3, each tab as wide as its word asks (the same room beside each label); every label 38 px on one line; 42.5 px or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      294.5,
+      0.0,
+      275.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      580.5,
+      0.0,
+      395.5,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    1571.0,
+    73.0,
+    301.0,
+    78.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 61.0,
+   "gap": 5.5,
+   "pad": [
+    29.5,
+    29.5
+   ],
+   "style": "number_gold",
+   "size": 46,
+   "scales": true,
+   "text": "4,825",
+   "free": true
+  },
+  {
+   "name": "tasks panel",
+   "box": [
+    48.0,
+    218.5,
+    1824.0,
+    813.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "tasks",
+   "clip": "y",
+   "box": [
+    76.0,
+    250.0,
+    1768.0,
+    754.0
+   ],
+   "content_h": 1905.5,
+   "children": [
+    {
+     "name": "row Dawnbringer",
+     "box": [
+      0.0,
+      0.0,
+      862.0,
+      335.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_dawnbringer",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.dawnbringer",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Dawnbringer hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        111.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Dawnbringer words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_dawnbringer"
+      },
+      {
+       "name": "Dawnbringer words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_dawnbringer.task",
+       "vars": {
+        "count": "80"
+       }
+      },
+      {
+       "name": "tile Dawnbringer prize armour_crowned_marshal",
+       "box": [
+        51.0,
+        133.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Dawnbringer prize armour_crowned_marshal picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_crowned_marshal.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Dawnbringer prize armour_crowned_marshal padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "Dawnbringer bar",
+       "box": [
+        211.0,
+        133.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Dawnbringer bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.1125
+        }
+       ]
+      },
+      {
+       "name": "Dawnbringer count",
+       "box": [
+        283.0,
+        133.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "9",
+        "count": "80"
+       }
+      },
+      {
+       "name": "Dawnbringer reward label",
+       "box": [
+        211.0,
+        203.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Dawnbringer reward",
+       "box": [
+        211.0,
+        250.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_crowned_marshal"
+      }
+     ]
+    },
+    {
+     "name": "row Rider of Every Beast",
+     "box": [
+      0.0,
+      357.0,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_rider_of_every_beast",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.rider_of_every_beast",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Rider of Every Beast hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        154.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Rider of Every Beast words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_rider_of_every_beast"
+      },
+      {
+       "name": "Rider of Every Beast words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        86.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_rider_of_every_beast.task",
+       "vars": {
+        "count": "9"
+       }
+      },
+      {
+       "name": "tile Rider of Every Beast prize armour_gravewarden",
+       "box": [
+        51.0,
+        176.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Rider of Every Beast prize armour_gravewarden picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_gravewarden.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Rider of Every Beast prize armour_gravewarden padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "Rider of Every Beast bar",
+       "box": [
+        211.0,
+        176.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Rider of Every Beast bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Rider of Every Beast count",
+       "box": [
+        283.0,
+        176.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "0",
+        "count": "9"
+       }
+      },
+      {
+       "name": "Rider of Every Beast reward label",
+       "box": [
+        211.0,
+        246.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Rider of Every Beast reward",
+       "box": [
+        211.0,
+        293.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_gravewarden"
+      }
+     ]
+    },
+    {
+     "name": "row Unbroken Oath",
+     "box": [
+      0.0,
+      761.5,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_unbroken_oath",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.unbroken_oath",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Unbroken Oath hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        154.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Unbroken Oath words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_unbroken_oath"
+      },
+      {
+       "name": "Unbroken Oath words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        86.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_unbroken_oath.task",
+       "vars": {
+        "count": "8"
+       }
+      },
+      {
+       "name": "tile Unbroken Oath prize dye_obsidian_ember",
+       "box": [
+        51.0,
+        176.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Unbroken Oath prize dye_obsidian_ember picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/dye_obsidian_ember.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Unbroken Oath prize dye_obsidian_ember padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "PLACEHOLDER ART OWED: swatch dye_obsidian_ember",
+       "box": [
+        118.0,
+        182.0,
+        36.0,
+        36.0
+       ],
+       "fill": "rgba(120,40,160,.35)",
+       "stroke": "rgba(200,120,255,.9)",
+       "stroke_w": 1,
+       "bleed": true
+      },
+      {
+       "name": "Unbroken Oath bar",
+       "box": [
+        211.0,
+        176.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Unbroken Oath bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Unbroken Oath count",
+       "box": [
+        283.0,
+        176.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "0",
+        "count": "8"
+       }
+      },
+      {
+       "name": "Unbroken Oath reward label",
+       "box": [
+        211.0,
+        246.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Unbroken Oath reward",
+       "box": [
+        211.0,
+        293.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "dye_obsidian_ember"
+      }
+     ]
+    },
+    {
+     "name": "row Forge Master",
+     "box": [
+      0.0,
+      1166.0,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_forge_master",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.forge_master",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Forge Master hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        111.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Forge Master words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_forge_master"
+      },
+      {
+       "name": "Forge Master words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_forge_master.task",
+       "vars": {
+        "count": "18"
+       }
+      },
+      {
+       "name": "tile Forge Master prize armour_crown_of_swords",
+       "box": [
+        51.0,
+        133.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Forge Master prize armour_crown_of_swords picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_crown_of_swords.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Forge Master prize armour_crown_of_swords padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "Forge Master bar",
+       "box": [
+        211.0,
+        133.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Forge Master bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Forge Master count",
+       "box": [
+        283.0,
+        133.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "18"
+       }
+      },
+      {
+       "name": "Forge Master reward label",
+       "box": [
+        211.0,
+        203.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Forge Master reward",
+       "box": [
+        211.0,
+        250.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_crown_of_swords"
+      }
+     ]
+    },
+    {
+     "name": "row Bound in Union",
+     "box": [
+      0.0,
+      1570.5,
+      862.0,
+      335.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_bound_in_union",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.bound_in_union",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Bound in Union hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        111.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Bound in Union words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_bound_in_union"
+      },
+      {
+       "name": "Bound in Union words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_bound_in_union.task",
+       "vars": {
+        "count": "6"
+       }
+      },
+      {
+       "name": "tile Bound in Union prize armour_sunward_paladin",
+       "box": [
+        51.0,
+        133.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Bound in Union prize armour_sunward_paladin picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_sunward_paladin.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Bound in Union prize armour_sunward_paladin padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "Bound in Union bar",
+       "box": [
+        211.0,
+        133.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Bound in Union bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Bound in Union count",
+       "box": [
+        283.0,
+        133.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "6"
+       }
+      },
+      {
+       "name": "Bound in Union reward label",
+       "box": [
+        211.0,
+        203.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Bound in Union reward",
+       "box": [
+        211.0,
+        250.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_sunward_paladin"
+      }
+     ]
+    },
+    {
+     "name": "row Unscathed",
+     "box": [
+      882.0,
+      0.0,
+      862.0,
+      335.0
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_unscathed",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.unscathed",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Unscathed hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        111.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Unscathed words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_unscathed"
+      },
+      {
+       "name": "Unscathed words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_unscathed.task"
+      },
+      {
+       "name": "tile Unscathed prize armour_winged_helm",
+       "box": [
+        51.0,
+        133.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Unscathed prize armour_winged_helm picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_winged_helm.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Unscathed done",
+       "box": [
+        20.0,
+        210.5,
+        171.0,
+        54.0
+       ],
+       "part": "badge",
+       "state": "gold",
+       "style": "ink_tag",
+       "size": 26,
+       "scales": true,
+       "text_key": "menu.achievements.done"
+      },
+      {
+       "name": "Unscathed bar",
+       "box": [
+        211.0,
+        133.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Unscathed bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 1.0
+        }
+       ]
+      },
+      {
+       "name": "Unscathed count",
+       "box": [
+        283.0,
+        133.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.tick.dark",
+       "icon_h": 46.5,
+       "gap": 11,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "1",
+        "count": "1"
+       }
+      },
+      {
+       "name": "Unscathed reward label",
+       "box": [
+        211.0,
+        203.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Unscathed reward",
+       "box": [
+        211.0,
+        250.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_winged_helm"
+      }
+     ]
+    },
+    {
+     "name": "row All Six Ablaze",
+     "box": [
+      882.0,
+      357.0,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_all_six_ablaze",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.all_six_ablaze",
+       "icon_h": 76.0
+      },
+      {
+       "name": "All Six Ablaze hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        154.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "All Six Ablaze words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_all_six_ablaze"
+      },
+      {
+       "name": "All Six Ablaze words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        86.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_all_six_ablaze.task",
+       "vars": {
+        "count": "6"
+       }
+      },
+      {
+       "name": "tile All Six Ablaze prize armour_dragonslayer",
+       "box": [
+        51.0,
+        176.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "All Six Ablaze prize armour_dragonslayer picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/armour_dragonslayer.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "All Six Ablaze prize armour_dragonslayer padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "All Six Ablaze bar",
+       "box": [
+        211.0,
+        176.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "All Six Ablaze bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "All Six Ablaze count",
+       "box": [
+        283.0,
+        176.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "6"
+       }
+      },
+      {
+       "name": "All Six Ablaze reward label",
+       "box": [
+        211.0,
+        246.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "All Six Ablaze reward",
+       "box": [
+        211.0,
+        293.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "armour_dragonslayer"
+      }
+     ]
+    },
+    {
+     "name": "row Slayer of Hosts",
+     "box": [
+      882.0,
+      761.5,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_slayer_of_hosts",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.slayer_of_hosts",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Slayer of Hosts hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        111.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Slayer of Hosts words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_slayer_of_hosts"
+      },
+      {
+       "name": "Slayer of Hosts words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_slayer_of_hosts.task",
+       "vars": {
+        "count": "250,000"
+       }
+      },
+      {
+       "name": "tile Slayer of Hosts prize dye_galaxy",
+       "box": [
+        51.0,
+        133.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Slayer of Hosts prize dye_galaxy picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/dye_galaxy.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Slayer of Hosts prize dye_galaxy padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "PLACEHOLDER ART OWED: swatch dye_galaxy",
+       "box": [
+        118.0,
+        139.0,
+        36.0,
+        36.0
+       ],
+       "fill": "rgba(120,40,160,.35)",
+       "stroke": "rgba(200,120,255,.9)",
+       "stroke_w": 1,
+       "bleed": true
+      },
+      {
+       "name": "Slayer of Hosts bar",
+       "box": [
+        211.0,
+        133.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Slayer of Hosts bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Slayer of Hosts count",
+       "box": [
+        283.0,
+        133.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "250,000"
+       }
+      },
+      {
+       "name": "Slayer of Hosts reward label",
+       "box": [
+        211.0,
+        203.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Slayer of Hosts reward",
+       "box": [
+        211.0,
+        250.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "dye_galaxy"
+      }
+     ]
+    },
+    {
+     "name": "row Keeper of the Bestiary",
+     "box": [
+      882.0,
+      1166.0,
+      862.0,
+      382.5
+     ],
+     "role": "read",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "emblem achievement_keeper_of_the_bestiary",
+       "box": [
+        20.0,
+        11.0,
+        76.0,
+        76.0
+       ],
+       "icon": "icon.achievement.keeper_of_the_bestiary",
+       "icon_h": 76.0
+      },
+      {
+       "name": "Keeper of the Bestiary hairline",
+       "box": [
+        106.5,
+        11.0,
+        1.0,
+        154.5
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Keeper of the Bestiary words 1",
+       "box": [
+        118.0,
+        11.0,
+        724.0,
+        68.5
+       ],
+       "style": "item_name",
+       "size": 42,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "achievement_keeper_of_the_bestiary"
+      },
+      {
+       "name": "Keeper of the Bestiary words 2",
+       "box": [
+        118.0,
+        79.5,
+        724.0,
+        86.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 4,
+       "line_height": 1.1,
+       "text_key": "achievement.achievement_keeper_of_the_bestiary.task",
+       "vars": {
+        "count": "176"
+       }
+      },
+      {
+       "name": "tile Keeper of the Bestiary prize dye_many_coloured",
+       "box": [
+        51.0,
+        176.5,
+        108.5,
+        104.0
+       ],
+       "part": "well.art.locked",
+       "children": [
+        {
+         "name": "Keeper of the Bestiary prize dye_many_coloured picture",
+         "box": [
+          8.0,
+          8.0,
+          92.5,
+          88.0
+         ],
+         "picture": "art/cache/dye_many_coloured.webp",
+         "fit": "contain"
+        },
+        {
+         "name": "Keeper of the Bestiary prize dye_many_coloured padlock",
+         "box": [
+          45.0,
+          77.5,
+          18.5,
+          18.5
+         ],
+         "icon": "icon.padlock",
+         "icon_h": 18.5
+        }
+       ]
+      },
+      {
+       "name": "PLACEHOLDER ART OWED: swatch dye_many_coloured",
+       "box": [
+        118.0,
+        182.0,
+        36.0,
+        36.0
+       ],
+       "fill": "rgba(120,40,160,.35)",
+       "stroke": "rgba(200,120,255,.9)",
+       "stroke_w": 1,
+       "bleed": true
+      },
+      {
+       "name": "Keeper of the Bestiary bar",
+       "box": [
+        211.0,
+        176.5,
+        631.0,
+        64.5
+       ],
+       "role": "read",
+       "part": "bar.groove.track",
+       "children": [
+        {
+         "name": "Keeper of the Bestiary bar fill",
+         "box": [
+          0.0,
+          0.0,
+          631.0,
+          64.5
+         ],
+         "part": "bar.fill.gold",
+         "well": true,
+         "amount": 0.0
+        }
+       ]
+      },
+      {
+       "name": "Keeper of the Bestiary count",
+       "box": [
+        283.0,
+        176.5,
+        487.5,
+        64.5
+       ],
+       "style": "hud_clock_outline",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.achievements.progress",
+       "vars": {
+        "done": "–",
+        "count": "176"
+       }
+      },
+      {
+       "name": "Keeper of the Bestiary reward label",
+       "box": [
+        211.0,
+        246.5,
+        631.0,
+        47.0
+       ],
+       "style": "small_gold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.achievements.reward_label"
+      },
+      {
+       "name": "Keeper of the Bestiary reward",
+       "box": [
+        211.0,
+        293.5,
+        631.0,
+        43.0
+       ],
+       "style": "small_bold",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 3,
+       "line_height": 1.1,
+       "name_id": "dye_many_coloured"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "box": [
+    1660.0,
+    187.0,
+    184.0,
+    63.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 34,
+   "scales": true,
+   "text_key": "menu.achievements.count",
+   "vars": {
+    "granted": "1",
+    "total": "9"
+   }
+  }
+ ]
+}
