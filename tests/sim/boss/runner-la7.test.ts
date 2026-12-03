@@ -466,8 +466,9 @@ describe('Pin the Shadow, the stronger form and the role (LA7 l.199)', () => {
   });
 });
 
-describe('Pin the Shadow, while the data names no length of the head', () => {
-  if (unnamed(HEAD)) {
+// Declared only while the data names no length of the head: a suite with no test in it fails the run.
+if (unnamed(HEAD)) {
+  describe('Pin the Shadow, while the data names no length of the head', () => {
     it.todo('by the plan\'s own number: horsethief.shadow_head_L (l.193 "its head, the last 1.0 L"), asked of the data agent; the tests above run on it from the data set that names it');
 
     it('while the data holds no name for the head no shadow stretches and no rest is held: the fight is the role\'s own', () => {
@@ -481,5 +482,5 @@ describe('Pin the Shadow, while the data names no length of the head', () => {
         return own(f).loop >= 2;
       }, 'two loops');
     });
-  }
-});
+  });
+}
