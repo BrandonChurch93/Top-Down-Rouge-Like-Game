@@ -13,7 +13,7 @@
       "ready": false,
       "pictures": 0,
       "parts": 295,
-      "standIns": 29,
+      "standIns": 22,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (404). Run: npm run art",
         "la1: The pack /no-such-assets/la1/pack.json did not load (404). Run: npm run art"
@@ -49,7 +49,7 @@
     "pool": 295,
     "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 32,
+    "standIns": 25,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -75,14 +75,7 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.number"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -96,7 +89,7 @@
     "pool": 360,
     "dynamicShapes": 1,
     "pictures": 359,
-    "standIns": 16,
+    "standIns": 7,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
@@ -104,16 +97,7 @@
       "level.elite.going",
       "level.shot",
       "level.weapon.trace",
-      "level.weapon.spark",
-      "level.guard.spark",
-      "level.ring",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.ring"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
