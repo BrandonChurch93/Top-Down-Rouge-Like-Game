@@ -5,9 +5,10 @@
 // opens; no chest drops, and a ground chest is left as it lies, to pay its base gold only (exact-rules F1, J7).
 // Every expected number is read from the settings.
 import { describe, expect, it } from 'vitest';
-import { hashState, takeId } from '../../../src/sim/contract/index';
+import { enemyById, hashState, noteDeparture, takeId } from '../../../src/sim/contract/index';
+import type { SettingName } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
-import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, rideRound, tick, ticks, untilPhase, warn } from './helpers';
+import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, planNumber, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** The middle boss in its fight, with the rider in the Hook's range. */
@@ -70,15 +71,27 @@ describe('damage to the boss', () => {
     expect(order.lastIndexOf('enemyHit')).toBeLessThan(order.indexOf('bossKilled'));
   });
 
-  it('counts one kill effect for every boss_kill_proc_every_share of its health taken', () => {
-    const f = middle();
-    const b = bossBody(f);
-    const share = f.data.number('boss_kill_proc_every_share');
-    expect(own(f).killProcs).toBe(0);
-    hit(f, b.maxHp * share * (2 + 1 / 2));
-    expect(own(f).killProcs).toBe(2);
-    hit(f, b.maxHp * share);
-    expect(own(f).killProcs).toBe(3);
+  it('every mark it lays holds the damage of its class on this level before armour (Hazard.raw), and nothing in its bag', () => {
+    for (const fight of [0, 1]) {
+      const f = bossFixture();
+      const n = f.data.number;
+      const { land, level } = f.state.meta.level;
+      const steps = (1 + n('level_dmg_step') * (level - 1)) * (1 + n('land_dmg_step') * (land - 1));
+      enter(f, fight);
+      rideRound(f, hookMeasure('When', 'L') / 2, Math.PI);
+      const seen = new Set<string>();
+      // Through one whole loop: every attack of the fight.
+      until(f, () => {
+        for (const h of f.state.hazards) {
+          if (h.owner !== 'boss') continue;
+          seen.add(h.attack);
+          expect(h.raw).toBe(n(h.class.toLowerCase() as SettingName) * steps);
+          expect(h.own).toEqual({});
+        }
+        return own(f).loop > 0;
+      }, 'the second loop');
+      expect(seen.size).toBeGreaterThan(1);
+    }
   });
 });
 
@@ -122,11 +135,52 @@ describe('the death of the middle boss', () => {
     const f = middle();
     untilPhase(f, 'strike', 'warcry');
     const helpers = f.state.enemies.filter((e) => e.form === 'helper').map((e) => e.id);
-    expect(helpers.length).toBe(f.data.number('boss_helper_cap'));
+    expect(helpers.length).toBe(planNumber('giant.warcry.helper_cap'));
     const b = bossBody(f);
     hit(f, b.maxHp);
     expect(f.calls.removed.filter((r) => r.how === 'faded').map((r) => r.id)).toEqual(helpers);
     expect(f.calls.killed).toEqual([{ id: b.id, weapon: TEST_WEAPON }]);
+  });
+
+  it('leaves its record in state.departed, once, with the credit of a kill and the weapon; each helper removed with it leaves one with no credit', () => {
+    const f = middle();
+    untilPhase(f, 'strike', 'warcry');
+    const helpers = f.state.enemies.filter((e) => e.form === 'helper');
+    expect(helpers.length).toBeGreaterThan(0);
+    const b = bossBody(f);
+    const pos = { ...b.pos };
+    hit(f, b.maxHp);
+    const tick = f.state.clock.tick;
+    // objectContaining: the contract's record may carry more than these (revision 1 credit adds `helper`).
+    expect(f.state.departed.filter((d) => d.enemyId === b.id)).toEqual([
+      expect.objectContaining({ enemyId: b.id, body: b.body, form: b.form, owner: 'boss', tick, credit: true, weapon: TEST_WEAPON, pos }),
+    ]);
+    for (const h of helpers) {
+      expect(f.state.departed.filter((d) => d.enemyId === h.id)).toEqual([
+        expect.objectContaining({ enemyId: h.id, body: h.body, form: 'helper', owner: h.owner, tick, credit: false, weapon: null, pos: { ...h.pos } }),
+      ]);
+    }
+    expect(f.state.departed.length).toBe(helpers.length + 1);
+  });
+
+  it('a body that enemies.kill or enemies.remove has noted already is not noted again', () => {
+    const f = middle();
+    untilPhase(f, 'strike', 'warcry');
+    const b = bossBody(f);
+    // The real enemies module notes a body in kill and in remove (the contract's revision 1): as it would.
+    const { kill, remove } = f.ctx.modules.enemies;
+    f.ctx.modules.enemies.kill = (state, ctx, id, weapon) => {
+      noteDeparture(state, enemyById(state, id)!, true, weapon);
+      kill(state, ctx, id, weapon);
+    };
+    f.ctx.modules.enemies.remove = (state, ctx, id, how) => {
+      noteDeparture(state, enemyById(state, id)!, false, null);
+      remove(state, ctx, id, how);
+    };
+    const bodies = f.state.enemies.filter((e) => !e.gone).length;
+    hit(f, b.maxHp);
+    expect(f.state.departed.length).toBe(bodies);
+    expect(new Set(f.state.departed.map((d) => d.enemyId)).size).toBe(bodies);
   });
 
   it('the waves go on: director.resume once, the clock released, the fight closed and noted as done', () => {
@@ -168,6 +222,16 @@ describe('the death of the last boss', () => {
     enter(f, 1);
     return f;
   }
+
+  it('leaves its record in state.departed, once, with the credit of a kill and the weapon', () => {
+    const f = last();
+    const b = bossBody(f);
+    const pos = { ...b.pos };
+    hit(f, b.maxHp);
+    expect(f.state.departed).toEqual([
+      expect.objectContaining({ enemyId: b.id, body: b.body, form: b.form, owner: 'boss', tick: f.state.clock.tick, credit: true, weapon: TEST_WEAPON, pos }),
+    ]);
+  });
 
   it('the kill marks Clear at the hit: clock.held is cleared, and every mark and strike of the boss is spent before enemy damage', () => {
     const f = last();

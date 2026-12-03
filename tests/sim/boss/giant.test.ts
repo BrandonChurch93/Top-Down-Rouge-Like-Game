@@ -151,12 +151,12 @@ describe('Warcry Rally (card G1)', () => {
     expect(h.phase).toBe('spent');
   });
 
-  it('calls its own regular kind up to boss_helper_cap, through enemies.spawn, at marks on the ring wall clear of the rider', () => {
+  it('calls its own regular kind up to the cap of card G1, through enemies.spawn, at marks on the ring wall clear of the rider', () => {
     const f = giantInRange();
     untilPhase(f, 'tell', 'warcry');
     expect(f.calls.spawned).toEqual([]);
     untilPhase(f, 'strike', 'warcry');
-    const cap = f.data.number('boss_helper_cap');
+    const cap = planNumber('giant.warcry.helper_cap');
     const ring = f.state.boss!.ring!;
     expect(f.calls.spawned.length).toBe(cap);
     const swarmer = bodyOfBehaviour(f.state.meta.level.land, 'Swarmer');
@@ -188,7 +188,7 @@ describe('Warcry Rally (card G1)', () => {
   it('the next cry only fills the places of the helpers that are gone', () => {
     const f = giantInRange();
     untilPhase(f, 'strike', 'warcry');
-    const cap = f.data.number('boss_helper_cap');
+    const cap = planNumber('giant.warcry.helper_cap');
     const helpers = f.state.enemies.filter((e) => e.form === 'helper');
     // The rider kills two of them (the stub of the enemies marks a body gone).
     helpers[0]!.gone = true;
@@ -205,7 +205,7 @@ describe('Warcry Rally (card G1)', () => {
     const mark = own(f).marks[0]!;
     rideTo(f, { x: mark.x, y: mark.y });
     untilPhase(f, 'strike', 'warcry');
-    expect(f.calls.spawned.length).toBe(f.data.number('boss_helper_cap') - 1);
+    expect(f.calls.spawned.length).toBe(planNumber('giant.warcry.helper_cap') - 1);
     for (const s of f.calls.spawned) expect(Math.hypot(s.pos.x - mark.x, s.pos.y - mark.y)).toBeGreaterThanOrEqual(f.data.number('boss_helper_clearance_L'));
   });
 });

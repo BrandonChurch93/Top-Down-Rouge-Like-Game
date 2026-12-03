@@ -2,11 +2,12 @@
 // game-plan/GAME-PLAN-exact-rules.md, section J, the chest counts over many seeds by chest_odds, and the first
 // chest of a first run. Every expected number is read from the data or from the plan's own text; none is typed.
 import { describe, expect, it } from 'vitest';
-import { catalogue, fusions, gamblersBonesChestShift, levels, settingNumber, settingNumbers, settings } from '../../../src/data/index';
-import type { ChestPlace, DataId, GroundChest, Recipe, State } from '../../../src/sim/contract/index';
+import { bossChestOddsFromLevel, catalogue, fusions, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../../src/data/index';
+import { levelId } from '../../../src/sim/contract/index';
+import type { ChestPlace, DataId, GroundChest, InputEvent, Recipe, State } from '../../../src/sim/contract/index';
 import { poolOf } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS, baseOf, partnerRelic } from '../../../src/sim/cards/pool';
-import { dropOdds } from '../../../src/sim/chests/index';
+import { dreadRunner, dropOdds, warOdds } from '../../../src/sim/chests/index';
 import { answer, cap, carry, chestOf, firstRank, fullBuild, handOf, numbersIn, openQueued, resume, rig, slotOfItem, worked } from '../cards/helpers';
 import type { Rig } from '../cards/helpers';
 
@@ -31,9 +32,18 @@ function dropRolled(r: Rig, count: number): GroundChest {
   }
   throw new Error(`No chest rolled ${count}`);
 }
-const open = (r: Rig, chest: GroundChest) => {
+/** Touch a chest and open it: it stands at its reveal (exact-rules D7). */
+const openReveal = (r: Rig, chest: GroundChest) => {
   r.state.field.touchedChests.push(chest.id);
   r.ctx.modules.chests.open(r.state, r.ctx, chest.id);
+  expect(chestOf(r.state).stage).toBe('reveal');
+  return chestOf(r.state);
+};
+/** Open a chest and skip its reveal: it stands at its first decision, the guard started anew. */
+const open = (r: Rig, chest: GroundChest) => {
+  openReveal(r, chest);
+  answer(r, { type: 'skip' });
+  expect(chestOf(r.state).stage).not.toBe('reveal');
   return chestOf(r.state);
 };
 const ranksOf = (state: State) => Object.fromEntries([...state.build.weapons, ...state.build.relics].map((s) => [s.item, s.rank]));
@@ -83,10 +93,10 @@ describe('the drop of a chest (exact-rules D1)', () => {
     expect(counts(COUNTS.length)).toEqual(counts(COUNTS.length));
   });
 
-  it('a middle boss uses boss_chest_odds_from_level5 from the level its name ends with, chest_odds before; an elite always chest_odds', () => {
+  it('a middle boss uses boss_chest_odds_from_level5 from the level the view of the data gives, chest_odds before; an elite always chest_odds', () => {
     const boss = Object.entries(settings.boss_chest_odds_from_level5.value as Record<string, number>).map(([count, points]) => ({ count: Number(count), points })).sort((a, b) => a.count - b.count);
     expect(boss).not.toEqual(odds);
-    const from = numbersIn('boss_chest_odds_from_level5')[0]!;
+    const from = bossChestOddsFromLevel();
     const r = rig();
     const seenLevels = levels[0]!.levels.map((l) => l.level);
     expect(seenLevels).toContain(from);
@@ -430,6 +440,160 @@ describe('the choice, the Redraw and the guard (exact-rules D3, D6, D7; LR359)',
     Object.assign(r.state, structuredClone(before), { draws: structuredClone(draws) });
     expect(open(r, r.state.field.chests.find((c) => c.id === chest.id)!)).toEqual(first);
     expect(r.state.draws).toEqual(draws);
+  });
+});
+
+describe('the reveal (exact-rules D7; the contract\'s revision 1)', () => {
+  const press = (r: Rig, input: Record<string, unknown>) => r.ctx.modules.chests.overlayInput(r.state, r.ctx, { ...input, tick: r.state.clock.tick } as unknown as InputEvent);
+  const delayOf = (r: Rig) => r.ctx.ticks(settingNumber('card_input_delay_s'));
+
+  it('the data\'s Quick Chests is off, so a chest opens at its reveal, the first chest of a first run too', () => {
+    expect(settingFlag('quick_chests')).toBe(false);
+    for (const start of [{ firstRun: true }, { firstRun: false }]) {
+      const r = rig({ start });
+      carry(r.state, relicA, firstRank());
+      const overlay = openReveal(r, r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'elite'));
+      expect(overlay.inputFrom).toBe(r.state.run.gateTick + delayOf(r));
+      expect(r.ctx.takeEvents().filter((e) => e.type === 'chestOpened').length).toBe(r.state.stats.chests);
+    }
+  });
+
+  it('a press ends it and is used up: it goes to the summary with the places drawn at the opening, and nothing is collected, redrawn or picked', () => {
+    for (const input of [{ type: 'skip' }, { type: 'confirm' }, { type: 'prompt', prompt: 'chestCollect' }, { type: 'prompt', prompt: 'chestRedraw' }, { type: 'prompt', prompt: 'chestChoice', choice: null }]) {
+      const r = rig(later);
+      carry(r.state, r.state.meta.start.loadout.starter, firstRank());
+      carry(r.state, relicA, firstRank());
+      r.state.charges.redraw = settingNumber('chest_redraw_charges');
+      const overlay = openReveal(r, dropRolled(r, COUNTS[COUNTS.length - 1]!));
+      const places = structuredClone(overlay.places);
+      expect(places.length).toBe(overlay.count);
+      const ranks = ranksOf(r.state);
+      const from = overlay.inputFrom;
+      // Inside the delay of the opening the press is not taken.
+      press(r, input);
+      expect(overlay).toMatchObject({ stage: 'reveal', inputFrom: from });
+      // What is no press does not end it.
+      r.state.run.gateTick = from;
+      press(r, { type: 'steer', x: 0, y: 0 });
+      press(r, { type: 'pick', position: 0 });
+      expect(overlay.stage).toBe('reveal');
+      press(r, input);
+      expect(overlay.stage).toBe('summary');
+      // Used up: the decision arms after the whole delay, and the same press again inside it does nothing.
+      expect(overlay.inputFrom).toBe(r.state.run.gateTick + delayOf(r));
+      press(r, input);
+      expect(chestOf(r.state)).toBe(overlay);
+      expect(overlay).toMatchObject({ stage: 'summary', places, redraws: 0 });
+      expect(r.gold).toEqual([]);
+      expect(ranksOf(r.state)).toEqual(ranks);
+      expect(r.state.charges.redraw).toBe(settingNumber('chest_redraw_charges'));
+      expect(r.ctx.takeEvents().filter((e) => e.type === 'chestCollected' || e.type === 'chestRedrawn' || e.type === 'chestChoice')).toEqual([]);
+    }
+  });
+
+  it('with a recipe ready the press goes to the choice and picks nothing, though it names a recipe; the state at the reveal comes back the same from a reload', () => {
+    const r = rig(later);
+    carry(r.state, r.state.meta.start.loadout.starter, firstRank());
+    r.ready.push(...j4Recipes());
+    const overlay = openReveal(r, dropRolled(r, COUNTS[0]!));
+    expect(overlay.choices).toEqual(r.ready.map((recipe) => recipe.into));
+    expect(overlay.places).toEqual([]);
+    const again = resume(r);
+    expect(again.state).toEqual(r.state);
+    answer(r, { type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0]! });
+    expect(overlay).toMatchObject({ stage: 'choice', places: [] });
+    expect(r.applied).toEqual([]);
+    // On the choice and on the summary only the buttons act: a Skip there changes nothing, the guard neither.
+    const from = overlay.inputFrom;
+    answer(r, { type: 'skip' });
+    expect(overlay).toMatchObject({ stage: 'choice', inputFrom: from });
+    answer(r, { type: 'prompt', prompt: 'chestChoice', choice: null });
+    const summary = overlay.inputFrom;
+    answer(r, { type: 'skip' });
+    answer(r, { type: 'confirm' });
+    expect(overlay).toMatchObject({ stage: 'summary', inputFrom: summary });
+    expect(r.gold).toEqual([]);
+  });
+});
+
+describe('the war chest of a caught Runner (exact-rules D1; BALANCE.md l.406)', () => {
+  const war = warChestOdds();
+  const WAR_GOLD = settingNumber('war_chest_gold');
+  /** The levels of the data whose Runner is the stronger one, and those with a Runner that is not. */
+  const runnerLevels = (stronger: boolean) => levels.flatMap((land) => land.levels
+    .filter((level) => level.fights.some((fight) => fight.role === 'Runner') && level.fights.some((fight) => fight.role === 'Runner' && fight.strongerForm) === stronger)
+    .map((level) => levelId({ land: land.number, level: level.level })));
+
+  it('war_chest_odds names counts that chest_odds holds, never the one-place chest, and shares that make a whole', () => {
+    expect(war.length).toBeGreaterThan(1);
+    for (const o of war) expect(COUNTS).toContain(o.items);
+    expect(war.map((o) => o.items)).not.toContain(Math.min(...COUNTS));
+    expect(sum(war.map((o) => o.share))).toBeCloseTo(sum(odds.map((o) => o.points)) / sum(odds.map((o) => o.points)));
+  });
+
+  it('over many war chests of many seeds the counts fall by war_chest_odds; the base gold is the count\'s row of chest_gold and war_chest_gold', () => {
+    const plain = runnerLevels(false);
+    expect(plain.length).toBeGreaterThan(0);
+    const seen: Record<number, number> = {};
+    let n = 0;
+    const each = sum(odds.map((o) => o.points)) * COUNTS.length;
+    for (let seed = 1; seed <= COUNTS.length * COUNTS.length; seed++) {
+      const r = rig({ seed, start: { level: plain[0]! } });
+      expect(dreadRunner(r.state)).toBe(false);
+      for (let i = 0; i < each; i++) {
+        const chest = r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'war');
+        const count = rolled(r.state, chest.id);
+        expect(chest.baseGold).toBe(GOLD[COUNTS.indexOf(count)]! + WAR_GOLD);
+        expect(chest).toMatchObject({ opened: false, touched: false, source: 'war' });
+        seen[count] = (seen[count] ?? 0) + 1;
+        n += 1;
+      }
+      expect(r.ctx.takeEvents().filter((e) => e.type === 'chestDropped' && e.source === 'war').length).toBe(each);
+    }
+    expect(Object.keys(seen).map(Number).sort((a, b) => a - b)).toEqual(war.map((o) => o.items).sort((a, b) => a - b));
+    for (const o of war) {
+      const width = DEVIATIONS * Math.sqrt((o.share * (1 - o.share)) / n);
+      expect(Math.abs(seen[o.items]! / n - o.share)).toBeLessThan(width);
+    }
+  });
+
+  it('Gambler\'s Bones cannot move the Runner\'s roll', () => {
+    const r = rig({ start: { level: runnerLevels(false)[0]! } });
+    const before = warOdds(r.state);
+    const elite = dropOdds(r.state, 'elite');
+    carry(r.state, 'relic_gamblers_bones', cap());
+    expect(dropOdds(r.state, 'elite')).not.toEqual(elite);
+    expect(warOdds(r.state)).toEqual(before);
+    expect(before.map((o) => [o.count, o.points])).toEqual(war.map((o) => [o.items, o.share]));
+  });
+
+  it('the stronger Runner\'s war chest always holds runner.dread_chest, on every level of the data that has one', () => {
+    const dread = runnerLevels(true);
+    expect(dread.length).toBeGreaterThan(0);
+    const DREAD = settingNumber('runner.dread_chest');
+    expect(COUNTS).toContain(DREAD);
+    for (const level of dread) {
+      const r = rig({ start: { level } });
+      expect(dreadRunner(r.state)).toBe(true);
+      for (let i = 0; i < COUNTS.length * COUNTS.length; i++) {
+        const chest = r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'war');
+        expect(rolled(r.state, chest.id)).toBe(DREAD);
+        expect(chest.baseGold).toBe(GOLD[COUNTS.indexOf(DREAD)]! + WAR_GOLD);
+      }
+    }
+  });
+
+  it('a war chest opens as any chest: its count of places at the summary, its stored gold raw to the field at Collect', () => {
+    const r = rig({ ...later, start: { ...later.start, level: runnerLevels(false)[0]! } });
+    carry(r.state, r.state.meta.start.loadout.starter, firstRank());
+    carry(r.state, relicA, firstRank());
+    const chest = r.ctx.modules.chests.drop(r.state, r.ctx, ORIGIN, 'war');
+    const overlay = open(r, chest);
+    expect(overlay.count).toBe(rolled(r.state, chest.id));
+    expect(overlay.places.length).toBe(overlay.count);
+    answer(r, { type: 'prompt', prompt: 'chestCollect' });
+    expect(r.gold[0]).toEqual({ amount: chest.baseGold, line: 'chest_gold' });
+    expect(r.state.run.overlay).toBeNull();
   });
 });
 
