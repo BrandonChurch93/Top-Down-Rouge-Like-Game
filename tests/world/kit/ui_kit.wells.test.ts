@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { BUILT, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+import { BUILT, BUILT_AS, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
 
 type KitRow = { kind?: string; caps?: [number, number]; well?: number[]; original?: string; sha256?: string; turned?: boolean; size?: [number, number]; proposal?: string; status?: string };
 type Part = { file: string; size: [number, number]; kind: string; caps?: [number, number]; turned?: boolean; well?: number[]; well_record?: number[]; well_mask?: string; from: string; asked_by?: string[]; built_into?: string[] };
@@ -263,16 +263,24 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
     expect(BUILT).toContain('knob.round');
     const list = JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).built_from_parts as { built_from: string; thing: string }[];
     const asks = asksOf(ROOT);
+    // KIT 12: the stepper's plate and its two arrows; the list writes an icon by its words (BUILT_AS).
+    for (const name of ['stepper.plate', 'icon.step_left', 'icon.step_right']) expect(BUILT, name).toContain(name);
+    expect(parts['stepper.plate']!.kind).toBe('plate');
+    expect(parts['stepper.plate']!.caps).toEqual(kit['stepper.plate']!.caps);
+    expect(parts['stepper.plate']!.built_into).toEqual(['Stepper']);
+    expect(parts['icon.step_left']!.built_into).toContain('Stepper');
+    expect(parts['icon.step_right']!.built_into).toContain('Stepper');
     for (const name of BUILT) {
-      const into = list.filter((b) => b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+      const word = (BUILT_AS as Record<string, string>)[name] ?? name;
+      const into = list.filter((b) => b.built_from.includes(`\`${word}\``)).map((b) => b.thing).sort();
       expect(into.length, name).toBeGreaterThan(0);
       const row = parts[name]!;
       expect(row, name).toBeDefined();
       expect(row.built_into, name).toEqual(into);
       expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
       expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
-      // A byte copy of the kit's own file.
-      expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      // A byte copy of the kit's own file; a piece made from it (the mirrored arrow, `take`) is held by its own test.
+      if ((row as { take?: string }).take === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
     // No other row says it is built into a thing.

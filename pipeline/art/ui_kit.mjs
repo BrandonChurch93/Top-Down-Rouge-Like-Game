@@ -15,6 +15,8 @@
 // victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // And the names the plan's part list builds a thing from that no carried layout names (BUILT): the knob.
+// Since KIT 12 the stepper's plate and its two arrows too, the right arrow a piece of its own: the left one's
+// picture mirrored (binds.json; assets-src/ui-kit/pieces/make.py).
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -83,8 +85,14 @@ export const AHEAD = [
  * rev 4, `knob.round`: the knob of the Slider and of the Toggle (asked by the screens' painter, G3, by mail of
  * Dec 3, 2026, 10:44 AM MT, with bar.groove.track; the lead's yes of 11:14 AM MT). The things it is built into
  * are read from the list (the register's `built_into`), not typed.
+ * KIT 12, the stepper (asked by the screens' agent, G, by mail of Dec 3, 2026, 3:08 PM MT: from its rev the
+ * composer draws a stepper by the record's rule, research/round7/compose/compose.py l.1320 to l.1329, and asks
+ * these three names where a stepper's layout names no part): `stepper.plate` and the two arrows. The list
+ * writes an icon by its words, not by its name ("the `step left` and `step right` icons"): BUILT_AS gives
+ * the list's word for such a name, and the things are read by it.
  */
-export const BUILT = ['knob.round'];
+export const BUILT = ['knob.round', 'stepper.plate', 'icon.step_left', 'icon.step_right'];
+export const BUILT_AS = { 'icon.step_left': 'step left', 'icon.step_right': 'step right' };
 export const BUILT_LIST = 'src/data/ui/kit_parts.json';
 export const LAYOUTS = 'src/ui/layouts';
 /**
@@ -349,9 +357,10 @@ export function asksOf(root = ROOT) {
   // The names the plan's part list builds a thing from (BUILT): no screen asks them; the things are read from the list.
   const builds = BUILT.length ? readJson(join(root, BUILT_LIST)).built_from_parts ?? [] : [];
   for (const name of BUILT) {
-    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+    const word = BUILT_AS[name] ?? name;
+    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${word}\``)).map((b) => b.thing).sort();
     if (into.length === 0) throw new Error(`BUILT names ${name}, which ${BUILT_LIST} builds nothing from`);
-    const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
+    const a = asks.get(name) ?? { name, what: BUILT_AS[name] ? 'icon' : 'part', states: [], screens: [] };
     a.built_into = into;
     asks.set(name, a);
   }
@@ -459,7 +468,8 @@ export function take(root = ROOT, rev = 'origin/main') {
       row.original = b.piece;
       row.take = b.take;
       // The take is the marked original the shipped file is traced to (tools/marks.mjs, rule 3): its sha256 is held beside the piece's.
-      row.take_sha256 = sha256(readFileSync(join(dir0, b.take)));
+      // (Or, of a mirrored piece, the kit's own picture it is the mirror of: a file of this take.)
+      row.take_sha256 = sha256(files.get(b.take) ?? readFileSync(join(dir0, b.take)));
     } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
     row.size = sizeOf(bytes, row.original);
     row.sha256 = sha256(bytes);
