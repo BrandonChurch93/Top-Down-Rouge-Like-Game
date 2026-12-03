@@ -2,7 +2,7 @@
 // same four riders on the new run; and a rider who rides into its way while it runs (does it pass him, turn
 // or stop), so that I know whether the rider's job of l.414 can be done by riding at all").
 //
-// The plan: game-plan/ENEMIES-bosses.md l.404 to l.416 (card Bo4, Great Barrel: "sets it down and slaps the
+// The plan: game-plan/ENEMIES-bosses.md l.406 to l.415 (card Bo4, Great Barrel: "sets it down and slaps the
 // lid; then it runs away at Run", l.410; "If it is still inside the ring when it bursts, it takes its own
 // blast", l.412; "leave the ring, and if possible keep the Bombardier inside it", l.414), and l.362 (its
 // ride: the band it keeps, the length it flees within, its share and its stun).

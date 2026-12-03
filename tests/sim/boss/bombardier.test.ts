@@ -239,7 +239,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
     ]);
   });
 
-  it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.404)', () => {
+  it('the stronger form: the Great Barrel after the Powder Ring and a rest, before the opening (l.406)', () => {
     const f = fixture(true);
     const t = (s: number) => f.ctx.ticks(s);
     const log = phaseLog(f, () => {
@@ -251,7 +251,7 @@ describe('the Bombardier\'s loop (l.366)', () => {
       { phase: 'rest', attack: '', loop: 0, ticks: restTicks(f) },
       { phase: 'tell', attack: 'barrel', loop: 0, ticks: t(n(f, 'bombardier.barrel.tell_s') + extra(f)) },
       { phase: 'strike', attack: 'barrel', loop: 0, ticks: strikeTicks(f, kitCardDurationS('Bo4', 'Strike')) },
-      // "Recovery: none for the barrel; the Bombardier goes straight into the opening" (l.408).
+      // "Recovery: none for the barrel; the Bombardier goes straight into the opening" (l.412).
       { phase: 'opening', attack: '', loop: 0, ticks: t(n(f, 'boss_opening_s')) },
     ]);
     expect(log.filter((l) => l.phase === 'tell' || l.phase === 'windup').map((l) => l.attack)).toEqual(['lob', 'lob', 'roll', 'ring', 'barrel']);
@@ -596,7 +596,7 @@ describe('Bo3 Powder Ring (l.394 to l.402)', () => {
   });
 });
 
-describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
+describe('Bo4 Great Barrel (the stronger form; l.406 to l.415)', () => {
   it('one Landing ring of the card\'s radius around the spot where it is set; after the wind-up it runs away at Run; the barrel bursts Heavy for the card\'s time; then straight into the opening where it has run to', () => {
     const f = fixture(true);
     const t = (s: number) => f.ctx.ticks(s);
@@ -648,7 +648,7 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     const stood = { ...f.body.pos };
     ticks(f, strike);
     expect(barrel.hazard.phase).toBe('spent');
-    // "Recovery: none for the barrel; ... straight into the opening wherever it has run to" (l.408).
+    // "Recovery: none for the barrel; ... straight into the opening wherever it has run to" (l.412).
     expect(own(f)).toMatchObject({ phase: 'opening', attack: '' });
     expect(f.fight.open).toBe(true);
     expect(f.body.pos).toEqual(stood);
@@ -789,7 +789,7 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     expect(own(f).blasted).toBe(0);
   });
 
-  it('"If it is still inside the ring when it bursts, it takes its own blast" (l.408): the share of its health', () => {
+  it('"If it is still inside the ring when it bursts, it takes its own blast" (l.412): the share of its health', () => {
     const f = fixture(true);
     before(f, 3);
     const spot = at(middle(f), 7 / 3, 1);
@@ -805,7 +805,7 @@ describe('Bo4 Great Barrel (the stronger form; l.404 to l.411)', () => {
     expect(f.body.hp).toBeCloseTo(HEALTH * (1 - n(f, 'bombardier.self_blast_share')), 9);
   });
 
-  it('"Any of its other kegs ... inside the ring go off with it" (l.407): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
+  it('"Any of its other kegs ... inside the ring go off with it" (l.411): a keg that waits inside bursts on the barrel\'s tick, one outside on its own', () => {
     const seams: BombardierSeams = {};
     const f = fixture(true, seams);
     before(f, 3);
