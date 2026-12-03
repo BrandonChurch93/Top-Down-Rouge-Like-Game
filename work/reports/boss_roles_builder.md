@@ -40,7 +40,7 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 ## ROLES SOLIDS: a role's ground body asks the solid props and the walls of a map (Dec 3, 2026, 6:30 AM MT)
 
-THE WHOLE RUN on cdcdefe6 (Dec 3, 2026, 6:29 to 6:42 AM MT), MEASURED: `npm test` exit 0 (plan-values
+THE WHOLE RUN on cdcdefe6 (Dec 3, 2026, 6:29 to 6:39 AM MT), MEASURED: `npm test` exit 0 (plan-values
 --check, tsc --noEmit, vitest: 400 files passed, 0 failed; 5,992 tests: 5,878 passed, 0 failed, 93 skipped,
 21 todo); `npm run build` exit 0 (dist/ holds 703 files). The commit after it changes this file alone.
 
