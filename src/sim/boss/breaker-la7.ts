@@ -192,8 +192,9 @@ export function standingStone(): BreakerSignature {
         const dy = own.y - boss.pos.y;
         const away = hypot(dx, dy);
         // "If the stone stands within 1.2 L of the Boggart when the Quake starts ... there is no strip" (l.56).
-        // PICK (the line names no ends of the 1.2 L): from the Boggart's middle to the stone's middle, as
-        // the manager's addendum 010, rule 6, measures the When of a move. To undo: the line below.
+        // PICK (LA7-gloaming-glade.md l.56 names no ends of the 1.2 L): from the Boggart's middle to the
+        // stone's middle, as the manager's addendum 010, rule 6, measures the When of a move. To undo: the
+        // line below.
         if (away <= ctx.data.number('boggart.stone_min_from_L')) return null;
         const dir = atan2(dy, dx);
         const ux = cos(dir);
@@ -206,8 +207,9 @@ export function standingStone(): BreakerSignature {
         // stone whose far side stands beyond it has nothing behind it to leave unfilled.
         if (fromL >= kitCardNumber('B3', 'Strike', 'to_L')) return null;
         // "or cut by the ring wall, there is no strip" (l.56).
-        // PICK (the line names no measure of a strip the wall cuts): the strip is cut where a corner of its
-        // near end, at the stone's far side, lies outside the ring. To undo: the loop below.
+        // PICK (LA7-gloaming-glade.md l.56 names no measure of a strip the wall cuts): the strip is cut
+        // where a corner of its near end, at the stone's far side, lies outside the ring. To undo: the loop
+        // below.
         for (const side of [-1, 1]) {
           const cx = boss.pos.x + ux * fromL - uy * halfL * side;
           const cy = boss.pos.y + uy * fromL + ux * halfL * side;
@@ -215,15 +217,15 @@ export function standingStone(): BreakerSignature {
         }
         const toL = toCircle(ring, ring.r, boss.pos, ux, uy);
         // "shown only when the stone stands where the full 2.1 L width is clear to the ring wall" (l.53).
-        // PICK (the contract's helpers sweep a circle and no bar): a circle as wide as the strip is swept
-        // along its middle line from the stone's far side to the ring's wall, and no solid but the stone
+        // PICK (LA7-gloaming-glade.md l.53; the contract's helpers sweep a circle and no bar): a circle as
+        // wide as the strip is swept along its middle line from the stone's far side to the ring's wall, and no solid but the stone
         // may stand in its way. Its round end reaches half the strip's width back beside the stone, so a
         // prop there denies a strip the bar alone would leave. To undo: a bar's own test in its place.
         const others = solidsOf(state).filter((x) => !(x.class === 'barrier' && x.id === own.solid));
         if (firstHit(others, boss.pos.x + ux * fromL, boss.pos.y + uy * fromL, boss.pos.x + ux * toL, boss.pos.y + uy * toL, halfL) !== null) return null;
         // "and the knight can reach it by a clear path in the tell less 0.3 s" (l.53).
-        // PICK (the line names no place of the strip he is to reach): the place of its middle line nearest
-        // him where his body stands clear of the stone and inside the wall, got to within the strip's half
+        // PICK (LA7-gloaming-glade.md l.53 names no place of the strip he is to reach): the place of its
+        // middle line nearest him where his body stands clear of the stone and inside the wall, got to within the strip's half
         // width less his hurt radius (`rider_hurt_radius_L`), so that all of him that can be hurt is inside
         // the strip. To undo: the place and the measure below.
         const body = ctx.data.number('rider_body_radius_L');
@@ -239,7 +241,8 @@ export function standingStone(): BreakerSignature {
       },
       // "If the knight is inside the strip when the band passes the stone, the Boggart sees its quake break
       // round its own club and flies into a tantrum" (l.54).
-      // PICK (the line names no tick of "passes the stone" and no part of the knight that is "inside"): the
+      // PICK (LA7-gloaming-glade.md l.54 names no tick of "passes the stone" and no part of the knight that is
+      // "inside"): the
       // band passes the stone on the first tick of the strike that begins with its outer edge beyond the
       // stone's far side, the first on which it is broken round the strip; the knight is inside where his
       // middle, his ground pivot, is in the strip, as the contract reads a rider inside a patch (H4). To
