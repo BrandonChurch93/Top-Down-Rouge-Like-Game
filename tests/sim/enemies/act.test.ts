@@ -10,7 +10,7 @@ import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { handOf } from '../../../src/sim/enemies/hands';
 import { has, num } from '../../../src/sim/enemies/reads';
 import { makeBed as makeRide, mine } from '../director/driver';
-import { cardOf, first, makeBed, nearOf } from './driver';
+import { cardOf, first, makeBed, nearOf, toItsSide } from './driver';
 import type { Bed } from './driver';
 
 /** The cards whose Tell opens with the plan's words for no mark: the wind-up alone warns. */
@@ -63,7 +63,7 @@ describe('Enemy.act on a card that lays no mark in its tell', () => {
     const row = bodyOf.get(heading)!;
     const bed = makeBed();
     const rider = bed.state.rider.pos;
-    const e = bed.put(bodyId(bed.data, row.land, row.name), 'regular', { x: rider.x + near(heading, row.own), y: rider.y });
+    const e = toItsSide(bed, bed.put(bodyId(bed.data, row.land, row.name), 'regular', { x: rider.x + near(heading, row.own), y: rider.y }));
     // It stands where it was set down, so that the card's "When" holds when its grace ends.
     e.slowMult = 0;
     const name = nameOf(heading);
@@ -109,7 +109,7 @@ describe('Enemy.act on a card that lays no mark in its tell', () => {
     const row = bodyOf.get(heading)!;
     const bed = makeBed();
     const rider = bed.state.rider.pos;
-    const e = bed.put(bodyId(bed.data, row.land, row.name), 'regular', { x: rider.x + near(heading, row.own), y: rider.y });
+    const e = toItsSide(bed, bed.put(bodyId(bed.data, row.land, row.name), 'regular', { x: rider.x + near(heading, row.own), y: rider.y }));
     e.slowMult = 0;
     let left = bed.ctx.ticks(settingNumber('arrival_grace_s')) + tellOf(bed, heading);
     while (left-- > 0 && e.act === undefined) bed.step();

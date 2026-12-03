@@ -9,16 +9,16 @@
 import { describe, expect, it } from 'vitest';
 import { FRAME, TELLS_NEW_EVENTS, boss, bossOwn } from '../../../src/sim/boss/index';
 import { bossHealth } from '../../../src/sim/boss/kit';
-import { isPart, ownOf } from '../../../src/sim/boss/role';
+import { isPart, ownOf, ownShape } from '../../../src/sim/boss/role';
 import type { LoopOwn, Role, RoleName } from '../../../src/sim/boss/role';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { levels } from '../../../src/data/index';
-import type { Enemy, EnemyHit, LevelId } from '../../../src/sim/contract/index';
+import type { AnyShape, Enemy, EnemyHit, LevelId, Shape } from '../../../src/sim/contract/index';
 import { TEST_WEAPON, body as otherBody, bossFixture, catalogueId, enter, events, hit, tick, until, warn } from './helpers';
 import type { BossFixture } from './helpers';
-import { fightOf, roleFixture, tick as roleTick } from './role-helpers';
+import { awayFrom, fightOf, inside, roleFixture, tick as roleTick } from './role-helpers';
 
 /** The roles the frame plays today. */
 const BUILT: RoleName[] = ['Skylord', 'Warlord', 'Runner', 'Marksman', 'Bombardier'];
@@ -316,5 +316,36 @@ describe('the two ends of a Runner (ENEMIES-bosses.md l.543, l.544; BALANCE.md l
     expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
     expect(f.state.boss).toBeNull();
     expect(f.state.clock.held).toBe('none');
+  });
+});
+
+describe('a box is no mark of a role (contract 3, H1 and 3B: AnyShape; role.ts, ownShape)', () => {
+  // Every length here is the test's own choice, no number of the game.
+  const box: AnyShape = { kind: 'box', x: 3, y: -2, hx: 0, hy: 4, w: 1 };
+
+  it('a role reads back its own shapes as they are, and a box as none', () => {
+    const own: Shape[] = [
+      { kind: 'circle', x: 1, y: 2, r: 3 },
+      { kind: 'ring', x: 1, y: 2, rInner: 3, rOuter: 4 },
+      { kind: 'sector', x: 1, y: 2, dir: 0, halfAngle: 1, rInner: 0, rOuter: 4 },
+      { kind: 'capsule', x0: 0, y0: 0, x1: 4, y1: 0, r: 1 },
+    ];
+    for (const shape of own) expect(ownShape(shape)).toBe(shape);
+    expect(ownShape(box)).toBeNull();
+  });
+
+  it('the tests\' own reading of a shape takes a box: its middle, its half length along and its half width across', () => {
+    expect(inside(box, { x: 3, y: -2 })).toBe(true);
+    expect(awayFrom(box, { x: 3, y: -2 })).toBe(-1);
+    // Along its length (here y): inside to its end, outside past it.
+    expect(inside(box, { x: 3, y: 2 })).toBe(true);
+    expect(inside(box, { x: 3, y: 2.5 })).toBe(false);
+    expect(awayFrom(box, { x: 3, y: 5 })).toBe(3);
+    // Across (here x): inside to its half width, outside past it.
+    expect(inside(box, { x: 4, y: 0 })).toBe(true);
+    expect(inside(box, { x: 4.5, y: 0 })).toBe(false);
+    expect(awayFrom(box, { x: 6, y: 0 })).toBe(2);
+    // Off a corner: the straight way to it.
+    expect(awayFrom(box, { x: 7, y: 6 })).toBe(5);
   });
 });

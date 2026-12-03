@@ -109,7 +109,7 @@ describe('the cards beside the real field and rider', () => {
     expect(checkReplay(sim.replay(), modules()).equal).toBe(true);
   });
 
-  it('a hand pending at a Clear that settles no gem is dropped too: the field\'s call of the chests at Clear reaches the cards, who own the queue', () => {
+  it('a hand pending at a Clear that settles no gem is dropped too: the field\'s beginClear calls the cards\' atClear, who own the queue (CONTRACT 3, C1)', () => {
     const CLEAR = FIRST + sim0Ticks();
     const script: Script = {
       [CLEAR]: (state, ctx) => {

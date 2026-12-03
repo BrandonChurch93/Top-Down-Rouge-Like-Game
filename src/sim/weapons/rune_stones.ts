@@ -13,7 +13,7 @@ import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addShock, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
-  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, show, strikeProps,
+  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotStop, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -123,6 +123,19 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   const from: Vec = { x: s.x, y: s.y };
   s.x += s.dx * s.step;
   s.y += s.dy * s.step;
+  // PICK (game-plan/ENEMIES-behaviours.md l.564, "Straight floor-level projectiles from either side,
+  // including the rider's arrows, terminate at the near edge ..., no bounce or penetration", names the arrows
+  // and no stone; game-plan/SOUND.md l.312, the stones are "flung from the hand"): a stone in flight is such
+  // a shot, each stretch of it straight. A barrier that stops shots (src/sim/contract/types.ts,
+  // Barrier.stopsShots; frame.ts, shotStop) ends it at the barrier's near edge: the foe that stood in the
+  // stretch before the edge is hit, nothing past it, and the stone neither turns at the barrier as at the
+  // box's edge nor turns from that hit to a next foe. A hit there with nowhere to go still pays its returns
+  // (l.102): a return is no flight. To undo: turn the stone at the edge by the barrier's normal instead.
+  const stop = shotStop(f, from.x, from.y, s.x, s.y, s.radius);
+  if (stop) {
+    s.x = stop.x;
+    s.y = stop.y;
+  }
   const reaches = (b: { pos: Vec; hurtRadius: number }) => inCapsule(b, from.x, from.y, s.x, s.y, s.radius);
   // A prop in the stone's path breaks and turns nothing (frame.ts, strikeProps).
   strikeProps(f, reaches);
@@ -147,6 +160,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
     const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
     if (next) {
+      // At a barrier that stops shots the stone is over: it turns to no next foe (the barrier's rule above).
+      if (stop) return false;
       // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
       beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;
@@ -166,6 +181,8 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     s.nextAt = f.now + f.ctx.ticks(proseNumber('rune_stone_jump_gap_s'));
     return true;
   }
+  // A stone that hit nothing before a barrier that stops shots ends at its near edge (the barrier's rule above).
+  if (stop) return false;
   // The box's edges turn a stone only while it flies (l.718); they are free and unlimited (l.714).
   // PICK (BALANCE-weapons.md l.703, l.714, "a fixed 10.0 x 10.0 L box centred on the knight"): the box's
   // size is fixed and its centre is the knight's place of each tick, so it goes with him.

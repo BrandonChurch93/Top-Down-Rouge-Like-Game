@@ -2,12 +2,12 @@
 // name or by its place in a field (THE SEAM OF THE DATA, numbers.ts), is read again here off its line of
 // game-plan/ENEMIES-lords.md by its own words. No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
-import { attackCard, attackCardsOf } from '../../../../src/data/index';
-import { lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
+import { attackCard, attackCardsOf, levels, lordFightOfLand } from '../../../../src/data/index';
+import { gateHealth, lordHealth, lordKit, lordOf, lordSection } from '../../../../src/sim/boss/lords/index';
 import { classOf, timesOf } from '../../../../src/sim/boss/lords/cards';
-import { measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
+import { countWord, measure, measureCount, named, PLACE } from '../../../../src/sim/boss/lords/numbers';
 import { lordFixture } from './helpers';
-import { SHARED_PHASES, SHARED_SPACE, loopSeconds, planCard, take, takeWords, tempoRow } from './plan-lords';
+import { SHARED_PHASES, SHARED_SPACE, loopSeconds, planCard, take, takeLine, takeWords, tempoRow } from './plan-lords';
 
 const f = lordFixture();
 const kit = lordKit(f.data, 1);
@@ -42,9 +42,41 @@ describe('what every lord shares, against the plan', () => {
     expect(kit.deathS).toBe(take(SHARED_PHASES, 'End states', '`lord_death_s` = NUM s')[0]);
   });
 
-  it("the rest after a recovery is the land's cell of the table of the fight tempo", () => {
-    expect(kit.restS).toBe(Number(tempoRow(1)['Base rest, s']));
-    expect(kit.restS).toBeGreaterThan(0);
+  it('the rest after a recovery is the exact evenly stepped base rest of the land (l.767), which the table of the fight tempo rounds for display', () => {
+    // "Use the exact evenly stepped base rest: 0.65 s less 0.25 s multiplied by the fraction of the seven
+    // steps between the Keep and the present land. The table rounds the durations only for display."
+    const { groups } = takeLine('Use the exact evenly stepped base rest: NUM s less NUM s multiplied by the fraction of the (\\w+) steps between the Keep and the present land');
+    const [start, drop] = [Number(groups[0]), Number(groups[1])];
+    const steps = countWord(groups[2]!);
+    const lands = f.data.tables.levels.filter((l) => l.lord).map((l) => l.number);
+    expect(lands).toHaveLength(steps + 1);
+    for (const land of lands) {
+      const rest = lordKit(f.data, land).restS;
+      expect(rest).toBeCloseTo(start - (drop * (land - 1)) / steps, 12);
+      // The table's cell is this rest rounded to the places it prints.
+      const cell = tempoRow(land)['Base rest, s']!;
+      const places = cell.includes('.') ? cell.split('.')[1]!.length : 0;
+      expect(rest.toFixed(places)).toBe(Number(cell).toFixed(places));
+      expect(rest).toBeGreaterThan(0);
+    }
+    // The first land's is the sentence's first number and the last land's is that less the whole drop.
+    expect(lordKit(f.data, lands[0]!).restS).toBe(start);
+    expect(lordKit(f.data, lands[lands.length - 1]!).restS).toBeCloseTo(start - drop, 12);
+  });
+
+  it('the gates: the health a phase ends at is the share of the bar the plan names for that gate (l.38)', () => {
+    // "Put two notches on one bar at `lord_three_phase_gate_first_share` = two thirds and
+    // `lord_three_phase_gate_second_share` = one third of maximum health remaining."
+    const words = takeWords(SHARED_PHASES, 'Phases', '`lord_three_phase_gate_first_share` = (\\w+) (\\w+) and `lord_three_phase_gate_second_share` = (\\w+) (\\w+) of maximum health remaining');
+    const PARTS: Record<string, string> = { thirds: 'three', third: 'three' };
+    const share = (count: string, part: string): number => countWord(count) / countWord(PARTS[part]!);
+    const whole = lordHealth(f.data, f.state.meta.level.land, f.state.meta.level.level);
+    expect(whole).toBeGreaterThan(0);
+    expect(gateHealth(whole, 1, kit.phases)).toBeCloseTo(whole * share(words[0]!, words[1]!), 9);
+    expect(gateHealth(whole, 2, kit.phases)).toBeCloseTo(whole * share(words[2]!, words[3]!), 9);
+    // The last phase ends at nothing, and a fight of another count of phases has no gate the plan names.
+    expect(gateHealth(whole, kit.phases, kit.phases)).toBe(0);
+    expect(() => gateHealth(whole, 1, kit.phases + 1)).toThrow(/gates of a lord/);
   });
 });
 
@@ -80,6 +112,22 @@ describe("Castellan Vane's section, against the plan", () => {
     expect(section.fallback).toBe(words[3]);
     expect(section.signature).toBe(words[4]);
     expect(section.order).toHaveLength(kit.phases);
+  });
+
+  it('a lord resets at a gate where his Fight order says "Reset in the ...", and only there; Vane does, in the gate-side half (l.54)', () => {
+    const lords = levels.filter((l) => l.lord);
+    expect(lords.length).toBeGreaterThan(0);
+    let resetting = 0;
+    for (const l of lords) {
+      const s = lordSection(f.data, l.number);
+      const said = /\bReset in the ([\w-]+ half)\b/.exec(planCard(s.heading)['Fight order']!.text);
+      expect(s.resets, s.name).toBe(said !== null);
+      // The view carries the plan's own words of where (DV19).
+      expect(lordFightOfLand(l.code!).reset, s.name).toBe(said ? said[1] : null);
+      if (said) resetting += 1;
+    }
+    expect(resetting).toBeGreaterThan(0);
+    expect(section.resets).toBe(true);
   });
 
   it('his mount and the land he opens are the ones his Death and reward names', () => {
