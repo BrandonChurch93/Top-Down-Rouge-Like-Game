@@ -40,6 +40,7 @@
   "D143": [{"trigger":"bossBeat","key":"enemy_la8_the_dawn_archon|step"}],
   "D145": [{"trigger":"lordPhase","key":"The Dawn Archon|2"}],
   "D146": [{"trigger":"lordPhase","key":"The Dawn Archon|3"}],
+  "E066": [{"trigger":"hazardEnded","key":"enemy_la1_brigand_crossbowman"},{"trigger":"hazardEnded","key":"enemy_la2_thorn_archer"},{"trigger":"hazardEnded","key":"enemy_la3_venom_toad"},{"trigger":"hazardEnded","key":"enemy_la4_sun_cult_archer"},{"trigger":"hazardEnded","key":"enemy_la5_rime_javelineer"},{"trigger":"hazardEnded","key":"enemy_la6_cinder_acolyte"},{"trigger":"hazardEnded","key":"enemy_la7_will_o_wisp"},{"trigger":"hazardEnded","key":"enemy_la8_choir_cantor"}],
   "E096": [{"trigger":"attackBeat","key":"enemy_la8_marble_acolyte|Geometric Formation|tell"}],
   "L075": [{"trigger":"enemyBeat","key":"enemy_la2_elder_briar_witch|glyph"}],
   "L076": [{"trigger":"enemyBeat","key":"enemy_la2_alpha_dire_wolf|snag"}],

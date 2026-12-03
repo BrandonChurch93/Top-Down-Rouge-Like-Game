@@ -207,7 +207,6 @@ const BY_HAND: Record<string, Pair[]> = {
   W064: [pair('enemyHit.crit')], W070: [pair('enemyHit.smite')],
   // Enemies (6.4)
   E027: [pair('enemySpawned.form', 'regular')], E031: [pair('enemyBeat', key(ANY, 'dig'))], E034: [pair('enemyBeat', key(ANY, 'escape'))],
-  E066: [pair('hazardEnded')],
   // Elites (6.5)
   // PICK (game-plan/SOUND.md l.500: "an elite enters from a camera edge"): an elite that comes back after a boss enters again, so its return sounds too.
   L003: [pair('eliteArrived', ANY), pair('eliteReturned', ANY)], L004: [pair('eliteWithdrawn')],
@@ -352,6 +351,11 @@ export function makePairing(): Made {
     } else if (group === 'E') {
       const element = /^Finish of a fall: (\w+)$/.exec(name);
       if (/ is struck$/.test(name)) out = each('enemyHit.body', memberBodies(id));
+      // PICK (game-plan/SOUND.md l.453, E066: "A bolt, javelin, glob or bolt of light that missed ends at a wall or at
+      // its longest reach"; l.1885 names the eight bodies that shoot): the end of a hazard of one of those bodies that
+      // did not hit. The contract's hazardEnded says not which hazard is a shot: a lasting thing one of the eight laid
+      // would tick as well. To undo: key by the shots' attack names once their owner fixes them.
+      else if (/^A shot stops/.test(name)) out = each('hazardEnded', memberBodies(id));
       else if (/ falls$/.test(name)) out = each('enemyKilled.body', memberBodies(id));
       else if (element) {
         const word = ELEMENTS.find((e) => plain(e) === plain(element[1]!));

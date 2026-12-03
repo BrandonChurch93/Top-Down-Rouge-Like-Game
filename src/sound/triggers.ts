@@ -93,7 +93,8 @@ export const TRIGGERS = {
   riderBumped: rules('riderBumped', 'small, heavy or boss'),
   'riderBumped.land': rules('riderBumped', 'land'),
   enemyBeat: rules('enemyBeat', 'body|beat'),
-  hazardEnded: rules('hazardEnded'),
+  // A hazard that ended and hit nothing, by its owner's body (E066: a shot that missed).
+  hazardEnded: rules('hazardEnded', 'body'),
   propBroken: rules('propBroken'),
   itemDropped: rules('itemDropped', 'kind'),
   freezeEnded: rules('freezeEnded'),

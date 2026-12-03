@@ -7,7 +7,7 @@ import { dataTable, settingNumbers } from '../../src/data/index';
 import { firstRideStart } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import { mutationId } from '../../src/sim/weapons/frame';
-import { OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesOf, isLoop, landOf, newMemory, oneTrack, signalsOf } from '../../src/sound/index';
+import { OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesOf, isLoop, landOf, newMemory, oneTrack, pairing, signalsOf } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import { madeFor } from './events';
 
@@ -32,13 +32,21 @@ describe('the sound on the events CONTRACT 3 added', () => {
     expect(besides(gem())).toEqual(['P001']);
   });
 
-  it('a shot that missed sounds its end (E066); a shot that hit does not, and its owner\'s lasting thing still ends', () => {
+  it('a shot of a body that shoots sounds its end when it missed (E066), not when it hit, and not for another body or for no owner', () => {
     const ended = (hit: boolean, body?: string): SimEvent => ({ type: 'hazardEnded', attack: 'any', hit, tick: TICK, ...(body === undefined ? {} : { id: ONE, body }) });
-    expect(besides(ended(false))).toEqual(['E066']);
-    expect(besides(ended(true))).toEqual([]);
+    const shooters = pairing['E066']!.map((pair) => pair.key);
+    // game-plan/SOUND.md l.1885: the bodies that shoot, each a body of the catalogue.
+    expect(shooters.length).toBeGreaterThan(ONE);
+    for (const body of shooters) {
+      expect(besides(ended(false, body)), body).toEqual(['E066']);
+      expect(besides(ended(true, body)), body).toEqual([]);
+    }
+    expect(besides(ended(false, 'a body that does not shoot'))).toEqual([]);
+    expect(besides(ended(false))).toEqual([]);
     const memory = newMemory(start);
     expect(triggersOf(signalsOf(ended(true, 'any'), memory))).toEqual(['hazardEnded.owner']);
     expect(triggersOf(signalsOf(ended(false, 'any'), memory))).toEqual(['hazardEnded', 'hazardEnded.owner']);
+    expect(triggersOf(signalsOf(ended(false), memory))).toEqual([]);
   });
 
   it('a hit an enemy dealt credits no weapon of the rider, and carries none', () => {

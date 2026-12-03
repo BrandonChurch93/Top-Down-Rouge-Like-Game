@@ -130,7 +130,7 @@ export function madeFor(trigger: TriggerName, key: string, start: RunStart): Mad
     case 'attackBeat':
       return made({ type: 'attackBeat', id: BODY_NO, hazard: BODY_NO, body: k, attack: parts[1]!, class: 'none', beat: parts[2] as Of<'attackBeat'>['beat'], pos: AT, tick: TICK });
     case 'enemyBeat': return made({ type: 'enemyBeat', id: BODY_NO, body: k, beat: parts[1] as Of<'enemyBeat'>['beat'], tick: TICK });
-    case 'hazardEnded': return made({ type: 'hazardEnded', attack: ANY_WORD, hit: false, tick: TICK });
+    case 'hazardEnded': return made({ type: 'hazardEnded', attack: ANY_WORD, hit: false, id: BODY_NO, body: k, tick: TICK });
     case 'hazardEnded.owner': return made({ type: 'hazardEnded', attack: parts[1]!, hit: true, id: BODY_NO, body: k, tick: TICK });
     case 'bossBeat': return made({ type: 'bossBeat', id: BODY_NO, body: k, moment: parts[1]!, tick: TICK });
     case 'bossEscaped': return made({ type: 'bossEscaped', fight: FIGHT_NO, card: k, pos: AT, tick: TICK });

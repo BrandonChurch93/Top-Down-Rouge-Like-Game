@@ -277,9 +277,11 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     case 'hazardEnded':
       // game-plan/SOUND.md l.453, E066: "A bolt, javelin, glob or bolt of light that missed ends at a wall or at
-      // its longest reach": a shot that hit sounds as the hit.
-      if (!event.hit) out.push(signal('hazardEnded'));
-      if (event.body !== undefined) out.push(signal('hazardEnded.owner', event.body, event.attack));
+      // its longest reach": a shot that hit sounds as the hit. The pairing names the bodies that shoot. A hazard
+      // whose owner the event does not name sounds nothing.
+      if (event.body === undefined) break;
+      if (!event.hit) out.push(signal('hazardEnded', event.body));
+      out.push(signal('hazardEnded.owner', event.body, event.attack));
       break;
     case 'bossBeat':
       out.push(signal('bossBeat', event.body, event.moment));
