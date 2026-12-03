@@ -14141,6 +14141,73 @@
     },
     "tableLine": 256
   },
+  "landRuleAttacks": {
+    "cards": {
+      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 537,
+        "names": {
+          "diameter_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /root circle, ([\\d.]+) L diameter/",
+            "line": 540,
+            "read": "Tell/root circle, ([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 3
+            }
+          },
+          "live_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^For ([\\d.]+) s the visible root disk/",
+            "line": 542,
+            "read": "Strike/^For ([\\d.]+) s the visible root disk/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) s harmless fade/",
+            "line": 543,
+            "read": "Recovery/^([\\d.]+) s harmless fade/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) s broken amber root circle/",
+            "line": 540,
+            "read": "Tell/^([\\d.]+) s broken amber root circle/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byCard": 0,
+      "byName": 0,
+      "byPattern": 4,
+      "byPlace": 0,
+      "byWords": 0,
+      "cards": 1,
+      "numbers": 4
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
+    "line": 537,
+    "where": "pipeline/landrule-numbers.where.tsv"
+  },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
@@ -14309,6 +14376,12 @@
         "how": "the plan's words \"enemies play <n> s `HitFlash` and recoil\" (pipeline/views.where.tsv line 64)",
         "line": 97,
         "words": "enemies play 0.05 s `HitFlash` and recoil"
+      },
+      "LandRule.SiteRest": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance\" (pipeline/views.where.tsv line 118)",
+        "line": 523,
+        "words": "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another instance"
       },
       "StartGap": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -14722,6 +14795,36 @@
         "how": "the plan's words \"raises `MarkFill` opacity by +<n> percentage points\" (pipeline/views.where.tsv line 104)",
         "line": 44,
         "words": "raises `MarkFill` opacity by +10 percentage points"
+      },
+      "land_rule_cap_setting_from_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "line": 523,
+        "words": "The table gives starting settings for levels 4 to 10"
+      },
+      "land_rule_cap_setting_to_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "line": 523,
+        "words": "The table gives starting settings for levels 4 to 10"
+      },
+      "land_rule_early_cap": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 3 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
+      },
+      "land_rule_early_from_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
+      },
+      "land_rule_early_to_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
       },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",
