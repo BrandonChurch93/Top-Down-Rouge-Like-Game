@@ -2,6 +2,21 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 10:01 AM MT: B SOLID TO BE 4db8f15c (the way out reads a hazard of effect 'solid' in its tell; a stand-in for the contract's word)
+
+Main held: 261d92f5, by the merge b141fdcf (9:42 AM MT; no src file in it).
+
+Not ordered by the lead: L1's ask to A of 9:52 AM MT (the Sand Ridges, ENEMIES-behaviours.md l.559 to l.568, by the lead's ruling of 9:51), with a line to me: "B: say if the read in way-out.ts wants another shape of key." My answer (9:53 AM MT, to L1 and A): no other shape; three asks of the key. A's answer (9:54 AM MT): the three are taken word for word into the contract's words of effect 'solid'; the cut is CONTRACT 3B, the lead's to order; no line of it is cut yet. This rev is my read, built ahead on a stand-in.
+
+- `src/sim/rider/way-out.ts`: a hazard of effect 'solid' in phase 'tell' with endAt past liveAt is a solid to be, from liveAt to endAt. (1) For the widths it counts as a solid (way_out_clear_L / 2 from a disk's middle), from the asking until it ends. (2) On the ticks it stands his body with its pad meets it on no travel: read at points of the way so near to each other that his bare body meets no shape between two of them. (3) A place he stands on within his body and its pad of it as it comes to stand is followed no more. (4) Its end opens ground: the points that stand are ridden again, and a probe with nothing left to follow goes on at its end. Once live or spent it is not read: the field's barrier is (solidsNear).
+- STAND-IN: `solidToBe` reads the word as a string, and the tests cast it, until the contract's Hazard.effect holds 'solid' (CONTRACT 3B). Then the casts go: one rev.
+- PICKS (two new, both at solidToBe in way-out.ts): the widths count it before it stands (l.561 and l.39 give no rule); a place it comes to stand on falls (l.562 has the ridge crumble instead, which the probe cannot know).
+- Not changed: with nothing laid and nothing that hurts there is nothing to get out of, a solid to be or not (the first line of wayOut). The rider's hit step and his slow read effect === undefined and 'slow' alone: a 'solid' neither hurts nor slows (asked in words.test.ts).
+- `tests/sim/rider/way-out.test.ts`: three pairs more of the widths (a ridge beside a shape, a solid, a ridge); eight tests: the plan's lines; it stops the swept travel from the tick it stands; before it stands it stops nothing and the disk keeps from it; ended, it stops nothing; live or spent it is not read; a ring of it about him is waited out; a place it comes to stand on falls (held by a ring that hurts, and by a ring of it); nothing laid, nothing to get out of.
+
+MEASURED on 4db8f15c: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 40 files, 770 passed, 0 failed; `npm run build` passed. Bites (/tmp/bites4.py, 12 changes of the new lines one at a time, way-out.test.ts run for each): 12 of 12 end red. Cost with no solid to be (node on a vite ssr build, second pass): the named worst 0.33 ms (0 solids) and 0.35 ms (12 solids); the stripes' case 0.92 and 1.05 ms; the answers as before. No whole npm test on this rev. UNKNOWN: the cost of an asking with solids to be in it (not measured).
+NOT DONE: the casts stand until CONTRACT 3B is on main. No ride with L1's Sand Ridges (L1 lays the tell with effect 'none' today).
+
 ## Dec 3, 2026, 9:37 AM MT: B WAY OUT 3 3645f790, B DEATH MOMENT 2a0e3dd5 (main d2f4fe5b merged; DV20; 3A5; the keg on the standard; addendum 012)
 
 Main held: d2f4fe5b (T30 LANDED), by the merge df35e222 (no rebase, no force; the merge commit ends with the trailer). Main has since moved to f9595466 (addendum 012, kit/addenda alone): read whole, not merged (the lead has not said that main moved).

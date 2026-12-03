@@ -153,6 +153,8 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
     // A hazard that hurts, or a mark of `none`, with a share on it slows nothing: the word is `slow`.
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, share: half, phase: 'tell' }); })).toBe(full);
     expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'none', share: half }); })).toBe(full);
+    // A solid to be (STAND-IN: the word is cast until the contract's Hazard.effect holds it, CONTRACT 3B) slows nothing either.
+    expect(fullStep((f) => { hazard(f, over(f, WIDE * TWO), 'Hit', { once: false, effect: 'solid' as unknown as 'none', share: half }); })).toBe(full);
   });
 });
 
