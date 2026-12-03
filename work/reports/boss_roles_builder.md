@@ -29,6 +29,39 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## SKYLORD r5: the land's long block (the Hollowmoon Owl's S2 log; Dec 3, 2026, 4:44 AM MT)
+
+Plan: ENEMIES-bosses.md l.716 "Hollowmoon Owl S2 block 2 L long (`owl.drop.obstacle_length_L` = 2.0)";
+LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width stay", "Landing ring
+FX6-6 and footprint preview; solid footprint after blast".
+
+What it holds (src/sim/boss/skylord.ts, tests/sim/boss/skylord-log.test.ts, 7 tests):
+- kit `drop.logL: number | null`: the land's Skylord card's setting that ends `.drop.obstacle_length_L`, read
+  through `bossCards` as the roll is; null in every other land (the block is round, as before).
+- `Block` may say `hx`, `hy` (from its middle to the middle of one round end). Exported for the signatures and
+  for whoever makes the block a solid: `blockShape(block)` (circle or capsule) and `blockDist(block, place)`.
+- The tell: the ground the block will cover stands in the Landing ring's own bag as `footprint` (a Shape), for
+  the scene. It is no hazard of its own and is not handed to the way-out check: what hurts is the ring.
+- The block lies as told, for the kit's life, with the kit's width. The bag says `lay` (how the block of the
+  drop under way lies; null: round).
+- A hit on "the block that body stands in" (the `struck` seam) reads the long block's ground.
+- A rolling drum (r4) stops at a long block's sides and round ends too (no land has both today; the three
+  tests of it put a long block into the bag of a land whose drum rolls).
+
+PICKS (2, both in skylord.ts):
+- LA2-blackwood-weald.md l.108 names a length and a width and no corners: round ends, half the width in
+  radius, the whole length from end to end the land's (the contract's shapes hold no box).
+- LA2-blackwood-weald.md l.108 "owl levels log ... feet pull bark to breast" names no way the log lies: across
+  the way the Skylord flies to above the rider at the lock.
+
+WAITS: the block as a solid (CONTRACT 3's field call), as every block. The LA1 signature's cut of a lane at a
+block (skylord-la1.ts) reads a block as round: LA1 has no long block, so nothing of it is wrong today; it
+reads `blockShape` when a land has both.
+
+MEASURED at this rev (4:43 AM MT): tsc exit 0; `npx vitest run tests/sim/boss`: 31 files passed; 509 tests:
+483 passed, 10 skipped, 16 todo, 0 failed; mathcheck same bits. The whole `npm test` and the build were NOT
+run on it (the lead's word of 4:17 AM MT: none while the trial runs).
+
 ## SKYLORD r4: the land's block that rolls on (the Great Roc's S2; Dec 3, 2026, 4:37 AM MT)
 
 By the lead's word to SIGNS A (4:25 AM MT, LA4 (b); passed to me by SIGNS A at 4:27): the Great Roc's
@@ -64,7 +97,7 @@ PICKS (4, all in `skylord.ts`):
 WAITS: the drum and the blocks as solids (the field's solids of CONTRACT 3, when it is on main); a solid
 pillar that is not a block of the Skylord's own (Addendum 007: a ring locks clear of solid props, so none
 stands in it today). The Owl's 2 L log (`owl.drop.obstacle_length_L`, LA2-blackwood-weald.md l.108) is the
-same kind of thing (the land's own S2) and is NOT BUILT: a block is a circle in the bag; my pick is to
+same kind of thing (the land's own S2); BUILT since, see SKYLORD r5 above. At this rev it was NOT BUILT: a block is a circle in the bag; my pick is to
 build it with the solids.
 
 MEASURED (Dec 3, 2026, 4:37 AM MT): `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/boss`: 30 files passed; 502

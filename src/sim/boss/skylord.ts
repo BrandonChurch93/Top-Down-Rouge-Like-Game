@@ -89,6 +89,12 @@ export interface SkylordKit extends RoleKit {
      * is, and the class of the rolling drum. Null in a land whose Skylord's card names no roll.
      */
     roll: { class: DamageClass; lenL: number; s: number; wideL: number } | null;
+    /**
+     * The land's own S2 whose block is longer than it is across (ENEMIES-bosses.md l.716 "Hollowmoon Owl S2
+     * block 2 L long"; LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width
+     * stay"): how long. Null in a land whose Skylord's card names no length: the block is round.
+     */
+    logL: number | null;
   };
   call: Card & { strikeS: number; recoveryS: number; radiusL: number; bandL: number; fliers: number };
   cross: Card & { wideL: number; turn: number };
@@ -163,6 +169,7 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       // WAITS for a name: "a solid obstacle 1 L across" (l.444), the one length of the field; half of it.
       blockR: cardMeasure('S2', 'Strike', 'L') / 2,
       roll: rollOf(data, land),
+      logL: ofLandCardOrNull(data, land, '.drop.obstacle_length_L'),
     },
     call: {
       name: kitCard('S3').name,
@@ -193,8 +200,48 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
 /** A lane from ring wall to ring wall: its two ends on the wall and its length. */
 export type Lane = { x0: number; y0: number; x1: number; y1: number; length: number };
 
-/** A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away. */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick };
+/**
+ * A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away.
+ * A land's block that is longer than it is across (the kit's `drop.logL`) says `hx`, `hy` too: from its middle
+ * to the middle of one of its round ends. A round block says neither.
+ */
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number };
+
+/**
+ * The ground a block covers: a circle, or the long block from round end to round end.
+ * PICK (LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width stay" names a
+ * length and a width and no corners): the long block's ends are round, half its width in radius, and its
+ * whole length from end to end is the land's; the contract's shapes hold no box.
+ */
+export function blockShape(block: Block): Shape {
+  if (block.hx === undefined || block.hy === undefined) return { kind: 'circle', x: block.x, y: block.y, r: block.r };
+  return { kind: 'capsule', x0: block.x - block.hx + 0, y0: block.y - block.hy + 0, x1: block.x + block.hx + 0, y1: block.y + block.hy + 0, r: block.r };
+}
+
+/** How far a place is from a block's middle: from its middle point, or from the middle line of a long block. */
+export function blockDist(block: Block, p: Vec): number {
+  const hx = block.hx ?? 0;
+  const hy = block.hy ?? 0;
+  const len2 = hx * hx + hy * hy;
+  const dx = p.x - block.x;
+  const dy = p.y - block.y;
+  const s = len2 > 0 ? Math.min(1, Math.max(-1, (dx * hx + dy * hy) / len2)) : 0;
+  return Math.sqrt((dx - hx * s) * (dx - hx * s) + (dy - hy * s) * (dy - hy * s));
+}
+
+/**
+ * From a long block's middle to the middle of one of its round ends, for a block dropped along a way; null
+ * for a round block.
+ * PICK (LA2-blackwood-weald.md l.108 "owl levels log, eyes under it; feet pull bark to breast" names no way
+ * the log lies): it is carried level across the breast, so it lies across the way the Skylord flies to above
+ * the rider, from where it is at the lock to the locked spot.
+ */
+function layOf(logL: number | null, r: number, aim: number): { hx: number; hy: number } | null {
+  const half = logL === null ? 0 : logL / 2 - r;
+  if (!(half > 0)) return null;
+  const u = unitOf(aim);
+  return { hx: -u.y * half + 0, hy: u.x * half + 0 };
+}
 
 /**
  * The roll of a land's block (the kit's `drop.roll`), from the lock of its Block Drop: the hazard of its lane,
@@ -281,6 +328,8 @@ export type SkylordOwn = LoopOwn & BeatsOwn & {
   fallen: number;
   /** The roll of the block of the Block Drop under way, or of the one that rolls now; null: none. */
   roll: Roll | null;
+  /** How the long block of the Block Drop under way, or of the last one, lies (`Block.hx`, `hy`); null: round. */
+  lay: { hx: number; hy: number } | null;
   /**
    * The number of the fallen block the lane under way ends at, and the second lane of a Cross Swoop; -1 for a
    * lane from wall to wall. Only a land's signature cuts a lane (SkylordSeams.lane).
@@ -353,7 +402,29 @@ function rollLength(ring: { x: number; y: number; r: number }, blocks: readonly 
   };
   let far = Math.min(lenL, meets(ring, Math.max(0, ring.r - r), true) ?? lenL);
   for (const block of blocks) {
-    const at = meets(block, block.r + r, false);
+    const hx = block.hx ?? 0;
+    const hy = block.hy ?? 0;
+    const ends = hx === 0 && hy === 0 ? [block] : [{ x: block.x - hx, y: block.y - hy }, { x: block.x + hx, y: block.y + hy }];
+    for (const end of ends) {
+      const at = meets(end, block.r + r, false);
+      if (at !== null && at < far) far = at;
+    }
+    if (ends.length < 2) continue;
+    // The long block's sides: where the drum's middle comes within its rim of the middle line, between the ends.
+    const half = Math.sqrt(hx * hx + hy * hy);
+    const ax = hx / half;
+    const ay = hy / half;
+    const px = (from.x - block.x) * ax + (from.y - block.y) * ay;
+    const py = -(from.x - block.x) * ay + (from.y - block.y) * ax;
+    const vx = u.x * ax + u.y * ay;
+    const vy = -u.x * ay + u.y * ax;
+    const reach = block.r + r;
+    let at: number | null = null;
+    if (Math.abs(py) <= reach) at = Math.abs(px) <= half ? 0 : null;
+    else if (vy !== 0 && py * vy < 0) {
+      const t = (Math.abs(py) - reach) / Math.abs(vy);
+      if (Math.abs(px + vx * t) <= half) at = t;
+    }
     if (at !== null && at < far) far = at;
   }
   return Math.max(0, far) + 0;
@@ -568,13 +639,18 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.goal = { x: rider.x, y: rider.y };
     own.air = 'air';
     body.targetable = true;
+    // A drum that still rolls when the next block is locked halts where it is, lying as it was dropped.
+    haltRoll(state, ctx, fight, body);
+    // The land's long block (the kit's `drop.logL`): the ground it will cover is told with the ring, in the
+    // ring's own bag as `footprint`, for the scene ("Landing ring FX6-6 and footprint preview; solid footprint
+    // after blast", LA2-blackwood-weald.md l.108). It hurts nobody: what hurts is the ring.
+    own.lay = layOf(d.logL, d.blockR, aim);
+    const footprint = own.lay ? blockShape({ id: own.fallen, x: rider.x, y: rider.y, r: d.blockR, until: landsAt, ...own.lay }) : null;
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: d.name, class: d.class, phase: 'tell', shape: mark,
-      liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: {},
+      liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: footprint ? { footprint } : {},
     });
     own.hazard = hazard.id;
-    // A drum that still rolls when the next block is locked halts where it is.
-    haltRoll(state, ctx, fight, body);
     if (d.roll && lane && lane.kind === 'capsule') {
       // PICK (l.123 "along the attached 3.0 L lane over 0.6 s" names the whole lane's time): a drum stopped
       // short rolls at the same pace, for the lesser time; one tick at least.
@@ -826,7 +902,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
     const tick = state.clock.tick;
-    const block: Block = { id: own.fallen, x: at.x + 0, y: at.y + 0, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS) };
+    const block: Block = { id: own.fallen, x: at.x + 0, y: at.y + 0, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS), ...(own.lay ?? {}) };
     own.fallen += 1;
     // The land's signature may give the block another life (none: no block lies) and lay lines from it.
     const landed = seamsFor(state)?.landed?.(state, ctx, fight, body, block) ?? null;
@@ -1089,6 +1165,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         blocks: [],
         fallen: 0,
         roll: null,
+        lay: null,
         stop: -1,
         secondStop: -1,
         crashed: false,
@@ -1167,7 +1244,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
-      const block = own.blocks.find((b) => dist(b, body.pos) <= b.r);
+      const block = own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
       if (!mine || !block) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
