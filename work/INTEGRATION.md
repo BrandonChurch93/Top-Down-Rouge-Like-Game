@@ -367,3 +367,27 @@ MEASURED, 9:05 to 9:08 PM, on the tree of the commit that holds this section (bu
 The bed's runs: every printed fact as at db06c81. Six end hashes as at db06c81; the scripted steer's (seed 20261202) moved from a701c4346f378ff5 to 64fa550fc1784e02 with the same death tick (16962) and the same printed facts. UNKNOWN which of the four heads moved it.
 
 A fault of the tests' setting, not of a module: tests/bots/files.ts l.19 reads `research/round8/model/balance_model_corrected_output.txt` (named at bots/plan.ts l.176). On a checkout that leaves research/ out, as rule 1 of the work asks, four files of tests/bots fail at their import (MEASURED 9:04 PM: `npm test` exit 1, 4 failed, 138 passed, 1767 tests passed). With that one file (27,199 bytes) added to the sparse checkout the run above is whole.
+
+## The field camera, the way-out mend, the options' first reader, and the camera's step in the settling (9:11 to 9:16 PM MT)
+
+Heads in: main 7f5051d, B `agent/rider-field` d78f899 (B CAMERA 3: the field camera in the rider's step; `state.view.x, y` are the camera's and no longer the knight's; the lead is 0 under `optionOn(state, ctx.data, 'reduceMotion')`), J `agent/boss` 2e8c95c (d502f22: the way-out check by one measure, the Hook and the Charge checked too), E `agent/cards-chests` dbd6bcd (E OPTIONS: the chests read `optionOn(state, ctx.data, 'quickChests')`), C `agent/weapons` 73183b5, D 0721505.
+
+MEASURED, 9:11 to 9:14 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 143 files, 1876 passed, 28 skipped (185 s); `npm run build` exit 0, dist/ 683 files, 12,858,694 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the seven bed runs.
+
+New in the contract (the lead's ruling of 9:11 PM MT): `RiderModule.settleCamera?(state, ctx)`, optional. The loop's `settleTick` calls it once in every tick of the fly-in after Clear, after the clock's tick and before `field.settle`. It writes the view and the rider's own camera state, moves no body, reads no input, draws no random number. PICK (exact-rules F4 names no place): before the settlement, so the tick that sets Victory moves the camera too. Test: tests/sim/loop/gate.test.ts (1 new). STATED: no real rider has it at this commit (B fills it), and no bed run reaches a Clear by riding.
+
+The bed's own fault, mended: `run-wall` asked that a body pushed to the wall stand 0 L from the point where its line meets the wall a tick later. The push is applied at the top of the body's move and the body then takes its own step. The bound is now that step (the body's velocity in the state over one tick; `farthestBeyondStep` of ring.ts). MEASURED on this tree: 4 pushes on helpers would have ended past the wall in the wall run and 2 in the `far` run; none stands past it a tick later; the farthest stands 0.04 L from the meeting point, 2.3e-14 L more than its own step. So D's clip leaves the body on the wall's line.
+
+What the runs gave (every hash differs from 1ca8df9, since the view's centre is in the state):
+
+| run | at 1ca8df9 | here |
+| --- | --- | --- |
+| the kiter, 20261202 | giant's fight 18180 to 26795, 16 openings, 15 loops 8.6 to 9.97 s (mean 8.92), helpers 4 or 5 at each opening; last fight from 44975, 5 openings; death 46985; 14 hits; 5 hands | giant's fight 18180 to 28044, 18 openings, 17 loops 8.6 to 10.05 s (mean 8.85), helpers 5 5 6 5 5 5 5 5 5 5 5 5 5 5 5 5 4 5; last fight from 46224, 9 openings; death 49054; 13 hits; 5 hands; dac18e67901556df (93) |
+| the kiter on Computer 16:9 | death 25882 in the giant's fight, 14 openings, the seventh with no helper | death 31938 in the giant's fight, 26 openings, 25 loops 8.6 to 10.02 s, 5 or 6 helpers at every opening; 13849 ticks after the ease at zoom 1.0774410774410774, the ring cut in 0; b7af67faf3473253 (57) |
+| `far`, 20261203 | death 21704, 6 openings, 0 hands, no push in the fight | death 21704, 6 openings, 1 hand; 17 pushes waited in the locked ring, 2 would have ended past the wall; 6ed50abeb4d5622c (40) |
+| `far` with the revive | death 23469, 9 openings, 1 push at the wall (the Rise again's) | death 23919, 10 openings, 28 pushes in the locked ring, 4 would have ended past the wall; 13bf37ba0a33d087 (45) |
+| `straight` | death 19984, 3 openings, 10 Giant Hooks | death 19846, 3 openings, 9 Giant Hooks; 49191244ee216fb1 (37) |
+| scripted, 20261202 | death 16962 | death 16902; 095a79a26e4da716 (38) |
+| scripted + purchases | death 19226 in the fight | death 17442 before the fight, 6 hands; ba6bd1bfa0bc0a4a (42) |
+
+Rule 7 of addendum 005 holds in every run that has it (the suite is green). Which of B's camera and J's mend moved which figure is not split on this tree.
