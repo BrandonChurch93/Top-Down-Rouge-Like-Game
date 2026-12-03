@@ -32,6 +32,8 @@ describe('revision 1: the stubs hold every new call', () => {
     expect(typeof m.weapons.freeze).toBe('function');
     expect(typeof m.enemies.push).toBe('function');
     expect(typeof m.boss.rest).toBe('function');
+    // After revision 1: pushShare is the enemies' own table; a share is a number of the game and no stub holds one.
+    expect(m.enemies.pushShare).toBeUndefined();
     m.weapons.freeze?.(f.state, f.ctx, f.state.nextId.enemy, settingNumber('phial_freeze_s'), settingNumber('phial_hard_body_slow'), settingNumber('phial_hard_body_slow_s'), 'phial');
     m.enemies.push?.(f.state, f.ctx, f.state.rider.pos, settingNumber('revive_push_radius_l'), settingNumber('revive_push_distance_l'));
     m.boss.rest?.(f.state, f.ctx, settingNumber('revive_boss_rest_s'));

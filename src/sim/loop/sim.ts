@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setViewBase,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -183,8 +183,9 @@ class Loop implements Sim {
         modules.rider.steer(state, ctx, input);
         return;
       case 'view':
-        state.view.w = input.w / VIEW_UNITS_PER_L;
-        state.view.h = input.h / VIEW_UNITS_PER_L;
+        // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
+        // and h follow as the base's times the zoom that stands.
+        setViewBase(state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L);
         return;
       case 'pause':
         if (run.pause === null) {

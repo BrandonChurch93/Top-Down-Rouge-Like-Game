@@ -199,14 +199,67 @@ describe('Warcry Rally (card G1)', () => {
     expect(f.state.enemies.filter((e) => e.form === 'helper' && !e.gone).length).toBe(cap);
   });
 
-  it('a mark nearer the rider than boss_helper_clearance_L is not used', () => {
+  it('the rider beside a mark at the strike: six enter, each on the ring wall, each at least boss_helper_clearance_L from him; the helper of that mark enters at the nearest such point of the wall', () => {
     const f = giantInRange();
     untilPhase(f, 'tell', 'warcry');
-    const mark = own(f).marks[0]!;
-    rideTo(f, { x: mark.x, y: mark.y });
+    const ring = f.state.boss!.ring!;
+    const clear = f.data.number('boss_helper_clearance_L');
+    const cap = planNumber('giant.warcry.helper_cap');
+    const marks = own(f).marks.map((m) => ({ ...m }));
+    const mark = marks[0]!;
+    // He stands inside the wall, a little round from the mark toward the next one: well inside the clearance.
+    const round = Math.atan2(mark.y - ring.y, mark.x - ring.x) + clear / 4 / ring.r;
+    const rider = at(ring, round, ring.r - f.data.number('rider_body_radius_L'));
+    rideTo(f, rider);
+    expect(Math.hypot(mark.x - rider.x, mark.y - rider.y)).toBeLessThan(clear);
     untilPhase(f, 'strike', 'warcry');
-    expect(f.calls.spawned.length).toBe(planNumber('giant.warcry.helper_cap') - 1);
-    for (const s of f.calls.spawned) expect(Math.hypot(s.pos.x - mark.x, s.pos.y - mark.y)).toBeGreaterThanOrEqual(f.data.number('boss_helper_clearance_L'));
+    expect(f.calls.spawned.length).toBe(cap);
+    const away = (p: { x: number; y: number }, q: { x: number; y: number }) => Math.hypot(p.x - q.x, p.y - q.y);
+    for (const s of f.calls.spawned) {
+      expect(away(s.pos, ring)).toBeCloseTo(ring.r);
+      expect(away(s.pos, rider)).toBeGreaterThanOrEqual(clear);
+    }
+    // The other five stand on their marks; the first has slid.
+    for (let k = 1; k < marks.length; k++) expect(f.calls.spawned[k]!.pos).toEqual(marks[k]);
+    const slid = f.calls.spawned[0]!.pos;
+    expect(slid).not.toEqual(mark);
+    // It stands just the clearance from him, and on the mark's side of him: the nearer of the two such points.
+    expect(away(slid, rider)).toBeCloseTo(clear);
+    const turn = (p: { x: number; y: number }) => Math.atan2(p.y - ring.y, p.x - ring.x);
+    expect(Math.sign(turn(slid) - round)).toBe(Math.sign(turn(mark) - round));
+    const other = at(ring, round + (round - turn(slid)), ring.r);
+    expect(away(other, rider)).toBeCloseTo(clear);
+    expect(away(slid, mark)).toBeLessThan(away(other, mark));
+    // No two enter at one place.
+    expect(new Set(f.calls.spawned.map((s) => `${s.pos.x.toFixed(3)}/${s.pos.y.toFixed(3)}`)).size).toBe(cap);
+  });
+
+  it('the rider on a mark at the strike: six still enter, each at least the clearance from him', () => {
+    const f = giantInRange();
+    untilPhase(f, 'tell', 'warcry');
+    const ring = f.state.boss!.ring!;
+    const mark = { ...own(f).marks[0]! };
+    rideTo(f, mark);
+    untilPhase(f, 'strike', 'warcry');
+    expect(f.calls.spawned.length).toBe(planNumber('giant.warcry.helper_cap'));
+    for (const s of f.calls.spawned) {
+      expect(Math.hypot(s.pos.x - ring.x, s.pos.y - ring.y)).toBeCloseTo(ring.r);
+      expect(Math.hypot(s.pos.x - mark.x, s.pos.y - mark.y)).toBeGreaterThanOrEqual(f.data.number('boss_helper_clearance_L'));
+    }
+  });
+
+  it('on this ring a point of the wall the clearance from the rider always exists: the ring is wider than the clearance, so no helper goes uncalled for want of a place', () => {
+    const f = giantInRange();
+    // The point of the wall farthest from a rider inside the ring is at least the ring's radius from him.
+    expect(f.data.number('boss_arena_radius_L')).toBeGreaterThan(f.data.number('boss_helper_clearance_L'));
+    // And no two marks can be inside the clearance of one rider: neighbours stand farther apart than twice it.
+    untilPhase(f, 'tell', 'warcry');
+    const marks = own(f).marks;
+    for (let k = 0; k < marks.length; k++) {
+      const a = marks[k]!;
+      const b = marks[(k + 1) % marks.length]!;
+      expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(f.data.number('boss_helper_clearance_L') * 2);
+    }
   });
 });
 

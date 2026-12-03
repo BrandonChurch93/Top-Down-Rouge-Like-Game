@@ -149,7 +149,7 @@ const KIT_VIEW: Record<string, () => number> = {
   'giant.warcry.recovery_s': () => kitCardDurationS('G1', 'Recovery'),
 };
 
-/** A number of the kit: from the data's view of the kit cards, or (the entry times of LR108) off its line of game-plan/ (plan-kit.ts). */
+/** A number of the kit: from the data's view of the kit cards, or off its own line of game-plan/ (plan-kit.ts: the tests' second reading). */
 export function planNumber(name: string): number {
   const view = KIT_VIEW[name];
   if (view) return view();

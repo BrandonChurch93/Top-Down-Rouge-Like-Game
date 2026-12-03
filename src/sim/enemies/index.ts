@@ -145,6 +145,33 @@ function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
 const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedElite';
 
+/** True for an elite of the enemies' own in a tell or a strike: planted where its tell began. */
+function planted(e: Enemy): boolean {
+  if (!isElite(e) || e.owner !== 'enemies') return false;
+  const st = aiOf(e).st;
+  return st === 'tell' || st === 'strike';
+}
+
+/**
+ * The share of a requested push a body takes, by its class and its pose on this tick (the recipient table of
+ * BALANCE-build.md l.100 to l.106): the whole on an ordinary body, heavy_regular_push_share on a Heavy
+ * regular; a named elite named_elite_push_share_moving, _named_recovery in the recovery of a card, _planted
+ * in a tell or a strike; any other elite other_elite_push_share_most, _planted in a tell or a strike; none on
+ * a giant or a boss.
+ * PICK (BALANCE-build.md l.102, l.103, l.112, "a pose written as planted"): the data marks no pose of a card
+ * as planted, so every tell and strike of an elite's card is taken as planted and every recovery of the named
+ * elite as a named recovery. A body another module owns shows no pose here: it takes its moving share.
+ */
+function shareOf(e: Enemy): number {
+  if (e.form === 'giant' || e.form === 'boss') return 0;
+  if (e.form === 'namedElite') {
+    if (planted(e)) return planNumber('named_elite_push_share_planted');
+    return e.owner === 'enemies' && aiOf(e).st === 'recover' ? planNumber('named_elite_push_share_named_recovery') : planNumber('named_elite_push_share_moving');
+  }
+  if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
+  return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+}
+
 /** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
 function leadPoint(state: State): Vec {
   const v = state.rider.vel;
@@ -291,11 +318,14 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // The push that waits (revision 1 of the contract, SharedStatus.push): left by a weapon or by enemies.push
   // after the class rules; the body's owner applies it at the top of its move and clears it.
   // PICK (BALANCE-build.md l.98 to l.112 give the distance, no time): the whole of it is applied in one tick.
-  // The pose is known here alone (BALANCE-build.md l.102, l.103, l.112): an elite in a tell or a strike is
-  // planted where its tell began and takes none of it.
+  // A guard for a writer that does not ask enemies.pushShare: an elite planted in a tell or a strike takes
+  // its planted share of what waits (BALANCE-build.md l.112: "a pose written as planted has zero movement").
+  // A push is applied here before the card moves on, so the pose is the one the asker saw: for a writer that
+  // asked pushShare the guard changes nothing while the planted share is 0, as the data has it.
   const shared = sharedStatus(e);
   if (shared.push) {
-    if (!(isElite(e) && (ai.st === 'tell' || ai.st === 'strike'))) e.pos = { x: e.pos.x + shared.push.x, y: e.pos.y + shared.push.y };
+    const share = planted(e) ? shareOf(e) : 1;
+    e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }
 
@@ -495,7 +525,18 @@ function leave(state: State, e: Enemy): void {
   unlink(state, e.id);
 }
 
-export const enemies: EnemiesModule = {
+/**
+ * The call the lead settled on Dec 2, 2026 (8:01 PM MT), with the contract agent's signature of 8:03 PM MT
+ * (EnemiesModule.pushShare?), kept here until the contract's line is on main: the share of a requested push a body takes for its class and its pose on this tick (BALANCE-build.md l.100
+ * to l.112). A number from 0 to 1; the asker multiplies its distance by it once, then caps the product at
+ * control_push_cap_L. It reads the body alone (a boss's body too) and moves nothing; it does not ask
+ * whether the body lives.
+ */
+export interface PushShareCall {
+  pushShare(state: State, ctx: Ctx, enemy: Enemy): number;
+}
+
+export const enemies: EnemiesModule & PushShareCall = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
   },
@@ -622,7 +663,7 @@ export const enemies: EnemiesModule = {
     }
     // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
     // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
-    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { x: e.pos.x, y: e.pos.y } });
+    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, helper: e.form === 'helper', pos: { x: e.pos.x, y: e.pos.y } });
     noteDeparture(state, e, true, weapon);
   },
 
@@ -640,24 +681,26 @@ export const enemies: EnemiesModule = {
     noteDeparture(state, e, false, null);
   },
 
+  pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
+    return shareOf(enemy);
+  },
+
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
-    // The recipient table of BALANCE-build.md l.98 to l.106 and the cap of l.112: the whole distance on an
-    // ordinary body, elite_push_root_share on a Heavy regular and on an elite, none on a giant or a boss,
-    // never more than control_push_cap_L in a tick; asked twice in a tick, the longer stands.
-    // PICK (BALANCE-build.md l.102, "0.25 x while moving; 0.50 x in a named recovery"): the named elite's
-    // quarter has no name in the data, so he takes the table's half in every moving pose, as the weapons'
-    // own push asks it; the planted poses take none, in the move that applies it.
+    // The recipient table of BALANCE-build.md l.98 to l.106 (shareOf: by class and by the pose of this
+    // tick) and the cap of l.112: never more than control_push_cap_L in a tick; asked twice in a tick, the
+    // longer stands. A body that takes none of it is left no push.
     if (distance === 0) return;
     const tick = state.clock.tick;
-    const half = ctx.data.number('elite_push_root_share');
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
-      if (e.gone || e.hp <= 0 || e.form === 'giant' || e.form === 'boss') continue;
+      if (e.gone || e.hp <= 0) continue;
+      const share = shareOf(e);
+      if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;
       const len = Math.sqrt(dx * dx + dy * dy);
       if (len > radius) continue;
-      const d = Math.max(-cap, Math.min(cap, distance * (isElite(e) || e.hpClass === 'Heavy' ? half : 1)));
+      const d = Math.max(-cap, Math.min(cap, distance * share));
       // A body on the very point is sent the way the rider faces: the same every run.
       const ux = len > 0 ? dx / len : state.rider.facing;
       const uy = len > 0 ? dy / len : 0;
