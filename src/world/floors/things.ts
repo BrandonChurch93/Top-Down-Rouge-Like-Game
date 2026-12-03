@@ -6,7 +6,7 @@
 // It reads the item and the moment and changes nothing; it keeps nothing between two pictures.
 import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { ticksOf } from '../../sim/contract/index';
-import { lay, paint, register, unregister } from '../index';
+import { FLAG, lay, paint, register, unregister } from '../index';
 import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from './look';
 import made from './things.json';
 
@@ -21,6 +21,8 @@ export interface Thing {
   readonly hovers: boolean;
   /** A breakable prop: the two frames it is seen in as it breaks, bursting and then its wreck. */
   readonly breaks?: readonly string[];
+  /** A chest: the frame it is seen in once the rider touched it (the scene's flag `set`), its lid open. */
+  readonly open?: string;
 }
 
 export const THINGS: readonly Thing[] = made.things;
@@ -84,7 +86,9 @@ function painterOf(thing: Thing): WorldPainter {
     }
     shadowOf(sink, item.x, item.y, thing.wL, wide);
     const up = thing.hovers ? hoverOf(item.id, sink.now ?? 0) : 0;
-    lay(sink, thing.frame, item.x, item.y - up);
+    // a chest the rider touched stands open until the rules open its screen and take it off the field
+    const frame = thing.open && (item.flags & FLAG.set) ? thing.open : thing.frame;
+    lay(sink, frame, item.x, item.y - up);
   };
 }
 

@@ -13,7 +13,7 @@ import settings from '../../../src/data/settings.json';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { CHEST_SOURCES, COIN_LOOKS, PICKUP_LOOKS, PROP_LOOKS, blankItem, gemLook, gemTiers } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/index';
-import { lookFor } from '../../../src/world/index';
+import { FLAG, lookFor } from '../../../src/world/index';
 import { BREAK, HOVER, SHADOW_STEPS, SHADOW_WIDE } from '../../../src/world/floors/look';
 import { THINGS, THINGS_PACK, breakAt, hoverOf, registerThings, unregisterThings } from '../../../src/world/floors/things';
 import things from '../../../src/world/floors/things.json';
@@ -65,8 +65,8 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
       const frames = l.sets.still ?? [];
       expect(frames).toHaveLength(1);
       expect(part.frames.some((f) => f.name === frames[0])).toBe(true);
-      // a breakable prop holds one more set, the two frames of its break; nothing else holds another set
-      expect(Object.keys(l.sets).sort()).toEqual(l.kind === 'prop' ? ['break', 'still'] : ['still']);
+      // a breakable prop holds one more set, the two frames of its break; a chest one more, its open frame; nothing else holds another set
+      expect(Object.keys(l.sets).sort()).toEqual(l.kind === 'prop' ? ['break', 'still'] : l.kind === 'chest' ? ['open', 'still'] : ['still']);
       // the painter's row names the same frame
       expect(THINGS.find((t) => t.kind === l.kind && t.look === l.look && t.form === l.form)!.frame).toBe(`${part.part}/${frames[0]}`);
     }
@@ -198,6 +198,40 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     for (let now = 0; now <= period; now += period / 64) { const h = hoverOf(1, now); low = Math.min(low, h); high = Math.max(high, h); }
     expect(low).toBeCloseTo(HOVER.lowL, 3);
     expect(high).toBeCloseTo(HOVER.highL, 3);
+  });
+
+  it('shows a chest the rider touched with its lid open, as wide a box on the same foot, and an untouched one closed', () => {
+    const all = { packer: 1, pack: PACK, frames: Object.fromEntries(part.frames.map((f) => [`${part.part}/${f.name}`, { sheet: 0, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, ax: 0.5, ay: 1, from: [] }])) };
+    hold(all as never);
+    registerThings();
+    try {
+      const chests = THINGS.filter((t) => t.kind === 'chest');
+      expect(chests.map((t) => t.form).sort()).toEqual([...CHEST_SOURCES].sort());
+      for (const t of chests) {
+        expect(t.open, t.form).toBeDefined();
+        const shut = part.frames.find((f) => `${part.part}/${f.name}` === t.frame)!;
+        const open = part.frames.find((f) => `${part.part}/${f.name}` === t.open)!;
+        expect(open, t.form).toBeDefined();
+        expect(open.from).not.toBe(shut.from);
+        const a = alphaBox(decodePng(readFileSync(join(SRC, shut.file))), 127)!;
+        const b = alphaBox(decodePng(readFileSync(join(SRC, open.file))), 127)!;
+        // the lid stands up: the open chest is taller; its pivot is as far above its lowest paint as the closed one's
+        expect(b[3]! - b[1]!, t.form).toBeGreaterThan(a[3]! - a[1]!);
+        expect(Math.abs((b[3]! - open.anchor[1]) - (a[3]! - shut.anchor[1])), t.form).toBeLessThanOrEqual(1);
+        // through the scene's register: the flag `set` alone picks the frame
+        const item = (flags: number) => Object.freeze({ ...blankItem(), kind: 'chest', id: 9, look: '', form: t.form, x: 2, y: 2, size: 0.5, flags }) as unknown as WorldItem;
+        laid.length = 0; lookFor('chest', '', t.form)!(item(0), sink(7));
+        expect(laid).toHaveLength(SHADOW_STEPS + 1);
+        expect(laid[laid.length - 1]!.what).toBe(t.frame);
+        const shadow = JSON.stringify(laid.slice(0, SHADOW_STEPS));
+        laid.length = 0; lookFor('chest', '', t.form)!(item(FLAG.set), sink(7));
+        expect(laid).toHaveLength(SHADOW_STEPS + 1);
+        expect(laid[laid.length - 1]!.what).toBe(t.open);
+        expect(JSON.stringify(laid.slice(0, SHADOW_STEPS))).toBe(shadow);
+        laid.length = 0; lookFor('chest', '', t.form)!(item(FLAG.flash | FLAG.open), sink(7));
+        expect(laid[laid.length - 1]!.what).toBe(t.frame);
+      }
+    } finally { unregisterThings(); drop(all as never); }
   });
 
   it('shows a prop that broke bursting where it stood, then as its wreck, then not at all, by the tick of the rules (R17)', () => {
