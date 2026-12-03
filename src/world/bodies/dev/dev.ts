@@ -5,7 +5,8 @@
 // draws them. The page reads no clock. On `window.bodiesDev`:
 //   startRun, rideTo, show, png   the run and its picture;
 //   rideToAct     on to a painted body that plays its attack card whole, as the rules say it (Enemy.act);
-//   ride(mode)    how the page's rider rides: 'round' or 'meet' (towards an elite, so that it plays its card);
+//   ride(mode)    how the page's rider rides: 'round', 'meet' (towards an elite, so that it plays its card) or
+//                 'cross' (as 'meet', and across the lane of the part named, so that its second cut is in range);
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
 //   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
@@ -137,6 +138,8 @@ scene.resize(width, height);
 let run: Sim | null = null;
 /** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
 const ROUND_S = 9;
+/** The crossing rider: nearer than this to the body he takes its own bearing for the line. His way of riding, no number of the game. */
+const CROSS_NEAR_L = 0.05;
 /**
  * How the page's rider rides. 'round': the slow round, always (no elite of LA1.1 catches him: MEASURED on trial
  * t29b, seed 20261202, the elite Boar Raider born at tick 10800 walked after him to the run's end and never
@@ -144,8 +147,20 @@ const ROUND_S = 9;
  * moves and still while it attacks, so that its card is played in the level. Both read the state alone, so a
  * run started again with the same seed and the same word is the same run.
  */
-let rider: 'round' | 'meet' = 'round';
-function ride(mode: 'round' | 'meet'): void { rider = mode; }
+let rider: 'round' | 'meet' | 'cross' = 'round';
+/**
+ * 'cross': as 'meet', and with the elite of the part named he does as the card's `Rider answer` says of a pair
+ * that is cut in twice (ENEMIES-behaviours.md l.141, l.147: the follow-up is skipped when the range fails at the
+ * first landing, and a rider who stands is landed on): still through its tell, off along the line from it
+ * through its strike, still through its recovery, so that the second cut is in range and is played. MEASURED on
+ * main 7fcf9876, seed 20261202: with 'meet' the elite Gargoyle Hound lands on him and plays one cut alone.
+ */
+let crossPart: string | null = null;
+function ride(mode: 'round' | 'meet' | 'cross', part: string | null = null): void {
+  if (mode === 'cross' && part === null) throw new Error("ride('cross') needs the part of the elite that is crossed");
+  rider = mode;
+  crossPart = mode === 'cross' ? bodyOf(part!).part : null;
+}
 
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
@@ -163,7 +178,21 @@ function inputs(state: State, hz: number): InputBody[] {
     return [{ type: 'pick', position: 0 }];
   }
   // The meeting rider: towards the first living elite of a painted body while it moves, still while it attacks.
-  if (rider === 'meet') {
+  if (rider === 'cross') {
+    const b = BODIES.find((x) => x.part === crossPart)!;
+    const hd = state.enemies.find((e) => !e.gone && e.body === b.id && b.forms.includes(e.form));
+    if (hd) {
+      const dx = state.rider.pos.x - hd.pos.x, dy = state.rider.pos.y - hd.pos.y, d = Math.hypot(dx, dy);
+      const st = hd.act?.state;
+      if (st === 'tell' || st === 'recover') return [{ type: 'steer', x: 0, y: 0 }];
+      // through the strike: off along the line from it to him (its own bearing when it stands on him)
+      const near = d > CROSS_NEAR_L;
+      const ux = st === 'strike' ? (near ? dx / d : hd.act!.dir.x) : -dx / (d || 1);
+      const uy = st === 'strike' ? (near ? dy / d : hd.act!.dir.y) : -dy / (d || 1);
+      return [{ type: 'steer', x: Math.round(ux * STEER_GRID) + 0, y: Math.round(uy * STEER_GRID) + 0 }];
+    }
+  }
+  if (rider === 'meet' || rider === 'cross') {
     const el = state.enemies.find((e) => !e.gone && BODIES.some((b) => b.elite && b.id === e.body && b.forms.includes(e.form)));
     if (el) {
       if (el.act && el.act.state !== 'move') return [{ type: 'steer', x: 0, y: 0 }];
