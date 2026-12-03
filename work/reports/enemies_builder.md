@@ -1,5 +1,119 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 1:41 PM MT. ENEMIES 20: the Hierarch's guards keep their posts (the third of addendum 014's set)
+
+The lead's orders of 12:03 and 12:10 PM MT: the guards are this module's, as the card writes them
+(game-plan/boss-cards/LA8-dawnreach-terrace.md l.170 to l.173, Break the Square), through a seam agreed
+with the stores' agent; all or none with the contract's R73 (0f1fc065 on agent/integration) and the boss's
+side (agent/signs-b), for the trial after t33. Code 867c082c on ENEMIES 19 (55190a5f); merged with origin/main 3717e06c (one file of
+research/, no code) as f0a4e827. MANIFEST not moved.
+
+**The seam** (agreed by mail with scaffold_builder, 12:07 and 12:09 PM MT; cut by the contract's agent as
+R73, 12:36 PM MT): `Enemy.post?: { x; y; face; clear }`. The boss's move writes it on every living guard
+with a post in a standing square, every tick, and takes it off when the square breaks. This module only
+reads it, one tick after it was written (the enemies' move runs before the boss's in a tick); it never
+writes, changes or takes off a post.
+
+**How the field is read on this rev.** R73 is not on main (470a8a74), so `src/sim/enemies/post.ts` reads
+the field by its name through one function, `postOf`, with a cast, and holds its own `Post` type of the
+same four parts. It compiles and runs with R73 and without it. When R73 is on main: `postOf` becomes
+`e.post` and `Post` the contract's `EnemyPost`, no other line.
+
+**What a guard does** (`src/sim/enemies/index.ts`: `toPost`, `postLets`; `src/sim/enemies/post.ts`)
+
+- With a post, between its attacks, it does not chase the rider: it walks to the post at its own gait
+  (the land's and the minute's speed as for any body), round solids as in its chase.
+- While `clear` is false it waits where it is (l.170, "waits where it is until the post is clear").
+- The tick the post lies within one tick's stride and nothing solid is between, it is set on the post's
+  very point, facing `face`. On its post it stands and faces `face` on every tick.
+- It begins a card of its own only on its post and only at a rider on the outward side (l.170, "A guard
+  starts no tell while walking to a post"; l.171, "use their own attacks only outward"). A card under way
+  when the post is given or moved ends where it was locked (l.170); then the guard walks.
+- A hand's body with a post (no guard of the roster is one today): `Host.mayStart` answers by the same
+  rule, with the knight's side for the bearing.
+- The crowd does not push a guard off its post; bodies round it give way.
+- A card that travels (the Pack Flanker's Cut-in) carries the guard off its post, outward; it walks back.
+- With the post taken off, it chases as any body from the next tick.
+
+**Not handled here, and said to scaffold_builder**: the knight standing on a post's point, another body
+or the Hierarch's own body on it. The last step is refused only by a solid; the crowd's push settles the
+rest. A hand's own steps between its attacks are not turned to the post (no guard of the roster is a hand's
+body: the roster's guards are the plain classes).
+
+**Tests** `tests/sim/enemies/post.test.ts` (15, the real module, a post written on the body by the test as
+the boss's move will): the read and `outward`; the control (no post: the Hook from where it stands); the
+walk at its own gait, not at the rider, and no tell while walking; waiting while not clear, no tell there,
+walking when clear; the Hook outward from the post; never inward, never along the side, never turning,
+never leaving (three bearings); a tell under way when the post moves ends where it was locked; the square
+broken; the crowd; the Pack Flanker's Cut-in out and the walk back; the Heavy's shield outward with the
+rider behind it; a guard far past the edge is not removed; a hand's body by `Host.mayStart`. Every length
+is `hierarch.square_L` or a gait of the data.
+
+**MEASURED**
+
+- Rule-offs on d24f1d27 (a side tree: this rev's three files on 2d2dcd40, the same code but two comments
+  of post.ts): 19 red of 19 (a post not walked to; a post not clear walked to; a guard may always
+  begin; begins off its post; begins inward; own cards not asked; hands not asked; along the side counted
+  outward; inward counted outward; the crowd moves a guard on its post; on its post it faces as it did; it
+  faces the rider; never set on its post; set on it from anywhere; twice its gait; the last step leaves its
+  facing; the last step not taken; a guard with a post left behind; walking, it faces as it did). The tree
+  was the same after.
+- With R73 (0f1fc065) merged in a scratch tree (removed after, nothing pushed): post.test.ts 15 passed;
+  tsc named 4 lines, none in this module's files or tests (src/scenes/level/model.ts l.1266,
+  tests/sim/boss/warlord-ride.ts l.182 and l.187, tests/world/marks/footprints.test.ts l.13: readers that
+  3B's own riders mend in t33).
+- THE SEAM, RIDDEN, in a scratch tree (removed after, nothing pushed): this rev's code + the boss's side
+  (agent/signs-b a9dc0dc8) + ONE scratch line in src/sim/boss/roles.ts that hands `breakTheSquare()` to the
+  Warlord (on a9dc0dc8 no role is handed it: scaffold_builder's report, NOT DONE 2; without that line no
+  square forms in a ride and no post is ever written: measured, 0 guards with a post). LA8.1, the Hierarch's
+  fight, 90 s of fight, the real loop and every real module, the knight's health filled each tick, seeds
+  20261202 and 20261203, three riders:
+  - the bed's kiter: 6 and 6 guards given a post; each reached it in 128 to 257 ticks and stood on it 90% to
+    97% of its ticks with a post; no tell at all (he keeps away).
+  - a rider who rides to half a length outward of one guard's post after another: 16 and 16 guards given a
+    post; 25 tells begun by a guard with a post, all 25 on its post, 0 off it. In 19 the knight was outward
+    of the side before the step; in 4 he crossed the side's line in that step (outward when the guard read
+    him); 2 were Cut-ins with the knight 0.71 and 0.82 L inward of the side and riding out: the Cut-in locks
+    on the predicted intercept (l.129), and the body then went 0.249 and 0.921 L outward of its post and
+    0.000 L inward.
+  - a rider who rides at the Hierarch and stays on it: 12 and 12 guards given a post; no tell by any guard
+    (STATED, not measured: he is inward of every side, or within `hierarch.post_clear_L` of the posts); guards waited off their
+    posts for up to 2,370 of 5,087 ticks. See QUESTION.
+- On 867c082c, whole `npm test` (niced): EXIT 0; 626 files passed, 0 failed; 9,598 tests passed, 0 failed,
+  1 expected fail, 47 skipped, 14 todo; 1,168.91 s; tsc inside it. `npm run build`: EXIT 0.
+- On f0a4e827 (the merge): the focused folders (tests/sim/enemies, tests/sim/director, engine-math,
+  no-clock) 91 files, 1,394 passed, 0 failed; tsc 0; `npm run build` EXIT 0. No whole run on the merge.
+
+**PICKS** (6 new, five citing LA8-dawnreach-terrace.md; 106 lines in 20 files of mine now)
+
+- post.ts, `outward`: l.171 names no angle for "outward": any bearing with a part along the post's face;
+  along the side's own line, or inward, is not outward.
+- index.ts, `toPost`: l.170 does not say when a walk has reached its post: within one tick's stride with
+  the way free, the body is set on the very point.
+- index.ts, `toPost`: l.170 names no facing for a guard that walks or waits: walking, the way it walks;
+  waiting, as it did.
+- index.ts, `postLets`: l.170 speaks of a guard that walks, not of one that waits off its post: neither
+  begins a tell.
+- index.ts, `separate`: the card names no crowd round a post: a guard on its post is anchored as a body in
+  a card is.
+- index.ts, the bodies left behind: ENEMIES-behaviours.md l.29 removes a body the knight left behind; the
+  card names no guard that leaves: a guard with a post is not removed and its count does not run.
+
+**QUESTION, with my pick**
+
+- A guard that waits off its post because the knight is near the post begins no tell (my pick on l.170,
+  "A guard starts no tell while walking to a post"). Ridden, a knight who stays near the posts keeps such
+  guards harmless for as long as he stays. The other reading: a waiting guard strikes from where it stands as
+  a body with no post does. My pick stands until ruled; to undo, one line of `postLets`.
+
+**NOT DONE**
+
+- The read through the contract's own field and type (waits for R73 on main: one function).
+- A committed test of a ride with the boss's real square: no role is handed the square on main or on
+  agent/signs-b (the measure above is of a scratch tree); this rev's tests write the post as the seam says
+  the boss will.
+- The knight, another body or the Hierarch on a post's point (above).
+
 ## Dec 3, 2026, 1:17 PM MT. ENEMIES 19: BUILD-31 item 7 (e) and (f): the Burrower asks its place when its travel ends; a regular's strike that stands takes no push
 
 The manager's BUILD-31 (12:23 PM MT), item 7 (e) and (f), by the lead's order of 12:29 PM MT and its word
