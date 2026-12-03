@@ -21,7 +21,7 @@ const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment 
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
   if (run.end !== null) {
-    if (run.end.route === 'clear') return at('victory', 'victory_first_clear');
+    if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : 'victory_first_clear');
     const ring = state.boss !== null && state.boss.stage === 'fight' && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
   }

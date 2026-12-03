@@ -2,7 +2,7 @@
 // and reads the state's hash; the run records itself as a replay file that plays back to the same hash.
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
-import { everyCue } from '../../src/app/sounds';
+import { everyCue } from '../../src/sound/cues';
 import { soundCues } from '../../src/data/index';
 import { STEER_GRID, buildModules, checkReplay, firstRideStart, hashState, stepHz } from '../../src/sim/index';
 import { referenceWindow, referenceSize } from '../../src/ui/window-rule';

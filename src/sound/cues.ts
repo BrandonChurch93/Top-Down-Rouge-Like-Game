@@ -1,5 +1,6 @@
 // Which sound events of the plan's sound list (src/data/sound-cues.json, by id) an event of the rules or a
-// move of the app counts toward. Phase 1 plays no sound: Game.soundCounts() counts.
+// move of the app counts toward. Phase 1 plays no sound: Game.soundCounts() counts. The table and the
+// counter import nothing of the app, so bots/ counts cues with the same table.
 // PICK (work/PHASE-1-MAP.md 6.1; game-plan's sound list names a cue by when it plays, not by an event of
 // the contract): the pairing below is the app's reading of each cue's `plays_when`. Easy to undo: one table.
 import type { SimEvent } from '../sim/contract/index';
