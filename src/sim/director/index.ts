@@ -168,13 +168,30 @@ function ambushPlace(p: Pending, i: number): Vec {
 }
 
 /**
+ * The ring's mark, in view (BALANCE-feel.md l.105: an attack that comes from off the screen paints "its
+ * lane/line danger mark for the full tell duration"; a mark where the bodies land, past the view's corner,
+ * is never seen). The ring lands `reach` L from the rider, off the screen, and closes on him.
+ * PICK (BALANCE.md l.326 and BALANCE-feel.md l.105 give the mark no place): the mark is the widest ring about
+ * the rider that the rectangle shown holds whole, as thick as a body (its outer edge on the nearest side of
+ * state.view), and never wider than where the bodies land. Its gap is the ring's own: the bearing and the
+ * width the bodies keep open as they close through it (`gapDir`, `gapL`); `landR` says where they land.
+ */
+function ringMark(state: State, r: number, reach: number): { kind: 'ring'; x: number; y: number; rInner: number; rOuter: number } {
+  const { x, y } = state.rider.pos;
+  const v = state.view;
+  const side = Math.min(v.x + v.w / 2 - x, x - (v.x - v.w / 2), v.y + v.h / 2 - y, y - (v.y - v.h / 2));
+  const rOuter = Math.max(2 * r, Math.min(side, reach + r));
+  return { kind: 'ring', x, y, rInner: rOuter - 2 * r, rOuter };
+}
+
+/**
  * The ground marks of an event's warning (BALANCE.md l.325 to l.327): hazards in their tell that never go
  * live (liveAt and endAt are the landing tick) and deal nothing (raw 0). The stampede: its lane across the
- * screen, stampede_lane_wide_L wide. The ring: where it lands round the rider, with the bearing and the width
- * of its open gap in `own`. The ambush: a landing ring at each place a body lands.
+ * screen, stampede_lane_wide_L wide. The ring: round the rider and in view (ringMark), with the bearing and
+ * the width of its open gap in `own`. The ambush: a landing ring at each place a body lands.
  * PICK (BALANCE.md l.325 to l.327 name the marks and give the lane's width and the gap, no other size): the
  * lane goes through the place the rider stood at the warning; the ring's mark is as thick as a body and
- * follows the rider until the ring lands; a landing ring has the radius of the body that lands on it.
+ * follows the rider and the view until the ring lands; a landing ring has the radius of the body that lands on it.
  */
 function markEvent(state: State, ctx: Ctx, p: Pending): void {
   const data = ctx.data;
@@ -195,7 +212,7 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     const half = reach + Math.sqrt(dx * dx + dy * dy);
     mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
   } else if (p.kind === 'ring') {
-    mark('Ring', { kind: 'ring', x: state.rider.pos.x, y: state.rider.pos.y, rInner: reach - r, rOuter: reach + r }, { gapDir: p.angle, gapL: data.number('ev_ring_gap_L') });
+    mark('Ring', ringMark(state, r, reach), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR: reach });
   } else {
     for (let i = 0; i < p.size; i++) {
       const at = ambushPlace(p, i);
@@ -268,7 +285,12 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // The ring lands round the rider where he then is: its mark goes with him until it lands.
   for (const p of own.pending) {
     if (p.kind !== 'ring') continue;
-    for (const h of state.hazards) if (p.marks.includes(h.id) && h.shape.kind === 'ring') h.shape = { ...h.shape, x: state.rider.pos.x, y: state.rider.pos.y };
+    for (const h of state.hazards) {
+      if (!p.marks.includes(h.id) || h.shape.kind !== 'ring') continue;
+      const landR = h.own['landR'];
+      const band = (h.shape.rOuter - h.shape.rInner) / 2;
+      if (typeof landR === 'number') h.shape = ringMark(state, band, landR);
+    }
   }
   const landing = own.pending.filter((p) => p.at <= tick);
   if (landing.length === 0) return;
