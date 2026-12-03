@@ -14,12 +14,17 @@
 // takes the state's look from src/data/ui/styles.json (src/ui/state-look.ts): its filter as one colour matrix
 // on the part and its floor, its glow as soft copies of the part's shape under it. A part painted dead takes no
 // filter a second time.
+// AN ICON BESIDE WORDS (R58): the word carries its icon (compose.ts `Beside`); the two are one group, placed by
+// the words' drawn width (src/ui/beside.ts). The icon is the kit's picture of its name, else its strokes, else a
+// ring in its ink (the STAND-IN of an icon the kit has not cut).
+// MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
 import { Assets, BlurFilter, ColorMatrixFilter, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { PAINTED_DEAD, parsePaint, type Composed, type Item } from './compose';
-import { iconStrokes } from './icon-strokes';
+import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
+import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item } from './compose';
+import { iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import type { Rect } from './window-rule';
@@ -150,14 +155,15 @@ export class ScreenPainter {
    */
   private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
-    const add = (item: Item, drawn: readonly Container[]): void => {
+    const add = (item: Item, made: readonly Container[]): void => {
       g = null;
+      const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, made)] : made;
       if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) this.root.addChild(one);
     };
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
-      if (item.kind === 'text') { add(item, [this.word(item)]); continue; }
+      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : [this.word(item)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -389,6 +395,20 @@ export class ScreenPainter {
     }
   }
 
+  /**
+   * A word and the icon beside it, as one group: the words are fitted in the room the icon and the gap leave,
+   * then both are placed by the words' drawn size. The icon is under its words in the list (it is drawn first).
+   */
+  private beside(item: Item & { kind: 'text' }, icon: Beside): Container[] {
+    const room: IconRoom = { width: iconWidth(this.kit.register, icon.piece, icon.h), height: icon.h, gap: icon.gap, side: icon.side };
+    const text = this.word({ ...item, rect: wordsRoom(item.rect, room) });
+    const at = groupOf(item.rect, room, { width: text.width, height: text.height }, item.align, item.valign);
+    text.position.set(Math.round(at.words.x), Math.round(at.words.y));
+    const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
+    const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
+    return [...drawn, text];
+  }
+
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
@@ -421,6 +441,28 @@ export class ScreenPainter {
     this.drain();
     this.root.destroy({ children: true });
   }
+}
+
+/** The pictures of a part mirrored in its own box: left to right ('h') or top to bottom ('v'). */
+function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Container {
+  const holder = new Container();
+  holder.label = `flip:${flip}`;
+  for (const one of drawn) holder.addChild(one);
+  if (flip === 'h') { holder.scale.x = -1; holder.x = rect.x + rect.x + rect.width; } else { holder.scale.y = -1; holder.y = rect.y + rect.y + rect.height; }
+  return holder;
+}
+
+/**
+ * STAND-IN: an icon beside words that the kit has no picture of and that is not drawn by strokes is a ring in
+ * its ink on its box, as the composer's stand-in of an icon alone is; its line is the line of the icons drawn by
+ * strokes at that size (the first stroked icon's own line in the glyph's box).
+ */
+function standIn(box: Item & { kind: 'rect' }, icon: Beside): Graphics {
+  const g = new Graphics();
+  g.label = `${icon.piece.part}:stand-in`;
+  const line = STROKED_ICONS.map((part) => iconStrokes(part, box.rect)?.[0]?.width).find((w) => w !== undefined) ?? 1;
+  shape(g, { kind: 'ring', rect: box.rect, fill: null, stroke: icon.ink, strokeW: line, radius: 0, alpha: icon.alpha });
+  return g;
 }
 
 function shape(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }): void {
