@@ -7,7 +7,7 @@
 import { NO_TICK, RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
-import type { Barrier, Bounds, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
+import type { Barrier, Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -375,6 +375,12 @@ export function phasing(state: State): boolean {
 function classSetting(cls: DamageClass): SettingName {
   return cls.toLowerCase() as SettingName;
 }
+
+/**
+ * One thing that touches him on a tick of step 10: a hazard (with its place in state.hazards) or a body,
+ * and how high its damage class is.
+ */
+interface Strike { height: number; hazard: Hazard | null; at: number; body: Enemy | null }
 
 /** The setting that holds the model's share of attacks dodged, by kind (ruling O10). */
 const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', tell: 'dodge_tell', boss: 'dodge_boss', lord: 'dodge_lord' };
@@ -1537,7 +1543,22 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     camera(state, ctx, false);
   },
 
-  /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */
+  /**
+   * Step 10: of the live hazards and the bodies with `contact` that touch him on this tick, the one of the
+   * highest damage class is tried first, then an attack before a body, then the older (the manager's mail
+   * BUILD-26, Dec 3, 2026, 5:55 AM MT, point 5; game-plan/ENEMIES-behaviours.md l.27: "At the same instant,
+   * apply the highest eligible damage class, then attack before body on a tie, then the older attack or
+   * earlier arrival; never stack"). The first that lands starts the safety, which turns the rest away, so
+   * no two stack. A class is as high as its damage in the data (classSetting: BALANCE.md l.83 to l.86), so
+   * no order of the four words is typed here.
+   * PICK (ENEMIES-behaviours.md l.27 says "eligible" and not of what): a hit is eligible where the two
+   * timers and its own words (`again`, `group`) let it land. One that the shield blocks or the model's way
+   * waives takes no health and starts no safety, as before this rev, and the next in the order is tried.
+   * To undo: leave the loop of the strikes after the first that `land` took past the timers.
+   * PICK (the same line, "the older attack or earlier arrival", does not say older by what): the hazard
+   * earlier in state.hazards and the body earlier in state.enemies, the order each was made in, as before
+   * this rev. To undo: a memory of the tick each body's touch began, and the earlier of them first.
+   */
   takeHits(state, ctx) {
     followMaxHp(state);
     const r = state.rider;
@@ -1550,7 +1571,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const now = state.clock.tick;
     wordsBegin(words, state.hazards, now);
     const touched: string[] = [];
-    for (const h of state.hazards) {
+    // What touches him on this tick, the hazards in the list's order and the bodies after them.
+    let strikes: Strike[] | null = null;
+    const hazards = state.hazards;
+    for (let at = 0; at < hazards.length; at++) {
+      const h = hazards[at]!;
       if (h.phase === 'spent' || !hurts(h)) continue;
       // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
       if (ofSpentGroup(words, h)) {
@@ -1561,30 +1586,49 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
       const clock = overlapClock(h);
       if (clock !== null) touched.push(clock);
-      if (!mayLand(words, h)) continue;
-      const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
-      const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
-      const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
-      if (result.landed) {
-        // A shot is spent by its first landed hit; a pool stays.
-        if (h.once) h.phase = 'spent';
-        wordsLanded(words, state.hazards, h, now);
-      }
-      if (r.hp <= 0) break;
+      (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
     }
-    wordsEnd(words, touched);
-    if (Object.keys(words).length > 0) own.words = words;
-    else delete own.words;
-    if (r.hp <= 0) return;
     for (const e of state.enemies) {
       if (!e.contact || e.gone) continue;
       const dx = e.pos.x - r.pos.x;
       const dy = e.pos.y - r.pos.y;
       const reach = e.radius + radius;
       if (dx * dx + dy * dy > reach * reach) continue;
-      land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
-      if (r.hp <= 0) return;
+      (strikes ??= []).push({ height: ctx.data.number(classSetting(e.contactClass)), hazard: null, at: 0, body: e });
     }
+    if (strikes !== null) {
+      // The sort keeps the order of equals (the language since ES2019; the build targets ES2022): an attack
+      // before a body, the older first.
+      if (strikes.length > 1) strikes.sort((a, b) => b.height - a.height);
+      for (const s of strikes) {
+        const h = s.hazard;
+        if (h === null) {
+          const e = s.body!;
+          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
+        } else if (h.phase === 'live' && mayLand(words, h)) {
+          // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
+          // this tick before it. One they hold back is not met by his timers and is not counted.)
+          const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
+          const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
+          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
+          if (result.landed) {
+            // A shot is spent by its first landed hit; a pool stays.
+            if (h.once) h.phase = 'spent';
+            wordsLanded(words, hazards, h, now);
+            // The marks of its cast after it in the list are spent on this tick, in their tell too, as
+            // they were when the list was walked once.
+            for (let i = s.at + 1; i < hazards.length; i++) {
+              const o = hazards[i]!;
+              if (o.phase !== 'spent' && hurts(o) && ofSpentGroup(words, o)) o.phase = 'spent';
+            }
+          }
+        }
+        if (r.hp <= 0) break;
+      }
+    }
+    wordsEnd(words, touched);
+    if (Object.keys(words).length > 0) own.words = words;
+    else delete own.words;
   },
 
   /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */
