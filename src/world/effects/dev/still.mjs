@@ -5,6 +5,8 @@
 //   node src/world/effects/dev/still.mjs --tick 3600       the real level (a run of the real rules ridden by the page's
 //                                                          own rider) at that tick in the four windows: with the
 //                                                          effects' painters and with the scene's stand-ins
+//   node src/world/effects/dev/still.mjs --swing           the Greatsword's cut on a flat ground at the wide window's pixels a L:
+//                                                          the data's sector, cut 1, cut 2 and the evolved round cut, moment by moment
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
 //   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
@@ -109,6 +111,29 @@ try {
         facts.push({ file, strip: label, width: s.width, height: s.height, pxPerL: px, zoom, shares: SHARES, blood: r.blood, brightnessPct: r.brightness ?? 100, laid: s.laid, sha256: save(file, s.url) });
         console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L, ${zoom}x`);
       }
+    }
+    if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
+    if (w.outside.length) failed = true;
+    await w.context.close();
+  }
+  if (a.swing) {
+    const w = await open('wide');
+    const px = cfg.windows.wide.width / (await w.page.evaluate(() => window.effectsDev.startRun('computer', 1).w));
+    /** The moments of a cut, as shares of its life: the page's own choice of what to show. */
+    const LIFE = [0, 0.15, 0.3, 0.45, 0.6, 0.8, 1];
+    const rows = {
+      'cut-1-rank-1-shape': LIFE.map((t) => ({ cut: 1, rank: 0, t, shape: true })),
+      'cut-1-rank-1-bodies': LIFE.map((t) => ({ cut: 1, rank: 0, t, bodies: true })),
+      'cut-2-rank-1-bodies': LIFE.map((t) => ({ cut: 2, rank: 0, t, bodies: true })),
+      'cut-1-rank-5-shape': LIFE.map((t) => ({ cut: 1, rank: 4, t, shape: true })),
+      'cut-3-evolved-shape': LIFE.map((t) => ({ cut: 3, rank: -1, t, shape: true })),
+      'cut-3-evolved-bodies': LIFE.map((t) => ({ cut: 3, rank: -1, t, bodies: true })),
+    };
+    for (const [label, moments] of Object.entries(rows)) {
+      const s = await w.page.evaluate(([m, p, g]) => window.effectsDev.swing(m, p, g), [moments, px, GROUND]);
+      const file = `${OUT}/swing-${label}.png`;
+      facts.push({ file, swing: label, width: s.width, height: s.height, pxPerL: px, shares: LIFE, laid: s.laid, sectors: s.sectors, sha256: save(file, s.url) });
+      console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L; ${s.laid.map((l) => l.filter((n) => n.startsWith('fx-greatsword')).join('+') || 'nothing').join(', ')}`);
     }
     if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
     if (w.outside.length) failed = true;

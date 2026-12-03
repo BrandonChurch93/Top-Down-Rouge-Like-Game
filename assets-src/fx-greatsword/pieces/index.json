@@ -1,0 +1,173 @@
+{
+  "cut-110-1": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 110,
+    "sweptShare": 0.4,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.582,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      619,
+      299,
+      798,
+      458
+    ]
+  },
+  "cut-110-2": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 110,
+    "sweptShare": 0.7,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.582,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      644,
+      300,
+      806,
+      615
+    ]
+  },
+  "cut-110-3": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 110,
+    "sweptShare": 1.0,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.582,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      643,
+      271,
+      812,
+      747
+    ]
+  },
+  "cut-120-1": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 120,
+    "sweptShare": 0.4,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.367,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      608,
+      286,
+      797,
+      453
+    ]
+  },
+  "cut-120-2": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 120,
+    "sweptShare": 0.7,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.367,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      634,
+      286,
+      806,
+      624
+    ]
+  },
+  "cut-120-3": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 120,
+    "sweptShare": 1.0,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.367,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      633,
+      257,
+      812,
+      762
+    ]
+  },
+  "cut-125-1": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 125,
+    "sweptShare": 0.4,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.273,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      602,
+      280,
+      797,
+      451
+    ]
+  },
+  "cut-125-2": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 125,
+    "sweptShare": 0.7,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.273,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      628,
+      278,
+      806,
+      629
+    ]
+  },
+  "cut-125-3": {
+    "sheet": "original/t1_swing.png",
+    "sha256": "7674a3c351f8ccea3298198015c8094aa43f6eef1a82da46761932beb4a5b16a",
+    "half": "cut",
+    "arcDeg": 125,
+    "sweptShare": 1.0,
+    "rimPx": 300,
+    "painted": {
+      "rimLengthPx": 1487.3,
+      "alongPxOfThePaintingAPxOfThePiece": 2.273,
+      "acrossPxOfThePaintingAPxOfThePiece": 1.0
+    },
+    "paintBox": [
+      627,
+      250,
+      812,
+      768
+    ]
+  }
+}

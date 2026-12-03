@@ -7,7 +7,8 @@
 // hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form.
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { settingFlag, settingNumber } from '../../data/index';
+import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { greatswordCut } from './greatsword';
 import type { EffectSettings, FrameBook } from './steel';
 import { guardSpark, hitSpark, PART, steelDeath } from './steel';
 
@@ -26,6 +27,25 @@ export function paintedForL(): number {
 /** The two settings at their start, as the plan gives them (src/data/settings.json). */
 export function settingsAtStart(): EffectSettings {
   return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT };
+}
+
+/** The radius the Greatsword's pieces were bent for: the setting assets-src/fx-greatsword/part.json names. */
+export function swingPaintedForL(): number {
+  return settingNumber('w_greatsword_radius_L_evolved');
+}
+
+/** The arcs of the Greatsword the data names, each once, rising: the pieces are bent for these (cut.py reads the same two settings). */
+export function arcsOfTheData(): number[] {
+  return [...new Set([...settingNumbers('w_greatsword_arc_deg'), settingNumber('w_greatsword_arc_deg_evolved')])].sort((a, b) => a - b);
+}
+
+/**
+ * The painter of a Greatsword's cut over a frame book (the pack's `frameInfo`). It answers no row of the seam
+ * yet: the scene lists no item for a weapon's shape (CONTRACT 3's `state.shapes`) until that is asked and
+ * built, so `installEffects()` does not name it and the dev page lays it itself.
+ */
+export function greatswordPainter(book: FrameBook): WorldPainter {
+  return greatswordCut(book, effects, arcsOfTheData(), swingPaintedForL());
 }
 
 let current: EffectSettings = settingsAtStart();

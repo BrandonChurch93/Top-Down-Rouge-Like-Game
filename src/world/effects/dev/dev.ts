@@ -9,10 +9,12 @@
 //   startRun, rideTo, show, png, deaths   the run and its picture;
 //   strip(...)     one death, one hit or one guarded hit alone on a flat ground, over a painted body where
 //                  asked, drawn by the same painters through a sink of the page's own: one figure a moment.
+//   swing(...)     the Greatsword's cut on the data's sector on a flat ground, a figure a moment, by the
+//                  painter of greatsword.ts through a sink of the page's own (the scene lists no such item yet).
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Sprite } from 'pixi.js';
+import { Application, Container, Graphics, Sprite } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
-import { settingNumber } from '../../../data/index';
+import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
@@ -23,7 +25,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, effects, installEffects, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, effects, greatswordPainter, installEffects, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -76,6 +78,12 @@ let app: Application | null = null;
 const row = new Container();
 const BOAR = PAINTED[0]!;
 type StripMoment = { what: 'death' | 'hit' | 'guard'; t: number; id: number; body?: boolean };
+/**
+ * One figure of the Greatsword's sheet: a cut of the data's shape at a share of its life. `cut`: 1 or 2 of the
+ * pair (BALANCE-weapons.md l.124), 3 the evolved cut all the way round. `rank`: 0 to 4, or -1 for the evolved
+ * form. `shape`: the sector that hurts drawn as a thin line. `bodies`: painted Boar Raiders standing in it.
+ */
+type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
 const effectsDev = {
   width, height,
@@ -238,6 +246,88 @@ const effectsDev = {
     c.imageSmoothingEnabled = false;
     c.drawImage(alone, 0, 0, w * zoom, h * zoom);
     return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, laid };
+  },
+  /**
+   * The Greatsword's cut on a flat ground at `px` pixels a L: a figure a moment, the rider facing the right of
+   * the picture at the figure's middle (a disc of `rider_body_radius_L`, the page's own mark: the knight is
+   * the rider's painter's). The sector is the data's: radius and arc of the rank, the middle of cut 1 to the
+   * knight's left of the facing by half the arc less half of `w_greatsword_overlap_deg`, cut 2 mirrored, the
+   * evolved third a whole circle from the facing, clockwise (game-plan/BALANCE-weapons.md l.124).
+   */
+  async swing(moments: SwingMoment[], px: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][]; sectors: { r: number; arcDeg: number; midDeg: number; sense: number }[] }> {
+    const DEG = Math.PI / 180;
+    const reach = Math.max(...settingNumbers('w_greatsword_radius_L'), settingNumber('w_greatsword_radius_L_evolved'));
+    /** The page's own: the room of a figure, a share more than the widest reach each way. */
+    const ROOM = 1.18;
+    const cell = 2 * reach * ROOM;
+    const w = Math.ceil(moments.length * cell * px), h = Math.ceil(cell * px);
+    const alone = document.getElementById('strip') as HTMLCanvasElement;
+    if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+    app.renderer.resize(w, h);
+    app.renderer.background.color = ground;
+    row.removeChildren().forEach((c) => c.destroy());
+    const cutPainter = greatswordPainter(frameInfo);
+    const boar = regularBody(BOAR.id, BOAR.part);
+    const boarPainter = regularPainter(boar, frameInfo);
+    const laid: string[][] = [];
+    const sectors: { r: number; arcDeg: number; midDeg: number; sense: number }[] = [];
+    moments.forEach((m, i) => {
+      const names: string[] = [];
+      const sink: WorldSink = {
+        now: 0,
+        add: () => { /* an effect lays no shape */ },
+        picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
+          const t = frame(name);
+          if (!t) return;
+          const sp = new Sprite(t);
+          sp.anchor.set(ax, ay);
+          sp.position.set(x * px, y * px);
+          sp.scale.set((sx * px) / t.width, (sy * px) / t.height);
+          sp.rotation = rot;
+          sp.tint = tint;
+          sp.alpha = alpha;
+          if (add) sp.blendMode = 'add';
+          row.addChild(sp);
+          names.push(name);
+        },
+      };
+      const x = (i + 0.5) * cell, y = cell / 2;
+      const evolved = m.rank < 0;
+      const r = evolved ? settingNumber('w_greatsword_radius_L_evolved') : settingNumbers('w_greatsword_radius_L')[m.rank]!;
+      const arcDeg = evolved ? settingNumber('w_greatsword_arc_deg_evolved') : settingNumbers('w_greatsword_arc_deg')[m.rank]!;
+      const lean = (arcDeg - settingNumber('w_greatsword_overlap_deg')) / 2;
+      // the rider faces the right of the picture (the direction 0); his left is the top of the picture (y down)
+      const round = m.cut === 3;
+      const sense = m.cut === 2 ? -1 : 1;
+      const mid = round ? 0 : m.cut === 1 ? -lean * DEG : lean * DEG;
+      const half = round ? Math.PI : (arcDeg * DEG) / 2;
+      sectors.push({ r, arcDeg: round ? 360 : arcDeg, midDeg: mid / DEG, sense });
+      if (!m.alone) {
+        const mark = new Graphics();
+        mark.circle(x * px, y * px, settingNumber('rider_body_radius_L') * px).fill({ color: 0x2a2a30, alpha: 0.9 });
+        mark.moveTo(x * px, y * px).lineTo((x + settingNumber('rider_body_radius_L') * 1.6) * px, y * px).stroke({ color: 0x2a2a30, width: 2, alpha: 0.9 });
+        row.addChild(mark);
+      }
+      if (m.bodies) {
+        // the page's own: where the bodies stand in the sector, as shares of the reach and of the half angle
+        const size = paintedForL();
+        for (const [rr, aa] of [[0.55, -0.6], [0.8, 0.1], [0.62, 0.7], [0.92, -0.35]] as const) {
+          const at = mid + aa * (round ? 1 : half);
+          boarPainter({ id: 40 + i, kind: 'enemy', x: x + Math.cos(at) * r * rr, y: y + Math.sin(at) * r * rr, x2: 0, y2: 0, size, size2: 0, angle: 0, arc: 0, facing: -1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0 } as WorldItem, sink);
+        }
+      }
+      if (m.shape) {
+        const line = new Graphics();
+        if (round) line.circle(x * px, y * px, r * px);
+        else line.moveTo(x * px, y * px).arc(x * px, y * px, r * px, mid - half, mid + half).lineTo(x * px, y * px);
+        line.stroke({ color: 0x101014, width: 1, alpha: 0.9 });
+        row.addChild(line);
+      }
+      cutPainter({ id: i + 1, kind: 'trace', x, y, x2: 0, y2: 0, size: r, size2: 0, angle: mid, arc: half, facing: sense, look: 'greatsword', form: '', t: m.t, value: 0, flags: 0 } as WorldItem, sink);
+      laid.push(names);
+    });
+    app.renderer.render(app.stage);
+    return { url: alone.toDataURL('image/png'), width: w, height: h, laid, sectors };
   },
 };
 declare global { interface Window { effectsDev: typeof effectsDev } }
