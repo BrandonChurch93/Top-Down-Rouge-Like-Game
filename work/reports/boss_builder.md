@@ -107,7 +107,7 @@ the state holds bounds. The order of what yields is the rule's own: the knight's
 always; the ring whole inside the walls at its band's outer edge next, giving way only by the least that
 holds him; the 2 L after those.
 
-- MEASURED 2:31 PM MT `npx vitest run tests/sim/boss/ringspot-walls.test.ts`: 11 passed; with
+- MEASURED between 2:28 and 2:32 PM MT `npx vitest run tests/sim/boss/ringspot-walls.test.ts`: 11 passed; with
   ringspot.test.ts, ringshown.test.ts, solids.test.ts, tests/scenes/level/ring-reach.test.ts green beside it.
 - THE RED CONTROL, in the test: the same places with no walls handed in. MEASURED, the knight's places a
   0.5 L apart (crossed with no walls read; then with them: round him / slid with the 2 L / the 2 L given up /
@@ -124,7 +124,7 @@ holds him; the 2 L after those.
 - A RED IT MAKES, MEASURED: tests/sim/boss/runner-ring.test.ts (the roles'), the LOCKS test, l.303: "LA1.3,
   seed 4: expected 1.797705406275715 to be greater than or equal to 1.999999". It is rule 5's third line
   (the 2 L yields where the wall leaves no spot with it), and the test's file is the roles'. Mailed to the
-  roles' agent at 2:35 PM MT (my mail's stamp said 2:40 PM: a guessed stamp, my fault) with the four lines of
+  roles' agent between 2:33 and 2:36 PM MT (my mail's stamp said 2:40 PM: a guessed stamp, my fault) with the four lines of
   the mend. The rev rides with that mend, as one set of two.
 - NOT MEASURED: any whole run with it.
 
