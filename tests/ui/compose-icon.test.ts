@@ -6,18 +6,21 @@ import { describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
+import { STROKED_ICONS } from '../../src/ui/icon-strokes';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
+import { stateLook } from '../../src/ui/state-look';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
-function composed(file: LayoutFile): Item[] {
+function composed(file: LayoutFile, cut?: (part: string) => boolean): Item[] {
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items;
+  return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale, ...(cut !== undefined ? { cut } : {}) }).items;
 }
+const sameBox = (a: Item, b: Item): boolean => a.rect.x === b.rect.x && a.rect.y === b.rect.y && a.rect.width === b.rect.width && a.rect.height === b.rect.height;
 const wordOf = (el: LayoutElement): string | null => (el.text !== undefined ? el.text : el.text_key !== undefined ? words(el.text_key, el.vars) : el.name_id !== undefined ? nameOf(el.name_id) : null);
 const shown = (el: LayoutElement, outer: readonly LayoutElement[]): boolean => el.hidden !== true && !outer.some((o) => o.hidden === true);
 const cuts = (el: LayoutElement): boolean => el.clip !== undefined && el.clip !== false;
@@ -103,5 +106,43 @@ describe('an icon beside words', () => {
     expect(alone).toBeGreaterThan(0);
     expect(flipped).toBeGreaterThan(0);
     console.log(`compose-icon: ${alone} icons alone carry their ink; ${flipped} mirrored parts laid with their turn of ${flipAsked} asked`);
+  });
+  it('in every carried file: an icon the record draws by strokes lays no stand-in ring on its box, and every other icon alone the kit has not cut still does', () => {
+    let stroked = 0, rings = 0;
+    for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
+      const items = composed(file);
+      items.forEach((item, i) => {
+        if (item.kind === 'text' || item.piece === undefined || item.ink === undefined) return;
+        const next = items[i + 1];
+        const ring = next !== undefined && next.kind === 'ring' && next.piece === undefined && sameBox(item, next);
+        if (STROKED_ICONS.includes(item.piece.part)) { expect(ring, `${screen}/${name}: ${item.piece.part}`).toBe(false); stroked += 1; }
+        else if (ring) rings += 1;
+      });
+    }
+    expect(stroked).toBeGreaterThan(0);
+    expect(rings).toBeGreaterThan(0);
+    console.log(`compose-icon: ${stroked} icons alone drawn by strokes lay no ring; ${rings} other icons alone still lay the stand-in ring`);
+  });
+
+  it('in every carried file: a part in a dim state is told whole where the kit has its picture (the painter lays the state\'s look), and dim where it has not', () => {
+    let whole = 0;
+    for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
+      // The same file twice: no part cut, then every part cut. The items are the same but for their alpha.
+      const bare = composed(file), cut = composed(file, () => true);
+      const parts = (items: Item[]): (Item & { kind: 'rect' | 'ellipse' | 'ring' })[] => items.filter((item): item is Item & { kind: 'rect' | 'ellipse' | 'ring' } => item.kind !== 'text' && item.piece !== undefined && item.ink === undefined);
+      const a = parts(bare), b = parts(cut);
+      expect(b.length, `${screen}/${name}`).toBe(a.length);
+      a.forEach((item, i) => {
+        const other = b[i]!;
+        expect(other.piece, `${screen}/${name}`).toEqual(item.piece);
+        if (other.alpha === item.alpha) return;
+        // The one difference: a part in a state the styles give a look of its own, dimmer with no picture than with one.
+        expect(stateLook(item.piece!.state), `${screen}/${name}: ${item.piece!.part} ${item.piece!.state}`).not.toBeNull();
+        expect(other.alpha, `${screen}/${name}: ${item.piece!.part}`).toBeGreaterThan(item.alpha);
+        whole += 1;
+      });
+    }
+    expect(whole).toBeGreaterThan(0);
+    console.log(`compose-icon: ${whole} parts in a dim state are told whole where the kit has their picture`);
   });
 });

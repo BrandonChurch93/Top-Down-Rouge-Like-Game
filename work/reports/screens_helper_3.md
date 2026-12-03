@@ -2,6 +2,88 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: THE FOUR OWED, AND R58 AND THE FLIP (Dec 3, 2026, 10:31 AM MT)
+
+The lead's order of 9:54 AM MT (by_code, the two icons, the states, turned), then G's fields of 10:15 AM MT
+(R58 an icon beside words, the icon's `ink`, `flip`). Holds origin/main 261d92f5 and origin/agent/screens
+3007e3ae4 (merged, never rebased). Files: `src/ui/paint.ts` and `src/ui/kit-register.ts` (lent for PAINT), new
+`src/ui/icon-strokes.ts`, `src/ui/state-look.ts`, `src/ui/beside.ts`, and six tests under `tests/ui/`.
+
+MEASURED is on the head named in the mail (the quick list: tests/ui, tests/app, tests/packs, engine-math,
+no-clock, and tests/scenes/level/seam-18, which also uses the painter; then build and hostcheck). No whole
+`npm test` was run on it.
+
+- MEASURED on 50ca35f28 (10:29 to 10:31 AM MT): 122 files passed; 1,416 tests: 1,414 passed, 0 failed, 2 skipped;
+  tsc clean; build 0, dist 3,169 files, 75,680,869 bytes; hostcheck PASS. The commit after it holds this report only.
+- The stills named SEEN below were taken on 680e4408f (before the merge of G's CARRY 6, which holds no file of
+  the painter) and looked at.
+
+1. BY CODE (`by_code` of the register, read by the part's own name; commit aa74cbedd).
+   - A `ramp` (bar.fill.red, bar.fill.cyan): the bands of compose.py `ramp_rows` drawn in the fill's box; a
+     `dashed` plate (button.tool.spent): compose.py `dashed`. A row must give every number it is drawn by.
+   - MEASURED in the carried files: bar.fill.red 734 elements in 686 files of 24 screens; bar.fill.cyan 614 in
+     614 of 23; button.tool.spent 48 in 36 of 2; bar.fill.gold 390 in 42 of 1, which stays a stand-in: the
+     committed register has no bar.fill.gold row (the kit's).
+   - SEEN on `level_up/hand_tools_used_up_wide.png`: the cyan fill with its pale band, the red fill in two
+     bands, Hold and Banish as dashed plates. FAULT SEEN: a fill lies over its track's rims (the composer gives
+     the fill the track's whole box; `wellOf` is the composer's to call; G has taken it, 10:15 AM MT).
+2. THE TWO ICONS BY STROKES (icon.arrow, icon.plus; commits 5f8167b7a, 3f2e88609).
+   - Read from `src/data/ui/icons.json` by name (through its aliases): only a glyph that is strokes of straight
+     lines is drawn; each is two strokes (MEASURED by the test: arrow 3 and 2 points, plus 2 and 2), round at
+     ends and joins (compose.py `icon_html`), in the colour the composer tells on the icon's box (`ink`), else the
+     stand-in ring's; the ring after the box is left out. A picture of the same name in the register comes first.
+   - MEASURED: icon.arrow 102 elements alone in 90 files, icon.plus 78 in 66; none of the two beside words.
+   - SEEN on `codex_armoury/later_reveal_recipe_wide.png`: the plus and the arrow of the recipe row in cream.
+3. THE STATES OF THE STYLES (commit 5f8167b7a).
+   - `state-look.ts` reads `styles.json` `states[state].filter`, then `.effect` (a name of `effects`), as a CSS
+     filter list: `brightness`, `saturate`, `grayscale` are joined into one colour matrix (the light shares of
+     CSS Filter Effects Level 1), each `drop-shadow` is a glow. A list with any other function is not drawn.
+   - The painter lays the look on a part drawn by its own picture when the register names no other picture for
+     that state and the part is not painted dead (compose.ts `PAINTED_DEAD`, or a row's `painted_as`): the part
+     and its floor in one holder with the matrix; each glow a copy of the part in the glow's colour, blurred by
+     the blur in units of the layout, the widest lowest.
+   - MEASURED, the ten pairs in the carried files: slot filled 901 elements (no look: the styles give it none),
+     slot ready 96, key.square empty 342, key.square listening 6, button.small.gold armed 36 and selected 12,
+     card.frame.default selected 66 and held 12, button.iconbox.pause dimmed 371, button.disabled disabled 699
+     (no filter: painted dead).
+   - SEEN: `level_up/hand_held_card_wide.png` the held card with a gold rim of light;
+     `level_up/hand_pick_banish_wide.png` the armed Cancel with a red-orange glow;
+     `remap_keys/capture_wide.png` the listening key with a faint cyan glow under the prompt's dim.
+   - STATED, not measured against the compose tool's page: CSS lays each shadow on the picture with the shadows
+     before it and blurs by a Gaussian of half the blur; here each glow is a copy of the part alone, blurred by
+     the canvas's own blur at the blur's length. The plates' `.lit` overlay of glow_gold (compose.py l.1148) is
+     not built. The label and the children of a `whole` state are the composer's (not filtered here).
+   - FAULT STATED (the composer's, told G): a part in a dim state (dimmed, locked, disabled, not painted dead)
+     is still laid at half alpha, so with the state's filter it is dimmed twice (seen: the pause button at the
+     top right of Level up is nearly black).
+   - UNKNOWN: what the filters cost on a phone (a filter is one more pass a part, every frame).
+4. TURNED (R61; commit 12711e8da).
+   - A row marked `turned` is read lying down (SCHEMA.md l.459, compose.py l.146: a quarter against the clock,
+     the file's top at the left): `size` is the file's own, `caps`, `slice` and `bleed` are of the picture as
+     read (STATED: my reading, the committed register has no such row to check it against). The painter lays the
+     file in its own shape and turns it a quarter back about the read picture's left foot.
+   - MEASURED by the test on a made register: a turned row lies exactly as the same picture painted lying, the
+     file's corners land on the read picture's corners. NOT SEEN: no committed part is marked turned and
+     scroll.thumb and scroll.track have no row.
+5. AN ICON BESIDE WORDS (R58) AND THE FLIP (O539) (commit 880acbf7a).
+   - `beside.ts`: the icon's width by its picture's shape at the told height (a square with no picture), the
+     words fitted in the room less icon and gap, the group placed by align (side top: by valign), each of the two
+     standing by the other rule (compose.py l.1373 to l.1396).
+   - The icon is the kit's picture, else its strokes, else a ring in its ink. PICK (SCHEMA.md l.122: an icon
+     beside words is part of the label): the ring is the composer's own stand-in of an icon alone, so a missing
+     icon shows as missing. MEASURED: 6,590 words carry an icon, 27 names: 12 names (4,913 words) have a
+     picture, 15 names (1,677 words) are rings: icon.book, castle, close, crossed_swords, gear, hits_taken,
+     horse.gold, padlock, quit, restart, resume, tick, tick.dark, warning, and one icon named by a path
+     (`references/kit/parts/redraw/seal.seal.png`).
+   - SEEN on `resume_panel/discard_prompt_wide.png` (the menu under the dim): rings at the left of Level
+     Select, Upgrades, Stable, Codex and the notice; the coins picture at the left of Store.
+   - `flip` on an item with a part: one holder mirrored about the box's middle, under any clip. MEASURED:
+     3,650 parts carry a flip in the carried files; the mirror is tested by where the holder lands points.
+     NOT SEEN in a still looked at for it.
+
+NOT DONE: bar.fill.gold and a turned scroll bar show when the kit adds the rows; the other icons' glyphs
+(curves, circles) are not drawn by strokes; the `.lit` overlay; tint by `Item.shade`; no whole `npm test`.
+
 ## BESTIARY: THE WIDE TILE, THE BUILD'S OWN LAYOUT, NOT APPROVED (Dec 3, 2026, 9:52 AM MT)
 
 The lead's ruling of 9:31 AM MT on Question 1 (YES, my pick). Holds origin/main f9595466 and origin/agent/screens

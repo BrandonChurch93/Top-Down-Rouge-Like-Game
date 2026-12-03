@@ -4,6 +4,7 @@
 // src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
+import { STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
@@ -82,6 +83,11 @@ export interface ComposeOptions {
   scroll?: Record<string, number>;
   /** True for a part the kit has cut (the painter's register holds it): an icon of that name lays no stand-in face. */
   cut?(part: string): boolean;
+  /**
+   * The room inside a part's rims as the painter draws it in `rect` (src/ui/kit-register.ts `wellOf`): where a bar's
+   * fill lies in its track. The rect as given where the kit has no picture of the part or the picture has no well.
+   */
+  well?(piece: Piece, rect: Rect): Rect;
 }
 
 const HEX = 16;
@@ -395,7 +401,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; grey: boolean } = { ink: null, grey: false }): void {
+  /** The well of a track's picture in the track's rect, or null where the kit gives none (the rect comes back as given). */
+  const wellIn = (piece: Piece | null, rect: Rect): Rect | null => {
+    const inner = piece === null ? undefined : options.well?.(piece, rect);
+    if (inner === undefined || (inner.x === rect.x && inner.y === rect.y && inner.width === rect.width && inner.height === rect.height)) return null;
+    return inner;
+  };
+
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; grey: boolean; piece: Piece | null } = { ink: null, grey: false, piece: null }): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -409,10 +422,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
-    } else if (el.well === true && el.box === undefined && within !== null) {
-      // A fill in its track's well has no box of its own (SCHEMA.md l.544). STAND-IN (ui.kit): the track is a plain
-      // face with no picture to read a well from, so the well is the track's whole box.
-      rect = { ...within };
+    } else if (el.well === true && within !== null && (el.box === undefined || wellIn(above.piece, within) !== null)) {
+      // A fill in its track's well has no box of its own, or the track's whole box (SCHEMA.md l.544): it lies in
+      // the room inside the track's rims, read from the kit's picture of the track as the painter draws it.
+      // STAND-IN (ui.kit): where the track is a plain face with no picture to read a well from, the well is the
+      // track's whole box.
+      rect = { ...(wellIn(above.piece, within) ?? within) };
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
@@ -423,6 +438,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const labelled = el.as_label === true && above.ink !== null;
     const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
+    let own: Piece | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
       const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
@@ -436,7 +452,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const ink = off ? deadInk(state) : labelled ? above.ink : null;
       const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
-      const dimmed = off && !(part !== undefined && PAINTED_DEAD.includes(part));
+      // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
+      // STATES OF THE STYLES; styles.json `states`), so the picture is told whole and is not dimmed twice.
+      const dimmed = off && !(part !== undefined && (PAINTED_DEAD.includes(part) || options.cut?.(part) === true));
       let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
@@ -444,6 +462,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const pt = scale * unitsPerPt(lay.family);
       const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
+      own = piece;
       if (part !== undefined) {
         fill = faceOf(part, el.role, state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
@@ -476,8 +495,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
         // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
         else beside = { piece: { part: el.icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
-        if (alone && options.cut?.(el.icon) === true) {
-          // the kit's piece stands for it
+        if (alone && (options.cut?.(el.icon) === true || STROKED_ICONS.includes(el.icon))) {
+          // the kit's piece stands for it, or the record's strokes in the box's ink (src/ui/icon-strokes.ts)
         } else if (el.icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
         } else if (alone) {
@@ -527,7 +546,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const from = items.length;
     const foundFrom = found.length;
     const dead = state !== undefined && DIM_STATES.includes(state) ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, grey: el.off === true });
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, grey: el.off === true, piece: own });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {

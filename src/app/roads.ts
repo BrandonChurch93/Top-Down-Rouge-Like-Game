@@ -74,7 +74,7 @@ const REMAP_MOMENT = 'list';
 
 export const ROADS: Readonly<Record<string, RoadScreen>> = {
   title: row(title, (view) => title.momentOf(view)),
-  main_menu: row(main, (view) => main.momentOf(view)),
+  main_menu: row(main, (view, where) => main.momentOf(view, where.moments)),
   world_map: row(map, (view) => map.momentOf(view)),
   land_view: row(land, (view) => land.momentOf(view)),
   loadout: row(loadout, () => LOADOUT_MOMENT),
