@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 29: the kind `status` (R62): a body's slowed ring, stun mark and gold dot as items of their own (written Dec 3, 9:40 AM MT)
+## SCENE 29: the kind `status` (R62): a body's slowed ring, stun mark and gold dot as items of their own (written Dec 3, 9:41 AM MT)
 
 Branch `agent/scene-29`. For t33. Code head cffb1f59; this report is the commit after it. It stands on SCENE
 28's head f0608389 (received for t32, not on main yet: the mend of standIns() it reads is there), and so on
@@ -29,7 +29,8 @@ What it holds
 
 What changed to the eye, with no painter (STATED from the code; SEEN on the still below)
 - The stand-in's slowed ring was laid under the silhouette and is now laid over it, since it is an item
-  after the body. It is a thin ring wider than the body, so the body hides none of it either way.
+  after the body. It is a thin ring wider than the body's radius; where a silhouette reaches past its
+  radius (a wing, a spike) the ring now crosses it and before lay under it.
 - Nothing else of a stand-in's picture moved: the same shapes, places, sizes and colours.
 
 Tests (tests/scenes/level/status.test.ts, new, 8 tests)
@@ -68,8 +69,8 @@ Still (out/work/scene/, git ignores it; looked at)
 - `node src/scenes/level/dev/still.mjs --windows wide`: level-wide.png (sha256 ac9765ec287b), the demo state
   from the source, 35 bodies, 560 parts, 0 requests to another site. A crop of its middle is
   attach/scene29-status-demo-wide-crop.png (8e0df4a166e2).
-- What I see: gold dots inside five or six red and grey bodies; thin pale blue rings about three bodies to
-  the right of the knight; small dashed yellow rings over the tops of three bodies. FAULTS: the slowed ring
+- What I see: gold dots inside four bodies (three red, one grey); thin pale blue rings about four bodies to
+  the right of the knight, one of them white from a hit; small dashed yellow rings over the tops of three. FAULTS: the slowed ring
   is one thin line and is hard to find among the weapon's sweep and the white hit bodies; a dashed ring over
   a body's top reads as a mark and does not say "stunned" by itself. Both are the stand-in's as it was.
 
