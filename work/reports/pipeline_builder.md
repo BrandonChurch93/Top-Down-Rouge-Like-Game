@@ -2,9 +2,9 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## DV20, written Dec 3, 2026, 7:18 AM MT
+## DV20, written Dec 3, 2026, 7:18 AM MT, counts made anew at 7:36 AM MT on T29
 
-Branch agent/data-views, a fast-forward of DV19 d0974678 plus a merge of main 5e88c7a7 (the planning record's art folder; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded` (DV19: `e42ef9b6...`). Additive: no entry of DV19 is gone or changed in kind or shape; no export of src/data/index.ts is renamed or removed.
+Branch agent/data-views, a fast-forward of DV19 d0974678 plus two merges of main: 5e88c7a7 (the planning record's art folder) and 7fcf9876 (T29, which holds DV18 and SOUND 7); merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded` (DV19: `e42ef9b6...`). Additive: no entry of DV19 is gone or changed in kind or shape; no export of src/data/index.ts is renamed or removed.
 
 ### What it holds
 
@@ -19,11 +19,12 @@ Branch agent/data-views, a fast-forward of DV19 d0974678 plus a merge of main 5e
    DECISION (what, why, where): J asked for `enemyCardNumber(card, 'Strike', 'long_L' | 'deep_L')`. Not done so, for two reasons. `enemyCardNumber` gives only what the general parser of a card names itself (src/data/enemy-card-measures.json), and a where row cannot add to it. And the card may not join `views.behaviourAttacks`: its `order` is a list agents read, and it must not grow (the hard rule; a first build did put it there and the additive check showed the list 24 to 25: taken back before any commit). So a view of its own; the build stops if a card stands in both (pipeline/lib/build.mjs, "is already a card of the behaviours' numbers"). The keys are the regular Ram's own (`behaviourAttackNumber('Ram, Telegraphed Charger', 'laneLength_L')` and so on): one thing, one name. Each of the four reads is a pattern of the plan's words ("^<n> L in ", " L in <n> s, ", " s, <n> L wide ", " and leading depth <n> L clipped to the lane"), not a place among the field's measures: the build stops by name when the line changes.
 4. Tests: pipeline/tests/inheritednumbers.test.mjs (2), tests/data/giant-charger.test.ts (3), tests/data/way-out-probe.test.ts (2). pipeline/README.md: one paragraph on the new view.
 
-### MEASURED (this clone, node v20, the head's tree, which holds main 5e88c7a7)
+### MEASURED (this clone, node v20, the head's tree, which holds main 7fcf9876, T29)
 
 - No whole npm test: the lead's order of 5:40 AM MT (focused folders; the trial is the judge).
 - `npm run data` exit 0: settings read 1,230, differ 0, differ between two places of the plan 0; pipeline tests 139 pass, 0 fail. `npm run data:check`: src/data/ equals a fresh build, 99 files.
-- `npx vitest run tests/data tests/sound tests/sim/boss`: 127 files, 1,801 passed, 0 failed, 10 skipped, 19 todo. `npx tsc --noEmit` exit 0. `npm run build`: dist/ holds 703 files; `npm run hostcheck`: PASS.
+- `npx vitest run tests/data tests/sound tests/sim/boss`: 135 files, 1,943 passed, 0 failed, 10 skipped, 18 todo. `npx tsc --noEmit` exit 0. `npm run build` exit 0: dist/ holds 2,536 files.
+- `npm run hostcheck`: FAIL, 2 faults, and NOT of this rev: both are the path from the host's root `/public/assets/ui/kit/register.json` in the built game's script, which src/ui/kit-register.ts l.62 and l.112 write (on main since T29; not a file of mine). MEASURED twice: on this head, and on main 7fcf9876 itself checked out alone in this clone (build exit 0, hostcheck exit 1, the same 2 faults). `git diff origin/main HEAD -- src/ui tools src/app`: empty. On the tree before T29 (main 5e88c7a7 merged, the same data) hostcheck PASSED with 703 files, and the same three folders gave 127 files, 1,801 passed, 10 skipped, 19 todo.
 - Additive against DV19 d0974678 (every entry of every JSON of src/data and its provenance, deep): changed are only MANIFEST.json (hashes and counts), the two lists of item 1, and in views.json and its provenance the counts and the sorted list of names of `kitNumbers` (one key more, so later places shift); nothing gone. `git diff d0974678 -- 'src/data/*.ts'`: no line removed.
 - The gates' keys by number (the lead's order of 6:34 AM MT): already in DV19 (16 lines `lordPhase <lord>|2` and `|3` in src/data/sound-triggers.json of d0974678); nothing to do in DV20. L1 and the sound are told.
 
@@ -38,7 +39,7 @@ None new in code or in a where file: the two settings bear the plan's own names;
 
 ### NOT DONE
 
-- The elites' three sound keys (L032, L033 by the heading's name `Obsidian Lance-Charge`; A059 as `recovery`): built on the local branch keep/dv19-elite-keys, held back because SOUND 8 5c31be9e is not on main (MEASURED at 7:14 AM MT: main 5e88c7a7 is no descendant of it), and without it tests/sound/pairing.test.ts goes red.
+- The elites' three sound keys (L032, L033 by the heading's name `Obsidian Lance-Charge`; A059 as `recovery`): built on the local branch keep/dv19-elite-keys, held back because SOUND 8 5c31be9e is not on main (MEASURED at 7:33 AM MT: main 7fcf9876, T29, holds SOUND 7 and is no descendant of it; SOUND 8 is listed for t30), and without it tests/sound/pairing.test.ts goes red.
 - The view of the bosses' signature names (offered to the sound; no answer yet).
 - Still open from before: numbers that stand only in mark_paint.py; the lesson-showing rules; the 8 other word-valued rows of the appendix; a view of the overrides; the warchief's radius (no plan line).
 
