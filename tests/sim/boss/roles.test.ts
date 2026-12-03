@@ -21,7 +21,7 @@ import type { BossFixture } from './helpers';
 import { fightOf, roleFixture, tick as roleTick } from './role-helpers';
 
 /** The roles the frame plays today. */
-const BUILT: RoleName[] = ['Skylord', 'Warlord', 'Runner', 'Marksman'];
+const BUILT: RoleName[] = ['Skylord', 'Warlord', 'Runner', 'Marksman', 'Bombardier'];
 const FORMS = [false, true];
 /** The role as the frame holds it: read here for its key, its ring and its sizes only. */
 const roleOf = (name: RoleName): Role => rolesOn(FRAME)[name]!;
@@ -116,14 +116,14 @@ describe('the frame locks a role\'s fight by the role (role.ts, Role)', () => {
     });
   }
 
-  it('a role the frame does not hold yet still throws at its warning, by the fight\'s name', () => {
-    for (const name of ['Bombardier'] as RoleName[]) {
-      expect(rolesOn(FRAME)[name]).toBeUndefined();
-      const where = fightOf(name, false);
-      const f = bossFixture({ level: where.level });
-      const row = f.data.level(where.level).fights[where.fight]!;
-      expect(() => warn(f, where.fight)).toThrow(row.card);
+  it('every role a level\'s row names is held by the frame, or is the Breaker\'s, which the frame plays itself', () => {
+    const held = rolesOn(FRAME) as Record<string, Role | undefined>;
+    const named = new Set<string>();
+    for (const land of levels) for (const lv of land.levels) for (const row of lv.fights) {
+      if (row.role !== undefined) named.add(row.role);
     }
+    expect([...named].filter((name) => name !== 'Breaker' && held[name] === undefined)).toEqual([]);
+    expect([...named].sort()).toEqual([...BUILT, 'Breaker'].sort());
   });
 });
 

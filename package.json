@@ -37,6 +37,7 @@
     "probe": "node tools/probe.mjs",
     "packs": "node tools/packs.mjs",
     "marks": "node tools/marks.mjs",
+    "mark-floor": "node tools/mark-floor.mjs",
     "status": "node tools/status.mjs",
     "keep": "node tools/keep.mjs",
     "review": "node tools/review.mjs",

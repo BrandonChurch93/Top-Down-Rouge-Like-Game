@@ -149,6 +149,12 @@ const NO_DAMAGE = new RegExp(`^(?:${NUM} s, )?(?:zero|no) (?:direct )?(?:damage|
 /** A text without its brackets (nested ones too). */
 function bare(text) { let t = text; for (;;) { const n = t.replace(/\s*\([^()]*\)/g, ''); if (n === t) return t; t = n; } }
 
+// PICK (game-plan/ENEMIES-behaviours.md l.257, l.268, l.269; asked by the lead for the enemies' owner, Dec 3,
+// 2026, 3:45 AM MT): the strike_s of a card that shoots is the body's strike, not the shot's travel. It is the
+// time after the plan's words "Source strike", or, where the Strike's first sentence times a travel and the
+// Recovery names "the <n> s release pose sequence", that time. A shot's card with neither stays as it read.
+const SOURCE_STRIKE = 'Source strike ';
+const RELEASE_POSES = 'release pose sequence';
 /** The measures every enemy card shares, each from one place of its field, or listed as unclear with the words. */
 function commonOfEnemy(card, p, classWords) {
   const out = {}, from = {}, unclear = [];
@@ -161,6 +167,15 @@ function commonOfEnemy(card, p, classWords) {
     if (m) return put(name, Number(m[1]), field, 'the time the field opens with');
     m = new RegExp(`^Up to (${NUM}) s\\b`).exec(raw);
     if (m) { put(name, Number(m[1]), field, 'the time after the field\'s opening words "Up to"'); out[`${name.replace(/_s$/, '')}UpTo`] = true; return; }
+    if (name === 'strike_s') {
+      // A shot's card: the first sentence times the shot's travel ("5.00 L maximum travel in 0.65 s"), not the
+      // body's strike. The strike is what the plan calls the source's strike or its release pose sequence.
+      const source = [...raw.matchAll(new RegExp(`${esc(SOURCE_STRIKE)}(${NUM}) s\\b`, 'g'))];
+      if (source.length === 1) return put(name, Number(source[0][1]), field, `the time after the field's words "${SOURCE_STRIKE.trim()}" (the first sentence times the shot's travel)`);
+      const rec = card.fields.Recovery?.raw ?? '';
+      const release = [...rec.matchAll(new RegExp(`after the (${NUM}) s ${esc(RELEASE_POSES)}`, 'g'))];
+      if (release.length === 1 && new RegExp(`L (?:maximum travel in|over) (?:${NUM}) s\\b`).test(first(field))) return put(name, Number(release[0][1]), 'Recovery', `the time of "the ... ${RELEASE_POSES}" in the Recovery (the Strike's first sentence times the shot's travel)`);
+    }
     const plain = bare(first(field));
     const all = [...plain.matchAll(new RegExp(`(?<![\\d.])(${NUM}) s\\b`, 'g'))];
     if (all.length === 1) return put(name, Number(all[0][1]), field, 'the one time of the field\'s first sentence, its brackets left out');

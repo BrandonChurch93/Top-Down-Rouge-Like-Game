@@ -9,6 +9,7 @@ import { isLoop } from './loops';
 import { CUE_IDS } from './pairing';
 import { newMemory, signalsOf, signalsOfStart } from './signals';
 import type { SoundMemory } from './signals';
+import { TRIGGER_NAMES, sourceOf } from './triggers';
 import type { Signal, TriggerName } from './triggers';
 
 /** A move of the app by its short name: `pause` is the trigger `app.pause`. */
@@ -47,9 +48,28 @@ export class SoundSession {
     return this.signal({ trigger: `app.${move}`, key });
   }
 
-  /** Any other signal the rules do not send (the scene's, CONTRACT 3's when it is cut). */
+  /** Any other signal the rules do not send (the scene's). */
   signal(signal: Signal): Moves {
     return this.take(movesOf([signal]));
+  }
+
+  /**
+   * The scene's signals of one tick, as the level's scene hands them out (`takeSignals()` of
+   * src/contracts/level-scene.ts: a trigger and a key in plain words), taken one by one in the order they arose:
+   * a prop that comes into view and leaves it in one tick starts its loop and ends it. A word that is no trigger
+   * of the scene is the caller's error and is thrown, not passed over in silence.
+   */
+  scene(signals: readonly { trigger: string; key: string }[]): Moves {
+    const end: string[] = [];
+    const fire: string[] = [];
+    for (const { trigger, key } of signals) {
+      const name = TRIGGER_NAMES.find((of) => of === trigger);
+      if (name === undefined || sourceOf(name) !== 'scene') throw new Error(`The scene sent "${trigger}", which is no trigger of the scene in src/sound/triggers.ts`);
+      const moves = this.signal({ trigger: name, key });
+      end.push(...moves.end);
+      fire.push(...moves.fire);
+    }
+    return { end, fire };
   }
 
   /** The loops that sound now, in the data's order. */

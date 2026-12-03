@@ -14,3 +14,21 @@ R1	Tell.count	Tell/^(\w+) Landing rings/
 R2	Tell.count	Tell/^(\w+) Bolt lines/
 R2	Tell.fan_deg	Tell/in a fan of ([\d.]+) degrees/
 R4	Tell.cone_deg	Tell/^Cone of ([\d.]+) degrees/
+M1	When.from_L	When~the rider is
+M1	Tell.count	Tell/^(\w+) Bolt lines/
+M1	Tell.fan_deg	Tell/in a fan of ([\d.]+) degrees/
+M2	Tell.count	Tell/^(\w+) single Bolt lines/
+M3	Tell.count	Tell/^(\w+) Landing rings/
+M3	Tell.apart_L	Tell~the next three
+M3	Tell.inside_L	Tell~to stay
+M3	Strike.leap_L	Strike~it leaps back
+M4	Tell.count	Tell/^(\w+) Bolt lines/
+M4	Tell.rider_slot	Tell/the line in slot (\d+) is aimed at the rider/
+M4	Tell.gap_slots	Tell/(\w+) neighbouring slots are left empty/
+Bo1	Tell.count	Tell/^(\w+) Landing rings/
+Bo1	Tell.gap_s	Tell~throws are
+Bo3	Tell.count	Tell/^(\w+) Landing rings/
+Bo3	Tell.away_L	Tell~centred
+Bo4	Tell.count	Tell/(\w+) fuse marks/
+Bo1	Wind-up.before_s	Wind-up note/^([\d.]+) s before the first throw/
+B4	Recovery.skid_s	Recovery/Otherwise a ([\d.]+) s skid after the second run/
