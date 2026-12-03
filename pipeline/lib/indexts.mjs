@@ -191,6 +191,8 @@ export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
 export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
+/** The three class words of a Bestiary entry in capitals, as the capitals lines menu.codex.health, menu.codex.damage and menu.codex.speed show them. */
+export interface BestiaryEntryClasses { health: string; damage: string; speed: string }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
 /** A gate of a lord's three phases, by the plan's own name. */
@@ -255,6 +257,7 @@ export interface Views {
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null> };
+  bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
   lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
@@ -350,6 +353,12 @@ export function bestiaryHealthCaps(id: string): string {
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
   if (e.healthCaps === undefined) throw new Error('the view gives the health word of bosses, giants and lords; ' + id + ' is a ' + e.kind);
   return e.healthCaps;
+}
+/** The three class words of a body of the Bestiary in capitals (HEALTH, DAMAGE, SPEED), by the catalogue's Bestiary id: all 176. Throws for an id the Bestiary does not hold. */
+export function bestiaryClasses(id: string): BestiaryEntryClasses {
+  const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
+  if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e;
 }
 /** The class word of the lords in capitals for one of the three capitals lines (the key of the text file, as menu.codex.health). Throws for another key. */
 export function lordClassCaps(line: string): string {

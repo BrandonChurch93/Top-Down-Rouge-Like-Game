@@ -24,6 +24,7 @@ import { readLordRules, LordRuleError } from './lordrules.mjs';
 import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
 import { readEliteTrims, EliteTrimError } from './elitetrims.mjs';
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
+import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -326,6 +327,22 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The three class words of every Bestiary entry in capitals, by the one rule of the text file's row
+  // `{class_caps}` (views.bestiaryClasses).
+  const bestiaryClasses = (() => {
+    const one = (name) => { const f = [...firstRun.byPath.keys()].filter((k) => k.endsWith('/' + name)); if (f.length !== 1) throw new BuildError(`view bestiaryClasses: ${f.length} files of the plan are named ${name}`); return { file: f[0], lines: firstRun.byPath.get(f[0]).lines }; };
+    const linesOf = (file) => { const md = firstRun.byPath.get(file); if (!md) throw new BuildError(`view bestiaryClasses: the plan holds no file ${file}`); return md.lines; };
+    let r;
+    try {
+      r = readBestiaryClasses(views.values.bestiaryWords, views.provenance.bestiaryWords, firstRun.rosters.values, firstRun.rosters.provenance, kitCards.values, kitCards.provenance,
+        levels.cards.values, levels.cards.provenance, linesOf, one('ENEMIES-bosses.md'), one('BALANCE.md'));
+    } catch (e) { if (e instanceof BestiaryClassError) throw new BuildError(e.message); throw e; }
+    views.values.bestiaryClasses = r.value;
+    views.provenance.bestiaryClasses = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -581,5 +598,6 @@ export function buildData(root, opt = {}) {
   counts.eliteBodies = eliteBodies.counts;
   counts.eliteTrims = eliteTrims.counts;
   counts.bestiaryWords = bestiaryWords.counts;
+  counts.bestiaryClasses = bestiaryClasses.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
