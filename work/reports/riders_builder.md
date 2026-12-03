@@ -3,6 +3,103 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## T34: THE STORED RIDES AND THE TABLE BY PATH, LA1.6, THE SNARES, --unlock (Dec 3, 2026, 4:41 PM MT)
+
+THE LEAD'S RULINGS OF THIS HOUR (STATED, its mails of 3:40, 3:52 and 4:12 PM): the stored rides and the table of
+M5 are made files of the landed tree: made anew BY PATH at a landing, on the trial's pushed tip, parent exactly
+the tip, each on a branch of its own. A rev of mine carries code and its report, never the table. The levels'
+table is ridden on the landed main after t34 lands, on a branch of its own (my pick, taken).
+
+REPLAYS ON T34 (MEASURED): branch agent/riders-t34 = 10ab6d8a45f5ec752c032b411773dbfb6e67307d, parent exactly
+trial/t34 5e001e6fa40f7b25ac30f0025ec0ab9b6559fdb1; `node bots/run.mjs --record replays`, exit 0, 3 of 3, data
+850ac3a4f170e9b4. none seed 0: 41,603 steps, clear at tick 40,896, end hash a3b5d57fbf362a64; none seed 3:
+11,133 steps, death at tick 10,913, ee4e73c562042791; all seed 0: 39,003 steps, clear at tick 38,072,
+92e1ca4d9343830b. Against main f7c9f80a's three: the steers equal, the steps and the end ticks equal; every
+checkpoint hash moved from the ride's start on (the data set moved, the rides did not). `npm run replay` on
+that tree (3:51 PM): my 3 PASS; the 4 of judged/ REFUSED (made on data c7e1bc39; the capture agent's).
+
+THE TABLE ON T34 (MEASURED): branch agent/riders-t34-table = 1e16beca78f4abcaa98b6f3355a41aef01076a36, parent
+exactly 5e001e6f, one path bots/out/LA1.1.md; `node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md` on 5e001e6f's tree as it is, exit 0 at 4:19 PM, PASS 60 of 60. Deaths: none and expected
+seeds 3, 11, 18; all none.
+
+THE REV'S MEASURE ON T34'S DATA (MEASURED; a scratch never pushed, 5ed14b5f = 10ab6d8a + agent/riders
+9167821b; the same command, exit 0 at 4:17 PM, PASS 60 of 60; the table kept at /tmp/t34/LA1.1-rev-t34.md on my
+machine, not committed by the ruling above):
+- 60 of 60 rides end at another hash than on 5e001e6f's own tree.
+- Deaths: none and expected seeds 3, 16 (was 3, 11, 18); all none.
+
+| Reading (rider) | Band | 5e001e6f as it is | with the rev's two lines |
+|---|---|---|---|
+| Clear rate, level 1 of a land (expected) | 90% or more | 85%, at the edge | 90%, met |
+| Health lost a minute (none) | 25 to 40% | 10.8%, not met | 12.5%, not met |
+| Health lost a minute (expected) | 15 to 30% | 10.8%, at the edge | 12.5%, at the edge |
+| Health lost a minute (all) | 5 to 30% | 2.4%, not met | 1.7%, not met |
+| Worst single minute (none) | 60 to 90% | 43.5%, not met | 39.2%, not met |
+| Worst single minute (expected) | 50 to 100% | 43.5%, at the edge | 39.2%, at the edge |
+| Minute of first evolution (all) | 4:00 to 6:00 | 3.2 min, not met | 3.2 min, not met |
+| Boss kill time, middle boss, the Giant (all) | 20 to 60 s | 11.1 s, not met | 12.3 s, not met |
+| Boss kill time, last boss (expected) | 25 to 60 s | 25.0 s (17 won), at the edge | 24.6 s (18 won), at the edge |
+| Boss kill time, last boss (all) | 15 to 45 s | 13.5 s, at the edge | 14.2 s, at the edge |
+| First level-up card (all) | 8 to 17 s | 7.1 s, at the edge | 7.1 s, at the edge |
+
+BUILD-32B 2 (k) (mailed 4:22 PM): the eleven rows above are every reading of t34's table at the edge or not
+met; all eleven are UNDER their band. Their levers as the table carries them: health lost none `graze`, `hit`,
+`heavy`, `crushing` (BALANCE.md l.882); expected `wave_dmg_land_mult`, `lord_wave_dmg_land_mult`,
+`lord_hit_land_mult` (l.879); all `lord_wave_dmg_land_mult` (l.885); worst minute expected `level_dmg_step`,
+`lord_hit_land_mult` (l.880); the Giant `giant_hp_share` first, then `hp_boss` or `boss_slot_mult` (addendum
+004, rule 7; ruling O8). The clear rate, the worst minute of none, the first evolution, the two last-boss rows
+and the first card carry no lever in the plan ("none named"); I name none.
+
+LA1.6, THE UPRIGHT PHONE, SEED 0 (the gate's 319 of 320, STATED by the gate on 8d4ff261): NOT the goalOf fault
+of LA4.9. MEASURED by one ride each of the levels' ride (`--levels LA1.6 --windows phoneUpright`, seed 0, the
+kept-alive rider; a probe that reads the state, kept at /tmp/probe-stand.mjs, never committed):
+- 8d4ff261's tree: thrown at 288,000 calls of step(). From before step 48,600 to the end he stands at one place
+  (7.38, -2.18), 3.36 L from the ring's centre, the Skull-Banner Warchief at 5,650 of 5,867; his goal a coin
+  2.89 L off.
+- the same tree with bots/policy.ts of 9967ae66c alone put in (the pickup mend): clear at step 44,194.
+- main f7c9f80a's bots/ and src/ (tree 65bfea227): clear at step 44,152; with the rev's two lines: 42,294.
+8d4ff261 holds neither 9967ae66c nor the rev (git merge-base --is-ancestor). So the throw is of the policy before
+t33d and is cured on main by the pickup mend. UNKNOWN: why he stood there on the old policy; I did not read it.
+
+THE EVOLVED SNARES IN MY RIDES (BUILD-32 1 (g) and 2 (g); mailed to the weapons' agent at 3:51 PM, three
+corrections at 3:52 PM). MEASURED on tree 65bfea227 (bots/ and src/ of main f7c9f80a), LA1.1, seeds 0 to 19:
+- The gate's rides (40 distinct): 0 hold iron_snares. STATED why: every rider starts as a new save's first
+  Ride (poolUnlocks [], loan null) and the Snares are a found weapon (GAME-PLAN-systems.md l.154).
+- The same rides with `poolUnlocks: ['iron_snares']` put into the start: 16 of 40 hit with the Snares, 5 evolve
+  them. Held evolved through the last boss fight (Siege-Breaker Ogre), the Snares' hits of all hits on the
+  boss and their damage: none (and expected) seed 8, 64 of 289, 852; all seed 8, 30 of 218, 378; all seed 11,
+  39 of 228, 537; all seed 16, 7 of 146, 86. All seed 13 evolves them at tick 29,231 and fuses them into
+  stormward_snares at tick 33,627, before the Ogre locks at 36,917: the probe counts the id iron_snares alone.
+  In all five the first boss (Giant Boar Raider) is fought with the base Snares.
+- MY FAULT, corrected in the second mail: the first mail gave a run level and a share ("3% to 22%") that I had
+  not measured on LA1.1; the measured shares are 22%, 14%, 17% and 5%.
+
+--unlock ITEM (the lead's yes of 4:12 PM; commit 48280eafd): `node bots/run.mjs --unlock iron_snares` rides
+the gate's level and seeds with the item in the pool of every start. bots/command.ts: Args.unlock (absent
+unless asked, so the gate's words read as before), withUnlocks, unlockNote in the table's head, an id the
+armoury's catalogue group does not hold refused, the word refused beside --check. bots/run.mjs: such a ride
+prints no sound line and writes no record for M5. One line in bots/README.md. MEASURED: the test (tests/bots/
+run.test.ts, "--unlock puts an item into the pool of every start ...") is red without the line that puts the
+pool into the start ("expected [] to deeply equal [ 'blight_curse' ]") and green with it; one real ride
+(`--level LA1.1 --seeds 1 --rider all --unlock iron_snares`, on agent/riders' tree, 4:18 PM): PASS 1 of 1, the
+head line present, "no record written".
+
+THE WHOLE RUN (MEASURED on scratch 7ccfed30c6de13a1aac13debb29656c50cd9aa7a = 10ab6d8a + agent/riders
+48280eaf, never pushed, in the full clone, niced, alone): `npm test` exit 0 at 4:40 PM, started 4:21 PM:
+707 files passed of 707; 10,834 tests passed, 0 failed, 47 skipped, 1 expected fail, 13 todo (10,895); `npx tsc
+--noEmit` 0 lines; `npm run build` exit 0 (dist/ 3,338 files, 0 paths not relative, 0 outside addresses that
+could be loaded). `npm run replay` not run again on the scratch: its replays/ are 10ab6d8a's own, measured
+above.
+
+MY MISTAKES OF THIS HOUR: (1) the whole run first failed to start (4:19 PM): my scratch worktrees' sparse
+checkout left out assets-src/, which t34's tests under tests/world/effects/ read; tsc stopped it. Run again in
+the full clone. (2) I started `git ls-tree -r -l` on assets-src in a partial clone, which fetches every blob;
+killed within a minute. (3) The mail headers of 3:52 and 3:53 PM were written a minute ahead of the clock.
+
+NOT DONE: the levels' table (on the landed main after t34, a branch of its own); the goal line alone on the 60
+rides; 300 seeds; the rows of --model-way; the rider who skips the Revive; why the old policy stood on LA1.6.
+
 ## GOAL IN REACH (Dec 3, 2026, 3:25 PM MT): the standing rider of LA4.9 seed 8, its cause and its two lines (ed42b3dcd)
 
 The cards agent's finding (the lead's mail of 2:09 PM): LA4.9, seed 8, the kept-alive rider reaches no end in
