@@ -6,10 +6,10 @@
 //
 // The chests never read the cards' folder: legality is ctx.modules.cards.legalRanks, a rank is
 // ctx.modules.cards.grant, a recipe is ctx.modules.weapons.readyRecipes and applyRecipe.
-import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
+import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
-import { takeId } from '../contract/index';
+import { optionOn, takeId } from '../contract/index';
 import type { ChestOverlay, ChestPlace, ChestsModule, Ctx, DataId, GroundChest, InputEvent, Recipe, State } from '../contract/index';
 
 /** The relic that moves the chest odds (BALANCE-build.md l.60; a relic's id is its setting name). */
@@ -240,9 +240,11 @@ function open(state: State, ctx: Ctx, chestId: number): void {
   // Exact-rules D3: every ready recipe is read once, on touch; each is a choice, with Not now, even when only one is ready.
   const recipes = ctx.modules.weapons.readyRecipes(state, ctx);
   // Exact-rules D7: the reveal plays first, from the first chest too; Quick Chests opens at the decision.
-  // PICK (D7; the start of a run holds no option of the player): Quick Chests is read from the data's own
-  // setting quick_chests, the option's default, until the start carries the player's choice.
-  const reveal = !settingFlag('quick_chests');
+  // Quick Chests is the player's option as it stands at this touch (GAME-PLAN-settings.md l.18: every setting
+  // takes effect without restarting a run): what the start gave (RunStart.options) or the last input `options`,
+  // and the data's default quick_chests only when the run gave none. Read once, here: a chest already open
+  // keeps the stage it opened on, a change holds from the next chest on.
+  const reveal = !optionOn(state, ctx.data, 'quickChests');
   state.run.overlay = {
     kind: 'chest', chestId, stage: reveal ? 'reveal' : decisionOf(recipes.length), count,
     choices: recipes.map((r) => r.into),

@@ -357,3 +357,13 @@ PICKs:
 3. `reduce_motion = auto` (BALANCE-feel.md l.467, "Reads OS Reduce Motion on frame 1"): the rules read no machine, so `auto` is not on in the rules; the app reads the device and gives what it found by `RunStart.options` or by the input.
 
 Owed by the readers, not built here: B's camera reads `optionOn(state, ctx.data, 'reduceMotion')` (the lead is 0: BALANCE-feel.md l.173, l.178); E's chests read `optionOn(state, ctx.data, 'quickChests')` in place of `settingFlag('quick_chests')` (src/sim/chests/index.ts l.245); G's app fills `RunStart.options` and sends the input; I's capture and replay carry both. No real module reads an option at this commit, so no run of the bed can differ by one yet.
+
+## Main 7f5051d with D 0721505, E 4290f36 and C e2f6ee5 through the bed (9:01 to 9:09 PM MT)
+
+Heads in: main 7f5051d (trial t11: the bots of H, the app's camera, the capture's 5cfa8e5, `npm run playproof`), D `agent/enemies` 0721505 (the ring mark's top under the HUD strip, the ambush's class), E `agent/cards-chests` 4290f36, C `agent/weapons` e2f6ee5 (Weapons 7: each Burn its own strength and timer), B cb6ef72, J 4b332a1, and CONTRACT OPTIONS 3a13836.
+
+MEASURED, 9:05 to 9:08 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 142 files, 1844 passed, 28 skipped (184 s); `npm run build` exit 0, dist/ 683 files, 12,856,025 bytes, 0 outside addresses, 0 paths that are not relative. The owed list of the engine-math ban is empty. 0 faults in the seven bed runs.
+
+The bed's runs: every printed fact as at db06c81. Six end hashes as at db06c81; the scripted steer's (seed 20261202) moved from a701c4346f378ff5 to 64fa550fc1784e02 with the same death tick (16962) and the same printed facts. UNKNOWN which of the four heads moved it.
+
+A fault of the tests' setting, not of a module: tests/bots/files.ts l.19 reads `research/round8/model/balance_model_corrected_output.txt` (named at bots/plan.ts l.176). On a checkout that leaves research/ out, as rule 1 of the work asks, four files of tests/bots fail at their import (MEASURED 9:04 PM: `npm test` exit 1, 4 failed, 138 passed, 1767 tests passed). With that one file (27,199 bytes) added to the sparse checkout the run above is whole.
