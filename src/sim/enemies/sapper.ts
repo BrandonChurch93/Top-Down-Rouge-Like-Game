@@ -5,7 +5,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, tierOf } from './hand';
+import { bagOf, bodiesIn, dist, enter, faceRider, keysOf, over, spendOwn, takePlace, tierOf } from './hand';
 import { classesOf, num, tierNum } from './reads';
 
 const ROLE = 'Sapper';
@@ -143,6 +143,8 @@ export const sapper: Hand = {
     // "Once per life" (l.280): a body whose fuse was lit and held off (it cannot be: it dies) lights no other.
     if (playOf(e).armed) return 'free';
     if (dist(e.pos, state.rider.pos) > num(heading, 'range_L') || !host.mayStart(e) || !mayArm(state, ctx, e)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return 'free';
     arm(state, ctx, e, host, heading);
     return 'busy';
   },

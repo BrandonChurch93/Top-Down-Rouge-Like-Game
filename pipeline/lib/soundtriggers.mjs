@@ -154,6 +154,25 @@ export function readSoundTriggers(made, coverage, where) {
   const lordOf = (words) => lords.find((l) => plain(words).startsWith(plain(l.name)));
   const lordByCode = (code) => lords.find((l) => l.attacks.some((a) => a.code === code));
 
+  // The stages of the mutation lines, by their shown name (the table of the mutations).
+  if (!made.mutations?.rows) throw new SoundTriggerError('The table of the mutations is not made: the stages have no id to be named by');
+  const stages = Object.values(made.mutations.rows).flatMap((line) => line.stages);
+  const stageOf = (shown) => { const hits = stages.filter((st) => plain(st.name) === plain(shown)); return hits.length === 1 ? hits[0].id : undefined; };
+  // The phase a gate opens. The plan names the gates in order in its two gate settings (`..._gate_first_share`,
+  // `..._gate_second_share`: view lordRules); the gate at place i of that order stands between the phases at
+  // places i and i + 1 of the lord's own fight order (view lordFights), and a phase's number is its place counted
+  // from one, as the plan's I, II, III count them.
+  const gateWords = (made.lordRules?.gateShares?.order ?? []).map((n) => /_gate_([a-z]+)_share$/.exec(n)?.[1]);
+  if (gateWords.length === 0 || gateWords.some((w) => !w)) throw new SoundTriggerError('The lords\' rules name no gate (views.lordRules.gateShares.order): the phase a gate opens cannot be counted');
+  const phaseAfterGate = (cue, lordName, word) => {
+    const at = gateWords.indexOf(word.toLowerCase());
+    if (at < 0) throw new SoundTriggerError(`${cue}: "${word} gate" is no gate of the lords' rules (${gateWords.join(', ')})`);
+    const phases = made.lordFights?.lords?.[lordName]?.phases;
+    const opened = at + 1;
+    if (!phases || !phases[opened]) throw new SoundTriggerError(`${cue}: the fight order of ${lordName} holds no phase after its ${word} gate`);
+    return opened + 1;
+  };
+
   const unresolved = [], loose = [], failed = [], usedBeat = new Set();
   const out = {}, provenance = {};
 
@@ -233,7 +252,11 @@ export function readSoundTriggers(made, coverage, where) {
       if (line) say('a stage of a mutation line is gained', 'name', [pair('mutationStage', line[1].toLowerCase())]);
       else {
         // The Holy line's first stage, which heals on a kill, is a `hand` row of the where file.
-        say('the effect of a mutation stage, by the stage\'s name', 'name', [pair('weaponFired', key(plain(name.split(':')[0]), 'fire'))]);
+        // The stage is named by its id in the table of the mutations (the rules fire a stage's effect under it).
+        const shown = name.split(':')[0];
+        const stage = stageOf(shown);
+        if (!stage) throw new SoundTriggerError(`${id}: "${shown}" is no stage of the table of the mutations`);
+        say('the effect of a mutation stage, by the id of the stage the row names', 'name', [pair('weaponFired', key(stage, 'fire'))]);
       }
     } else if (group === 'E') {
       const element = /^Finish of a fall: (\w+)$/.exec(name);
@@ -243,7 +266,8 @@ export function readSoundTriggers(made, coverage, where) {
         const word = elements.find((e) => plain(e) === plain(element[1]));
         if (!word) throw new SoundTriggerError(`${id}: "${element[1]}" is no element of the weapon table`);
         say('the finish of a fall, by the element of the weapon that killed', 'name', each('enemyKilled.weapon', weaponsOf(word)));
-      } else if (/^A blow is turned/.test(name)) say('a blow turned by a guard: the bodies the plan\'s map names', 'name', each('enemyHit.guarded', memberBodies()));
+      } else if (/^A shot stops /.test(name)) say('a shot that missed ends: one line for each body the plan\'s map names', 'name', each('hazardEnded', memberBodies()));
+      else if (/^A blow is turned/.test(name)) say('a blow turned by a guard: the bodies the plan\'s map names', 'name', each('enemyHit.guarded', memberBodies()));
       else if (/travels under the ground/.test(name)) say('a burrower under the ground', 'name', each('enemyBeat', orAny(memberBodies()), ['under']));
       else if (/^(Split on a fall|A banner bearer falls)/.test(name)) say('a moment at the fall of the bodies the plan\'s map names', 'name', each('enemyKilled.body', memberBodies()));
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
@@ -335,8 +359,7 @@ export function readSoundTriggers(made, coverage, where) {
         if (/^entrance/.test(what)) say('the entrance of the lord', 'name', [pair('bossWarning.lord', lord.name)]);
         else if (/^march/.test(what)) say('the lord\'s march between attacks', 'name', [pair('bossBeat', key(lord.body.id, 'step'))]);
         else if (/flinch/.test(what)) say('the lord\'s effort and flinch', 'name', [pair('enemyHit.body', lord.body.id)]);
-        else if (/^first gate/.test(what)) say('the lord\'s first gate', 'name', [pair('lordPhase', key(lord.name, 'first'))]);
-        else if (/^second gate/.test(what)) say('the lord\'s second gate', 'name', [pair('lordPhase', key(lord.name, 'second'))]);
+        else if (/^\w+ gate/.test(what)) say('a gate of the lord: the phase it opens, counted in the lord\'s own fight order', 'name', [pair('lordPhase', key(lord.name, String(phaseAfterGate(id, lord.name, /^(\w+) gate/.exec(what)[1]))))]);
         else if (/^death/.test(what)) say('the lord\'s death', 'name', [pair('lordKilled', lord.name)]);
       } else if (code) {
         const of = lordByCode(code[1]);

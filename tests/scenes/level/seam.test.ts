@@ -12,6 +12,7 @@ import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
 import { DRAW_TABLE, casesOf, layItem, painterOf, rowOf, standInIdsLeft, wholeKindPainted } from '../../../src/scenes/level/table';
+import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
 
@@ -56,7 +57,8 @@ function item(kind: ItemKind, over: Partial<DrawItem>): DrawItem {
 }
 
 const world = (scene: { root: Container }): Container => scene.root.children[0] as Container;
-const shown = (scene: { root: Container }): Container[] => (world(scene).children as Container[]).filter((c) => c.visible);
+/** The parts shown: a node that turns the wash's gate (wash.ts) is no part. */
+const shown = (scene: { root: Container }): Container[] => (world(scene).children as Container[]).filter((c) => c.visible && c.label !== WASH_TURN);
 
 describe('the picture seam of a level\'s scene', () => {
   it('lays every thing exactly as its row does while nothing is registered, and no picture', () => {
@@ -110,7 +112,7 @@ describe('the picture seam of a level\'s scene', () => {
     }
   });
 
-  it('keeps over a painted body the status marks and the going\'s cue, and nothing else: the health mark is a row of its own', () => {
+  it('keeps over a painted body the status marks, and nothing else: the health mark and the going\'s cue are rows of their own', () => {
     paint('enemy', ANY, ANY, () => {});
     const lay = (over: Partial<DrawItem>): ReturnType<typeof recorder> => {
       const rec = recorder();
@@ -127,8 +129,8 @@ describe('the picture seam of a level\'s scene', () => {
     expect(lay({ flags: FLAG.slowed }).parts.map((p) => p.shape)).toEqual(['edgeThin']);
     expect(lay({ flags: FLAG.stunned }).parts.map((p) => p.shape)).toEqual(['dash']);
     expect(lay({ flags: FLAG.carriesGold }).parts.map((p) => p.shape)).toEqual(['disc']);
-    // An elite going off: the cue's two points and no health mark.
-    expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts.map((p) => p.shape)).toEqual(['tri', 'tri']);
+    // An elite going off: no health mark, and no cue over his body (R36: the cue is an item of the row `ring`).
+    expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts).toEqual([]);
     // The hit flash is the painter's: the scene lays nothing for it.
     expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
     // The bits a painter reads are the scene's own: every bit src/world/ names is the scene's bit of that
@@ -211,7 +213,7 @@ describe('the picture seam of a level\'s scene', () => {
     scene.tick(dev.state, dev.events);
     const plain = draw(scene, 0.5).map((c) => ({ x: c.position.x, y: c.position.y, sx: c.scale.x, sy: c.scale.y, rot: c.rotation, tint: c.tint, alpha: c.alpha }));
     // Nothing registered: no sprite is ever made.
-    expect(world(scene).children.every((c) => c instanceof pixi.Graphics)).toBe(true);
+    expect(world(scene).children.every((c) => c instanceof pixi.Graphics || c.label === WASH_TURN)).toBe(true);
     expect(scene.counts().pictures).toBe(0);
     expect(scene.standIns()).toBe(STAND_INS);
 

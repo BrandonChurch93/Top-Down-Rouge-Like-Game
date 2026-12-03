@@ -126,10 +126,13 @@ export function rowCells(row) {
 /**
  * The list as the text that is printed and laid in kit/PROGRESS.md: the table, the count of the views set,
  * the units that wait whole, and the notes of the units (a replay recorded again is said there).
+ * `rides` are the rides of judged/README.md with their readings (tools/lib/judged-ride.mjs, rideReadings):
+ * where there are any, the way-out reading of each stands under the list, by level and rider.
  * @param {ReturnType<typeof judgedRows>} list
  * @param {object} cfg
+ * @param {{ name: string, level: string, rider: string, seed: number, window: string, wayOut?: object | null }[]} [rides]
  */
-export function judgedText(list, cfg) {
+export function judgedText(list, cfg, rides = []) {
   const lines = [`| ${COLUMNS.join(' | ')} |`, `|${COLUMNS.map(() => '---').join('|')}|`];
   for (const row of list.rows) lines.push(`| ${rowCells(row).join(' | ')} |`);
   lines.push('', countLine(list));
@@ -139,7 +142,34 @@ export function judgedText(list, cfg) {
     if (typeof note === 'string' && note.trim() !== '') lines.push(`- ${code(unit)}: ${note.trim()}`);
   }
   lines.push('- The second counts the steps of the ride from its start, the hands and the pauses counted (tools/lib/views-read.mjs, stepOfSecond). A view is drawn again by `npm run view -- --unit <id>`.');
+  lines.push(...wayOutLines(rides));
   return `${lines.join('\n')}\n`;
+}
+
+/** The columns of the way-out reading: a ride a row. */
+export const WAY_OUT_COLUMNS = ['Level', 'Rider', 'Window', 'Seed', 'Starts that asked', 'Begun', 'Cancelled', 'Begun with no way out (0 is asked)', 'Delayed first', 'Replay'];
+
+/**
+ * Keep a way out (game-plan/ENEMIES-behaviours.md l.39) as each ride of the list tells it, by level and
+ * rider, then by window: what the hands told by the ride's last step. A ride whose tree had no teller says
+ * so; a count of starts begun with no way out that is not 0 is said in words. No ride, no lines.
+ */
+export function wayOutLines(rides) {
+  if (!Array.isArray(rides) || rides.length === 0) return [];
+  const sorted = [...rides].sort((a, b) => a.level.localeCompare(b.level) || a.rider.localeCompare(b.rider) || a.window.localeCompare(b.window) || a.seed - b.seed);
+  const lines = ['', 'Keep a way out (game-plan/ENEMIES-behaviours.md l.39): what the enemies\' and the elites\' hands told in each ride of the list, by level and rider, read at the ride\'s last step and never asked again. A start is each warning that asks; it ends begun, cancelled or begun with no way out, and `Delayed first` counts those that were held before their end.', '', `| ${WAY_OUT_COLUMNS.join(' | ')} |`, `|${WAY_OUT_COLUMNS.map(() => '---').join('|')}|`];
+  const notZero = [];
+  for (const r of sorted) {
+    const head = [code(r.level), r.rider, code(r.window), String(r.seed)];
+    const w = r.wayOut;
+    if (w === null || w === undefined) lines.push(`| ${[...head, 'not read: the rules of this ride tell no way out yet', '', '', '', '', code(r.name)].join(' | ')} |`);
+    else {
+      lines.push(`| ${[...head, w.asked, w.begun, w.cancelled, w.begunWithNone, w.delayed, code(r.name)].join(' | ')} |`);
+      if (w.begunWithNone !== 0) notZero.push(`${r.level}, rider ${r.rider}, ${r.window}: ${w.begunWithNone}`);
+    }
+  }
+  if (notZero.length) lines.push('', `Starts begun with no way out, where 0 is asked: ${notZero.join('; ')}.`);
+  return lines;
 }
 
 /** The one line a gate can read: how many views are set of how many, over how many units. */

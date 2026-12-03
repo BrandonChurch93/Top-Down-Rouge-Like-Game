@@ -1,0 +1,5 @@
+card	key	read
+Giant Ram, inherited giant Telegraphed Charger move	laneLength_L	Strike/^([\d.]+) L in /
+Giant Ram, inherited giant Telegraphed Charger move	strike_s	Strike/ L in ([\d.]+) s, /
+Giant Ram, inherited giant Telegraphed Charger move	laneWidth_L	Strike/ s, ([\d.]+) L wide /
+Giant Ram, inherited giant Telegraphed Charger move	frontDepth_L	Strike/ and leading depth ([\d.]+) L clipped to the lane/

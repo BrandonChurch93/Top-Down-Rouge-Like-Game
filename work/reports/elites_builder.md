@@ -2,6 +2,437 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 7, six veteran trims, the 3B line, main at T29 (Dec 3, 2026, 7:50 AM MT), branch agent/elites, code rev f13da2ce
+
+Holds ELITES 6 whole. Four commits on top of it: ea96e3f7 (the trims and my 3B line), 820d0dc9 (merge of
+origin/main 7fcf9876, T29 LANDED), f13da2ce (one line of tests/engine-math-owed.json), and this report's
+commit, which changes no code. `src/data/MANIFEST.json` was not moved by the merge: my tree already held DV19.
+
+### 1. The veteran trims (ENEMIES-elites.md l.24; the "Changes" line of each elite's one card)
+
+How a hand knows a veteran: `veteranAt(state, ctx)` of play.ts, `state.meta.level.level >=
+ctx.data.number('elite_veteran_from_level')`. `cardsFor(state, ctx, e)` hands the veteran's cards;
+`eliteCards` / `cardsOfElite(ticks, stepHz, [elite,] veteran = false)` build them; a card that bears a trim
+names it in `Card.trim`. reads.ts: `eliteTrimOf(heading)` gives `Trim { name, n(key), cls }` from the data's
+`eliteTrimNumbers`; no number of a trim is typed. A trim that follows the card's strike is one more `Act`
+with three new fields: `gate?(look, was)` (asked at the strike's end and again at the pause's end; refused,
+the body goes straight to the card's own recovery), `rest?` (the pause before the trim's tell) and
+`recovery?` (the trim's own, where the line names one).
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Shieldbreaker Captain, Heavy Cleave | Backhand Follow-Through (l.60) | cone | tell, the narrower cone, reach |
+| Houndmaster, Chain-Collar Lash | Cross-Snap (l.92) | lash | tell, the lane to the rider's side |
+| Alpha Dire Wolf, Triple Briar Lunge | Fourth Snapping Lunge (l.115) | rush | trimSettle_s as the pause, tell, lane |
+| Obsidian Scarab, Obsidian Lance-Charge | Turnback Lance (l.247) | rush | trimTurn_s as the pause, tell, the return lane |
+| Chain-Wraith Huntsman, Chain-Snare Orbit | Inward Chain Snap (l.457) | disk | trimRadius_L, tell; asked only inside inner_L |
+| Judicator, Judgement Halberd-Cross | 45-Degree Star-Turn (l.525) | strips x4 | trimTurn_deg, tell, reach, lane width |
+
+The Scarab's Sand Ridge is laid after the last act; if the turnback does not come it is laid at the pause's end.
+
+PICKS new in this rev (6, all in cards.ts, each with its plan line and its undo beside it):
+l.60 where the fresh cone points; l.92 the second lane's strike time and head; l.92 the side of a rider who
+stands on the first lane's own line; l.115 the fourth lunge's strike time and leading box; l.247 the return
+lane's strike time and leading box; l.525 the star's strike time. PICK count by `rg -c PICK`: play.ts 26,
+cards.ts 18, reads.ts 1 (45; ELITES 6 had 39).
+
+Every trim that names a "safe route" or the `EscapeGap` says so in its card's `waits` (`TRIM_WAY_OUT`): the
+way-out ask is not built (see NOT DONE).
+
+### 2. The tests (tests/sim/enemies/elites/trims.test.ts, 30 tests, new)
+
+One table row a trim. For each: the data names the trim on this card and on no other card of the elite; a
+veteran lays the card's own marks and then the trim's, on the trim's tell, of the trim's class, in a hit
+group of its own; nothing is live inside the tell; the places the line says are struck are struck and the
+places it leaves open are not; a plain elite on the same ride lays the card's own marks and no more; a rider
+who goes out of the trim's line (during the strike, and again only in the pause) is not followed. The
+Scarab: the ridge after the turnback, and at the pause's end when the turnback is refused.
+
+Rule-offs MEASURED before the commit (script /tmp/el/ro10.py on my machine, not in the tree): seven rules
+taken off one at a time, each run red, each put back.
+
+### 3. The 3B line (lead, 7:25 AM MT)
+
+Mine: `farOf(s: AnyShape)` in tests/sim/enemies/elites/machine.test.ts (in ea96e3f7); it compiles today.
+MEASURED by a probe on my tree, nothing of it committed (the flip of `Hazard.shape` in contract/types.ts with
+`shapeTouches` of src/sim/enemies/hand.ts and `shapeTouchesRider` of src/sim/rider/geometry.ts widened):
+0 errors left in my folders. Without those two widenings play.ts l.650, l.734, l.740 (the owner's
+`shapeTouches`) and bed.ts l.261, lanes.test.ts l.42 (B's `shapeTouchesRider`) fail after the flip: they are
+cured by the owner's line and B's line, not by a word of mine.
+
+### 4. The engine-math list (f13da2ce)
+
+After the merge of main, tests/engine-math.test.ts was red on "no listed file has fewer faults than listed":
+main's list still held `"src/sim/enemies/elites/play.ts": 1` and my play.ts holds none. I removed that one
+line (my own file's) in a commit of its own; the lead confirmed the pick at 7:36 AM MT.
+
+### 5. MEASURED on f13da2ce (my machine; STATED to the lead, the trial is the judge)
+
+- `npm test`: exit 0. 532 files passed, 0 failed; 8,172 tests passed, 0 failed, 45 skipped, 21 todo (963 s).
+  tsc --noEmit is inside it (0 errors).
+- `npm run build`: exit 0 (dist/ 2,536 files).
+- tests/sim/enemies/elites alone: 28 files, 371 tests passed.
+
+### 6. NOT DONE
+
+- Ten veteran trims. Seven are built on my machine and not in this rev (Witch l.147, Mire-Witch l.224,
+  Sun-Priestess l.290, Jarl l.313, Blizzard l.345, Countess l.479, Chime Caller l.547): next rev. Three need
+  work in play.ts: Troll Flank Bile Spill (l.192), Warlock Cinder Burst (l.411), Dread Champion Ashen Finality
+  on death (l.390).
+- The way-out asks of my four cards (l.108, l.177, l.218, l.309) and of the trims: B's WAY OUT c3de0b13 was
+  mailed at 7:39 AM MT and is not in my tree; the contract does not yet declare the two optional names.
+- The owner's l.646 ("nor debut another unlearned move during the beat"): waits for ENEMIES 5 in my tree.
+- Still as in ELITES 4 section 7: Briar Snag and Root Glyph (a slow patch), Sand Ridge as a solid, the
+  Chime-Staff as a part that can be broken, the Fae Glamour copy.
+- 'Obsidian Lance-Charge' stays in OWED_CUES of bed.ts until the sound key is on main (data's mail, 7:34 AM MT).
+
+## ELITES 6, the Captain's push cap and Run stays Run (Dec 3, 2026, 7:16 AM MT), branch agent/elites, code rev 852debab
+
+The lead's order of 6:11 AM MT (the manager's BUILD-26), parts (a) and (b), on the owner's ENEMIES 4 38a325a2.
+Part (c), the lanes, is ELITES 5 below. This rev holds ELITES 5 whole.
+
+`src/data/MANIFEST.json` MOVED on this branch: by the merge of the owner's 38a325a2 (local merge 73114fb0),
+which holds the data agent's DV19 d0974678. I ran no `npm run data` and typed nothing of src/data.
+
+### 1. What changed
+
+- (a) BUILD-26 point 4, "CaptainBraceKnockback is not built: `0.50x push cap on linked regulars while linked`
+  (game-plan/ENEMIES-elites.md l.45)". Agreed with the owner at 6:24 AM MT: the hand hands the cap, the
+  module keeps it. cards.ts: `Rally.pushCap: number | null`; the Shield-Wall Rally's is
+  `proseNumber('CaptainBraceKnockback')` (the data agent's DV19), every other rally's is null. play.ts: the
+  one line that lays a rally's links passes it as the fifth argument of `Host.link`. The module (the
+  owner's, STATED by its mail of 6:57 AM MT, and read by me in src/sim/enemies/index.ts) keeps it as
+  `ai.rallyPush` and takes the smaller of it and the body's class share while linked.
+- The zone's links (Solar Standard) and the refresh (Harmonic Cadence) hand no cap: their cards name none.
+- (b) BUILD-26 point 6, "Run stays Run is not kept" (l.25; Pack Snarl l.122). The top is the owner's line
+  (`gaitOf` of src/sim/enemies/index.ts, in ENEMIES 4). Nothing of my folder changed for it; my part is the
+  test: a Run body the Snarl links stays Run.
+- The bed (tests/sim/enemies/elites/bed.ts): a recorded `Link` holds `pushCap` only where the hand handed one.
+
+### 2. The tests (tests/sim/enemies/elites/rallies.test.ts, 40 tests, 9 of them new)
+
+- The cap is a share between nothing and the whole, and the five rally cards are found by their `rally`.
+- In the hand's bed: every link of the Captain's Rally carries `proseNumber('CaptainBraceKnockback')`; Pack
+  Snarl, Solar Standard and Harmonic Cadence hand none (the key is absent, not zero); Drowned Toll, whose
+  links are laid behind its own gate (l.206), hands none.
+- In the real module on LA1.1 (tests/sim/enemies/driver.ts): a Boar Raider the Captain links holds the cap
+  as `ai.rallyPush` on every linked tick; the link is seen to end; no cap after it.
+- The roster names the Dire Wolf a runner and the Briar Thrall a walker.
+- In the real module, through its own Host (`hostOf(state, ctx)`): unlinked, Walk is slower than Run and Run
+  slower than Sprint; while Pack Snarl links both, the wolf's Run stride is the unlinked Run stride (Run
+  stays Run), the thrall's Walk stride is the Run stride (Walk to Run), the thrall's Run stride is still the
+  Run stride, and a Sprint keeps its own.
+
+### 3. Rules taken off, each one alone (MEASURED, rallies.test.ts, 40 tests)
+
+| Rule taken off | Result |
+| --- | --- |
+| none (the rev as it is) | 40 passed |
+| the hand hands no cap | 2 failed |
+| every rally of `rallyCard` hands the cap | 3 failed |
+| Drowned Toll hands the cap | 1 failed |
+| the module's top at Run taken off (a local copy of the owner's line, restored, never committed) | 1 failed |
+| the module keeps the cap after the link (a local copy, restored, never committed) | 1 failed |
+
+The last was 0 failed at first: the test asked "no cap after the link" only if it saw the link end. It now
+asks that the link is seen to end, and the rule-off is red.
+
+### 4. MEASURED on 852debab
+
+- Whole `npm test`, 7:05 to 7:15 AM MT: exit 1. 419 files: 418 passed, 1 failed. 6293 tests: 6176 passed,
+  2 failed, 93 skipped, 22 todo. plan-values --check and tsc --noEmit passed (vitest ran after them).
+- The 2 failed are tests/sim/boss/elites-t0.test.ts l.135 and l.183, the same two as on ELITES 5: the event
+  `eliteWithdrawn` holds five fields where the test names four (the `pos` of the owner's 7adb2899). Not of
+  my folder. STATED by the lead: cured by the boss agent's 664d8549, which trial t29b holds. That commit is
+  not in this tree, so I have not seen these two green.
+- `npm run build`: exit 0.
+- tests/sim/enemies in that run: 55 files, 721 tests, all passed. The elites folder alone, run again by
+  itself: 27 files, 341 passed. tests/engine-math.test.ts 14 passed; tests/no-clock.test.ts 2 passed.
+- The elites folder was 332 tests on ELITES 5; the 9 new ones make the 341.
+- `tsc --noEmit` by itself on 852debab: exit 0.
+
+### 5. PICKS
+
+None new in this rev. Lines holding the word PICK by `rg -c`: play.ts 26, cards.ts 12, reads.ts 1 (39).
+
+### 6. NOT DONE (unchanged from ELITES 5 but for the two parts above)
+
+- The way out rule (EscapeGap) of my four cards: the lead's pick of 7:02 AM MT is one function built by the
+  rider and field agent, its signature mailed to me and the owner first. I build my cards' asks on it then.
+- Trims on the DV18 views; Ashen Finality in `died`; Briar Snag and Root Glyph; Sand Ridge as a solid;
+  Chime-Staff as a `part`; `Hand.settle` if the owner adds it.
+- 'Obsidian Lance-Charge' stays in OWED_CUES of bed.ts until the sound key is mended (STATED by the data
+  agent: SOUND 8 5c31be9e, then DV20). The test goes red on the day it is mended, by design.
+- Main is not merged past b636686e: no T29 LANDED mail yet. origin/main stands at 5e88c7a7 (a planning
+  record over b636686e), which I have not merged.
+
+## ELITES 5, the lanes and the mend of ELITES 4 (Dec 3, 2026, 7:01 AM MT), branch agent/elites, code rev e015b10f
+
+The lead's order of 6:11 AM MT (the manager's BUILD-26, point 2a) and its picks of 6:22 AM MT, built so
+until the manager rules. Of the order's three parts this rev holds (c); (a) and (b) are in section 4.
+
+### 1. What changed
+
+- `lane` of cards.ts, the one function every lane, strip, lash and shot's line is cut by: the capsule is SET
+  IN by half its width at both ends. Nothing behind the origin, nothing past the card's length. The corners
+  stay round (a hazard may not hold the contract's box yet, types.ts "Hazard.shape stays a Shape in this
+  cut"), so a corner is cut short and never reaches past.
+- The six rushes' leading box (play.ts `moved`, 'body'): its back edge at the body's centre, its depth
+  ahead, clipped inside the lane for all six (l.111 and l.442 say so; for l.177, l.243, l.375, l.510 it is
+  the lead's pick).
+- The Lash's head and every shot (play.ts `moved`, 'sweep', and `headAt`): the head's front edge is where
+  the card's speed puts it and never past the lane's open length.
+- The six cards' shots stay round disks of their card's width, and the disk's EDGE travels the length: its
+  back edge at the origin as it leaves, its front edge at the length on its last tick, evenly between. So
+  the disk's centre goes the length less its own width in the card's time (Hex-Wands: 5.20 L less 0.24 L
+  over 0.65 s). ASKED OF THE MANAGER by the lead.
+- A strip cut by a wall is cut from its card's own lane (`Laid.line`), not from its shape.
+
+### 2. Three things this form does that a reader should know (each a PICK in the code, with its undo)
+
+- A round head cannot be less deep than it is wide. On the first tick or two of the Lash's strike the head
+  therefore covers its own width from the boots, a little ahead of where a flat head would be, inside the
+  warned lane. The same holds for a head deeper than the card's depth where the depth is less than the
+  width (none of today's cards: the Lash's is 0.65 L deep by 0.55 L wide, the rushes' 0.95 by 0.95).
+- A lane a wall cuts shorter than its own width is a round as wide as it is long, between the origin and
+  the wall: narrower than the card's lane, never past the wall.
+- A shot that leaves with a wall nearer than its own width is over on the tick it leaves.
+
+### 3. Proof (MEASURED)
+
+- tests/sim/enemies/elites/lanes.test.ts, 22 tests. For each of the 15 cards that lay a rush, a lash, a
+  strip or a shot, every such mark, in its tell and on every live tick: a rider on the far point at the
+  card's length is touched; a rider clear of that point by half the mark's half width is not, nor one as
+  far behind the origin. A lash's and a rush's length is the card's `reach_L`, by name. For the 5 cards
+  whose shots name `travel_L` and `shot_L`: the disk's radius is the card's on every tick, it is touched
+  beside its line inside that and not past it, its back edge is at the origin on the first live tick, its
+  front edge at the length on the last, and every tick's sweep is as long as the first.
+- walls.test.ts and machine.test.ts read the lane's far edge (the last point plus the radius) where they
+  read the capsule's last point before; what they ask is unchanged.
+- The rules taken off one at a time, run on tests/sim/enemies/elites, then put back (tests that fail):
+  lanes not set in (the form before this rev): 32 of 327 (lanes 15, walls 15, machine 2);
+  no set-in at the far end: 32 of 327; no set-in at the origin: 16 of 327;
+  the rush's box not clipped at the lane's end: 7 of 327; a strip not cut at its wall: 2 of 327;
+  the disk's centre goes the length: 0 of 327 at first (NOT TESTED), then 5 of 332 with the test added;
+  a narrower disk: 0 of 327 at first (the test read the width off the hazard it judged), then 5 of 332
+  with the width read from the card by name.
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/sim/enemies`: 53 files, 680 passed, 0 failed (6:36 AM
+  MT, before the last two lines of this rev: a comment in play.ts and an import in machine.test.ts; after
+  them tsc 0 and machine.test.ts 21 passed).
+- THE WHOLE RUN, twice (the second is the one on this rev):
+  on 9fab4b03 (6:37 to 6:48 AM MT): `npm test` exit 1: 408 files, 2 failed; 6220 tests: 6102 passed, 3
+  failed, 93 skipped, 22 todo. `npm run build` exit 0.
+  on e015b10f (6:49 to 7:00 AM MT): `npm test` exit 1: 408 files, 1 failed; 6220 tests: 6103 passed, 2
+  failed, 93 skipped, 22 todo. `npm run build` exit 0.
+- THE FAILURE THAT WAS MINE (in ELITES 4 af65dec6, mailed without a whole run): tests/engine-math.test.ts,
+  "engine-dependent mathematics in the rules": play.ts l.232 used Math.cos and Math.sin for the place of a
+  cone's beat (`placeOf`, brought in with the beats in 892ad748). Mended in e015b10f: `cos` and `sin` of
+  core/math. tests/engine-math.test.ts and tests/no-clock.test.ts are in my quick list from now, by the
+  lead's word of 6:53 AM MT.
+- THE TWO FAILURES LEFT, NOT MINE: tests/sim/boss/elites-t0.test.ts (l.135, l.183): the event
+  eliteWithdrawn carries `pos` (src/sim/director/index.ts l.708, the enemies' owner's 7adb2899, inside
+  ENEMIES BUDGET 80e4dc5a) and the boss owner's test on this branch holds the event to four fields. STATED
+  by the lead: the boss owner's 664d8549 in trial t29b knows `pos`. I changed nothing there.
+
+### 4. NOT DONE
+
+- (a) CaptainBraceKnockback: my hand hands `pushCap` to the owner's `Host.link` as a fifth argument, the
+  number read as `proseNumber('CaptainBraceKnockback')`. Waits on two revs that are not on main: the
+  owner's ENEMIES 4 (the argument; STATED after about 7:25 AM MT) and the data's DV19 d0974678 (the name;
+  STATED for t30).
+- (b) Run stays Run: the top is the owner's line, in its ENEMIES 4. My rallies' tests of it come on that
+  rev; a test of mine that is red until then is not pushed.
+- The Sand Ridge's bracket (play.ts `bracket`) is not a lane and is as it was: a capsule between the two
+  tips of the ridge, its radius the ridge's half depth.
+- The EscapeGap checks (l.108, l.177, l.218, l.309): the way out rule itself (ENEMIES-behaviours.md l.39:
+  the probe of 16 bearings, `way_out_solid_L`, `way_out_clear_L`) is built nowhere; the module's own cards
+  say the same of theirs (charger.ts, burrower.ts, flier.ts, skirmisher.ts, summoner.ts, splitter.ts,
+  plunderer.ts: "the way out rule, l.39, is not built"). QUESTION in the mail.
+- The rest as in ELITES 4, section 7.
+
+## ELITES 4 (Dec 3, 2026, 6:28 AM MT), branch agent/elites, rev in the mail
+
+CORRECTION (6:49 AM MT): this rev, af65dec6, is RED on tests/engine-math.test.ts (Math.cos and Math.sin in
+play.ts l.232). It was mailed on focused runs alone; my whole run on the next rev found it. Mended in
+e015b10f (the section above).
+
+By the lead's word of 6:22 AM MT: ELITES 4 on the enemies' owner's ENEMIES BUDGET 80e4dc5a, "focused runs
+and tsc". It holds main b636686e (T28) and the owner's 80e4dc5a, both by merge. The section below this one
+(the hand's side, 1da69ebc) still says how the place is asked and given back; this one says what was added.
+
+### 1. What is in it, a line a thing
+
+- cba53722: main b636686e merged (CONTRACT 3A, 3A2, DV17, ELITES 2 and the rest of T28).
+- 892ad748: the three things that waited on DV17: the pools of Acid Stampede's wake (`card.pool`), the Sand
+  Ridge's bracket of Obsidian Lance-Charge and Horn-Toss Fissure (`card.ridge`: the warned bracket and its
+  cap asked of the land; the solid itself waits on B's `raise` and `lower`, section 4), and the beats the
+  cards say on the event stream (`attackBeat`, `enemyBeat`).
+- a4f89d42: tests/sim/enemies/elites/m9.test.ts, the gate's M9 for the elites' set (33 tests).
+- b163f231: the owner's ENEMIES BUDGET 80e4dc5a merged.
+- b3d85a27: `places: true` on the hand; the cast `Places` is gone; the hand calls the frame's own
+  `host.place!(e)` and `host.free!(e)` (optional in the frame's type alone, by the owner's word).
+- 7307db53: a rally leaves out a Burrower only while it is under the ground (`Enemy.pose === 'under'`, l.42)
+  and links one that is up; two tests in machine.test.ts. The pick it replaces (every Burrower left out) is
+  gone.
+
+### 2. The report's l.578 and what stands now (asked by the lead for this mail)
+
+- SAID (main's copy of this file, l.578 to l.579, NOT DONE of ELITES 1): "Clipping at boundary walls (LR71),
+  the EscapeGap and clear-lane checks, the WarningBudget beyond `host.mayStart` at the card's start (marks
+  laid later in a card ask nothing)."
+- STANDS NOW: the hand counts nothing of its own. It asks the module's `host.place(e)` as its last question
+  on the tick a card would begin; a refusal begins nothing and lays nothing; one place a body for the whole
+  card, its later marks and its chained card; it says `host.free(e)` on the first tick nothing of the card
+  can still hurt. With `places: true` the module gives a body's place back only when the body is gone.
+  Wall clipping: in since ELITES 3. Clear lane: in since ELITES 2. The EscapeGap checks: NOT built (section
+  7); the report of 1da69ebc below said the pools' one was "built on a local branch": it was not, the local
+  branch held the pools without it, and the card's own `waits` line (cards.ts l.489) says so.
+
+### 3. Pools and the place (PICK, ENEMIES-elites.md l.174)
+
+l.174 has the wake's puddles warned before they hurt. PICK: a puddle still in its warning holds the body's
+place (damage is still to come from this card); a puddle that lies and hurts holds none (it is the land's,
+`own.stays`); a rush that leaves puddles holds its place through its strike. To undo: one condition of
+`canHurt` (play.ts). Further picks of the transplant, each marked in play.ts with its plan line: the order
+the puddles stop in from Level 4 on (l.177 names it for Levels 1 to 3), the ridge's open floor tested as
+circles of its depth (l.562), the count of ridges in play read from the hazards the cards laid
+(`LandRule.SandRidgesCap`: the state names no ridge).
+
+### 4. M9
+
+`M9: the named elites' hand: with a ground mark 23 (the plan's 23), without 9 (the plan's 9); 32 cards
+played ...` (the printed line; the cards are named in it). A card counts "with" when a hazard of the card
+first seen in its tell has an effect other than 'none'; the counts are compared with the data's
+(`attackCardLaysMark('elites', heading)`). CONTROL, MEASURED on a4f89d42: with the neutral marks'
+`effect: 'none'` taken off the line reads 32 and 0 and 10 tests fail.
+
+### 5. Proof (MEASURED on the mailed rev unless a line says otherwise)
+
+- `npx tsc --noEmit`: exit 0 (6:22 AM MT, on 7307db53's tree).
+- `timeout 290 npx vitest run tests/sim/enemies`: 52 files, 658 passed, 0 failed, 0 skipped (6:22 AM MT).
+  The elites' folder alone, after the rule-offs were put back: 26 files, 310 passed, 0 failed (6:27 AM MT).
+- NOT RUN on this rev: the whole `npm test` and `npm run build` (the lead's word: focused runs and tsc; a
+  trial is on the machine). UNKNOWN for both. The last whole run of mine was on ELITES 2.
+- The seam's rules taken off one at a time, each run on tests/sim/enemies/elites and put back (the tests
+  that fail with the rule off; 0 would mean the rule is not tested):
+  never asks: 168 of 310;
+  never gives: 156 of 310;
+  gives at the card end only: 65 of 310;
+  marks do not hold: 110 of 310;
+  the tell does not hold: 15 of 310;
+  links do not hold: 4 of 310;
+  a warned pool does not hold: 14 of 310;
+  a live pool holds: 12 of 310;
+  later marks do not hold: 1 of 310;
+  refusal begins anyway: 2 of 310;
+  held body never gives: 1 of 310.
+- `OWED_CUES` (bed.ts): 'Obsidian Lance-Charge' is asserted to have NO sound cue today (the data keys its
+  two lines `Lance-Charge`; the data agent has passed it to the sound's owner). The test goes red on the cut
+  that mends the key, and the name is then taken off the list.
+
+### 6. PICKS
+
+Lines holding the word PICK, by `rg -c`: play.ts 27, cards.ts 12, reads.ts 1 (one of play.ts's, l.376,
+points at a pick of cards.ts). Each carries its plan line and what undoes it. Nothing in work/PICKS.md.
+
+### 7. NOT DONE (owed, with what each waits on)
+
+- The lanes' form (the lead's pick of 6:22 AM MT, ELITES 5): `lane` of cards.ts, the leading box of the six
+  rushes and the Lash's head set in by half their width at both ends (nothing behind the origin, nothing
+  past the length); the six cards' shots stay round and their EDGE travels the length. As built in this rev
+  every lane, strip, line and leading box still reaches half its width past both ends (work/PICKS.md l.452).
+- CaptainBraceKnockback (BUILD-26 point 4): agreed with the owner by mail (stamped 6:24 AM MT): a fifth argument of its
+  `Host.link`, `pushCap?: number`, handed in by my hand from the card; in its ENEMIES 4. MEASURED by grep:
+  src/data names no number for it (the 0.50x is in the raw words alone); asked of the data agent as
+  `CaptainBraceKnockback_x` on "Shield-Wall Rally, Ironclad Captain".
+- Run stays Run (BUILD-26 point 6): the top is the owner's line, in its ENEMIES 4; my rallies' tests of it
+  come with ELITES 5 and are red until that rev.
+- The EscapeGap checks: the pools' way out (l.177, "`EscapeGap` 2.1 L"), Triple Briar Lunge (l.108), the
+  Kennel rings (l.218), the splinters (l.309). A pool is laid today where it is on no solid, on no other
+  thing that stays and on no resting site; its way out is not asked. The data on this branch names the
+  setting `EscapeGap` and no `poolEscapeGap_L` on the card.
+- The veteran trims, Ashen Finality's mark, Briar Snag and Root Glyph, the Sand Ridge as a solid: wait on
+  DV18 and B's C3 HAZARD and BARRIERS on main. Ashen Finality (l.390, "using an elite `WarningBudget`
+  place"): my pick and the owner's is that the mark asks no place once the body is gone; the owner has
+  asked the lead.
+- The Chime-Staff as a thing to strike: waits on CONTRACT 3A3 fb5d6f71 on main and the owner's host.plant.
+- `Hand.settle`: the owner's ENEMIES 3, not in 80e4dc5a.
+
+## ELITES 4, the hand's side (Dec 3, 2026, 5:47 AM MT), branch agent/elites, code rev 1da69ebc
+
+By the lead's order of 5:32 AM MT (the manager's BUILD-25: one count of attacks under way for the land,
+ENEMIES-behaviours.md l.38, BALANCE.md l.331, ENEMIES-elites.md l.17). The count is the enemies' owner's
+(its rev ENEMIES BUDGET, STATED by about 7:40 AM MT, not on origin/agent/enemies at 5:46 AM MT). This rev
+is the hand's side of the seam the owner worded at 5:42 AM MT; it stands on ELITES 3 4278b00c and holds no
+newer main and no newer rev of the owner. The rev I mail as ELITES 4 is this one merged with the owner's.
+
+### 1. What the report said and what stands now
+
+- SAID (main's copy of this file, l.578 to l.579, under NOT DONE of ELITES 1): "Clipping at boundary walls
+  (LR71), the EscapeGap and clear-lane checks, the WarningBudget beyond `host.mayStart` at the card's start
+  (marks laid later in a card ask nothing)."
+- STANDS NOW, the WarningBudget: the hand counts nothing. It asks `host.place(e)` as its last question on
+  the tick a card would begin (after `host.mayStart`, the card's cooldown, its "When", the clear lane and
+  the sight line); true and the card begins on that tick, false and nothing begins, nothing is laid, and
+  the body asks again on the next tick it is ready. One place a body for the whole card: a card of several
+  strikes, the marks it lays later and a chained card ask nothing anew because the place is still the
+  body's. It says `host.free(e)` on the first tick nothing of the card can hurt (2 below).
+- STANDS NOW, the rest of that line: wall clipping of shots and strips is in since 3f2f71cb (ELITES 3,
+  section 4); the clear lane is in since ELITES 2; the EscapeGap of the pools waits on DV17 and DV18 on main
+  (built on a local branch, not pushed).
+- Until the owner's rev is merged the two calls are read by a cast where the host has them (`Places`,
+  play.ts); main's module has neither, so there the hand begins a card by `host.mayStart` alone, which is
+  the module's own count of elites, as before. MEASURED: tests/sim/enemies/elites/module.test.ts and
+  soak.test.ts (the real module of main) pass on this rev.
+
+### 2. When the place is given back (ENEMIES-behaviours.md l.38)
+
+"from first tell through last possible damage or active spawn cue, including linked attacks"; "Non-damaging
+buffs count while announced, not while their links sit on screen". `canHurt` (play.ts) is true while:
+
+- a mark of the body's card that hurts lies in its tell or live (a shot in flight after the recovery holds
+  the place: Sunburst Split-Orb, Glacial Cleave);
+- a mark that hurts waits to be laid (`bag.later`);
+- the act is in its tell, or the body turns to its next strike or its chained card, or it strikes with a
+  further strike or a chained card to come ("including linked attacks": Triple Briar Lunge, Tri-Orb Barrage,
+  Twin-Blade Rush into X-Cleave Finish hold one place from the first tell to the last hit).
+
+So a rally and a summon give the place back on the strike's first tick, which is the tick the links are on
+and every birth of the call is made (MEASURED for the four summons: every child's spawnTick is that tick).
+What a card leaves to the land (`own.stays`: pools, a ridge, when they are on this branch) holds no place.
+A held body does not think; its place is given back from the hand's `tick` when its last mark that hurts is
+gone. A body that leaves says nothing: the module frees the place of a body that is gone (the owner's word).
+
+One thing to know: a held body with a mark still waiting to be laid (Sunburst Split-Orb's split while the
+Sun-Priestess is frozen) keeps its place until it thaws and lays it, because the damage is still to come.
+
+### 3. Proof (MEASURED, 5:45 AM MT)
+
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/sim/enemies`: 47 files, 555 passed, 0 failed, 0 skipped.
+  No whole `npm test` and no `npm run build` on this rev (a trial runs; UNKNOWN).
+- Every card (32, `prove` in tests/sim/enemies/elites/bed.ts): the place is taken on the tell's first tick,
+  once, and given back once, on the first tick after the last on which a mark of it that hurts lay in its
+  tell or live; a card of no damage, on the strike's first tick.
+- Every tick of every bed of the folder (`placeHolds`): while a mark that hurts lies the place is held; a
+  held place is held for a card under way, such a mark or a mark waiting; the hand's note is the host's.
+- tests/sim/enemies/elites/places.test.ts (14): a refusal (nothing begins, nothing laid, asked on every
+  tick, begins on the tick a place is free); the place is asked after `mayStart` and after the "When"; the
+  three cards of several strikes with a rider who is struck; a shot in flight past the recovery; a held
+  body; a body that leaves; a rally; a zone that stays; the four summons.
+- Controls, each rule taken off play.ts alone, the elites' folder run (25 files, 250 tests), then restored
+  (`cmp` with the copy): the hand never asks, 85 fail; never gives, 98; gives at the card's end only, 49;
+  marks do not hold, 60; the tell does not hold, 15; links do not hold, 2; marks waiting do not hold, 1; a
+  refusal begins anyway, 2; a held body never gives, 1.
+
+### 4. NOT DONE in this rev
+
+- The owner's count itself, the plan's order for a free place and the StartGap: the owner's rev.
+- `places: true` on the Hand object, the casts dropped, `Enemy.pose` 'under' for "Burrowers underground",
+  `Hand.settle`: at the merge of the owner's rev.
+- The behaviour's own places of l.38 ("one of that behaviour's places"): an elite's card is no behaviour of
+  ENEMIES-behaviours.md; the hand asks the global place only. The switch on an unmarked strike: no card of
+  the 32 strikes with no mark on the ground through its tell (ELITES 3, section 3), so the hand reads none.
+
 ## ELITES 3 (Dec 3, 2026, 5:31 AM MT), branch agent/elites, code rev 8f16950b
 
 By the lead's order of 5:17 AM MT (the manager's BUILD-24, point 2, and its point 1 on `Enemy.act`). It

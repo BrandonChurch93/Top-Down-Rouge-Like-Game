@@ -8,31 +8,36 @@
 // it only through MarksmanSeams (below) and the seams every role has (beat.ts).
 //
 // No number of the game is typed here: every one is read by its name (the settings marksman.*, the kit cards
-// M1 to M4). Counts and lengths the data holds in a card's words and does not name yet are read off those
-// words (cardCount, cardMeasure, cardWords of role.ts) and WAIT for a name of the data agent.
+// M1 to M4). What a card's field holds without a measure of its own is read by the data's view of the kit
+// cards' numbers (kitNumber).
 //
 // THE CLOCKS. A bolt's line is a hazard on its own clock (`shots` of the bag): it locks, it flies when its
 // tell ends (its hazard is then the piece of the line the bolt flies through on the tick, l.156), it is
 // spent when its strike ends, whatever the Marksman does meanwhile ("A mark and its strike
 // never come apart", l.161). The caltrops of a Fall Back lie on their own clock too (`patches`).
+// They are lingering ground (l.158 "touching any number of patches of the same attack is one Graze at most
+// once a second, on one shared clock"; l.338 "Each ring touched is a Graze, at most once a second"): hazards
+// that stay (`once` false), one group, landing again at most once in lingering_ground_every_s (role.ts,
+// lingering).
 //
 // WAITS:
 // - The weapon point of the body card (l.153 "a shot leaves from the weapon point the body card names (the
 //   bow ...)"): the data names none. Until it does the bolts leave the edge of its body on its line of aim.
-// - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
-//   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
-// - A solid on a bolt's line or on the leap's way (l.154 "a mark that would pass ... a solid block is drawn
-//   only up to it"): the role clips at the ring wall only; the frame's solids are not in its reach yet.
+// - A solid on a bolt's line (l.154 "a mark that would pass ... a solid block is drawn only up to it"; l.156
+//   "a shot ... stops at the first solid thing"; LR71: the props "stop no shot, mark or weapon"): a bolt's
+//   line ends at the first wall, the ring's or the map's where the field wrote one (ENEMIES-behaviours.md
+//   l.246; role.ts, toFirstWall), and passes over the props as LR71 has it. The body is stopped by the
+//   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
 // - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
 import { asin } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, held, holdInRing, layOwn, namedOrNull, ownOf, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
-import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, lingering, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toSolid, unitOf, stamped } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const MARKSMAN_KEY = 'marksman';
@@ -159,11 +164,11 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       name: kitCard('M1').name,
       // Card M1, Strike (l.317): "Each bolt that touches the knight is a Hit".
       class: 'Hit',
-      // "the rider is 2.5 L or more away" (l.314): the card's one length; WAITS for a name.
-      whenL: cardMeasure('M1', 'When', 'L'),
-      count: cardCount('M1', 'Tell', /^(\w+) Bolt lines/),
-      // "in a fan of 40 degrees" (l.315): the setting where the data names it, else the card's one angle.
-      fan: rad(namedOrNull(data, 'marksman.fan.angle_deg') ?? cardMeasure('M1', 'Tell', 'degree')),
+      // "the rider is 2.5 L or more away" (l.314).
+      whenL: kitNumber('M1', 'When', 'from_L'),
+      count: kitNumber('M1', 'Tell', 'count'),
+      // "in a fan of 40 degrees" (l.315).
+      fan: rad(data.number('marksman.fan.angle_deg')),
       wideL: kitCardNumber('M1', 'Tell', 'wide_L'),
       tellS: data.number('marksman.fan.tell_s'),
       strikeS: kitCardDurationS('M1', 'Strike'),
@@ -173,7 +178,7 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       name: kitCard('M2').name,
       // Card M2, Strike (l.327): "Hit each".
       class: 'Hit',
-      count: cardCount('M2', 'Tell', /^(\w+) single Bolt lines/),
+      count: kitNumber('M2', 'Tell', 'count'),
       gapS: data.number('marksman.burst.gap_s'),
       wideL: kitCardNumber('M2', 'Strike', 'wide_L'),
       tellS: data.number('marksman.burst.tell_s'),
@@ -185,13 +190,13 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       // Card M3, Strike (l.338): "Each ring touched is a Graze".
       class: 'Graze',
       withinL: kitCardNumber('M3', 'When', 'within_L'),
-      count: cardCount('M3', 'Tell', /^(\w+) Landing rings/),
+      count: kitNumber('M3', 'Tell', 'count'),
       radiusL: kitCardNumber('M3', 'Tell', 'radius_L'),
       // "the next three 1.4 L apart toward the rider", "Its landing spot is 3 L straight away from the
-      // rider, moved along the wall to stay 1 L inside it" (l.336): the card's words; WAIT for names.
-      spacingL: cardWords('M3', 'Tell', /([\d.]+) L apart/),
-      leapL: cardWords('M3', 'Tell', /landing spot is ([\d.]+) L/),
-      insideL: cardWords('M3', 'Tell', /stay ([\d.]+) L inside/),
+      // rider, moved along the wall to stay 1 L inside it" (l.336).
+      spacingL: kitNumber('M3', 'Tell', 'apart_L'),
+      leapL: kitNumber('M3', 'Strike', 'leap_L'),
+      insideL: kitNumber('M3', 'Tell', 'inside_L'),
       leapS: kitCardNumber('M3', 'Strike', 'in_s'),
       lifeS: kitCardNumber('M3', 'Strike', 'for_s'),
       tellS: data.number('marksman.fallback.tell_s'),
@@ -203,9 +208,9 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       class: 'Hit',
       slots: data.number('marksman.wall.slots'),
       // "Two neighbouring slots are left empty as the one gap", "the line in slot 6 is aimed at the rider"
-      // (l.349): the card's words; WAIT for names.
-      gapSlots: cardCount('M4', 'Tell', /(\w+) neighbouring slots/),
-      riderSlot: cardWords('M4', 'Tell', /line in slot (\d+) is aimed at the rider/),
+      // (l.349).
+      gapSlots: kitNumber('M4', 'Tell', 'gap_slots'),
+      riderSlot: kitNumber('M4', 'Tell', 'rider_slot'),
       over: data.number('marksman.wall.gap_lines_over'),
       fan: rad(data.number('marksman.wall.fan_deg')),
       gapL: data.number('marksman.wall.gap_L'),
@@ -244,10 +249,16 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   burst: { began: Tick; shown: number; cancelled: boolean; ends: Tick };
   /** The gap of the Bolt Wall as it locked: its side (-1 the bow's left, 1 its right), how many lines over from the rider, and how far the lines beyond it swung out, in radians. */
   gap: { side: number; over: number; swing: number };
-  /** A Fall Back: whether this loop had its one, whether a failed check keeps it out of this rest, where the leap goes from and to. */
+  /**
+   * A Fall Back: whether this loop had its one, whether a failed check keeps it out of this rest, where the
+   * leap goes from and to, and the share of the leap's length a solid block left it (1: all of it).
+   */
   fellBack: boolean;
   noFall: boolean;
   leap: { x0: number; y0: number; x1: number; y1: number };
+  leapShare: number;
+  /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
+  round: Round;
   /** Its ride while it rests: where it heads, the side it circles to, whether its last stride was along the wall. */
   head: number;
   turn: number;
@@ -300,10 +311,10 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     return { x: body.pos.x + u.x * body.hurtRadius + 0, y: body.pos.y + u.y * body.hurtRadius + 0 };
   }
 
-  /** A line from a place along an aim to the ring wall (l.154). */
-  function toWall(fight: BossFight, from: Vec, aim: number): Bolt {
+  /** A line from a place along an aim to the first wall, the ring's or the map's (l.154, l.156; role.ts, toFirstWall). */
+  function toWall(state: State, fight: BossFight, from: Vec, aim: number): Bolt {
     const u = unitOf(aim);
-    const length = toRingWall(fight.ring!, from, aim);
+    const length = toFirstWall(state.field.bounds ?? null, fight.ring!, from, aim);
     return { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0 };
   }
 
@@ -421,7 +432,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const aim = angleTo(body.pos, state.rider.pos, own.aim);
     const from = mouth(body, aim);
     const lines: Bolt[] = [];
-    for (let k = 0; k < c.count; k++) lines.push(toWall(fight, from, aim + (c.count > 1 ? k / (c.count - 1) - 1 / 2 : 0) * c.fan));
+    for (let k = 0; k < c.count; k++) lines.push(toWall(state, fight, from, aim + (c.count > 1 ? k / (c.count - 1) - 1 / 2 : 0) * c.fan));
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     // No way out of the fan (l.144): the plain attack is played in its place.
     if (!lock(state, ctx, fight, body, c, 'fan', 0, lines, tellS)) return plainInstead(state, ctx, fight, body);
@@ -440,7 +451,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const c = kit.burst;
     const aim = angleTo(body.pos, state.rider.pos, own.aim);
     const tellS = tellSeconds(ctx.data, own, c.tellS);
-    if (!lock(state, ctx, fight, body, c, 'burst', own.burst.shown, [toWall(fight, mouth(body, aim), aim)], tellS)) return false;
+    if (!lock(state, ctx, fight, body, c, 'burst', own.burst.shown, [toWall(state, fight, mouth(body, aim), aim)], tellS)) return false;
     // "the bow turns to each new aim" (l.326).
     own.aim = aim + 0;
     own.burst.shown += 1;
@@ -488,7 +499,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
    * PICK (the same line names no rule of the swing of the two): the lines beyond the gap swing by one angle
    * and keep their spacing.
    */
-  function wallLines(fight: BossFight, kit: MarksmanKit, from: Vec, aim: number, away: number, side: number, over: number): { lines: Bolt[]; swing: number } {
+  function wallLines(state: State, fight: BossFight, kit: MarksmanKit, from: Vec, aim: number, away: number, side: number, over: number): { lines: Bolt[]; swing: number } {
     const w = kit.wall;
     const spacing = w.slots > 1 ? w.fan / (w.slots - 1) : 0;
     const first = w.riderSlot + over + 1;
@@ -499,7 +510,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const lines: Bolt[] = [];
     for (let slot = 1; slot <= w.slots; slot++) {
       if (slot >= first && slot <= last) continue;
-      lines.push(toWall(fight, from, aim + side * ((slot - w.riderSlot) * spacing + (slot > last ? swing : 0))));
+      lines.push(toWall(state, fight, from, aim + side * ((slot - w.riderSlot) * spacing + (slot > last ? swing : 0))));
     }
     return { lines, swing };
   }
@@ -525,7 +536,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     for (const over of [c.over, c.over - 1]) {
       for (const s of [side, -side]) {
-        const wall = wallLines(fight, kit, from, aim, away, s, over);
+        const wall = wallLines(state, fight, kit, from, aim, away, s, over);
         if (!lock(state, ctx, fight, body, c, 'wall', 0, wall.lines, tellS)) continue;
         own.aim = aim + 0;
         own.gap = { side: s, over, swing: wall.swing + 0 };
@@ -599,16 +610,33 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         to = { x: ring.x + ((to.x - ring.x) / far) * most, y: ring.y + ((to.y - ring.y) / far) * most };
       }
     }
+    /**
+     * PICK (l.338 "a travel move ..., not a gait" names no word on a prop in the leap's way; l.154: "A
+     * travelling body stops with its front edge at the first solid thing on its lane. Its travel time is
+     * the clipped length divided by the card's pace"): the leap is a travelling body's: it ends where its
+     * body meets a solid prop, in its share of the leap's time. It is no flight over the prop.
+     */
+    const whole = dist(body.pos, to);
+    own.leapShare = 1;
+    if (whole > 0) {
+      const lx = (to.x - body.pos.x) / whole;
+      const ly = (to.y - body.pos.y) / whole;
+      const cut = toSolid(footingOf(state), body.pos, lx, ly, body.radius, body.radius, whole);
+      if (cut < whole) {
+        to = { x: body.pos.x + lx * cut, y: body.pos.y + ly * cut };
+        own.leapShare = cut / whole;
+      }
+    }
     own.aim = toward + 0;
     own.leap = { x0: body.pos.x + 0, y0: body.pos.y + 0, x1: to.x + 0, y1: to.y + 0 };
     own.fellBack = true;
     const liveAt = tell(state, ctx, fight, own, 'fallback', tellS);
     const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
-    for (const shape of marks) {
-      const hazard = addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} });
-      own.patches.push({ id: hazard.id, liveAt, endAt });
-    }
+    const patches = marks.map((shape) => addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }));
+    // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
+    lingering(ctx, patches);
+    for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
     seams?.leaps?.(state, ctx, fight, body, {
       from: { x: own.leap.x0, y: own.leap.y0 }, to: { x: own.leap.x1, y: own.leap.y1 },
       rings: marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 })), tellS,
@@ -636,6 +664,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     frame,
     bag: marksmanOwn,
     seams: seamsFor,
+    round: (fight) => marksmanOwn(fight).round,
     go(state, ctx, fight, body, next, instead) {
       const own = marksmanOwn(fight);
       switch (next) {
@@ -803,7 +832,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           }
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
-            own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS));
+            own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
             return;
         }
       case 'strike':
@@ -859,12 +888,13 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
       if (away < kit.keepL) {
         const stride = Math.min(((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz, kit.keepL - away);
-        const to = fleeStep(ring, body.radius, rider, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall }, stride);
+        const to = fleeStep(ring, body.radius, rider, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall, round: own.round }, stride, footingOf(state));
         body.pos.x = to.x;
         body.pos.y = to.y;
         own.head = to.head;
         own.turn = to.turn;
         own.wall = to.wall;
+        if (to.round) own.round = to.round;
       } else if (away > 0) {
         const stride = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
         const most = ring.r - body.radius;
@@ -881,12 +911,18 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           own.turn = -own.turn;
           to = stepTo(own.turn);
         }
+        // Round a solid prop in the way of its circling (role.ts, roundSolids).
+        const footing = footingOf(state);
+        const wished = to;
+        to = roundSolids(footing, ring, body.radius, { x: body.pos.x, y: body.pos.y }, to, footing.aheadL, own.round);
+        // Held on that side by a wall of the map or in a prop's corner: it circles the other way next.
+        if (to !== wished && dist(to, body.pos) < stride / 2) own.turn = -own.turn;
         body.pos.x = to.x + 0;
         body.pos.y = to.y + 0;
         own.wall = false;
       }
     }
-    holdInRing(ring, body);
+    holdOnGround(footingOf(state), ring, body);
   }
 
   return stamped({
@@ -920,6 +956,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
         fellBack: false,
         noFall: false,
         leap: { x0: body.pos.x, y0: body.pos.y, x1: body.pos.x, y1: body.pos.y },
+        leapShare: 1,
+        round: noRound(),
         head: 0,
         turn: 1,
         wall: false,
