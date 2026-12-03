@@ -40,10 +40,14 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes. `well` on a bar's
  * fill (the file's `well: true`, SCHEMA.md l.544): its track's piece and the rect the track is drawn in, whole,
  * for the painter that cuts the fill to the shape of the track's well; the fill's own `rect` is the well's box.
+ * `treatment` on a word: the NAME of the row of styles.json `treatments` the word is drawn in, its style's own or,
+ * where a state changes it, the dead label's (`states.<state>.label`); `color` stays that row's flat colour. The
+ * row's layers (an outline, a base, an edge) are the painter's to lay (G3's pick, its mail of Dec 3, 2026, 11:33
+ * AM MT by its heading). No field where the word's style names no row.
  */
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -221,11 +225,11 @@ function readFaces(items: Item[], plain: Set<Item>): void {
   }
 }
 
-function textPaint(style: string | undefined): { color: Paint; weight: number } {
+function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
-  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0 };
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null };
 }
 
 /** The states that take no press. */
@@ -235,7 +239,7 @@ const OFF_STATES = ['disabled', 'dimmed'];
  * tip (game-plan/SCREENS-menus.md l.576, LR243) and a locked level of the Land view its lock line where START
  * stood (l.581). What the press does is its binder's to say (the lead's mail of Dec 3, 2026, 6:11 AM MT).
  */
-const DIM_STATES = [...OFF_STATES, 'locked'];
+export const DIM_STATES: readonly string[] = [...OFF_STATES, 'locked'];
 /** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
 export const DEAD_STATE = OFF_STATES[0]!;
 /**
@@ -257,10 +261,14 @@ export const DEAD_PLATE: Readonly<Record<string, string>> = Object.fromEntries([
  * the tool, whatever its style"). Null for a state with no label of its own.
  */
 export function deadInk(state: string | undefined): Paint | null {
+  const label = deadLabel(state);
+  return label !== null ? must(st.treatments[label]!.color!) : null;
+}
+/** The treatment of a dead label by its name (styles.json `states.<state>.label`), where it has a flat colour; else null. */
+export function deadLabel(state: string | undefined): string | null {
   const row = state !== undefined ? st.states[state] : undefined;
   const label = typeof row === 'object' ? row.label : undefined;
-  const css = label !== undefined ? st.treatments[label]?.color : undefined;
-  return css !== undefined ? must(css) : null;
+  return label !== undefined && st.treatments[label]?.color !== undefined ? label : null;
 }
 /**
  * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
@@ -410,7 +418,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     return inner;
   };
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; grey: boolean; piece: Piece | null } = { ink: null, grey: false, piece: null }): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null } = { ink: null, label: null, grey: false, piece: null }): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -452,6 +460,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
       const off = state !== undefined && DIM_STATES.includes(state);
       const ink = off ? deadInk(state) : labelled ? above.ink : null;
+      // The treatment that ink is the colour of, by its name: the dead label's own, or the one a dead control hands its label.
+      const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
       const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
       // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
@@ -530,6 +540,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
           ...(beside !== null ? { icon: beside } : {}),
+          ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
@@ -547,8 +558,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     }
     const from = items.length;
     const foundFrom = found.length;
-    const dead = state !== undefined && DIM_STATES.includes(state) ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, grey: el.off === true, piece: own });
+    const dim = state !== undefined && DIM_STATES.includes(state);
+    const dead = dim ? deadInk(state) : null;
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: el.off === true, piece: own });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
