@@ -2,6 +2,62 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS on T22 (Dec 3, 2026, 3:28 AM MT): holds main fa0ae7a1 and the helper's 035c7207
+
+The rev is the commit that adds this section; the code and the tests are those of 430c8666 (on which all below was run) but for one comment of a test that came with the helper's 035c7207. src/data/MANIFEST.json is not moved by me (it is main's: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json work/PICKS.md src/sim/contract package.json` prints nothing, MEASURED).
+
+What came in since bcd75f4 (the rev of the section below):
+- 3c180de: tests/sim/weapons/real_ride.ts takes a fusion (its one check row); frostfire_maelstrom.real.test.ts, cathedral_of_dawn.real.test.ts. OWED O15, my half.
+- 77dd1f8: frame.ts `frozen(f, e)`, the one reader of a Freeze; frostfire_maelstrom.ts reads it. OWED O24.
+- 1a4aa38: three stand-ins of mutation.ts end (the lead's yes of 2:35 AM MT). OWED O17, O18, O20.
+  - frame.ts `deal(state, ctx, e, sent, charge?)` is ONE damage event: the hit under it (a weapon's Rot and a weapon's own Shock inside), then a line's Shock gain, then a line's Rot gain above the weapon's, each cut to its line's ledger and the build's, and written to both by the share of the sent amount the body took. `hit()` and `dotTick()` go through it. A Shock carries the line that owns its charge.
+  - mutation.ts `pushOf`: the lines' push on one body is a sum over a rolling second (`mutation_cc_cap`, its second word), kept on the body.
+  - mutation.ts `payHalo`: Halo is paid for a kill before the Thurible's heal of the same kill (censer.ts calls it), and at the start of `tickMutations` for kills not yet asked.
+  - real_ride.ts reads the Curse's `marks` and `threads` for blight_curse alone (the helper's fault of 2:49 AM MT).
+  - mutation.test.ts: six new tests, "the rules that were stand-ins until T21".
+- 778be87: merge of agent/weapons-2 6329ac4: the_wild_hunt.real.test.ts, stormward_snares.real.test.ts. OWED O15, whole.
+- 1bee5b9: merge of main d8ad8b5b (BATCH 1, DV15). No conflict.
+- ef2a1630: plan_words.ts reads the data's views and nothing else (`proseNumber`, `proseNumbers`); the table of plan files and lines is gone. OWED O23.
+  - The Maw's jaws stand at the angles of the view `w_snares_ring_deg_evolved`, in their written order.
+  - The Maw's pull is asked over the time of the view `w_snares_pull_s_evolved`, in equal steps a tick, of every foe within the pull radius on that tick (it was asked whole on the tick a jaw sprang). A jaw is kept until its pull has ended.
+  - iron_snares.test.ts: the pull carried tick by tick to its end; plan_words.test.ts: each name is a view.
+  - iron_snares.real.test.ts, the evolved ride: the fight's own seconds are no longer asked (see the fault below).
+- 430c8666: merge of main fa0ae7a1 (T22). No conflict, nothing mended.
+
+MEASURED on 430c8666:
+- `npm test`, 3:17 to 3:26 AM MT: exit 0. Test Files 257 passed, 1 skipped (258). Tests 3607 passed, 0 failed, 43 skipped (3650). The skipped file is tests/sim/rider/rise.test.ts (not mine).
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; dist/ holds 702 files, 14,899,832 bytes.
+- The rev itself is 430c8666 + the merge of agent/weapons-2 035c7207 (a83ecebc: a comment of tests/sim/weapons/stormward_snares.real.test.ts and the helper's report file, no assertion changed, STATED by the helper and read in the diff's names) + this file. On a83ecebc: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/weapons/stormward_snares.real.test.ts`: 1 file, 1 passed. The whole `npm test` was NOT run again on a83ecebc.
+- The helper's own whole run on its merge of fa0ae7a1 (STATED by the helper, 3:28 AM MT): the same counts.
+- On the tree before T22 (ef2a1630's code on main d8ad8b5b), 2:59 to 3:09 AM MT, with the evolved ride's old assertion: exit 1; 249 files passed, 1 failed; 3517 passed, 1 failed, 34 skipped. The one red was tests/sim/weapons/iron_snares.real.test.ts, "owned at its evolved form from the start" (`dealtInFight` 0): fault 12 below. That tree was not run whole again after the mend; the T22 tree was.
+
+The count that plays today (MEASURED, tests/sim/weapons/plays.test.ts in the run above): 18 of 18 weapons, 18 of 18 evolved forms, 6 of 6 fusions send damage under their own id, carried alone over still bodies (step 7 alone). In the real loop: 17 `.real.test.ts` files, the 13 weapons of before and the four fusions of Phase 2.
+
+The real rides of this rev (MEASURED with `RIDE_FACTS`, the first level to the first fight and one checkpoint into it):
+- iron_snares base: fight at tick 18180, stopped at 18780; dealt 4233.9 (in the fight 63.2, to the boss 62.1); a second 13.53, an active second 16.94 of 250; replay true at 34 checkpoints
+- stormward_snares fusion: fight at tick 18180, stopped at 18780; dealt 15294.0 (in the fight 122.8, to the boss 122.8); a second 48.86, an active second 65.08 of 235; replay true at 43 checkpoints
+- frostfire_maelstrom fusion: fight at tick 18180, stopped at 18780; dealt 9128.7 (in the fight 545.6, to the boss 524.0); a second 29.17, an active second 48.82 of 187; replay true at 40 checkpoints
+- the_wild_hunt fusion: fight at tick 18180, stopped at 18780; dealt 24146.7 (in the fight 1384.7, to the boss 1384.7); a second 77.15, an active second 78.40 of 308; replay true at 40 checkpoints
+- iron_snares evolved: fight at tick 18180, stopped at 18780; dealt 12922.9 (in the fight 21.6, to the boss 0.0); a second 41.29, an active second 51.69 of 250; replay true at 43 checkpoints
+- cathedral_of_dawn fusion: fight at tick 18180, stopped at 18780; dealt 5627.4 (in the fight 479.1, to the boss 468.3); a second 17.98, an active second 26.93 of 209; replay true at 37 checkpoints
+
+PICK marks (MEASURED by `rg -c` of comment sentences that open with the word, src/sim/weapons): 79 in 24 files. Two are new since bcd75f4, one is reworded:
+- frame.ts l.494 (BALANCE-build.md l.198): a line's gain is written to the ledgers by the share of the sent amount the body took, so overkill and warded damage are not charged.
+- mutation.ts l.210 (BALANCE-build.md l.172, l.194): the sum of a second is taken after f and before the class's share.
+- iron_snares.ts l.84 (BALANCE-weapons.md l.622), reworded: the plan names the pull's distance and time, and not who is pulled once it has begun; every foe within the pull radius on a tick is asked that tick's step.
+
+Faults and things seen:
+12. The Maw of Iron in the fight (MEASURED, the evolved real ride, `dealtInFight` and `toBoss`): 21.6 and 0.0 on 1bee5b9 (main d8ad8b5b, the pull asked whole); 0.0 and 0.0 on the same main with the pull asked over its time; 21.6 and 0.0 on fa0ae7a1 with the pull asked over its time. The knight of the ride rides onto the boss, the boss stands inside the ring of jaws (BALANCE-weapons.md l.134) and no jaw springs on it; what the jaws bite in the fight is a body of the fight's wave that walks onto one, and whether one does turns with any change of the ride. The test asked `dealtInFight > 0` of that; it no longer does for the evolved form, and says why. The rank 1 ride asks both the fight and the boss.
+13. Halo and a line's own kill (BALANCE-build.md l.160, "per credited kill"; l.200, "Resolve mutation before weapon on a shared kill"): Halo is paid for a kill a line's own strike makes at the next asking (the Thurible's heal, or the next tick's start), not inside the strike. Whether the plan asks more: UNKNOWN.
+14. The Stormward Snares in the fight: on main d8ad8b5b its ride did not strike the boss (STATED by the helper, 2:49 AM MT: a snare lay 0.07 L short); on fa0ae7a1 it does (MEASURED, the line above). Its test asks neither the fight's seconds nor the boss.
+
+NOT DONE:
+1. Waits for CONTRACT 3: the rear hoof point (O16), terrain's clip of a line's reach by `solidsOf` (O19), `weaponFired` with its beats (`second`, `burn`, `last?` at `end`), `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown` (O22), the form 'part' (frame.ts sorts by form in three places), a barrier's `stopsShots`.
+2. The Censer's ledger of the per-kill weapon heals stays in its own state (O21): it moves to the frame only when a second healing weapon comes.
+3. The check's columns that the game cannot meet (faults 1 to 11 below): none is mended, each is built as the rule says.
+4. No ride of the bots and no play proof by me (not in my order).
+
 ## WEAPONS on T21 (Dec 3, 2026, 2:33 AM MT): one rev for agent/weapons and agent/weapons-2
 
 The rev is the commit that adds this section; the code and the tests are those of 0a6f039, on which all below was run. It holds main d3960359 (T21 LANDED, the bed 21B) and the helper's 656230e.
