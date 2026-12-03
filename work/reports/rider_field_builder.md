@@ -2,6 +2,22 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 5:15 AM MT: B PILLARS 70cd7940 (on a1d037ad, holds main 4d7e88cd)
+
+What it holds (my row of "What each owner fills", `src/sim/contract/README.md` l.447 to l.459: the Courtyard's pillars and gates through the contract's reader):
+- `src/sim/field/solids.ts`, `courtyardSolids(ctx)`: on a Walled Courtyard the level's solids are the plan's eight pinned pillars (BALANCE-feel.md l.305, LR91), read from `courtyardPillars()` of the data and turned onto the sim's ground by the contract's `planPoint`; ids 0 to 7 in the plan's order; the count is checked against `courtyard_pillar_count`; no solid of a cell is laid there.
+- `src/sim/field/maps.ts`: the gates through `planPoint` too (my old PICK on the y of a plan point is gone).
+- Tests: `tests/sim/field/pillars.test.ts` (6: count, class, places and ids on every Courtyard level and the bed's seeds; the two rings; the four clearances asked of the plan's own check output, `game-plan/model/check_feel_output.txt` "Min start clearance", "pillar-to-wall", "pillar-to-pillar", "pillar-to-gate"; the knight stopped at a pillar's rim; `freePlace` off a pillar); `solids.test.ts`, `walls.test.ts`, `maps.test.ts` mended to ask the pillars; `pickups.test.ts` l.167 un-skipped.
+
+MEASURED:
+- `npx tsc --noEmit`: clean. `npx vitest run tests/sim/field tests/sim/rider`: 28 files, 560 passed, 0 failed, 1 skipped.
+- Whole run on 70cd7940 in a second clone (5:05 to 5:14 AM MT): `npm test` exit 1: 348 files, 347 passed, 1 failed; 4,684 passed, 1 failed, 91 skipped, 11 todo. `npm run build` exit 0 (703 files, 18,559,492 bytes).
+- The one red is the same as on a1d037ad: `tests/sim/boss/over-ride.test.ts` l.286 (the boss agent's; ordered of it by the lead at 5:07 AM MT). No red from the pillars.
+
+PICK (1, `src/sim/field/solids.ts`): a pillar's class is `'small'` and not the contract's `'pillar'`. BALANCE-feel.md l.305 says "using the named Small solid size class", and the scene's `SOLID_ROW` (`src/scenes/level/table.ts`) throws on a class that is not small, medium or long. To undo: one word, once the scene draws `'pillar'`.
+
+NOT DONE of the row: barriers (raise, lower), `Hazard.again` 'overlap', `effect`, `group`; `state.field.bounds`; `rider.reviveSafetyUntil` and `auraEnded`; `stats.firstSteerTick`; `rider.rearHoof`; `RunStart.keptAlive`; `lord_hit_grace_s`; `riderMoved`, `riderTurned`, `riderBumped`; `cards.atClear`; `propBroken`, `itemDropped`, `freezeEnded`, `pickupCollected.size`.
+
 ## Dec 3, 2026, 5:02 AM MT: B INSIDE 2 and B C3 SWAP on main 4d7e88cd (T26 landed): a1d037ad
 
 Commits, in order: 896c6bc7 (B INSIDE 2: the mend, the entry below), dc9f45ce (the boss agent's two riders as tests), f09ebf75 (merge of origin/main 4d7e88cd), a1d037ad (B C3 SWAP).
