@@ -1,6 +1,6 @@
 // The values the plan words in prose, read through the typed views of src/data/ (proseNumber, proseNumbers).
 // Every such read of the enemies goes through this file.
-import { enemyCards, proseNumber, proseNumbers } from '../../data/index';
+import { pickWord, proseNumber, proseNumbers } from '../../data/index';
 
 const READS = {
   flank_near_L: () => proseNumber('flank_near_L'),
@@ -58,26 +58,27 @@ export function hookCap(land: number): number {
   return count !== undefined && fromLand !== undefined && land >= fromLand ? count : proseNumber('swarmer_hooks_in_progress_max');
 }
 
-/** The data's StartGap, read once: the data does not change in a run. */
-let startGap: number | null = null;
-
 /**
  * StartGap (ENEMIES-behaviours.md l.38): "`StartGap` is 0.25 s between starts of different enemies in the same
- * behaviour, even when two places exist; do not shorten it across lands", in seconds.
- * PICK (ENEMIES-behaviours.md l.38; the data's views name no StartGap yet, asked of the data agent on Dec 3,
- * 2026): a stand-in reads the one measure in seconds of the field `Attack budget` of the card of the shared
- * rules, whose words those are. To undo: read the data's own name here when it lands.
+ * behaviour, even when two places exist; do not shorten it across lands", in seconds: the data's own name
+ * (DV19).
  */
 export function startGapS(): number {
-  if (startGap === null) {
-    const field = enemyCards.find((c) => c.fields['Attack budget']?.raw.includes('`StartGap`'))?.fields['Attack budget'];
-    const seconds = field?.measures.filter((m) => m.unit === 's') ?? [];
-    if (seconds.length !== 1) throw new Error('The data holds no single measure in seconds for StartGap');
-    startGap = seconds[0]!.value;
-  }
-  return startGap;
+  return proseNumber('StartGap');
 }
 
+/**
+ * The side of the picture the elite Boar Raider's weapon is on, 1 for the screen's lower side (y grows
+ * downward) or -1 for its upper side. The data's pick `elite_boar_raider_weapon_hand` names the hand that holds
+ * the weapon while he faces the picture's right (the bodies' painter's eye on EN27, a PICK of the data's, not
+ * measured); the picture is mirrored with the facing, so the weapon keeps its side of the screen in both
+ * facings (the lead's word of Dec 3, 2026, 6:14 AM MT).
+ */
+export function weaponSide(): 1 | -1 {
+  const hand = pickWord('elite_boar_raider_weapon_hand');
+  if (hand !== 'right' && hand !== 'left') throw new Error(`The data's weapon hand is "${hand}": neither right nor left`);
+  return hand === 'right' ? 1 : -1;
+}
 
 /**
  * THE SWITCH (the manager's order, BUILD-25 point 3, Dec 3, 2026; ENEMIES-behaviours.md l.38, "An unmarked

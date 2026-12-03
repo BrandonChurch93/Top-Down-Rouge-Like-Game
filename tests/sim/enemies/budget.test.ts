@@ -2,14 +2,14 @@
 // BUILD-25; ENEMIES-behaviours.md l.38; BALANCE.md l.331; ENEMIES-elites.md l.17): one count of places across
 // every card of the module and of every hand. Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { Enemy, State, Vec } from '../../../src/sim/contract/index';
 import { SWITCHES, bodyId, hookCap, startGapS, warningBudget } from '../../../src/sim/enemies/index';
 import { elites } from '../../../src/sim/enemies/elites/index';
 import { handOf } from '../../../src/sim/enemies/hands';
 import { has, num } from '../../../src/sim/enemies/reads';
 import { makeBed as makeRide, mine } from '../director/driver';
-import { cardOf, makeBed, nearOf } from './driver';
+import { cardOf, makeBed, nearOf, toItsSide } from './driver';
 import type { Bed } from './driver';
 
 /** The seed of the ride the lead names (its order of 5:32 AM MT): a seed is no number of the game. */
@@ -57,7 +57,7 @@ const BOLT = 'Single Bolt, Skirmisher';
 function set(bed: Bed, land: string, name: string, form: 'regular' | 'elite' | 'namedElite', way: number, d: number): Enemy {
   const rider = bed.state.rider.pos;
   const w = WAYS[way % WAYS.length]!;
-  const e = bed.put(bodyId(bed.data, land, name), form, { x: rider.x + w.x * d, y: rider.y + w.y * d });
+  const e = toItsSide(bed, bed.put(bodyId(bed.data, land, name), form, { x: rider.x + w.x * d, y: rider.y + w.y * d }));
   e.slowMult = 0;
   return e;
 }
@@ -268,6 +268,8 @@ describe('who has the next free place', () => {
 describe('StartGap', () => {
   it('two bodies of one behaviour start the gap apart though two places are free; another behaviour does not wait', () => {
     const bed = makeBed();
+    // The gap is the data's own, by its name (ENEMIES-behaviours.md l.38).
+    expect(startGapS()).toBe(proseNumber('StartGap'));
     const gap = bed.ctx.ticks(startGapS());
     expect(gap).toBeGreaterThan(0);
     expect(budgetOf(bed)).toBeGreaterThan(1);

@@ -20,9 +20,9 @@ import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import type { Gait, Hand, Host, SmallChild } from './frame';
-import { strikeClass } from './hand';
+import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
+import { SWITCHES, weaponSide, hookCap, planNumber, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
 
@@ -61,6 +61,10 @@ interface Ai {
   rallyUntil: number;
   rallyBy: number;
   rallyHit: number;
+  /** A rally whose card caps the push: the most of a push the body takes while the link lasts; absent on any other. */
+  rallyPush?: number;
+  /** The way the body's picture faces, 1 to the right or -1 to the left: the sign of the last bearing that had one. */
+  face?: number;
   /** 1 for an event body that keeps the heading it was given (a stampede). */
   lane: number;
   /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
@@ -354,6 +358,7 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyUntil = 0;
       ai.rallyBy = -1;
       ai.rallyHit = 0;
+      delete ai.rallyPush;
       // Contract 3, E5: the scene's pennant falls with the link.
       delete e.rallyUntil;
     }
@@ -364,10 +369,17 @@ function rallied(state: State, ai: Ai): boolean {
   return state.clock.tick < ai.rallyUntil;
 }
 
-/** The gait of a body in pursuit: its body's, a Small Child's Walk; a class up while a rally links it. */
+/**
+ * The gait of a body in pursuit: its body's, a Small Child's Walk; a class up while a rally links it, and no
+ * higher than Run ("1 speed class up: Slow to Walk, Walk to Run; Run stays Run", ENEMIES-elites.md l.25).
+ * PICK (ENEMIES-elites.md l.25 names Slow, Walk and Run, and no gait past Run): a body whose own gait is
+ * past Run keeps its own; a rally slows no body. To undo: drop the Math.max.
+ */
 function gaitOf(state: State, ctx: Ctx, e: Enemy, gait: number): number {
   const ai = aiOf(e);
-  return (ai.small === 1 ? GAITS.indexOf('Walk') : gait) + (rallied(state, ai) ? ctx.data.number('rally_speed_classes_up') : 0);
+  const own = ai.small === 1 ? GAITS.indexOf('Walk') : gait;
+  if (!rallied(state, ai)) return own;
+  return Math.max(own, Math.min(own + ctx.data.number('rally_speed_classes_up'), GAITS.indexOf('Run')));
 }
 
 function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
@@ -406,11 +418,24 @@ function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
 const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedElite';
 
-/** True for an elite of the enemies' own in a tell or a strike: planted where its tell began. */
-function planted(e: Enemy): boolean {
-  if (!isElite(e) || e.owner !== 'enemies') return false;
-  const st = aiOf(e).st;
-  return st === 'tell' || st === 'strike';
+/**
+ * True for a body of the enemies' own that no push moves on this tick: an elite in a tell or a strike,
+ * planted where its tell began; a body that is no elite in the tell of a card of the module ("the body stays
+ * planted for the tell and the aim stays locked from its first frame", ENEMIES-behaviours.md l.36; "During
+ * a planted tell, damage still lands but the feet and locked geometry do not move", l.28) and in the travel
+ * of a lane ("Ignore external push during authored strike travel", l.28); a body a hand plays, where its
+ * hand says so (Hand.planted).
+ * PICK (l.28 names the planted tell and the strike's travel, and no strike that stands): a cone's strike of a
+ * body that is no elite takes its push as before; the cone lies where it was laid. To undo: `st !== 'recover'`.
+ */
+function planted(ctx: Ctx, e: Enemy): boolean {
+  if (e.owner !== 'enemies') return false;
+  const ai = aiOf(e);
+  if (ai.st !== 'tell' && ai.st !== 'strike') return false;
+  if (isElite(e)) return true;
+  const hand = handOf(e);
+  if (hand) return hand.planted?.(e) ?? false;
+  return ai.st === 'tell' || bodyDef(ctx.data, e.body, e.form).cards[ai.card]?.kind === 'lane';
 }
 
 /**
@@ -439,18 +464,25 @@ function eliteCardInPlay(ctx: Ctx, e: Enemy): string | null {
  * own (l.57). A card whose Recovery names no share takes the table's. The card is the one the second hand
  * has under way (a pause between two acts of a card is read as its recovery: the hand writes the stage so).
  */
-function shareOf(ctx: Ctx, e: Enemy): number {
+function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   if (e.form === 'giant' || e.form === 'boss') return 0;
   if (e.form === 'namedElite') {
-    if (planted(e)) return planNumber('named_elite_push_share_planted');
+    if (planted(ctx, e)) return planNumber('named_elite_push_share_planted');
     if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
     const table = planNumber('named_elite_push_share_named_recovery');
     const heading = eliteCardInPlay(ctx, e);
     const card = heading === null ? null : recoveryPushOf(heading);
     return card === null ? table : Math.min(table, card);
   }
-  if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
-  return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+  if (e.form === 'elite') return planted(ctx, e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
+  // "A pose written as planted has zero movement" (BALANCE-build.md l.112).
+  if (planted(ctx, e)) return 0;
+  const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+  // A rally whose card caps the push of the bodies it links (ENEMIES-elites.md l.45, "0.50x push cap on linked
+  // regulars while linked"): the lower of the class's share and the cap, once (BALANCE-build.md l.112).
+  if (e.owner !== 'enemies') return own;
+  const ai = aiOf(e);
+  return ai.rallyPush !== undefined && rallied(state, ai) ? Math.min(own, ai.rallyPush) : own;
 }
 
 /** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
@@ -550,16 +582,20 @@ function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
   return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
+/** The rider's line: his heading, or his facing when he stands still. */
+function riderLine(state: State): Vec {
+  const rider = state.rider;
+  const speed = hypot(rider.vel.x, rider.vel.y);
+  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : { x: rider.facing, y: 0 };
+}
+
 /** Where a body in pursuit heads. */
 function goal(state: State, e: Enemy, def: BodyDef): Vec {
   const rider = state.rider;
   if (def.role !== 'Pack Flanker') return rider.pos;
   // The Pack Flanker: toward the lead point, from its side of the rider's line (the heading, or the facing
   // when the rider stands still).
-  const v = rider.vel;
-  const speed = hypot(v.x, v.y);
-  const hx = speed > 0 ? v.x / speed : rider.facing;
-  const hy = speed > 0 ? v.y / speed : 0;
+  const { x: hx, y: hy } = riderLine(state);
   const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
   // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
@@ -630,27 +666,47 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   ai.hz = hazard.id;
 }
 
-/** The bearing of a new attack; null when the card's "When" does not hold. */
-function aim(state: State, e: Enemy, card: CardDef, second: boolean): Vec | null {
+/**
+ * The bearing of a new attack; null when the card's "When" does not hold. `solids`: those that stop the body.
+ */
+function aim(state: State, e: Enemy, card: CardDef, second: boolean, solids: readonly Solid[]): Vec | null {
   const ai = aiOf(e);
   const rider = state.rider.pos;
   const d = dist(e.pos, rider);
   if (d > card.rangeL || d < card.minL) return null;
   if (card.kind === 'cone') {
     if (second) {
-      // PICK (ENEMIES-behaviours.md l.93): the second fan turns from the first bearing toward "the side on
-      // which the first swing finished"; the card names no side, so it turns toward the side the rider is on.
-      const cross = ai.dx * (rider.y - e.pos.y) - ai.dy * (rider.x - e.pos.x);
-      const a = atan2(ai.dy, ai.dx) + (cross >= 0 ? card.turn : -card.turn);
+      // "Second fan centred 35 degrees toward the side on which the first swing finished; never track after
+      // lock" (ENEMIES-behaviours.md l.93). The first swing "drags from the weapon side to the far edge"
+      // (l.82): it finishes on the far side from the weapon, which keeps its side of the screen in both
+      // facings (plan.ts, weaponSide). So the fan turns toward the far side of the screen, whichever way the
+      // rider went. Where the first bearing is straight up or down, the way the picture faces decides.
+      const right = ai.dx > 0 || (ai.dx === 0 && (ai.face ?? 1) > 0);
+      const a = atan2(ai.dy, ai.dx) + (right ? -weaponSide() : weaponSide()) * card.turn;
       return { x: cos(a), y: sin(a) };
     }
     return d > 0 ? { x: (rider.x - e.pos.x) / d, y: (rider.y - e.pos.y) / d } : { x: ai.fx, y: ai.fy };
   }
   // A lane: the first cut locks toward the predicted intercept, the second toward the rider where he is
   // (ENEMIES-behaviours.md l.129, l.142).
+  if (!second) {
+    // "After approaching the assigned half of the rider's facing line" (l.129; l.141, "assigned half"): the
+    // body stands on its own side of that line.
+    // PICK (l.129 does not say how near the half is approached): on its side of the line at all. To undo:
+    // a least distance from the line here.
+    const line = riderLine(state);
+    const across = (e.pos.y - rider.y) * line.x - (e.pos.x - rider.x) * line.y;
+    if (!(across * ai.side > 0)) return null;
+  }
   const to = second ? rider : leadPoint(state);
   const len = dist(e.pos, to);
-  return len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
+  const dir = len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
+  // "If the intercept would cross a blocked surface, wait and use the next sampled location" (l.129); the
+  // second cut: "recheck range, terrain and safe route; skip the follow-up if any fail" (l.141). The way to
+  // the intercept, "clipped to the lane length", is asked of the solids and of a locked ring's wall.
+  const reach = Math.min(len, card.reachL);
+  if (clipShare(state, e, { x: dir.x * reach, y: dir.y * reach }, solids) < 1) return null;
+  return dir;
 }
 
 
@@ -687,7 +743,7 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  const share = (planted(ctx, e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
@@ -791,7 +847,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.until = tick + ctx.ticks(card.recoveryS);
     ai.hz = -1;
   } else if (ai.st === 'recover' && tick >= ai.until) {
-    const again = card.pair && ai.cut === 0 ? aim(state, e, card, true) : null;
+    const again = card.pair && ai.cut === 0 ? aim(state, e, card, true, solids) : null;
     if (again) {
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
@@ -812,7 +868,9 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       // "A solid obstacle ends travel and starts Recovery, without a second impact" (ENEMIES-behaviours.md
       // l.133; l.144, "stop at walls as in Cut-in"; l.25): the body goes as far along its line as it is free,
       // with no slide, and what is left of its hit is spent where it stops.
-      const share = clipShare(state, e, { x: ai.dx * step, y: ai.dy * step }, solids);
+      // "If Root interrupts a travelling strike, stop the body, clear the unreached mark immediately and
+      // enter Recovery at the stop point" (l.28; BALANCE-build.md LR80): a rooted body goes no step.
+      const share = rooted(state, e) ? 0 : clipShare(state, e, { x: ai.dx * step, y: ai.dy * step }, solids);
       e.pos = { x: e.pos.x + ai.dx * step * share, y: e.pos.y + ai.dy * step * share };
       const h = hazardOf(state, ai);
       if (share < 1) {
@@ -852,7 +910,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
-      const dir = aim(state, e, next, false);
+      const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
@@ -909,7 +967,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
  * What the module lends the hands (./frame.ts, Host): each call is a rule of this file, so that a hand
  * writes no rule of the body twice.
  */
-function hostOf(state: State, ctx: Ctx): Host {
+export function hostOf(state: State, ctx: Ctx): Host {
   const dt = 1 / ctx.data.stepHz;
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
@@ -938,7 +996,7 @@ function hostOf(state: State, ctx: Ctx): Host {
       e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
       return share;
     },
-    link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean): void {
+    link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean, pushCap?: number): void {
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
@@ -947,6 +1005,8 @@ function hostOf(state: State, ctx: Ctx): Host {
         o.rallyUntil = until;
         ai.rallyBy = by.id;
         ai.rallyHit = speedOnly ? 0 : 1;
+        if (pushCap === undefined) delete ai.rallyPush;
+        else ai.rallyPush = pushCap;
       }
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
@@ -1210,6 +1270,9 @@ export const enemies: EnemiesModule = {
         if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
         const hand = handOf(e);
+        const ai = aiOf(e);
+        if (ai.fx > 0) ai.face = 1;
+        else if (ai.fx < 0) ai.face = -1;
         setPose(state, e, def, hand);
         setAct(state, ctx, e, def, hand);
         settlePlace(state, ctx, e, def, hand);
@@ -1393,8 +1456,8 @@ export const enemies: EnemiesModule = {
   // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
   // Contract 2 hands the place the push comes from as a fourth argument, for the cards that split the share
   // by side; no card this module reads by name splits it, so it is not taken.
-  pushShare(_state: State, ctx: Ctx, enemy: Enemy): number {
-    return shareOf(ctx, enemy);
+  pushShare(state: State, ctx: Ctx, enemy: Enemy): number {
+    return shareOf(state, ctx, enemy);
   },
 
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
@@ -1406,7 +1469,7 @@ export const enemies: EnemiesModule = {
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
       if (e.gone || e.hp <= 0) continue;
-      const share = shareOf(ctx, e);
+      const share = shareOf(state, ctx, e);
       if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;
