@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius, ringZoomGoal, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, pickupSize, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -492,101 +492,72 @@ describe('the model of a level\'s scene', () => {
     }
   });
 
-  it('cuts under Reduce motion: out to the end of the ease at the warning\'s first tick, back at the tick the ease back ends, each a cross-fade', () => {
-    // A window the ring does not fit at 1.00x: the upright phone turned on its side.
-    const dev = demoScene(1 / aspectOf('phoneUpright'));
+  it('draws each step of the rules\' zoom under Reduce motion as a cross-fade, and the rules\' rectangle on every tick', () => {
+    const dev = demoScene(aspectOf('wide'));
     const state = dev.state;
-    const fight = state.boss!;
-    const ring = fight.ring!;
     const base = state.view.base;
-    // The end of the ease by rule 2 of work/CAMERA.md, worked here apart from the scene.
-    const outer = 2 * (ring.r + proseNumber('boss_arena_band_L'));
-    const end = Math.min(Math.max(ZOOM_NONE, outer / base.w, outer / (base.h - base.hudTop)), settingNumber('boss_camera_max_zoom_out'));
+    // A zoom the rules could step to: the most the data lets the camera zoom out.
+    const end = settingNumber('boss_camera_max_zoom_out');
     expect(end).toBeGreaterThan(ZOOM_NONE);
-    expect(ringZoomGoal(ring.r, base, ZOOM_NONE)).toEqual({ zoom: end, fits: true });
-    const steps = ticksOf(settingNumber('boss_camera_ease_s'));
+    const fades = ticksOf(proseNumber('reduce_motion_boss_camera_crossfade_s'));
+    expect(fades).toBeGreaterThan(1);
     const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
     const model = new SceneModel();
     model.setReduceMotion(true);
     const plain = new SceneModel();
     const tick = (zoom: number): void => {
       state.clock.tick++;
+      state.view.x += stride;
       state.view.zoom = zoom;
       state.view.w = base.w * zoom;
       state.view.h = base.h * zoom;
       model.tick(state, []);
       plain.tick(state, []);
     };
-    const size = (m: SceneModel): { w: number; h: number } => { m.list(state, 1); return { w: m.camera.w, h: m.camera.h }; };
-    // The cross-fade's length in ticks, from the data: shorter than the ease, so each fade is over within it.
-    const fades = ticksOf(proseNumber('reduce_motion_boss_camera_crossfade_s'));
-    expect(fades).toBeGreaterThan(1);
-    expect(fades).toBeLessThan(steps);
-    fight.stage = 'warning';
-    ring.locked = false;
+    const rect = (m: SceneModel, alpha: number, before = false): { x: number; y: number; w: number; h: number } => { m.list(state, alpha, before); return { ...m.camera }; };
+    const now = (): { x: number; y: number; w: number; h: number } => ({ x: state.view.x, y: state.view.y, w: state.view.w, h: state.view.h });
     tick(ZOOM_NONE);
-    expect(size(model)).toEqual({ w: base.w, h: base.h });
+    tick(ZOOM_NONE);
     expect(model.cutTick).toBe(-1);
     expect(model.cutFade(state, 0)).toBe(0);
-    const rest = { x: state.view.x, y: state.view.y, w: base.w, h: base.h };
-    // The ease out: the rules' zoom grows; from its first tick the cut shows the end of the ease, the ring's
-    // centre (the knight, until the lock) at the middle of the HUD-clear rectangle; the plain picture follows the rules.
-    for (let i = 1; i <= steps; i++) {
-      tick(ZOOM_NONE + ((end - ZOOM_NONE) * i) / steps);
-      expect(size(model), `tick ${i} of the ease out`).toEqual({ w: base.w * end, h: base.h * end });
-      expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y - (base.hudTop * end) / 2 });
-      expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
-      // The cut is the ease's first tick; the picture before it fades over the cross-fade's ticks, by the tick
-      // and the picture's alpha alone, and the plain picture has no cut.
-      expect(model.cutTick).toBe(state.clock.tick - i + 1);
-      expect(model.cutFade(state, 0)).toBeCloseTo(i <= fades ? 1 - (i - 1) / fades : 0);
-      expect(model.cutFade(state, 1)).toBeCloseTo(i < fades ? 1 - i / fades : 0);
-      expect(plain.cutTick).toBe(-1);
-      if (i === 1) {
-        // The picture before the cut: the rectangle the tick before showed, everything where that tick left it.
-        model.list(state, 1, true);
-        expect(model.camera).toEqual(rest);
-      }
-    }
-    // The ease has ended (the zoom stands): the rules' rectangle, held through the fight.
-    fight.stage = 'fight';
-    ring.locked = true;
+    // Between two ticks with no step the picture lies between their rectangles, as with motion.
+    expect(rect(model, 0).x).toBeCloseTo(state.view.x - stride);
+    const before = now();
+    // The step out: the rules' rectangle at once at every alpha, and the picture before it fading over it by
+    // the tick and the alpha alone; that picture is the rules' rectangle of the tick before.
     tick(end);
-    expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
-    model.list(state, 1);
-    expect(model.camera).toMatchObject({ x: state.view.x, y: state.view.y });
-    tick(end);
-    expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
-    // The boss dies and the rules ease back: the picture holds the rectangle of the tick before the ease
-    // back, and nothing is cut, while the plain picture follows the rules.
-    const outCut = model.cutTick;
-    const held = { x: state.view.x, y: state.view.y, w: base.w * end, h: base.h * end };
-    fight.stage = 'dead';
-    for (let i = 1; i < steps; i++) {
-      state.view.x += stride;
-      tick(end - ((end - ZOOM_NONE) * i) / steps);
-      model.list(state, 1);
-      expect(model.camera, `tick ${i} of the ease back`).toEqual(held);
-      expect(model.cutTick).toBe(outCut);
-      expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
-    }
-    // The ease back has ended (the zoom stands again): the step back, to the rules' view, as a cross-fade
-    // from the held rectangle.
-    state.view.x += stride;
-    tick(ZOOM_NONE);
-    tick(ZOOM_NONE);
-    model.list(state, 1);
-    expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: base.w, h: base.h });
     expect(model.cutTick).toBe(state.clock.tick);
+    expect(rect(model, 0)).toEqual(now());
+    expect(rect(model, 1)).toEqual(now());
+    expect(rect(model, 0, true)).toEqual(before);
     expect(model.cutFade(state, 0)).toBe(1);
-    model.list(state, 1, true);
-    expect(model.camera).toEqual(held);
-    for (let i = 1; i <= fades; i++) tick(ZOOM_NONE);
+    for (let i = 1; i <= fades; i++) {
+      expect(model.cutFade(state, 1)).toBeCloseTo(i < fades ? 1 - i / fades : 0);
+      tick(end);
+      expect(model.cutFade(state, 0)).toBeCloseTo(i < fades ? 1 - i / fades : 0);
+      expect(rect(model, 1)).toEqual(now());
+    }
     expect(model.cutFade(state, 0)).toBe(0);
-    // Off again: the rules' view at every tick.
-    model.setReduceMotion(false);
-    tick(end);
-    expect(size(model)).toEqual({ w: state.view.w, h: state.view.h });
+    const outCut = model.cutTick;
+    // The step back: the same, from the fight's rectangle.
+    const fought = now();
+    tick(ZOOM_NONE);
+    expect(model.cutTick).toBe(state.clock.tick);
+    expect(model.cutTick).toBeGreaterThan(outCut);
+    expect(rect(model, 0)).toEqual(now());
+    expect(rect(model, 0, true)).toEqual(fought);
+    expect(model.cutFade(state, 0)).toBe(1);
+    // With motion the scene cuts nothing and fades nothing, whatever the rules' zoom does.
+    expect(plain.cutTick).toBe(-1);
+    expect(plain.cutFade(state, 0)).toBe(0);
+    // An ease of the rules (the rules' option off while the scene's is on) is one cut at its first tick, not one a tick.
+    for (let i = 0; i <= fades; i++) tick(ZOOM_NONE);
+    const eased = state.clock.tick + 1;
+    for (let i = 1; i <= fades; i++) tick(ZOOM_NONE + ((end - ZOOM_NONE) * i) / fades);
+    expect(model.cutTick).toBe(eased);
+    // reset() forgets the cut.
+    model.reset();
+    expect(model.cutTick).toBe(-1);
   });
 
   it('shakes by the plan\'s amounts, never past the ceiling, and leaves the camera the rules\' view', () => {

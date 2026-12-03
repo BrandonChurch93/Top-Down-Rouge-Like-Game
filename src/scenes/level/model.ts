@@ -7,11 +7,11 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { ZOOM_NONE, enemyById, ticksOf } from '../../sim/contract/index';
+import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
-  pickupLook, pickupSize, propLook, riderRadius, ringZoomGoal, shakeNumbers, slamShakeL, warningLook,
+  pickupLook, pickupSize, propLook, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
@@ -117,22 +117,16 @@ export class SceneModel {
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
   private viewBefore: ViewAt | null = null;
-  /** Reduce motion (BALANCE-feel.md l.178): the zoom's ease is a cut. The zoom the cut shows, and the ease in flight. */
-  private reduceMotion = false;
-  private zoomShown = ZOOM_NONE;
-  private easing: 'none' | 'out' | 'back' = 'none';
-  /** In the ease out: whether the whole ring fits the window at the zoom the ease goes to. */
-  private goalFits = false;
-  /** Through the ease back: the rules' rectangle of the tick before it began, which the picture holds. */
-  private held: ViewAt | null = null;
   /**
-   * The last cut: the tick the zoom shown stepped under Reduce motion (-1 for none), and the rectangle shown
-   * at the end of the tick before it. `shown` is the rectangle at the end of the last tick, and that tick.
+   * Reduce motion (BALANCE-feel.md l.178), the scene's side. The zoom's steps are the rules' own (src/sim/rider,
+   * the manager's point 7 of Dec 2, 2026, 9:39 PM MT): the picture is the rules' rectangle on every tick, and
+   * the scene draws each step as a cross-fade. The last cut: the tick the rules' zoom stepped (-1 for none)
+   * and the rules' rectangle of the tick before it. `zoomStood`: the zoom did not change at the last tick.
    */
+  private reduceMotion = false;
   private cutAt = -1;
   private readonly cutFrom: Camera = { x: 0, y: 0, w: 0, h: 0 };
-  private readonly shown: Camera = { x: 0, y: 0, w: 0, h: 0 };
-  private shownTick = -1;
+  private zoomStood = true;
   private readonly cutFades = ticksOf(cutFadeS());
   private readonly wallRises = ticksOf(arenaWallRisesS());
   private readonly bandFades = ticksOf(arenaBandFadesS());
@@ -163,12 +157,8 @@ export class SceneModel {
     this.riderFlashUntil = 0;
     this.viewNow = null;
     this.viewBefore = null;
-    this.zoomShown = ZOOM_NONE;
-    this.easing = 'none';
-    this.goalFits = false;
-    this.held = null;
     this.cutAt = -1;
-    this.shownTick = -1;
+    this.zoomStood = true;
     this.hazardSeen.clear();
     this.hazardLive.clear();
     this.traumaNow = 0;
@@ -183,7 +173,7 @@ export class SceneModel {
   /**
    * Reduce motion on or off: the scene's own side of the player's option (src/contracts/level-scene.ts,
    * setReduceMotion; work/CAMERA.md rule 8 leaves the cut to the drawing). The app sets it from the one value
-   * of Settings; off until it is called. Under it the zoom's ease is a cut, drawn as a cross-fade, and nothing shakes.
+   * of Settings; off until it is called. Under it each step of the rules' zoom is drawn as a cross-fade, and nothing shakes.
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
@@ -197,45 +187,19 @@ export class SceneModel {
     const before = this.viewNow;
     this.viewBefore = before && before.tick === now - 1 ? before : null;
     this.viewNow = { tick: now, x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom };
-    // The zoom's ease, read from the rules' zoom of two ticks: it stands (no ease, or the ease's end), it falls
-    // with the boss dead or gone (the ease back), or it goes to a ring's zoom (the ease out, or a window that
-    // changed in a fight: work/CAMERA.md rule 7). Reduce motion's cut shows the rules' zoom when it stands;
-    // holds the picture through the ease back and steps to the rules' view at its end; and, by the lead's
-    // pick of 9:10 PM MT on Dec 2, cuts out to the end of the ease at its first tick, the first of the ring's
-    // warning, so that the ring is whole in the window from the tick it is first drawn (kinds.ts,
-    // ringZoomGoal). Each of the two steps is drawn as a cross-fade (cutFade).
-    const zoomBefore = before ? before.zoom : v.zoom;
-    const zoomShownBefore = this.zoomShown;
-    const wasBack = this.easing === 'back';
-    const ringNow = state.boss && state.boss.stage !== 'dead' ? state.boss.ring : null;
-    this.goalFits = false;
-    if (v.zoom === zoomBefore) {
-      this.easing = 'none';
-      this.zoomShown = v.zoom;
-    } else if (v.zoom < zoomBefore && !ringNow) {
-      // The ease back: the picture holds the rules' rectangle of the tick before it began.
-      if (!wasBack) this.held = this.viewBefore;
-      this.easing = 'back';
-      this.zoomShown = this.held ? this.held.zoom : v.zoom;
-    } else {
-      this.easing = 'out';
-      if (ringNow) {
-        const goal = ringZoomGoal(ringNow.r, v.base, ZOOM_NONE);
-        this.zoomShown = goal.zoom;
-        this.goalFits = goal.fits;
-      }
-    }
-    if (this.easing !== 'back') this.held = null;
-    // A cut: under Reduce motion the zoom shown steps from the tick before to this one.
-    if (this.reduceMotion && this.shownTick === now - 1 && Math.abs(this.zoomShown - zoomShownBefore) > CUT.sameZoom) {
+    // A cut: the rules' zoom steps after a tick it stood at (under Reduce motion the rules step it at the
+    // first tick of a ring's warning, at the tick the ease back would end, and at a window changed in a
+    // fight). The scene draws it as a cross-fade from the rules' rectangle of the tick before (cutFade).
+    const from = this.viewBefore;
+    const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom;
+    if (this.reduceMotion && stepped && this.zoomStood && from !== null) {
       this.cutAt = now;
-      this.cutFrom.x = this.shown.x;
-      this.cutFrom.y = this.shown.y;
-      this.cutFrom.w = this.shown.w;
-      this.cutFrom.h = this.shown.h;
+      this.cutFrom.x = from.x;
+      this.cutFrom.y = from.y;
+      this.cutFrom.w = from.w;
+      this.cutFrom.h = from.h;
     }
-    this.cameraAt(state, 1, this.shown);
-    this.shownTick = now;
+    this.zoomStood = !stepped;
     // The shake: what is left of it after this tick, before the tick's own jolts.
     this.traumaBefore = this.traumaNow;
     this.traumaNow *= this.shakeKeeps;
@@ -427,29 +391,12 @@ export class SceneModel {
     cam.y = between ? lerp(from.y, view.y, a) : view.y;
     cam.w = between ? lerp(from.w, view.w, a) : view.w;
     cam.h = between ? lerp(from.h, view.h, a) : view.h;
-    if (!this.reduceMotion || to === null || to.tick !== now) return;
-    // Reduce motion: the zoom never eases in the picture.
-    if (this.easing === 'back' && this.held) {
-      // Through the ease back the picture holds the rectangle of the tick before it began, and steps to the
-      // rules' view at the tick the ease back ends (the manager's point 7 of Dec 2, 2026, 9:39 PM MT: the
-      // step back is "at the tick the ease back would end").
-      cam.x = this.held.x;
-      cam.y = this.held.y;
-      cam.w = this.held.w;
-      cam.h = this.held.h;
-      return;
-    }
-    // The window at 1.00x times the zoom the cut shows.
-    cam.w = view.base.w * this.zoomShown;
-    cam.h = view.base.h * this.zoomShown;
-    if (this.easing === 'out' && this.goalFits && state.boss && state.boss.ring) {
-      // The cut out shows the end of the ease at once (work/CAMERA.md rule 4): the ring's centre, which is
-      // the knight until the lock, at the middle of the HUD-clear rectangle, so the picture's centre is
-      // that moved up by half the top strip at the zoom shown. Where the ring does not fit, the rules' centre.
-      const ring = state.boss.ring;
-      const rider = state.rider;
-      cam.x = ring.locked ? ring.x : lerp(rider.prev.x, rider.pos.x, a);
-      cam.y = (ring.locked ? ring.y : lerp(rider.prev.y, rider.pos.y, a)) - (view.base.hudTop * this.zoomShown) / 2;
+    // The tick of a cut: the rules' rectangle as it stands, and nothing between it and the one before.
+    if (this.cutAt === now) {
+      cam.x = view.x;
+      cam.y = view.y;
+      cam.w = view.w;
+      cam.h = view.h;
     }
   }
 

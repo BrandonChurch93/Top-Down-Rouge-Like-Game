@@ -412,20 +412,6 @@ export function slamShakeL(n: ShakeNumbers, cls: DamageClass): number {
 // ---------------------------------------------------------------------------------------------------
 // A boss's ring
 
-/**
- * The zoom a ring fight goes to in a window, and whether the whole ring fits in it: rule 2 of work/CAMERA.md,
- * worked as the rider's step works it (src/sim/rider/index.ts, camera). PICK (src/sim/contract/types.ts,
- * State.view: the contract gives the zoom of the tick and not the zoom the ease goes to): the scene works the
- * end of the ease from the same rule and the same data, for Reduce motion's cut alone; a need of the contract.
- */
-export function ringZoomGoal(ringR: number, base: { w: number; h: number; hudTop: number }, none: number): { zoom: number; fits: boolean } {
-  const outer = (ringR + arenaBandL()) + (ringR + arenaBandL());
-  const need = Math.max(none, outer / base.w, outer / (base.h - base.hudTop));
-  const cap = settingNumber(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
-  const zoom = settingWord('boss_camera_fit') === 'on' ? Math.min(need, cap) : none;
-  return { zoom, fits: need <= zoom };
-}
-
 /** The width of the ring's band, outside its wall, in L (game-plan/BALANCE-feel.md l.132). */
 export function arenaBandL(): number {
   return proseNumber('boss_arena_band_L');

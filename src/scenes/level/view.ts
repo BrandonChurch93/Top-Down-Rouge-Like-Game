@@ -144,6 +144,11 @@ export class LevelView implements LevelScene {
     box.alpha = left;
   }
 
+  /** How much of the picture before a cut the last picture still showed, from 1 to 0: for the dev page. */
+  fadeLeft(): number {
+    return this.ghostOf >= 0 ? this.ghost.box.alpha : 0;
+  }
+
   private dropGhost(): void {
     const g = this.ghost;
     g.box.cacheAsTexture(false);
