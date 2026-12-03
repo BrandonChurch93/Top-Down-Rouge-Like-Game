@@ -6,7 +6,7 @@
 // HOW THE SETTING IS READ. The setting is read where a build is made and nowhere else (PACKS.md section 2:
 // "It is read when a build is made. It is never read from the network, from the save or from anything a
 // player, a date or a server can change"). A build with `packs` on is made by src/packs/build/build.mjs,
-// which gives the bundler src/packs/entry.ts in the place of this one file. No code of the game asks whether
+// which gives the bundler src/packs/proof-entry.ts in the place of this one file. No code of the game asks whether
 // `packs` is on: it asks `packsBuild`, which is null here.
 import type { LayoutFile } from '../../ui/layouts';
 import type { Family } from '../../ui/window-rule';
