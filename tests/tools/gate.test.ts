@@ -159,6 +159,21 @@ describe('npm run gate, M5 read from the records', () => {
     expect(gate.rowsNotMet('no table')).toEqual([]);
   });
 
+  it('names a row by the heading above when the table\'s first column is the rider, and reads the first Reading column alone', () => {
+    const byRider = [
+      '### A made-up part',
+      '',
+      '| Rider | Band | Riders | Reading (words) | Model | Reading | Levers |',
+      '| --- | --- | --- | --- | --- | --- | --- |',
+      '| slow | - | a | met | b | not met | `one_lever` |',
+      '| quick | - | a | not met | b | met | `one_lever` |',
+    ].join('\n');
+    expect(gate.rowsNotMet(byRider)).toEqual([
+      { row: 'A made-up part', rider: 'quick', lever: '`one_lever`', name: 'A made-up part, rider quick' },
+    ]);
+    expect(gate.rowsNotMet(byRider.split('\n').slice(2).join('\n'))[0]!.name).toBe('a table with no heading, rider quick');
+  });
+
   it('passes with the counts of rides, ends and replays equal; a row not met is no failed check and is named', () => {
     const read = gate.readM5(good());
     expect(read.state).toBe('PASS');

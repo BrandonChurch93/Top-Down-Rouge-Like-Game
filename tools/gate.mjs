@@ -114,13 +114,18 @@ export function rideFile(level, ride) {
 
 /**
  * The rows of a riders' table that read "not met" (LR93), by name: the row's first cell and its rider, with
- * the lever the table names. Every table of the text that has a column headed "Reading" is read.
+ * the lever the table names. Every table of the text that has a column headed "Reading" is read, at the
+ * first such column (the riders' own reading; the model's and the plan's readings stand in later columns).
+ * A table whose first column is the rider has no cell that names the row: the heading above it names it.
  * @param {string} text
  */
 export function rowsNotMet(text) {
   const out = [];
   let head = null;
+  let heading = null;
   for (const line of String(text).split('\n')) {
+    const title = /^#+\s+(.*\S)\s*$/.exec(line);
+    if (title) heading = title[1];
     if (!line.trim().startsWith('|')) { head = null; continue; }
     const cells = line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
     if (head === null) { head = cells; continue; }
@@ -128,8 +133,9 @@ export function rowsNotMet(text) {
     const reading = head.findIndex((h) => /^Reading\b/.test(h));
     if (reading < 0 || cells[reading] !== 'not met') continue;
     const rider = head.findIndex((h) => /^Rider\b/.test(h));
-    const lever = head.findIndex((h) => /^Lever\b/.test(h));
-    out.push({ row: cells[0], rider: rider < 0 ? null : cells[rider], lever: lever < 0 ? null : cells[lever], name: `${cells[0]}${rider < 0 ? '' : `, rider ${cells[rider]}`}` });
+    const lever = head.findIndex((h) => /^Levers?\b/.test(h));
+    const row = rider === 0 ? (heading ?? 'a table with no heading') : cells[0];
+    out.push({ row, rider: rider < 0 ? null : cells[rider], lever: lever < 0 ? null : cells[lever], name: `${row}${rider < 0 ? '' : `, rider ${cells[rider]}`}` });
   }
   return out;
 }
