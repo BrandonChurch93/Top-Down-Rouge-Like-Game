@@ -154,6 +154,18 @@ and 4,303 ticks, free and in range on 4 ticks in all (the third body), and no te
 the body does not close on a knight that stands, and what refused the 4 ticks (the land's place or the way
 out, the two things asked after the range), I did not read: UNKNOWN, the owner's code; mailed to the owner.
 
+Added 12:06 PM MT, to the lead's ask of 12:03 PM MT (the scene agent's ride of the built page, LA1.1, seed
+5, never steering, counts the elite's Raking Pair with its first tell at tick 11001). My eight seeds of LA1.1
+were ridden by `kept-alive`, who thinks as the plan's rider `all` and steers on every tick; seed 5 was among
+them (0 tells, nearest 1.23 L and 1.00 L). What makes the difference is the steering, MEASURED on main
+34a176cf, LA1.1, seed 5, window wide, levelRide:
+- rider `none`, steering as the bots steer, not kept alive: 0 tells of the elite Boar Raider (nearest 1.02 L, 1.10 L);
+- rider `none`, kept alive, every `steer` input taken out before the step (my scratch script): the first elite
+  Boar Raider lays its tell at tick 10964, strikes at 11010, a second tell at 11036; the second body plays too.
+  The scene agent's 11001 is the page's own ride; I did not run the page, and the 37 ticks between are not
+  explained by me (UNKNOWN).
+So a knight who is steered is never closed on to the card's 0.85 L in these rides; one who stands is.
+
 ## ELITES 12, the cut of the bed's owed cues (Dec 3, 2026, 10:03 AM MT), branch agent/elites, one commit on ELITES 11 fc5407c7
 
 Asked by the data's owner at 9:23 AM MT and ruled by the lead at 9:42 and 9:51 AM MT: this rev is listed only
