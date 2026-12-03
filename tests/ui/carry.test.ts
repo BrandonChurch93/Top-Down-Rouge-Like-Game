@@ -47,19 +47,23 @@ describe('the carried layouts', () => {
       expect(sha(`${COPIES}/${name}`), name).toBe(sha(`${SOURCE}/${name}`));
     }
   });
-  it('every screen and moment of CARRY.json has a layout for each family and each text size; a moment of src/ui/carry/ has one for each text size in every family that holds it', () => {
+  it('every screen and moment of CARRY.json has a layout for each family and each text size; a moment of src/ui/carry/ has one for each text size in every family that holds it at the first', () => {
     const list = carry as unknown as { families: Family[]; textSizes: number[]; screens: Record<string, string[]> };
     const named = Object.entries(list.screens).flatMap(([id, moments]) => moments.map((m) => `${id}/${m}`));
     // A carried screen's moment is held where its source holds it (a panel of one family only): its files tell.
     const held = lists.flatMap((l) => Object.keys(l.files).map((f) => ({ screen: l.screen, ...partsOf(f)! as { moment: string; family: Family; size: number } })));
     for (const family of list.families) {
-      const own = [...new Set(held.filter((h) => h.family === family).map((h) => `${h.screen}/${h.moment}`))];
+      // The page opens a moment by its layout at the first Text size; a moment the source composed at one other size alone ("text_size_125") is carried and not listed.
+      const own = [...new Set(held.filter((h) => h.family === family && h.size === list.textSizes[0]).map((h) => `${h.screen}/${h.moment}`))];
       expect(layoutMoments(family)).toEqual([...named, ...own].sort());
     }
     for (const [id, moments] of Object.entries(list.screens)) {
       for (const moment of moments) for (const family of list.families) for (const pct of list.textSizes) expect(hasLayout(id, moment, family, pct), `${id}/${moment} ${family} ${pct}`).toBe(true);
     }
-    for (const h of held) for (const pct of list.textSizes) expect(hasLayout(h.screen, h.moment, h.family, pct), `${h.screen}/${h.moment} ${h.family} ${pct}`).toBe(true);
+    for (const h of held) {
+      if (!hasLayout(h.screen, h.moment, h.family, list.textSizes[0]!)) continue;
+      for (const pct of list.textSizes) expect(hasLayout(h.screen, h.moment, h.family, pct), `${h.screen}/${h.moment} ${h.family} ${pct}`).toBe(true);
+    }
     for (const l of lists) expect([...new Set(Object.keys(l.files).map((f) => partsOf(f)?.moment))].sort(), l.screen).toEqual([...l.moments].sort());
   });
 });

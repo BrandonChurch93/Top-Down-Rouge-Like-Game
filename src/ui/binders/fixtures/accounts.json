@@ -1,0 +1,16 @@
+{
+  "note": "The accounts the screens of src/ui/binders/ show until the save exists (src/app/save/). Every value is a fixture of the composed lists, with its line; none is a number of the game's rules. PICK: research/round7/compose/list/SCREENS-menus.md l.69 (Save A Resume), game-plan/SCREENS-menus.md l.497 (the Save A Resume card), l.492 (Save A's saved wave).",
+  "save_a": {
+    "source": "research/round7/compose/list/SCREENS-menus.md l.69: Save A Resume: Borderland Keep, Level 4, saved time 04:30; weapons Greatsword 3, Spiked Flail 2, Fireball 3, Longbow 1, Frost Horn 1, Thunder Bell 1; relics Fletching 2, Barding 1, Grimoire 2, Whetstone 1, two empty slots. l.12 of its moments: wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open.",
+    "wallet": 1997,
+    "open": { "land": "LA1", "level": 4 },
+    "run": {
+      "land": "LA1",
+      "level": 4,
+      "clock_s": 270,
+      "at_boss": false,
+      "weapons": [["greatsword", 3], ["spiked_flail", 2], ["fireball", 3], ["longbow", 1], ["frost_horn", 1], ["thunder_bell", 1]],
+      "relics": [["relic_fletching", 2], ["relic_barding", 1], ["relic_grimoire", 2], ["relic_whetstone", 1]]
+    }
+  }
+}

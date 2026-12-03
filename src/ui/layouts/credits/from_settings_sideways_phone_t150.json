@@ -1,0 +1,177 @@
+{
+ "screen": "Credits, from_settings",
+ "screen_id": "credits",
+ "shape": "sideways_phone",
+ "proposals": [
+  "Ground (P2-50): the menu landscape under black 60% (art owed: the library's marked placeholder, as the Title uses).",
+  "P2C-62 (d): the box is the painted one on every ground; SHARED N8 gives the head's form only.",
+  "The well's two rules are the kit's `flourish.rule` (P2C-131 (a) 7, O5; KIT-LOAD-2). STAND-IN: the faint sun emblem is not drawn; it is art owed and has no part in the kit."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: the menu landscape",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "credits panel",
+   "box": [
+    145.0,
+    29.0,
+    562.0,
+    324.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      23.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "credits panel head crest",
+     "box": [
+      201.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "credits panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "credits panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "credits panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "credits panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "credits panel head word",
+     "box": [
+      210.5,
+      31.5,
+      141.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.credits.title"
+    }
+   ]
+  },
+  {
+   "name": "well rule, top",
+   "box": [
+    346.0,
+    113.0,
+    160.0,
+    9.5
+   ],
+   "part": "flourish.rule"
+  },
+  {
+   "name": "well rule, foot",
+   "box": [
+    346.0,
+    320.0,
+    160.0,
+    9.5
+   ],
+   "part": "flourish.rule"
+  },
+  {
+   "name": "credit names",
+   "clip": "y",
+   "box": [
+    164.0,
+    134.5,
+    524.0,
+    173.5
+   ],
+   "content_h": 173.5,
+   "children": []
+  }
+ ]
+}
