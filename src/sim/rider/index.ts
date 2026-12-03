@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State } from '../contract/index';
+import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -55,9 +55,7 @@ interface RiderOwn {
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's centre the rectangle stands on; kept after the fight, for the way back.
- *  - slipX, slipY: what is left to close of a ring that slid at its lock (camera_catchup_rate).
- *  - locked: whether the ring was locked at the last tick.
+ *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back.
  */
 interface CameraOwn {
   fx: number;
@@ -74,9 +72,6 @@ interface CameraOwn {
   easeAt: number;
   ax: number;
   ay: number;
-  slipX: number;
-  slipY: number;
-  locked: boolean;
 }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
@@ -141,8 +136,16 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *  - Where the ring fits (rule 4): the ring's centre is shown at the centre of the HUD-clear rectangle, so
  *    the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the warning the
  *    ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the move up eases
- *    in with the zoom; at the lock the ring is where he stood and nothing jumps. A ring that slid at its
- *    lock is closed on by camera_catchup_rate.
+ *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
+ *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
+ *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
+ *    offset (state.boss.own.ringShownOff: the shown spot's offset for this tick, from the knight's place
+ *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
+ *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
+ *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
+ *    stands on the drawn ring to the bit on every tick. A ring that locks off the spot it was shown at is
+ *    closed on by the boss's glide, a fixed length a tick: the camera takes no slip of its own and has no
+ *    catch-up at a ring. Where no offset is written the offset is none.
  *  - Where the ring does not fit at the cap (rule 5; l.176), in a window taller than wide (the upright
  *    phone): the zoom is the cap (1.00) and the rectangle is the field camera's, with no pull of the ring.
  *  - Where it does not fit at the cap in a window wider than tall (the manager's point 5 of 8:40 PM MT: a
@@ -170,7 +173,7 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    of LR33 and the spawn band read what he sees. A run with motion reads none of this and moves by no bit.
  *    PICK (the ruling names the zoom): the ring's weights on the centre step with the zoom, out and back,
  *    since a zoom stepped under a centre still easing would leave the ring cut by the HUD-clear rectangle
- *    through the ease; and a ring that slid at its lock is stood on at once, with no slide after it.
+ *    through the ease.
  *    PICK (not ruled): an option turned on in the middle of an ease back holds what stands to the ease's
  *    end; turned off in the middle of that hold, the ease is joined where it would stand, by one step.
  *    PICK (the manager's words are "at the first tick of the warning"; src/sim/contract/steps.ts l.23 and
@@ -181,6 +184,13 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
  * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
+/** A place another module wrote into its own part ({ x, y }, plain data), or null where it wrote none. */
+function placeOf(spot: unknown): Vec | null {
+  if (typeof spot !== 'object' || spot === null) return null;
+  const { x, y } = spot as { x?: unknown; y?: unknown };
+  return typeof x === 'number' && typeof y === 'number' ? { x, y } : null;
+}
+
 function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
@@ -202,21 +212,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
     }
-    if (ring.locked) {
-      // The lock: what the ring slid from where the rectangle stood on it is closed by the catch-up rule.
-      if (!cam.locked) {
-        cam.slipX += cam.onX * (cam.ax - ring.x);
-        cam.slipY += cam.onY * (cam.ay - ring.y);
-      }
-      cam.ax = ring.x;
-      cam.ay = ring.y;
-    } else {
-      cam.ax = r.pos.x;
-      cam.ay = r.pos.y;
-    }
-    cam.locked = ring.locked;
-  } else {
-    cam.locked = false;
+    // The shown spot, as the boss's glide has it for this tick.
+    const off = placeOf(fight?.own.ringShownOff);
+    cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
+    cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
   }
   if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
     cam.zoomFrom = cam.zoom;
@@ -260,18 +259,10 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
 
-  if ((onX === 0 && onY === 0) || still) {
-    // Reduce motion: no slide after a ring that slid at its lock; the rectangle stands on it at once.
-    cam.slipX = 0;
-    cam.slipY = 0;
-  } else if (cam.slipX !== 0 || cam.slipY !== 0) {
-    cam.slipX *= left;
-    cam.slipY *= left;
-  }
   const strip = base.hudTop * zoom;
   const standY = cam.ay - strip / 2;
-  let x = cam.fx + onX * (cam.ax - cam.fx) + cam.slipX;
-  let y = cam.fy + onY * (standY - cam.fy) + cam.slipY;
+  let x = cam.fx + onX * (cam.ax - cam.fx);
+  let y = cam.fy + onY * (standY - cam.fy);
   // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).
   // The keeping eases in and out with the blend, so that it starts and ends by no jump.
   const keep = proseNumber('camera_ring_knight_min_edge_L');
@@ -702,7 +693,7 @@ export const rider: RiderModule = {
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
-      cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0, slipX: 0, slipY: 0, locked: false },
+      cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0 },
     };
     r.own = own as unknown as State['rider']['own'];
     // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).

@@ -1,0 +1,332 @@
+# Agent B, the rider and the field: reports, newest on top
+
+Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+
+## Dec 3, 2026, 2:27 AM MT: ON T21 8d5ff3a; B CAMERA b72cf0d (the camera stands on the ring's shown spot, its own slip gone)
+
+ON T21. `git merge --no-edit origin/main` (d3960359) into `agent/rider-field`: merge commit 8d5ff3a, no conflict. MEASURED on 8d5ff3a: `npm test` exit 0, 190 files (189 passed, 1 skipped), 2,621 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files.
+
+B CAMERA b72cf0d (on 8d5ff3a). Files: `src/sim/rider/index.ts`, `tests/sim/rider/camera.test.ts`, new `tests/sim/rider/camera-shown.test.ts`.
+
+- The rule (addendum 007 rule 6; the lead's order of 2:08 AM; the boss builder's mail of 1:58 AM): in a ring the camera's aim is (the ring's locked centre once it is locked, the knight's place before) plus `state.boss.own.ringShownOff`. `fight.ring` stays the wall's spot. Where the boss writes no offset the offset is none, so the rev is whole on main d3960359, which has no such field yet.
+- The read copies nothing and imports nothing of the boss: one small reader (`placeOf`) of a plain `{ x, y }` in the fight's own part. So J's rev is NOT merged into this branch (see the measure below for why, and what was measured with it).
+- The camera's own slip at the lock is gone, with its three fields of the camera's state (`slipX`, `slipY`, `locked`): there is one rule now, and the boss's glide closes the gap at a fixed length a tick. STATED: this changes the shape of the rider's own state, so a replay committed before it does not hash equal; such replays are refused since t21 moved `src/data/MANIFEST.json` anyway.
+- The two slip tests of `camera.test.ts` are rewritten to the glide and are tighter than they were. Before: no jump over a tick's catch-up share, whole ring in view after the catch-up. Now, per window (4 windows): the HUD-clear rectangle's centre is the shown spot on every tick; the view moves by one glide's length at the most (and by no less while the gap is open); it is on the locked centre after exactly `ceil(gap / glide)` ticks, the whole ring in view from then on, and it does not move after. The gap is the keep-inside distance each way (`boss_arena_slide_keep_inside_L` x root 2); the glide is `knight_ride_speed_L_s x (boss_arena_radius_L - keep) / keep` a second, a tick's share, as the boss module has it. Reduce motion: it stands on the shown spot at every step, then on the ring, and moves no more.
+- `camera-shown.test.ts` (4 tests x 4 windows): with no prop near the view is to the bit what it is where no offset is written; a spot that rides beside him; a spot that jumps as he passes a prop; the lock in the middle of a glide.
+
+MEASURED on b72cf0d: `npm test` exit 0, 191 files (190 passed, 1 skipped), 2,633 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files. `npx vitest run tests/sim/rider`: 12 files (11 passed, 1 skipped), 243 passed, 0 failed, 7 skipped.
+
+MEASURED on a scratch tree that is not pushed (main d3960359 + J's origin/agent/boss 667d43f + this camera + the shove trial):
+- as it is: `npm test` 193 files, 2 failed (`tests/sim/integration/run-wide.test.ts` and `run-wide-block.test.ts`, "the whole outer ring lies inside the HUD-clear rectangle"); the camera here was the 2:04 AM form, which gives the same view where the offset is written. The red is the bed's own measure: `tests/sim/integration/ring.ts` l.171 measures the knight's place or the locked centre, and with J's glide the camera stands on the shown spot.
+- with that one measure changed, in scratch only, to read `state.boss.own.ringShown` (3 lines of A's file, kept as `t22-ring-measure.patch` outside the repo): `npx vitest run tests/sim/integration tests/sim/boss tests/sim/rider` 39 files (38 passed, 1 skipped), 571 passed, 0 failed, 38 skipped.
+
+So J's rev and this one go green together once the bed's line reads the shown spot. That line is A's.
+
+## Dec 3, 2026, 2:04 AM MT: B SHOVE built to addendum 008's five bounds on a trial; the camera reads the boss's offset alone; both wait for T21 LANDED
+
+Where it is: NOT on this branch (the rules of Wave 0 bar a change of `src/sim/rider/index.ts` and of two t21 tests until T21 LANDED). It is one patch kept outside the repo, `t22-rider.patch` (67,861 bytes: `src/sim/rider/index.ts`, `tests/sim/rider/shove.test.ts`, `tests/sim/rider/solids.test.ts`, new `tests/sim/rider/shove-round.test.ts` and `tests/sim/rider/camera-shown.test.ts`). It replaces the trial of the 1:30 AM entry below.
+
+MANAGER (addendum 008, rule 8 (a)): the ticks until he is clear of a boss's body that stands over him at a wall, with the switch on. A standing body of `enemy_boss_body_radius_L`; first the case dead in line at half depth, then the least and the most over seven cases (a quarter, a half and three quarters deep; in line and half his body's radius off it). MEASURED by a scratch test on the trial (kept outside the repo as `shove-way-measure.test.ts.txt`); 60 ticks are a second.
+
+| Where | No steer | Into the wall | Along the wall, one way | Along it, the other way | Straight away from it |
+|---|---|---|---|---|---|
+| The ring's wall | 14 (8 to 15) | 15 (8 to 16) | 8 (7 to 11) | 8 (5 to 10) | 12 (6 to 14) |
+| A map wall (stand-in: a long solid of the field) | 13 (8 to 15) | 13 (8 to 15) | 8 (6 to 11) | 8 (5 to 10) | 12 (6 to 15) |
+| A prop (a small solid of the field) | 11 (6 to 16) | 9 (6 to 14) | 8 (6 to 12) | 8 (4 to 9) | 12 (6 to 15) |
+
+- With the switch off (the t21 rule), MEASURED in the 1:30 AM entry: with no steer and with a steer into the wall he is not out at all, dead in line.
+- The bound the tests hold: under a standing body no knight is longer than the whole way under it at the soft pace, `ceil(2 x (body + his radius) / (enemy_sep_push_L_s x a tick))`, 39 ticks for a boss; MEASURED by `tests/sim/rider/shove-round.test.ts` over nine steers, thirteen places and the three walls.
+- STATED: the state holds no wall of a map (a solid's class is small, medium or long). The long solid stands in; the tests make it longer, so that the whole way under the body lies along its flat side.
+
+### What is built (STATED from the code; each bound is shown by a test, MEASURED below)
+
+The switch is `SHOVE_GOES_ROUND` in `src/sim/rider/index.ts`, and it is on. Each test reads it and is green with it on and with it off.
+
+1. The wall is rigid, the body gives. Every step along the wall is held again by the same hold as his riding. Tests: at the ring's wall, at the long solid, at a prop, and in a corner (the ring's wall and a prop, one side shut and both): never through a wall or a prop, never out of the ring, for nine steers.
+2. Which way. Each side is walked to its end first, by the very steps of the rule with the bodies standing (so a side that a solid shuts farther on is not taken). Then: his steer's side where it has a part along the wall; else the shorter way. THE TIE RULE: dead in line (the two ways the same length) he goes the side of the wall's push turned a quarter from x toward y, (x, y) to (-y, x); on the screen, where y grows down, that is clockwise of the push. The same in every replay.
+3. Soft. The step along the wall is the stopped part of the tick's share of the shove's own pace. Tests: no step of a tick over his own at full speed and the shove's pace twice; with no steer no step over the pace out and along together (0.071 L), and he ends on the rim and no farther.
+4. It adds to his riding and takes nothing. His speed and his step stand as he rode them. Only the shove's own part along the wall is taken back where it runs against the side, else the shove would work against his thumb on the long way under the body. Test: riding along a flat wall, his way along it is on every tick his own riding's at the least, both ways.
+5. Where neither side is free nothing is moved (test: a prop on each side of him at the ring's wall; he is where he was after 39 ticks, and `shoveWay` gives null).
+
+`shoveWay(state, ctx, body, from?)` is a method of the rider's module object, for the boss's way-out check (rule 3; the mapper lists it as R12): the way of a knight who does not steer, `{ x, y, at, far }`, null where neither side is free, `far` 0 where he is not over the body. It does not hang on the switch and leaves the state as it was (test: the state's hash before and after). MEASURED by its test: a standing knight rides that very way, ends on `at`, has gone `far`, in no more than `ceil(far / (enemy_sep_push_L_s x a tick)) + 1` ticks.
+
+### PICKS of this part (each marked in the code with its line)
+
+- The switch itself (addendum 008, rule 1).
+- The pace: the shove's own (`enemy_sep_push_L_s`, or the body's speed toward him where that is more). No new number (rule 2).
+- The tie rule above (rule 2).
+- "A part along the wall" is a part of his whole tilt beyond `facing_flip_deadzone` (0.15), the plan's own measure of when a sideways input is a side. MEASURED against the bound as written: with any part at all counted, a steer straight at a wall or straight away has a part of the last digit's size, the side changed with it from tick to tick, and he was not out in 156 ticks at a long solid and at a prop.
+- The wall's line is taken under the body (from one way's end to the other's), not where he stands. MEASURED: read where he stands, a steer into the ring's round wall gains a part back toward his spot with each step, and he rocked about it and was not clear.
+- His thumb's side shut and the other free: nothing is moved while he steers so (rules 2 and 5 leave it open). A step the other way would be against the thumb and his riding would take it back: he would rock in the corner. He is out the free side from the tick he lets go (test).
+- Counts of the code, not numbers of the game: `ROUND_PASSES`, `WAY_HAIR`, `WAY_TIE`.
+
+### The camera (addendum 007 rule 6; the boss builder's mail headed 1:58 AM MT)
+
+STATED: his last form writes `own.ringShownOff`, never null: the shown spot's offset for the camera's own tick, from the knight while the ring is not locked, from the locked centre once it is. The camera now reads that alone: aim = (locked ? ring : knight) + offset. So it stands on the drawn ring on every tick, in a glide too; the one-step trail of the 1:45 AM entry is gone. Where no offset is written (a stub, or a boss that glides none) the old read stands, with the catch-up at a lock that slid, so `tests/sim/rider/camera.test.ts` is unchanged and green. `tests/sim/rider/camera-shown.test.ts` plays his law and asks for the rectangle on the spot on every tick.
+
+### MEASURED
+
+- `npx vitest run tests/sim/rider` on the trial, switch on: 12 files, 291 passed, 0 failed, 7 skipped. Switch off (the one line changed, then put back): 12 files, 291 passed, 0 failed, 7 skipped. `npx tsc --noEmit -p .` clean.
+- `npx vitest run tests/sim/rider/camera` after the camera's change: 2 files, 123 passed.
+- The whole run on a scratch merge (never pushed) of main `d396035`, the boss's `667d43f` and the trial: see the next entry; it was in flight when this was written.
+
+### NOT DONE
+
+- Nothing of this is on the branch; it lands as one commit after T21 LANDED and a merge of main.
+- The Herald gives no shove while its stilts are planted wide (ENEMIES-bosses.md l.128): OWED as before. The state carries no mark of that stance; it needs a field of the contract.
+- The cost of the two walks a tick (at most 78 steps each, only while a wall stops a shove) is not timed: UNKNOWN.
+- A steer whose part along the wall is exactly `facing_flip_deadzone` at a wall it is not square to can change side with the last digit (STATED from the code, not met in a test).
+- Found beside it (MEASURED by the first form of the corner test): two solids that touch make a corner the t21 hold does not close; his riding into it left him 0.00005 L inside one. STATED: the field's solids stand `prop_min_gap_L` (3.5 L) apart, so it does not arise on the Open Field. It will on walled maps; it goes with B1.
+
+## Dec 3, 2026, 1:45 AM MT: addendum 008 read; the path of the 107 ticks; the camera's read of the shown spot; B SHOVE in work
+
+MANAGER (the lead's ask of 1:38 AM MT, BUILD-20 point 5): the knight's path does not cross the body's middle; he slides round the flank. MEASURED on the trial with the switch off (the t21 rule), the ring's wall at his left, a boss's body over him 0.52 L deep, steering straight at the ring's middle at full tilt: he is never nearer the body's centre than the 0.44 L the pin put him at, and he comes out 0.93 L off the line, at the flank. How long it takes hangs on how far off the line he starts, since straight at the centre his steer has no part along the flank: dead on the line, not out in 300 ticks; 1e-12 L off it, 121 ticks; 1e-9 L, 92; 1e-6 L, 63; 0.001 L, 35; 0.01 L, 25. The 107 ticks of my 1:08 AM measure are that slide from a start a rounding off the line. Once he is off the line his step along the flank is his full step (0.066 L a tick). With the switch on the same seven starts are out in 12 or 13 ticks.
+
+Found beside it, on open ground, either switch (MEASURED, same scratch test): a knight who rides exactly at a solid body's centre stops at its rim and stands there with no speed for as long as he steers so (240 ticks run); 1e-9 L off his line he is still there after 240 ticks; 0.01 L off he is level with the body's centre at tick 109, 0.2 L off at tick 66, 0.5 L off at tick 53. It is BALANCE-feel.md l.250 as built (he keeps the part of his speed along the flank, in full, and dead on there is none). He is not pinned, any other steer moves him, but he is held for as long as he steers dead on. Not mended; it is a question to the lead with B SHOVE.
+
+Addendum 008 (the manager, 1:34 AM MT; the lead's mail of 1:36 AM MT), STATED: the sideways shove is confirmed with five bounds. Two of them change the trial of the entry below: the side is his steer's wherever his steer has a part along the wall (the trial took the side his centre lies on first), and the shove takes nothing from his riding (the trial took back his contrary way along the wall). The proof by a count of ticks is gone; the bounds are the tests. In work on the trial, not on this branch.
+
+The one function for the boss's way-out check (addendum 008 rule 3), agreed with the boss's builder (his mail headed 1:50 AM MT; my clock read 1:45): `shoveWay(state, ctx, body, from)`, a method of the rider's module object, read by him as `ctx.modules.rider.shoveWay?.(...)`; it gives the unit way, the place his circle is first clear, and the way's length, or null where neither side is free; it does not hang on the switch. He asks the mapper for the contract's line.
+
+The camera's read of the ring's shown spot (addendum 007 rule 6), built on the trial against the boss's `d62006f` (STATED: his fields `own.ringShown`, `own.ringShownOff`, a glide of a fixed length a tick):
+- In the warning the rectangle stands on the knight's place of the tick moved by `ringShownOff`; from the lock on, on `ringShown`. No slip is taken at the lock.
+- MEASURED with his real boss and my real camera in a scratch test (wide window, a prop set at the wall in the warning): where the spot stands the rectangle is on it to the last digit; while a glide runs it trails the drawn ring by at most that tick's glide step (0.1333 L; 8 ticks in the run with the jump two ticks before the lock, 24 ticks at up to 0.034 L in the run with the jump a third into the warning).
+- MEASURED: `npm test` on the scratch merge of his `d62006f`, my `71ffd39` and the trial: 176 files, 2355 passed, 2 failed, 44 skipped; `npm run build` exit 0. The two reds are `tests/sim/integration/run-wide.test.ts` and `run-wide-block.test.ts`, "the whole outer ring lies inside the HUD-clear rectangle", in the warning. With the trial taken out both files pass (30 passed, 8 skipped). STATED by the boss's builder in the same mail: the bed measures the faint ring as centred on the knight (`tests/sim/integration/ring.ts` l.171), which the addendum changed; the line is A's, and he mails the count with it changed.
+
+## Dec 3, 2026, 1:30 AM MT: T22 part 1, the shove's way round a body at a wall: built on a trial, waits for T21 LANDED
+
+The order (STATED: the lead, 1:03 AM MT, confirmed 1:09 AM MT beside addendum 007): in t22, behind one switch of my own, where the shove's taken-back part is stopped by a wall or a solid while a body stands over the knight, that part goes sideways round the body. Proof asked: the seven steers again, each clear within the ticks the plain shove takes on open ground, and with step 10 in.
+
+Where it is: NOT on this branch. It changes `src/sim/rider/index.ts` and two tests of t21, which the rules of Wave 0 bar until T21 LANDED. It is a patch kept outside the repo, `shove-round.patch` (4 files, 469 lines in, 11 out), made on the scratch merge `e2a247c` (the boss's `6424912` with my `191d7c17`, never pushed). It lands as my T22 rev after the merge of main.
+
+### A correction first: the seven steers of the entry below were at a thousandth of full tilt
+
+The table of the 1:03 AM entry below is wrong as a measure of play. The steer is on the grid of `STEER_GRID` (1000) and I gave it 1, so he rode at the floor of `steer_min_speed_ratio`. Mailed to the lead and the boss's builder at 1:08 AM MT. MEASURED again at full tilt, same pin (tick 1100, 0.52 L inside the Ogre), t21 code, ticks until clear:
+
+| Steer | Ticks |
+|---|---|
+| straight along the wall | 12 |
+| half along the wall, half toward the ring's middle | 14 |
+| half along the wall, half into the wall | 16 |
+| a tenth along the wall, the rest toward the middle | 22 |
+| straight at the ring's middle (through the Ogre) | 107 |
+| straight into the wall | not out in 200 |
+| none | not out in 200 |
+
+The same with `rider.takeHits` run each tick: same counts, no health lost (no landed Charge in that measure).
+
+### What the trial builds
+
+- `export const SHOVE_GOES_ROUND = true` in `src/sim/rider/index.ts`. Off, `move()` runs the t21 path to the letter (the shove, then the hold by wall and solids).
+- On: his own step is held by wall and solids first; then the shove; then the hold again. What that second hold takes back is the wall's push. For each body whose shove has a part against that push, that part is given back along the wall, away from the body, at the shove's own pace, in steps that end on the body's rim, each held by wall and solids, with the wall's line taken again after each step (a round wall turns under him). His velocity is not touched.
+- The side: the side his centre lies on from the body's line to the wall; dead in line, the side of his steer's part along the wall; with no steer, one fixed turn (left of the wall's push), the same in every replay.
+- His own way along the wall against that side is taken back in the same tick, so no steer holds him under the body.
+
+### MEASURED on the trial (1:26 to 1:29 AM MT)
+
+- `npx vitest run tests/sim/rider` with the switch on: 11 files, 248 passed, 0 failed. With the switch off (the one line flipped, then put back): 11 files, 248 passed, 0 failed. `npx tsc --noEmit -p .` clean both ways.
+- `npx vitest run tests/sim` with the switch on: 98 files, 1529 passed, 0 failed, 30 skipped. So the boss's tests, the pace test among them without the test's mend, pass with the switch on.
+- NOT RUN on the trial: whole `npm test` and `npm run build`. They are run on the real branch when the patch lands.
+
+The new test file `tests/sim/rider/shove-round.test.ts` (17 tests) asks, with the switch on: seven steers by four depths by five offsets off the line, each clear within the plain shove's longest way on open ground (from the body's centre: the reach at the soft pace), never through the wall, no step of a tick over his own full step and twice the shove's; with no steer no step over the shove's way along and against the wall together, his gap from the body never less, and he ends on the rim; the side; a contrary steer at every tilt; nothing added where the wall stops nothing; a hit's grace only waits; step 10 in, same ticks and same hash, no health lost; three solids of the real field (small, medium, long).
+
+Tick counts by steer and depth. MEASURED again at 1:30 AM MT by a scratch test on the trial, run once with the switch on and once with it off (the script and its output are kept outside the repo as `shove-round-measure.test.ts.txt` and `shove-round-measure-output.txt`; seven depths by offsets 0, 0.01, -0.01 and 0.2 L by the seven steers). Fixture: the ring's wall at his left, a body of `enemy_boss_body_radius_L`, reach 0.96 L.
+
+- Open ground, plain shove, no steer, by depth: 0.24 L, 5 ticks; 0.48, 10; 0.52, 11; 0.72, 15; 0.912, 19; 0.96 (the centre), 20.
+- At the wall, dead in line, depth 0.52 (the pace pin): along the wall 8; half along, half middle 11; half along, half wall 9; straight at the middle 12; into the wall 14; a tenth along 12; none 14.
+- At the wall, no steer, by depth: 0.019, 5; 0.24, 12; 0.48, 14; 0.72, 15; 0.912, 17; 0.96, 20.
+- Switch on, the whole grid: the most ticks of any case is 20; the longest step of a tick is 0.137 L (his steer along the wall with the shove), and with no steer 0.071 L.
+- Switch off, same fixture, dead in line: straight at the middle, into the wall and none are not out in 200 ticks at every depth short of the centre. Off the line by 0.01 L: none takes 29 to 132 ticks, into the wall is not out in 200.
+
+### The proof as asked is met in one reading and not in the other
+
+Read to the letter (clear within the ticks the plain shove takes on open ground from the same depth), it is NOT met at shallow depths: 12 ticks against 5 at 0.24 L, 14 against 11 at 0.52 L. It is met against the open-ground count from the body's centre, 20 ticks, in every case run. The reason is geometry: sideways he must travel the chord, not the depth. The other reading (move along the wall until the gap has grown by the shove's step) meets the letter, but its first step is about 0.2 to 0.27 L in a tick, four to five times the shove's pace. I took the first and marked it PICK; it is my question to the lead in the T22 mail.
+
+### PICKs the trial adds (three, all in `src/sim/rider/index.ts`)
+
+1. The switch itself, on by the lead's order (ENEMIES-bosses.md l.128); to undo, false.
+2. The side, as above (the lead's pick, taken whole).
+3. The pace against the proof's count, as above.
+
+### Faults found while building
+
+1. In t21 the plain shove misses a body when his own step goes through the wall and the hold puts him back under the body, since the shove is measured before the hold. Cured under the switch by holding first. With the switch off it stands as in t21.
+2. A step capped at the rim's distance leaves him near the rim for ever. Cured: the pace, not the step, is fixed, and a step ends on the rim.
+3. The side pick alone leaves him held when he steers against the side. Cured by taking back his contrary way along the wall. The cost: more than a step off the line he is carried against his steer for those ticks; within his own step of the line his steer picks the side.
+4. NOT MEASURED, not in scope: `safety_after_hit_s` and `contact_damage_interval_s` are both 0.50, so a body that hurts on contact, standing over a knight who does not move, may keep him in grace, where no body shoves him.
+
+### The ring's shown spot (addendum 007 rule 6), asked of me at 1:25 AM MT
+
+The boss's builder will write `state.boss.own.ringShown`, the one spot the scene's ring and my camera aim at. Answered yes at 1:28 AM MT to him and at 1:29 AM MT to the mapper, with one need: `ringShownOff`, the spot's offset from the knight while it rides with him. STATED from the step order, not measured: my camera runs at the end of step 5 and he writes in step 6 or 14, so the absolute spot I read is the tick before's and the camera would trail the knight by a tick of his ride through the whole warning. The change is in `src/sim/rider/index.ts`, so it is in my T22 rev; my own slip of a ring that slid at its lock then goes.
+
+### NOT DONE
+
+- The patch is not landed (waits for T21 LANDED), so nothing of it is on this branch.
+- Whole `npm test` and `npm run build` with the patch.
+- The camera's read of the shown spot.
+- B1 after it: the rise as built, the nine tests un-skipped, the slow patch, barriers, walled maps, solids by land.
+
+## Dec 3, 2026, 1:03 AM MT: RED 1 RULED by the lead, and a label of mine set right
+
+The lead, 1:02 AM MT (STATED, his mail to the boss's builder, copied to me): for t21 the boss's builder takes my patch for the test's rider and writes the hole down as a todo test; for T22 the boss's own body is left out of the way-out test for a knight whose circle overlaps it. My shove does not change, not for t21 and not after unless the manager says so.
+
+The ruling cites "any steer along the wall carries him out, B MEASURED". In my mails that line was STATED. I ran it after the ruling and mailed the lead and the boss's builder at 1:03 AM MT.
+
+MEASURED on the scratch merge `e2a247c`, the boss's fixture with my rider's real step 5, the knight pinned as in the pace test (tick 1100, 0.52 L inside the Ogre's body), steered by `state.rider.steer` for up to 200 ticks. Ticks until his circle is clear of the body:
+
+| Steer | Ticks |
+|---|---|
+| straight along the wall | 23 |
+| half along the wall, half toward the ring's middle | 25 |
+| half along the wall, half into the wall | 28 |
+| a tenth along the wall, the rest toward the middle | 38 |
+| straight at the ring's middle (through the Ogre) | 183 |
+| straight into the wall | not out in 200 |
+| none | not out in 200 |
+
+A steer with a part along the wall frees him in 0.4 to 0.6 s. A steer straight away from the wall does not for about 3 s, and then only by the drift of the arithmetic. NOT MEASURED: the same with step 10 in, where a landed Charge gives him the grace in which he passes through the body.
+
+## Dec 3, 2026, 12:59 AM MT: A's red of the pair (the boss's `6424912` with my `191d7c17`)
+
+A's mail, 12:56 AM MT: `tests/sim/boss/pace.test.ts` l.297 is red on the pair, "expected 3 open Smash recoveries in 3 loops, got 2". Answered to A, to the boss's builder and to the lead.
+
+MEASURED on a scratch merge of the two (`e2a247c`, never pushed), with the test's own rider and a print of each tick:
+
+- The test's rider `staysClose` stands still 0.96 L in front of the Ogre, in one line with the ring's middle.
+- Ticks 1035 to 1054, the Charge: my soft shove carries him at the Ogre's front, 0.13 L a tick, to the ring's wall at 5.64 L.
+- From tick 1055 the Ogre stands at 5.20 L in its wall stun. He is held by the wall 0.44 L from its centre, which is 0.52 L inside its body. The shove points straight at the wall, the wall takes all of it back, and nothing is left to run along the wall. He never steers, so he stays to tick 1307.
+- At ticks 1163 and 1259 the boss's way-out check, which counts the boss's body as a solid (the lead's ruling of 12:13 AM MT), finds no way out for a knight inside the body. The Smash and the plain attack do not start; the Ogre rests.
+
+My reading (STATED): neither rule is wrong. The test's rider is one no play makes: the fixture runs no step 10, so he takes no hit and gets no grace, and he never steers. The mend is the test's, in the boss builder's file.
+
+MEASURED mend, sent as a patch (kept outside the repo as `pace-test-mend.patch`): the test's rider keeps within half the reach on the Ogre's side toward the ring's middle. On the scratch merge with it: `pace.test.ts` 7 of 7; `tests/sim/boss` 14 files, 151 passed, 0 failed.
+
+Left on my side, not a red (STATED): the shove's comment says a body "never stands over him". At the ring's wall, on a lane straight at the wall, it does until he steers; on a lane nearly straight at the wall he slides out slowly. Sending the taken-back part of the shove sideways round the body would close it. It is a new PICK (which side) and moves the rider's rule, so it waits for the lead's word and T21 LANDED.
+
+UNKNOWN, put to the lead and the boss's builder: whether a knight who rides into that pocket on purpose is told at by nothing for as long as he stays. Not measured with a real rider and step 10.
+
+## Dec 3, 2026, 12:48 AM MT: the mapper's second asks (six), answered by mail
+
+All STATED (read, not run).
+
+| Ask | Answer | My line |
+|---|---|---|
+| H3, a hazard that stays and lands again: `Hazard.again?: 'overlap' or { every: Tick }` | keep, one change of words | Read only where `once` is false. Absent means today's staying hazard (it lands again when his safety is over), not today's `once`. The clock of `every` is the group's. `ENEMIES-bosses.md` l.158 checked; `ENEMIES-elites.md` l.176 is a wind-up line in my copy. |
+| H4 and H5, the mark that never hurts and my slow patch as one field: `Hazard.effect?: 'none' or 'slow'` with `share` | keep, the enemies' builder's form | I drop my `slow?: number`. An `effect` hazard never hurts. The slow acts when his ground pivot is inside the shape, with no stacking and no lingering (`ENEMIES-behaviours.md` l.542). |
+| H2, `Hazard.group?: number` | keep | A landed hit spends every live `once` hazard of its group. |
+| H1, Shape `box` | keep | The swept test is mine (`src/sim/rider/geometry.ts`). I asked the cut to say the fields: the middle, the half-length vector, the full width. |
+| R10, event `auraEnded` | keep | Sent once, on the first tick at or past reviveSafetyUntil, not when the run ended first. |
+| V5, `pickupCollected.size` | keep | My pick: the gem's tier by `gem_tier_breaks`. |
+
+A correction to the entry below: I cited `ENEMIES-behaviours.md` l.541 for `BriarSpeedShare`. The line that holds it is l.542.
+
+## Dec 3, 2026, 12:45 AM MT: the lead's rulings on B1-W0, and the mapper's nine asks
+
+The lead, 12:43 AM MT (STATED, his mail): B1-W0 `7aa339c5` is listed for the first trial after T21 LANDED. The three picks stand.
+
+- Q1: the routine does not refuse; the offer gates it (`STORES.md` l.623). The routine sets `extra_try_used` true at the moment it writes the rise when its source is the extra try (l.620). The test that holds that line: `rise.test.ts`, "the extra try's rise spends no charge and sets extraTryUsed".
+- Q2: stands as my ask to CONTRACT 3 item 7. If the contract is cut to another shape, the tests follow the contract.
+- Q3: `state.stats.rises`, both sources (l.631). The Pause's "Revives left" counts bought charges only and is not this count.
+- The red of `tests/sim/boss/ring.test.ts` is the boss builder's and is mended in the stage. I do not touch it.
+- The nine skipped tests stay skipped by name. Each name of `rise.test.ts` now carries its plan line (`STORES.md` l.184); the two of `pickups.test.ts` already did.
+
+The mapper, 12:44 AM MT: nine things other owners asked of my modules. My answers, mailed about 12:45 AM MT by this machine's clock (the mail's own head says 12:47 AM, which I wrote without reading the clock; all STATED):
+
+| Ask | Answer | My line |
+|---|---|---|
+| H12, a lord's hit holds him safe for `lord_hit_grace_s` | keep | No code reads the setting today (`BALANCE.md` l.72, l.1035; `ENEMIES-lords.md` l.34). |
+| W5, `Rider.rearHoof` for the Fire trail | keep | Written in step 5 after his place is final (`BALANCE-build.md` l.149). The offset has no setting I know of; it must be one. |
+| R5, `rider.reviveSafetyUntil` | keep | `SCREENS-run.md` l.1130, l.1142. It moves with rewardsClosed, as safetyUntil does. |
+| R6, riderMoved, riderTurned, riderBumped | keep | My pick: each on the change only, never every tick. |
+| R7, propBroken, itemDropped, freezeEnded | keep | freezeEnded as one event of the Phial, sent by the field `phial_freeze_s` after the touch. A body's own thaw would be the weapons'. |
+| R8, what RunEnd can add | C4 | |
+| R9, a resume | C4 | |
+| B9, a boss calls `field.place` for coins while it lives | yes, no cut | `field.place` is already for any module. |
+| C1, `cards.atClear?` in beginClear | yes | One line in my beginClear after `run.phase = 'settling'`. |
+
+The timed solid (five owners asked one): the mapper's pick is my `state.barriers` and `solidsOf`, raised by one call of the field, with passUntilClear on a barrier. I said it is right, and asked three things of the cut: `field.raise(...)` giving an id and `field.lower?(id)`, taken off at `until` in step 15; `solidsOf` and `field.solidsNear` give laid solids and live barriers alike; passUntilClear is per barrier, and at the raise the field moves the things on the ground under it to the nearest free place.
+
+## B1-W0, Dec 3, 2026, 12:41 AM MT: the tests of Wave 0
+
+Commit `d5c18042` (on `a4665707`, which is `191d7c17` and main `7d93ec3d`). New files only; no file of `src/` is changed.
+
+### What it holds
+
+- `tests/sim/field/pickups.test.ts`, 12 tests: 10 live, 2 skipped by name.
+  - The first test reads the plan's table of the pickups (`game-plan/GAME-PLAN-systems.md` l.120 to l.129, through `planTable('GAME-PLAN-systems')`) and fails when the table and this file do not hold the same rows. A row the plan adds or renames is red until it has a test.
+  - One live test for each of the eight rows: Experience gem (small, middle, large), Gold coin and pouch, Roast Haunch, Rallying Horn, Powder Keg, Stillwater Phial, Chest, War chest.
+  - One live test: on the first level of each of the eight lands, a gem dropped on a solid is laid free of it.
+  - Skipped until B1: on a Walled Courtyard every breakable lies inside the walls and free of the pillars (`BALANCE-feel.md` l.303, l.304; `BALANCE-build.md` l.132). It waits for my ask L1 of CONTRACT 3.
+  - Skipped until B1: a gem, a coin and a pickup dropped on a solid laid for a time are laid free of it. It waits for my ask 4b of CONTRACT 3.
+- `tests/sim/rider/rise.test.ts`, 7 tests, all skipped by name until CONTRACT 3 item 7 and B1.
+  - `extraTryUsed` is in the run's state from the start, false at the Ride, with the Revive bought or not.
+  - A Rise again by the prompt leaves it false and is a rise by the Revive.
+  - Each source gives the rise of exact-rules G2 (health, shots and tells cleared, pool kept, the push and the boss's rest asked once, the safety).
+  - The two sources give the same rise: the whole state equal but for the charge and `extraTryUsed`, the events equal but for their source.
+  - The Revive's rise spends one charge and leaves `extraTryUsed` false.
+  - The extra try's rise spends no charge and sets `extraTryUsed`, with the Revive bought or not.
+  - A rider who owns the Revive rises twice in a run, once by each, and each is counted (`STORES.md` l.624, l.631).
+
+### MEASURED
+
+- Whole run on `d5c18042`, clean clone at `/tmp/rf-trial`, `npm test` then `npm run build`: `npm test` exit 1. 165 files: 163 passed, 1 failed, 1 skipped. 2304 tests: 2262 passed, 1 failed, 41 skipped. tsc clean. `npm run build` exit 0.
+- The one red is not in my folders: `tests/sim/boss/ring.test.ts`, "he slides along it". It is the boss's test of before the soft shove; it was green 6 of 6 with the boss's own file of `4cd96e2` (measured earlier, on `191d7c17`).
+- My folders, `npx vitest run tests/sim/rider tests/sim/field`: 17 files, 350 passed, 9 skipped, 0 failed (with `tests/engine-math.test.ts` in the same run).
+- The skipped tests are red today for the reason in their names. Run once with `it.skip` read as `it` on a copy of each file, then the copy removed: `rise.test.ts` 7 of 7 failed; the two of `pickups.test.ts` failed ("expected 27.53 to be less than or equal to 18": a breakable outside the yard's wall; "expected 0 to be greater than 0.55": a gem left inside the timed solid).
+- The bodies of the rise tests are sound: against a trial of the routine in `src/sim/rider/index.ts` (not committed; kept outside the repo as `rise-trial.patch`), 7 of 7 passed and `tests/sim/rider/life.test.ts` stayed 12 of 12.
+
+### Two tests I wrote as skipped and then made live or sharper
+
+- "A gem free of the solids on lands 2 to 8" was green when run unskipped: the field lays its solids on every land today, by the same mix. So it is a live test of all eight lands, and it does not say that B1's "solids and props by land" is done. What differs by land is still to be read from the plan and built.
+- The Courtyard test was green in its first form (the knight at the start, where a breakable past the screen's edge is still inside the yard). It now puts the knight in a corner, and is red.
+
+### PICKS
+
+None new. The PICK marks of my folders stand as mailed (1 to 47, and the breakable that goes on along its bearing past a solid).
+
+### NOT DONE
+
+- B1 itself: the rise routine, the slow patch, the timed solids, the walls, pillars, gates and bounds of the Courtyard and the Bridge, solids and props by land. It waits for T21 LANDED.
+- `a4665707` (the merge of main `7d93ec3d`) was not run whole on its own; `d5c18042` on top of it was.
+
+### QUESTIONS, each with my pick
+
+1. Does the routine refuse a second rise by the extra try in one run? The plan says "Once a run" (`STORES.md` l.620) and puts the check in the offer (l.623: "the ad is on offer when ... `extra_try_used` is false"). My pick: the routine does not refuse; the offer does. No test holds either reading.
+2. The state the routine is called in. My pick: a knight at zero health, with no prompt open; the prompt's answer closes the prompt and calls the routine with `revive`. The tests are written to that.
+3. The count of rises. My pick: `state.stats.rises`, every rise by either source. If the contract names it differently, it is one line of `rise.test.ts` (`AWAITED.rises`).
+
+## CONTRACT 3: my lines, mailed to the mapper Dec 3, 12:32 AM MT
+
+- Item 7, KEEP. `state.run.extraTryUsed: boolean`, false at createState (`STORES.md` l.184, l.620, l.655; `GAME-PLAN-systems.md` l.116). `RiderModule.rise(state, ctx, source)`, source `'revive' | 'extraTry'`, the same rise (`STORES.md` l.621; exact-rules G2). The `revived` event gains `source`. ADD `state.stats.rises` (the Unbroken Oath, `STORES.md` l.631, `SCREENS-menus.md` l.289). No ad input and no change of the revive prompt in CONTRACT 3 (my pick).
+- Item 10, STRIKE: a mount changes nothing in the rules (`GAME-PLAN-systems.md` l.378; `SPINE.md` l.74; the catalogue l.152).
+- Item 4, CHANGE: no card lays a status on the rider. Two things of the ground instead. 4a, a slow patch (Briar Snags, `BriarSpeedShare`, `ENEMIES-behaviours.md` l.541): a Hazard's `slow?: number`, read by the rider. 4b, a solid laid for a time (Sand Ridges, `ENEMIES-behaviours.md` l.510, `BALANCE-feel.md` l.251; the Great Roc's drum, `boss-cards/LA4-scorched-wastes.md` l.128): `state.barriers?`, with `solidsOf(state)` giving both.
+- Lacking. L1, the walled maps: SolidClass gains `wall`, `pillar`, `gate`; `state.field.bounds?` (`GAME-PLAN-systems.md` l.437 to l.449; `BALANCE-feel.md` l.303 to l.307). L2, the pickups: nothing new. All of the plan's list is played but the war chest's drop, which is the Runner's fight and the chests'.
+
+## The ring and the solids: the measure, mailed to the lead Dec 3, 12:19 AM MT
+
+MEASURED on a scratch merge (`191d7c17` with the boss's `b6bbeef`, never pushed), the riders' no-upgrades rider, LA1.1, seeds 0 to 199: 274 rings (146 of the giant, 128 of the Ogre). The script and its outputs are outside the repo (`ring-measure.mjs`, `ring-measure-output.txt`, `ring-measure-rings.tsv`) and were attached to that mail.
+
+| Reading | 0.72 L | 1.16 L | 1.63 L | 3.5 L |
+|---|---|---|---|---|
+| A solid nearer the wall than this, either side or through it | 59.1% | 69.3% | 75.2% | 96.7% |
+| A pocket on the rider's side (through, or an inside gap under this) | 45.6% | 52.2% | 54.4% | 75.5% |
+
+The wall goes through a solid in 34.2% of the rings (38.3% of the giant's, 36.1% of the Ogre's). The field alone, 10,000 rings laid on the solids with no ride: through 40.3%; a pocket 52.2%, 58.8%, 64.6%, 81.6%; a solid in the ring 84.6%, 1.04 on average.
+
+My reading (STATED): it is the common case, not an edge. No placement of the solids short of thinning them removes it. It is settled where the ring is locked (the boss's `startFight`), or by the plan.
+
+## The revs before (each mailed when made)
+
+- `191d7c17`: the rev for t21. MEASURED there: 163 files (162 passed, 1 failed), 2285 tests (2252 passed, 1 failed, 32 skipped), tsc clean, build exit 0; the one red the same boss test as above.
+- `ba5868bb` B SOLIDS 4: the Long solid's sizes read from the data. `587b996` B SOLIDS 3: CONTRACT 2's names in place of my stand-in.
+
+## Faults found in the plan or the data (mailed)
+
+- The plan gives no mix of the solids' classes (PICK 44, equal thirds: a lever for Brandon).
+- `ClearancePad` 0.15 L, and the 0.15 L of `BALANCE-feel.md` l.398, have no setting. `ENEMIES-bosses.md` l.60 "At 1.0 s" has no setting.
+- `freePlace` asked again of a place it gave back can differ by one unit in the last place.
+- A knight steered dead at the middle of a round solid stops (he does not slide).
+
+## Owed, and not mine unless ruled
+
+Enemies through solids (the enemies' builder); the boss's charge and way out against solids, and the manager's ruling on the ring's pockets (the boss's builder); the riders' way round a solid (the riders' builder); `lord_hit_grace_s` is read by nothing; the Herald of LA7 and the shove. Offered: the rider closing the last part of a stride into the corner of a solid and the ring's wall (PICK 46).
