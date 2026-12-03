@@ -1,0 +1,173 @@
+{
+ "note": "MADE BY assets-src/rider/build-rig.py. Each key: the tool's untouched sheet it was cut from, that sheet's sha256, its box on the sheet and how much it was scaled.",
+ "keys": {
+  "horse-gallop-1": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    65,
+    133,
+    407,
+    394
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 161
+  },
+  "horse-gallop-2": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    487,
+    132,
+    824,
+    418
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 111
+  },
+  "horse-gallop-3": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    822,
+    145,
+    1258,
+    395
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 90
+  },
+  "horse-gallop-4": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    1254,
+    145,
+    1654,
+    423
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 80
+  },
+  "horse-gallop-5": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    43,
+    588,
+    414,
+    883
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 96
+  },
+  "horse-gallop-6": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    487,
+    584,
+    829,
+    855
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 272
+  },
+  "horse-halt-1": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    904,
+    557,
+    1241,
+    897
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 95
+  },
+  "horse-halt-2": {
+   "sheet": "assets-src/mount-destrier/original/t2_horse.png",
+   "box": [
+    1317,
+    600,
+    1649,
+    896
+   ],
+   "scale": 1,
+   "sheetSha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827",
+   "openGapPx": 77
+  },
+  "mane-1": {
+   "sheet": "assets-src/mount-destrier/original/t2_mane.png",
+   "box": [
+    608,
+    340,
+    1081,
+    595
+   ],
+   "scale": 0.33703,
+   "sheetSha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
+   "openGapPx": 215
+  },
+  "mane-2": {
+   "sheet": "assets-src/mount-destrier/original/t2_mane.png",
+   "box": [
+    1175,
+    311,
+    1634,
+    599
+   ],
+   "scale": 0.33703,
+   "sheetSha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
+   "openGapPx": 222
+  },
+  "mane-3": {
+   "sheet": "assets-src/mount-destrier/original/t2_mane.png",
+   "box": [
+    55,
+    346,
+    540,
+    599
+   ],
+   "scale": 0.33703,
+   "sheetSha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611",
+   "openGapPx": 204
+  },
+  "tail-1": {
+   "sheet": "assets-src/mount-destrier/original/t1_manetail.png",
+   "box": [
+    612,
+    546,
+    1042,
+    771
+   ],
+   "scale": 0.35983,
+   "sheetSha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
+   "openGapPx": 358
+  },
+  "tail-2": {
+   "sheet": "assets-src/mount-destrier/original/t1_manetail.png",
+   "box": [
+    54,
+    605,
+    499,
+    781
+   ],
+   "scale": 0.35983,
+   "sheetSha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
+   "openGapPx": 240
+  },
+  "tail-3": {
+   "sheet": "assets-src/mount-destrier/original/t1_manetail.png",
+   "box": [
+    1162,
+    606,
+    1603,
+    837
+   ],
+   "scale": 0.35983,
+   "sheetSha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30",
+   "openGapPx": 390
+  }
+ }
+}

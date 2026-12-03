@@ -1,0 +1,195 @@
+// The stills, the strips and the clip of the big painted bodies, from their dev page (dev/index.html): the game
+// itself playing a committed replay, with the painted bodies named and their packs entered.
+//   node src/world/bodies/big/dev/still.mjs --fight 0     the packs made of assets-src/ into <out>/pack/, then the
+//                                      replay played to the fight named (0 the first, the giant's; 1 the last
+//                                      boss's) in the four windows: a still with the stand-in, one with the painted
+//                                      body as the scene's item says it today, one as the rules say it (the page
+//                                      hands the painter the fight's state), at the moment asked; and the strips of
+//                                      the body alone, every key, at the window's size and enlarged
+//   --replay la1-1-none-seed-0      the replay under replays/ (this one where none is given), or the path of
+//                                   a replay file ending .json (a ride of bots/run.mjs under out/)
+//   --moment tell:hook:0.5          the moment of the stills: the first time the fight stands in that phase with
+//                                      that attack, and how far through it (a share from 0 to 1)
+//   --nth 1                         the second time the fight stands so (0, the first, where none is given)
+//   --windows wide,ipad             only the windows named
+//   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
+//   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
+//                                      before the moment's phase began, the rules telling the body (<out>/clip/)
+//   --out out/work/x                another folder under out/ for what it writes
+// The page is served by the pinned Vite from the source, with the repo's own config and no build: nothing here
+// is in dist/. The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs
+// has it. Everything goes to out/work/giants/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`big still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants';
+const PAGE = '/src/world/bodies/big/dev/index.html';
+const REPLAY = typeof a.replay === 'string' ? a.replay : 'la1-1-none-seed-0';
+const FIGHT = typeof a.fight === 'string' ? Number(a.fight) : 0;
+const NTH = typeof a.nth === 'string' ? Number(a.nth) : 0;
+const [M_PHASE, M_ATTACK, M_SHARE] = (typeof a.moment === 'string' ? a.moment : 'tell:hook:0.5').split(':');
+const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
+const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
+const probeS = typeof a.probe === 'string' ? Number(a.probe) : 0;
+/** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as /root/bodies_builder's strips have it). */
+const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
+/** The page's own: figures in one row of a strip. */
+const PER_ROW = 8;
+
+const PACKER = 'pipeline/art/pack.mjs';
+const packed = spawnSync(process.execPath, [at(PACKER), '--src', 'assets-src', '--out', `${OUT}/pack`, '--format', 'png'], { cwd: ROOT, encoding: 'utf8' });
+process.stdout.write(packed.stdout);
+if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+
+/** A name of replays/, or a path of a replay file of this tree (a ride recorded here, under out/). */
+const REPLAY_FILE = REPLAY.endsWith('.json') ? REPLAY : `replays/${REPLAY}.json`;
+const file = JSON.parse(readFileSync(at(REPLAY_FILE), 'utf8'));
+const server = await createServer({
+  configFile: at('vite.config.ts'), root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['src/world/bodies/big/dev/index.html'] },
+  cacheDir: at(`${OUT}/.vite`),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = [];
+const save = (name, url) => { const bytes = pngBytes(url); writeFileSync(at(name), bytes); return createHash('sha256').update(bytes).digest('hex'); };
+
+/** Step the replay until the test holds, at most `most` steps; answers what the rules say of the fight then. */
+async function until(page, most, test) {
+  return page.evaluate(([n, src]) => {
+    const ok = new Function('f', `return (${src})(f)`);
+    for (let i = 0; i < n; i++) {
+      const f = window.bigDev.fight();
+      if (ok(f)) return { ...f, step: window.showcase.run().step };
+      window.showcase.advance(1);
+    }
+    return null;
+  }, [most, test.toString()]);
+}
+
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [];
+    const errors = [];
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the big bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const loaded = await page.evaluate(([b]) => window.bigDev.load(b), [`/${OUT}/pack/`]);
+    const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
+    const giant = await page.evaluate(() => window.bigDev.giant);
+    // the fight asked: step to its warning (a fight stands, its number is the one asked)
+    let seen = -1;
+    let warning = null;
+    for (let k = 0; k <= FIGHT; k++) {
+      if (k > 0) await until(page, info.steps, (f) => f === null);
+      warning = await until(page, info.steps, (f) => f !== null);
+      if (warning === null) break;
+      seen = k;
+    }
+    if (warning === null || seen !== FIGHT) { failed = true; console.error(`big still: ${name}: the replay ${REPLAY} holds no fight ${FIGHT}`); await context.close(); continue; }
+    const hz = Math.round((await page.evaluate(() => window.showcase.run())).tick / ((await page.evaluate(() => window.showcase.clock())).tick / 60) / 60) || 60;
+    console.log(`big still: ${name}: fight ${FIGHT}: the warning stands at step ${warning.step}, tick ${warning.tick}, to tick ${warning.warningUntil}`);
+    if (probeS > 0) {
+      const lines = await page.evaluate(([n]) => {
+        const out = []; let last = '';
+        for (let i = 0; i < n; i++) {
+          const f = window.bigDev.fight();
+          const now = f === null ? 'no fight' : `${f.stage} ${f.phase} ${f.attack} loop ${f.loop} step ${f.step}${f.open ? ' open' : ''}`;
+          if (now !== last) { out.push(`step ${window.showcase.run().step} tick ${f ? f.tick : '-'}: ${now}${f && f.body ? ` (until ${f.until}; body ${f.body.id} ${f.body.form} at ${f.body.x.toFixed(2)}, ${f.body.y.toFixed(2)}, radius ${f.body.radius}, health ${f.body.health})` : ''}`); last = now; }
+          window.showcase.advance(1);
+        }
+        return out;
+      }, [Math.round(probeS * 60)]);
+      for (const l of lines) console.log(`  ${l}`);
+      await context.close();
+      continue;
+    }
+    // the moment asked: the first tick of the phase, then on by its share
+    const inPhase = `f !== null && f.stage === 'fight' && f.phase === '${M_PHASE}' && (('${M_ATTACK}' === '') || f.attack === '${M_ATTACK}')`;
+    // the Nth time the fight stands so (--nth, from 0): past each earlier one first
+    let begun = null;
+    for (let k = 0; k <= NTH; k++) {
+      if (k > 0) await until(page, info.steps, new Function('f', `return !(${inPhase})`));
+      begun = await until(page, info.steps, new Function('f', `return ${inPhase}`));
+      if (begun === null) break;
+    }
+    if (begun === null) { failed = true; console.error(`big still: ${name}: the fight never stands in ${M_PHASE} ${M_ATTACK} a ${NTH + 1}. time`); await context.close(); continue; }
+    // on by the share asked, counted in ticks of the rules: a step in which the rules stand still (a panel is open) is no tick
+    const on = begun.tick + Math.floor((begun.until - begun.tick) * Number(M_SHARE ?? 0.5));
+    await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
+    const got = await page.evaluate(() => ({ ...window.bigDev.fight(), run: window.showcase.run() }));
+    const pxPerL = Math.max(width / got.view.w, height / got.view.h);
+    for (const mode of ['off', 'item', 'rules']) {
+      const url = await page.evaluate(async ([m]) => { window.bigDev.says(m); return window.showcase.gamePng({ alpha: 1 }); }, [mode]);
+      const out = `${OUT}/fight${FIGHT}-${name}-${mode}.png`;
+      const sha256 = save(out, url);
+      facts.push({ file: out, window: name, width, height, replay: REPLAY, step: got.run.step, tick: got.tick, waveS: got.run.wave / 60, fight: FIGHT, phase: got.phase, attack: got.attack, until: got.until, loop: got.loop, body: got.body, view: got.view, pxPerL, painter: mode, sha256 });
+      console.log(`big still: ${out}  ${width}x${height}  step ${got.run.step}, tick ${got.tick}: ${got.phase} ${got.attack}, ${got.until - got.tick} ticks left; body at ${got.body ? `${got.body.x.toFixed(2)}, ${got.body.y.toFixed(2)}` : 'none'}; ${pxPerL.toFixed(2)} px a L; painter ${mode}`);
+    }
+    // the strips of the body alone, every key, at this window's pixels a L: 100 percent and 400 percent
+    const moments = await page.evaluate(() => window.bigDev.moments());
+    for (const zoom of [1, 4]) {
+      const s = await page.evaluate(([m, px, z, g, n]) => window.bigDev.strip(m, px, z, g, n), [moments, pxPerL, zoom, GROUND, PER_ROW]);
+      const out = `${OUT}/strip-${name}-${zoom}x.png`;
+      const sha256 = save(out, s.url);
+      facts.push({ file: out, window: name, body: giant.id, width: s.width, height: s.height, pxPerL, zoom, perRow: PER_ROW, cellW: s.cellW, cellH: s.cellH, labels: moments.map((m) => m.label), frames: s.frames, sha256 });
+    }
+    console.log(`big still: ${name}: strips of ${moments.length} moments at 1x and 4x of ${giant.id}`);
+    if (clipS > 0 && name === 'wide') {
+      const dir = `${OUT}/clip`;
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const from = begun.step - Math.round(leadS * 60);
+      await page.evaluate(([s]) => { window.bigDev.says('rules'); window.showcase.toTick(s); }, [from]);
+      const said = [];
+      // steps in which the rules stood still (a panel open): a clip of an attack should hold none
+      let stood = 0, lastTick = -2;
+      for (let i = 0; i < clipS * 60; i++) {
+        const shot = await page.evaluate(async () => { window.showcase.advance(1); const f = window.bigDev.fight(); return { url: await window.showcase.gamePng({ alpha: 1 }), now: f ? `${f.phase} ${f.attack}` : 'no fight', tick: f ? f.tick : -1 }; });
+        writeFileSync(at(`${dir}/${String(i).padStart(4, '0')}.png`), pngBytes(shot.url));
+        if (said[said.length - 1]?.now !== shot.now) said.push({ frame: i, now: shot.now });
+        if (shot.tick === lastTick) stood++;
+        lastTick = shot.tick;
+      }
+      facts.push({ clip: dir, window: name, width, height, frames: clipS * 60, perSecond: 60, fromStep: from, painter: 'rules', phases: said, stepsTheRulesStood: stood });
+      console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
+    }
+    if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+    console.log(`big still: ${name}: installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the giant's painter was asked ${got.asked} times before the stills; requests to another site: ${outside.length}; steps a second ${hz}`);
+    if (loaded.big < 1 || loaded.entered.length < 2) { failed = true; console.error(`big still: ${name}: the painter or a pack did not stand`); }
+    if (outside.length) failed = true;
+    await context.close();
+  }
+  if (probeS <= 0) {
+    const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
+    writeFileSync(at(`${OUT}/FACTS-fight${FIGHT}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, fight: FIGHT, moment: [M_PHASE, M_ATTACK, M_SHARE], packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+  }
+  console.log(`big still: ${version}, ${drawing}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

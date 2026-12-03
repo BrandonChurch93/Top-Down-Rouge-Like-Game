@@ -2352,7 +2352,7 @@
         "strike_s": {
           "field": "Strike",
           "file": "game-plan/ENEMIES-behaviours.md",
-          "how": "the one time of the field's first sentence, its brackets left out",
+          "how": "the time after the field's words \"Source strike\" (the first sentence times the shot's travel)",
           "line": 257
         },
         "tell_s": {
@@ -2381,10 +2381,10 @@
           "line": 268
         },
         "strike_s": {
-          "field": "Strike",
+          "field": "Recovery",
           "file": "game-plan/ENEMIES-behaviours.md",
-          "how": "the one time of the field's first sentence, its brackets left out",
-          "line": 268
+          "how": "the time of \"the ... release pose sequence\" in the Recovery (the Strike's first sentence times the shot's travel)",
+          "line": 269
         },
         "tell_s": {
           "field": "Tell",

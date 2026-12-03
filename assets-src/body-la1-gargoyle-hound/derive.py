@@ -13,7 +13,12 @@ src/world/bodies/plan-lines.json (made from game-plan/ by plan-lines.mjs) and th
 It ends by writing the mark's trail (the lead's mail of Dec 3, 1:30 AM MT): on each frame of part.json the word
 `from`, the tool's untouched file its key was cut from (keys/index.json, `sheet`), which the pack hashes into
 pack.json; and marks.json, each made file with that original's path and sha256.
-Not done: the plan's line on narrow gaps (no dark in ground bracketed by paint within two pixels).
+The plan's line on narrow gaps (the same line of the dark edge: "do not fill background bracketed by foreground
+within two pixels of clearance at the reference scale (orthogonal or diagonal)"): where ground lies between paint
+and paint along a row, a column or either diagonal and that stretch of ground is no longer than the clearance, the
+dark edge's outer strip is not laid there, so the gap stays open; the strip inside the paint stays.
+PICK (game-plan/BALANCE-feel.md l.214): the clearance is read as `edge_dark_L`, since that line itself words its
+0.0207 L as "2 px at 96.4 px/L", the two pixels of the reference scale; no number is typed for it.
 """
 import json, os
 import numpy as np
@@ -41,6 +46,27 @@ def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
 
 
+def bracketed(m, limit, step=1.0):
+    """Down each column: the ground that lies in a stretch of ground closed by paint at both ends and no longer than `limit`."""
+    h, w = m.shape
+    at = np.arange(h)[:, None] * np.ones((1, w), int)
+    before = np.maximum.accumulate(np.where(m, at, -1), axis=0)
+    after = np.minimum.accumulate(np.where(m, at, h + h)[::-1], axis=0)[::-1]
+    return (~m) & (before >= 0) & (after < h) & ((after - before - 1) * step <= limit + 1e-9)
+
+
+def narrow_gaps(m, limit):
+    """The ground bracketed by paint within `limit` pixels of clearance: by row, by column and by both diagonals."""
+    h, w = m.shape
+    rows, cols = np.arange(h)[:, None], np.arange(w)[None, :]
+    gaps = bracketed(m, limit) | bracketed(m.T, limit).T
+    for lean in (rows, h - 1 - rows):
+        sheared = np.zeros((h, w + h), bool)
+        sheared[rows, cols + lean] = m
+        gaps |= bracketed(sheared, limit, 2 ** 0.5)[rows, cols + lean]
+    return gaps
+
+
 def main():
     inside = value('edge_dark_inside_L') * PX_PER_L
     outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * PX_PER_L
@@ -48,6 +74,8 @@ def main():
         raise SystemExit('the dark edge would stand further outside than the plan allows')
     ivory = value('edge_ivory_L') * PX_PER_L
     level = value('edge_contour_alpha_pct') / 100 * 255
+    clearance = value('edge_dark_L') * PX_PER_L
+    open_px = 0
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
@@ -59,6 +87,9 @@ def main():
         # the signed distance to the contour in pixels: above 0 inside the paint
         s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
         cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
+        gaps = narrow_gaps(m, clearance)
+        open_px += int((gaps & (cd > 0)).sum())
+        cd = np.where(gaps, 0, cd)
         total = np.clip(cd + ci, 0, 1)
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
@@ -74,7 +105,7 @@ def main():
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
     trail(names)
-    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L)')
+    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L; narrow gaps left open: {open_px} px of the outer strip, clearance {clearance:.2f} px)')
 
 
 def trail(names):

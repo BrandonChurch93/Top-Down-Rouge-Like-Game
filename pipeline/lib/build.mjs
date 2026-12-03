@@ -18,8 +18,12 @@ import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readKitNumbers, KitNumberError } from './kitnumbers.mjs';
 import { readCourtyardPillars, CourtyardError } from './courtyard.mjs';
+import { readLandMults, LandMultError } from './landmults.mjs';
 import { readLordFights, LordFightError } from './lordfights.mjs';
+import { readLordRules, LordRuleError } from './lordrules.mjs';
 import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
+import { readEliteTrims, EliteTrimError } from './elitetrims.mjs';
+import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -106,7 +110,9 @@ export function buildData(root, opt = {}) {
     if (!s.parsed) notParsed.push({ what: 'setting', name, file: settingsProv[name].file, line: settingsProv[name].line, raw: s.raw, why: s.why ?? (s.kind === 'pointer' ? 'the row points at another file and holds no value' : 'the value is not a number, a list or another shape this reader reads; the plan\'s text is kept') });
   }
   for (const s of skipped) notParsed.push({ what: 'setting row', name: s.text, file: s.file, line: s.line, why: s.why });
-  for (const s of sentenceOnlyDisagree) notParsed.push({ what: 'setting in sentences', name: s.name, file: s.at[0].file, line: s.at[0].line, why: 'its sentences give different values and no setting table holds it', at: s.at });
+  // A setting whose sentences differ and that a row of the prose settings reads from one of them (the base that
+  // one land's card changes for one body) is a setting by that row, and is not listed as unread.
+  for (const s of sentenceOnlyDisagree.filter((d) => !Object.hasOwn(proseSettings.values, d.name))) notParsed.push({ what: 'setting in sentences', name: s.name, file: s.at[0].file, line: s.at[0].line, why: 'its sentences give different values and no setting table holds it', at: s.at });
 
   // 3. The words.
   const textPath = config.plan.text;
@@ -188,6 +194,13 @@ export function buildData(root, opt = {}) {
       views.provenance.courtyardPillars = pillars.provenance;
       views.counts.views++;
     } catch (e) { if (e instanceof CourtyardError) throw new BuildError(e.message); throw e; }
+    // The per-land factors by all the lands: the table's columns, the sentence above it, a row's own exception.
+    try {
+      const mults = readLandMults(firstRun.byPath, settings, settingsProv, levels.values.lands.length);
+      views.values.landMults = mults.value;
+      views.provenance.landMults = { ...mults.provenance, counts: mults.counts };
+      views.counts.views++;
+    } catch (e) { if (e instanceof LandMultError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 
@@ -283,8 +296,32 @@ export function buildData(root, opt = {}) {
     let r;
     try { r = readLordFights({ file: lordsFile, lines: firstRun.byPath.get(lordsFile).lines }, levels.values.lands, levels.provenance.lands, bodyId, ownTables.values.tables.mounts); }
     catch (e) { if (e instanceof LordFightError) throw new BuildError(e.message); throw e; }
+    // The lords' shared numbers the plan writes in its sentences: the gates' shares, the keys, the base rest.
+    try {
+      const md = firstRun.byPath.get(lordsFile);
+      const rules = readLordRules({ file: lordsFile, lines: md.lines }, md.tables, levels.values.lands.length, settings);
+      views.values.lordRules = rules.value;
+      views.provenance.lordRules = rules.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof LordRuleError) throw new BuildError(e.message); throw e; }
     views.values.lordFights = r.value;
     views.provenance.lordFights = { file: lordsFile, line: r.provenance[r.value.order[0]].line, how: 'each lord by three lines of its own section: "Fight order" (the cards of each phase, a card used once at a phase\'s entry apart, the plain fallback, the signature), "Helpers" ("None." or the count, the bodies by their shown name in the land\'s Bestiary, the cap, the post-call rest, the helper\'s own attack where the line gives it) and "Death and reward" (the mount of the first clear by its picture in the Stable, the land it opens by its name)', counts: r.counts, lords: r.provenance };
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // The two sentences of every Bestiary entry, from the three places the plan keeps them in, under one name
+  // (views.bestiaryWords), and the lords' three class words in capitals.
+  const bestiaryWords = (() => {
+    const lordsFile = levels.provenance.lands[0].lord?.file;
+    let r;
+    try {
+      r = readBestiaryWords(catalogue.values.groups, firstRun.rosters.values, firstRun.rosters.provenance, { ...words.strings, ...otherWords.strings }, { ...words.provenance, ...otherWords.provenance },
+        { file: lordsFile, lines: firstRun.byPath.get(lordsFile).lines }, levels.values.lands, { file: textPath, lines: textMd.md.lines },
+        (() => { const f = [...firstRun.byPath.keys()].filter((k) => k.endsWith('/BALANCE.md')); if (f.length !== 1) throw new BuildError(`view bestiaryWords: ${f.length} files of the plan are named BALANCE.md`); return { file: f[0], lines: firstRun.byPath.get(f[0]).lines }; })());
+    } catch (e) { if (e instanceof BestiaryWordError) throw new BuildError(e.message); throw e; }
+    views.values.bestiaryWords = r.value;
+    views.provenance.bestiaryWords = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -319,6 +356,19 @@ export function buildData(root, opt = {}) {
     views.values.eliteBodies = r.value;
     views.counts.views++;
     views.provenance.eliteBodies = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: eliteBodiesWhere, how: 'the named elites of the where file, by the name in the heading of the elite\'s own section: each key by its read (the plan\'s words before the number, or the plan\'s words as a pattern with one group)', counts: r.counts, elites: r.provenance };
+    return r;
+  })();
+  // The named elites' veteran trims: the level they start on, the one card of each elite that bears the trim
+  // and the name of what it adds (views.eliteTrims). The setting of the level must say what the rule says.
+  const eliteTrims = (() => {
+    let r;
+    try { r = readEliteTrims(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`); }
+    catch (e) { if (e instanceof EliteTrimError) throw new BuildError(e.message); throw e; }
+    const level = settings.elite_veteran_from_level;
+    if (!level || level.value !== r.value.fromLevel) throw new BuildError(`the elites' veteran trims: the setting elite_veteran_from_level (${level?.value}) is not the level of the rule (${r.value.fromLevel})`);
+    views.values.eliteTrims = r.value;
+    views.counts.views++;
+    views.provenance.eliteTrims = r.provenance;
     return r;
   })();
   // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
@@ -529,5 +579,7 @@ export function buildData(root, opt = {}) {
   counts.kitNumbers = kitNumbers.counts;
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;
+  counts.eliteTrims = eliteTrims.counts;
+  counts.bestiaryWords = bestiaryWords.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

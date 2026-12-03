@@ -137,7 +137,7 @@
         }
       ],
       "whereLines": [
-        13
+        14
       ]
     },
     "B180": {
@@ -179,7 +179,7 @@
     "B314": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
       "line": 626,
       "plan": [
         {
@@ -207,7 +207,7 @@
     "B358": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
       "line": 670,
       "plan": [
         {
@@ -223,7 +223,7 @@
     "B368": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's moment ends before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
       "line": 680,
       "plan": [
         {
@@ -316,7 +316,17 @@
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
       "how": "the loop's starts (the sound triggers), each answered by its end: for as long as the lord lives",
-      "line": 1069
+      "line": 1069,
+      "plan": [
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 1345,
+          "row": "D061"
+        }
+      ],
+      "whereLines": [
+        13
+      ]
     },
     "E027": {
       "field": "loop",
@@ -523,7 +533,7 @@
         }
       ],
       "whereLines": [
-        14
+        15
       ]
     },
     "W043": {
@@ -551,7 +561,7 @@
         }
       ],
       "whereLines": [
-        15
+        16
       ]
     },
     "W058": {
@@ -567,7 +577,7 @@
         }
       ],
       "whereLines": [
-        16
+        17
       ]
     },
     "X007": {
@@ -583,7 +593,7 @@
         }
       ],
       "whereLines": [
-        17
+        18
       ]
     },
     "X008": {
@@ -599,7 +609,7 @@
         }
       ],
       "whereLines": [
-        18
+        19
       ]
     },
     "X009": {
@@ -615,7 +625,7 @@
         }
       ],
       "whereLines": [
-        19
+        20
       ]
     }
   },

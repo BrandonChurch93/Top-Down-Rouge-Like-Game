@@ -56,6 +56,21 @@ export function sharpest(root = ROOT) {
 }
 
 /** Read and judge one part's manifest. Gives `{ part, faults }`; a part with faults is not packed. */
+/**
+ * The frames held back from the packs (pipeline/art/held.json; absent: none). A row is
+ * `{ "part", "frames": [names], "why" }`: the part's manifest stays as its painter wrote it, the pack takes
+ * neither the frames nor a look that shows one of them, and pack.json says so under "held", so that the door
+ * leaves the scene's stand-in for those looks.
+ */
+export function heldOf(root = ROOT) {
+  const file = join(root, 'pipeline/art/held.json');
+  if (!existsSync(file)) return [];
+  const rows = JSON.parse(readFileSync(file, 'utf8')).held;
+  if (!Array.isArray(rows)) throw new Error('pipeline/art/held.json must hold "held", a list of { part, frames, why }');
+  for (const r of rows) if (typeof r.part !== 'string' || !Array.isArray(r.frames) || !r.frames.length || typeof r.why !== 'string' || !r.why.trim()) throw new Error('pipeline/art/held.json: a row needs "part", "frames" (names) and "why"');
+  return rows;
+}
+
 export function readPart(dir, root = ROOT) {
   const faults = [];
   const folder = posix(relative(root, dir));
@@ -143,7 +158,25 @@ export function readPart(dir, root = ROOT) {
     if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
     else upTo = Math.max(1, row.value / unitL);
   }
-  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, manifest: file }, faults };
+  // the frames held back (pipeline/art/held.json): out of the part, with every look that shows one of them
+  const held = [];
+  let rows = [];
+  try { rows = heldOf(root).filter((r) => r.part === name); } catch (e) { faults.push(e.message); }
+  for (const r of rows) {
+    for (const n of r.frames) {
+      const at = frames.findIndex((f) => !f.isSheet && f.name === n);
+      if (at < 0) { faults.push(`pipeline/art/held.json: ${name} has no frame ${n} of its own file to hold back`); continue; }
+      frames.splice(at, 1);
+      const key = `${name}/${n}`;
+      for (let i = 0; i < looks.length;) {
+        if (!Object.values(looks[i].sets).some((list) => list.includes(key))) { i++; continue; }
+        held.push({ kind: looks[i].kind, look: looks[i].look, form: looks[i].form, part: name, why: r.why });
+        looks.splice(i, 1);
+      }
+    }
+  }
+  if (!frames.length && rows.length) faults.push(`pipeline/art/held.json holds back every frame of ${name}`);
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, held, manifest: file }, faults };
 }
 
 function anchorOf(rule, img, cell) {
@@ -227,6 +260,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       warnings.push(...built.warnings);
       json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
       json.looks.push(...part.looks);
+      if (part.held.length) (json.held ??= []).push(...part.held);
       Object.assign(json.sources, built.sources);
       Object.assign(json.originals, built.originals);
       for (const f of built.frames) (f.alone ? alone : packed).push(f);
@@ -363,14 +397,19 @@ export function checkAll({ src, out, root = ROOT, list = null }) {
     // the mark: every original a manifest names stands in the JSON with its hash of now, and no other
     const marks = {};
     for (const p of list) for (const f of p.frames) for (const o of f.from) marks[rel(join(p.dir, o))] = sha256(readFileSync(join(p.dir, o)));
-    const held = json.originals ?? {};
+    const kept = json.originals ?? {};
     for (const [file, hash] of Object.entries(marks)) {
-      if (!held[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
-      else if (held[file] !== hash) faults.push(`${rel(dir)}: the original ${file} is not the file the pack was made from (sha256 differs): an original is never changed`);
+      if (!kept[file]) faults.push(`${rel(dir)}: the original ${file} is not in pack.json; run npm run art`);
+      else if (kept[file] !== hash) faults.push(`${rel(dir)}: the original ${file} is not the file the pack was made from (sha256 differs): an original is never changed`);
     }
-    for (const file of Object.keys(held)) if (!marks[file]) faults.push(`${rel(dir)}: pack.json names the original ${file}, which no manifest names now; run npm run art`);
+    for (const file of Object.keys(kept)) if (!marks[file]) faults.push(`${rel(dir)}: pack.json names the original ${file}, which no manifest names now; run npm run art`);
     // the frames: each one a manifest names is in the JSON (an empty cell of a grid is a fault here)
     for (const p of list) for (const f of p.frames) for (const n of f.names) if (!json.frames[`${p.name}/${n}`]) faults.push(`${rel(dir)}: the frame ${p.name}/${n} is named by the manifest and is not in the pack`);
+    // the frames held back: none of them in the pack, and the pack says which looks it leaves to the stand-ins
+    const heldNow = list.flatMap((p) => p.held);
+    if (JSON.stringify(json.held ?? []) !== JSON.stringify(heldNow)) faults.push(`${rel(dir)}: pack.json does not hold back what pipeline/art/held.json names now; run npm run art`);
+    const namedNow = new Set(list.flatMap((p) => p.frames.flatMap((f) => f.names.map((n) => `${p.name}/${n}`))));
+    for (const key of Object.keys(json.frames)) if (!namedNow.has(key)) faults.push(`${rel(dir)}: the frame ${key} is in the pack and no manifest names it now (or it is held back); run npm run art`);
     // the files
     const named = new Set(['pack.json', ...json.sheets.map((s) => s.file)]);
     for (const n of readdirSync(dir)) if (!named.has(n)) faults.push(`${rel(dir)}/${n} is not named by pack.json (public/assets/ is written by the pack alone)`);
