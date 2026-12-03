@@ -29,6 +29,11 @@ MEASURED on the working tree before the commit:
 
 MEASURED, the whole run of 5989e5e5 (KIT 7) in a thrown-away worktree after `npm run art` (exit 0) and `npm run kit`, at the tests' own times, niced, alone, 12:13 PM to 12:31 PM MT (972 s): `npm test`: plan-values passed; tsc 0; vitest 599 files, 598 passed, 1 failed; 9,166 tests passed, 1 failed, 46 skipped, 15 todo. The one red: `tests/doorways/picture-memory.test.ts` M12.8, the committed ledger is not current with this rev's pictures (two files fewer); it is the sheets' painter's to write when it packs, as on rev 3 and rev 4. `npm run build`: exit 0, 0 outside addresses that could be loaded. `npm run kit` there: 182 parts on 171 pictures, 175 files, 22,520,070 bytes.
 
+AFTER THE HAND-IN (596cad74, received by the lead at 12:32 PM MT; it rides WORLD 10; focus_trap stays run):
+- The screens' agent's finding of 12:36 PM MT, that Victory lacks pennant.victory, section.strip in the state gold, icon.stat.hourglass, icon.skull.large, icon.stat.level and plate.stat: all six are in the kit since KIT 5 (5ec532ee). It read the register committed under public/assets/ on my branch, which is main's (KIT 4, 59 parts; MEASURED on d6a3d888: none of the six), for public/assets/ is the sheets' painter's to commit. The register my script writes on 596cad74 has 182 parts with all six. Answered to the lead and to the screens' agent, one line a name.
+- SEEN on stills made from KIT 7's register (victory_first_clear, wide and upright phone; defeat_standard, wide): the pennant, the gold strip under GOLD, the hourglass, the skull, the level star and the three stat plates are drawn; on the upright phone the rows of Damage by weapon stand on their plates.
+- The sheets' painter (12:35 PM MT, STATED): KIT 7 joined and packed on agent/world-sheets-7 4e74c580; `npm run marks` faults the two files that ship no more until their removal is staged in git, then PASS.
+
 NOT DONE: nothing releases a picture yet (the painter is the screens' agent's, the ledger the keeper's); no browser measure of the peak by hold (the keeper's check, once the loader releases). UNKNOWN: the decode time of the menus' 27.1 MB when the menus stand again.
 
 The pictures of hold menus, heaviest first (MEASURED, the file's header times four bytes):
