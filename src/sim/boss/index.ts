@@ -1831,7 +1831,7 @@ export const boss: BossModule = {
     if (!row) return;
     const role = roleOf(row.row);
     const kind = role ? 'role' : kindOf(row.row);
-    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord and the Runner`);
+    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the Marksman`);
     const kit = kitFor(state, ctx);
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
