@@ -13,18 +13,17 @@ import planTable10Json from './plan-tables/GAME-PLAN-catalogue.json';
 import planTable11Json from './plan-tables/GAME-PLAN-exact-rules.json';
 import planTable12Json from './plan-tables/GAME-PLAN-settings.json';
 import planTable13Json from './plan-tables/GAME-PLAN-systems.json';
-import planTable14Json from './plan-tables/PACKS.json';
-import planTable15Json from './plan-tables/SCREENS-menus.json';
-import planTable16Json from './plan-tables/SCREENS-run.json';
-import planTable17Json from './plan-tables/STORES.json';
-import planTable18Json from './plan-tables/boss-cards--LA1-borderland-keep.json';
-import planTable19Json from './plan-tables/boss-cards--LA2-blackwood-weald.json';
-import planTable20Json from './plan-tables/boss-cards--LA3-blighted-mire.json';
-import planTable21Json from './plan-tables/boss-cards--LA4-scorched-wastes.json';
-import planTable22Json from './plan-tables/boss-cards--LA5-frostpeak-pass.json';
-import planTable23Json from './plan-tables/boss-cards--LA6-ashen-citadel.json';
-import planTable24Json from './plan-tables/boss-cards--LA7-gloaming-glade.json';
-import planTable25Json from './plan-tables/boss-cards--LA8-dawnreach-terrace.json';
+import planTable14Json from './plan-tables/SCREENS-menus.json';
+import planTable15Json from './plan-tables/SCREENS-run.json';
+import planTable16Json from './plan-tables/STORES.json';
+import planTable17Json from './plan-tables/boss-cards--LA1-borderland-keep.json';
+import planTable18Json from './plan-tables/boss-cards--LA2-blackwood-weald.json';
+import planTable19Json from './plan-tables/boss-cards--LA3-blighted-mire.json';
+import planTable20Json from './plan-tables/boss-cards--LA4-scorched-wastes.json';
+import planTable21Json from './plan-tables/boss-cards--LA5-frostpeak-pass.json';
+import planTable22Json from './plan-tables/boss-cards--LA6-ashen-citadel.json';
+import planTable23Json from './plan-tables/boss-cards--LA7-gloaming-glade.json';
+import planTable24Json from './plan-tables/boss-cards--LA8-dawnreach-terrace.json';
 
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
@@ -44,7 +43,6 @@ export type PlanTableName =
   | "GAME-PLAN-exact-rules"
   | "GAME-PLAN-settings"
   | "GAME-PLAN-systems"
-  | "PACKS"
   | "SCREENS-menus"
   | "SCREENS-run"
   | "STORES"
@@ -71,18 +69,17 @@ const planTableFiles = {
   "GAME-PLAN-exact-rules": planTable11Json,
   "GAME-PLAN-settings": planTable12Json,
   "GAME-PLAN-systems": planTable13Json,
-  "PACKS": planTable14Json,
-  "SCREENS-menus": planTable15Json,
-  "SCREENS-run": planTable16Json,
-  "STORES": planTable17Json,
-  "boss-cards--LA1-borderland-keep": planTable18Json,
-  "boss-cards--LA2-blackwood-weald": planTable19Json,
-  "boss-cards--LA3-blighted-mire": planTable20Json,
-  "boss-cards--LA4-scorched-wastes": planTable21Json,
-  "boss-cards--LA5-frostpeak-pass": planTable22Json,
-  "boss-cards--LA6-ashen-citadel": planTable23Json,
-  "boss-cards--LA7-gloaming-glade": planTable24Json,
-  "boss-cards--LA8-dawnreach-terrace": planTable25Json,
+  "SCREENS-menus": planTable14Json,
+  "SCREENS-run": planTable15Json,
+  "STORES": planTable16Json,
+  "boss-cards--LA1-borderland-keep": planTable17Json,
+  "boss-cards--LA2-blackwood-weald": planTable18Json,
+  "boss-cards--LA3-blighted-mire": planTable19Json,
+  "boss-cards--LA4-scorched-wastes": planTable20Json,
+  "boss-cards--LA5-frostpeak-pass": planTable21Json,
+  "boss-cards--LA6-ashen-citadel": planTable22Json,
+  "boss-cards--LA7-gloaming-glade": planTable23Json,
+  "boss-cards--LA8-dawnreach-terrace": planTable24Json,
 } as unknown as Record<PlanTableName, PlanTableFile>;
 export const planTableNames = /* @__PURE__ */ (() => Object.keys(planTableFiles) as PlanTableName[])();
 /** Every table of one plan file, by the file's name without its ending (boss cards: "boss-cards--<file>"). */

@@ -1,0 +1,218 @@
+// The tables of their own and the settings of the plan's words: each against the plan's own lines, read here
+// without the builder's reader, and each stopping by name when the plan no longer reads so. No value of the
+// game is typed here: every expected one is read from the plan's text or from the catalogue of the data.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, CONFIG, loadData, recordText } from './helpers.mjs';
+import { parseMd } from '../lib/md.mjs';
+import { readOwnTables, TableError, slugOf } from '../lib/owntables.mjs';
+import { readProseSettings, ProseSettingError } from '../lib/prosesettings.mjs';
+import { readSettingOccurrences } from '../lib/settings.mjs';
+
+const planDir = path.dirname(CONFIG.plan.door);
+const tables = loadData('tables.json');
+const prov = loadData('provenance/tables.json');
+const settings = loadData('settings.json');
+const settingsProv = loadData('provenance/settings.json');
+const text = loadData('text.json');
+const catalogue = loadData('catalogue.json');
+const wherePath = 'pipeline/tables.where.tsv';
+const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+const line = (file, n) => recordText(file).split('\n')[n - 1];
+const cellsOf = (l) => l.replace(/^\|/, '').replace(/\|\s*$/, '').split(/(?<!\\)\|/).map((c) => c.trim());
+const byPath = () => new Map(fs.readdirSync(path.join(ROOT, planDir)).filter((f) => f.endsWith('.md')).map((f) => [`${planDir}/${f}`, parseMd(recordText(`${planDir}/${f}`))]));
+const run = (plan = byPath(), where = whereText, strings = text.strings) => readOwnTables(plan, planDir, settings, strings, { path: wherePath, text: where });
+
+test('own tables: the made file is what the reader makes, and every table the where file names is there with its rows in the plan\'s order', () => {
+  const made = run();
+  assert.deepEqual(JSON.parse(JSON.stringify(made.values)), tables);
+  assert.deepEqual(JSON.parse(JSON.stringify(made.provenance)), prov);
+  const named = [...new Set(whereText.trimEnd().split('\n').slice(1).map((l) => l.split('\t')[0]))];
+  assert.deepEqual(tables.order, named);
+  for (const name of tables.order) {
+    const t = tables.tables[name], p = prov[name];
+    assert.ok(t.order.length > 0, name);
+    assert.deepEqual(Object.keys(t.rows).sort(), [...t.order].sort(), name);
+    const at = t.order.map((id) => p.lines[id]);
+    assert.deepEqual(at, [...at].sort((a, b) => a - b), `${name}: the rows stand in the plan's order`);
+  }
+});
+
+test('own tables: every row is the plan\'s line: its first cell is the row\'s name and every other cell is the plan\'s own text under the header\'s word', () => {
+  let rows = 0;
+  for (const name of tables.order) {
+    const t = tables.tables[name], p = prov[name];
+    const check = (id, file, n, header, rowName, cells, stages) => {
+      const got = cellsOf(line(file, n));
+      assert.equal(got[0].replace(/^`([^`]*)`$/, '$1'), rowName, `${name}.${id}: ${file}:${n}`);
+      for (const [col, c] of Object.entries(cells)) assert.equal(got[header.indexOf(col)], c.raw, `${name}.${id}: ${col}`);
+      for (const st of stages ?? []) assert.equal(got[header.indexOf(`Stage ${st.stage}`)], `${st.name}: ${st.words}`, `${name}.${st.id}`);
+      rows++;
+    };
+    // the header of the made table is the plan's header line
+    for (const h of p.headerLines) assert.deepEqual(cellsOf(line(p.file, h)), t.header, name);
+    for (const id of t.order) {
+      const row = t.rows[id];
+      check(id, p.file, p.lines[id], t.header, row.name, row.cells, row.stages);
+      for (const [part, x] of Object.entries(row.parts ?? {})) check(id, p.parts[part].file, p.parts[part].lines[id], t.parts[part].header, x.name, x.cells);
+      // a setting the row lists stands on one of its lines in code marks, and is a setting of the data
+      const lines = [line(p.file, p.lines[id]), ...Object.keys(row.parts ?? {}).map((part) => line(p.parts[part].file, p.parts[part].lines[id]))].join('\n');
+      for (const s of row.settings) { assert.ok(lines.includes('`' + s + '`'), `${name}.${id}: ${s}`); assert.ok(Object.hasOwn(settings, s), s); }
+      for (const k of [...(row.textKeys ?? []), ...(row.stages ?? []).flatMap((st) => st.textKeys)]) assert.equal(typeof text.strings[k], 'string', k);
+    }
+    // every row of the plan's table is in the data: a row with an id, or one of the other rows
+    for (const h of p.headerLines) {
+      let n = h + 2, count = 0;
+      const src = recordText(p.file).split('\n');
+      while (src[n - 1]?.startsWith('|')) { count++; n++; }
+      const mine = [...Object.values(p.lines), ...(p.otherLines ?? [])].filter((x) => x > h && x < n).length;
+      const only = whereText.split('\n').map((l) => l.split('\t')).find((c) => c[0] === name && c[1] === 'rows')[6];
+      if (!only) assert.equal(mine, count, `${name}: every row of the table at ${p.file}:${h}`);
+      else assert.equal(mine, src.slice(h + 1, n - 1).filter((l) => cellsOf(l)[0].startsWith(only)).length, name);
+    }
+  }
+  assert.equal(rows, tables.order.reduce((n, name) => n + tables.tables[name].order.length + Object.keys(tables.tables[name].parts ?? {}).length * tables.tables[name].order.length, 0));
+});
+
+test('own tables: the ids are the plan\'s own where it gives them: the store, the stable and the achievements are the catalogue\'s groups, the stage ids are the text file\'s card keys with the plan\'s names', () => {
+  const groups = catalogue.groups;
+  const storeGroups = Object.keys(groups).filter((g) => g.startsWith('Store and Outfitter / '));
+  assert.ok(storeGroups.length > 0);
+  let unpriced = 0;
+  assert.deepEqual([...tables.tables.store.order].sort(), storeGroups.flatMap((g) => groups[g].order).sort());
+  assert.deepEqual(tables.tables.store.groups.map((g) => `Store and Outfitter / ${g}`).sort(), storeGroups.sort());
+  for (const id of tables.tables.store.order) {
+    const row = tables.tables.store.rows[id], item = groups[`Store and Outfitter / ${row.group}`].items[id];
+    assert.ok(item, id);
+    assert.equal(row.cells['Price (gold)'].raw, item['Price (gold)'].raw, id);
+    // a price is one number, or the row is the reward of an achievement and has none
+    if (row.cells['Price (gold)'].kind !== 'number') {
+      const ach = tables.tables.achievements;
+      assert.ok(ach.order.some((a) => ach.rows[a].cells['Reward ID'].raw === id && row.cells['Opened by'].raw === a), `${id}: no price and no achievement gives it`);
+      unpriced++;
+    }
+  }
+  assert.equal(unpriced, tables.tables.achievements.order.length);
+  assert.deepEqual(tables.tables.mounts.order, groups.Stable.order);
+  assert.deepEqual(tables.tables.achievements.order, groups.Achievements.order);
+  for (const id of tables.tables.mutations.order) {
+    for (const st of tables.tables.mutations.rows[id].stages) {
+      assert.equal(st.id, `mutation_${id}_${slugOf(st.name)}`);
+      assert.equal(text.strings[`card.mutation.${st.id}.name`], st.name, st.id);
+    }
+  }
+  // every mutation card of the text file is a stage of the table
+  const cards = Object.keys(text.strings).filter((k) => /^card\.mutation\.mutation_[a-z_]+\.name$/.test(k)).map((k) => k.split('.')[2]).sort();
+  assert.deepEqual(tables.tables.mutations.order.flatMap((id) => tables.tables.mutations.rows[id].stages.map((s) => s.id)).sort(), cards);
+  // every lesson is a string of the text file under the keys the table's rows open with, and no such key is left out
+  const only = whereText.split('\n').map((l) => l.split('\t')).find((c) => c[0] === 'lessons')[6].replace(/`/g, '');
+  assert.deepEqual([...tables.tables.lessons.order].sort(), Object.keys(text.strings).filter((k) => k.startsWith(only)).sort());
+  // the upgrades and the single purchases are settings of the data by the same names
+  for (const name of ['upgrades', 'upgradeSingles']) for (const id of tables.tables[name].order) assert.ok(Object.hasOwn(settings, id), id);
+});
+
+test('own tables: a table that is gone, a row that joins nothing, a row left without its second row, an id twice, a missing text key and a typed number each stop the build by name', () => {
+  const rows = whereText.trimEnd().split('\n');
+  const swap = (find, change) => rows.map((l) => (find(l.split('\t')) ? change(l.split('\t')).join('\t') : l)).join('\n') + '\n';
+  // the heading no longer reads so
+  assert.throws(() => run(undefined, swap((c) => c[0] === 'pickups', (c) => { c[3] = `${c[3]} moved`; return c; })), (e) => e instanceof TableError && /0 tables .* one is needed/.test(e.message));
+  // a second table loses a row: a row of the first is left without it
+  const plan = byPath();
+  const sys = `${planDir}/GAME-PLAN-systems.md`, src = recordText(sys).split('\n');
+  const mountLine = prov.mounts.parts.systems.lines[tables.tables.mounts.order[0]];
+  plan.set(sys, parseMd(src.filter((_, i) => i !== mountLine - 1).join('\n')));
+  assert.throws(() => run(plan), (e) => e instanceof TableError && e.message.includes(tables.tables.mounts.order[0]) && /no row in the table/.test(e.message));
+  // a row of the second table that names nothing of the first
+  const plan2 = byPath();
+  plan2.set(sys, parseMd(src.map((l, i) => (i === mountLine - 1 ? l.replace(/^\| [^|]+ \|/, '| Nothing of the stable |') : l)).join('\n')));
+  assert.throws(() => run(plan2), (e) => e instanceof TableError && /joins no one row of mounts/.test(e.message));
+  // the same row twice
+  const plan3 = byPath();
+  const cat = `${planDir}/GAME-PLAN-catalogue.md`, csrc = recordText(cat).split('\n'), first = prov.achievements.lines[tables.tables.achievements.order[0]];
+  plan3.set(cat, parseMd([...csrc.slice(0, first), csrc[first - 1], ...csrc.slice(first)].join('\n')));
+  assert.throws(() => run(plan3), (e) => e instanceof TableError && /stands twice/.test(e.message));
+  // a text key the text file lacks
+  const key = tables.tables.achievements.rows[tables.tables.achievements.order[0]].textKeys[0];
+  const less = Object.fromEntries(Object.entries(text.strings).filter(([k]) => k !== key));
+  assert.throws(() => run(undefined, undefined, less), (e) => e instanceof TableError && e.message.includes(`holds no key ${key}`));
+  // a number of the plan typed into the where file
+  const digit = String(tables.tables.store.order.length);
+  assert.throws(() => run(undefined, swap((c) => c[0] === 'pickups', (c) => { c[6] = digit; return c; })), (e) => e instanceof TableError && /never typed here/.test(e.message));
+  // an id rule that is not one
+  assert.throws(() => run(undefined, swap((c) => c[0] === 'pickups', (c) => { c[5] = 'guess'; return c; })), (e) => e instanceof TableError && /id rule/.test(e.message));
+});
+
+test('settings of the plan\'s words: each stands on its plan line in the words quoted, with the number and the unit of those words; words that move, a number typed or a name the plan has stop the build', () => {
+  const where = 'pipeline/settings.prose.tsv', whereTxt = fs.readFileSync(path.join(ROOT, where), 'utf8');
+  const rows = whereTxt.trimEnd().split('\n').slice(1).map((l) => l.split('\t'));
+  assert.ok(rows.length > 0);
+  const fromProse = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'prose');
+  assert.deepEqual(fromProse.sort(), rows.map((r) => r[0]).sort());
+  for (const [name, file, pattern, why] of rows) {
+    const s = settings[name], p = settingsProv[name];
+    assert.equal(p.file, `${planDir}/${file}`);
+    const l = line(p.file, p.line);
+    assert.ok(l.includes(p.words), name);
+    const [before, after] = pattern.split('<n>');
+    assert.ok(p.words.startsWith(before) && p.words.endsWith(after), name);
+    const number = p.words.slice(before.length, p.words.length - after.length);
+    assert.equal(s.value, Number(number.replace(/,/g, '')), name);
+    assert.equal(s.kind, 'number'); assert.equal(s.parsed, true);
+    assert.ok(s.raw.startsWith(number), name);
+    if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`), name);
+    assert.ok(why.startsWith('PICK: ') && p.nameIsAPick === why, name);
+    // the plan itself names no such setting: no line of the plan holds the name in code marks
+    for (const f of fs.readdirSync(path.join(ROOT, planDir)).filter((x) => x.endsWith('.md'))) assert.ok(!recordText(`${planDir}/${f}`).includes('`' + name + '`'), `${name} in ${f}`);
+  }
+  const plan = byPath();
+  const without = Object.fromEntries(Object.entries(settings).filter(([n]) => !fromProse.includes(n)));
+  const read = (text, st = without, pl = plan) => readProseSettings(pl, planDir, st, { path: where, text });
+  assert.deepEqual(JSON.parse(JSON.stringify(read(whereTxt).values)), Object.fromEntries(fromProse.map((n) => [n, settings[n]])));
+  const [name, file, pattern, why] = rows[0];
+  assert.throws(() => read(whereTxt, settings), (e) => e instanceof ProseSettingError && /is a setting already/.test(e.message));
+  assert.throws(() => read(`${whereTxt}x_${name}\t${file}\t${pattern.replace('<n>', String(settings[name].value))}\t${why}\n`), (e) => e instanceof ProseSettingError);
+  assert.throws(() => read(`${whereTxt}x_${name}\t${file}\tthese words stand nowhere <n>\t${why}\n`), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  const moved = byPath(); const f = `${planDir}/${file}`;
+  moved.set(f, parseMd(recordText(f).replace(pattern.split('<n>')[0], 'The words were changed ')));
+  assert.throws(() => read(whereTxt, without, moved), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+});
+
+test('settings: a sentence that gives its value in code marks is read as the same sentence without them, and adds no setting whose value is not one plain number', () => {
+  const md = (t) => [{ path: 'x.md', md: parseMd(t) }];
+  const name = 'account_schema_version', p = settingsProv[name];
+  const l = line(p.file, p.line);
+  const raw = new RegExp('`' + name + '` = `([^`]+)`').exec(l)[1];
+  assert.equal(settings[name].raw, raw);
+  assert.equal(settings[name].value, Number(raw));
+  const occ = readSettingOccurrences(md(l)).occurrences.filter((o) => o.source === 'sentence');
+  assert.ok(occ.some((o) => o.name === name && o.entry.value === Number(raw)));
+  // the format of the export code stands in code marks too and is no number: the sentence adds nothing
+  const fmt = settingsProv.export_code_format, also = (fmt.also ?? []).find((a) => a.source !== 'table');
+  assert.equal(settings.export_code_format.kind, 'text');
+  assert.equal(settings.export_code_format.parsed, false);
+  assert.equal(also, undefined);
+});
+
+test('settings: a name and its value in one pair of code marks is a setting where the plan states it no other way; a name of one small word is none; a name stated another way keeps its places', () => {
+  const md = (t) => [{ path: 'x.md', md: parseMd(t) }];
+  const inOne = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'sentence' && !line(settingsProv[n].file, settingsProv[n].line).includes('`' + n + '`'));
+  assert.ok(inOne.length > 0);
+  for (const name of inOne) {
+    const p = settingsProv[name], l = line(p.file, p.line);
+    assert.ok(l.includes('`' + name + ' = ' + settings[name].raw + '`'), name);
+    assert.ok(/[_.A-Z]/.test(name), name);
+    // no line of the plan holds the name in marks of its own with a value: this form is the plan's one way
+    for (const a of p.also ?? []) assert.ok(line(a.file, a.line).includes('`' + name + ' = '), name);
+  }
+  // the lesson of the ride names its time by such a setting
+  const lesson = tables.tables.lessons.rows[tables.tables.lessons.order[0]];
+  assert.ok(lesson.settings.length > 0 && lesson.settings.every((s) => inOne.includes(s)));
+  const name = inOne[0], raw = settings[name].raw;
+  const one = readSettingOccurrences(md(`Words \`${name} = ${raw}\` and a place \`x = ${raw}\`.`)).occurrences;
+  assert.deepEqual(one.map((o) => o.name), [name]);
+  // beside a sentence with the name in its own marks the form adds no place
+  const both = readSettingOccurrences(md(`Words \`${name} = ${raw}\`.\n\nThe value: \`${name}\` = ${raw}.`)).occurrences;
+  assert.deepEqual(both.map((o) => o.line), [3]);
+});
