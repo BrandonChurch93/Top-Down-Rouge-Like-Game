@@ -32,13 +32,23 @@
 // the report, work/reports/boss_builder.md). The kit's own gap is set and checked before the strip is asked.
 // The tantrum is an opening this signature earns the rider as the Quake's recovery ends.
 //
-// The picture reads the stone and the strip from this signature's state (fight.own['breaker.la7']: `lee` is
-// the strip while it is shown, for its thin ivory edge lines) and the stone from the field's barrier. Every
-// number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
+// A STAND-IN (the manager's BUILD-30, point 3, Dec 3, 2026; the lead's ruling of 10:41 AM MT): the floor the
+// Quake's pieces leave clear inside the strip is narrower than the card's 2.1 L beside the stone (a sector
+// cannot cut a straight strip), which l.53 ("never narrower than") and l.56 do not allow. It is played in
+// trials under that name and is not land 7's Quake as the card has it, until the contract holds a band less
+// a straight strip (the hole) and the frame lays that. The strip this signature itself holds (`lee`: who is
+// inside it, the tantrum) is the card's full width.
+//
+// The picture reads the contract's lists alone (the lead's ruling of 9:30 AM MT): the stone is the field's
+// barrier, the band is the Quake's hazards. Nothing draws the strip's thin ivory edge lines (l.53) today:
+// this signature's state (fight.own['breaker.la7']) is not the scene's to read, and the lines ride the
+// hole's form. Every number is read by its name from src/data/ or off the kit's own mark. No number of the
+// game is typed here.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
 import { firstHit, placeFree, solidCircle, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -49,6 +59,7 @@ export const STANDING_STONE_KEY = 'breaker.la7';
 const SMASH = 'smash';
 const CHARGE = 'charge';
 const QUAKE = 'quake';
+const NAME = 'Standing Stone';
 
 /** The loop's second place, counted from 0 (breaker.ts, BreakerNow.place): the Smash's. */
 const SECOND_PLACE = 1;
@@ -143,12 +154,18 @@ export function standingStone(): BreakerSignature {
     own.solid = ctx.modules.field.raise?.(state, ctx, {
       shape: solidCircle(own.x, own.y, r), until: Number.MAX_SAFE_INTEGER, owner: 'boss', ownerId: boss.id, passUntilClear: true,
     }) ?? -1;
+    // The signature's tell (the cue B284, game-plan/sound/cues.tsv: "stone_spiral_glint, warning (tell) of
+    // Standing Stone"), a beat of no hazard: the stone hurts nobody.
+    // PICK (l.53 "after the Smash, the spiral stone stands upright in the moss ... with its double spiral
+    // glinting" names what is seen and no tick of a tell): it is said on the tick the stone is driven in and
+    // stands, at the stone's place, with no tick of a strike. To undo: say it as the strip is shown (`shelter`).
+    if (own.solid >= 0) sayBeat(ctx, boss, NAME, 'none', 'tell', { x: own.x, y: own.y });
   };
 
   return {
     land: 7,
     role: 'Breaker',
-    name: 'Standing Stone',
+    name: NAME,
     key: STANDING_STONE_KEY,
     seams: {
       // The tantrum (l.57): the pose of the opening this signature earns the rider.
@@ -296,11 +313,13 @@ export function standingStone(): BreakerSignature {
         const own = standingStoneOwn(fight);
         return now.attack === QUAKE && own.tantrum ? { forS: 0 } : null;
       },
-      resolved(_state, ctx, fight) {
+      resolved(_state, ctx, fight, boss) {
         const own = standingStoneOwn(fight);
         if (!own.tantrum) return null;
         own.tantrum = false;
         own.passed = false;
+        // "signature counter moment: the tantrum, open for 1.5 s" (the cue B285, game-plan/sound/cues.tsv).
+        sayMoment(ctx, boss, 'B285');
         return { openS: ctx.data.number('boggart.tantrum_open_s') };
       },
       // "A lane clipped by its own planted stone stops there with no stun" (l.50).
