@@ -2,6 +2,38 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 2:16 AM MT: on t21; M12.16 written (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, on main d396035 (t21, merged at 903c861, no conflict). `src/data/MANIFEST.json` was not moved by me.
+
+### MEASURED
+
+- On 903c861 (f3a5c4f merged with main d396035): `npm test` 196 files, 195 passed, 1 failed; 2702 tests, 2667
+  passed, 1 failed (M12.5), 34 skipped; tsc exit 0 inside it; `npm run build` exit 0.
+- M12.16 (game-plan/STORES.md l.183), `tests/doorways/app-wordings.test.ts`, 4 tests pass.
+  `node src/app/doorways/touch-wordings.mjs --write` makes `src/app/doorways/app-wordings.json` from the text
+  file and the plan's table of STORES.md section 16; `--check` says whether it is current. The 7 strings:
+  `menu.settings.save_browser` has the plan's words `Saved on this device`; `run.ctrl.lost_body` has the
+  plan's PROPOSAL (picture first: Brandon's to see before it is built); `menu.save.other_tab` is not shown in
+  an app; the three of `menu.remap.` are shown only with a keyboard (SCREENS-menus.md, `REMAP KEYS`);
+  `menu.settings.mouse_steer_hold_required.label` only while a pointer is attached (GAME-PLAN-settings.md,
+  `Mouse control`). No word of the showcase moves: nothing under `src/` reads the made file but its maker.
+
+### PICKS
+
+10. `tests/doorways/app-wordings.test.ts`: the store build's wordings are kept in a made file beside the
+    doorways, not in `src/data/text.json` (STORES.md l.183 says "the text file holds both wordings"; section 16
+    says the store-only changes "are not edited into the other plan files now", and `text.json` is made from
+    the plan's text file). QUESTION for the lead: should the data agent carry them into `src/data` instead?
+11. `src/app/doorways/touch-wordings.mjs`: the two sentences of the plan on what is shown only with a keyboard
+    and only with a pointer are read as the answer of section 16's row "strings that name keys or a mouse".
+
+### NOT DONE
+
+- M12.5 green (DV15 on main). The store build's reading of the made file (no store build exists; with G).
+- The iPhone's extra line of the Save status row (`Sound follows the silent switch.`, a PROPOSAL with no key
+  in the plan): no key is made for it here.
+
 ## Dec 3, 2026, 1:57 AM MT: seam 8, the rights test, the other packs' boxes, the previews (not a finished rev: M12.5 is red until DV15 is on main)
 
 Branch `agent/packs`, head a82af0a plus this report, on main c3d63e1 (main is at 3da2954, a PROGRESS commit, not

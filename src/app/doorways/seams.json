@@ -147,10 +147,11 @@
    "n": 16,
    "plan_line": 183,
    "opens": "Words",
-   "owner": "K1 with the screens (G) after T21 LANDED (the lead's mail of Dec 3, 1:30 AM MT; game-plan/STORES.md l.935)",
-   "state": "MEASURED red: 7 of the text file's 799 strings name a key, a mouse, a tab or a browser, and 0 have a touch or app wording beside them; the text file is closed to this package until T21 LANDED",
+   "owner": "K1, with G for the store build's use of it",
+   "state": "MEASURED green: each of the 7 strings of the text file that name a key, a mouse, a tab or a browser has the store build's holding beside it, read from the plan by script (1 the plan's words, 1 a PROPOSAL that waits for Brandon's picture, 1 not shown in an app, 4 shown only while the device they name is attached). PICK: kept in a made file beside the doorways, not in src/data/text.json, which is made from the plan's text file; no build reads it yet",
    "proof": [
-    "node src/app/doorways/touch-wordings.mjs (the list, by script; no test stands yet)"
+    "tests/doorways/app-wordings.test.ts (M12.16)",
+    "src/app/doorways/app-wordings.json (made by node src/app/doorways/touch-wordings.mjs --write; --check says whether it is current)"
    ]
   },
   {
