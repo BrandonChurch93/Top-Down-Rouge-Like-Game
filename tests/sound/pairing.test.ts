@@ -10,7 +10,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossAttackCards, kitCards, levels, soundCues, soundTriggers } from '../../src/data/index';
 import { ANY, KEY_JOIN, TRIGGERS } from '../../src/sound/triggers';
-import { AHEAD_FILE, ROOT, aheadOf, makePairing, textOf } from './gen/pairing-gen';
+import { AHEAD_FILE, ROOT, aheadOf, bossAttacks, makePairing, textOf } from './gen/pairing-gen';
 
 const made = makePairing();
 const ahead = aheadOf(made, soundTriggers.cues);
@@ -79,5 +79,20 @@ describe('the pairing of every sound cue with what fires it', () => {
       + `${strange.length} name no attack of the data${strange.length > 0 ? `: ${strange.map((line) => `${line.cue} "${line.attack}"`).join(', ')}` : ''}`);
     expect(lines.length).toBeGreaterThan(0);
     expect(strange).toEqual([]);
+  });
+
+  it('names for a boss only an attack that boss owns', () => {
+    // A giant's move is its own card ("Giant Hook"), not its regular's ("Hook"), and a kit card is its own role's:
+    // the name alone being a name of the data (the proof above) does not say so.
+    const own = bossAttacks();
+    const lines = Object.entries(made.pairing).flatMap(([cue, pairs]) => pairs.filter((p) => p.trigger === 'attackBeat')
+      .map((p) => ({ cue, body: p.key.split(KEY_JOIN)[0]!, attack: p.key.split(KEY_JOIN)[1]! }))).filter((line) => own[line.body] !== undefined);
+    const strange = lines.filter((line) => line.attack !== ANY && !own[line.body]!.includes(line.attack));
+    console.log(`SOUND bosses' attacks: ${Object.keys(own).length} bosses; ${lines.length} lines of attackBeat name one of them, `
+      + `${strange.length} with an attack that boss does not own; ${made.notOwned.length} such lines not made, in the rows of several bodies or attacks `
+      + `${[...new Set(made.notOwned.map((line) => line.cue))].join(', ')}`);
+    expect(lines.length).toBeGreaterThan(0);
+    expect(strange.map((line) => `${line.cue} ${line.body} ${line.attack}`)).toEqual([]);
+    for (const line of made.notOwned) expect(made.pairing[line.cue]!.length, line.cue).toBeGreaterThan(0);
   });
 });

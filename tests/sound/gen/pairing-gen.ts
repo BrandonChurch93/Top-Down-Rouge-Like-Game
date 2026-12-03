@@ -33,6 +33,8 @@ export interface Made {
   unresolved: { cue: string; thing: string }[];
   /** A cue whose moment the reader could not tell from its words: paired to its family's trigger with the beat `other`. */
   loose: string[];
+  /** A line of a row of several bodies or several attacks that names an attack its boss does not own: not made. */
+  notOwned: { cue: string; key: string }[];
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -205,6 +207,32 @@ const BOSS_ATTACK_NAMES = new Set<string>([
 ]);
 
 /**
+ * The attacks each boss owns, by its body's id, as the data's attack cards say it (src/data/attack-cards.json,
+ * `bosses`): its kit cards and the attack added to a giant by their names, the move a giant inherits by its card's
+ * name, its signature (src/data/levels.json, the words before the colon of the cell), and the rule of its land (a
+ * behaviour card of its land: "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"; ENEMIES-bosses.md l.612).
+ */
+export function bossAttacks(): Record<string, string[]> {
+  const out: Record<string, string[]> = {};
+  for (const boss of bossAttackCards()) {
+    const land = levels.find((l) => l.code === boss.land);
+    const body = land ? bodyOf(boss.name, land.number) : undefined;
+    if (!land || !body) throw new Error(`"${boss.name}" of ${boss.land} is no body of the Bestiary`);
+    const signature = land.bosses.find((b) => b['Name']?.raw.replace(/\s*\(.*$/, '') === boss.name)?.['Signature']?.raw.split(':')[0]!.trim();
+    // A kit card goes by the kit's name in every land (src/sim/boss/marksman.ts: `name: kitCard('M1').name`), not by
+    // the name the land's card gives it ("Marsh Jar Toss" is Bo1, `Keg Lob`).
+    const nameOf = (attack: (typeof boss.attacks)[number]) => (attack.kind === 'inherited' ? attack.card?.split(', ')[0]
+      : attack.kitCard !== undefined && attack.kitCard in kitCards ? kitCards[attack.kitCard as keyof typeof kitCards].name : attack.name);
+    out[body.id] = [...new Set([
+      ...boss.attacks.map(nameOf).filter((name): name is string => !!name),
+      ...(signature ? [signature] : []),
+      ...BEHAVIOUR_CARDS.filter((card) => card.who.startsWith(`${boss.land} `)).map((card) => card.name),
+    ])];
+  }
+  return out;
+}
+
+/**
  * The attacks a boss cue's words name after "tell of", "strike of": kit cards by their codes and the moves a giant
  * inherits, else a signature by its name, else the words themselves.
  */
@@ -350,6 +378,8 @@ export function makePairing(): Made {
   const unresolved: Made['unresolved'] = [];
   const loose: string[] = [];
   const failed: string[] = [];
+  const notOwned: Made['notOwned'] = [];
+  const own = bossAttacks();
   const pairing: Record<string, Pair[]> = {};
 
   const lords = levels.filter((l) => l.lord).map((l) => ({ land: l.number, name: l.lord!.name, body: bodyOf(l.lord!.name, l.number), attacks: l.lord!.attacks }));
@@ -597,10 +627,22 @@ export function makePairing(): Made {
       continue;
     }
     for (const p of out) if (!(p.trigger in TRIGGERS)) throw new Error(`${id}: "${p.trigger}" is no trigger of src/sound/triggers.ts`);
+    // A row of several bodies and several attacks ("strike of an inherited Hook or Shield Shove", the family
+    // swing_wood) is every body with every attack: a line whose body is a boss that does not own the attack (the
+    // data's attack cards) can never fire and is not made. A row that would keep no line keeps them all.
+    const owned = out.filter((p) => {
+      if (p.trigger !== 'attackBeat') return true;
+      const [body, attack] = p.key.split(KEY_JOIN);
+      return own[body!] === undefined || attack === ANY || own[body!]!.includes(attack!);
+    });
+    if (owned.length > 0 && owned.length < out.length) {
+      for (const p of out) if (!owned.includes(p)) notOwned.push({ cue: id, key: p.key });
+      out = owned;
+    }
     pairing[id] = out;
   }
   if (failed.length > 0) throw new Error(`The reader pairs ${failed.length} cues with nothing:\n${failed.join('\n')}`);
-  return { pairing, unresolved, loose };
+  return { pairing, unresolved, loose, notOwned };
 }
 
 const same = (a: readonly Pair[], b: readonly { trigger: string; key: string }[] | undefined): boolean =>
