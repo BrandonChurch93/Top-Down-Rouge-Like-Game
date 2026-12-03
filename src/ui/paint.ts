@@ -22,10 +22,10 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { AlphaMask, Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, BufferImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
+import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -252,6 +252,102 @@ export class Shaped extends Container {
   }
 }
 
+/** A band of a fade's mask: its box, and how much of the row shows at its left and at its right edge (0 none, 1 all). */
+export interface Band { rect: Rect; from: number; to: number }
+
+/**
+ * The bands of the mask of a row that fades at its window's sides (src/ui/compose.ts, `Fade`; research/round7/
+ * compose/SCHEMA.md l.627: "the row is clear at the window's edge and whole at that width inward, in a straight
+ * ramp"): the ramp at the left, the whole middle, the ramp at the right, from `top` down `height`. A side with no
+ * fade has no band; two fades wider than the window between them meet in its middle.
+ */
+export function fadeBands(fade: Fade, top: number, height: number): Band[] {
+  const { x, width } = fade.rect;
+  const asked = Math.max(0, fade.left) + Math.max(0, fade.right);
+  const fit = asked > width && asked > 0 ? width / asked : 1;
+  const left = Math.max(0, fade.left) * fit;
+  const right = Math.max(0, fade.right) * fit;
+  const bands: Band[] = [];
+  if (left > 0) bands.push({ rect: { x, y: top, width: left, height }, from: 0, to: 1 });
+  if (width - left - right > 0) bands.push({ rect: { x: x + left, y: top, width: width - left - right, height }, from: 1, to: 1 });
+  if (right > 0) bands.push({ rect: { x: x + width - right, y: top, width: right, height }, from: 1, to: 0 });
+  return bands;
+}
+
+/** The mask's two inks: none of the row shows under the first, all of it under the second (Pixi's mask reads the red). */
+const CLEAR = 0x000000;
+const WHOLE = 0xffffff;
+const inkOf = (share: number): number => (share > 0 ? WHOLE : CLEAR);
+const bytesOf = (ink: number): number[] => [(ink >> 16) & 0xff, (ink >> 8) & 0xff, ink & 0xff, 0xff];
+
+/**
+ * The two ramps of a mask, as pictures: one row of three dots (clear, whole, clear), and of it the stretch from the
+ * middle of a dot to the middle of the next. Stretched over a band, the picture's own smoothing is the straight
+ * ramp from the one ink to the other, edge to edge. Made of bytes, so it asks no canvas; one for every mask.
+ */
+let rampPictures: { rise: Texture; fall: Texture } | null = null;
+function rampsOf(): { rise: Texture; fall: Texture } {
+  if (rampPictures === null) {
+    const dots = [CLEAR, WHOLE, CLEAR];
+    const source = new BufferImageSource({ resource: new Uint8Array(dots.flatMap(bytesOf)), width: dots.length, height: 1, scaleMode: 'linear', addressMode: 'clamp-to-edge' });
+    const half = 1 / 2;
+    rampPictures = { rise: new Texture({ source, frame: new Rectangle(half, 0, 1, 1) }), fall: new Texture({ source, frame: new Rectangle(1 + half, 0, 1, 1) }) };
+  }
+  return rampPictures;
+}
+
+/**
+ * The holder of the things one window keeps of a row that fades at its sides (`Item.fade`, the same object on each
+ * of them): one mask a window. The things are drawn as they would be without it, each cut word or mark in its own
+ * `Cut`; the mask is the holder's last child (`ramp`), a piece a band of `bands`, and is laid on the holder by its light
+ * (`by`), so nothing is laid over the ground and what lies under the row shows through as it is.
+ * With a window that cuts sideways only, "what hangs out over and under the window (a ring, a glow) stays whole
+ * there and fades with the row at the sides" (the same line): the mask is as high as the things it holds and the
+ * window, and as much again of the window's height over and under them.
+ * PICK (research/round7/compose/SCHEMA.md l.627 names no reach for what hangs out): the window's own height over
+ * and under the things' boxes, for a shadow or a glow the painter lays past a box. Pixi draws the mask into a
+ * picture of its own size on every frame, so it is not made as high as the page.
+ */
+export class Faded extends Container {
+  readonly ramp = new Container();
+  readonly by: AlphaMask;
+  bands: Band[] = [];
+  private top: number;
+  private bottom: number;
+  constructor(readonly fade: Fade) {
+    super();
+    this.top = fade.rect.y;
+    this.bottom = fade.rect.y + fade.rect.height;
+    this.by = new AlphaMask({ mask: this.ramp });
+  }
+  /** One more thing of the row is held: the mask reaches as far up and down as its box. */
+  keep(item: Item): void {
+    this.top = Math.min(this.top, item.rect.y);
+    this.bottom = Math.max(this.bottom, item.rect.y + item.rect.height);
+  }
+  /** The mask laid, after the last thing of the row. */
+  close(): void {
+    const reach = this.fade.rect.height;
+    this.bands = fadeBands(this.fade, this.top - reach, this.bottom - this.top + reach + reach);
+    for (const band of this.bands) {
+      const { x, y, width, height } = band.rect;
+      if (band.from === band.to) { this.ramp.addChild(new Graphics().rect(x, y, width, height).fill(inkOf(band.from))); continue; }
+      const ramp = new Sprite(band.from < band.to ? rampsOf().rise : rampsOf().fall);
+      ramp.position.set(x, y);
+      ramp.width = width;
+      ramp.height = height;
+      this.ramp.addChild(ramp);
+    }
+    this.addChild(this.ramp);
+    this.addEffect(this.by);
+  }
+}
+
+/** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
+export function laidOf(root: Container): Container[] {
+  return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -290,11 +386,14 @@ export class ScreenPainter {
         // A holder (a part in a state, a mirrored part, a fill in its well) is let go with what it holds; no word lies in one.
       } else child.destroy({ children: true });
     };
-    for (const child of this.root.removeChildren()) {
+    const free = (child: Container): void => {
       // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
       if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
+      // So do the words of a row that fades, and the row's cut words: its holder and the holder's mask are let go.
+      if (child instanceof Faded) { child.removeEffect(child.by); for (const inner of child.removeChildren()) free(inner); }
       put(child);
-    }
+    };
+    for (const child of this.root.removeChildren()) free(child);
     this.used.clear();
     if (composed === null) { this.drain(); return; }
     this.lay(composed.items);
@@ -309,20 +408,33 @@ export class ScreenPainter {
 
   /**
    * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
-   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`).
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`). The items that follow
+   * one another with one window's `fade` are laid so in that window's holder (`Faded`), under its one mask.
    */
   private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
+    let into: Container = this.root;
+    let row: Faded | null = null;
+    const turn = (fade: Fade | undefined): void => {
+      if ((row?.fade ?? undefined) === fade) return;
+      if (row !== null) row.close();
+      row = fade === undefined ? null : new Faded(fade);
+      if (row !== null) this.root.addChild(row);
+      into = row ?? this.root;
+      g = null;
+    };
     const add = (item: Item, made: readonly Container[]): void => {
       g = null;
       const shape = item.kind !== 'text' ? this.wellOver(item) : null;
       const inWell = shape !== null ? [new Shaped(shape, made)] : made;
       const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, inWell)] : inWell;
-      if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
-      else for (const one of drawn) this.root.addChild(one);
+      if (item.clip !== undefined) into.addChild(new Cut(item.clip, drawn));
+      else for (const one of drawn) into.addChild(one);
     };
     for (let i = 0; i < items.length; i += 1) {
       const item = items[i]!;
+      turn(item.fade);
+      (row as Faded | null)?.keep(item);
       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
@@ -335,9 +447,10 @@ export class ScreenPainter {
         add(item, [own]);
         continue;
       }
-      if (g === null) { g = new Graphics(); this.root.addChild(g); }
+      if (g === null) { g = new Graphics(); into.addChild(g); }
       shape(g, item);
     }
+    turn(undefined);
   }
 
   /**
