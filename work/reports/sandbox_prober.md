@@ -2,6 +2,37 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 4:22 AM MT: the two reds between PACKS and the door (trial t25)
+
+Read on origin/trial/t25 bfaa6d7b in a scratch worktree (read only, removed). MEASURED there: tests/packs and
+tests/doorways, 9 files, 60 tests, 2 failed. The lead's trial stopped at the first; the second is news.
+
+1. `packs_card_opens_page_only` (tests/packs/states.test.ts). What it does: on each of the four shapes, for each of
+   the three sample packs, it composes the list at rest, wants the pack's card to take a press, presses it and
+   wants the pack's page with no call `buy`. What it sees with the door: on the iPad and both phones the third
+   card (`sample_long`) lies below the foot of the list at rest (iPad: 244 of its 732 px in the window), and the
+   screens' new rule of 8f9e07fb (src/ui/compose.ts, `IN_SIGHT`: a control more than half out of its list's
+   window takes no press) turns it off; with the list moved to its end the card is on (MEASURED on all three).
+   Verdict: PACKS.md section 4 ("A card opens the pack's page. It never starts a purchase.") is NOT broken; the
+   test leaned on a thing no line says, a press on a card that is out of sight. MINE, mended: the test moves the
+   list (compose's own `scroll`, never past the list's end) until the card stands in the window, then wants it
+   on, wants the press point inside the list's window, presses, and wants the page and no `buy`. No assertion
+   is loosened; one is added. MEASURED: passes on my tree (the composer before the rule) and on t25's tree.
+2. `M12.5: packs_off_build_holds_no_purchase_code` (tests/packs/off-build.test.ts): 51 faults, all of one kind:
+   `src/ui/layouts/settings/packs_*.json holds menu.settings.restore`. The door's commit 8f9e07fb carried the
+   composed Settings folder whole into src/ui/layouts/settings/, with its five `packs_` moments (from_pause,
+   from_pause_reason, restore_answer, restore_running, save: 51 files). src/ui/layouts.ts takes every file of
+   src/ui/layouts/ into every build (`import.meta.glob('./layouts/*/*.json')`), so the showcase build would hold
+   the Settings row. Verdict: PACKS.md section 2 l.58 (a build with `packs` off holds no "Settings row
+   `RESTORE PURCHASES`") IS broken by the carry; the mend is G's: its carry leaves the `packs_` moments of
+   `settings` out of src/ui/layouts/, as it does for `main_menu`. MEASURED on t25's tree with the 51 removed:
+   M12.5 passes. My part, done: src/packs/carry.mjs now carries those 51 into src/packs/layouts/settings/
+   (384 layouts in the MANIFEST; byte for byte the files G carried), where only a build with `packs` on takes
+   them; `loadPackLayout('settings', moment, family, textPct)` of src/packs/layouts.ts reads them. NOT DONE: a
+   call of the seam that hands the Settings binder that layout (offered to G and G2; my pick below).
+MEASURED on my tree after both: tests/packs and tests/doorways, 10 files, 62 tests passed; tsc exit 0. The whole
+npm test was not run (the lead's word of 4:17 AM MT: the trial needs the cores).
+
 ## Dec 3, 2026, 3:59 AM MT: the wiring's answers; a pack thing in a save
 
 No rev mailed: PACKS dfeb0609 stands in trial t24; the next mail is the merge of T24.
