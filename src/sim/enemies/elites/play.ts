@@ -2,7 +2,7 @@
 // hand of the enemies' module. The module keeps the body (its place and motion between attacks, the push, the
 // guard, the freeze, the leaving) and calls this hand once a tick for a body it plays; the hand chooses a card
 // by its "When", runs its acts (tell, strike, pause), lays its marks as hazards and moves the shapes that move.
-// Between cards the body is the module's, but for the five elites whose section names a band (keepBand below).
+// Between cards the body is the module's, but where the hand keeps its distance to the rider (keepBand below).
 //
 // Its own state is one bag under `enemy.ai.elite` (PICK, agreed with the module's owner on Dec 3, 2026: the
 // module's keys of ../frame.ts CardKeys are written beside it, so its guard, push share and crowd read the body
@@ -15,7 +15,7 @@ import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked } from '../hand';
 import { births, cardsOfElite } from './cards';
 import type { Act, Card, Lock, Look, Mark, Motion } from './cards';
-import { eliteBand, eliteGait } from './reads';
+import { eliteBand, eliteGait, eliteHas, eliteNumber } from './reads';
 import type { EliteBand } from './reads';
 
 /** A hazard of this hand that still runs: its id, its group, its cast and the tick it ends. */
@@ -58,6 +58,8 @@ export interface EliteBag {
   refreshAt: number;
   /** The zone a rally planted (Solar Standard, l.275): its place, its reach, its end, its count; null when none stands. */
   zone: Zone | null;
+  /** Between cards: he is backing off from the rider (keepBand), until he is clear again. */
+  back: boolean;
 }
 
 interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean }
@@ -102,7 +104,7 @@ export function bagOf(e: Enemy, cards: number): EliteBag {
     bag = {
       cds: Array.from({ length: cards }, () => 0), card: -1, act: 0, st: 'idle', until: 0, start: 0, lock: null, first: -1,
       cast: 0, halt: 0, hz: [], landed: [], later: [], spots: [], adds: [], guard: 'up', left: [],
-      rallied: [], rallyUntil: 0, refreshAt: -1, zone: null,
+      rallied: [], rallyUntil: 0, refreshAt: -1, zone: null, back: false,
     };
     e.ai['elite'] = bag as unknown as JsonObject;
   }
@@ -430,8 +432,16 @@ function recover(e: Enemy, host: Host, bag: EliteBag, card: Card, from: number):
   e.vel = { x: 0, y: 0 };
 }
 
-/** What an elite does between his cards: his band, the gait he backs off at, and whether the band is his cooldown's alone. */
-interface Keep { band: EliteBand; gait: Gait; idle: boolean }
+/**
+ * THE ONE SWITCH of the rule the plan does not write (the lead's ruling of Dec 3, 2026, 3:32 AM MT; it is the
+ * manager's to keep or to strike): an elite whose section names NO band backs off to the least range of
+ * the first card of his that is ready and names one (`keepClear` below). On by this hand's pick; off, such a body is the module's
+ * between its cards and nothing else moves. A test holds each side (tests/sim/enemies/elites/bands.test.ts).
+ */
+export const switches = { backOffToLeastRange: true };
+
+/** What an elite does between his cards: his band or none, the gait he backs off at, and whether the band is his cooldown's alone. */
+interface Keep { band: EliteBand | null; gait: Gait; idle: boolean }
 const keeps = new Map<DataId, Keep | null>();
 const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
 /** "Retreats along `RitualBand` 2.60 to 4.40 L when both moves are on cooldown" (l.67): the one elite whose band is his cooldown's alone. */
@@ -442,52 +452,123 @@ function keepOf(e: Enemy): Keep | null {
   if (keep === undefined) {
     keep = null;
     const name = bodyOf(e.body)?.name;
-    const band = name === undefined ? null : eliteBand(name);
-    if (name !== undefined && band) {
+    if (name !== undefined) {
       const gait = GAITS.find((g) => g === eliteGait(name));
       if (!gait) throw new Error(`The roster names no gait of "${name}"`);
-      keep = { band, gait, idle: ON_COOLDOWN.includes(name) };
+      keep = { band: eliteBand(name), gait, idle: ON_COOLDOWN.includes(name) };
     }
     keeps.set(e.body, keep);
   }
   return keep;
 }
 
+/** The least range a card names ("Rider within 1.20 to 3.40 L": `rangeFrom_L`), kept once read; null when it names none. */
+const leasts = new Map<string, number | null>();
+function leastOf(card: Card): number | null {
+  let least = leasts.get(card.heading);
+  if (least === undefined) {
+    least = eliteHas(card.heading, 'rangeFrom_L') ? eliteNumber(card.heading, 'rangeFrom_L') : null;
+    leasts.set(card.heading, least);
+  }
+  return least;
+}
+
+/** True for a card whose cooldown is over and of which nothing is in play: it starts when its "When" holds. */
+function ready(state: State, e: Enemy, bag: EliteBag, cards: Card[], at: number): boolean {
+  return state.clock.tick >= (bag.cds[at] ?? 0) && !inPlay(state, e, bag, at, cards[at]!);
+}
+
 /**
- * Between his cards (none under way, none begun on this tick) an elite whose section names a band keeps it
- * (ENEMIES-elites.md l.67, l.133, l.265, l.331, l.465). Beyond its far edge the module's pursuit brings him
- * in ('free'). In it he stands and faces the rider. Nearer than where he backs off he steps directly away at
- * his own gait under the solids' rule (host.step). Ruled with the module's owner on Dec 3, 2026, 3:07 AM MT:
- * the hand moves the body and says 'busy'; the module's separation and the solids still act on it after.
+ * Between his cards (none under way, none begun on this tick) the hand keeps an elite's distance to the
+ * rider; ruled with the module's owner on Dec 3, 2026, 3:07 AM MT: the hand moves the body by `host.step` at
+ * `host.stride` of his own gait and says 'busy', the module's separation and the solids still act on it
+ * after, and where the hand says 'free' the module's pursuit takes him.
+ *
+ * THE BAND (ENEMIES-elites.md l.67, l.133, l.265, l.331, l.465), for the five whose section names one: beyond
+ * its far edge 'free'; in it he stands and faces the rider; nearer than where he backs off he steps directly
+ * away until he is in the band again.
  * PICK (l.133, l.265, l.465 "Holds" a band and name no distance he backs off at): the band's near edge, as
- * the Summoner's (ENEMIES-behaviours.md l.362). l.331 names it ("inside 2.00 L"). To undo: `retreat` of
- * eliteBand in ./reads.ts.
+ * the Summoner's (ENEMIES-behaviours.md l.362). To undo: `retreat` of eliteBand in ./reads.ts.
+ * A READING, the lead's ruling of Dec 3, 2026, 3:32 AM MT, gone to the manager (l.331 "Holds `RitualBand`
+ * 3.00 to 5.00 L; retreats at Slow if rider closes inside 2.00 L" against l.338, her Crystal Hail Fan's
+ * "Rider within 2.20 to 5.00 L"): the Blizzard Caller's retreat begins inside 2.00 L and ends at the band's
+ * near edge, 3.00 L; between the two she stands unless she is on her way back. Were the retreat to end at
+ * 2.00 L, a rider who stands there would never be in the Fan's range (MEASURED so at rev ef46f02).
  * PICK (l.67 has the Houndmaster keep his band "when both moves are on cooldown" and says nothing of a move
  * that is ready and cannot start, as the Lash of a rider nearer than its least range): nearer than the band
  * he backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
  * ('free'), so that he closes to the Lash's range. To undo: the `idle` line below.
+ *
+ * NO BAND, the other eleven: `keepClear`, behind `switches.backOffToLeastRange`.
  * NOT BUILT: "while staying near her planted standard" (l.265: the tether of l.275 and l.276 is not named in
- * the data).
+ * the data on main).
  */
 function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): HandSays {
   const keep = keepOf(e);
   if (!keep) return 'free';
   const d = dist(e.pos, state.rider.pos);
-  if (d > keep.band.to) return 'free';
+  // Where the backing off begins, where it ends, and whether the module takes him once he is clear.
+  let begin: number;
+  let end: number;
+  let pursues: boolean;
+  if (keep.band) {
+    if (d > keep.band.to) {
+      bag.back = false;
+      return 'free';
+    }
+    begin = keep.band.retreat;
+    end = keep.band.from;
+    pursues = keep.idle && cards.some((_, at) => ready(state, e, bag, cards, at));
+  } else {
+    const least = switches.backOffToLeastRange ? keepClear(state, e, bag, cards) : null;
+    if (least === null) {
+      bag.back = false;
+      return 'free';
+    }
+    begin = least;
+    end = least;
+    pursues = true;
+  }
+  if (d >= end) bag.back = false;
+  else if (d < begin) bag.back = true;
   const k = keys(e);
-  if (d >= keep.band.retreat) {
-    if (keep.idle && cards.some((_, at) => state.clock.tick >= (bag.cds[at] ?? 0))) return 'free';
-    e.vel = { x: 0, y: 0 };
+  if (bag.back) {
+    const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
+    const len = host.stride(e, keep.gait);
+    const went = host.step(e, away.x * len, away.y * len);
+    const hz = ctx.data.stepHz;
+    e.vel = { x: away.x * len * went * hz, y: away.y * len * went * hz };
     faceRider(state, e);
     return 'busy';
   }
-  const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
-  const len = host.stride(e, keep.gait);
-  const went = host.step(e, away.x * len, away.y * len);
-  const hz = ctx.data.stepHz;
-  e.vel = { x: away.x * len * went * hz, y: away.y * len * went * hz };
+  // Clear of the rider. Where the module's pursuit takes him it does so from a stride past the edge on: on
+  // the edge itself he stands, or a move that is ready and held (the land's WarningBudget is full) would
+  // have him step in and out of it tick by tick.
+  if (pursues && d >= begin + host.stride(e, keep.gait)) return 'free';
+  e.vel = { x: 0, y: 0 };
   faceRider(state, e);
   return 'busy';
+}
+
+/**
+ * The rule behind `switches.backOffToLeastRange`, for an elite whose section names no band: the least range
+ * of the first of his cards, in the plan's order, that is ready and names one; null when none does (he is
+ * the module's). The first, not the nearest: the hand tries the cards in that order, and a second card may
+ * wait for the first's cooldown (the Horn-Toss Fissure's 1.00 L behind the Lance-Charge's 1.30 L, l.240, l.251).
+ * PICK, A RULE THE PLAN DOES NOT WRITE (the "Class words" of the eleven, l.35, l.101, l.167, l.199, l.233,
+ * l.299, l.365, l.397, l.432, l.500, l.533, name no band and no approach distance; the first card of nine of
+ * them asks the rider no nearer than a least range, as "Rider within 1.10 to 3.00 L", l.108): MEASURED at
+ * rev ef46f02 in the real module, the pursuit brings such a body to 0.00 L of a rider who stands, inside
+ * that least range, and he then lays no card. So nearer than the least range of that card he steps
+ * directly away at his own gait until he is at it, and from there the card starts by its own "When".
+ * With no such card ready he is the module's, body contact and all. To undo: the switch.
+ */
+function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number | null {
+  for (let at = 0; at < cards.length; at++) {
+    const from = leastOf(cards[at]!);
+    if (from !== null && ready(state, e, bag, cards, at)) return from;
+  }
+  return null;
 }
 
 export const elites: Hand = {
