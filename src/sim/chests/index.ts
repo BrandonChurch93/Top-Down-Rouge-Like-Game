@@ -242,8 +242,10 @@ function open(state: State, ctx: Ctx, chestId: number): void {
   // Exact-rules D7: the reveal plays first, from the first chest too; Quick Chests opens at the decision.
   // Quick Chests is the player's option as it stands at this touch (GAME-PLAN-settings.md l.18: every setting
   // takes effect without restarting a run): what the start gave (RunStart.options) or the last input `options`,
-  // and the data's default quick_chests only when the run gave none. Read once, here: a chest already open
-  // keeps the stage it opened on, a change holds from the next chest on.
+  // and the data's default quick_chests only when the run gave none.
+  // PICK (GAME-PLAN-settings.md l.18 says "immediately" and exact-rules D7 l.59 names no chest already open): the
+  // option is read once, here, so a chest already open keeps the stage it opened on and a change holds from the
+  // next chest on (the lead's order of Dec 2, 2026, 8:51 PM MT, point 13).
   const reveal = !optionOn(state, ctx.data, 'quickChests');
   state.run.overlay = {
     kind: 'chest', chestId, stage: reveal ? 'reveal' : decisionOf(recipes.length), count,
