@@ -3,13 +3,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook } from '../../../src/world/marks/numbers';
-import { ENTRY_LOOK, GOING_LOOK, arena, going, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
+import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { health, number } from '../../../src/world/marks/field';
 import { count, grid, inPart, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
@@ -355,22 +356,12 @@ describe('the rows', () => {
     expect(gone.parts).toEqual([]);
   });
 
-  it('the scene\'s ring is a neutral line that grows and fades', () => {
-    const at = (t: number): Part[] => {
-      const rec = recorder(1 / 32);
-      ring(item('ring', { look: 'riderHit', size: 1, t }), rec.sink);
-      return rec.parts;
-    };
-    for (const p of at(0.2)) expect(danger.has(p.colour)).toBe(false);
-    expect(at(0.2)[0]!.alpha).toBeCloseTo(0.8, 10);
-    expect(at(1)).toEqual([]);
-    expect(count(at(0.2), 0, 0)).toBe(0);
-  });
-
   it('registers its rows through the seam, and a second call changes nothing', () => {
     const seen: string[] = [];
     expect(installMarks((kind, look, form) => { seen.push(`${kind}|${look}|${form}`); })).toBe(MARK_ROWS.length);
-    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|riderHit|*', 'ring|going|*']);
+    expect(seen).toEqual(['hazard|*|*', 'warning|*|*', 'arena|*|*', 'ring|going|*', 'ring|coming|*']);
+    // The ring of a hit on the rider is no row of this part since MARKS 13 (index.ts, MARK_ROWS).
+    expect(seen.join(' ')).not.toContain('riderHit');
     try {
       installMarks();
       installMarks();
@@ -411,12 +402,12 @@ describe('the scene\'s words of a mark', () => {
     }
   });
 
-  it('R28: a neutral cue, the boss\'s ring and the scene\'s ring lay no wash', () => {
+  it('R28: a neutral cue, a solid\'s bracket and the boss\'s ring lay no wash', () => {
     const rec = recorder(1 / 32);
     const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } } as WorldSink;
     warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: 0.5 }), sink);
     arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), sink);
-    ring(item('ring', { look: 'riderHit', size: 1, t: 0.2 }), sink);
+    warning(item('warning', { look: SOLID_LOOK, shape: 'capsule', form: 'tell', t: 0.3, x: 0, y: 0, x2: 1, y2: 0, size: 0.3 }), sink);
     expect(rec.parts.length).toBeGreaterThan(3);
   });
 
@@ -633,12 +624,16 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
+      const caught = painterFaults().length;
       for (const [l, form] of cases) {
-        const it0 = item(kind, { ...geometry, look: l, form });
+        // A solid's mark and a neutral's say their geometry in `shape` (the scene's model.ts): asked here as the ridge's, a lane.
+        const it0 = item(kind, { ...geometry, look: l, form, ...(l === SOLID_LOOK || l === NEUTRAL_LOOK ? { shape: 'capsule' } : {}) });
         const rec = recorder(1 / 32);
         expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
         expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
         expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
+        // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
+        expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
         if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
@@ -730,7 +725,7 @@ describe('the gold cue of an elite going off', () => {
   it('is the painter of the row for both of the elites\' forms, and of no other look of the row', () => {
     try {
       installMarks();
-      for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(going);
+      for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       expect(lookFor('ring', 'heal', 'elite')).toBeNull();
     } finally {
       for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
@@ -810,5 +805,198 @@ describe('the gold cue of an elite going off', () => {
       expect(big[i]!.sy).toBe(p.sy);
       expect(big[i]!.sx).toBeGreaterThan(p.sx);
     });
+  });
+});
+
+// The gold edge cue of an elite that comes back after a middle boss (the row `ring`, the look `coming`;
+// game-plan/ENEMIES-bosses.md l.71 "each through the screen edge nearest where it left with an edge cue";
+// ENEMIES-elites.md l.19 "with a gold edge cue"; the scene's mail of Dec 3, 2026, 10:21 AM MT).
+describe('the gold edge cue of an elite coming back', () => {
+  const rim = eliteRim();
+  const view = { w: 24, h: 13.5 };
+  const r = 0.5;
+  const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
+  const held = (x: number, y: number): [number, number] => [Math.min(view.w, Math.max(0, x)), Math.min(view.h, Math.max(0, y))];
+  /** The cue of an elite at a place, coming the way `angle`, as the scene lists it: the second place is his place held to the view. */
+  const cue = (x: number, y: number, angle: number, over: Partial<WorldItem> = {}): WorldItem => {
+    const [x2, y2] = held(x, y);
+    return item('ring', { look: COMING_LOOK, form: 'elite', x, y, x2, y2, size: r, angle, facing: 1, t: 0, ...over });
+  };
+  const laid = (it: WorldItem, by: WorldPainter = coming, now?: number) => {
+    const rec = recorder(1 / 32, now);
+    by(it, rec.sink);
+    return rec.parts;
+  };
+  const corners = (p: Part): [number, number][] => ([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] as const).map(([a, b]) => [
+    p.x + Math.cos(p.rot) * a * p.sx - Math.sin(p.rot) * b * p.sy,
+    p.y + Math.sin(p.rot) * a * p.sx + Math.cos(p.rot) * b * p.sy,
+  ]);
+  // The four edges: where the rules set him down beyond it (the margin and his radius), and the way in.
+  const out = spawnMarginL() + r;
+  const edges: [string, number, number, number][] = [
+    ['left', -out, 6, 0],
+    ['right', view.w + out, 6, Math.PI],
+    ['top', 9, -out, Math.PI / 2],
+    ['bottom', 9, view.h + out, -Math.PI / 2],
+  ];
+
+  it('is the painter of the row for both of the elites\' forms, beside the going\'s', () => {
+    try {
+      installMarks();
+      for (const form of ['elite', 'namedElite']) {
+        expect(lookFor('ring', COMING_LOOK, form)).toBe(guarded('ring', coming));
+        expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
+      }
+    } finally {
+      for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
+    }
+  });
+
+  it('is the going\'s heads once he is inside the view: the same gold, the same dark, ahead of his body', () => {
+    for (const angle of [0, 0.7, Math.PI / 2, Math.PI, -Math.PI / 2, -2.1]) {
+      const it0 = cue(9, 6, angle);
+      const parts = laid(it0);
+      expect(parts).toEqual(laid(it0, going));
+      expect(parts.length).toBe(GOING.heads * 2 * 2);
+      expect(new Set(parts.map((p) => p.colour))).toEqual(new Set([rim.darkRgb, rim.goldRgb]));
+    }
+  });
+
+  it('lies wholly inside the edge he comes through while he is outside, the first head against it', () => {
+    for (const [name, x, y, angle] of edges) {
+      const it0 = cue(x, y, angle);
+      const parts = laid(it0);
+      expect(parts.length, name).toBe(GOING.heads * 2 * 2);
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      const [ex, ey] = held(x, y);
+      let hindmost = Infinity;
+      let furthest = -Infinity;
+      for (const p of parts) {
+        for (const [cx, cy] of corners(p)) {
+          expect(cx, name).toBeGreaterThan(-1e-9);
+          expect(cx, name).toBeLessThan(view.w + 1e-9);
+          expect(cy, name).toBeGreaterThan(-1e-9);
+          expect(cy, name).toBeLessThan(view.h + 1e-9);
+          const inward = (cx - ex) * ux + (cy - ey) * uy;
+          hindmost = Math.min(hindmost, inward);
+          furthest = Math.max(furthest, inward);
+        }
+      }
+      // The first head's hindmost paint is on the edge, or ahead of his body where that lies further in
+      // (through the bottom edge his painted body, which stands on his point, reaches into the view first).
+      const body = half - ((ex - x) * ux + (ey - (y - half)) * uy);
+      if (body > 0) {
+        expect(name).toBe('bottom');
+        expect(hindmost, name).toBeGreaterThan(body);
+        expect(hindmost, name).toBeLessThan(body + half / 4);
+      } else {
+        expect(hindmost, name).toBeCloseTo(0, 9);
+      }
+      // And no head is far from the edge: the last lies within two of his body's lengths of it.
+      expect(furthest, name).toBeLessThan(half * 4);
+      // The going's heads at the same place would lie outside the view, in part at least, through the top and the left.
+      if (name === 'top' || name === 'left') {
+        expect(laid(it0, going).some((p) => corners(p).some(([cx, cy]) => cx < 0 || cy < 0)), name).toBe(true);
+      }
+    }
+  });
+
+  it('moves without a jump as he comes in, and is steady in the share and in the moment', () => {
+    for (const [name, x, y, angle] of edges) {
+      const ux = Math.cos(angle);
+      const uy = Math.sin(angle);
+      let last: Part[] | null = null;
+      const step = out / 64;
+      for (let d = 0; d <= out * 2; d += step) {
+        const parts = laid(cue(x + ux * d, y + uy * d, angle));
+        if (last) parts.forEach((p, i) => expect(Math.hypot(p.x - last![i]!.x, p.y - last![i]!.y), name).toBeLessThan(step + 1e-9));
+        last = parts;
+      }
+      const base = laid(cue(x, y, angle, { t: 0 }), coming, 100);
+      expect(laid(cue(x, y, angle, { t: 0.6 }), coming, 100.5), name).toEqual(base);
+      expect(laid(cue(x, y, angle, { t: 1, form: 'namedElite' }), coming, 731), name).toEqual(base);
+    }
+    expect(laid(cue(9, 6, 0, { size: 0 }))).toEqual([]);
+  });
+
+  it('takes a second place that is no edge of his for none: the heads then lie ahead of his body', () => {
+    const far = (spawnMarginL() + r) * COMING.edgeReach;
+    // A list that hands no second place (0, 0) of an elite far from the ground's corner.
+    const none = item('ring', { look: COMING_LOOK, form: 'elite', x: 9, y: 6, size: r, angle: Math.PI, facing: 1, t: 0 });
+    expect(Math.hypot(none.x - none.x2, none.y - none.y2)).toBeGreaterThan(far);
+    expect(laid(none)).toEqual(laid(none, going));
+    // One step beyond the reach is none; one step inside it is his edge.
+    const beyond = cue(-far - 0.01, 6, 0);
+    expect(laid(beyond)).toEqual(laid(beyond, going));
+    const within = cue(-far + 0.01, 6, 0);
+    expect(laid(within)).not.toEqual(laid(within, going));
+  });
+});
+
+// A throw in a painter must never stop the picture (the lead's order, Dec 3, 2026, 9:51 AM MT): every row
+// this part registers is guarded (index.ts, `guarded`). Each case below is red without the guard.
+describe('a throw inside a painter of the marks never stops the picture', () => {
+  /** An item every reading of which throws: the worst a painter can be handed. */
+  const poisoned = (): WorldItem => new Proxy({} as WorldItem, { get: () => { throw new Error('a poisoned item'); } });
+
+  it('every row registered, of the marks and of the field, takes an item it cannot read and does not throw', () => {
+    const rows: [string, WorldPainter][] = [];
+    installMarks((kind, look, _form, painter) => { rows.push([`${kind} ${look}`, painter]); });
+    // The field's rows as they are registered, whether the pack's pictures are held or not.
+    rows.push(['number *', guarded('number', number)], ['health *', guarded('health', health)]);
+    expect(rows.length).toBe(MARK_ROWS.length + 2);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      for (const [name, painter] of rows) {
+        const rec = recorder(1 / 32, 100);
+        expect(() => painter(poisoned(), rec.sink), name).not.toThrow();
+        expect(rec.parts, name).toEqual([]);
+      }
+      // The bare painters do throw on it: the guard is what holds the picture.
+      for (const bare of [hazard, warning, arena, going, coming, number, health]) expect(() => bare(poisoned(), recorder(1 / 32).sink)).toThrow();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it('says a throw once, keeps it, and lays the plainest mark where the player must see the thing', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const before = painterFaults().length;
+      const breaks: WorldPainter = (it0, sink) => {
+        sink.add('disc', it0.x, it0.y, 1, 1, 0, 0x123456, 1);
+        throw new Error('a number of the plan is missing');
+      };
+      const at = { x: 3, y: 4, size: 2, look: 'circle.Heavy', form: 'tell', t: 0.5 };
+      for (const kind of ['hazard', 'warning', 'arena'] as const) {
+        const safe = guarded(kind, (it0, sink) => breaks(it0, sink));
+        expect(guarded(kind, breaks)).toBe(guarded(kind, breaks));
+        const rec = recorder(1 / 32, 100);
+        expect(() => { safe(item(kind, at), rec.sink); safe(item(kind, at), rec.sink); }).not.toThrow();
+        // What was laid before the throw stays; after it one line round the item's place at its size, each time.
+        expect(rec.parts.map((p) => p.shape)).toEqual(['disc', 'edge', 'disc', 'edge']);
+        expect(rec.parts[1]).toMatchObject({ shape: 'edge', x: 3, y: 4, sx: 2, sy: 2, colour: NEUTRAL.outer, alpha: 1 });
+        // No size, no line.
+        const none = recorder(1 / 32, 100);
+        safe(item(kind, { ...at, size: 0 }), none.sink);
+        expect(none.parts.map((p) => p.shape)).toEqual(['disc']);
+      }
+      // A thing the player need not see to be safe lays nothing in its place.
+      for (const kind of ['ring', 'number', 'health'] as const) {
+        const rec = recorder(1 / 32, 100);
+        guarded(kind, (it0, sink) => breaks(it0, sink))(item(kind, at), rec.sink);
+        expect(rec.parts.map((p) => p.shape)).toEqual(['disc']);
+      }
+      // Said once a row and a message, however often it is met.
+      const said = painterFaults().slice(before);
+      expect(said).toEqual(['hazard', 'warning', 'arena', 'ring', 'number', 'health'].map((k) => `${k}: a number of the plan is missing`));
+      expect(warn.mock.calls.length).toBe(said.length);
+      // A sink that throws too: still no throw.
+      const dead = { ...recorder(1 / 32).sink, add: () => { throw new Error('the sink is gone'); } } as WorldSink;
+      expect(() => guarded('hazard', hazard)(item('hazard', at), dead)).not.toThrow();
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

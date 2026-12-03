@@ -1,5 +1,5 @@
 // The Drowned Baron's six cards, one test a card and more, each from its warning to its strike and its
-// recovery (game-plan/ENEMIES-lords.md l.217 to l.275). What a test expects is the plan's own line
+// recovery (game-plan/ENEMIES-lords.md l.217 to l.281). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Enemy, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
@@ -423,6 +423,34 @@ describe('B4 Undertow Mooring', () => {
     const of = strikeTicks(f);
     expect(of).toBeLessThan(f.ctx.ticks(strikeS!));
     expect(Math.abs(of - (Math.max(...reach) * paceS! * f.data.stepHz) / paceL!)).toBeLessThanOrEqual(1);
+  });
+
+  it('is laid in straight pieces, none longer than its front is deep, their ends on the plan\'s curve (the pick of the pieces)', () => {
+    const f = baron();
+    const body = enter(f);
+    toPhase(f, 2);
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'B4' });
+    const aim = own(f).aim;
+    const foot = at(body.pos, aim, body.hurtRadius);
+    const span = (h: Hazard): number => (h.shape.kind === 'capsule' ? Math.hypot(h.shape.x1 - h.shape.x0, h.shape.y1 - h.shape.y0) : Infinity);
+    for (const [side, deg] of SIDES) {
+      const wake = ofSide(f, side).sort((x, y) => (x.own['piece'] as number) - (y.own['piece'] as number));
+      // The count is the plan's two measures, the wake's length over its front's depth, rounded up.
+      expect(wake.length).toBe(Math.ceil(over! / depth!));
+      expect(wake.map((h) => h.own['piece'])).toEqual(wake.map((_, i) => i));
+      const travel = wake[0]!.own['travel'] as number;
+      const inset = Math.min(wide! / 2, travel / 2);
+      wake.forEach((h, i) => {
+        expect(span(h)).toBeLessThanOrEqual(depth!);
+        // Each piece's two ends stand on the curve of constant curvature, the round ends inside the length.
+        const from = onWake(foot, aim, side, deg, inset + ((travel - 2 * inset) * i) / wake.length);
+        const to = onWake(foot, aim, side, deg, inset + ((travel - 2 * inset) * (i + 1)) / wake.length);
+        expect(h.shape).toMatchObject({ kind: 'capsule', r: wide! / 2 });
+        if (h.shape.kind !== 'capsule') return;
+        expect(Math.hypot(h.shape.x0 - from.x, h.shape.y0 - from.y)).toBeLessThan(NEAR);
+        expect(Math.hypot(h.shape.x1 - to.x, h.shape.y1 - to.y)).toBeLessThan(NEAR);
+      });
+    }
   });
 
   it('hurts a rider a front crosses, Heavy once; a rider in the pocket where it has opened goes unhurt', () => {

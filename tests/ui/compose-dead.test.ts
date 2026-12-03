@@ -4,6 +4,10 @@
 // `states.<state>.label`, whatever its style (research/round7/compose/SCHEMA.md l.265), and so does a child
 // marked `as_label` (l.59). The contrast asked is src/data/ui/rules.json's `contrast.disabled`, measured here
 // between the ink and the pixels of the kit's own dead plate under the word.
+// A dead plate whose file is no PNG (the kit's `button.disabled.run970` is a WebP, a byte copy of its original,
+// and the repo holds no reader of one) is not read here: it is named in a printed line as left to the kit's own
+// measure (tests/world/kit), and the PNG plates are read as before, at least one of them (the lead's ruling of
+// Dec 3, 2026, 1:19 PM MT).
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEAD_PLATE, DEAD_STATE, PAINTED_DEAD, compose, deadInk } from '../../src/ui/compose';
@@ -15,7 +19,7 @@ import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import rules from '../../src/data/ui/rules.json';
 import styles from '../../src/data/ui/styles.json';
-import { decodePng } from '../../tools/lib/png.mjs';
+import { decodePng, isPng } from '../../tools/lib/png.mjs';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
 const ASKED = rules.contrast.disabled;
@@ -51,12 +55,16 @@ describe('a dead control', () => {
     for (const state of LABELLED) expect(deadInk(state)).toEqual(ink);
     expect(ASKED).toBeGreaterThan(1);
     let plates = 0;
+    const left: string[] = [];
     for (const part of PAINTED_DEAD) {
       const hit = rowOf(COMMITTED, { part, pt: 1 });
       if (hit === null) continue; // a plate the kit has not landed yet
-      plates += 1;
       const row = hit.row as unknown as { file: string; size: [number, number]; caps?: [number, number] };
-      const picture = decodePng(new Uint8Array(readFileSync(new URL(`../../public/${addressOf(row.file)}`, import.meta.url)))) as { width: number; height: number; data: Uint8Array };
+      const bytes = new Uint8Array(readFileSync(new URL(`../../public/${addressOf(row.file)}`, import.meta.url)));
+      // No PNG: not decoded here (no reader of it in the repo); named below, left to the kit's own measure.
+      if (!isPng(bytes)) { left.push(`${part} (${row.file})`); continue; }
+      plates += 1;
+      const picture = decodePng(bytes) as { width: number; height: number; data: Uint8Array };
       // The run of the plate between its caps, where the word lies: its middle row of pixels, each one seen whole.
       const [capL, capR] = row.caps ?? [0, 0];
       const y = Math.floor(picture.height / 2);
@@ -70,6 +78,7 @@ describe('a dead control', () => {
       console.log(`compose-dead: ${part}: the dead ink on its plate's middle row, ${seen.length} pixels: least ${seen[0]!.toFixed(2)}, middle ${seen[Math.floor(seen.length / 2)]!.toFixed(2)}, most ${seen[seen.length - 1]!.toFixed(2)} to 1; asked ${ASKED}`);
       expect(seen[0], part).toBeGreaterThanOrEqual(ASKED);
     }
+    console.log(`compose-dead: ${plates} dead plates read as PNG; ${left.length} not a PNG, not read here, left to the kit's own measure${left.length > 0 ? `: ${left.join(', ')}` : ''}`);
     expect(plates).toBeGreaterThan(0);
   });
 
