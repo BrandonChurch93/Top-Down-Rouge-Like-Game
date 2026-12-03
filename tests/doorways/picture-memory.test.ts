@@ -96,7 +96,12 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(m.rows.filter((r) => r.group === MENUS).map((r) => r.file).sort()).toEqual([...marked].filter(([, hold]) => hold === MENUS).map(([file]) => file).sort());
     for (const r of m.rows) if (marked.get(r.file) === RUN) expect(r.group, r.file).toBe(BASE);
     const bytesOf = (group: string): number => m.groups.find((g) => g.group === group)!.bytes;
-    expect(m.peakBytes).toBe(bytesOf(BASE) + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
+    // The kept bytes (the lead's ruling of Dec 3, 2026, 3:30 PM MT): the menus' files as they lie under public/,
+    // byte for byte, and no other file's; they stand in the peak beside the base and the heaviest.
+    const lying = (file: string): number => readFileSync(resolve(root, SHIPS, file)).length;
+    for (const r of m.rows) expect(r.kept, r.file).toBe(r.group === MENUS ? lying(r.file) : 0);
+    expect(m.keptBytes).toBe(m.rows.filter((r) => r.group === MENUS).reduce((n, r) => n + lying(r.file), 0));
+    expect(m.peakBytes).toBe(bytesOf(BASE) + m.keptBytes + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
 
     // The sums: the menus and a land are never held together, so the heavier of them stands beside the base.
     const [first, second] = codes as [string, string];
@@ -115,6 +120,23 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(over.faults.length, 'the base and the menus at the danger line are refused').toBe(1);
     expect(ledgerText(menusHeaviest)).toContain(`# sum\t${MENUS}\t1 files`);
     expect(ledgerText(menusHeaviest)).toContain('# peak\tthe base and the menus\t');
+
+    // The kept bytes stand beside a land too, where the menus' pictures do not; a kept byte of a row that is not
+    // of the menus is not counted.
+    const kept = (group: string, file: string, bytes: number, hold: string | null, packed: number) => ({ ...row(group, file, bytes, hold), kept: packed });
+    const withKept = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, 7), kept(BASE, 'bar.png', 1, RUN, 5), row(first, 'a.png', third + 1)], plan, codes);
+    expect(withKept.faults).toEqual([]);
+    expect(withKept.keptBytes).toBe(7);
+    expect(withKept.peakWith).toBe(first);
+    expect(withKept.peakBytes).toBe(third + 1 + 7 + third + 1);
+    expect(ledgerText(withKept)).toContain(`# kept\tthe files of the ${MENUS}, as fetched\t1 files`);
+    expect(ledgerText(withKept)).toContain(`# peak\tthe base, the kept bytes of the ${MENUS}' files and ${first}\t`);
+    // The red control of the kept bytes: the same rows stand under the line without them and at it with them.
+    const room = plan.dangerBytes - (third + third + 1);
+    expect(sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room - 1), row(first, 'a.png', third + 1)], plan, codes).faults).toEqual([]);
+    const keptOver = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room), row(first, 'a.png', third + 1)], plan, codes);
+    expect(keptOver.faults.length, 'the kept bytes carry the peak to the danger line').toBe(1);
+    expect(keptOver.faults[0]).toContain('kept bytes');
   });
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {
@@ -143,7 +165,9 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
       expect(good.faults).toEqual([]);
       expect(Object.fromEntries(good.rows.map((r) => [r.file, r.group]))).toEqual({ 'ui/kit/road.png': MENUS, 'ui/kit/bar.png': BASE, 'ui/kit/old.png': BASE, [`${land}/${land}-0.png`]: first });
       // Base 4*4 and 2*2, the menus 8*4, the land 16*16: the land is the heavier and stands beside the base, the menus do not.
-      expect(good.peakBytes).toBe((4 * 4 + 2 * 2 + 16 * 16) * pixel);
+      // The kept bytes: the one file of the menus, as it lies in the folder.
+      expect(good.keptBytes).toBe(pngHeader(8, 4).length);
+      expect(good.peakBytes).toBe((4 * 4 + 2 * 2 + 16 * 16) * pixel + good.keptBytes);
       expect(good.peakWith).toBe(first);
       const bad = measure({ dir: wrong, plan, codes });
       expect(bad.faults.length).toBe(1);

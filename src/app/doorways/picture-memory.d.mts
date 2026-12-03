@@ -1,6 +1,6 @@
 export interface PlanLine { line: number; sideMax: number; dangerMb: number; dangerBytes: number }
-export interface PictureRow { group: string; file: string; width: number | null; height: number | null; bytes: number | null; hold?: string | null }
-export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: { group: string; files: number; bytes: number }[]; peakBytes: number; peakWith: string | null; peakLand: string | null; faults: string[] }
+export interface PictureRow { group: string; file: string; width: number | null; height: number | null; bytes: number | null; hold?: string | null; kept?: number }
+export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: { group: string; files: number; bytes: number }[]; keptBytes: number; peakBytes: number; peakWith: string | null; peakLand: string | null; faults: string[] }
 export const LEDGER: string;
 export const SHIPS: string;
 export const PLAN: string;
