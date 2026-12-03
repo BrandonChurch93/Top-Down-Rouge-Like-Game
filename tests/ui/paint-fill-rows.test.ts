@@ -13,6 +13,9 @@ import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
+/** The time a walk of every carried file may take, in ms: a test's patience, not a number of the game. */
+const WALK_MS = 60_000;
+
 function composed(file: LayoutFile): { items: Item[]; scale: number } {
   const family = file.shape as Family;
   const ref = referenceSize(family);
@@ -75,7 +78,7 @@ describe('a bar\'s fill is drawn by the register\'s row of its part (R68)', () =
     });
     console.log(`fills by the register's rows: ${drawn} drawn fills in the carried files, ${byRow} in a well and drawn by their part's row; a track, its fills: ${lines.join('; ')}`);
     expect(drawn).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 
   it('one track, one fill part where the kit has the track\'s picture: no bar is asked in two colours', () => {
     const asked = new Map<string, Set<string>>();

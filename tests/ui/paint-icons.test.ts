@@ -10,6 +10,9 @@ import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
+/** The time a walk of every carried file may take, in ms: a test's patience, not a number of the game. */
+const WALK_MS = 60_000;
+
 const GLYPHS: Record<string, string> = icons.glyphs;
 const near = (a: number, b: number): void => expect(Math.abs(a - b)).toBeLessThan(1e-9);
 const BOXES: Rect[] = [{ x: 100, y: 60, width: 48, height: 48 }, { x: 3.5, y: 7.25, width: 17.3, height: 17.3 }, { x: 0, y: 0, width: 90, height: 30 }, { x: 10, y: 20, width: 30, height: 90 }];
@@ -114,7 +117,7 @@ describe('the icons drawn by strokes (icon.arrow, icon.plus)', () => {
     }
     for (const [part, n] of count) console.log(`icons by strokes: ${part}: ${n.alone} alone, ${n.beside} beside words, in ${n.files.size} files`);
     expect([...count.values()].reduce((sum, n) => sum + n.alone + n.beside, 0)).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 });
 
 describe('the painter draws an icon by strokes', () => {

@@ -44,7 +44,8 @@ export const FUSION: DataId = Object.keys(fusions).find((id) => fusions[id]!.par
 export const [PARENT_A, PARENT_B] = fusions[FUSION]!.parents as [DataId, DataId];
 export const FUSE: Recipe = { into: FUSION, kind: 'fuse', from: [PARENT_A, PARENT_B] };
 
-function chestModules(recipes: Recipe[]): Modules {
+/** The rules with a build made at the first tick and an elite's chest dropped where the rider stands; each recipe given is ready. */
+export function chestModules(recipes: Recipe[]): Modules {
   const base = buildModules();
   const cap = settingNumber('rank_cap');
   return {

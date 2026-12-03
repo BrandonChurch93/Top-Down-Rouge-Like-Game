@@ -14,6 +14,9 @@ import type { Family, Rect } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { layoutsOf, screenFolders } from './fit/walk';
 
+/** The time a walk of every carried file may take, in ms: a test's patience, not a number of the game. */
+const WALK_MS = 60_000;
+
 const near = (a: number, b: number): void => expect(Math.abs(a - b)).toBeLessThan(1e-9);
 const ROOM: Rect = { x: 100, y: 60, width: 400, height: 80 };
 const ALIGNS = ['left', 'center', 'right'] as const;
@@ -238,5 +241,5 @@ describe('the painter', () => {
     console.log(`icon beside words: ${groups} words carry an icon in the carried files, ${byName.size} names: ${Object.entries(tally).map(([k, t]) => `${k} ${t.names} names, ${t.words} words`).join('; ')}; ${flips} parts carry a flip`);
     console.log(`icon beside words: names drawn as a ring (the stand-in): ${[...byName.keys()].filter((part) => how(part) === 'ring').sort().join(', ')}`);
     expect(groups).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 });
