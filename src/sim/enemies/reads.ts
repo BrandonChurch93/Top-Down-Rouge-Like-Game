@@ -61,6 +61,22 @@ export function standIns(table: Record<string, Record<string, StandIn>>): void {
   for (const [heading, rows] of Object.entries(table)) STAND[heading] = { ...(STAND[heading] ?? {}), ...rows };
 }
 
+/**
+ * Every stand-in of the folder, card by card: the name a hand reads, where the plan's card holds it today
+ * (the field with its unit and place, the field with the words sought, or the card it is copied from) and
+ * the value read; undefined where the card holds none. The list the data is asked to name (DATA2).
+ */
+export function standInTable(): { heading: string; name: string; from: string; value: number | undefined }[] {
+  const out: { heading: string; name: string; from: string; value: number | undefined }[] = [];
+  for (const [heading, rows] of Object.entries(STAND)) {
+    for (const [name, via] of Object.entries(rows)) {
+      const from = 'of' in via ? `as ${via.name} of "${via.of}"` : 'u' in via ? `${via.f}, ${via.u} measure ${via.n}` : `${via.f}, the words /${via.re}/`;
+      out.push({ heading, name, from, value: find(heading, name) });
+    }
+  }
+  return out;
+}
+
 export { at, like, words, LOW, COUNT_WORDS };
 export type { StandIn };
 
