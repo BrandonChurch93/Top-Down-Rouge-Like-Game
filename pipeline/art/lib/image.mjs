@@ -1,0 +1,298 @@
+// What the pack does to pixels: clean the alpha, find the painted box, cut a sheet by alpha into frames,
+// scale down, lay a frame into a sheet. An image is `{ width, height, data }`, RGBA 8 bit, not premultiplied.
+// Lifted from research/motion-test/tools/slice.py (clean_alpha, components, crop) and pack_atlas.py
+// (alpha_bbox, resize in premultiplied colour, extrude, shelf_pack), which stay as they are.
+
+export function blank(width, height) {
+  return { width, height, data: new Uint8Array(width * height * 4) };
+}
+
+/**
+ * The picture tool's alpha does not reach 255 on a solid body and leaves a faint haze on the empty ground
+ * (MEASURED on a test take of Dec 3, 2026: 241 pixels at 255 of 224,683 that are not 0; slice.py says the same).
+ * Stretch [lo, hi] to [0, 255]. `lo` and `hi` are slice.py's.
+ */
+export function cleanAlpha(img, lo = 12, hi = 236) {
+  const out = { width: img.width, height: img.height, data: new Uint8Array(img.data) };
+  const d = out.data;
+  for (let i = 3; i < d.length; i += 4) {
+    const a = (d[i] - lo) / (hi - lo);
+    d[i] = a <= 0 ? 0 : a >= 1 ? 255 : Math.floor(a * 255 + 0.5);
+  }
+  return out;
+}
+
+/** The box of every pixel whose alpha is above `thresh`: [x0, y0, x1, y1), or null for an empty picture. */
+export function alphaBox(img, thresh = 0) {
+  const { width, height, data } = img;
+  let x0 = width, y0 = height, x1 = -1, y1 = -1;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      if (data[(y * width + x) * 4 + 3] > thresh) {
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+  }
+  return x1 < 0 ? null : [x0, y0, x1 + 1, y1 + 1];
+}
+
+export function crop(img, x0, y0, x1, y1) {
+  const w = x1 - x0, h = y1 - y0;
+  const out = blank(w, h);
+  for (let y = 0; y < h; y++) {
+    const sy = y + y0;
+    if (sy < 0 || sy >= img.height) continue;
+    const sx0 = Math.max(0, x0), sx1 = Math.min(img.width, x1);
+    if (sx1 <= sx0) continue;
+    out.data.set(img.data.subarray((sy * img.width + sx0) * 4, (sy * img.width + sx1) * 4), (y * w + (sx0 - x0)) * 4);
+  }
+  return out;
+}
+
+/** The alpha's centre of mass, in pixels from the picture's top left (the middle of a pixel is at .5). */
+export function alphaCentre(img) {
+  const { width, height, data } = img;
+  let sx = 0, sy = 0, s = 0;
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const a = data[(y * width + x) * 4 + 3];
+      if (!a) continue;
+      sx += a * (x + 0.5); sy += a * (y + 0.5); s += a;
+    }
+  }
+  return s ? [sx / s, sy / s] : [width / 2, height / 2];
+}
+
+/**
+ * Cut a sheet with an empty ground into the frames of a grid of `cols` by `rows` (slice.py, components):
+ * the joined painted parts (alpha above 40, joined on eight sides) each go to the cell their centre of mass
+ * lies in; a frame is every part of its cell, with the soft edge three pixels around them. Gives one entry a
+ * cell in reading order: `{ img, x, y }` (the frame and where its top left stood on the sheet), or null for
+ * an empty cell. `warnings` gets a line for artwork that touches the sheet's edge.
+ */
+export function cutByAlpha(img, cols, rows, warnings = []) {
+  const { width: W, height: H, data } = img;
+  const n = W * H;
+  const label = new Int32Array(n);
+  const stack = new Int32Array(n);
+  const comps = [];
+  for (let start = 0; start < n; start++) {
+    if (label[start] || data[start * 4 + 3] <= 40) continue;
+    const id = comps.length + 1;
+    let top = 0, size = 0, sx = 0, sy = 0;
+    stack[top++] = start; label[start] = id;
+    while (top) {
+      const p = stack[--top];
+      const x = p % W, y = (p - x) / W;
+      size++; sx += x; sy += y;
+      for (let dy = -1; dy <= 1; dy++) {
+        const yy = y + dy;
+        if (yy < 0 || yy >= H) continue;
+        for (let dx = -1; dx <= 1; dx++) {
+          const xx = x + dx;
+          if (xx < 0 || xx >= W) continue;
+          const q = yy * W + xx;
+          if (!label[q] && data[q * 4 + 3] > 40) { label[q] = id; stack[top++] = q; }
+        }
+      }
+    }
+    comps.push({ id, size, cx: sx / size, cy: sy / size });
+  }
+  const cellOf = new Int32Array(comps.length + 1).fill(-1);
+  for (const c of comps) {
+    if (c.size < 6) continue;
+    const col = Math.min(cols - 1, Math.floor(c.cx / (W / cols)));
+    const row = Math.min(rows - 1, Math.floor(c.cy / (H / rows)));
+    cellOf[c.id] = row * cols + col;
+  }
+  // the mask of each cell, grown three pixels (four sides) and held to pixels that are painted at all
+  const owner = new Int32Array(n).fill(-1);
+  for (let p = 0; p < n; p++) if (label[p]) owner[p] = cellOf[label[p]];
+  let cur = owner;
+  for (let it = 0; it < 3; it++) {
+    const next = new Int32Array(cur);
+    for (let y = 0; y < H; y++) {
+      for (let x = 0; x < W; x++) {
+        const p = y * W + x;
+        if (cur[p] >= 0 || data[p * 4 + 3] === 0) continue;
+        let o = -1;
+        if (x > 0 && cur[p - 1] >= 0) o = cur[p - 1];
+        if (x < W - 1 && cur[p + 1] >= 0 && (o < 0 || cur[p + 1] < o)) o = cur[p + 1];
+        if (y > 0 && cur[p - W] >= 0 && (o < 0 || cur[p - W] < o)) o = cur[p - W];
+        if (y < H - 1 && cur[p + W] >= 0 && (o < 0 || cur[p + W] < o)) o = cur[p + W];
+        if (o >= 0) next[p] = o;
+      }
+    }
+    cur = next;
+  }
+  const boxes = Array.from({ length: cols * rows }, () => [W, H, -1, -1]);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const c = cur[y * W + x];
+      if (c < 0) continue;
+      const b = boxes[c];
+      if (x < b[0]) b[0] = x;
+      if (y < b[1]) b[1] = y;
+      if (x > b[2]) b[2] = x;
+      if (y > b[3]) b[3] = y;
+    }
+  }
+  const edge = (test) => { for (let i = 0; i < n; i++) if (test(i % W, (i - (i % W)) / W) && data[i * 4 + 3] > 40) return true; return false; };
+  if (edge((x) => x < 2)) warnings.push('artwork touches the left edge of the sheet (something may be cut off)');
+  if (edge((x) => x >= W - 2)) warnings.push('artwork touches the right edge of the sheet (something may be cut off)');
+  if (edge((x, y) => y < 2)) warnings.push('artwork touches the top edge of the sheet (something may be cut off)');
+  if (edge((x, y) => y >= H - 2)) warnings.push('artwork touches the bottom edge of the sheet (something may be cut off)');
+  return boxes.map((b, cell) => {
+    if (b[2] < 0) return null;
+    const w = b[2] - b[0] + 1, h = b[3] - b[1] + 1;
+    const out = blank(w, h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const p = (y + b[1]) * W + x + b[0];
+        if (cur[p] !== cell) continue;
+        const o = (y * w + x) * 4;
+        out.data[o] = data[p * 4]; out.data[o + 1] = data[p * 4 + 1]; out.data[o + 2] = data[p * 4 + 2]; out.data[o + 3] = data[p * 4 + 3];
+      }
+    }
+    return { img: out, x: b[0], y: b[1] };
+  });
+}
+
+function lanczos(x) {
+  if (x === 0) return 1;
+  if (x <= -3 || x >= 3) return 0;
+  const px = Math.PI * x;
+  return (3 * Math.sin(px) * Math.sin(px / 3)) / (px * px);
+}
+
+function weights(srcN, dstN) {
+  const scale = srcN / dstN;
+  const support = 3 * Math.max(1, scale);
+  const out = [];
+  for (let i = 0; i < dstN; i++) {
+    const centre = (i + 0.5) * scale;
+    const lo = Math.max(0, Math.floor(centre - support));
+    const hi = Math.min(srcN - 1, Math.ceil(centre + support));
+    const w = new Float64Array(hi - lo + 1);
+    let sum = 0;
+    for (let j = lo; j <= hi; j++) { const v = lanczos((j + 0.5 - centre) / Math.max(1, scale)); w[j - lo] = v; sum += v; }
+    for (let j = 0; j < w.length; j++) w[j] /= sum;
+    out.push({ lo, w });
+  }
+  return out;
+}
+
+/** Scale to `w` by `h` with a Lanczos 3 window, in premultiplied colour (pack_atlas.py, resize_rgba), so no dark or light rim grows at an edge. */
+export function resize(img, w, h) {
+  if (img.width === w && img.height === h) return img;
+  const { width: W, height: H, data } = img;
+  const pm = new Float64Array(W * H * 4);
+  for (let i = 0; i < W * H; i++) {
+    const a = data[i * 4 + 3] / 255;
+    pm[i * 4] = data[i * 4] * a; pm[i * 4 + 1] = data[i * 4 + 1] * a; pm[i * 4 + 2] = data[i * 4 + 2] * a; pm[i * 4 + 3] = data[i * 4 + 3];
+  }
+  const wx = weights(W, w);
+  const mid = new Float64Array(w * H * 4);
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < w; x++) {
+      const { lo, w: ws } = wx[x];
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let j = 0; j < ws.length; j++) {
+        const p = (y * W + lo + j) * 4, k = ws[j];
+        r += pm[p] * k; g += pm[p + 1] * k; b += pm[p + 2] * k; a += pm[p + 3] * k;
+      }
+      const o = (y * w + x) * 4;
+      mid[o] = r; mid[o + 1] = g; mid[o + 2] = b; mid[o + 3] = a;
+    }
+  }
+  const wy = weights(H, h);
+  const out = blank(w, h);
+  for (let y = 0; y < h; y++) {
+    const { lo, w: ws } = wy[y];
+    for (let x = 0; x < w; x++) {
+      let r = 0, g = 0, b = 0, a = 0;
+      for (let j = 0; j < ws.length; j++) {
+        const p = ((lo + j) * w + x) * 4, k = ws[j];
+        r += mid[p] * k; g += mid[p + 1] * k; b += mid[p + 2] * k; a += mid[p + 3] * k;
+      }
+      const o = (y * w + x) * 4;
+      const al = Math.min(255, Math.max(0, a));
+      const A = Math.floor(al + 0.5);
+      out.data[o + 3] = A;
+      if (A > 0) {
+        const f = 255 / al;
+        out.data[o] = Math.min(255, Math.max(0, Math.floor(r * f + 0.5)));
+        out.data[o + 1] = Math.min(255, Math.max(0, Math.floor(g * f + 0.5)));
+        out.data[o + 2] = Math.min(255, Math.max(0, Math.floor(b * f + 0.5)));
+      }
+    }
+  }
+  return out;
+}
+
+/** Colour under a fully clear pixel is set to 0, so two sources that look the same pack to the same bytes. */
+export function clearHidden(img) {
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) if (d[i + 3] === 0) { d[i] = 0; d[i + 1] = 0; d[i + 2] = 0; }
+  return img;
+}
+
+/** Lay `src` into `dst` at (x, y) and repeat its border `pad` pixels outward (pack_atlas.py, extrude), so a neighbour never bleeds in under a filter. */
+export function place(dst, src, x, y, pad) {
+  const { width: w, height: h } = src;
+  for (let yy = -pad; yy < h + pad; yy++) {
+    const sy = Math.min(h - 1, Math.max(0, yy));
+    for (let xx = -pad; xx < w + pad; xx++) {
+      const sx = Math.min(w - 1, Math.max(0, xx));
+      const dx = x + xx, dy = y + yy;
+      if (dx < 0 || dy < 0 || dx >= dst.width || dy >= dst.height) continue;
+      const s = (sy * w + sx) * 4, d = (dy * dst.width + dx) * 4;
+      dst.data[d] = src.data[s]; dst.data[d + 1] = src.data[s + 1]; dst.data[d + 2] = src.data[s + 2]; dst.data[d + 3] = src.data[s + 3];
+    }
+  }
+}
+
+/**
+ * Shelves, tallest first (pack_atlas.py, shelf_pack), into as many sheets of at most `max` a side as it takes.
+ * `items` are `{ key, w, h }`; gives `[{ width, height, at: Map(key -> [x, y]) }]`. The order is fixed by size
+ * and then by key, so the same frames always land in the same places.
+ */
+export function shelves(items, pad, max) {
+  const order = [...items].sort((a, b) => b.h - a.h || b.w - a.w || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+  for (const it of order) if (it.w + 2 * pad > max || it.h + 2 * pad > max) throw new Error(`the frame ${it.key} is ${it.w} by ${it.h}: with its border it is over ${max} a side`);
+  const tryWidth = (list, width) => {
+    // lays what fits into one sheet of this width; gives the placed and the rest
+    let x = pad, y = pad, shelf = 0, height = 0;
+    const at = new Map();
+    const rest = [];
+    let full = false;
+    for (const it of list) {
+      if (full) { rest.push(it); continue; }
+      if (x + it.w + pad > width) { x = pad; y += shelf + 2 * pad; shelf = 0; }
+      if (y + it.h + pad > max) { full = true; rest.push(it); continue; }
+      at.set(it.key, [x, y]);
+      x += it.w + 2 * pad;
+      shelf = Math.max(shelf, it.h);
+      height = Math.max(height, y + it.h + pad);
+    }
+    return { at, rest, height };
+  };
+  const sheets = [];
+  let left = order;
+  while (left.length) {
+    let pick = null;
+    for (let width = 64; width <= max; width *= 2) {
+      if (left[0].w + 2 * pad > width) continue;
+      const r = tryWidth(left, width);
+      pick = { width, ...r };
+      if (!r.rest.length && r.height <= width) break;
+    }
+    if (!pick || !pick.at.size) throw new Error('a frame fits no sheet');
+    sheets.push({ width: pick.width, height: Math.min(max, Math.ceil(pick.height / 4) * 4), at: pick.at });
+    left = pick.rest;
+  }
+  return sheets;
+}

@@ -1,0 +1,315 @@
+kind	cue	name	trigger	key
+trigger		enemySpawned.body	rules:enemySpawned	body
+trigger		enemySpawned.form	rules:enemySpawned	form
+trigger		enemyHit.body	rules:enemyHit	body
+trigger		enemyHit.form	rules:enemyHit	form
+trigger		enemyHit.weapon	rules:enemyHit	weapon
+trigger		enemyHit.crit	rules:enemyHit	
+trigger		enemyHit.smite	rules:enemyHit	
+trigger		enemyHit.guarded	rules:enemyHit	body
+trigger		enemyKilled.body	rules:enemyKilled	body
+trigger		enemyKilled.form	rules:enemyKilled	form
+trigger		enemyKilled.weapon	rules:enemyKilled	weapon
+trigger		riderHit	rules:riderHit	class
+trigger		riderHealed	rules:riderHealed	source
+trigger		pickupCollected	rules:pickupCollected	kind
+trigger		weaponCarried	rules	weapon
+trigger		handOpened	rules:handOpened	
+trigger		handOpened.chain	rules:handOpened	
+trigger		handPicked	rules:handPicked	
+trigger		toolUsed	rules:toolUsed	tool
+trigger		handSkipped	rules:handSkipped	
+trigger		chestDropped	rules:chestDropped	source
+trigger		chestOpened	rules:chestOpened	
+trigger		chestRedrawn	rules:chestRedrawn	
+trigger		chestCollected	rules:chestCollected	
+trigger		evolved	rules:evolved	into
+trigger		fused	rules:fused	into
+trigger		mutationStage	rules:mutationStage	element
+trigger		eliteArrived	rules:eliteArrived	body
+trigger		eliteWithdrawn	rules:eliteWithdrawn	
+trigger		eliteReturned	rules:eliteReturned	body
+trigger		bossWarning	rules:bossWarning	card
+trigger		bossWarning.land	rules:bossWarning	land
+trigger		fieldCleared	rules:fieldCleared	
+trigger		ringLocked	rules:ringLocked	card
+trigger		ringLocked.land	rules:ringLocked	land
+trigger		bossOpen	rules:bossOpen	card
+trigger		bossKilled	rules:bossKilled	card
+trigger		bossKilled.land	rules:bossKilled	land
+trigger		revivePrompt	rules:revivePrompt	
+trigger		revived	rules:revived	
+trigger		runEnded	rules:runEnded	route
+trigger		runEnded.mount	rules:runEnded	route|mount
+trigger		runBegins	rules	
+trigger		runBegins.land	rules	land
+trigger		weaponFired	contract3	weapon|beat
+trigger		statusLaid	contract3	status
+trigger		attackBeat	contract3	body|attack|beat
+trigger		riderMoved	contract3	moving or stopped
+trigger		riderMoved.mount	contract3	mount
+trigger		riderTurned	contract3	
+trigger		riderBumped	contract3	small, heavy or boss
+trigger		riderBumped.land	contract3	land
+trigger		enemyBeat	contract3	body|beat
+trigger		hazardEnded	contract3	
+trigger		propBroken	contract3	
+trigger		itemDropped	contract3	kind
+trigger		freezeEnded	contract3	
+trigger		auraEnded	contract3	
+trigger		pickupCollected.size	contract3	size
+trigger		eliteArrived.veteran	contract3	
+trigger		bossWarning.dread	contract3	
+trigger		bossBeat	contract3	body|moment
+trigger		runnerBeat	contract3	beat
+trigger		runnerEscaped	contract3	card
+trigger		lordWarning	contract3	card
+trigger		lordRingLocked	contract3	card
+trigger		lordPhase	contract3	card|phase
+trigger		lordKilled	contract3	card
+trigger		app.pause	app	
+trigger		app.resume	app	
+trigger		app.panelOpens	app	
+trigger		app.destructiveConfirm	app	
+trigger		app.focusMove	app	
+trigger		app.resultsLine	app	stat, won or goldLost
+trigger		app.press	app	the control
+trigger		app.notice	app	
+trigger		app.saveFailed	app	
+trigger		app.taskDone	app	
+trigger		app.purchase	app	buy, upgrade, refund or pack
+trigger		app.equip	app	look, starter or mount
+trigger		app.newMark	app	
+trigger		app.select	app	land or level
+trigger		app.codex	app	open or entry
+trigger		app.screen	app	screen
+trigger		app.mountWon	app	mount
+trigger		app.stablePick	app	mount
+trigger		app.landOpens	app	
+trigger		app.chestShow	app	the moment
+trigger		app.evolveShow	app	the moment
+trigger		app.goldCount	app	run or end
+trigger		app.bestiaryReveal	app	
+trigger		app.weaponRevealed	app	
+trigger		app.readyMark	app	
+trigger		scene.propInView	scene	the prop: its cue id until the scene names its props
+word		any		*
+word		join		|
+word		mutationPrefix		mutation_
+hand	M004	Push off from a standstill	riderMoved	moving
+hand	M005	Stop and settle	riderMoved	stopped
+hand	M006	Sharp turn or facing flip	riderTurned	
+hand	M007	Standing still	riderMoved	stopped
+hand	M008	The mount pushes through small enemies	riderBumped	small
+hand	M009	A heavy enemy blocks the mount	riderBumped	heavy
+hand	M010	Ground under the feet, by land (six thin loops, one a ground, made last)	runBegins.land	*
+hand	M011	The knight is hit	riderHit	*
+hand	M012	A heavy or crushing hit, added weight	riderHit	Heavy
+hand	M012	A heavy or crushing hit, added weight	riderHit	Crushing
+hand	M013	Death moment	runEnded	death
+hand	W064	A critical hit	enemyHit.crit	
+hand	W070	Holy hit: Smite on an elite, giant, boss or lord	enemyHit.smite	
+hand	E027	The horde on the move, heard as one mass	enemySpawned.form	regular
+hand	E031	A burrower digs under	enemyBeat	*|dig
+hand	E034	A plunderer gets away	enemyBeat	*|escape
+hand	E066	A shot stops on the ground or a wall	hazardEnded	
+hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteArrived	*
+hand	L003	elite arrival: gold edge arrow and 0.40 s entry clip	eliteReturned	*
+hand	L004	elite withdraws on a boss warning: gold departure cue	eliteWithdrawn	
+hand	L005	elite takes a hit	enemyHit.form	elite
+hand	L005	elite takes a hit	enemyHit.form	namedElite
+hand	L006	elite dies	enemyKilled.form	elite
+hand	L006	elite dies	enemyKilled.form	namedElite
+hand	L007	elite summon: adds arrive on neutral circles	enemyBeat	*|summon
+hand	L081	veteran trim elite arrives (Level 6 on)	eliteArrived.veteran	
+hand	B002	helpers enter through the wall	enemySpawned.form	helper
+hand	B004	soft shove off a resting boss	riderBumped	boss
+hand	B005	boss dies: hitstop and dust shockwave	bossKilled	*
+hand	B006	Dread form is named: second horn layer	bossWarning.dread	
+hand	B007	Runner: escape bar, last five seconds, one tick	runnerBeat	lastSeconds
+hand	B008	Runner: Sprint burst	runnerBeat	sprint
+hand	D001	A phase gate is reached	lordPhase	*|*
+hand	D002	The opening begins: strike now (bosses, giants and lords)	bossOpen	*
+hand	D006	A called helper is removed	enemyBeat	*|helperRemoved
+hand	D007	The final blow lands	lordKilled	*
+hand	P001	Experience gem taken, small or middle	pickupCollected	gem
+hand	P002	Experience gem taken, large or merged	pickupCollected.size	large
+hand	P003	A flood of gems arrives at once	pickupCollected	horn
+hand	P003	A flood of gems arrives at once	bossKilled	*
+hand	P003	A flood of gems arrives at once	runEnded	clear
+hand	P004	Gold coin taken	pickupCollected	coin
+hand	P004	Gold coin taken	pickupCollected	breakable
+hand	P005	Gold pouch or purse taken	pickupCollected	pouch
+hand	P005	Gold pouch or purse taken	pickupCollected	purse
+hand	P006	Boss gold pile taken	pickupCollected	boss_gold_pile
+hand	P007	Roast Haunch taken: health returns	pickupCollected	food
+hand	P008	Rallying Horn taken	pickupCollected	horn
+hand	P009	Powder Keg taken	pickupCollected	keg
+hand	P010	Stillwater Phial taken	pickupCollected	phial
+hand	P011	The Phial freeze ends	freezeEnded	
+hand	P012	A chest drops	chestDropped	*
+hand	P013	A breakable prop breaks	propBroken	
+hand	P014	A tactical item or food drops to the ground	itemDropped	*
+hand	U001	Pause opens and the fight freezes	app.pause	
+hand	U002	Resume: the fight goes on	app.resume	
+hand	U003	A plain notice arrives (in a run, in the menus and on the pack pages)	app.notice	
+hand	U004	Runner bar switches to `Escaping`	runnerBeat	escaping
+hand	U005	Runner escapes: the bar empties	runnerEscaped	*
+hand	U006	The Fallen prompt opens on the lethal frame	revivePrompt	
+hand	U007	A run begins: the ride out	runBegins	
+hand	U008	Focus moves to another control	app.focusMove	
+hand	U009	Gold primary button pressed	app.press	gold
+hand	U010	Iron button, small button, icon box or tapped row pressed	app.press	iron
+hand	U011	Tab changed	app.press	tab
+hand	U012	Toggle switched on	app.press	toggleOn
+hand	U013	Toggle switched off	app.press	toggleOff
+hand	U014	Slider moves one step	app.press	slider
+hand	U015	Back pressed	app.press	back
+hand	U016	Panel or prompt opens	app.panelOpens	
+hand	U017	Locked or disabled control pressed	app.press	locked
+hand	U018	Save failed: the banner appears	app.saveFailed	
+hand	U019	Small task done	app.taskDone	
+hand	U020	Destructive confirm pressed	app.destructiveConfirm	
+hand	U021	Purchase confirmed: gold leaves the wallet	app.purchase	buy
+hand	U022	Upgrade rank bought at the forge	app.purchase	upgrade
+hand	U023	Refund confirmed: gold returns	app.purchase	refund
+hand	U024	Look equipped	app.equip	look
+hand	U025	Starter weapon chosen in the Loadout	app.equip	starter
+hand	U026	Mount equipped	app.equip	mount
+hand	U027	Plinth turns one step	app.press	plinth
+hand	U028	Something new is marked	app.newMark	
+hand	U029	Codex opens	app.codex	open
+hand	U030	Codex entry opened or page turned	app.codex	entry
+hand	U031	Land selected on the World Map	app.select	land
+hand	U032	Level seal selected	app.select	level
+hand	U033	Mount won: the reveal view opens	app.mountWon	*
+hand	U034	Map opening: the fog lifts off the next land	app.landOpens	
+hand	U035	Pack bought	app.purchase	pack
+hand	R001	A Bestiary entry is revealed	app.bestiaryReveal	
+hand	R002	The next hand in a chain	handOpened.chain	
+hand	R003	Weapon revealed banner	app.weaponRevealed	
+hand	R004	The chest show is skipped	app.chestShow	skip
+hand	R005	A ready change is offered at a chest	app.chestShow	ready
+hand	R006	Ready mark appears on a weapon slot (`run.hud.ready`)	app.readyMark	
+hand	R007	Level-up hand opens	handOpened	
+hand	R008	A card is chosen	handPicked	
+hand	R009	Hand rerolled or chest redrawn	toolUsed	reroll
+hand	R009	Hand rerolled or chest redrawn	chestRedrawn	
+hand	R010	A card is held	toolUsed	hold
+hand	R011	A card is banished and replaced	toolUsed	banish
+hand	R012	Hand skipped for XP	handSkipped	
+hand	R013	Chest moment 1: the chest lands	chestOpened	
+hand	R014	Chest moment 2: the lid bursts open	app.chestShow	lid
+hand	R015	Chest moment 3: pillar of light, coins and items rise	app.chestShow	rise
+hand	R016	Chest moment 4: an item locks in	app.chestShow	lock
+hand	R017	Gold counts up	app.goldCount	run
+hand	R018	A gold count ends on its total	app.goldCount	end
+hand	R019	Chest peak, three items: golden burst	app.chestShow	peakThree
+hand	R020	Chest peak, five items: jackpot	app.chestShow	peakFive
+hand	R021	Chest moment 5: the summary stands	app.chestShow	summary
+hand	R022	`COLLECT` pressed	chestCollected	
+hand	R023	Evolution moment 1: two cards pulled into a golden vortex	evolved	*
+hand	R023	Evolution moment 1: two cards pulled into a golden vortex	fused	*
+hand	R024	Evolution moment 2: the relic sends a beam of gold light into the weapon	app.evolveShow	beam
+hand	R025	The new card springs out and rests in its frame	app.evolveShow	card
+hand	R026	Fusion moment 2: both weapons crack and shatter in a white-orange burst	fused	*
+hand	R027	The knight rises again	revived	
+hand	R028	The safety aura ends	auraEnded	
+hand	R029	End of the level: gems and coins fly in	runEnded	clear
+hand	R030	A thing won is named on the results	app.resultsLine	won
+hand	R031	A result line lands	app.resultsLine	stat
+hand	R032	`Gold lost` is shown	app.resultsLine	goldLost
+hand	A063	Title and Main: evening air at the keep (bed under the music)	app.screen	title
+hand	A063	Title and Main: evening air at the keep (bed under the music)	app.screen	main
+hand	A064	Upgrades: forge fire (bed under the music)	app.screen	upgrades
+hand	A065	Stable: stall at night (bed under the music)	app.screen	stable
+hand	S017	Warning drum beat (two beats, at 1.0 s and 2.0 s; before a boss, a giant and a lord)	bossWarning	*
+hand	S018	Boss fight music (one track for every boss of every land)	ringLocked	*
+hand	S019	Stinger: a boss is beaten and the ring opens	bossKilled	*
+hand	S020	Lord fight music (one track for the eight lords)	lordRingLocked	*
+hand	S022	Stinger: the land is cleared (`Level clear` after a lord)	lordKilled	*
+hand	S023	Victory: the level is cleared and the panel arrives	runEnded	clear
+hand	S024	Victory screen music	app.screen	victory
+hand	S025	Defeat: the run is lost and the panel arrives	runEnded	death
+hand	S026	Defeat screen music	app.screen	defeat
+hand	S027	Music: Title and menus theme	app.screen	title
+hand	S028	Music: World Map theme	app.screen	map
+hand	S029	Music: Store theme	app.screen	store
+hand	S030	Stinger: Mount won	app.mountWon	*
+hand	S031	Stinger: a new land opens	app.landOpens	
+hand	S032	Music: campaign ending	app.screen	ending
+hand	S033	Music: credits	app.screen	credits
+hand	X022	Halo: a kill heals the knight	riderHealed	mutation_holy
+weaponBeat	W001	Greatsword: the two side cuts	weaponFired	fire
+weaponBeat	W002	Crimson Oath: the full-circle third cut	weaponFired	fire
+weaponBeat	W003	Knight's Lance: jab	weaponFired	fire
+weaponBeat	W004	Knight's Lance: the lance is couched	weaponFired	couched
+weaponBeat	W005	Knight's Lance: couched thrust	weaponFired	couchedThrust
+weaponBeat	W006	Sunderlance: the line across the screen and the light burst	weaponFired	couchedThrust
+weaponBeat	W007	Spiked Flail: the ball passes	weaponFired	pass
+weaponBeat	W009	Morning Star of Ruin: the two balls pass	weaponFired	pass
+weaponBeat	W010	Longbow: draw and loose	weaponFired	fire
+weaponBeat	W011	Bow of the Long Winter: three arrows	weaponFired	fire
+weaponBeat	W012	Fireball: cast and lob	weaponFired	fire
+weaponBeat	W013	Fireball: the blast	weaponFired	land
+weaponBeat	W014	Hellfire Barrage: five blasts at once	weaponFired	land
+weaponBeat	W015	Cinder Hatchets: the fan is thrown	weaponFired	fire
+weaponBeat	W016	Wildfire Volley: a hatchet bursts at its last hit	weaponFired	burst
+weaponBeat	W017	Pyre Nova: the ring of flame	weaponFired	fire
+weaponBeat	W018	Pyre of Kings: the second ring	weaponFired	second
+weaponBeat	W019	Frost Horn: the horn and the gust	weaponFired	fire
+weaponBeat	W020	Horn of the Long Winter: the wide freezing blast	weaponFired	fire
+weaponBeat	W021	Rime Glaive: the throw	weaponFired	fire
+weaponBeat	W022	Rime Glaive: the blade spins out and back	weaponFired	loop
+weaponBeat	W023	Rime Glaive: the catch	weaponFired	catch
+weaponBeat	W024	Winter's Crescent: two glaives, front and back	weaponFired	fire
+weaponBeat	W025	Iron Bulwark: the shockwave	weaponFired	fire
+weaponBeat	W026	Iron Bulwark: the shield blocks a hit	weaponFired	block
+weaponBeat	W027	Iron Bulwark: the shield is ready again	weaponFired	ready
+weaponBeat	W028	Aegis of the Last Keep: the bleeding wave	weaponFired	fire
+weaponBeat	W029	Iron Snares: a snare is dropped and arms	weaponFired	fire
+weaponBeat	W030	Iron Snares: a snare snaps shut	weaponFired	snap
+weaponBeat	W031	Iron Snares: an unsprung snare goes	weaponFired	end
+weaponBeat	W032	Maw of the Pit: the jaws pull foes in	weaponFired	pull
+weaponBeat	W033	Maw of the Pit: a bite	weaponFired	bite
+weaponBeat	W034	Thunder Bell: the bell tolls	weaponFired	fire
+weaponBeat	W035	Thunder Bell: the bolts land	weaponFired	land
+weaponBeat	W036	Doom Bell: the great bell tolls	weaponFired	fire
+weaponBeat	W037	Lightning jumps from one foe to the next (and returns on a lone target)	weaponFired	jump
+weaponBeat	W038	Rune Stones: the stones are thrown	weaponFired	fire
+weaponBeat	W039	Rune Stones: a stone strikes a foe or the box edge and bounces (and returns on a lone target)	weaponFired	bounce
+weaponBeat	W040	Rune Stones: a stone is spent	weaponFired	end
+weaponBeat	W041	Wyrd Stones: three charged stones are thrown	weaponFired	fire
+weaponBeat	W042	Storm Falcons: a falcon is summoned	weaponFired	summon
+weaponBeat	W044	Storm Falcons: a falcon dives	weaponFired	fire
+weaponBeat	W045	Storm Falcons: the strike	weaponFired	land
+weaponBeat	W046	Storm Eagles: the dive calls lightning	weaponFired	land
+weaponBeat	W048	Censer: the smoke burns	weaponFired	burn
+weaponBeat	W050	Saint's Ray: the beam appears	weaponFired	fire
+weaponBeat	W051	Saint's Ray: the beam sweeps round the rider	weaponFired	loop
+weaponBeat	W052	Saint's Ray: the beam goes out	weaponFired	end
+weaponBeat	W053	Eye of Dawn: two beams appear	weaponFired	fire
+weaponBeat	W054	Blight Curse: the curse is cast and strikes	weaponFired	fire
+weaponBeat	W055	Blight Curse: the curse jumps to the next foe (and returns on a lone target)	weaponFired	jump
+weaponBeat	W056	Pestilence: a cursed foe dies and bursts into a new curse	weaponFired	burst
+weaponBeat	W057	Plague Mire: a pool opens	weaponFired	fire
+weaponBeat	W058	Plague Mire: the pools seethe	weaponFired	loop
+weaponBeat	W059	Plague Mire: a pool closes	weaponFired	end
+weaponBeat	W060	Drowned Fen: the pools spread and join	weaponFired	fire
+weaponBeat	W072	Unbroken Charge: the lance lands and the shield answers	weaponFired	couchedThrust
+weaponBeat	W073	Stormward Snares: a snap calls a bolt	weaponFired	snap
+weaponBeat	W074	Frostfire Maelstrom: the ice ring	weaponFired	fire
+weaponBeat	W075	Frostfire Maelstrom: a Frozen foe shatters	weaponFired	shatter
+weaponBeat	W076	The Wild Hunt: two homing arrows	weaponFired	fire
+weaponBeat	W077	The Wild Hunt: a dive marks its target	weaponFired	land
+weaponBeat	W078	Cathedral of Dawn: the star of six beams flashes	weaponFired	fire
+weaponBeat	W079	Comet Flail: the burning comet passes	weaponFired	pass
+weaponCarried	W008	Spiked Flail: the chain turns	weaponCarried	
+weaponCarried	W043	Storm Falcons: the birds circle	weaponCarried	
+weaponCarried	W047	Censer: the smoke round the knight	weaponCarried	
+status	W065	Steel hit: Bleed takes hold	statusLaid	Bleed
+status	W066	Fire hit: Burn takes hold	statusLaid	Burn
+status	W067	Frost hit: Chill takes hold	statusLaid	Chill
+status	W068	A foe Freezes	statusLaid	Freeze
+status	W069	Storm hit: Shock is set, then spent on the next hit	statusLaid	Shock
+status	W071	Blight hit: Rot takes hold	statusLaid	Rot

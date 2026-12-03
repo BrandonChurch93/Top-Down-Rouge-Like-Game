@@ -1,0 +1,15 @@
+table	part	plan_file	heading	first_column	id	only	text_keys	settings_of	bullets_of	stage_columns	stage_id
+statuses	rows	BALANCE-build.md	Statuses and crowd control	Status	word						
+statuses	systems	GAME-PLAN-systems.md	Status effects (PROPOSAL, D46)	Status	word						
+pickups	rows	GAME-PLAN-systems.md	Pickups (PROPOSAL names)	Pickup	slug				Pickups (PROPOSAL names)		
+mutations	rows	GAME-PLAN-systems.md	The six lines	Line	word		card.mutation.<id>.name=name, card.mutation.<id>.line	7. Mount mutations	When a stage shows (D29)	Stage <n>	mutation_<row>_<stage>
+mutations	places	GAME-PLAN-systems.md	Six places on every mount	Line	word						
+mounts	rows	GAME-PLAN-catalogue.md	Stable	ID	cell						
+mounts	systems	GAME-PLAN-systems.md	8. Mounts	Mount	slug						
+upgrades	rows	BALANCE.md	Permanent upgrades	Kind	code		menu.upgrades.<id>, menu.upgrades.<id>_desc				
+upgradeSingles	rows	BALANCE.md	Permanent upgrades	Single purchase	code		menu.upgrades.<id>, menu.upgrades.<id>_desc				
+store	rows	GAME-PLAN-catalogue.md	Store and Outfitter/*	ID	cell						
+achievements	rows	GAME-PLAN-catalogue.md	Achievements	ID	cell		achievement.<id>.task				
+lessons	rows	GAME-PLAN-text.md	4. Run HUD and captions (Screens 1 to 3, 15, 16, 19)	Key	code	`run.teach.	<id>				
+landLessons	rows	ENEMIES-behaviours.md	What changes from one land to the next	Land rule	land						
+landPages	rows	SCREENS-menus.md	Bestiary land pages, lords and elites	Land page	slug						
