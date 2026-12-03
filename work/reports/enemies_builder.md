@@ -1,5 +1,74 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 2:06 PM MT. ENEMIES 21: Host.rest, the snap of a killed linker's links, Host.small; three long rides in parts (O696)
+
+On ENEMIES 20 (81b7ee02; origin/main 3717e06c, not moved since). Code a499c0b8. MANIFEST not moved. No
+file outside `src/sim/enemies/`, `tests/sim/enemies/`, `tests/sim/director/` and this report.
+
+**1. `Host.rest?(e, hazard)`** (`src/sim/enemies/frame.ts`, `index.ts` hostOf; owed to the second hand since
+ELITES 12). ENEMIES-behaviours.md l.523: "use `LandRule.SiteRest` 1.50 s from the end of the live phase
+before the same footprint may host another instance (any intersection of shapes counts as the same site)".
+A hand that laid a rule's effect on the ground asks the rest once; the module keeps the hazard's footprint
+at rest from the hazard's `endAt`, by the same `restSite` as the land's own effects, so every rule's
+`siteFree` sees it. The hazard names its rule in `own.rule`; one that names none is no rule's effect and
+nothing rests. The rest shows nothing, hurts nothing, slows nothing and holds no place of the land.
+Tests `tests/sim/enemies/host-rest.test.ts` (4): the control (no rest asked: the site is free the tick
+after the effect is over); with the rest asked, nothing hosted until `LandRule.SiteRest` after the end,
+then hosted; the rest is no hurt, no slow, no place; an effect of no rule rests nothing.
+MEASURED: 3 of the 4 red before the code; rule-offs 5 red of 5.
+
+**2. The links of a killed linker snap** (`index.ts` `dies`). SOUND.md l.474, E087: "Every link from the
+bearer to its pack breaks, then the bearer falls"; the contract's beat `linksSnap`, said by no code until
+now (the mapper's O451). A body that is killed while a living body other than itself is still linked to
+it says `enemyBeat linksSnap` once, its own, before `Hand.died` and before its hand lets it go. A link
+that ran out is none; a removal is no fall and says nothing. The snap of a link that ends while its caster
+lives (Heavy Cleave's Recovery, the broken staff) is the second hand's to say (agreed by mail, 1:15 and
+1:20 PM MT). The order `died` before `leave` is kept, as the second hand relies on it.
+Tests `tests/sim/enemies/links-snap.test.ts` (7): one snap before the fall; the control (links none: no
+snap); a link run out; the linked body killed and then the linker with none left; another body's link;
+itself alone; a removal. MEASURED: the first red before the code; rule-offs 8 red of 8.
+PICK (1, `index.ts` at `dies`): a body linked to itself alone snaps nothing (SOUND.md l.474 names the links
+"from the bearer to its pack"); one condition to drop.
+
+**3. `Host.small?(e)`** (`frame.ts`, hostOf): true for a Small Child (ENEMIES-behaviours.md l.343), a body
+`spawnChild` made with `small`, and no other. The second hand read it until now from `Enemy.parent` and
+the health class (its PICK of ELITES 14); this is the frame's word for it.
+Test `tests/sim/enemies/host-small.test.ts` (1). MEASURED: rule-offs 3 red of 3.
+
+**4. The long rides in parts** (the mapper's O696; the lead's pick for the weapons' tests: split, no limit
+lifted). Three tests of `tests/sim/director/` that named no limit and ran long inside a whole run are each
+one bed in several tests, each a part of the ride; what is asserted at the end is what was asserted:
+- `first-minute.test.ts`, LA1.6 "plays on until a body of a hand is on the field" (4,737 ms inside the
+  whole run of ENEMIES 20; the mapper saw it red once at 5,230 ms): three tests.
+- `events.test.ts`, "a boss warning drops an event that waits" (4,460 ms): four tests.
+- `sweep.test.ts`, "a level with no flock runs its stampede as before" (3,783 ms): three tests.
+MEASURED inside the whole run below, the longest part of each: first-minute 1,746 ms; events 1,693 ms;
+sweep 1,855 ms.
+Not split: `run.test.ts` "the same seed gives the same Ride" (5,232 ms inside the whole run of ENEMIES 20)
+names a limit of 600,000 ms already; `caps.test.ts` names 300,000 ms.
+
+**MEASURED on a499c0b8** (this machine, niced, one run at a time)
+- whole `npm test`: EXIT 0; 629 files passed, 0 failed; 9,617 tests passed, 0 failed, 1 expected fail,
+  47 skipped, 14 todo; 1,138.48 s. The plan-values check and `tsc --noEmit` are its first two steps.
+- `npm run build`: EXIT 0.
+- rule-offs (each mend taken off in turn, the tree left as it was): 5 of 5, 8 of 8 and 3 of 3 red, measured
+  on the same three commits before they were brought onto this branch (a side tree on 867c082c).
+- origin/main 3717e06c at the end of the run: an ancestor of a499c0b8.
+
+**PICKS**: 107 lines in 20 files of mine (1 new, item 2).
+
+**NOT DONE** (owed, in order)
+- `postOf` to the contract's `e.post` once R73 (0f1fc065) is on main.
+- After CONTRACT 3B is on main: a `solid` hazard, in its tell or live, bars a new rule's site (`siteFree`),
+  with a red control; my three readers of `Hazard.effect` read again.
+- The lead's (f) if the manager rules l.83 over l.36 (one line and its test); the waiting guard's tell if
+  the lead rules it (one line).
+- attackBeat preview/lock/end; hazardEnded; `Hand.settle?`; form 'child'; landRuleMet; helperRemoved;
+  eliteArrived.veteran; root/push in the travel of Dive, Crow Sweep, Erupt; Briar Snags by
+  `landRuleAttackNumber`; l.553, l.266, l.242; a ridge rising on a body or shot already inside it.
+- The cost finding of the weapons' agent (index.ts move, separate, plainZeros, setPose, bodyDef per
+  body-tick): not weighed yet.
+
 ## Dec 3, 2026, 1:41 PM MT. ENEMIES 20: the Hierarch's guards keep their posts (the third of addendum 014's set)
 
 The lead's orders of 12:03 and 12:10 PM MT: the guards are this module's, as the card writes them
