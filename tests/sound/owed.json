@@ -1,245 +1,797 @@
 {
   "note": "The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: the boss has no sender for them yet. The list only falls: a line is removed in the rev that brings its sender. Made with SOUND_OWED_WRITE=1.",
   "bosses": {
+    "LA1 Giant Boar Raider": [
+      "B064 attackBeat enemy_la1_giant_boar_raider|Warcry Rally|recovery",
+      "B065 attackBeat enemy_la1_giant_boar_raider|Warcry Rally|tell",
+      "B066 attackBeat enemy_la1_giant_boar_raider|Warcry Rally|strike",
+      "B067 attackBeat enemy_la1_giant_boar_raider|Warcry Rally|strike",
+      "B451 attackBeat enemy_la1_giant_boar_raider|Giant Hook|strike"
+    ],
     "LA1 Siege-Breaker Ogre": [
-      "B429 bossBeat enemy_la1_siege_breaker_ogre|B429"
+      "B011 attackBeat enemy_la1_siege_breaker_ogre|Breaker Charge|tell",
+      "B012 attackBeat enemy_la1_siege_breaker_ogre|Breaker Charge|tell",
+      "B013 attackBeat enemy_la1_siege_breaker_ogre|Overhead Smash|tell",
+      "B014 attackBeat enemy_la1_siege_breaker_ogre|Overhead Smash|tell",
+      "B016 bossBeat enemy_la1_siege_breaker_ogre|B016",
+      "B017 bossBeat enemy_la1_siege_breaker_ogre|B017",
+      "B019 attackBeat enemy_la1_siege_breaker_ogre|Twin Charge|tell",
+      "B429 bossBeat enemy_la1_siege_breaker_ogre|B429",
+      "B445 attackBeat enemy_la1_siege_breaker_ogre|Overhead Smash|strike",
+      "B503 attackBeat enemy_la1_siege_breaker_ogre|Quake Stomp|tell",
+      "B507 bossBeat enemy_la1_siege_breaker_ogre|B507",
+      "B521 attackBeat enemy_la1_siege_breaker_ogre|Breaker Charge|strike",
+      "B521 attackBeat enemy_la1_siege_breaker_ogre|Twin Charge|strike",
+      "B525 attackBeat enemy_la1_siege_breaker_ogre|Quake Stomp|strike"
     ],
     "LA1 Giant Gargoyle Hound": [
-      "B429 bossBeat enemy_la1_giant_gargoyle_hound|B429"
+      "B069 attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|tell",
+      "B070 attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|strike",
+      "B071 attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|strike",
+      "B429 bossBeat enemy_la1_giant_gargoyle_hound|B429",
+      "B441 attackBeat enemy_la1_giant_gargoyle_hound|Pounce Chain|tell"
     ],
     "LA1 Brigand Quarrelmaster": [
-      "B024 bossBeat enemy_la1_brigand_quarrelmaster|B024"
+      "B020 attackBeat enemy_la1_brigand_quarrelmaster|Tracking Burst|tell",
+      "B021 attackBeat enemy_la1_brigand_quarrelmaster|Fan Volley|tell",
+      "B022 attackBeat enemy_la1_brigand_quarrelmaster|Fall Back|strike",
+      "B023 attackBeat enemy_la1_brigand_quarrelmaster|Fan Volley|recovery",
+      "B024 bossBeat enemy_la1_brigand_quarrelmaster|B024",
+      "B027 attackBeat enemy_la1_brigand_quarrelmaster|Bolt Wall|strike",
+      "B427 attackBeat enemy_la1_brigand_quarrelmaster|Fan Volley|strike",
+      "B431 attackBeat enemy_la1_brigand_quarrelmaster|Fan Volley|tell",
+      "B538 attackBeat enemy_la1_brigand_quarrelmaster|Fall Back|tell",
+      "B539 attackBeat enemy_la1_brigand_quarrelmaster|Tracking Burst|strike"
     ],
     "LA1 Fox Plunder-Rider": [
-      "B428 bossBeat enemy_la1_fox_plunder_rider|B428"
+      "B055 attackBeat enemy_la1_fox_plunder_rider|Knife Flick|tell",
+      "B056 attackBeat enemy_la1_fox_plunder_rider|Wheel and Gore|tell",
+      "B057 attackBeat enemy_la1_fox_plunder_rider|Wheel and Gore|tell",
+      "B058 attackBeat enemy_la1_fox_plunder_rider|Caltrop Spill|strike",
+      "B059 attackBeat enemy_la1_fox_plunder_rider|Wheel and Gore|strike",
+      "B062 attackBeat enemy_la1_fox_plunder_rider|Cart Fishtail|tell",
+      "B063 attackBeat enemy_la1_fox_plunder_rider|Cart Fishtail|recovery",
+      "B428 bossBeat enemy_la1_fox_plunder_rider|B428",
+      "B446 attackBeat enemy_la1_fox_plunder_rider|Knife Flick|tell",
+      "B453 attackBeat enemy_la1_fox_plunder_rider|Knife Flick|strike",
+      "B547 attackBeat enemy_la1_fox_plunder_rider|Cart Fishtail|strike",
+      "B689 attackBeat enemy_la1_fox_plunder_rider|Caltrop Spill|tell"
     ],
     "LA1 Powder-Badger": [
+      "B028 attackBeat enemy_la1_powder_badger|Keg Lob|tell",
+      "B029 attackBeat enemy_la1_powder_badger|Keg Lob|strike",
+      "B030 attackBeat enemy_la1_powder_badger|Powder Ring|tell",
       "B031 attackBeat enemy_la1_powder_badger|Powder Ring|recovery",
       "B033 bossBeat enemy_la1_powder_badger|B033",
       "B034 bossBeat enemy_la1_powder_badger|B034",
+      "B036 attackBeat enemy_la1_powder_badger|Great Barrel|tell",
+      "B037 attackBeat enemy_la1_powder_badger|Great Barrel|strike",
       "B437 bossBeat enemy_la1_powder_badger|B437",
-      "B540 bossBeat enemy_la1_powder_badger|B540"
+      "B438 attackBeat enemy_la1_powder_badger|Keg Lob|tell",
+      "B438 attackBeat enemy_la1_powder_badger|Fuse Roll|tell",
+      "B438 attackBeat enemy_la1_powder_badger|Powder Ring|tell",
+      "B443 attackBeat enemy_la1_powder_badger|Fuse Roll|strike",
+      "B540 bossBeat enemy_la1_powder_badger|B540",
+      "B542 attackBeat enemy_la1_powder_badger|Powder Ring|strike"
+    ],
+    "LA1 Giant Battering Rammer": [
+      "B073 attackBeat enemy_la1_giant_battering_rammer|Wall Breaker|tell",
+      "B074 attackBeat enemy_la1_giant_battering_rammer|Wall Breaker|tell",
+      "B075 attackBeat enemy_la1_giant_battering_rammer|Wall Breaker|tell",
+      "B076 attackBeat enemy_la1_giant_battering_rammer|Wall Breaker|strike",
+      "B077 attackBeat enemy_la1_giant_battering_rammer|Wall Breaker|strike"
     ],
     "LA1 Battlement Gargoyle": [
+      "B039 attackBeat enemy_la1_battlement_gargoyle|Swoop|tell",
+      "B040 attackBeat enemy_la1_battlement_gargoyle|Swoop|strike",
+      "B041 attackBeat enemy_la1_battlement_gargoyle|Block Drop|tell",
+      "B042 attackBeat enemy_la1_battlement_gargoyle|Rookery Call|tell",
       "B043 bossBeat enemy_la1_battlement_gargoyle|B043",
       "B045 bossBeat enemy_la1_battlement_gargoyle|B045",
+      "B426 attackBeat enemy_la1_battlement_gargoyle|Block Drop|strike",
       "B543 bossBeat enemy_la1_battlement_gargoyle|B543",
-      "B544 bossBeat enemy_la1_battlement_gargoyle|B544"
+      "B544 bossBeat enemy_la1_battlement_gargoyle|B544",
+      "B687 attackBeat enemy_la1_battlement_gargoyle|Cross Swoop|tell",
+      "B687 attackBeat enemy_la1_battlement_gargoyle|Cross Swoop|strike"
     ],
     "LA1 Skull-Banner Warchief": [
+      "B046 attackBeat enemy_la1_skull_banner_warchief|Call to Arms|tell",
+      "B047 attackBeat enemy_la1_skull_banner_warchief|Call to Arms|tell",
+      "B048 attackBeat enemy_la1_skull_banner_warchief|Rallying Roar|tell",
+      "B049 attackBeat enemy_la1_skull_banner_warchief|Scimitar Reave|tell",
+      "B050 attackBeat enemy_la1_skull_banner_warchief|Scimitar Reave|tell",
       "B051 bossBeat enemy_la1_skull_banner_warchief|B051",
-      "B052 bossBeat enemy_la1_skull_banner_warchief|B052"
+      "B052 bossBeat enemy_la1_skull_banner_warchief|B052",
+      "B054 attackBeat enemy_la1_skull_banner_warchief|Muster Line|tell",
+      "B705 attackBeat enemy_la1_skull_banner_warchief|Rallying Roar|strike"
+    ],
+    "LA2 Giant Dire Wolf": [
+      "B115 attackBeat enemy_la2_giant_dire_wolf|Pounce Chain|tell",
+      "B116 attackBeat enemy_la2_giant_dire_wolf|Pounce Chain|tell",
+      "B117 attackBeat enemy_la2_giant_dire_wolf|Pounce Chain|recovery",
+      "B117 attackBeat enemy_la2_giant_dire_wolf|Giant Cut-in|recovery",
+      "B441 attackBeat enemy_la2_giant_dire_wolf|Pounce Chain|tell",
+      "B647 attackBeat enemy_la2_giant_dire_wolf|Pounce Chain|strike"
     ],
     "LA2 Briar Huntmistress": [
+      "B085 attackBeat enemy_la2_briar_huntmistress|Fan Volley|tell",
       "B086 attackBeat enemy_la2_briar_huntmistress|Thorn Stakes|tell",
       "B087 bossBeat enemy_la2_briar_huntmistress|B087",
-      "B428 bossBeat enemy_la2_briar_huntmistress|B428"
+      "B088 attackBeat enemy_la2_briar_huntmistress|Bolt Wall|strike",
+      "B427 attackBeat enemy_la2_briar_huntmistress|Fan Volley|strike",
+      "B428 bossBeat enemy_la2_briar_huntmistress|B428",
+      "B634 attackBeat enemy_la2_briar_huntmistress|Tracking Burst|tell",
+      "B635 attackBeat enemy_la2_briar_huntmistress|Fall Back|tell",
+      "B700 attackBeat enemy_la2_briar_huntmistress|Fall Back|strike",
+      "B701 attackBeat enemy_la2_briar_huntmistress|Fall Back|strike"
     ],
     "LA2 Giant Briar Thrall": [
-      "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
+      "B111 attackBeat enemy_la2_giant_briar_thrall|Warcry Rally|tell",
+      "B112 attackBeat enemy_la2_giant_briar_thrall|Warcry Rally|strike",
+      "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell",
+      "B452 attackBeat enemy_la2_giant_briar_thrall|Giant Hook|strike",
+      "B646 attackBeat enemy_la2_giant_briar_thrall|Warcry Rally|strike"
     ],
     "LA2 Hollow Sentinel": [
-      "B633 bossBeat enemy_la2_hollow_sentinel|B633"
+      "B080 attackBeat enemy_la2_hollow_sentinel|Breaker Charge|tell",
+      "B081 attackBeat enemy_la2_hollow_sentinel|Breaker Charge|tell",
+      "B082 attackBeat enemy_la2_hollow_sentinel|Overhead Smash|strike",
+      "B083 bossBeat enemy_la2_hollow_sentinel|B083",
+      "B629 attackBeat enemy_la2_hollow_sentinel|Quake Stomp|tell",
+      "B630 attackBeat enemy_la2_hollow_sentinel|Breaker Charge|strike",
+      "B630 attackBeat enemy_la2_hollow_sentinel|Twin Charge|strike",
+      "B631 attackBeat enemy_la2_hollow_sentinel|Quake Stomp|strike",
+      "B632 attackBeat enemy_la2_hollow_sentinel|Quake Stomp|tell",
+      "B633 bossBeat enemy_la2_hollow_sentinel|B633",
+      "B677 attackBeat enemy_la2_hollow_sentinel|Overhead Smash|tell",
+      "B678 attackBeat enemy_la2_hollow_sentinel|Twin Charge|tell",
+      "B678 attackBeat enemy_la2_hollow_sentinel|Twin Charge|strike"
     ],
     "LA2 Reliquary Hart": [
-      "B644 bossBeat enemy_la2_reliquary_hart|B644"
+      "B105 attackBeat enemy_la2_reliquary_hart|Caltrop Spill|tell",
+      "B106 attackBeat enemy_la2_reliquary_hart|Knife Flick|tell",
+      "B107 attackBeat enemy_la2_reliquary_hart|Wheel and Gore|tell",
+      "B108 attackBeat enemy_la2_reliquary_hart|Cart Fishtail|tell",
+      "B643 attackBeat enemy_la2_reliquary_hart|Caltrop Spill|tell",
+      "B644 bossBeat enemy_la2_reliquary_hart|B644",
+      "B645 attackBeat enemy_la2_reliquary_hart|Cart Fishtail|strike",
+      "B697 attackBeat enemy_la2_reliquary_hart|Wheel and Gore|strike",
+      "B701 attackBeat enemy_la2_reliquary_hart|Caltrop Spill|strike"
+    ],
+    "LA2 Wolfmother Thane": [
+      "B100 attackBeat enemy_la2_wolfmother_thane|Broken Hunt Count|tell",
+      "B101 attackBeat enemy_la2_wolfmother_thane|Rallying Roar|tell",
+      "B102 attackBeat enemy_la2_wolfmother_thane|Call to Arms|tell",
+      "B103 attackBeat enemy_la2_wolfmother_thane|Scimitar Reave|tell",
+      "B104 attackBeat enemy_la2_wolfmother_thane|Muster Line|tell"
     ],
     "LA2 Rotcap Sporemother": [
-      "B094 bossBeat enemy_la2_rotcap_sporemother|B094"
+      "B089 attackBeat enemy_la2_rotcap_sporemother|Keg Lob|tell",
+      "B090 attackBeat enemy_la2_rotcap_sporemother|Keg Lob|tell",
+      "B091 attackBeat enemy_la2_rotcap_sporemother|Fuse Roll|tell",
+      "B092 attackBeat enemy_la2_rotcap_sporemother|Keg Lob|strike",
+      "B093 attackBeat enemy_la2_rotcap_sporemother|Keg Lob|strike",
+      "B094 bossBeat enemy_la2_rotcap_sporemother|B094",
+      "B636 attackBeat enemy_la2_rotcap_sporemother|Powder Ring|tell",
+      "B637 attackBeat enemy_la2_rotcap_sporemother|Powder Ring|strike",
+      "B638 attackBeat enemy_la2_rotcap_sporemother|Great Barrel|tell",
+      "B639 attackBeat enemy_la2_rotcap_sporemother|Great Barrel|strike"
     ],
     "LA2 Giant Barkskin Treant": [
-      "B120 bossBeat enemy_la2_giant_barkskin_treant|B120"
+      "B118 attackBeat enemy_la2_giant_barkskin_treant|Bulwark Slam|tell",
+      "B119 attackBeat enemy_la2_giant_barkskin_treant|Bulwark Slam|tell",
+      "B120 bossBeat enemy_la2_giant_barkskin_treant|B120",
+      "B121 attackBeat enemy_la2_giant_barkskin_treant|Bulwark Slam|strike"
     ],
     "LA2 Hollowmoon Owl": [
+      "B095 attackBeat enemy_la2_hollowmoon_owl|Swoop|tell",
+      "B096 attackBeat enemy_la2_hollowmoon_owl|Block Drop|strike",
+      "B097 attackBeat enemy_la2_hollowmoon_owl|Rookery Call|tell",
+      "B098 attackBeat enemy_la2_hollowmoon_owl|Bare-Wing Volley|tell",
+      "B432 attackBeat enemy_la2_hollowmoon_owl|Swoop|strike",
       "B489 bossBeat enemy_la2_hollowmoon_owl|B489",
-      "B642 bossBeat enemy_la2_hollowmoon_owl|B642"
+      "B641 attackBeat enemy_la2_hollowmoon_owl|Block Drop|tell",
+      "B642 bossBeat enemy_la2_hollowmoon_owl|B642",
+      "B704 attackBeat enemy_la2_hollowmoon_owl|Swoop|strike"
+    ],
+    "LA3 Giant Bog Drowned": [
+      "B154 attackBeat enemy_la3_giant_bog_drowned|Warcry Rally|tell",
+      "B155 attackBeat enemy_la3_giant_bog_drowned|Warcry Rally|strike",
+      "B156 attackBeat enemy_la3_giant_bog_drowned|Warcry Rally|strike",
+      "B563 attackBeat enemy_la3_giant_bog_drowned|Giant Hook|tell"
     ],
     "LA3 Marsh-Gas Ferryman": [
       "B132 bossBeat enemy_la3_marsh_gas_ferryman|B132",
+      "B133 attackBeat enemy_la3_marsh_gas_ferryman|Fuse Roll|strike",
       "B134 attackBeat enemy_la3_marsh_gas_ferryman|False Moorings|tell",
+      "B135 attackBeat enemy_la3_marsh_gas_ferryman|Fuse Roll|strike",
       "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136",
       "B437 bossBeat enemy_la3_marsh_gas_ferryman|B437",
-      "B556 bossBeat enemy_la3_marsh_gas_ferryman|B556"
+      "B554 attackBeat enemy_la3_marsh_gas_ferryman|Keg Lob|strike",
+      "B554 attackBeat enemy_la3_marsh_gas_ferryman|Powder Ring|strike",
+      "B554 attackBeat enemy_la3_marsh_gas_ferryman|Great Barrel|strike",
+      "B555 attackBeat enemy_la3_marsh_gas_ferryman|Fuse Roll|tell",
+      "B556 bossBeat enemy_la3_marsh_gas_ferryman|B556",
+      "B682 attackBeat enemy_la3_marsh_gas_ferryman|Keg Lob|tell",
+      "B683 attackBeat enemy_la3_marsh_gas_ferryman|Powder Ring|tell",
+      "B684 attackBeat enemy_la3_marsh_gas_ferryman|Great Barrel|tell"
     ],
     "LA3 Giant Marsh Leech": [
-      "B158 bossBeat enemy_la3_giant_marsh_leech|B158"
+      "B157 attackBeat enemy_la3_giant_marsh_leech|Giant Cut-in|tell",
+      "B158 bossBeat enemy_la3_giant_marsh_leech|B158",
+      "B159 attackBeat enemy_la3_giant_marsh_leech|Pounce Chain|strike",
+      "B564 attackBeat enemy_la3_giant_marsh_leech|Pounce Chain|tell"
     ],
     "LA3 Bloodfen Mosquito Queen": [
+      "B137 attackBeat enemy_la3_bloodfen_mosquito_queen|Swoop|tell",
+      "B137 attackBeat enemy_la3_bloodfen_mosquito_queen|Cross Swoop|tell",
+      "B138 attackBeat enemy_la3_bloodfen_mosquito_queen|Swoop|tell",
+      "B139 attackBeat enemy_la3_bloodfen_mosquito_queen|Feeding Reach|tell",
       "B140 bossBeat enemy_la3_bloodfen_mosquito_queen|B140",
-      "B141 bossBeat enemy_la3_bloodfen_mosquito_queen|B141"
+      "B141 bossBeat enemy_la3_bloodfen_mosquito_queen|B141",
+      "B142 attackBeat enemy_la3_bloodfen_mosquito_queen|Rookery Call|tell",
+      "B143 attackBeat enemy_la3_bloodfen_mosquito_queen|Block Drop|strike",
+      "B432 attackBeat enemy_la3_bloodfen_mosquito_queen|Swoop|strike"
     ],
     "LA3 Fen Hydra-Spawn": [
-      "B130 bossBeat enemy_la3_fen_hydra_spawn|B130"
+      "B127 attackBeat enemy_la3_fen_hydra_spawn|Fan Volley|tell",
+      "B127 attackBeat enemy_la3_fen_hydra_spawn|Tracking Burst|tell",
+      "B127 attackBeat enemy_la3_fen_hydra_spawn|Bolt Wall|tell",
+      "B128 attackBeat enemy_la3_fen_hydra_spawn|Fan Volley|strike",
+      "B128 attackBeat enemy_la3_fen_hydra_spawn|Tracking Burst|strike",
+      "B128 attackBeat enemy_la3_fen_hydra_spawn|Bolt Wall|strike",
+      "B129 attackBeat enemy_la3_fen_hydra_spawn|Fall Back|tell",
+      "B130 bossBeat enemy_la3_fen_hydra_spawn|B130",
+      "B131 attackBeat enemy_la3_fen_hydra_spawn|Bolt Wall|strike",
+      "B700 attackBeat enemy_la3_fen_hydra_spawn|Fall Back|strike",
+      "B701 attackBeat enemy_la3_fen_hydra_spawn|Fall Back|strike"
     ],
     "LA3 Toadback Smuggler": [
+      "B149 attackBeat enemy_la3_toadback_smuggler|Caltrop Spill|tell",
       "B150 bossBeat enemy_la3_toadback_smuggler|B150",
+      "B151 attackBeat enemy_la3_toadback_smuggler|Committed Landing|tell",
       "B152 bossBeat enemy_la3_toadback_smuggler|B152",
       "B153 bossBeat enemy_la3_toadback_smuggler|B153",
-      "B559 bossBeat enemy_la3_toadback_smuggler|B559"
+      "B446 attackBeat enemy_la3_toadback_smuggler|Knife Flick|tell",
+      "B559 bossBeat enemy_la3_toadback_smuggler|B559",
+      "B560 attackBeat enemy_la3_toadback_smuggler|Wheel and Gore|tell",
+      "B561 attackBeat enemy_la3_toadback_smuggler|Knife Flick|strike",
+      "B691 attackBeat enemy_la3_toadback_smuggler|Cart Fishtail|tell",
+      "B697 attackBeat enemy_la3_toadback_smuggler|Wheel and Gore|strike",
+      "B701 attackBeat enemy_la3_toadback_smuggler|Caltrop Spill|strike",
+      "B703 attackBeat enemy_la3_toadback_smuggler|Cart Fishtail|strike"
+    ],
+    "LA3 Drowned Colossus": [
+      "B122 attackBeat enemy_la3_drowned_colossus|Breaker Charge|tell",
+      "B123 attackBeat enemy_la3_drowned_colossus|Overhead Smash|tell",
+      "B125 attackBeat enemy_la3_drowned_colossus|Quake Stomp|tell",
+      "B126 attackBeat enemy_la3_drowned_colossus|Overhead Smash|strike",
+      "B552 attackBeat enemy_la3_drowned_colossus|Quake Stomp|strike",
+      "B553 bossBeat enemy_la3_drowned_colossus|B553",
+      "B678 attackBeat enemy_la3_drowned_colossus|Twin Charge|tell",
+      "B678 attackBeat enemy_la3_drowned_colossus|Twin Charge|strike"
+    ],
+    "LA3 Giant Mire Troll": [
+      "B160 attackBeat enemy_la3_giant_mire_troll|Giant Shield Shove|tell",
+      "B161 attackBeat enemy_la3_giant_mire_troll|Bulwark Slam|strike",
+      "B162 attackBeat enemy_la3_giant_mire_troll|Bulwark Slam|tell",
+      "B452 attackBeat enemy_la3_giant_mire_troll|Giant Shield Shove|strike"
     ],
     "LA3 Drowned Bell-Captain": [
+      "B144 attackBeat enemy_la3_drowned_bell_captain|Call to Arms|tell",
+      "B145 attackBeat enemy_la3_drowned_bell_captain|Rallying Roar|tell",
       "B146 bossBeat enemy_la3_drowned_bell_captain|B146",
-      "B148 bossBeat enemy_la3_drowned_bell_captain|B148"
+      "B147 attackBeat enemy_la3_drowned_bell_captain|Scimitar Reave|tell",
+      "B148 bossBeat enemy_la3_drowned_bell_captain|B148",
+      "B557 attackBeat enemy_la3_drowned_bell_captain|Rallying Roar|tell",
+      "B558 attackBeat enemy_la3_drowned_bell_captain|Scimitar Reave|strike",
+      "B688 attackBeat enemy_la3_drowned_bell_captain|Muster Line|tell"
+    ],
+    "LA4 Giant Jackal Raider": [
+      "B208 attackBeat enemy_la4_giant_jackal_raider|Pounce Chain|tell",
+      "B208 attackBeat enemy_la4_giant_jackal_raider|Giant Cut-in|tell",
+      "B209 attackBeat enemy_la4_giant_jackal_raider|Pounce Chain|strike",
+      "B210 attackBeat enemy_la4_giant_jackal_raider|Pounce Chain|recovery",
+      "B210 attackBeat enemy_la4_giant_jackal_raider|Giant Cut-in|recovery",
+      "B441 attackBeat enemy_la4_giant_jackal_raider|Pounce Chain|tell"
     ],
     "LA4 Giant Dune Scorpion": [
-      "B650 bossBeat enemy_la4_giant_dune_scorpion|B650"
+      "B163 attackBeat enemy_la4_giant_dune_scorpion|Breaker Charge|tell",
+      "B163 attackBeat enemy_la4_giant_dune_scorpion|Twin Charge|tell",
+      "B164 attackBeat enemy_la4_giant_dune_scorpion|Overhead Smash|strike",
+      "B165 attackBeat enemy_la4_giant_dune_scorpion|Venom Spray|tell",
+      "B166 bossBeat enemy_la4_giant_dune_scorpion|B166",
+      "B168 attackBeat enemy_la4_giant_dune_scorpion|Quake Stomp|strike",
+      "B454 bossBeat enemy_la4_giant_dune_scorpion|B454",
+      "B648 attackBeat enemy_la4_giant_dune_scorpion|Overhead Smash|tell",
+      "B649 attackBeat enemy_la4_giant_dune_scorpion|Quake Stomp|tell",
+      "B650 bossBeat enemy_la4_giant_dune_scorpion|B650",
+      "B697 attackBeat enemy_la4_giant_dune_scorpion|Breaker Charge|strike"
     ],
     "LA4 Gold-Thief on a Sand Strider": [
       "B196 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B196",
       "B197 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Sand-Plunge Collapse|tell",
       "B198 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B198",
       "B199 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B199",
+      "B200 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Cart Fishtail|tell",
       "B201 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B201",
       "B428 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B428",
+      "B453 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Knife Flick|strike",
       "B656 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B656",
-      "B660 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B660"
+      "B657 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Wheel and Gore|tell",
+      "B658 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Wheel and Gore|strike",
+      "B659 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Cart Fishtail|strike",
+      "B660 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B660",
+      "B689 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Caltrop Spill|tell",
+      "B690 attackBeat enemy_la4_gold_thief_on_a_sand_strider|Knife Flick|tell"
     ],
     "LA4 Giant Sand Skitterer": [
-      "B203 bossBeat enemy_la4_giant_sand_skitterer|B203"
+      "B203 bossBeat enemy_la4_giant_sand_skitterer|B203",
+      "B204 attackBeat enemy_la4_giant_sand_skitterer|Warcry Rally|tell",
+      "B205 attackBeat enemy_la4_giant_sand_skitterer|Warcry Rally|strike",
+      "B661 attackBeat enemy_la4_giant_sand_skitterer|Giant Hook|tell"
     ],
     "LA4 Jackal Sun-Archer": [
+      "B169 attackBeat enemy_la4_jackal_sun_archer|Fan Volley|tell",
       "B170 attackBeat enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
+      "B171 attackBeat enemy_la4_jackal_sun_archer|Tracking Burst|tell",
       "B172 bossBeat enemy_la4_jackal_sun_archer|B172",
-      "B428 bossBeat enemy_la4_jackal_sun_archer|B428"
+      "B427 attackBeat enemy_la4_jackal_sun_archer|Fan Volley|strike",
+      "B428 bossBeat enemy_la4_jackal_sun_archer|B428",
+      "B680 attackBeat enemy_la4_jackal_sun_archer|Fall Back|tell",
+      "B681 attackBeat enemy_la4_jackal_sun_archer|Bolt Wall|tell",
+      "B699 attackBeat enemy_la4_jackal_sun_archer|Fan Volley|strike",
+      "B699 attackBeat enemy_la4_jackal_sun_archer|Tracking Burst|strike",
+      "B699 attackBeat enemy_la4_jackal_sun_archer|Bolt Wall|strike",
+      "B700 attackBeat enemy_la4_jackal_sun_archer|Fall Back|strike",
+      "B701 attackBeat enemy_la4_jackal_sun_archer|Fall Back|strike"
     ],
     "LA4 Cinder Dung-Roller": [
+      "B175 attackBeat enemy_la4_cinder_dung_roller|Keg Lob|tell",
+      "B176 attackBeat enemy_la4_cinder_dung_roller|Keg Lob|strike",
       "B177 bossBeat enemy_la4_cinder_dung_roller|B177",
+      "B438 attackBeat enemy_la4_cinder_dung_roller|Keg Lob|tell",
+      "B438 attackBeat enemy_la4_cinder_dung_roller|Fuse Roll|tell",
+      "B438 attackBeat enemy_la4_cinder_dung_roller|Powder Ring|tell",
+      "B443 attackBeat enemy_la4_cinder_dung_roller|Fuse Roll|strike",
       "B651 attackBeat enemy_la4_cinder_dung_roller|Chain Blast|tell",
-      "B652 bossBeat enemy_la4_cinder_dung_roller|B652"
+      "B652 bossBeat enemy_la4_cinder_dung_roller|B652",
+      "B684 attackBeat enemy_la4_cinder_dung_roller|Great Barrel|tell",
+      "B702 attackBeat enemy_la4_cinder_dung_roller|Keg Lob|strike",
+      "B702 attackBeat enemy_la4_cinder_dung_roller|Fuse Roll|strike",
+      "B702 attackBeat enemy_la4_cinder_dung_roller|Powder Ring|strike",
+      "B702 attackBeat enemy_la4_cinder_dung_roller|Great Barrel|strike"
     ],
     "LA4 Great Roc": [
       "B179 bossBeat enemy_la4_great_roc|B179",
+      "B181 attackBeat enemy_la4_great_roc|Block Drop|tell",
       "B182 bossBeat enemy_la4_great_roc|B182",
-      "B184 bossBeat enemy_la4_great_roc|B184"
+      "B183 attackBeat enemy_la4_great_roc|Rookery Call|recovery",
+      "B184 bossBeat enemy_la4_great_roc|B184",
+      "B185 attackBeat enemy_la4_great_roc|Rookery Call|tell",
+      "B432 attackBeat enemy_la4_great_roc|Swoop|strike",
+      "B653 attackBeat enemy_la4_great_roc|Swoop|tell",
+      "B653 attackBeat enemy_la4_great_roc|Cross Swoop|tell",
+      "B654 attackBeat enemy_la4_great_roc|Block Drop|strike",
+      "B704 attackBeat enemy_la4_great_roc|Swoop|strike"
     ],
     "LA4 Giant Sandstone Golem": [
-      "B213 bossBeat enemy_la4_giant_sandstone_golem|B213"
+      "B213 bossBeat enemy_la4_giant_sandstone_golem|B213",
+      "B214 attackBeat enemy_la4_giant_sandstone_golem|Bulwark Slam|tell",
+      "B215 attackBeat enemy_la4_giant_sandstone_golem|Bulwark Slam|strike",
+      "B218 attackBeat enemy_la4_giant_sandstone_golem|Giant Shield Shove|tell",
+      "B663 attackBeat enemy_la4_giant_sandstone_golem|Giant Shield Shove|strike"
     ],
     "LA4 Sand-Khan of the Jackals": [
-      "B190 bossBeat enemy_la4_sand_khan_of_the_jackals|B190"
+      "B189 attackBeat enemy_la4_sand_khan_of_the_jackals|Call to Arms|tell",
+      "B190 bossBeat enemy_la4_sand_khan_of_the_jackals|B190",
+      "B191 attackBeat enemy_la4_sand_khan_of_the_jackals|Rallying Roar|tell",
+      "B192 attackBeat enemy_la4_sand_khan_of_the_jackals|Scimitar Reave|tell",
+      "B193 attackBeat enemy_la4_sand_khan_of_the_jackals|Muster Line|tell",
+      "B451 attackBeat enemy_la4_sand_khan_of_the_jackals|Scimitar Reave|strike",
+      "B705 attackBeat enemy_la4_sand_khan_of_the_jackals|Rallying Roar|strike"
+    ],
+    "LA5 Giant Frost Draugr": [
+      "B241 bossBeat enemy_la5_giant_frost_draugr|B241",
+      "B242 attackBeat enemy_la5_giant_frost_draugr|Warcry Rally|strike",
+      "B451 attackBeat enemy_la5_giant_frost_draugr|Giant Hook|strike",
+      "B578 attackBeat enemy_la5_giant_frost_draugr|Warcry Rally|tell"
     ],
     "LA5 Frostbow Draugr": [
+      "B222 attackBeat enemy_la5_frostbow_draugr|Tracking Burst|tell",
+      "B222 attackBeat enemy_la5_frostbow_draugr|Fan Volley|tell",
+      "B222 attackBeat enemy_la5_frostbow_draugr|Bolt Wall|tell",
       "B223 attackBeat enemy_la5_frostbow_draugr|Wall-Shatter Ricochet|tell",
       "B224 bossBeat enemy_la5_frostbow_draugr|B224",
-      "B225 bossBeat enemy_la5_frostbow_draugr|B225"
+      "B225 bossBeat enemy_la5_frostbow_draugr|B225",
+      "B427 attackBeat enemy_la5_frostbow_draugr|Fan Volley|strike",
+      "B699 attackBeat enemy_la5_frostbow_draugr|Fan Volley|strike",
+      "B699 attackBeat enemy_la5_frostbow_draugr|Tracking Burst|strike",
+      "B699 attackBeat enemy_la5_frostbow_draugr|Bolt Wall|strike"
+    ],
+    "LA5 Giant Snow Stalker": [
+      "B245 attackBeat enemy_la5_giant_snow_stalker|Pounce Chain|strike",
+      "B245 attackBeat enemy_la5_giant_snow_stalker|Giant Cut-in|strike",
+      "B441 attackBeat enemy_la5_giant_snow_stalker|Pounce Chain|tell",
+      "B442 attackBeat enemy_la5_giant_snow_stalker|Pounce Chain|tell",
+      "B580 attackBeat enemy_la5_giant_snow_stalker|Giant Cut-in|tell"
     ],
     "LA5 Mammoth Bull": [
       "B233 bossBeat enemy_la5_mammoth_bull|B233",
       "B236 bossBeat enemy_la5_mammoth_bull|B236",
-      "B237 bossBeat enemy_la5_mammoth_bull|B237"
+      "B237 bossBeat enemy_la5_mammoth_bull|B237",
+      "B572 attackBeat enemy_la5_mammoth_bull|Scimitar Reave|strike",
+      "B573 attackBeat enemy_la5_mammoth_bull|Rallying Roar|tell",
+      "B574 attackBeat enemy_la5_mammoth_bull|Scimitar Reave|tell",
+      "B575 attackBeat enemy_la5_mammoth_bull|Muster Line|tell",
+      "B616 attackBeat enemy_la5_mammoth_bull|Call to Arms|tell",
+      "B688 attackBeat enemy_la5_mammoth_bull|Muster Line|tell",
+      "B705 attackBeat enemy_la5_mammoth_bull|Rallying Roar|strike"
     ],
     "LA5 Avalanche Ettin": [
-      "B566 bossBeat enemy_la5_avalanche_ettin|B566"
+      "B219 attackBeat enemy_la5_avalanche_ettin|Quake Stomp|tell",
+      "B221 attackBeat enemy_la5_avalanche_ettin|Quake Stomp|strike",
+      "B445 attackBeat enemy_la5_avalanche_ettin|Overhead Smash|strike",
+      "B565 attackBeat enemy_la5_avalanche_ettin|Breaker Charge|tell",
+      "B565 attackBeat enemy_la5_avalanche_ettin|Twin Charge|tell",
+      "B566 bossBeat enemy_la5_avalanche_ettin|B566",
+      "B614 attackBeat enemy_la5_avalanche_ettin|Overhead Smash|tell",
+      "B697 attackBeat enemy_la5_avalanche_ettin|Breaker Charge|strike"
     ],
     "LA5 Draugr Sled-Robber": [
       "B239 bossBeat enemy_la5_draugr_sled_robber|B239",
-      "B428 bossBeat enemy_la5_draugr_sled_robber|B428"
+      "B428 bossBeat enemy_la5_draugr_sled_robber|B428",
+      "B453 attackBeat enemy_la5_draugr_sled_robber|Knife Flick|strike",
+      "B576 attackBeat enemy_la5_draugr_sled_robber|Wheel and Gore|tell",
+      "B577 attackBeat enemy_la5_draugr_sled_robber|Cart Fishtail|tell",
+      "B617 attackBeat enemy_la5_draugr_sled_robber|Caltrop Spill|tell",
+      "B697 attackBeat enemy_la5_draugr_sled_robber|Wheel and Gore|strike",
+      "B701 attackBeat enemy_la5_draugr_sled_robber|Caltrop Spill|strike",
+      "B703 attackBeat enemy_la5_draugr_sled_robber|Cart Fishtail|strike"
     ],
     "LA5 Icebound Mortarman": [
+      "B226 attackBeat enemy_la5_icebound_mortarman|Keg Lob|strike",
+      "B227 attackBeat enemy_la5_icebound_mortarman|Keg Lob|strike",
       "B228 bossBeat enemy_la5_icebound_mortarman|B228",
-      "B569 bossBeat enemy_la5_icebound_mortarman|B569"
+      "B443 attackBeat enemy_la5_icebound_mortarman|Fuse Roll|strike",
+      "B567 attackBeat enemy_la5_icebound_mortarman|Great Barrel|tell",
+      "B568 attackBeat enemy_la5_icebound_mortarman|Fuse Roll|strike",
+      "B568 attackBeat enemy_la5_icebound_mortarman|Powder Ring|strike",
+      "B568 attackBeat enemy_la5_icebound_mortarman|Great Barrel|strike",
+      "B569 bossBeat enemy_la5_icebound_mortarman|B569",
+      "B615 attackBeat enemy_la5_icebound_mortarman|Fuse Roll|tell",
+      "B682 attackBeat enemy_la5_icebound_mortarman|Keg Lob|tell",
+      "B702 attackBeat enemy_la5_icebound_mortarman|Keg Lob|strike",
+      "B702 attackBeat enemy_la5_icebound_mortarman|Fuse Roll|strike",
+      "B702 attackBeat enemy_la5_icebound_mortarman|Powder Ring|strike",
+      "B702 attackBeat enemy_la5_icebound_mortarman|Great Barrel|strike"
     ],
     "LA5 Giant Glacial Ram": [
-      "B247 bossBeat enemy_la5_giant_glacial_ram|B247"
+      "B246 attackBeat enemy_la5_giant_glacial_ram|Wall Breaker|tell",
+      "B247 bossBeat enemy_la5_giant_glacial_ram|B247",
+      "B248 attackBeat enemy_la5_giant_glacial_ram|Wall Breaker|tell",
+      "B248 attackBeat enemy_la5_giant_glacial_ram|Giant Ram|tell",
+      "B249 attackBeat enemy_la5_giant_glacial_ram|Wall Breaker|strike",
+      "B249 attackBeat enemy_la5_giant_glacial_ram|Giant Ram|strike",
+      "B250 attackBeat enemy_la5_giant_glacial_ram|Wall Breaker|strike"
     ],
     "LA5 Crag Wyvern Matriarch": [
+      "B230 attackBeat enemy_la5_crag_wyvern_matriarch|Interruptible Frost Breath|tell",
       "B231 bossBeat enemy_la5_crag_wyvern_matriarch|B231",
-      "B232 bossBeat enemy_la5_crag_wyvern_matriarch|B232"
+      "B232 bossBeat enemy_la5_crag_wyvern_matriarch|B232",
+      "B432 attackBeat enemy_la5_crag_wyvern_matriarch|Swoop|strike",
+      "B570 attackBeat enemy_la5_crag_wyvern_matriarch|Block Drop|strike",
+      "B571 attackBeat enemy_la5_crag_wyvern_matriarch|Rookery Call|strike",
+      "B686 attackBeat enemy_la5_crag_wyvern_matriarch|Rookery Call|tell",
+      "B704 attackBeat enemy_la5_crag_wyvern_matriarch|Swoop|strike",
+      "B706 attackBeat enemy_la5_crag_wyvern_matriarch|Block Drop|tell"
+    ],
+    "LA6 Giant Hellhound": [
+      "B272 attackBeat enemy_la6_giant_hellhound|Pounce Chain|tell",
+      "B272 attackBeat enemy_la6_giant_hellhound|Giant Cut-in|tell",
+      "B273 attackBeat enemy_la6_giant_hellhound|Pounce Chain|strike",
+      "B273 attackBeat enemy_la6_giant_hellhound|Giant Cut-in|strike",
+      "B442 attackBeat enemy_la6_giant_hellhound|Pounce Chain|tell"
+    ],
+    "LA6 Twin Forge-Wardens": [
+      "B256 attackBeat enemy_la6_twin_forge_wardens|Keg Lob|tell",
+      "B257 attackBeat enemy_la6_twin_forge_wardens|Fuse Roll|strike",
+      "B258 attackBeat enemy_la6_twin_forge_wardens|Powder Ring|tell",
+      "B584 attackBeat enemy_la6_twin_forge_wardens|Fuse Roll|strike",
+      "B585 attackBeat enemy_la6_twin_forge_wardens|Keg Lob|strike",
+      "B585 attackBeat enemy_la6_twin_forge_wardens|Fuse Roll|strike",
+      "B586 attackBeat enemy_la6_twin_forge_wardens|Fuse Roll|tell",
+      "B587 attackBeat enemy_la6_twin_forge_wardens|Powder Ring|strike",
+      "B588 attackBeat enemy_la6_twin_forge_wardens|Great Barrel|tell",
+      "B702 attackBeat enemy_la6_twin_forge_wardens|Keg Lob|strike",
+      "B702 attackBeat enemy_la6_twin_forge_wardens|Fuse Roll|strike",
+      "B702 attackBeat enemy_la6_twin_forge_wardens|Powder Ring|strike",
+      "B702 attackBeat enemy_la6_twin_forge_wardens|Great Barrel|strike"
+    ],
+    "LA6 Giant Ash Thrall": [
+      "B269 attackBeat enemy_la6_giant_ash_thrall|Warcry Rally|strike",
+      "B451 attackBeat enemy_la6_giant_ash_thrall|Giant Hook|strike",
+      "B599 attackBeat enemy_la6_giant_ash_thrall|Warcry Rally|tell",
+      "B600 attackBeat enemy_la6_giant_ash_thrall|Giant Hook|tell"
     ],
     "LA6 Ruin Arbalester": [
-      "B254 bossBeat enemy_la6_ruin_arbalester|B254"
+      "B253 attackBeat enemy_la6_ruin_arbalester|Fan Volley|strike",
+      "B254 bossBeat enemy_la6_ruin_arbalester|B254",
+      "B427 attackBeat enemy_la6_ruin_arbalester|Fan Volley|strike",
+      "B431 attackBeat enemy_la6_ruin_arbalester|Fan Volley|tell",
+      "B679 attackBeat enemy_la6_ruin_arbalester|Tracking Burst|tell",
+      "B681 attackBeat enemy_la6_ruin_arbalester|Bolt Wall|tell",
+      "B699 attackBeat enemy_la6_ruin_arbalester|Fan Volley|strike",
+      "B699 attackBeat enemy_la6_ruin_arbalester|Tracking Burst|strike",
+      "B699 attackBeat enemy_la6_ruin_arbalester|Bolt Wall|strike"
     ],
     "LA6 Marshal of Ruin": [
+      "B262 attackBeat enemy_la6_marshal_of_ruin|Call to Arms|strike",
       "B263 bossBeat enemy_la6_marshal_of_ruin|B263",
-      "B264 bossBeat enemy_la6_marshal_of_ruin|B264"
+      "B264 bossBeat enemy_la6_marshal_of_ruin|B264",
+      "B451 attackBeat enemy_la6_marshal_of_ruin|Scimitar Reave|strike",
+      "B591 attackBeat enemy_la6_marshal_of_ruin|Call to Arms|tell",
+      "B592 attackBeat enemy_la6_marshal_of_ruin|Rallying Roar|tell",
+      "B593 attackBeat enemy_la6_marshal_of_ruin|Scimitar Reave|tell",
+      "B594 attackBeat enemy_la6_marshal_of_ruin|Muster Line|tell",
+      "B688 attackBeat enemy_la6_marshal_of_ruin|Muster Line|tell"
     ],
     "LA6 Ashen Tithe-Rider": [
+      "B266 attackBeat enemy_la6_ashen_tithe_rider|Caltrop Spill|strike",
       "B267 bossBeat enemy_la6_ashen_tithe_rider|B267",
-      "B268 bossBeat enemy_la6_ashen_tithe_rider|B268"
+      "B268 bossBeat enemy_la6_ashen_tithe_rider|B268",
+      "B596 attackBeat enemy_la6_ashen_tithe_rider|Wheel and Gore|tell",
+      "B597 attackBeat enemy_la6_ashen_tithe_rider|Cart Fishtail|tell",
+      "B598 attackBeat enemy_la6_ashen_tithe_rider|Caltrop Spill|tell",
+      "B697 attackBeat enemy_la6_ashen_tithe_rider|Wheel and Gore|strike",
+      "B703 attackBeat enemy_la6_ashen_tithe_rider|Cart Fishtail|strike"
+    ],
+    "LA6 Basalt Behemoth": [
+      "B251 bossBeat enemy_la6_basalt_behemoth|B251",
+      "B252 bossBeat enemy_la6_basalt_behemoth|B252",
+      "B440 bossBeat enemy_la6_basalt_behemoth|B440",
+      "B444 attackBeat enemy_la6_basalt_behemoth|Overhead Smash|strike",
+      "B581 attackBeat enemy_la6_basalt_behemoth|Breaker Charge|tell",
+      "B581 attackBeat enemy_la6_basalt_behemoth|Twin Charge|tell",
+      "B582 attackBeat enemy_la6_basalt_behemoth|Overhead Smash|tell",
+      "B583 attackBeat enemy_la6_basalt_behemoth|Quake Stomp|tell",
+      "B697 attackBeat enemy_la6_basalt_behemoth|Breaker Charge|strike",
+      "B698 attackBeat enemy_la6_basalt_behemoth|Quake Stomp|strike"
     ],
     "LA6 Giant Iron Juggernaut": [
+      "B275 attackBeat enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
+      "B276 attackBeat enemy_la6_giant_iron_juggernaut|Wall Breaker|tell",
+      "B276 attackBeat enemy_la6_giant_iron_juggernaut|Giant Ram|tell",
+      "B277 attackBeat enemy_la6_giant_iron_juggernaut|Wall Breaker|strike",
+      "B277 attackBeat enemy_la6_giant_iron_juggernaut|Giant Ram|strike",
+      "B278 attackBeat enemy_la6_giant_iron_juggernaut|Wall Breaker|strike",
       "B429 bossBeat enemy_la6_giant_iron_juggernaut|B429"
     ],
     "LA6 Ember Wyrm": [
       "B260 bossBeat enemy_la6_ember_wyrm|B260",
       "B261 bossBeat enemy_la6_ember_wyrm|B261",
       "B429 bossBeat enemy_la6_ember_wyrm|B429",
-      "B590 bossBeat enemy_la6_ember_wyrm|B590"
+      "B432 attackBeat enemy_la6_ember_wyrm|Swoop|strike",
+      "B433 attackBeat enemy_la6_ember_wyrm|Block Drop|strike",
+      "B589 attackBeat enemy_la6_ember_wyrm|Rookery Call|tell",
+      "B590 bossBeat enemy_la6_ember_wyrm|B590",
+      "B704 attackBeat enemy_la6_ember_wyrm|Swoop|strike"
+    ],
+    "LA7 Giant Redcap Cutthroat": [
+      "B339 attackBeat enemy_la7_giant_redcap_cutthroat|Warcry Rally|strike",
+      "B341 attackBeat enemy_la7_giant_redcap_cutthroat|Warcry Rally|tell",
+      "B342 attackBeat enemy_la7_giant_redcap_cutthroat|Warcry Rally|strike",
+      "B451 attackBeat enemy_la7_giant_redcap_cutthroat|Giant Hook|strike",
+      "B610 attackBeat enemy_la7_giant_redcap_cutthroat|Giant Hook|tell"
     ],
     "LA7 Death's-Head Moth": [
+      "B311 attackBeat enemy_la7_deaths_head_moth|Swoop|tell",
+      "B311 attackBeat enemy_la7_deaths_head_moth|Cross Swoop|tell",
+      "B312 attackBeat enemy_la7_deaths_head_moth|Block Drop|tell",
+      "B313 attackBeat enemy_la7_deaths_head_moth|Block Drop|strike",
       "B314 bossBeat enemy_la7_deaths_head_moth|B314",
+      "B315 attackBeat enemy_la7_deaths_head_moth|Rookery Call|strike",
       "B316 bossBeat enemy_la7_deaths_head_moth|B316",
       "B317 bossBeat enemy_la7_deaths_head_moth|B317",
-      "B319 bossBeat enemy_la7_deaths_head_moth|B319"
+      "B319 bossBeat enemy_la7_deaths_head_moth|B319",
+      "B432 attackBeat enemy_la7_deaths_head_moth|Swoop|strike",
+      "B606 attackBeat enemy_la7_deaths_head_moth|Rookery Call|tell",
+      "B704 attackBeat enemy_la7_deaths_head_moth|Swoop|strike"
     ],
     "LA7 Giant Gloam Hound": [
+      "B344 attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|tell",
+      "B345 attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike",
+      "B346 attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|strike",
       "B347 bossBeat enemy_la7_giant_gloam_hound|B347",
+      "B441 attackBeat enemy_la7_giant_gloam_hound|Pounce Chain|tell",
       "B611 bossBeat enemy_la7_giant_gloam_hound|B611"
     ],
+    "LA7 Briar Boggart": [
+      "B279 attackBeat enemy_la7_briar_boggart|Breaker Charge|tell",
+      "B280 attackBeat enemy_la7_briar_boggart|Breaker Charge|tell",
+      "B281 attackBeat enemy_la7_briar_boggart|Breaker Charge|tell",
+      "B281 attackBeat enemy_la7_briar_boggart|Twin Charge|tell",
+      "B282 attackBeat enemy_la7_briar_boggart|Breaker Charge|strike",
+      "B283 attackBeat enemy_la7_briar_boggart|Overhead Smash|strike",
+      "B284 attackBeat enemy_la7_briar_boggart|Standing Stone|tell",
+      "B285 bossBeat enemy_la7_briar_boggart|B285",
+      "B288 attackBeat enemy_la7_briar_boggart|Twin Charge|tell",
+      "B601 attackBeat enemy_la7_briar_boggart|Quake Stomp|strike",
+      "B602 attackBeat enemy_la7_briar_boggart|Overhead Smash|tell",
+      "B697 attackBeat enemy_la7_briar_boggart|Breaker Charge|strike"
+    ],
     "LA7 Spore Duchess": [
+      "B299 attackBeat enemy_la7_spore_duchess|Keg Lob|tell",
+      "B300 attackBeat enemy_la7_spore_duchess|Keg Lob|tell",
+      "B301 attackBeat enemy_la7_spore_duchess|Keg Lob|strike",
       "B302 bossBeat enemy_la7_spore_duchess|B302",
       "B303 bossBeat enemy_la7_spore_duchess|B303",
+      "B304 attackBeat enemy_la7_spore_duchess|Powder Ring|tell",
       "B305 bossBeat enemy_la7_spore_duchess|B305",
       "B306 attackBeat enemy_la7_spore_duchess|Powder Ring|recovery",
-      "B437 bossBeat enemy_la7_spore_duchess|B437"
+      "B308 attackBeat enemy_la7_spore_duchess|Great Barrel|tell",
+      "B309 attackBeat enemy_la7_spore_duchess|Great Barrel|strike",
+      "B437 bossBeat enemy_la7_spore_duchess|B437",
+      "B603 attackBeat enemy_la7_spore_duchess|Fuse Roll|strike",
+      "B604 attackBeat enemy_la7_spore_duchess|Fuse Roll|tell",
+      "B605 attackBeat enemy_la7_spore_duchess|Fuse Roll|strike",
+      "B605 attackBeat enemy_la7_spore_duchess|Powder Ring|strike"
     ],
     "LA7 Hob Horse-Thief": [
+      "B329 attackBeat enemy_la7_hob_horse_thief|Knife Flick|tell",
+      "B330 attackBeat enemy_la7_hob_horse_thief|Wheel and Gore|tell",
+      "B332 attackBeat enemy_la7_hob_horse_thief|Wheel and Gore|strike",
       "B333 attackBeat enemy_la7_hob_horse_thief|Pin the Shadow|tell",
       "B334 bossBeat enemy_la7_hob_horse_thief|B334",
-      "B428 bossBeat enemy_la7_hob_horse_thief|B428"
+      "B338 attackBeat enemy_la7_hob_horse_thief|Cart Fishtail|tell",
+      "B428 bossBeat enemy_la7_hob_horse_thief|B428",
+      "B446 attackBeat enemy_la7_hob_horse_thief|Knife Flick|tell",
+      "B453 attackBeat enemy_la7_hob_horse_thief|Knife Flick|strike",
+      "B609 attackBeat enemy_la7_hob_horse_thief|Caltrop Spill|tell",
+      "B701 attackBeat enemy_la7_hob_horse_thief|Caltrop Spill|strike",
+      "B703 attackBeat enemy_la7_hob_horse_thief|Cart Fishtail|strike"
     ],
     "LA7 Lantern Courtier": [
+      "B289 attackBeat enemy_la7_lantern_courtier|Fan Volley|tell",
+      "B291 attackBeat enemy_la7_lantern_courtier|Tracking Burst|strike",
       "B292 attackBeat enemy_la7_lantern_courtier|Follow Her Through|tell",
+      "B293 attackBeat enemy_la7_lantern_courtier|Fall Back|strike",
       "B294 bossBeat enemy_la7_lantern_courtier|B294",
       "B295 bossBeat enemy_la7_lantern_courtier|B295",
       "B296 bossBeat enemy_la7_lantern_courtier|B296",
       "B298 bossBeat enemy_la7_lantern_courtier|B298",
-      "B428 bossBeat enemy_la7_lantern_courtier|B428"
+      "B427 attackBeat enemy_la7_lantern_courtier|Fan Volley|strike",
+      "B428 bossBeat enemy_la7_lantern_courtier|B428",
+      "B679 attackBeat enemy_la7_lantern_courtier|Tracking Burst|tell",
+      "B680 attackBeat enemy_la7_lantern_courtier|Fall Back|tell",
+      "B681 attackBeat enemy_la7_lantern_courtier|Bolt Wall|tell"
     ],
     "LA7 Giant Blackthorn Knight": [
-      "B613 bossBeat enemy_la7_giant_blackthorn_knight|B613"
+      "B349 attackBeat enemy_la7_giant_blackthorn_knight|Bulwark Slam|tell",
+      "B350 attackBeat enemy_la7_giant_blackthorn_knight|Bulwark Slam|strike",
+      "B613 bossBeat enemy_la7_giant_blackthorn_knight|B613",
+      "B693 attackBeat enemy_la7_giant_blackthorn_knight|Giant Shield Shove|tell"
     ],
     "LA7 Hollow Herald": [
       "B320 bossBeat enemy_la7_hollow_herald|B320",
       "B321 bossBeat enemy_la7_hollow_herald|B321",
+      "B323 attackBeat enemy_la7_hollow_herald|Call to Arms|tell",
       "B324 bossBeat enemy_la7_hollow_herald|B324",
       "B325 bossBeat enemy_la7_hollow_herald|B325",
-      "B326 bossBeat enemy_la7_hollow_herald|B326"
+      "B326 bossBeat enemy_la7_hollow_herald|B326",
+      "B328 attackBeat enemy_la7_hollow_herald|Muster Line|tell",
+      "B607 attackBeat enemy_la7_hollow_herald|Call to Arms|tell",
+      "B607 attackBeat enemy_la7_hollow_herald|Rallying Roar|tell",
+      "B608 attackBeat enemy_la7_hollow_herald|Scimitar Reave|tell",
+      "B703 attackBeat enemy_la7_hollow_herald|Scimitar Reave|strike"
+    ],
+    "LA8 Giant Brazen Eye-Wheel": [
+      "B414 attackBeat enemy_la8_giant_brazen_eye_wheel|Pounce Chain|tell",
+      "B416 attackBeat enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike",
+      "B417 attackBeat enemy_la8_giant_brazen_eye_wheel|Pounce Chain|strike",
+      "B692 attackBeat enemy_la8_giant_brazen_eye_wheel|Giant Cut-in|tell"
     ],
     "LA8 Hierarch of the Host": [
+      "B392 attackBeat enemy_la8_hierarch_of_the_host|Call to Arms|tell",
       "B393 bossBeat enemy_la8_hierarch_of_the_host|B393",
       "B394 bossBeat enemy_la8_hierarch_of_the_host|B394",
       "B395 bossBeat enemy_la8_hierarch_of_the_host|B395",
-      "B397 bossBeat enemy_la8_hierarch_of_the_host|B397"
+      "B396 attackBeat enemy_la8_hierarch_of_the_host|Rallying Roar|strike",
+      "B397 bossBeat enemy_la8_hierarch_of_the_host|B397",
+      "B400 attackBeat enemy_la8_hierarch_of_the_host|Muster Line|tell",
+      "B451 attackBeat enemy_la8_hierarch_of_the_host|Scimitar Reave|strike",
+      "B673 attackBeat enemy_la8_hierarch_of_the_host|Rallying Roar|tell",
+      "B674 attackBeat enemy_la8_hierarch_of_the_host|Scimitar Reave|tell"
+    ],
+    "LA8 Giant Dawn Lancer": [
+      "B420 attackBeat enemy_la8_giant_dawn_lancer|Wall Breaker|tell",
+      "B421 attackBeat enemy_la8_giant_dawn_lancer|Giant Ram|tell",
+      "B422 attackBeat enemy_la8_giant_dawn_lancer|Wall Breaker|strike",
+      "B423 attackBeat enemy_la8_giant_dawn_lancer|Wall Breaker|strike"
     ],
     "LA8 Arbiter of Rays": [
+      "B363 attackBeat enemy_la8_arbiter_of_rays|Fan Volley|tell",
+      "B364 attackBeat enemy_la8_arbiter_of_rays|Fan Volley|tell",
+      "B365 attackBeat enemy_la8_arbiter_of_rays|Fan Volley|strike",
+      "B366 attackBeat enemy_la8_arbiter_of_rays|Tracking Burst|strike",
+      "B367 attackBeat enemy_la8_arbiter_of_rays|Fall Back|strike",
       "B368 bossBeat enemy_la8_arbiter_of_rays|B368",
       "B369 bossBeat enemy_la8_arbiter_of_rays|B369",
-      "B370 bossBeat enemy_la8_arbiter_of_rays|B370"
+      "B370 bossBeat enemy_la8_arbiter_of_rays|B370",
+      "B372 attackBeat enemy_la8_arbiter_of_rays|Bolt Wall|tell",
+      "B667 attackBeat enemy_la8_arbiter_of_rays|Fall Back|tell",
+      "B679 attackBeat enemy_la8_arbiter_of_rays|Tracking Burst|tell",
+      "B699 attackBeat enemy_la8_arbiter_of_rays|Fan Volley|strike",
+      "B699 attackBeat enemy_la8_arbiter_of_rays|Tracking Burst|strike",
+      "B699 attackBeat enemy_la8_arbiter_of_rays|Bolt Wall|strike"
     ],
     "LA8 Seraph of the Long Watch": [
+      "B385 attackBeat enemy_la8_seraph_of_the_long_watch|Swoop|tell",
       "B386 bossBeat enemy_la8_seraph_of_the_long_watch|B386",
+      "B387 attackBeat enemy_la8_seraph_of_the_long_watch|Rookery Call|strike",
       "B388 bossBeat enemy_la8_seraph_of_the_long_watch|B388",
       "B389 bossBeat enemy_la8_seraph_of_the_long_watch|B389",
       "B391 bossBeat enemy_la8_seraph_of_the_long_watch|B391",
-      "B437 bossBeat enemy_la8_seraph_of_the_long_watch|B437"
+      "B426 attackBeat enemy_la8_seraph_of_the_long_watch|Block Drop|strike",
+      "B432 attackBeat enemy_la8_seraph_of_the_long_watch|Swoop|strike",
+      "B437 bossBeat enemy_la8_seraph_of_the_long_watch|B437",
+      "B672 attackBeat enemy_la8_seraph_of_the_long_watch|Rookery Call|tell",
+      "B685 attackBeat enemy_la8_seraph_of_the_long_watch|Block Drop|tell",
+      "B687 attackBeat enemy_la8_seraph_of_the_long_watch|Cross Swoop|tell",
+      "B687 attackBeat enemy_la8_seraph_of_the_long_watch|Cross Swoop|strike"
     ],
     "LA8 Treasury Chariot": [
+      "B402 attackBeat enemy_la8_treasury_chariot|Wheel and Gore|tell",
       "B404 attackBeat enemy_la8_treasury_chariot|Rails|tell",
+      "B405 attackBeat enemy_la8_treasury_chariot|Wheel and Gore|strike",
       "B406 bossBeat enemy_la8_treasury_chariot|B406",
-      "B428 bossBeat enemy_la8_treasury_chariot|B428"
+      "B409 attackBeat enemy_la8_treasury_chariot|Cart Fishtail|tell",
+      "B428 bossBeat enemy_la8_treasury_chariot|B428",
+      "B446 attackBeat enemy_la8_treasury_chariot|Knife Flick|tell",
+      "B453 attackBeat enemy_la8_treasury_chariot|Knife Flick|strike",
+      "B675 attackBeat enemy_la8_treasury_chariot|Caltrop Spill|tell",
+      "B701 attackBeat enemy_la8_treasury_chariot|Caltrop Spill|strike"
     ],
     "LA8 Gold-Seam Titan": [
+      "B355 attackBeat enemy_la8_gold_seam_titan|Breaker Charge|tell",
+      "B356 attackBeat enemy_la8_gold_seam_titan|Breaker Charge|strike",
+      "B357 attackBeat enemy_la8_gold_seam_titan|Overhead Smash|strike",
       "B358 bossBeat enemy_la8_gold_seam_titan|B358",
       "B359 bossBeat enemy_la8_gold_seam_titan|B359",
-      "B666 bossBeat enemy_la8_gold_seam_titan|B666"
+      "B362 attackBeat enemy_la8_gold_seam_titan|Twin Charge|tell",
+      "B440 bossBeat enemy_la8_gold_seam_titan|B440",
+      "B444 attackBeat enemy_la8_gold_seam_titan|Overhead Smash|strike",
+      "B664 attackBeat enemy_la8_gold_seam_titan|Overhead Smash|tell",
+      "B665 attackBeat enemy_la8_gold_seam_titan|Quake Stomp|tell",
+      "B666 bossBeat enemy_la8_gold_seam_titan|B666",
+      "B697 attackBeat enemy_la8_gold_seam_titan|Breaker Charge|strike",
+      "B698 attackBeat enemy_la8_gold_seam_titan|Quake Stomp|strike"
+    ],
+    "LA8 Giant Marble Acolyte": [
+      "B410 attackBeat enemy_la8_giant_marble_acolyte|Warcry Rally|tell",
+      "B411 attackBeat enemy_la8_giant_marble_acolyte|Warcry Rally|tell",
+      "B412 attackBeat enemy_la8_giant_marble_acolyte|Warcry Rally|strike",
+      "B451 attackBeat enemy_la8_giant_marble_acolyte|Giant Hook|strike",
+      "B676 attackBeat enemy_la8_giant_marble_acolyte|Giant Hook|tell"
     ],
     "LA8 Smoke-Chain Bearer": [
+      "B373 attackBeat enemy_la8_smoke_chain_bearer|Keg Lob|tell",
+      "B374 attackBeat enemy_la8_smoke_chain_bearer|Keg Lob|strike",
+      "B375 attackBeat enemy_la8_smoke_chain_bearer|Fuse Roll|strike",
       "B376 attackBeat enemy_la8_smoke_chain_bearer|Snag the Chain|tell",
       "B377 bossBeat enemy_la8_smoke_chain_bearer|B377",
       "B378 bossBeat enemy_la8_smoke_chain_bearer|B378",
+      "B379 attackBeat enemy_la8_smoke_chain_bearer|Powder Ring|tell",
+      "B382 attackBeat enemy_la8_smoke_chain_bearer|Great Barrel|tell",
+      "B383 attackBeat enemy_la8_smoke_chain_bearer|Great Barrel|strike",
       "B668 bossBeat enemy_la8_smoke_chain_bearer|B668",
-      "B669 bossBeat enemy_la8_smoke_chain_bearer|B669"
+      "B669 bossBeat enemy_la8_smoke_chain_bearer|B669",
+      "B670 attackBeat enemy_la8_smoke_chain_bearer|Fuse Roll|strike",
+      "B671 attackBeat enemy_la8_smoke_chain_bearer|Fuse Roll|tell",
+      "B702 attackBeat enemy_la8_smoke_chain_bearer|Keg Lob|strike",
+      "B702 attackBeat enemy_la8_smoke_chain_bearer|Fuse Roll|strike",
+      "B702 attackBeat enemy_la8_smoke_chain_bearer|Powder Ring|strike",
+      "B702 attackBeat enemy_la8_smoke_chain_bearer|Great Barrel|strike"
     ],
     "every middle boss": [
       "B007 bossBeat *|lastSeconds",

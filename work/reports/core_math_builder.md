@@ -1,5 +1,26 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 16 withdrawn, Dec 3, 2026, 3:23 PM MT (this commit on agent/sound)
+
+HIS RULING (the lead's mail of 3:22 PM MT, on my QUESTION 1): "the boss side says 'Rookery Call', NO key move: the
+plan's keys stand and B571 holds to an uninterrupted breath (SOUND.md l.1144) ... take the IN_PLACE_OF table out
+again ..., do NOT hand in bd77458e; t34 takes SOUND 4eaa7c81 as listed with 9b08f66f, and the trial itself writes
+tests/sound/owed.json on the merged tree". On QUESTION 2 (B230 and B686 on the same tell): "yes, both".
+
+- This commit reverts e246d5f5 whole: `IN_PLACE_OF` and `signatureOf` are gone, src/sound/pairing-ahead.json and
+  tests/sound/owed.json are as at 4eaa7c81. MEASURED: `git diff --cached --quiet 4eaa7c81 -- tests/sound src/sound`
+  exit 0 before the commit. PICKS back to 30 marked.
+- The merge of agent/boss d1bb9a35 (b4ec024f) stays in agent/sound: a pushed merge is not taken back.
+- This tip is RED on its own and is not handed in: with d1bb9a35 and without the first boss agent's 9b08f66f,
+  tests/sound/owed.test.ts fails as the contract agent found at 3:04 PM MT (two silent, the rest sounding and still
+  listed). Not run again on this tip: STATED.
+- STATED (the first boss agent's mail of 3:22 PM MT, his run, not mine): a breath cut on the first tick it is live had
+  said `Interruptible Frost Breath|strike` once and `Rookery Call|strike` never. So the rekey would have sounded B571
+  for a call that never comes. My UNKNOWN of SOUND 16 is closed against my pick.
+
+OWED after t34 lands (the lead, 3:22 PM MT): on the landed main, the Matriarch's eight rides again (the Call's tell
+and strike ticks beside the breath's); a ride that cuts her breath, for B571; SOUND 17 with the table gone.
+
 ## SOUND 16 (e246d5f5 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 By the lead's order of 3:07 PM MT. agent/sound now holds agent/boss d1bb9a35 (merge b4ec024f, by that order: "Hand in
