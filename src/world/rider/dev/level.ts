@@ -18,7 +18,7 @@ import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
 import { install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { installRider } from '../index';
+import { CAPE, installRider } from '../index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -92,7 +92,8 @@ const riderLevel = {
   /** The app's way in: the rider's painter named, then `install(base)` and the door's `enter` of the run's level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {
     const level = levelId(need().state.meta.level);
-    const named = installRider();
+    // ?cape=bare lays the cape without the rig's edge, for the pair shown to Brandon (CapeLook); else the game's own
+    const named = installRider(undefined, new URLSearchParams(window.location.search).get('cape') === 'bare' ? 'bare' : CAPE);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);

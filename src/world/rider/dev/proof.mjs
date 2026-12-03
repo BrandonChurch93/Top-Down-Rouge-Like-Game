@@ -8,6 +8,8 @@
 //     --out assets-src/rider/proof
 //     --scan <step>                             no picture: the steps of his hits and turns up to that step
 //     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
+//     --pair <step>,<step> --cape edged|bare    no still: the wide window at those steps with that cape (src/world/rider/index.ts, CapeLook),
+//                                               into out/work/rider/pair/<cape>-<step>.png, for assets-src/rider/cape-pair.py
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
 // recorded ride only where the page finds the replay's data set to be this tree's (level.json, sameData).
 // Written: a PNG a window, an MP4 of the clip (a picture a step of the rules), and level.json with what was
@@ -30,11 +32,12 @@ const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
 const stillStep = Number(a.still);
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.pair === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
-const LEVEL = '/src/world/rider/dev/level.html';
+const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
+const LEVEL = `/src/world/rider/dev/level.html${a.cape === undefined ? '' : `?cape=${capeLook}`}`;
 
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
@@ -72,6 +75,20 @@ try {
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
       console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
+      await context.close();
+      break;
+    }
+    if (a.pair !== undefined) {
+      // no still: the wide window at the named steps with the named cape (never committed)
+      if (key !== 'wide') { await context.close(); continue; }
+      const dir = 'out/work/rider/pair';
+      mkdirSync(at(dir), { recursive: true });
+      for (const step of String(a.pair).split(',').map(Number).sort((p, q) => p - q)) {
+        const got = await page.evaluate((s) => { window.riderLevel.stepTo(s); const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; }, step);
+        writeFileSync(at(`${dir}/${capeLook}-${String(step).padStart(5, '0')}.png`), pngBytes(got.url));
+        writeFileSync(at(`${dir}/${capeLook}-${String(step).padStart(5, '0')}.json`), JSON.stringify({ cape: capeLook, step, replay, width, height, rider: got.rider }) + '\n');
+        console.log(`proof: pair ${capeLook} step ${step} in ${dir}`);
+      }
       await context.close();
       break;
     }
@@ -118,7 +135,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.pair === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);

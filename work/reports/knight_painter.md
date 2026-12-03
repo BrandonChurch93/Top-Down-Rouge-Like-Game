@@ -1,5 +1,38 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 4 (the lead's ruling of 5:07 AM MT: the cape's edge goes to Brandon as a pair, the cape without the edge kept by name, one line to turn it on; branch agent/world-rider)
+
+Start: 2:32 AM MT (the lead's mail). Written at 5:13 AM MT, 161 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev; every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What it holds
+
+- The two capes by name: `src/world/rider/index.ts`, `CapeLook`, `edged` and `bare`. The one line is `export const CAPE: CapeLook = 'edged';`: `'bare'` there turns on the cape without the edge. `riderPainter(frames, cape)` and `installRider(register, cape)` take the look as a second word that may be left out, so `installRider()` with no argument stands as Q1 calls it. Both looks are laid from the same keys; nothing of the pack changes, `edge/cape-*.png` stays in it for either.
+- My reading of the ruling, said because the words can be read two ways: the game goes on laying the cape WITH the edge (it is the one that passes the plan's number), and the cape WITHOUT the edge is the one kept by name and turned on by the line. If the lead meant the other way round, the line is the same line.
+- The pair for Brandon: `assets-src/rider/proof/Dusk Knight - Rider cape with and without the edge beside KN1-1, own ride of la1-1-none-seed-0 - 3112x1440.png`. The real level in the wide window, the same ride and the same steps for both; top the gallop (step 1900), below the halt (step 94); each at 100 % and at 400 % (each pixel four times); far right KN1-1 at the 400 % cut's pixels a L. One line of words under it. Made by `proof.mjs --pair 94,1900 --cape edged`, the same with `--cape bare`, then `assets-src/rider/cape-pair.py`.
+- For the proofs: the dev page takes `?cape=bare`, `proof.mjs` takes `--cape` and `--pair`, `rigdraw.rig` takes `cape_edge=False`, `contrast-pass.py --quick --cape bare` measures the bare look and writes nothing.
+
+### MEASURED
+
+- The whole `npm test`: NOT RUN on this rev, by the lead's word of 5:07 AM MT (no whole test beside the trial). The last whole run is RIDER 3's, on d7c560c3 (350 files, 350 passed; 4,670 tests passed, 91 skipped, 11 todo). What changed since: `src/world/rider/index.ts` (the look), `src/world/rider/dev/` (two files), three scripts of `assets-src/rider/`, one test, the recipe.
+- Run on this rev: `npx vitest run tests/world/rider`: 4 files, 30 tests, all pass (one new: the look `bare` lays the same pictures at the same places less the cape's edge, at a gallop, at a halt and in a flash; the game lays `edged`). With the tests that walk the tree (`tests/no-clock.test.ts`, `tests/packs`, `tests/world/sheets`, `tests/data/modules.test.ts`, `tests/engine-math.test.ts`): 15 files, 126 tests, all pass. `npx tsc --noEmit -p .` exit 0. `npm run build` exit 0, `dist/` holds 703 files, 18,557,122 bytes.
+- The `edged` picture of step 1900 written by `--pair` is byte for byte the committed wide still of RIDER 3 (sha256 `fb8388a5...`): the pair's left is the game as it stands.
+- `contrast-pass.py --quick --cape bare`, the rig that stands, the build's floor of LA1.1 at the plan's 91 px: 0 of 9 patches by the plan's procedure; 18 % of the contour has no ink within reach, so the 10th percentile is 0.00. The cape's own paint against the floor, no ink counted (the procedure's `before`): 3.19 to 3.57 at the 10th percentile, 4.99 to 5.62 at the median. So the bare cape is not hard to see by its paint; it fails because the procedure asks for ink round the whole contour. `edged`: 9 of 9, least 3.91 (RIDER 3; `proof/contrast.json` is of `edged` only).
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`)
+
+- `edged`, against KN1-1: the cape's torn hem is closed by an even dark and pale line, so the cape reads as a heavier, flatter shape than the approved one, whose hem is ragged paint (does not match the approved picture; flat or plastic material).
+- `bare`: the knight, the horse, the mane and the tail wear the edge and the cape between them does not, so the outline stops at the collar and at the saddle cloth (visible seam or edge); at 100 % the red cape on the tan patch of step 1900 is the softest part of the figure.
+- Both, at the halt: a small stub of edge at the tail's root, left of the rump, at 400 %.
+
+### NOT DONE
+
+- The whole `npm test` on this rev (above): I run it in the gap after the lead's next LANDED if he says so.
+- Everything NOT DONE of RIDER 3 stands (proofs from a committed replay, the `sinceBefore` cast until SCENE 18, a stop in a picture, the other seven lands).
+
+### QUESTIONS, each with my pick
+
+- Which cape the game lays until Brandon answers. My pick: `edged`, the one that passes the plan's number.
+
 ## Dec 3, 2026, RIDER 3 (the lead's list of 4:01 AM MT: the contrast pass, the second halt key's legs, the fall of the cape, Reduce motion against SCENE 16; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 5:05 AM MT, 153 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

@@ -5,7 +5,7 @@ import { settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
 import { lineNumber } from '../../../src/world/bodies/plan';
-import { KNIGHT, MOUNT, PACK, SHADOW_FRAME, installRider, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { CAPE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, installRider, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
 
@@ -47,6 +47,30 @@ describe('the painter of the knight on the Destrier', () => {
       `${KNIGHT}/${rig.cape[0]}`, `${KNIGHT}/edge-${rig.cape[0]}`,
       `${KNIGHT}/knight`, `${KNIGHT}/edge-knight`,
     ]);
+  });
+
+  it('keeps the cape without the edge by name: the look bare lays the same pictures at the same places less the cape\'s edge, at a gallop, at a halt and in a flash; the game lays edged', () => {
+    expect(CAPE).toBe('edged');
+    const both = (over: Partial<WorldItem>, now: number): [Laid[], Laid[]] => {
+      const e = sink(now), b = sink(now);
+      riderPainter(every)(item(over), e.sink);
+      riderPainter(every, 'bare')(item(over), b.sink);
+      return [e.laid, b.laid];
+    };
+    for (const over of [{}, { speed: 0 }, { flags: FLAG.flash }, { speed: 0, flags: FLAG.flash }] as Partial<WorldItem>[]) {
+      for (const now of [0, 7, 31]) {
+        const [edged, bare] = both(over, now);
+        const capeEdge = edged.filter((l) => l.frame.startsWith(`${KNIGHT}/edge-cape`));
+        expect(capeEdge).toHaveLength(1);
+        expect(bare.some((l) => l.frame.startsWith(`${KNIGHT}/edge-cape`))).toBe(false);
+        expect(bare).toEqual(edged.filter((l) => l !== capeEdge[0]));
+      }
+    }
+    const named: WorldPainter[] = [];
+    installRider({ paint: (_a: string, _b: string, _c: string, _d: string, p: WorldPainter) => { named.push(p); }, frameInfo: every }, 'bare');
+    const s = sink(0);
+    named[0]!(item(), s.sink);
+    expect(s.laid.some((l) => l.frame.startsWith(`${KNIGHT}/edge-cape`))).toBe(false);
   });
 
   it('keeps the shadow on the rider\'s place at the plan\'s width and strength, and the horse on it too', () => {

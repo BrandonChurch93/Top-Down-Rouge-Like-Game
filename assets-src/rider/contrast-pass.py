@@ -114,7 +114,7 @@ def lay(size, origin, px, key, edge):
         plain(cv, org, p, name, at, rot)
     rigdraw.layer = watched
     try:
-        rigdraw.rig(canvas, origin, px, key, edge=edge, hang=halted)
+        rigdraw.rig(canvas, origin, px, key, edge=edge, hang=halted, cape_edge=not BARE)
     finally:
         rigdraw.layer = plain
     return np.array(canvas), ink
@@ -222,7 +222,14 @@ def rig_stamp():
     return hashlib.sha256('\n'.join(lines).encode()).hexdigest()
 
 
+# --cape bare (with --quick only: nothing is written): the measure of the look `bare` of src/world/rider/index.ts
+# (CapeLook), the cape without the rig's edge, on the rig that stands
+BARE = '--cape' in sys.argv and sys.argv[sys.argv.index('--cape') + 1] == 'bare'
+
+
 def main():
+    if BARE and '--quick' not in sys.argv:
+        sys.exit('--cape bare is measured with --quick only: proof/contrast.json is of the cape the game lays')
     height_l = rig_height_l()
     pass_px = RIG_PX / height_l
     level = json.load(open(os.path.join(PROOF, 'level.json')))
