@@ -5,6 +5,7 @@ import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ANY, FLAG, SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
 import { PACKS } from '../../../src/world/sheets/load';
+import { AHEAD } from '../../../src/world/sheets/words';
 import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { FLAG as SCENE_FLAG } from '../../../src/scenes/level/kinds';
@@ -23,14 +24,30 @@ describe('the door of the painted world', () => {
     expect(Object.keys(FLAG).length).toBeGreaterThan(0);
   });
 
-  it('gives every flag a bit of its own, the veteran\'s with them (kit/REQUESTS.md R46)', () => {
-    const bits = Object.values(FLAG) as number[];
+  it('gives every flag a bit of its own, the veteran\'s (kit/REQUESTS.md R46), Reduce Motion\'s (R63) and the hit tint\'s (R75) with them', () => {
+    const ahead = AHEAD as Record<string, number>;
+    const here = FLAG as unknown as Record<string, number>;
+    const bits = [...(Object.values(FLAG) as number[]), ...Object.values(ahead)];
     for (const b of bits) expect(Number.isInteger(Math.log2(b)), String(b)).toBe(true);
     expect(new Set(bits).size).toBe(bits.length);
     // a plain key, as in the scene's own list (src/scenes/level/kinds.ts) since SCENE 21 is on main
     expect(Object.keys(FLAG)).toContain('veteran');
-    expect(Object.keys(FLAG).sort()).toEqual(Object.keys(SCENE_FLAG).sort());
-    for (const k of Object.keys(FLAG) as (keyof typeof FLAG)[]) expect(FLAG[k], k).toBe((SCENE_FLAG as Record<string, number>)[k]);
+    // The bits asked by the scene whose rev is not on main yet (words.ts, AHEAD and the PICK): each is read by
+    // its name with its bit and is not among the keys, on a main with and without that rev.
+    expect(Object.keys(ahead).sort()).toEqual(['hitTint', 'reduceMotion']);
+    for (const [k, b] of Object.entries(ahead)) {
+      expect(k in FLAG, k).toBe(true);
+      expect(here[k], k).toBe(b);
+      expect(Object.keys(FLAG), k).not.toContain(k);
+    }
+    // The two lists are one: every key of this one is the scene's with the same bit, and every key of the scene's
+    // is read here by its name with the same bit; a key of the scene's that is not counted here is one of AHEAD.
+    // When the scene's list on main holds a key of AHEAD (SCENE 29 landed), it leaves AHEAD and becomes a plain
+    // key of FLAG; with AHEAD empty the line is whole again, `Object.keys(FLAG).sort()` equal to the scene's.
+    const scene = SCENE_FLAG as Record<string, number>;
+    for (const k of Object.keys(FLAG)) expect(scene[k], k).toBe(here[k]);
+    for (const k of Object.keys(scene)) expect(here[k], k).toBe(scene[k]);
+    expect(Object.keys(scene).filter((k) => !Object.keys(FLAG).includes(k)).filter((k) => !(k in ahead))).toEqual([]);
   });
 
   it('names the pack of a level by its land', () => {
@@ -64,6 +81,12 @@ describe('the door of the painted world', () => {
     expect(asked).toContain('/nowhere/la1/pack.json');
     expect(world.faults().some((f) => f.startsWith('la1: '))).toBe(true);
     expect(world.faults().some((f) => f.startsWith(`${SHARED}: `))).toBe(true);
+    // the door asks for the shared pack anew at each level's start while it does not stand: a fault is named
+    // once, however often the same pack fails the same way (else the list grows by two lines a level)
+    await expect(world.enter('LA1.1')).resolves.toBe(false);
+    expect(asked.filter((u) => u === '/nowhere/common/pack.json').length).toBeGreaterThan(1);
+    expect(world.faults().filter((f) => f.startsWith(`${SHARED}: `))).toHaveLength(1);
+    expect(world.faults().filter((f) => f.startsWith('la1: '))).toHaveLength(1);
     expect(entered('la1')).toBe(false);
     expect(lookFor('ground', '', '')).toBeNull();
     for (const b of PAINTED) expect(lookFor('enemy', b.id, 'regular')).toBeNull();

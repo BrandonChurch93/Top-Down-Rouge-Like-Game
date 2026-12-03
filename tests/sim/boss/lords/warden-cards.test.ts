@@ -1,5 +1,5 @@
 // The Horned Warden's six cards, one test a card, each from its warning to its strike and its recovery
-// (game-plan/ENEMIES-lords.md l.139 to l.197). What a test expects is the plan's own line (plan-lords.ts) or a
+// (game-plan/ENEMIES-lords.md l.139 to l.203). What a test expects is the plan's own line (plan-lords.ts) or a
 // setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
 import { describe, expect, it } from 'vitest';
 import type { Shape, Vec } from '../../../../src/sim/contract/index';

@@ -18,6 +18,8 @@ export const SAVE_SETTING_NAMES = {
   // PICK (game-plan/GAME-PLAN-exact-rules.md l.137, H10: the wallet's bound, which the plan gives no setting
   // name): the name asked of the data agent. If DATA1 lands it under another name, this one line changes.
   walletMax: 'wallet_gold_max',
+  /** kit/addenda/012-sizes-and-lengths.md, The settings and rule 5: how long a Take over waits for the old tab. */
+  takeOverReply: 'take_over_reply_s',
 } as const;
 
 /** An older account made into the next version's (exact-rules l.135, H9: "in order"). Keyed by the version it reads. */
@@ -29,6 +31,11 @@ export interface SaveRules {
   runVersion: number;
   /** The wallet stops here (exact-rules H10). */
   walletMax: number;
+  /**
+   * The seconds a Take over waits for the old tab before it takes the claim from it (addendum 012, rule 5);
+   * null on a data set that does not hold the name: a Take over then waits for the claim itself.
+   */
+  takeOverReplyS: number | null;
   /** The export code's first part and the mark between its parts, from `export_code_format`. */
   codePrefix: string;
   codeMark: string;
@@ -53,6 +60,22 @@ function wholeNumber(source: Source, name: string): number {
   return s.value;
 }
 
+/**
+ * A time in seconds, or null when the data does not hold the name.
+ * PICK (addendum 012, rule 5, names `take_over_reply_s`; the data's set that holds it is not on main yet,
+ * the lead's mail of Dec 3, 2026, 9:30 AM MT): a missing name is no fault here, and ./claim then waits as
+ * it did before the addendum. A name that is held and is no time is a fault, as every other setting.
+ * To undo when the data holds it: `need` in place of the first line.
+ */
+function secondsOrNull(source: Source, name: string): number | null {
+  const s = source[name];
+  if (s === undefined) return null;
+  if (typeof s.value !== 'number' || !Number.isFinite(s.value) || s.value < 0) {
+    throw new Error(`The save reads ${name} as a time in seconds, and src/data/settings.json holds "${String(s.raw)}".`);
+  }
+  return s.value;
+}
+
 /** The wrapper's parts: the plan writes `<prefix><mark><payload><mark><check>`, the two names in angle brackets. */
 function wrapper(source: Source): { prefix: string; mark: string } {
   const name = SAVE_SETTING_NAMES.codeFormat;
@@ -70,6 +93,7 @@ export function readSaveRules(source: Source = settings as Source): SaveRules {
     accountVersion: wholeNumber(source, SAVE_SETTING_NAMES.accountVersion),
     runVersion: wholeNumber(source, SAVE_SETTING_NAMES.runVersion),
     walletMax: wholeNumber(source, SAVE_SETTING_NAMES.walletMax),
+    takeOverReplyS: secondsOrNull(source, SAVE_SETTING_NAMES.takeOverReply),
     codePrefix: prefix,
     codeMark: mark,
     accountMigrators: {},

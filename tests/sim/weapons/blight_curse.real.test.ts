@@ -3,6 +3,8 @@
 // evolved form), to the first fight and one checkpoint's time into it. What is asked: no throw; the damage the
 // stats count for it stands within an order of size of its check row; the replay plays again equal.
 // The ride is tests/sim/weapons/real_ride.ts. No number of the game is typed here.
+// Each ride and its replay are a test apiece (the ride is asked for `SPLIT`), each within the same limit: a
+// ride among a crowd and its replay each take the machine about as long. Every ask stands as it was.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { taughtBodies } from '../../../src/sim/director/index';
@@ -10,14 +12,14 @@ import { buildModules } from '../../../src/sim/index';
 import type { RemoveHow } from '../../../src/sim/index';
 import { data, level } from '../integration/bed';
 import { run, weaponFixture } from './helper';
-import { ORDER, RANK_CAP, enemiesNoteDepartures, ride } from './real_ride';
+import { ORDER, RANK_CAP, SPLIT, enemiesNoteDepartures, replayed, ride } from './real_ride';
 import type { Ride } from './real_ride';
 
 const ID = 'blight_curse';
 /** A ride and its replay take seconds of the machine, not of the game: the test's own time limit, in milliseconds. */
 const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;
 
-function whole(r: Ride): void {
+function rode(r: Ride): void {
   expect(r.threw).toBeNull();
   // It came to the first fight, at or after the fight's time on the wave clock, and rode a checkpoint's time into it.
   expect(r.route).toBeNull();
@@ -34,11 +36,6 @@ function whole(r: Ride): void {
   // ended at times ORDER.
   expect(r.perActiveSecond).toBeGreaterThanOrEqual(r.startRow.one / ORDER);
   expect(r.perActiveSecond).toBeLessThanOrEqual(r.endRow.crowd * ORDER);
-  // The replay plays again equal, checkpoint by checkpoint.
-  expect(r.replay).not.toBeNull();
-  expect(r.replay!.checkpoints).toBeGreaterThan(0);
-  expect(r.replay!.difference).toBeNull();
-  expect(r.replay!.equal).toBe(true);
 }
 
 /**
@@ -49,28 +46,42 @@ function whole(r: Ride): void {
 const noted = enemiesNoteDepartures();
 let kept: Ride | undefined;
 /** The evolved ride, ridden once for the tests that read it. */
-const evolvedRide = (): Ride => (kept ??= ride(ID, RANK_CAP, 'evolved'));
+const evolvedRide = (): Ride => (kept ??= ride(ID, RANK_CAP, 'evolved', SPLIT));
 
 describe('the Blight Curse in the real loop: the first level to the first fight and into it', () => {
-  it('owned at rank 1 from the start', () => {
-    const r = ride(ID, 1, 'base');
-    whole(r);
-    // Below its evolved form the Curse bursts into nothing.
-    expect(r.curse.bursts).toBe(0);
-  }, LIMIT);
+  describe('owned at rank 1 from the start', () => {
+    let r: Ride | null = null;
 
-  it('owned at its evolved form from the start', () => {
-    const r = evolvedRide();
-    whole(r);
-    expect(r.rank).toBe(RANK_CAP);
-    expect(r.endRow.label).toBe('Evolved');
-    // (b) The Blight Curse at a boss warning: the field clearing took bodies off the field, cursed ones among
-    // them, and no burst of the ride was born of a body that was neither told killed nor a boss.
-    expect(r.curse.clearings).toBeGreaterThan(0);
-    expect(r.curse.cleared).toBeGreaterThan(0);
-    expect(r.curse.ofNeither).toBe(0);
-    expect(r.curse.ofKilled + r.curse.ofBoss).toBe(r.curse.bursts);
-  }, LIMIT);
+    it('the ride', () => {
+      r = ride(ID, 1, 'base', SPLIT);
+      rode(r);
+      // Below its evolved form the Curse bursts into nothing.
+      expect(r.curse.bursts).toBe(0);
+    }, LIMIT);
+
+    it('its replay', () => {
+      replayed(r);
+    }, LIMIT);
+  });
+
+  describe('owned at its evolved form from the start', () => {
+    it('the ride', () => {
+      const r = evolvedRide();
+      rode(r);
+      expect(r.rank).toBe(RANK_CAP);
+      expect(r.endRow.label).toBe('Evolved');
+      // (b) The Blight Curse at a boss warning: the field clearing took bodies off the field, cursed ones among
+      // them, and no burst of the ride was born of a body that was neither told killed nor a boss.
+      expect(r.curse.clearings).toBeGreaterThan(0);
+      expect(r.curse.cleared).toBeGreaterThan(0);
+      expect(r.curse.ofNeither).toBe(0);
+      expect(r.curse.ofKilled + r.curse.ofBoss).toBe(r.curse.bursts);
+    }, LIMIT);
+
+    it('its replay', () => {
+      replayed(evolvedRide());
+    }, LIMIT);
+  });
 
   it.runIf(noted)('Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not', () => {
     const r = evolvedRide();

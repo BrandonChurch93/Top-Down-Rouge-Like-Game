@@ -2,20 +2,23 @@
 // from the catalogue's rows. Every expectation is read from the data or from the layouts as carried.
 import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
-import { BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
+import { BUILT, BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, ownOf, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
 import type { Form, StoreView } from '../../../src/ui/binders/store';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, said, sayings, storeOn, uncontrolled } from './g2-kit';
 import * as road from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { pressable, unanswered } from './g2-kit';
 
-const FILES = carried('store');
+/** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
+const FILES = carried('store').filter((f) => !f.moment.endsWith(BUILT));
+const LAID = laid('store');
+const HELD = [...new Set(LAID.map((f) => f.moment))];
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
 const KEY = 'menu.store.';
 const GROUP = 'Store and Outfitter / ';
@@ -151,6 +154,77 @@ describe('the binder of the Store', () => {
     const none = shown(fileOf('item_short_gold'), { ...base, gold: null, picked: sold.id });
     expect(named(none, 'wallet')!.text).toBe(NO_VALUE);
     expect(live(none).map(said)).toContain(words(`${KEY}short`, { amount: NO_VALUE }));
+  });
+
+  it('on the other tabs a thing without BUY takes the build\'s moment of its form (not approved) where the screen holds it, and its foot says why', () => {
+    expect(HELD.length).toBeGreaterThan([].length);
+    for (const moment of HELD) {
+      expect(moment.endsWith(BUILT), moment).toBe(true);
+      expect(MOMENTS, moment).not.toContain(moment);
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(LAID.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);
+    }
+    // Each laid file is the binder's showing of the account read off it, and that account asks for it.
+    for (const { name, moment, file } of LAID) {
+      const view = viewOn(file.elements);
+      expect(ownOf(view), name).toBe(moment);
+      expect(momentOf(view, HELD), name).toBe(moment);
+      expect(MOMENTS, name).toContain(momentOf(view));
+      const out = shown(file, view);
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      expect(tilesOf(out).map(idOn), name).toEqual(stockOf(view).map((i) => i.id));
+    }
+    // Every state without BUY that a tab's things can stand in has its moment, and the foot says the reason.
+    const asked = new Set<string>();
+    for (const tab of TABS.filter((t) => t !== LORD_TAB)) {
+      const things = ITEMS.filter((i) => i.tab === tab);
+      const found = things.filter((i) => i.lock.kind === 'reveal');
+      const stocks: Partial<StoreView>[] = tab === FOUND_TAB ? [{}, { revealed: found.map((i) => i.id) }, { revealed: found.map((i) => i.id), fresh: [found.at(-1)!.id] }] : [{}];
+      for (const stock of stocks) {
+        const sold = things.find((i) => i.lock.kind === 'none')!;
+        const start = things.find((i) => i.lock.kind === 'start');
+        const deed = things.find((i) => i.lock.kind === 'deed' && deedTarget(i.lock.deed)! > [sold].length);
+        const base: StoreView = { ...newSaveView(tab), ...stock, gold: sold.price! };
+        const cases: { form: Form; view: StoreView }[] = [
+          { form: 'short', view: { ...base, picked: sold.id, gold: sold.price! - [sold].length } },
+          { form: 'owned', view: { ...base, picked: sold.id, owned: [sold.id] } },
+          ...(start === undefined ? [] : [{ form: 'owned' as Form, view: { ...base, picked: start.id } }]),
+          ...(deed === undefined || deed.lock.kind !== 'deed' ? [] : [{ form: 'deed' as Form, view: { ...base, picked: deed.id, deeds: { [deed.lock.deed]: [deed].length } } }]),
+          ...(stock.revealed === undefined ? [] : [{ form: 'short' as Form, view: { ...base, picked: found[[].length]!.id, gold: found[[].length]!.price! - [sold].length } }, { form: 'owned' as Form, view: { ...base, picked: found[[].length]!.id, owned: [found[[].length]!.id] } }]),
+        ];
+        for (const { form, view } of cases) {
+          const at = `${tab} ${form} ${view.picked} ${Object.keys(stock).join(' ')}`;
+          expect(formOf(view), at).toBe(form);
+          const own = ownOf(view)!;
+          expect(HELD, at).toContain(own);
+          expect(momentOf(view, HELD), at).toBe(own);
+          // Where the screen does not hold it: the planning's moment of the tab, as before.
+          expect(MOMENTS, at).toContain(momentOf(view));
+          expect(momentOf(view, HELD.filter((m) => m !== own)), at).toBe(momentOf(view));
+          asked.add(own);
+          const picked = pickedOf(view)!;
+          for (const { name, file } of LAID.filter((f) => f.moment === own)) {
+            const out = shown(file, view);
+            const texts = live(out).map(said);
+            const buy = buyOn(out), sells = form === 'short';
+            if (buy !== null) expect(buy.hidden === true, name).toBe(!sells);
+            if (sells) { expect(buy!.state, name).toBe('disabled'); expect(kids(buy!).map(said), name).toContain(words(`${KEY}price`, { price: count(picked.price!) })); }
+            expect(texts.includes(words(`${KEY}short`, { amount: count([sold].length) })), `${name} ${at}`).toBe(sells);
+            if (form === 'owned') expect(texts.filter((t) => t === words(`${KEY}owned`)).length, `${name} ${at}`).toBe(tilesOf(out).filter((t) => stateOn(t) === 'owned').length + [sold].length);
+            if (form === 'deed' && picked.lock.kind === 'deed') {
+              const need = count(deedTarget(picked.lock.deed)!);
+              const need_id = picked.lock.deed;
+              expect(live(out).some((el) => el.name_id === need_id), name).toBe(true);
+              expect(texts, name).toContain(words(`${KEY}achievement_task`, { goal: words(`achievement.${picked.lock.deed}.task`, { count: need }), done: count([deed].length), count: need }));
+            }
+            expect(tilesOf(out).map(idOn), name).toEqual(stockOf(view).map((i) => i.id));
+          }
+        }
+      }
+    }
+    // No moment is laid that no state asks for.
+    expect([...asked].sort()).toEqual([...HELD].sort());
+    // A thing with BUY alive, and every thing of the lands' tab, asks for none of them.
+    for (const { name, file } of FILES) { const view = viewOn(file.elements); if (ownOf(view) === null) expect(momentOf(view, HELD), name).toBe(momentOf(view)); }
   });
 
   it('the found weapons: none until one is revealed, then each revealed one on the grid of the file\'s tiles', () => {
@@ -294,7 +368,15 @@ describe('where the Store previews a thing', () => {
     for (const place of places) expect(place.kind, place.tab).toBe(road.kindOf(place.tab));
     expect(places.filter((p) => p.where === 'medallion').map((p) => p.tab)).toEqual([road.FOUND_TAB]);
     const files = carried('store');
-    for (const { name, file } of files) expect(road.previewOn(file.elements), name).toBe(places.find((p) => p.tab === road.tabOn(file.elements))!.where);
+    // One composed file holds none: the planning's module gives a locked achievement's reason the preview's room where
+    // the window has no other (its own rule, store.py l.59), and the build's moment of a dye so locked is laid so on
+    // the sideways phone at the largest text. Only a file with that reason's second line may hold no preview.
+    for (const { name, file } of files) {
+      const where = road.previewOn(file.elements);
+      if (where === null) { expect(name.includes(BUILT), name).toBe(true); expect(named(file.elements, 'why no action 2'), name).not.toBeNull(); }
+      else expect(where, name).toBe(places.find((p) => p.tab === road.tabOn(file.elements))!.where);
+    }
+    expect(LAID.filter((f) => road.previewOn(f.file.elements) === null).map((f) => `${f.family}${f.size}`)).toEqual([`${FAMILIES.at(-1)}${TEXT_SIZES.at(-1)}`]);
     // Every tab is composed, so no place above is unproven.
     expect([...new Set(files.map((f) => road.tabOn(f.file.elements)))].sort()).toEqual([...road.TABS].sort());
   });

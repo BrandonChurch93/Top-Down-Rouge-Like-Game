@@ -174,7 +174,9 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
     }
     if (state.clock.tick !== tick) facts.fightTicks += 1;
     // The hits of this step, on the standard's body and on the Warchief's.
-    const onChief = new Set<DataId>();
+    // A hit no weapon dealt has no weapon's id (CONTRACT 3B: enemyHit's `weapon` is null there): it is counted
+    // as the others are, under null.
+    const onChief = new Set<DataId | null>();
     for (const e of events) {
       if (e.type === 'revived') facts.rises += 1;
       if (e.type !== 'enemyHit' || e.id !== fight.enemyId) continue;
