@@ -3,6 +3,146 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 25: four rows of update 17, the scene's side of O59, the ring-spot still in the other three windows (written Dec 3, 7:30 AM MT)
+
+Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code (8b14bd59,
+ba22a960, 59e3f7b0, 38651a5b, 55648452) and this report. `src/data/MANIFEST.json` not moved. Main in the
+tree: b636686e (T28). NOT merged: main stood at 5e88c7a7 (a planning record) at 7:28 AM and no mail has
+said T29 landed; what waits on it is under NOT DONE.
+
+Outside my folders, one file, two fields, each named by a mail of the lead: `src/contracts/world.ts`,
+`WorldSink.flashing?: string` (mail of 7:05 AM) and `WorldSink.inMark?(x, y): boolean` (mails of 7:21 and
+7:22 AM), as R30 lent the file for the palette. Nothing else of the contract is touched. No class and no
+word is added to a list another part's test reads.
+
+What it holds:
+
+- **Q2's row (the pillar in the demo state).** `src/scenes/level/dev/demo-state.ts`: the one pillar stands
+  at the right, between the boss and the Medium stone, clear of the food barrel and of the boss's bar. No
+  rule changes.
+- **Q6's row 1, `sink.flashing`.** The word of the player's `flashing` on the sink, handed by
+  `LevelView.setFlashing(word | null)` as the palette is (an empty word throws by the setting's name).
+  NEED of the app (G): to call `setFlashing` with the live word; until then the field is absent and a
+  painter reads the setting's start.
+- **Q7's row R50, `sink.inMark(x, y)`.** `src/scenes/level/in-mark.ts`, pure, over the list that is being
+  laid: true inside any item of the kind `hazard` of this picture (round, lane, sector, ring; the rim
+  counts), from its tell on until it is gone, by the lead's ruling of 7:22 AM (BALANCE-weapons.md l.1208
+  and l.1210 beside it, no PICK); true within `shot_clear_radius_L` of the place an enemy missile (an item
+  of the kind `shot`) is drawn at, between two ticks too. An item of the kind `warning` (an event's mark,
+  an entry mark) is no danger mark (src/sim/contract/types.ts l.761 to l.764). One PICK: the radius is
+  measured from the missile's drawn place, its own size not added (BALANCE-feel.md l.206 does not say from
+  its middle or its rim).
+- **O59, the scene's side.** `bodies.ts`: where its owner tells `Enemy.facing` (E4 of the contract), a body
+  turns by the told way, under the same dead zone and hold as before; a told way of no length, and a body
+  not told, face the way it moves (standing: to the rider), as before. `model.ts`: an elite's place takes
+  the side the body is drawn with at that tick, so an elite that goes upward or downward keeps the side it
+  was last seen with; one that goes left or right faces the way it goes, as before. STATED (read on
+  origin/trial/t29b, `git grep facing -- src/sim/enemies`): the enemies' fill writes no `Enemy.facing`
+  yet, so nothing of this shows in a ride until it does; O59 can close on the scene's side.
+- **The ring-spot still in the other three windows.** `ring-spot-still.mjs --hud --windows a,b,c`: the run
+  is started as the app starts it, with the top HUD strip told to the rules (`composedHudShare()`, the
+  device scale of the window from src/scenes/test/plan-values.json); `sceneDev.ringSpot()` gains `stripL`
+  (the strip in L at this tick's zoom) and the facts gain the view's y less the shown ring's y with half
+  the strip added, which is 0 where rule 4 of the camera holds. The HUD itself is the app's and is not on
+  these stills: the strip is only told to the rules.
+
+MEASURED (Dec 3, 7:24 to 7:29 AM MT, on 55648452):
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`: 29 files, 199
+  passed, 0 failed, 0 skipped (SCENE 24: 27 files, 179, without engine-math; new here: 5 of
+  in-mark.test.ts, 1 of seam-bodies.test.ts, the R30 test widened). `npx tsc --noEmit`: no line.
+  `node pipeline/parts.mjs --check`: PASS. `npm run build`: exit 0, dist/ 703 files, 0 paths not relative,
+  0 outside addresses. The whole `npm test` NOT run (the lead's order of 6:55 AM: none owed beside a trial).
+- Controls, each a one-line break of the source, run and restored (cmp): the tick ignores the told way;
+  the first look ignores it; an elite's place always left (going.test.ts fails); in-mark: a tell not
+  counted (3 fail), a sector read as the whole round, a missile read by its lane, no inner radius, the
+  view hands no list, a warning counted: each 1 test or more fails. 9 controls, 9 bite.
+- in-mark against the rules' own test of a shape (`shapeTouchesRider` of src/sim/rider/geometry.ts with a
+  rider of no radius): the same answer at all 841 places of a grid over each of 5 shapes, in the tell and
+  live (8410 answers), each shape with places inside and outside.
+- PICKS: 60 of mine (`node tools/picks.mjs`, lines of src/scenes/level and tests/scenes/level; 59 at
+  SCENE 24; the one new is in-mark.ts, the missile's radius).
+- The ring-spot rides (`node src/scenes/level/dev/ring-spot-still.mjs --hud --windows
+  ipad,phoneSideways,phoneUpright --seeds 2,3`, exit 0, my own rides on this tree, T28 with my branch; no
+  committed replay read; 179 ticks of the warning read a ride; run twice, before and after the last three
+  commits: the 13 stills byte-same):
+
+| window | seed | top strip (share) | zoom at the end | ring off the knight (ticks, most) | shown behind the would-be spot, most | would-be spot's largest step | view y less shown y, half the strip added, after the ease |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ipad | 2 | 0.2057 | 1.034 | 19, 0.942 L | 0.06 L | 0.067 L | 9.3e-15 (all 90 ticks) |
+| ipad | 3 | 0.2057 | 1.034 | 179, 2.483 L | 4.952 L | 4.97 L | 2.2e-15 (all 90 ticks) |
+| phoneSideways | 2 | 0.2405 | 1.25 | 179, 2.369 L | 4.687 L | 4.745 L | 0.180 to 2.175 L |
+| phoneSideways | 3 | 0.2405 | 1.25 | 0 | 0 | 0.067 L | 0.807 to 0.855 L |
+| phoneUpright | 2 | 0.2248 | 1 | 38, 0.886 L | 0.065 L | 0.067 L | 3.66 to 4.33 L |
+| phoneUpright | 3 | 0.2248 | 1 | 10, 0.309 L | 0.063 L | 0.067 L | 3.72 to 4.03 L |
+
+  In every ride: the shown ring's largest step a tick 0.2 L or less; every tick the ring is off the knight
+  has a pocket round him (off him with no pocket: 0 ticks); the would-be wall at most 1.7e-14 L deep in a
+  prop; the least gap of a prop inside it 1.1599999999999735 L (clear 1.16).
+- What the table says, plainly. iPad: the view stands on the shown ring moved up by half the strip to the
+  bit, on every tick after the ease (rule 4), also in seed 3, where the would-be spot jumps 4.97 L in one
+  tick and the shown ring closes on it at 0.2 L a tick: the camera takes no jump. Sideways phone: the ring
+  does not fit under this strip at the cap (zoom 1.25), and the view's y is not the ring's (0.18 to 2.17 L
+  off rule 4's place). STATED (src/sim/rider/index.ts l.152 to l.157, read): that is the camera's rule 5
+  for a window wider than tall, the y a weight of the field camera; it is the rules', not the scene's, and
+  I measured only that it is so. Upright phone: the zoom stays 1 and the view follows the knight (at most
+  1.08 L from him), the ring's side walls out of view, as ENEMIES-bosses.md l.81 says.
+
+Stills (out/work/scene/ring-spot/, 13; I looked at each; marks as in SCENE 24: black slanted cross = the
+shown ring's middle, white upright cross = the view's middle, white square = the spot the wall would lock
+on, white ring on a prop = it makes a pocket round the knight; no HUD on any):
+
+- ipad seed 2, `behind` b32d04f959c1 and `rest-last` 31cea3964608: the ring whole in view, its lower rim
+  just inside the bottom edge; the slanted cross inside the square on the knight's hind half; the upright
+  cross above them by about a sixth of the ring's width (half the strip); one Small stone inside the ring
+  at the right, ringed white. Gems across the lower right.
+- ipad seed 3, `rest` 43c3064494dc: the knight between two Long stones, both ringed; the ring's middle
+  (cross in square) below and left of him; the upper Long stone lies across the ring's band, its lower end
+  under the band (the case the lead ruled at 6:55: left as it is). A swarm of grey bodies and red ones at
+  the right, a white burst below the knight. `behind` 5b58703bb907 (one tick later): the white square has
+  jumped up between the knight and the upper stone, empty; the slanted cross stays where it was, alone:
+  the shown ring did not jump. `last` 7632b9c200fe: cross in square again below the knight, the ring whole,
+  the upper Long stone now inside the ring and ringed; FAULT to say: the ring's lower rim touches the
+  bottom edge of the picture.
+- phoneSideways seed 2, `rest` 21773fd29879: the ring from near the top edge to near the bottom, the two
+  crosses nearly one above the knight; two Medium stones ringed, one inside at the top, one cut by the
+  bottom edge. FAULT to say: the top of the ring lies in the top 0.24 of the height, where the app's strip
+  will stand over it (the strip is not drawn here). `behind` 84520c52081b: the square has jumped below the
+  knight, empty; the crosses stay. `last` 4e50695f6d43: the ring lower, its bottom rim past the bottom
+  edge; cross in square on the knight.
+- phoneUpright seed 2, `behind` 20fe73b50ba7 and `rest-last` 4de0eef44297: the ring wider than the window,
+  both side walls at or past the edges; cross in square on the knight, the upright cross a little below
+  him; a Long stone ringed inside at the right; a long trail of gems downward.
+- phoneUpright seed 3, `rest` 98085db9dbdc and `behind` 02e9719f027d: the same, a Medium stone ringed
+  inside below the knight; `last` ed0ba42c4dae: a Medium stone inside at the knight's left, not ringed (no
+  pocket: the ring is on the knight), cross in square on him.
+- The demo stills after the pillar's move (`node src/scenes/level/dev/still.mjs`): level-wide.png
+  26e0eed01088, level-ipad.png 5cb594f20730, level-phoneUpright.png 9eca0b43177e: the pillar, a small grey
+  round stone, whole at the right between the boss and the Medium stone, under no barrel and no bar; in
+  the upright phone it stands inside the ring near the right edge, beside a damage number and a shot's
+  dot, under neither.
+
+Attached to the mail (copies in out/work/scene/attach/, hashes taken from the copies):
+scene25-ring-spot-ipad-seed3-behind.png 5b58703bb907; scene25-ring-spot-phoneSideways-seed2-rest.png
+21773fd29879; scene25-ring-spot-phoneUpright-seed2-last.png 4de0eef44297; scene25-demo-wide-pillar.png
+26e0eed01088.
+
+STATED, the lead's question of 7:05 AM, answered by mail at 7:09: the order of the layers is floor, solids,
+the arena ring, marks, pickups, bodies by y, the rider, shots (model.ts l.2 to l.4); a mark lies over a
+solid's picture by BALANCE-feel.md l.326 and a PICK of mine; the mend, if one is ruled, is the scene's.
+
+NOT DONE, each waiting on a thing named:
+
+- The wind-up stills in the four windows (the lead's (1)), DV18's two words in place of my two constants,
+  `veteran` without its `?`: at T29 LANDED, after the merge of main.
+- R53's half (the live lane drawn from `Hazard.mark`, the part behind the body cleared): when J's LANE
+  MARK 107993b8 is on main. Seen while reading for it, a thing to mend then: model.ts `isShot` reads a
+  live capsule with `once` as a shot, so a `once` lane of the giants would be listed as a missile until
+  `Hazard.mark` tells them apart.
+- The ring-spot rides on the tree after T29 (these are on T28 with my branch).
+- UNKNOWN: whether the sideways phone's ring under the strip is as the manager means it (rule 5 lets the
+  far wall out of view; here it is the near top under the strip). It is the camera's, not mine.
+
 ## SCENE 24: the owed picture: the faint ring near a prop, the camera's aim marked (written Dec 3, 6:55 AM MT)
 
 Branch `agent/scene-24`, on SCENE 23 5066cee6: one commit of code (7b0fb920) and this report. Nothing
