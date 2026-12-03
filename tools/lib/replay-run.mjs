@@ -12,6 +12,10 @@ import { openTs } from '../load-ts.mjs';
 
 export const RULES = 'src/sim/index.ts';
 export const REPLAY_DIR = 'replays';
+/** The folder of the replays the judged list's views come from, written by tools/judged.mjs alone. */
+export const JUDGED_DIR = 'judged';
+/** The folders a committed replay lies in. */
+export const REPLAY_DIRS = [REPLAY_DIR, JUDGED_DIR];
 
 /**
  * Opens the rules. Gives `sim` (everything src/sim/index.ts exports: buildModules, createSim, frame,
@@ -69,10 +73,13 @@ export function readReplay(path) {
   return { path: file, replay };
 }
 
-/** The committed replays: replays/*.json, in name order. */
-export function committedReplays() {
-  if (!existsSync(at(REPLAY_DIR))) return [];
-  return readdirSync(at(REPLAY_DIR)).filter((n) => n.endsWith('.json')).sort().map((n) => `${REPLAY_DIR}/${n}`);
+/**
+ * The committed replays: the *.json of replays/ (the riders' own, bots/record.ts) and of judged/ (the replays
+ * the judged list's views come from, tools/judged.mjs; the lead's ruling of Dec 3, 2026, 2:08 AM MT: "M4's
+ * proof reads it"), each folder in name order, the riders' first. A folder that is not there holds none.
+ */
+export function committedReplays(dirs = REPLAY_DIRS) {
+  return dirs.flatMap((dir) => (existsSync(at(dir)) ? readdirSync(at(dir)).filter((n) => n.endsWith('.json')).sort().map((n) => `${dir}/${n}`) : []));
 }
 
 /** The shape of a replay file, checked before a step is played. Gives the faults in words; none is an empty list. */
