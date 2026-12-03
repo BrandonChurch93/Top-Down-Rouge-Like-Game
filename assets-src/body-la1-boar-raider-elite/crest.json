@@ -1,154 +1,196 @@
 {
- "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, marked by eye on each key at its source size on Dec 3, 2026 (the ovals drawn over the keys and looked at): the oval holds the face, the snout, both tusks, the ears and the mane over the brow; on windup-1 it is narrower, to leave the buckler's rim to the body. `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
+ "note": "The head of each key: an oval [centre x, centre y, half width, half height] in pixels of the key's canvas (keys/index.json, canvas). PICK, found on each key by matching the head of one key marked by eye (a scratch script; the three or four it missed set by eye) and every oval looked at drawn over its key at its source size, on Dec 3, 2026, 5:35 AM MT (the ovals drawn over the keys and looked at): the oval holds the face, the snout, both tusks, the ears and the mane over the brow; on windup-1 it is narrower, to leave the buckler's rim to the body. `still`: the keys the head never travels from (src/world/bodies/clip.ts: the last key of a clip that ends by a cut or by the body's going).",
  "still": [
-  "hit-2",
-  "arrival-3",
-  "windup-3",
-  "strike-3",
+  "hit-3",
+  "arrival-4",
+  "windup-4",
+  "strike-4",
   "death-4"
  ],
  "heads": {
   "move-1": [
-   424,
-   245,
+   440,
+   258,
    78,
    66
   ],
   "move-2": [
-   448,
-   243,
+   471,
+   295,
    78,
    66
   ],
   "move-3": [
-   425,
-   242,
+   453,
+   221,
    78,
    66
   ],
   "move-4": [
-   428,
-   238,
+   430,
+   259,
+   78,
+   66
+  ],
+  "move-5": [
+   473,
+   296,
+   78,
+   66
+  ],
+  "move-6": [
+   455,
+   220,
    78,
    66
   ],
   "idle-1": [
    424,
-   253,
+   258,
    78,
    66
   ],
   "idle-2": [
-   408,
-   249,
+   436,
+   277,
+   78,
+   66
+  ],
+  "idle-3": [
+   439,
+   284,
    78,
    66
   ],
   "hit-1": [
    330,
-   232,
+   252,
    78,
    66
   ],
   "hit-2": [
-   439,
-   253,
+   378,
+   255,
+   70,
+   66
+  ],
+  "hit-3": [
+   485,
+   324,
    78,
    66
   ],
   "arrival-1": [
-   393,
-   259,
-   78,
-   66
-  ],
-  "arrival-2": [
-   453,
-   281,
-   78,
-   66
-  ],
-  "arrival-3": [
-   440,
+   418,
    254,
    78,
    66
   ],
+  "arrival-2": [
+   470,
+   301,
+   78,
+   66
+  ],
+  "arrival-3": [
+   415,
+   214,
+   78,
+   66
+  ],
+  "arrival-4": [
+   437,
+   283,
+   78,
+   66
+  ],
   "windup-1": [
-   441,
-   318,
+   445,
+   306,
    64,
    62
   ],
   "windup-2": [
-   453,
-   285,
+   432,
+   267,
    78,
    66
   ],
   "windup-3": [
-   446,
-   284,
+   402,
+   225,
+   78,
+   66
+  ],
+  "windup-4": [
+   491,
+   277,
    78,
    66
   ],
   "strike-1": [
-   435,
-   250,
-   78,
+   432,
+   246,
+   64,
    66
   ],
   "strike-2": [
-   437,
-   296,
+   477,
+   263,
    78,
    66
   ],
   "strike-3": [
-   477,
-   244,
+   467,
+   325,
+   78,
+   66
+  ],
+  "strike-4": [
+   480,
+   343,
    78,
    66
   ],
   "recovery-1": [
-   465,
-   332,
+   467,
+   341,
    78,
    66
   ],
   "recovery-2": [
-   474,
-   282,
+   479,
+   289,
    78,
    66
   ],
   "recovery-3": [
-   420,
-   251,
+   430,
+   256,
    78,
    66
   ],
   "death-1": [
-   331,
-   232,
+   345,
+   219,
    78,
    66
   ],
   "death-2": [
-   449,
-   312,
+   445,
+   370,
    78,
    66
   ],
   "death-3": [
-   487,
-   405,
+   423,
+   444,
    78,
    66
   ],
   "death-4": [
-   571,
-   534,
+   573,
+   509,
    78,
    66
   ]

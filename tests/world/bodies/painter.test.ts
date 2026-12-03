@@ -4,7 +4,8 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
 import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
-import { settingNumber, settingWord } from '../../../src/data/index';
+import { enemyAttackNumber, settingNumber, settingWord } from '../../../src/data/index';
+import { attackOf } from '../../../src/world/bodies/clip';
 import { mixRgb, regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { planTable } from '../../../src/data/plan-tables';
 import type { FrameBook } from '../../../src/world/bodies/regular';
@@ -142,8 +143,25 @@ describe('the painter of a regular painted body', () => {
     expect(table.deathKeys).toBeGreaterThan(regular.deathKeys);
     expect(death.starts).toHaveLength(table.deathKeys);
     expect(death.ticks).toBeGreaterThan(body.clips.death.ticks);
-    // every other clip is the regular's
-    expect({ ...table, deathKeys: regular.deathKeys, deathS: regular.deathS }).toEqual(regular);
+    // every clip of an elite is counted and timed by the column Elite of the same table, as it stands in src/data
+    const cellOf = (row: string): string => t.rows.find((r) => r[0]!.startsWith(row))![t.header.indexOf('Elite')]!;
+    const lead = (row: string): number => Number(/^(\d+)/.exec(cellOf(row))![1]);
+    expect([table.moveKeys, table.idleKeys, table.arrivalKeys, table.hitKeys]).toEqual([lead('Move'), lead('Idle'), lead('Arrival'), lead('Hit')]);
+    expect([table.tellKeys, table.strikeKeys, table.recoveryKeys]).toEqual(cellOf('Wind-up').split(',')[0]!.split('/').map((n) => Number(n.trim())));
+    const rate = (gait: string): number => Number(new RegExp(`(\\d+)(?: frames/s at)? ${gait}`).exec(cellOf('Move'))![1]);
+    expect(table.movePoseRate).toEqual({ Slow: rate('Slow'), Walk: rate('Walk'), Run: rate('Run'), Sprint: rate('Sprint') });
+    expect(table.idlePoseRate).toBe(Number(/at (\d+) frames\/s/.exec(cellOf('Idle'))![1]));
+    expect(table.hitS).toBe(Number(/over ([\d.]+) s/.exec(cellOf('Hit'))![1]));
+    expect(table.arrivalS).toBe(regular.arrivalS);
+    expect(table.moveKeys).toBeGreaterThan(regular.moveKeys);
+    // and its attack by the cards of its role's elite, found by the heading, by the bare name, or by no word at all
+    const own = [...elite.clips.attacks.keys()][0]!;
+    expect(own).toMatch(/, elite /);
+    expect(attackOf(elite.clips, own.split(',')[0])).toBe(elite.clips.attacks.get(own));
+    expect(attackOf(elite.clips, '')).toBe(elite.clips.attacks.get(own));
+    expect(attackOf(elite.clips, undefined)).toBe(elite.clips.attacks.get(own));
+    expect(elite.clips.attacks.get(own)!.windup.starts).toHaveLength(table.tellKeys);
+    expect(elite.clips.attacks.get(own)!.times.tell).toBe(Math.ceil(enemyAttackNumber(own as Parameters<typeof enemyAttackNumber>[0], 'tell_s') * settingNumber('sim_step_hz') - 1e-9));
     const rim = eliteRim(), look = edgeAndShadow(), DEAD = 100, last = death.starts[death.starts.length - 1]!, tail = death.ticks - last;
     const at = (t0: number): { key: string; golds: number[]; alpha: number; reach: number } => {
       const s = sink(DEAD + t0);

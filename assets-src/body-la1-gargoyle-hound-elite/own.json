@@ -1,7 +1,49 @@
 {
- "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.629, the row Death, the column Elite (4 keys; a regular has 3).",
+ "note": "The sheets of the tool painted for this elite alone (original/, bytes untouched), and which key stands where on each, left to right, as in the regular's keys.json. make.py leaves out the regular's keys of a clip named here. The plan: game-plan/ENEMIES-behaviours.md l.622 to l.629, the column Elite (Move 6 keys, Idle 3, Arrival 4, Wind-up 4, Strike 4, Recovery 3, Hit 3, Death 4; a regular has 4, 2, 3, 3, 3, 3, 2, 3). The recovery alone is the regular's still: its count is the regular's (4 / 4 / 3). original/not-kept/ holds the takes no key is cut from, bytes untouched (why: RECIPE.md).",
  "sheets": {
-  "e1_death.png": [
+  "e1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "move-5",
+   "move-6"
+  ],
+  "e1_idle.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "idle-3"
+  ],
+  "e4_hit.png": [
+   "cal",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "e2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4"
+  ],
+  "e2_windup.png": [
+   "cal",
+   "windup-1",
+   "windup-2",
+   "windup-3",
+   "windup-4"
+  ],
+  "e2_strike.png": [
+   "cal",
+   "strike-1",
+   "strike-2",
+   "strike-3",
+   "strike-4"
+  ],
+  "e3_death.png": [
    "cal",
    "death-1",
    "death-2",
