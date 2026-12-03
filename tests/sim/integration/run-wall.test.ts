@@ -2,11 +2,19 @@
 // BALANCE-build.md l.112, "then clip displacement along the line away from the source against terrain or arena
 // edges"; ENEMIES-bosses.md l.84, "Ours is a solid wall"; GAME-PLAN-exact-rules.md l.95, the Rise again's
 // push, "limited to legal space"). The rider who keeps as far from the boss as its ring lets him stands at
-// the wall; with the revive bought he falls there among the helpers and rises again, and the bodies the Rise
-// again pushes outward meet the wall. The bed reads each push that waits and where its body stands a tick later.
+// the wall; with the revive bought he falls there among the helpers and rises again. The bed reads each push
+// of the ride that waits and where its body stands a tick later: none may stand past the wall. Whether a push
+// of the ride points at the wall is the ride's luck (with solids on the field no push of this seed's fight
+// does; the lead's word of Dec 2, 2026, 10:47 PM MT), so the meeting itself is staged in the ride's own
+// fight (wall-stage.ts): bodies stood near the wall and pushed from the ring's middle, on the real modules.
 import { expect, it } from 'vitest';
-import { AwayRider, BED_SEEDS, start } from './bed';
-import { bedSuite } from './suite';
+import { AwayRider, BED_SEEDS, realModules, start } from './bed';
+import { ringLine } from './ring';
+import { LONG, bedSuite } from './suite';
+import { stagePushAtWall } from './wall-stage';
+
+/** The staged push asks the modules that make a fight and move its bodies. */
+const whole = ['rider', 'field', 'director', 'enemies', 'weapons', 'boss'].every((name) => realModules().includes(name));
 
 bedSuite({
   name: `a rider at the ring's wall with the revive bought, seed ${BED_SEEDS[1]}`,
@@ -14,12 +22,19 @@ bedSuite({
   rider: () => new AwayRider(BED_SEEDS[1], 'far'),
   start: { ...start, purchases: { ...start.purchases, revive: true } },
   also: (run) => {
-    it('in a real fight a push meets the ring\'s wall', () => {
-      const ring = run().facts.ring;
+    it.runIf(whole)('in the ride\'s own fight a push meets the ring\'s wall: bodies stood near it and pushed from the ring\'s middle stop on it', () => {
       expect(run().facts.boss.ringsLocked).toBeGreaterThan(0);
-      expect(ring.atWall).toBeGreaterThan(0);
-      expect(ring.atWall - ring.notJudged).toBeGreaterThan(0);
-    });
+      const stage = stagePushAtWall(run().file);
+      console.log(`  the staged push at the wall${stage.why === '' ? '' : ` (${stage.why})`}: at tick ${stage.tick}, ${stage.staged} bodies stood, ${stage.behindSolid} directions left out for a solid\n${ringLine(stage.ring)}`);
+      expect(stage.why).toBe('');
+      expect(stage.staged).toBeGreaterThan(0);
+      // Every body the bed stood was pushed, would have ended past the wall, and was read a tick later.
+      expect(stage.ring.atWall - stage.ring.solidFirst).toBeGreaterThanOrEqual(stage.staged);
+      expect(stage.ring.notJudged).toBe(0);
+      expect(stage.ring.firstPast).toBe('');
+      expect(stage.ring.pastWall).toBe(0);
+      expect(stage.ring.farthestBeyondStep).toBeCloseTo(0);
+    }, LONG);
 
     it('the body stops on the wall: a tick later none stands past it, and each stands where its line meets it, but for its own step', () => {
       const ring = run().facts.ring;

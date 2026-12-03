@@ -1,12 +1,12 @@
 // The push and the enemies' own share (the lead's ruling of Dec 2, 2026, 8:01 PM MT; BALANCE-build.md l.102
-// to l.112): the frame asks enemies.pushShare(state, ctx, enemy) when the module has it, and its answer
+// to l.112): the frame asks enemies.pushShare(state, ctx, enemy, from) when the module has it, and its answer
 // stands in place of the class share; without it the class share stands. The enemies of these tests are a
 // double that answers with the plan's own shares of a named elite by pose (the data's views), so the push
 // asked of a moving named elite is the wave's push times named_elite_push_share_moving.
 // No number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import type { Ctx, Enemy, EnemiesModule, State } from '../../../src/sim/contract/index';
+import type { Ctx, Enemy, EnemiesModule, State, Vec } from '../../../src/sim/contract/index';
 import { checkRows, rowSetting, run, still, testEnemies, weaponFixture } from './helper';
 
 const ID = 'iron_bulwark';
@@ -21,11 +21,12 @@ type Asked = { x: number; y: number } | undefined;
 const asked = (e: Enemy) => e.status['push'] as Asked;
 
 /** The enemies of a test with the contract's pushShare: `share` answers for a body, and the asks are kept. */
-function withShare(share: (e: Enemy) => number, asks: number[]): EnemiesModule {
+function withShare(share: (e: Enemy) => number, asks: number[], places?: (Vec | undefined)[]): EnemiesModule {
   const double = {
     ...testEnemies([]),
-    pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
+    pushShare(_state: State, _ctx: Ctx, enemy: Enemy, from?: Vec): number {
       asks.push(enemy.id);
+      places?.push(from && { x: from.x, y: from.y });
       return share(enemy);
     },
   };
@@ -53,6 +54,19 @@ describe('the push asks the enemies for a body\'s share when the module has the 
     expect(asks).toContain(body.id);
     expect(push!.x).toBeCloseTo(pushL * moving);
     expect(push!.y).toBeCloseTo(0);
+  });
+
+  it('the push\'s place goes with the ask (contract 2, EnemiesModule.pushShare\'s fourth argument): the wave\'s centre, the knight\'s place, and never the body\'s own', () => {
+    const places: (Vec | undefined)[] = [];
+    const fx = weaponFixture(ID, r.rank, r.form, { modules: { enemies: withShare(() => moving, [], places) } });
+    const body = still(fx, radius / 2, 0, 'elite');
+    const knight = { x: fx.state.rider.pos.x, y: fx.state.rider.pos.y };
+    run(fx, fx.ctx.ticks(rowSetting('w_bulwark_pulse_s', r)));
+    expect(places.length).toBeGreaterThan(0);
+    for (const from of places) {
+      expect(from).toEqual(knight);
+      expect(from).not.toEqual({ x: body.pos.x, y: body.pos.y });
+    }
   });
 
   it('a named elite in a named recovery takes named_elite_push_share_named_recovery', () => {
