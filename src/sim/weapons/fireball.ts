@@ -4,6 +4,7 @@
 // w_fireball_child_offset_L from it in a plus turned to the facing. Quiver: before evolving one more ball
 // at the next densest spot for each extra, after evolving one more child blast on a diagonal, at
 // quiver_extra_hit_share. Flight speed shortens the lob; Area scales the blast and the child offset.
+import { cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
 import { addBurn, animScale, cycle, densestSpot, facingAngle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, rowHas, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -24,7 +25,7 @@ export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, chi
   const out: Blast[] = [{ x: spot.x, y: spot.y, from: landsAt, to, share, taken: [] }];
   for (let i = 0; i < children; i++) {
     const a = facingAngle(f.state) + firstTurn + (i * TURN) / children;
-    out.push({ x: spot.x + Math.cos(a) * offset, y: spot.y + Math.sin(a) * offset, from: landsAt, to, share, taken: [] });
+    out.push({ x: spot.x + cos(a) * offset, y: spot.y + sin(a) * offset, from: landsAt, to, share, taken: [] });
   }
   return out;
 }

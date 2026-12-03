@@ -3,6 +3,7 @@
 // stopping; evolved (Morning Star of Ruin) two balls opposite each other. A foe is hit once a pass
 // (weapon_rehit_gate_s). Every hit renews Rot; the evolved form's heavier Rot replaces the ordinary.
 // Attack speed shortens the circle; Area scales chain and ball.
+import { cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, JsonObject } from '../contract/index';
 import { addRot, facingAngle, foes, has, hit, inCapsule, LEFT, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
@@ -28,10 +29,10 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
   for (const id of Object.keys(gate)) if ((gate[id] as number) <= f.now) delete gate[id];
   for (let b = 0; b < balls; b++) {
     const turn = (b * TURN) / balls;
-    const x0 = at.x + Math.cos(before + turn) * chain;
-    const y0 = at.y + Math.sin(before + turn) * chain;
-    const x1 = at.x + Math.cos(after + turn) * chain;
-    const y1 = at.y + Math.sin(after + turn) * chain;
+    const x0 = at.x + cos(before + turn) * chain;
+    const y0 = at.y + sin(before + turn) * chain;
+    const x1 = at.x + cos(after + turn) * chain;
+    const y1 = at.y + sin(after + turn) * chain;
     strikeProps(f, (b) => inCapsule(b, x0, y0, x1, y1, ballRadius));
     for (const e of foes(f.state)) {
       if (gate[e.id] !== undefined || !inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
