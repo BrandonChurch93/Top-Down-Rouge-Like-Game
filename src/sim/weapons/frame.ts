@@ -72,6 +72,13 @@ export function num(name: string): number {
   return s.value;
 }
 
+/** A setting that is a list of numbers, by a name built in code. */
+export function nums(name: string): number[] {
+  const s = settingOf(name);
+  if (!s || !Array.isArray(s.value) || !s.value.every((x) => typeof x === 'number')) throw new Error(`The setting ${name} is no list of numbers`);
+  return s.value as number[];
+}
+
 /** True when the data holds a setting of this name. */
 export function has(name: string): boolean {
   return settingOf(name) !== undefined;

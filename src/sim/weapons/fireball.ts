@@ -1,6 +1,78 @@
-// NOT WRITTEN YET: a placeholder so that the registry is whole. It never fires.
+// Weapon 5, the Fireball (game-plan/BALANCE-weapons.md l.329 to l.373). Aim: the densest group within
+// aim_reach_densest_L, by the blast radius; holds when empty. A lobbed ball that bursts and pushes; Burn
+// from rank 3. Evolved (Hellfire Barrage): five blasts at once, one on the spot and four
+// w_fireball_child_offset_L from it in a plus turned to the facing. Quiver: before evolving one more ball
+// at the next densest spot for each extra, after evolving one more child blast on a diagonal, at
+// quiver_extra_hit_share. Flight speed shortens the lob; Area scales the blast and the child offset.
+import type { Json, Vec } from '../contract/index';
+import { TURN, addBurn, animScale, cycle, densestSpot, facingAngle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, rowHas } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { sized } from './shapes';
 
-function tick(_f: Fire): void {}
+export interface Blast {
+  [key: string]: Json;
+  x: number; y: number;
+  /** Live from this tick to before that one. */
+  from: number; to: number;
+  share: number;
+  taken: number[];
+}
+
+/** The blasts of one ball landing on a spot, live after the cast and the lob. Shared with the Comet Flail. */
+export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, children: number, offset: number, firstTurn: number): Blast[] {
+  const to = landsAt + f.ctx.ticks(num('w_fireball_hit_s'));
+  const out: Blast[] = [{ x: spot.x, y: spot.y, from: landsAt, to, share, taken: [] }];
+  for (let i = 0; i < children; i++) {
+    const a = facingAngle(f.state) + firstTurn + (i * TURN) / children;
+    out.push({ x: spot.x + Math.cos(a) * offset, y: spot.y + Math.sin(a) * offset, from: landsAt, to, share, taken: [] });
+  }
+  return out;
+}
+
+/** The live blasts of this tick: each foe once a blast, the push from the blast's centre, Burn where the row has it. */
+export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, pushL: number, burn: boolean): Blast[] {
+  for (const b of blasts) {
+    if (f.now < b.from) continue;
+    for (const e of foes(f.state)) {
+      if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;
+      b.taken.push(e.id);
+      const result = hit(f, e, damage, { local: b.share });
+      push(f, e, b, pushL);
+      if (burn) addBurn(f, e, result.basis);
+    }
+  }
+  return blasts.filter((b) => f.now + 1 < b.to);
+}
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  const radius = sized(f, row(f, 'radius_L'));
+  const blasts = ownList<Blast>(f.own, 'blasts');
+  // PICK (WPN l.128): the spot is chosen as the cast starts, the tick the cooldown is over.
+  const spot = densestSpot(f, radius);
+  if (cycle(f, cooldown, spot !== undefined) && spot) {
+    const scale = animScale(periodS(f, cooldown), num('w_fireball_anim_s'));
+    const landsAt = f.now + f.ctx.ticks(num('w_fireball_windup_s') * scale) + f.ctx.ticks(num('w_fireball_lob_s') / f.d.flightSpeedMult);
+    const share = f.d.more['quiverHitShare'] ?? 1;
+    const offset = sized(f, num('w_fireball_child_offset_L'));
+    if (rowHas(f, 'blasts')) {
+      // Evolved: the spot and the plus; each Quiver extra one more child on a diagonal.
+      const children = row(f, 'blasts') - 1;
+      const all = blastsAt(f, spot, landsAt, 1, children, offset, 0);
+      const diagonals = blastsAt(f, spot, landsAt, share, children, offset, TURN / children / 2).slice(1, 1 + f.d.extraCount);
+      blasts.push(...all, ...diagonals);
+    } else {
+      blasts.push(...blastsAt(f, spot, landsAt, 1, 0, offset, 0));
+      const used: Vec[] = [spot];
+      for (let i = 0; i < f.d.extraCount; i++) {
+        const next = densestSpot(f, radius, used);
+        if (!next) break;
+        used.push(next);
+        blasts.push(...blastsAt(f, next, landsAt, share, 0, offset, 0));
+      }
+    }
+  }
+  f.own['blasts'] = burst(f, blasts, radius, row(f, 'damage'), row(f, 'push_L'), rowFlag(f, 'burn'));
+}
 
 export const fireball: WeaponDef = { id: 'fireball', key: 'fireball', prefix: 'w', tick };
