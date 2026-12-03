@@ -1,0 +1,159 @@
+// The sound engine: Web Audio buffers only, a tap to start, and a gate that silences and restores the game's
+// sound round anything that covers the whole screen (game-plan/STORES.md section 4: "sound staying silent
+// after a full screen ad is on the ad plugin's own fault list").
+//
+// It plays nothing today: it holds no buffer, reads no file and calls no address (kit/08: "every sound event
+// fires in code and is counted, silent until a file exists"; ElevenLabs is 0). A buffer is handed to it
+// decoded, by whoever one day holds a file. It reads no clock and schedules nothing: a cue starts when it is
+// fired. Sound never holds a gate: nothing here is awaited and nothing here throws at the caller.
+//
+// The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
+import { musicList, settingNumber } from '../data/index';
+
+/** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
+export interface GainLike {
+  gain: { value: number };
+  connect(to: unknown): unknown;
+}
+export interface SourceLike {
+  buffer: unknown;
+  connect(to: unknown): unknown;
+  start(): void;
+}
+export interface ContextLike {
+  readonly state: string;
+  readonly destination: unknown;
+  resume(): Promise<void>;
+  createGain(): GainLike;
+  createBufferSource(): SourceLike;
+}
+
+/** The three volumes of the settings screen, in per cent. */
+export interface SoundLevels {
+  masterPct: number;
+  sfxPct: number;
+  musicPct: number;
+}
+
+/** A hundred per cent: a unit, not a number of the game. */
+const PERCENT = 100;
+const SILENT = 0;
+const RUNNING = 'running';
+
+/** The volumes as the plan's settings open them. */
+export const planLevels = (): SoundLevels => ({
+  masterPct: settingNumber('audio_master_pct'),
+  sfxPct: settingNumber('audio_sfx_pct'),
+  musicPct: settingNumber('audio_music_pct'),
+});
+
+/** The names of what may cover the sound: a thing over the whole screen (an ad, a store sheet), the page in the background. */
+export const COVER = { fullScreen: 'fullScreen', background: 'background' } as const;
+
+interface Buses {
+  context: ContextLike;
+  master: GainLike;
+  sfx: GainLike;
+  music: GainLike;
+}
+
+export class SoundEngine {
+  private buses: Buses | null = null;
+  private readonly buffers = new Map<string, unknown>();
+  private readonly covers = new Set<string>();
+  private levels: SoundLevels;
+
+  constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels()) {
+    this.levels = { ...levels };
+  }
+
+  /** True once a tap has started the sound. */
+  get started(): boolean {
+    return this.buses !== null;
+  }
+
+  /** True while something covers the whole screen (or the page is away) and the sound is held silent. */
+  get covered(): boolean {
+    return this.covers.size > 0;
+  }
+
+  /** The master volume as it stands: nothing while covered or before the tap, else the setting's share. */
+  get level(): number {
+    return this.buses ? this.buses.master.gain.value : SILENT;
+  }
+
+  /**
+   * The tap to start: a browser lets sound begin only inside a touch or a press. The first tap makes the
+   * audio context and its three volumes; every tap wakes a context the browser has put to sleep.
+   */
+  tap(): void {
+    if (!this.buses) {
+      const context = this.makeContext();
+      const master = context.createGain();
+      const sfx = context.createGain();
+      const music = context.createGain();
+      sfx.connect(master);
+      music.connect(master);
+      master.connect(context.destination);
+      this.buses = { context, master, sfx, music };
+      this.set();
+    }
+    this.wake();
+  }
+
+  private wake(): void {
+    const context = this.buses?.context;
+    // The browser may refuse (no touch yet): the next tap asks again.
+    if (context && context.state !== RUNNING) context.resume().catch(() => undefined);
+  }
+
+  private set(): void {
+    if (!this.buses) return;
+    this.buses.master.gain.value = this.covered ? SILENT : this.levels.masterPct / PERCENT;
+    this.buses.sfx.gain.value = this.levels.sfxPct / PERCENT;
+    this.buses.music.gain.value = this.levels.musicPct / PERCENT;
+  }
+
+  /** The settings screen moved a volume. */
+  setLevels(levels: SoundLevels): void {
+    this.levels = { ...levels };
+    this.set();
+  }
+
+  /** Something covers the whole screen: the game's sound is silent until every cover is off again. */
+  cover(why: string = COVER.fullScreen): void {
+    this.covers.add(why);
+    this.set();
+  }
+
+  /** The cover is off: with no other cover left the sound is back as it was, and a sleeping context is woken. */
+  uncover(why: string = COVER.fullScreen): void {
+    this.covers.delete(why);
+    this.set();
+    if (!this.covered) this.wake();
+  }
+
+  /** A decoded buffer for a cue. No file of the game holds one today. */
+  hold(cue: string, buffer: unknown): void {
+    this.buffers.set(cue, buffer);
+  }
+
+  /** True when the cue has a buffer to play. */
+  has(cue: string): boolean {
+    return this.buffers.has(cue);
+  }
+
+  /**
+   * A cue fires. With no buffer for it (every cue, today), before the tap, or under a cover, nothing sounds.
+   * True when a buffer was started.
+   */
+  fire(cue: string): boolean {
+    const buses = this.buses;
+    if (!buses || this.covered || !this.buffers.has(cue)) return false;
+    const source = buses.context.createBufferSource();
+    source.buffer = this.buffers.get(cue);
+    source.connect(cue in musicList ? buses.music : buses.sfx);
+    source.start();
+    return true;
+  }
+}

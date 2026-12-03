@@ -160,7 +160,7 @@ const STATUS: Record<string, string> = { W065: 'Bleed', W066: 'Burn', W067: 'Chi
 const BY_HAND: Record<string, Pair[]> = {
   // Knight and mount (6.1)
   M004: [pair('riderMoved', 'moving')], M005: [pair('riderMoved', 'stopped')], M006: [pair('riderTurned')], M007: [pair('riderMoved', 'stopped')],
-  M008: [pair('riderBumped', 'small')], M009: [pair('riderBumped', 'heavy')], M010: [pair('app.runBegins.land', ANY)],
+  M008: [pair('riderBumped', 'small')], M009: [pair('riderBumped', 'heavy')], M010: [pair('runBegins.land', ANY)],
   M011: [pair('riderHit', ANY)], M012: [pair('riderHit', 'Heavy'), pair('riderHit', 'Crushing')], M013: [pair('runEnded', 'death')],
   // Weapons: what lands (6.2)
   W064: [pair('enemyHit.crit')], W070: [pair('enemyHit.smite')],
@@ -188,7 +188,7 @@ const BY_HAND: Record<string, Pair[]> = {
   P014: [pair('itemDropped', ANY)],
   // Interface (6.9)
   U001: [pair('app.pause')], U002: [pair('app.resume')], U003: [pair('app.notice')], U004: [pair('runnerBeat', 'escaping')], U005: [pair('runnerEscaped', ANY)],
-  U006: [pair('revivePrompt')], U007: [pair('app.runBegins')], U008: [pair('app.focusMove')], U009: [pair('app.press', 'gold')], U010: [pair('app.press', 'iron')],
+  U006: [pair('revivePrompt')], U007: [pair('runBegins')], U008: [pair('app.focusMove')], U009: [pair('app.press', 'gold')], U010: [pair('app.press', 'iron')],
   U011: [pair('app.press', 'tab')], U012: [pair('app.press', 'toggleOn')], U013: [pair('app.press', 'toggleOff')], U014: [pair('app.press', 'slider')],
   U015: [pair('app.press', 'back')], U016: [pair('app.panelOpens')], U017: [pair('app.press', 'locked')], U018: [pair('app.saveFailed')], U019: [pair('app.taskDone')],
   U020: [pair('app.destructiveConfirm')], U021: [pair('app.purchase', 'buy')], U022: [pair('app.purchase', 'upgrade')], U023: [pair('app.purchase', 'refund')],
@@ -284,6 +284,8 @@ export function makePairing(): Made {
       if (WEAPON_BEAT[id]) out = each('weaponFired', orAny(memberWeapons(id)), [WEAPON_BEAT[id]!]);
       else if (WEAPON_CARRIED.includes(id)) out = each('weaponCarried', memberWeapons(id));
       else if (STATUS[id]) out = [pair('statusLaid', STATUS[id]!)];
+      // A kill that gives health back (W049): the rider's heal names the weapon as its source today.
+      else if (/gives health back/.test(name)) out = each('riderHealed', memberWeapons(id));
       else if (memberWeapons(id).length > 0) out = each('enemyHit.weapon', memberWeapons(id));
     } else if (group === 'X') {
       // Six lines of three stages (l.357 to l.382): a stage gained, then the stage's own effect.
@@ -425,7 +427,7 @@ export function makePairing(): Made {
       }
     } else if (group === 'A' && land) {
       const code = landCode(Number(land[1]));
-      if (/the air of the land/.test(name)) out = [pair('app.runBegins.land', code)];
+      if (/the air of the land/.test(name)) out = [pair('runBegins.land', code)];
       else if (/the drawn prop/.test(when)) out = [pair('scene.propInView', id)];
       else if (/^When a boss ring locks/.test(when)) out = [pair('ringLocked.land', code)];
       else if (/the ring wall rises/.test(name) || /^From ring lock/.test(when)) out = [pair('ringLocked.land', code)];
@@ -441,7 +443,7 @@ export function makePairing(): Made {
       }
     } else if (group === 'S' && land) {
       const code = landCode(Number(land[1]));
-      if (/land track/.test(name)) out = [pair('app.runBegins.land', code)];
+      if (/land track/.test(name)) out = [pair('runBegins.land', code)];
       else if (/war horn/.test(name)) out = [pair('bossWarning.land', code)];
       else {
         const lord = lords.find((l) => name.includes(l.name.replace(/^The /, '')));

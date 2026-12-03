@@ -19,13 +19,14 @@ export type TriggerSource = 'rules' | 'contract3' | 'app' | 'scene';
 
 export interface TriggerFacts {
   source: TriggerSource;
-  /** The event of today's contract it is told from, for a trigger of the rules. */
+  /** The event of today's contract it is told from, for a trigger of the rules; none for the run's start. */
   event?: EventType;
   /** What the key holds, part by part. */
   key: string;
 }
 
 const rules = (event: EventType, key = ''): TriggerFacts => ({ source: 'rules', event, key });
+const starts = (key = ''): TriggerFacts => ({ source: 'rules', key });
 const waits = (key = ''): TriggerFacts => ({ source: 'contract3', key });
 const app = (key = ''): TriggerFacts => ({ source: 'app', key });
 
@@ -45,9 +46,7 @@ export const TRIGGERS = {
   riderHit: rules('riderHit', 'class'),
   riderHealed: rules('riderHealed', 'source'),
   pickupCollected: rules('pickupCollected', 'kind'),
-  'pickupCollected.flood': rules('pickupCollected'),
-  weaponCarried: rules('enemyHit', 'weapon'),
-  levelEarned: rules('levelEarned'),
+  weaponCarried: starts('weapon'),
   handOpened: rules('handOpened'),
   'handOpened.chain': rules('handOpened'),
   handPicked: rules('handPicked'),
@@ -63,7 +62,6 @@ export const TRIGGERS = {
   eliteArrived: rules('eliteArrived', 'body'),
   eliteWithdrawn: rules('eliteWithdrawn'),
   eliteReturned: rules('eliteReturned', 'body'),
-  eventStarted: rules('eventStarted', 'kind'),
   bossWarning: rules('bossWarning', 'card'),
   'bossWarning.land': rules('bossWarning', 'land'),
   fieldCleared: rules('fieldCleared'),
@@ -76,6 +74,9 @@ export const TRIGGERS = {
   revived: rules('revived'),
   runEnded: rules('runEnded', 'route'),
   'runEnded.mount': rules('runEnded', 'route|mount'),
+  // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
+  runBegins: starts(),
+  'runBegins.land': starts('land'),
   // --- asked of CONTRACT 3 (stand-in names) -------------------------------------------------------
   weaponFired: waits('weapon|beat'),
   statusLaid: waits('status'),
@@ -104,8 +105,6 @@ export const TRIGGERS = {
   // --- the app's ----------------------------------------------------------------------------------
   'app.pause': app(),
   'app.resume': app(),
-  'app.runBegins': app(),
-  'app.runBegins.land': app('land'),
   'app.panelOpens': app(),
   'app.destructiveConfirm': app(),
   'app.focusMove': app(),
