@@ -2,15 +2,18 @@
 // `warning`, `arena` and `ring`, registered through the seam of src/world/index.ts so that the scene's
 // stand-ins of those rows are no longer laid. All of it is code: nothing of this part ships as a file.
 //
-//   import { installMarks } from './marks/index';
+//   import { installField, installMarks } from './marks/index';
 //   installMarks();          // in `install()` of src/world/index.ts; safe to call twice
+//   void ready.then(() => installField());   // once the shared pack stands: the field's numbers (field.ts)
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
+import { fieldPictures, number } from './field';
 import { arena, hazard, ring, warning } from './paint';
 
 export { paintDanger, cardOf, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
+export { fieldPictures, health, number, paintHealth } from './field';
 
 type Register = (kind: WorldKind, look: string, form: string, painter: WorldPainter) => void;
 
@@ -31,4 +34,18 @@ export const MARK_ROWS: readonly (readonly [WorldKind, string, WorldPainter])[] 
 export function installMarks(register: Register = world): number {
   for (const [kind, look, painter] of MARK_ROWS) register(kind, look, ANY, painter);
   return MARK_ROWS.length;
+}
+
+/**
+ * Registers the painter of the row `number` (field.ts), for every look and every form, where the pack held
+ * has the field's pictures (the frames `ui-kit/digit_0` to `digit_9` of the pack `common`), and gives
+ * whether it did. To be called once the shared pack stands. Where the pictures are not there nothing is
+ * registered and the scene's stand-in digits show: a painter cannot give a thing back to its stand-in, so a
+ * pack of before the part `ui-kit` must never meet this row registered. The health mark has no row of the
+ * contract yet (field.ts, `health`): the scene lays its stand-in bar until it has.
+ */
+export function installField(register: Register = world): boolean {
+  if (!fieldPictures()) return false;
+  register('number', ANY, ANY, number);
+  return true;
 }
