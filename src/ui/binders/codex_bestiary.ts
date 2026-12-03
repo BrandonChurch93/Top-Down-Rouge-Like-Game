@@ -12,6 +12,7 @@ import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 
 export const screens = ['codex_bestiary'] as const;
 
@@ -275,7 +276,7 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
  */
 export const bind: Binder = (elements, ctx) => {
   const entry = entryIn(elements);
-  const given = ctx.view as BestiaryView | undefined;
+  const given = viewIn<BestiaryView>(ctx);
   const opened = given?.opened ?? entry;
   if (given !== undefined && (opened === null || (given.met.includes(opened) && entry !== null && bestiaryMoment(opened) === bestiaryMoment(entry)))) return show(elements, given, ctx.file);
   const view = shownView();

@@ -2,9 +2,11 @@
 // setting from the first meeting with the rule. Every expectation is read from the data, the state or the file.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { EVENT_TYPES, ticksOf } from '../../../src/sim/index';
+import type { SimEvent } from '../../../src/sim/contract/index';
+import { ticksOf } from '../../../src/sim/index';
 import { STAYS, bind, hasRule, momentOf, ruleKey, ruleMoment, screens } from '../../../src/ui/binders/land_rules';
 import { BINDERS } from '../../../src/ui/bound';
+import { ruleMetAt } from '../../../src/ui/run-moments';
 import { hasWords, words } from '../../../src/ui/words';
 import { LANDS, atTick, rideOn, startOn, uiWith } from './run_screens_helpers';
 import { WINDOWS, boundBy, everyFile, inWindow, momentsOf, said, showing, wordFaults } from './screens3_helpers';
@@ -27,13 +29,20 @@ describe('the binder of the land\'s rule', () => {
     expect(new Set(RULED.map((land) => words(ruleKey(land)))).size).toBe(RULED.length);
   });
 
-  it('CONTRACT ASK landRuleMet { land }: no event and no field says the first meeting, so with no word of the app the notice does not show', () => {
-    // The day the contract holds it one of these lines fails, and momentOf reads the meeting from the rules.
-    expect((EVENT_TYPES as readonly string[]).filter((type) => /landRule/i.test(type))).toEqual([]);
+  it('CONTRACT 3 landRuleMet { land }: the meeting is the tick of the contract\'s event of that land; with none known the notice does not show', () => {
     for (const land of RULED) {
       const state = stateOn(land);
-      expect(Object.keys(state).filter((key) => /landRule/i.test(key))).toEqual([]);
       expect(momentOf(state, uiWith())).toBeNull();
+      const tick = state.clock.tick + stays;
+      const other = LANDS.find((l) => l !== land)!;
+      const met: SimEvent = { type: 'landRuleMet', land, tick };
+      const elsewhere: SimEvent = { type: 'landRuleMet', land: other, tick };
+      expect(ruleMetAt([], land)).toBeNull();
+      expect(ruleMetAt([elsewhere], land)).toBeNull();
+      expect(ruleMetAt([elsewhere, met], land)).toBe(tick);
+      // What is known already stands: the first meeting is the one that counts.
+      expect(ruleMetAt([{ ...met, tick: tick + stays }], land, tick)).toBe(tick);
+      expect(momentOf(atTick(state, tick), uiWith({ landRuleMetAt: ruleMetAt([met], land) }))).toBe(ruleMoment(land));
     }
   });
 

@@ -1,7 +1,7 @@
 // What the run's own screens of package G3 share (found_banner, land_rules, fusion, revive_prompt,
 // post_revive): whether the plain HUD is what stands, and the few facts the rules' state does not hold and
-// the app must (work/reports/screens_helper_3.md, CONTRACT ASKS). Pure: no page, no clock of the machine.
-import type { State, Tick } from '../sim/contract/index';
+// the app must keep. Pure: no page, no clock of the machine.
+import type { SimEvent, State, Tick } from '../sim/contract/index';
 import type { RunUi } from './flow';
 
 /**
@@ -11,14 +11,10 @@ import type { RunUi } from './flow';
  */
 export interface RunFacts {
   /**
-   * The tick the revive's own safety ends. OWED BY THE CONTRACT (rider.reviveSafetyUntil, asked of A):
-   * rider.safetyUntil is one tick for three safeties (after a hit, after an overlay, after a revive), and the
-   * event `revived` names no tick the safety starts from (it starts when the pending rewards are closed).
-   */
-  reviveSafetyUntil?: Tick | null;
-  /**
-   * The world tick at which the rider first met this land's rule on this run. OWED BY THE CONTRACT (an event
-   * or a field `landRuleMet { land }`, asked of A): no field and no event of the contract says it.
+   * The world tick at which the rider first met this land's rule on this run: the tick of the contract's event
+   * `landRuleMet { land }` (CONTRACT 3, src/sim/contract/events.ts, G1: "a land's rule first acted on this run,
+   * on that tick. 'Once' over the save is the app's"). An event is gone after its step, so the app keeps the
+   * tick here; `ruleMetAt` below reads it from a step's events.
    */
   landRuleMetAt?: Tick | null;
   /** The text keys of the lessons the save has seen (the save's, as LessonFacts.seen of teach_captions). */
@@ -36,4 +32,15 @@ export type RunUiFacts = RunUi & RunFacts;
 export function plainHud(state: State, ui: RunUi): boolean {
   const { run } = state;
   return run.end === null && run.pause === null && run.overlay === null && !ui.controllerLost && run.phase === 'live';
+}
+
+/**
+ * The tick the land's rule was first met on this run: what is known already, else the tick of the contract's
+ * event `landRuleMet` of that land among a step's events, else null. The app calls it with each step's events
+ * and keeps the answer in RunFacts.landRuleMetAt.
+ */
+export function ruleMetAt(events: readonly SimEvent[], land: number, known: Tick | null = null): Tick | null {
+  if (known !== null) return known;
+  for (const event of events) if (event.type === 'landRuleMet' && event.land === land) return event.tick;
+  return null;
 }

@@ -16,7 +16,7 @@ import type { LayoutElement } from '../../src/ui/layouts';
 import { FAMILIES } from '../../src/ui/window-rule';
 import { fill, hasWords, nameOf, words } from '../../src/ui/words';
 import { clean, judge, lineWidth, unknownChars } from './fit/measure';
-import widths from './fit/face-widths.json';
+import widths from '../../src/ui/face-widths.json';
 import type { Judged } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
@@ -129,7 +129,7 @@ describe('M7: every word of a composed screen fits its room in the four windows 
       // Each window family, and each Text size of the data, has a layout of this screen.
       expect(Object.keys(c.perFamily).filter((f) => !(FAMILIES as readonly string[]).includes(f)), `${screen}: a family the window rule does not name`).toEqual([]);
       expect(Object.keys(c.perScale).map(Number).sort(), `${screen}: the Text sizes its layouts are composed at`).toEqual([...textScales].sort());
-      expect([...c.noWidth], `${screen}: characters tests/ui/fit/face-widths.json holds no width for (run tests/ui/fit/face-widths.py)`).toEqual([]);
+      expect([...c.noWidth], `${screen}: characters src/ui/face-widths.json holds no width for (run tests/ui/fit/face-widths.py)`).toEqual([]);
       expect([...c.unknown].sort(), `${screen}: keys that are not in the text file`).toEqual([]);
       expect([...c.unnamed].sort(), `${screen}: ids of a layout the build cannot name (src/ui/words.ts nameOf)`).toEqual([]);
       expect(c.drawn.map(told), `${screen}: words that do not fit their room as drawn`).toEqual([]);

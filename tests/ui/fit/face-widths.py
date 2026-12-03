@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """face-widths.py: the widths of the plan's own typefaces, as a table the fit test reads (tests/ui/fit.test.ts).
 
-    python3 tests/ui/fit/face-widths.py            writes tests/ui/fit/face-widths.json
+    python3 tests/ui/fit/face-widths.py            writes src/ui/face-widths.json
     python3 tests/ui/fit/face-widths.py --check    writes nothing; exit 1 if the file on hand differs
 
 The plan judges a string's fit by the real measure alone (game-plan/LEAD-RULINGS.md LR512 (5)(a)); its tool is
@@ -24,7 +24,7 @@ import hashlib, itertools, json, os, re, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-OUT = os.path.join(HERE, 'face-widths.json')
+OUT = os.path.join(ROOT, 'src', 'ui', 'face-widths.json')   # under src/ui: the game's own-words measure reads it too (the lead, Dec 3, 2026, 4:42 AM MT; one writer, this script)
 FONTS = 'research/round7/compose'          # styles.json names its font files from this folder
 SCALE = 1024                                # dk/measure.py _FINE: HarfBuzz is asked at 1024 times the font's units
 ROUND = 6                                   # places of an em kept

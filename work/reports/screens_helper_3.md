@@ -2,6 +2,272 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## ON T26 (Dec 3, 2026, about 5:05 AM MT): main 4d7e88cd merged; CONTRACT 3 read; the table made anew
+
+Head 533c18ec and this report on top. It holds origin/main 4d7e88cd (T26; merge 3f1a4e47), G's 63c54853 and the
+door c7d730c2. src/data/MANIFEST.json: not moved by me.
+
+MEASURED on 1669b830 (three commits under the head), 4:51 to 5:01 AM MT, whole, my clone (four cores), no kit pack
+in the tree: `npm test` exit 1; 392 files: 390 passed, 2 failed, 0 skipped; 5,411 tests: 5,307 passed, 2 failed,
+91 skipped, 11 todo; `npm run build` exit 0, dist/ 2,532 files, 49,183,679 bytes.
+The two reds, both of main's PACKS against G's 63c54853 in my history (the lead's mail of 4:17 AM MT: "the
+door's rev against PACKS"); neither test file nor any file they name is mine:
+- tests/packs/states.test.ts, packs_card_opens_page_only: "ipad sample_long: expected false to be true" (l.87).
+- tests/packs/off-build.test.ts, M12.5: 52 faults: 51 of `src/ui/layouts/settings/packs_*.json holds
+  menu.settings.restore`, and one that WAS MINE: "Sample pack of 25 letters" 4 times in the built game's chunk.
+  It came from the widths' table once it lay under src/ui: its proof held strings of the text as it was before
+  DV16. Mended in 678cbe65 and 533c18ec (below).
+MEASURED after the mends, focused: on the head the same two tests fail with 51 faults and the one line of l.87,
+and on the door c7d730c2 merged with main 4d7e88cd in a scratch worktree (not pushed, nothing of C.4 in it) they
+fail with the same 51 and the same line: what is left is not of this branch's own commits. The whole npm test
+was not run again on the head: it stays red until G's WORLD BOOT 3 is in my history; I run it whole on the merge
+of that.
+MEASURED on the head, focused: tsc --noEmit no error; fit, fit-measure, code-marks, own-words, the three Codex
+binders: 7 files, 152 tests passed; land_rules, post_revive, found_banner, fusion, revive_prompt: 5 files, 25
+tests passed; `npm run build` exit 0, dist/ 2,532 files.
+
+### CONTRACT 3 (src/sim/contract/README.md l.447 to l.459 names no row of mine; these are the lines that read it)
+
+- 1669b830, `src/ui/binders/post_revive.ts`: `safetyEnds(state)` is `rider.reviveSafetyUntil`, none when 0;
+  `RunFacts.reviveSafetyUntil` is gone. The screen shows when B's rider writes the field at a rise (not yet on
+  main: MEASURED by rg, src/sim/rider does not name it).
+- 1669b830, `src/ui/run-moments.ts`: `ruleMetAt(events, land, known)` reads the tick of the event `landRuleMet`
+  of that land from a step's events; the app keeps it in `RunFacts.landRuleMetAt` (an event is gone after its
+  step; "once over the save is the app's", events.ts l.200). `land_rules.ts` reads it as before.
+- `tests/ui/binders/land_rules.test.ts`: the tripwire on EVENT_TYPES is gone. It was green on 4d7e88cd (the name
+  is in CONTRACT_3_EVENTS) and would have gone red the day CONTRACT 3B moves the names into EVENT_TYPES. G's
+  63c54853 still holds it; G takes 1669b830 by merge in the road's rev (G, 4:53 AM MT).
+- Done of the contract's four flips of the lead's mail B: none names a line of mine.
+
+### The widths' table made anew (678cbe65; G's word of 4:53 AM MT) and kept out of the build's words (533c18ec)
+
+- By `python3 tests/ui/fit/face-widths.py` alone on this tree; `--check` after it: "the file on hand equals what
+  the fonts give". MEASURED against the table before: 0 widths changed, 0 gone, 76 entries added (the character
+  "²": 4 widths and 72 pairs), `chars` 109 to 110; the proof's 23 lines: 4 gone, 4 new; 142,514 to 143,969 bytes.
+  The places that do not fit stay 123 (Armoury 99, Bestiary 24).
+- `src/ui/own-words.ts` imports the table's `faces` alone, so the proof (strings of the text) is not built into
+  the game. MEASURED in dist: the widths are 86,111 bytes inside dist/assets/game-*.js (1,823,720 bytes), 14,358
+  gzipped alone; no proof string and no note of the table in the chunk.
+
+## OWED of 4:42 AM MT (Dec 3, 2026, about 4:50 AM MT): the widths' table moved under src/ui; what the built site's 1,829 files are
+
+### 2. dist/ holds 2,532 files where main's holds 703
+
+MEASURED on my dist of cc1863d4 (4:41 AM MT): 2,532 files, 48,859,957 bytes = 2,503 layout chunks (39,222,641
+bytes), 20 other chunks of code (5,402,653 bytes), 9 other files (index.html, replays 3, assets/la1 3,
+assets/common 2; 4,234,663 bytes).
+MEASURED by `git ls-tree`: main 1f6cef35 holds 684 layout files under src/ui/layouts, this branch 2,503: 1,819
+more. Each is a chunk of its own in the built site (src/ui/layouts.ts l.72 takes every file of every folder by a
+glob that is not eager): 1,819 chunks, 30,058,054 bytes (their source 55,441,286 bytes). One is fetched when a
+screen opens in a window at a Text size; none loads with the first screen.
+Whose: the layouts carried from the composed lists onto G's branch agent/screens, a folder a screen. Mine, 17
+screens (the twelve and the five run screens): 828 files, 15,610,574 bytes. The other ten folders (settings 302,
+store 182, upgrades 108, stable 108, outfitter 99, buy_confirm 84, world_map 78, refund_confirm 24, kit_swatch 3,
+app_icon 3): 991 files, 14,447,480 bytes. Not the door, not the packs (no pack is in my tree).
+UNKNOWN: the other 10 of the 1,829 (main's dist was not built here; by count, main holds 19 files that are no
+layout and this branch 29).
+
+### 1. The widths' table: moved (7f017a64)
+
+`src/ui/face-widths.json` (the path named by G, 4:46 AM MT), moved as it lies (the same blob, 142,514 bytes).
+`tests/ui/fit/face-widths.py` writes and checks it there and stays its one writer; `tests/ui/fit/measure.ts`,
+`tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/ui/code-marks.test.ts` and `src/ui/own-words.ts`
+read it from there. No file under src/ imports from tests/ (MEASURED by rg over src).
+MEASURED on 7f017a64, 4:48 AM MT, focused: tsc --noEmit no error; the six test files that read the table or stand
+on it (fit, fit-measure, code-marks, own-words, the two Codex binders) 6 passed, 141 tests passed, 0 failed;
+`npm run build` exit 0, dist/ 2,532 files. The whole npm test: not run on it (the lead: no whole run for it alone).
+In the built site: 93,140 bytes inside dist/assets/game-*.js (1,804,190 bytes), 16,174 gzipped alone. It loads
+with the first screen, not with the Codex: that chunk is the one src/app/main.ts l.23 imports at start, and
+src/ui/bound.ts takes every binder eagerly.
+FOUND, not mended (G's tool): `python3 tests/ui/fit/face-widths.py --check` says the file on hand DIFFERS from
+what the fonts give, before the move as after it. MEASURED by making it anew to one side: no width of the table
+changes; 76 entries are added, all of one character ("²", which src/data/tables.json and
+src/data/plan-tables/GAME-PLAN-systems.json hold, no shown word), and the proof's strings follow text.json as it
+is now (143,969 bytes). I left the table as it lies. A comment of src/ui/compose.ts l.195 still names the old path.
+
+### 3. Stills of grown pages
+
+NOT DONE: they wait for the showcase's door to a live screen with a view (G: in the rev after the road's).
+
+## C.4 and DOOR (Dec 3, 2026, about 4:45 AM MT): a Codex entry's own words take the height they need and the pane scrolls; post_revive reads the contract's tick
+
+Two things, two revs.
+
+DOOR, c7d730c2 on origin/agent/screens-3-door (G's order of 4:27 AM MT: one commit cut from origin/agent/screens
+63c54853, three files only), merged into this branch at a51902de.
+
+C.4, cc1863d4 (and this report on top of it) on agent/screens-3: built as THE MANAGER'S RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT,
+point 4), not a pick; named to me by G (3:54 AM MT). It holds origin/agent/screens 63c54853 (WORLD BOOT 2), the
+door, and origin/main 1f6cef35 (T23). origin/main 4db6db71 is NOT merged (the lead, 4:17 AM MT: no code, no test,
+no data moved since 1f6cef35; I merge on the T26 LANDED mail). src/data/MANIFEST.json: not moved by me.
+
+MEASURED on cc1863d4, 4:33 to 4:41 AM MT, in my clone (four cores) with no other test running and no kit pack in the tree:
+`npm test` exit 0; 283 files: 282 passed, 0 failed, 1 skipped; 3,908 tests: 3,866 passed, 0 failed, 42 skipped;
+tsc --noEmit exit 0 (within npm test); `npm run build` exit 0, dist/ 2,532 files.
+Before the door, MEASURED on aebeeacb, 4:15 to 4:23 AM MT: `npm test` exit 0; 283 files: 282 passed, 0 failed, 1
+skipped; 3,908 tests: 3,866 passed, 0 failed, 42 skipped; `npm run build` exit 0, dist/ 2,532 files.
+
+### DOOR (c7d730c2)
+
+- `src/ui/binders/post_revive.ts`: `safetyEnds` reads the state's `rider.reviveSafetyUntil` (CONTRACT 3 83b27c6f,
+  src/sim/contract/types.ts: "the tick the revive's own safety ends ... 0 when none") where the state holds the
+  field: none gives no screen, and the app's word is then not heard. A tree whose state has no such field (main
+  1f6cef35) hears the app's word (RunFacts.reviveSafetyUntil) as before.
+- `tests/ui/binders/post_revive.test.ts`: the tripwire (l.29, red in trial t25 because the field is there) is now
+  the test of that reading: the field set on a copy of the risen state as the rider's rule is to write it; the
+  tick, one tick before it, none, the app's other word unheard; and what a tree without the field does.
+- `tests/ui/binders/codex_bestiary.test.ts`: the test that lays each body on every file of its page has its own
+  patience by name (below, PICKS).
+- MEASURED, focused: on c7d730c2's tree, tsc --noEmit no error, the two test files 2 passed, 21 tests passed, 0
+  failed. On trial t25 bfaa6d7b in a scratch worktree with the three files laid over it (CONTRACT 3 in it; nothing
+  merged, nothing pushed): tsc --noEmit no error, the same 2 files, 21 passed, 0 failed. The whole npm test was
+  not run on the door.
+- STATED: in t25 the rider's rule does not write the field yet (src/sim/rider/index.ts holds it only in the
+  first state, l.100), and src/app gives no word of its own: post_revive shows nowhere until the rider writes it.
+
+### PICKS (2)
+
+- `EVERY_BODY_MS` (tests/ui/binders/codex_bestiary.test.ts) and `EVERY_ENTRY_MS` (tests/ui/own-words.test.ts),
+  30,000 ms each, the third word of the tests that lay every entry on every file. By G's mail of Dec 3, 4:27 AM MT
+  ("a patience by name on that one test ... vitest's own time-out is not touched"); no plan line: it is a test's
+  clock, not a value of the game. MEASURED: the Bestiary's walk as one test, alone, three runs: 4,000, 4,130,
+  4,061 ms (G in t25: 4,112 ms alone, 9,230 ms beside five other folders, against vitest's 5,000 ms). On this
+  branch the walk is a test a page kind and window: the longest 1,754 ms alone; in own-words 1,657 ms.
+
+### What it holds
+
+- `src/ui/own-words.ts` (new): the measure and the growth.
+  - `lineCount`, `needOf`: the lines an element's own words take in its box's width at the file's Text size, and the
+    height of a box of those lines: lines x size x the element's line height (the lint's 1.2 where it names none),
+    up to the next half unit. A port of the fit test's measure (tests/ui/fit/measure.ts; the plan's
+    research/round7/compose/dk/measure.py), with the HarfBuzz widths of the plan's faces.
+  - `ownNeeds`, `growOwnWords`: every text of a file's panes (`clip: "y"`) that the binder names as an entry's own
+    takes the height of its words. Texts whose boxes end on one line (two plates of attacks side by side) are one
+    row and take the row's tallest. What begins at the row's line or under it moves down by what the row took; what
+    lies across the line and holds the words (the panel behind them, the plate about them) grows by it; what lies
+    across the line beside them (a picture in another column) stays. A row the lists composed with room to spare (a
+    plate at a least height) only grows; a row composed to its words also closes for shorter words. The pane keeps
+    its box: src/ui/compose.ts makes it scroll by its rows' new end.
+- `src/ui/binders/codex_bestiary.ts`: own words = `lore`, `land rule name`, `land rule words`, `attack <name> words`
+  (codex_bestiary/RULES.md l.65, rule 19). `show(elements, view, room?)` grows them when it is given the file;
+  `bind` gives it `ctx.file`. `loreOf` reads a giant's and a boss's two sentences by the text key
+  `bestiary.<id>.lore` (GAME-PLAN-text.md l.1053 to l.1124): all 72 are shown now.
+- `src/ui/binders/codex_armoury.ts`: own words = `entry words`, each recipe's `line 1` and `line 2`, `next to find
+  words` (codex_armoury/RULES.md l.57, l.68, rule 19); the same `show(elements, view, room?)`.
+- Both binders' `bind` now lays the road's view (`BindContext.view`, as `press` left it) when the file is the page of
+  the entry it opens (`bestiaryMoment`, `armouryMoment`); with no view, or a view of another moment, it lays Save A
+  as before. Before this rev they did not read the view at all.
+
+### The list of places that do not fit: MEASURED, by the binder tests (judge() of tests/ui/fit/measure.ts)
+
+| | before (1c0b8227) | now |
+|---|---|---|
+| Armoury, places | 226 | 99 |
+| Bestiary, places | 373 | 24 |
+| Bestiary, bodies the data cannot fill | 79 (no lore, no classes) | 79: 72 lack classes only; 7 lords lack lore, classes, phase attacks |
+
+Every place left is one the rule cannot grow (tests/ui/binders/codex_owed.json holds each by entry, window and Text
+size). BY NAME, FOR THE MANAGER (through G):
+
+1. `entry panel head word` (Bestiary, the body's name in the panel's head; style title, two lines, does not scale
+   with the Text size): 24 places. On the iPad at the three Text sizes: enemy_la1_brigand_quarrelmaster,
+   enemy_la1_giant_battering_rammer, enemy_la1_giant_gargoyle_hound, enemy_la2_giant_barkskin_treant,
+   enemy_la3_bloodfen_mosquito_queen, enemy_la4_giant_sandstone_golem, enemy_la7_giant_blackthorn_knight; on the
+   upright phone at the three Text sizes: enemy_la7_giant_blackthorn_knight. The name needs three lines.
+   SEEN besides (a still of a grown page, the stand-in face): a name of two lines stands on the head's rule under it
+   (IRON JUGGERNAUT on the upright phone, CAP-BLIGHT TOADSTOOL on the computer): the composed box of the two lines
+   reaches 5.5 units under the rule's top (upright phone: word box y 36.5 + 67 = 103.5, rule at y 98).
+2. `evolve head` (Armoury, the section pill over a recipe): 72 places = the six relics that evolve two weapons
+   (relic_fletching, relic_grimoire, relic_hourglass, relic_quiver, relic_reliquary, relic_whetstone) on the twelve
+   files of `later_reveal`. Such a relic's second evolution is shown in the second box of Pyre Nova's detail (the
+   lead's ruling, Dec 3, 1:37 AM MT), which the lists composed for a fusion: the words `Evolved Forms` stand in the
+   pill composed for `Fusions` (computer: 179 units wide; the pill of Evolved Forms is 287).
+3. `entry material` (Armoury, the material's pill of one line, composed to the width of `Steel` or `Fire`): 27
+   places, six weapons: blight_curse, plague_mire, rune_stones, spiked_flail, storm_falcons, thunder_bell.
+
+QUESTION with my pick, for 2 and 3: a pill takes the width of its word and its padding as composed, about the
+point it was composed about (codex_armoury/RULES.md l.119: "the words ... and the pill's padding"). Not built: his
+mail keeps a fixed pill for him.
+
+### The owed line: what a player sees today where the words do not fit
+
+- In the app as it stands (MEASURED by reading src/app/core.ts on this rev: l.539, the road holds a view of
+  Settings only; core.ts names no Codex screen and walks no Codex reducer): a player cannot open another entry's
+  page. A Codex page is today only the composed one of its kind, as the lists wrote it; none of the places is
+  reached.
+- Where a page of another entry is laid (the binder with a view; from this rev the road needs only to hand it):
+  - its own words (lore, a rule's name and words, attacks' names, an Armoury entry's words and recipe lines): on
+    this rev the box is as tall as the words and the pane scrolls. Before this rev (STATED from src/ui/paint.ts
+    l.233 to l.249): wrapped at the box's width and drawn from the box's top down over what stands under it, and
+    only when taller than the larger of the box and size x `lines` (the lore's `lines` is 16) set smaller as one
+    block.
+  - a pill's word (2 and 3 above): one line, set smaller until it is as wide as the pill (paint.ts l.249); nothing
+    is cut and there is no ellipsis.
+  - the head word (1 above): wrapped to three lines and set smaller as one block until it is as tall as the box of
+    two.
+  Both are "smaller type", which GAME-PLAN-text.md l.34 forbids.
+
+### Tests (tests/ui/own-words.test.ts, new, 41 tests; the two Codex binder tests)
+
+- my line count equals the fit test's `wrap` for every word of every file of the three Codex screens;
+- the rule gives the composed box (delta 0) of every `lore`, `land rule words` and `entry words` the lists composed,
+  and no own word of a carried file is taller than its box;
+- the land rule's page, twelve files: three times the lore opens room (the panel behind grows, the plate, the
+  rule's words and the classes move by the same, the land's line stays, the pane keeps its box), one word of it
+  closes room, the same words move nothing;
+- every body of the Bestiary on every file of its kind (by page kind and window), every entry of the Armoury on
+  every file of its shape (1,548 lays, by window): its own words fit by judge(), no two boxes the file keeps apart
+  from top to foot meet, the pane keeps its box;
+- a file bound for the account it was composed for: no own word moves;
+- the binders with a view equal `show` with the file; a view of another moment leaves the file to the account;
+- composed in the four windows, the pane of the longest lore scrolls at least as far as the sample's, and further in
+  one window or more.
+
+### NOT DONE
+
+- A still of a grown page in the four windows: the showcase opens a file as carried, with no binder
+  (`window.showcase.openScreen`), and has no door to a live screen with a view. I LOOKED at two grown pages once, by
+  a change of src/app/game.ts and of my binder that I did not commit (the land rule's page on the upright phone:
+  six lines of lore inside the grown panel, the rule's plate under it, cut by the pane's foot). No picture is in
+  the rev.
+- The class words of the 72 giants and bosses and the 8 lords (his ruling: one rule, never typed): src/data holds
+  class words for regulars and named elites only (rosters.json, Stats.classes); a boss's strike classes stand in
+  the prose of kit-cards.json. Asked of the data agent (4:16 AM MT). Its answer (4:28 AM MT): DV17 d30a6ea3 (on
+  agent/data-views, not on main) holds `lordClassCaps` and `bestiaryHealthCaps(id)`; the damage and speed words
+  of the 72 are NOT DONE there; DV18 is to bring `bestiaryClasses(id)` = { health, damage, speed } for all 176. The
+  `classes` plate of these 80 pages stays left out until that is on main; then `classesOf` reads it.
+- The lords' lore: DV17 brings `bestiaryLore(id)` for all 176 by the catalogue's id (the lords' is no key of
+  text.json). STAND-IN until DV17 is on main: `loreOf` reads the roster's line, else the text key
+  `bestiary.<id>.lore`; a lord's `lore` box is left out. Then `loreOf` is the one call.
+- The room of a box left out (a lord's lore, a material's pill, a recipe box with no recipe) is not closed.
+- The composer's rules at a window's foot (RULES 13 to 18: a head whole or hidden, the third rule, a sliver) are not
+  run again on a grown page: the pane scrolls and compose.ts cuts as it cuts.
+- STAND-IN: the widths' table is imported into src from tests/ui/fit/face-widths.json (142,514 bytes). It belongs
+  under src/data/ui/; one line of own-words.ts moves with it.
+- UNKNOWN: the measure against the browser with the kit's face on a grown page (the lint's widths are HarfBuzz's of
+  the plan's faces; the app draws with the stand-in face while no kit pack is in the tree).
+
+### Asks of G (in the mail)
+
+1. src/ui/compose.ts l.228 to l.231: a word in a pane shows whole when its middle is inside, else not at all. A
+   grown lore is one word of up to 16 lines: on the computer (pane 781.5 units, the sample's lore from y 673) a
+   longer lore is out of sight until the pane is scrolled, and then stands whole over the pane's foot. Ask: a
+   word of several lines is cut by the pane's box, as a face is.
+2. The road walks the Codex reducers (`press` of codex_armoury.ts, codex_bestiary.ts, codex_achievements.ts) and
+   opens the file of `bestiaryMoment(view.opened)` / `armouryMoment(view.chosen)`; `show` throws on a file of
+   another moment, `bind` does not (it lays the account).
+3. A door of the showcase to a live screen with a view, for the stills of grown pages.
+4. Where the widths' table lives (src/data/ui/), and who makes it there.
+
+### My clone (for whoever reads a trial of mine)
+
+At 4:24 AM MT a `git grep` over a tree of the trial branch made git fetch blobs it does not hold (the clone is
+blobless): I stopped it and removed its unfinished pack. git's own housekeeping then wrote a second pack of the
+whole store beside the first; MEASURED: every one of the first pack's 37,446 objects is in the new one, 400 of
+them read whole from it, nothing of HEAD, origin/main and origin/agent/screens under src, tests, game-plan, tools
+and config missing; I removed the first and set gc.auto 0 in my clone. Nothing of the repo moved. I read a trial
+tree by `git show <rev>:<path>` and `git ls-tree` only.
+
 ## RUN SCREENS 2 and PAINT 2 (Dec 3, 2026, about 3:55 AM MT): the walk's four files taken; the floors behind the frames
 
 One rev for both: the merge e0820af4 and this report on top of it. It holds origin/main 1f6cef35 (T23; so fa0ae7a1)

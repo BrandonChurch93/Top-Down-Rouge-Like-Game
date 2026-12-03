@@ -18,11 +18,8 @@ const files = everyFile(SCREEN);
 function risen(): Sim { const sim = fallen(); sim.step([inputOf(RISE)!]); return sim; }
 /** The contract's word for no revive's safety (src/sim/contract/types.ts, rider.reviveSafetyUntil: "0 when none"). */
 const NONE = 0;
-/** Whether this tree's state holds the contract's field (CONTRACT 3). */
-const HELD = 'reviveSafetyUntil' in fallen().state.rider;
-function fieldOf(state: State): Tick | undefined { return (state.rider as { reviveSafetyUntil?: Tick }).reviveSafetyUntil; }
-/** The state with the contract's field at a tick, as the rider's rule writes it. */
-function stated(state: State, until: Tick): State { return { ...state, rider: { ...state.rider, reviveSafetyUntil: until } } as State; }
+/** The state with the contract's field at a tick, as the rider's rule writes it at a rise. */
+function stated(state: State, until: Tick): State { return { ...state, rider: { ...state.rider, reviveSafetyUntil: until } }; }
 
 describe('the binder of the safety window after a revive', () => {
   it('is found by its file; the folder holds its one moment', () => {
@@ -31,27 +28,18 @@ describe('the binder of the safety window after a revive', () => {
     expect(files.length).toBeGreaterThan(0);
   });
 
-  it('CONTRACT 3 rider.reviveSafetyUntil: the state\'s own tick is read where the state holds the field, none of it is no screen, and the app\'s word is heard only by a tree without the field', () => {
+  it('CONTRACT 3 rider.reviveSafetyUntil: the state\'s own tick is read, and none of it is no screen', () => {
     const { state } = risen();
     const until = state.rider.safetyUntil;
     expect(until).toBeGreaterThan(state.clock.tick);
-    // The contract's field, set as the rider's rule sets it at a rise (types.ts: the tick it ends, "0 when none").
     const told = stated(state, until);
-    expect(safetyEnds(told, uiWith())).toBe(until);
-    expect(safetyEnds(told, uiWith({ reviveSafetyUntil: until + ticksOf(settingNumber(LASTS)) }))).toBe(until);
+    expect(safetyEnds(told)).toBe(until);
     expect(momentOf(told, uiWith())).toBe(MOMENT);
     const none = stated(state, NONE);
-    expect(safetyEnds(none, uiWith())).toBeNull();
-    expect(safetyEnds(none, uiWith({ reviveSafetyUntil: until }))).toBeNull();
-    expect(momentOf(none, uiWith({ reviveSafetyUntil: until }))).toBeNull();
-    // The state as this tree's rules leave it after a rise.
-    if (HELD) {
-      expect(safetyEnds(state, uiWith({ reviveSafetyUntil: until }))).toBe(fieldOf(state) || null);
-    } else {
-      expect(safetyEnds(state, uiWith())).toBeNull();
-      expect(momentOf(state, uiWith())).toBeNull();
-      expect(safetyEnds(state, uiWith({ reviveSafetyUntil: until }))).toBe(until);
-    }
+    expect(safetyEnds(none)).toBeNull();
+    expect(momentOf(none, uiWith())).toBeNull();
+    // The state as the rules leave it after a rise: the screen shows what the rider wrote, whatever it is.
+    expect(safetyEnds(state)).toBe(state.rider.reviveSafetyUntil || null);
   });
 
   it('shows over the plain HUD until the tick the revive\'s safety ends', () => {
@@ -60,15 +48,13 @@ describe('the binder of the safety window after a revive', () => {
     const until = risenState.rider.safetyUntil;
     expect(until).toBeGreaterThan(risenState.clock.tick);
     expect(until).toBeLessThanOrEqual(risenState.clock.tick + ticksOf(settingNumber(LASTS)));
-    // The tick is put where this tree reads it: in the state where the contract holds the field, else in the app's word.
-    const state = HELD ? stated(risenState, until) : risenState;
-    const ui = HELD ? uiWith() : uiWith({ reviveSafetyUntil: until });
+    const state = stated(risenState, until);
+    const ui = uiWith();
     expect(momentOf(state, ui)).toBe(MOMENT);
     expect(momentOf(atTick(state, until - 1), ui)).toBe(MOMENT);
     expect(momentOf(atTick(state, until), ui)).toBeNull();
     expect(momentOf(state, { ...ui, controllerLost: true })).toBeNull();
-    const down = fallen().state;
-    expect(momentOf(HELD ? stated(down, until) : down, ui)).toBeNull();
+    expect(momentOf(stated(fallen().state, until), ui)).toBeNull();
   });
 
   it('shows the health the rise gave and the run\'s own values, in every file', () => {
