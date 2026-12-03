@@ -1,10 +1,16 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
 
-## MARKS 4 (Dec 3, 2026, 5:10 to 5:35 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
+## MARKS 4 (Dec 3, 2026, 5:10 to 5:26 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
 
+- MEASURED on 1cbd5b9e (main 4d7e88cd merged), the one whole run: `npm test` exit 0: plan-values --check
+  passed, tsc --noEmit clean, vitest 349 files, 349 passed, 0 failed, 0 skipped; 4,856 tests, 4,751
+  passed, 94 skipped, 11 todo, 0 failed. `npm run build` exit 0: dist/ holds 703 files, 18,557,122 bytes.
+  The marks' own: `npx vitest run tests/world/marks tests/doorways/rights.test.ts` 4 files, 115 passed,
+  3 skipped (the 3 read Q8's ui-kit files, not on main: R40). The commit after 1cbd5b9e holds only this
+  report.
 - THE PROOF FOLDER IS `assets-src/marks/proof/` (the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does
   not live under src/; Q1's mail of 5:08 AM MT: tests/doorways/rights.test.ts was red on main 4d7e88cd by
   my pictures under `src/world/marks/proof/`, "a picture that ships with no pack.json that names it").
