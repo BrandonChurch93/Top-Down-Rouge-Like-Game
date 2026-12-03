@@ -189,13 +189,15 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 
 MEASURED on the joined rev (bodies' 6432500b merged): `npm run art` packs `assets-src/body-la1-boar-raider/` (69 frames, each with its `from`) into `public/assets/la1/la1-0.webp`, 512x500, 190,858 bytes, 1,024,000 bytes of picture memory, and `assets-src/body-common/` (made by code) into `public/assets/common/common-0.webp`, 128x32, 632 bytes. `la1/pack.json` holds 8 originals by path and sha256. `npm run art -- --check`: 2 parts, 2 packs, 2 sheets, 70 frames, whole, exit 0.
 
-`node src/world/sheets/dev/painted.mjs --what "Boar Raider"` (facts in `proof/boar-raider-pair.json`): the real level at the wide window, seed 20261202, tick 1800 (30.00 s of the rules' clock), 25 bodies, all of the look `enemy_la1_boar_raider`. The page calls the bodies' `installBodies()` once and `enter` for `common` and `la1` from `/assets/`, as the game will.
+`node src/world/sheets/dev/painted.mjs --what "Boar Raider"` (facts in `proof/boar-raider-pair.json`): the real level at the wide window, seed 20261202, tick 1800 (30.00 s of the rules' clock), 27 bodies, all of the look `enemy_la1_boar_raider`. The page calls the bodies' `installBodies()` once and `enter` for `common` and `la1` from `/assets/`, as the game will.
 
 | Picture | File | Bytes | Parts | Of them pictures |
 | --- | --- | --- | --- | --- |
-| the stand-ins | `proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png` | 94,926 | 239 | 0 |
-| painted | `proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png` | 169,056 | 129 | 66 |
+| the stand-ins | `proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png` | 99,516 | 294 | 0 |
+| painted | `proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png` | 186,741 | 169 | 75 |
 | both at 400 percent | `proof/Dusk Knight - Boar Raider stand-in and painted at 400 percent - 1928x1080.jpg` | | | |
+
+The numbers are of this rev's rules (main d3960359 merged; the same seed gave 25 bodies before that merge, and the stills were taken again).
 
 My look: every body of the tick is painted, with its shadow under its feet and its light rim; none is cut, none has a box or a seam around it, and each stands on the place its stand-in stood. A body is 44 pixels tall at the wide window (0.55 L), so the face is a few pixels; that is the plan's size for this class, not the pack's. The knight, the coin and the floor are still stand-ins: no painter is named for them.
 
@@ -205,12 +207,12 @@ My look: every body of the tick is painted, with its shadow under its feet and i
 
 | Zoom of the rules' camera | Pixels of the sheet a screen pixel | Mipmaps | Edge | Flicker |
 | --- | --- | --- | --- | --- |
-| 1 | 1.23 | off | 1,275,226 | 0.262% |
-| 1 | 1.23 | on | 1,038,643 | 0.208% |
-| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 988,986 | 0.278% |
-| 1.25 | 1.54 | on | 655,406 | 0.248% |
+| 1 | 1.23 | off | 1,252,076 | 0.168% |
+| 1 | 1.23 | on | 1,017,952 | 0.126% |
+| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 1,045,979 | 0.364% |
+| 1.25 | 1.54 | on | 691,062 | 0.363% |
 
-RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1 and 34% at the widest zoom, and the flicker they take away is 0.05 and 0.03 of a percent, on a swing that is already under 0.3%. My look at the sheet `proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg` (off left, on right): off, the dark rim, the tusks and the shield's ring read; on, the body goes soft at zoom 1 and muddy at the widest zoom, the face is lost. No shimmer shows in either. The loader keeps `mipmaps` as an option of `enter` for this measure alone.
+RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1 and 34% at the widest zoom, and the flicker they take away is 0.04 and 0.001 of a percent, on a swing that is already under 0.4%. My look at the sheet `proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg` (off left, on right): off, the dark rim, the tusks and the shield's ring read; on, the body goes soft at zoom 1 and muddy at the widest zoom, the face is lost. No shimmer shows in either. The loader keeps `mipmaps` as an option of `enter` for this measure alone.
 
 STILL UNKNOWN: the load time on a phone and on a graphics card. No machine here can answer it: the cloud machines draw in software (kit/shared/PERPLEXITY-FACTS.md, as `tools/browser.mjs` says), so the times of the format's measure are software times.
 
@@ -251,11 +253,11 @@ In the REAL level, through the seam (SEAM 9a597e20: the scene asks `lookFor` for
 
 | Window | Still | Bytes | Bodies in the run | Parts drawn | Of them pictures | Painters asked |
 | --- | --- | --- | --- | --- | --- | --- |
-| wide | `proof/Dusk Knight - test sheet in the level - 1920x1080.png` | 157,301 | 25 | 182 | 126 | 23 |
-| iPad | `proof/Dusk Knight - test sheet in the level - 2048x1536.png` | 413,329 | 28 | 172 | 113 | 26 |
-| upright phone | `proof/Dusk Knight - test sheet in the level - 1179x2556.png` | 413,949 | 24 | 182 | 121 | 24 |
-| sideways phone | `proof/Dusk Knight - test sheet in the level - 2556x1179.png` | 413,590 | 29 | 199 | 133 | 29 |
+| wide | `proof/Dusk Knight - test sheet in the level - 1920x1080.png` | 260,568 | 27 | 219 | 129 | 26 |
+| iPad | `proof/Dusk Knight - test sheet in the level - 2048x1536.png` | 419,375 | 27 | 201 | 113 | 26 |
+| upright phone | `proof/Dusk Knight - test sheet in the level - 1179x2556.png` | 420,284 | 27 | 204 | 123 | 26 |
+| sideways phone | `proof/Dusk Knight - test sheet in the level - 2556x1179.png` | 412,535 | 27 | 217 | 130 | 26 |
 
-MEASURED in each window: before `enter` 0 pictures and no painter asked; after `leave` 0 pictures and no painter asked; no address outside the page's own server was asked for. The run's bodies differ by window because the view differs (the rules place by the view).
+MEASURED in each window: before `enter` 0 pictures and no painter asked; after `leave` 0 pictures and no painter asked; no address outside the page's own server was asked for. Taken again on this rev's rules (main d3960359 merged), as the Boar Raider's pair was.
 
 In each still, from the top: the disc at six classes' radii with the rules' round as a white edge; the manifest's look by the plain painter, eight things a frame apart, the right four mirrored; the same look at the six radii; posts on their feet with the rules' round, every second one mirrored.

@@ -12,52 +12,52 @@
       "zoom": 1,
       "mipmaps": false,
       "box": [
-        698,
-        146,
-        938,
-        281
+        742,
+        147,
+        982,
+        282
       ],
-      "edge": 1275225.9,
-      "flickerPercent": 0.262,
+      "edge": 1252075.7,
+      "flickerPercent": 0.168,
       "mipLevels": 1
     },
     {
       "zoom": 1,
       "mipmaps": true,
       "box": [
-        698,
-        146,
-        938,
-        281
+        742,
+        147,
+        982,
+        282
       ],
-      "edge": 1038642.7,
-      "flickerPercent": 0.208,
+      "edge": 1017952.4,
+      "flickerPercent": 0.126,
       "mipLevels": 10
     },
     {
       "zoom": 1.25,
       "mipmaps": false,
       "box": [
-        705,
-        209,
-        945,
-        344
+        740,
+        212,
+        980,
+        347
       ],
-      "edge": 988985.9,
-      "flickerPercent": 0.278,
+      "edge": 1045979.1,
+      "flickerPercent": 0.364,
       "mipLevels": 1
     },
     {
       "zoom": 1.25,
       "mipmaps": true,
       "box": [
-        705,
-        209,
-        945,
-        344
+        740,
+        212,
+        980,
+        347
       ],
-      "edge": 655406.2,
-      "flickerPercent": 0.248,
+      "edge": 691062.1,
+      "flickerPercent": 0.363,
       "mipLevels": 10
     }
   ],
