@@ -1,0 +1,98 @@
+// The bed of the enemies' tests: the contract's fixture with the real enemies module, a stub for every other,
+// and doubles that note what the enemies ask of the field, the chests and the boss.
+import { enemyCards, proseNumbers } from '../../../src/data/index';
+import type { EnemyCard } from '../../../src/data/index';
+import { makeFixture, stubModules } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
+import { attacking, enemies } from '../../../src/sim/enemies/index';
+
+export interface Calls {
+  drops: { id: number; credit: boolean }[];
+  chests: { pos: Vec; source: string }[];
+  bossHits: { id: number; hit: EnemyHit }[];
+}
+
+export interface Bed extends Fixture {
+  calls: Calls;
+  /** Every event sent so far. */
+  events: SimEvent[];
+  /** One tick of the enemies' two steps: the move, then the clean-up. */
+  step(n?: number, each?: () => void): void;
+  put(body: DataId, form: EnemyForm, pos: Vec, hpMult?: number): Enemy;
+}
+
+export function makeBed(seed?: number): Bed {
+  const calls: Calls = { drops: [], chests: [], bossHits: [] };
+  const stubs = stubModules();
+  const f = makeFixture({
+    ...(seed === undefined ? {} : { seed }),
+    modules: {
+      enemies,
+      field: { ...stubs.field, drop: (_s, _c, from, credit) => void calls.drops.push({ id: from.id, credit }) },
+      chests: { ...stubs.chests, drop: (s, c, pos, source) => { calls.chests.push({ pos, source }); return stubs.chests.drop(s, c, pos, source); } },
+      boss: { ...stubs.boss, damage: (_s, _c, enemy, hit) => { calls.bossHits.push({ id: enemy.id, hit }); return { dealt: hit.amount, killed: false }; } },
+    },
+  });
+  const events: SimEvent[] = [];
+  const take = (): void => void events.push(...f.ctx.takeEvents());
+  return {
+    ...f, calls, events,
+    step(n = 1, each) {
+      for (let i = 0; i < n; i++) {
+        f.state.clock.tick += 1;
+        enemies.move(f.state, f.ctx);
+        enemies.cleanUp(f.state, f.ctx);
+        take();
+        each?.();
+      }
+    },
+    put(body, form, pos, hpMult = 1) {
+      const e = enemies.spawn(f.state, f.ctx, { body, form, pos, hpMult, hp: null, slot: -1 });
+      take();
+      return e;
+    },
+  };
+}
+
+/** The bodies of the first Ride, by what the data says of them: the two taught roles and the elite slots. */
+export function bodiesOf(f: Fixture): { name: string; body: DataId; form: EnemyForm; hpClass: string }[] {
+  const level = f.data.level(f.state.meta.start.level);
+  const out: { name: string; body: DataId; form: EnemyForm; hpClass: string }[] = taughtBodies(f.data, level).map((b) => ({ name: `${b.name} (${b.role})`, body: b.id, form: 'regular', hpClass: b.hpClass }));
+  for (const slot of eliteSlots(f.data, level)) {
+    if (!out.some((o) => o.body === slot.body && o.form === slot.form)) out.push({ name: `${slot.body} (${slot.form})`, body: slot.body, form: slot.form, hpClass: slot.hpClass });
+  }
+  return out;
+}
+
+/** The card of an attack's name (the heading before the comma), as the data holds it. */
+export function cardOf(attack: string): EnemyCard {
+  const card = enemyCards.find((c) => c.heading.split(',')[0]!.trim() === attack);
+  if (!card) throw new Error(`The data holds no card "${attack}"`);
+  return card;
+}
+
+/** The first measure of a unit in a card's field. */
+export function first(card: EnemyCard, field: string, unit: string): number {
+  const m = card.fields[field]!.measures.find((x) => x.unit === unit);
+  if (!m) throw new Error(`The card "${card.heading}" holds no ${unit} in ${field}`);
+  return m.value;
+}
+
+/** True for a card whose strike is a lane and no cone: its Strike field holds no angle. */
+export function isLane(card: EnemyCard): boolean {
+  return !card.fields['Strike']!.measures.some((m) => m.unit === 'degree');
+}
+
+/** A distance at which the card's "When" holds: the middle of the Cut-in's range for a lane, half the range for a cone. */
+export function nearOf(card: EnemyCard): number {
+  if (!isLane(card)) return first(card, 'When', 'L') / 2;
+  const [least, most] = proseNumbers('cut_in_range_L');
+  return (least! + most!) / 2;
+}
+
+export function hazardsOf(f: Fixture, e: Enemy): Hazard[] {
+  return f.state.hazards.filter((h) => h.ownerId === e.id);
+}
+
+export { attacking, enemies };
