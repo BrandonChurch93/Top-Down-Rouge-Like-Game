@@ -50,7 +50,7 @@ BASE_CAST_LA1 = [[86, 100, 107, 118, 131, 143, 154, 160, 173], [83, 98, 105, 115
 # stone and of its grass (read on the take: its stone 32 to 56, its grass 88 and more); `gain`, which lifts the
 # take's stone (166,138,96) toward LA1's slabs (197,160,121, read on LA1's box 637,630 to 837,723);
 # `grass`, how far the grass in its joints moves to the base's grass.
-SLAB_LOOK = {'grey': 60.0, 'green': 84.0, 'gain': [1.07, 1.06, 1.1], 'grass': 1.0}
+SLAB_LOOK = {'grey': 60.0, 'green': 84.0, 'gain': [1.07, 1.05, 1.0], 'grass': 1.0}
 # PICK (floor pass 3; the lead's order of Dec 3, 2026, 2:37 AM MT: "the base tile that repeats by itself, one
 # crisp layer"): the base's last 160 pixels are joined over its first 160, each way. Read by eye on the tile
 # laid four times at 100%: at 160 the join's line is lost in the blades; the tile keeps 1094 of its 1254 pixels.

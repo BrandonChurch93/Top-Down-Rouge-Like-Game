@@ -30,6 +30,15 @@ export interface DecalKind {
   readonly underShare?: number;
   /** How solid the one under it is drawn; the kind's own `alpha` where none is given. */
   readonly underAlpha?: number;
+  /**
+   * The side, in L, of the larger squares in which this kind lies thick or thin (LA1's paving lies in
+   * stretches, several groups together, with open grass between). None given: the same share everywhere.
+   */
+  readonly stretchL?: number;
+  /** The share of those squares in which it lies thick, at `share`. */
+  readonly stretchShare?: number;
+  /** What `share` is multiplied by in the other squares. */
+  readonly thin?: number;
 }
 
 /**
@@ -49,8 +58,8 @@ const WEAR_ALPHA = 0.72;
  * so the kinds do not line up.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.9, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.7, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_e'], underShare: 0.8, underAlpha: WEAR_ALPHA },
+  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.5, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.95, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_e'], underShare: 0.8, underAlpha: WEAR_ALPHA, stretchL: 6.9, stretchShare: 0.5, thin: 0.3 },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
