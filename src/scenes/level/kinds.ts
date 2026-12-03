@@ -1,6 +1,6 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, enemyCards, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
@@ -33,6 +33,8 @@ export const FLAG = {
   down: 256,
   /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
   leaving: 1024,
+  /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
+  veteran: 2048,
 } as const satisfies WorldFlags;
 
 /**
@@ -238,6 +240,30 @@ export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', '
 export const SOLID_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
+
+let veteranFrom = -1;
+
+/**
+ * The level of a land from which its named elites wear the veteran trim (game-plan/ENEMIES-elites.md l.24:
+ * "Starting on Level 6 of each land, named elites appear in veteran trim"). The number is read off the plan's
+ * own cards: each named elite's card holds a line "Veteran trim from Level N", and they all name one level;
+ * where they do not, or none does, this throws by name. PICK (src/data/ holds no setting of that level, and
+ * the rules know no veteran: the cards' line is the one place the data carries the number).
+ */
+export function veteranFromLevel(): number {
+  if (veteranFrom < 0) {
+    const found = new Set<number>();
+    for (const card of enemyCards) {
+      for (const label of Object.keys(card.fields)) {
+        const m = /^Veteran trim from Level (\d+)/.exec(label);
+        if (m) found.add(Number(m[1]));
+      }
+    }
+    if (found.size !== 1) throw new Error(`The named elites' cards name ${found.size} levels for the veteran trim (the line "Veteran trim from Level N"): the scene needs exactly one`);
+    veteranFrom = [...found][0]!;
+  }
+  return veteranFrom;
+}
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;

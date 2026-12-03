@@ -11,7 +11,7 @@ import { enemyById, parseLevelId, stepSeconds, ticksOf } from '../../sim/contrac
 import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook, MARK_DRAW_ORDER, WARNING_ENTRY,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, MARK_DRAW_ORDER, WARNING_ENTRY,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -186,6 +186,8 @@ export class SceneModel {
   private readonly brokenProps = new BrokenProps();
   private landId = '';
   private landCode = '';
+  /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
+  private veterans = false;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -632,10 +634,22 @@ export class SceneModel {
   private landOf(state: State): string {
     const id = state.meta.start.level;
     if (id !== this.landId) {
-      this.landCode = landCodeOf(parseLevelId(id).land);
+      const ref = parseLevelId(id);
+      this.landCode = landCodeOf(ref.land);
+      this.veterans = ref.level >= veteranFromLevel();
       this.landId = id;
     }
     return this.landCode;
+  }
+
+  /**
+   * The bit of a veteran for a body of a form (kit/REQUESTS.md R46). PICK (game-plan/ENEMIES-elites.md l.24
+   * gives the veteran trim to the named elites; ENEMIES-animation.md l.32 says "Elite" in a table of
+   * classes): the rule's own line is taken, a named elite on a level of its land from veteranFromLevel on.
+   */
+  private veteranBit(state: State, form: string): number {
+    this.landOf(state);
+    return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
   private item(kind: ItemKind, id: number, x: number, y: number, size: number): DrawItem {
@@ -856,7 +870,7 @@ export class SceneModel {
       it.form = g.form;
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
-      it.flags = FLAG.leaving;
+      it.flags = FLAG.leaving | this.veteranBit(state, g.form);
     }
 
     // The bodies that died: each at the place it died, for a painter alone (bodies.ts).
@@ -874,6 +888,7 @@ export class SceneModel {
       it.since = d.since;
       it.hitAt = d.hitAt;
       it.deadAt = d.at;
+      it.flags |= this.veteranBit(state, d.form);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
     }
@@ -907,6 +922,7 @@ export class SceneModel {
       if (!e.targetable) it.flags |= FLAG.untargetable;
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
+      it.flags |= this.veteranBit(state, e.form);
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over

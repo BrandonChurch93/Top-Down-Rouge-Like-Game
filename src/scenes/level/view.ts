@@ -87,11 +87,12 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
+  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
     pointL: 0,
     pixelL: 0,
+    widthPx: 0,
     now: 0,
   };
   /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
@@ -272,6 +273,8 @@ export class LevelView implements LevelScene {
     this.sink.pointL = this.pxPerPt / k;
     // One device pixel in L: the canvas is in device pixels (src/core/renderer.ts, resolution 1).
     this.sink.pixelL = 1 / k;
+    // The window's width in the same pixels (kit/REQUESTS.md R47).
+    this.sink.widthPx = this.width;
     // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
     const shake = this.model.shake;
     if (shake.amplitudeL === 0) {

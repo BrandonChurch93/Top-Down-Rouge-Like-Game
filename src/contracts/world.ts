@@ -39,6 +39,13 @@ export interface WorldFlags {
   readonly big: 512;
   /** An elite going off at a boss's warning. */
   readonly leaving: 1024;
+  /**
+   * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
+   * of each land, named elites appear in veteran trim"; ENEMIES-animation.md l.32, the veteran ring): on a
+   * body's item, living, going off or dead. Optional only until `FLAG` of src/world/index.ts carries the
+   * value too (that file is not the scene's): the scene sets the bit from this rev on.
+   */
+  readonly veteran?: 2048;
 }
 
 /**
@@ -191,6 +198,11 @@ export interface WorldSink {
    * Absent or 0: a list drawn for no screen.
    */
   readonly pixelL?: number;
+  /**
+   * The width of the window drawn, in device pixels (kit/REQUESTS.md R47: a line the plan sizes on the
+   * upright phone scales by this width over that phone's). Absent or 0: a list drawn for no screen.
+   */
+  readonly widthPx?: number;
   /** The two heights of a number in the field, in points of the screen. Absent: the scene's own. */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
   /**

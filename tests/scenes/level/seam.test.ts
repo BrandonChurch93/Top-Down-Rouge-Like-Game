@@ -131,8 +131,12 @@ describe('the picture seam of a level\'s scene', () => {
     expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts.map((p) => p.shape)).toEqual(['tri', 'tri']);
     // The hit flash is the painter's: the scene lays nothing for it.
     expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
-    // The bits a painter reads are the scene's own.
-    expect({ ...WORLD_FLAG }).toEqual({ ...FLAG });
+    // The bits a painter reads are the scene's own: every bit src/world/ names is the scene's bit of that
+    // name (the veteran's, R46, is the scene's and the contract's from SCENE 18; src/world/ takes it up next).
+    expect({ ...FLAG }).toMatchObject({ ...WORLD_FLAG });
+    expect(Object.keys(FLAG).filter((k) => !(k in WORLD_FLAG)).every((k) => k === 'veteran')).toBe(true);
+    // No two bits are one.
+    expect(new Set(Object.values(FLAG)).size).toBe(Object.keys(FLAG).length);
   });
 
   it('takes the most exact line first, and a thing of another look or form is not painted by it', () => {

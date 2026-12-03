@@ -51,6 +51,7 @@ export interface PartSink {
 export interface PictureSink extends PartSink {
   picture: WorldSink['picture'];
   readonly now?: number;
+  readonly widthPx?: number;
   readonly quality?: string;
   readonly blood?: boolean;
   readonly brightnessPct?: number;
