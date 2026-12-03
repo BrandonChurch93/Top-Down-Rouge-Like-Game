@@ -1,5 +1,127 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 3:16 PM MT. ENEMIES 22: the tell's zero push by ruling (BUILD-34 point 2, O708); hazardEnded for the Skirmisher's shots (E066)
+
+On ENEMIES 21 (0a752a7f; origin/main 3717e06c, not moved). Code fe8c31d2 (hazardEnded), 3a263ae7 (the tell).
+MANIFEST not moved. Files of 3a263ae7: `src/sim/enemies/index.ts` and `src/sim/enemies/charger.ts` (comments
+alone: the rule was built so since BUILD-26 point 3 and kept in ENEMIES 19), `tests/sim/enemies/tell-planted.test.ts`.
+
+### The tell's zero push (the lead's order of 2:23 PM MT)
+
+**The rule as it stands in the code.** A push moves no regular through the tell and the strike of the moves
+ENEMIES-behaviours.md l.36 names; damage lands (l.28); the recovery keeps the card's push. `planted(e)` of
+`src/sim/enemies/index.ts` answers for the module's own cards, `Hand.planted` for a hand's. The PICK that
+stood on `planted` (l.36 against l.83) is replaced by the ruling's words.
+
+**The moves it covers, by name, with their count** (MEASURED on 3a263ae7, the line the test prints; the
+bodies are the 80 regular bodies of the 8 lands' rosters, each asked on a real body in its tell):
+planted in the tell, 48 bodies of 8 cards: Hook 8; Cut-in 8; Shield Shove 8; Single Bolt 7; Ram 5; Back
+Kick 4; Shell Snap 7; Acid Glob and Puddle 1.
+Of l.36's eight moves, seven are cards of their own in that list (Hook, Shield Shove, Shell Snap, Back
+Kick, Cut-in, Single Bolt, Acid Glob); the eighth, the LA8 Cantor's cardinal bolt, is the Choir Cantor
+playing Single Bolt on a grid axis, and is ridden through its real tell with a push written on every tick:
+neither the feet nor the aim moves. The data names l.36's eight by
+`attackCard('behaviours', card).groundMark.regularNone`; the test reads the list from there, not from a
+typed one.
+
+**Any regular's move whose tell is NOT planted by l.36 and so keeps the push**: 32 bodies of 7 cards: Lit
+Fuse 8; Rally 6; Dive 8; Crow Sweep 1; Raise 4; Erupt 4; Fairy-ring Raise 1. Each takes the class's share
+of the table in its tell (asked of `pushShare` with the stage set to the tell).
+
+**The Ram is neither a close strike nor a shot of l.36 and is planted in its tell** (5 bodies): a PICK,
+marked in `src/sim/enemies/charger.ts`, on its card's own words (l.205 "no turning during the tell"; l.207
+"W3 holds a taut line, no creeping"; l.208 "clipping its rear edge at the locked origin"; l.209, the
+Recovery alone, "class-table push"). To undo: one line, named in the comment.
+
+**QUESTION, with my pick.** Four of the seven cards that keep the push say a planting of their own in the
+tell: Lit Fuse (l.280: "Once armed it stays rooted and targetable"; "W1 plants the keg"), Raise ("W1 plants
+rear heel"), Rally ("W1 staff or banner socket plants"), and Crow Sweep says the opposite ("ordinary push
+if hit before launch"). My pick: they keep the push, since the ruling names l.36's moves alone and a
+planted W1 foot is a drawing (the ruling's own reading of l.83); the Ram stays planted as built.
+
+**Red controls** (MEASURED on 3a263ae7, `/tmp/mut25.py`, the tree left as it was): 4 red of 4: the tell
+taken out of `planted` in index.ts; out of the Plunderer's hand; out of the Splitter's; out of the
+Skirmisher's. The real tells with a push on every tick (Hook, Shield Shove, Cut-in, Ram, Single Bolt, Acid
+Glob, Shell Snap; Back Kick by its set stage) stand in `tests/sim/enemies/build26.test.ts` point 3.
+
+**No test of another owner was edited.** The weapons' agent answered the lead that none of its tests
+expects a regular moved through a tell; it is named this sha for its 17 real rides of LA1.1.
+
+**BUILD-32 1 (f), the ASK** (what is built for a boss's helpers): MEASURED by a scratch ride (not kept) on
+this code: four helpers (form `helper`, Boar Raider) beside the rider held at most 2 places at once with
+LA1's WarningBudget of 2. READ: `openBook` of `src/sim/enemies/index.ts` counts every body of owner
+`enemies` that holds a place, of any form; a helper born through `enemies.spawn` plays its body's regular
+cards by the same code and asks the same place. So a boss's helpers' attacks DO take places of the land's
+ceiling today; the boss's and a giant's own do not (they are not this module's bodies). 1 (e): both picks
+refused in BUILD-31 7 (d) and (e) were mended in ENEMIES 19.
+
+### hazardEnded (code fe8c31d2)
+
+Files: `src/sim/enemies/skirmisher.ts`, `src/sim/enemies/index.ts`, `tests/sim/enemies/hazard-ended.test.ts`.
+
+**What was missing.** The contract's event `hazardEnded` ("a hazard is over: a shot ended, hit or missed
+... The enemies send it for their hazards") was sent by no code of this module. The sound's pairing gives
+it one cue of the enemies: E066, "A shot stops on the ground or a wall" (SOUND.md l.453: "A bolt, javelin,
+glob or bolt of light that missed ends at a wall or at its longest reach"), keyed by the body alone, for
+the eight Skirmisher bodies (`src/data/sound-triggers.json`, E066; `src/sound/signals.ts` l.288). So that
+cue never sounded.
+
+**What is sent now.** One `hazardEnded { attack, hit, id, body }` for each shot of the Skirmisher's hand
+(Single Bolt, Fan Shot, the Toad's glob), on the tick it leaves the list, in its shooter's name (a glob
+that outlived its Toad in the dead Toad's: the shot carries its shooter's body):
+- `hit: false`: the module's move ended it at a wall or a standing ridge, or at its reach.
+- `hit: true`: a step that is not this module's spent it (the rider's `takeHits`, between the enemies'
+  move and their clean-up in a tick), or it went with its cast whose one hit landed (l.257).
+- no event: a shot that went with its shooter (every shot but a Toad's glob, l.269), and a shot the
+  rider's rise cleared (the shot carries the run's rises at its release).
+How the end is known: whose step spent the shot. The move notes the spent shots before anything else
+('other') and at its end ('move'); the clean-up says the word before the spent leave.
+
+**Tests** `tests/sim/enemies/hazard-ended.test.ts` (10): to its reach (a miss, on the tick it leaves); a
+wall (a miss, before the reach's time); spent between two steps (a hit); spent between the move and the
+clean-up (a hit); a fan that misses (each ray a miss) and a fan with one ray landed (each ray a hit); gone
+with its shooter (none); a Toad's glob after its Toad's death (a miss, in the Toad's name); a rise's
+clearing (none); a Toad's pool and marks end with no event; the real loop with the real rider: a bolt on
+the standing knight says a hit, his `riderHit` on the same tick or the one before.
+MEASURED: 7 of the first 9 red before the code (the two "none" tests pass on any code that says nothing);
+the real-loop test caught a first cut that read the rider's hit as a miss (the rider's step stands between
+the move and the clean-up); rule-offs 9 red of 9, the tree left as it was.
+
+**PICKS** (3 new, `src/sim/enemies/skirmisher.ts` at `shotsOver`)
+- The shots of this hand say it and no other hazard of the module does (a Toad's pool that ends would
+  sound a shot stopping, the miss being keyed by the body alone).
+- The rays that go with the one that landed each say a hit, the cast's.
+- A glob the lord's entrance cleared after its Toad was gone (ENEMIES-lords.md l.26) reads as a hit.
+
+**For the second hand**: a shot of a hand of its own says nothing here; E066 pairs the eight Skirmisher
+bodies alone.
+
+**MEASURED** (this machine, niced, one run at a time)
+- fe8c31d2: whole `npm test` EXIT 0: 630 files passed; 9,627 tests passed, 1 expected fail, 47 skipped, 14
+  todo; 1,152.92 s; `npm run build` EXIT 0. Nothing else ran beside it.
+- 3a263ae7 (over fe8c31d2: comments in two files of src and one new test file): tsc 0; `npm run build` EXIT 0;
+  the quick list (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts)
+  with tests/sim/weapons/plague_mire.test.ts and tests/world/kit/ui_kit.contrast.test.ts: 98 files passed,
+  1,458 tests passed, 0 failed, 140.15 s, EXIT 0.
+- 3a263ae7, whole `npm test`, NOT GREEN ON THIS MACHINE, said as it fell: the first whole run ended EXIT 1,
+  629 of 631 files passed, 9,626 tests passed, 3 failed, each a timeout at the runner's 5,000 ms in two
+  files this rev does not touch (plague_mire.test.ts, 1; ui_kit.contrast.test.ts, 2) while I ran my own
+  rule-offs and scratch rides beside it (my fault: two jobs on two cores); those two files pass in the
+  quick list above. A second whole run, with nothing of mine beside it, was ended by a SIGTERM (EXIT 143)
+  twelve minutes in, with no failed test in its log to that point; who sent it is UNKNOWN.
+- Rule-offs: `/tmp/mut24.py` 9 red of 9 on fe8c31d2; `/tmp/mut25.py` 4 red of 4 on 3a263ae7.
+
+**PICKS**: 110 lines of 20 files of mine (ENEMIES 21: 107 of 20): 3 new at `skirmisher.ts` `shotsOver`; 1 new at
+`charger.ts` (the Ram's tell planted); 1 gone at `index.ts` `planted` (the ruling's words in its place).
+
+**NOT DONE**: the files' budget (BUILD-34 point 1): built, committed apart (b49fe855, not on this branch
+yet), waiting on the land rules' agent's reading and a whole run: ENEMIES 23. `landRuleMet`: no code of
+src/sim sends it. Then as ENEMIES 21's list, less `hazardEnded` for the shots. attackBeat `preview`, `lock`,
+`end`: left.
+**A finding for the land rules' agent** (its file, `src/sim/enemies/formation.ts`): the sound's pairing of
+E096's loop is keyed by attackBeats `Geometric Formation|tell` and `|end` (`src/data/sound-triggers.json`,
+`src/data/sound-ends.json`), and no code sends an attackBeat of that attack today.
+
 ## Dec 3, 2026, 2:06 PM MT. ENEMIES 21: Host.rest, the snap of a killed linker's links, Host.small; three long rides in parts (O696)
 
 On ENEMIES 20 (81b7ee02; origin/main 3717e06c, not moved since). Code a499c0b8. MANIFEST not moved. No
