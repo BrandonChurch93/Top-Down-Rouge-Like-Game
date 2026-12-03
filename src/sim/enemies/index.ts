@@ -619,6 +619,22 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
   }
 }
 
+/**
+ * A body dies: the snap of its links, then the cards its death plays (Hand.died: a Split, a Dead Fuse),
+ * before its hand lets it go.
+ * The snap (SOUND.md E087, "A banner bearer falls and its links snap": "Every link from the bearer to its
+ * pack breaks, then the bearer falls"; the contract's beat `linksSnap`): said once, the body's own, when a
+ * body other than itself is still linked to it on this tick. A link that ran out is none; a removal is no
+ * fall and comes not this way. The second hand says the snap of a link that ends while its caster lives
+ * (agreed with its agent by mail, Dec 3, 2026, 1:15 PM MT).
+ */
+function dies(state: State, ctx: Ctx, e: Enemy, weapon: DataId | null): void {
+  const tick = state.clock.tick;
+  const linked = (o: Enemy): boolean => o.owner === 'enemies' && !o.gone && o.id !== e.id && aiOf(o).rallyBy === e.id && tick < aiOf(o).rallyUntil;
+  if (state.enemies.some(linked)) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
+  handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
+}
+
 function rallied(state: State, ai: Ai): boolean {
   return state.clock.tick < ai.rallyUntil;
 }
@@ -1540,7 +1556,7 @@ function paysNothing(e: Enemy): boolean {
 function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   if (e.gone) return;
   e.hp = 0;
-  if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
+  if (died) dies(state, ctx, e, null);
   leave(state, ctx, e);
   // Cinder Fall (l.590): "Death from an ally blast may start one only if it is a real gameplay death".
   if (died) {
@@ -1932,8 +1948,9 @@ export const enemies: EnemiesModule = {
     // (Host.escape), so a kill asked of it does nothing. To undo: this line.
     if (e.owner === 'enemies' && isPart(e)) return;
     e.hp = 0;
-    // The cards a death plays (a Split, a Dead Fuse), before the body's hand lets it go.
-    handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
+    // The snap of its links and the cards a death plays (a Split, a Dead Fuse), before the body's hand lets
+    // it go.
+    dies(state, ctx, e, weapon);
     leave(state, ctx, e);
     // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
     // let go of what was its own; a removal never comes this way.
