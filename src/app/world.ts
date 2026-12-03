@@ -32,8 +32,15 @@ export interface TakesQuality { setQuality?(word: string | null): void }
  */
 export interface TakesFlashing { setFlashing?(word: string | null): void }
 
+/**
+ * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`, the painter's
+ * mail of Dec 3, 2026, 1:50 PM MT: `run` where the land is begun, `menus` where it is ended; not awaited, a part
+ * whose picture is away is its stand-in). Absent on a kit that loads nothing of its own.
+ */
+export interface TakesHold { hold?(word: 'run' | 'menus'): Promise<void> }
+
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; held: 'run' | 'menus'; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -51,6 +58,8 @@ export class WorldBoot {
   private stands = false;
   private told: string | null = null;
   private flash: string | null = null;
+  /** The time the kit was last told: outside a ride at boot, where it holds every picture. */
+  private held: 'run' | 'menus' = 'menus';
   /** The land asked for has answered. */
   private entered = false;
 
@@ -113,5 +122,16 @@ export class WorldBoot {
     this.flash = word;
   }
 
-  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, faults: this.door.faults() }; }
+  /**
+   * The screens' kit is told the time of its pictures: `run` at a ride's beginning, `menus` when the ride is
+   * left, each once at the change and not between (a Retry inside a ride tells nothing). The kit's own queue
+   * keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
+   */
+  holds(kit: TakesHold, word: 'run' | 'menus'): void {
+    if (word === this.held) return;
+    this.held = word;
+    void kit.hold?.(word)?.catch(() => undefined);
+  }
+
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, held: this.held, faults: this.door.faults() }; }
 }

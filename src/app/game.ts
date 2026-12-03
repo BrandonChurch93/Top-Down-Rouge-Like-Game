@@ -186,6 +186,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   core.onRun = () => {
     scene.reset(); calmTold = null; tellCalm();
     // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
+    world.holds(kit, 'run');
     const entered = world.begin(core.state()!.meta.start.level);
     pending.add(entered);
     void entered.finally(() => pending.delete(entered));
@@ -314,7 +315,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     refresh();
     const state = core.state();
     // The run was left: its land's pictures are freed.
-    if (state === null) world.end();
+    if (state === null) { world.end(); world.holds(kit, 'menus'); }
     tellQuality();
     tellFlashing();
     const shown = state !== null && !world.entering();
