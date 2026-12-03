@@ -67,6 +67,8 @@
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
     "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "assets-src/ui-kit/original/redraw/well.art.chosen.png": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
+    "assets-src/ui-kit/original/redraw/well.art.locked.png": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
     "assets-src/ui-kit/original/redraw/well.art.normal.png": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
     "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
@@ -1784,6 +1786,69 @@
       "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
       "asked_by": [
         "level_up"
+      ]
+    },
+    "well.art.chosen": {
+      "file": "kit/well.art.chosen.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "piece",
+      "well": [
+        10,
+        13,
+        10,
+        13
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/well.art.chosen.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_armoury",
+        "codex_bestiary",
+        "loadout",
+        "outfitter",
+        "stable"
+      ]
+    },
+    "well.art.locked": {
+      "file": "kit/well.art.locked.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "piece",
+      "well": [
+        10,
+        11,
+        10,
+        13
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/well.art.locked.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "loadout",
+        "outfitter",
+        "stable"
       ]
     }
   },

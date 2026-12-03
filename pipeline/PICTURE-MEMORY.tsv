@@ -66,8 +66,10 @@ base	assets/ui/kit/slot.hud.png	220	220	193600
 base	assets/ui/kit/slot.webp	414	414	685584
 base	assets/ui/kit/strip.parchment.png	771	93	286812
 base	assets/ui/kit/timer.flourish.png	200	99	79200
+base	assets/ui/kit/well.art.chosen.png	564	540	1218240
+base	assets/ui/kit/well.art.locked.png	564	540	1218240
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	62 files	65.4 MB
+# sum	base	64 files	67.8 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -76,4 +78,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	136.6 MB	of 300 MB
+# peak	the base and LA1	139.1 MB	of 300 MB
