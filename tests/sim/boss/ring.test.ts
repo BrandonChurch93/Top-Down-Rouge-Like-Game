@@ -37,8 +37,17 @@ describe('the ring wall and the rider', () => {
     enter(f, 0);
     const ring = f.state.boss!.ring!;
     const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-    rideTo(f, at(ring, 0, most(f)));
+    // He rides the wall on the side of the ring across from the boss, so that for this second only the wall
+    // holds him: no body is near enough to touch him or to move him (the rider's soft shove off a boss's body).
+    const b = bossBody(f).pos;
+    const start = Math.atan2(b.y - ring.y, b.x - ring.x) + Math.PI;
+    const turned = (): number => {
+      const now = Math.atan2(f.state.rider.pos.y - ring.y, f.state.rider.pos.x - ring.x) - start;
+      return Math.atan2(Math.sin(now), Math.cos(now));
+    };
+    rideTo(f, at(ring, start, most(f)));
     tickWithWall(f);
+    expect(turned()).toBeCloseTo(0);
     let round = 0;
     const steps = f.data.stepHz;
     for (let i = 0; i < steps; i++) {
@@ -47,10 +56,14 @@ describe('the ring wall and the rider', () => {
       const out = Math.atan2(p.y - ring.y, p.x - ring.x);
       rideTo(f, at(p, out + Math.PI / 4, stride));
       tickWithWall(f);
+      // Never through the wall ...
       expect(fromCentre(f)).toBeCloseTo(most(f));
-      const now = Math.atan2(f.state.rider.pos.y - ring.y, f.state.rider.pos.x - ring.x);
-      expect(now).toBeGreaterThan(round);
-      round = now;
+      // ... and always on along it.
+      expect(turned()).toBeGreaterThan(round);
+      round = turned();
+      // The boss's body stays clear of his for the whole second.
+      const body = bossBody(f);
+      expect(Math.hypot(body.pos.x - f.state.rider.pos.x, body.pos.y - f.state.rider.pos.y)).toBeGreaterThan(body.radius + f.data.number('rider_body_radius_L'));
     }
     // Along the wall he made about the sideways half of every stride.
     const along = stride * Math.sin(Math.PI / 4) * steps;
