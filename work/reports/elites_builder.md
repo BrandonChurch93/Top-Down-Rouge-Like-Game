@@ -2,6 +2,90 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 7, six veteran trims, the 3B line, main at T29 (Dec 3, 2026, 7:50 AM MT), branch agent/elites, code rev f13da2ce
+
+Holds ELITES 6 whole. Four commits on top of it: ea96e3f7 (the trims and my 3B line), 820d0dc9 (merge of
+origin/main 7fcf9876, T29 LANDED), f13da2ce (one line of tests/engine-math-owed.json), and this report's
+commit, which changes no code. `src/data/MANIFEST.json` was not moved by the merge: my tree already held DV19.
+
+### 1. The veteran trims (ENEMIES-elites.md l.24; the "Changes" line of each elite's one card)
+
+How a hand knows a veteran: `veteranAt(state, ctx)` of play.ts, `state.meta.level.level >=
+ctx.data.number('elite_veteran_from_level')`. `cardsFor(state, ctx, e)` hands the veteran's cards;
+`eliteCards` / `cardsOfElite(ticks, stepHz, [elite,] veteran = false)` build them; a card that bears a trim
+names it in `Card.trim`. reads.ts: `eliteTrimOf(heading)` gives `Trim { name, n(key), cls }` from the data's
+`eliteTrimNumbers`; no number of a trim is typed. A trim that follows the card's strike is one more `Act`
+with three new fields: `gate?(look, was)` (asked at the strike's end and again at the pause's end; refused,
+the body goes straight to the card's own recovery), `rest?` (the pause before the trim's tell) and
+`recovery?` (the trim's own, where the line names one).
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Shieldbreaker Captain, Heavy Cleave | Backhand Follow-Through (l.60) | cone | tell, the narrower cone, reach |
+| Houndmaster, Chain-Collar Lash | Cross-Snap (l.92) | lash | tell, the lane to the rider's side |
+| Alpha Dire Wolf, Triple Briar Lunge | Fourth Snapping Lunge (l.115) | rush | trimSettle_s as the pause, tell, lane |
+| Obsidian Scarab, Obsidian Lance-Charge | Turnback Lance (l.247) | rush | trimTurn_s as the pause, tell, the return lane |
+| Chain-Wraith Huntsman, Chain-Snare Orbit | Inward Chain Snap (l.457) | disk | trimRadius_L, tell; asked only inside inner_L |
+| Judicator, Judgement Halberd-Cross | 45-Degree Star-Turn (l.525) | strips x4 | trimTurn_deg, tell, reach, lane width |
+
+The Scarab's Sand Ridge is laid after the last act; if the turnback does not come it is laid at the pause's end.
+
+PICKS new in this rev (6, all in cards.ts, each with its plan line and its undo beside it):
+l.60 where the fresh cone points; l.92 the second lane's strike time and head; l.92 the side of a rider who
+stands on the first lane's own line; l.115 the fourth lunge's strike time and leading box; l.247 the return
+lane's strike time and leading box; l.525 the star's strike time. PICK count by `rg -c PICK`: play.ts 26,
+cards.ts 18, reads.ts 1 (45; ELITES 6 had 39).
+
+Every trim that names a "safe route" or the `EscapeGap` says so in its card's `waits` (`TRIM_WAY_OUT`): the
+way-out ask is not built (see NOT DONE).
+
+### 2. The tests (tests/sim/enemies/elites/trims.test.ts, 30 tests, new)
+
+One table row a trim. For each: the data names the trim on this card and on no other card of the elite; a
+veteran lays the card's own marks and then the trim's, on the trim's tell, of the trim's class, in a hit
+group of its own; nothing is live inside the tell; the places the line says are struck are struck and the
+places it leaves open are not; a plain elite on the same ride lays the card's own marks and no more; a rider
+who goes out of the trim's line (during the strike, and again only in the pause) is not followed. The
+Scarab: the ridge after the turnback, and at the pause's end when the turnback is refused.
+
+Rule-offs MEASURED before the commit (script /tmp/el/ro10.py on my machine, not in the tree): seven rules
+taken off one at a time, each run red, each put back.
+
+### 3. The 3B line (lead, 7:25 AM MT)
+
+Mine: `farOf(s: AnyShape)` in tests/sim/enemies/elites/machine.test.ts (in ea96e3f7); it compiles today.
+MEASURED by a probe on my tree, nothing of it committed (the flip of `Hazard.shape` in contract/types.ts with
+`shapeTouches` of src/sim/enemies/hand.ts and `shapeTouchesRider` of src/sim/rider/geometry.ts widened):
+0 errors left in my folders. Without those two widenings play.ts l.650, l.734, l.740 (the owner's
+`shapeTouches`) and bed.ts l.261, lanes.test.ts l.42 (B's `shapeTouchesRider`) fail after the flip: they are
+cured by the owner's line and B's line, not by a word of mine.
+
+### 4. The engine-math list (f13da2ce)
+
+After the merge of main, tests/engine-math.test.ts was red on "no listed file has fewer faults than listed":
+main's list still held `"src/sim/enemies/elites/play.ts": 1` and my play.ts holds none. I removed that one
+line (my own file's) in a commit of its own; the lead confirmed the pick at 7:36 AM MT.
+
+### 5. MEASURED on f13da2ce (my machine; STATED to the lead, the trial is the judge)
+
+- `npm test`: exit 0. 532 files passed, 0 failed; 8,172 tests passed, 0 failed, 45 skipped, 21 todo (963 s).
+  tsc --noEmit is inside it (0 errors).
+- `npm run build`: exit 0 (dist/ 2,536 files).
+- tests/sim/enemies/elites alone: 28 files, 371 tests passed.
+
+### 6. NOT DONE
+
+- Ten veteran trims. Seven are built on my machine and not in this rev (Witch l.147, Mire-Witch l.224,
+  Sun-Priestess l.290, Jarl l.313, Blizzard l.345, Countess l.479, Chime Caller l.547): next rev. Three need
+  work in play.ts: Troll Flank Bile Spill (l.192), Warlock Cinder Burst (l.411), Dread Champion Ashen Finality
+  on death (l.390).
+- The way-out asks of my four cards (l.108, l.177, l.218, l.309) and of the trims: B's WAY OUT c3de0b13 was
+  mailed at 7:39 AM MT and is not in my tree; the contract does not yet declare the two optional names.
+- The owner's l.646 ("nor debut another unlearned move during the beat"): waits for ENEMIES 5 in my tree.
+- Still as in ELITES 4 section 7: Briar Snag and Root Glyph (a slow patch), Sand Ridge as a solid, the
+  Chime-Staff as a part that can be broken, the Fae Glamour copy.
+- 'Obsidian Lance-Charge' stays in OWED_CUES of bed.ts until the sound key is on main (data's mail, 7:34 AM MT).
+
 ## ELITES 6, the Captain's push cap and Run stays Run (Dec 3, 2026, 7:16 AM MT), branch agent/elites, code rev 852debab
 
 The lead's order of 6:11 AM MT (the manager's BUILD-26), parts (a) and (b), on the owner's ENEMIES 4 38a325a2.
