@@ -2,6 +2,90 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV22 (addendum 012's settings), written Dec 3, 2026, 9:41 AM MT
+
+The lead's order of 9:30 AM MT: the nine settings of kit/addenda/012-sizes-and-lengths.md in the data, first and as a small rev of their own. Branch agent/data-views: DV21 abb56015, a merge of origin/main f9595466 (T30's main d2f4fe5b and the commits after it, addendum 012 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 18904aaa3242a4005e9ad5336a0cd57c6732758f9761c00cf487bdb0e44a7953 (DV21: 9572e632).
+
+### What it holds
+
+- pipeline/lib/addenda.mjs, the one place for every addendum's settings, and pipeline/addenda.where.tsv, one row an addendum (its file, the heading its settings stand under, why). Under that heading every line of a list that opens with a code mark is one setting, in the form the addendum itself names ("written in the form of the plan's own cards"): - `name` = value. The name is the addendum's own; the value is read from the line, never typed.
+- The nine go into src/data/settings.json beside the plan's, in the shape the plan's have (kind number, raw, value, unitInValue where the line gives a unit), and are read as the plan's are: settingNumber(name), ctx.data.number(name); SettingName holds the nine names. provenance/settings.json: the addendum's file and line, source 'addendum', the heading, the row of the where file. MANIFEST.json: the addendum is a source with its hash (so a mend of the addendum fails data:check until the data is made again), counts.settingsFromAddenda 9, counts.addendaRead.
+- The values, each MEASURED against its line of the addendum (l.11 to l.19): warchief.standard_radius_L 0.5, warchief.standard_radius_strong_L 0.6, bellcaptain.clapper.radius_L 0.5, death_moment_s 1.8, take_over_reply_s 2, transformation.moment_1_s 1.2, transformation.moment_2_s 1.2, transformation.moment_3_s 1, runner.escape_gem_count 24.
+- Stops, each by name: the addendum of a row is not in the clone; the heading does not stand once; a line of the list does not read as `name` = value; the value does not read; the list lays no setting; the name is a setting of the plan already (the addendum: "No value of the plan changes"; a change of a plan's value stays with pipeline/OVERRIDES.tsv) or stands twice.
+- The data's own check (pipeline/lib/verify.mjs, which uses none of the readers) holds each of the nine against its line as it holds the plan's: the line must hold the name in code marks and the value's own text.
+- Tests: pipeline/tests/addenda.test.mjs (3: every line against the file read again; the reader makes the same nine and takes no name of the plan; ten stops) and tests/data/addenda-settings.test.ts (2: each name of the addendum's list holds the number of its line, read from the addendum's own file; the addendum is a source). No name and no number is typed in either. pipeline/README.md: one section.
+
+### Decisions (the kit leaves it open: "How the data takes a setting of an addendum is the Builder's to lay")
+
+- In settings.json, not a view: the lead's order has them read by ctx.data.number(name), which reads settings.json. The lead's ruling "a word no line of the plan gives stays out of settings.json" stands: the addendum is that line (its own words), and each setting names it.
+- Only an addendum with a row is read. Scanning every addendum would make every new addendum on main a source of the manifest and fail data:check on main until the data moved; with a row, an addendum that lays no setting never touches the data.
+- An addendum cannot change a value of the plan here: that is a named stop. File pipeline/lib/addenda.mjs.
+- tools/plan-values.mjs is not mine and is not changed. It holds its own 12 named settings against settings.json and the plan commit against the manifest; MEASURED: `node tools/plan-values.mjs --check` passes on this rev. If "knows the new source" asks more of that tool, it is its owner's.
+
+### Additive
+
+MEASURED: settings.json and provenance/settings.json gain nine keys and change no other (diff: lines added only); settings.ts gains nine names of SettingName; MANIFEST.json: hashes, sources (one more), counts (settings 1,230 to 1,239, two new counts). index.ts and every other made file equal DV21. No export renamed.
+
+### MEASURED on this rev (the tree holds origin/main f9595466)
+
+- npm run data: exit 0; 1,239 settings read (765 tables, 349 sentences, 116 the plan's words, 9 the addenda), 0 differ; OVERRIDES rows 4; pipeline tests 144 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: passes. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 232 files, 232 passed; 3,373 tests passed, 11 skipped, 11 todo, 0 failed.
+- npm run build: dist/ 2,708 files; npm run hostcheck: PASS.
+- A whole npm test: NOT run on this rev (UNKNOWN; the trial is the judge).
+
+### PICKS
+
+None new (no comment opens with the word).
+
+### NOT DONE
+
+- The rest of the one move (the elites' three sound keys, the cards' own names, the Briar Snags' measures on their own card): built and measured on a local branch, pushed next on top of this rev. One elites' test goes red on it by its own word (tests/sim/enemies/elites/bed.ts l.322 OWED_CUES); told the elites' builder 9:23 AM MT.
+- The forms table (the lead's order of 9:22 AM MT): the plan names no forms per body; the nearest lines are in the next block's report.
+- Addendum 012 rule 8 (the rear hoof): the addendum makes no number, so the data holds none.
+
+## DV21, written Dec 3, 2026, 8:18 AM MT
+
+Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and two merges of main: 6774b150 (addendum 010 and progress update 17) and b370ceda (addendum 011), both kit/ only; merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d` (DV20: `d48a39fe...`). The push time and the head are in the mail to the lead (one move of the data set an hour: no push before 8:33:34 AM MT, DV20's push being 7:33:34).
+
+### What it holds
+
+1. The ends of a giant's two inherited rushes, by name, and the two near ends changed by addendum 010 (the lead's order of 7:50 AM MT; kit/addenda/010-a-giant-against-its-body.md, rule 3).
+   - MEASURED before building, on DV20 08bb3421: the data held the two near ends only as the cards' words (`enemy-cards.json`, field When of `Giant Cut-in, inherited giant Pack Flanker move` and of `Giant Ram, inherited giant Telegraphed Charger move`); no setting and no view held 1.05 or 1.65 by a name. Said so to J and the lead in one line, after the lead's mail of 7:50 and before 7:57 AM MT (the clock was not read at the sending).
+   - Now four values of the prose (`views.prose`, read with `proseNumber(name)`), by rows 116 and 117 of pipeline/views.where.tsv, each a pattern of the plan's own words with `<n>` where a number stands:
+     - `giant_cut_in_from_L`: plan 1.05, data 0 (overridden); `giant_cut_in_to_L` = 2.4. game-plan/ENEMIES-behaviours.md l.152, words "Try from <n> to <n> L on a clear flank with a safe route".
+     - `giant_ram_from_L`: plan 1.65, data 0 (overridden); `giant_ram_to_L` = 4.5. l.227, words "from <n> to <n> L with a passable straight path and safe route".
+   - Two rows of pipeline/OVERRIDES.tsv (rows 4 and 5; the file now has 4 rows of changes): `giant_cut_in_from_L` 1.05 to 0 and `giant_ram_from_L` 1.65 to 0, each with addendum 010, rule 1, as its reason and the manager's addendum and the lead's mail under who_asked. The plan's value stays beside the new one in `provenance/views.json` (`prose.values.<name>.overridden.plan_value`); the entry in `views.json` keeps the plan's words in `raw` and gains `overridden: true`. The build stops by name when the plan's line no longer holds 1.05 or 1.65 (the reader of the overrides), or when the words are found on no line or on two (the reader of the prose).
+   - DECISION (what, why, where): values of the prose and not settings. Why: a number that stands only in the plan's words and bears no name in code marks takes a line of OVERRIDES.tsv only as a value of the prose (pipeline/lib/overrides.mjs, `applyProseOverrides`; pipeline/README.md, "A line of the overrides for a number of the prose"); the settings named by pipeline/settings.prose.tsv are joined after the overrides are laid and would not take a line. It is the path the two camera shake values already go.
+   - The far ends are given too (not asked, the same words hold them): a reader then types neither end.
+2. `views.bossSignatures`, a new view (the lead's order of 7:36 AM MT, "the view of the bosses' signature names"): for each of the 48 bosses of the 8 lands, by the boss's id of the catalogue's Bestiary, `{ land, role, shown, mark, name, words }`; `order` is the plan's order. Accessor `bossSignature(id)`, type `BossSignature`.
+   - Read from the cell "Signature" of each row of a land's table of bosses (game-plan/ENEMIES-bosses.md l.692 to l.818, one line a boss in the provenance), parted at its first colon: the name before it, the words after it. MEASURED: all 48 cells read "<name>: <words>"; 48 different names. The boss is found by its cell "Name" among the bodies of its land's Bestiary (catalogue.json, groups `Bestiary / LA<n>: ...`, column `Shown name`); a mark in capitals between brackets after the name is set apart as `mark` (MEASURED: 42 rows bear `WN`, 6 none).
+   - It stops by name (BossSignatureError, pipeline/lib/bosssignatures.mjs) when a cell no longer reads so, when the row's line of the plan no longer holds the cell, when a boss is not exactly one body of its land's Bestiary, when a body stands on two rows, and on a wrong row of pipeline/boss-signatures.where.tsv (which holds the three header words; none is typed in code).
+   - A view of its own: no list an agent's test holds equal grows, no key of the sound is made from it. MEASURED on this tree: 16 `attackBeat` lines of 16 cues in src/data/sound-triggers.json name a boss of the view and a signature, each its own body's. The sound said (mails of 7:38 and 7:56 AM MT) its maker reads the same cell and wants the view as a check and to spare the stripping of the bracket; no hurry.
+3. Tests: pipeline/tests/bosssignatures.test.mjs (2), tests/data/boss-signatures.test.ts (2), tests/data/giant-near-ends.test.ts (2). pipeline/README.md: two paragraphs.
+
+### MEASURED (this clone, node v20)
+
+- On the tree that holds main 6774b150: `npm run data` exit 0: settings read 1,230, differ 0; rows of pipeline/OVERRIDES.tsv 4; pipeline tests 141 pass, 0 fail. `npm run data:check`: src/data/ equals a fresh build, 99 files.
+- Same tree: `npx vitest run tests/data tests/sound tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts`: 139 files, 1,963 passed, 0 failed, 10 skipped, 18 todo. `npx tsc --noEmit` exit 0. `npm run build` exit 0: dist/ holds 2,536 files.
+- Again at 8:36 AM MT on the head's tree, which holds main b370ceda (addendum 011: two files of kit/ more): `npm run data:check` 99 files equal; the same vitest line 139 files, 1,963 passed, 0 failed, 10 skipped, 18 todo; tsc exit 0. Build and hostcheck not run again on it.
+- `npm run hostcheck`: FAIL, 2 faults, main's own and not of this rev (`/public/assets/ui/kit/register.json`, src/ui/kit-register.ts); STATED by the lead: G3's cure f954bd63 is in trial t30.
+- One whole `npm test`, on the same commits over main 717d0290 (a local branch; main's later two commits change kit/ only): 529 files, 7,993 passed, 0 failed, 46 skipped, 21 todo; 879 s; ended 8:13 AM MT.
+- Additive against DV20 08bb3421 (every entry of every JSON of src/data and its provenance, deep): changed are only MANIFEST.json (hashes; counts: overrideRows 2 to 4, proseValues 147 to 151, views 40 to 41); everything else is added. `git diff 08bb3421 -- 'src/data/*.ts'` removes no line (13 added in views.ts).
+- NOT MEASURED: no reader of the four names exists yet (J builds on them), so that the near end 0 does what addendum 010 says in a fight is UNKNOWN here.
+
+- Addendum 011 (read whole at 8:34 AM MT) changes no value and makes no setting; its ends of the added attacks' When are named already by the cards' own reader, MEASURED by calling them: `kitCardNumber('G2', 'When', 'from_L')` 2, `kitCardNumber('G2', 'When', 'to_L')` 6, `kitCardNumber('G4', 'When', 'within_L')` 4 (src/data/kit-cards.json, `cards.<code>.fields.When.named`), and `kitNumber('G3', 'When', 'from_L')` 3 since DV20. MEASURED by a build that stopped: a second row for G2's `from_L` is refused ("the plan's own stands and no second one is made").
+
+### PICKS
+
+One: the four names `giant_cut_in_from_L`, `giant_cut_in_to_L`, `giant_ram_from_L`, `giant_ram_to_L` (the plan names none in code marks); written as a PICK in tests/data/giant-near-ends.test.ts and in pipeline/README.md.
+
+### NOT DONE
+
+- The elites' three sound keys (L032, L033, A059): built and held back on a local branch. MEASURED there over SOUND 10 58534f90 with this rev's commits: tests/data and tests/sound 38 files, 216 passed, tsc 0. On main's sound they are red (tests/sound/pairing.test.ts), so they go when the sound's rev is on main (T30), in the next move of the data set.
+- The sound's other lines ahead of the data (src/sound/pairing-ahead.json of SOUND 10, 64 cues against DV18): not followed; not ordered. My pick: follow them after T30 lands, card names first (E064, E065, the inherited giants' cards), in the same move as the three keys.
+- `ettin.chunk.count` (offered to J, no answer). The older open list of DV20 stands.
+
 ## DV20, written Dec 3, 2026, 7:18 AM MT, counts made anew at 7:33 AM MT on T29
 
 Branch agent/data-views, a fast-forward of DV19 d0974678 plus two merges of main: 5e88c7a7 (the planning record's art folder) and 7fcf9876 (T29, which holds DV18 and SOUND 7); merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `d48a39fef7d144442b1c078f7293ecc79c9a22228c1e8b4499e883f93bf43ded` (DV19: `e42ef9b6...`). Additive: no entry of DV19 is gone or changed in kind or shape; no export of src/data/index.ts is renamed or removed.
