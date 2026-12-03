@@ -1,5 +1,68 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:32 AM MT. ENEMIES 3: BUILD-26 points 2a, 2c and 1 (on ENEMIES BUDGET 80e4dc5a)
+
+The lead's order of 6:11 AM MT on the manager's BUILD-26 (5:55 AM MT). Three mends, each with a test that
+is red without it. Not in this rev: points 2b, 2d, 3, 4, 6 (ENEMIES 4), 7 (waits for the hand's name).
+
+**What it holds**
+
+- 2a, the manager's order. A lane of the module's own (the Cut-in, the Crossing Pair) reaches no farther
+  than its card: `laneShape` in src/sim/enemies/index.ts is the capsule that lies in the rectangle of the
+  lane's width between two distances from the locked origin, its ends rounded (the Charger's habit). The
+  elite's mark is that capsule on the whole lane, origin to far rim. The strike's hit is the leading box:
+  from `depthL` behind the body's centre (never behind the origin) to the centre (never past the length),
+  with the ground the front crossed on the tick. The origin is locked where the hazard is laid (`ai.ox`,
+  `ai.oy`); the hit stays on the locked line whatever moves the body.
+  `CardDef.depthL` in bodies.ts: the Strike's `deep_L` where the card names it (the Cut-in), else the
+  lane's width (the Crossing Pair's "wide and deep").
+- 2c. A solid ends the travel: the body goes as far along its line as it is free (`clipShare`, no slide),
+  what is left of the hit is spent on that tick, and the Recovery begins there for the card's own time.
+  The wall of a locked ring ends it the same way (clipShare reads both).
+- 1. A chest elite brought back to the spawn edge has `onScreenTick` set back and `contact` off: its grace
+  counts again from its first tick back on screen. Both forms (elite, named elite: the second hand asks
+  the same `mayStart`).
+
+**MEASURED**
+
+- On b91198da (the code and the test; this report's commit adds the report alone), in a scratch worktree:
+  tsc exit 0; `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 60 files, 770 tests passed, 0 failed, 0 skipped. `npx vitest run
+  tests/sim/integration tests/sim/loop tests/bots` with the five files outside my folders that name the
+  Cut-in or `onScreenTick` and run the enemies (tests/sim/field/loop, tests/app/elite-cue,
+  tests/scenes/level/seam-bodies, tests/world/bodies/clip, tests/sim/boss/warlord-la2): 33 files, 438
+  passed, 29 skipped, 0 failed.
+- NOT run: the whole `npm test`, `npm run build` (the trial is the judge).
+- The proofs are tests/sim/enemies/lanes.test.ts, 12 tests. Each mend taken out by hand, the tests of that
+  file that went red (of 12):
+  - `laneShape` with ends of the full half width and no inset (the old shape): 5.
+  - the strike's shape is the old sweep of the centre: 4.
+  - the rear is not clipped at the origin: 4. The whole lane behind the front is live each tick: 2.
+  - at a solid the body slides on (the old `moveRound`): 2.
+  - it stops but its hit is not spent: 2. It stops but no Recovery begins: 2.
+  - the recycle keeps the old `onScreenTick`: 2. The recycle leaves `contact` as it was: 2.
+- NOT red by any test, said plainly: reading the Cut-in's depth as its width instead of its `deep_L`; the
+  two are the same number on the card today (a test holds that both are named and what they equal).
+
+**PICKS** (75 lines in 17 files; 2 new)
+
+- src/sim/enemies/index.ts, `laneShape`: the rounded ends inside the rectangle stand in for the box
+  (ENEMIES-behaviours.md l.40, l.133; the contract's Shape holds no rectangle). The corners of the
+  rectangle are not hit. To undo: the box, when the contract holds one.
+- src/sim/enemies/index.ts, the strike: the leading edge is where the body's centre is (l.133 does not say
+  where the body stands on its hurtbox); as the Charger's.
+
+**NOT DONE, and what a reader should know**
+
+- On the tick a solid stops the body, the part of the step it still went is not tested for a hit (the hit
+  is spent on that tick; the Charger does the same). STATED, not measured in a ride.
+- A regular can still be pushed in its tell and its strike (point 3, ENEMIES 4): the hit then stays on the
+  locked line while the body is off it.
+- The Cut-in's When (2b), Root in travel (2d), the brace (4), Run stays Run (6), the second fan's side (7):
+  as the list below. D2 and I agreed the brace's read by mail: `Host.link(..., pushCap?)`, kept as
+  `ai.rallyPush`; the number has no name in the data yet (D2 asked the data agent).
+- The replay's hash moves with this rev (the lane's hit is smaller; the bag holds two more keys).
+
 ## Dec 3, 2026, 6:20 AM MT. ENEMIES BUDGET: one count of places across every card (on 7adb2899, with main b636686e merged: rev 2e20c78f and this report's commit)
 
 The lead's order of 5:32 AM MT, on the manager's BUILD-25. Before this rev nothing under src/sim/enemies
