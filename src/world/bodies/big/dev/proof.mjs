@@ -16,7 +16,8 @@
 // minutes); (2) reads the approved FX7-1 out of git (this clone does not check references/approved/ out) into the
 // out folder; (3) runs still.mjs once a body, all at once, a log each; (4) runs each part's level-proof.py;
 // (5) says, for every still, whether the body stands whole inside its window, and lists the files of proof/ that
-// changed. A body that stands outside a window or under the knight at the best time there is, is said in a line
+// changed. A body that stands outside a window or under the knight at the best time there is, and a clip in
+// which the rules stood still, is said in a line
 // that begins TO SEE and counted in the last line; the command ends with 1 only where a step failed.
 // The out folder grows to about 4.3 GB (the clips' frames and the packs); it is under out/, never committed, and is
 // removed by hand once the pictures are read. The whole run took 21 minutes on four cores (MEASURED, 9:25 AM MT).
@@ -150,6 +151,8 @@ for (const n of only) {
     if (!inside) toSee += 1;
     say(`${n}: ${s.window}: step ${s.step}, tick ${s.tick}, ${s.phase} ${s.attack}, time ${facts.nth}: ${inside ? 'whole inside the window, under the top strip' : 'TO SEE: NOT whole inside the window under the top strip'}`);
   }
+  // a clip of an attack should hold no step in which the rules stood still (a panel open)
+  for (const c of facts.stills.filter((x) => x.clip && x.stepsTheRulesStood > 0)) { toSee += 1; say(`${n}: TO SEE: the clip holds ${c.stepsTheRulesStood} steps in which the rules stood still (a panel was open)`); }
   const cmp = (mode) => facts.stills.filter((x) => x.painter === mode && x.file && x.body).map((x) => `${x.window} ${x.sha256}`).join(' ').replaceAll(mode, '');
   say(`${n}: as the scene's item says it and as the rules say it: ${cmp('item') === cmp('rules') ? 'the same bytes at every window' : 'NOT the same bytes at every window'}; the stand-in's: ${cmp('off') === cmp('rules') ? 'THE SAME (the painted body is not drawn)' : 'other bytes'}`);
   if (cmp('off') === cmp('rules') || cmp('item') !== cmp('rules')) failed = true;
