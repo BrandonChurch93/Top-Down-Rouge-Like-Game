@@ -5,9 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
-import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor } from '../../../src/sim/field/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
+import { stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
+import { LINE, PICKUP, PROP, field, gemTier, landGoldFactor, pullSpeed } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
@@ -85,12 +85,89 @@ describe('the gem merge (BALANCE-build.md l.134)', () => {
 describe('collection (BALANCE-build.md l.118)', () => {
   const reach = settingNumber('pickup_reach_L');
   const step = settingNumber('pickup_pull_speed_L_s') * stepSeconds();
+  /** The step of a pulled thing that has flown `age` ticks: the pull's first speed, rising to the ramp's (FEEL l.194). */
+  const AFTER = ticksOf(proseNumber('pickup_pull_ramp_after_s'));
+  const stepAt = (age: number): number =>
+    (settingNumber('pickup_pull_speed_L_s') + (proseNumber('pickup_pull_ramp_speed_L_s') - settingNumber('pickup_pull_speed_L_s')) * Math.min(1, age / AFTER)) * stepSeconds();
   /** The ticks a thing at a distance flies before it is taken. */
   function flight(d: number): number {
     let n = 1;
-    for (let left = d; left > TOUCH + step; left -= step) n += 1;
+    let left = d;
+    for (let age = 0; left > TOUCH + stepAt(age); age++) {
+      left -= stepAt(age);
+      n += 1;
+    }
     return n;
   }
+
+  it('the pull starts at pickup_pull_speed_L_s and rises evenly to the ramp\'s speed at the ramp\'s time, then holds it (FEEL l.194, l.486)', () => {
+    const f = fieldFixture();
+    const first = settingNumber('pickup_pull_speed_L_s');
+    const top = proseNumber('pickup_pull_ramp_speed_L_s');
+    expect(top).toBe(proseNumber('pickup_pull_ramps_to_L_s'));
+    expect(top).toBeGreaterThan(first);
+    expect(AFTER).toBeGreaterThan(1);
+    expect(pullSpeed(f.ctx, 0)).toBe(first);
+    expect(pullSpeed(f.ctx, AFTER)).toBe(top);
+    expect(pullSpeed(f.ctx, AFTER + AFTER)).toBe(top);
+    for (let age = 1; age <= AFTER; age++) {
+      expect(pullSpeed(f.ctx, age)).toBeGreaterThan(pullSpeed(f.ctx, age - 1));
+      expect(pullSpeed(f.ctx, age)).toBe(first + (top - first) * (age / AFTER));
+    }
+    // It always overtakes the knight at the cap of his speed (FEEL l.194).
+    expect(first).toBeGreaterThan(settingNumber('mount_speed_cap_L_s'));
+  });
+
+  it('a pulled gem flies each tick by the speed of its own flight: a long flight is taken sooner than at the first speed', () => {
+    const f = fieldFixture();
+    const far = f.state.view.w / 2;
+    f.state.build.derived.pickupRadius = far;
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: far, y: 0 }, xp: settingNumber('xp_fodder') });
+    // A second gem comes into reach later: its flight starts at the first speed again.
+    const late = { x: 0, y: far + stepAt(0) };
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { ...late }, xp: settingNumber('xp_fodder') });
+    let at = far;
+    for (let age = 0; age < AFTER + AFTER; age++) {
+      tick(f);
+      at -= stepAt(age);
+      expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(at, 12);
+      expect(f.state.field.gems[1]!.pos).toEqual(late);
+    }
+    f.state.build.derived.pickupRadius = far + stepAt(0);
+    tick(f);
+    expect(f.state.field.gems[1]!.pos.y).toBeCloseTo(late.y - stepAt(0), 12);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(at - stepAt(AFTER), 12);
+    // The whole flight in ticks, against a flight at the first speed throughout.
+    const g = fieldFixture();
+    g.state.build.derived.pickupRadius = far;
+    field.place(g.state, g.ctx, { kind: 'gem', pos: { x: far, y: 0 }, xp: settingNumber('xp_fodder') });
+    const n = flight(far);
+    tick(g, n - 1);
+    expect(g.xp).toEqual([]);
+    tick(g);
+    expect(g.xp.length).toBe(1);
+    expect(n).toBeLessThan(Math.ceil((far - TOUCH) / step));
+  });
+
+  it('a coin is pulled by the same ramp, and a save in mid-flight keeps each thing\'s speed', () => {
+    const f = fieldFixture();
+    const far = f.state.view.w / 2;
+    f.state.build.derived.pickupRadius = far;
+    field.place(f.state, f.ctx, { kind: 'coin', pos: { x: -far, y: 0 }, gold: settingNumber('coin'), line: LINE.coin });
+    tick(f, AFTER);
+    // The field's own part is plain data: the same state through JSON flies on the same.
+    const again = fieldFixture();
+    again.state.build.derived.pickupRadius = far;
+    again.state.field = JSON.parse(JSON.stringify(f.state.field)) as typeof f.state.field;
+    again.state.nextId = { ...f.state.nextId };
+    tick(f);
+    tick(again);
+    let at = far;
+    for (let age = 0; age <= AFTER; age++) at -= stepAt(age);
+    expect(f.state.field.coins[0]!.pos.x).toBeCloseTo(-at, 12);
+    expect(again.state.field.coins).toEqual(f.state.field.coins);
+    expect(again.state.field.own).toEqual(f.state.field.own);
+  });
 
   it('a gem in reach flies to the rider at pickup_pull_speed_L_s and gives its experience to cards.gainXp on arrival', () => {
     const f = fieldFixture();
@@ -130,7 +207,7 @@ describe('collection (BALANCE-build.md l.118)', () => {
     f.state.rider.pos.x = -reach; // out of reach again
     const before = f.state.field.gems[0]!.pos.x;
     tick(f);
-    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(before - step, 12);
+    expect(f.state.field.gems[0]!.pos.x).toBeCloseTo(before - stepAt(1), 12);
   });
 
   it('a coin in reach is credited to its gold line on arrival', () => {
@@ -349,6 +426,63 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
     expect([settingNumber('coin'), settingNumber('pouch')]).toContain(gold);
     tick(f, ticksOf(settingNumber('victory_settle_s')));
     expect(f.state.gold.lines).toEqual({ [LINE.breakable]: gold });
+  });
+});
+
+describe('the contract\'s revision 1: a weapon\'s hit on a prop, and the Stillwater Phial', () => {
+  it('hitProp breaks the prop as the rider\'s touch does and gives true; false for a prop that does not stand', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = ticksOf(settingNumber('breakable_every_s')) - 1;
+    tick(f);
+    const prop = f.state.field.props[0]!;
+    expect(prop.kind).toBe(PROP.standard);
+    const by = f.state.meta.start.loadout.starter;
+    expect(field.hitProp!(f.state, f.ctx, prop.id, by)).toBe(true);
+    expect(f.state.field.props).toEqual([]);
+    // Its gold falls where it stood, out of his reach, on the prop's own line.
+    expect(f.state.field.coins).toMatchObject([{ pos: prop.pos, line: LINE.breakable }]);
+    expect([settingNumber('coin'), settingNumber('pouch')]).toContain(f.state.field.coins[0]!.gold);
+    // A second hit finds no prop, and leaves nothing more.
+    expect(field.hitProp!(f.state, f.ctx, prop.id, by)).toBe(false);
+    expect(f.state.field.coins.length).toBe(1);
+  });
+
+  it('hitProp on a food prop leaves the food', () => {
+    const f = fieldFixture();
+    f.state.clock.wave = ticksOf(settingNumber('food_every_s')) - 1;
+    tick(f);
+    const prop = f.state.field.props.find((p) => p.kind === PROP.food)!;
+    expect(field.hitProp!(f.state, f.ctx, prop.id, f.state.meta.start.loadout.starter)).toBe(true);
+    expect(f.state.field.pickups).toMatchObject([{ kind: PICKUP.food, amount: settingNumber('food_heal'), pos: prop.pos }]);
+  });
+
+  it('the Phial asks weapons.freeze once for each body on screen, in id order, with its three settings', () => {
+    const asks: unknown[][] = [];
+    const f = fieldFixture({}, { weapons: { ...stubModules().weapons, freeze: (_s, _c, ...ask) => { asks.push(ask); } } });
+    const edge = f.state.view.w / 2 - TOUCH;
+    const regular = body(f, edge, 0);
+    const off = body(f, farPlace(f, 0).x, farPlace(f, 0).y);
+    const elite = body(f, 0, -edge, { form: 'elite', hpClass: 'Elite' });
+    const boss = body(f, -edge, edge, { form: 'boss', hpClass: 'Boss', owner: 'boss' });
+    const gone = body(f, 0, edge, { gone: true });
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.phial, amount: 0 });
+    f.ctx.takeEvents();
+    tick(f);
+    const ask = [settingNumber('phial_freeze_s'), settingNumber('phial_hard_body_slow'), settingNumber('phial_hard_body_slow_s'), PICKUP.phial];
+    expect(asks).toEqual([[regular.id, ...ask], [elite.id, ...ask], [boss.id, ...ask]]);
+    expect(asks.map((a) => a[0])).not.toContain(off.id);
+    expect(asks.map((a) => a[0])).not.toContain(gone.id);
+    expect(f.state.field.pickups).toEqual([]);
+    expect(f.ctx.takeEvents().filter((e) => e.type === 'pickupCollected')).toMatchObject([{ kind: PICKUP.phial }]);
+  });
+
+  it('with a weapons module that holds no freeze yet the Phial is taken and nothing fails', () => {
+    const { freeze: _none, ...older } = stubModules().weapons;
+    const f = fieldFixture({}, { weapons: older });
+    body(f, f.state.view.w / 2 - TOUCH, 0);
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.phial, amount: 0 });
+    tick(f);
+    expect(f.state.field.pickups).toEqual([]);
   });
 });
 

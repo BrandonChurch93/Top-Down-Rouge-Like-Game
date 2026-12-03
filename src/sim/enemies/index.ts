@@ -2,6 +2,7 @@
 // elite; the motion classes; each attack card as a state machine whose tell, strike and recovery last the
 // card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
 // the far removal and the clean-up. It imports the contract, the data and nothing of another module.
+import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, noteDeparture, sharedStatus } from '../contract/index';
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
@@ -59,10 +60,10 @@ const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushi
 const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
 
 /** The span of the separation grid's key: a count of cells no field reaches, no number of the game. */
-const GRID_SPAN = 2 ** 20;
+const GRID_SPAN = powInt(2, 20);
 
 function dist(a: Vec, b: Vec): number {
-  return Math.hypot(a.x - b.x, a.y - b.y);
+  return hypot(a.x - b.x, a.y - b.y);
 }
 
 /** How far a body's box lies past the edge of the view (0 or less: some of it is inside the view). */
@@ -150,7 +151,7 @@ function leadPoint(state: State): Vec {
   const t = planNumber('flanker_lead_time_s');
   let lx = v.x * t;
   let ly = v.y * t;
-  const len = Math.hypot(lx, ly);
+  const len = hypot(lx, ly);
   const cap = planNumber('flanker_lead_cap_L');
   if (len > cap) {
     lx *= cap / len;
@@ -166,7 +167,7 @@ function goal(state: State, e: Enemy, def: BodyDef): Vec {
   // The Pack Flanker: toward the lead point, from its side of the rider's line (the heading, or the facing
   // when the rider stands still).
   const v = rider.vel;
-  const speed = Math.hypot(v.x, v.y);
+  const speed = hypot(v.x, v.y);
   const hx = speed > 0 ? v.x / speed : rider.facing;
   const hy = speed > 0 ? v.y / speed : 0;
   const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
@@ -204,7 +205,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase: 'tell',
     shape: card.kind === 'cone'
-      ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: Math.atan2(dy, dx), halfAngle: card.halfAngle }
+      ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
       : { kind: 'capsule', x0: x, y0: y, x1: x + dx * card.reachL, y1: y + dy * card.reachL, r: card.widthL / 2 },
     liveAt: ai.until, endAt: ai.until + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
   });
@@ -228,8 +229,8 @@ function aim(state: State, ctx: Ctx, e: Enemy, card: CardDef, second: boolean): 
       // PICK (ENEMIES-behaviours.md l.93): the second fan turns from the first bearing toward "the side on
       // which the first swing finished"; the card names no side, so it turns toward the side the rider is on.
       const cross = ai.dx * (rider.y - e.pos.y) - ai.dy * (rider.x - e.pos.x);
-      const a = Math.atan2(ai.dy, ai.dx) + (cross >= 0 ? card.turn : -card.turn);
-      return { x: Math.cos(a), y: Math.sin(a) };
+      const a = atan2(ai.dy, ai.dx) + (cross >= 0 ? card.turn : -card.turn);
+      return { x: cos(a), y: sin(a) };
     }
     return d > 0 ? { x: (rider.x - e.pos.x) / d, y: (rider.y - e.pos.y) / d } : { x: ai.fx, y: ai.fy };
   }
@@ -266,7 +267,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // A stand-in (SpawnRequest holds no heading): an event body the director gave a velocity on the tick it
   // spawned is a stampede body; it keeps that heading.
   if (e.form === 'event' && tick === e.spawnTick && (e.vel.x !== 0 || e.vel.y !== 0)) {
-    const len = Math.hypot(e.vel.x, e.vel.y);
+    const len = hypot(e.vel.x, e.vel.y);
     ai.lane = 1;
     ai.fx = e.vel.x / len;
     ai.fy = e.vel.y / len;
@@ -452,7 +453,7 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
   for (let i = 0; i < n; i++) {
     const e = bodies[i]!;
     const ai = aiOf(e);
-    const len = Math.hypot(px[i]!, py[i]!);
+    const len = hypot(px[i]!, py[i]!);
     // PICK (BALANCE-feel.md l.248, "soft repulsion ... capped"): a body in pursuit that the crowd pushes at the
     // cap's full rate is held by the crowd and does not close in on the next tick, so a crowd packs at the
     // separation's distance and is not pressed into one spot.
@@ -557,7 +558,7 @@ export const enemies: EnemiesModule = {
     // pays by its pouch and its chest, a helper pays nothing (ENEMIES-behaviours.md, Fight helpers).
     const carries = (request.form === 'regular' || request.form === 'event') && ctx.stream('gold.carrier').next() < ctx.data.number('gold_carrier_share');
     const toRider = { x: state.rider.pos.x - request.pos.x, y: state.rider.pos.y - request.pos.y };
-    const len = Math.hypot(toRider.x, toRider.y);
+    const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
     const ai: Ai = {
       st: 'move', until: 0, cds: def.cards.map(() => 0), card: 0, cut: 0, dx: 0, dy: 0,
@@ -591,9 +592,9 @@ export const enemies: EnemiesModule = {
     if (def.guardHalf > 0 && !(ai.st === 'recover' && def.cards[ai.card]!.kind !== 'rally')) {
       const dx = state.rider.pos.x - e.pos.x;
       const dy = state.rider.pos.y - e.pos.y;
-      const d = Math.hypot(dx, dy);
-      const cos = d > 0 ? (dx * ai.fx + dy * ai.fy) / d : 1;
-      if (cos >= Math.cos(def.guardHalf)) amount *= def.guardMult;
+      const d = hypot(dx, dy);
+      const facing = d > 0 ? (dx * ai.fx + dy * ai.fy) / d : 1;
+      if (facing >= cos(def.guardHalf)) amount *= def.guardMult;
     }
     const dealt = Math.min(amount, e.hp);
     e.hp -= dealt;
