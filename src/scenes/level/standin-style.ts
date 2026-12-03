@@ -164,6 +164,15 @@ export const RATIO = {
   leavingNear: 1.45,
   leavingFar: 2.05,
   leavingPoint: 0.7,
+  /**
+   * A wind-up by code, in the body's radius: how far the body is drawn back from its place at the tell's
+   * end and how far ahead of it at the strike's first moment; where the striking part stands ahead of the
+   * body's middle, and how large it is when wound up.
+   */
+  windBack: 0.7,
+  windAhead: 0.5,
+  windPartAt: 1.15,
+  windPart: 0.75,
   hpWide: 2.4,
   hpTall: 0.28,
   /** The dark back of the health mark: how much taller than its fill, and how much wider. */

@@ -98,6 +98,15 @@ export interface DrawItem {
   shape: string | undefined;
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
+  /**
+   * kind enemy, the scene's own (no field of src/contracts/world.ts; a painter reads `state`, `stateSince`
+   * and `until`): the wind-up a stand-in shows by code. `wind` runs from 0 to -1 through a tell (drawn back,
+   * `windShare`) and from 1 to 0 through a strike (let go); 0 at every other time and on every other kind.
+   * `windX`, `windY`: the locked aim of the attack (Enemy.act.dir).
+   */
+  wind: number;
+  windX: number;
+  windY: number;
 }
 
 export function blankItem(): DrawItem {
@@ -105,6 +114,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, lordRing: undefined,
+    wind: 0, windX: 0, windY: 0,
   };
 }
 
@@ -217,6 +227,37 @@ export function bodyLook(body: string): BodyLook {
 }
 
 /** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
+/**
+ * The forms whose stand-in shows a wind-up by code (the lead's order of Dec 3, 2026, 5:17 AM MT, on the
+ * manager's BUILD-24 point 1: a regular and an elite). A giant and a boss lay ground marks and wait for
+ * their painted keys.
+ */
+export const WIND_UP_FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
+
+/**
+ * The share of a tell at which the wound-up pose is reached; it is held from there to the tell's end.
+ * PICK, game-plan/ENEMIES-animation.md l.47 ("reached at 0.8 T and held to T"): the plan settles the number
+ * and src/data does not hold it on this main; a constant here until the data's view carries it.
+ */
+export const WIND_REACHED_SHARE = 0.8;
+
+/**
+ * How far a wind-up has gone, for a stand-in: 0 outside an attack; through a tell from 0 down to -1 (the
+ * wound-up pose, reached at WIND_REACHED_SHARE of the tell and held to its end); at the strike's first
+ * moment 1 (let go: the cut of game-plan/ENEMIES-animation.md l.54, no in-between) and back to 0 by the
+ * strike's end. `at` is the picture's moment in ticks (the tick and the share between two ticks).
+ * PICK, game-plan/ENEMIES-animation.md l.49: the travel into the wound-up pose slows as it arrives ("ease-out",
+ * "the body settles into the loaded pose"); the plan's own curve is a cubic the data does not hold on this
+ * main (DV17 names it `tell_last_key_curve_*`), so the plain ease-out 1 - (1 - u)^2 stands until it does.
+ */
+export function windShare(state: string, since: number, until: number, at: number): number {
+  if (until <= since || (state !== 'tell' && state !== 'strike')) return 0;
+  const u = Math.min(1, Math.max(0, (at - since) / (until - since)));
+  if (state === 'strike') return (1 - u) * (1 - u);
+  const v = Math.min(1, u / WIND_REACHED_SHARE);
+  return v === 0 ? 0 : -(1 - (1 - v) * (1 - v));
+}
+
 export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];
 
 /** The forms of an elite: the bodies that go off at a boss's warning (eliteGoing). */
@@ -247,7 +288,7 @@ export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } 
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
 
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
-export const SOLID_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
+export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
 

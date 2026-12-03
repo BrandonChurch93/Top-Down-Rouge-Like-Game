@@ -281,7 +281,28 @@ function enemy(it: DrawItem, s: PartSink): void {
   shadow(it, s, r);
   mark(it, s, a);
   enemySlow(it, s, a);
+  // The wind-up by code (kinds.ts, windShare; the manager's BUILD-24 point 1): through a tell the body is
+  // drawn back along the locked aim, off its shadow and its form's mark, which keep the place the rules
+  // hold; at the strike it is let go, ahead of its place, and comes back to it by the strike's end. The
+  // striking part, a point of the body's own accent colour ahead of it along the aim, grows as it winds.
+  // PICK, game-plan/ENEMIES-animation.md l.29 and l.50: the plan names a regular's layers (the body key and
+  // "the striking part") and, for a body with no moving layer, "the code squash and tilt carry the motion";
+  // a squash of 8% and a tilt of 8 degrees cannot be read on a stand-in of discs, so the lead's pick stands
+  // (5:17 AM MT, Dec 3, 2026: "the body drawn back along `dir` and let go at the strike").
+  const w = it.wind;
+  const x = it.x, y = it.y;
+  if (w !== 0) {
+    const by = r * (w < 0 ? w * RATIO.windBack : w * RATIO.windAhead);
+    it.x = x + it.windX * by;
+    it.y = y + it.windY * by;
+  }
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  if (w !== 0) {
+    const part = r * RATIO.windPart * Math.abs(w);
+    s.add('tri', it.x + it.windX * r * RATIO.windPartAt, it.y + it.windY * r * RATIO.windPartAt, part, part, Math.atan2(it.windY, it.windX), flash ? COLOUR.flash : look.accent, a);
+    it.x = x;
+    it.y = y;
+  }
   enemyMarks(it, s, a);
 }
 
@@ -701,6 +722,11 @@ function solidFoot(s: PartSink, x: number, y: number, hx: number, hy: number, r:
 const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSink, x: number, y: number, top: number) => void> = {
   // A pillar or a stump: a dark dot at the middle of its top.
   small(_it, s, x, y, top) {
+    s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
+  },
+  // A Walled Courtyard's pillar (the contract's class `pillar`): the Small solid size class
+  // (game-plan/BALANCE-feel.md l.305), drawn as a small until a painter says otherwise.
+  pillar(_it, s, x, y, top) {
     s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
   },
   // A tower, a shrine, a boulder: a ring on its top.
