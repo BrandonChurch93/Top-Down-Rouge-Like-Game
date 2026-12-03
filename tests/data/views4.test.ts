@@ -253,3 +253,22 @@ describe('the ring and the camera at it, from the plan\'s prose and its two tabl
     expect(runner.length).toBe(shapes.rows.length);
   });
 });
+
+describe('the shake and the flashes, from the plan\'s prose', () => {
+  it('gives each end of the shake\'s amounts in rising order, the hardest at the ceiling the setting gives', () => {
+    const amounts = (['camera_shake_light_hit_min_L', 'camera_shake_light_hit_max_L', 'camera_shake_rider_hit_L', 'camera_shake_boss_slam_min_L', 'camera_shake_boss_slam_max_L'] as const).map((n) => proseNumber(n));
+    amounts.forEach((a, i) => { if (i > 0) expect(a).toBeGreaterThan(amounts[i - 1]!); });
+    expect(proseNumber('camera_shake_boss_slam_max_L')).toBe(settingNumber('camera_shake_max_L'));
+    expect(views.prose.camera_shake_light_hit_min_L.unit).toBe(settings.camera_shake_max_L.unit);
+    expect(views.prose.camera_shake_rider_hit_L.unit).toBe(settings.camera_shake_max_L.unit);
+    expect(proseNumber('camera_shake_trauma_max')).toBeGreaterThan(0);
+  });
+  it('gives the hit flash as both plan files write it, the hit pulse, and the most pulses of the warning in a second', () => {
+    expect(proseNumber('HitFlash_s')).toBe(proseNumber('HitFlash_lasts_s'));
+    expect(views.prose.HitFlash_s.raw).toContain('`HitFlash`');
+    expect(proseNumber('flash_hit_pulse_s')).toBe(proseNumber('HitFlash_s'));
+    expect(views.prose.flash_hit_pulse_s.unit).toBe(settings.camera_shake_decay_s.unit);
+    expect(Number.isInteger(proseNumber('flash_vignette_pulse_max_per_s'))).toBe(true);
+    expect(views.prose.flash_vignette_pulse_max_per_s.raw).toMatch(/up to \d+\/s/);
+  });
+});
