@@ -5,6 +5,8 @@
 // short reach comes to strike it. No number of the game is typed here; ORDER is the one number of the test.
 import { settingNumber } from '../../../src/data/index';
 import { appendFileSync } from 'node:fs';
+import { makeFixture } from '../../../src/sim/contract/index';
+import { taughtBodies } from '../../../src/sim/director/index';
 import { STEER_GRID, buildModules, checkReplay, createSim } from '../../../src/sim/index';
 import type { InputBody, Modules, Slot, State, WeaponsModule } from '../../../src/sim/index';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -20,6 +22,20 @@ import type { CheckRow, Form } from './helper';
 export const ORDER = 10;
 export const RANK_CAP = settingNumber('rank_cap');
 const SEED = BED_SEEDS[0];
+
+/**
+ * Whether the real enemies note a death in state.departed (the contract's revision 1), which is where the
+ * Blight Curse reads a death across a tick: a body of the level is put on the field of a fixture and killed
+ * through the real enemies.kill.
+ */
+export function enemiesNoteDepartures(): boolean {
+  const modules = buildModules();
+  const fx = makeFixture({ modules: { enemies: modules.enemies } });
+  const body = taughtBodies(data, level)[0]!.id;
+  const e = modules.enemies.spawn(fx.state, fx.ctx, { body, form: 'regular', pos: { ...fx.state.rider.pos }, hpMult: 1, hp: null, slot: -1 });
+  modules.enemies.kill(fx.state, fx.ctx, e.id, null);
+  return fx.state.departed.some((d) => d.enemyId === e.id);
+}
 
 /** The real weapons, with one more weapon in the build from the start. */
 function carrying(item: string, rank: number, form: Form): WeaponsModule {

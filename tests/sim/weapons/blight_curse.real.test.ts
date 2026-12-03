@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { data, level } from '../integration/bed';
-import { ORDER, RANK_CAP, ride } from './real_ride';
+import { ORDER, RANK_CAP, enemiesNoteDepartures, ride } from './real_ride';
 import type { Ride } from './real_ride';
 
 const ID = 'blight_curse';
@@ -37,6 +37,16 @@ function whole(r: Ride): void {
   expect(r.replay!.equal).toBe(true);
 }
 
+/**
+ * The Blight Curse reads a death from state.departed (the contract's revision 1). OWED by the enemies and the
+ * boss modules: until their kill and removal note a departure there, Pestilence has no death to read inside
+ * the real loop. The two tests below stand for the two states; the one that does not apply is skipped.
+ */
+const noted = enemiesNoteDepartures();
+let kept: Ride | undefined;
+/** The evolved ride, ridden once for the tests that read it. */
+const evolvedRide = (): Ride => (kept ??= ride(ID, RANK_CAP, 'evolved'));
+
 describe('the Blight Curse in the real loop: the first level to the first fight and into it', () => {
   it('owned at rank 1 from the start', () => {
     const r = ride(ID, 1, 'base');
@@ -46,18 +56,27 @@ describe('the Blight Curse in the real loop: the first level to the first fight 
   }, LIMIT);
 
   it('owned at its evolved form from the start', () => {
-    const r = ride(ID, RANK_CAP, 'evolved');
+    const r = evolvedRide();
     whole(r);
     expect(r.rank).toBe(RANK_CAP);
     expect(r.endRow.label).toBe('Evolved');
-    // (b) The Blight Curse at a boss warning: the field clearing is not read as deaths of cursed bodies.
-    // Every Pestilence burst of the ride was born of a body the events told killed (enemyKilled) or of a boss;
-    // the clearing took cursed bodies off the field, and not one of them burst.
+    // (b) The Blight Curse at a boss warning: the field clearing took bodies off the field, cursed ones among
+    // them, and no burst of the ride was born of a body that was neither told killed nor a boss.
     expect(r.curse.clearings).toBeGreaterThan(0);
     expect(r.curse.cleared).toBeGreaterThan(0);
-    expect(r.curse.clearedCursed).toBeGreaterThan(0);
-    expect(r.curse.bursts).toBeGreaterThan(0);
     expect(r.curse.ofNeither).toBe(0);
     expect(r.curse.ofKilled + r.curse.ofBoss).toBe(r.curse.bursts);
+  }, LIMIT);
+
+  it.runIf(noted)('Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not', () => {
+    const r = evolvedRide();
+    expect(r.curse.bursts).toBeGreaterThan(0);
+    expect(r.curse.clearedCursed).toBeGreaterThan(0);
+    expect(r.curse.ofNeither).toBe(0);
+  }, LIMIT);
+
+  it.runIf(!noted)('OWED: the real enemies note no departure yet, so Pestilence reads no death in the real loop and bursts into nothing', () => {
+    const r = evolvedRide();
+    expect(r.curse.bursts).toBe(0);
   }, LIMIT);
 });

@@ -5,10 +5,9 @@
 // Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
 import { settingFlag, settingNumber, weapons as weaponRows } from '../../../src/data/index';
-import { stepSeconds } from '../../../src/sim/contract/index';
+import { noteDeparture, stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
-import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
@@ -55,10 +54,14 @@ function body(fx: WeaponFixture, dx: number, hp: number, form: Enemy['form'] = '
   });
 }
 
-/** The death of a body by another hand. */
-function slay(e: Enemy): void {
+/**
+ * The death of a body by another hand, on the tick just ridden: noted in state.departed as the real enemies
+ * note it (the contract's revision 1), which is where the Curse reads a death, a tick later.
+ */
+function slay(fx: WeaponFixture, e: Enemy, credit = true): void {
   e.hp = 0;
   e.gone = true;
+  noteDeparture(fx.state, e, credit, null).tick = fx.state.clock.tick - 1;
 }
 
 const sum = (hits: Landed[]) => hits.reduce((s, h) => s + h.amount, 0);
@@ -244,7 +247,7 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     const from = fx.hits.length;
     expect(from).toBe(jumps(r) + 1);
     const at = fx.state.clock.tick;
-    slay(foes[0]!);
+    slay(fx, foes[0]!);
     cast(fx, r);
     const burst = fx.hits.slice(from).filter((h) => isBurst(r, h));
     expect(burst.map((h) => h.enemyId)).toEqual(foes.slice(1, 2 + pestJumps).map((e) => e.id));
@@ -258,7 +261,7 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     run(fx, chain(fx), liftMarks);
     const from = fx.hits.length;
     // The last of the line dies: the burst goes back along the line and runs out of foes one jump early.
-    slay(foes.at(-1)!);
+    slay(fx, foes.at(-1)!);
     run(fx, (pestJumps + 2) * gap(fx), liftMarks);
     const after = fx.hits.slice(from);
     expect(after.map((h) => h.enemyId)).toEqual(foes.slice(0, -1).reverse().map((e) => e.id));
@@ -272,12 +275,12 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     const never = still(fx, reach / 4 + range / 2 + range + range, 0);
     run(fx, chain(fx), liftMarks);
     const from = fx.hits.length;
-    slay(never);
+    slay(fx, never);
     // The knight rides out of reach: the curse holds, and the Rot time of the struck runs out.
     fx.state.rider.pos.x -= reach + reach;
     fx.state.view.x -= reach + reach;
     run(fx, fx.ctx.ticks(rotS(r)), liftMarks);
-    slay(foes[0]!);
+    slay(fx, foes[0]!);
     cast(fx, r);
     expect(fx.hits.length).toBe(from);
   });
@@ -292,107 +295,28 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
   });
 
-  /** A body leaves the list as step 15 takes it out: with its death counted, as enemies.kill counts it, or without. */
-  function leaves(fx: WeaponFixture, e: Enemy, died: boolean): void {
-    fx.state.enemies.splice(fx.state.enemies.indexOf(e), 1);
-    if (died) fx.state.stats.kills += 1;
-  }
-  const pests = (fx: WeaponFixture) => (fx.slot.own['threads'] as { pest: boolean }[]).filter((t) => t.pest).length;
-  /** One tick as the loop orders it: the weapons fire, then `after` (the rest of the tick), then the clock goes on. */
-  function tickThen(fx: WeaponFixture, after: () => void): void {
-    weapons.fire(fx.state, fx.ctx);
-    after();
-    fx.state.clock.tick += 1;
-  }
-
-  it('PICK: a cursed foe that left the list since the last look, with a death counted since, is read as dead, and bursts', () => {
+  it('a death is read from state.departed: a cursed foe that has left the list bursts by its record of the tick before', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const foes = line(fx, 2);
     run(fx, chain(fx), liftMarks);
     const from = fx.hits.length;
-    leaves(fx, foes[0]!, true);
+    slay(fx, foes[0]!);
+    fx.state.enemies.splice(fx.state.enemies.indexOf(foes[0]!), 1);
     run(fx, gap(fx) + 1, liftMarks);
     expect(fx.hits.slice(from).map((h) => [h.enemyId, isBurst(r, h)])).toEqual([[foes[1]!.id, true]]);
   });
 
-  it('a cursed foe that left the list with no death counted since the last look was removed: it bursts into nothing', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const foes = line(fx, 2);
-    run(fx, chain(fx), liftMarks);
-    const from = fx.hits.length;
-    leaves(fx, foes[0]!, false);
-    run(fx, 1, liftMarks);
-    expect(pests(fx)).toBe(0);
-    expect(fx.slot.own['marks']).toHaveLength(1);
-    run(fx, gap(fx) + gap(fx), liftMarks);
-    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
-  });
-
-  it('a cursed foe killed by the curse\'s own strike is seen dead in the list, and bursts at the next look though no death is counted after it', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const frail = body(fx, reach / 4, damage(r));
-    const beside = still(fx, reach / 4 + range / 2, 0);
-    // The cast's first strike kills the frail body; the rest of that tick takes it out of the list (step 15).
-    while (!frail.gone) tickThen(fx, () => { liftMarks(fx); if (frail.gone) fx.state.enemies.splice(fx.state.enemies.indexOf(frail), 1); });
-    const from = fx.hits.length;
-    run(fx, gap(fx) + 1, liftMarks);
-    expect(fx.hits.slice(from).filter((h) => isBurst(r, h)).map((h) => h.enemyId)).toEqual([beside.id]);
-  });
-
-  it('a cursed foe that lay where the far removal takes a body (despawn_far_margin_L past the edge) and left the list was removed: no burst, though a death was counted since', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const foes = line(fx, 2);
-    run(fx, chain(fx), liftMarks);
-    const from = fx.hits.length;
-    // The body is carried past the edge of the view by more than the margin; the weapon sees it there once.
-    const view = fx.state.view;
-    foes[0]!.pos.x = view.x + view.w / 2 + foes[0]!.radius + settingNumber('despawn_far_margin_L') + settingNumber('despawn_far_margin_L');
-    run(fx, 1, liftMarks);
-    leaves(fx, foes[0]!, true);
-    run(fx, 1, liftMarks);
-    expect(pests(fx)).toBe(0);
-    run(fx, gap(fx) + gap(fx), liftMarks);
-    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
-  });
-
-  it('a body inside the margin past the edge is not far: it left with a death counted, and bursts', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const foes = line(fx, 2);
-    run(fx, chain(fx), liftMarks);
-    const view = fx.state.view;
-    foes[0]!.pos.x = view.x + view.w / 2 + foes[0]!.radius + settingNumber('despawn_far_margin_L') / 2;
-    run(fx, 1, liftMarks);
-    leaves(fx, foes[0]!, true);
-    run(fx, 1, liftMarks);
-    expect(pests(fx)).toBe(1);
-  });
-
-  it('a cursed helper that left the list on the tick its boss died faded with it (ENEMIES-bosses.md l.111): no burst', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const helper = still(fx, reach / 4, 0, 'helper');
-    still(fx, reach / 4 + range / 2, 0);
-    run(fx, chain(fx), liftMarks);
-    expect((fx.slot.own['marks'] as { id: number }[]).some((m) => m.id === helper.id)).toBe(true);
-    const from = fx.hits.length;
-    // After the curse fired, a later weapon kills the boss: its death is counted, its tick kept, the helper fades.
-    tickThen(fx, () => {
-      fx.state.stats.bossKillTicks.push(fx.state.clock.tick);
-      leaves(fx, helper, true);
-    });
-    run(fx, 1, liftMarks);
-    expect(pests(fx)).toBe(0);
-    run(fx, gap(fx) + gap(fx), liftMarks);
-    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
-  });
-
-  it('a cursed helper that left the list with a death counted and no boss dead was killed: it bursts', () => {
-    const fx = weaponFixture(ID, r.rank, r.form);
-    const helper = still(fx, reach / 4, 0, 'helper');
-    still(fx, reach / 4 + range / 2, 0);
-    run(fx, chain(fx), liftMarks);
-    tickThen(fx, () => leaves(fx, helper, true));
-    run(fx, 1, liftMarks);
-    expect(pests(fx)).toBe(1);
+  it('a cursed foe that left without credit (a removal), or with no record at all, bursts into nothing', () => {
+    for (const noted of [true, false]) {
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const foes = line(fx, 2);
+      run(fx, chain(fx), liftMarks);
+      const from = fx.hits.length;
+      if (noted) slay(fx, foes[0]!, false);
+      fx.state.enemies.splice(fx.state.enemies.indexOf(foes[0]!), 1);
+      run(fx, gap(fx) + gap(fx), liftMarks);
+      expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
+    }
   });
 
   it(`w_curse_pest_cascade is ${settingFlag('w_curse_pest_cascade') ? 'yes' : 'no'}: a foe killed by a Pestilence curse ${settingFlag('w_curse_pest_cascade') ? 'bursts again' : 'does not burst again'}`, () => {
@@ -421,7 +345,7 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     run(fx, chain(fx), liftMarks);
     expect(here.length + there.length).toBeGreaterThan(maxThreads);
     expect(fx.slot.own['threads']).toEqual([]);
-    for (const e of [...here, ...there]) slay(e);
+    for (const e of [...here, ...there]) slay(fx, e);
     run(fx, 1);
     expect((fx.slot.own['threads'] as unknown[]).length).toBe(maxThreads);
   });

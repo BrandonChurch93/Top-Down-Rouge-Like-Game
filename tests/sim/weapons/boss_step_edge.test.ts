@@ -1,11 +1,12 @@
 // The float edge of boss_kill_proc_every_share (D14; ENEMIES-bosses.md l.175; BALANCE-weapons.md l.112), for
 // the two weapons of the helper's five whose kill effect goes off on a boss by steps of its health: the
 // Censer (the Thurible's heal) and the Blight Curse (Pestilence). A boss whose health stands exactly at a
-// whole step has that step counted; the count is made by whole numbers, not by a division of floats.
+// whole step has that step counted, whatever the division of floats beside it says. The count is the frame's
+// one count (bossSteps, killEffects); a boss's death is read from state.departed (the contract's revision 1).
 // No number of the game is typed here: the healths of the edge are found by the test itself.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { stubRider } from '../../../src/sim/contract/index';
+import { noteDeparture, stubRider } from '../../../src/sim/contract/index';
 import type { EnemiesModule, Enemy, RiderModule } from '../../../src/sim/contract/index';
 import { checkRows, liftMarks, run, still, testEnemies, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
@@ -154,10 +155,16 @@ describe('the Blight Curse at the edge (Pestilence)', () => {
     expect(pests(fx)).toBe(1);
   });
 
-  it(`a cursed boss of ${death.maxHp} health that dies from half a step above bursts once: its death is the last step, and it is counted`, () => {
-    const { fx, b } = atEdge(death);
+  /** The boss's death on the tick just ridden, noted in state.departed as the boss notes it (the contract's revision 1). */
+  function dies(fx: WeaponFixture, b: Enemy): void {
     b.hp = 0;
     b.gone = true;
+    noteDeparture(fx.state, b, true, null).tick = fx.state.clock.tick - 1;
+  }
+
+  it(`a cursed boss of ${death.maxHp} health that dies from half a step above bursts once: its death is the last step, and it is counted`, () => {
+    const { fx, b } = atEdge(death);
+    dies(fx, b);
     run(fx, 1, liftMarks);
     expect(pests(fx)).toBe(1);
   });
@@ -171,8 +178,8 @@ describe('the Blight Curse at the edge (Pestilence)', () => {
   it('every edge found: a cursed boss that comes to it from half a step above bursts once', () => {
     for (const e of all) {
       const { fx, b } = atEdge(e);
-      b.hp = e.hp;
-      if (e.hp <= 0) b.gone = true;
+      if (e.hp <= 0) dies(fx, b);
+      else b.hp = e.hp;
       run(fx, 1, liftMarks);
       expect(pests(fx), `full health ${e.maxHp}, step ${e.step}`).toBe(1);
     }
