@@ -1,7 +1,186 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
+
+## MARKS (Dec 3, 2026, about 4:00 AM MT; holds main 1f6cef35; the code and the proof are rev 69dc22f, the commit after it adds this report and one still)
+
+All four shapes the level lays (sector, capsule, circle, ring), the boss's ring and the faint ring of the
+warning, built to the lead's ruling of 3:10 AM MT ("Words and an approved picture disagree: the picture
+wins", kit/00-README.md l.46).
+
+### What changed since MARKS 1
+
+- The look is the approved picture's, the plan's words one word away (`paintLook('plan')` in
+  `numbers.ts`; `still.mjs --plan-look` shows it):
+  - the fill of a front is `Core stroke` at the strength MEASURED off FX6-3 (0.32 over the wash; the
+    plan's 0.82 is kept by its name `CORE_STRENGTH_PLAN`, not in use);
+  - the fill brightens toward its head (`Bright interior motion` in 8 steps to 0.5 at the head): on a lane
+    by the reach measured off FX6-3 (0.22 of the fixture's 3.20 L lane), on a round front by the same share
+    of the head's own radius (PICK: not measured off FX6-7 and FX6-9);
+  - the outer edge and a front's surround are the approved deep crimson #CE1441 on the palette `default`
+    (the middle of the three moments' measures); the other palettes keep the plan's `Dark outer rim`;
+  - a lane is the rectangle that holds the grown capsule (square ends). THE AREA THAT HURTS is the card's
+    capsule and is unchanged: it has round ends and lies `mark_paint_outset_L` inside the outer crimson
+    line all round. Neither painted line is the hurting area itself: the paint is the card's shape grown by
+    the outset (the order), so the hurting area's side runs inside the two edge lines by the outset less
+    their widths, and the rectangle's four corners beyond the round ends hurt nobody.
+- A ring's front crosses its own band by the tell's share (`ringShare`): at MARKS 1 a ring's head stood at
+  the wrong place.
+- Row `ring`: Q6 registers the look `riderHit` only; Q7 registers heal, revive, level, gem, pickup, chest
+  (Q7's mail of 3:05 AM MT, the lead's ruling of 3:10 AM MT).
+- The manager's ruling (mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7; the lead's mail of 3:45 AM MT):
+  the fill's handling stands (FX6-3, moment 2: a see-through crimson fill, the ground showing through, a
+  pale line at its head), and the pair shows it on the palest floor too (land 8): the land 8 pair below.
+- The brightening is laid on the round fronts too (a Disk's fill, a shockwave's, a ring's).
+- Dev pages and tools: `dev/install-painted.ts` (Q1's `install()` and the painted floor of LA1.1),
+  `dev/install-bare.ts` (the same floor with no mark), `dev/install-plan.ts` (the plan's look),
+  `dev/measure.py` (the measure of an approved lane), `dev/screen.py` (the plan's contrast screen on two
+  stills of the game), `dev/pairs.py --same-fixture`, `dev/on-floor.ts` with `on-floor.config.ts` and `on-floor.py` (a mark
+  laid by the painter's own parts on a floor picture).
+
+### MEASURED
+
+- `npx vitest run tests/world/marks`: 1 file, 98 passed, 0 failed.
+- Whole `npm test` on 69dc22f (3:51 to 3:58 AM MT): exit 0; 238 test files, 237 passed, 0 failed, 1 skipped;
+  3,336 tests, 3,294 passed, 0 failed, 42 skipped; `tsc --noEmit` clean (it is a step of `npm test`).
+- `npm run build` on 69dc22f: exit 0; dist/ holds 703 files, 18,233,357 bytes.
+- `npm run marks`: "PASS 35 pictures read of this tree (28 named by a row of ASSETS.md, 7 with no row); 35 with
+  a block, 0 with none, 0 not read; … 3 files under public/assets/, 3 traced to marked originals or to
+  code; 0 faults".
+  It reads the content credentials of the pictures of the tree. It does not measure a mark against its
+  floor: nothing in it reads a painted mark. The measure of a mark against its floor is `dev/screen.py`
+  (the plan's own screen, as research/round6/tools/mark_paint.py measures it), below.
+- The contrast screen of the plan (`Paint dimensions and checks`: the dark edge against the clean floor
+  under it, the better of dark and pale within 12 px, 10th percentile at least 3.0 in colour and in grey;
+  95% of the dark edge has its pale edge), on the painted floor of LA1.1 at the wide window:
+  - approved look, outer edge #CE1441: FAIL at every step read (38916 lane, 39155 circle, 39356 sector,
+    14655 ring, 7372 Stampede lane): 10th percentile 1.74:1 in colour, 1.73:1 in grey; 99.6% to 100.0% of
+    the edge has its pale edge.
+  - the plan's look, outer edge #240812 (`--plan-look`): PASS at 38916, 39155, 39356: 4.19:1 to 4.23:1 in
+    colour, 4.18:1 to 4.24:1 in grey; 99.6% to 100.0%.
+  - on the palest floor, land 8 (the mark laid by the painter's own parts on
+    references/drafts/round-4/clean/… LA8 - Clean, `dev/on-floor.ts` and `on-floor.py`; not a still of the
+    game): approved look FAIL 1.87:1 in colour, 1.86:1 in grey; the plan's look PASS 6.30:1 and 6.25:1.
+  So: the approved crimson edge FAILS the plan's screen on LA1's bright grass (1.74:1); the plan's
+  `Dark outer rim` passes (4.2:1). The approved pictures lay the mark on brown earth. QUESTION in the mail.
+- `dev/measure.py` on FX6-3 moments 1 to 3 (the lane with no body on it): lanes 1103 x 92, 1090 x 107 and
+  1091 x 104 px; heads at 0.34, 0.56 and 0.98 of the length; the wash ahead of the head is `Translucent
+  fill` at 0.43 against the floor beside the lane; the fill at the tail is `Core stroke` at 0.55 against the
+  floor beside the lane and at 0.32 against the wash of moment 1 at the same place; the brightening is
+  about 0 at 0.22 of the length behind the head, 0.20 at 0.16, 0.37 at 0.12, 0.47 to 0.49 at 0.10 to 0.08,
+  0.61 at 0.06, 0.97 at 0.02; the outer edge is #BC1436, #D11E41, #CE134A, 5 to 7 px wide; the line inside
+  it is #FEF4F6 to #FFFFFF.
+- The ride: `replays/la1-1-none-seed-0.json` is refused until `RIDE T22` (the lead's mail of 3:15 AM MT).
+  Every still and the clip are of MY OWN RIDE of the same rider (none) and seed (0), recorded on the tree
+  that holds fa0ae7a1 (`node bots/run.mjs --level LA1.1 --seeds 1 --rider none`). Every still's line says
+  "state … equal to the rules played headless".
+- Steps of this ride where each mark is on the ground (`dev/ticks.mjs`; first tell / live / last): Hook
+  790; Cut-in 3800 / 3844 / 3859; Heavy Cleave 5820 / 5877 / 5886; Stampede lane 7319 / none / 7428; Ring
+  14599 / none / 14718; Giant Hook 18591 / 18698 / 18703; Warcry Rally 18782 / 18848 / 18877; Landing ring
+  21634 / none / 21693; Crossing Pair 25226 / 25277 / 25292; Raking Pair 29679 / 29725 / 29730; Breaker
+  Charge 38877 / 38955 / 39010; Overhead Smash 39119 / 39191 / 39199; Quake Stomp 39320 / 39392 / 39451.
+  The boss's ring: warning 18219, locked 18399, gone 20352; warning 38637, locked 38817, dead 40994.
+- The moments of a pair are the approved ones': the share 0, 0.5 and 0.9 of the tell (mark_paint.py STEPS).
+
+### Proof (`src/world/marks/proof/`; all of my own ride, as said above)
+
+- `Dusk Knight - Marks boss ring faint in the warning left and locked right LA1.1 steps 18300 and 18450 - 1832x900.png`
+- `Dusk Knight - Marks clip LA1.1 Breaker Charge tell from its start to its strike 5 seconds - 1920x1080.mp4`
+- `Dusk Knight - Marks four windows at half size LA1.1 step 38916 Breaker Charge tell - 1613x1897.png`
+- `Dusk Knight - Marks pair Breaker Charge lane beside FX6-3 moments 1 to 3 on the painted floor - 1332x3582.png`
+- `Dusk Knight - Marks pair Breaker Charge lane measured fill above and plan fill under beside FX6-3 moment 2 - 1332x2388.png`
+- `Dusk Knight - Marks pair Breaker Charge lane on the land 8 floor measured fill above and plan fill under beside FX6-3 moment 2 - 1746x1596.png`
+- `Dusk Knight - Marks pair Overhead Smash circle beside FX6-7 moments 1 to 3 on the painted floor - 1278x2538.png`
+- `Dusk Knight - Marks pair Quake Stomp sector beside FX6-9 moments 1 to 3 on the painted floor - 1920x3744.png`
+- `Dusk Knight - Marks pair Ring beside FX6-9 moment 2 and Landing ring beside FX6-7 moment 2 on the painted floor - 1872x3744.png`
+- `Dusk Knight - Marks pair Stampede lane beside FX6-5 moment 2 on the painted floor - 2652x2316.png`
+- `Dusk Knight - Marks pair lane circle and sector beside their approved moment 2 on the stand-in ground - 1920x3744.png`
+- `Dusk Knight - Marks still LA1.1 step 14655 Ring with a lane and a sector wide window - 1920x1080.png`
+- `Dusk Knight - Marks still LA1.1 step 21664 Landing rings with a sector and a lane wide window - 1920x1080.png`
+- `Dusk Knight - Marks still LA1.1 step 38916 Breaker Charge tell iPad window - 2048x1536.png`
+- `Dusk Knight - Marks still LA1.1 step 38916 Breaker Charge tell sideways phone window - 2556x1179.png`
+- `Dusk Knight - Marks still LA1.1 step 38916 Breaker Charge tell upright phone window - 1179x2556.png`
+- `Dusk Knight - Marks still LA1.1 step 38916 Breaker Charge tell wide window - 1920x1080.png`
+- `Dusk Knight - Marks still LA1.1 step 38980 Breaker Charge lane live wide window - 1920x1080.png`
+- `Dusk Knight - Marks still LA1.1 step 39420 Quake Stomp sector live wide window - 1920x1080.png`
+- The two files of MARKS 1 (the pair 1614x798 and the still of step 39800) stay as its record: the old
+  ride and the old look.
+- In every pair: left the game, right the approved moment scaled so that its mark is as long as the game's;
+  under each the middle third at 300%. The stills were made on the tree 2b269a2 (holds fa0ae7a1); the rev
+  holds 1f6cef35, on which the same rider and seed lay every mark and both rings at the same steps
+  (`dev/ticks.mjs` on a ride of the merged tree: its lists are equal). Three stills were made again on the
+  merged tree: steps 38916 and 39356 are equal to the first ones pixel for pixel; step 14655 differs in 5,951
+  pixels, all of them the scene's own rings of other looks (not Q6's), and its file here is the new one. The
+  other stills and the pairs are not made again.
+- The land 8 pair is no still of the game: the game has no painted level of land 8. The painter's own parts
+  for the Breaker Charge's lane of the ride (7.36 L long, radius 0.80 L, half of its tell) are laid on the
+  clean floor of land 8 at 80 px a L, as research/round6/tools/mark_paint.py lays its fixtures on a floor.
+
+### What a fresh eye would fault (kit/FAULTS.md kinds; no number: rule 6)
+
+- The wash ahead of a head reads brown on LA1's yellow-green grass (crimson at a quarter to a third over
+  green) and like bare earth beside the floor's own earth patches; the approved wash lies on brown earth and
+  reads pink. It is the plan's strength (GAME-PLAN-settings.md l.118).
+- The head's line is thin and plain beside the approved head, which is a broad white line with a bloom on
+  both sides; mine brightens behind the head only and the line keeps the plan's width and colour.
+- The crimson edge is weak on the bright grass (the screen's FAIL above); on the approved earth it is clear.
+- The approved Stampede lane (FX6-5) ends in an arrow's point; mine is a rectangle: a point would be paint
+  outside the grown footprint (QUESTION in the mail).
+- The game's lanes are far wider and longer than the approved fixtures (the cards' own sizes): a Breaker
+  Charge's lane leaves the window, so its far end is not seen.
+- On a sector with a hole (Quake Stomp) the two grown side strips wear the fill and not the brightening.
+- On the palest floor (land 8) the filled part and the part not yet filled differ little, and the
+  brightening behind the head is hardly seen; the head reads by its crimson surround, not by its pale line.
+- A mark is painted over the boss's ring where they cross (the scene lays `hazard` after `arena`).
+
+### NOT DONE
+
+- The overlap order of marks (`mark_draw_order`) and the wash's cap of two: the scene lays the items; a
+  painter sees one item.
+- The release flash, and a lane cleared behind the body that runs it: the seam gives no age of a live mark.
+- The live settings (`Highlight enemy attacks`, the palette) reach no painter: the plan's start is painted.
+- Way A fronts (FX6-2, FX6-4, FX6-6, FX6-8): Way B is built (the picked way of MARKS 1).
+- The gold cue of an elite that leaves: it is laid by the scene over a painted body
+  (src/scenes/level/table.ts, `enemyMarks`), on the row `enemy`, which is not Q6's. Nothing of mine paints
+  it; a row or a look for it is asked.
+- The bolt (FX6-1): a released shot is Q7's row `shot`; the level lays no ground mark for it.
+- The Stampede lane's arrow point.
+- The brightening of a round front is not measured off FX6-7 and FX6-9.
+- The digits and the health bar under src/world/ (the lead's mail of 3:45 AM MT, answer to F: "the marks'
+  painter (Q6), with Q8's pieces"): not begun. It waits on the rows' names (R12, SCENE 16 and 17) and on
+  Q8's pieces; it is the next rev after MARKS.
+- The stills are not made again on the tree that holds 1f6cef35 (the marks' steps are equal on it).
+
+### Requests for kit/REQUESTS.md (one line each; sent to the lead)
+
+1. `warning`: a word in the look that tells an event's mark from a boss call's entry mark (today: a circle of
+   `rider_body_radius_L` is read as the entry mark).
+2. The scene lays hazards in `mark_draw_order` and holds the wash's cap of two (a painter sees one item).
+3. A live mark's age on the item (the release flash; a lane cleared behind the body that runs it).
+4. The live settings `highlight_enemy_attacks` and `danger_mark_palette` reach the painters.
+5. The paint's numbers by name in src/data (the PICKS 1 to 7 above are prose of the plan today).
+6. `DYNAMIC_SHAPES_KEPT = 96` in src/scenes/level/view.ts: a ring's or a shockwave's fill makes a shape a
+   step of its inner share; say if 96 is a budget of the scene's.
+7. The marks are laid in the world's layer under the bodies; "after the light" (kit/03 l.149) is the scene's
+   layer order: say that no grade dims the rows `hazard`, `warning`, `arena`, `ring`.
+8. `npm run view` calls `install()` (today a dev page of mine does).
+9. The camera: a lane longer than the window leaves it (the Breaker Charge on every window; on the upright
+   phone the boss himself is off the window at step 38916).
+10. The gold cue of an elite that leaves: a row or a look of its own, if Q6 is to paint it.
+11. `npm run marks` measures no mark against its floor; `dev/screen.py` does, on two stills. If the lead
+    wants it as a script of package.json, it is one line there.
+
+### PICKS added since MARKS 1 (all in `src/world/marks/numbers.ts`)
+
+10. The fill of a front at 0.32 (kit/00-README.md l.46; the measure of FX6-3 above); 0.82 kept, not in use.
+11. The brightening: reach 0.22 x 3.20 L on a lane, 0.22 of the head's radius on a round front, 0.5 at the
+    head, 8 steps (kit/00-README.md l.46; the measure of FX6-3).
+12. The outer edge #CE1441 on the palette `default` (kit/00-README.md l.46; the measure of FX6-3).
+13. Square ends of a lane (kit/00-README.md l.46; FX6-3 and FX6-5).
+14. A ring's head crosses its band by the tell's share (GAME-PLAN-settings.md l.136, the shockwave's law
+    held on the band).
+
 
 ## MARKS 1 (Dec 3, 2026, about 3:05 AM MT; holds main d8ad8b5b)
 
