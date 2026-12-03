@@ -47,6 +47,13 @@ PIECES = {
     # `button.small.gold`). The lead's word of Dec 3, 2026, 6:36 AM MT: "take 2 laid smaller, as a piece with a
     # clear margin so the layout's 38 px gives the banish's line; layout untouched".
     'icon.close.png': {'take': 'original/takes/icon_close_t2.png', 'square': True, 'line_of': 'original/redraw/icon.banish.png'},
+    # Pause's three (src/ui/layouts/pause/pause_build_computer.json: `icon.resume` on RESUME, `icon.restart` on
+    # RESTART, `icon.quit` on LEAVE). Take 1 of each, kept as pieces at the kit's icon size by the lead's word
+    # of Dec 3, 2026, 8:56 AM MT, NOT APPROVED (the faults: binds.json and RECIPE.md). Each stands as the tool
+    # drew it: no turn, cut to its drawn box, reduced once to the kit's icon height.
+    'icon.resume.png': {'take': 'original/takes/icon_resume_t1.png'},
+    'icon.restart.png': {'take': 'original/takes/icon_restart_t1.png'},
+    'icon.quit.png': {'take': 'original/takes/icon_quit_t1.png'},
 }
 
 

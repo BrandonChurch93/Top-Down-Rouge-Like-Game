@@ -9,7 +9,8 @@
     "level_up",
     "chest",
     "victory",
-    "defeat"
+    "defeat",
+    "pause"
   ],
   "fonts": {
     "display": {
@@ -22,6 +23,54 @@
     }
   },
   "rows": {
+    "badge": {
+      "states": {
+        "gold": "badge.gold",
+        "iron": "badge.iron"
+      },
+      "default_state": "iron",
+      "placeholder": true
+    },
+    "badge.gold": {
+      "kind": "plate",
+      "size": [
+        652,
+        72
+      ],
+      "caps": [
+        44,
+        86
+      ],
+      "run": 522,
+      "status": "not judged",
+      "clear_from": [
+        29,
+        29
+      ],
+      "source": "references/kit/parts/redraw/badge.gold.png",
+      "original": "original/redraw/badge.gold.png",
+      "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987"
+    },
+    "badge.iron": {
+      "kind": "plate",
+      "size": [
+        583,
+        72
+      ],
+      "caps": [
+        50,
+        50
+      ],
+      "run": 483,
+      "status": "not judged",
+      "clear_from": [
+        32,
+        31
+      ],
+      "source": "references/kit/parts/redraw/badge.iron.png",
+      "original": "original/redraw/badge.iron.png",
+      "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
+    },
     "bar.boss.notch": {
       "kind": "piece",
       "size": [
@@ -70,6 +119,14 @@
       "gloss_h": 0.28,
       "gloss_at": 0.37,
       "gloss_strength": 1,
+      "by_code": true,
+      "status": "not judged"
+    },
+    "bar.fill.gold": {
+      "kind": "ramp",
+      "top": "#F6AD35",
+      "bottom": "#D18019",
+      "gloss": "#FFDE78",
       "by_code": true,
       "status": "not judged"
     },
@@ -212,6 +269,26 @@
       "original": "original/redraw/button.disabled.plate.png",
       "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7"
     },
+    "button.dock": {
+      "kind": "plate",
+      "size": [
+        1112,
+        240
+      ],
+      "caps": [
+        155,
+        120
+      ],
+      "run": 837,
+      "status": "not judged",
+      "clear_from": [
+        29,
+        29
+      ],
+      "source": "references/kit/parts/redraw/button.dock.normal.png",
+      "original": "original/redraw/button.dock.normal.png",
+      "sha256": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594"
+    },
     "button.gold": {
       "kind": "plate",
       "effect": "glow_gold",
@@ -240,6 +317,34 @@
       "source": "references/kit/parts/redraw/button.gold.normal.png",
       "original": "original/redraw/button.gold.normal.png",
       "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab"
+    },
+    "button.iconbox": {
+      "kind": "frame",
+      "slice_pt": 10,
+      "floor_fill": "#17130f",
+      "effect": "plate_shadow",
+      "fixed": true,
+      "floor_inset_pt": 5,
+      "inner_shadow_pt": 9,
+      "size": [
+        192,
+        192
+      ],
+      "slice": {
+        "left": 36,
+        "top": 36,
+        "right": 36,
+        "bottom": 36
+      },
+      "run": [
+        120,
+        120
+      ],
+      "status": "not judged",
+      "middle": "own",
+      "source": "references/kit/parts/redraw/button.iconbox.box.png",
+      "original": "original/redraw/button.iconbox.box.png",
+      "sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6"
     },
     "button.iconbox.pause": {
       "kind": "frame",
@@ -357,6 +462,17 @@
       "painted_as": "disabled",
       "status": "not judged"
     },
+    "cap.bumper": {
+      "kind": "piece",
+      "size": [
+        436,
+        206
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/cap.bumper.cap.webp",
+      "original": "original/cap.bumper.cap.webp",
+      "sha256": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b"
+    },
     "card.frame.dark": {
       "kind": "frame",
       "slice_pt": 5.04,
@@ -408,6 +524,56 @@
       "original": "original/redraw/card.frame.default.frame.png",
       "sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578"
     },
+    "chip": {
+      "states": {
+        "selected": "chip.selected",
+        "unselected": "chip.unselected"
+      },
+      "default_state": "unselected",
+      "placeholder": true
+    },
+    "chip.selected": {
+      "kind": "plate",
+      "effect": "glow_gold_soft",
+      "label": "dark",
+      "size": [
+        655,
+        156
+      ],
+      "caps": [
+        41,
+        42
+      ],
+      "run": 572,
+      "status": "not judged",
+      "clear_from": [
+        24,
+        25
+      ],
+      "source": "references/kit/parts/redraw/chip.selected.png",
+      "original": "original/redraw/chip.selected.png",
+      "sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f"
+    },
+    "chip.unselected": {
+      "kind": "plate",
+      "size": [
+        652,
+        156
+      ],
+      "caps": [
+        38,
+        32
+      ],
+      "run": 582,
+      "status": "not judged",
+      "clear_from": [
+        24,
+        24
+      ],
+      "source": "references/kit/parts/redraw/chip.unselected.png",
+      "original": "original/redraw/chip.unselected.png",
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32"
+    },
     "divider": {
       "kind": "piece",
       "size": [
@@ -444,6 +610,18 @@
       "original": "original/floor.parchment.floor.webp",
       "sha256": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f"
     },
+    "frame.page.rails.t1": {
+      "kind": "piece",
+      "size": [
+        1499,
+        800
+      ],
+      "status": "fault",
+      "fault": "this file holds the four rails, from take 1 of the hybrid; it is laid only with redraw/frame.page.corners_t2.png; cap join: read by eye, not by dE; the hybrid of frame.page (RT5a t2 corners on RT5a t1 rails): take 2's four whole corner blocks laid over take 1's held rails; \"Build take 1 exact prior held rails (held original compositor run rules and F5 scales, no new mirror or stretch). Build take 2 exact F5 whole corners with its own source caps. Copy four whole take 2 output rectangles over take 1. Preserve original transparent face. Pillow RGBA LANCZOS. Boxes half-open, art only.\" (MEASURED by knight_builder_a, r6/kit/redraw/cut_only/frame.page RT5a hybrid cut only.tar (sha256 94b1c68550b0213e), CUT FACTS.json (sha256 1280ec77a2c49832), extracted to out/pab53/land_r3/from_cut_only/RT5a_hybrid); which parts come from which take: the four corner blocks (TL, TR, BL, BR) from take 2 (redraw/frame.page.corners_t2.png, take 2's own caps 60 px native); the four rails T, B, L, R from take 1 (redraw/frame.page.rails_t1.png, take 1's cap guard 69 px native, its held compositor run rules and F5 scales); the face is take 1's transparent face (CUT FACTS); the lays: JR13-001 1920 x 1080 px: take 2 scale 0.7, output caps 42 px, take 1 scale 0.6125; JR13-019 2048 x 1536 px: take 2 scale 1.0, output caps 60 px, take 1 scale 0.875; take 1's iron, T/B/L/R: 1920 x 1080 px 7.86/7.86/7.14/7.14 pt; 2048 x 1536 px 8/8/8/7.5 pt (MEASURED by knight_builder_a, CUT FACTS iron_TBLR_pt; the cutter's words: \"Iron T/B/L/R: computer 7.86/7.86/7.14/7.14 pt; iPad 8/8/8/7.5 pt\"); the corner meetings, step CIE76 dE median at the shared depth for the two meetings of each side (peak in brackets): 1920 x 1080 px: T 13.87 (peak 39.14)/22.19 (peak 32.51); B 14.56 (peak 57.78)/14.57 (peak 55.07); L 11.64 (peak 47.10)/40.50 (peak 59.17); R 10.67 (peak 52.28)/37.48 (peak 51.99); 2048 x 1536 px: T 11.72 (peak 49.06)/19.73 (peak 43.88); B 11.66 (peak 62.01)/13.70 (peak 59.20); L 13.84 (peak 50.21)/41.58 (peak 60.31); R 12.20 (peak 52.05)/37.61 (peak 58.59); the rail's edge offset from the block it meets, outer/inner: 1920 x 1080 px 0/-23 px; 2048 x 1536 px 0/-32 px (MEASURED by knight_builder_a; \"these are diagnostics, not automatic verdicts\", CUT FACTS); JR13 (a reading, not a pass): JR13-001 1920 x 1080 px: join does not show, rivet or blotch does not show (one unsure); rivet or blotch: unsure \"top edge: faint purplish ticks above rail, about 860 to 1160 px\"; JR13-019 2048 x 1536 px: join does not show, rivet or blotch does not show; rivet or blotch: unsure \"top edge: specks and magenta flecks above rail, about 965 px in\"; the readers' free words: \"Corner plates with studs; rails plain.\"; \"faint pink and dark flecks along top edge above top rail\"; \"Dark specks sit above the top rail along most of its length.\"; \"dark and pink flecks along top edge above top rail\" (r6/kit/redraw/ledger_in/JR13-cards-sizes.tsv, sha256 a45a5d52591ffd97, JR13-RESULT-states.tsv, sha256 788133242aa150b3, and JR13-words-to-measure.tsv, sha256 8edd6a821bfcd03e; JR13 scored (STATED by root, PAB-REDRAW-21)); it is clear at 1920 x 1080 and 2048 x 1536 px and stands at both uses (root, PAB-REDRAW-21); the hybrid as filed is final (root, PAB-REDRAW-22); the readers' flecks above the top rail (JR13-001, JR13-019), MEASURED by knight_builder_a (r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5): they lie in the rail's own first row (y 0, the outside-facing alpha 128+ row inside the registered paint and guide edge), a dark purple tint: at 1920 x 1080 px 30 tinted and 42 darker px over art x 844 to 1144; at 2048 x 1536 px 9 px near x 949 (art x 944 to 954); the gutter above the art is flat (0 and 0 px differ from the card backdrop); 0 px removed at either size; the cutter's words: \"Dark/purplish traces coincide with the continuous alpha128+ outside-facing rail row y=0, inside the registered paint/guide edge. No floating pixel found above this line. Possible dark key contamination on source edge, not an exterior island. Note as edge fault; remove zero pixels.\"; take 2 alone (redraw/frame.page.corners_t2.png laid whole) shows its joins at both sizes in JR13 (JR13-016 1920 x 1080 px: join shows, rivet or blotch does not show; JR13-020 2048 x 1536 px: join shows, rivet or blotch does not show) and is the fallback; Project Planner, 9:37 AM MT: \"No further call.\" (STATED by root, PAB-REDRAW-21); the cutter's tests: take 1 (CUTTER-BINS-P5.tsv line 71, sha256 11f34dc9cfe0c868): fault \"none in the cutter's bins. Reading to carry: at the tile joins the endpoint-window difference T/B/L/R is 4.244/1.424/3.541/2.822 dE (whole-tile thirds max 1.607), so the top and left repeats may not be called fold-free from averages; local profiles narrow the clean right rail to X97 to 443\"; take 2 (r6/kit/redraw/ledger_in/RT5a_t2 MEASURED by the cutter.json, sha256 71c0eea9a755a534): T2 pass, T4 rail thirds T/B/L/R 0.66/0.51/1.93/2.20 dE against the 3.0 gate (pass/pass/pass/pass), T6 pass; by the ledger's rule from the cutter's tests, not the reading: fault from revision 10 (root, PAB-REDRAW-22): the cutter's sheet now names one, an outer rail-edge fault with the counts above; take 1's iron measure is written on this row as Project Planner said (STATED by root, PAB-REDRAW-22); in revision 9 it was not judged; the corner-meeting measures stay diagnostics, not verdicts; mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F072), 7 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 2c0a62016acc92b8bbe1f2e846b7fd71b63d01483705e27badc99531d97d146b, 160,078 B, md5 f18cff91f015a51edc913bdaa46de47b; the mended file md5 4f1ed568fa22d7c3f465e1aef94a442c; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+      "source": "references/kit/parts/redraw/frame.page.rails_t1.png",
+      "original": "original/redraw/frame.page.rails_t1.png",
+      "sha256": "cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7"
+    },
     "frame.ready": {
       "kind": "piece",
       "effect": "glow_gold",
@@ -456,6 +634,27 @@
       "source": "references/kit/parts/frame.ready.frame.webp",
       "original": "original/frame.ready.frame.webp",
       "sha256": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86"
+    },
+    "header.bar": {
+      "kind": "plate",
+      "size": [
+        1363,
+        216
+      ],
+      "caps": [
+        54,
+        54
+      ],
+      "run": 1255,
+      "status": "fault",
+      "clear_from": [
+        18,
+        18
+      ],
+      "fault": "fault: T 9.247 / B 7.696 dE in adjacent 36 px bevel windows, matching visible patches (MEASURED by knight_builder_a, CUT FACTS.json, \"fault-marked witness, not approved\"); cap join: read by eye, not by dE; read blind in JR8 at JR8-024 393 x 72 pt (1179 x 216 px), the unchanged 1:1 lay at the largest held size: no join seen (r6/kit/redraw/ledger_in/JR8-cards-sizes.tsv, sha256 bb628588aed62298; a reading at that size, not a pass); lands marked \"fault\" with the reading written on it (Project Planner, answer 10; root, PAB-REDRAW-12); JR14 read take 6 (R2.8c_t6): by way 3 it shows at all four uses, and as painted at 1179 x 216 px it shows (one \"yes\" of three counting readers): JR14-002 2048 x 192 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 65 px from ends\", unsure \"face texture changes about 62 px in from left and right ends\", yes \"face: grain stops in straight line about 62 px from each end\"; JR14-004 1179 x 216 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 70 px from ends\", unsure \"face texture changes about 70 px in from left and right ends\", yes \"face: grain stops in straight line about 70 px from each end\"; JR14-009 1920 x 128 px: join shows, rivet or blotch not judged (fewer than two counting seats left after the set-aside); join: yes \"face and rails, sharp vertical joins 50 px from ends\", unsure \"face: faint grain edge about 45 px in from each end\"; JR14-013 2556 x 156 px: join shows, rivet or blotch does not show; join: yes \"face and rails, sharp vertical joins 55 px from ends\", unsure \"face texture changes about 55 px in from left and right ends\", yes \"face: grain stops in straight line about 52 px from each end\"; JR14-014 1179 x 216 px: join shows, rivet or blotch does not show (one unsure); join: yes \"face, faint vertical joins 70 px from left and right ends\"; rivet or blotch: unsure \"top rail: small pale flecks about 368 and 935 px from left\" (r6/kit/redraw/ledger_in/JR14-cards-sizes.tsv, sha256 3b604479f1e4ee96, JR14-RESULT-states.tsv, sha256 067baf82e85980bb, and JR14-words-to-measure.tsv, sha256 e03e72e866eb8004; JR14 scored (STATED by root, PAB-REDRAW-21)); take 6 stands at no use and nothing of it lands; \"take 3 stays shown with its fault\" (STATED Project Planner proposal, 8:15 AM MT, H1) (root, PAB-REDRAW-21); nothing lands and no further lay is coming (root, PAB-REDRAW-22); the cutter's answer to root's pick 288 question, word for word: \"No, not at all four uses as written. An end-to-end face median is possible, but the contiguous painted rail runs fall short by 1,656.67 px at 2556×156, 941.13 px at 2048×192 and 1,182.09 px at 1920×128; preserving those rails and bevels as painted would require stretching, repeating or rebuilding them. The 1179×216 painted stock alone has enough reach.\" (STATED by root, PAB-REDRAW-22); on the as-painted card at 1179 x 216 px where the reader pointed (art x 54 and 1125), a step between neighbouring columns, adjacent CIE76 dE median at x 54 / x 1125: face 1.69 / 1.54 (six px either side 1.00/0.99 / 1.02/0.99); top rail 2.69 / 1.98; bottom rail 2.24 / 4.08 (MEASURED by knight_builder_a, r6/kit/redraw/ledger_in/JR13 JR14 reader words MEASURED by the cutter.json, sha256 a4fd62c9f5ae5dc5); header.bar's widest boxes, MEASURED by Project Planner (part header.plate): computer 1824 x 128 px; iPad 976 x 96 pt = 1952 x 192 px; sideways phone 734 x 52 pt = 2202 x 156 px; upright phone 361 x 72 pt = 1083 x 216 px; his words: \"If take 6 does not hold at the four widest boxes, take 3 stays as landed with its fault on its row; no further call for it.\" (STATED Project Planner proposal, 10:09 AM MT (whole, word for word, at the foot of r6/pp/in/mail_pp_dec1_1041.txt)); the cutter, MEASURED: \"confirmed all three shortages using the same two whole, pixel-rounded caps: sideways 2202×156 short 1,302.67 px; iPad 1952×192 short 845.13 px; computer 1824×128 short 1,086.09 px. Upright 1083×216: no, the uncut stock scales to 1,245.54 px across; two 54 px caps leave 975 px for a 1,137.23 px painted run, so 162.23 px must come out of the run. No lay or card.\" (knight_builder_a, word for word in r6/kit/redraw/inbox/x_mail_dec1/MAIL-1040AM-on.txt; STATED by root, PAB-REDRAW-25); so take 6 holds at none of the four boxes; take 3 stays as landed with its fault on this row; no further call (root, PAB-REDRAW-25); Project Planner: \"header.bar's arithmetic: agreed as you write it.\"; his correction: \"the uses 140, 104, 80 and 64 high that I listed there under the same part name are the plate of a head inside a panel (entry 2.10, header.plate), not the page's header (entry 2.8, header.bar). The four widest boxes are 2.8's, as you took them.\" (STATED Project Planner proposal, 10:41 AM MT (r6/pp/in/mail_pp_dec1_1041.txt)); mended by code by painter_ab (PAB-REDRAW-32, Redraw Mend 2): on 1 line position read as the key's line (F073), 103 px cleared to (0, 0, 0, 0), nothing painted, 0 px differ outside those lines (MEASURED), on Project Planner's word of 5:50 PM MT, Dec 1 (his, not Brandon's); the pre-mend file: sha256 576f6fe68fb7dac6367354c5d60b1b977e13cf80c2a0fb2ad647f229bbaded14, 313,358 B, md5 43dc5eea8fe04f9081e2e4e5b7b6a482; the mended file md5 128faee6ee68ba332835372e2e102cf7; the cutter's readings on this row were taken on the pre-mend file and are not taken again; painted on Project Planner's redraw order of Nov 30; not approved by Brandon.",
+      "source": "references/kit/parts/redraw/header.bar.bar.png",
+      "original": "original/redraw/header.bar.bar.png",
+      "sha256": "935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4"
     },
     "header.plate": {
       "kind": "plate",
@@ -478,6 +677,116 @@
       "original": "original/redraw/header.plate.plate.png",
       "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2"
     },
+    "icon.achievement.all_six_ablaze": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.all_six_ablaze.png",
+      "original": "original/redraw/icon.achievement.all_six_ablaze.png",
+      "sha256": "132db5a715c3fa0f08526ba98f958aede8a952822eb2b30792d70dd437d6e70b"
+    },
+    "icon.achievement.bound_in_union": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.bound_in_union.png",
+      "original": "original/redraw/icon.achievement.bound_in_union.png",
+      "sha256": "e82636c5d912df1999259187fd9341381b9d97a3e9b32738c96dc2eed8978277"
+    },
+    "icon.achievement.dawnbringer": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.dawnbringer.png",
+      "original": "original/redraw/icon.achievement.dawnbringer.png",
+      "sha256": "5eb18688dd8db2ef02c1b58cf88618b38762a34bd92aa2d394dfc3a3176d61e1"
+    },
+    "icon.achievement.forge_master": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.forge_master.png",
+      "original": "original/redraw/icon.achievement.forge_master.png",
+      "sha256": "7f9e5a47eda6894dd98999fb834093bfa806f4bbed267cc73aadbc66230408db"
+    },
+    "icon.achievement.keeper_of_the_bestiary": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.keeper_of_the_bestiary.png",
+      "original": "original/redraw/icon.achievement.keeper_of_the_bestiary.png",
+      "sha256": "ec3311fa125e6930d9b464650205d0b105b4a137ac1318d520c5f01916c77e2c"
+    },
+    "icon.achievement.rider_of_every_beast": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.rider_of_every_beast.png",
+      "original": "original/redraw/icon.achievement.rider_of_every_beast.png",
+      "sha256": "e491e378ed034e0e643371dc737a54ef0e768b45e663039ad04bc4afdbbd7ae8"
+    },
+    "icon.achievement.slayer_of_hosts": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.slayer_of_hosts.png",
+      "original": "original/redraw/icon.achievement.slayer_of_hosts.png",
+      "sha256": "664a2152b0cd3e63dcee84dbd7316c5a1eacdde05b2236368697bd36ef4cbc3a"
+    },
+    "icon.achievement.unbroken_oath": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.unbroken_oath.png",
+      "original": "original/redraw/icon.achievement.unbroken_oath.png",
+      "sha256": "326b7deceef2eb1581c2da17693d8792bb9fcf25271c0fbadaeab478e60a46ac"
+    },
+    "icon.achievement.unscathed": {
+      "kind": "piece",
+      "size": [
+        228,
+        228
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.achievement.unscathed.png",
+      "original": "original/redraw/icon.achievement.unscathed.png",
+      "sha256": "c960db302346df4fa5ba994c96ea1302a3d182ec546cbdc86593c9cf46973988"
+    },
+    "icon.back": {
+      "kind": "piece",
+      "size": [
+        107,
+        72
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.back.png",
+      "original": "original/redraw/icon.back.png",
+      "sha256": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974"
+    },
     "icon.banish": {
       "kind": "piece",
       "size": [
@@ -494,6 +803,17 @@
       "ink": "#f4ecd8",
       "by_code": true
     },
+    "icon.book": {
+      "kind": "piece",
+      "size": [
+        141,
+        88
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.book.png",
+      "original": "original/redraw/icon.book.png",
+      "sha256": "d4a5194444169af87b5680535733fa5b907b55a4469630353b9faa9c225e4fb4"
+    },
     "icon.boss_skull": {
       "kind": "piece",
       "status": "not judged",
@@ -506,6 +826,17 @@
       ],
       "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
     },
+    "icon.castle": {
+      "kind": "piece",
+      "size": [
+        45,
+        39
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.menu.castle.png",
+      "original": "original/redraw/icon.menu.castle.png",
+      "sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1"
+    },
     "icon.coin": {
       "kind": "piece",
       "size": [
@@ -516,6 +847,127 @@
       "source": "references/kit/parts/redraw/icon.coin_stack.png",
       "original": "original/redraw/icon.coin_stack.png",
       "sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d"
+    },
+    "icon.controller_lost": {
+      "kind": "piece",
+      "size": [
+        253,
+        165
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.controller_lost.png",
+      "original": "original/redraw/icon.controller_lost.png",
+      "sha256": "8743182fc33acc3ff620821cbe6b9b293e65f59ab67110e194fa232ad5b2a40f"
+    },
+    "icon.crossed_swords": {
+      "kind": "piece",
+      "size": [
+        45,
+        42
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.menu.crossed_swords.png",
+      "original": "original/redraw/icon.menu.crossed_swords.png",
+      "sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634"
+    },
+    "icon.crown": {
+      "kind": "piece",
+      "size": [
+        36,
+        23
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.crown.crown_t1.png",
+      "original": "original/redraw/icon.crown.crown_t1.png",
+      "sha256": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1"
+    },
+    "icon.element.blight": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.blight.png",
+      "original": "original/redraw/icon.element.blight.png",
+      "sha256": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8"
+    },
+    "icon.element.fire": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.fire.png",
+      "original": "original/redraw/icon.element.fire.png",
+      "sha256": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766"
+    },
+    "icon.element.frost": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.frost.png",
+      "original": "original/redraw/icon.element.frost.png",
+      "sha256": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e"
+    },
+    "icon.element.holy": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.holy.png",
+      "original": "original/redraw/icon.element.holy.png",
+      "sha256": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48"
+    },
+    "icon.element.steel": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.steel.png",
+      "original": "original/redraw/icon.element.steel.png",
+      "sha256": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384"
+    },
+    "icon.element.storm": {
+      "kind": "piece",
+      "size": [
+        186,
+        186
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.element.storm.png",
+      "original": "original/redraw/icon.element.storm.png",
+      "sha256": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294"
+    },
+    "icon.gear": {
+      "kind": "piece",
+      "size": [
+        106,
+        108
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.gear.png",
+      "original": "original/redraw/icon.gear.png",
+      "sha256": "773b394dc59034e0a2d040a33d54517b89e46fbc419b1e0840787d0725cf307a"
+    },
+    "icon.hits_taken": {
+      "kind": "piece",
+      "size": [
+        33,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.hits_taken.png",
+      "original": "original/redraw/icon.stat.hits_taken.png",
+      "sha256": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905"
     },
     "icon.hold": {
       "kind": "piece",
@@ -533,6 +985,17 @@
       "ink": "#f4ecd8",
       "by_code": true
     },
+    "icon.horse.gold": {
+      "kind": "piece",
+      "size": [
+        123,
+        117
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.horse.gold.png",
+      "original": "original/redraw/icon.horse.gold.png",
+      "sha256": "b413dbe5cd72d3c01aa3c0d2e4e9d6058227c34a261efe5802057b8028268402"
+    },
     "icon.horseshoe": {
       "kind": "piece",
       "size": [
@@ -549,6 +1012,50 @@
       "ink": "#070100",
       "by_code": true
     },
+    "icon.land_badge.flame": {
+      "kind": "piece",
+      "size": [
+        71,
+        72
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.land_badge.flame.png",
+      "original": "original/redraw/icon.land_badge.flame.png",
+      "sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8"
+    },
+    "icon.land_badge.tower": {
+      "kind": "piece",
+      "size": [
+        70,
+        72
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.land_badge.tower.png",
+      "original": "original/redraw/icon.land_badge.tower.png",
+      "sha256": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380"
+    },
+    "icon.laurel_padlock": {
+      "kind": "piece",
+      "size": [
+        210,
+        77
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.laurel_padlock.png",
+      "original": "original/redraw/icon.laurel_padlock.png",
+      "sha256": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9"
+    },
+    "icon.padlock": {
+      "kind": "piece",
+      "size": [
+        180,
+        232
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.padlock.png",
+      "original": "original/redraw/icon.padlock.png",
+      "sha256": "b9662a1c49b64b9fc38e049a7240145225954c8dbcaead708262c6134f377b42"
+    },
     "icon.pause": {
       "kind": "piece",
       "size": [
@@ -559,6 +1066,19 @@
       "source": "references/kit/parts/redraw/icon.pause.png",
       "original": "original/redraw/icon.pause.png",
       "sha256": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d"
+    },
+    "icon.quit": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.quit is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear and icon.back passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its door and its arrow's shaft are lighter than the body of the kit's icon.gear, its arrowhead is small, and it is narrower than the gear. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "original": "pieces/icon.quit.png",
+      "take": "original/takes/icon_quit_t1.png",
+      "take_sha256": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
+      "size": [
+        74,
+        75
+      ],
+      "sha256": "cbf462b2d02459f19534d115633d23ca8c27722def5926c6fda84ec4228874b3"
     },
     "icon.reroll": {
       "kind": "piece",
@@ -575,6 +1095,65 @@
       "copy_of": "icon.reroll",
       "ink": "#f4ecd8",
       "by_code": true
+    },
+    "icon.restart": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.restart is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear, icon.back and icon.turn passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its ring's band is lighter than the body of the kit's icon.gear, which stands on the same iron plate between it and the quit mark; and it is the mirror of the kit's icon.turn: the two must never share a screen (the lead's eye). The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "original": "pieces/icon.restart.png",
+      "take": "original/takes/icon_restart_t1.png",
+      "take_sha256": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
+      "size": [
+        69,
+        75
+      ],
+      "sha256": "fc3bd709a26d567b371087d5d0ac7501a2d3d34785e9a7ae1b446375e0ab9fc4"
+    },
+    "icon.resume": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.resume is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.banish, icon.hold and icon.reroll passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its line is the dark line of the kit's icon.banish and icon.hold and reads light beside the heavy word of the gold button. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "original": "pieces/icon.resume.png",
+      "take": "original/takes/icon_resume_t1.png",
+      "take_sha256": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
+      "size": [
+        64,
+        75
+      ],
+      "sha256": "ead2145872bd8482030dfa54f84c5a58d176c011cee9f62848ba3c038fe69079"
+    },
+    "icon.single.card_pair": {
+      "kind": "piece",
+      "size": [
+        48,
+        45
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.single.card_pair.png",
+      "original": "original/redraw/icon.single.card_pair.png",
+      "sha256": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991"
+    },
+    "icon.single.chest": {
+      "kind": "piece",
+      "size": [
+        48,
+        37
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.single.chest.png",
+      "original": "original/redraw/icon.single.chest.png",
+      "sha256": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e"
+    },
+    "icon.single.winged_heart": {
+      "kind": "piece",
+      "size": [
+        48,
+        34
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.single.winged_heart.png",
+      "original": "original/redraw/icon.single.winged_heart.png",
+      "sha256": "3a47429381766673c16c17d77b2f073946972b62409ad1d45a0f58de482420b3"
     },
     "icon.skip": {
       "kind": "piece",
@@ -598,6 +1177,83 @@
       "original": "original/redraw/icon.skull.large.png",
       "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
     },
+    "icon.stat.area": {
+      "kind": "piece",
+      "size": [
+        36,
+        33
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.sun_ring.png",
+      "original": "original/redraw/icon.stat.sun_ring.png",
+      "sha256": "6466ec20f7e59cba93d12fcb48a123891f907ebaaf9542d57ecef53f28dbf95a"
+    },
+    "icon.stat.armour": {
+      "kind": "piece",
+      "size": [
+        31,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.shield.png",
+      "original": "original/redraw/icon.stat.shield.png",
+      "sha256": "5b9cb66a37e3dd0d4c83048ae38db1fe09fc704c4f3ef4ba2e3c7f9f59d19792"
+    },
+    "icon.stat.attack_speed": {
+      "kind": "piece",
+      "size": [
+        36,
+        34
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.crossed_swords.png",
+      "original": "original/redraw/icon.stat.crossed_swords.png",
+      "sha256": "52501905eecbc5e1bc8b849846f25c2ebce0dc05f30d74a3fde7d05af241fe8c"
+    },
+    "icon.stat.damage": {
+      "kind": "piece",
+      "size": [
+        36,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.sword.png",
+      "original": "original/redraw/icon.stat.sword.png",
+      "sha256": "4c1b5ce3770c5fce1f9ceceb406b99aa9e1f3012a4c77c1ec1c65bc22aec5f12"
+    },
+    "icon.stat.gold": {
+      "kind": "piece",
+      "size": [
+        33,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.pouch.png",
+      "original": "original/redraw/icon.stat.pouch.png",
+      "sha256": "06a45d0fc1824235890c0501e44ec8fbdd557f6f366b028b9ff925599d425339"
+    },
+    "icon.stat.healing": {
+      "kind": "piece",
+      "size": [
+        36,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.leaf_drop.png",
+      "original": "original/redraw/icon.stat.leaf_drop.png",
+      "sha256": "eb53315e04d28ff965d4988ceec53c7ab3898b7e3f26cab191995d6027cdf5dc"
+    },
+    "icon.stat.health": {
+      "kind": "piece",
+      "size": [
+        36,
+        33
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.heart.png",
+      "original": "original/redraw/icon.stat.heart.png",
+      "sha256": "5d6c0c9e38d1d4b920e403bd52b26e94e549b0d9269fc5f820e0156513f2e69c"
+    },
     "icon.stat.hourglass": {
       "kind": "piece",
       "size": [
@@ -620,6 +1276,77 @@
       "original": "original/redraw/icon.level_star.png",
       "sha256": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9"
     },
+    "icon.stat.mount_speed": {
+      "kind": "piece",
+      "size": [
+        36,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.horseshoe.png",
+      "original": "original/redraw/icon.stat.horseshoe.png",
+      "sha256": "f0a469c5ba56c609c59711daeef4ad083f5383418db90e03e155d44c264e882c"
+    },
+    "icon.stat.pickup": {
+      "kind": "piece",
+      "size": [
+        35,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.magnet.png",
+      "original": "original/redraw/icon.stat.magnet.png",
+      "sha256": "0bbcff783bb373accca84669c816a2bf8069ba09388a6c1bd6458dcbf8a388ba"
+    },
+    "icon.stat.xp": {
+      "kind": "piece",
+      "size": [
+        36,
+        36
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.stat.blue_gem.png",
+      "original": "original/redraw/icon.stat.blue_gem.png",
+      "sha256": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c"
+    },
+    "icon.tick": {
+      "kind": "piece",
+      "size": [
+        73,
+        66
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.tick.png",
+      "original": "original/redraw/icon.tick.png",
+      "sha256": "53d433da5dfac19f5913778c877cbcae130736c24e7b43f0da57312ebe2daeca"
+    },
+    "icon.tick.dark": {
+      "copy_of": "icon.tick",
+      "ink": "#0c0906",
+      "by_code": true
+    },
+    "icon.turn_left": {
+      "kind": "piece",
+      "size": [
+        76,
+        90
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.turn.png",
+      "original": "original/redraw/icon.turn.png",
+      "sha256": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6"
+    },
+    "icon.warning": {
+      "kind": "piece",
+      "size": [
+        99,
+        86
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/icon.warning.png",
+      "original": "original/redraw/icon.warning.png",
+      "sha256": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615"
+    },
     "key.square": {
       "kind": "piece",
       "size": [
@@ -630,6 +1357,26 @@
       "source": "references/kit/parts/key.square.cap.webp",
       "original": "original/key.square.cap.webp",
       "sha256": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6"
+    },
+    "key.wide": {
+      "kind": "plate",
+      "size": [
+        924,
+        211
+      ],
+      "caps": [
+        66,
+        66
+      ],
+      "run": 792,
+      "status": "passed",
+      "clear_from": [
+        21,
+        20
+      ],
+      "source": "references/kit/parts/key.wide.cap.webp",
+      "original": "original/key.wide.cap.webp",
+      "sha256": "1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf"
     },
     "marker.chest": {
       "kind": "piece",
@@ -642,6 +1389,27 @@
       "original": "original/redraw/marker.chest.plate.png",
       "sha256": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6"
     },
+    "medallion.element": {
+      "kind": "piece",
+      "size": [
+        118,
+        120
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/medallion.element.medallion.png",
+      "original": "original/redraw/medallion.element.medallion.png",
+      "sha256": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5"
+    },
+    "node": {
+      "states": {
+        "cleared": "node.cleared",
+        "current": "node.current",
+        "locked": "node.locked",
+        "open": "node.open"
+      },
+      "default_state": "open",
+      "placeholder": true
+    },
     "node.badge": {
       "kind": "piece",
       "size": [
@@ -652,6 +1420,54 @@
       "source": "references/kit/parts/node.badge.badge.webp",
       "original": "original/node.badge.badge.webp",
       "sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534"
+    },
+    "node.cleared": {
+      "kind": "piece",
+      "effect": "plate_shadow",
+      "size": [
+        352,
+        353
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/node.cleared.webp",
+      "original": "original/node.cleared.webp",
+      "sha256": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b"
+    },
+    "node.current": {
+      "kind": "piece",
+      "effect": "glow_gold",
+      "size": [
+        176,
+        183
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/node.current.node.png",
+      "original": "original/redraw/node.current.node.png",
+      "sha256": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03"
+    },
+    "node.locked": {
+      "kind": "piece",
+      "effect": "plate_shadow",
+      "size": [
+        352,
+        352
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/node.locked.webp",
+      "original": "original/node.locked.webp",
+      "sha256": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf"
+    },
+    "node.open": {
+      "kind": "piece",
+      "effect": "plate_shadow",
+      "size": [
+        350,
+        352
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/node.open.webp",
+      "original": "original/node.open.webp",
+      "sha256": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22"
     },
     "panel.crest": {
       "kind": "piece",
@@ -690,6 +1506,24 @@
       "source": "references/kit/parts/panel.frame.frame.webp",
       "original": "original/panel.frame.frame.webp",
       "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4"
+    },
+    "path.dash": {
+      "states": {
+        "travelled": "path.dash.travelled"
+      },
+      "default_state": "travelled",
+      "_note": "P2C-47 point 2 (Dec 1, 2026): state \"ahead\" has no picture of its own; it is the travelled dash through the filter of styles.json states \"ahead\"."
+    },
+    "path.dash.travelled": {
+      "kind": "piece",
+      "size": [
+        27,
+        11
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/path.dash.travelled.png",
+      "original": "original/redraw/path.dash.travelled.png",
+      "sha256": "d9b67de13d895cbb49678c48035356ecdb5b7c5cd8276f460db714e38a8657e2"
     },
     "pennant.victory": {
       "kind": "piece",
@@ -874,6 +1708,31 @@
       "original": "original/pips.star_filled.png",
       "sha256": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068"
     },
+    "plaque.land": {
+      "kind": "frame",
+      "effect_shadow": true,
+      "slice_pt": 9,
+      "band_pt": 4,
+      "size": [
+        1927,
+        681
+      ],
+      "slice": {
+        "left": 36,
+        "top": 36,
+        "right": 36,
+        "bottom": 36
+      },
+      "run": [
+        1855,
+        609
+      ],
+      "status": "not judged",
+      "middle": "own",
+      "source": "references/kit/parts/redraw/plaque.land.plaque.png",
+      "original": "original/redraw/plaque.land.plaque.png",
+      "sha256": "41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43"
+    },
     "plate.boss_name": {
       "kind": "plate",
       "size": [
@@ -893,6 +1752,17 @@
       "source": "references/kit/parts/redraw/plate.boss_name.png",
       "original": "original/redraw/plate.boss_name.png",
       "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+    },
+    "plate.lesson.stud": {
+      "kind": "piece",
+      "size": [
+        18,
+        18
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/plate.lesson.stud.png",
+      "original": "original/redraw/plate.lesson.stud.png",
+      "sha256": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b"
     },
     "plate.level": {
       "kind": "plate",
@@ -933,6 +1803,17 @@
       "source": "references/kit/parts/redraw/plate.note.plate.png",
       "original": "original/redraw/plate.note.plate.png",
       "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf"
+    },
+    "plate.notice.stud": {
+      "kind": "piece",
+      "size": [
+        9,
+        9
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/plate.notice.stud.png",
+      "original": "original/redraw/plate.notice.stud.png",
+      "sha256": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15"
     },
     "plate.row": {
       "kind": "frame",
@@ -979,6 +1860,38 @@
       "source": "references/kit/parts/plate.stat.plate.webp",
       "original": "original/plate.stat.plate.webp",
       "sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba"
+    },
+    "plate.wallet": {
+      "kind": "plate",
+      "size": [
+        585,
+        156
+      ],
+      "caps": [
+        54,
+        54
+      ],
+      "run": 477,
+      "status": "not judged",
+      "clear_from": [
+        48,
+        48
+      ],
+      "source": "references/kit/parts/redraw/plate.wallet.plate.png",
+      "original": "original/redraw/plate.wallet.plate.png",
+      "sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd"
+    },
+    "plinth": {
+      "kind": "piece",
+      "size": [
+        1712,
+        414
+      ],
+      "status": "not judged",
+      "stand": 0.308,
+      "source": "references/kit/parts/redraw/plinth.turning_t1.webp",
+      "original": "original/redraw/plinth.turning_t1.webp",
+      "sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0"
     },
     "seal": {
       "kind": "piece",
@@ -1140,6 +2053,58 @@
       "original": "original/redraw/strip.parchment.strip.png",
       "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4"
     },
+    "tab": {
+      "states": {
+        "selected": "tab.selected",
+        "unselected": "tab.unselected"
+      },
+      "default_state": "unselected",
+      "placeholder": true
+    },
+    "tab.selected": {
+      "kind": "plate",
+      "effect": "glow_gold_soft",
+      "effect_shadow": true,
+      "label": "dark",
+      "size": [
+        677,
+        192
+      ],
+      "caps": [
+        60,
+        64
+      ],
+      "run": 553,
+      "status": "not judged",
+      "clear_from": [
+        60,
+        64
+      ],
+      "source": "references/kit/parts/redraw/tab.selected.png",
+      "original": "original/redraw/tab.selected.png",
+      "sha256": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419"
+    },
+    "tab.unselected": {
+      "kind": "plate",
+      "effect_shadow": true,
+      "size": [
+        671,
+        192
+      ],
+      "caps": [
+        64,
+        64
+      ],
+      "run": 543,
+      "status": "not judged",
+      "clear_from": [
+        63,
+        60
+      ],
+      "source": "references/kit/parts/redraw/tab.unselected.png",
+      "original": "original/redraw/tab.unselected.png",
+      "sha256": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a"
+    },
     "timer.flourish": {
       "kind": "piece",
       "size": [
@@ -1228,6 +2193,52 @@
         75
       ],
       "sha256": "1cb2871f80dc1801ce3cafd06f1b0db2045b2b1d9c1bd9ca19988a8aa2d073a5"
+    },
+    "icon.arrow": {
+      "kind": "glyph",
+      "by_code": true,
+      "box": [
+        24,
+        24
+      ],
+      "strokes": [
+        {
+          "d": "M9.5 4.5 17 12l-7.5 7.5",
+          "width": 3
+        },
+        {
+          "d": "M16.5 12H4",
+          "width": 3
+        }
+      ],
+      "cap": "round",
+      "join": "round",
+      "ink": "the label's colour",
+      "glyph": "<path d='M9.5 4.5 17 12l-7.5 7.5' fill='none' stroke-width='3'/><path d='M16.5 12H4' fill='none' stroke-width='3'/>",
+      "record": "research/round7/compose/icons.json",
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13",
+      "status": "placeholder"
+    },
+    "icon.plus": {
+      "kind": "glyph",
+      "by_code": true,
+      "box": [
+        24,
+        24
+      ],
+      "strokes": [
+        {
+          "d": "M12 4.5v15M4.5 12h15",
+          "width": 3
+        }
+      ],
+      "cap": "round",
+      "join": "round",
+      "ink": "the label's colour",
+      "glyph": "<path d='M12 4.5v15M4.5 12h15' fill='none' stroke-width='3'/>",
+      "record": "research/round7/compose/icons.json",
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13",
+      "status": "placeholder"
     }
   }
 }
