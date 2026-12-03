@@ -6,7 +6,7 @@
 //
 // The chests never read the cards' folder: legality is ctx.modules.cards.legalRanks, a rank is
 // ctx.modules.cards.grant, a recipe is ctx.modules.weapons.readyRecipes and applyRecipe.
-import { gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
+import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
 import { takeId } from '../contract/index';
@@ -45,13 +45,11 @@ function oddsOf(name: SettingName): { count: number; points: number }[] {
  * The odds of a chest at its drop (exact-rules D1): chest_odds for an elite and an early middle boss,
  * boss_chest_odds_from_level5 for a later middle boss; Gambler's Bones moves points from the one-place chest
  * to the three-place and the five-place, so many points for each rank, under luck_chest_shift_cap (BALANCE-build.md l.60).
- * PICK (BALANCE.md l.1002): the level from which a middle boss uses its own odds is no setting of its own; it is
- * read from the end of the setting's name.
+ * The level from which a middle boss uses its own odds is the data's view bossChestOddsFromLevel()
+ * (ENEMIES-bosses.md l.184; the lead's ruling of Dec 2, 2026, 7:31 PM MT).
  */
 export function dropOdds(state: State, source: GroundChest['source']): { count: number; points: number }[] {
-  const from = /from_level(\d+)$/.exec(BOSS_ODDS);
-  if (!from) throw new Error(`The setting ${BOSS_ODDS} names no level`);
-  const odds = oddsOf(source === 'boss' && state.meta.level.level >= Number(from[1]) ? BOSS_ODDS : 'chest_odds');
+  const odds = oddsOf(source === 'boss' && state.meta.level.level >= bossChestOddsFromLevel() ? BOSS_ODDS : 'chest_odds');
   const bones = state.build.relics.find((slot) => slot.item === BONES);
   if (!bones) return odds;
   // The points each rank moves, by the data's view of gamblers_bones_chest_shift: from the chest of fromItems places to that of toItems.

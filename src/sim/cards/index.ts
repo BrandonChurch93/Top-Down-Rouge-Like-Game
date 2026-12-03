@@ -5,6 +5,7 @@
 // and each Banish refill takes the next op, so a hand shown again from the same state draws nothing new
 // (exact-rules H3). The place a landed Hold took is written once, at the hand's opening, in
 // HandOverlay.landedAt (the contract's revision 1).
+import { proseNumber } from '../../data/index';
 import type { CardsModule, Ctx, DataId, HandCard, HandOverlay, InputEvent, State } from '../contract/index';
 import { dealHand, canReroll, isRankTarget, itemCard, legalPicks, refillItem, rerollItems, slotOf, withFallbacks } from './hand';
 import type { Deal } from './hand';
@@ -19,11 +20,10 @@ import { xpNeed } from './xp';
 export const SKIP_SOURCE = 'skip';
 
 /**
- * The least Skip pays (exact-rules C5, l.41: "rounded down in the smallest XP unit and never less than 1"; LR234).
- * PICK: the plan gives this floor no setting name (a fault of the plan, listed in the report), so it is named
- * here, once, and the test reads it from here.
+ * The least Skip pays (exact-rules C5, l.41: "rounded down in the smallest XP unit and never less than 1"; LR234):
+ * the plan's own word, by the data's view of it.
  */
-export const SKIP_FLOOR_XP = 1;
+export const SKIP_FLOOR_XP = proseNumber('skip_credit_least_xp');
 
 function hand(state: State): HandOverlay | null {
   const overlay = state.run.overlay;
