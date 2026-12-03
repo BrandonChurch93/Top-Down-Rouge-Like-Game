@@ -4,7 +4,7 @@ Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = n
 
 ## DV21, written Dec 3, 2026, 8:18 AM MT
 
-Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and one merge of main 6774b150 (addendum 010 and progress update 17: kit/ only); merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d` (DV20: `d48a39fe...`). The push time and the head are in the mail to the lead (one move of the data set an hour: no push before 8:33:34 AM MT, DV20's push being 7:33:34).
+Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and two merges of main: 6774b150 (addendum 010 and progress update 17) and b370ceda (addendum 011), both kit/ only; merged, never rebased. src/data/MANIFEST.json MOVED: data set sha256 `9572e63225dce7b13f6eb1f8c0e15bb1bd8cdd0b67a644f4f0c6162df457d13d` (DV20: `d48a39fe...`). The push time and the head are in the mail to the lead (one move of the data set an hour: no push before 8:33:34 AM MT, DV20's push being 7:33:34).
 
 ### What it holds
 
@@ -24,12 +24,15 @@ Branch agent/data-views, a fast-forward of DV20 08bb3421 plus two commits and on
 
 ### MEASURED (this clone, node v20)
 
-- On the head's tree (holds main 6774b150): `npm run data` exit 0: settings read 1,230, differ 0; rows of pipeline/OVERRIDES.tsv 4; pipeline tests 141 pass, 0 fail. `npm run data:check`: src/data/ equals a fresh build, 99 files.
+- On the tree that holds main 6774b150: `npm run data` exit 0: settings read 1,230, differ 0; rows of pipeline/OVERRIDES.tsv 4; pipeline tests 141 pass, 0 fail. `npm run data:check`: src/data/ equals a fresh build, 99 files.
 - Same tree: `npx vitest run tests/data tests/sound tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts`: 139 files, 1,963 passed, 0 failed, 10 skipped, 18 todo. `npx tsc --noEmit` exit 0. `npm run build` exit 0: dist/ holds 2,536 files.
+- Again at 8:36 AM MT on the head's tree, which holds main b370ceda (addendum 011: two files of kit/ more): `npm run data:check` 99 files equal; the same vitest line 139 files, 1,963 passed, 0 failed, 10 skipped, 18 todo; tsc exit 0. Build and hostcheck not run again on it.
 - `npm run hostcheck`: FAIL, 2 faults, main's own and not of this rev (`/public/assets/ui/kit/register.json`, src/ui/kit-register.ts); STATED by the lead: G3's cure f954bd63 is in trial t30.
 - One whole `npm test`, on the same commits over main 717d0290 (a local branch; main's later two commits change kit/ only): 529 files, 7,993 passed, 0 failed, 46 skipped, 21 todo; 879 s; ended 8:13 AM MT.
 - Additive against DV20 08bb3421 (every entry of every JSON of src/data and its provenance, deep): changed are only MANIFEST.json (hashes; counts: overrideRows 2 to 4, proseValues 147 to 151, views 40 to 41); everything else is added. `git diff 08bb3421 -- 'src/data/*.ts'` removes no line (13 added in views.ts).
 - NOT MEASURED: no reader of the four names exists yet (J builds on them), so that the near end 0 does what addendum 010 says in a fight is UNKNOWN here.
+
+- Addendum 011 (read whole at 8:34 AM MT) changes no value and makes no setting; its ends of the added attacks' When are named already by the cards' own reader, MEASURED by calling them: `kitCardNumber('G2', 'When', 'from_L')` 2, `kitCardNumber('G2', 'When', 'to_L')` 6, `kitCardNumber('G4', 'When', 'within_L')` 4 (src/data/kit-cards.json, `cards.<code>.fields.When.named`), and `kitNumber('G3', 'When', 'from_L')` 3 since DV20. MEASURED by a build that stopped: a second row for G2's `from_L` is refused ("the plan's own stands and no second one is made").
 
 ### PICKS
 
