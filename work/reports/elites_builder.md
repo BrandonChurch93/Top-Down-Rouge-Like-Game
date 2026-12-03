@@ -2,6 +2,121 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 11, the two slow patches and the lesson's beat, on T30 (Dec 3, 2026, 9:48 AM MT), branch agent/elites, code rev de71edab
+
+Holds ELITES 10 whole. Main d2f4fe5b (T30 LANDED) is merged (9fa361a7, by the lead's broadcast of 9:13 AM MT).
+`src/data/MANIFEST.json` is not moved by me. Three commits of mine on ELITES 10's tip a6a590e9:
+250e6c41 (the patches), 9fa361a7 (the merge), de71edab (the lesson's beat).
+
+### 1. The Briar Snag and the Hex-Cross Root Glyph (250e6c41)
+
+Two things a card leaves on the ground that slow and never hurt (CONTRACT 3, H5: `effect: 'slow'`, `share`):
+
+| | Briar Snag, Alpha Dire Wolf (l.111) | Hex-Cross Root Glyph, Elder Briar Witch (l.143) |
+|---|---|---|
+| Where | under his feet at the last lunge he completed | where the lines of the cast's two bolts cross |
+| When | the tick that lunge's strike is done | the first tick of the first cast's strike, as the bolts leave |
+| Size, tell, live | snagDiameter_L, snagTell_s, snagLive_s | glyphAcross_L, glyphTell_s, glyphLive_s |
+| Slow | setting BriarSpeedShare | the same |
+| Cap | the land's (snagCap, snagCapLater from snagCapLaterFromLevel), every slow patch of the enemies but an elite's own thing | its own (glyphCap, glyphCapLater from glyphCapLaterFromLevel), glyphs alone |
+| Site | no solid under it, no other slow patch on it, its own site rested (snagSiteRest_s / glyphSiteRest_s) | the same |
+| Way round | on one side at least across the locked bearing: a gap of ToSolid_L free of solids and of patches, and no shape that hurts within ToDamage_L of the rim | the same |
+| Beats | attackBeat under the rule's name 'Briar Snags' (tell, class none, the hazard, liveAt), enemyBeat 'snag' | enemyBeat 'glyph' alone |
+| Refused | "the lunge brakes cleanly with no snag" | "both rays still fire cleanly with no glyph" |
+
+- cards.ts: `Patch`, `Card.patch`, `patchOf` (every number read by its key from the card; the share by its setting's name).
+- play.ts: `patchesInPlay`, `seedPatch`, `crossing`. The hazard stays after its body (`own.stays`), keeps its
+  card's name in `attack` (as the pool and the ridge) and says `own.patch`; the snag also says `own.rule`, the
+  rule's name, as the regulars' snags of the owner's ENEMIES 10 do (D's note of 9:09 AM MT), so that the
+  regulars' count of the one cap holds the Wolf's snag once that rev is on main.
+- Six PICKs, each with its line and its undo (play.ts above `seedPatch`, cards.ts at the Witch's card):
+  the cap's count ("across regulars and elites": the state names no snag); a lunge a solid halted is not
+  completed and leaves none; the glyph is attempted as the bolts leave (l.143 words the place and no tick);
+  the place is where the two lines cross, and a bolt that ends short of it (its length, a wall) crosses
+  nothing; the hazard keeps the card's name, the snag warns under the rule's, the glyph sends no beat of an
+  attack; the glyph slows inside its circle of glyphAcross_L.
+- "No second Hex-Cross Root Glyph" (l.147): the veteran's second cast attempts none.
+- The fades (0.30 s, ENEMIES-behaviours.md l.543; glyphFade_s): the scene's; a hazard holds no phase after live.
+
+Tests: tests/sim/enemies/elites/patches.test.ts, 14 (8 the snag, 6 the glyph): it reads; the ride (place, tick,
+size, tell, live, the share inside by the rider's own `slowShare`, nothing beside, `hurts` false, the beats and
+their cues); it outlives a Wolf who leaves; the cap by level and across things; a halted lunge and a chain that
+ends early; no overlap; the way round on each side by a solid, a patch, a shape that hurts, near and far; the
+glyph's place is the crossing and not the rider; a wall that ends a bolt short; a pillar that does not.
+Seven older test files say the new thing where they listed a card's marks (bed.ts, machine, soak, trims,
+trims-marks, the two elites' own): a list longer by 'patch', a filter by form; no expect looser.
+
+Rule-offs (27 rules taken off one at a time, the folder's tests run, the rule put back): 26 red.
+- cap off 2 failed; the later cap off 3; halt off 1; the crossing's bounds off 1; the crossing blind to walls
+  1; site off 2; overlap off 2; way round off 2; way round needing both sides 2; solid gap off 2; patch gap
+  off 1; damage gap off 1; a neutral mark counted as damage 1; no tell 5; live as long as the tell 3; effect
+  none 9; stays off 2; site not kept 2; site rest off 2; the rule's beat off 1; the rule's beat for the glyph
+  too 1; the moment off 2; the rule's count of every patch 1; the glyph's count of every patch 2; a glyph on
+  every cast 1; the snag at the rider and not at the feet 2.
+- NOT red: "the cast's own bolts are not counted against the way round" (423 passed). With the card's numbers
+  the bolts on the tick they leave lie 1.77 L from the glyph's rim at the nearest range the card begins at,
+  beyond the 1.63 L of glyphToDamage_L (MEASURED by a scratch ride at rangeFrom_L, not committed), so no ride
+  shows the difference. The line stands for the card's words (the bolts cross on the glyph) should a number move.
+
+### 2. The lesson's beat (de71edab; ENEMIES-behaviours.md l.646, the owner's ask)
+
+"A timed elite still arrives but cannot steal that first tell place or debut another unlearned move during the
+beat." The place is the module's (Host.place, tests/sim/enemies/lesson.test.ts). The move is the hand's:
+play.ts `unshown`, by the owner's `inLesson(state)` of hand.ts: while the beat runs a body begins no card it
+has not begun before (`EliteBag.shown`) and plays on with the ones it has.
+- PICK (l.646 names "unlearned"; the state keeps no list of the moves a rider has met): a move is learned of a
+  body once that body has begun its card. A veteran's trim is its card's. A chain into a card (the Rush into
+  X-Cleave Finish) is its first card's link and is not held. To undo: the line of `unshown`.
+- Tests: tests/sim/enemies/elites/lesson.test.ts, 4. Rule-offs: `unshown` off 2 failed; `shown` not kept 2 failed.
+- cards.ts: the Sand Ridge's wait "solid once the field holds raise" is struck: the field holds it on main and
+  the ridge has been raised by it since ELITES 8.
+
+### 3. MEASURED on this machine
+
+Every run below ran the code of de71edab; the tip above it holds this report and nothing else.
+
+- Whole run on de71edab, started 9:17:41 AM MT, `nice -n 15 npm test`: plan-values --check passed, tsc --noEmit
+  clean, vitest 574 files: 573 passed, 1 FAILED; 8922 tests: 8861 passed, 1 failed, 46 skipped, 14 todo;
+  1345.02 s; npm test exit 1.
+- The one red is not a file of mine: tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/,
+  research/, references/, game-plan/ or prompts/", `TestTimeoutError: Test timed out in 120000ms` at l.97 (the
+  file took 430002 ms). It is the file trial t30 was red on. My clone is sparse and partial (blob:none). STATED
+  by the lead at 9:13 AM MT: the play proof and a replay run on this machine; its load average was 4 to 7 on
+  the minutes I read it. `free -m` at
+  9:40 AM MT: total 7957, used 777, free 2516, available 7179. No SIGTERM in tests/sim/integration/run-wide.test.ts.
+- That one file alone on the same tree at 9:40 AM MT (`nice -n 15 npx vitest run tests/ui/carry.test.ts`):
+  7 passed, 2 skipped, 8.22 s; the test that timed out took 7095 ms. I did not run the whole again and I do not
+  call the whole run green: it is 1 failed, by a time limit, on a loaded machine.
+- `nice -n 15 npm run build` after it: exit 0.
+- The quick list on de71edab (tests/sim/enemies, tests/engine-math.test.ts, tests/no-clock.test.ts,
+  tests/sim/boss/elites-t0.test.ts): 65 files, 852 passed; tsc clean.
+
+NOT IN THIS REV, the next (ELITES 12): the cut of `OWED_CUES` (tests/sim/enemies/elites/bed.ts l.323), asked by
+the data's owner at 9:23 AM MT. The Obsidian Lance-Charge's cues L032 and L033 are keyed by the card's own name
+in the data's DV23 7b122c42, so my obsidian-scarab-guard test is red over DV23 without the cut and red with the
+cut without DV23, by its own word. The cut is committed on a local tree and a whole run over it merged with
+DV23 (never pushed) was started at 9:47:40 AM MT; it is mailed as a rev of its own when that run has ended.
+
+PICK count: play.ts 34, cards.ts 25, reads.ts 1 (60; 53 at ELITES 10: six of the patches, one of the beat).
+
+### 4. NOT DONE, in the order I take it
+
+1. The way-out asks (l.108, l.177, l.309, l.376, every trim's "safe route", the Finality's ring). They go
+   through the owner's frame of ENEMIES 8 and 9 (`Host.place(e, laid)`, `Host.room(e | null, laid)`), which is
+   in t31 and not on main: main's `Host.place(e)` takes no shapes, and a hand that asked the rider itself would
+   tell every start twice once the module asks. BUILT AND NOT PUSHED: on a tree of de71edab with c7e0aeed
+   merged by hand (never committed), play.ts `askedOf` and the asks at the first warning, each later act, the
+   link, the Jarl's splinters, each pool and the ring; bed.ts reads on every tick of every ride that a shape
+   that hurts was asked before it was laid; way-out.test.ts 10; tsc 0, the folder 31 files 427 passed before
+   the new file (MEASURED there; with the first asking's shapes taken off, 204 failed). The rule-offs of the
+   later asks were begun and stopped to leave the machine to the whole run. It lands the rev after T31 LANDED.
+2. The snag through `Host.follow` and the regulars' site rest (the owner's ENEMIES 10 59df98da, not on main).
+3. The Chime-Staff as a part (ENEMIES 7's frame, in t31). Addendum 012, rule 3 (kit/addenda/012-sizes-and-lengths.md,
+   read whole at 9:31 AM MT): its target circle is the Light row's, `enemy_light_hurt_radius_L`, read by that
+   name, about the staff's foot where it is planted; no setting is made; a test that the number is read by the
+   name comes with it. UNKNOWN: the painted width of the staff at play size (one line to the lead if wider).
+4. The Fae Glamour copy, the Finality's warning place.
+
 ## ELITES 10, each live capsule prints its card's own footprint (Dec 3, 2026, 8:52 AM MT), branch agent/elites, code rev 0b198170
 
 Holds ELITES 9 whole. One code commit on top of ELITES 9's tip af064705: 0b198170 (built in a second tree as 1876212e on

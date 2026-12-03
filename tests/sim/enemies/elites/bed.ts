@@ -258,7 +258,8 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       }
     },
     hazards: () => state.hazards.filter((h) => h.ownerId === e.id),
-    touched: (p) => bed.hazards().some((h) => h.phase === 'live' && shapeTouchesRider(h.shape, p, p, data.number('rider_hurt_radius_L'))),
+    // A hazard with an effect never hurts (CONTRACT 3, H4, H5): a slow patch over a place touches no rider.
+    touched: (p) => bed.hazards().some((h) => h.phase === 'live' && h.effect === undefined && shapeTouchesRider(h.shape, p, p, data.number('rider_hurt_radius_L'))),
   };
   return bed;
 }
@@ -421,7 +422,8 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
-    if (live.some((h) => h.own['harm'] !== true)) neutralLive = true;
+    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow')) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });
