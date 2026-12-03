@@ -316,10 +316,18 @@ describe('a pack\'s things elsewhere, and the save (PACKS.md sections 8 and 9)',
     }
     const save = readFileSync(join(ROOT, 'src', 'app', 'store.ts'), 'utf8');
     expect(save).not.toMatch(/packs|PurchaseService|doorways/);
-    // The save and the export code, where they stand (src/app/save/, named by the save's agent, Dec 3, 2026, 1:52 AM MT): no file of theirs names a pack.
+    // The save and the export code, where they stand (src/app/save/, named by the save's agent, Dec 3, 2026, 1:52 AM MT):
+    // no file of theirs names the packs, the purchases, the record of what is owned or a pack of either list.
+    // (The save's own verb `pack`, which packs a record into its text, is no pack of the store; its
+    // `purchases` are the things bought with gold in the game's own Store, GAME-PLAN-settings.md l.340.)
     const saveFolder = join(ROOT, 'src', 'app', 'save');
-    for (const file of existsSync(saveFolder) ? sources(saveFolder) : []) {
-      expect(readFileSync(file, 'utf8'), relative(ROOT, file)).not.toMatch(/\bpacks?\b|packs\/|PurchaseService/i);
+    const saveFiles = existsSync(saveFolder) ? sources(saveFolder) : [];
+    expect(saveFiles.length).toBeGreaterThan(0);
+    const ids = [...fixture.packs, ...createTestStore().list.packs].map((k) => k.id);
+    for (const file of saveFiles) {
+      const text = readFileSync(file, 'utf8');
+      expect(text, relative(ROOT, file)).not.toMatch(/\bpacks\b|packs\/|pack-pages|PurchaseService/i);
+      for (const word of [KEEP_KEY, ...ids]) expect(text.includes(word), `${relative(ROOT, file)} names ${word}`).toBe(false);
     }
   });
 

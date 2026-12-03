@@ -3,8 +3,10 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded
-# sum	base	0 files	0.0 MB
-# sum	LA1	0 files	0.0 MB
+base	assets/common/common-0.webp	128	32	16384
+LA1	assets/la1/la1-0.webp	512	500	1024000
+# sum	base	1 files	0.0 MB
+# sum	LA1	1 files	1.0 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -12,4 +14,4 @@ group	file	width_px	height_px	bytes_loaded
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base alone	0.0 MB	of 300 MB
+# peak	the base and LA1	1.0 MB	of 300 MB
