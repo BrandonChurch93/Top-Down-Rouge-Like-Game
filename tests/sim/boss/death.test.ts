@@ -40,6 +40,36 @@ describe('damage to the boss', () => {
     expect(f.calls).toEqual(calls);
   });
 
+  // The lead's ruling of 6:44 PM: the one who changes the body's health sends `enemyHit`; for the boss's
+  // bodies that is boss.damage, once for every call that lowers the health.
+  it('sends enemyHit once for every hit that lowers its health, with what the body lost', () => {
+    const f = middle();
+    const b = bossBody(f);
+    const part = b.maxHp / 4;
+    expect(events(f, 'enemyHit')).toEqual([]);
+    hit(f, 0);
+    expect(events(f, 'enemyHit')).toEqual([]);
+    hit(f, part);
+    boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: TEST_WEAPON, crit: true });
+    expect(events(f, 'enemyHit')).toMatchObject([
+      { type: 'enemyHit', id: b.id, weapon: TEST_WEAPON, amount: part, crit: false, pos: { ...b.pos } },
+      { type: 'enemyHit', id: b.id, weapon: TEST_WEAPON, amount: part, crit: true, pos: { ...b.pos } },
+    ]);
+  });
+
+  it('sends enemyHit for the hit that kills, before the kill is told, and none for a hit on the dead boss', () => {
+    const f = middle();
+    const b = bossBody(f);
+    const part = b.maxHp / 4;
+    hit(f, part);
+    hit(f, b.maxHp);
+    boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: b.maxHp, weapon: TEST_WEAPON, crit: false });
+    const sent = events(f, 'enemyHit');
+    expect(sent.map((e) => (e.type === 'enemyHit' ? e.amount : null))).toEqual([part, b.maxHp - part]);
+    const order = f.ctx.events.map((e) => e.type);
+    expect(order.lastIndexOf('enemyHit')).toBeLessThan(order.indexOf('bossKilled'));
+  });
+
   it('counts one kill effect for every boss_kill_proc_every_share of its health taken', () => {
     const f = middle();
     const b = bossBody(f);

@@ -575,6 +575,19 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The hit
+
+/**
+ * The event of a hit that lowered the health of a body of the boss's. The one who changes the body's health
+ * sends it (the lead's ruling of 6:44 PM): the enemies module sends none for these bodies. The amount is
+ * what the body lost, an opening's bonus in it.
+ */
+function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
+  if (dealt <= 0) return;
+  ctx.emit({ type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y } });
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The death
 
 function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit): void {
@@ -712,6 +725,7 @@ export const boss: BossModule = {
       // A body of the boss's that is not the boss of a fight under way: Phase 1 has none. It takes the hit plain.
       const dealt = Math.min(enemy.hp, hit.amount);
       enemy.hp -= dealt;
+      emitHit(ctx, enemy, hit, dealt);
       if (enemy.hp > 0) return { dealt, killed: false };
       ctx.modules.enemies.kill(state, ctx, enemy.id, hit.weapon);
       return { dealt, killed: true };
@@ -722,6 +736,7 @@ export const boss: BossModule = {
     const bonus = fight.open ? (own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus) : 0;
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
     enemy.hp -= dealt;
+    emitHit(ctx, enemy, hit, dealt);
     // A kill effect on a boss goes off once for every share of its health taken (BALANCE-weapons.md l.112).
     own.killProcs = Math.floor((enemy.maxHp - enemy.hp) / (enemy.maxHp * kit.killProcShare));
     if (enemy.hp > 0) return { dealt, killed: false };

@@ -222,6 +222,9 @@ describe('the opening of the giant', () => {
     const before = bossBody(f).hp;
     const result = hit(f, HIT);
     expect(result.dealt).toBeCloseTo(HIT * (1 + f.data.number('open_bonus_giant')));
+    // The event of the hit tells what the boss lost, the opening's bonus in it.
+    const told = events(f, 'enemyHit').at(-1)!;
+    expect(told.type === 'enemyHit' && told.amount).toBe(result.dealt);
     expect(bossBody(f).hp).toBeCloseTo(before - result.dealt);
     untilPhase(f, 'tell', 'hook');
     expect(f.state.boss!.open).toBe(false);
