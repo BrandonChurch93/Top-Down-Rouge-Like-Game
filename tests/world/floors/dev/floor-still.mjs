@@ -5,6 +5,8 @@
 //                                                      (the crowd), each with the floor on and with the stand-in
 //                                                      ground, and the floor in the standins view
 //   --windows wide,ipad   only the windows named     --seed 2   another seed     --at 30   another second
+//   --demo                 no run: the fixture of the scene's dev page (src/scenes/level/dev/demo-state.ts: one of
+//                          every kind in view, the crate and the food barrel among them), floor off and on
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/. The browser
 // is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it. The stills go
 // to out/work/floors/stills/ (git ignores it), with FACTS.json: each file's sha256 and what it holds.
@@ -61,10 +63,10 @@ try {
     });
     page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
-    await page.goto(base + PAGE);
+    await page.goto(base + PAGE + (a.demo ? '?scene=demo&row=computer&after=6' : ''));
     await page.waitForFunction(() => Boolean(window.sceneDev) && Boolean(window.floorDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the floor page did not start: ${errors.join(' | ') || 'no error was given'}`); });
-    await page.evaluate(([s]) => window.sceneDev.startRun('computer', s), [seed]);
-    for (const [moment, sec] of [['start', 0], ['crowd', second]]) {
+    if (!a.demo) await page.evaluate(([s]) => window.sceneDev.startRun('computer', s), [seed]);
+    for (const [moment, sec] of a.demo ? [['demo', 0]] : [['start', 0], ['crowd', second]]) {
       let got = { clockS: 0, enemies: 0, end: 'reached' };
       if (sec > 0) got = await page.evaluate(([s]) => window.sceneDev.rideTo('clock', s), [sec]);
       if (got.end !== 'reached') { failed = true; console.error(`floor still: ${name}: second ${sec} was not reached (${got.end})`); }
