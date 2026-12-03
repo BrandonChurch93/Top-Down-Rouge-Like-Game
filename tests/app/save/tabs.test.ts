@@ -382,8 +382,11 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(b.events).toEqual([]);
   }, LONG);
 
-  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint and its wallet are written over the new writer\'s profile, and the new writer loses the profile at its next change', async () => {
-    // The asking that waited: the old tab's checkpoint lands on the new writer's ride.
+  // (Until addendum 015 this title read: "its checkpoint and its wallet are written over the new writer's
+  // profile". The checkpoint now lands on the old tab's own name, rule 2; the wallet's record keeps its one
+  // name, rule 10, and is written over as before.)
+  it('SAVES 10, the red control: the same wrong order with the guard taken out of the old tab: its checkpoint is written (since addendum 015 to its own name, beside the new writer\'s ride) and its wallet is written over the new writer\'s profile, and the new writer loses the profile at its next change', async () => {
+    // The asking that waited: the old tab's checkpoint is written, on its own name; the new writer's lines all stand.
     const asked = await takenUnheard(false);
     await asked.a.tab.wake();
     await turn();
@@ -392,6 +395,10 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(asked.a.events).toEqual(['asked']);
     expect(whole(asked.store.kept)).not.toEqual(asked.after);
     expect(whole(asked.store.kept).filter((line) => line.startsWith('account'))).toEqual(asked.after.filter((line) => line.startsWith('account')));
+    const landed = whole(asked.store.kept).filter((line) => !asked.after.includes(line));
+    expect(landed.length).toBeGreaterThan(0);
+    expect(landed.every((line) => line.startsWith('run.'))).toBe(true);
+    expect(asked.after.filter((line) => !whole(asked.store.kept).includes(line))).toEqual([]);
 
     // Its own write first: the wallet of the old tab (1) stands where the new writer had paid (30).
     const own = await takenUnheard(false);
