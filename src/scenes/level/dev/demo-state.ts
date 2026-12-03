@@ -3,9 +3,9 @@
 // runs here. Where a thing lies is the layout of a dev picture (a share of the view), no number of the
 // game; every size of a body and every amount is read from the data.
 import { hashUnit } from '../../../core/rng';
-import { settingNumber, settingNumbers } from '../../../data/index';
+import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
-import { addEnemy, addHazard, capRowOf, makeFixture, takeId, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, capRowOf, makeFixture, solidCapsule, solidCircle, takeId, viewOf } from '../../../sim/contract/index';
 import type { CapRowName, DamageClass, Enemy, EnemyForm, Shape, SimEvent, State } from '../../../sim/contract/index';
 
 /** The bodies of Phase 1 (work/PHASE-1-MAP.md, 1.3), by their ids of the bestiary, each with its role, class and form. */
@@ -160,6 +160,14 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
   state.field.chests.push({ id: takeId(state, 'chest'), pos: chestAt(2), source: 'elite', baseGold: 0, opened: false, touched: true });
   state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(3), kind: 'standard', hp: 0, radius: settingNumber('prop_small_radius_L') });
   state.field.props.push({ id: takeId(state, 'prop'), pos: chestAt(4), kind: 'food', hp: 0, radius: settingNumber('prop_small_radius_L') });
+  // The solid props, one of each class, at the sides of the picture: the field's own list (it holds a
+  // level's solids by ids of its own, never takeId), with the plan's sizes.
+  const longAngle = Math.PI / 6;
+  state.field.solids = [
+    { id: 1, class: 'small', shape: solidCircle(w * -0.43, h * 0.1, settingNumber('prop_small_radius_L')) },
+    { id: 2, class: 'medium', shape: solidCircle(w * 0.44, h * 0.13, settingNumber('prop_medium_radius_L')) },
+    { id: 3, class: 'long', shape: solidCapsule(w * -0.37, h * -0.11, proseNumber('prop_long_length_L'), proseNumber('prop_long_depth_L'), longAngle) },
+  ];
 
   // The events of this tick: hits (one a crit, one on the boss), a death, a pickup taken, a chest dropped, a level.
   const crowd = state.enemies.filter((e) => e.form === 'regular');
@@ -168,9 +176,9 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
   const late: SimEvent[] = [];
   crowd.slice(7, 13).forEach((e, i) => (i < 3 ? events : late).push({ type: 'enemyHit', tick, id: e.id, weapon, amount: settingNumber('hp_fodder') * (i + 1), crit: i % 2 === 0, pos: { ...e.pos } }));
   events.push({ type: 'enemyHit', tick, id: boss.id, weapon, amount: settingNumber('hp_elite'), crit: false, pos: { ...boss.pos } });
-  // One hit a guard halved (the contract's second revision: `guarded`), for the shield's spark; late, so that a still holds it.
+  // One hit a guard halved (`guarded` of the event), for the shield's spark; late, so that a still holds it.
   const guard = crowd[13]!;
-  late.push({ type: 'enemyHit', tick, id: guard.id, weapon, amount: settingNumber('hp_fodder'), crit: false, guarded: true, pos: { ...guard.pos } } as SimEvent);
+  late.push({ type: 'enemyHit', tick, id: guard.id, weapon, amount: settingNumber('hp_fodder'), crit: false, guarded: true, pos: { ...guard.pos } });
   const dead = crowd[14]!;
   late.push({ type: 'enemyKilled', tick, id: dead.id, body: dead.body, form: dead.form, weapon, credit: true, pos: { ...dead.pos } });
   late.push({ type: 'pickupCollected', tick, kind: 'gem', amount: 1, pos: { x: w * 0.12, y: h * 0.06 } });

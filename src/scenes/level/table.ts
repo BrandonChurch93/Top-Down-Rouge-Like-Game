@@ -3,10 +3,12 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, asWorldItem, bodyIds, gemLook, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
+import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
+import { lookFor } from '../../world/index';
 import { ALPHA, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO, healthBarLift } from './standin-style';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
@@ -20,7 +22,10 @@ export type StaticShape = (typeof STATIC_SHAPES)[number];
 export type DynamicShape = (typeof DYNAMIC_SHAPES)[number];
 export type ShapeName = StaticShape | DynamicShape;
 
-/** Where a row lays its parts. Places and scales are in L; `rot` in radians; `p0` and `p1` are a dynamic shape's numbers. */
+/**
+ * Where a row lays its stand-in: shapes only. Places and scales are in L; `rot` in radians; `p0` and `p1` are a
+ * dynamic shape's numbers.
+ */
 export interface PartSink {
   add(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0?: number, p1?: number): void;
   /**
@@ -33,6 +38,34 @@ export interface PartSink {
    * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
    */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
+}
+
+/**
+ * The whole sink of a picture: the shapes of the stand-ins and, for a painter of src/world/, the picture part
+ * (the picture seam, src/contracts/world.ts: it is the contract's WorldSink). The parts are drawn in the order
+ * they were laid, shapes and pictures among each other.
+ */
+export interface PictureSink extends PartSink {
+  /**
+   * A picture: a frame of a sheet by its name. `x`, `y`: where its anchor lies, in L. `sx`, `sy`: the width and
+   * the height the whole frame (the texture as the register gives it) is drawn at, in L; a negative `sx` mirrors
+   * it left to right, a negative `sy` top to bottom. `rot` in radians, about the anchor. `tint` 0xRRGGBB.
+   * `ax`, `ay`: the anchor as shares of the frame, not held inside 0 to 1; absent, the texture's own.
+   * `add`: laid added to what lies under it (a white flash), where a tint could only darken. A frame the
+   * register does not hold is not drawn.
+   */
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
+  /** The moment of this picture in ticks of the rules: the state's tick plus the share between two ticks. Absent: 0. */
+  readonly now?: number;
+  /** The word of the player's graphics quality (the setting `graphics_quality`), where the one who shows the scene handed it. */
+  readonly quality?: string;
+}
+
+/** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+export const SHAPES_ARE_THE_SEAMS: Same<ShapeName, WorldShape> = true;
+export function asWorldSink(s: PictureSink): WorldSink {
+  return s;
 }
 
 let lineFloor = -1;
@@ -71,6 +104,11 @@ export interface Row {
   /** The ids of the stand-ins this row draws (standins.ts). */
   standIns: readonly string[];
   parts(it: DrawItem, s: PartSink): void;
+  /**
+   * What the scene still lays over a thing a painter of src/world/ painted, and the ids of the stand-ins those
+   * parts are: they stay stand-ins, and stay flagged, until they have painters of their own.
+   */
+  over?: { standIns: readonly string[]; parts(it: DrawItem, s: PartSink): void };
 }
 
 const DIGITS: readonly StaticShape[] = ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'];
@@ -226,8 +264,20 @@ function enemy(it: DrawItem, s: PartSink): void {
   const r = it.size;
   shadow(it, s, r);
   mark(it, s, a);
-  if (it.flags & FLAG.slowed) s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a);
+  enemySlow(it, s, a);
   SILHOUETTE[look.silhouette](it, s, look, flash ? COLOUR.flash : look.colour, flash ? COLOUR.flash : look.accent, a);
+  enemyMarks(it, s, a);
+}
+
+/** A slowed body's ring. */
+function enemySlow(it: DrawItem, s: PartSink, a: number): void {
+  const r = it.size;
+  if (it.flags & FLAG.slowed) s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a);
+}
+
+/** The marks laid on a body: a gold carrier's dot, the stun mark, and the going's cue or the health mark. */
+function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
+  const r = it.size;
   if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
   if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
   if (it.flags & FLAG.leaving) {
@@ -247,6 +297,17 @@ function enemy(it: DrawItem, s: PartSink): void {
     s.add('box', it.x, y, wide * 1.06, tall * 1.5, 0, COLOUR.hpBack, a);
     if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, y, wide * it.value, tall, 0, COLOUR.hpFill, a);
   }
+}
+
+/**
+ * Over a painted body (the picture seam): the painter lays the shadow, the body, the form's mark and the hit
+ * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), the health
+ * mark and the going's cue, so that no sign is lost by a painted body.
+ */
+function enemyOver(it: DrawItem, s: PartSink): void {
+  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
+  enemySlow(it, s, a);
+  enemyMarks(it, s, a);
 }
 
 function rider(it: DrawItem, s: PartSink): void {
@@ -567,6 +628,55 @@ function prop(it: DrawItem, s: PartSink): void {
 }
 
 // ---------------------------------------------------------------------------------------------------
+// The solid props
+
+/**
+ * The foot of a solid, as the rules hold it (src/sim/contract/types.ts, SolidShape): a circle of the radius
+ * `r` about (x, y); or, with a half spine (hx, hy), a capsule: a box along the spine and a disc at each end.
+ * `r` may be less than the solid's own, for the layers inside its rim; the spine is the same for each.
+ */
+function solidFoot(s: PartSink, x: number, y: number, hx: number, hy: number, r: number, colour: number, alpha: number): void {
+  if (hx === 0 && hy === 0) {
+    s.add('disc', x, y, r, r, 0, colour, alpha);
+    return;
+  }
+  s.add('box', x, y, 2 * Math.hypot(hx, hy), 2 * r, Math.atan2(hy, hx), colour, alpha);
+  s.add('disc', x - hx, y - hy, r, r, 0, colour, alpha);
+  s.add('disc', x + hx, y + hy, r, r, 0, colour, alpha);
+}
+
+/** What a class adds on the pale top of its solid, at the top's place (x, y) and radius. */
+const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSink, x: number, y: number, top: number) => void> = {
+  // A pillar or a stump: a dark dot at the middle of its top.
+  small(_it, s, x, y, top) {
+    s.add('disc', x, y, top * 0.3, top * 0.3, 0, COLOUR.solidRim, ALPHA.shadow);
+  },
+  // A tower, a shrine, a boulder: a ring on its top.
+  medium(_it, s, x, y, top) {
+    s.add('edge', x, y, top * 0.6, top * 0.6, 0, COLOUR.solidRim, 1);
+  },
+  // A wall or a log: a dark line along its spine.
+  long(it, s, x, y, top) {
+    s.add('box', x, y, 2 * Math.hypot(it.x2, it.y2), top * 0.3, Math.atan2(it.y2, it.x2), COLOUR.solidRim, ALPHA.shadow);
+  },
+};
+
+function solid(it: DrawItem, s: PartSink): void {
+  const row = SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
+  const r = it.size;
+  // A shadow a little below; the foot itself, dark, to the size the rules stop a body at and no larger;
+  // the stone inside the rim; a pale top a little up, so that it reads as a thing that stands.
+  solidFoot(s, it.x, it.y + r * RATIO.solidShadow, it.x2, it.y2, r, COLOUR.shadow, ALPHA.shadow);
+  solidFoot(s, it.x, it.y, it.x2, it.y2, r, COLOUR.solidRim, 1);
+  solidFoot(s, it.x, it.y, it.x2, it.y2, r * (1 - RATIO.solidRim), COLOUR.solid, 1);
+  const top = r * RATIO.solidTop;
+  const y = it.y - r * RATIO.solidLift;
+  solidFoot(s, it.x, y, it.x2, it.y2, top, COLOUR.solidTop, 1);
+  row(it, s, it.x, y, top);
+}
+
+// ---------------------------------------------------------------------------------------------------
 // The scene's own marks
 
 function trace(it: DrawItem, s: PartSink): void {
@@ -645,6 +755,7 @@ function number(it: DrawItem, s: PartSink): void {
 
 export const DRAW_TABLE: Record<ItemKind, Row> = {
   ground: { standIns: ['level.ground'], parts: ground },
+  solid: { standIns: ['level.solid.small', 'level.solid.medium', 'level.solid.long'], parts: solid },
   prop: { standIns: ['level.prop'], parts: prop },
   arena: { standIns: ['level.arena'], parts: arena },
   warning: { standIns: ['level.warning'], parts: warning },
@@ -653,7 +764,10 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },
   chest: { standIns: ['level.chest'], parts: chest },
-  enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash', 'level.elite.going'], parts: enemy },
+  enemy: {
+    standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.health', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
+    over: { standIns: ['level.enemy.flash', 'level.enemy.health', 'level.elite.going'], parts: enemyOver },
+  },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
@@ -679,6 +793,93 @@ export const LOOKS = {
   gemTiers: gemTiers(),
   pickups: PICKUP_LOOKS,
   props: PROP_LOOKS,
+  solids: SOLID_CLASSES,
   rings: RING_LOOKS,
   chests: CHEST_SOURCES,
 } as const;
+
+// ---------------------------------------------------------------------------------------------------
+// The picture seam (src/contracts/world.ts)
+
+/** The painter of src/world/ for a thing, or null: the scene then lays its stand-in. */
+export function painterOf(it: DrawItem): WorldPainter | null {
+  return lookFor(it.kind, it.look, it.form);
+}
+
+/**
+ * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form, and then
+ * what the scene keeps over a painted thing (`Row.over`); else by its stand-in, exactly as before the seam.
+ * `painting` is told when a painter begins and ends, so the view knows which parts are no stand-in. Gives
+ * true where a painter laid it.
+ */
+export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) => void): boolean {
+  const row = DRAW_TABLE[it.kind];
+  if (!row) throw new Error(`The scene's draw table has no row for the kind "${String(it.kind)}": its rows are ${ITEM_KINDS.join(', ')}`);
+  const painter = lookFor(it.kind, it.look, it.form);
+  if (!painter) {
+    row.parts(it, s);
+    return false;
+  }
+  if (painting) painting(true);
+  try {
+    painter(asWorldItem(it), asWorldSink(s));
+  } finally {
+    if (painting) painting(false);
+  }
+  if (row.over) row.over.parts(it, s);
+  return true;
+}
+
+/** A look and a form no thing has: only a painter registered for every look and every form answers it. */
+const NO_SUCH = '\u0000';
+const PHASES = ['tell', 'live'] as const;
+const ARENA_STAGES = ['warning', 'fight', 'dead'] as const;
+
+function pairs(looks: readonly string[], forms: readonly string[]): [string, string][] {
+  const out: [string, string][] = [];
+  for (const look of looks) for (const form of forms) out.push([look, form]);
+  return out;
+}
+
+/**
+ * Every look and form a kind's row can be asked to draw, as the model writes them. A kind whose looks are not
+ * a list of the data (a trace's slot, a burst's form, a number) is covered only by a painter of every look and
+ * every form.
+ */
+export function casesOf(kind: ItemKind): [string, string][] {
+  switch (kind) {
+    case 'ground': case 'rider': return [['', '']];
+    case 'solid': return pairs(SOLID_CLASSES, ['']);
+    case 'prop': return pairs(PROP_LOOKS, ['']);
+    case 'arena': return pairs([''], ARENA_STAGES);
+    case 'warning': return pairs(HAZARD_SHAPES, PHASES);
+    case 'hazard': return pairs([...HAZARD_ROWS.keys()], PHASES);
+    case 'gem': return pairs(Array.from({ length: gemTiers() }, (_, tier) => gemLook(tier)), ['']);
+    case 'coin': return pairs(COIN_LOOKS, ['']);
+    case 'pickup': return pairs(PICKUP_LOOKS, ['']);
+    case 'chest': return pairs([''], CHEST_SOURCES);
+    case 'enemy': return pairs(bodyIds(), ENEMY_FORMS);
+    default: return [[NO_SUCH, NO_SUCH]];
+  }
+}
+
+/** True where every look and form of a kind's row has a painter of src/world/: the row lays no stand-in of its own. */
+export function wholeKindPainted(kind: ItemKind): boolean {
+  for (const [look, form] of casesOf(kind)) if (!lookFor(kind, look, form)) return false;
+  return true;
+}
+
+/**
+ * The ids of the stand-ins the scene can still lay, true to what is drawn: a row whose every look and form
+ * has a painter drops its ids, but for those of the parts the scene keeps over a painted thing. A row with
+ * one look unpainted keeps them all: nothing is taken off the list by a name alone.
+ */
+export function standInIdsLeft(): Set<string> {
+  const left = new Set<string>();
+  for (const kind of ITEM_KINDS) {
+    const row = DRAW_TABLE[kind];
+    const ids = wholeKindPainted(kind) ? (row.over ? row.over.standIns : []) : row.standIns;
+    for (const id of ids) left.add(id);
+  }
+  return left;
+}

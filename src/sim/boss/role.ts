@@ -420,3 +420,6 @@ export function leadingBand(lane: { x0: number; y0: number; x1: number; y1: numb
   const side = Math.max(0, half - r);
   return { kind: 'capsule', x0: cx + uy * side, y0: cy - ux * side, x1: cx - uy * side, y1: cy + ux * side, r };
 }
+
+// A signature's beats, stands and ground are beat.ts's; their types are given on from here.
+export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from './beat';

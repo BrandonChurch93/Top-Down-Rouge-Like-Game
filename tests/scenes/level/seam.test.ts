@@ -1,0 +1,291 @@
+// The picture seam (src/contracts/world.ts; kit/REQUESTS.md R1): each thing asks the register of src/world/
+// for a painter before its stand-in is laid. With nothing registered the level is laid exactly as before the
+// seam; a painted thing is laid by its painter and keeps the scene's marks over it; standIns() stays true to
+// what is drawn. The painters and the texture here are the test's own: no sheet is loaded, nothing is shipped.
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
+import type { Container, Texture } from 'pixi.js';
+import type { WorldPainter } from '../../../src/contracts/world';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, blankItem, bodyIds } from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { STAND_INS } from '../../../src/scenes/level/standins';
+import { DRAW_TABLE, casesOf, layItem, painterOf, rowOf, standInIdsLeft, wholeKindPainted } from '../../../src/scenes/level/table';
+import type { PictureSink } from '../../../src/scenes/level/table';
+import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
+
+type ViewModule = typeof import('../../../src/scenes/level/view');
+type Pixi = typeof import('pixi.js');
+let viewModule: ViewModule;
+let pixi: Pixi;
+
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  viewModule = await import('../../../src/scenes/level/view');
+  pixi = await import('pixi.js');
+});
+
+const BOAR = 'enemy_la1_boar_raider';
+/** The lines this file registered, taken back after each test: the register is one for the whole run. */
+const lines: [ItemKind, string, string][] = [];
+function paint(kind: ItemKind, look: string, form: string, painter: WorldPainter): void {
+  register(kind, look, form, painter);
+  lines.push([kind, look, form]);
+}
+afterEach(() => {
+  for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
+  viewModule.setFrameSource(null);
+});
+
+/** A painter of the test: a coded shadow, then one picture as wide and as tall as the body, mirrored by its facing. */
+const testBody: WorldPainter = (it, s) => {
+  s.add('disc', it.x, it.y, it.size, it.size / 2, 0, 0, 0.5);
+  s.picture('test/body', it.x, it.y, it.facing * it.size * 2, it.size * 2, 0, 0xffffff, 1, 0.5, 1);
+};
+
+function listOf(name: string): { items: DrawItem[]; model: SceneModel; dev: ReturnType<typeof demoScene> } {
+  const dev = demoScene(aspectOf(name));
+  const model = new SceneModel();
+  model.tick(dev.state, [...dev.events, ...dev.late]);
+  return { items: copy(model.list(dev.state, 0.5)), model, dev };
+}
+
+function item(kind: ItemKind, over: Partial<DrawItem>): DrawItem {
+  return { ...blankItem(), kind, size: 1, ...over };
+}
+
+const world = (scene: { root: Container }): Container => scene.root.children[0] as Container;
+const shown = (scene: { root: Container }): Container[] => (world(scene).children as Container[]).filter((c) => c.visible);
+
+describe('the picture seam of a level\'s scene', () => {
+  it('lays every thing exactly as its row does while nothing is registered, and no picture', () => {
+    expect(frame('test/body')).toBeNull();
+    for (const kind of ITEM_KINDS) expect(lookFor(kind, '', '')).toBeNull();
+    for (const name of PHASE_1_WINDOWS) {
+      const { items } = listOf(name);
+      expect(items.length).toBeGreaterThan(0);
+      const before = recorder();
+      const after = recorder();
+      for (const it of items) {
+        rowOf(it.kind).parts(it, before.sink);
+        expect(painterOf(it)).toBeNull();
+        expect(layItem(it, after.sink)).toBe(false);
+      }
+      expect(after.parts).toEqual(before.parts);
+      expect(after.pictures).toEqual([]);
+    }
+    expect([...standInIdsLeft()].sort()).toEqual(STAND_INS.map((s) => s.id).sort());
+  });
+
+  it('lays a painted body by its painter, keeps the scene\'s marks over it, and leaves every other thing as it was', () => {
+    paint('enemy', BOAR, ANY, testBody);
+    const { items } = listOf(PHASE_1_WINDOWS[0]);
+    const boars = items.filter((it) => it.kind === 'enemy' && it.look === BOAR);
+    expect(boars.length).toBeGreaterThan(1);
+    expect(new Set(boars.map((it) => it.form)).size).toBeGreaterThan(1);
+    for (const it of items) {
+      const standIn = recorder();
+      rowOf(it.kind).parts(it, standIn.sink);
+      const seam = recorder();
+      const told: boolean[] = [];
+      const painted = layItem(it, seam.sink, (on) => told.push(on));
+      if (it.kind !== 'enemy' || it.look !== BOAR) {
+        expect(painted).toBe(false);
+        expect(told).toEqual([]);
+        expect(seam.parts).toEqual(standIn.parts);
+        expect(seam.pictures).toEqual([]);
+        continue;
+      }
+      expect(painted).toBe(true);
+      expect(told).toEqual([true, false]);
+      // The painter's shadow, its picture, then what the scene keeps over a painted body, in that order.
+      const over = recorder();
+      DRAW_TABLE.enemy.over!.parts(it, over.sink);
+      expect(seam.order).toEqual(['shape', 'picture', ...over.parts.map(() => 'shape')]);
+      expect(seam.pictures).toEqual([{ frame: 'test/body', x: it.x, y: it.y, sx: it.facing * it.size * 2, sy: it.size * 2, rot: 0, tint: 0xffffff, alpha: 1, ax: 0.5, ay: 1, add: false }]);
+      expect(seam.parts.slice(1)).toEqual(over.parts);
+      // Nothing of the stand-in's body is left: fewer shapes than the stand-in laid.
+      expect(seam.parts.length).toBeLessThan(standIn.parts.length);
+    }
+  });
+
+  it('keeps over a painted body the health mark, the status marks and the going\'s cue, and nothing else', () => {
+    paint('enemy', ANY, ANY, () => {});
+    const lay = (over: Partial<DrawItem>): ReturnType<typeof recorder> => {
+      const rec = recorder();
+      layItem(item('enemy', { look: BOAR, form: 'regular', ...over }), rec.sink);
+      return rec;
+    };
+    expect(lay({}).parts).toEqual([]);
+    // An elite's health mark: the bar and the share left.
+    expect(lay({ form: 'elite', value: 0.5 }).parts.map((p) => p.shape)).toEqual(['box', 'box']);
+    // The status marks, one each.
+    expect(lay({ flags: FLAG.slowed }).parts.map((p) => p.shape)).toEqual(['edgeThin']);
+    expect(lay({ flags: FLAG.stunned }).parts.map((p) => p.shape)).toEqual(['dash']);
+    expect(lay({ flags: FLAG.carriesGold }).parts.map((p) => p.shape)).toEqual(['disc']);
+    // An elite going off: the cue's two points and no health mark.
+    expect(lay({ form: 'elite', value: 0.5, flags: FLAG.leaving }).parts.map((p) => p.shape)).toEqual(['tri', 'tri']);
+    // The hit flash is the painter's: the scene lays nothing for it.
+    expect(lay({ flags: FLAG.flash }).parts).toEqual([]);
+    // The bits a painter reads are the scene's own.
+    expect({ ...WORLD_FLAG }).toEqual({ ...FLAG });
+  });
+
+  it('takes the most exact line first, and a thing of another look or form is not painted by it', () => {
+    const calls: string[] = [];
+    paint('enemy', ANY, ANY, () => calls.push('any'));
+    paint('enemy', ANY, 'elite', () => calls.push('any elite'));
+    paint('enemy', BOAR, ANY, () => calls.push('boar'));
+    paint('enemy', BOAR, 'elite', () => calls.push('boar elite'));
+    const rec = recorder();
+    const other = bodyIds().find((id) => id !== BOAR)!;
+    layItem(item('enemy', { look: BOAR, form: 'elite' }), rec.sink);
+    layItem(item('enemy', { look: BOAR, form: 'regular' }), rec.sink);
+    layItem(item('enemy', { look: other, form: 'elite' }), rec.sink);
+    layItem(item('enemy', { look: other, form: 'regular' }), rec.sink);
+    expect(calls).toEqual(['boar elite', 'boar', 'any elite', 'any']);
+    expect(painterOf(item('rider', {}))).toBeNull();
+  });
+
+  it('keeps standIns() true to what is drawn: a row drops its ids only when every look and form has a painter', () => {
+    const none: WorldPainter = () => {};
+    const all = STAND_INS.map((s) => s.id).sort();
+    const left = (): string[] => [...standInIdsLeft()].sort();
+    const without = (...ids: string[]): string[] => all.filter((id) => !ids.includes(id));
+    // Every row's ids are stand-ins of the list, and every case of a kind is one the row can draw.
+    for (const kind of ITEM_KINDS) expect(casesOf(kind).length).toBeGreaterThan(0);
+    expect(casesOf('enemy').length).toBe(bodyIds().length * ENEMY_FORMS.length);
+    // One body painted: the enemy row still lays stand-ins for the others, so nothing is dropped.
+    paint('enemy', BOAR, ANY, none);
+    expect(wholeKindPainted('enemy')).toBe(false);
+    expect(left()).toEqual(all);
+    // Every body in every form: the body and the form's mark are gone; what the scene keeps over a body stays.
+    paint('enemy', ANY, ANY, none);
+    expect(wholeKindPainted('enemy')).toBe(true);
+    expect(left()).toEqual(without('level.enemy', 'level.enemy.form'));
+    for (const id of DRAW_TABLE.enemy.over!.standIns) expect(left()).toContain(id);
+    // A kind with looks: all but one painted keeps its id; the last one drops it.
+    const looks = [...PICKUP_LOOKS];
+    for (const look of looks.slice(1)) paint('pickup', look, '', none);
+    expect(left()).toContain('level.pickup');
+    paint('pickup', looks[0]!, '', none);
+    expect(left()).not.toContain('level.pickup');
+    // The ground, by every look and form (the floors' way) and the rider by his own.
+    paint('ground', ANY, ANY, none);
+    paint('rider', '', '', none);
+    expect(left()).not.toContain('level.ground');
+    expect(left()).not.toContain('level.rider');
+    // A kind whose looks are no list of the data is dropped only by a painter of every look and form.
+    paint('trace', '', '', none);
+    expect(left()).toContain('level.weapon.trace');
+    paint('trace', ANY, ANY, none);
+    expect(left()).not.toContain('level.weapon.trace');
+    // Taken back: the whole list again.
+    for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
+    expect(left()).toEqual(all);
+  });
+
+  it('draws a picture part as a pooled sprite in the order the parts were laid, and nothing of it once the painter is gone', () => {
+    const name = PHASE_1_WINDOWS[0];
+    const px = windowPx(name);
+    const dev = demoScene(aspectOf(name));
+    const texture: Texture = pixi.Texture.WHITE;
+    expect(texture.width).toBeGreaterThan(0);
+    const draw = (scene: InstanceType<ViewModule['LevelView']>, alpha: number): Container[] => {
+      scene.draw(dev.state, alpha);
+      return shown(scene);
+    };
+    const scene = new viewModule.LevelView();
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    const plain = draw(scene, 0.5).map((c) => ({ x: c.position.x, y: c.position.y, sx: c.scale.x, sy: c.scale.y, rot: c.rotation, tint: c.tint, alpha: c.alpha }));
+    // Nothing registered: no sprite is ever made.
+    expect(world(scene).children.every((c) => c instanceof pixi.Graphics)).toBe(true);
+    expect(scene.counts().pictures).toBe(0);
+    expect(scene.standIns()).toBe(STAND_INS);
+
+    const nows: number[] = [];
+    paint('enemy', BOAR, ANY, (it, s) => { nows.push(s.now ?? -1); testBody(it, s); });
+    // The frame is not held yet: the shadow is laid, the picture is not drawn, and no sprite is made.
+    draw(scene, 0.5);
+    expect(scene.counts().pictures).toBe(0);
+    expect(world(scene).children.some((c) => c instanceof pixi.Sprite)).toBe(false);
+    viewModule.setFrameSource((frameName) => (frameName === 'test/body' ? texture : null));
+    nows.length = 0;
+    const withPictures = draw(scene, 0.25);
+    const model = new SceneModel();
+    model.tick(dev.state, dev.events);
+    const items = copy(model.list(dev.state, 0.25));
+    const boars = items.filter((it) => it.kind === 'enemy' && it.look === BOAR);
+    expect(scene.counts().pictures).toBe(boars.length);
+    expect(nows).toEqual(boars.map(() => dev.state.clock.tick + 0.25));
+    // The order on the canvas is the order laid: what the table and the painter give, one for one.
+    const rec = recorder();
+    for (const it of items) layItem(it, rec.sink);
+    const laidShapes = rec.parts.filter((p) => p.sx !== 0 && p.sy !== 0 && p.alpha > 0);
+    expect(rec.parts.length).toBe(laidShapes.length);
+    expect(withPictures.map((c) => (c instanceof pixi.Sprite ? 'picture' : 'shape'))).toEqual(rec.order);
+    const sprites = withPictures.filter((c) => c instanceof pixi.Sprite) as InstanceType<Pixi['Sprite']>[];
+    sprites.forEach((sprite, i) => {
+      const pic = rec.pictures[i]!;
+      expect(sprite.texture).toBe(texture);
+      expect({ x: sprite.position.x, y: sprite.position.y }).toEqual({ x: pic.x, y: pic.y });
+      // The whole frame at the width and the height asked, in L, whatever its pixels.
+      expect(sprite.scale.x * texture.width).toBeCloseTo(pic.sx, 9);
+      expect(sprite.scale.y * texture.height).toBeCloseTo(pic.sy, 9);
+      expect({ ax: sprite.anchor.x, ay: sprite.anchor.y, tint: sprite.tint, alpha: sprite.alpha, blend: sprite.blendMode }).toEqual({ ax: 0.5, ay: 1, tint: 0xffffff, alpha: 1, blend: 'normal' });
+    });
+    // In the standins view a stand-in wears the flag and a painter's shape (its shadow, black) does not turn to it.
+    scene.setDiagnostic('standins');
+    const flaggedView = draw(scene, 0.25);
+    const at = flaggedView.findIndex((c) => c instanceof pixi.Sprite);
+    expect(flaggedView[at - 1]!.tint).toBe(0);
+    expect(flaggedView[0]!.tint).toBe(viewModule.flagged(plain[0]!.tint));
+    expect(flaggedView[0]!.tint).not.toBe(plain[0]!.tint);
+    scene.setDiagnostic('none');
+
+    // The painter gone: the picture is what it was before, part for part, and no sprite shows.
+    for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
+    const again = draw(scene, 0.5);
+    expect(again.some((c) => c instanceof pixi.Sprite)).toBe(false);
+    expect(again.map((c) => ({ x: c.position.x, y: c.position.y, sx: c.scale.x, sy: c.scale.y, rot: c.rotation, tint: c.tint, alpha: c.alpha }))).toEqual(plain);
+    expect(scene.counts().pictures).toBe(0);
+    scene.destroy();
+  });
+
+  it('lays a picture added, mirrored both ways, by the texture\'s own anchor where none is given, and hands the quality word', () => {
+    const name = PHASE_1_WINDOWS[0];
+    const px = windowPx(name);
+    const dev = demoScene(aspectOf(name));
+    const texture = new pixi.Texture({ source: pixi.Texture.WHITE.source, defaultAnchor: { x: 0.25, y: 0.75 } });
+    const words: (string | undefined)[] = [];
+    // The quality word and the added picture are the scene's sink's own until the contract's file names them
+    // (two lines asked of the lead): a painter reaches them through the scene's PictureSink.
+    paint('rider', ANY, ANY, (it, sink) => {
+      const s = sink as PictureSink;
+      words.push(s.quality);
+      s.picture('test/rider', it.x, it.y, -2, -3, 0.5, 0x80ff80, 0.5, undefined, undefined, true);
+      s.picture('test/rider', it.x, it.y, 2, 3, 0, 0xffffff, 1, -0.5, 1.5);
+      s.picture('test/rider', it.x, it.y, 2, 3, 0, 0xffffff, 0);
+    });
+    const scene = new viewModule.LevelView();
+    viewModule.setFrameSource(() => texture);
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    scene.draw(dev.state, 1);
+    scene.setQuality('a word of the test');
+    scene.draw(dev.state, 1);
+    scene.setQuality(null);
+    scene.draw(dev.state, 1);
+    expect(words).toEqual([undefined, 'a word of the test', undefined]);
+    const sprites = shown(scene).filter((c) => c instanceof pixi.Sprite) as InstanceType<Pixi['Sprite']>[];
+    // The third picture has no strength: it is not drawn.
+    expect(sprites.length).toBe(2);
+    expect({ sx: sprites[0]!.scale.x * texture.width, sy: sprites[0]!.scale.y * texture.height, rot: sprites[0]!.rotation, tint: sprites[0]!.tint, alpha: sprites[0]!.alpha, blend: sprites[0]!.blendMode, ax: sprites[0]!.anchor.x, ay: sprites[0]!.anchor.y })
+      .toEqual({ sx: -2, sy: -3, rot: 0.5, tint: 0x80ff80, alpha: 0.5, blend: 'add', ax: 0.25, ay: 0.75 });
+    // An anchor outside the frame is kept as given.
+    expect({ ax: sprites[1]!.anchor.x, ay: sprites[1]!.anchor.y, blend: sprites[1]!.blendMode }).toEqual({ ax: -0.5, ay: 1.5, blend: 'normal' });
+    scene.destroy();
+  });
+});

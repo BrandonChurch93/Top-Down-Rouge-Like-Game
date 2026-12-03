@@ -2,6 +2,102 @@
 
 Branch `agent/boss-2`. Newest on top. Times in Mountain Time by `TZ=America/Boise date`.
 
+## THE SEAMS' LIST (kept at the top; the lead's word of 1:50 AM MT)
+
+A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B never edit `role.ts`,
+`beat.ts` or a role's file. Every seam is optional; null or no answer is "as the plain kit".
+
+| Interface | File | Seams |
+| --- | --- | --- |
+| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
+| `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `struck`, `raised`, `staggers`, `called` |
+| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
+
+Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
+re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
+`flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
+`caltrop|flick|cart|gore`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
+and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## BEATS r1: the seams SIGNS A and SIGNS B asked, on main d3960359 (Dec 3, 2026, 2:21 AM MT)
+
+Asked by SIGNS A (`/root/cards_chests_builder`, lands 2 to 5, 1:56 AM MT) and SIGNS B
+(`/root/scaffold_builder`, lands 6 to 8, 2:12 AM MT). One family for the three roles, in a new file.
+
+### What it holds
+
+- **`src/sim/boss/beat.ts`** (new). A signature's three ways into a role's loop, played by the role:
+  - a **beat**: an attack of the signature's own (marks, tell, strike, recovery, an opening, helpers), asked
+    at every joint of the loop (`beat(state, ctx, fight, body, joint)`), in the place of what was about to
+    begin (`instead: true`) or before it. Its tell takes the first loop's extra as a kit card's does. Its
+    danger marks go through the frame's wayOut (`clearOf` in their place when given); with no way out it is
+    not played and the loop goes on plain (ENEMIES-bosses.md l.144). A mark with class null is neutral: no
+    hazard, kept in the bag for the drawing.
+  - a **stand**: the role stands open for seconds, at a place when one is given, and goes on (a `BeatEnd`
+    from `beatTick` or `hit`; `staggers`, `before`, `struck` on their roles).
+  - **ground**: marks laid beside the loop with a tell and a life of their own (`landed`'s lines,
+    `called`).
+  - `tick` every moved tick, held ticks too; `begin` once when the role has laid its bag; `hit` for every
+    hit on the boss's own body through `role.hit`.
+- **The three roles ask at the seams** (`skylord.ts`, `warlord.ts`, `runner.ts`): a phase `'beat'`, the bag
+  gains `inter`, `last`, `played`, `queued`, `pace`, `ground` (JSON-safe), and the role's own seams of the
+  list above.
+- **`tests/sim/boss/beat.test.ts`** (new, 43 tests): the beat, the hit and the tick on each of the three
+  roles; each role's own seams on its role. The signature in it is the test's own; its seconds and lengths
+  are stand-ins of the test, marked so, and every expected number of the game is read from the data.
+
+### PICKS (2; each marked in the code where the word opens a comment's sentence)
+
+1. `beat.ts`, the stand with a place: the land cards name a stand's place and its seconds and no way there.
+   The body comes there at the role's pace (the Skylord flies at Run and lands, the Warlord runs) and the
+   opening's seconds count from its arrival.
+2. `beat.ts`, a `BeatEnd` answered to a hit outside a beat: the land cards' "open ... from that hit" name
+   no place the loop is taken up at. What was broken off is over: the loop's next place follows the stand.
+
+### Where I changed an asker's shape
+
+- `BeatMark` gains `once?` (optional).
+- `staggers` is not asked in a strike, a start, an opening, a beat or a stand (the Warlord also not on its
+  way to the banner or raising it). The Warlord's answer is `{openS, at?, toppled?}`.
+- The Skylord's `landed` lines and the Warlord's `called` answer are `Ground`
+  `{name, class, tellS, lifeS, once, marks}`: I added `lifeS` and `once`.
+- `struck` (Skylord) is asked for a hit on a body that is not the boss's and stands inside a fallen block;
+  the block is found by position.
+- `patchLifeS` (Runner) is a seam, not a kit number by land.
+
+### WAITS
+
+- **`role.hit` is not called by the frame** (J's `index.ts`; t22). Every seam that rides a hit (`hit`,
+  the Skylord's `struck`) is proven by calling `role.hit` in the test.
+- **The Hart's solids** (LA2 l.167 to l.170): `spill` leaves the rings in the bag (`own.solids`
+  `{x, y, r, from, until}`); a body that blocks the way is contract 3. Nothing blocks today.
+- **A block as a part with a bar** (mapper's B15, rev 17: `EnemyForm` gains `'part'`; the Warchief's
+  standard's bar is the part's `hp` over `maxHp`): once the part exists my Warlord writes both (hp falls
+  with the damage dealt, back to maxHp when the standard stands again). Not built: the form is not in the
+  contract on this tree.
+- **Land-table kit overrides that are no part of a signature** (LA6 R1's life, LA8 R4; SIGNS B's
+  question): not typed by me; they need a view by land from the data agent. LA6's life can ride
+  `patchLifeS` until then.
+- **The data agent's DV15** (8eb5b56 on `agent/data-views`, not on main): `runner.burst_s` and
+  `runner.helpers_at_s` are settings there. My Runner reads both by name (`namedOrNull`), so its two todo
+  tests can come alive when DV15 is on main. UNKNOWN until then.
+
+### GROUND-MARKS
+
+STATED (read, not run): `pipeline/GROUND-MARKS.tsv` on `origin/agent/data-views` (not on main) names for my
+twelve kit cards S1 lane, S2 Landing ring, S3 Shockwave ring, S4 lane; W1 entry mark (no ground mark), W2
+none, W3 cone, W4 lane; R1 Landing ring, R2 Bolt line, R3 Charge lane, R4 cone. My roles lay those marks;
+no test of mine reads the table yet (it is not on main).
+
+### MEASURED
+
+- At e540707 (the merge of main d3960359, before `beat.test.ts`): `npm test` 194 files, 2,740 passed, 0
+  failed, 34 skipped, 9 todo; tsc 0; `npm run build` exit 0. No conflict in the merge.
+- With `beat.test.ts`, before the commit: `npx vitest run tests/sim/boss` 22 files, 327 passed, 0 failed, 2
+  skipped, 9 todo; tsc 0; `npm run mathcheck` the same bits in Node and Chromium. The whole `npm test` and
+  the build on this rev: in the mail of the rev, not here.
+
 ## SIGNATURES r1: the three land-card signatures of LA1 (Dec 3, 2026, 1:45 AM MT)
 
 The lead's word of 12:53 AM MT: the three signatures of LA1 are mine, a file each beside its role, and they

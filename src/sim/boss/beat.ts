@@ -1,0 +1,467 @@
+// What a land's signature may put into a role's loop, the same in every role: a BEAT (a tell, its marks, a
+// strike, a recovery, played at a joint of the loop), a STAND (the body stops, open, and the loop is taken up
+// after it), and GROUND (marks that lie on their own clock beside the loop). The role keeps the clock, the
+// hazards, the opening and the gold; the signature answers in plain data (role.ts, Signature).
+//
+// The shapes of Beat, Joint, BeatNow, BeatEnd and the four seams are the ask of the signatures of lands 2 to
+// 5 (SIGNS A, mail of Dec 3, 2026, 1:56 AM MT); tick, the stand with a place and Ground are the ask of the
+// signatures of lands 6 to 8 (SIGNS B, mail of 2:12 AM MT).
+//
+// THE JOINTS. A role asks `beat` where something of its loop is about to begin, by the role's own word of it
+// (each role file lists its words): an attack by its name, the rest, the opening, the Skylord's perch. A beat
+// whose way-out check fails is not played and the loop goes on plain (ENEMIES-bosses.md l.144, l.145).
+// While a beat or a stand is under way the role's phase is 'beat' and its attack is the beat's name ('' in a
+// stand); the body stands where it is.
+//
+// No number of the game is typed here.
+import { addHazard } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
+import { setOpen, stepToward, tellSeconds } from './role';
+import type { Frame, LoopOwn } from './role';
+
+/** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
+export interface BeatMark {
+  shape: Shape;
+  class: DamageClass | null;
+  /** True when the mark is spent by its first landed hit (a bolt); left out, it stays for the strike. */
+  once?: boolean;
+}
+
+export interface Beat {
+  /** The hazards' `attack`. */
+  name: string;
+  /** All lock on the beat's first tick; the danger marks are one way-out check (LR29). */
+  marks: BeatMark[];
+  /** The way-out check runs on these instead (a rim he must be able to leave); null: on the danger marks. */
+  clearOf: Shape[] | null;
+  /** The role adds boss_first_loop_extra_tell_s in a first loop (tellSeconds). */
+  tellS: number;
+  /** The danger marks are live this long; nothing with no danger mark. */
+  strikeS: number;
+  recoveryS: number;
+  /** Open from the beat's first tick for this long, no longer than the beat; nothing: not open. */
+  openS: number;
+  /** True: played in place of what was about to begin; false: before it (the joint is asked again after). */
+  instead: boolean;
+  /** The id of the body the marks belong to (Hazard.ownerId): the boss's own, or a guard's. */
+  by: number;
+  /** Where the body faces through the beat, in radians (LoopOwn.aim); null: as it stands. */
+  face: number | null;
+  /** Helpers called at the end of the strike, at the role's own marks, under its cap. */
+  helpers: { behaviour: string; count: number } | null;
+}
+
+export interface Joint {
+  /** What is about to begin, in the role's own word. */
+  next: string;
+  /** The attack or the beat that began last in this loop; '' at a loop's start. */
+  last: string;
+  /** How many times `last` was played in this loop, from 1; nothing at a loop's start. */
+  nth: number;
+  step: number;
+  loop: number;
+}
+
+export interface BeatNow {
+  name: string;
+  phase: 'tell' | 'strike' | 'recovery';
+  /** The part's first tick and the tick it ends; the beat's first tick. */
+  from: Tick;
+  until: Tick;
+  began: Tick;
+}
+
+/**
+ * A beat ends early, or a hit makes the role stand: the beat's marks are spent, the role stands open for
+ * `openS` from this tick, spills `coins` (the Runner, in its cap), skips `skip` places of the loop and goes
+ * on. `slowTo` is its pace from now to the fight's end, in L a second; null leaves it.
+ */
+export interface BeatEnd {
+  openS: number;
+  coins: number;
+  skip: number;
+  slowTo: number | null;
+}
+
+/** Marks a signature has the role lay beside its loop: a tell, then live for `lifeS`, on their own clock. */
+export interface Ground {
+  name: string;
+  class: DamageClass;
+  /** The role adds boss_first_loop_extra_tell_s in a first loop. */
+  tellS: number;
+  lifeS: number;
+  /** True when a mark is spent by its first landed hit (a bolt); false when it stays (a pool). */
+  once: boolean;
+  /** Checked as one mark; with no way out none is laid. */
+  marks: Shape[];
+}
+
+/** The seams every role asks at. Each role's own seams extend these. */
+export interface BeatSeams {
+  /** The fight begins: the role has laid its own bag. A signature that keeps state lays it here. */
+  begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /** First thing on every tick the role is moved, a held tick too. The signature writes its own key only. */
+  tick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /** Asked at every joint of the loop. */
+  beat?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, joint: Joint): Beat | null;
+  /** Every tick of a beat under way, after its clock moved. */
+  beatTick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, now: BeatNow): BeatEnd | null;
+  /**
+   * Every hit on the role's own body that leaves it alive; `now` is the beat under way, or null. A BeatEnd
+   * ends the beat under way; with none under way the role stands open as it says. A Beat is played at once.
+   * Either waits for the end of an attack of the kit that is under way (its tell and its strike).
+   */
+  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, now: BeatNow | null): BeatEnd | Beat | null;
+}
+
+/** A beat or a stand under way. */
+export type Interlude = {
+  /** `come`: on its way to a stand's place; `stand`: it stands, open; the others are a beat's parts. */
+  part: 'come' | 'tell' | 'strike' | 'recovery' | 'stand';
+  name: string;
+  began: Tick;
+  /** The ids of the beat's hazards, and its neutral marks. */
+  hazards: number[];
+  neutral: Shape[];
+  strikeS: number;
+  recoveryS: number;
+  /** A stand's opening, in seconds. */
+  openS: number;
+  /** The place of a stand, while the body is on its way there. */
+  to: { x: number; y: number } | null;
+  helpers: { behaviour: string; count: number } | null;
+  /** How the loop is taken up: what `next` names begins, or, with `instead`, what follows it. */
+  next: string;
+  instead: boolean;
+};
+
+/** The part of a role's bag the beats keep. */
+export type BeatsOwn = {
+  inter: Interlude | null;
+  /** The attack or beat that began last in this loop, and how often each was played in it. */
+  last: string;
+  played: { [name: string]: number };
+  /** What a hit asked for while an attack of the kit was under way: played at the next joint. */
+  queued: Beat | BeatEnd | null;
+  /** A pace a signature set to the fight's end, in L a second (BeatEnd.slowTo); null: the kit's. */
+  pace: number | null;
+  /** Ground on its own clock. */
+  ground: { id: number; liveAt: Tick; endAt: Tick }[];
+};
+
+export function beatsOwn(): BeatsOwn {
+  return { inter: null, last: '', played: {}, queued: null, pace: null, ground: [] };
+}
+
+/** What a role gives the beats. */
+export interface BeatHost {
+  frame: Frame;
+  bag(fight: BossFight): LoopOwn & BeatsOwn;
+  seams(state: State): BeatSeams | null;
+  /** The loop is taken up: what `next` names begins, or, with `instead`, what follows it. */
+  go(state: State, ctx: Ctx, fight: BossFight, body: Enemy, next: string, instead: boolean): void;
+  /**
+   * What is under way is broken off: the role clears what is its own (marks not yet live, an opening) and
+   * answers the word by which `go(word, true)` takes the loop up after it.
+   */
+  cut(state: State, ctx: Ctx, fight: BossFight, body: Enemy): string;
+  /** True while a hit's answer must wait: an attack of the kit is under way, or the body walks in. */
+  busy(state: State, fight: BossFight): boolean;
+  /** How far it comes in a tick on its way to a stand's place, in L. */
+  stride(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number;
+  /** It has come to a stand's place (the Skylord is on the ground). */
+  arrived?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /** Helpers of a behaviour at the role's own marks, under its cap. */
+  helpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number): void;
+  /** Coins of a beat's end (the Runner's capped spill). */
+  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, coins: number): void;
+}
+
+function isBeat(x: Beat | BeatEnd): x is Beat {
+  return 'marks' in x;
+}
+
+/** The beats of a role. */
+export function beats(host: BeatHost) {
+  function nowOf(own: LoopOwn & BeatsOwn): BeatNow | null {
+    const it = own.inter;
+    if (!it || it.part === 'come' || it.part === 'stand') return null;
+    return { name: it.name, phase: it.part, from: own.from, until: own.until, began: it.began };
+  }
+
+  function spendMarks(state: State, it: Interlude): void {
+    if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'spent';
+    it.hazards = [];
+    it.neutral = [];
+  }
+
+  /** The way-out check of a beat (LR29), with the tell it would have now. */
+  function fits(state: State, ctx: Ctx, fight: BossFight, beat: Beat): boolean {
+    const own = host.bag(fight);
+    const checked = beat.clearOf ?? beat.marks.filter((m) => m.class !== null).map((m) => m.shape);
+    return checked.length === 0 || host.frame.wayOut(state, ctx, fight, state.rider.pos, tellSeconds(ctx.data, own, beat.tellS), checked);
+  }
+
+  /** A beat begins: its marks lock. */
+  function lay(state: State, ctx: Ctx, fight: BossFight, beat: Beat, next: string, instead: boolean): void {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    const liveAt = tick + ctx.ticks(tellSeconds(ctx.data, own, beat.tellS));
+    const endAt = liveAt + Math.max(1, ctx.ticks(beat.strikeS));
+    const hazards: number[] = [];
+    const neutral: Shape[] = [];
+    for (const m of beat.marks) {
+      if (m.class === null) {
+        neutral.push(m.shape);
+        continue;
+      }
+      hazards.push(addHazard(state, {
+        ownerId: beat.by, owner: 'boss', attack: beat.name, class: m.class, phase: 'tell', shape: m.shape,
+        liveAt, endAt, once: m.once === true, raw: host.frame.raw(state, ctx, m.class), own: {},
+      }).id);
+    }
+    own.inter = {
+      part: 'tell', name: beat.name, began: tick, hazards, neutral, strikeS: beat.strikeS, recoveryS: beat.recoveryS,
+      openS: 0, to: null, helpers: beat.helpers ? { behaviour: beat.helpers.behaviour, count: beat.helpers.count } : null,
+      next, instead,
+    };
+    own.played[beat.name] = (own.played[beat.name] ?? 0) + 1;
+    own.last = beat.name;
+    own.phase = 'beat';
+    own.attack = beat.name;
+    own.from = tick;
+    own.until = liveAt;
+    if (beat.face !== null) own.aim = beat.face;
+    if (beat.openS > 0) setOpen(state, ctx, fight, true, tick + ctx.ticks(beat.openS));
+  }
+
+  /** The body has come to where it stands: the stand's opening starts. */
+  function settle(state: State, ctx: Ctx, fight: BossFight, body: Enemy, it: Interlude): void {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    it.part = 'stand';
+    it.to = null;
+    own.from = tick;
+    own.until = tick + ctx.ticks(it.openS);
+    if (it.openS > 0) setOpen(state, ctx, fight, true, own.until);
+    else if (fight.open) setOpen(state, ctx, fight, false, tick);
+    host.arrived?.(state, ctx, fight, body);
+  }
+
+  /**
+   * The role stands, open for `openS`, where it is or at `at`; after it the loop is taken up by `next`.
+   * PICK (the land cards name a stand's place and its seconds and no way there; ENEMIES-bosses.md l.427 "it
+   * lands in the middle of the ring" is the kit's one stand with a place): it comes to the place at the
+   * role's own pace, and the opening's whole time starts when it stands there, as the kit's opening does.
+   */
+  function stand(state: State, ctx: Ctx, fight: BossFight, body: Enemy, openS: number, at: Vec | null, next: string, instead: boolean): void {
+    const own = host.bag(fight);
+    const tick = state.clock.tick;
+    if (own.inter) spendMarks(state, own.inter);
+    const it: Interlude = {
+      part: 'come', name: '', began: tick, hazards: [], neutral: [], strikeS: 0, recoveryS: 0, openS,
+      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead,
+    };
+    own.inter = it;
+    own.phase = 'beat';
+    own.attack = '';
+    own.from = tick;
+    own.until = tick;
+    if (fight.open) setOpen(state, ctx, fight, false, tick);
+    if (!at) settle(state, ctx, fight, body, it);
+  }
+
+  /** What a BeatEnd says besides its opening. */
+  function dues(state: State, ctx: Ctx, fight: BossFight, body: Enemy, end: BeatEnd): void {
+    const own = host.bag(fight);
+    if (end.coins > 0) host.spill?.(state, ctx, fight, body, end.coins);
+    if (end.skip > 0) own.step += end.skip;
+    if (end.slowTo !== null) own.pace = end.slowTo;
+  }
+
+  /** The beat under way ends early: the role stands open as the end says, and then goes on as the beat would. */
+  function endWith(state: State, ctx: Ctx, fight: BossFight, body: Enemy, it: Interlude, end: BeatEnd): void {
+    const own = host.bag(fight);
+    spendMarks(state, it);
+    it.helpers = null;
+    it.openS = end.openS;
+    own.attack = '';
+    settle(state, ctx, fight, body, it);
+    dues(state, ctx, fight, body, end);
+  }
+
+  /** A beat or a stand is over: the loop is taken up. */
+  function finish(state: State, ctx: Ctx, fight: BossFight, body: Enemy, it: Interlude): void {
+    const own = host.bag(fight);
+    spendMarks(state, it);
+    if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
+    own.inter = null;
+    own.attack = '';
+    host.go(state, ctx, fight, body, it.next, it.instead);
+  }
+
+  return {
+    stand,
+    cut: host.cut,
+
+    /** First thing on a tick: the signature's own clock, and the ground's. */
+    pre(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+      host.seams(state)?.tick?.(state, ctx, fight, body);
+      const own = host.bag(fight);
+      if (own.ground.length === 0) return;
+      const tick = state.clock.tick;
+      for (const g of own.ground) {
+        const h = state.hazards.find((x) => x.id === g.id);
+        if (!h) continue;
+        if (tick >= g.endAt) h.phase = 'spent';
+        else if (tick >= g.liveAt && h.phase === 'tell') h.phase = 'live';
+      }
+      if (own.ground.some((g) => tick >= g.endAt)) own.ground = own.ground.filter((g) => tick < g.endAt);
+    },
+
+    /**
+     * A joint of the loop: `next` is about to begin. True when a beat or a stand took its place for now: the
+     * role begins nothing.
+     */
+    joint(state: State, ctx: Ctx, fight: BossFight, body: Enemy, next: string): boolean {
+      const own = host.bag(fight);
+      const queued = own.queued;
+      if (queued) {
+        own.queued = null;
+        if (!isBeat(queued)) {
+          stand(state, ctx, fight, body, queued.openS, null, next, false);
+          dues(state, ctx, fight, body, queued);
+          return true;
+        }
+        if (fits(state, ctx, fight, queued)) {
+          lay(state, ctx, fight, queued, next, queued.instead);
+          return true;
+        }
+      }
+      const ask = host.seams(state)?.beat;
+      if (!ask) return false;
+      const beat = ask(state, ctx, fight, body, { next, last: own.last, nth: own.played[own.last] ?? 0, step: own.step, loop: own.loop });
+      if (!beat || !fits(state, ctx, fight, beat)) return false;
+      lay(state, ctx, fight, beat, next, beat.instead);
+      return true;
+    },
+
+    /** One tick of the beat or the stand under way (the role's phase is 'beat'). */
+    step(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+      const own = host.bag(fight);
+      const it = own.inter;
+      if (!it) return;
+      const tick = state.clock.tick;
+      if (it.part === 'come') {
+        if (it.to && !stepToward(body, it.to, host.stride(state, ctx, fight, body))) return;
+        settle(state, ctx, fight, body, it);
+        return;
+      }
+      while (tick >= own.until) {
+        if (it.part === 'tell') {
+          if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'live';
+          it.part = 'strike';
+          own.from = tick;
+          own.until = tick + (it.hazards.length > 0 ? Math.max(1, ctx.ticks(it.strikeS)) : ctx.ticks(it.strikeS));
+        } else if (it.part === 'strike') {
+          if (it.hazards.length > 0) for (const h of state.hazards) if (it.hazards.includes(h.id)) h.phase = 'spent';
+          it.hazards = [];
+          if (it.helpers) host.helpers(state, ctx, fight, body, it.helpers.behaviour, it.helpers.count);
+          it.helpers = null;
+          it.part = 'recovery';
+          own.from = tick;
+          own.until = tick + ctx.ticks(it.recoveryS);
+        } else {
+          finish(state, ctx, fight, body, it);
+          return;
+        }
+      }
+      if (it.part === 'stand') return;
+      // A beat's opening is no longer than its seconds.
+      if (fight.open && tick >= fight.openUntil) setOpen(state, ctx, fight, false, tick);
+      const now = nowOf(own);
+      const end = now ? host.seams(state)?.beatTick?.(state, ctx, fight, body, now) ?? null : null;
+      if (end) endWith(state, ctx, fight, body, it, end);
+    },
+
+    /** A hit on the role's own body that left it alive. */
+    hit(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void {
+      const ask = host.seams(state)?.hit;
+      if (!ask) return;
+      const own = host.bag(fight);
+      const answer = ask(state, ctx, fight, body, dealt, nowOf(own));
+      if (!answer) return;
+      const it = own.inter;
+      if (it && it.part !== 'come' && it.part !== 'stand') {
+        // A beat is under way: it ends as the answer says, or the new beat takes its place in the loop.
+        if (!isBeat(answer)) return endWith(state, ctx, fight, body, it, answer);
+        if (!fits(state, ctx, fight, answer)) return;
+        spendMarks(state, it);
+        if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
+        lay(state, ctx, fight, answer, it.next, it.instead || answer.instead);
+        return;
+      }
+      if (it || host.busy(state, fight)) {
+        own.queued = answer;
+        return;
+      }
+      if (isBeat(answer)) {
+        if (!fits(state, ctx, fight, answer)) return;
+        const word = host.cut(state, ctx, fight, body);
+        lay(state, ctx, fight, answer, word, answer.instead);
+        return;
+      }
+      // PICK (the land cards' "open ... from that hit" name no place the loop is taken up at; as the pick of
+      // the Warlord's standard): what the stand broke off is over, and what follows it follows the stand.
+      const word = host.cut(state, ctx, fight, body);
+      stand(state, ctx, fight, body, answer.openS, null, word, true);
+      dues(state, ctx, fight, body, answer);
+    },
+
+    /** The role lays ground beside its loop; false when it has no way out and none is laid. */
+    ground(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): boolean {
+      const own = host.bag(fight);
+      const tick = state.clock.tick;
+      const tellS = tellSeconds(ctx.data, own, ground.tellS);
+      if (ground.marks.length === 0 || !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
+      const liveAt = tick + ctx.ticks(tellS);
+      const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
+      for (const shape of ground.marks) {
+        const h = addHazard(state, {
+          ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape,
+          liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
+        });
+        own.ground.push({ id: h.id, liveAt, endAt });
+      }
+      return true;
+    },
+
+    /** An attack of the kit begins: it is the loop's last, played once more. */
+    count(fight: BossFight, attack: string): void {
+      const own = host.bag(fight);
+      own.played[attack] = (own.played[attack] ?? 0) + 1;
+      own.last = attack;
+    },
+
+    /** A loop begins: nothing was played in it. */
+    fresh(fight: BossFight): void {
+      const own = host.bag(fight);
+      own.last = '';
+      own.played = {};
+    },
+
+    /** A Rise again, or the fight's end: the beat's marks and the ground are spent, nothing waits. */
+    clear(state: State, fight: BossFight): void {
+      const own = host.bag(fight);
+      if (own.inter) spendMarks(state, own.inter);
+      if (own.ground.length > 0) for (const h of state.hazards) if (own.ground.some((g) => g.id === h.id)) h.phase = 'spent';
+      own.ground = [];
+      own.inter = null;
+      own.queued = null;
+      own.last = '';
+      own.played = {};
+    },
+  };
+}
+
+export type Beats = ReturnType<typeof beats>;

@@ -32,6 +32,8 @@ import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { beats, beatsOwn } from './beat';
+import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { angleTo, cardCount, cardMeasure, cardWords, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
 import { seamsOf } from './role';
@@ -69,15 +71,27 @@ export type WarlordPhase =
   /** The standard has toppled (a land's signature): it runs to the standard. */
   | 'toBanner'
   /** It heaves the standard upright, its back to the rider, open. */
-  | 'raise';
+  | 'raise'
+  /** A beat or a stand of the land's signature (beat.ts). */
+  | 'beat';
 
 /**
  * The moments of the Warlord a land's signature may take (role.ts, Signature). Each is optional; without it
  * the kit is played plain.
  */
-export interface WarlordSeams {
-  /** The fight begins: the role has laid its own bag. `body` is the Warlord's. */
-  begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+export interface WarlordSeams extends BeatSeams {
+  /**
+   * Asked on every tick but in the walk in, a strike, an opening, a stand and the raising of a toppled
+   * standard: an answer staggers it. Its marks that are not yet live are cleared (a call's, a roar's), it
+   * comes to `at` (where it is, when left out), stands open `openS`, and takes the loop up after what was
+   * broken off. With `toppled` the standard lies through the stand (the bag's `toppled`): no guard glows.
+   */
+  staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; at?: Vec; toppled?: boolean } | null;
+  /**
+   * The tick the guards of a Call to Arms step out at its entry marks: ground the role lays beside its loop,
+   * a tell and then live, if there is a way out of it.
+   */
+  called?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, marks: Vec[]): Ground | null;
   /**
    * A hit landed on the planted, standing standard: the damage it dealt. The answer, when this hit topples
    * the standard, is how long the Warlord stands open while it raises it; null when the standard stands.
@@ -205,9 +219,12 @@ export function warlordKit(data: SimData, land: number): WarlordKit {
   return kit;
 }
 
-export type WarlordOwn = LoopOwn & {
+export type WarlordOwn = LoopOwn & BeatsOwn & {
   phase: WarlordPhase;
-  attack: WarlordAttack | '';
+  /** A WarlordAttack, the name of a signature's beat under way, or ''. */
+  attack: string;
+  /** True while the standard lies by a stagger of the signature (WarlordSeams.staggers), not by a hit on it. */
+  staggered: boolean;
   /** True in a fight of the stronger form: the loop has the Muster Line. */
   strong: boolean;
   /** The ids of the hazards of the attack under way. */
@@ -305,6 +322,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   /** A tell begins: its clock, and the guards' hold for as long as it lasts (l.485). */
   function tell(state: State, ctx: Ctx, own: WarlordOwn, attack: WarlordAttack, tellS: number): Tick {
     own.attack = attack;
+    own.played[attack] = (own.played[attack] ?? 0) + 1;
+    own.last = attack;
     // The banner is planted in the Call to Arms (l.491) and held up through the Roar and the Muster Line,
     // until each plants it again (l.503, l.525).
     if (attack === 'call') own.planted = true;
@@ -331,28 +350,112 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const own = warlordOwn(fight);
     if (liveHelpers(state) >= kit.helperCap) return skipped();
     const rider = state.rider.pos;
-    const ring = fight.ring!;
     const c = kit.call;
     own.aim = angleTo(body.pos, rider, own.aim);
     // "it plants the standard's foot in the ground" (l.491): the banner stands where the Warlord stands.
     own.banner = { x: body.pos.x, y: body.pos.y };
-    const from = angleTo(ring, rider, own.aim);
-    own.marks = [];
-    for (let k = 0; k < c.marks; k++) {
-      const u = unitOf(from + ((k + 1 / 2) * TAU) / c.marks);
-      const mark = { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r };
-      if (dist(mark, rider) >= c.clearL) own.marks.push(mark);
-    }
+    own.marks = entryMarks(state, fight, kit, own.aim);
     tell(state, ctx, own, 'call', tellSeconds(ctx.data, own, c.tellS));
   }
 
+  /** The entry marks of a Call to Arms, as its pick lays them. */
+  function entryMarks(state: State, fight: BossFight, kit: WarlordKit, aim: number): { x: number; y: number }[] {
+    const rider = state.rider.pos;
+    const ring = fight.ring!;
+    const from = angleTo(ring, rider, aim);
+    const marks: { x: number; y: number }[] = [];
+    for (let k = 0; k < kit.call.marks; k++) {
+      const u = unitOf(from + ((k + 1 / 2) * TAU) / kit.call.marks);
+      const mark = { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r };
+      if (dist(mark, rider) >= kit.call.clearL) marks.push(mark);
+    }
+    return marks;
+  }
+
+  /** The land's rest (l.481). The joint `rest` is asked first. */
+  function restNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = warlordOwn(fight);
+    own.attack = '';
+    if (bt.joint(state, ctx, fight, body, 'rest')) return;
+    phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The signature's beats and stands (beat.ts)
+
+  /**
+   * The Warlord's words of its loop, as a joint names them: an attack by its name (`call`, `roar`, `reave`,
+   * `muster`), `rest`, `opening`.
+   */
+  const bt = beats({
+    frame,
+    bag: warlordOwn,
+    seams: seamsFor,
+    go(state, ctx, fight, body, next, instead) {
+      const own = warlordOwn(fight);
+      if (own.staggered) {
+        // The standard a stagger laid down stands again.
+        own.staggered = false;
+        own.toppled = false;
+      }
+      switch (next) {
+        case 'rest':
+          if (!instead) return restNow(state, ctx, fight, body);
+          return beginStep(state, ctx, fight, body, own.step + 1);
+        case 'opening':
+          if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
+          own.loop += 1;
+          bt.fresh(fight);
+          return beginStep(state, ctx, fight, body, 0);
+        default:
+          // An attack, by its name.
+          if (!instead) return beginStep(state, ctx, fight, body, Math.max(0, own.step));
+          return after(state, ctx, fight, body);
+      }
+    },
+    cut(state, ctx, fight, body) {
+      const own = warlordOwn(fight);
+      const tick = state.clock.tick;
+      const word = own.phase === 'opening' ? 'opening' : own.phase === 'rest' || own.attack === '' ? 'rest' : own.attack;
+      // "A call or roar whose mark is not yet live is cleared" (LA7 l.166).
+      spendAll(state, own);
+      if (own.phase === 'tell') own.marks = [];
+      own.gust = 0;
+      own.passed = [];
+      own.guardsHeldUntil = tick;
+      // A banner held up (the Roar, the Muster Line) stands planted where the Warlord stands.
+      if (!own.planted && own.phase !== 'start') {
+        own.banner = { x: body.pos.x, y: body.pos.y };
+        own.planted = true;
+      }
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      return word;
+    },
+    busy(_state, fight) {
+      const own = warlordOwn(fight);
+      return own.phase === 'start' || own.phase === 'tell' || own.phase === 'strike' || own.phase === 'toBanner' || own.phase === 'raise';
+    },
+    // To a stand's place it runs, as it runs to its standard.
+    stride: (state, ctx, _fight, body) => (kitFor(state, ctx).runLs * body.slowMult) / ctx.data.stepHz,
+    helpers(state, ctx, fight, _body, behaviour, count) {
+      const kit = kitFor(state, ctx);
+      const own = warlordOwn(fight);
+      let room = Math.min(count, kit.helperCap - liveHelpers(state));
+      // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
+      const marks = own.marks.length > 0 ? own.marks : entryMarks(state, fight, kit, own.aim);
+      for (const mark of marks) {
+        if (room <= 0) break;
+        const guard = frame.helper(state, ctx, fight, behaviour, mark);
+        if (!guard) continue;
+        own.guards.push({ id: guard.id, kind: behaviour });
+        room -= 1;
+      }
+    },
+  });
+
   /** The plain attack in the place of an attack with no way out (l.144), or the rest if the cap is full (l.145). */
   function plainInstead(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
-    startCall(state, ctx, fight, body, () => {
-      const own = warlordOwn(fight);
-      own.attack = '';
-      phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
-    });
+    startCall(state, ctx, fight, body, () => restNow(state, ctx, fight, body));
   }
 
   /**
@@ -531,20 +634,22 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     if (step >= order.length) {
       // The loop's end: it leans on its banner pole, open (l.483).
       own.attack = '';
+      if (bt.joint(state, ctx, fight, body, 'opening')) return;
       phase(state, ctx, own, 'opening', kit.openingS);
       setOpen(state, ctx, fight, true, own.until);
       return;
     }
     // A Call to Arms with the cap full is skipped (l.489): what follows the card follows at once.
     const skipped = (): void => after(state, ctx, fight, body);
-    switch (order[step]!) {
+    // "Scimitar Reave (if the rider is within 2.5 L; otherwise a second Call to Arms up to the cap)" (l.481).
+    const place = order[step]!;
+    const attack: WarlordAttack = place !== 'reaveOrCall' ? place : dist(body.pos, state.rider.pos) <= kit.reave.withinL ? 'reave' : 'call';
+    if (bt.joint(state, ctx, fight, body, attack)) return;
+    switch (attack) {
       case 'call': return startCall(state, ctx, fight, body, skipped);
       case 'roar': return startRoar(state, ctx, fight, body);
       case 'muster': return startMuster(state, ctx, fight, body);
-      case 'reaveOrCall':
-        // "Scimitar Reave (if the rider is within 2.5 L; otherwise a second Call to Arms up to the cap)" (l.481).
-        if (dist(body.pos, state.rider.pos) <= kit.reave.withinL) return startReave(state, ctx, fight, body);
-        return startCall(state, ctx, fight, body, skipped);
+      case 'reave': return startReave(state, ctx, fight, body);
     }
   }
 
@@ -553,7 +658,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const own = warlordOwn(fight);
     own.attack = '';
     if (own.step + 1 >= orderOf(own).length) return beginStep(state, ctx, fight, body, own.step + 1);
-    phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+    restNow(state, ctx, fight, body);
   }
 
   /** The phase ends: what follows it. */
@@ -570,6 +675,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
           case 'call':
             // The strike has no time of its own (l.492): the guards step in and the recovery starts.
             callGuards(state, ctx, fight);
+            {
+              // The land's signature may lay ground at the entry marks as the guards step out.
+              const ground = seamsFor(state)?.called?.(state, ctx, fight, body, own.marks) ?? null;
+              if (ground) bt.ground(state, ctx, fight, body, ground);
+            }
             return phase(state, ctx, own, 'recovery', kit.call.recoveryS);
           case 'roar':
             return phase(state, ctx, own, 'strike', kit.roar.strikeS);
@@ -623,6 +733,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
         own.loop += 1;
+        bt.fresh(fight);
         return beginStep(state, ctx, fight, body, 0);
       case 'toBanner':
         return;
@@ -639,9 +750,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         if (own.brokeOpening) {
           own.brokeOpening = false;
           own.loop += 1;
+          bt.fresh(fight);
           own.step = -1;
-          own.attack = '';
-          return phase(state, ctx, own, 'rest', kit.restS);
+          return restNow(state, ctx, fight, body);
         }
         return after(state, ctx, fight, body);
     }
@@ -677,7 +788,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     const own = warlordOwn(fight);
     const tick = state.clock.tick;
     // Its walk at Slow (l.477); a slow of the weapons slows it (LR67).
-    const stride = (kit.walkLs * body.slowMult) / ctx.data.stepHz;
+    const stride = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
     switch (own.phase) {
       case 'strike': {
         const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
@@ -770,6 +881,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         guardsHeldUntil: 0,
         gap: 0,
         goal: { x: body.pos.x, y: body.pos.y },
+        staggered: false,
+        ...beatsOwn(),
       });
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
@@ -778,10 +891,24 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const own = warlordOwn(fight);
       const tick = state.clock.tick;
       stepBody(ctx, body, () => {
+        bt.pre(state, ctx, fight, body);
         tidy(state, own);
         // A Freeze holds its walk, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike')) return;
-        if (own.phase !== 'back' && own.phase !== 'toBanner' && tick >= own.until) next(state, ctx, fight, body);
+        const part = own.inter?.part;
+        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        // The land's signature may stagger it; a strike under way is never broken.
+        if (own.phase !== 'start' && own.phase !== 'strike' && own.phase !== 'opening' && own.phase !== 'beat' && own.phase !== 'toBanner' && own.phase !== 'raise') {
+          const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
+          if (stagger) {
+            bt.stand(state, ctx, fight, body, stagger.openS, stagger.at ?? null, bt.cut(state, ctx, fight, body), true);
+            if (stagger.toppled) {
+              own.toppled = true;
+              own.staggered = true;
+            }
+          }
+        }
+        if (own.phase === 'beat') bt.step(state, ctx, fight, body);
+        else if (own.phase !== 'back' && own.phase !== 'toBanner' && tick >= own.until) next(state, ctx, fight, body);
         act(state, ctx, fight, body);
       });
     },
@@ -812,6 +939,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         seamsFor(state)?.raised?.(state, ctx, fight);
       }
       own.brokeOpening = false;
+      own.staggered = false;
+      bt.clear(state, fight);
       own.attack = '';
       phase(state, ctx, own, 'rest', seconds);
       // The place before the loop's first: the rest's end begins the place after it.
@@ -829,9 +958,11 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
      * size), so no weapon reaches it. The frame is to add it and hand its hits here.
      */
     hit(state, ctx, fight, body, dealt) {
-      if (body.id === fight.enemyId) return;
       const own = warlordOwn(fight);
-      if (own.phase === 'start' || !own.planted || own.toppled) return;
+      if (own.phase === 'start') return;
+      // A hit on the Warlord's own body goes to its signature's `hit` (beat.ts).
+      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      if (!own.planted || own.toppled || own.phase === 'beat') return;
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
       if (!mine) return;
       const fall = seamsFor(state)?.struck?.(state, ctx, fight, mine, dealt) ?? null;

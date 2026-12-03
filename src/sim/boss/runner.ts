@@ -35,6 +35,8 @@ import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, pro
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { beats, beatsOwn } from './beat';
+import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
 import { angleTo, cardCount, cardMeasure, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Signature } from './role';
@@ -68,7 +70,9 @@ export type RunnerPhase =
   /** The escape time has run out: it rides for the gate (l.542). */
   | 'gate'
   /** It reached the gate: the frame takes it out. */
-  | 'gone';
+  | 'gone'
+  /** A beat or a stand of the land's signature (beat.ts). */
+  | 'beat';
 
 interface Card {
   /** The attack's name on its card. */
@@ -219,9 +223,14 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
   return kit;
 }
 
-export type RunnerOwn = LoopOwn & {
+export type RunnerOwn = LoopOwn & BeatsOwn & {
   phase: RunnerPhase;
-  attack: RunnerAttack | '';
+  /** A RunnerAttack, the name of a signature's beat under way, or ''. */
+  attack: string;
+  /** The rings of a Caltrop Spill its signature made neutral and solid: where, from which tick, to which. */
+  solids: { x: number; y: number; r: number; from: Tick; until: Tick }[];
+  /** True while it rides on open because its signature says it tips (RunnerSeams.tips). */
+  tipped: boolean;
   /** True in a fight of the stronger form: the loop has the Cart Fishtail. */
   strong: boolean;
   /** The ids of the hazards of the attack under way. */
@@ -278,9 +287,30 @@ const NO_LINE: Line = { x0: 0, y0: 0, x1: 0, y1: 0, length: 0 };
  * The seams a land's signature may fill (role.ts, Signature). Every seam is optional and answers in plain
  * data; the role does the motion, the opening and the gold.
  */
-export interface RunnerSeams {
-  /** The fight begins: a signature that keeps state lays it here. */
-  begin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+export interface RunnerSeams extends BeatSeams {
+  /**
+   * A Caltrop Spill locks its rings (`tellS` is the tell they would have). An answer makes them neutral:
+   * the role lays no hazard for them and no way-out check is run; from the tell's end they stand for
+   * `solidS` seconds in the bag's `solids`.
+   * WAITS FOR CONTRACT 3: only the field writes solids, so these stop nobody yet (as the Skylord's blocks).
+   */
+  spill?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, rings: { x: number; y: number; r: number }[], tellS: number): { neutral: true; solidS: number } | null;
+  /** How long a Caltrop Spill's patches lie in this land, in seconds; null for the kit's. */
+  patchLifeS?(state: State, ctx: Ctx, fight: BossFight): number | null;
+  /**
+   * A Caltrop Spill's patch has lain its time, at `at`: so many coins at its middle, counted in the fight's
+   * gold cap (l.545).
+   */
+  cooled?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, at: Vec): { coins: number } | null;
+  /** Asked when a rest ends: true keeps it in its rest another tick, fleeing. */
+  holds?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
+  /** Its stride's pace in L a second in place of its Run and its bursts; null for the kit's. */
+  pace?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
+  /**
+   * Asked on every tick it flees with no attack under way and has not left for the gate: while true it
+   * rides on, open.
+   */
+  tips?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean;
   /**
    * One stride of its flight, of `stride` L from where it stands (`from`): where it stands after it. Null
    * leaves the stride to the role's own rule (fleeStep).
@@ -331,6 +361,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
 
   function tell(state: State, ctx: Ctx, own: RunnerOwn, attack: RunnerAttack, tellS: number): Tick {
     own.attack = attack;
+    own.played[attack] = (own.played[attack] ?? 0) + 1;
+    own.last = attack;
     phase(state, ctx, own, 'tell', tellS);
     return own.until;
   }
@@ -363,7 +395,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
    * the fight's coins past the cap spills nothing at all.
    * PICK (l.545 "a spray of coins behind it" names no places): evenly along the back half of its body's rim.
    */
-  function spill(state: State, ctx: Ctx, fight: BossFight, body: Enemy, pouches: number, coins: number): void {
+  function spill(state: State, ctx: Ctx, fight: BossFight, body: Enemy, pouches: number, coins: number, at: Vec | null = null): void {
     const kit = kitFor(state, ctx);
     const own = runnerOwn(fight);
     const gold = pouches * kit.spill.pouchGold + coins * kit.spill.coinGold;
@@ -373,7 +405,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const back = own.head + TAU / 2;
     for (let k = 0; k < things; k++) {
       const u = unitOf(back + ((k + 1 / 2) / things - 1 / 2) * (TAU / 2));
-      const pos = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
+      // Behind its body; or, for a signature's coins at a place, at that place.
+      const pos = at ? { x: at.x + 0, y: at.y + 0 } : { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
       if (k < pouches) ctx.modules.field.place(state, ctx, { kind: 'coin', pos, gold: kit.spill.pouchGold, line: 'pouch' });
       else ctx.modules.field.place(state, ctx, { kind: 'coin', pos, gold: kit.spill.coinGold, line: 'coin' });
     }
@@ -402,11 +435,22 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       if (dist(at, ring) <= ring.r) marks.push({ kind: 'circle', x: at.x, y: at.y, r: c.radiusL });
     }
     const tellS = tellSeconds(ctx.data, own, c.tellS);
+    const seams = seamsFor(state);
+    // The land's signature may make the rings neutral and solid: no hazard, nothing to find a way out of.
+    const rings = marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 }));
+    const neutral = marks.length > 0 ? seams?.spill?.(state, ctx, fight, body, rings, tellS) ?? null : null;
+    if (neutral) {
+      own.aim = own.head;
+      const from = tell(state, ctx, own, 'caltrop', tellS);
+      const until = from + ctx.ticks(neutral.solidS);
+      for (const ring of rings) own.solids.push({ x: ring.x, y: ring.y, r: ring.r, from, until });
+      return;
+    }
     // The way-out check (LR29; l.144): the rings lock together and are checked as one mark.
     if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return plainInstead(state, ctx, fight, body);
     own.aim = own.head;
     const liveAt = tell(state, ctx, own, 'caltrop', tellS);
-    const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
+    const endAt = liveAt + Math.max(1, ctx.ticks(seams?.patchLifeS?.(state, ctx, fight) ?? c.lifeS));
     const raw = frame.raw(state, ctx, c.class);
     own.hazards = marks.map((shape) =>
       addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} }).id,
@@ -456,12 +500,83 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
 
   /** The plain attack in the place of an attack with no way out (l.144), or the rest if it has none either (l.145). */
   function plainInstead(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
-    startFlick(state, ctx, fight, body, () => {
-      const own = runnerOwn(fight);
-      own.attack = '';
-      phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
-    });
+    startFlick(state, ctx, fight, body, () => restNow(state, ctx, fight, body));
   }
+
+  /** The land's rest (l.550). The joint `rest` is asked first. */
+  function restNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = runnerOwn(fight);
+    own.attack = '';
+    if (bt.joint(state, ctx, fight, body, 'rest')) return;
+    phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The signature's beats and stands (beat.ts)
+
+  /**
+   * The Runner's words of its loop, as a joint names them: an attack by its name (`caltrop`, `flick`, `cart`,
+   * `gore`; asked on the tick its When holds), `rest`, `opening`. Through a beat it stands, as in a tell of
+   * its Wheel and Gore. `run` is the word of its flight at a place of the loop: after a stand that broke the
+   * flight off it flees on at that place.
+   */
+  const bt = beats({
+    frame,
+    bag: runnerOwn,
+    seams: seamsFor,
+    go(state, ctx, fight, body, next, instead) {
+      const own = runnerOwn(fight);
+      // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
+      if (own.leaving) return toGate(state, ctx, fight);
+      switch (next) {
+        case 'run':
+          return beginStep(state, ctx, fight, body, Math.max(0, own.step));
+        case 'rest':
+          if (!instead) return restNow(state, ctx, fight, body);
+          return beginStep(state, ctx, fight, body, own.step + 1);
+        case 'opening':
+          if (!instead) return open(state, ctx, fight, body);
+          own.loop += 1;
+          bt.fresh(fight);
+          return beginStep(state, ctx, fight, body, 0);
+        default:
+          // An attack, by its name.
+          if (!instead) return beginStep(state, ctx, fight, body, Math.max(0, own.step));
+          return after(state, ctx, fight, body);
+      }
+    },
+    cut(state, ctx, fight) {
+      const own = runnerOwn(fight);
+      let word = own.phase === 'opening' ? 'opening' : own.phase === 'rest' ? 'rest' : own.phase === 'run' || own.attack === '' ? 'run' : own.attack;
+      if (own.phase === 'opening' && own.shied) {
+        // The opening of a shy is no loop's end: the loop goes on from its place.
+        own.shied = false;
+        own.step = own.resume;
+        word = 'run';
+      }
+      spendAll(state, own);
+      own.knives = [];
+      if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
+      own.tipped = false;
+      return word;
+    },
+    busy(_state, fight) {
+      const own = runnerOwn(fight);
+      return own.phase === 'start' || own.phase === 'tell' || own.phase === 'strike' || own.phase === 'gate' || own.phase === 'gone';
+    },
+    stride: (state, ctx, _fight, body) => (kitFor(state, ctx).runLs * body.slowMult) / ctx.data.stepHz,
+    helpers(state, ctx, fight, body, behaviour, count) {
+      let room = Math.min(count, kitFor(state, ctx).helperCap - liveHelpers(state));
+      // The role's own marks: where its helpers are let loose, on the rider's two flanks.
+      for (const mark of flanks(state, fight, body)) {
+        if (room <= 0) break;
+        if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;
+      }
+    },
+    spill(state, ctx, fight, body, coins) {
+      spill(state, ctx, fight, body, 0, coins);
+    },
+  });
 
   /**
    * Card R3, Wheel and Gore (l.575 to l.583): it plants its feet and wheels round; a Charge lane of the
@@ -530,11 +645,11 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   // The loop
 
   /** The place of the loop is taken: it flees until that card's When holds. */
-  function beginStep(state: State, ctx: Ctx, fight: BossFight, step: number): void {
+  function beginStep(state: State, ctx: Ctx, fight: BossFight, body: Enemy, step: number): void {
     const own = runnerOwn(fight);
     own.step = step;
     own.attack = '';
-    if (step >= orderOf(own).length) return open(state, ctx, fight);
+    if (step >= orderOf(own).length) return open(state, ctx, fight, body);
     own.phase = 'run';
     own.from = state.clock.tick;
     own.until = state.clock.tick;
@@ -555,16 +670,16 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const away = dist(body.pos, state.rider.pos);
     switch (orderOf(own)[own.step]) {
       case 'caltrop':
-        if (away <= kit.caltrop.withinL && behind(state, body, own)) startCaltrop(state, ctx, fight, body);
+        if (away <= kit.caltrop.withinL && behind(state, body, own) && !bt.joint(state, ctx, fight, body, 'caltrop')) startCaltrop(state, ctx, fight, body);
         return;
       case 'flick':
-        if (away <= kit.flick.withinL && behind(state, body, own)) plainInstead(state, ctx, fight, body);
+        if (away <= kit.flick.withinL && behind(state, body, own) && !bt.joint(state, ctx, fight, body, 'flick')) plainInstead(state, ctx, fight, body);
         return;
       case 'cart':
-        if (dist(backEdge(body, own), state.rider.pos) <= kit.cart.withinL) startCart(state, ctx, fight, body);
+        if (dist(backEdge(body, own), state.rider.pos) <= kit.cart.withinL && !bt.joint(state, ctx, fight, body, 'cart')) startCart(state, ctx, fight, body);
         return;
       case 'gore':
-        if (away <= kit.gore.withinL) startGore(state, ctx, fight, body);
+        if (away <= kit.gore.withinL && !bt.joint(state, ctx, fight, body, 'gore')) startGore(state, ctx, fight, body);
         return;
       default:
         return;
@@ -572,22 +687,23 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   }
 
   /** The opening (l.552): it skids to a halt, open, for runner.opening_s. */
-  function open(state: State, ctx: Ctx, fight: BossFight): void {
+  function open(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
     own.attack = '';
     // "No opening while it is running for the gate" (l.550).
     if (own.leaving) return toGate(state, ctx, fight);
+    if (bt.joint(state, ctx, fight, body, 'opening')) return;
     phase(state, ctx, own, 'opening', kitFor(state, ctx).openingS);
     setOpen(state, ctx, fight, true, own.until);
   }
 
   /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.550). */
-  function after(state: State, ctx: Ctx, fight: BossFight): void {
+  function after(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = runnerOwn(fight);
     own.attack = '';
     if (own.leaving) return toGate(state, ctx, fight);
-    if (own.step + 1 >= orderOf(own).length) return open(state, ctx, fight);
-    phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+    if (own.step + 1 >= orderOf(own).length) return open(state, ctx, fight, body);
+    restNow(state, ctx, fight, body);
   }
 
   /**
@@ -619,7 +735,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const tick = state.clock.tick;
     switch (own.phase) {
       case 'start':
-        return beginStep(state, ctx, fight, 0);
+        return beginStep(state, ctx, fight, body, 0);
       case 'tell': {
         for (const h of state.hazards) if (own.hazards.includes(h.id)) h.phase = 'live';
         switch (own.attack) {
@@ -631,7 +747,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
               if (h) own.patches.push({ id, until: h.endAt });
             }
             own.hazards = [];
-            return after(state, ctx, fight);
+            return after(state, ctx, fight, body);
           }
           case 'flick':
             return phase(state, ctx, own, 'strike', kit.flick.strikeS);
@@ -657,20 +773,26 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           return phase(state, ctx, own, 'recovery', kit.cart.recoveryS);
         }
         // Wheel and Gore: "Recovery: the opening" (l.581).
-        return open(state, ctx, fight);
+        return open(state, ctx, fight, body);
       case 'recovery':
-        return after(state, ctx, fight);
+        return after(state, ctx, fight, body);
       case 'rest':
-        return beginStep(state, ctx, fight, own.step + 1);
+        // The land's signature may hold it in its rest, fleeing, a tick at a time.
+        if (seamsFor(state)?.holds?.(state, ctx, fight, body)) {
+          own.until = tick + 1;
+          return;
+        }
+        return beginStep(state, ctx, fight, body, own.step + 1);
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
         if (own.shied) {
           // The opening of a shy is no loop's end: the loop goes on from its place.
           own.shied = false;
-          return beginStep(state, ctx, fight, own.resume);
+          return beginStep(state, ctx, fight, body, own.resume);
         }
         own.loop += 1;
-        return beginStep(state, ctx, fight, 0);
+        bt.fresh(fight);
+        return beginStep(state, ctx, fight, body, 0);
       default:
         return;
     }
@@ -718,8 +840,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const ring = fight.ring!;
     const tick = state.clock.tick;
     const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
-    if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start' || own.phase === 'gate' || own.attack === 'gore') seamsFor(state)?.halt?.(state, ctx, fight);
-    if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start') return;
+    if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start' || own.phase === 'gate' || own.phase === 'beat' || own.attack === 'gore') seamsFor(state)?.halt?.(state, ctx, fight);
+    if (own.phase === 'opening' || own.phase === 'gone' || own.phase === 'start' || own.phase === 'beat') return;
     if (own.attack === 'gore') {
       // It stands through the tell ("the boar plants its forefeet", l.579) and charges its lane in the
       // strike: its front edge leads, and only the leading part hurts (l.155).
@@ -759,7 +881,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       }
     }
     // Its gait; a slow of the weapons slows it (LR67).
-    const stride = ((own.burstLeft > 0 ? kit.sprintLs : kit.runLs) * body.slowMult) / ctx.data.stepHz;
+    const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
+    const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
       // It rides for the gate (l.542) and is through it when its body stands at the wall there.
       const out = ring.r - body.radius;
@@ -780,23 +903,27 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
   /** The helpers are let loose (l.546): up to the cap of the land's Pack Flankers, "to run at the rider's flank". */
   function loose(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
+    let room = kit.helperCap - liveHelpers(state);
+    for (const mark of flanks(state, fight, body)) {
+      if (room <= 0) break;
+      if (frame.helper(state, ctx, fight, kit.helper, mark)) room -= 1;
+    }
+  }
+
+  /** Where its helpers enter: the ring wall on the rider's two flanks. */
+  function flanks(state: State, fight: BossFight, body: Enemy): Vec[] {
     const ring = fight.ring!;
     const rider = state.rider.pos;
     // PICK (l.546 names no place they enter at; l.107 "through the ring wall or on an entry mark"): through
     // the ring wall at the two ends of the line through the rider at right angles to the line from the Runner
     // to him, one on each of his flanks.
     const u = unitOf(angleTo(body.pos, rider, runnerOwn(fight).head));
-    const flanks = [1, -1].map((side) => {
+    return [1, -1].map((side) => {
       const a = angleTo({ x: 0, y: 0 }, { x: -u.y * side, y: u.x * side }, 0);
       const reach = toRingWall(ring, rider, a);
       const d = unitOf(a);
       return { x: rider.x + d.x * reach + 0, y: rider.y + d.y * reach + 0 };
     });
-    let room = kit.helperCap - liveHelpers(state);
-    for (const mark of flanks) {
-      if (room <= 0) break;
-      if (frame.helper(state, ctx, fight, kit.helper, mark)) room -= 1;
-    }
   }
 
   return {
@@ -841,6 +968,9 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         spilt: 0,
         shied: false,
         resume: 0,
+        solids: [],
+        tipped: false,
+        ...beatsOwn(),
       });
       seamsFor(state)?.begin?.(state, ctx, fight, body);
     },
@@ -850,11 +980,20 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       const own = runnerOwn(fight);
       const tick = state.clock.tick;
       stepBody(ctx, body, () => {
-        // The caltrops that lay their time are taken up.
+        bt.pre(state, ctx, fight, body);
+        // The caltrops that lay their time are taken up; the land's signature may leave coins where one lay.
         if (own.patches.some((p) => tick >= p.until)) {
-          for (const h of state.hazards) if (own.patches.some((p) => p.id === h.id && tick >= p.until)) h.phase = 'spent';
+          for (const h of state.hazards) {
+            if (!own.patches.some((p) => p.id === h.id && tick >= p.until)) continue;
+            h.phase = 'spent';
+            if (h.shape.kind !== 'circle') continue;
+            const at = { x: h.shape.x, y: h.shape.y };
+            const cooled = seamsFor(state)?.cooled?.(state, ctx, fight, body, at) ?? null;
+            if (cooled) spill(state, ctx, fight, body, 0, cooled.coins, at);
+          }
           own.patches = own.patches.filter((p) => tick < p.until);
         }
+        if (own.solids.some((r) => tick >= r.until)) own.solids = own.solids.filter((r) => tick < r.until);
         if (own.phase === 'gone') return;
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
@@ -865,8 +1004,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           loose(state, ctx, fight, body);
         }
         // A Freeze holds its run, its rest, its recovery and its opening, and no tell and no strike (LR67).
-        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike')) return;
-        if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
+        const part = own.inter?.part;
+        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        if (own.phase === 'beat') bt.step(state, ctx, fight, body);
+        else if (own.phase !== 'run' && own.phase !== 'gate' && tick >= own.until) next(state, ctx, fight, body);
         // "When it runs out, the Runner finishes the attack under way and starts no other" (l.542).
         if (own.leaving && (own.phase === 'run' || own.phase === 'rest' || own.phase === 'opening')) toGate(state, ctx, fight);
         // The land's signature may make it shy while it flees with no attack under way. "It never takes
@@ -876,6 +1017,15 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           if (shies) shy(state, ctx, fight, body, shies.openS, shies.coins);
         }
         if (own.phase === 'run') seek(state, ctx, fight, body);
+        // The land's signature may have it ride on open while it flees (RunnerSeams.tips).
+        const tips = !own.leaving && (own.phase === 'run' || own.phase === 'rest') && seamsFor(state)?.tips?.(state, ctx, fight, body) === true;
+        if (tips) {
+          own.tipped = true;
+          setOpen(state, ctx, fight, true, tick + 1);
+        } else if (own.tipped) {
+          own.tipped = false;
+          if (own.phase !== 'opening' && own.phase !== 'beat') setOpen(state, ctx, fight, false, tick);
+        }
         act(state, ctx, fight, body);
       });
     },
@@ -892,7 +1042,10 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
       own.hazards = [];
       own.patches = [];
+      own.solids = [];
       own.knives = [];
+      own.tipped = false;
+      bt.clear(state, fight);
       own.rose = true;
       if (own.phase === 'gate' || own.phase === 'gone') return;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
@@ -910,15 +1063,18 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
      * as whole parts of its health, so that no rounding of the share loses one.
      */
-    hit(state, ctx, fight, body) {
+    hit(state, ctx, fight, body, dealt) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
+      if (body.id !== fight.enemyId) return;
       const parts = Math.round(1 / kit.spill.share);
       const lost = body.maxHp - body.hp;
       while (own.spills < parts && lost * parts >= (own.spills + 1) * body.maxHp) {
         own.spills += 1;
         spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
       }
+      // The land's signature hears every hit that leaves it alive (beat.ts).
+      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
     },
   };
 }
