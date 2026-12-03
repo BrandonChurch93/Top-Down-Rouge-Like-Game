@@ -3,6 +3,81 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 20: a winding body's striking part over the rider, in a warning's colour; the sheet and the strip (written Dec 3, 5:59 AM MT)
+
+Branch `agent/scene-20`, on SCENE 19 9dcd3498: three commits (64997156, 008c2f42, cd10e8bc) and this
+report's own. 64997156 alone is red by one test (a typeface word in the still's script); 008c2f42 cures it.
+Outside my folders: nothing. `src/data/MANIFEST.json` not moved.
+
+### What it holds
+
+- The striking part is an item of its own (kind `enemy`, the scene's own field `windPart`), laid right after
+  the rider and before the shots and the knight's weapons' shapes (model.ts; the lead's ruling of 5:40 AM MT).
+  The body's own item lays no point any more. Only where the stand-in lays the body: a painted body gets no
+  second item (its painter's keys are its wind-up). A giant and a boss: none.
+- Its colour is a warning's (the stand-in's ground-mark colour of the middle class, `COLOUR.tell.Hit`, an
+  orange), not the body's accent. Reason, MEASURED in a still: a Boar Raider's accent is the cream of the
+  knight's mount, and a cream point over the mount could be told by its dark rim alone.
+- Dev only: `wind-still.mjs --strip` (one whole tell and strike, tick by tick), `--unhurt` (a body not hurt
+  since its tell began), `--later N` (the same tell N ticks on); `sceneDev.windStep`, `windNow`.
+
+### MEASURED
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts` on cd10e8bc: 24 files passed, 0 failed; 164
+  tests passed, 0 failed, 0 skipped. `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS.
+- The same on the scratch tree (cd10e8bc + origin/agent/enemies 7adb2899; never pushed, deleted): 24 files,
+  164 passed; tsc no line.
+- No whole `npm test`, no build (the order): NOT RUN.
+- Controls, red by the new test and restored (`cmp`): 5. No second item (2 red); a painted body gets one
+  too; the accent's colour; the point not moved with the drawn-back body; the parts laid after the shots.
+
+### In how many of four it reads at 100 percent
+
+Stills on the scratch tree, "acts by rules", the same tool and the same four moments as SCENE 19 (a Boar
+Raider 34 of 42 ticks into its Hook's tell). Sheet: out/work/scene/wind/wind-sheet.png (sha256 a9ea048dcef04d79...),
+five rows, each the window at 100 percent on the left (480 x 360 about the body) and at 400 on the right.
+
+- Row 1, wide, SCENE 19's moment: NOT READ. Only an orange sliver shows beside a white X. That X and a
+  bright streak are the knight's own blow on the Raider, laid over the point by the ruling's order.
+  MEASURED: the Raider is gone 2 ticks later (`--later 2`: "no longer in its tell (gone)"): the still is the
+  blow that fells it. A Gargoyle Hound above it winds up too and its orange point reads at 100.
+- Row 2, wide, the first moment a Raider winds up not hurt since its tell began (`--unhurt`, 211.30 s): READ.
+  An orange point on a dark rim on the Raider's front, plain at 100. (The knight is white in it: he is hit.)
+- Row 3, ipad: READ. The orange point lies over the mount's shoulder, where SCENE 19 hid it.
+- Row 4, phoneUpright: READ, a weapon's X across the body beside it.
+- Row 5, phoneSideways: READ, over the hound in front.
+- So: 3 of 4 at SCENE 19's four moments; in wide it reads at the first moment the body is not under a blow.
+  The knight's blow on a body covers that body's point for the blow's few ticks, in every window: that is
+  what "under the knight's weapons' shapes" costs. Hashes of the stills: FACTS.json and FACTS-unhurt.json.
+
+### The strip (motion)
+
+out/work/scene/wind/wind-strip-wide.png (sha256 e7084ae512138921...; STRIP-FACTS.json), wide window, 200
+percent, 52 cells of 288 px, 10 a row: tell 1 to 42, strike 1 to 6, 4 ticks of recovery; "acts by rules";
+the ride's 16th tell of a Boar Raider (516.72 s), the first that lasts through its strike with its body not
+hurt. Under each cell a bar and no type (the scene's folder may hold no typeface): yellow through the tell,
+red through the strike, as long as the share run; a grey stub after. The body's first hazard is laid at
+strike 1 (MEASURED: `firstHazardOfIt`), none before: nothing changed in when a mark is laid.
+
+What I see: the Raider stands under the knight, aim up at him. From about tell 3 an orange point grows on
+its front, over the mount's legs; the body swells and sinks back through the first two rows and holds
+from tell 34. At strike 1 the body jumps up toward the knight and the point shrinks to nothing by strike 6.
+FAULTS: it is a crowded moment (8:36 of the run): a hound stands in front of the Raider's lower half, wound
+up too with its own point, from row 2 on; in the last row weapon marks and other Raiders crowd the cell and
+the strike is hard to follow. The cell is cut about the rules' place, so the knight rides out of it.
+
+### PICKS (56 rows of work/PICKS.md name my folders; SCENE 19: 54)
+
+New: the striking part over the knight (model.ts; ENEMIES-behaviours.md l.81 against BALANCE-feel.md l.19;
+the lead's ruling); its colour a warning's, one for every card, since the item carries no damage class
+(table.ts; ENEMIES-behaviours.md l.81).
+
+### NOT DONE
+
+- R48 (ordered after SCENE 20): its row is on origin/main 69ba195c and not on this tree (main 4d7e88cd);
+  it is the next rev.
+- The NOT DONE list of SCENE 19 stands.
+
 ## SCENE 19: a regular's and an elite's wind-up by code (BUILD-24 point 1); the solid class `pillar` (written Dec 3, 5:37 AM MT)
 
 Branch `agent/scene-19`, made from SCENE 18 15d20b30 (main 4d7e88cd under it). Three commits: 55117cd4,
