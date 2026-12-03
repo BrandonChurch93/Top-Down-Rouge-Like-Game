@@ -110,7 +110,7 @@ describe('the road walked over the screens of G2', () => {
     }
   });
 
-  it('the Stable: a mount held is ridden by EQUIP, with the first ride\'s starter where no loadout is kept; the cloth\'s arrows walk the cloths owned and come round', () => {
+  it('the Stable: a mount held is ridden by EQUIP, with the first ride\'s starter where no loadout is kept; the cloth\'s arrows walk the cloths owned and stop at the ends', () => {
     const held = stable.MOUNTS.find((m) => m.land !== null)!;
     const cloths = store.ITEMS.filter((i) => i.tab === CLOTH_TAB && i.lock.kind === 'none').map((i) => i.id);
     let account: Kept = { ...emptyKept(), unlocks: { weapons: [], mounts: [held.id], cosmetics: cloths } };
@@ -128,17 +128,19 @@ describe('the road walked over the screens of G2', () => {
     expect(done({ ...account, loadout: { starter: held.id, mount: held.id } }, equip.deed).loadout!.starter).toBe(held.id);
     const [less, more] = STEPPER_ENDS.map((end) => `${stable.CLOTH}:${end}`) as [string, string];
     const may = stable.clothsOf(view), first = stable.clothOf(view);
-    const worn: (string | undefined)[] = [];
-    for (const arrow of [...may.map(() => more), ...may.map(() => less)]) {
-      const deed = taken(stable.press(view, arrow), 'deed');
-      account = done(account, deed.deed);
-      view = stable.viewOf(account, deed.view);
-      worn.push(stable.clothOf(view));
+    const worn: (string | undefined)[] = [first];
+    // The arrows stop at the ends, as the composed stepper is marked: each way is walked until the arrow stays.
+    for (const arrow of [more, less]) {
+      for (let step = stable.press(view, arrow); step !== null && step.kind === 'deed'; step = stable.press(view, arrow)) {
+        account = done(account, step.deed);
+        view = stable.viewOf(account, step.view);
+        worn.push(stable.clothOf(view));
+        expect(worn.length).toBeLessThanOrEqual(may.length + may.length);
+      }
+      expect(stable.clothOf(view)).toBe(arrow === more ? may.at(-1) : may[[].length]);
     }
-    // Every cloth owned was worn, and each way round ends on the cloth it began on.
+    // Every cloth owned was worn, and the way back ends on the first of them.
     expect(new Set(worn)).toEqual(new Set(may));
-    expect(worn[may.length - 1]).toBe(first);
-    expect(worn.at(-1)).toBe(first);
     expect(view.picked).toBe(held.id);
   });
 

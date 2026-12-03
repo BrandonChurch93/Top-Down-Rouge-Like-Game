@@ -53,7 +53,7 @@ const rel = (p) => path.relative(root, p).split(path.sep).join('/') || '.';
 
 console.log(`${config.name} data: the plan at commit ${built.manifest.planCommit}${built.manifest.planCommitFull ? ` (${built.manifest.planCommitFull})` : ' (plan.commit not checked)'}`);
 console.log(`plan files read: ${c.planFilesRead}`);
-console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences, ${c.settingsFromProse} from the plan's words by a row of pipeline/settings.prose.tsv)`);
+console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences, ${c.settingsFromProse} from the plan's words by a row of pipeline/settings.prose.tsv, ${c.settingsFromAddenda} from the kit's addenda by a row of pipeline/addenda.where.tsv: ${c.addendaRead.join(', ')})`);
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);

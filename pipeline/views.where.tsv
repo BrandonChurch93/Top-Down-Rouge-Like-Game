@@ -115,3 +115,6 @@ status_icon_L	BALANCE-feel.md	| Overhead enemy status icon | <n> L (min
 CaptainBraceKnockback	ENEMIES-elites.md	`CaptainBraceKnockback` (<n>x push cap on linked regulars while linked	
 giant_cut_in_from_L, giant_cut_in_to_L	ENEMIES-behaviours.md	Try from <n> to <n> L on a clear flank with a safe route	
 giant_ram_from_L, giant_ram_to_L	ENEMIES-behaviours.md	from <n> to <n> L with a passable straight path and safe route	
+LandRule.SiteRest	ENEMIES-behaviours.md	use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance	
+land_rule_early_from_level, land_rule_early_to_level, land_rule_early_cap	ENEMIES-behaviours.md	Levels <n> to <n> use a cap of <w> across the land	
+land_rule_cap_setting_from_level, land_rule_cap_setting_to_level	ENEMIES-behaviours.md	The table gives starting settings for levels <n> to <n>	
