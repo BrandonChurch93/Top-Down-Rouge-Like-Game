@@ -9,9 +9,9 @@
 // yet (WAITS, src/sim/boss/skylord-la6.ts), so the test stands one there. The seam `struck` is also asked
 // by itself, for its answer.
 //
-// Five numbers of l.106 and l.107 have no name in the data yet (asked of the data agent, its DV16): the
-// fixture stands another number of the data in for each (signs-b-helpers.ts), so the rule is proved and not
-// the value.
+// Five numbers of l.106 and l.107 had no name in the data until its DV16 (main 4d7e88cd). On a data set
+// that names one, the test of its own value runs; on one that does not, the fixture stands another number of
+// the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { kitCardDurationS } from '../../../src/data/index';
 import { addEnemy, buildData } from '../../../src/sim/contract/index';

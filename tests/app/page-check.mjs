@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment>]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -31,7 +31,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -141,6 +141,152 @@ try {
     }
     say(faults.length === 0, `${name}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+  }
+  // A locked control takes the pointer (game-plan/SCREENS-menus.md l.576: a locked door of Main shows its lock
+  // tip; l.581: a locked level of the Land view shows its lock line in place of START). On a fresh profile, by a
+  // real pointer on the canvas at the middle of what the page reports of the control: no call of the game's own.
+  if (only === null || only === 'locks') {
+    for (const [name] of windows) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      // A screen as the road shows it, opened on a composed moment of this window that is not `not` (the lock's own moment is to be reached by the press, not opened).
+      const open = (id, not) => run(async ([i, n]) => {
+        await window.showcase.ready;
+        const moment = window.game.moments().map((m) => m.split('/')).find(([s, mo]) => s === i && !mo.startsWith(n))?.[1];
+        if (moment === undefined) return { fault: `no moment of ${i} for this window` };
+        window.game.openLive(i, moment);
+        await window.game.draw();
+        return window.game.screen();
+      }, [id, not]);
+      // The pointer goes down on the canvas where the control's box lies, as shares of the canvas.
+      const point = async (id) => {
+        const at = await run((i) => {
+          const c = document.getElementById('stage');
+          const k = window.game.controls().find((b) => b.id === i);
+          if (!k) return { fault: `no control ${i} among ${window.game.controls().map((b) => b.id).join(' ')}` };
+          const r = c.getBoundingClientRect();
+          return { enabled: k.enabled, x: r.left + r.width * (k.x + k.width / 2) / c.width, y: r.top + r.height * (k.y + k.height / 2) / c.height };
+        }, id);
+        if (at.fault || !at.enabled) return { fault: at.fault ?? `the control ${id} takes no press` };
+        await page.mouse.click(at.x, at.y);
+        return run(async () => { await window.game.draw(); return window.game.screen(); });
+      };
+      const main = await open('main_menu', 'locked_row_tooltip');
+      const doors = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('menu.main.') && ['stable', 'codex'].some((d) => id.endsWith(`.${d}`))) ?? [];
+      const tips = [];
+      for (const door of doors) tips.push({ door, after: await point(door) });
+      say(!main.fault && main.id === 'main_menu' && doors.length > 1 && tips.every((t) => !t.after.fault && t.after.id === 'main_menu' && t.after.moment.startsWith('locked_row_tooltip')) && new Set(tips.map((t) => t.after.moment)).size === tips.length,
+        `${name}: a locked door of Main takes the pointer and shows its own lock tip: ${JSON.stringify({ main, tips }).slice(0, 400)}`);
+      await still(page, `${name}--locks--main_menu`);
+      const land = await open('land_view', 'level_locked');
+      // The seals the page reports, and the ones a press of START is refused on are the locked: the last seal of a fresh profile's land is one.
+      const seals = (await run(() => window.game.controls().map((b) => b.id))).filter?.((id) => id.startsWith('seal_')) ?? [];
+      const last = seals.map((id) => Number(id.slice('seal_'.length))).sort((a, b) => a - b).at(-1);
+      const picked = seals.length > 1 ? await point(`seal_${last}`) : { fault: 'no seals' };
+      say(!land.fault && land.id === 'land_view' && !picked.fault && picked.id === 'land_view' && picked.moment === 'level_locked',
+        `${name}: a locked seal of the Land view takes the pointer and shows the locked level's panel: ${JSON.stringify({ land, seals: seals.length, last, picked }).slice(0, 300)}`);
+      await still(page, `${name}--locks--land_view`);
+      say(faults.length === 0, `${name}: locks: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
+    }
+  }
+  // The save of the page (game-plan/GAME-PLAN-exact-rules.md l.119, H1; l.127, H5; l.141, I1): the driven page
+  // that keeps a save (`save=page`, src/app/mode.ts) rides from the Title and ends the ride; the page loaded
+  // again in the same browser is the returning profile's, with the ride's one receipt and no ride under way.
+  // The page that asks for none writes nothing; the live page opens with a save of its own.
+  if (only === null || only === 'save') {
+    const name = windows[0][0];
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+    /**
+     * The page's own storage: its keys, and the account as the save wrote it. A record is its check, its count
+     * and its body, a full stop between (src/app/save/record.ts); of the places that read, the newest is the thing.
+     */
+    const stored = () => run(() => {
+      const keys = Object.keys(localStorage).sort();
+      const read = keys.map((k) => {
+        const [, count, body] = /^[^.]*\.(\d+)\.(.*)$/s.exec(localStorage.getItem(k)) ?? [];
+        try { return { count: Number(count), body: JSON.parse(body) }; } catch { return null; }
+      }).filter((r) => r !== null).sort((a, b) => b.count - a.count);
+      const find = (v, d = 0) => (v === null || typeof v !== 'object' || d > 3 ? null : 'receipts' in v && 'rides' in v ? v : Object.values(v).map((x) => find(x, d + 1)).find((x) => x !== null) ?? null);
+      const account = read.map((r) => find(r.body)).find((v) => v !== null) ?? null;
+      return { keys, account: account === null ? null : { gold: account.gold, rides: account.rides, receipts: Object.values(account.receipts).map((r) => ({ route: r.route, gold: r.gold, level: r.level })) } };
+    });
+    const opens = () => run(async () => { await window.showcase.ready; await window.game.draw(); return window.game.screen(); });
+    const kept = `${site.url}?mode=capture&window=${name}&scene=game&save=page`;
+
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    const plain = await opens();
+    await run(() => { window.game.pressControl('menu.title.ride'); window.game.advance(2); });
+    const none = await stored();
+    say(plain.id === 'title' && none.keys.length === 0, `save: the capture's page that asks for none writes nothing: ${JSON.stringify({ plain, none })}`);
+
+    await page.goto(kept);
+    const fresh = await opens();
+    const ridden = await run(async () => {
+      const g = window.game;
+      g.pressControl('menu.title.ride');
+      const limit = g.handLimitSteps();
+      for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
+      g.advance(1);
+      for (const id of ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn']) { g.pressControl(id); g.advance(1); }
+      await g.draw();
+      const end = g.state().run.end;
+      return { screen: g.screen().id, end: end === null ? null : { route: end.route, gold: end.bankedGold } };
+    });
+    // The save writes when the page's task ends (its asks are answered in turn): by the next call of the page it has.
+    const after = await stored();
+    const prefix = `${config().slug}.`;
+    say(fresh.id === 'title' && fresh.moment === 'first_ride' && ridden.end?.route === 'endRun' && after.keys.length > 0 && after.keys.every((k) => k.startsWith(prefix))
+      && after.account?.rides === 1 && after.account.receipts.length === 1 && after.account.receipts[0].route === ridden.end.route && after.account.receipts[0].gold === ridden.end.gold && after.account.gold === ridden.end.gold,
+      `save: a ride from the Title, ended, is settled in the page's storage under ${prefix}: ${JSON.stringify({ fresh, ridden, after }).slice(0, 500)}`);
+
+    await page.goto(kept);
+    const again = await opens();
+    const still2 = await stored();
+    say(again.id === 'title' && again.moment === 'returning_main' && JSON.stringify(still2.account) === JSON.stringify(after.account),
+      `save: the page loaded again is the returning profile's, the account as it was: ${JSON.stringify({ again, account: still2.account }).slice(0, 300)}`);
+    await still(page, `${name}--save--returning`);
+    const main = await run(async () => { const g = window.game; g.pressControl('menu.title.main_menu'); await g.draw(); return g.screen(); });
+    say(main.id === 'main_menu', `save: its Title leads to Main: ${JSON.stringify(main)}`);
+
+    // The live page keeps a save without being asked: the same storage, so it opens as the returning profile.
+    await page.goto(`${site.url}?mode=live&window=${name}`);
+    const liveOpens = await run(async () => { await window.showcase.ready; return window.game.screen(); });
+    say(liveOpens.id === 'title' && liveOpens.moment === 'returning_main', `save: the live page reads the same profile: ${JSON.stringify(liveOpens)}`);
+    say(faults.length === 0, `save: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+
+    // Storage refused by the browser (H7): the first launch's Title carries the banner with its two offers at
+    // every window, and Ride rides under it.
+    for (const [shape] of windows) {
+      const shut = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const blocked = await shut.newPage();
+      const shutFaults = [];
+      blocked.on('pageerror', (e) => shutFaults.push(String(e.message)));
+      await blocked.addInitScript(() => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('storage is blocked', 'SecurityError'); } }); });
+      await blocked.goto(`${site.url}?mode=capture&window=${shape}&scene=game&save=page`);
+      const under = await blocked.evaluate(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        await g.draw();
+        const at = g.screen();
+        const offers = g.controls().filter((c) => c.enabled && c.id.startsWith('menu.save.')).map((c) => c.id);
+        return { at, offers };
+      }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      if (shape === windows[0][0]) { const page = blocked; await still(page, `${shape}--save--cannot_save`); }
+      const rode = await blocked.evaluate(() => { const g = window.game; const took = g.pressControl('menu.title.ride'); g.advance(2); return { took, run: g.state() !== null }; }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      say(!under.fault && under.at.id === 'title' && under.at.moment === 'first_ride_cannot_save' && under.offers.includes('menu.save.retry') && under.offers.includes('menu.save.export_btn') && rode.took === true && rode.run === true && shutFaults.length === 0,
+        `save: ${shape}: storage refused: the Title carries the banner and its offers, Ride rides: ${JSON.stringify({ under, rode, faults: shutFaults }).slice(0, 400)}`);
+      await shut.close();
+    }
   }
   // The devices' wiring in the built page (APP 10): a key, a finger and a controller held across the change of
   // screen. The record of the run (window.game.replay()) says what reached the rules.

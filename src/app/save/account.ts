@@ -12,8 +12,9 @@
 // purchases by id), `receipts` (once paid, by run id), `pending` (earned presentations not yet seen),
 // `first_ride` (the First Ride's flags, exact-rules l.143, I2) and `rides` (how many rides this profile
 // has begun: the next run's id and seed are drawn from it, so a page opened again never gives the same
-// run twice). The ids of `ranks` and `purchases` are checked for their form only, until the data carries
-// the table of permanent upgrades.
+// run twice). The ids of `ranks` and `purchases` are those of src/data's tables `upgrades` and
+// `upgradeSingles` (game-plan/BALANCE.md, "Permanent upgrades"), and a rank is no more than the row has
+// prices (SAVES 4; before the data carried the tables they were checked for their form only).
 //
 // SAVES 2 (Dec 3, 2026: the holes the menu screens found, work/reports/screens_helper_2.md on
 // agent/screens-2). Three keys more, each of which may be left out of a code, and a shape for `pending`:
@@ -30,6 +31,12 @@
 //   If several are deferred, show the oldest first"): a list, oldest first, of the Victories with something
 //   unseen, each by its run's id with what is still unseen of F6's three: the mount's reveal, the land whose
 //   fog lifts, the ending. PICK: the names `run_id`, `mount`, `land`, `ending`; the plan names none.
+//   OLDEST FIRST IS KEPT BY THE SAVE (F6, l.89: "If several are deferred, show the oldest first"): the
+//   first entry is the oldest presentation owed, and Main's View victory opens it. An account whose
+//   `pending` names a ride before an older one is no account: such a change is refused, and so is such a
+//   code. Who adds a Victory adds it at the end; who has shown one takes it from the front.
+//   PICK (the plan names no measure of "oldest"): the ride begun first, read from the run's id
+//   (run-id.ts: the id carries the count of rides the profile had begun).
 //
 // SAVES 3 (Dec 3, 2026: the ask of the Main menu, work/reports/screens_helper_2.md on agent/screens-2). One
 // key more, which may be left out of a code:
@@ -44,10 +51,11 @@
 //   no event of a ride.
 // The saved ride is no key of the account: it is its own record (H1 "at most one active run"; the export
 // holds the account only, GAME-PLAN-settings.md l.340). Whether one is saved: `Saves.hasRun()`.
-import { catalogue, levels, strings } from '../../data/index';
+import { catalogue, dataTable, dataTableIds, levels, strings } from '../../data/index';
 import { copy, isObject } from './json';
 import type { Json } from './json';
 import type { SaveRules } from './numbers';
+import { rideOf } from './run-id';
 import { initialSettings, settingsFault } from './setting-rules';
 import type { SettingValue } from './setting-rules';
 
@@ -129,6 +137,10 @@ export interface KnownIds {
   cosmetics: Map<string, Set<string>>;
   bestiary: Set<string>;
   deeds: Set<string>;
+  /** The permanent upgrades, each with how many ranks it has. */
+  upgrades: Map<string, number>;
+  /** The single purchases. */
+  singles: Set<string>;
 }
 
 let ids: KnownIds | null = null;
@@ -158,6 +170,13 @@ export function knownIds(): KnownIds {
       for (const id of group(name)) bestiary.add(id);
     }
   }
+  // An upgrade has as many ranks as its row has prices: the one cell of the row that is a list.
+  const upgrades = new Map<string, number>();
+  for (const id of dataTableIds('upgrades')) {
+    const lists = Object.values(dataTable('upgrades').rows[id].cells).filter((c) => c.kind === 'list' && Array.isArray(c.value));
+    if (lists.length !== 1) throw new Error(`The row ${id} of the table upgrades holds ${lists.length} lists, and the save reads its ranks from the one list of prices.`);
+    upgrades.set(id, (lists[0]!.value as unknown[]).length);
+  }
   ids = {
     lands,
     levels: all,
@@ -167,6 +186,8 @@ export function knownIds(): KnownIds {
     cosmetics,
     bestiary,
     deeds: new Set(group(GROUP.deeds)),
+    upgrades,
+    singles: new Set<string>(dataTableIds('upgradeSingles')),
   };
   return ids;
 }
@@ -264,6 +285,7 @@ function receiptFault(id: string, value: unknown, known: KnownIds): string | nul
 function pendingFault(value: unknown, known: KnownIds): string | null {
   if (!Array.isArray(value)) return 'pending is not a list';
   const seen = new Set<string>();
+  let before: number | null = null;
   for (const entry of value) {
     const fault = shapeFault('a pending presentation', entry, {
       run_id: (v) => (isName(v) && !seen.has(v) ? null : `pending names the run ${JSON.stringify(v)} twice, or names none`),
@@ -274,6 +296,11 @@ function pendingFault(value: unknown, known: KnownIds): string | null {
     if (fault !== null) return fault;
     const e = entry as Pending;
     if (e.mount === '' && e.land === '' && !e.ending) return `the pending presentation of ${e.run_id} has nothing unseen`;
+    // Oldest first (F6, l.89): each ride named was begun after the one named before it.
+    const ride = rideOf(e.run_id);
+    if (ride === null) return `pending names ${JSON.stringify(e.run_id)}, which is no id of a ride`;
+    if (before !== null && ride <= before) return `pending is not oldest first: ${e.run_id} stands after a ride begun later`;
+    before = ride;
     seen.add(e.run_id);
   }
   return null;
@@ -338,8 +365,19 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
         achievements: (x) => mapFault('records.achievements', x, (id) => known.deeds.has(id), isAmount),
       }),
     },
-    ranks: { required: false, fault: (v) => mapFault('ranks', v, isName, isCount) },
-    purchases: { required: false, fault: (v) => listFault('purchases', v, isName) },
+    ranks: {
+      required: false,
+      fault(v) {
+        if (!isObject(v)) return 'ranks is not an object';
+        for (const [id, rank] of Object.entries(v)) {
+          const most = known.upgrades.get(id);
+          if (most === undefined) return `ranks names the unknown upgrade ${JSON.stringify(id)}`;
+          if (!isCount(rank) || rank > most) return `ranks holds ${JSON.stringify(rank)} for ${id}, which has ${most} ranks`;
+        }
+        return null;
+      },
+    },
+    purchases: { required: false, fault: (v) => listFault('purchases', v, (id) => known.singles.has(id)) },
     receipts: {
       required: false,
       fault(v) {
