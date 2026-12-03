@@ -8,6 +8,7 @@ import { settingNumber } from '../../../src/data/index';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { count } from '../../../src/ui/bind';
 import { bind, credited, rewardRows, rewardsOf, summaryForm } from '../../../src/ui/binders/chest';
+import { chestFile } from '../../../src/ui/chest-extras';
 import { freshRunUi, runScreen } from '../../../src/ui/flow';
 import { FAMILIES, textScales } from '../../../src/ui/window-rule';
 import { words } from '../../../src/ui/words';
@@ -31,7 +32,9 @@ function boundAll(ride: ChestRide, moment: string) {
   expect(runScreen(state, freshRunUi())).toEqual({ id: 'chest', moment });
   const files = filesOf(moment);
   expect(files.length).toBe(FAMILIES.length * textScales().length);
-  const laid = files.map((file) => {
+  const laid = files.map((own) => {
+    // As the page lays it: with what the file takes from the other composed files of its shape (src/ui/chest-extras.ts).
+    const file = chestFile(own, state, (from, scale) => filesOf(from).find((f) => f.shape === own.shape && f.text_scale === scale) ?? null)!;
     const elements = structuredClone(file.elements);
     const rows = rewardRows(elements);
     bind(elements, { screen: 'chest', state, ui: freshRunUi(), file });
@@ -87,7 +90,7 @@ describe('the chests of the chests\' fixtures, on every file of their moment', (
     }
   });
 
-  it('five positions with one overflow: four rows of ranks, and the gold paid told once', () => {
+  it('five positions with one overflow: four rows of ranks, no row of gold, and the gold paid told once on the note', () => {
     const ride = fiveWithOverflow();
     const state = ride.sim.state;
     const ranks = ride.overlay.places.filter((p) => p.kind === 'rank').length;

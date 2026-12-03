@@ -11,7 +11,11 @@ import { verifyData } from '../lib/verify.mjs';
 import { OVERRIDES_HEADER, OverrideError } from '../lib/overrides.mjs';
 
 const HEADER = OVERRIDES_HEADER.join('\t') + '\n';
+const REAL = fs.readFileSync(OVERRIDES, 'utf8'); // the real file, as it stands before these tests
 const base = buildData(ROOT);
+const baseViews = JSON.parse(base.files['views.json']);
+const baseViewsProv = JSON.parse(base.files['provenance/views.json']);
+const realNames = new Set(base.overrides.map((o) => o.setting.split('#')[0]));
 
 function withOverrides(lines) {
   const dir = tmpDir('overrides');
@@ -21,14 +25,33 @@ function withOverrides(lines) {
 }
 
 // A setting of the plan to try an override on: the first that is one plain number. No name is typed here.
-const tryName = Object.keys(base.settings).find((n) => base.settings[n].kind === 'number' && !base.settings[n].unitInValue && base.settingsProv[n].source === 'table');
+const tryName = Object.keys(base.settings).find((n) => !realNames.has(n) && base.settings[n].kind === 'number' && !base.settings[n].unitInValue && base.settingsProv[n].source === 'table');
 const tryProv = base.settingsProv[tryName];
 const tryRaw = base.settings[tryName].raw;
 const tryNew = String(base.settings[tryName].value + 1);
 
-test('the real pipeline/OVERRIDES.tsv has its header and no rows', () => {
-  assert.equal(fs.readFileSync(OVERRIDES, 'utf8'), HEADER);
-  assert.equal(base.overrides.length, 0);
+test('the real pipeline/OVERRIDES.tsv has its header, and every line of it is laid over the data with its record', () => {
+  assert.ok(REAL.startsWith(HEADER));
+  assert.equal(base.overrides.length, REAL.split('\n').filter((l) => l !== '').length - 1);
+  for (const o of base.overrides) {
+    const [name, column] = o.setting.split('#');
+    const s = base.settings[name];
+    const x = s ?? baseViews.prose[name];
+    const p = s ? base.settingsProv[name] : baseViewsProv.prose.values[name];
+    assert.ok(x && p, `${o.setting}: no setting and no number of the prose has this name`);
+    assert.equal(x.overridden, true, o.setting);
+    assert.deepEqual([p.file, p.line], [o.plan_file, o.plan_line], o.setting);
+    const record = column ? p.overridden[column] : p.overridden;
+    assert.deepEqual([record.plan_value, record.new_value, record.reason, record.date, record.who_asked], [o.plan_value, o.new_value, o.reason, o.date, o.who_asked], o.setting);
+    if (s) assert.equal(column ? s.raw[column] : s.raw, o.new_value, o.setting);
+    else {
+      // a number of the prose: the data holds the new number; the plan's words, kept whole, still hold the plan's
+      assert.equal(x.value, Number(o.new_value), o.setting);
+      assert.ok(x.raw.includes(p.words) && p.words.includes(o.plan_value), o.setting);
+      assert.ok(fs.readFileSync(path.join(ROOT, p.file), 'utf8').split('\n')[p.line - 1].includes(p.words), o.setting);
+    }
+  }
+  console.log(`rows of pipeline/OVERRIDES.tsv: ${base.overrides.length} (${base.overrides.map((o) => `${o.setting} ${o.plan_value} -> ${o.new_value}`).join('; ')})`);
 });
 
 test('an interface list that is not in the clone is named as a fault, and the real data set holds every list', () => {
@@ -53,7 +76,7 @@ test('the committed src/data/ equals a fresh build (node pipeline/data.mjs --che
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.match(r.stdout, /settings read: \d+/);
   assert.match(r.stdout, /differ from the plan plus the overrides: 0 \(none\)/);
-  assert.match(r.stdout, /rows of pipeline\/OVERRIDES\.tsv: 0/);
+  assert.match(r.stdout, new RegExp(`rows of pipeline/OVERRIDES\\.tsv: ${base.overrides.length}\\n`));
 });
 
 test('--check fails when a file of src/data/ was changed by hand', () => {
@@ -122,8 +145,8 @@ test('overrides: a line is laid over the plan\'s value, and data equals plan plu
   const v = verifyData(out, ROOT, file);
   assert.deepEqual(v.differ, []);
   assert.equal(v.overrideRows, 1);
-  // and the same data fails against the real overrides file, which has no rows
-  assert.equal(verifyData(out, ROOT, OVERRIDES).differ.length, 1);
+  // and the same data fails against the real overrides file: the tried setting has no line there, and no line of the real file is in this data
+  assert.equal(verifyData(out, ROOT, OVERRIDES).differ.length, 1 + base.overrides.length);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
@@ -166,6 +189,68 @@ test('overrides: a wrong header, an empty column or a setting with two lines fai
   }
 });
 
+// A number that stands only in the plan's prose takes a line too. The one tried: the first of the prose that is
+// one number, written in digits in its words, with no second place and no line in the real file. No name is typed.
+const numbersOfWords = (words) => (words.match(/(?<![0-9.])\d+(?:\.\d+)?(?![0-9]|\.[0-9])/g) ?? []);
+const proseName = Object.keys(baseViews.prose).find((n) => {
+  const x = baseViews.prose[n], p = baseViewsProv.prose.values[n];
+  return !realNames.has(n) && typeof x.value === 'number' && !p.agreesWith && numbersOfWords(p.words).filter((t) => Number(t) === x.value).length === 1
+    && !Object.values(baseViewsProv.prose.values).some((q) => q.agreesWith === n);
+});
+const proseAt = baseViewsProv.prose.values[proseName];
+const proseRaw = numbersOfWords(proseAt.words).find((t) => Number(t) === baseViews.prose[proseName].value);
+const proseNew = String(baseViews.prose[proseName].value + 1);
+const proseLine = (over = {}) => [over.name ?? proseName, proseAt.file, String(over.line ?? proseAt.line), over.plan ?? proseRaw, over.next ?? proseNew, 'a test of the overrides', '2026-12-02', 'the test'];
+
+test('overrides: a number that stands only in the prose takes a line; the data holds the new number and the record of the plan\'s', () => {
+  const { dir, file } = withOverrides([proseLine()]);
+  const built = buildData(ROOT, { overridesFile: file });
+  const v = JSON.parse(built.files['views.json']).prose, p = JSON.parse(built.files['provenance/views.json']).prose.values;
+  const plan = { ...baseViews.prose[proseName] };
+  assert.deepEqual(v[proseName], { ...plan, value: Number(proseNew), overridden: true });
+  assert.deepEqual([p[proseName].overridden.plan_value, p[proseName].overridden.new_value, p[proseName].file, p[proseName].line, p[proseName].words], [proseRaw, proseNew, proseAt.file, proseAt.line, proseAt.words]);
+  // every setting is the plan's, and so is every other number of the prose this file has no line for
+  assert.deepEqual(built.settings, Object.fromEntries(Object.entries(base.settings).map(([n, s]) => [n, s])));
+  for (const n of Object.keys(v)) if (n !== proseName && !realNames.has(n)) assert.deepEqual(v[n], baseViews.prose[n], n);
+  assert.notEqual(built.manifest.dataSetHash, base.manifest.dataSetHash);
+  const out = path.join(dir, 'data');
+  writeFiles(out, built.files);
+  const ok = verifyData(out, ROOT, file);
+  assert.deepEqual(ok.differ, []);
+  assert.equal(ok.overrideRows, 1);
+  // the data test fails: with no line for the changed number; with a line written against another number or another line; with another new value
+  assert.ok(verifyData(out, ROOT, OVERRIDES).differ.some((d) => d.name === proseName));
+  for (const over of [{ plan: proseRaw + '9' }, { line: proseAt.line + 1 }, { next: String(Number(proseNew) + 1) }]) {
+    const t = withOverrides([proseLine(over)]);
+    assert.deepEqual(verifyData(out, ROOT, t.file).differ.map((d) => d.name), [proseName], JSON.stringify(over));
+    fs.rmSync(t.dir, { recursive: true, force: true });
+  }
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('overrides: the build fails on a line for a number of the prose whose plan value has moved, that is gone, that holds a unit, or that is one of two places', () => {
+  const twoPlaces = Object.keys(baseViewsProv.prose.values).find((n) => {
+    const q = baseViewsProv.prose.values[n];
+    return q.agreesWith && !q.agreesWith.startsWith('setting:') && !realNames.has(n) && !realNames.has(q.agreesWith) && typeof baseViews.prose[n].value === 'number' && numbersOfWords(q.words).filter((t) => Number(t) === baseViews.prose[n].value).length === 1;
+  });
+  const q = baseViewsProv.prose.values[twoPlaces];
+  const twoRaw = numbersOfWords(q.words).find((t) => Number(t) === baseViews.prose[twoPlaces].value);
+  for (const [line, fault] of [
+    [proseLine({ plan: proseRaw + '9' }), /has moved/],
+    [proseLine({ line: proseAt.line + 1 }), /has moved/],
+    [proseLine({ name: `${proseName}_gone_from_the_plan` }), /is gone from the plan/],
+    [proseLine({ next: `${proseNew} L` }), /not one plain number/],
+    [[twoPlaces, q.file, String(q.line), twoRaw, String(baseViews.prose[twoPlaces].value + 1), 'a test', '2026-12-02', 'the test'], /two places of one number/],
+  ]) {
+    const { dir, file } = withOverrides([line]);
+    assert.throws(() => buildData(ROOT, { overridesFile: file }), (e) => e instanceof OverrideError && fault.test(e.message), String(fault));
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'pipeline/data.mjs'), '--check', '--overrides', file], { cwd: ROOT, encoding: 'utf8' });
+    assert.equal(r.status, 1);
+    assert.match(r.stderr, fault);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the real overrides file was not touched by these tests', () => {
-  assert.equal(fs.readFileSync(OVERRIDES, 'utf8'), HEADER);
+  assert.equal(fs.readFileSync(OVERRIDES, 'utf8'), REAL);
 });

@@ -1,6 +1,7 @@
-// The binder of the chest's summary: what Collect will give (one row for each item that takes ranks, the chosen
-// change, the gold paid where no rank can be given), the chest's gold, and Redraw with the line that says why
-// it is dim. See src/ui/bind.ts for a binder's shape. Everything is read from the open ChestOverlay and the
+// The binder of the chest's summary: what Collect will give (one row for each position that gives a rank, the
+// chosen change; the gold paid where no rank can be given on the note under the rows, never as a row), the
+// chest's gold, and Redraw with the line that says why it is dim. What a file of the chest borrows from another
+// (Redraw on a chest of five, the note) is laid before the binder runs, by src/ui/chest-extras.ts. See src/ui/bind.ts for a binder's shape. Everything is read from the open ChestOverlay and the
 // build as it stands: nothing of a chest takes effect before Collect (exact-rules D5).
 import { relics, settingNumber, settings } from '../../data/index';
 import { isRankTarget } from '../../sim/cards/hand';
@@ -12,11 +13,12 @@ import { nameOf } from '../words';
 
 export const screens = ['chest'] as const;
 
-const KEY_RANK = 'run.chest.rank_change';
-const KEY_OVERFLOW = 'run.chest.overflow';
-const KEY_GOLD = 'run.chest.gold';
+export const KEY_RANK = 'run.chest.rank_change';
+export const KEY_OVERFLOW = 'run.chest.overflow';
+export const KEY_GOLD = 'run.chest.gold';
 const KEY_WAR = 'run.chest.war_gold';
-const KEY_REDRAW = 'run.chest.redraw';
+export const KEY_REDRAW = 'run.chest.redraw';
+export const KEY_COLLECT = 'run.chest.collect';
 const KEY_SKIP = 'run.chest.skip';
 export const REDRAW_DIM_USED = 'run.chest.redraw_dim_used';
 export const REDRAW_DIM_NONE = 'run.chest.redraw_dim_none';
@@ -24,14 +26,12 @@ export type RedrawDim = typeof REDRAW_DIM_USED | typeof REDRAW_DIM_NONE;
 
 /** One row of the summary. */
 export interface Reward {
-  kind: 'evolve' | 'fuse' | 'rank' | 'gold';
-  /** The item named: the result of a change, the carried item that takes ranks; null for gold. */
-  item: DataId | null;
+  kind: 'evolve' | 'fuse' | 'rank';
+  /** The item named: the result of a change, the carried item that takes ranks. */
+  item: DataId;
   /** The rank carried now and the rank after Collect (a rank row only). */
   from: number;
   to: number;
-  /** Raw gold paid in the place of ranks (a gold row only). */
-  gold: number;
 }
 
 /**
@@ -50,23 +50,27 @@ export function chestOf(state: State): ChestOverlay | null {
 /**
  * The rows of the summary, from the overlay's places: a chosen change first, then one row for each position that
  * gives a rank, in position order (game-plan/LEAD-RULINGS.md l.653, LR494 (2)(e): "A summary shows one card for
- * each position that gives a rank"; (g): "one line for each position"), then the gold of the places that found
- * no rank to give, once, the amount the sum (the same ruling, (e)).
+ * each position that gives a rank"; (g): "one line for each position"). A position that found no rank to give
+ * draws no row (game-plan/SCREENS-run.md l.590: "such a position draws no card"): its gold is told on the note
+ * (spareGold).
  * A place's rank is the rank its item has after it; the build does not change before Collect, so the row's
  * "from" is the place before it on the same item, else the rank carried (the chests' agent's mail, Dec 2).
  */
 export function rewardsOf(state: State, overlay: ChestOverlay): Reward[] {
   const rows: Reward[] = [];
   const carried = [...state.build.weapons, ...state.build.relics];
-  let gold = 0;
   for (const place of overlay.places) {
-    if (place.kind === 'gold') { gold += place.gold; continue; }
-    if (place.kind !== 'rank') { rows.push({ kind: place.kind, item: place.item, from: 0, to: 0, gold: 0 }); continue; }
+    if (place.kind === 'gold' || place.item === null) continue;
+    if (place.kind !== 'rank') { rows.push({ kind: place.kind, item: place.item, from: 0, to: 0 }); continue; }
     const before = rows.filter((r) => r.kind === 'rank' && r.item === place.item).at(-1);
-    rows.push({ kind: 'rank', item: place.item, from: before ? before.to : (carried.find((s) => s.item === place.item)?.rank ?? 0), to: place.rank, gold: 0 });
+    rows.push({ kind: 'rank', item: place.item, from: before ? before.to : (carried.find((s) => s.item === place.item)?.rank ?? 0), to: place.rank });
   }
-  if (gold > 0) rows.push({ kind: 'gold', item: null, from: 0, to: 0, gold });
   return rows;
+}
+
+/** The raw gold of the positions that found no rank to give, their sum (the note's amount before it is credited). */
+export function spareGold(overlay: ChestOverlay): number {
+  return overlay.places.reduce((sum, p) => sum + (p.kind === 'gold' ? p.gold : 0), 0);
 }
 
 /**
@@ -108,12 +112,12 @@ export function mostPlaces(): number {
  * - `overflow`: a smaller chest that pays gold where no rank can be given and offers no Redraw that could be
  *   pressed (chest_overflow: the cards and the note under them);
  * - `plain`: every other chest, on the summaries with and without Redraw.
- * PICK (the composed chest_war_chest and chest_overflow hold no Redraw, and the manager's order is to draw no
- * new form): a chest of five offers no Redraw even where it was bought; the fault is in the report.
+ * Redraw shows on every form where it is owned (exact-rules l.57, D6; SCREENS-run.md l.82): a file composed
+ * without it takes the pair from the same shape's summary with Redraw (src/ui/chest-extras.ts).
  */
 export function summaryForm(state: State, overlay: ChestOverlay): 'five' | 'overflow' | 'plain' {
   if (overlay.count >= mostPlaces()) return 'five';
-  // The note stands under cards: a chest that gives no rank at all keeps the plain summary, its gold as the one row.
+  // A chest that gives no rank at all keeps the plain summary: the note stands alone in the cards' place.
   const pays = overlay.places.some((p) => p.kind === 'gold') && overlay.places.some((p) => p.kind !== 'gold');
   if (pays && (!state.meta.start.purchases.chestRedraw || redrawDim(state, overlay) !== null)) return 'overflow';
   return 'plain';
@@ -124,7 +128,7 @@ export function rewardRows(elements: LayoutElement[]): LayoutElement[] {
   return [...each(elements)].filter((el) => kids(el).some((k) => k.name_id !== undefined) && find(kids(el), (k) => k.text_key === KEY_RANK) !== null);
 }
 
-function bindRow(row: LayoutElement, reward: Reward, state: State): void {
+function bindRow(row: LayoutElement, reward: Reward): void {
   const name = kids(row).find((k) => k.name_id !== undefined)!;
   const words = find(kids(row), (k) => k.text_key === KEY_RANK)!;
   const art = find(kids(row), (k) => k.picture !== undefined);
@@ -133,13 +137,6 @@ function bindRow(row: LayoutElement, reward: Reward, state: State): void {
   for (const el of each(kids(row))) {
     if (el !== words && el.text_key !== undefined) el.hidden = true;
     if (/ tag line$/.test(el.name)) el.hidden = true;
-  }
-  if (reward.item === null) {
-    name.hidden = true;
-    for (const k of kids(row)) if (k === art || find(kids(k), (el) => el === art) !== null) k.hidden = true;
-    words.text_key = KEY_OVERFLOW;
-    words.vars = { amount: count(credited(state, reward.gold)) };
-    return;
   }
   setText(name, itemName(reward.item));
   // The picture of the item, by the file's own way of naming it.
@@ -158,7 +155,7 @@ export const bind: Binder = (elements, { state }) => {
   const landing = byKey(elements, KEY_SKIP).length > 0;
   // The gold block: the chest's own gold and the gold of the places with no rank to give, each as Collect credits
   // its line (the composed chest_overflow: 175 beside a note of 25 on a chest of 150).
-  const spare = overlay.places.reduce((sum, p) => sum + (p.kind === 'gold' ? p.gold : 0), 0);
+  const spare = spareGold(overlay);
   if (chest && !landing) for (const el of byKey(elements, KEY_GOLD)) el.vars = { amount: count(credited(state, chest.baseGold) + (spare > 0 ? credited(state, spare) : 0)) };
 
   // The war chest's own gold (exact-rules D1: war_chest_gold is added to its base gold), on the files that hold its pill.
@@ -167,16 +164,15 @@ export const bind: Binder = (elements, { state }) => {
   }
   for (const el of byKey(elements, KEY_WAR)) el.vars = { amount: count(credited(state, settingNumber('war_chest_gold'))) };
 
-  const all = overlay.stage === 'summary' ? rewardsOf(state, overlay) : [];
+  const rewards = overlay.stage === 'summary' ? rewardsOf(state, overlay) : [];
   const rows = rewardRows(elements);
-  // A file that holds the overflow's own note shows the gold paid there, not as a row.
+  // The overflow's note, told once (SCREENS-run.md l.590): the sum of the gold of the positions with no rank to
+  // give, as Collect credits it; with no such position the note and its plate are not shown.
   const notes = byKey(elements, KEY_OVERFLOW).filter((el) => !rows.some((row) => find([row], (d) => d === el) !== null));
-  const paid = all.find((r) => r.kind === 'gold');
-  const rewards = notes.length > 0 ? all.filter((r) => r.kind !== 'gold') : all;
   for (const note of notes) {
-    if (paid === undefined) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: count(credited(state, paid.gold)) };
+    if (spare <= 0) { note.hidden = true; for (const el of each(elements)) if (kids(el).includes(note)) el.hidden = true; } else note.vars = { amount: count(credited(state, spare)) };
   }
-  rows.forEach((row, i) => { const reward = rewards[i]; if (reward === undefined) row.hidden = true; else bindRow(row, reward, state); });
+  rows.forEach((row, i) => { const reward = rewards[i]; if (reward === undefined) row.hidden = true; else bindRow(row, reward); });
   // The hairline under a row that is not shown goes with it.
   for (const el of each(elements)) {
     const m = /^hairline (\d+)$/.exec(el.name);
