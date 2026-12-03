@@ -1,0 +1,157 @@
+set	card	form	mark
+behaviours	Hook, Swarmer	cone	none for a regular; when elite: Cone
+behaviours	Raking Pair, elite Swarmer	cone	Cone
+behaviours	Giant Hook, inherited giant Swarmer move	cone	Cone
+behaviours	Crow Sweep, Carrion Crow-Swarm event only	sweep	Stampede lane
+behaviours	Cut-in, Pack Flanker	lane	none for a regular; when elite: Charge lane
+behaviours	Crossing Pair, elite Pack Flanker	lane	Charge lane
+behaviours	Giant Cut-in, inherited giant Pack Flanker move	lane	Charge lane
+behaviours	Shield Shove, Heavy Shieldbearer	cone	none for a regular; when elite: Cone
+behaviours	Braced Shove, elite Heavy Shieldbearer	cone	Cone
+behaviours	Giant Shield Shove, inherited giant Heavy Shieldbearer move	cone	Cone
+behaviours	Ram, Telegraphed Charger	lane	Charge lane
+behaviours	Turnback Ram, elite Telegraphed Charger	lane	Charge lane
+behaviours	Giant Ram, inherited giant Telegraphed Charger move	lane	Charge lane
+behaviours	Single Bolt, Skirmisher	shot	none for a regular; when elite: Bolt line
+behaviours	Fan Shot, elite Skirmisher	shot	Bolt line
+behaviours	Acid Glob and Puddle, LA3 Venom Toad	shotPool	none for a regular; Landing ring; when elite: Bolt line
+behaviours	Lit Fuse, Sapper	fuse	Landing ring
+behaviours	Deep Fuse, elite Sapper	fuse	Landing ring
+behaviours	Dead Fuse, Sapper killed by the player or by another Sapper before a live blast	deadFuse	none
+behaviours	Shell Snap, Splitter	box	none for a regular; when elite: Clamp box
+behaviours	Elite Shell Snap, elite Splitter	box	Clamp box
+behaviours	Split, Splitter on death	split	none
+behaviours	Backlog Brood, elite Splitter on death	split	none
+behaviours	Raise, Summoner	raise	none
+behaviours	Rank Raise, elite Summoner	raise	none
+behaviours	Fairy-ring Raise, LA7 Ring-Weaver	raiseRing	Landing ring
+behaviours	Fairy-ring Rank Raise, LA7 elite Summoner	raiseRing	Landing ring
+behaviours	Rally, War Banner	rally	none
+behaviours	Marching Rally, elite War Banner	rally	none
+behaviours	Dive, Flier	dive	Landing ring
+behaviours	Echo Dive, elite Flier	dive	Landing ring
+behaviours	Erupt, Burrower	erupt	Fissure strip
+behaviours	Double Break, elite Burrower	erupt	Fissure strip
+behaviours	Back Kick, Plunderer	backCone	none for a regular; when elite: Cone
+behaviours	Briar Snags, LA2 Swarmer, Skirmisher and Splitter	patchSlow	none
+behaviours	Lingering Bile, LA3 Flanker, Skirmisher and Sapper	patchHurt	Landing ring
+behaviours	Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger	ridge	none
+behaviours	Shatter Shards, LA5 Flanker, Skirmisher and Sapper	shards	Bolt line
+behaviours	Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger	deathPulse	Landing ring
+behaviours	Fae Glamour, LA7 Flanker, Skirmisher and Splitter	copy	none
+behaviours	Geometric Formation, LA8 Swarmer, Skirmisher and Charger	grid	none for a regular; Charge lane; when elite: Bolt line
+elites	Shield-Wall Rally, Ironclad Captain	rally	none
+elites	Heavy Cleave, Ironclad Captain	cone	Cone
+elites	Kennel Call, Houndmaster	summon	none
+elites	Chain-Collar Lash, Houndmaster	lash	Charge lane
+elites	Triple Briar Lunge, Alpha Dire Wolf	rush	Charge lane
+elites	Pack Snarl, Alpha Dire Wolf	rally	none
+elites	Crossed Hex-Wands, Elder Briar Witch	shots	Bolt line
+elites	Briar Ring Call, Elder Briar Witch	summon	none
+elites	Acid Stampede, Bile-Belly Troll	rush	Charge lane
+elites	Belly Belch, Bile-Belly Troll	disk	Landing ring
+elites	Drowned Toll, Coven Mire-Witch	summon	none
+elites	Mire Grasp, Coven Mire-Witch	disk	Landing ring
+elites	Obsidian Lance-Charge, Obsidian Scarab-Guard	rush	Charge lane
+elites	Horn-Toss Fissure, Obsidian Scarab-Guard	strip	Fissure strip
+elites	Solar Standard, Sun-Priestess	rally	none
+elites	Sunburst Split-Orb, Sun-Priestess	shots	Bolt line
+elites	Glacial Cleave, Frost Giant Jarl	shockwave	Shockwave ring
+elites	Frost-Wake Drag, Frost Giant Jarl	cone	Cone
+elites	Crystal Hail Fan, Blizzard Caller	shots	Bolt line
+elites	Drift Summon, Blizzard Caller	summon	none
+elites	Twin-Blade Rush, Dread Champion	rush	Charge lane
+elites	X-Cleave Finish, Dread Champion	cone	Cone
+elites	Tri-Orb Barrage, Brimstone Warlock	shots	Bolt line
+elites	Cinder Muster, Brimstone Warlock	summon	none
+elites	Glamour Spear-Vault, Huntsman of the Glade	rush	Charge lane
+elites	Chain-Snare Orbit, Huntsman of the Glade	donut	Shockwave ring
+elites	Fairy Ring Snare, Armillary Countess	disk	Landing ring
+elites	Armillary Ring-Volley, Armillary Countess	shots	Bolt line
+elites	Cardinal Bastion March, Judicator of the Gate	rush	Charge lane
+elites	Judgement Halberd-Cross, Judicator of the Gate	strip	Fissure strip
+elites	Resonant Chime-Staff, Chime Caller	arc	Bell-Arc
+elites	Harmonic Cadence, Chime Caller	rally	none
+lords	V1. Gate Sweep, Castellan Vane	cone	Cone
+lords	V2. Gate Thrust, Castellan Vane	charge	Charge lane
+lords	V3. Pike Wall, Castellan Vane	lane	Stampede lane
+lords	V4. Last Gate, Castellan Vane	charge	Charge lane
+lords	V5. Banner Reversal, Castellan Vane	cone	Cone
+lords	V6. To the Gate, Castellan Vane	spawn_marks	none
+lords	W1. Antler Rush, The Horned Warden	charge	Charge lane
+lords	W2. Crooked Axe, The Horned Warden	cone	Cone
+lords	W3. Root Snare, The Horned Warden	disk	Landing ring
+lords	W4. Call the Hunt, The Horned Warden	spawn_marks	none
+lords	W5. Cut Down the Trail, The Horned Warden	beam	Bolt line
+lords	W6. Crown in the Oak, The Horned Warden	fissure	Fissure strip
+lords	B1. Anchor Fall, The Drowned Baron	disk	Landing ring
+lords	B2. Bog Gates, The Drowned Baron	ring	Shockwave ring
+lords	B3. Mire Breath, The Drowned Baron	disk	Landing ring
+lords	B4. Undertow Mooring, The Drowned Baron	lane	Stampede lane
+lords	B5. The Toll Returns, The Drowned Baron	ring	Shockwave ring
+lords	B6. Empty Basin, The Drowned Baron	segments	Bolt line
+lords	D1. Twin Pillar Sight, Pharaoh of Dust	beam	Bolt line
+lords	D2. Sandstorm Wall, Pharaoh of Dust	lane	Stampede lane
+lords	D3. Beneath the Crown, Pharaoh of Dust	disk	Landing ring
+lords	D4. Sarcophagus Mouth, Pharaoh of Dust	disk	Landing ring
+lords	D5. Crossed Horizons, Pharaoh of Dust	beam	Bolt line
+lords	D6. The Two Sand Glasses, Pharaoh of Dust	disk	Landing ring
+lords	D7. Pillars of the Last Door, Pharaoh of Dust	beam	Bolt line
+lords	F1. Boreal Sweep, The Winter Sovereign	cone	Cone
+lords	F2. Needles in the Snow, The Winter Sovereign	disk	Landing ring
+lords	F3. Glacier Draws In, The Winter Sovereign	other	none
+lords	F4. Low Diamonds, The Winter Sovereign	charge	Charge lane
+lords	F5. Glass Faults, The Winter Sovereign	beam	Bolt line
+lords	F6. Avalanche Gate, The Winter Sovereign	lane	Stampede lane
+lords	F7. Crown of Rime, The Winter Sovereign	ring	Shockwave ring
+lords	A1. Furnace Lance, The Ashen Monarch	charge	Charge lane + Cone
+lords	A2. Iron Thurible, The Ashen Monarch	cone	Cone
+lords	A3. Bellows Close, The Ashen Monarch	ring	Shockwave ring
+lords	A4. Rake the Furnace, The Ashen Monarch	beam	Bolt line
+lords	A5. Ember Litany, The Ashen Monarch	disk	Landing ring
+lords	A6. Hung Chain, The Ashen Monarch	disk	Landing ring + Cone
+lords	A7. Last Draught, The Ashen Monarch	lane	Stampede lane
+lords	G1. Thorn Courtesy, The Gloaming Queen	cone	Cone
+lords	G2. Mirror Court, The Gloaming Queen	beam	Bolt line
+lords	G3. Bad Ground for Dancing, The Gloaming Queen	disk	Landing ring
+lords	G4. Loose the Pale Hunt, The Gloaming Queen	spawn_marks	none
+lords	G5. Kindly Lie, The Gloaming Queen	disk	Landing ring
+lords	G6. Thorn Through Glass, The Gloaming Queen	beam	Bolt line
+lords	G7. Silver Footfall, The Gloaming Queen	disk	Landing ring
+lords	G8. Last Court, The Gloaming Queen	cone	Cone
+lords	R1. Justiciar Point, The Dawn Archon	beam	Bolt line
+lords	R2. Divide the Terrace, The Dawn Archon	beam	Bolt line
+lords	R3. Procession of Blades, The Dawn Archon	lane	Stampede lane
+lords	R4. Marble Sentence, The Dawn Archon	disk	Landing ring
+lords	R5. The Three Edicts, The Dawn Archon	segments	Bolt line
+lords	R6. First Light, The Dawn Archon	cone	Cone
+lords	R7. Hinge Line, The Dawn Archon	beam	Bolt line
+lords	R8. A Terrace Apart, The Dawn Archon	cone	Cone
+kit	B1	lane	Charge lane
+kit	B2	landingRing	Landing ring
+kit	B3	shockwaveRing	Shockwave ring
+kit	B4	lane	Charge lane
+kit	M1	boltLine	Bolt line
+kit	M2	boltLine	Bolt line
+kit	M3	landingRing	Landing ring
+kit	M4	boltLine	Bolt line
+kit	Bo1	landingRing	Landing ring
+kit	Bo2	lane	Charge lane + Landing ring
+kit	Bo3	landingRing	Landing ring
+kit	Bo4	landingRing	Landing ring
+kit	S1	lane	Stampede lane
+kit	S2	landingRing	Landing ring
+kit	S3	shockwaveRing	Shockwave ring
+kit	S4	lane	Stampede lane
+kit	W1	entryMark	none
+kit	W2	gust	none
+kit	W3	cone	Cone
+kit	W4	lane	Stampede lane
+kit	R1	landingRing	Landing ring
+kit	R2	boltLine	Bolt line
+kit	R3	lane	Charge lane
+kit	R4	cone	Cone
+kit	G1	shockwaveRing	Shockwave ring
+kit	G2	lane	Charge lane
+kit	G3	lane	Charge lane + Landing ring
+kit	G4	shockwaveRing	Shockwave ring
