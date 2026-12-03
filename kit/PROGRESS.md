@@ -28,7 +28,14 @@ The first status, Dec 2, 2026, 5:19 PM MT. Eleven files, gathered in `out/work/s
 - `Dusk Knight - Preview 01 - Ground View Flat Then Tilted - 590x1278.mp4` (8.8 s, made with `ffmpeg` from the two pictures at half size, each labelled; it proves that a status carries video)
 - `Dusk Knight - Sound Test First Batch - 28 Sounds.md` (made by script from `game-plan/sound/ORDER.tsv` and `game-plan/sound/cues.tsv`: the 28 calls of the first batch, each with its description, its seconds and its credits. MEASURED, computed: 54.2 seconds of sound, 64 billed seconds, 2,560 credits; 23 `must` and 5 `should`)
 
-The test scene's still: not made yet. The scene is being built by the scaffold agent; its still follows in the next status.
+The second status, Dec 2, 2026 (its time is under Status, Last status). Four stills of the test scene at frame 120, drawn on the build machine with `npm run still` (`out/work/stills/`, which git ignores; the wide one is byte for byte the tracked `out/psnr/test-scene-wide-frame-120.png`):
+
+- `Dusk Knight - Screenshot 01 - Test Scene Wide - 1920x1080.png`, sha256 deacd5c4ba1f50dcf84c2a10bab8ecde930f5a318bfaf37ba75a4648049c47e4
+- `Dusk Knight - Screenshot 02 - Test Scene iPad - 2048x1536.png`, sha256 15ea568dabfa948796d8888ca9d251a3e8468f539dd3d5c8269d4b8fb112a2fb
+- `Dusk Knight - Screenshot 03 - Test Scene Phone Upright - 1179x2556.png`, sha256 091aabe4990ff5151f5f719d33d7d9037e2c0dabb42caef06d26c485f93fe21d
+- `Dusk Knight - Screenshot 04 - Test Scene Phone Sideways - 2556x1179.png`, sha256 3f03fcc227f634ffa4cfa35dbb9513aaaa0f508fe3b9fd12a7e3e2c4289bc5e7
+
+What they show: the test scene, a measuring scene and no picture of the game. It holds the crowd at the event cap of the row each window takes (450, 300, 220, 220 bodies) with every effect, on stand-in shapes drawn by code (plain coloured bodies, a small rider, rings, numbers): no painted art is in it. Its stand-ins view is `out/work/stills/test-scene-wide-frame-120-standins.png`. The next screenshot number is 05.
 
 ## Clock
 
@@ -101,14 +108,16 @@ MEASURED by the Builder on Dec 2, 2026, unless a line says otherwise. These numb
 
 - The build machine (the lead's): Ubuntu 26.04.1 LTS, kernel 6.1.155, x86_64, 2 CPUs, 7 GB of memory, a 20 GB disk with 5.0 GB free at 5:09 PM MT. No graphics card.
 - Its browser: headless Chromium 159.0.8154.6 (Playwright 1.65.1, `~/.cache/ms-playwright/chromium-1255`; the Node package is at `/home/user/node_modules/playwright`). WebGL 2 context: yes. Renderer: ANGLE on Vulkan 1.3.0, SwiftShader (software drawing). MAX_TEXTURE_SIZE 8192, MAX_RENDERBUFFER_SIZE 8192, 32 texture units, MAX_SAMPLES 4, 30 extensions (31 with the flags `--use-angle=swiftshader --enable-unsafe-swiftshader --ignore-gpu-blocklist`, which add EXT_disjoint_timer_query_webgl2). Launch and probe: 0.7 to 1.3 s.
-- The lead's clone: sparse, non-cone, `/*` less `references/drafts/` and `research/round7/`. Working tree 826 MB, `.git` 7.0 GB (it holds `references/` less the drafts and `research/` less round 7). A file outside the set is read with `git show origin/main:<path>`.
+- The lead's clone: sparse, non-cone, `/*` less `references/drafts/` and `research/round7/`, plus `research/round7/compose/list/` and the `.json` and `.md` files of `research/round7/compose/` (22 files, 1.73 MiB, added 5:56 PM MT: `npm run data` reads five interface lists there). Working tree 826 MB, `.git` 7.0 GB (it holds `references/` less the drafts and `research/` less round 7). A file outside the set is read with `git show origin/main:<path>`.
 - A sandbox agent's machine (MEASURED by the agent `sandbox_prober`, 5:01 to 5:04 PM MT; its results file is `out/phase0/Dusk Knight - Sandbox Test Results.txt`): Ubuntu 26.04.1 LTS, 4 CPUs, 7.8 GiB of memory, 18 GB free of 25 GB; the same node, npm, python3, ffmpeg, git and gh as the build machine; the same browser; WebGL 2 yes through SwiftShader, MAX_TEXTURE_SIZE 8192.
 - A sandbox agent can clone, push and return video: yes. Clone 2.41 s and sparse set 1.31 s; `.git` 13 MB and working tree 9.3 MB with the set `/*` less `references/`, `research/` and `prompts/`. Push of the branch `agent/sandbox-test` (commit 0e92797c) in 2.28 s with no sign-in prompt. An MP4 of 1,141,088 bytes (1280x720, 3 s) and a text file came back as attachments of its message.
 - The largest picture a reviewer sees unscaled: 12 px text was read 9 of 9 at 1024x1024 and on a 1024 crop of a 4096 picture, 8 of 9 at 1568 and at 2048, 2 of 9 at 3072, 0 of 9 at 4096. So a reviewer gets pictures or crops of 1024 px a side. Where scaling starts between 1024 and 1568 is UNKNOWN.
 - Files per message, and how a large file reaches Brandon: the first status carries ten attached files (six JPG contact sheets of 0.36 to 1.35 MB, three ground view pictures of 2.8, 5.5 and 6.0 MB, one MP4 of 3.76 MB). The attach tool accepted each. The largest file that has gone through: 6,043,182 bytes. The largest video: 3,760,143 bytes. Above these sizes the limit is UNKNOWN; no file is sent only to find it, and this line is raised as larger files go through. Whether they open on his phone is UNKNOWN until he says.
-- Detached jobs: a background job is ended when its command returns (MEASURED, 5:02 PM MT: the tool printed that it stopped the background processes the command left). STATED by the tool's own text: a job started with `(set -m; cmd >log 2>&1 &)` survives. Not yet MEASURED.
-- Agents at once: four sandbox agents have been started and one has finished; three run at once since 5:07 PM MT. How many run well is recorded when they report (`working.agentsAtOnce`).
-- Not measured yet, because they need the test scene: frame time per tier, render processes per machine (`working.renderProcessesPerMachine`), the longest step, the free disk floor of a render.
+- Detached jobs: a background job is ended when its command returns (MEASURED, 5:02 PM MT: the tool printed that it stopped the background processes the command left). A job started with `(set -m; cmd >log 2>&1 &)` survives: MEASURED, 5:50 to 6:00 PM MT, the gate ran so for four minutes after its command had returned, twice. The longest step measured so far: about 4 minutes (the Phase 0 gate). How long one step may run at most is UNKNOWN; no step has been ended by the workspace.
+- Agents at once (`working.agentsAtOnce`): 3, MEASURED. Three sandbox agents, each on a machine of its own, ran at once from 5:07 PM MT and all three delivered (the map at 5:30, the pipeline at 5:48, the scaffold at 5:49 PM MT). The number is a record and no cap; it is raised when more have run at once and delivered.
+- Render processes a machine (`working.renderProcessesPerMachine`): 1. MEASURED, 6:05 PM MT, build machine, test scene, wide window, 40 pictures: one process draws a picture in 339.50 ms (mean); of two started at once, one drew at 347.19 ms and the other ended after 6.2 s with no result. Why is UNKNOWN (not looked into).
+- Not measured yet: frame time per tier (`tiers` is empty until the film addendum), the free disk floor of a render (set when the first chunk of frames exists).
+- Free disk on the build machine: 4.7 GB of 20 GB at 5:56 PM MT, after the fresh clones used to verify the agents' branches were removed (they had taken 2.4 GB).
 - Skills found by listing the workspace's skills, with their names here: `user:reference-derby`, `user:film-sound`, `user:beat-sync`, `user:film-finish`, `org:synthetic-query-typing`. All five are present. None is loaded yet.
 - The repo: public (Status). GitHub reports about 7.3 GB of disk use.
 
@@ -130,11 +139,26 @@ Callable in the build chat. MEASURED by calling on Dec 2, 2026, unless a line sa
 
 ## Pinned versions
 
-Not pinned yet: the scaffold agent pins the stack in the lock file (Running agents). On the machines so far: node v20.20.2, npm 10.8.2, Python 3.14.8, ffmpeg 8.0.1, headless Chromium 159.0.8154.6 (Playwright 1.65.1, chromium-1255).
+Pinned Dec 2, 2026, in `package.json` and `package-lock.json` (exact versions, no range) and named in `stack.pinned` of `config/showcase.json`:
+
+- pixi.js 8.23.0 (the newest stable PixiJS 8 on the day: MEASURED by the lead, 6:08 PM MT, `npm view pixi.js version` prints 8.23.0), typescript 7.0.2, vite 8.4.1, vitest 5.1.2, playwright-core 1.65.1, @types/node 22.19.1. `.npmrc` holds `legacy-peer-deps=true`.
+- node v20.20.2, npm 10.8.2, Python 3.14.8 with Pillow and NumPy (the data's tests need them), ffmpeg 8.0.1, headless Chromium 159.0.8154.6 (the workspace's own, `chromium-1255`; installing downloads no browser).
+- The stack holds as the planning proposed it: TypeScript, Vite, PixiJS 8 on WebGL 2, vitest. Nothing was changed (Render budget).
 
 ## Render budget
 
-none
+MEASURED Dec 2, 2026, with `npm run budget` on the test scene (the crowd at the event cap of the window's row, every effect), in capture mode, drawn in software (ANGLE on SwiftShader; no graphics card). A cloud machine draws in software, so this says that the build works and nothing of a phone: phone performance is UNKNOWN until Brandon runs the measurement page on his phones.
+
+| Window | Size | Bodies / cap | Mean ms | Median | 95th | Slowest | Seconds a captured frame |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| wide | 1920x1080 | 450 / 450 | 345.00 | 340.85 | 382.10 | 489.10 | 0.454 |
+| ipad | 2048x1536 | 300 / 300 | 427.56 | 424.25 | 475.40 | 632.60 | 0.575 |
+| phoneUpright | 1179x2556 | 220 / 220 | 331.93 | 329.75 | 360.30 | 427.40 | 0.463 |
+| phoneSideways | 2556x1179 | 220 / 220 | 338.92 | 334.90 | 390.20 | 452.40 | 0.455 |
+
+- The table is the build machine's (2 CPUs), at the scaffold's commit 1a34bc2, 100 pictures after a warm-up. On the scaffold agent's machine (4 CPUs) the means were 191.88, 227.00, 180.67 and 185.75 ms (STATED by the agent; its results file is `out/phase0/` on its branch).
+- So a computed frame of the densest scene costs about half a second here: about 2 frames a second for a film render on one machine, one process a machine. With a graphics card: UNKNOWN (none in this workspace).
+- No render estimate for the film is made yet: the film's length and sample counts come with the film addendum.
 
 ## Judged list
 
@@ -171,6 +195,16 @@ Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Br
 - Dec 2, 2026. The generator (O17) is the scaffold's `src/core/rng.ts`. The contract agent reads it and does not own it.
 - Dec 2, 2026. The eleven points of the map that are about the game (O1, O2, O3, O4, O8, O9, O10, O11, O13, O14, O15) are built as the map picks, and were put to the manager in one mail (Open items, 4). When the manager answers otherwise, the pick is changed and the change is logged.
 - Dec 2, 2026. The sparse set of a Phase 1 agent: `/*` less `references/`, `research/` and `prompts/`, plus the files its brief names. MEASURED by the lead at 1a34bc2 of `agent/scaffold`: in that set `npm run build` and `npm test` failed, because the manifest of the approved pictures was not checked out. The scaffold agent was asked at 5:33 PM MT to treat a manifest that is tracked and not checked out as NOT CHECKED outside the gate, as it already does for the pictures.
+- Dec 2, 2026. `npm test` stays hermetic: the plan-values check, `tsc --noEmit` and vitest; it needs no Python. M3 is `npm run data` (the data made anew, then its 35 tests, which run the plan's five check scripts and need Python 3 with Pillow and NumPy). The gate's M3 line runs it and fails when `src/data/` as committed differs from what the run made.
+- Dec 2, 2026. `tools/` is the lead's, with `package.json`. A single new file of `tools/` is lent to one agent by name in its brief.
+- Dec 2, 2026. The config check and the plan's setting names: a key of the config that is named like a setting fails only when it holds a number, a truth value, nothing or a list; a key that holds a word of the kit is said in a note. Why: the plan has a setting `language` (the player's language), and `stack.language` of the config holds the word TypeScript and is no number of the game. A test holds both cases.
+- Dec 2, 2026. The data step stops with a named fault when one of the six interface lists is not in the clone, and writes nothing. MEASURED: in the lead's clone, which did not hold `research/round7/compose/`, `npm run data` had written `src/data/` without five of its lists; the gate's M3 line caught it (5:54 PM MT). Mended in `pipeline/lib/build.mjs` by the lead (the pipeline agent had finished), with a test; the lead's sparse set now holds the lists.
+- Dec 2, 2026. What the lead accepted of the scaffold agent's picks: 11 files of `references/approved/` that the manifest does not name (contact sheets, tables, notes) are a note and no fault; the effect list of the test scene; the touch and device scale read from the zoom table (`game-plan/BALANCE-feel.md`, l.57 to l.60); the 600 pt row rule read from `game-plan/BALANCE.md`, l.303; `src/env.d.ts` stays.
+- Dec 2, 2026. The wake-up of 5:38 PM MT arrived while task 2 ran. The lead ran a plain tick and not `--start`, so that the work of the task is counted as build time. A wake-up that starts a new task runs `--start`.
+- Dec 2, 2026. Phase 1's modules are joined through one registry (`src/sim/index.ts`, the contract agent's): a module imports only `src/sim/contract/`, `src/data/` and `src/core/rng.ts`, never another module's folder, and the loop runs on stub modules until each real one is merged. Each agent's tests are under `tests/<its part>/`, because `npm test` reads `tests/` only.
+- Dec 2, 2026. The agents' common rules are one text (`/tmp/briefs/common.md` on the build machine, sent whole in every brief): the sparse clone, the branch, the trailer, the folders, no typed number of the game, tests, the report with MEASURED, STATED and UNKNOWN, the time limit.
+- Dec 2, 2026. `vercel.json` and `.vercelignore` are laid. The deploy is made from the built `dist/` with `vercel build` and `vercel deploy --prebuilt`; `git.deploymentEnabled` is false, so a Git link, were one ever made, starts no build; `.vercelignore` names the planning record and the build's own folders, each rule starting with a slash.
+- Dec 2, 2026. The working review page is not up yet: its source and `npm run review` are being built (Running agents, `tools_builder`). It is published privately from this chat when it lands, its address given in a status only.
 
 ## Notes from Brandon
 
@@ -183,7 +217,16 @@ Every line added to `pipeline/OVERRIDES.tsv` is also logged here and shown to Br
 
 ## Probe results
 
-none
+MEASURED Dec 2, 2026, on the build machine unless a line says otherwise.
+
+- `npm run caps`: WebGL 2 yes; MAX_TEXTURE_SIZE 8192; MAX_SAMPLES 4; WebGPU absent; software drawing (`out/work/caps/caps.json`).
+- `npm run determinism`: 4 of 4 windows: frame B drawn after frame A equals frame B on a fresh load, byte for byte.
+- Cross-machine difference: the still of the wide window at frame 120 drawn on the build machine is byte for byte the file the scaffold agent's machine drew (`out/psnr/test-scene-wide-frame-120.png`, sha256 deacd5c4ba1f50dcf84c2a10bab8ecde930f5a318bfaf37ba75a4648049c47e4). PSNR: infinite (no pixel differs). Both machines run Chromium 159.0.8154.6 in software, so this proves two cloud machines of this workspace agree; a machine with a graphics card is UNKNOWN. The line above which two machines may share a shot: identical bytes between cloud machines; any other machine is measured first and the line is set from that measurement.
+- M6 on the test scene, frames 0 to 119, highest count of bodies alive beside the cap: wide 450 of 450 (row computer), ipad 300 of 300, phoneUpright 220 of 220 and phoneSideways 220 of 220 (row phone); each is the event cap of its row.
+- The built site: `dist/` holds 5 files, 416,052 bytes, and names no outside address (MEASURED by the scaffold's build check).
+- The delivery test (Phase 0, step 5): the first status carried ten files, among them one MP4 (Workspace record). The second carries four PNG stills, the largest the upright phone's.
+- The quality scale test (step 9; `kit/shared/quality-bar.md`, rule 37): not run. The comparison sets do not exist (step 16; For Brandon to decide).
+- The measurement page for real phones (`?mode=probe`): the mode exists in the scaffold; its results screen is built in Phase 5.
 
 ## Declined issues
 
@@ -274,19 +317,43 @@ none
      >
      > For your knowledge only, mine to decide and logged: Phase 1 builds all ten weapons at ranks 1 to 5, the twelve relics and the ten evolved forms, because the riders' rows cannot be read without them. If time is short, the mutation stage effects and then the two fusions wait for Phase 2 as logged stand-ins of the rules; the pool is never cut.
 
-Picks still open with the manager (each is built as picked; the whole rows are in `work/PHASE-1-MAP.md`, section 8):
+5. From the manager, the answer on the eleven picks. Received Dec 2, 2026, 5:52 PM MT, as real mail from the manager's chat (`contacts.projectPlanner`), while task 2 ran. No answer is needed. Word for word:
 
-- O1: the level's id is `LA1.1`, its shown name comes from two text keys.
-- O2: the gate of Phase 1 proves both routes, the first launch and the return through Main.
-- O3: land 1, level 1 plays the pair Swarmer and Pack Flanker in every minute, with no lesson beat at 3:00.
-- O4: the stampede, the ring and the ambush run on land 1, level 1; the gold runner is held back.
-- O8: the 5:00 boss is built as the plan's Giant; the model plays a larger boss, so the riders' time will read under the model's.
-- O9: `sim_max_steps_per_frame` is read from the prose of `BALANCE-feel.md`, l.412.
-- O10: a rider dodges by steering and a draw on its own stream; the model's way stays behind a switch.
-- O11: the open places in the order of a tick are filled as the map's section 2 says.
-- O13: the contact timer and the safety timer are two timers.
-- O14: at a boss warning the rules are built, not the model's collection of all experience.
-- O15: the expected rider and the no-upgrades rider are printed as two rows.
+     > From Rougelite manager, Dec 2, 2026, 5:52 PM MT. Keep working. Nothing here stops the build, and no answer is needed. This answers your mail of 5:36 PM MT: the eleven picks of work/PHASE-1-MAP.md, section 8, at 739d7cbf. Ten of the eleven stand as you made them. O9 changes in one way. Some carry an added line.
+     >
+     > 1. O1. Stands. The id is the land id, a full stop and the level's number: LA1.1 to LA8.10. Hold it as text or as two whole numbers, never as one number: LA1.10 is level ten. A level has no name of its own; what is shown comes from menu.main.land_line and menu.land.level.
+     >
+     > 2. O2. Stands: prove both routes. The gate's words (from Main, kit/08-BUILD-ORDER.md l.91) name the return route, and its proofs in the three windows with the three inputs are owed there. The first launch is what a new save opens at Play review 1: prove it too, in each window at least.
+     >
+     > 3. O3. Stands. At 3:00 the first slot falls back to Pack Flanker and the second is Swarmer, so Pack Flanker takes 60 and Swarmer 40 (Lesson and Pursuit hold the same shares, BALANCE.md l.208). No lesson beat: the beat keeps a new role's first display (ENEMIES-behaviours.md l.646), and nothing is new. The two-role profile is the plan's own rule (BALANCE.md l.220).
+     >
+     > 4. O4. Stands. The stampede, the ring and the ambush run on LA1.1 with the two taught bodies. No gold runner runs before the level that teaches the Plunderer, level 6 (ENEMIES-rosters.md l.115; ENEMIES-behaviours.md l.707; GAME-PLAN-systems.md l.444). The model pays runner purses on every level: a fault of the model, and mine. MEASURED by me today, before 5:49 PM MT, on a copy of balance_model.py with loot_catch_share at 0, 300 seeds, land 1 level 1: gold on a clear, median 1,168 against the printed 1,260 for the no-upgrades and expected riders, and 1,417 against 1,547 for all upgrades. Print the riders' gold beside both figures.
+     >
+     > 5. O8. Stands: build the plan's Giant at giant_hp_share 0.8. The fault is the model's, and mine: it plays every giant fight at the full Boss class. MEASURED by me today, before 5:49 PM MT, on a copy with the share applied to the giant, 300 seeds, land 1 level 1: the middle boss falls in 25 s for the no-upgrades and expected riders against the printed 31 s, and in 14 s for all upgrades against 17 s. At a share of 0.9 they read 28 s and 15 s; at 1.0 the printed rows come back exactly. Against the bands as they stand (30 to 70 s; 20 to 60 s) the plan's Giant reads not met as it reads. It is listed, not tuned (LR93): print the riders' row beside both readings, name the lever giant_hp_share first, then hp_boss or boss_slot_mult, and show it at Play review 1.
+     >
+     > 6. O9. Changed in one way: read no number out of prose. sim_max_steps_per_frame is no setting of its own. It is sim_max_frame_dt_s times sim_step_hz, 0.10 x 60 = 6, as the note in the table row of sim_max_frame_dt_s says (BALANCE-feel.md l.554). Derive it, and test that it gives 6 at the start values.
+     >
+     > 7. O10. Stands, with three lines added. For each rider print the share of attacks it really avoided, by kind (contact, attacks with a tell, boss attacks), beside the model's share, so that a row off its band can be laid to the rules or to the rider. Rows of the two ways are printed apart and never mixed in one row. The model's way is never on in a run started from a screen, and a run that uses it says so in its replay file.
+     >
+     > 8. O11. Stands: the table of the map's section 2, with one mend. Death is decided by the hit (GAME-PLAN-exact-rules.md F1 l.79, a fatal hit; G1 l.93, a lethal hit). A rider at zero health or under after step 10 takes no healing and no regeneration in step 11.
+     >
+     > 9. O13. Stands: two timers, two settings, a test for each. Both are rider-wide (ENEMIES-behaviours.md l.27): the safety timer gates after any landed hit, the contact timer gates between landed body hits.
+     >
+     > 10. O14. Stands: build the rules. What the model does at a warning is a shortcut of the model.
+     >
+     > 11. O15. Stands: print both rows.
+     >
+     > Your note on what Phase 1 builds is read; it is yours.
+     >
+     > The two faults of the model (4 and 5) change no rule and no setting of the game. I leave the model's files as they are for now, so that the plan's lines and its checked samples do not move under you. The correction for the other levels comes from me as an addendum before M5 runs on every level (Phase 5). Until then, for land 1 level 1, the figures of this mail are the model's readings.
+     >
+     > One line that Partner asked me to pass on, for your records: Partner's mail to you whose first line says 5:14 PM MT went out at 5:09 PM MT. Take the earlier time.
+
+   Applied so (Dec 2, 2026, about 6:00 PM MT). Ten picks stand as built. O9 is changed: `sim_max_steps_per_frame` is derived as `sim_max_frame_dt_s` times `sim_step_hz` and read from no prose; the contract agent's brief says so, with a test at the start values. The added lines are carried by the briefs: O1 (the id as text or two whole numbers), O2 (both routes proven; the first launch in each window at least), O4 and O8 (the riders' gold and middle boss time printed beside the model's printed figures and the manager's corrected readings of this mail; the lever `giant_hp_share` named first, then `hp_boss` or `boss_slot_mult`; shown at Play review 1), O10 (the share really avoided by kind beside the model's; the two ways in rows apart; the model's way never on in a run started from a screen, and named in the replay file), O11 (no healing and no regeneration at zero health or under after step 10), O13 (two rider-wide timers). Partner's mail whose first line says 5:14 PM MT went out at 5:09 PM MT (STATED by the manager for Partner): the earlier time is the right one wherever this file names the time of that ruling.
+
+Picks still open with the manager: none. The eleven of Dec 2, 2026, 5:36 PM MT (O1, O2, O3, O4, O8, O9, O10, O11, O13, O14, O15) were answered at 5:52 PM MT (item 5 above).
+
+For the manager's knowledge, sent with no answer needed (the plan is the manager's; the Builder edits none of it). Faults of the plan that the data pipeline found, STATED by the pipeline agent with file and line, not yet read by the lead line by line: `game-plan/model/check_catalogue_output.txt`, line 12, is stale against its script; `game-plan/ENEMIES-rosters.md`, l.127, names `Heavy Shieldbearer + Aura` and no heading holds Aura; the short role names of the rosters (Charger, Flanker, Heavy, Buffer, Shockwave) differ from the behaviour headings and are not joined (it lands beyond the first run); `game-plan/ENEMIES-bosses.md`, l.315, `marksman.fan.angle_deg` differs between two sentences; `game-plan/BALANCE.md`, l.986, the row `wk_*` holds no values. Not yet typed data (carried as text and tables): relics, statuses, pickups, mutations, mounts, the bullets of the boss cards; the fields of the enemy cards are text with their measures.
 
 ## Review items not done
 
@@ -323,9 +390,11 @@ none
 | Agent | Machine | Branch | Started | Limit | Job | State |
 | --- | --- | --- | --- | --- | --- | --- |
 | `sandbox_prober` | its own | `agent/sandbox-test` | Dec 2, 5:00 PM MT | 30 min | Phase 0, step 7: clone, push, video, WebGL 2, the largest picture read unscaled | done at 5:04 PM MT; results under Workspace record |
-| `scaffold_builder` | its own | `agent/scaffold` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, steps 8 and 13: the stack pinned, seeded random, the config check, the modes, the frame interface, the test scene in the four windows, `build`, `test`, `caps`, `budget`, `still`, `determinism`, `gate`, M1, M6, M15, the frame for the cross-machine PSNR | running |
-| `pipeline_builder` | its own | `agent/pipeline` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, step 15: `npm run data`, `pipeline/`, `src/data/`, `pipeline/OVERRIDES.tsv` with no rows, M3 | running |
+| `scaffold_builder` | its own | `agent/scaffold` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, steps 8 and 13: the stack pinned, seeded random, the config check, the modes, the frame interface, the test scene in the four windows, `build`, `test`, `caps`, `budget`, `still`, `determinism`, `gate`, M1, M6, M15, the frame for the cross-machine PSNR | done: final report 5:49 PM MT at 7eee7556; verified by the lead in two fresh clones (with and without `references/`) and merged at 7d78749b |
+| `pipeline_builder` | its own | `agent/pipeline` | Dec 2, 5:07 PM MT | 90 min (6:37 PM MT) | Phase 0, step 15: `npm run data`, `pipeline/`, `src/data/`, `pipeline/OVERRIDES.tsv` with no rows, M3 | done: final report 5:48 PM MT at 7178ab5a; verified by the lead in a fresh clone and merged at 528f3825 |
 | `phase1_mapper` | its own | `agent/phase1-map` | Dec 2, 5:07 PM MT | 75 min (6:22 PM MT) | The work map of Phase 1, one file `work/PHASE-1-MAP.md` on its branch, no code | done: reported 5:30 PM MT at 3f2dc766 (last push 5:29 PM MT); verified by the lead and merged at 739d7cbf |
+| `contract_builder` | its own | `agent/contract` | Dec 2, 6:04 PM MT | 150 min (8:34 PM MT); the contract within 45 min (6:49 PM MT) | Phase 1, agent A: `src/sim/contract/` (types, the tick helper, the step list, the module interfaces, the registry, stubs), frozen once merged; then `src/sim/loop/` and `src/sim/index.ts` | running |
+| `tools_builder` | its own | `agent/tools` | Dec 2, 6:05 PM MT | 110 min (7:55 PM MT) | `npm run hostcheck`, `status`, `keep`, `review` (the review page, source in `review/`), each a new file of `tools/` lent by name; last, the test scene's numbers read from `src/data/` | running |
 
 Each brief states its time limit, the push to its own branch at least every 30 minutes, and that it returns what it has at the limit. Agents do not survive a task: a new task fetches their branches and restarts what is left. Their work is verified by the lead before it is merged; a report is never trusted.
 
@@ -358,9 +427,13 @@ none
 - 8c633e70, Dec 2, 2026, 5:15 PM MT: pushed (the records of the first status, addendum 001 applied, Partner's ruling on the host).
 - 9a7daef3, Dec 2, 2026, 5:19 PM MT: pushed (the last tick before the first status and the list of the 28 test sounds named under Latest pictures).
 - c86e91d3 (the manager's addendum 002): fetched and merged, Dec 2, 2026, 5:31 PM MT.
-- 739d7cbf (the merge of `agent/phase1-map`: `work/PHASE-1-MAP.md`, `work/check_map.py`) and the commit after it (the records of task 2: addendum 002 applied, the manager's mail of 5:31 PM MT, the eleven picks put to the manager, the lead's decisions on the map): pushed Dec 2, 2026, 5:38 PM MT.
+- 739d7cbf (the merge of `agent/phase1-map`: `work/PHASE-1-MAP.md`, `work/check_map.py`) and f0b70ae6 (the records of task 2: addendum 002 applied, the manager's mail of 5:31 PM MT, the eleven picks put to the manager, the lead's decisions on the map): pushed Dec 2, 2026, 5:37 PM MT.
+- 7d78749b (the merge of `agent/scaffold` at 7eee7556), 528f3825 (the merge of `agent/pipeline` at 7178ab5a) and 32037b37 (`npm run data`, the gate's M3 line, the config check on setting names): pushed Dec 2, 2026, 5:51 PM MT.
+- a7e8376b (the data step stops when an interface list is not in the clone): pushed Dec 2, 2026, 6:00 PM MT. The gate of Phase 0 ran on it: M1, M3, M6 and M15 pass.
+- 36a9fdcb (the stack pinned in the config, agents at once, render processes a machine, `vercel.json`, `.vercelignore`): pushed Dec 2, 2026, 6:06 PM MT.
 
 ## Session log
 
 - Task 1, Dec 2, 2026, 4:48 PM MT: the opener `BUILD MODE`, mode Multi-agent. Stop condition 1 was checked first: `references/approved/MANIFEST.sha256` exists and 172 of 172 pictures match their hashes (MEASURED, about 4:52 PM MT). Phase 0 so far: step 1 (the opener checked); step 2 (the shared rules copied again at 7921650, less the account lines); step 3 (`in progress` written and pushed at 4:56 PM MT); step 4 (`npm run clock`, `npm run look`); step 5 (ten files attached, the first status delivered 5:19 PM MT); step 6 in part (the workspace, the versions, the tools, the repo's visibility and the sound budget recorded; `npm run caps` waits for the scaffold); step 7 (the sandbox test, done); steps 8, 13 and 15 handed to agents; step 12 (the hashes checked, the contact sheets shown in the first status); step 14 in part (the question of rule 22 asked, Partner's ruling logged, no deploy yet); step 16 (said in the first status); step 18 (the pair attached, the ground built flat, the question logged). Addendum 001 fetched, read and applied. Left of Phase 0: the agents' work verified and merged; `npm run caps` and `npm run budget` on the build machine; the cross-machine PSNR; `.vercelignore` and `vercel.json`; the working review page and the private working copy; `working.agentsAtOnce` and `working.renderProcessesPerMachine`; the first deploy when his token is in the form; the gate; one line to the manager at the gate.
 - Task 2, Dec 2, 2026, 5:30 PM MT: started by the report of `phase1_mapper`. Fetched and merged (addendum 002 came in); 172 of 172 approved pictures match their hashes (MEASURED); `PROGRESS.md`, both addenda, `HOUSE-RULES.md` and `07-QUALITY-BAR.md` read again; `npm run clock -- --start`. The work map was verified in a fresh clone and merged (739d7cbf). `agent/scaffold` at 1a34bc2 was checked in a fresh clone: the build and the tests failed where `references/` is not checked out, the agent was told, and the check was run again with the manifest present. The eleven open points of the map about the game went to the manager with the Builder's picks (5:36 PM MT). Open at this entry: the scaffold agent's mend and last report, the pipeline agent's report, their verification and merge, the working review page, the private working copy, the second status.
+- Task 2, continued to its status (the time is under Status, Last status): the final reports of `scaffold_builder` (5:49 PM MT) and `pipeline_builder` (5:48 PM MT) came in; both branches were verified in fresh clones and merged; the lead wired `npm run data` and the gate's M3 line, which found that the data step dropped five lists in the lead's sparse clone (mended, with a test); the manager's answer on the eleven picks came at 5:52 PM MT (Open items, 5); the gate of Phase 0 ran; `contract_builder` and `tools_builder` were started for Phase 1; the wake-up of 5:38 PM MT was handled inside the task with a plain tick.
