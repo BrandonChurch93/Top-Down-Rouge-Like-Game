@@ -136,6 +136,10 @@ Important: both figures are drawn with NO mane and NO tail. The crest of the nec
 Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no glow, no text, no letters, no numbers, no labels, no frames, no borders.
 ```
 
+## The rear hoof points (rule 8 of `kit/addenda/012-sizes-and-lengths.md`)
+
+`python3 assets-src/mount-destrier/hoof-measure.py` reads the horse keys and `part.json`, changes no picture, and writes `proof/rear-hoof.json` and `proof/Dusk Knight - Rear hoof points measured on the mount's keys - 2288x842.png` (a sheet of the keys laid by script, with the pivot's line and the marks; no take). MEASURED 9:38 AM MT, Dec 3, 2026: at a gallop the rear hooves touch 0.138, 0.289 (`horse-gallop-2`) and 0.636 L (`horse-gallop-3`) behind the ground pivot, mean 0.354 L; at a halt 0.213, 0.214, 0.347, 0.433 L, mean 0.302 L. The method and its one judgement by eye are in the script's head.
+
 ## What a fresh eye would fault (by the kinds of `kit/FAULTS.md`; no picture gets a number)
 
 - Against KN1-1 (does not match the approved picture): the mane is still thinner than the approved bushy one, though it now lies along the crest (`mane.overhang` raised); the tail is thinner too. The head is now low and forward, in profile, as the approved one.

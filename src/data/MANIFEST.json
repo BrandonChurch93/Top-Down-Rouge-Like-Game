@@ -1,7 +1,8 @@
 {
   "counts": {
     "addendaRead": [
-      "kit/addenda/012-sizes-and-lengths.md"
+      "kit/addenda/012-sizes-and-lengths.md",
+      "kit/addenda/013-the-rear-hoof-point.md"
     ],
     "attackCards": {
       "behaviours": 41,
@@ -102,7 +103,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 59,
+    "planFilesRead": 60,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -111,7 +112,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1239,
+    "settings": 1240,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 128,
@@ -136,14 +137,15 @@
       "game-plan/boss-cards/LA6-ashen-citadel.md": 28,
       "game-plan/boss-cards/LA7-gloaming-glade.md": 22,
       "game-plan/boss-cards/LA8-dawnreach-terrace.md": 29,
-      "kit/addenda/012-sizes-and-lengths.md": 9
+      "kit/addenda/012-sizes-and-lengths.md": 9,
+      "kit/addenda/013-the-rear-hoof-point.md": 1
     },
-    "settingsFromAddenda": 9,
+    "settingsFromAddenda": 10,
     "settingsFromProse": 116,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1215,
+    "settingsParsed": 1216,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 13,
@@ -294,7 +296,7 @@
       "views": 42
     }
   },
-  "dataSetHash": "4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641",
+  "dataSetHash": "c7e1bc39ca014f476dac871fbabab4697d83b793d1dd14bedde271f1a4c7c0f6",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -347,7 +349,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "8f8b2a58e34452e75746ee534a83a2708e8bb6346e326e209f8091ec728b8076",
+    "provenance/settings.json": "37829f1b52abaed09cc916b0577d35420d680eea3f50ce0ffe069f2eddacb550",
     "provenance/sound-ends.json": "c9eb4ee85b7518a62424181f127c37534ca32af06cfc92f898d9356477ef767c",
     "provenance/sound-triggers.json": "311e67e7784f48ae4522f3e5c5b29f65190d5ce103564c7d427022545884f2cc",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -358,7 +360,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "121a69c9b8cb0ea88a68f617954377d40a3d8d11e9667afe23dfabc347e5087f",
+    "settings.json": "b3299323bebe0212de24b9c57706b79189836225b107554b89a0e9019756270e",
     "sound-ends.json": "6d7aaee18e60b840c2a330ed179624f4eaa8c4f8a5ce6c22cf470e516a424bab",
     "sound-triggers.json": "3c74289cd5b0d9d187dd29630b9635140e4070256d45097a8de1bbedea14c1ff",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -388,7 +390,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "46bc74bb9a78f9359da6b384c45f901ee74127c29007a4400726364cf1ef44d2",
+  "provenanceHash": "f9740ef2519c00678c8f6d6af882e249885a449ec4225db43d0445070822e8aa",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -650,6 +652,11 @@
       "bytes": 11148,
       "sha256": "98f1f77b37244acab7018c0a5617d96c26f68b8ffc61e6a6e94e98529dad6775"
     },
+    "kit/addenda/013-the-rear-hoof-point.md": {
+      "atPlanCommit": false,
+      "bytes": 3938,
+      "sha256": "2b3004ef82fdd34e3c988eac41ae45a45adcbdf9eaac768fe01047736b8a2d1a"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -700,7 +707,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "b460ebc0b54430c233ed87c93a1b4a464f8560def646f19a656bde2463e0d385",
+    "settings.ts": "34452a651ab9d4cfe6cb7006eb7e1274d0be38ba5983239d45f6226f89d45cb1",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "1dc8d0db1b80f164164af1bb0a3a21bee2408c8b610518680173116198a8d553",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",

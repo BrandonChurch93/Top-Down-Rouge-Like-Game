@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { shapeFacts, weaponLines } from '../../../src/world/effects/index';
+import { curseLifeTicks, shapeFacts, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { AFTER, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
@@ -17,11 +17,11 @@ function spies(seen: Seen[]): ShapePainters {
   const spy = (who: string) => (s?: (sink?: WorldSink) => EffectSettings): WorldPainter => (it, sink) => { seen.push({ who, item: it, brightness: s ? s(sink).brightness : 1 }); };
   return {
     greatsword: spy('greatsword'), lance: spy('lance'), sunder: spy('sunder'), flail: spy('flail'), arrow: () => spy('arrow')(), fireballBlast: spy('blast'),
-    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'),
+    fireballFlight: spy('flight'), horn: spy('horn'), bulwark: spy('bulwark'), bell: spy('bell'), censer: spy('censer'), curse: spy('curse'),
   };
 }
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });
-const FACTS = { fireballHitTicks: 12, fireballLobShare: 0.5, sunderLifeTicks: 8 };
+const FACTS = { fireballHitTicks: 12, fireballLobShare: 0.5, sunderLifeTicks: 8, curseLifeTicks: 6 };
 function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
   const seen: Seen[] = [];
   const line = shapeLines(spies(seen), bright, FACTS).find((l) => l.look === look);
@@ -31,17 +31,20 @@ function lay(look: string, it: Partial<WorldItem>, now: number): Seen[] {
 }
 
 describe('the lines of the weapons', () => {
-  it('each is named by a weapon id of the data, once; the Blight Curse, which lays no shape, has none', () => {
+  it('each is named by a weapon id of the data, once: the ten weapons of the look sample that lay a shape', () => {
     const looks = shapeLines(spies([]), bright, FACTS).map((l) => l.look);
     expect(new Set(looks).size).toBe(looks.length);
     for (const l of looks) expect(Object.keys(weapons)).toContain(l);
-    expect(looks).not.toContain('blight_curse');
-    expect(looks.sort()).toEqual(['censer', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'spiked_flail', 'thunder_bell']);
+    expect(looks.sort()).toEqual(['blight_curse', 'censer', 'fireball', 'frost_horn', 'greatsword', 'iron_bulwark', 'knight_lance', 'longbow', 'spiked_flail', 'thunder_bell']);
   });
   it('the numbers of the fit are read from the data by name', () => {
     const f = shapeFacts();
     expect(f.fireballHitTicks).toBe(ticksOf(settingNumber('w_fireball_hit_s')));
     expect(f.sunderLifeTicks).toBe(ticksOf(settingNumber('w_lance_hit_s')));
+    expect(f.curseLifeTicks).toBe(curseLifeTicks());
+    expect(f.curseLifeTicks).toBeGreaterThan(1);
+    // a thread still shows when the next one leaves: the chain reads as a chain
+    expect(f.curseLifeTicks).toBeGreaterThan(ticksOf(settingNumber('w_curse_jump_gap_s')));
     expect(f.fireballLobShare).toBeCloseTo(settingNumber('w_fireball_lob_s') / (settingNumber('w_fireball_lob_s') + settingNumber('w_fireball_windup_s')), 12);
   });
   it('over a book with no frame every line lays nothing and throws nothing', () => {
@@ -111,6 +114,28 @@ describe('a shape the rules let go', () => {
     expect(lay('spiked_flail', { shape: 'circle', endAt: 30 }, 31)).toEqual([]);
     expect(lay('longbow', { shape: 'capsule', x2: 2, endAt: 30 }, 31)).toEqual([]);
     expect(lay('censer', { shape: 'circle', endAt: 30 }, 31)).toEqual([]);
+  });
+});
+
+describe("the Blight Curse's thread", () => {
+  // one capsule of radius 0 a strike, listed on the strike's one tick (40) and kept on by the scene with endAt
+  const thread = { shape: 'capsule', x: 1, y: 2, x2: 4, y2: 6, size: 0, stateSince: 40, until: 40, t: 1 };
+  it('answers a capsule alone, with the two ends as the rules lay them and the share of its own shown life', () => {
+    const first = lay('blight_curse', thread, 40);
+    expect(first.map((s) => s.who)).toEqual(['curse']);
+    expect([first[0]!.item.x, first[0]!.item.y, first[0]!.item.x2, first[0]!.item.y2, first[0]!.item.t]).toEqual([1, 2, 4, 6, 0]);
+    const later = lay('blight_curse', { ...thread, endAt: 40 }, 43);
+    expect(later[0]!.item.t).toBeCloseTo(3 / FACTS.curseLifeTicks, 12);
+    expect(lay('blight_curse', { ...thread, shape: 'circle' }, 40)).toEqual([]);
+  });
+  it('is over after its life, listed or let go, and is not shown where the tick it was laid cannot be told', () => {
+    expect(lay('blight_curse', { ...thread, endAt: 40 }, 40 + FACTS.curseLifeTicks)).toEqual([]);
+    expect(lay('blight_curse', thread, 40 + FACTS.curseLifeTicks)).toEqual([]);
+    expect(lay('blight_curse', { shape: 'capsule', x2: 2 }, 3)).toEqual([]);
+  });
+  it('a return, both ends on the one body, is given to the painter as it is', () => {
+    const [r] = lay('blight_curse', { ...thread, x2: 1, y2: 2 }, 41);
+    expect([r!.item.x, r!.item.y, r!.item.x2, r!.item.y2]).toEqual([1, 2, 1, 2]);
   });
 });
 

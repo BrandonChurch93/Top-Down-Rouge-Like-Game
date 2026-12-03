@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { count, kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';
 import { controlOf, isDark } from '../../../src/ui/binders/codex_armoury';
-import { BESIDE, LAND_PAGES, NOT_APPROVED, PAGES, besideMoment, besidePage, bestiaryMoment, bind, bodiesOf, bodyIds, entryIn, landIn, landMoment, landOf, pagedIn, pairMoment, pairs, press, show, shownView, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
+import { BESIDE, LAND_PAGES, NOT_APPROVED, PAGES, WIDE_SAMPLE, besideMoment, besidePage, bestiaryMoment, bind, bodiesOf, bodyIds, entryIn, landIn, landMoment, landOf, pagedIn, pairMoment, pairs, press, show, shownView, tilesOf, viewMoment } from '../../../src/ui/binders/codex_bestiary';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import { widths } from '../../../src/ui/own-words';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -155,9 +155,12 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
     // The Bestiary is carried by its folder (src/ui/carry-screen.mjs): its list names the build's own moments,
     // and each of their files not approved.
     const list = carry as { build?: { moments: string[] }; moments: string[]; files: Record<string, { notApproved?: boolean }> };
-    const build = list.build?.moments ?? [];
-    const carried = files.filter((f) => f.moment.includes(NOT_APPROVED));
-    const marked = Object.keys(list.files).filter((name) => list.files[name]!.notApproved === true);
+    // (The build's other moment of the folder is the wide tile's sample: tests/ui/binders/codex_bestiary_lands.test.ts.)
+    expect(list.build?.moments ?? []).toContain(WIDE_SAMPLE);
+    const build = (list.build?.moments ?? []).filter((moment) => moment !== WIDE_SAMPLE);
+    const carried = files.filter((f) => f.moment.includes(NOT_APPROVED) && f.moment !== WIDE_SAMPLE);
+    const marked = Object.keys(list.files).filter((name) => list.files[name]!.notApproved === true && !name.startsWith(WIDE_SAMPLE));
+    for (const name of Object.keys(list.files).filter((n) => n.startsWith(WIDE_SAMPLE))) expect(list.files[name]!.notApproved, name).toBe(true);
     console.log(`bestiary pairs: the carry names ${build.length} moments of the build's own for the Bestiary and holds ${carried.length} files of them, ${marked.length} marked not approved (${laid.length} laid here)`);
     expect([...build].sort()).toEqual([...names].sort());
     expect(build.length).toBe(pairs().length);
@@ -176,7 +179,8 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
       console.log(`bestiary pairs: ${laid.length} files laid in ${to}/`);
     }
     if (!existsSync(lent)) { console.log('bestiary pairs: the lent folder is not checked out here; nothing was compared'); return; }
-    expect(readdirSync(lent).sort()).toEqual(laid.map(nameOfFile).sort());
+    // The folder's other files are the wide tile's samples (tests/ui/binders/codex_bestiary_lands.test.ts).
+    expect(readdirSync(lent).filter((name) => !name.startsWith(WIDE_SAMPLE)).sort()).toEqual(laid.map(nameOfFile).sort());
     for (const p of laid) expect(readFileSync(`${lent}/${nameOfFile(p)}`, 'utf8'), nameOfFile(p)).toBe(written(p.file));
   });
 });
