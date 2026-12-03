@@ -94,16 +94,19 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
         if (share8(m, 0) >= keep) continue;
         const name = kind.frames[(n >>> 8) % kind.frames.length]!;
         const size = SIZES[name]!;
-        const turn = kind.turns ? (n >>> 12) & 3 : 0;
-        const wide = turn & 1 ? size.hL : size.wL;
-        const high = turn & 1 ? size.wL : size.hL;
+        // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
+        const rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
+        const cos = Math.abs(Math.cos(rot));
+        const sin = Math.abs(Math.sin(rot));
+        const wide = size.wL * cos + size.hL * sin;
+        const high = size.wL * sin + size.hL * cos;
         // Its centre: anywhere in the cell that keeps it inside the cell; a decal larger than a cell sits mid cell.
         const fx = Math.max(0, c - wide);
         const fy = Math.max(0, c - high);
         const x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
         const y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
         if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
-        out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot: (turn * Math.PI) / 2, alpha: kind.alpha });
+        out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
       }
     }
   }

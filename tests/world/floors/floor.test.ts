@@ -138,7 +138,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
   const BIG = 40 * TILE_L;
   const all = decals(0, 0, BIG, BIG, 1);
 
-  it('lays each at the size it was made, turned by quarter turns or not at all', () => {
+  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all', () => {
     expect(all.length).toBeGreaterThan(1000);
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
     for (const d of all) {
@@ -146,8 +146,15 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       expect(d.frame.startsWith(`${PART}/`)).toBe(true);
       expect(Math.abs(d.sx)).toBe(size.wL);
       expect(d.sy).toBe(size.hL);
-      expect(Math.abs((d.rot / (Math.PI / 2)) % 1)).toBe(0);
+      const kind = DECALS.find((k) => k.frames.includes(d.frame.slice(PART.length + 1)))!;
+      if (kind.turns === 'quarter') expect(Math.abs((d.rot / (Math.PI / 2)) % 1)).toBe(0);
+      if (kind.turns === 'none') expect(d.rot).toBe(0);
+      expect(d.rot).toBeGreaterThanOrEqual(0);
+      expect(d.rot).toBeLessThan(2 * Math.PI);
     }
+    // A patch with no side to it lies at many angles, so the patches do not line up with the screen.
+    const loose = all.filter((d) => d.frame.includes('earth') || d.frame.includes('drift'));
+    expect(new Set(loose.map((d) => d.rot)).size).toBeGreaterThan(100);
     for (const kind of DECALS) for (const f of kind.frames) expect(sizes[f], f).toBeDefined();
     // What was painted with a side to it (a stone's lit top, a flower's stem) is mirrored only, never turned.
     const upright = all.filter((d) => d.frame.includes('flowers') || d.frame.includes('stones'));

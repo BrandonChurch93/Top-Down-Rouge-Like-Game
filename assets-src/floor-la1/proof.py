@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """assets-src/floor-la1/proof.py: the floor's proof sheets, JPEG of quality 92, into assets-src/floor-la1/proof/.
 
-  node src/world/floors/dev/floor-still.mjs                        the stills of the real level (out/work/floors/stills/)
+  node tests/world/floors/dev/floor-still.mjs                        the stills of the real level (out/work/floors/stills/)
   python3 tests/world/floors/floor_pixels.py --out <renders>       the floor alone, drawn from the layouts
   python3 assets-src/floor-la1/proof.py --renders <renders>        then this
 

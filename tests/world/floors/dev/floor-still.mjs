@@ -1,5 +1,5 @@
 // The stills of the painted floor under the real level (work/SAMPLE-MAP.md 3.2, P3), from its dev page.
-//   node src/world/floors/dev/floor-still.mjs          packs assets-src/ into out/work/floors/assets/, then a run of
+//   node tests/world/floors/dev/floor-still.mjs          packs assets-src/ into out/work/floors/assets/, then a run of
 //                                                      the real rules ridden by the dev rider, in the four windows:
 //                                                      at second 0 (the floor with the rider alone) and at --at
 //                                                      (the crowd), each with the floor on and with the stand-in
@@ -26,7 +26,7 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const second = typeof a.at === 'string' ? Number(a.at) : 30;
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = 'out/work/floors/stills';
-const PAGE = '/src/world/floors/dev/floor.html';
+const PAGE = '/tests/world/floors/dev/floor.html';
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout.split('\n').slice(-2).join('\n'));
@@ -35,7 +35,7 @@ if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1);
 const server = await createServer({
   configFile: false, root: ROOT, logLevel: 'error',
   server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
-  optimizeDeps: { entries: ['src/world/floors/dev/floor.html'] },
+  optimizeDeps: { entries: ['tests/world/floors/dev/floor.html'] },
   cacheDir: at('out/work/floors/.vite'),
 });
 await server.listen();

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tests/world/floors/outline_measure.py: the outline measure of LR323 on the built floor, as far as it runs today.
 
-  node src/world/floors/dev/floor-still.mjs                      first: the stills of the real level
+  node tests/world/floors/dev/floor-still.mjs                      first: the stills of the real level
   python3 tests/world/floors/outline_measure.py [--plate <jpg>]   then this; writes tests/world/floors/outline.json
 
 The measure (game-plan/BALANCE-feel.md, `Pass number`, read with LR323; the sums are those of
