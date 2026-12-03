@@ -10,12 +10,13 @@ The heights are read from src/ui/layouts by the node's name; none is typed here.
 (or the kit's file) cut to its drawn box and reduced once, whole, by Lanczos. Nothing is committed to
 public/ by this script, and no take is used anywhere by it: the sheet is what the lead sees first.
 The width of a line is measured here (stroke), on the file, and printed under its cell; none is typed.
-Needs Pillow, numpy and scipy. Reads no clock and no random number.
+Needs Pillow, numpy and scipy, and the kit taken with both pieces bound (kit.json). Reads no clock and no random number.
 """
-import json, os
-import numpy as np
-from scipy import ndimage
+import json, os, sys
 from PIL import Image, ImageDraw, ImageFont
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pieces'))
+import make  # noqa: E402  the pieces' script: its measure of a line
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(ROOT, 'assets-src/ui-kit')
@@ -59,13 +60,8 @@ def whole(path, high):
 
 
 def stroke(path):
-    """The width of a picture's line as a part of its drawn height: twice the middle value of the distance to
-    the edge along the ridge of the drawn shape (the points no neighbour is deeper than)."""
-    a = np.array(Image.open(os.path.join(SRC, path)).convert('RGBA').getchannel('A')) > 127
-    ys = np.where(a)[0]
-    deep = ndimage.distance_transform_edt(a)
-    ridge = (deep == ndimage.maximum_filter(deep, size=3)) & a & (deep > 1)
-    return 2 * float(np.median(deep[ridge])) / (ys.max() - ys.min() + 1)
+    """The width of a picture's line as a part of its drawn height: the measure of pieces/make.py, `line`."""
+    return make.line(Image.open(os.path.join(SRC, path)))
 
 
 def plate(path, wide, high):
@@ -136,14 +132,14 @@ def cells():
         return g
     line = stroke(orig('icon.banish'))
     low.append(("the kit's icon.banish", f"{high:g} px high; its line {line * high:.1f} px", button(icon(orig('icon.banish'), high))))
+    # the kept close icon: the piece as the game lays it, its clear margin and all, at the layout's height
+    piece = Image.open(os.path.join(SRC, orig('icon.close')))
+    drawn = piece.getchannel('A').point(lambda a: 255 if a > 127 else 0).getbbox()
+    share = (drawn[3] - drawn[1]) / piece.height
+    low.append(('KEPT icon.close (take 2, laid smaller)', f"the piece, {high:g} px high: its X {share * high:.1f} px, made for a line of {line * high:.1f} px", button(whole(orig('icon.close'), high))))
     for n in (1, 2, 3, 4):
         path = f'original/takes/icon_close_t{n}.png'
-        low.append((f'TAKE {n} icon.close', f"{high:g} px high; its line {stroke(path) * high:.1f} px", button(icon(path, high))))
-    # a take whose line is heavier than the banish's, laid smaller so that the two lines are equal
-    for n in (2,):
-        path = f'original/takes/icon_close_t{n}.png'
-        less = high * line / stroke(path)
-        low.append((f'TAKE {n} icon.close, laid smaller', f"{less:.1f} px high; its line {stroke(path) * less:.1f} px, the banish's", button(icon(path, less))))
+        low.append((f'take {n} of icon.close, whole', f"{high:g} px high; its line {stroke(path) * high:.1f} px (not used)", button(icon(path, high))))
     return out, low
 
 
@@ -171,9 +167,9 @@ def main():
             d.text((x, y1 + r1 + 30 + r2 + 10), name, font=font, fill=INK)
             d.text((x, y1 + r1 + 30 + r2 + 36), words, font=small, fill=FAINT)
             x += cw + gap
-    out = os.path.join(SRC, 'proof', f"Dusk Knight - kit icons, the kept arrow and four takes of the close icon beside the kit's icons at the game's size - {W}x{H}.png")
+    out = os.path.join(SRC, 'proof', f"Dusk Knight - kit icons, the kept arrow and the kept close icon beside the kit's icons at the game's size - {W}x{H}.png")
     for old in os.listdir(os.path.join(SRC, 'proof')):
-        if old.startswith('Dusk Knight - kit icons, the kept arrow'): os.remove(os.path.join(SRC, 'proof', old))
+        if old.startswith('Dusk Knight - kit icons, the kept arrow and the kept close'): os.remove(os.path.join(SRC, 'proof', old))
     sheet.convert('RGB').save(out, optimize=True)
     print(out)
 

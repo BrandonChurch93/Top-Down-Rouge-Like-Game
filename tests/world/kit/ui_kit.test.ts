@@ -166,7 +166,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
   it('lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool\'s file as it came', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece?: string; take?: string }>;
     const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
-    expect(taken.map(([name]) => name)).toContain('icon.guide_arrow');
+    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
@@ -216,6 +216,41 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
     const mid = Math.round((piece.width - 1) / 2);
     const faceY = p.y0 + Math.round(p.h / 3);
     expect(alpha(piece, mid, faceY)).toBe(255);
+  });
+
+  it('holds the close icon\'s piece to its shape: a square of the kit\'s icon size, the X in its middle with a clear margin, its line the banish\'s', () => {
+    const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; original: string }>;
+    const piece = px('pieces/icon.close.png');
+    const banish = px(rows['icon.banish']!.original);
+    const drawn = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3]! > 127;
+    const side = rows['icon.pause']!.size[0];
+    expect([piece.width, piece.height]).toEqual([side, side]);
+    let x0 = side, y0 = side, x1 = -1, y1 = -1;
+    for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) if (drawn(piece, x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    // In the middle, as wide as high, with a clear margin on every side.
+    expect(Math.abs(x0 - (side - 1 - x1))).toBeLessThanOrEqual(1);
+    expect(Math.abs(y0 - (side - 1 - y1))).toBeLessThanOrEqual(1);
+    expect(Math.abs((x1 - x0) - (y1 - y0))).toBeLessThanOrEqual(1);
+    expect(x0).toBeGreaterThan(0);
+    // An X: drawn at its four corners' diagonals and its middle, clear at the middle of each side.
+    const mid = Math.round((side - 1) / 2);
+    expect(drawn(piece, mid, mid)).toBe(true);
+    for (const [x, y] of [[mid, y0 + 1], [mid, y1 - 1], [x0 + 1, mid], [x1 - 1, mid]] as const) expect(drawn(piece, x, y), `${x},${y}`).toBe(false);
+    // The line: the run through the crossing, along the middle row, is the same part of the picture's height as
+    // the run through the crossing of the banish's cross is of the banish (both cross at half a right angle), to a pixel.
+    const run = (img: { width: number; height: number; data: Uint8Array }) => {
+      const y = Math.round((img.height - 1) / 2), m = Math.round((img.width - 1) / 2);
+      let a = m, b = m;
+      while (a > 0 && drawn(img, a - 1, y)) a--;
+      while (b < img.width - 1 && drawn(img, b + 1, y)) b++;
+      return drawn(img, m, y) ? b - a + 1 : 0;
+    };
+    expect(run(piece)).toBeGreaterThan(0);
+    expect(run(banish)).toBeGreaterThan(0);
+    expect(Math.abs(run(piece) / piece.height - run(banish) / banish.height)).toBeLessThanOrEqual(1 / banish.height);
+    // Whole in the middle of the line.
+    expect(piece.data[(mid * side + mid) * 4 + 3]).toBe(255);
   });
 
   it('prints the list of parts, of parts by code and of parts lacking', () => {

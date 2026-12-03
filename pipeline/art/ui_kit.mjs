@@ -242,7 +242,7 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
-  return { rows: Object.keys(rows).length, files: files.size };
+  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, files: files.size };
 }
 
 /**
@@ -477,7 +477,7 @@ function main(argv) {
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
-    console.log(`ui kit: took ${t.rows} rows of ${RECORD} and ${t.files} files into ${SRC}/`);
+    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound} of ${RECORD}, ${t.bound} bound by ${BINDS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));
