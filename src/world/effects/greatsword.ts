@@ -80,10 +80,11 @@ export function lightAt(t: number): number {
 /**
  * The painter of a Greatsword's cut. `arcsDeg`: the arcs the pieces were bent for (the data's values of
  * `w_greatsword_arc_deg` and its evolved form). `paintedRadiusL`: the radius the pieces' rim stands for (the
- * pack's part: part.json's setting). A piece is laid twice, as paint and then as light, added (`SWING.body`, `SWING.glow`); `vfx_brightness_pct` dims both
+ * pack's part: part.json's setting). `tint`: the colour the piece is laid in, white for the blade's own
+ * (the holy line's wings lay the same pieces in gold, mutations.ts). A piece is laid twice, as paint and then as light, added (`SWING.body`, `SWING.glow`); `vfx_brightness_pct` dims both
  * (game-plan/GAME-PLAN-settings.md l.34).
  */
-export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: readonly number[], paintedRadiusL: number): WorldPainter {
+export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: readonly number[], paintedRadiusL: number, tint: number = WHITE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(item.arc > 0) || !(paintedRadiusL > 0) || arcsDeg.length === 0) return;
     const t = item.t < 0 ? 0 : item.t > 1 ? 1 : item.t;
@@ -106,7 +107,7 @@ export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: re
     const half = (arc * DEG) / 2;
     const rot = round ? item.angle + sense * (swept >= 1 ? t * TURN - half : half) : item.angle;
     const light = alpha > 1 ? 1 : alpha;
-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, WHITE, light * SWING.body, f.ax, f.ay, false);
-    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, WHITE, light * SWING.glow, f.ax, f.ay, true);
+    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * SWING.body, f.ax, f.ay, false);
+    sink.picture(name, item.x, item.y, f.wL * scale, sense * f.hL * scale, rot, tint, light * SWING.glow, f.ax, f.ay, true);
   };
 }

@@ -8,7 +8,7 @@
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
@@ -19,7 +19,9 @@ import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import { mutationShapeLines, trailFire } from './mutations';
+import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
+import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
+import type { StatusFacts, StatusLook } from './status';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -123,6 +125,14 @@ export function bellPainter(book: FrameBook): WorldPainter {
 export function censerPainter(book: FrameBook): WorldPainter {
   return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max'));
 }
+/**
+ * The ticks one strike of the Blight Curse is shown, for the fit of weapons.ts. PICK (the rules give a
+ * thread one tick; game-plan/BALANCE-weapons.md l.102 names the time BETWEEN two, `w_curse_jump_gap_s`, and
+ * none for how long one is seen): as long as every other shape of one tick, `sunderLifeTicks`.
+ */
+export function curseLifeTicks(): number {
+  return sunderLifeTicks();
+}
 export function cursePainter(book: FrameBook): WorldPainter {
   return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));
 }
@@ -198,7 +208,7 @@ export function deathFacts(): DeathFacts {
 /** The numbers of the data the weapons' fit reads (weapons.ts, ShapeFacts), each by its name. */
 export function shapeFacts(): ShapeFacts {
   const lob = settingNumber('w_fireball_lob_s'), windup = settingNumber('w_fireball_windup_s');
-  return { fireballHitTicks: ticksOf(settingNumber('w_fireball_hit_s')), fireballLobShare: lob + windup > 0 ? lob / (lob + windup) : 1, sunderLifeTicks: sunderLifeTicks() };
+  return { fireballHitTicks: ticksOf(settingNumber('w_fireball_hit_s')), fireballLobShare: lob + windup > 0 ? lob / (lob + windup) : 1, sunderLifeTicks: sunderLifeTicks(), curseLifeTicks: curseLifeTicks() };
 }
 /**
  * The painters of the knight's weapons for the scene's kind `shape` (kit/REQUESTS.md R24), a line a weapon:
@@ -217,6 +227,7 @@ export function weaponLines(book: FrameBook): ShapeLine[] {
     bulwark: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
     bell: (s) => bellBolt(book, s, settingNumber(BELL_PART_SETTING)),
     censer: (s) => censerSmoke(book, s, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max')),
+    curse: (s) => curseVine(book, s, settingNumber(CURSE_PART_SETTING)),
   }, effects, shapeFacts());
 }
 
@@ -232,6 +243,10 @@ export function trailStampTicks(): number {
 export function trailBandL(): number {
   return settingNumbers('mutation_fire_scorched_earth')[0] ?? 0;
 }
+/** The arc of the Greatsword's piece the holy line's wings are laid from: the least arc the data names (the narrowest blade). */
+export function wingArcDeg(): number {
+  return arcsOfTheData()[0] ?? 0;
+}
 /** The painter of the fire line's trail over a frame book. */
 export function trailPainter(book: FrameBook): WorldPainter {
   return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
@@ -239,14 +254,33 @@ export function trailPainter(book: FrameBook): WorldPainter {
 /**
  * The painters of what the knight's mutations lay (mutations.ts): the fire line's trail on its capsules, the
  * frost line's breath on its sector with the Frost Horn's gust, the steel line's pulse on its circle with
- * the Iron Bulwark's wave; look = the mutation's id of the data, in every form.
+ * the Iron Bulwark's wave, the storm line's sparks with the Thunder Bell's strike, the holy line's wings with
+ * the Greatsword's cut in gold, the blight line's puff with the Censer's smoke in green and the Blight
+ * Curse's strike; look = the mutation's id of the data, in every form.
  */
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
     gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
     wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
-  }, effects, { flashLifeTicks: sunderLifeTicks() });
+    sparks: (s) => stormSparks(book, s),
+    wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint),
+    puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING)),
+  }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg() });
+}
+
+/**
+ * The numbers of the data the three marks of a body need (status.ts): the size of an overhead status mark
+ * and its floor (game-plan/BALANCE-feel.md l.161: "Overhead enemy status icon | 0.40 L (min 14.0 pt)"), and
+ * the marks' beat. PICK (the plan names no time for a mark's own motion): the beat is the time a frozen body
+ * stands still, `status_freeze_s`, by name: the stars over it go round once while it lasts.
+ */
+export function statusFacts(): StatusFacts {
+  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING) };
+}
+/** The painter of one of the three marks of a body (the scene's kind `status`, kit/REQUESTS.md R62). */
+export function statusPainter(look: StatusLook, book: FrameBook): WorldPainter {
+  return statusMark(look, book, statusFacts());
 }
 
 /** The painter of the scene's `trace`: nothing (see `installEffects`). */
@@ -283,7 +317,10 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'trace', any, any, noTrace);
   // The field's small lights. The ring of a hit on the rider (`riderHit`) is the marks' painter's.
   for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
-  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length;
+  // The three marks of a body the scene laid by its own code (R62). The kind is a word of the contract from
+  // SCENE 29 on; on a tree before it no item of the kind is listed and the lines answer nothing.
+  for (const look of STATUS_LOOKS) paint(PACK, STATUS_KIND as WorldKind, look, any, statusPainter(look, frameInfo));
+  return DEATH_AND_HIT_LINES + lines.length + 1 + RING_LOOKS.length + STATUS_LOOKS.length;
 }
 
 export { PART };
