@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
-import { LONGEST, MOUNTS, WON, bind, landOfMount, longestNamed, momentOf, mountOn, screens, show, shownView } from '../../../src/ui/binders/mount_won';
+import { BUILT, LONGEST, MOUNTS, WON, bind, landOfMount, longestNamed, momentOf, mountOn, screens, show, shownView } from '../../../src/ui/binders/mount_won';
 import { find, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
@@ -63,6 +63,29 @@ describe('the binder of Mount won', () => {
     for (const mount of WON) expect(nameOf(mount).length <= nameOf(longest).length).toBe(true);
     expect(momentOf({ mount: longest }, MOMENTS)).toBe(LONGEST);
     expect(mountOn(layout(LONGEST).elements)).toBe(longest);
+  });
+
+  it('the build\'s own moments (not approved) are of the mounts the planning composed none for, and each is its mount\'s moment once the screen holds it', () => {
+    const made = new URL('../../../pipeline/compose/layouts/mount_won/', import.meta.url);
+    const own = [...new Set(readdirSync(made).filter((f) => f.endsWith(`_${FAMILIES[0]}.json`)).map((f) => f.slice(0, f.indexOf(`_${FAMILIES[0]}`))))];
+    expect(own.length).toBeGreaterThan([].length);
+    const planned = MOMENTS.filter((m) => !m.endsWith(BUILT));
+    const given = new Set(planned.map((m) => mountOn(layout(m).elements)));
+    const mounts = own.map((moment) => {
+      expect(moment.endsWith(BUILT), moment).toBe(true);
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(readdirSync(made), moment).toContain(`${moment}_${family}${size}.json`);
+      const file = JSON.parse(readFileSync(new URL(`${moment}_${FAMILIES[0]}.json`, made), 'utf8')) as LayoutFile;
+      const mount = mountOn(file.elements)!;
+      expect(WON, moment).toContain(mount);
+      expect(given.has(mount), moment).toBe(false);
+      expect(find(file.elements, (el) => el.name.startsWith('scene: land painting '))!.name.endsWith(` ${landOfMount(mount)}`), moment).toBe(true);
+      expect(momentOf({ mount }, planned), moment).toBeNull();
+      expect(momentOf({ mount }, [...planned, ...own]), moment).toBe(moment);
+      return mount;
+    });
+    // With the build's own, every mount a lord gives has a moment; the planning's own stays the mount's where it has one.
+    expect([...given, ...mounts].sort()).toEqual([...WON].sort());
+    for (const m of planned) expect(momentOf({ mount: mountOn(layout(m).elements)! }, [...own, ...planned])).toBe(m);
   });
 
   it('a mount with no composed moment has none: the app is told, and shows no other mount\'s painting', () => {

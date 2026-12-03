@@ -5,9 +5,9 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { FOLDER, MOVING, PLAN, README, movedWords, readme, readmeEntries, replaysNamed, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, readWayOutWords, replayName, rideReadings, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -25,20 +25,46 @@ const windows = configWindows(real()) as Record<string, { width: number; height:
 const windowNames = Object.keys(windows);
 const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
-const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds: number }>;
-const FIRST_SCREEN = 'firstScreen';
+const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number }>;
 
 describe('the plan of the units this command sets', () => {
-  it('names a view of the config for every rule, a rule there is for every view of a ride, and one clip a unit', () => {
+  it('names a view of the config for every rule, a rule there is for every view of a ride, and a clip\'s length where a clip is planned', () => {
     const cfg = real();
+    const io = { read: (file: string) => readFileSync(join(ROOT, file), 'utf8') };
     for (const [unit, p] of Object.entries(plan)) {
-      expect(Object.keys(p.views), unit).toEqual(Object.keys(cfg.units[unit]!.views));
+      const ofConfig = Object.keys(cfg.units[unit]!.views);
+      expect(Object.keys(p.views).length, unit).toBeGreaterThan(0);
       for (const [view, rule] of Object.entries(p.views)) {
-        if (rule !== FIRST_SCREEN) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
+        expect(ofConfig, `${unit}.${view}`).toContain(view);
+        if (!isScreenRule(rule)) expect(Object.hasOwn(FINDERS, rule), `${unit}.${view}: ${rule}`).toBe(true);
+        // A screen named by its id is a screen of the plan's lists, with a first moment.
+        const id = screenOfRule(rule) as string | null;
+        if (id !== null) expect(firstMomentOf(io, id), `${unit}.${view}`).toEqual(expect.any(String));
       }
-      expect(Object.keys(p.views).filter((v) => kindOf(v) === 'clip'), unit).toEqual([CLIP]);
-      expect(p.clipSeconds, unit).toBeGreaterThan(0);
+      const clips = Object.keys(p.views).filter((v) => kindOf(v) === 'clip');
+      if (clips.length === 0) expect(p.clipSeconds, unit).toBeUndefined();
+      else {
+        expect(clips, unit).toEqual([CLIP]);
+        expect(p.clipSeconds, unit).toBeGreaterThan(0);
+      }
     }
+  });
+
+  it('tells a rule of a screen from a rule of a ride\'s moment', () => {
+    expect(screenOfRule(`${SCREEN_RULE}some_screen`)).toBe('some_screen');
+    expect(screenOfRule(SCREEN_RULE)).toBeNull();
+    expect(screenOfRule(FIRST_SCREEN)).toBeNull();
+    expect(isScreenRule(FIRST_SCREEN)).toBe(true);
+    expect(isScreenRule(`${SCREEN_RULE}some_screen`)).toBe(true);
+    for (const rule of Object.keys(FINDERS)) expect(isScreenRule(rule), rule).toBe(false);
+  });
+
+  it('takes a screen\'s first moment from the plan\'s lists, and says so of a screen that is in neither', () => {
+    const lists: Record<string, string> = Object.fromEntries((SCREEN_LISTS as string[]).map((file, i) => [file, JSON.stringify({ screens: [{ id: `s${i}`, moments: [{ id: `first${i}` }, { id: 'later' }] }, { id: `bare${i}`, moments: [] }] })]));
+    const io = { read: (file: string) => lists[file]! };
+    (SCREEN_LISTS as string[]).forEach((_file, i) => expect(firstMomentOf(io, `s${i}`)).toBe(`first${i}`));
+    expect(() => firstMomentOf(io, 'bare0')).toThrow(/has no moment/);
+    expect(() => firstMomentOf(io, 'nowhere')).toThrow(/there is no screen "nowhere"/);
   });
 
   it('gives every planned view a window of the config: its own, or the unit\'s first still\'s where the table leaves it open', () => {
@@ -215,14 +241,26 @@ describe('a judged replay\'s file name', () => {
 describe('what a state gives the finders', () => {
   const view = { x: 0, y: 0, w: 4, h: 2 };
   const enemy = (x: number, y: number, radius = 0.5) => ({ pos: { x, y }, radius });
-  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, ...more });
+  const riding = (vx: number, vy: number, mountSpeed: number, weapons: { item: string; rank: number; form: string }[] = []) => ({ rider: { vel: { x: vx, y: vy } }, build: { derived: { mountSpeed }, weapons } });
+  const state = (more: Record<string, unknown> = {}) => ({ view, enemies: [], hazards: [], boss: null, run: { overlay: null, pause: null, end: null }, ...riding(0, 0, 1), ...more });
+
+  it('gives the knight\'s pace as a share of his mount\'s speed, and the weapons he holds in their order', () => {
+    // A 3-4-5 triangle: the speed is 5 of a mount's 5, then of a mount's 10.
+    expect(factsOf(state(riding(3, 4, 5)), 0)).toMatchObject({ pace: 1, held: '' });
+    expect(factsOf(state(riding(3, 4, 10)), 0).pace).toBe(0.5);
+    // A last bit lost in a sum is no slower ride.
+    expect(factsOf(state(riding(0.1 + 0.2, 0, 0.3)), 0).pace).toBe(1);
+    expect(factsOf(state(riding(0, 0, 0)), 0).pace).toBe(0);
+    const held = [{ item: 'a_sword', rank: 1, form: 'base' }, { item: 'a_bow', rank: 3, form: 'evolved' }];
+    expect(factsOf(state(riding(0, 0, 1, held)), 0).held).toBe('a_sword:1:base,a_bow:3:evolved');
+  });
 
   it('counts the enemies whose body touches the view, and the boss\'s marks that lie as a warning', () => {
     const facts = factsOf(state({
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '' });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
