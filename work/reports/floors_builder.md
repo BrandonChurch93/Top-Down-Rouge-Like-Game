@@ -2,6 +2,45 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 2:36 PM MT, Dec 3: FLOOR 7, floor pass 5: the wear and the paving beside LA1 by script and layout, no new take (the lead's order of 1:58 PM MT); holds main 470a8a74
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What it holds
+
+- No picture generated, no take, no row of ASSETS.md. The tool's files are unchanged. Frames re-made by `make.py` from the same originals: `wear_a` to `wear_e` (from `original/floor_earth_t7.png`), `paving_a` to `paving_f` (from `original/floor_decals_t6.png`).
+- `assets-src/floor-la1/look_measure.py` (new): reads a picture at the wide window's pixels a L and LA1's meadow by the same rule (earth, dense earth, stone, grass, shares of hue).
+- `assets-src/floor-la1/ground.py`, `make.py` (`WEAR_LOOK` l.95, `SLAB_LOOK` l.63): the wear's cores thinner and broken by tufts, its colour toward LA1's dense earth; the slabs with a dark side face and a little more contrast.
+- `src/world/floors/look.ts` (l.74, l.95 to l.96) and `layout.ts` (`spotOf`, `decals`): the wear roams (no path mid cell any more), cell 4 L, share 0.9, alpha 0.7; the paving in cells of 2.8 L, a group's middle anywhere in its cell, of two groups nearer than 0.2 L only one lies.
+- `tests/world/floors/floor.test.ts`: two tests added, no old line changed (l.269: no two of a kind with `apartL` nearer than that; l.311: a kind that roams stands on no grid). `layouts.json` and `readings.json` re-made.
+- `assets-src/floor-la1/proof_pass5.py` and one JPEG of quality 92 under `assets-src/floor-la1/proof/` (2,156,543 bytes).
+- The recipe's section "FLOOR 7" holds the table of measures, what was tried and not kept, and the commands.
+
+### MEASURED (look_measure.py, the wide window, the far and the corner layout)
+
+| | earth | dense earth | dense earth's colour | stone | hue 30 to 40 | hue 40 to 50 |
+|---|---|---|---|---|---|---|
+| LA1's meadow | 0.344 | 0.110 | (176, 137, 69) | 0.069 | 0.173 | 0.279 |
+| pass 4 (918f8fa0) | 0.367, 0.334 | 0.235, 0.213 | (168, 138, 60) | 0.041, 0.026 | 0.068, 0.056 | 0.365, 0.336 |
+| pass 5 | 0.329, 0.299 | 0.145, 0.127 | (173, 135, 64) | 0.033, 0.024 | 0.192, 0.173 | 0.197, 0.180 |
+
+- The paving: 0.605 of the cells hold a group, 0.0772 groups a square L (pass 4: 0.117). The wear: 0.094 paths a square L, the under-wear of the paving counted.
+- The slabs' colour was right already (LA1's stone median (197, 161, 124); pass 4's slabs (192, 155, 118)); their value was flat (0.69 to 0.84 against LA1's 0.57 to 0.93). This corrects my words of 8:25 AM MT below ("Greyer and pinker than LA1's warm slabs").
+- The real level (my own ride, no committed replay): the first Walled Courtyard of LA1.3, seed 20261202, tick 59, the wide window and the upright phone, through the app's door; each still script ended with exit 0, no request to another site.
+
+### Short of LA1 still, and what a fresh eye would fault (kinds of kit/FAULTS.md; no number given)
+
+- MEASURED short: dense earth 0.127 to 0.145 against 0.110; hue 40 to 50 now under LA1's (the base's grass); stone 0.024 to 0.033 against 0.069; fewer groups of paving than in pass 4.
+- Does not match the approved picture: the base's grass is softer, larger-bladed and flatter than LA1's short crisp grass (plain at 300 percent). No script cures it.
+- Does not match the approved picture: the slabs are near-equal rounded squares in neat lozenges, each group a separate island; LA1's are chipped, of mixed sizes, strewn with pebbles, and run as broken paths. The side face is now there by script; the shapes are the tool's.
+- The wear's edge is soft and even; LA1's earth breaks into the grass in tufts and specks of many sizes.
+- In the Courtyard still the pillars' faults of FLOOR 6 stand as they were (no take 3).
+
+### NOT DONE
+
+- The sixth seam dummy stays an `it.todo` (`tests/world/floors/floor.test.ts` l.437); it is next.
+- Land 4's floor: not ordered, not begun. The marks' painter was told so at 2:02 PM MT (STATED: about two hours from an order).
+
 ## 1:23 PM MT, Dec 3: FLOOR 6, the Courtyard's pillars by the painter of the game (the lead's order of 7:55 AM MT); holds main 470a8a74
 
 The clean still owed since 7:55 AM MT ("The pillar's clean still: on WORLD 5's tree once it is on main"). It became possible with T31 (B's class `pillar`, `src/sim/field/solids.ts` l.166 to l.183) and was made on T32's main, merged at 12:49 PM MT as 73d3176a (the merge of 470a8a74, trailer at its end).
