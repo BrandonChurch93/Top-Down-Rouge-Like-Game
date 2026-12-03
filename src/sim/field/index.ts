@@ -375,9 +375,10 @@ function placeProp(state: State, ctx: Ctx, kind: string): void {
   const t = Math.min(cx === 0 ? Infinity : (v.w / 2 + out) / Math.abs(cx), cy === 0 ? Infinity : (v.h / 2 + out) / Math.abs(cy));
   const id = takeId(state, 'prop');
   // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
-  // Free of the solids by the knight's way (./solids.ts): a place inside a solid, or too near one for him
-  // to ride round the prop, goes on along its bearing to the solid's far side, never back, so the whole
-  // prop is still out of the rectangle by the margin or more on the tick it is laid (l.404).
+  // Free of the solids by the knight's way (./solids.ts). PICK (the plan does not say where a breakable
+  // goes whose place a solid has: BALANCE-feel.md l.326, l.404): a place inside a solid, or too near one
+  // for him to ride round the prop, goes on along its bearing to the solid's far side, never back, so the
+  // whole prop is still out of the rectangle by the margin or more on the tick it is laid.
   state.field.props.push({ id, pos: freePlaceAlong(state, ctx, { x: v.x + cx * t, y: v.y + cy * t }, radius, cx, cy), kind, hp: 0, radius });
   if (kind === PROP.standard) {
     ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
