@@ -11,7 +11,8 @@ import { redrawDim } from '../../src/ui/binders/chest';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
-import { fusions, weapons } from '../../src/data/index';
+import { fusions, settingNumbers, weapons } from '../../src/data/index';
+import { FAMILIES } from '../../src/ui/window-rule';
 import { composed, layoutFile, makeCore, quietField, toHand } from './helpers';
 
 /** The events of every step from now on. */
@@ -381,6 +382,8 @@ describe('the results', () => {
     expect(text('stat TIME value')).toBe(clockText(state.clock.wave));
     expect(text('stat KILLS value')).toBe(count(r.kills));
     expect(text('stat LEVEL value')).toBe(count(r.runLevel));
+    // No chest was left: Collected is the receipt's whole figure.
+    expect(r.chestGoldAtEnd).toBe(0);
     expect(amountOf('run.result.collected')).toBe(count(r.collected));
     expect(amountOf('run.result.survival_bonus')).toBe(count(r.quarterGold));
     expect(amountOf('run.result.clear_bonus')).toBe(count(r.clearBonus));
@@ -394,6 +397,42 @@ describe('the results', () => {
     for (const id of ['run.victory.next', 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(controls.some((c) => c.id === id), id).toBe(true);
     expect(controls.filter((c) => c.enabled).map((c) => c.id).sort()).toEqual(['run.result.main_menu', 'run.result.retry']);
     expect(goldLines(state)!['run.result.ground_chests']).toBe(r.chestGoldAtEnd);
+  }, 120_000);
+  it('Victory with a chest left unopened: its gold has its own line, Collected is the rest, and the lines add to the total', () => {
+    // The chests' module as it stands, with one one-item chest's stored gold left to pay at the Clear (exact-rules D9).
+    const left = (): Modules => {
+      const quiet = quietField();
+      const [one, two] = settingNumbers('chest_gold');
+      return {
+        ...quiet,
+        chests: {
+          ...quiet.chests,
+          payUnopened: (state, ctx) => {
+            // Gold of another line, credited before the chests are paid: the field is quiet, so nothing else was collected.
+            ctx.modules.field.addGold(state, ctx, two!, 'coin');
+            return quiet.chests.payUnopened(state, ctx) + one!;
+          },
+        },
+      };
+    };
+    const core = ridden(left);
+    const state = core.state()!;
+    expect(core.screen()).toEqual({ id: 'victory', moment: 'victory_unopened_chests' });
+    const r = receiptOf(state)!;
+    expect(r.chestGoldAtEnd).toBeGreaterThan(0);
+    expect(r.collected).toBeGreaterThan(r.chestGoldAtEnd);
+    const lines = goldLines(state)!;
+    const shownChests = lines['run.result.ground_chests']!;
+    expect(shownChests).toBe(Math.floor(r.chestGoldAtEnd));
+    expect(lines['run.result.collected']).toBe(r.collected - shownChests);
+    const added = ['run.result.collected', 'run.result.ground_chests', 'run.result.survival_bonus', 'run.result.clear_bonus', 'run.result.first_clear_bonus'].reduce((sum, key) => sum + lines[key]!, 0);
+    expect(added).toBe(r.total);
+    for (const family of FAMILIES) {
+      const { text, amountOf } = boundLines(core, family);
+      expect(amountOf('run.result.collected'), family).toBe(count(r.collected - shownChests));
+      expect(amountOf('run.result.ground_chests'), family).toBe(count(shownChests));
+      expect(text('total gold amount'), family).toBe(words('run.chest.gold', { amount: count(r.total) }));
+    }
   }, 120_000);
   it('the same whole run twice ends on the same hash', () => {
     const a = cleared();

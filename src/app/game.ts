@@ -240,8 +240,8 @@ export const createGame: CreateGame = (options): AppGame => {
     scene.root.visible = state !== null;
     if (state !== null) scene.draw(state, alpha);
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
-    const box = id === null ? null : composed!.controls.find((c) => c.id === id && c.enabled)?.drawn ?? null;
-    painter.show(composed, box, ring);
+    const on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
+    painter.show(composed, on?.drawn ?? null, ring, on?.over);
     stage.renderer.render(root);
   }
 
