@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 8:40 AM MT. The reports of 8:06 to 8:32 AM MT read to the end (24 moved in two fetches, oldest first); one line mailed to the lead (hostcheck on three revs for t31); no rev
+
+Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:36 AM MT: main is b370ceda (6774b150 and addendum 011, `kit/addenda/` alone, 8:29 AM MT); trial/t30 is 1827c42b; T30 has not landed.
+
+**The store at this minute** (not a rev): 372 open of 488 ids; the lead 142, nothing 114, another owner 73, not owed 23, Brandon 9, CONTRACT 4 8, the data 3, UNKNOWN 0. Against rev 7: 55 closed, 133 new, 76 moved.
+
+**MY FAULT in the block of 8:22 AM MT, put right.** I wrote that O359 (K1's per-land load) "waits on G (the wiring of the door)". K1's block of 8:06 AM MT (`agent/packs` b3ed1a1c) measures the per-land load and release on main through `src/app/world.ts`: built and measured; only the tests of the wired door waited on G. G's DOORWAYS 1 (`agent/screens` 595a1b8c, 8:17 AM MT) now calls `createDoorways` once at boot; it is not on main and not in t30. The row is rewritten so.
+
+**The one line mailed to the lead (8:37 AM MT), a row that would change t31's list.**
+
+- MEASURED by me at 8:36 AM MT: 24 files `src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_*.json` hold `"icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/seal.seal.png"`, 24 of 24, on G's 595a1b8c (DOORWAYS 1 with CARRY 2), on G2's 9f683bae (MAIN MOMENTS 1) and on G2's 234433c2. Main b370ceda and trial/t30 hold no such file.
+- MEASURED by reading `tools/hostcheck.mjs` l.102 and l.112: a quoted path from the root that ends in .png is a fault. STATED by G3 (its report, 8:29 AM MT, on its merge of 595a1b8c): `npm run hostcheck -- --no-build` FAIL, 24 faults. I did not run hostcheck.
+- G2's cure d1588b38 (8:28 AM MT) mends the composer's own 24 files (`pipeline/compose/layouts/main_menu`: 0 of 24 at fc1d1588, MEASURED) and its new test reads that folder alone; the game's carried copies are G's carry and still hold the path.
+- My pick, written to the lead: none of the three rides t31 until G pushes the carry made anew with hostcheck PASS named on it.
+
+**Rows laid by from these reports** (each with its file in the store; the whole list is rev 8's)
+
+- The manager's addendum 011 (main b370ceda): rule 4 of addendum 010 is read by the side the When fails on; too far, the place is a slot of addendum 005. Two rows for J: the build (waits on nothing) and rule 6's measures.
+- J ADDENDUM 010 e8176c1c (rules 1, 3, 4, 8 built and measured; the two near ends wait on DV21) and J LA8 fcf2b4e1 (the Loose Drum built; no run on the real field; the picture and the sound have no contract word; Standing Stone not built).
+- L1 LORD PREVIEW f645beea and the lords' registry c62d4245; L2 LORDS 5 TO 8 rev 7 and rev 8 (R6 where no axis has room is a test now; with the real rider's shove UNKNOWN).
+- D ENEMIES 8 d33899a8: "Keep a way out" built on B WAY OUT 2; the whole test and the build NOT RUN by D; one of its two whole rides ends at another tick, so the replays and the tables are ridden anew after it lands. D2 ELITES 8 e2ff9da1: thirteen of sixteen veteran trims, the shots of BUILD-28 point 2, `Hazard.mark` `boltLine`; QUESTION with its pick on `isShot` (F's to answer).
+- H REPLAYS T30 93dada44: the three recorded on trial/t30's tree; `npm run replay` there says FAIL 3 of 6 by the capture's three files of `judged/`, of the older data set: a new row for I, waits on nothing, gate M4.
+- F SCENE 27 243da71d (`item.mark`, the lane cut, `turnFrom`); Q4 RIDER 8 (reads `turnFrom`; its test skips itself until SCENE 27 lands); Q6 MARKS 7 and 8 (the two throws cured; only the Bolt line is round, Clamp and Fissure are rectangles read from the data); "a still of one step is not one picture" is a new row for F.
+- Q1 WORLD 5 86378726 (525 files green on its machine, STATED; `la1-0.webp` 40 px from a third sheet); Q2 FLOOR 5 rev 4 and its look through the door (the paving and the earth do not match the approved LA1; a Courtyard's pillars carry the class `small` in `src/sim/field/solids.ts` l.168, so no level shows the pillar: a new row for B); Q8 KIT 5 (Victory and Defeat; three faults of `src/ui/compose.ts` for G; Pause not in the kit); Q3B GIANTS STILLS; Q7 FX 13 (the mutations' shapes have no painter: the lead's to place); Q3 BODY CROSSING d63a51c8.
+- G DOORWAYS 1 with CARRY 2; G2 MAIN MOMENTS 1 (the lock notice on the upright phone waits on a ruling); G3 RESUME 047241de, BESTIARY LANDS cfc597a8 (35 names of 9 bodies do not fit their tile; the six pairs ruled at 8:22 AM MT, not built) and the mask of `Item.clip` (built, not mailed as a rev: the 24 faults).
+- K1 seam 8 per-land load (measured on main, for t31); V1 SIGNS B and E SIGNS A, the 3B line built on both; with `types.ts` l.728 widened on the side tsc counts 115 errors (E) and 56 (V1) in other owners' files: CONTRACT 3B is after T30.
+
+NOT DONE: rev 8 (waits for T30 LANDED: merge, one whole run, the list, the mails to owners of new rows that wait on nothing). The four reports whose head moved after 8:30 AM MT are not read yet.
+
 ## Dec 3, 2026, 8:22 AM MT. The reports of 7:54 to 8:05 AM MT read to the end (25 moved, oldest first); rows laid by for rev 8; no rev, no mail
 
 Rev 8 waits for T30 LANDED (the lead, 7:12 and 8:01 AM MT). Main is not merged here. MEASURED at 8:19 AM MT by a fresh fetch: main is 6774b150 (717d0290 and two commits of `kit/` alone, 8:07 AM MT: PROGRESS.md, CLOCK.json, REQUESTS.md with R50 to R53 as rows); T30 has not landed.
