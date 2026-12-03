@@ -24,7 +24,7 @@ import { Application, Container, Graphics, Sprite } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
-import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
+import type { CapRowName, EnemyForm, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
@@ -161,7 +161,8 @@ const CROSS_NEAR_L = 0.05;
  * How the page's rider rides. 'round': the slow round, always (no elite of LA1.1 catches him: MEASURED on trial
  * t29b, seed 20261202, the elite Boar Raider born at tick 10800 walked after him to the run's end and never
  * began its card). 'meet': the same round until an elite of a painted body lives, then towards it while it
- * moves and still while it attacks, so that its card is played in the level. Both read the state alone, so a
+ * moves and still while it attacks, so that its card is played in the level; and at a fight's giant or boss
+ * while no such elite lives, so that the level goes on past its ring. Both read the state alone, so a
  * run started again with the same seed and the same word is the same run.
  */
 let rider: 'round' | 'meet' | 'cross' = 'round';
@@ -169,10 +170,13 @@ let rider: 'round' | 'meet' | 'cross' = 'round';
  * 'cross': as 'meet', and with the elite of the part named he does as the card's `Rider answer` says of a pair
  * that is cut in twice (ENEMIES-behaviours.md l.141, l.147: the follow-up is skipped when the range fails at the
  * first landing, and a rider who stands is landed on): still through its tell, off along the line from it
- * through its strike, still through its recovery, so that the second cut is in range and is played. MEASURED on
+ * through its strike, still through its recovery, so that the second cut is in range and is played; and
+ * still while it moves within its card's range of him, so that it begins the card at all. MEASURED on
  * main 7fcf9876, seed 20261202: with 'meet' the elite Gargoyle Hound lands on him and plays one cut alone.
  */
 let crossPart: string | null = null;
+/** The forms whose fight locks a ring (the rules' own words of a body's form, EnemyForm): the meeting rider rides at them. */
+const LORDS: readonly EnemyForm[] = ['giant', 'boss'];
 function ride(mode: 'round' | 'meet' | 'cross', part: string | null = null): void {
   if (mode === 'cross' && part === null) throw new Error("ride('cross') needs the part of the elite that is crossed");
   rider = mode;
@@ -202,6 +206,12 @@ function inputs(state: State, hz: number): InputBody[] {
       const dx = state.rider.pos.x - hd.pos.x, dy = state.rider.pos.y - hd.pos.y, d = Math.hypot(dx, dy);
       const st = hd.act?.state;
       if (st === 'tell' || st === 'recover') return [{ type: 'steer', x: 0, y: 0 }];
+      // While it moves within its card's own range of him he stands, so that it takes its half of his facing
+      // line and its distance by itself (the card's `When`, ENEMIES-behaviours.md l.141: `Cut-in's 0.70 to
+      // 1.60 L range, assigned half`); the range is read by its name from the data. MEASURED on main 470a8a74,
+      // seed 20261202, wide: ridden at to the last, the elite Gargoyle Hounds of ticks 24558 and 33558 stand on
+      // him (0.05 L) and begin no card before they fall; with this, the second begins its pair at tick 33655.
+      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
       // through the strike: off along the line from it to him (its own bearing when it stands on him)
       const near = d > CROSS_NEAR_L;
       const ux = st === 'strike' ? (near ? dx / d : hd.act!.dir.x) : -dx / (d || 1);
@@ -214,6 +224,16 @@ function inputs(state: State, hz: number): InputBody[] {
     if (el) {
       if (el.act && el.act.state !== 'move') return [{ type: 'steer', x: 0, y: 0 }];
       const dx = el.pos.x - state.rider.pos.x, dy = el.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
+      return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
+    }
+    // No painted elite lives and a fight's ring holds a giant or a boss: at it, so that the fight is won and the
+    // level goes on to its later elites. MEASURED on main 470a8a74, seed 20261202, wide, the rider kept alive:
+    // on the slow round the Giant Boar Raider of the first quarter is never beaten and the run stands in his
+    // ring to its end (7 bodies from second 400 on, no elite Gargoyle Hound ever); ridden at, he falls at tick
+    // 20058, the first elite Gargoyle Hound arrives at tick 24558 and the level is cleared at tick 42420.
+    const lord = state.enemies.find((e) => !e.gone && LORDS.includes(e.form));
+    if (lord) {
+      const dx = lord.pos.x - state.rider.pos.x, dy = lord.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
       return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
     }
   }
@@ -478,7 +498,9 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    const sink: WorldSink & { pixelL: number; widthPx: number; heightPx?: number; capRow?: string } = {
+    // Cast, not annotated: the page hands the cap row as the word it was given, and the scene's sink types it
+    // by its three names once it hands it itself (R77); the cast type-checks before and after that rev.
+    const sink = {
       now,
       ...(heightPx === undefined ? {} : { heightPx }),
       ...(capRow === undefined ? {} : { capRow }),
@@ -515,7 +537,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         row.addChild(s);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
-    };
+    } as WorldSink & { pixelL: number; widthPx: number };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
     (veteran ? b.veteran! : b.real)(item, sink);
