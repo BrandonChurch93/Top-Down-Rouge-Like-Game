@@ -125,6 +125,14 @@ export const CUT = {
   sameZoom: 1e-9,
 } as const;
 
+/**
+ * The going's own tolerance, no number of the game: an elite whose middle is within this of his way's end is
+ * at it (the end is a sum of the view's edge and his body, and its last bits are no way left to go).
+ */
+export const GOING = {
+  slackL: 1e-9,
+} as const;
+
 /** Shares of a body's radius (from the state) or of the pickup's collect radius (from the data). */
 export const RATIO = {
   /** A thing is left out of the list when it lies this many of its sizes past the view's edge. */

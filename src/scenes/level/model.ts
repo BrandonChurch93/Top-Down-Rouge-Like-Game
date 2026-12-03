@@ -14,7 +14,7 @@ import {
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
+import { CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -78,8 +78,12 @@ const noise = (tick: number, stream: number): number => hashUnit(tick, stream) *
 /** Where a living elite stood at the last tick: what the scene keeps of him for his going. */
 interface ElitePlace { tick: number; x: number; y: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
-/** An elite going off at a boss's warning: from where he stood, straight to the edge that was nearest. */
-interface Going { id: number; born: number; x: number; y: number; dx: number; dy: number; far: number; speedLs: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
+/**
+ * An elite going off at a boss's warning: from where he stood, straight the way of the edge that was nearest.
+ * `x`, `y` is his place at the tick `at`, `px`, `py` his place at the tick before it: a picture between two
+ * ticks lies between the two, as every body lies between its `prev` and its `pos`.
+ */
+interface Going { id: number; born: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
@@ -232,11 +236,13 @@ export class SceneModel {
       this.ringDiedAt = -1;
     }
 
-    // The elites going off: one is done at the end of the warning's length. Then each living elite's place
+    // The elites going off: one is done at the end of the warning's length, and each of the others goes his
+    // step of this tick toward the edge of the view as it stands now. Then each living elite's place
     // at this tick, kept for the tick he is taken off at (the event says his id and not where he stood).
     let going = 0;
     for (const g of this.goings) if (now - g.born < this.goingLasts) this.goings[going++] = g;
     this.goings.length = going;
+    for (const g of this.goings) this.stepGoing(g, state, now);
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
       let place = this.elitePlace.get(e.id);
@@ -344,13 +350,10 @@ export class SceneModel {
 
   /** Whether a hit is a big hit, by the one rule of kinds.ts (isBigHit): what the state says of the weapon and of the body. */
   /**
-   * An elite taken off at a boss's warning starts his going: from where he stood at the tick before, straight
-   * to the edge of the rules' view that is nearest as the view stands at this tick; the edge is kept and does
-   * not follow the camera after. One the scene never saw (taken off at the tick he came) has no going.
-   * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
-   * body's width past the edge, so the whole of him is out with half a body to spare.
-   * PICK (ENEMIES-elites.md l.19 gives no speed): where the Run class would not bring him off by the end of
-   * the warning, he goes as fast as brings him off at that end, and never slower than Run.
+   * An elite taken off at a boss's warning starts his going: from where he stood at the tick before, the way
+   * of the edge of the rules' view that is nearest as the view stands at this tick. The way is kept; how far
+   * he has to go is counted again at each tick (stepGoing). One the scene never saw (taken off at the tick he
+   * came) has no going.
    */
   private startGoing(state: State, id: number, tick: number): void {
     const place = this.elitePlace.get(id);
@@ -367,14 +370,58 @@ export class SceneModel {
     let dy = 0;
     if (right < least) { least = right; dx = 1; dy = 0; }
     if (up < least) { least = up; dx = 0; dy = -1; }
-    if (down < least) { least = down; dx = 0; dy = 1; }
-    const far = Math.max(0, least + 2 * place.radius);
-    const by = this.goingBy;
-    const speedLs = Math.max(by.speedLs, far / (by.lastS - by.haltS));
+    if (down < least) { dx = 0; dy = 1; }
     this.goings.push({
-      id, born: tick, x: place.x, y: place.y, dx, dy, far, speedLs, radius: place.radius, body: place.body, form: place.form,
+      id, born: tick, x: place.x, y: place.y, px: place.x, py: place.y, at: tick, dx, dy, radius: place.radius, body: place.body, form: place.form,
       facing: dx < 0 ? -1 : dx > 0 ? 1 : place.facing,
     });
+  }
+
+  /**
+   * One tick of an elite's going. He stands for the halt; after it he goes his kept way, and the way left is
+   * counted to the edge of the rules' view as it stands at this tick, not as it stood when he was taken off:
+   * through the warning the camera eases out for the ring and goes with the rider, so an edge kept from the
+   * first tick can lie inside the picture at the end (the manager's bound of Dec 2, 2026, 11:38 PM MT: no
+   * going ends in sight). At the last tick he is drawn, the tick before the warning's length is out, he does
+   * all that is left of his way, whatever the camera did.
+   * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
+   * body's width past the edge, so the whole of him is out with half a body to spare.
+   * PICK (ENEMIES-elites.md l.19 gives no speed): where the Run class would not bring him off by the end of
+   * the warning, he goes as fast as brings him off at that end, counted again at each tick, and never slower
+   * than Run. The count takes the edge to go on away from him as it went in this tick (the zoom's ease, a
+   * rider who rides after him), so that he keeps ahead of it at an even pace and is not left to do the whole
+   * of it at the end; what the count still misses he does in his last tick.
+   */
+  private stepGoing(g: Going, state: State, now: number): void {
+    const v = state.view;
+    const by = this.goingBy;
+    const dt = stepSeconds();
+    // The seconds he has gone by a tick: none in the halt.
+    const gone = (tick: number): number => Math.max(0, (tick - g.born) * dt - by.haltS);
+    const last = g.born + this.goingLasts - 1;
+    const fromX = g.x;
+    const fromY = g.y;
+    const goes = gone(now) - gone(g.at);
+    // The edge he goes to, along his way, as the view stands at this tick and as it stood at the tick before;
+    // how fast it went away from him between the two, in L a second (0 where it came nearer or stood).
+    const edge = g.dx !== 0 ? g.dx * v.x + v.w / 2 : g.dy * v.y + v.h / 2;
+    const b = this.viewBefore;
+    const edgeBefore = b === null ? edge : g.dx !== 0 ? g.dx * b.x + b.w / 2 : g.dy * b.y + b.h / 2;
+    const away = Math.max(0, (edge - edgeBefore) / dt);
+    // How far his middle is from a body's width past that edge.
+    const left = edge - (g.dx !== 0 ? g.dx * g.x : g.dy * g.y) + 2 * g.radius;
+    if (left > 0) {
+      let step = 0;
+      if (now >= last) step = left;
+      else if (goes > 0) step = Math.min(left, Math.max(by.speedLs, left / (gone(last) - gone(g.at)) + away) * goes);
+      g.x += g.dx * step;
+      g.y += g.dy * step;
+    }
+    // Shown at the tick before too: between the two. Else (ticks the scene was not shown) where he is.
+    const next = g.at === now - 1;
+    g.px = next ? fromX : g.x;
+    g.py = next ? fromY : g.y;
+    g.at = now;
   }
 
   private bigHit(state: State, enemyId: number, slot: number, crit: boolean, smite: boolean): boolean {
@@ -606,12 +653,15 @@ export class SceneModel {
       if (c.touched) it.flags |= FLAG.set;
     }
 
-    // The elites going off, under the living bodies: each stands for the halt, then goes straight to his edge.
+    // The elites going off, under the living bodies: each stands for the halt, then goes straight to his edge,
+    // between his place of the tick before and his place of this one.
+    // One whose way is done in this picture (his middle a body's width past the edge, and past what a shake
+    // can bring in) is not listed.
     for (const g of this.goings) {
-      const moved = Math.min(g.far, Math.max(0, ((now - g.born + a) * stepSeconds() - this.goingBy.haltS) * g.speedLs));
-      if (moved >= g.far) continue;
-      const x = g.x + g.dx * moved;
-      const y = g.y + g.dy * moved;
+      const x = lerp(g.px, g.x, a);
+      const y = lerp(g.py, g.y, a);
+      const past = g.dx !== 0 ? g.dx * (x - cam.x) - halfW : g.dy * (y - cam.y) - halfH;
+      if (past >= 2 * g.radius + reach - GOING.slackL) continue;
       if (!seen(x, y, g.radius)) continue;
       const it = this.item('enemy', g.id, x, y, g.radius);
       it.look = bodyLook(g.body).id;
