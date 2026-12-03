@@ -229,9 +229,17 @@ function fieldOf(heading: string, field: string) {
   return f;
 }
 
+type ViewCards = Record<string, { numbers: Record<string, number | undefined> } | undefined>;
+
 function viewNumber(heading: string, key: string): number | undefined {
-  const cards = views.enemyAttacks.cards as Record<string, { numbers: Record<string, number | undefined> } | undefined>;
-  return cards[heading]?.numbers[key];
+  const own = (views.enemyAttacks.cards as ViewCards)[heading]?.numbers[key];
+  if (own !== undefined) return own;
+  // The elites' own view, `views.eliteAttacks` (STATED by the data agent on Dec 3, 2026, 1:54 AM MT: its DV15,
+  // 8eb5b56 of agent/data-views, the 30 cards beside the Captain's two, the keys spelled as this file's; not on
+  // main until the lead's trial). It is asked for by its name so that this file reads on main before that day
+  // and by the view from that day; the table below then goes dead and is taken out.
+  const elite = (views as unknown as { eliteAttacks?: { cards: ViewCards } }).eliteAttacks;
+  return elite?.cards[heading]?.numbers[key];
 }
 
 function byRead(heading: string, key: string, read: Read): number {
