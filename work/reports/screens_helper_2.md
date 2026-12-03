@@ -6,6 +6,82 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### STORE FORMS 1 and SEAL ROW 1 (Dec 3, 2026, 9:50 AM MT): the Store's forms without BUY on the five other tabs; the seal named by its row
+
+Commits: `f43565253` (Store), `9ed35ba1e` (merge of main f9595466, T30 and after), `23fabd292` (seal),
+`6f65b0f35` (merge of G's agent/screens 007473e9, his line for t32).
+
+**STORE FORMS 1 (f43565253).** The audit's Store row (11 pairs of tab and form, below) is closed in the source;
+the carry is G's and is not done.
+
+- `pipeline/compose/moments/store.py`: 15 moments, 180 files in `pipeline/compose/layouts/store/`, laid by the
+  planning's own module (`screens/store.py`, read, not written), lint PASS, no path from a root.
+  `<tab>_item_short_gold_not_approved` and `<tab>_item_owned_not_approved` for weapons, dyes, banners,
+  card_frames, horse_cloth; the same two for `weapons_found_none` and `new_badge` (the Weapons tab's two other
+  moments, each in its own state, so no order among them is picked); `dyes_item_achievement_locked_not_approved`.
+  Each save is a copy of the planning's with the one field the form needs.
+- `src/ui/binders/store.ts`: `momentOf(view, moments = [])`; `ownOf(view)` names the build's moment of a thing
+  without BUY on a tab other than the lands'; taken only where `moments` holds it, else the planning's moment of
+  the tab as before. `src/app/roads.ts` l.82 (G's) passes no `moments` for the Store yet: asked.
+- `tests/ui/binders/store.test.ts`: the old tests read the planning's files only; one new test reads the 15
+  from where they are laid, in every window. `tests/ui/binders/g2-kit.ts`: `laid(screen)`.
+- MEASURED, pictures looked at: the 15 on the computer and the upright phone at 100%; the dye's achievement on
+  the sideways phone at 125% and 150%. FINDING: `dyes_item_achievement_locked_not_approved_sideways_phone_t150`
+  holds no plinth and no preview: the reason takes the preview's room (the module's own rule, store.py l.59).
+  The test allows that one file by its own note and no other.
+
+**SEAL ROW 1 (23fabd292), G's 9:22 (2) from the lead's 9:21.** The 24 files
+`pipeline/compose/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_*` held the icon as the
+file `references/kit/parts/redraw/seal.seal.png`; they hold the kit's row `seal`. `lay.py`: an `icon` that is a
+file of the kit's parts takes the id of the row the file is a piece of (kit_parts.json; a file no row owns is an
+ERROR). MEASURED: the 24 laid again by lay.py equal the files before but for the icon; `lay.py main_menu --prove`
+207 equal, 12 equal but for the root, 0 differ (the planning's files are compared as they are).
+`tests/ui/composed-paths.test.ts`: a third test, an icon holds no step of a path; MEASURED red with one old file
+put back, green now. NOT MINE: the planning's own `main_menu/view_victory` (12 files, carried from research/)
+names the same file; the carry is G's and the source is the planning's.
+
+**MEASURED on 9ed35ba1e** (before the seal and G's line): `npm test` whole, niced, 1006 s: 579 files, 576 passed,
+3 failed; 8923 tests, 8857 passed, 6 failed, 46 skipped, 14 todo. The 6: `tests/app/road-walk.test.ts` 4 (G's
+walk, `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`; his line for t32
+changes the walk); `tests/ui/carry.test.ts` 1 and `tests/ui/carry-screen.test.ts` 1 (the Store's 180 are laid
+and not carried). tsc clean (inside npm test); `npm run build` exit 0; hostcheck's last line `hostcheck: PASS:
+no outside address, every loaded path relative and in the site, no size line failed.`; `node --test
+pipeline/tests/` 139 pass, 0 fail. Not green alone.
+
+**MEASURED with the carry made by hand in my tree and taken out again** (the Store's 180 and the 24 of Main
+copied into `src/ui/layouts/`, never committed): `tests/ui/binders` and composed-paths, 51 files, 531 passed, 0
+failed; `node tests/app/page-check.mjs bound only=main_menu` all passed.
+
+**MEASURED on 6f65b0f35** (my head: the Store, the seal, main f9595466, G's 007473e9): vitest tests/ui
+tests/app tests/tools tests/packs and two files: 127 files, 125 passed, 2 failed; 1659 tests, 1654 passed, 3
+failed, 2 skipped. The 3 are the carry behind the source, and nothing else: `tests/ui/carry.test.ts` 2 and
+`tests/ui/carry-screen.test.ts` 1 (the Store's 180 laid and not carried; the 24 of Main differ from their
+carried copies by the icon). The walk's 4 are gone with G's line. tsc clean; `npm run build` exit 0; hostcheck's
+last line PASS as above; `node --test pipeline/tests/` 139 pass, 0 fail; plan-values --check passes. The whole
+`npm test` on 6f65b0f35: NOT RUN. Not green alone: it is green when G carries.
+
+NOT DONE, in order: Buy confirm's `look` stock on the four other tabs (48 files); the Outfitter's lord line on
+the computer, the iPad and the sideways phone (9 files); the Stable's stepper beside a won or locked mount or a
+previewed line.
+
+### UPGRADES MEND 37de6ebd (Dec 3, 2026, 8:54 AM MT): the forge's `refund_none` back, the build's three moments named where held
+
+Holds G's carry 0c33ad59 by merge (the 24 mended of Main, mount_won's 48, upgrades' 36, G3's 862ef708).
+
+- `src/ui/binders/upgrades.ts`: `momentOf(view, moments = [])`. Nothing bought and a rank the wallet pays:
+  `refund_none`. A single owned and picked, nothing bought beside a single, nothing bought beside a rank the
+  wallet cannot pay: the build's moment (`OWN`, each `*_not_approved`) only where `moments` holds it, else the
+  planning's moment of the form. `src/app/roads.ts` (G's) passes no `moments` for Upgrades yet: asked.
+- `tests/ui/binders/upgrades.test.ts`: the old tests read the planning's files only; a new test reads the
+  build's three moments from where they are laid, in every window.
+- MEASURED on 37de6ebd: vitest tests/ui tests/app tests/tools tests/packs and two files: 123 files, 1627 passed,
+  4 failed, 2 skipped; tsc clean; `npm run build` exit 0; hostcheck's last line `hostcheck: PASS: no outside
+  address, every loaded path relative and in the site, no size line failed.` The 4 failed are
+  `tests/app/road-walk.test.ts` (G's), gold account, the four windows, one fault each:
+  `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`. G (8:49): his walk
+  takes a prompt as no opener in his own sha. Not green alone; not mailed to the lead as a rev.
+- NOT RUN: the whole `npm test` (main not merged: T30 not landed).
+
 ### BINDER STATES 1 and HOST ROOT 1 (Dec 3, 2026, 8:37 AM MT): the states no composed file shows, and a root in 24 files
 
 **HOST ROOT 1 (d1588b387, fc1d15885), my fault.** The 24 files
@@ -29,10 +105,10 @@ and listed what each state says. MEASURED, by screen:
 | Outfitter | The look worn, picked on armour, dyes, banners or card frames | (was) an empty foot | CURED in the binder (0a49b054): `tab_horse_cloth`, the one moment composed with the Equipped pill |
 | Outfitter | A lord-locked look on the computer, iPad, sideways phone | the lord's line only, not the place line | NOT DONE: `locked_look_lord` is composed for the upright phone only (3 files) |
 | Mount won | war_wolf, aurochs, sabre_cat, war_bear: no reveal | the screen kept the moment it stood on | COMPOSED, not approved (40d38c9c, 48 files), binder ready; waits G's carry |
-| Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | NOT DONE, taken back: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
+| Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | CURED again in 37de6ebd (see above). Before that, taken back in 1cbc62c8: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
 | Upgrades | A single purchase owned and picked | BUY dead with no reason | COMPOSED, not approved (234433c2): `single_owned_not_approved`, the module's own form (no plate, Owned in BUY's place, N11); not carried, not bound |
 | Upgrades | Nothing bought, and a single picked or a rank the wallet cannot pay | no refund reason | COMPOSED, not approved (234433c2): `single_none_bought_not_approved`, `short_none_bought_not_approved`; the reason stands in 16 of their 24 files (the module lays it where the window has room: not the computer at 100%, not the sideways phone, as in the planning's `refund_none`) |
-| Store | On banners, card frames, dyes, horse cloth, weapons: a thing short of gold, owned, or (dyes) locked by a deed | BUY dead with no line; no Owned line; no reason | NOT DONE: 11 pairs of tab and form, 132 files. The forms are composed on the armour tab only, and the item files are laid apart from the tab files, so no line is grafted |
+| Store | On banners, card frames, dyes, horse cloth, weapons: a thing short of gold, owned, or (dyes) locked by a deed | BUY dead with no line; no Owned line; no reason | COMPOSED f43565253 (STORE FORMS 1): 15 moments, 180 files, the binder names them; the carry and the road's row are G's, not done |
 | Buy confirm | `look` over a tab other than armour | the right tab picked, the armour stock under the dim | NOT DONE: 4 tabs, 48 files |
 | World map | every state of 1 to all lands open, picked open or locked, lifting | right | nothing found |
 | Refund confirm | every state | right | nothing found |

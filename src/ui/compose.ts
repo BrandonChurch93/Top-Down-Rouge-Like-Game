@@ -24,9 +24,23 @@ export type { Piece } from './kit-register';
  * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
  * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
  */
+/**
+ * An icon that stands beside words (research/round7/compose/SCHEMA.md l.122 to l.124, l.136; compose.py l.1373 to
+ * l.1396): the icon and the words are one group, `gap` apart, and the group is placed in the word's room by the
+ * word's `align` (side `top`: the icon over the words, the group placed by `valign`). Where the icon stands hangs
+ * on the width of the words as drawn, which only the painter knows: it places both. `h` is the icon's height and
+ * `gap` the room between the two, in pixels; the icon's width is its picture's own shape. `ink` is the colour of
+ * an icon drawn by strokes (one the kit holds no picture of).
+ */
+export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | 'right' | 'top'; alpha: number; ink: Paint }
+
+/**
+ * `flip` on a part: its picture mirrored in its own box, "h" left to right, "v" top to bottom (SCHEMA.md l.55);
+ * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes.
+ */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -132,6 +146,8 @@ const st = styles as unknown as {
   [dim: string]: unknown;
 };
 const faces = (rules as unknown as { face_colour: Record<string, { hex?: string }> }).face_colour;
+/** The room a label keeps by default in the compose tool (rules.json `label_inset_pt`), in the layout's units. */
+const LABEL_INSET = (rules as unknown as { label_inset_pt: number }).label_inset_pt;
 
 /** The stand-in faces of the kit's parts, each a colour the data already holds. */
 const FACE = {
@@ -426,6 +442,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let radius = (el.radius ?? 0) * scale;
       let plain = false;
       const pt = scale * unitsPerPt(lay.family);
+      const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       if (part !== undefined) {
         fill = faceOf(part, el.role, state);
@@ -441,18 +458,24 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
+      let beside: Beside | null = null;
       if (el.icon !== undefined) {
         const h = (el.icon_h ?? bh / 2) * scale;
-        const on = part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
+        // The colour of an icon drawn by strokes: the file's own, else dark on a plate whose label is dark, else light (SCHEMA.md l.390).
+        const on = (el.icon_color !== undefined ? parsePaint(el.icon_color) : null) ?? (part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light);
         const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-        const alone = el.text_key === undefined && el.text === undefined;
+        const alone = el.text_key === undefined && el.text === undefined && el.name_id === undefined;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
         // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
-        // An icon beside words has no box here yet: the compose tool's rule for that place is not built.
-        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale } });
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale }, ink: on });
+        // An icon beside words rides on its word: the painter places the two as one group (Beside).
+        // PICK (research/round7/compose/SCHEMA.md l.136, "`gap`: between icon and words (default 8)"; compose.py
+        // l.1395): the default stands in no file of src/data/. Where the file names no gap, the label's inset
+        // (rules.json `label_inset_pt`, the default room of a label in the same tool, l.1373) stands in.
+        else beside = { piece: { part: el.icon, pt, unit: scale }, h, gap: (el.gap ?? LABEL_INSET) * scale, side: el.icon_side === 'right' || el.icon_side === 'top' ? el.icon_side : 'left', alpha: off ? a / 2 : a, ink: on };
         if (alone && options.cut?.(el.icon) === true) {
           // the kit's piece stands for it
         } else if (el.icon === 'icon.pause') {
@@ -485,6 +508,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           // LR472 (1): "a title with fewer lines than its room is centred in the room").
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
+          ...(beside !== null ? { icon: beside } : {}),
         });
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
