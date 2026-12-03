@@ -2,6 +2,110 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## RUN SCREENS 1 (Dec 3, 2026, about 3:30 AM MT): the five run screens, G's cut of 2:23 AM
+
+Holds origin/main fa0ae7a1 (T22; so d8ad8b5b, BATCH 1) and origin/agent/screens 41445866 (WORLD BOOT 2: the
+road's swap and back-first, an item's kit part). src/data/MANIFEST.json: not moved by me (it came with main).
+
+MEASURED on a32b7ba7 (the merge of both), 3:18 to 3:26 AM MT: `npm test` exit 1; 271 files: 269 passed,
+1 failed, 1 skipped; 3,711 tests: 3,668 passed, 1 failed, 42 skipped; tsc --noEmit exit 0 (within npm test);
+`npm run build` exit 0, dist/ 2,523 files.
+THE ONE RED, not mine to mend: tests/capture/walk.test.ts, "sets the composed screens against the plan's two
+lists" (`codex_armoury/focus_tab` is the first it names). It came with main (the walk, 3d91d6e6) and fails on
+every composed moment neither list of the plan names. MEASURED by tools/lib/walk-list.mjs on this tree: ten
+screens hold such moments: mine `codex_armoury` (focus_tab, later_reveal_recipe), `credits`
+(from_settings_paused, from_settings_seen), `resume_panel` (discard_prompt, incompatible, over_title,
+tile_name), `save_notices` (unreadable); and `mount_won`, `outfitter`, `remap_keys`, `settings`, `stable`,
+`upgrades`. The folders are byte copies of the composed lists; the lead's mail of 3:15 AM rules the test (such
+a moment becomes a marked row of the walk). Every other file passes.
+
+### 1. What it holds
+
+- Carried by `node src/ui/carry-screen.mjs <screen>` (commit 0e6fb5a): `land_rules` (7 moments, 84 layouts),
+  `fusion` (4, 48), `revive_prompt` (1, 12), `post_revive` (1, 12). `found_banner` was carried already.
+  MEASURED after the carrying: tests/ui/carry, fit, touch, carry-screen: 4 files, 101 passed, 1 skipped; the fit
+  test says 46 screens, 2,449 layouts, 0 misses. UNKNOWN whether a new character came:
+  `python3 tests/ui/fit/face-widths.py --check` cannot run in my sandbox (no `uharfbuzz`); the fit test passes
+  on the committed widths.
+- `src/ui/run-moments.ts` (new; not a binder, so not in binders/): `RunFacts`, `RunUiFacts = RunUi & RunFacts`,
+  `plainHud(state, ui)`: the run is live with no end, no pause, no overlay and no lost controller.
+- A binder file a screen, each with `screens`, `bind` and `momentOf(state, ui): string | null`:
+
+| File | Shows when (momentOf) | The moment | What `bind` fills | Presses |
+|---|---|---|---|---|
+| `found_banner.ts` | the plain HUD, `meta.start.loan` not null, the run's clock under the setting `found_weapon_banner_s` | `found_banner` | the HUD by `bindHud`; the loaned weapon's name in `run.found.banner` and its picture; hidden with no loan | none |
+| `land_rules.ts` | the plain HUD, the run's land has a rule (`run.hud.land_rule_la<land>` is a key of the text), `ui.landRuleMetAt` set and under `land_rule_caption_s` old, its key not in `ui.lessonsSeen` | `land_rule_la<land>` | the HUD; the notice hidden unless the file's key is the run's land's | none |
+| `fusion.ts` | a chest at its summary whose places hold a fuse, and `ui.reveal` of that chest | `fusion_m1` to `fusion_m4` by `ui.reveal.step` | the two parents (name, picture), the made weapon by `bindChange`, the recipe line, the strip of weapon slots as it stands after the fuse (`weaponsAfter`, exact-rules D4) | `press(reveal, control)`: Skip goes to the rest, Continue at the rest answers null (the reveal is left), anything else leaves it as it is |
+| `revive_prompt.ts` | `run.overlay.kind === 'revive'` | `revive_prompt` | the frozen HUD (`hudKeys` + `bindHud`), the subline's `{pct}` (setting `revive_health`) and `{n}` (`rider.reviveLeft`) | `inputOf(control)`: the two are inputs of the rules |
+| `post_revive.ts` | the plain HUD and the run's clock under `ui.reviveSafetyUntil` | `post_revive_safety` | the HUD | none |
+
+- CONTROL IDS for G to map: `run.revive.rise` → `{ type: 'prompt', prompt: 'revive', rise: true }`,
+  `run.revive.fall` → `{ ..., rise: false }` (`revive_prompt.ts`: `RISE`, `FALL`, `inputOf`); `run.chest.skip`
+  and `run.evolve.continue` are the fusion reveal's (`fusion.ts`: `SKIP`, `CONTINUE`, `press`): no input of the
+  rules (exact-rules D7, "Continue from the reveal is visual only"). Back does nothing on the revive prompt
+  (SCREENS-run.md l.1141) and nothing on the reveal (l.677: `press` leaves the reveal as it is on any control
+  but the two; Skip on moments 1 to 3 lands on the rest, Continue there leaves it, LR495).
+  MEASURED in the four windows: the only enabled controls of `revive_prompt` are the two.
+- `teach_captions.ts`: the ride caption's time is the setting `teach_ride_caption_s` (DV15), no longer the cell
+  of the plan's table; the test holds both equal.
+- The three Codex binders: a tab is the road's `swap` (G's 68e0c1c); the stand-in `open` with
+  `with: { sibling: true }` is gone.
+
+### 2. CONTRACT ASKS (MEASURED on main fa0ae7a1, src/sim/contract/types.ts)
+
+| Asked by G of A | In the contract now | What the binder does |
+|---|---|---|
+| `landRuleMet { land }` | NO: no such event in EVENT_TYPES, no field of the state | `land_rules` shows only with `ui.landRuleMetAt` (a tick, the app's); with none it never shows. The test names the field. |
+| `rider.reviveSafetyUntil` | NO: only `rider.safetyUntil`, one tick for three safeties (the rider module keeps a private `riseTick`) | `post_revive` shows only with `ui.reviveSafetyUntil`; the test names the field. |
+| `revived.source` | NO: the event is `{ type: 'revived' }` | not needed by the screen |
+| a strike of `state.meta.loan` | there is no `meta.loan`; `meta.start.loan: DataId | null` is there | `found_banner` reads `meta.start.loan` |
+| (mine) the fusion reveal's step | NO state of the rules, and rightly (D7: visual only) | the app's `ui.reveal: { chestId, step }` |
+| (mine) a land rule seen once | NO field of the state or the account tells it | `ui.lessonsSeen` (the keys seen); the account's field is owed |
+
+ASKED OF G (flow.ts and RunUi, his): `RunUi` gains (or the app passes) `reviveSafetyUntil`, `landRuleMetAt`,
+`lessonsSeen`, `reveal`; the order of the calls: `revive_prompt`, then `fusion` over the chest's summary, then
+`post_revive`, `found_banner`, `land_rules` over the plain HUD. Until then no one of the five shows in the live
+game but `revive_prompt` and `found_banner`, which need nothing new (STATED: runScreen does not call them yet).
+
+### 3. OWED BY THE DATA (named, none typed)
+
+- The 0.4 s fades of the found banner and the land rule's notice (SCREENS-run.md l.927, l.1026): no setting.
+- The lengths of the fusion reveal's four moments (l.663 to l.683): no setting. `onward(reveal)` steps; the
+  app's clock for it waits on the names.
+- In the data since DV15 and read by name: `found_weapon_banner_s`, `land_rule_caption_s`,
+  `teach_ride_caption_s`, `revive_safety_s`, `revive_health`, `revive_charges`.
+
+### 4. PICKS (each with its plan line; none in work/PICKS.md, the lead's)
+
+1. The frozen HUD of `revive_prompt` and of `post_revive` takes the HUD's own keys (`hudKeys`), since the
+   composed files carry "–" there with no key (SCREENS-run.md l.1129, "the live HUD, frozen").
+2. The land rule's notice is hidden on a run of another land than the file's (l.1026, "once per land").
+3. Quick Chests and the reveal: whether a reveal is opened at all is the app's (`ui.reveal`), not the binder's
+   (exact-rules D7).
+4. `weaponsAfter` mirrors D4 as src/sim/weapons/recipes.ts does it: the fusion stands in the earlier parent's
+   slot, the other is taken out.
+
+### 5. Tests and stills
+
+- `tests/ui/binders/found_banner.test.ts` (5), `revive_prompt.test.ts` (4), `post_revive.test.ts` (5),
+  `land_rules.test.ts` (5), `fusion.test.ts` (6), helper `run_screens_helpers.ts` (a real run by the sim: a
+  fallen rider, a chest with a fuse, a start with a loan). No English and no number of the game is typed.
+- Stills: `node tests/ui/stills/screens3.mjs found_banner land_rules fusion revive_prompt post_revive`:
+  MEASURED 168 made (14 moments, four windows, three Text sizes) in `out/work/stills/screens-3/` (not
+  committed), no page fault said. LOOKED AT: 24 of them over the four windows. They are the files as composed
+  (the lists' own sample), not a bound run.
+
+### 6. FAULTS OF THE COMPOSED FILES, added (for the manager, by the lead)
+
+| Screen | Family | Text size | Element | What is seen |
+|---|---|---|---|---|
+| revive_prompt, post_revive | every family | every size | `level`, `gold`, `kills` | the text is "–" with no text key (the fixture says "values not modelled"); the binder fills them by the HUD's keys (PICK 1) |
+| fusion `fusion_m4` | sideways phone | 150% | `resting card words` (`clip: y`, 58 high) | the mount line, the freed-slot plate and the strip are below the fold (a scroll) |
+| fusion `fusion_m4` | every family | every size | the freed slot's `effect: glow_gold` | compose has no `effect` on an element: the glow is neither typed nor drawn (G's) |
+| revive_prompt | computer, iPad, sideways phone | every size | `local dim` (a radial gradient, closest-side) | drawn as a flat box with hard edges: compose takes a gradient's first colour (G's, not the file's) |
+| fusion `fusion_m1`, `fusion_m2` | every family | every size | the vortex, the flash | a plain box with its name: art owed (the files say so) |
+
+
 ## PAINT 1 (Dec 3, 2026, about 2:55 AM MT): R5 of kit/REQUESTS.md, the kit's parts by their pictures and the face from a committed file
 
 Ordered by the lead (2:21 AM MT; his note of 2:42 AM: the bars are G's, keep PAINT to R5). Holds origin/main
