@@ -15,6 +15,7 @@
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldFlags, WorldKind, WorldPainter } from '../contracts/world';
 import { ASSETS, PACKS, canLoad, loadPack, type LoadedPack } from './sheets/load';
+import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
@@ -169,7 +170,7 @@ export interface WorldDoor {
 
 /**
  * The one call of the app (R8), at boot, before the first level is shown: names the painters of the floor, of
- * the bodies, of the effects and of the rider, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
+ * the bodies and the giants, of the effects and of the rider, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
  * shown, and `leave(level)` at its end. With no pack on disk nothing is registered and the game plays on its
  * stand-ins. Called twice it names the same lines again and loads nothing twice. `packs` is the list of the
  * packs that lie at `base` (the game's: what `npm run art` wrote); a pack that is not on it is never asked for.
@@ -179,6 +180,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installBodies();
   installEffects();
   installRider();
+  installBig();
   const failed: string[] = [];
   const quiet = (pack: string): Promise<boolean> =>
     !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base).catch((e: unknown) => {

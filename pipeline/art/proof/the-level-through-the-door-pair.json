@@ -14,8 +14,8 @@
       "pictures": 0,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
-        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
-        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art"
+        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art",
+        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art"
       ]
     },
     "level": "LA1.1",
@@ -93,8 +93,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 5008711,
-      "sha256": "0cd94006fb3a00cd9ce318a66dde472c5824771a3c9001a0c5bc82bef9fdf247"
+      "bytes": 5008637,
+      "sha256": "e3683581ae883a096fddbe9122f66b8ab1d7ca94bd42cd80c907f07db1518a87"
     }
   },
   "outside": 0,
