@@ -9,7 +9,7 @@
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse), whose deposits would count under the same cap.
 import { atan2, cos, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
 import { at, classOf, classesOf, has, marked, num, standIns, tierNum } from './reads';
@@ -30,15 +30,17 @@ standIns({
 
 /** The word a shot of this hand carries in Hazard.own.hand. */
 const SHOT = 'skirmisher.shot';
-/** The word a Toad's pool carries in Hazard.own.hand, from its reservation to its last live tick. */
+/** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
+const RESERVE = 'skirmisher.reserve';
 const POOL = 'skirmisher.pool';
+const isPool = (h: Hazard): boolean => (h.own['hand'] === POOL || h.own['hand'] === RESERVE) && h.phase !== 'spent';
 
 /** True for the body the Acid Glob's card names (l.261: "LA3 Venom Toad uses Acid Glob and Puddle"). */
 function isToad(ctx: Ctx, e: Enemy): boolean {
   return headingFor(ctx, e, REGULAR, ELITE, [ACID]) === ACID;
 }
 
-/** The land rule's name on a deposit, whichever carrier laid it. */
+/** The land rule's name on a deposit (Hazard.own.deposit), whichever carrier laid it. */
 const DEPOSIT = BILE.split(',')[0]!.trim();
 
 /**
@@ -47,7 +49,7 @@ const DEPOSIT = BILE.split(',')[0]!.trim();
  */
 function poolsInPlay(state: State): number {
   let n = 0;
-  for (const h of state.hazards) if (h.attack === DEPOSIT && h.phase !== 'spent') n += 1;
+  for (const h of state.hazards) if (h.own['deposit'] === DEPOSIT && h.phase !== 'spent') n += 1;
   return n;
 }
 
@@ -58,7 +60,7 @@ function poolsInPlay(state: State): number {
 function heldByPools(state: State): number {
   let n = 0;
   for (const h of state.hazards) {
-    if (h.own['hand'] !== POOL || h.phase === 'spent') continue;
+    if (!isPool(h)) continue;
     const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
     if (!by || keysOf(by).st === 'move') n += 1;
   }
@@ -70,18 +72,19 @@ function heldByPools(state: State): number {
  * fires a glob with a harmless splash instead"), under the land rule's cap. It outlives its Toad once the
  * glob is loosed (l.268).
  * PICK (the contract holds no reservation apart from a hazard, and a spent glob is gone from the list before
- * a hand can see it end): the reservation is a hazard of no size that never goes live and follows its glob's
- * tip, so nothing is drawn and nothing hurts until the glob stops (l.266: "No ground mark for a regular
- * before release"). The warning place of l.268 is the module's budget: not held here.
+ * a hand can see it end): the reservation is a neutral hazard of no size that never goes live and follows
+ * its glob's tip, so nothing is drawn and nothing hurts until the glob stops (l.266: "No ground mark for a
+ * regular before release"); the ring is a hazard of its own, laid when the glob stops. The warning place of
+ * l.268 is the module's budget: not held here.
  */
 function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   if (poolsInPlay(state) >= ctx.data.number('LandRule.LingeringBileCap')) return;
   const cls = classesOf(ACID)[1]!;
   const never = Number.MAX_SAFE_INTEGER;
   addHazard(state, {
-    ownerId: e.id, owner: 'enemies', attack: DEPOSIT, class: cls, phase: 'tell',
+    ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
-    own: { hand: POOL, glob: -1, pending: true, stays: true },
+    own: { hand: RESERVE, deposit: DEPOSIT, glob: -1, effect: 'none', stays: true },
   });
 }
 
@@ -174,7 +177,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
     if (group < 0) {
       group = h.id;
       // "Only the centre glob can reserve and make a puddle" (l.270): the reservation rides the first ray.
-      const pool = state.hazards.find((p) => p.own['hand'] === POOL && p.ownerId === e.id && p.own['glob'] === -1 && p.phase !== 'spent');
+      const pool = state.hazards.find((p) => p.own['hand'] === RESERVE && p.ownerId === e.id && p.own['glob'] === -1 && p.phase !== 'spent');
       if (pool && h.shape.kind === 'capsule') {
         pool.own['glob'] = h.id;
         pool.shape = { kind: 'circle', x: h.shape.x1, y: h.shape.y1, r: 0 };
@@ -192,19 +195,24 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
  * centre glob whose side glob landed): it stops with its group, and its pool is laid where it was.
  */
 function poolsFollow(state: State, ctx: Ctx): void {
-  for (const pool of state.hazards) {
-    if (pool.own['hand'] !== POOL || pool.own['pending'] !== true || pool.phase === 'spent') continue;
-    const id = pool.own['glob'] as number;
-    if (id < 0 || pool.shape.kind !== 'circle') continue;
+  // The list as it stands: the rings are added to it below.
+  for (const held of [...state.hazards]) {
+    if (held.own['hand'] !== RESERVE || held.phase === 'spent') continue;
+    const id = held.own['glob'] as number;
+    if (id < 0 || held.shape.kind !== 'circle') continue;
     const glob = hazardBy(state, id);
     if (glob && glob.phase !== 'spent' && glob.shape.kind === 'capsule') {
-      pool.shape = { kind: 'circle', x: glob.shape.x1, y: glob.shape.y1, r: 0 };
+      held.shape = { kind: 'circle', x: glob.shape.x1, y: glob.shape.y1, r: 0 };
       continue;
     }
-    pool.own['pending'] = false;
-    pool.shape = { kind: 'circle', x: pool.shape.x, y: pool.shape.y, r: num(ACID, 'poolDiameter_L') / 2 };
-    pool.liveAt = state.clock.tick + ctx.ticks(num(ACID, 'poolTell_s'));
-    pool.endAt = pool.liveAt + ctx.ticks(num(ACID, 'poolLive_s'));
+    held.phase = 'spent';
+    const liveAt = state.clock.tick + ctx.ticks(num(ACID, 'poolTell_s'));
+    addHazard(state, {
+      ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
+      shape: { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 },
+      liveAt, endAt: liveAt + ctx.ticks(num(ACID, 'poolLive_s')), once: true, raw: held.raw ?? 0,
+      own: { hand: POOL, deposit: DEPOSIT, stays: true },
+    });
   }
 }
 
@@ -272,7 +280,7 @@ export const skirmisher: Hand = {
       // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
       // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
       // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
-      const inPlay = state.hazards.some((h) => h.ownerId === e.id && (h.own['hand'] === SHOT || h.own['hand'] === POOL) && h.phase !== 'spent');
+      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
       if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state)) {
         startTell(state, ctx, e, host, heading);
         return 'busy';
@@ -302,6 +310,6 @@ export const skirmisher: Hand = {
   leave(state: State, _ctx: Ctx, e: Enemy): void {
     spendOwn(state, e);
     // A Toad that falls in its tell loosed no glob: its reservation goes with it. A loosed glob and its pool stay (l.268).
-    for (const h of state.hazards) if (h.own['hand'] === POOL && h.ownerId === e.id && h.own['glob'] === -1) h.phase = 'spent';
+    for (const h of state.hazards) if (h.own['hand'] === RESERVE && h.ownerId === e.id && h.own['glob'] === -1) h.phase = 'spent';
   },
 };

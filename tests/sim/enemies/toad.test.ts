@@ -16,7 +16,8 @@ const FAN = 'Fan Shot, elite Skirmisher';
 const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
 const BILE = 'Lingering Bile, LA3 Flanker, Skirmisher and Sapper';
 const GLOB = ACID.split(',')[0]!;
-const POOL = BILE.split(',')[0]!;
+/** The land rule's name on a deposit (Hazard.own.deposit), whichever carrier laid it. */
+const DEPOSIT = BILE.split(',')[0]!;
 
 const mid = (): number => (num(BOLT, 'rangeFrom_L') + num(BOLT, 'range_L')) / 2;
 
@@ -28,8 +29,8 @@ function bedWith(form: EnemyForm, name = 'Venom Toad', land = 'LA3'): { bed: Han
 }
 
 /** The pools of the list that a rider could see: a ring of some size. */
-const pools = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.attack === POOL && h.shape.kind === 'circle' && h.shape.r > 0);
-const globs = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.attack === GLOB && h.phase === 'live');
+const pools = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.own['deposit'] === DEPOSIT && h.shape.kind === 'circle' && h.shape.r > 0);
+const globs = (bed: HandBed): Hazard[] => bed.state.hazards.filter((h) => h.attack === GLOB && h.shape.kind === 'capsule' && h.phase === 'live');
 /** Step the rider off the Toad's line once its aim is locked, so that the glob flies its whole reach. */
 const rideOff = (bed: HandBed): void => bed.rider({ x: 0, y: num(BOLT, 'shotReach_L') });
 
@@ -54,7 +55,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(k.st).toBe('tell');
     // The whole tell: nothing of any size and nothing live (l.266, "No ground mark for a regular before release").
     bed.step(ctx.ticks(num(BOLT, 'tell_s')) - 1, () => {
-      for (const h of state.hazards) expect(h.phase === 'tell' && h.shape.kind === 'circle' && h.shape.r === 0, 'no size').toBe(true);
+      for (const h of state.hazards) expect(h.phase === 'tell' && h.own['effect'] === 'none' && h.shape.kind === 'circle' && h.shape.r === 0, 'no size').toBe(true);
     });
     bed.step();
     expect(k.st).toBe('strike');
@@ -85,7 +86,8 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     bed.step();
     expect(bed.touches.length).toBe(1 + 1);
     const graze = bed.touches[1]!;
-    expect([graze.tick, graze.attack, graze.class]).toEqual([pool!.liveAt, POOL, classesOf(ACID)[1]]);
+    expect([graze.tick, graze.id, graze.attack, graze.class]).toEqual([pool!.liveAt, pool!.id, GLOB, classesOf(ACID)[1]]);
+    expect(pool!.own['effect']).toBeUndefined();
     bed.step(ctx.ticks(num(ACID, 'poolLive_s')));
     expect(bed.touches.length).toBe(1 + 1);
     expect(pools(bed)).toEqual([]);
@@ -122,8 +124,8 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     // The deposits of the land rule's other carriers (l.550), far from everything.
     for (let i = 0; i < cap; i++) {
       addHazard(state, {
-        ownerId: -1, owner: 'enemies', attack: POOL, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
-        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier' },
+        ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
+        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', deposit: DEPOSIT },
       });
     }
     const k = keysOf(e);
@@ -143,13 +145,20 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(before).toBe(0);
     for (let i = 0; i < cap - 1; i++) {
       addHazard(again.bed.state, {
-        ownerId: -1, owner: 'enemies', attack: POOL, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
-        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier' },
+        ownerId: -1, owner: 'enemies', attack: DEPOSIT, class: classesOf(ACID)[1]!, phase: 'live', shape: { kind: 'circle', x: far, y: far + i, r: num(ACID, 'poolDiameter_L') / 2 },
+        liveAt: 0, endAt: Number.MAX_SAFE_INTEGER, once: true, raw: 0, own: { hand: 'another.carrier', deposit: DEPOSIT },
       });
     }
+    // Two Toads wind up on the same tick: the first to think takes the last place while it is still pending
+    // (l.265, "covers pending and live deposits"), and the second fires a plain glob.
+    const twin = again.bed.put('LA3', 'Venom Toad', 'regular', { x: 0 - mid(), y: 0 });
     again.bed.step();
+    expect([keysOf(again.e).st, keysOf(twin).st]).toEqual(['tell', 'tell']);
     rideOff(again.bed);
     expect(again.bed.until(() => pools(again.bed).length === cap)).toBe(true);
+    const mine = pools(again.bed).filter((h) => h.ownerId >= 0);
+    expect(mine.map((h) => h.ownerId)).toEqual([again.e.id]);
+    again.bed.step(again.bed.ctx.ticks(num(ACID, 'poolTell_s')), () => expect(pools(again.bed).length).toBe(cap));
   });
 
   it('keeps a loosed glob and its pool when the Toad falls, and drops a reservation whose glob was never loosed', () => {
@@ -178,7 +187,17 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     late.bed.step(pool!.liveAt - late.bed.state.clock.tick);
     if (pool!.shape.kind === 'circle') late.bed.rider({ x: pool!.shape.x, y: pool!.shape.y });
     late.bed.step();
-    expect(late.bed.touches.map((t) => [t.attack, t.class])).toEqual([[POOL, classesOf(ACID)[1]]]);
+    expect(late.bed.touches.map((t) => [t.attack, t.class])).toEqual([[GLOB, classesOf(ACID)[1]]]);
+
+    // Fallen while its ring fills: the warned pool stays and goes live.
+    const last = bedWith('regular');
+    last.bed.step();
+    rideOff(last.bed);
+    expect(last.bed.until(() => pools(last.bed).length > 0)).toBe(true);
+    const [ring] = pools(last.bed);
+    last.bed.kill(last.e);
+    last.bed.step(ring!.liveAt - last.bed.state.clock.tick);
+    expect(pools(last.bed).map((h) => [h.id, h.phase])).toEqual([[ring!.id, 'live']]);
   });
 
   it('holds the Toad\'s place of the Skirmisher cap through the pool\'s last live tick, and the Toad\'s own next tell with it', () => {
@@ -265,6 +284,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     const [glob] = globs(bed);
     expect(glob!.ownerId).toBe(second.id);
     const tied = state.hazards.filter((h) => h.own['glob'] === glob!.id);
+    expect(tied.length).toBe(1);
     expect(tied.map((h) => h.ownerId)).toEqual([second.id]);
     expect(bed.until(() => keysOf(first).st === 'strike')).toBe(true);
     expect(bed.until(() => pools(bed).length === 2)).toBe(true);
