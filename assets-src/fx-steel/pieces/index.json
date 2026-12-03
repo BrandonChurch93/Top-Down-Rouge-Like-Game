@@ -1,0 +1,266 @@
+{
+  "spark-1": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "origin": [
+      263.4,
+      243.3
+    ],
+    "how": "core",
+    "glow": true,
+    "paintBox": [
+      303,
+      325,
+      723,
+      683
+    ]
+  },
+  "spark-2": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "origin": [
+      254.2,
+      243.7
+    ],
+    "how": "core",
+    "glow": true,
+    "paintBox": [
+      313,
+      316,
+      714,
+      684
+    ]
+  },
+  "spark-3": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "origin": [
+      254.0,
+      237.0
+    ],
+    "how": "box",
+    "glow": true,
+    "paintBox": [
+      308,
+      329,
+      717,
+      696
+    ]
+  },
+  "guard-1": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "origin": [
+      266.3,
+      222.0
+    ],
+    "how": "core",
+    "glow": true,
+    "paintBox": [
+      350,
+      381,
+      663,
+      644
+    ]
+  },
+  "guard-2": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "origin": [
+      258.3,
+      233.1
+    ],
+    "how": "core",
+    "glow": true,
+    "paintBox": [
+      366,
+      367,
+      656,
+      641
+    ]
+  },
+  "embers": {
+    "sheet": "original/t1_glow.png",
+    "sha256": "3ce6e873f32e678c56a2df40e0f1b5eca6ed4ad837af366e9133c262d1e05f7b",
+    "cell": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "origin": [
+      245.5,
+      235.5
+    ],
+    "how": "box",
+    "glow": true,
+    "paintBox": [
+      345,
+      339,
+      679,
+      685
+    ]
+  },
+  "dust-1": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      0,
+      0,
+      512,
+      512
+    ],
+    "origin": [
+      250.1,
+      299.2
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      336,
+      361,
+      688,
+      634
+    ]
+  },
+  "dust-2": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      512,
+      0,
+      1024,
+      512
+    ],
+    "origin": [
+      249.4,
+      297.7
+    ],
+    "how": "mass",
+    "glow": false,
+    "paintBox": [
+      280,
+      331,
+      744,
+      632
+    ]
+  },
+  "shards": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      1024,
+      0,
+      1536,
+      512
+    ],
+    "origin": [
+      262.5,
+      271.5
+    ],
+    "how": "box",
+    "glow": false,
+    "paintBox": [
+      324,
+      344,
+      702,
+      680
+    ]
+  },
+  "blood-1": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      0,
+      512,
+      512,
+      1024
+    ],
+    "origin": [
+      114.5,
+      371.0
+    ],
+    "how": "root",
+    "glow": false,
+    "paintBox": [
+      482,
+      200,
+      825,
+      536
+    ]
+  },
+  "blood-2": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      512,
+      512,
+      1024,
+      1024
+    ],
+    "origin": [
+      99.6,
+      371.0
+    ],
+    "how": "root",
+    "glow": false,
+    "paintBox": [
+      481,
+      199,
+      863,
+      533
+    ]
+  },
+  "grit": {
+    "sheet": "original/t1_matter.png",
+    "sha256": "ff650bf83eb0019e12adebf9f65b27eee1ec9bd0616d66992cc9d82c497d984e",
+    "cell": [
+      1024,
+      512,
+      1536,
+      1024
+    ],
+    "origin": [
+      132.2,
+      372.7
+    ],
+    "how": "root",
+    "glow": false,
+    "paintBox": [
+      439,
+      225,
+      831,
+      533
+    ]
+  }
+}
