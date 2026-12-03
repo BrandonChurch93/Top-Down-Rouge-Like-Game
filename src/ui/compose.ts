@@ -20,9 +20,13 @@ export interface Paint { color: number; alpha: number }
  */
 export type { Piece } from './kit-register';
 
+/**
+ * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
+ * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
+ */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -254,7 +258,7 @@ export function controlId(el: LayoutElement, cards: number): string {
 
 /**
  * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a word or a
- * mark shows when its middle is inside. A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
+ * mark shows when its middle is inside, and then only the part of it inside (its `clip`). A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
@@ -279,7 +283,15 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     if (item.kind === 'rect') { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
     const midX = r.x + r.width / 2;
     const midY = r.y + r.height / 2;
-    if ((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width))) kept.push(item);
+    if (!((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
+    // Kept, and past the window on an axis it cuts (lore grown past a pane's foot, a chip's word past its row):
+    // the part in sight goes with it, inside any window that cut it before.
+    if (bottom - top < r.height || right - left < r.width) {
+      const seen = sight(item.clip ?? r, box, y, x);
+      if (seen === null) continue;
+      item.clip = seen;
+    }
+    kept.push(item);
   }
   items.push(...kept);
 }
