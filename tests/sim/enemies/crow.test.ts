@@ -24,7 +24,9 @@ function flockAt(y = 0): { bed: HandBed; flock: Enemy[]; edge: number; far: numb
       const probe = bed.put(LAND, BODY, 'event', { x: 0, y: 0 });
       probe.pos = { x: edge - out - rank * probe.radius * 2, y: y + file * probe.radius * 2 };
       probe.prev = { ...probe.pos };
-      probe.vel = { x: 1, y: 0 };
+      // The heading of its spawn request (contract 3, E1), which the module writes into the body's facing.
+      keysOf(probe).fx = 1;
+      keysOf(probe).fy = 0;
       flock.push(probe);
     }
   }

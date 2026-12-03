@@ -1,15 +1,15 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
-import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { catalogue, enemyCards, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
+import type { AnyShape, DamageClass, EnemyForm, SolidClass, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
-  'shot', 'trace', 'spark', 'burst', 'ring', 'number',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider',
+  'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
@@ -33,6 +33,8 @@ export const FLAG = {
   down: 256,
   /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
   leaving: 1024,
+  /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
+  veteran: 2048,
 } as const satisfies WorldFlags;
 
 /**
@@ -73,6 +75,8 @@ export interface DrawItem {
    */
   speed: number | undefined;
   since: number | undefined;
+  /** kind rider: the tick of his turn before `since` (src/contracts/world.ts, WorldItem.sinceBefore; kit/REQUESTS.md R22). */
+  sinceBefore: number | undefined;
   hitAt: number | undefined;
   deadAt: number | undefined;
   /**
@@ -82,12 +86,38 @@ export interface DrawItem {
   clearedAt: number | undefined;
   /** kind prop: the tick it broke (src/contracts/world.ts, WorldItem.brokenAt). */
   brokenAt: number | undefined;
+  /** kinds hazard, warning and shot: the rules' two ticks of the mark (src/contracts/world.ts, WorldItem.liveAt; kit/REQUESTS.md R29). */
+  liveAt: number | undefined;
+  endAt: number | undefined;
+  /** kind enemy, a living body: what it does now (src/contracts/world.ts, WorldItem.state; kit/REQUESTS.md R7, R19). */
+  state: string | undefined;
+  stateSince: number | undefined;
+  until: number | undefined;
+  card: string | undefined;
+  /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
+  shape: string | undefined;
+  /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
+  lordRing: { x: number; y: number; r: number } | undefined;
+  /**
+   * kind enemy, the scene's own (no field of src/contracts/world.ts; a painter reads `state`, `stateSince`
+   * and `until`): the wind-up a stand-in shows by code. `wind` runs from 0 to -1 through a tell (drawn back,
+   * `windShare`) and from 1 to 0 through a strike (let go); 0 at every other time and on every other kind.
+   * `windX`, `windY`: the locked aim of the attack (Enemy.act.dir).
+   * `windPart`: true on the second item of a winding body, which lays its striking part alone, over the
+   * rider (model.ts); false on the body's own item and on every other kind.
+   */
+  wind: number;
+  windX: number;
+  windY: number;
+  windPart: boolean;
 }
 
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
-    speed: undefined, since: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined,
+    speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, lordRing: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false,
   };
 }
 
@@ -200,6 +230,37 @@ export function bodyLook(body: string): BodyLook {
 }
 
 /** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
+/**
+ * The forms whose stand-in shows a wind-up by code (the lead's order of Dec 3, 2026, 5:17 AM MT, on the
+ * manager's BUILD-24 point 1: a regular and an elite). A giant and a boss lay ground marks and wait for
+ * their painted keys.
+ */
+export const WIND_UP_FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
+
+/**
+ * The share of a tell at which the wound-up pose is reached; it is held from there to the tell's end.
+ * PICK, game-plan/ENEMIES-animation.md l.47 ("reached at 0.8 T and held to T"): the plan settles the number
+ * and src/data does not hold it on this main; a constant here until the data's view carries it.
+ */
+export const WIND_REACHED_SHARE = 0.8;
+
+/**
+ * How far a wind-up has gone, for a stand-in: 0 outside an attack; through a tell from 0 down to -1 (the
+ * wound-up pose, reached at WIND_REACHED_SHARE of the tell and held to its end); at the strike's first
+ * moment 1 (let go: the cut of game-plan/ENEMIES-animation.md l.54, no in-between) and back to 0 by the
+ * strike's end. `at` is the picture's moment in ticks (the tick and the share between two ticks).
+ * PICK, game-plan/ENEMIES-animation.md l.49: the travel into the wound-up pose slows as it arrives ("ease-out",
+ * "the body settles into the loaded pose"); the plan's own curve is a cubic the data does not hold on this
+ * main (DV17 names it `tell_last_key_curve_*`), so the plain ease-out 1 - (1 - u)^2 stands until it does.
+ */
+export function windShare(state: string, since: number, until: number, at: number): number {
+  if (until <= since || (state !== 'tell' && state !== 'strike')) return 0;
+  const u = Math.min(1, Math.max(0, (at - since) / (until - since)));
+  if (state === 'strike') return (1 - u) * (1 - u);
+  const v = Math.min(1, u / WIND_REACHED_SHARE);
+  return v === 0 ? 0 : -(1 - (1 - v) * (1 - v));
+}
+
 export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];
 
 /** The forms of an elite: the bodies that go off at a boss's warning (eliteGoing). */
@@ -230,9 +291,51 @@ export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } 
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
 
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
-export const SOLID_CLASSES = ['small', 'medium', 'long'] as const satisfies readonly SolidClass[];
+export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
+
+let veteranFrom = -1;
+
+/**
+ * The level of a land from which its named elites wear the veteran trim (game-plan/ENEMIES-elites.md l.24:
+ * "Starting on Level 6 of each land, named elites appear in veteran trim"). The number is read off the plan's
+ * own cards: each named elite's card holds a line "Veteran trim from Level N", and they all name one level;
+ * where they do not, or none does, this throws by name. PICK (src/data/ holds no setting of that level, and
+ * the rules know no veteran: the cards' line is the one place the data carries the number).
+ */
+export function veteranFromLevel(): number {
+  if (veteranFrom < 0) {
+    const found = new Set<number>();
+    for (const card of enemyCards) {
+      for (const label of Object.keys(card.fields)) {
+        const m = /^Veteran trim from Level (\d+)/.exec(label);
+        if (m) found.add(Number(m[1]));
+      }
+    }
+    if (found.size !== 1) throw new Error(`The named elites' cards name ${found.size} levels for the veteran trim (the line "Veteran trim from Level N"): the scene needs exactly one`);
+    veteranFrom = [...found][0]!;
+  }
+  return veteranFrom;
+}
+
+/** The kinds of geometry of a weapon's shape (src/sim/contract/types.ts, AnyShape), and its phases (WeaponShape.phase). */
+export const WEAPON_SHAPES = ['circle', 'capsule', 'sector', 'ring', 'box'] as const satisfies readonly AnyShape['kind'][];
+export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies readonly WeaponShape['phase'][];
+
+/**
+ * How long the scene lists a weapon's shape on after it left the rules' list, in seconds of the rules' clock.
+ * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
+ * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
+ * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
+ */
+export const SHAPE_KEPT_S = 0.1;
+
+/**
+ * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the
+ * events bossWarning and ringLocked carry it): a word of the rules' contract, which names it in prose alone.
+ */
+export const LORD_ROLE = 'lord';
 
 /** The four shapes of the contract. */
 export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;
@@ -243,6 +346,25 @@ for (const shape of HAZARD_SHAPES) {
   HAZARD_LOOKS[shape] = {};
   for (const cls of DAMAGE_CLASSES) HAZARD_LOOKS[shape]![cls] = `${shape}.${cls}`;
 }
+
+/**
+ * The look of an entry mark of a boss's call: where one of the called comes in (kit/REQUESTS.md R27). A word
+ * of its own, so that a painter tells it from an event's mark, whose look is its shape.
+ */
+export const WARNING_ENTRY = 'entry';
+
+/** Every look of the row `warning`: the four shapes of an event's mark, and the entry mark. */
+export const WARNING_LOOKS: readonly string[] = [...HAZARD_SHAPES, WARNING_ENTRY];
+
+/**
+ * The order the danger marks are painted in: `mark_draw_order = soonest_on_top`
+ * (game-plan/GAME-PLAN-settings.md l.166: "the one that lands last is painted first, the one that lands
+ * soonest is painted last, on top. Ties keep the order the attacks began in").
+ * PICK (GAME-PLAN-settings.md l.113 names `mark_draw_order` a paint setting whose value stands once, at
+ * l.166, and src/data/ holds no row of that name): the word is written here, by its name, until the data
+ * carries it; the model throws by name on a word it has no rule for.
+ */
+export const MARK_DRAW_ORDER: string = 'soonest_on_top';
 
 /** The look of an event's warning mark: its shape. Throws by name on a shape the contract does not have. */
 export function warningLook(shape: string): HazardShape {

@@ -1,0 +1,98 @@
+"""assets-src/floor-la1/ground.py: the two things of the floor that make.py does not only cut and scale.
+
+quilt   the base tile that repeats by itself. The tool's base does not repeat: its left edge is not its
+        right edge. Its last `overlap` columns are laid over its first `overlap` columns and the two are
+        joined along the line where they differ least (a least-cost path from top to bottom, one column
+        a row, at most one column aside a row); left of the line stand the pixels of the right strip,
+        right of it the pixels of the left strip, and over FEATHER_PX pixels across the line the two are
+        mixed. The same again for the rows, where the line ends in the column it began in, so that the
+        first join is not cut open. Every pixel of the tile but those on the line is a pixel of the
+        original, unmoved against its neighbours; the tile is `overlap` pixels smaller each way.
+wear    the broad worn paths. The tool's picture of worn ground is one even field; each path is a box
+        of it with an alpha written here: full along a bent middle line, falling to nothing at the
+        path's sides, broken into bays and islands by three noises (broad, middle, fine). The noise is
+        numpy's RandomState seeded with the game's seed and the path's number: the same bytes every
+        time. No colour is changed.
+No clock; no random number that is not seeded.
+"""
+import math
+import numpy as np, cv2
+
+FEATHER_PX = 2.0
+# The game's seed (config/showcase.json names it; the lead's word: seed 20261202).
+SEED = 20261202
+
+def _path(cost, cyclic):
+    """The least-cost path through cost[h, m], one column a row, at most one column aside a row.
+    cyclic: it ends within one column of where it began. Returns the column of every row and the mean cost."""
+    h, m = cost.shape
+    def run(start):
+        if start is None: acc = cost[0].copy()
+        else:
+            acc = np.full(m, np.inf); acc[start] = cost[0, start]
+        back = np.zeros((h, m), np.int16)
+        cols = np.arange(m)
+        for y in range(1, h):
+            left = np.concatenate(([np.inf], acc[:-1])); right = np.concatenate((acc[1:], [np.inf]))
+            stack = np.stack([left, acc, right]); k = np.argmin(stack, 0)
+            back[y] = k - 1; acc = stack[k, cols] + cost[y]
+        return acc, back
+    best = None
+    for s in (range(2, m - 2, 3) if cyclic else [None]):
+        acc, back = run(s)
+        if cyclic: e = min((e for e in (s - 1, s, s + 1) if 0 <= e < m), key=lambda i: acc[i])
+        else: e = int(np.argmin(acc))
+        if best is None or acc[e] < best[0]: best = (float(acc[e]), e, back)
+    total, x, back = best
+    out = np.zeros(h, np.int32)
+    for y in range(h - 1, -1, -1):
+        out[y] = x; x = x + int(back[y, x])
+    return out, total / h
+
+def _wrap_cols(img, m, cyclic):
+    """img[h, n, 3] to [h, n - m, 3] that repeats along x, and the join's column in every row."""
+    n = img.shape[1]
+    L = img[:, :m].astype(np.float32); R = img[:, n - m:].astype(np.float32)
+    d = ((L - R) ** 2).sum(2)
+    cost = d + np.roll(d, 1, 1); cost[:, :4] = np.inf; cost[:, -4:] = np.inf
+    s, _ = _path(cost, cyclic)
+    xs = np.arange(m)[None, :]
+    w = np.clip((xs - s[:, None]) / FEATHER_PX + 0.5, 0, 1)[..., None]   # 0: the right strip, 1: the left strip
+    out = img[:, :n - m].astype(np.float32).copy()
+    out[:, :m] = R * (1 - w) + L * w
+    return out, s
+
+def quilt(rgb, overlap):
+    """The tile that repeats by itself (uint8, smaller by `overlap` each way) and its two joins:
+    `cols[y]`, the join's column in row y of the tile, and `rows[x]`, the join's row in column x."""
+    a, cols = _wrap_cols(np.asarray(rgb, dtype=np.float32), overlap, False)
+    b, rows = _wrap_cols(np.transpose(a, (1, 0, 2)), overlap, True)
+    out = np.clip(np.transpose(b, (1, 0, 2)) + 0.5, 0, 255).astype(np.uint8)
+    return out, [int(v) for v in cols[: out.shape[0]]], [int(v) for v in rows]
+
+def _noise(rs, h, w, sigma):
+    n = cv2.GaussianBlur(rs.standard_normal((h, w)).astype(np.float32), (0, 0), sigma)
+    return (n - n.mean()) / n.std()
+
+def wear_alpha(k, w, h, bend, waves, px_per_l, look):
+    """The alpha of worn path number k, w by h pixels: 0 to 1."""
+    rs = np.random.RandomState(SEED + k)
+    x = np.arange(w, dtype=np.float32)[None, :]; y = np.arange(h, dtype=np.float32)[:, None]
+    u = (x - w / 2) / (w / 2)
+    taper = np.sqrt(np.clip(1 - u * u * 1.02, 0, 1))
+    middle = h / 2 + bend * h * 0.5 * np.sin(u * math.pi * waves + k)
+    half = h * 0.5 * (1 - bend) * (0.8 + 0.2 * np.sin(u * math.pi * 1.7 + 2 * k)) * taper
+    g = 1 - np.abs(y - middle) / np.maximum(half, 1e-3)
+    for amount, size_l in look['noises']: g = g + amount * _noise(rs, h, w, size_l * px_per_l)
+    t = np.clip(g / look['soft'], 0, 1)
+    a = t * t * (3 - 2 * t)
+    rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / (look['rim_l'] * px_per_l)
+    return a * np.clip(rim, 0, 1)
+
+def wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, look):
+    """Worn path number k as RGBA uint8: the box of the worn ground `tex` at the shares `at` of the free room, with its alpha."""
+    w, h = round(long_l * px_per_l), round(wide_l * px_per_l)
+    assert w <= tex.shape[1] and h <= tex.shape[0], 'a picture is never scaled up'
+    x0 = round((tex.shape[1] - w) * at[0]); y0 = round((tex.shape[0] - h) * at[1])
+    a = wear_alpha(k, w, h, bend, waves, px_per_l, look)
+    return np.dstack([tex[y0:y0 + h, x0:x0 + w, :3], np.round(a * 255).astype(np.uint8)])

@@ -61,6 +61,7 @@ export type SimEventBody =
    * writes the dealing body's own data id in it: a null here breaks the sound's reader (src/sound/signals.ts
    * l.100, on main d8ad8b5b). When that line takes a null, one line here makes it `DataId | null`. To undo:
    * nothing. (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
+   * Contract 3A2: it is copied from the request's EnemyHit.shockSpent by whoever lands the hit, as `smite` is.
    */
   | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
   /**

@@ -1,0 +1,126 @@
+{
+  "note": "The accounts the screens of src/ui/binders/ show until the save exists (src/app/save/). Every value is a fixture of the composed lists, with its line; none is a number of the game's rules. PICK: research/round7/compose/list/SCREENS-menus.md l.69 (Save A Resume), game-plan/SCREENS-menus.md l.497 (the Save A Resume card), l.492 (Save A's saved wave). Save A's gold kept on Abandon: game-plan/SCREENS-menus.md l.483. The code of Save B: research/round7/compose/list/SCREENS-menus.md l.101, game-plan/SCREENS-menus.md l.547.",
+  "save_a": {
+    "source": "research/round7/compose/list/SCREENS-menus.md l.69: Save A Resume: Borderland Keep, Level 4, saved time 04:30; weapons Greatsword 3, Spiked Flail 2, Fireball 3, Longbow 1, Frost Horn 1, Thunder Bell 1; relics Fletching 2, Barding 1, Grimoire 2, Whetstone 1, two empty slots. l.12 of its moments: wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open.",
+    "wallet": 1997,
+    "open": {
+      "land": "LA1",
+      "level": 4
+    },
+    "run": {
+      "land": "LA1",
+      "level": 4,
+      "clock_s": 270,
+      "at_boss": false,
+      "weapons": [
+        [
+          "greatsword",
+          3
+        ],
+        [
+          "spiked_flail",
+          2
+        ],
+        [
+          "fireball",
+          3
+        ],
+        [
+          "longbow",
+          1
+        ],
+        [
+          "frost_horn",
+          1
+        ],
+        [
+          "thunder_bell",
+          1
+        ]
+      ],
+      "relics": [
+        [
+          "relic_fletching",
+          2
+        ],
+        [
+          "relic_barding",
+          1
+        ],
+        [
+          "relic_grimoire",
+          2
+        ],
+        [
+          "relic_whetstone",
+          1
+        ]
+      ],
+      "kept": 266
+    },
+    "kept_source": "game-plan/SCREENS-menus.md l.483: Abandon pays 'You keep 266 gold' from the checkpoint's exact credited gold and the Balance share; 'do not calculate from that already rounded display' (355). The exact credited gold is not written, so the fixture holds the amount kept, which is the save's to reckon (exact rules G6).",
+    "achievements": {
+      "achievement_dawnbringer": 3,
+      "achievement_rider_of_every_beast": 0,
+      "achievement_unbroken_oath": 0
+    },
+    "granted": [],
+    "achievements_source": "research/round7/compose/list/SCREENS-menus.md l.200: Save A: Dawnbringer 3 of 80, Rider of Every Beast 0 of 9; none done. Unbroken Oath 0 of 8 is the composed file's (src/ui/layouts/codex_achievements/list_save_a_*.json) and the list's l.202. game-plan/SCREENS-menus.md l.492: the sample only uses achievement progress derivable from its cleared levels and lords; a task with no derivable tally shows the mark of no value.",
+    "revealed": [],
+    "made": [],
+    "bought": [],
+    "armoury_source": "game-plan/SCREENS-menus.md l.476: Save A: no singles or found weapons owned or revealed. No evolved form or fusion is named as made (research/round7/compose/list/SCREENS-menus.md l.187: the found weapons are dark entries).",
+    "met": [
+      "enemy_la1_boar_raider",
+      "enemy_la1_gargoyle_hound",
+      "enemy_la1_ogre_knight",
+      "enemy_la1_brigand_crossbowman",
+      "enemy_la1_siege_sapper"
+    ],
+    "slain": {},
+    "bestiary_source": "research/round7/compose/list/SCREENS-menus.md l.193: Save A: header 5 of 176 met. Which five is the composed grid's (src/ui/layouts/codex_bestiary/grid_*.json: its open tiles). l.194: no invented slain tally (game-plan/SCREENS-menus.md l.472, l.484): no body's tally is stated."
+  },
+  "save_b_code": {
+    "source": "research/round7/compose/list/SCREENS-menus.md l.101: The pasted code is Save B: Borderland Keep 9/10, Gold 4,825, Unlocked mounts Destrier, Unlocked weapons Greatsword; save version 1. game-plan/SCREENS-menus.md l.547 (the Import preview's rows).",
+    "version": 1,
+    "furthest": {
+      "land": "LA1",
+      "cleared": 9
+    },
+    "gold": 4825,
+    "mounts": [
+      "mount_destrier"
+    ],
+    "weapons": [
+      "greatsword"
+    ]
+  },
+  "save_b": {
+    "source": "research/round7/compose/list/SCREENS-menus.md l.202: Save B (later Keep): wallet 4,825, Keep Levels 1 to 9 cleared, Pyre Nova and Rune Stones revealed at 400 each; Dawnbringer 9 of 80, Unbroken Oath 0 of 8, Rider of Every Beast 0 of 9. No saved run is named for Save B.",
+    "wallet": 4825,
+    "open": {
+      "land": "LA1",
+      "level": 10
+    },
+    "achievements": {
+      "achievement_dawnbringer": 9,
+      "achievement_rider_of_every_beast": 0,
+      "achievement_unbroken_oath": 0
+    },
+    "granted": [],
+    "revealed": [
+      "pyre_nova",
+      "rune_stones"
+    ],
+    "made": [],
+    "bought": [],
+    "armoury_source": "game-plan/SCREENS-menus.md l.477: Save B: Pyre Nova and Rune Stones revealed and unbought at 400 each. The recipes made (Crimson Oath, Unbroken Charge: game-plan/SCREENS-menus.md l.503) are the composed moments' own (later_reveal_recipe, sections_scrolled), not Save B's baseline.",
+    "met": [],
+    "slain": {},
+    "bestiary_source": "UNKNOWN: no list or plan line states what Save B has met; no Bestiary moment is composed for it."
+  },
+  "new_account": {
+    "source": "game-plan/SCREENS-run.md l.885 (Screen 15): each caption is shown once, the first time its moment is reached; game-plan/GAME-PLAN-exact-rules.md I2. A new account has seen none.",
+    "lessons_seen": []
+  }
+}

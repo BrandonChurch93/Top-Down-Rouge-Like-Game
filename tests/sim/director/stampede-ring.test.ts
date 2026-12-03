@@ -281,6 +281,8 @@ describe('the ring event: no body lands inside the view, wherever the rider stan
     expect(eventBodies(state).length).toBe(0);
     const mark = state.hazards.find((h: Hazard) => h.shape.kind === 'ring')!;
     const gapDir = mark.own['gapDir'] as number;
+    // Contract 3 (H10): the gap stands on the hazard itself too, for the scene.
+    expect([mark.gapDir, mark.gapL]).toEqual([gapDir, settingNumber('ev_ring_gap_L')]);
     const gapL = mark.own['gapL'] as number;
     const landR = mark.own['landR'] as number;
     bed.steps(1);

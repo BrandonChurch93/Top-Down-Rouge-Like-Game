@@ -13,6 +13,8 @@ import {
   resumeSim, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
 import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
+import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
+import type { FillFacts } from './fills';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
 
@@ -399,6 +401,8 @@ export interface Facts {
   landed: number;
   /** The camera at a ring and the pushes at its wall (ring.ts). */
   ring: RingFacts;
+  /** Contract 3's fills as the run showed them (fills.ts). */
+  fills: FillFacts;
 }
 
 function newFacts(): Facts {
@@ -416,6 +420,7 @@ function newFacts(): Facts {
     nested: {},
     landed: 0,
     ring: newRingFacts(),
+    fills: newFillFacts(),
   };
 }
 
@@ -562,6 +567,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  ${tag('field')}: pickups ${list(f.field.pickups)}; quarters ${f.field.quarters}; gold collected ${round(f.field.gold)}, banked ${round(f.field.banked)}; lines: ${list(f.field.lines)}; left on the ground: ${f.field.gemsLeft} gems, ${f.field.coinsLeft} coins`,
     `  calls between modules: ${list(f.nested)}`,
     ringLine(f.ring),
+    fillLine(f.fills),
   ];
 }
 
@@ -855,6 +861,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
   const saves: BedSave[] = [];
   const watch = newWatch(sim.state);
   const ringWatch = newRingWatch();
+  const fillWatch = newFillWatch(sim.state);
   spy.after = (label) => {
     if (label === 'enemies.push') notePushes(facts.ring, ringWatch, sim.state);
   };
@@ -884,6 +891,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     }
     const phaseBefore = state.run.phase;
     const before = { x: state.rider.pos.x, y: state.rider.pos.y };
+    const pickupBefore = state.nextId.pickup;
     let report: StepReport;
     try {
       report = sim.step(inputs);
@@ -897,6 +905,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     note(eventFaults(report.events, state));
     note(creditFaults(report.events, state, watch));
     note(stateFaults(state, report.worldTick, watch, zeros));
+    note(fillFaults(report.events, state, report.worldTick, fillWatch, facts.fills, pickupBefore));
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
