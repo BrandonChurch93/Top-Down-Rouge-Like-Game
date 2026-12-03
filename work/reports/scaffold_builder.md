@@ -1,5 +1,186 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## ADDENDUM 014, the Hierarch's standard: the seat of the signatures' part, Dec 3, 2026
+
+Written Dec 3, 2026, 1:05 PM MT, on the lead's mail of 11:39 AM MT (addendum 014 on main c406e7bc: rules 1
+to 4, 8 and 10 are this seat's, in src/sim/boss/warlord-la8.ts). One of a set of four, all or none: this
+branch; the role's part, agent/boss-2 ef73a657 (rules 5, 7, 9; held here by merge, see "Revs"); the
+enemies agent's part (a guard's walk, wait, facing and outward strike); CONTRACT R73 0f1fc065 on
+origin/agent/integration (`Enemy.post`). No data rev is in it and src/data/MANIFEST.json is not moved.
+
+### Revs
+
+- Code: agent/signs-b 4240d57c, handed in as 9d459d98 (the same with main 470a8a74 merged in) (three files of mine: src/sim/boss/warlord-la8.ts,
+  tests/sim/boss/warlord-la8.test.ts, tests/sim/boss/warlord-la8-fields.test.ts). It holds main d6a3d888,
+  SAVES 10 5594a18d and agent/boss-2 ef73a657 (merged, trailer on the merge).
+- It does NOT hold CONTRACT R73. Decision (what, why, where): origin/agent/integration 0f1fc065 carries 3B,
+  3C, R71 and R74 under R73, whose flips are other owners'; MEASURED on a local branch never pushed, this
+  branch merged with 0f1fc065 has 4 tsc errors, none in a file of mine (src/scenes/level/model.ts l.1232;
+  tests/sim/boss/warlord-ride.ts l.182 and l.187; tests/world/marks/footprints.test.ts l.13). So the post is
+  written here through a stand-in type with the contract's own keys (warlord-la8.ts l.280, l.281), which
+  compiles with and without R73. MEASURED on that local merge: tests/sim/boss/warlord-la8.test.ts,
+  warlord-la8-fields.test.ts, warlord-place.test.ts, tests/sim/contract/r73.test.ts and
+  tests/sim/integration/posts.test.ts, 5 files, 151 passed. The swap to the contract's `EnemyPost` is ready
+  as a patch of 2 files (the stand-in out, the test asking the contract's `postStrays` of every post:
+  115 passed over R73); it goes in as one rev when R73 is on main. No behaviour moves with it.
+
+### What is built, rule by rule, each with its test and its red control
+
+All tests in tests/sim/boss/warlord-la8.test.ts (106 tests) unless named. A red control here is a one-line change of warlord-la8.ts that must turn a test red;
+each was made, run and put back (MEASURED: 66 changes; 63 turn the file red; 3 change nothing a test can
+see and are named at the end).
+
+- RULE 1, one place, found once when the ring locks (`standardPlace` l.445, called in `begin`; `SquareOwn.place`).
+  Tests l.1067 to l.1270: the middle where it passes; the step; the nearest where the middle fails; of two
+  as far the more northern, then the more western; nearest first against a look at the whole net (l.1126);
+  the reach (l.1174); the map's walls at the lock (l.1196); the same ring on the same field, the same place
+  (l.1217); the solids through the field's reader (l.1232). Red controls: the middle not tried first; the
+  farthest of a ring first; the ring not put in order; south before north; east before west; west before
+  north; the west half of the net never laid; the net one ring short; the net half as far; the step a whole
+  L; the place sought again at every call; the role handed no place; the reader asked about nothing; the
+  state's list always; the walls not handed to the search.
+- RULE 2, the test of a place (`standardFits` l.384, `fitsWith` l.389, `gapToSquare` l.359). Tests l.910 to
+  l.1066 (9), among them the same answer as a look at the ground on a net of looks (round props and long
+  solids at every turn). Red controls: the outline may touch the ring's wall; each of the four corners not
+  asked of the wall; the sides' middles in their place; a solid may touch the outline; no solid asked; the
+  square's corners not tried against a solid, each of the four alone and all; the spine's ends not tried; a
+  spine through the square not seen; one end of the spine only; each of the four walls of the map may
+  touch; a far solid skipped with its width forgotten, with the square's corner forgotten, nearer than the
+  width; a long solid skipped by its middle alone.
+- RULE 3 (a guard on every post, a counted passage along every side) follows from rule 2 and is MEASURED on
+  the build's own fields: tests/sim/boss/warlord-la8-fields.test.ts (9 tests; LA8.1, LA8.4, LA8.7, LA8.9,
+  the levels read from the data; 6 seeds by 25 knight places a level; the field's own `solidsNear`, the
+  map's walls, the boss's own `ringSpot`): every place found passes rule 2, is the middle or whole steps
+  off it, is the same asked twice; every post of every side and every corner lies `way_out_clear_L` or more
+  from every solid's edge, the ring's wall and the map's walls. Red controls run against this file: 13, of
+  which 10 turn it red (three single corners of the ring's wall do not show on 150 rings a level; the file
+  above holds them).
+- RULE 4, no place (l.1272 to l.1331, 4 tests): the fight has none; no square, no post, nothing owed through
+  two loops; the Hierarch's body, marks, open time and the role's whole bag are those of the role with no
+  signature, tick for tick; the control: the same field with the props taken from about the middle forms a
+  square. Red controls: no place falls back on the middle; a ring too small still has its middle.
+- RULE 8, the square laid about the place and it stays (l.1333 to l.1474, 7 tests; and l.259). Red controls,
+  12: the call's square, posts, inside, side and live mark about the body; the tick's square, posts,
+  inside, way in, chime's side and chime's live mark about the body; `hierarch.inside_L` measured from the
+  place instead of the body.
+- RULE 10, the guards' part: the seam (l.1476 to the end, 9 tests). Red controls, 11 (10 red): a call
+  writes no post; a tick writes none; the last guard dead and the posts stay; a post never taken off; the
+  square's own object handed out; every post clear; the place turned; the face inward; only the first
+  post; the break leaves the posts for a tick.
+- The three changes no test can see, and why: `0 - shape.r` for `0` where a spine crosses the square (both
+  are under any `way_out_clear_L` above nought); `+ 0` in `outOf` (the unit of the four compass aims holds
+  no nought with a sign: STATED of src/core/math, not proved); a ring of the net two steps wide (the places
+  looked at twice failed the first time: cost only).
+
+### Two tests the addendum changed, none loosened
+
+- l.259, was "centred on the Hierarch: the square goes with it ...": now "addendum 014, rule 8 (it was
+  ...): the square stays where the standard stands; the Hierarch moved off it, every post stands as it
+  stood". The rule turned the assertion round.
+- l.825, "the square, its door and its clock are neutral ...": it compared with the Warlord with no
+  signature; a Warlord with a place walks to it (the role's rule 5), so it now compares with the same
+  Warlord on the same place under a signature of only `begin` and `place`. Every assertion stands.
+
+### PICKs (what, why, file and line)
+
+1. HOW THE NEAREST IS SOUGHT (rule 1 "the Builder's pick, logged with its step"; warlord-la8.ts l.426 to
+   l.444, `standardPlace` l.445, `standardStep` l.419). A net about the ring's middle on the compass axes;
+   THE STEP: the Hierarch's own stride of one tick at Slow, `speed_slow` of `knight_ride_speed_L_s` over
+   the rules' ticks a second (0.03 L today, read, not typed). Nearest first; of two as far the more
+   northern; of those the more western. The order is reckoned in whole steps, so no rounding of a length
+   decides it. Why that step: a place nearer than one stride of the body that walks to it could not be told
+   from it on the ground. Cost: ground that passes only between the net's places is not found (rule 4 then).
+   To undo: another length in `standardStep`.
+2. THE NET IS TAKEN RING BY RING OUTWARD (l.456 to l.483). MEASURED: sorting the whole net cost 31 to 37 ms
+   at the lock; ring by ring a found place costs about 1 ms at the median, 11 ms at the 99th of a hundred,
+   20 ms at most, and a ring with no place 12 to 14 ms (vitest, this machine; once a fight). The same places
+   as the sorted net on 8,000 locks (MEASURED before the old search was taken out).
+3. HOW FAR THE NET REACHES (l.440 to l.444): the farthest a square can stand, straight out along an axis
+   with its two outer corners `way_out_clear_L` inside the wall.
+4. THE SOLIDS ASKED (`solidsIn` l.495): the field's `solidsNear` about the ring's middle as far as the wall
+   where the field has it, else the state's list; the map's walls from `state.field.bounds`.
+5. THE ASTROLABE IN A FIGHT WITH NO PLACE (l.566): it swings and turns nothing. Rule 4 names no fate for it;
+   the Warlord's own fight must not differ by a signature that lays no square.
+6. THE GUARDS' SEAM (l.273 to l.298, `laySeam` l.288): see below.
+
+### The guards' seam, as agreed
+
+With the enemies agent, by mail: my offer sent 12:05 PM MT; its yes, stamped by it "12:14 PM MT", was
+RECEIVED 12:08 PM MT by the system's clock (my mail to the mapper of 12:09 PM MT said "agreed at 12:14 PM
+MT": that was its typed stamp, not a time I read; set right here). The lead ordered the form of the
+contract agent as R73 (12:10 PM MT); R73 0f1fc065 was mailed 12:36 PM MT.
+`Enemy.post?: { x, y, face: Vec, clear: boolean }`: the place of the post, the outward step of its side as
+one of the four exact compass values (never a nought with a sign), and whether it is clear of the knight
+(`hierarch.post_clear_L`). Written by this file on each living guard that a post of a standing square
+names, on the call's tick and on every tick; deleted on the tick the square breaks, when a guard has no
+post (a seventh guard), and when the last guard is dead. This file moves no guard and reads none but
+whether it lives. boss.move runs after enemies.move (contract/steps.ts, step 6), so the enemies read a
+post one tick after it is written. A post is free of solids by rule 2; other guards, the Hierarch and the
+knight are not counted. The contract's bed (tests/sim/integration/posts.ts) holds that only a function of
+the boss writes a post and that each is whole: nothing here writes inside a spawn.
+
+### Rule 11, what this seat can measure (the first and the fourth)
+
+MEASURED on the build's own fields with a scratch script (not committed): 5,000 locks a level, 100 seeds by
+50 knight places, the places SAMPLED evenly over the ground and not ridden (so these are counts of the
+fields, not of fights; the riders' rides are the measure of a fight).
+
+| level | field | the middle passes | a nearer place | none |
+|---|---|---|---|---|
+| LA8.1 | Open Field | 2,929 | 2,071 | 0 |
+| LA8.4 | Open Field | 2,870 | 2,127 | 3 |
+| LA8.7 | Open Field | 2,955 | 2,043 | 2 |
+| LA8.9 | Walled Courtyard | 2,658 | 2,302 | 40 |
+
+- FIRST. On the open fields the middle fails on about 41 of 100 locks (the addendum's model: 27). Where it
+  fails the place lies 0.92 L from the middle at the mean, 0.75 L at the median, 1.98 L at the 90th of a
+  hundred, 3.09 L at most. None: 5 of 15,000 on the open fields.
+- LA8.9: the place lies 1.30 L off at the mean, 1.24 L median, 2.43 L at the 90th, 3.09 L at most.
+- FOURTH. The least gap from a post's point to a solid's edge, the ring's wall or a wall of the map:
+  1.1600 L, which is `way_out_clear_L` as rule 2 gives it. Less the widest guard's body
+  (`enemy_heavy_body_radius_L`), the narrowest passage beside a guard on its post is about 0.82 L (DERIVED
+  from the two values, not measured in a ride).
+- The second and third measures (the walk's seconds, the share of health, breaks a fight, squares formed
+  with the knight inside) are the riders' and the role's.
+
+### Findings that are not this seat's to cure
+
+1. LA8.9, THE RING REACHES OVER THE COURTYARD'S WALL. The ring's own spot (src/sim/boss/index.ts,
+   `ringSpot`, `lockSpot`; its doc says "OWED (addendum 007, rule 5, the walled fields)") slides off props
+   only and reads no wall of the map. MEASURED on the sampled places: in 2,591 of 5,000 the ring's circle
+   crosses a wall of the courtyard (`courtyard_size_L`). The standard's place still keeps `way_out_clear_L`
+   from the map's walls (rule 2, tested); the 40 rings with no place are rings whose middle lies at or past
+   a wall. A ride's knight may not reach such places; the riders' rides say how often.
+2. src/sim/boss/roles.ts builds `warlord(frame, [strikeTheStandard()])` alone: `breakTheSquare` is handed
+   to no role (the second boss agent's finding, told to the lead 12:10 PM MT). Until that file hands it
+   over, none of this plays in a ride and the bed sees no post.
+3. NO PLACE, the lines owed to the manager through the lead (rule 4: the level, the seed, the field; the
+   ring's middle beside each). All from sampled knight places:
+   LA8.4 seed 20522534, ring (-56.57, 11.16), Open Field; LA8.4 seed 20823456, rings (-38.41, 57.09) and
+   (-39.29, 50.37); LA8.7 seed 20625484, ring (-36.53, 26.50); LA8.7 seed 21005596, ring (-21.71, -50.57);
+   LA8.9 (40 in all), among them seeds 20269131 (-12.51, 16.70), 20300807 (-16.79, -12.70), 20340402
+   (-18.58, -14.95), 20356240 (-12.66, -16.79), 20411673 (-12.41, -16.79).
+   In a ride such a fight is read from the fight's own bag: `squareOwn(fight).place` is null from the lock
+   on (exported, warlord-la8.ts l.139). No event is laid for it and no sheet prints it yet: whose line it
+   is (the riders' sheet or the bed) is not ruled; NOT built.
+
+### Counts (each labeled)
+
+- MEASURED on 4240d57c (the code's sha; before main 470a8a74 was merged in), whole `nice -n 15 npm test`,
+  12:38 PM to 12:59 PM MT, other agents' runs on the machine beside it: plan-values check and tsc passed;
+  vitest 597 files: 596 passed, 1 FAILED; 9,221 tests passed, 1 failed, 47 skipped, 14 todo. The one failure:
+  tests/ui/carry.test.ts, "the carry writes nothing under pipeline/compose/ ...", `Test timed out in
+  120000ms`. Not a file of mine and nothing of mine is read by it. MEASURED after the run, the same file
+  alone on the same tree: 1 file passed, 8 passed, 2 skipped, that test in 6.4 s. So the whole run was not
+  green on this machine, by a time-out under load; I state it as it is, and the trial in a fresh clone is
+  the judge.
+- MEASURED on 9d459d98 (4240d57c merged with main 470a8a74, T32 landed; no file of mine changed by the
+  merge): `npx tsc --noEmit` exit 0; `nice -n 15 npx vitest run tests/sim/boss/ tests/core/ tests/capture/
+  tests/app/ tests/tools/ tests/no-clock.test.ts tests/engine-math.test.ts`: 179 files passed, 0 failed,
+  3,165 passed, 11 skipped, 10 todo (1:00 PM to 1:02 PM MT); `npm run build` exit 0.
+- NOT RUN: a whole `npm test` on 9d459d98.
+- The red controls: MEASURED on the code of 4240d57c, each change made, the file run, the change put back.
+
 ## SAVES 10 on main d6a3d888: the guard at the write, Dec 3, 2026
 
 Written Dec 3, 2026, 11:51 AM MT, on the lead's mail of 11:14 AM MT ("Name the guard that stops the write if
