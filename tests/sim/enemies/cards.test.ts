@@ -2,10 +2,15 @@
 // and no tell starts inside arrival_grace_s of coming on screen (ENEMIES-behaviours.md l.78, l.90, l.127,
 // l.139; ENEMIES-elites.md l.32 to l.44; BALANCE-feel.md l.399).
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { enemyAttack, enemyAttackHas, enemyAttackNumber, settingNumber, views } from '../../../src/data/index';
+import type { EnemyAttackMeasure } from '../../../src/data/index';
 import type { Enemy } from '../../../src/sim/contract/index';
+import { bodyDef } from '../../../src/sim/enemies/index';
 import { attacking, bodiesOf, cardOf, first, hazardsOf, isLane, makeBed, nearOf } from './driver';
 import type { Bed } from './driver';
+
+/** Degrees in half a turn: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
 
 interface Seen {
   attack: string;
@@ -161,5 +166,53 @@ describe('the attack cards as machines', () => {
     const e = bed.put(b.body, 'regular', { x: rider.x + nearOf(cardOf('Hook')), y: rider.y });
     const run = watch(bed, e, settingNumber('arrival_grace_s') + first(cardOf('Hook'), 'Tell', 's'));
     expect(run.seen[0]?.made).toBe(e.onScreenTick + bed.ctx.ticks(settingNumber('arrival_grace_s')));
+  });
+});
+
+describe('the cards as the machine reads them', () => {
+  const probe = makeBed();
+  const data = probe.data;
+  const bodies = bodiesOf(probe);
+  /** Degrees to radians: a half turn is Math.PI, and a whole turn the degrees the unit names. */
+  const radians = (deg: number): number => (deg / HALF_TURN_DEG) * Math.PI;
+
+  it('every card of the first land is read by the names of the data (enemyAttackNumber), none by place', () => {
+    const read = new Set<string>();
+    for (const b of bodies) {
+      const def = bodyDef(data, b.body, b.form);
+      for (const card of def.cards) {
+        const heading = views.enemyAttacks.order.find((h) => h.startsWith(`${card.name},`));
+        expect(heading, card.name).toBeDefined();
+        read.add(heading!);
+        const n = (name: EnemyAttackMeasure): number => enemyAttackNumber(heading!, name);
+        expect(card.rangeL).toBe(n('range_L'));
+        expect(card.cooldownS).toBe(n('cooldown_s'));
+        expect(card.tellS).toBe(n('tell_s'));
+        expect(card.strikeS).toBe(n('strike_s'));
+        expect(card.recoveryS).toBe(n('recovery_s'));
+        expect(card.reachL).toBe(n('reach_L'));
+        expect(card.pair).toBe(n('cuts') > 1);
+        expect(card.minL).toBe(enemyAttackHas(heading!, 'rangeFrom_L') ? n('rangeFrom_L') : 0);
+        if (enemyAttackHas(heading!, 'cone_deg')) {
+          expect(card.kind).toBe('cone');
+          expect(card.halfAngle).toBeCloseTo(radians(n('cone_deg')) / 2);
+        }
+        if (enemyAttackHas(heading!, 'laneWidth_L')) {
+          expect(card.kind).toBe('lane');
+          expect(card.widthL).toBe(n('laneWidth_L'));
+        }
+        if (enemyAttackHas(heading!, 'secondFanTurn_deg')) expect(card.turn).toBeCloseTo(radians(n('secondFanTurn_deg')));
+        if (enemyAttackHas(heading!, 'CaptainRallyDuration_s')) {
+          expect(card.kind).toBe('rally');
+          expect(card.rallyS).toBe(n('CaptainRallyDuration_s'));
+        }
+        const word = enemyAttack(heading!).strikeClass;
+        if (word !== null) expect(card.class).toBe(word);
+        if (enemyAttackHas(heading!, 'GuardArc_deg')) expect(def.guardHalf).toBeCloseTo(radians(n('GuardArc_deg')) / 2);
+        else expect(def.guardHalf).toBe(0);
+      }
+    }
+    // Every card the data names is some body's.
+    expect([...read].sort()).toEqual([...views.enemyAttacks.order].sort());
   });
 });

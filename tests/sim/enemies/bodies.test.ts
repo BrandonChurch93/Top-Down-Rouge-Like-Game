@@ -3,7 +3,7 @@
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { sharedStatus } from '../../../src/sim/contract/index';
+import { killKind, sharedStatus } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent } from '../../../src/sim/contract/index';
 import { baseHp } from '../../../src/sim/director/index';
 import { pastEdge } from '../../../src/sim/enemies/index';
@@ -173,7 +173,8 @@ describe('a hit, a kill, a removal', () => {
     expect(bed.calls.chests.length).toBe(0);
     const sent = of(bed, 'enemyKilled');
     expect(sent.length).toBe(1);
-    expect(sent[0]).toMatchObject({ id: e.id, body: e.body, form: 'regular', weapon: bed.state.meta.start.loadout.starter, credit: true });
+    expect(sent[0]).toMatchObject({ id: e.id, body: e.body, form: 'regular', weapon: bed.state.meta.start.loadout.starter, credit: true, helper: false });
+    expect(killKind(sent[0]!)).toBe('kill');
     // A second kill of the same body does nothing.
     enemies.kill(bed.state, bed.ctx, e.id, null);
     expect(bed.state.stats.kills).toBe(1);
@@ -195,7 +196,9 @@ describe('a hit, a kill, a removal', () => {
     bed.events.push(...bed.ctx.takeEvents());
     expect(bed.calls.drops.length).toBe(0);
     expect(bed.calls.chests.length).toBe(0);
-    expect(of(bed, 'enemyKilled')[0]).toMatchObject({ id: e.id, form: 'helper', credit: true });
+    expect(of(bed, 'enemyKilled')[0]).toMatchObject({ id: e.id, form: 'helper', credit: true, helper: true });
+    expect(killKind(of(bed, 'enemyKilled')[0]!)).toBe('helperKill');
+    expect(bed.state.departed[0]).toMatchObject({ enemyId: e.id, credit: true, helper: true });
     expect(bed.state.stats.kills).toBe(1);
   });
 
