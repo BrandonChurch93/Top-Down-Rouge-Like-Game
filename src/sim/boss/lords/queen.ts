@@ -14,7 +14,7 @@
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
 import { cos } from '../../../core/math';
-import { attackCard } from '../../../data/index';
+import { attackCard, proseNumber } from '../../../data/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { callCard, classOf, nameOf } from './cards';
@@ -22,7 +22,7 @@ import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, sinkProp
 import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall } from './geometry';
-import { QUARTER, base, say, tellSeconds } from './late';
+import { QUARTER, base, curveOf, say, tellSeconds } from './late';
 import { PLACE, countWord, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -378,10 +378,16 @@ function silverFootfall(code: string, heading: string): LordCard {
   // DV16): the tell holds the card's own count of keys or the count its length asks, whichever is more; the
   // last key stands at its named share of the tell and the others evenly before it, the first at the tell's
   // start. LORD 7 rev 1 said "no line names a key's time"; that was wrong, these lines do.
-  // STAND-IN, one thing the rules cannot read by name on this main: the curve between keys (l.49; the data
-  // names it from DV17 on, row R23). Until it lands the curve is the plain cubic that starts and ends at rest
-  // (arithmetic alone, no number of the game).
-  const ease = (s: number): number => s * s * (3 - 2 * s);
+  // The curve is the plan's own between keys (ENEMIES-animation.md l.49, "Between keys each moving layer
+  // travels with `ease-in-out`"), its two handles by name from the data's view of the plan's words (DV17,
+  // row R23). Her step ends on the fourth key of five, not on the last, so it is not l.49's other curve
+  // ("the travel into the last key").
+  const ease = curveOf(
+    proseNumber('tell_key_curve_x1'),
+    proseNumber('tell_key_curve_y1'),
+    proseNumber('tell_key_curve_x2'),
+    proseNumber('tell_key_curve_y2'),
+  );
   /** The share of the tell at which a key of the wind-up stands, the keys counted from one. */
   const keyAt = (c: CardCtx, key: number, tellS: number): number => {
     const number = c.ctx.data.number;

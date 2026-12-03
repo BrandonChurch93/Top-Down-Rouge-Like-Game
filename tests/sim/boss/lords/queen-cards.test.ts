@@ -2,6 +2,8 @@
 // warning to its strike and its recovery (game-plan/ENEMIES-lords.md l.562 to l.648). What a test expects is
 // the plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside,
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that queen.ts names.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
@@ -11,7 +13,7 @@ import { curveOf } from '../../../../src/sim/boss/lords/late';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
-import { take, takeWords } from './plan-lords';
+import { NUM, ROOT, take, takeWords } from './plan-lords';
 
 const SECTION = 'Gloaming Glade: The Gloaming Queen';
 const G1 = 'G1. Thorn Courtesy, The Gloaming Queen';
@@ -628,8 +630,29 @@ describe('G6 Thorn Through Glass', () => {
 });
 
 describe('G7 Silver Footfall', () => {
-  /** The plain cubic that starts and ends at rest (queen.ts, STAND-IN for ENEMIES-animation.md l.49's curve). */
-  const ease = (s: number): number => s * s * (3 - 2 * s);
+  // The plan's curve between keys, read a second way: the two handles from the plan's own line (not from the
+  // data's names, which queen.ts reads) and the curve walked point by point (not by late.ts's halvings).
+  const curveLine = readFileSync(join(ROOT, 'game-plan/ENEMIES-animation.md'), 'utf8')
+    .split('\n')
+    .find((l) => l.startsWith('- Between keys each moving layer travels with `ease-in-out`'));
+  const handles = new RegExp(`\`ease-in-out\`, cubic-bezier\\(${NUM}, ${NUM}, ${NUM}, ${NUM}\\)`).exec(curveLine ?? '');
+  if (!handles) throw new Error('game-plan/ENEMIES-animation.md names no curve between the keys of a tell');
+  const [x1, y1, x2, y2] = handles.slice(1).map(Number) as [number, number, number, number];
+  /** The curve's points from its start to its end, close together (a count of the test's, none of the game). */
+  const POINTS = 1 << 12;
+  const walked = Array.from({ length: POINTS + 1 }, (_, i) => {
+    const u = i / POINTS;
+    const v = 1 - u;
+    return { t: 3 * v * v * u * x1 + 3 * v * u * u * x2 + u * u * u, share: 3 * v * v * u * y1 + 3 * v * u * u * y2 + u * u * u };
+  });
+  const ease = (s: number): number => {
+    if (s <= 0) return 0;
+    if (s >= 1) return 1;
+    const i = walked.findIndex((p) => p.t >= s);
+    const a = walked[i - 1]!;
+    const b = walked[i]!;
+    return a.share + ((b.share - a.share) * (s - a.t)) / (b.t - a.t);
+  };
   const [far, r, aside] = take(G7, 'When', 'up to NUM L toward the locked rider along a straight visible path; shorten to nearest legal stop\\. Lock a NUM L radius disk at the actual endpoint before moving\\. Two harmless copies track parallel at fixed NUM L left and right offsets');
   const [tellR, tellS] = take(G7, 'Tell', '^One real NUM L Landing ring, NUM s');
   const [strikeS, from, holdS] = take(G7, 'Strike', '^NUM s, Heavy once from NUM s\\. .* If followed by G1 the disk itself remains live until NUM s after strike end');
