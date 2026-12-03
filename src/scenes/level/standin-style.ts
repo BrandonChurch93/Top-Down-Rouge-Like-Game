@@ -39,7 +39,6 @@ export const COLOUR = {
   strike: { Graze: 0xfff1b8, Hit: 0xffd08a, Heavy: 0xffa070, Crushing: 0xff6b6b },
   shot: 0xfff7d6,
   arena: 0xb04cff,
-  arenaOpen: 0x8d7aa8,
   // Things on the ground.
   gem: [0x4fd1ff, 0x53e07a, 0xff5fa8],
   gemEdgeFallback: 0x141018,
@@ -79,6 +78,8 @@ export const ALPHA = {
   tellGrow: 0.35,
   strike: 0.75,
   arena: 0.85,
+  /** The ring's band at its whole strength; in the boss's warning it is drawn at a third of it (ENEMIES-bosses.md l.78). */
+  arenaBand: 0.6,
   halo: 0.5,
   trace: 0.6,
   tuft: 0.8,
@@ -134,6 +135,20 @@ export const RATIO = {
   numberRise: 2,
   /** The dark rim round a body's mass, as a share of the body's radius. */
   rim: 0.2,
+  /**
+   * The ring's band, outside its wall, in widths of the wall's line; and the strength of the band in the
+   * boss's warning, as a share of its whole. PICK, both (game-plan/BALANCE-feel.md l.132, "a 0.40 L outer
+   * stake/wall band"; game-plan/ENEMIES-bosses.md l.78, "the band at a third of its strength"): the data
+   * holds neither number on main yet, so the band is a stand-in's width (0.36 L at the boss's ring) and the
+   * third is the plan's word written as a fraction. They become the data's boss_arena_band_L and
+   * boss_arena_warning_band_strength_share (agent/data-views bc27e6cd) once those names are on main.
+   */
+  arenaBand: 4,
+  arenaBandWarning: 1 / 3,
+  /** The width of a digit's stroke, as a share of the digit's height. */
+  digitStroke: 0.16,
+  /** The steps a floored line's width is rounded up to, so that few shapes are made. */
+  lineSteps: 32,
   /** The ground ring under the rider, as a share of the mount's half length. */
   riderMark: 1.25,
   /** A warning lane's edge line, and its chevrons' step and size, as shares of the lane's half width. */
@@ -144,3 +159,9 @@ export const RATIO = {
 
 /** The ground's pattern repeats at this many L. A number of the stand-in's look alone. */
 export const GROUND_TILE_L = 4;
+
+/**
+ * The width of the line of each ring shape, as a share of its radius: the stand-in's look. The table reads
+ * them to hold a line at the floor of the screen (kinds.ts, lineFloorPt).
+ */
+export const LINE_SHARE = { edge: 0.14, edgeThin: 0.05, arena: 0.015 } as const;

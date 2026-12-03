@@ -1,4 +1,5 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
+import { partnerLine } from '../card-lines';
 import type { Slot, State } from '../../sim/contract/index';
 import { NO_VALUE, bindHud, byKey, clockText, count, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
@@ -89,7 +90,12 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
         else k.vars = { rank: slot.rank };
       } else if (/ damage dealt$/.test(k.name)) setText(k, count(state.stats.damageByWeapon[slot.item] ?? 0));
       else if (/ rank marks$/.test(k.name)) setPips(kids(k), slot.rank);
-      else if (/ partner$/.test(k.name)) k.hidden = true; // STAND-IN (ui.card-lines): the partner line is the cards module's to tell
+      else if (/ partner$/.test(k.name)) {
+        // The partner line of the build (SCREENS-run.md l.764): the same words as a card's. An evolved or fused
+        // weapon has taken its partner: the line is not shown again.
+        const partner = slot.form === undefined || slot.form === 'base' ? partnerLine(isWeapon ? 'weapon' : 'relic', slot.item) : null;
+        if (partner === null) k.hidden = true; else { k.text_key = partner.key; k.vars = partner.vars; }
+      }
     }
     return row;
   });
