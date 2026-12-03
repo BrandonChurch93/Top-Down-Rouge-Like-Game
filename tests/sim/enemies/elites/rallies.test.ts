@@ -5,9 +5,10 @@
 // names and the bodies it does not.
 import { describe, expect, it } from 'vitest';
 import type { Enemy } from '../../../../src/sim/contract/index';
-import { proseNumber } from '../../../../src/data/index';
+import { enemyCards, proseNumber, rosters } from '../../../../src/data/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hostOf } from '../../../../src/sim/enemies/index';
+import { childClass } from '../../../../src/sim/enemies/splitter';
 import { hazardsOf, makeBed } from '../driver';
 import { gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
@@ -83,9 +84,15 @@ const CASES: Case[] = [
   },
   {
     heading: 'Pack Snarl, Alpha Dire Wolf', line: 119,
-    // "walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)".
+    // "walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)": the brackets are the card's list
+    // (the manager's BUILD-31, item 7a: "Pack Snarl links Briar Thrall, Dire Wolf and Briarling and no other").
+    // The Briarling is no body of the catalogue, it is a Bramble Pod's child: its tests are below the cases.
     yes: [['Briar Thrall', 'Walk'], ['Dire Wolf', 'Run']],
-    no: [['Barkskin Treant', 'Slow', 'a slow body'], ['Boar Raider', 'Walk', 'a walker of another land'], ['Gargoyle Hound', 'Run', 'a runner of another land']],
+    no: [
+      ['Barkskin Treant', 'Slow', 'a slow body'], ['Boar Raider', 'Walk', 'a walker of another land'], ['Gargoyle Hound', 'Run', 'a runner of another land'],
+      ['Thorn Archer', 'Walk', 'a walker of the Weald the brackets do not name'], ['Coven Hexer', 'Walk', 'a walker of the Weald the brackets do not name'],
+      ['Bramble Pod', 'Walk', 'the whole Pod, a walker of the Weald: the brackets name its child'],
+    ],
   },
   {
     heading: 'Solar Standard, Sun-Priestess', line: 272,
@@ -161,6 +168,120 @@ describe('whom each rally links: the gait and the land its When line names', () 
     expect(bed.links.length).toBe(2);
     expect(bed.links[1]!.targets).toEqual([comer.id]);
     expect(bed.links.some((l) => others.some((o) => l.targets.includes(o.id)))).toBe(false);
+  });
+});
+
+// The manager's BUILD-31, item 7a: "Pack Snarl links Briar Thrall, Dire Wolf and Briarling and no other."
+// The grounds: the bracket is the card's list (l.119), and it names a child (ENEMIES-rosters.md l.198, "splits
+// into 3 Briarling children on death"), which the shared rally leaves out (ENEMIES-behaviours.md l.414).
+describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets and no other', () => {
+  const SNARL = 'Pack Snarl, Alpha Dire Wolf';
+  const POD = 'Bramble Pod';
+  const card = all.find((c) => c.heading === SNARL)!;
+  const when = enemyCards.find((c) => c.heading === SNARL)!.fields['When']!.raw;
+  const pod = rosters.find((l) => l.code === idByName(POD).land)!.bodies.find((b) => b.name === POD)!;
+
+  it('the card\'s list is the bracket of its When line in the data, name for name', () => {
+    const names = card.rally!.who.names;
+    expect(names).not.toBeNull();
+    expect(when).toContain(`(${names!.join(', ')})`);
+    // No other rally's line holds a bracket of names.
+    for (const c of all.filter((x) => x.rally !== null && x.heading !== SNARL)) expect(c.rally!.who.names, c.heading).toBeNull();
+  });
+
+  it('two of the three are bodies of the Weald\'s roster; the third is the child the Pod\'s own lines name', () => {
+    const names = card.rally!.who.names!;
+    const land = rosters.find((l) => l.code === idByName(POD).land)!;
+    const child = names.filter((n) => !land.bodies.some((b) => b.name === n));
+    expect(child.length).toBe(1);
+    expect(Object.values(pod.lines).some((l) => l.raw.includes(`${child[0]} children`))).toBe(true);
+  });
+
+  /** A Bramble Pod's child as the module puts it down: the Pod's body, the id of the Pod it broke from, the class of a child. */
+  const briarling = (bed: EliteBed, x: number, y: number): Enemy => {
+    const o = bed.named(POD, x, y);
+    o.parent = o.id + bed.state.enemies.length;
+    o.hpClass = childClass(bed.state, bed.ctx);
+    return o;
+  };
+
+  it('a child\'s class is not the Pod\'s own, and the bed lays a named body with its roster\'s class', () => {
+    const bed = makeEliteBed(card.elite);
+    const own = pod.fields['Stats']!.classes!['health']!.class;
+    expect(own).not.toBe(childClass(bed.state, bed.ctx));
+    expect(bed.named(POD, 0, 0).hpClass).toBe(own);
+  });
+
+  // "excludes ... children" (l.42); "pets or children" (ENEMIES-behaviours.md l.414): the child the Snarl names
+  // is linked by no rally whose line does not name it.
+  it('the Captain\'s Rally, whose line names a walker of any land, does not begin for a Briarling alone; for the whole Pod it does', () => {
+    const child = laid(CAPTAIN, []);
+    const reach = child.bed.cards[child.at]!.rally!.reach;
+    briarling(child.bed, half(reach), half(half(reach)));
+    expect(staysShut(child.bed, child.at)).toBe(true);
+    const whole = laid(CAPTAIN, [POD]);
+    runOut(whole.bed, start(whole.bed, CAPTAIN));
+    expect(whole.bed.links.flatMap((l) => l.targets)).toEqual([whole.bodies[0]!.id]);
+  });
+
+  it('links a Briarling: a Bramble Pod\'s child', () => {
+    const { bed } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    const child = briarling(bed, half(reach), half(half(reach)));
+    runOut(bed, start(bed, SNARL));
+    expect(bed.links.flatMap((l) => l.targets)).toEqual([child.id]);
+  });
+
+  it('a Pod that came of another body and holds its own class is no Briarling', () => {
+    const { bed, at } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    const whole = bed.named(POD, half(reach), half(half(reach)));
+    whole.parent = whole.id + bed.state.enemies.length;
+    expect(staysShut(bed, at)).toBe(true);
+  });
+
+  it('a child of a body whose lines name no Briarling is none: a Briar Thrall of a child\'s class is linked as a Briar Thrall, a Thorn Archer of one is not', () => {
+    const { bed } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    const thrall = bed.named('Briar Thrall', half(reach), half(half(reach)));
+    const archer = bed.named('Thorn Archer', half(half(reach)), -half(half(reach)));
+    for (const o of [thrall, archer]) {
+      o.parent = o.id + bed.state.enemies.length;
+      o.hpClass = childClass(bed.state, bed.ctx);
+    }
+    runOut(bed, start(bed, SNARL));
+    expect(bed.links.flatMap((l) => l.targets)).toEqual([thrall.id]);
+  });
+
+  it('in the real module: a child the module\'s own spawnChild puts down is linked and goes at Run, one class up; the whole Pod beside it is not', () => {
+    const cards = all.filter((c) => c.elite === card.elite);
+    const at = cards.indexOf(card);
+    const far = Math.max(...cards.filter((c) => eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far + far, y: rider.y });
+    const side = half(card.rally!.reach);
+    const whole = bed.put(idByName(POD).id, 'regular', { x: e.pos.x + half(side), y: e.pos.y + side });
+    const host = hostOf(bed.state, bed.ctx);
+    const child = host.spawnChild(idByName(POD).id, { x: e.pos.x + half(side), y: e.pos.y - side }, null, { hpClass: childClass(bed.state, bed.ctx), of: whole.id });
+    expect(child).not.toBeNull();
+    const stride = (o: Enemy, gait: 'Walk' | 'Run'): number => host.stride(o, gait) / o.slowMult;
+    const walk = stride(child!, 'Walk');
+    const run = stride(whole, 'Run');
+    expect(walk).toBeLessThan(run);
+    const isLinked = (o: Enemy): boolean => typeof o.ai['rallyUntil'] === 'number' && (o.ai['rallyUntil'] as number) > bed.state.clock.tick;
+    let linked = 0;
+    let other = 0;
+    bed.step(cards.reduce((sum, c) => sum + c.cooldown, 0), () => {
+      const bag = e.ai['elite'] as { cds?: number[] } | undefined;
+      if (bag?.cds && linked === 0) bag.cds = bag.cds.map((cd, i) => (i === at ? Math.min(cd, bed.state.clock.tick) : NEVER));
+      if (!whole.gone && isLinked(whole)) other += 1;
+      if (child!.gone || !isLinked(child!)) return;
+      linked += 1;
+      expect(stride(child!, 'Walk'), 'Walk to Run').toBe(run);
+    });
+    expect(linked, 'the child was linked on some tick').toBeGreaterThan(0);
+    expect(other, 'the whole Pod was never linked').toBe(0);
   });
 });
 
