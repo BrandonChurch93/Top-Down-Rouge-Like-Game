@@ -1,5 +1,46 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 10:52 AM MT. ENEMIES 14b: the plan's lines as cited made right; the whole run on it
+
+The lead's word of 10:31 AM MT (the whole `npm test` and the build before ENEMIES 14 is listed; "one line with
+the plan's file and line for the cap, quoted: your l.524 ... is an empty line in my copy"). On ENEMIES 14
+d14b3d24. Comments and three test titles alone; no line of code moved. MANIFEST not moved.
+
+**The cap's line**: game-plan/ENEMIES-behaviours.md l.523: "Levels 1 to 3 use a cap of one across the land,
+including pending reservations and visible instances". My l.524 was wrong by one (l.524 is empty).
+
+**What it holds**
+
+- Every `l.524` of my files is now l.523 (landrule.ts, skirmisher.ts, toad.test.ts, lingering-bile.test.ts,
+  briar-snags.test.ts, cinder-fall.test.ts).
+- Two comments quoted words the plan does not hold ("For casts that create several marks, the cap counts the
+  cast": landrule.ts at ruleInPlay, frame.ts at Host.cast). They now quote l.523 as it stands: "A cast with
+  multiple rays or a file with several bodies counts as one instance". One more ("killed before release" as
+  Briar Snags' l.544, landrule.ts at snagsWhereShotsEnd) is gone: the phrase is the Sapper's (l.287).
+- Lines made right where the quoted words stand on another line (checked by a script that looks each quoted
+  phrase up in the plan file): Briar Snags' Changes is l.546 (was l.544; the card is l.537 to l.546), Cinder
+  Fall's Changes is l.590 (was l.588; the card is l.581 to l.590), the Toad's Recovery l.269 and Changes
+  l.272 (were l.268, l.270), the Sapper's Strike l.283 (was l.285), Fae Glamour's l.595 and l.597 (were
+  l.593, l.595), the caps' table l.525.
+
+**MEASURED** (on this tree; whole runs niced, the layouts' blobs fetched first)
+
+- `npm test` whole: exit 0. plan-values check passed; tsc passed; vitest 579 files passed, 0 failed;
+  8,965 tests passed, 0 failed, 47 skipped, 14 todo; 959 s.
+- `npm run build`: exit 0 (dist/ holds 2,708 files).
+- The focused and riding counts of ENEMIES 14 below were measured on d14b3d24, before these comment changes.
+
+**NOT DONE**
+
+- The same script finds cited lines off by one or two in older hands of mine, not touched here: banner.ts
+  (l.412 for l.414, l.416 for l.418, l.427 for l.429), charger.ts (l.207 for l.208, l.219 for l.220),
+  flier.ts (l.451 for l.453), plunderer.ts (l.490 for l.492, l.498 for l.500), summoner.ts (l.364, l.367,
+  l.375, l.386, l.389, l.397, each two short). A rev of comments alone, after ENEMIES 15.
+- L1's note of 10:42 AM MT: a Single Bolt that meets a ridge's crest (Barrier.stopsShots, l.564) is not
+  stopped by skirmisher.ts; mine, after contract 3B.
+- BUILD-30, 2 (b) (grounded bodies' movement and ground rushes against a standing `solid` hazard, l.564):
+  nothing built; it waits for 3B's sha. My three readers of a hazard's effect are named to the contract agent.
+
 ## Dec 3, 2026, 10:30 AM MT. ENEMIES 14: Lingering Bile's two other carriers (LA3), and the Toad's pool under the rule's shared cap and placement
 
 The lead's word of 9:26 and 9:30 AM MT ("You keep the frame and Lingering Bile"; "each rule its own rev with
@@ -13,7 +54,7 @@ its M9 row played in the real module and its rule-offs red"). On ENEMIES 13 3e81
     sequence, and none with the cap full ("without the place, use the plain parent effect"). The claim is a
     neutral hazard of no size that never goes live (`own.hand` `landrule.bile.claim`, `own.rule`,
     `own.claim: true`), as the Toad's reservation is: the rule's count (ruleInPlay) holds it from that tick
-    (l.524, "including pending reservations"). It carries no `own.stays`: it goes with a body that falls in
+    (l.523, "including pending reservations"). It carries no `own.stays`: it goes with a body that falls in
     its attack ("interrupted attacks never deposit"; a Sapper killed before its live blast, l.557).
   - `leaveBile(state, ctx, host, e, at, after, blocked)`: the claim becomes the ring through layRule (the
     cap, the site, the land's place passed on from the body, the way out, the rest of the site): a Landing
@@ -32,9 +73,9 @@ its M9 row played in the real module and its rule-offs red"). On ENEMIES 13 3e81
   Fuse never calls it.
 - src/sim/enemies/skirmisher.ts (the Venom Toad, l.263 to l.272): its reservation and its pool now carry
   `own.rule` (was `own.deposit`, a key no other file read), so the three carriers are one count; the cap is
-  ruleCap (one across the land through the early levels, l.524; the Toad read the setting alone before:
+  ruleCap (one across the land through the early levels, l.523; the Toad read the setting alone before:
   a CHANGE of the game at levels 1 to 3 of LA3: two Toads' pools at once are now one). The pool is laid
-  only on a free site (siteFree) and rests its site after (restSite), as l.519 and l.524 say of every rule.
+  only on a free site (siteFree) and rests its site after (restSite), as l.519 and l.523 say of every rule.
 - tests/sim/enemies/lingering-bile.test.ts (new, 18 tests, the real module); toad.test.ts (11 to 14 tests:
   the cap test at an early and at a later level, the site's rest, no pool over another rule's footprint);
   m9.test.ts: the row 'Lingering Bile' (a regular Marsh Leech, rides 'Cut-in', the real module).

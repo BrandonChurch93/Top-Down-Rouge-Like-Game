@@ -1,6 +1,6 @@
 // The Sapper (game-plan/ENEMIES-behaviours.md l.274 to l.309): a body that runs at the rider, roots itself
 // when close and goes off. Its cards: Lit Fuse (the regular), Deep Fuse (the elite) and Dead Fuse (either,
-// killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's. NOT BUILT: "Solid walls stop the hit" (l.285): no solid of the field stops a
+// killed before its live blast). The LA3 Bloat Corpse's Lingering Bile (l.548) is landrule.ts's. NOT BUILT: "Solid walls stop the hit" (l.283): no solid of the field stops a
 // danger mark (BALANCE-feel.md l.326, the contract's Solid).
 import { addHazard } from '../contract/index';
 import type { Ctx, DamageClass, Enemy, JsonObject, State, Vec } from '../contract/index';
@@ -55,7 +55,7 @@ function mayArm(state: State, ctx: Ctx, e: Enemy): boolean {
 
 /**
  * The blast lands on the bodies in its disk on its first tick.
- * PICK (ENEMIES-behaviours.md l.285, "0.12 s inside radius 1.35 L, Heavy to rider and enemies"; "S1 ... on the
+ * PICK (ENEMIES-behaviours.md l.283, "0.12 s inside radius 1.35 L, Heavy to rider and enemies"; "S1 ... on the
  * exact impact frame"): the rider is hurt through the hazard for the strike's whole time; the other bodies
  * are tested once, on the impact tick, each by its own hurt circle.
  */

@@ -21,7 +21,7 @@ const GLOB = ACID.split(',')[0]!;
 /** The land rule's name on a deposit (Hazard.own.rule), whichever carrier laid it. */
 const DEPOSIT = BILE.split(',')[0]!;
 
-/** The level the rule's own cap holds from (l.524: before it the cap is one across the land), read where landrule.ts reads it. */
+/** The level the rule's own cap holds from (l.523: before it the cap is one across the land), read where landrule.ts reads it. */
 const laterLevel = (): number => eliteAttackNumber('Triple Briar Lunge, Alpha Dire Wolf', 'snagCapLaterFromLevel');
 const atLevel = (bed: HandBed, level: number): void => {
   bed.state.meta.level = { ...bed.state.meta.level, level };
@@ -90,7 +90,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     // "No rider damage during the puddle tell" (l.266): the rider stands in the ring for the whole fill.
     bed.step(pool!.liveAt - lockedAt - 1);
     expect(bed.touches.length).toBe(1);
-    // "Graze once to the first eligible rider overlap" (l.267), on the tick it goes live, and never again.
+    // "Graze once to the first eligible rider overlap" (l.268), on the tick it goes live, and never again.
     bed.step();
     expect(bed.touches.length).toBe(1 + 1);
     const graze = bed.touches[1]!;
@@ -124,7 +124,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(bed.touches).toEqual([]);
   });
 
-  it('rests the pool\'s site from its live window\'s end, as every land rule\'s (l.524)', () => {
+  it('rests the pool\'s site from its live window\'s end, as every land rule\'s (l.523)', () => {
     const { bed, e } = bedWith('regular');
     const { state, ctx } = bed;
     bed.step();
@@ -161,7 +161,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(state.hazards.filter((h) => h.own['rule'] === DEPOSIT)).toEqual([]);
   });
 
-  // The cap of the level (l.524: one across the land through the early levels, the rule's own setting from
+  // The cap of the level (l.523: one across the land through the early levels, the rule's own setting from
   // the level the data names), read as the module reads it.
   for (const later of [false, true]) {
     it(`fires a plain glob and lays no pool when the land rule's cap is full (${later ? 'the rule\'s own cap' : 'an early level\'s cap of one'})`, () => {
@@ -224,7 +224,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(early.bed.state.hazards).toEqual([]);
     early.bed.step(early.bed.ctx.ticks(num(BOLT, 'tell_s') + num(BOLT, 'shotTravel_s') + num(ACID, 'poolTell_s')), () => expect(early.bed.state.hazards).toEqual([]));
 
-    // Fallen after the release: "Shooter death does not cancel a warned released glob or a warned pool" (l.268).
+    // Fallen after the release: "Shooter death does not cancel a warned released glob or a warned pool" (l.269).
     const late = bedWith('regular');
     const k = keysOf(late.e);
     late.bed.step();
@@ -324,7 +324,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     const bed = makeHandBed([skirmisher]);
     const { state, ctx } = bed;
     bed.rider({ x: 0, y: 0 });
-    // Where the rule's own cap holds (l.524): at an early level the land has one pool.
+    // Where the rule's own cap holds (l.523): at an early level the land has one pool.
     atLevel(bed, laterLevel());
     expect(ruleCap(state, ctx, 'LandRule.LingeringBileCap')).toBeGreaterThan(1);
     const first = bed.put('LA3', 'Venom Toad', 'regular', { x: mid(), y: 0 });
@@ -363,7 +363,7 @@ describe('Acid Glob and Puddle, LA3 Venom Toad', () => {
     expect(bed.until(() => k.st === 'strike')).toBe(true);
     expect(globs(bed).length).toBe(num(FAN, 'rays'));
     expect(bed.until(() => globs(bed).length === 0)).toBe(true);
-    // "only the centre glob can reserve and make a puddle" (l.270): one ring, on the locked centre line.
+    // "only the centre glob can reserve and make a puddle" (l.272): one ring, on the locked centre line.
     const made = pools(bed);
     expect(made.length).toBe(1);
     if (made[0]!.shape.kind === 'circle') {

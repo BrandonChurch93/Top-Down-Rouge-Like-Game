@@ -5,7 +5,7 @@
 // are not built: a body whose card they are plays the plain card of its form.
 // NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); "clipped
 // against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
-// (l.268); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
+// (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
@@ -36,12 +36,12 @@ function isToad(ctx: Ctx, e: Enemy): boolean {
 /**
  * The land rule's name on a deposit and on a reservation (Hazard.own.rule), whichever carrier laid it: the
  * rule's count (ruleInPlay) is of all three (l.265: the cap "covers pending and live deposits from all three
- * carriers"), under the cap of the level (ruleCap; l.524, "Levels 1 to 3 use a cap of one across the land").
+ * carriers"), under the cap of the level (ruleCap; l.523, "Levels 1 to 3 use a cap of one across the land").
  */
 const DEPOSIT = BILE_RULE;
 
 /**
- * The places of the Skirmisher cap that pools hold for bodies that stand in no attack (l.268: "Reserve the
+ * The places of the Skirmisher cap that pools hold for bodies that stand in no attack (l.269: "Reserve the
  * original Skirmisher and warning place through the last live damage if there is a pool").
  */
 function heldByPools(state: State): number {
@@ -175,7 +175,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
-      // "Shooter death does not cancel a warned released glob" (l.268).
+      // "Shooter death does not cancel a warned released glob" (l.269).
       own: { hand: SHOT, vx: dir.x * step, vy: dir.y * step, group: -1, rays: dirs.length, stays: toad },
     });
     if (group < 0) {
@@ -197,7 +197,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
  * The pools that wait for a glob (l.266, l.267): "At wall, rider impact or maximum range stop and begin the
  * pool tell": a ring of the pool's size where the glob was last, filling for its tell, then live for its
  * window, "Graze once to the first eligible rider overlap". Until then the mark follows its glob's tip.
- * PICK (ENEMIES-behaviours.md l.270, "The fan as a group still deals at most one Hit", names no end for a
+ * PICK (ENEMIES-behaviours.md l.272, "The fan as a group still deals at most one Hit", names no end for a
  * centre glob whose side glob landed): it stops with its group, and its pool is laid where it was.
  * Keep a way out (l.39): the pool is a warning of its own, asked for where the glob stopped, before its ring;
  * with none there is no pool (l.265, "it fires a glob with a harmless splash instead").
@@ -218,7 +218,7 @@ function poolsFollow(state: State, ctx: Ctx, host: Host): void {
     const endAt = liveAt + ctx.ticks(num(ACID, 'poolLive_s'));
     const pool: AnyShape = { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 };
     // The shared placement (l.519): no pool over another rule's footprint, a site at rest or a mark in its
-    // tell; then the rest of its own site from its live window's end (l.524).
+    // tell; then the rest of its own site from its live window's end (l.523).
     if (!siteFree(state, pool)) continue;
     if (!hasRoom(host, null, [{ shape: pool, from: liveAt, to: endAt }])) continue;
     const ring = addHazard(state, {
@@ -310,7 +310,7 @@ export const skirmisher: Hand = {
     const from = num(heading, 'rangeFrom_L');
     const to = num(heading, 'range_L');
     // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
-    // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
+    // PICK (ENEMIES-behaviours.md l.269, "Reserve the original Skirmisher and warning place through the
     // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
     // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
     const able = (): boolean => {
