@@ -655,4 +655,51 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
       said.mockRestore();
     }
   });
+
+  it('a palette word of the sink that the plan\'s table does not hold paints the setting\'s own and is said once', () => {
+    const said = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const own = paintNumbers(undefined, settingWord('danger_mark_palette'));
+      expect(paintNumbers(undefined, 'no such palette').palette).toEqual(own.palette);
+      expect(paintNumbers(undefined, 'no such palette').palette).toEqual(own.palette);
+      expect(said).toHaveBeenCalledTimes(1);
+      const sink = { ...recorder(1 / 32).sink, markPalette: 'no such palette' } as WorldSink;
+      expect(() => hazard(item('hazard', { ...geometry, look: 'circle.Heavy', form: 'tell' }), sink)).not.toThrow();
+    } finally {
+      said.mockRestore();
+    }
+  });
+});
+
+// The lead's mail of Dec 3, 2026, 7:55 AM MT (BUILD-28 2d): a swept shot's line is "as wide as the disk, round
+// at both ends, half a disk past the length and half a disk behind the origin"; the charge's lane of the
+// approved FX6-3 stays square. The item tells the two apart by the kind of its printed footprint (seam.ts).
+describe('the ends of a lane by the kind of its printed footprint', () => {
+  const lane = item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, x: 0, y: 0, x2: 4, y2: 0, size: 0.5 });
+  const marked = (mark: string): WorldItem => ({ ...lane, mark }) as WorldItem;
+
+  it('no word, `none`, `lane` and `stampede` are square; every other kind is the capsule, round at both ends', () => {
+    expect(cardOf(lane)).toMatchObject({ kind: 'lane', square: true });
+    for (const mark of ['lane', 'stampede', 'none']) expect(cardOf(marked(mark))).toMatchObject({ square: true });
+    for (const mark of ['boltLine', 'fissure', 'clamp', 'cone', 'ring']) expect(cardOf(marked(mark))).toMatchObject({ square: false });
+  });
+
+  it('a round line is as wide as the disk and reaches half a disk past each end, and no corner of the square is painted', () => {
+    const n = paintNumbers();
+    const grow = n.outsetL;
+    const r = lane.size + grow;
+    const round = recorder(1 / 32);
+    hazard(marked('boltLine'), round.sink);
+    const square = recorder(1 / 32);
+    hazard(lane, square.sink);
+    // on the axis, just inside half a disk past the far end and behind the origin: painted
+    expect(count(round.parts, 4 + r * 0.9, 0)).toBeGreaterThan(0);
+    expect(count(round.parts, -r * 0.9, 0)).toBeGreaterThan(0);
+    // beside the axis at the line's own half width: painted along the length
+    expect(count(round.parts, 2, r * 0.9)).toBeGreaterThan(0);
+    // the square's corner, beyond the round end: painted on the square lane, not on the round line
+    expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
+    expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
+    expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
+  });
 });

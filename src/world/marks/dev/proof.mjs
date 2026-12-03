@@ -3,6 +3,7 @@
 //
 //   node src/world/marks/dev/proof.mjs --replay <file> --ride "<whose ride, on which main>" [--level LA1.1]
 //        [--out assets-src/marks/proof] [--work out/work/marks-proof] [--fresh] [--field <step>:<x>,<y>,<w>,<h>]
+//        [--swept <x>,<y>,<w>,<h>]
 //
 // 1. ticks.mjs plays the replay headless and lists the steps at which each mark of the level is on the ground.
 // 2. still.mjs takes the stills at those steps: the marks on the painted floor (the game's own page), the
@@ -17,6 +18,10 @@
 //    --field: a number and a health mark of the field, the stand-in page at the left and the game's own at
 //    the right, the box of the wide window handed (picked by eye in a still of the ride), at the same size
 //    and at 300%.
+//    --swept: the lane at half its tell as main paints it (square ends) at the left and, at the right, the
+//    same lane with the footprint's word `boltLine` on it (install-swept.ts: round at both ends, a swept
+//    shot's line), the box of the wide window handed, at the same size and at 300%. Each still is the only
+//    one of its page, so that the field's numbers stand alike in the two.
 // 5. The level's land's pair of the contrast screen (screens.json beside this file; `npm run mark-floor --
 //    --check` measures it) is the lane at half its tell, marked and bare: its two stills are put under
 //    tests/world/marks/screens/ and its row of the list names them.
@@ -118,6 +123,18 @@ if (fieldAsk) {
   stills([Number(fieldAsk[1])], [], '', true);
   stills([Number(fieldAsk[1])], ['--painted'], '-painted', true);
 }
+// A swept shot's line (--swept <x>,<y>,<w>,<h>): the lane's middle step, alone on its page, as main paints it
+// and with the footprint's word `boltLine`.
+const sweptAsk = typeof a.swept === 'string' ? /^\d+,\d+,\d+,\d+$/.exec(a.swept) : null;
+if (typeof a.swept === 'string' && !sweptAsk) throw new Error('marks proof: --swept <x>,<y>,<w>,<h>');
+const sweptStill = (look) => join(work, 'swept', `marks-s${steps.lane[1]}-wide-${look}-plain.png`);
+if (sweptAsk) {
+  for (const look of ['painted', 'swept']) {
+    if (!fresh && existsSync(sweptStill(look))) continue;
+    run('node', [`${DEV}/still.mjs`, '--replay', a.replay, '--steps', String(steps.lane[1]), `--${look}`, '--interface', 'off', '--out', `${workRel}/swept`]);
+    if (!existsSync(sweptStill(look))) throw new Error(`marks proof: still.mjs did not write ${sweptStill(look)}`);
+  }
+}
 stills([steps.lane[1]], ['--painted'], '-painted', false, WINDOWS);
 stills(shown, ['--painted'], '-painted', false);
 const CLIP_S = 5;
@@ -203,6 +220,11 @@ if (fieldAsk) {
   const sheetOfField = join(work, 'field.png');
   process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'field', '--out', sheetOfField, '--box', fieldAsk[2], still(fs, 'wide', '', true), p(fs)]));
   keep(sheetOfField, `pair field number and health mark stand-in left and the game's own painted right ${of} step ${fs} same size above and 300 per cent under`);
+}
+if (sweptAsk) {
+  const sheetOfSwept = join(work, 'swept.png');
+  process.stdout.write(run('python3', [`${DEV}/sheet.py`, 'field', '--out', sheetOfSwept, '--box', sweptAsk[0], sweptStill('painted'), sweptStill('swept')]));
+  keep(sheetOfSwept, `pair Breaker Charge lane square as main paints it left and the same lane as the footprint boltLine round at both ends right ${of} step ${steps.lane[1]} same size above and 300 per cent under`);
 }
 const shownSize = sizeOf(still(steps.lane[1], 'wide', '-painted', false));
 keep(clip, `clip ${of} Breaker Charge tell from its start at step ${lane.from} to its strike ${CLIP_S} seconds`, shownSize, 'mp4');

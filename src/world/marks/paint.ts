@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
-import { sinkOf } from './seam';
+import { markOf, sinkOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -60,13 +60,29 @@ export function widths(n: PaintNumbers, pointL: number | undefined, danger = tru
   };
 }
 
+/**
+ * The printed footprints whose lane has square ends: the charge's lane of the approved FX6-3 and the
+ * Stampede's of FX6-5 (numbers.ts, SQUARE_LANES: "the picture wins"). Every other capsule that names its
+ * footprint is the capsule itself, round at both ends: the manager's word of a swept shot's line (the lead's
+ * mail of Dec 3, 2026, 7:55 AM MT, BUILD-28 2d: "as wide as the disk, round at both ends, half a disk past
+ * the length and half a disk behind the origin").
+ * PICK (that mail; references/approved/ FX6-3 and FX6-5), ruled by the lead's mail of 7:59 AM MT, point 3:
+ * square for these two kinds and for an item that names no footprint (every lane of main today: nothing
+ * changes until the scene writes the word); round for every other kind.
+ * PICK (src/sim/contract/types.ts l.653, "`kind` 'none' says no mark at all"): `none` is no word, so square.
+ */
+const SQUARE_MARKS: readonly MarkKind[] = ['lane', 'stampede', 'none'];
+function squareEnded(mark: string | undefined): boolean {
+  return mark === undefined || (SQUARE_MARKS as readonly string[]).includes(mark);
+}
+
 /** The card of a look this file has a case for, or null. */
 function known(it: WorldItem): Card | null {
   const dot = it.look.indexOf('.');
   const shape = dot < 0 ? it.look : it.look.slice(0, dot);
   switch (shape) {
     case 'circle': return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
-    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes };
+    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes && squareEnded(markOf(it)) };
     case 'sector': return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc };
     case 'ring':
       // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
