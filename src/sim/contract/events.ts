@@ -18,8 +18,14 @@ export type SimEventBody =
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
    * clearing at a boss warning, the far removal, helpers removed with their boss, the level's end.
+   * `helper` (revision 1, the manager's ruling): the body was a boss's or a lord's helper. The three kinds
+   * (KillKind of types.ts; read them with killKind(event) of state.ts): a true kill counts everywhere; a
+   * helper's kill counts for on-kill effects and the run's raw kills, not for lifetime kills, the Bestiary
+   * or progress achievements, and pays no XP, gold or chest (LR1); a removal counts for nothing. A boss's
+   * kill-equivalent event (boss_kill_proc_every_share) sends no enemyKilled: it is a kill in no tally.
+   * Optional in revision 1 (killKind reads the form when it is absent); the sender sets it from the form.
    */
-  | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; pos: Vec }
+  | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; pos: Vec }
   | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
   | { type: 'riderHealed'; amount: number; source: string }
   | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec }

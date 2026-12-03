@@ -54,7 +54,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | 2 | clocks | the loop: `clock.tick`, `clock.wave` (held while `clock.held` is not `none`, or a warning waits in `due.bossWarning`), `clock.minute` |
 | 3 | schedule | the loop writes `state.due`; `field.quarter` for each quarter mark reached |
 | 4 | director | `director.spawn` (reads `due.elites`, `due.minuteChanged`) |
-| 5 | riderMoves | `rider.move` |
+| 5 | riderMoves | `rider.move`. While `state.boss.ring` is locked the rider is held inside it here, by `rider.move` (ruled Dec 2, 2026; the boss's stand-in in `boss.move` goes when the rider holds him) |
 | 6 | enemiesMove | `enemies.move`, then `boss.move` |
 | 7 | weapons | `weapons.fire` |
 | 8 | clear | if `clock.held` is `cleared`: `field.beginClear`; steps 10 to 14 do not run |
@@ -173,7 +173,7 @@ One commit, `The contract, revision 1`. Additive: each new call is an optional m
 | 7 | `ChestOverlay.stage` takes `reveal`; `HandOverlay.landedAt?` (where a landed Hold went) | `types.ts` |
 | 8 | `Hazard.raw?`: the damage before armour; the rider reads it first (wired), then the older `own.raw`, then the class's damage | `types.ts` |
 | 9 | `Shape`: `dir` and `halfAngle` in radians, `dir = atan2(y, x)` | `types.ts` (words) |
-| 10 | `enemyKilled.credit`: true for every kill the rider earned, a boss and a boss-owned body included; false only for a removal | `events.ts` (words) |
+| 10 | The kill's credit has three kinds (`KillKind`, read with `killKind(event or departure)`): `enemyKilled.credit` with `enemyKilled.helper?` and `Departure.helper`. The paragraph under this table | `events.ts`, `types.ts`, `state.ts` |
 | 11 | From the bed: a body's id is the catalogue's; `enemyHit` is sent by `enemies.damage` and `boss.damage`, one a landed hit, never by the weapons; minus zero | `types.ts`, `events.ts`, `modules.ts` (words) |
 | 12 | `State.departed`, `Departure`, `noteDeparture(state, enemy, credit, weapon)`: a death read across a tick; the loop drops an older record in step 2 | `types.ts`, `state.ts`, `src/sim/loop/sim.ts` |
 | 13 | A boss's kill effects (`boss_kill_proc_every_share`): ONE count. The weapons count the shares from the health they take off the boss, as the Censer and the Curse do; the boss keeps no count of its own | this page (words) |
@@ -183,13 +183,23 @@ One commit, `The contract, revision 1`. Additive: each new call is an optional m
 | 17 | A hit on a gone or untargetable body is turned away in `enemies.damage`, for the boss's bodies too: one place | `modules.ts` (words) |
 | - | `CheckpointWhy` takes `discovery` and `runnerExit` (exact-rules H2); `VIEW_UNITS_PER_L` moved to `inputs.ts`; Save and leave ends nothing | `types.ts`, `inputs.ts`, this page |
 
+**The kill's credit (the manager's ruling of Dec 2, 2026, 7:08 PM MT; `GAME-PLAN-exact-rules.md` l.99, G4; `BALANCE-build.md` l.200 and l.213).** The kill's credit has three kinds, not two.
+
+- A true kill counts everywhere. `credit: true`, not a helper: `killKind` gives `kill`.
+- A boss's or a lord's helper that the rider kills counts for on-kill effects and for the run's raw kills (`stats.kills`), and not for lifetime kills, the Bestiary or progress achievements; by LR1 it pays no XP, gold or chest. `credit: true`, `helper: true`: `helperKill`.
+- A removal counts for nothing. `credit: false`: `removal` (the field clearing at a warning, the far removal, a withdrawal, helpers faded with their boss, the level's end).
+- A boss's kill-equivalent event (`boss_kill_proc_every_share`) sets off kill effects under the same caps and is a kill in no tally: it sends no `enemyKilled` and leaves no `Departure`.
+
+`helper` stands beside `credit` on the event `enemyKilled` and on a `Departure`. `noteDeparture` fills it from the body: its form is `helper`, whichever module owns it (a boss's helper is spawned through `enemies.spawn` with `form: 'helper'`, so the owner is not the mark). PICK: on the event it is optional in revision 1, and `killKind` reads the form when it is absent, so the kind is right before the sender fills it. Whoever tallies (the field's receipt, the save's lifetime kills, the Bestiary, the achievements) asks `killKind` and nothing else.
+
 What each owner fills (nothing breaks until he does: the call is skipped):
 
 | Owner | His |
 |---|---|
 | B, rider | The Rise again's push through `enemies.push?.(...)` in place of his own loop, once D has filled it. (`weapons.block`, `boss.rest` and `Hazard.raw` are wired.) |
+| B, rider | the rider held inside a locked ring by `rider.move` (step 5) |
 | B, field | `hitProp`; the Phial through `weapons.freeze?.(...)` for each body in its reach; at the clear credit what `chests.payUnopened` gives through the multipliers, once (16) |
 | C, weapons | `block` (his `blockHit` of `weapons/index.ts`); `freeze` (his own `freeze()`, the hard body's slow); `field.hitProp?.(...)` where a hit's shape reaches a prop; the Blight Curse reads `state.departed` (records of the tick before, `credit` true) in place of inferring a death; he keeps the one count of (13) |
-| D, enemies | `push`; `noteDeparture` in `kill` (credit true), in `remove` and the far removal (credit false); `Hazard.raw` on every hazard he makes; `enemyKilled.credit` as (10) says |
+| D, enemies | `push`; `noteDeparture` in `kill` (credit true), in `remove` and the far removal (credit false); `helper: e.form === 'helper'` on his `enemyKilled`; `Hazard.raw` on every hazard he makes; `enemyKilled.credit` as (10) says |
 | J, boss | `rest` as (14) says; `noteDeparture` for a body of his own that dies (credit true) and for helpers removed with their boss (credit false); `Hazard.raw` on his hazards; his `own.killProcs` goes away (13); the `runnerExit` checkpoint is the Runner's owner's |
 | E, cards and chests | `HandOverlay.landedAt` at the opening of a hand; the `reveal` stage of a chest and its Skip; the odds of a `war` chest (`warChestOdds()`); `payUnopened` credits nothing itself (16) |
