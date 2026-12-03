@@ -14,6 +14,8 @@ Since KIT 5 (Dec 3, 2026, by the lead's mail of 8:09 AM MT): the kit's screens a
 
 Since Dec 3, 2026, 8:56 AM MT (the lead's order, on the screens' painter's finding): two names are taken ahead of their screens, `well.art.chosen` and `well.art.locked`, the chosen and the locked tile of every grid (the last two rows of the table of Where the pictures come from). Why: The chosen and the locked tile, below Victory and Defeat.
 
+Since Dec 3, 2026, 9:04 AM MT (the lead's order, KIT 6 rev 1): a part the kit's screens ask is held in every state a carried layout names, not only in the states its own screens ask: four states of `pips` more (the four rows after the wells'). Why: The states that told a lie, below the tiles.
+
 The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
@@ -95,6 +97,10 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 | `section.strip.gold` | `original/redraw/section.strip.gold.strip.png` | `references/kit/parts/redraw/section.strip.gold.strip.png` | `4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207` | 864 x 108 | not judged | section.strip.gold.strip.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 | `well.art.chosen` | `original/redraw/well.art.chosen.png` | `references/kit/parts/redraw/well.art.chosen.png` | `507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358` | 564 x 540 | not judged | well.art.chosen.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 | `well.art.locked` | `original/redraw/well.art.locked.png` | `references/kit/parts/redraw/well.art.locked.png` | `1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee` | 564 x 540 | not judged | well.art.locked.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `square empty` (`pips.square.empty`) | `original/pips.square_empty.webp` | `references/kit/parts/pips.square_empty.webp` | `a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb` | 236 x 239 | passed | pips.square_empty.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `square filled` (`pips.square.filled`) | `original/pips.square_filled.webp` | `references/kit/parts/pips.square_filled.webp` | `98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563` | 236 x 238 | passed | pips.square_filled.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `dot empty` (`pips.dot.empty`) | `original/redraw/pips.dot.empty.png` | `references/kit/parts/redraw/pips.dot.empty.png` | `b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa` | 61 x 63 | not judged | pips.dot.empty.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pips` in the state `dot filled` (`pips.dot.filled`) | `original/redraw/pips.dot.filled.png` | `references/kit/parts/redraw/pips.dot.filled.png` | `986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe` | 61 x 63 | not judged | pips.dot.filled.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 
 ## The face
 
@@ -296,6 +302,16 @@ The cure: `AHEAD` in `pipeline/art/ui_kit.mjs`, the names taken ahead of their s
 MEASURED after: 70 parts on 63 pictures, 3 by code, 0 lacking, 67 files, 11,378,307 bytes (was 68 parts on 61 pictures, 65 files, 10,912,141 bytes).
 
 NOT DONE here, said to the lead: the carried layouts name 97 names the register does not hold (MEASURED at this rev: 167 names asked by all the layouts, 70 held), since the kit's screens are six of the game's; G3 mails the list, and what the references hold is cured by this same rule.
+
+### The states that told a lie (KIT 6 rev 1)
+
+The finding (G3's measure 7b2aa78d, STATED by its mail of Dec 3, 2026, 9:00 AM MT; the lead's order of 9:04 AM MT): a part WITH a row, asked in a state the row names no part for, is drawn as the part itself, so an empty pip is drawn filled. The cause in the kit: `--take` took, of a row of states, the states the kit's own screens ask and the default, and no other; the screens outside the order ask more.
+
+The cure, in `asksOf` of `pipeline/art/ui_kit.mjs`: every state a carried layout of any screen names of a part the kit's screens ask is asked of the kit too (the screens that ask it stand under `states_elsewhere` of what the function gives). The record's row and the kit's file of each are taken like every part. MEASURED: four states more, all of `pips`: `square empty` and `square filled` (`references/kit/parts/pips.square_empty.webp`, `pips.square_filled.webp`, passed), `dot empty` and `dot filled` (`references/kit/parts/redraw/pips.dot.empty.png`, `pips.dot.filled.png`, not judged). `section.strip` in `gold` is held since KIT 5. No take, nothing generated.
+
+What the references do NOT hold, MEASURED by `git ls-tree --name-only origin/main` of `references/kit/parts/` and `references/kit/parts/redraw/` (265 names) and by the record's rows: no picture of `slot` filled or ready, of `key.square` empty or listening, of `button.small.gold` armed or selected, of `card.frame.default` selected or held, of `button.iconbox.pause` dimmed, of `button.disabled` disabled. Each of those states is one the styles make BY CODE (`src/data/ui/styles.json`, `states`: a filter, a glow, a ring on the part's own picture; the compose tool drew them so), which is why the register lists none as lacking. They are the painter's to draw from the styles, not a picture of the kit's: named to the lead, not taken.
+
+MEASURED after: 74 parts on 67 pictures, 3 by code, 0 lacking, 71 files, 11,555,434 bytes (was 70 on 63, 67 files, 11,378,307 with the tiles).
 
 ### Pause (KIT 6): the three icons the record does not hold
 

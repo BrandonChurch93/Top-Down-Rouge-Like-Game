@@ -151,13 +151,25 @@ export function asksOf(root = ROOT) {
     }
   }
   // The names taken ahead (AHEAD): asked by the screens outside the order, each read the same way.
+  // And every state the other screens ask of a part the order's screens ask: a part the register holds is held
+  // in every state a carried layout names, else the painter draws the part itself for that state and the
+  // picture lies (an empty pip drawn filled; the lead's order of Dec 3, 2026, 9:04 AM MT, on G3's measure).
+  // Such a state is added to the part's `states`, with the screens that ask it under `states_elsewhere`.
   const ahead = new Set(AHEAD);
+  const held = new Set(asks.keys());
+  const elsewhere = (name, state, screen) => {
+    const a = asks.get(name);
+    if (!a.states.includes(state)) a.states.push(state);
+    const there = (a.states_elsewhere ??= {})[state] ??= [];
+    if (!a.screens.includes(screen) && !there.includes(screen)) there.push(screen);
+  };
   const others = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory() && !SCREENS.includes(d.name)).map((d) => d.name).sort();
   for (const screen of ahead.size ? others : []) {
     const dir = join(root, LAYOUTS, screen);
     for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
       const walk = (e) => {
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
         if (typeof e.icon === 'string' && ahead.has(e.icon)) add(e.icon, 'icon', undefined, screen);
         for (const c of e.children ?? []) walk(c);
       };

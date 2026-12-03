@@ -787,6 +787,10 @@
       "states": {
         "diamond empty": "pips.diamond.empty",
         "diamond filled": "pips.diamond.filled",
+        "dot empty": "pips.dot.empty",
+        "dot filled": "pips.dot.filled",
+        "square empty": "pips.square.empty",
+        "square filled": "pips.square.filled",
         "star filled": "pips.star.filled"
       },
       "default_state": "diamond filled",
@@ -813,6 +817,50 @@
       "source": "references/kit/parts/redraw/pips.diamond.filled.png",
       "original": "original/redraw/pips.diamond.filled.png",
       "sha256": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037"
+    },
+    "pips.dot.empty": {
+      "kind": "piece",
+      "size": [
+        61,
+        63
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/pips.dot.empty.png",
+      "original": "original/redraw/pips.dot.empty.png",
+      "sha256": "b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa"
+    },
+    "pips.dot.filled": {
+      "kind": "piece",
+      "size": [
+        61,
+        63
+      ],
+      "status": "not judged",
+      "source": "references/kit/parts/redraw/pips.dot.filled.png",
+      "original": "original/redraw/pips.dot.filled.png",
+      "sha256": "986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe"
+    },
+    "pips.square.empty": {
+      "kind": "piece",
+      "size": [
+        236,
+        239
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/pips.square_empty.webp",
+      "original": "original/pips.square_empty.webp",
+      "sha256": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb"
+    },
+    "pips.square.filled": {
+      "kind": "piece",
+      "size": [
+        236,
+        238
+      ],
+      "status": "passed",
+      "source": "references/kit/parts/pips.square_filled.webp",
+      "original": "original/pips.square_filled.webp",
+      "sha256": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563"
     },
     "pips.star.filled": {
       "kind": "piece",
