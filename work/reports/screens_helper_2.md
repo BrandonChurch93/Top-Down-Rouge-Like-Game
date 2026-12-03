@@ -6,6 +6,84 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 1 on 0e4e2545 (Dec 3, 2026, 6:01 AM MT): the stand-in for art/ proven on two screens; four moments laid for O88, NOT APPROVED
+
+- The gate the lead set (5:40 AM MT: a stand-in index for a screen only if every composed file of it rebuilds
+  byte-equal to main). MEASURED, the tool as on main, `--no-render`, `cmp` against origin/main 5228ca74:
+  - title: 84 of 84 (28 files at each of 100%, 125%, 150%).
+  - main_menu: 207 of 219 with `parts/parts.json` as committed; 219 of 219 with one row changed. The 12 that
+    differ are the `view_victory_*` files, one line each, the seal's `icon` path: main's files say
+    `references/kit/parts/redraw/seal.seal.png`, main's `parts.json` row `seal` says the same path under
+    `/home/user/workspace/tdr_r6/`, and `screens/_title_parts.py` `kit_file` writes the row as it stands. With
+    the row written from the repo root the 12 are byte-equal too. UNKNOWN: the form the row had when the 12
+    were composed. No new file draws the seal. So by the letter the gate is met on title and NOT on
+    main_menu as committed: the lead's call (question 1 of the mail).
+- The stand-in (`research/round7/compose/art_standin_not_approved/`: artlib.py, standin_index.json, README.md,
+  prove.sh, render_new.sh): it knows no picture. For each id it holds the width to the height, FITTED from
+  main's composed files: the knight in [1.45845, 1.45885] and Tourney Champion in [1.459225, 1.4598] (291
+  builds of main_menu and title, 0 bad at the two ends and the middle, run again at 6:00 AM MT); the five
+  LA1 foes of the Title's starting ride from 9,280 `foe N` boxes of 1,160 composed files of main (each
+  interval not empty; every cache path of them on main is the 640 px one).
+- New composed files, 48, each with `not_approved` in its name, none over a file of main:
+  - `layouts/main_menu/cannot_save_not_approved_*` (12): O88, the storage banner over the early menu.
+  - `layouts/main_menu/cannot_save_saved_not_approved_*` (12): the same over Main with a ride saved.
+  - `layouts/title/returning_other_tab_not_approved_*` (12): O88, the other tab's notice on a returning Title.
+  - `layouts/title/returning_cannot_save_not_approved_*` (12): the storage banner on a returning Title.
+  Laid by four entries added to `moments()` of `research/round7/compose/screens/main_menu.py` and `title.py`
+  (a view or an action and rule BN's banner: states the modules already lay; no other line of them moved).
+- MEASURED for the 48: the tool's lint PASS; `make.py` with render at the three sizes on the four shapes says
+  PASS with 0 MISS lines for each of the four moments (12 runs); each file is the same at the two ends and
+  the middle of the knight's interval (48 builds, 0 move); the render run's files equal the `--no-render`
+  ones (16 compared at 150%, 0 differ); no path of this machine in them. I looked at six of the 48 pictures
+  (both phones, the computer; 100% and 150%): the banner at the top, nothing over anything.
+- NOT DONE: the pictures are not in the repo. The stand-in draws no rider, so a picture of it is not the
+  screen Brandon would see; a render with the real `art/` is owed before he is asked. The other tab's
+  notice on a Title that holds a Resume card, and on a fresh Title: the Title's module has no read-only
+  state (H6 shuts starting and resuming there), so each is a change of the module, not a moment: not laid.
+- No screen's code is changed to fit them (the lead's bound 2): `momentOf` of Main and of the Title still
+  falls to the plain moment under these banners, and no file of them is in CARRY.json.
+- A thing of this clone only: with `layouts/` checked out in part, `tests/ui/carry.test.ts` fails (it
+  compares where the folder is there). The 48 are in the commit and not in my worktree.
+- Still held: the 6 faults (O76 1, O79 5); to compose: O76 3 turns, O83 2, O86 Codex details.
+
+### SCREEN ROAD 3 on cbeb891b (Dec 3, 2026, 5:49 AM MT): the six carried moments bound
+
+- Holds G's origin/agent/screens-carry6 c0f50cb1 (a fast-forward on aa3522af: CARRY.json, MANIFEST.json and
+  72 files, all G's; I wrote none of the three) and the bindings of its six moments.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` now names six moments. With a ride saved: `second_tab`
+  under the other tab's banner, else `saved`. With none: `view_victory` where a presentation is owed, else
+  `locked_row_tooltip` (Stable) or `locked_row_tooltip_codex` (Codex) for the open tip, else `early_locked`.
+  `MainView` gained `victory?` and `trouble?` (named only when set). VIEW VICTORY opens `OPENS.victory`
+  with `{ presentation }`. Read-only (exact rules H6; LR500), the four the composed moment dims (Resume
+  card, Level Select, Upgrades, Store) take no press; the Stable and the Codex open.
+- Land view (`land_view.ts`): `level_locked` is the moment of a pick past the frontier; a seal picks its
+  level, a locked one too; START takes no press on it; `viewOf` keeps a locked pick of the land. The old
+  PICK (a locked seal takes no press) is gone: SCREENS-menus.md l.581 and the composed moment answer it.
+- Title (`title.ts`): `first_ride_cannot_save` is the moment of a fresh profile under the storage banner;
+  `TitleView.trouble?` is the app's to lay and stays from view to view.
+- `src/ui/binders/g2/trouble.ts` (new, not a binder): `BANNERS`, the two troubles that lay a banner on
+  the Title and on Main, by the names of G3's `save_notices.ts` TROUBLES (held equal by two tests). A
+  banner's offers (`menu.save.retry`, `menu.save.export_btn`, `menu.save.take_over`) are taken by G3's
+  `save_notices` `press({ trouble, ground }, control)`, not by a reducer of mine: named DEAD in my tests
+  with that reason, and each test presses them through G3's reducer and finds a deed.
+- `g2/account.ts`: `Kept.pending?`; `g2/deeds.ts`: `OPENS.victory`.
+- MEASURED (focused, as the lead ordered beside trial t28; no whole npm test): `npx vitest run tests/ui`:
+  67 files passed, 0 failed; 768 tests passed, 0 failed, 1 skipped. `npx tsc --noEmit -p .` printed nothing.
+  The 12 tests G named red on c0f50cb1 are green. Also MEASURED on cbeb891b in my clone (niced): `npx
+  vitest run tests/app tests/tools tests/packs`: 36 files passed, 539 tests passed, 0 failed, 0 skipped;
+  `node tools/plan-values.mjs --check` passes; `npm run build` exit 0 (0 outside addresses); page-check
+  `bound`, 32 PASS and 0 FAIL each: main_menu (6 moments shown in each window), title (5), land_view (3).
+  UNKNOWN until a trial: the whole `npm test`.
+- PICK, new (1): `main_menu.ts` l.103, `viewOf`: the first entry of the account's `pending` is read as the
+  oldest (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first"; the save names no order).
+- NOT SHOWN, for no file is composed with them (each falls to the plain moment, held by a test): a lock
+  tip or VIEW VICTORY beside the Resume card; the other tab's banner on Main with no ride saved; the
+  storage banner on Main; the storage banner on a returning Title; the other tab's banner on the Title.
+- ASK to G (the frame): `src/ui/compose.ts` l.193 `OFF_STATES` holds `locked`, so a locked door of Main
+  and a locked seal are not live: the lock tip (SCREENS-menus.md l.576) and the locked level's panel
+  (l.581) cannot be reached by a pointer, though my reducers take those presses. And the app hands a
+  banner's offers to `save_notices.press`, and lays `trouble` on the view.
+
 ### SCREEN ROAD 2 on 431fda14 (Dec 3, 2026, 5:36 AM MT): WORLD BOOT 3 merged, one whole trial
 
 - Holds: main 4d7e88cd (T26 LANDED; merge 78f31232) and G's WORLD BOOT 3, origin/agent/screens 0946ed4d
