@@ -50,6 +50,18 @@ def moments():
         {'id': 'first_ride_cannot_save', 'entry': 'First launch, the browser refuses storage (exact rules H7)',
          'state': {'action': 'ride', 'banner': 'cannot_save'},
          'note': f'PROPOSAL moment (M3, rule BN): the banner over the sky at the top of the design box; RIDE keeps the focus. {lab}'},
+        # NOT APPROVED (Brandon has not seen them). Laid Dec 3, 2026 by screens_helper_2 (the composer's owner by the lead's
+        # mail of 5:22 AM MT) for OWED O88, "the other-tab notice on Title [has] no composed moment". No code of this
+        # module is changed for them: each is a state the module already lays (an action and rule BN's banner).
+        {'id': 'returning_other_tab_not_approved', 'entry': 'Launch, returning profile, the game open in another tab (exact rules H6; OWED O88)',
+         'state': {'action': 'main', 'banner': 'other_tab'},
+         'note': f'NOT APPROVED. PROPOSAL moment (not in the list): the banner `Dusk Knight is open in another tab` with Take over at the '
+                 f'top of the design box, over the Title as `returning_main` lays it. MAIN MENU stays live: H6 lets the other tab view the '
+                 f'last saved menu read-only. {lab}'},
+        {'id': 'returning_cannot_save_not_approved', 'entry': 'Launch, returning profile, the browser refuses storage (exact rules H7)',
+         'state': {'action': 'main', 'banner': 'cannot_save'},
+         'note': f'NOT APPROVED. PROPOSAL moment (not in the list): the banner `Progress cannot be saved` with Retry save and Export code, '
+                 f'over the Title as `returning_main` lays it; as `first_ride_cannot_save`, for a profile that is not fresh. {lab}'},
     ]
     refs = {'first_ride': 'UI67-3_m1_c', 'returning_main': 'UI67-3_m2_c', 'returning_resume': 'UI67-3_m3_c take 2'}
     for m in out:

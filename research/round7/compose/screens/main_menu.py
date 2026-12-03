@@ -78,6 +78,17 @@ def moments():
            '424, computer 706.5 in 652.5 (the three scroll). 125%: upright 491.5 in 493.5 (holds), 353 in 288, 538.5 in '
            '424, 733.5 in 652.5. 150%: upright 494 in 419.5, 427 in 288, 623.5 in 424, 760.5 in 652.5 (all four scroll). '
            'The sideways rider is back at 0.58, 0.57, 0.56 of his size.', view='saved', banner='other_tab', read_only=True, read_only_line='menu.save.other_tab'),
+        # NOT APPROVED (Brandon has not seen them). Laid Dec 3, 2026 by screens_helper_2 (the composer's owner by the lead's
+        # mail of 5:22 AM MT) for OWED O88, "the storage banner on Main ... have no composed moment". No code of this
+        # module is changed for them: each is a state the module already lays (a view and rule BN's banner).
+        mo('cannot_save_not_approved', 'The early menu, storage refuses a write (exact rules H7; OWED O88)', 'NOT APPROVED. '
+           'PROPOSAL moment (not in the list): the banner `Progress cannot be saved` with Retry save and Export code at the top '
+           'of the page, over the early menu as `early_locked` lays it. Nothing is dimmed: H7 keeps the game playing in memory. '
+           'PICK of the view: storage refused from the launch leaves no saved run, so the early menu is the first Main under it.',
+           view='early', banner='cannot_save'),
+        mo('cannot_save_saved_not_approved', 'Save A, a run saved, then storage refuses a write (exact rules H7; OWED O88)', 'NOT '
+           'APPROVED. PROPOSAL moment (not in the list): the same banner over Main as `saved` lays it, the last good save kept '
+           '(H7: "retain the last known good save"). Nothing is dimmed.', view='saved', banner='cannot_save'),
     ]
     # P2C-184 (b), (c), P2C-189 (a), (d): Main with packs, the second form. The moments where the doors' state differs;
     # in the other moments of Main the doors stand as in `packs_saved` (PROPOSAL: they are not laid a second time).

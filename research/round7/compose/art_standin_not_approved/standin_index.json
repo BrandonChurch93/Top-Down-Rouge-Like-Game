@@ -1,0 +1,122 @@
+{
+ "knight": {
+  "size": [
+   1458.65,
+   1000.0
+  ],
+  "ratio_interval": [
+   1.45845,
+   1.45885
+  ],
+  "proof": "291 builds of main_menu and title (every moment of main that draws him, 4 shapes, 3 Text sizes): each `rider layer` box equal to main's at every ratio sampled in the interval"
+ },
+ "armour_tourney_champion": {
+  "size": [
+   1459.5,
+   1000.0
+  ],
+  "ratio_interval": [
+   1.459225,
+   1.4598
+  ],
+  "proof": "as the knight, over the `look` moments of main_menu"
+ },
+ "LA1": {
+  "size": null,
+  "long": 640
+ },
+ "greatsword": {
+  "size": null
+ },
+ "fireball": {
+  "size": null
+ },
+ "frost_horn": {
+  "size": null
+ },
+ "longbow": {
+  "size": null
+ },
+ "spiked_flail": {
+  "size": null
+ },
+ "thunder_bell": {
+  "size": null
+ },
+ "relic_barding": {
+  "size": null
+ },
+ "relic_fletching": {
+  "size": null
+ },
+ "relic_grimoire": {
+  "size": null
+ },
+ "relic_whetstone": {
+  "size": null
+ },
+ "enemy_la1_boar_raider": {
+  "size": [
+   843.125,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8425,
+   0.84375
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_camp_looter": {
+  "size": [
+   864.1768,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8625,
+   0.8658536585365854
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_brigand_crossbowman": {
+  "size": [
+   1037.0427,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   1.0365853658536586,
+   1.0375
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_siege_sapper": {
+  "size": [
+   839.4817,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8375,
+   0.8414634146341463
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_ironclad_captain": {
+  "size": [
+   829.375,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8275,
+   0.83125
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "mount_destrier": {
+  "size": null,
+  "long": 640
+ }
+}
