@@ -2,7 +2,7 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, prove, runOut, start } from './bed';
 
 describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
@@ -67,7 +67,7 @@ describe('Chime Caller (ENEMIES-elites.md l.529)', () => {
     expect(bed.links.length).toBe(2);
     // A Caller that leaves before its pulse sends none.
     const gone = lay();
-    elites.leave(gone.bed.state, gone.bed.ctx, gone.bed.e);
+    gone.bed.leave();
     gone.bed.step(gone.bed.ctx.ticks(n('refresh_s')));
     expect(gone.bed.links.length).toBe(1);
     // A Caller held for a while sends its pulse that much later (l.20: a freeze pauses all its clocks).
