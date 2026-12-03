@@ -1,5 +1,14 @@
 # effects_painter: report (newest on top)
 
+## FX 16 on main 34a176cf (T31 and the kit's landing 32): the merge, measured whole; the lead's rulings of 11:02 AM MT
+
+Written 11:24 AM MT, Thursday December 3 2026 (started 2:32 AM MT). The handed sha is 9ba58d9f: FX 16 (8d2d1310) with origin/main 34a176cf merged (T31's 2b954df4 and two text records of the kit); the commit after it adds this file only. No file of mine changed in the merge. Handed to the sheets' painter for WORLD 8 (t33) at 11:06 AM MT; it replaces FX 15 a8bbea84.
+
+- MEASURED on 9ba58d9f, the painters' way (a thrown-away worktree, `npm run art` first, niced, no ride beside it, nothing of `public/assets/` committed): `npm run art` exit 0 (`common` 124 frames, one sheet, 14,385,152 bytes of picture memory; `la1` 1021 frames, 2 sheets, 71,240,848 bytes); `npm test` exit 1: 598 files, 597 passed, 1 failed; 9250 tests: 9187 passed, 1 failed, 1 expected fail (my control of FX 15), 46 skipped, 15 todo; plan-values --check and `tsc --noEmit` clean. The one red is `tests/doorways/picture-memory.test.ts` M12.8 (the ledger is the lead's, made anew at the landing). `npm run build` exit 0: `dist/` 2782 files, 73,360,165 bytes. Quick list on the same sha: 12 files, 199 passed, 1 expected fail, 0 failed.
+- RULED by the lead, 11:02 AM MT: (1) `mutation_holy` is listed with R60's ground looks, under the bodies and the knight: the scene's, its rev 5. (2) Smoke and trail over the cap together: the ground looks drawn as one layer at the cap, the scene's, its rev 5; nothing of mine to build. (3) The stars stay on the scene's `stunned` flag as a named stand-in until the bodies' painter shows a frozen body itself; "frozen: no mark" stands for the finished look. (4) A wing's own picture: one take, after R4, shown to Brandon with the five status marks; nothing generated goes into a pack before he answers on the account's plan.
+- OWED after t33 has landed (the lead, 11:14 AM MT): `tests/world/effects/rings.test.ts` l.55 stops naming `riderHit` (the scene's rev 4 took it out of its list), so that the scene's type can come back.
+- Takes: unchanged, 15 made, 15 kept, all `gpt_image_2_6_flare`; fx-status 2 references.
+
 ## FX 16: the three marks of a body on the kind `status`; the Blight Curse's thread; the storm's sparks, the holy wings, the blight's puff; the ground effects measured against the cap
 
 Written 10:56 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 15 (a8bbea84). Code and tests: ca959e55, dccb674a, 29157923, dcf90887 (the handed sha; the commit after it adds this file only). NO PICTURE WAS GENERATED, no take (the lead, 9:22 AM MT: "the marks you hold and code"). main is NOT merged since T30 (d2f4fe5b): no landing was broadcast after it. The lead's rulings: 9:22 AM MT (the seam), 9:51 AM MT (Q1 yes, Q2 build and measure, Q3 yes); the scene's R62 (9:30 AM MT); the weapons' builder's mail (9:39 AM MT).
