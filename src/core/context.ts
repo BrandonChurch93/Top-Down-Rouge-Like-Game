@@ -75,7 +75,6 @@ export function watchContext(canvas: ContextTarget): ContextWatch {
     stop() {
       canvas.removeEventListener(CONTEXT_LOST, onLost);
       canvas.removeEventListener(CONTEXT_RESTORED, onRestored);
-      listeners.clear();
     },
   };
 }

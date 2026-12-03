@@ -1,5 +1,90 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## CORE 1: the lost graphics context noticed and survived by the stage itself (O160, M12.7), Dec 3, 2026
+
+Written Dec 3, 2026, 5:57 AM MT. Rule: `game-plan/STORES.md` l.174 (seam 7): "A lost graphics context is
+noticed and survived: the pictures load again and the run goes on. ... Proved by: a test that forces the
+loss in the middle of a run."
+
+### 1. What stood before, and what was missing
+
+K1's `node tests/doorways/lost-context-check.mjs` (on main) forces the loss in the middle of a run of the
+game and finds the run and the picture as its twin's. Its own limit, in `src/app/doorways/seams.json` row 7:
+the page's answer to the loss was pixi.js's alone; nothing of `src/` knew whether the context was there;
+and Phase 0's played test scene set a flag at a loss that was never put back, so it stopped drawing for
+good (STATED there from the source, never run).
+
+### 2. A FAULT FOUND, of pixi.js 8.23.0, and mended in `src/core/renderer.ts`
+
+MEASURED in Chromium 159.0.8154.6 (software WebGL 2) on the built site's test scene, which draws 26
+pictures in one batch: after a return of the context the texture units 16 to 25 hold nothing, where ten of
+the scene's pictures were bound before, and the scene's shots are drawn as black blocks in every frame
+from then on. Cause, read in `node_modules/pixi.js/lib/rendering/renderers/gl/texture/GlTextureSystem.mjs`
+(`contextChange`): on a return pixi.js empties the first sixteen units and keeps what it remembers of the
+others, so it never binds those pictures in the new context. K1's check does not meet it: the game's
+stand-in pictures stay under sixteen in a batch today. This is the plan's "black world" in small, and it
+would have come with the first scene of more than sixteen pictures in a batch.
+Mend: the stage's first listener of a return calls pixi.js's own `renderer.resetState()` (a named, public
+call), which forgets every unit. With it each frame after the return is its picture of before the loss,
+byte for byte. UNKNOWN: why, of the ten pictures on those units, only the shots showed the fault.
+Every stage has the mend: the game (`src/app/game.ts`), the packs' proof page and the dev pages all make
+their stage by `createStage`.
+
+### 3. What is built
+
+- `src/core/context.ts` (new; no browser needed to load it): `watchContext(canvas)` gives `lost()`,
+  `losses()`, `onChange(listener)` (`'lost'`, `'restored'`; a listener's fault does not keep the others
+  from hearing and is thrown after) and `stop()`. The watch answers the loss itself (a browser gives the
+  context back only to a page that answered). `waitDrawn(gl, watch)`: the wait for a drawn frame, which
+  asks nothing of a context that is gone.
+- `src/core/renderer.ts`: `Stage.context` is the stage's watch, made after pixi.js took its place on the
+  canvas, so a listener of `'restored'` draws on a context pixi.js has already made anew; the mend of
+  point 2; `finish(stage)` goes through `waitDrawn`.
+- `src/capture/frame-interface.ts` (Phase 0's page, mine): the played test scene stops drawing while the
+  context is gone and goes on when it is back; `info().contextLost` and `probe().contextLost` still say
+  that the context was lost once, which is what `tools/probe.mjs` reads as a fault.
+- `tests/core/context.test.ts`: 10 tests under `M12.7: a lost graphics context is noticed and survived`,
+  on a canvas and a context that are stand-ins. The gate finds them by the title (tools/store-seams.tsv,
+  header).
+- `tests/core/context-page-check.mjs` (a command, real browser, the built site): driven, two frames
+  before the loss and after the return are the same pictures byte for byte, and a frame asked for while
+  the context is gone throws nothing; played, the pictures stop while the context is gone, go on after
+  the return, and a second loss is survived like the first.
+
+### 4. PICKS
+
+- STORES.md l.174 names no way to notice: the canvas's own two events, and no clock (context.ts, header).
+- The gate's line M12.7 is turned by tests of npm test, and npm test starts no browser (no test of it
+  does): so the tests titled `M12.7:` hold the watch on stand-ins, and the loss forced in a run, which is
+  what the plan's "Proved by" names, stays two commands on the built page (K1's and mine). Whether the
+  gate runs them is the tools' pick (mailed to /root/tools_builder).
+- `src/capture/frame-interface.ts` is Phase 0's and no one else has changed it since the lead's wiring
+  (`git log`): I mended its flag there rather than leave K1's STATED fault standing.
+
+### 5. MEASURED
+
+- `npx tsc --noEmit`: 0. `npx vitest run tests/core/ tests/capture/ tests/app/save/ tests/no-clock.test.ts`:
+  19 files, 323 passed, 0 failed. `npm run build`: 0.
+- `node tests/core/context-page-check.mjs`: 15 lines, ALL PASS.
+- `node tests/doorways/lost-context-check.mjs` (K1's, on this tree): 18 lines, PASS.
+- A check by changes. context.ts, the tests run on each: 22 changes, 21 caught; the one missed was a line
+  that cleared the listeners at `stop()`, which nothing could observe: the line is taken out. renderer.ts
+  and frame-interface.ts, the site built and the page check run on each: 5 changes, 4 caught (no
+  `resetState`; the played scene stopping for good; drawing while the context is gone; the page forgetting
+  that its context was lost). MISSED, and left: `resetState` at the loss and not at the return passes too,
+  with a frame drawn while the context is gone; forgetting the units at either moment mends the fault.
+- NOT COVERED: `createStage` itself runs only in a browser, so the mend's line is held by the page check
+  alone, not by npm test. A phone: UNKNOWN (headless Chromium on software WebGL 2 is all that ran; the
+  loss is the browser's own `WEBGL_lose_context`, not a graphics process ended by the system).
+
+### 6. NOT DONE
+
+- `src/app/game.ts` (not mine) has no need of the watch to survive, and does not use it: it may read
+  `stage.context.lost()` to skip its drawing while the context is gone, and `onChange('restored')` to
+  draw once at a return when nothing else would (a paused screen).
+- Sheets loaded per land and released (seam 8, K1 and the sheets' owner): a sheet released from memory
+  before a loss is not there to be given back; who releases must load again. No sheet file ships yet.
+
 ## SAVES 5: H6 in full (O157): one tab writes, the others read, Take over, Dec 3, 2026
 
 Written Dec 3, 2026, 5:38 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.129 (H6) and its row J20 (l.226).
