@@ -51,7 +51,7 @@ try {
       if (r.fault || r.screen.id !== id || r.screen.moment !== moment) say(false, `${name}: ${m}: ${JSON.stringify(r).slice(0, 200)}`); else shown += 1;
       await still(page, `${name}--${id}--${moment}`);
     }
-    say(shown > 0, `${name}: ${shown} screen moments shown by id and moment`);
+    say(shown > 0 || only === 'live', `${name}: ${shown} screen moments shown by id and moment`);
 
     // From the Title of a first launch to a hand, by the screens, on what the registry holds.
     const hand = await page.evaluate(async () => {
@@ -70,6 +70,31 @@ try {
     });
     say(!hand.fault && hand.screen.id === 'level_up' && hand.cards > 0, `${name}: Title, Ride, a hand: ${JSON.stringify(hand).slice(0, 300)}`);
     await still(page, `${name}--live--hand`);
+
+    // The run's own screens, bound to the run (stills only): the HUD after a pick, Pause on both tabs, the
+    // Leave prompt, End the run, Defeat; then a whole run to its Clear and Victory.
+    if (stills && (only === null || only === 'live')) {
+      const walk = [
+        ['hud', async (g) => { g.advance(60); g.pressControl('card:0'); g.advance(2); }],
+        ['pause_build', async (g) => { g.pressControl('pause'); g.advance(2); }],
+        ['pause_stats', async (g) => { g.pressControl('run.pause.tab_stats'); }],
+        ['leave_prompt', async (g) => { g.pressControl('run.pause.leave'); g.advance(2); }],
+        ['end_run_confirm', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
+        ['defeat', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
+        ['victory', async (g) => {
+          g.pressControl('run.result.retry');
+          const hz = 60; // the stride of this check, as above
+          for (let s = 0; s < 4000 && g.screen().id !== 'victory' && g.screen().id !== 'defeat'; s++) {
+            if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(hz); } else g.advance(hz);
+          }
+        }],
+      ];
+      for (const [label, move] of walk) {
+        const at = await page.evaluate(async (src) => { const g = window.game; await (0, eval)(`(${src})`)(g); await g.draw(); return g.screen(); }, move.toString());
+        say(at.id === label || at.moment === label, `${name}: live ${label}: ${JSON.stringify(at)}`);
+        await still(page, `${name}--live--${label}`);
+      }
+    }
     say(faults.length === 0, `${name}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }

@@ -71,6 +71,8 @@ function bindResults(elements: LayoutElement[], state: State): void {
     const bar = named(elements, 'boss health bar fill');
     if (bar) bar.amount = share(fight.hp, fight.maxHp);
   }
+  // The hint of the first buy names an upgrade of the shop: no shop in Phase 1, no hint.
+  for (const el of byKey(elements, 'run.defeat.first_buy_hint')) el.hidden = true;
   // Phase 1 holds one level and no Upgrades screen (work/PHASE-1-MAP.md 6.1): the two buttons show, dim.
   for (const key of ['run.victory.next', 'run.result.upgrades']) for (const el of byKey(elements, key)) el.off = true;
 }

@@ -1,11 +1,56 @@
 // Every word a screen shows comes from src/data/ by its text key; none is typed in the screens.
 import { catalogue, relics, strings } from '../data/index';
 
-/** The words of a text key with its blanks ({name}) filled. A key the data does not hold is shown as itself, in brackets: a fault to see, not to hide. */
+/** The end of the braces opened at `from` (the index of a "{"); -1 when they never close. */
+function closing(text: string, from: number): number {
+  let depth = 0;
+  for (let i = from; i < text.length; i++) {
+    if (text[i] === '{') depth += 1;
+    else if (text[i] === '}') { depth -= 1; if (depth === 0) return i; }
+  }
+  return -1;
+}
+
+/** Fill a text of the data: "{name}" takes the blank's value; "{n, plural, one {..} other {..}}" (the form the data writes its plurals in) takes the branch of the count, "#" in it being the count. */
+export function fill(text: string, vars: Record<string, string | number>): string {
+  let out = '';
+  let i = 0;
+  while (i < text.length) {
+    const open = text.indexOf('{', i);
+    if (open < 0) { out += text.slice(i); break; }
+    const close = closing(text, open);
+    if (close < 0) { out += text.slice(i); break; }
+    out += text.slice(i, open);
+    const inner = text.slice(open + 1, close);
+    const plural = /^\s*(\w+)\s*,\s*plural\s*,/.exec(inner);
+    if (plural) {
+      const name = plural[1]!;
+      const n = Number(vars[name]);
+      const branches: Record<string, string> = {};
+      let at = plural[0].length;
+      for (;;) {
+        const b = inner.indexOf('{', at);
+        if (b < 0) break;
+        const e = closing(inner, b);
+        if (e < 0) break;
+        branches[inner.slice(at, b).trim()] = inner.slice(b + 1, e);
+        at = e + 1;
+      }
+      // English, the one language of the data: "one" is the count 1; an exact "=n" branch comes first.
+      const branch = branches[`=${n}`] ?? (n === 1 ? branches['one'] : undefined) ?? branches['other'] ?? '';
+      out += fill(branch.replace(/#/g, name in vars ? String(vars[name]) : '#'), vars);
+    } else if (/^\w+$/.test(inner)) out += inner in vars ? String(vars[inner]) : `{${inner}}`;
+    else out += `{${fill(inner, vars)}}`;
+    i = close + 1;
+  }
+  return out;
+}
+
+/** The words of a text key with its blanks filled. A key the data does not hold is shown as itself, in brackets: a fault to see, not to hide. */
 export function words(key: string, vars: Record<string, string | number> = {}): string {
   const text = (strings as Record<string, string>)[key];
   if (text === undefined) return `[${key}]`;
-  return text.replace(/\{(\w+)\}/g, (whole, name: string) => (name in vars ? String(vars[name]) : whole));
+  return fill(text, vars);
 }
 
 export const hasWords = (key: string): boolean => key in (strings as Record<string, string>);

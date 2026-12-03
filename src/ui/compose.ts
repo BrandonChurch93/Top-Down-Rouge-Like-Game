@@ -89,6 +89,41 @@ function faceOf(part: string, role: string | undefined, state: string | undefine
   return FACE.dark;
 }
 
+/** How light a colour is, 0 to 1 (the luma of ITU-R BT.601: the mathematics of a picture, not a number of the game). */
+function luma(p: Paint): number {
+  const r = (p.color >> HEX) & BYTE;
+  const g = (p.color >> (HEX / 2)) & BYTE;
+  const b = p.color & BYTE;
+  return (0.299 * r + 0.587 * g + 0.114 * b) / BYTE;
+}
+
+/**
+ * STAND-IN (ui.kit): a part of the kit is a plain face until its piece is cut, and the styles of the words
+ * were made for the pieces, not for these faces. So that every word reads, a plain face takes the ground
+ * its own words ask for: dark under light words, light under dark ones. The ground of a word is the last
+ * face drawn before it that holds its middle.
+ */
+function readFaces(items: Item[], plain: Set<Item>): void {
+  const mid = (luma(FACE.light) + luma(FACE.dark)) / 2;
+  const votes = new Map<Item, number>();
+  let faces: Item[] = [];
+  for (const item of items) {
+    if (item.kind === 'rect' && item.fill !== null && item.fill.alpha > 0) faces.push(item);
+    if (item.kind !== 'text') continue;
+    const x = item.rect.x + item.rect.width / 2;
+    const y = item.rect.y + item.rect.height / 2;
+    for (let i = faces.length - 1; i >= 0; i--) {
+      const r = faces[i]!.rect;
+      if (x < r.x || x > r.x + r.width || y < r.y || y > r.y + r.height) continue;
+      const face = faces[i]!;
+      if (plain.has(face)) votes.set(face, (votes.get(face) ?? 0) + (luma(item.color) > mid ? 1 : -1));
+      break;
+    }
+  }
+  faces = [];
+  for (const [face, vote] of votes) if (face.kind === 'rect' && vote !== 0) face.fill = { ...(vote > 0 ? FACE.dark : FACE.light), alpha: face.fill?.alpha ?? 1 };
+}
+
 function textPaint(style: string | undefined): { color: Paint; weight: number } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
@@ -116,6 +151,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
   let cards = 0;
+  /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
+  const plainFaces = new Set<Item>();
 
   function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean): void {
     if (el.hidden === true) return;
@@ -132,7 +169,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
-    const a = alpha * (el.opacity ?? 1);
+    // A control a binder turned off shows dim (half, as the kit's own disabled states are drawn here).
+    const a = alpha * (el.opacity ?? 1) / (el.off === true ? 2 : 1);
 
     if (el.dim !== undefined && el.dim !== false) {
       const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
@@ -146,8 +184,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
+      let plain = false;
       if (el.part !== undefined) {
         fill = faceOf(el.part, el.role, el.state);
+        plain = fill === FACE.light || fill === FACE.dark;
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
       } else if (el.picture !== undefined && !top) {
@@ -157,6 +197,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       }
       if (fill !== null || stroke !== null) {
         items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
+        if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       if (el.icon !== undefined) {
         const h = (el.icon_h ?? bh / 2) * scale;
@@ -190,6 +231,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
+  readFaces(items, plainFaces);
   const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;

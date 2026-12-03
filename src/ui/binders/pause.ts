@@ -1,6 +1,6 @@
 // The binder of Pause (both tabs) and of its three prompts. See src/ui/bind.ts for a binder's shape.
 import type { Slot, State } from '../../sim/contract/index';
-import { NO_VALUE, byKey, clockText, count, kids, named, setText, setVars } from '../bind';
+import { NO_VALUE, bindHud, byKey, clockText, count, kids, named, setPips, setText, setVars } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
@@ -62,6 +62,7 @@ function bindBuildList(elements: LayoutElement[], state: State): void {
         else if (slot.form === 'fusion') { k.text_key = 'run.pause.item_fused'; delete k.vars; }
         else k.vars = { rank: slot.rank };
       } else if (/ damage dealt$/.test(k.name)) setText(k, count(state.stats.damageByWeapon[slot.item] ?? 0));
+      else if (/ rank marks$/.test(k.name)) setPips(kids(k), slot.rank);
       else if (/ partner$/.test(k.name)) k.hidden = true; // STAND-IN (ui.card-lines): the partner line is the cards module's to tell
     }
     return row;
@@ -84,5 +85,6 @@ function bindPrompt(elements: LayoutElement[], state: State): void {
 }
 export const bind: Binder = (elements, { state, screen }) => {
   if (state === null) return;
+  bindHud(elements, state);
   if (screen === 'pause') bindPause(elements, state); else bindPrompt(elements, state);
 };
