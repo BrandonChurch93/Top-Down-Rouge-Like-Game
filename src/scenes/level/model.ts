@@ -58,9 +58,17 @@ interface Effect {
   flags: number;
   /** True when it rides with the rider (a ring round him) and not at a place on the ground. */
   follow: boolean;
-  /** A number's body: the enemy's id (-1 for a mark of no body), and how far over it the number starts, in L. */
+  /**
+   * A number's body: the enemy's id (-1 for a mark of no body), and what the body was at the hit: its look,
+   * its form ('' where the hit had no body) and its radius. How far over it the number starts is reckoned
+   * from these at each picture (numberLift), never kept: it reads the painters that are registered, and a
+   * painter registered after the hit (a pack that came in later) must give the picture a painter registered
+   * before it gives. One step of the rules is one picture, whatever was drawn or loaded on the way to it.
+   */
   owner: number;
-  lift: number;
+  overLook: string;
+  overForm: EnemyForm | '';
+  overR: number;
   /** A burst: the form of the body that died. Else ''. */
   form: string;
   /** A spark and a burst: the direction of the blow, in radians. Else 0. */
@@ -643,29 +651,26 @@ export class SceneModel {
     // Over a painted body the health mark lies clear of the body as drawn, measured from its feet
     // (bodies.ts, paintedHealthBarLift), and the figure starts clear of that.
     const look = body ? bodyLook(body.body).id : '';
-    const painted = body !== undefined && lookFor('enemy', look, body.form) !== null;
-    const barred = body !== undefined && FORMS_WITH_HEALTH.includes(body.form);
-    // Over a body with a health mark: the mark's top. Where a painter of `health` is registered for the body
-    // it is the painted track's top (kit/REQUESTS.md R39), measured off what the painter lays; else the
-    // stand-in bar's.
-    // A painted body with no health mark: the figure starts clear of the body as drawn, over its drawn
-    // top (kit/REQUESTS.md R12; the lead's mail of Dec 3, 2026, 3:45 AM MT), where over a stand-in's disk
-    // it starts at the blow's place.
-    const lift = !body ? 0 : barred ? healthTop(look, body.form, body.radius) : painted ? drawnHeightL(body.radius) : 0;
+    const form: EnemyForm | '' = body ? body.form : '';
+    const radius = body ? body.radius : 0;
     for (const fx of this.effects) {
       if (fx.kind !== 'number' || fx.owner !== enemyId || tick - fx.born >= fx.life) continue;
       fx.value += amount;
       fx.born = tick;
       fx.x = x;
       fx.y = y;
-      fx.lift = lift;
+      fx.overLook = look;
+      fx.overForm = form;
+      fx.overR = radius;
       if (crit) fx.flags |= FLAG.crit;
       if (big) fx.flags |= FLAG.big;
       return;
     }
     const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, (crit ? FLAG.crit : 0) | (big ? FLAG.big : 0), false);
     fx.owner = enemyId;
-    fx.lift = lift;
+    fx.overLook = look;
+    fx.overForm = form;
+    fx.overR = radius;
   }
 
   private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean): void {
@@ -678,7 +683,7 @@ export class SceneModel {
   ): Effect {
     // At the cap the oldest gives way: the list is in the order the marks were made.
     if (this.effects.length >= EFFECT_CAP) this.effects.shift();
-    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, lift: 0, form: '', angle: 0 };
+    const fx: Effect = { kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow, owner: -1, overLook: '', overForm: '', overR: 0, form: '', angle: 0 };
     this.effects.push(fx);
     return fx;
   }
@@ -1289,7 +1294,7 @@ export class SceneModel {
     it.t = t;
     it.value = fx.value;
     it.flags = fx.flags;
-    it.size2 = fx.lift;
+    it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
     it.form = fx.form;
     it.angle = fx.angle;
   }
@@ -1443,6 +1448,20 @@ function healthTop(look: string, form: EnemyForm, r: number): number {
     if (top > 0) return healthLift(look, form, r) + top;
   }
   return lookFor('enemy', look, form) !== null ? paintedHealthBarTop(r) : healthBarTop(form === 'namedElite', r);
+}
+
+/**
+ * How far over the place of its hit a number starts, in L, by the painters registered now.
+ * Over a body with a health mark: the mark's top. Where a painter of `health` is registered for the body it
+ * is the painted track's top (kit/REQUESTS.md R39), measured off what the painter lays; else the stand-in
+ * bar's. A painted body with no health mark: the figure starts clear of the body as drawn, over its drawn
+ * top (kit/REQUESTS.md R12; the lead's mail of Dec 3, 2026, 3:45 AM MT), where over a stand-in's disk it
+ * starts at the blow's place. A hit with no body: at its place.
+ */
+function numberLift(look: string, form: EnemyForm | '', r: number): number {
+  if (form === '') return 0;
+  if (FORMS_WITH_HEALTH.includes(form)) return healthTop(look, form, r);
+  return lookFor('enemy', look, form) !== null ? drawnHeightL(r) : 0;
 }
 
 function hazardPresent(hazards: readonly Hazard[], id: number): boolean {

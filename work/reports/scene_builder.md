@@ -3,6 +3,45 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 27, the 77 of step 40047: one step is one picture (written Dec 3, 8:39 AM MT)
+
+Branch `agent/scene-27`. The lead's mail of 8:30 AM MT, point 2; the marks' painter's (Q6's) case of 8:40 by its stamp.
+
+WHICH IS AT FAULT: neither the stills' clock nor the number's life. It was the number's HEIGHT, and the fault was the scene's (mine).
+- STATED (read): the game's page ticks the scene on every step of the rules with that step's events
+  (`src/app/core.ts` onStep, `src/app/game.ts` scene.tick), whether or not a picture is drawn between; a
+  number's `born` is the event's tick and its life is the setting's. So age and fade are one on both paths.
+- STATED (read, the cause): `SceneModel.number()` reckoned how far over the body the figure starts at the
+  HIT, from the painters registered then, and kept it. A page stepped from the replay's start with no
+  picture between has no pack in yet (the packs come in at the first picture), so the hit of step 40014 got
+  the stand-in's height; a page that drew step 40009 first had the painters, and got the painted one.
+- THE CURE (on the rev): the figure keeps what its body was (look, form, radius) and the height is reckoned
+  at each picture (`numberLift`, model.ts), by the painters registered at the picture. No number of the game
+  moved; the rules are not touched.
+- MEASURED: Q6's own command on this tree (main 7fcf9876 and this rev), its replay
+  (`la1-1-none-seed-0-on-7fcf987.json`), `node src/world/marks/dev/still.mjs --replay <it> --steps 40047
+  --painted --interface off` and again with `--steps 40009,40047`: both exit 0, 113 checkpoints met each, and
+  the two stills of step 40047 are one file, sha256 49165a9fbbbb (`cmp`: the same). Before the cure Q6 had
+  225e56c1b73b and 821d88c877b6, 1,304 px apart.
+- SEEN (the still, cropped 3x, `out/work/scene/attach/scene28-77-step40047-one-picture-300.png`, ab6a22e16902):
+  a pale, far faded "77" standing high over the Ogre's health bar, clear of it, over the road's edge: the
+  height Q6's still 1 had. Faults seen: the health bar under it is a plain red box with a black rim (no
+  painted track in this view); the figure is nearly lost against the road where it crosses it.
+- The test: `tests/scenes/level/seam-marks.test.ts`, "one step is one picture": a hit with no painter
+  registered, then the painters, against the painters then the hit, for every living body of the demo;
+  the two must be one, must differ from the bare one, and go back when the painters go. CONTROL, MEASURED:
+  with the old model.ts (`git stash push src/scenes/level/model.ts`) it fails ("enemy_la1_boar_raider
+  regular: expected +0 to be 0.55"), 1 failed, 7 passed; put back, it passes.
+- One older test of mine read a bare figure after the painter was in and leaned on the kept height
+  ("starts a damage number over a painted body clear of the mark's top"): it now reads the bare one first.
+- MEASURED on this rev, 8:37 AM MT: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 32 files, 212 passed, 0 failed, 0 skipped.
+- PICKS in my folders: 59 (none new). MANIFEST not moved.
+
+NOT DONE: the merge of main (T30 not landed at 8:39), and with it the ride test and the built-page still on
+the rev (ready on scratch, as below). Other kinds whose height or place is kept at the event from a
+registered painter: UNKNOWN, not searched beyond the number.
+
 ## SCENE 27, since a29b391b: the Stampede's case, the controls, the ride and the built-page still made ready (written Dec 3, 8:31 AM MT)
 
 Branch `agent/scene-27`. The lead's rulings of 8:14 and 8:16 AM MT; the three things owed before it rides.
