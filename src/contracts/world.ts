@@ -294,6 +294,14 @@ export interface WorldSink {
    * a painter lays what it lays at the setting's own start.
    */
   readonly flashing?: string;
+  /**
+   * Whether the place (x, y) of the ground, in L, lies inside a drawn enemy danger mark of this picture
+   * (from its tell on, until it is gone), or within `shot_clear_radius_L` of a drawn enemy missile
+   * (kit/REQUESTS.md R50; game-plan/BALANCE-weapons.md l.1208 to l.1210: a listed weapon's effect draws
+   * there at `effect_in_mark_alpha` of its opacity). Absent: the one who lays cannot say, and a painter
+   * lays as outside every mark.
+   */
+  inMark?(x: number, y: number): boolean;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */

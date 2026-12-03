@@ -22,6 +22,10 @@ import { frame as worldFrame } from '../../world/index';
 import { markWashCap, MARK_OVERLAP_PAINT } from './kinds';
 import type { DrawItem } from './kinds';
 import { WashGate, WASH_TURN } from './wash';
+import { inMark, shotClearL } from './in-mark';
+
+/** No list: between two pictures nothing is being laid. */
+const NO_ITEMS: readonly DrawItem[] = [];
 
 /** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
 const DYNAMIC_SHAPES_KEPT = 96;
@@ -111,10 +115,15 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string } = {
+  /** The list a painter is called with a part of, for `sink.inMark`; none between two pictures. */
+  private laying: readonly DrawItem[] = NO_ITEMS;
+  private readonly shotClear = shotClearL();
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string; inMark: (x: number, y: number) => boolean } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
+    // Of the list that is being laid (kit/REQUESTS.md R50; in-mark.ts).
+    inMark: (x, y) => inMark(this.laying, x, y, this.shotClear),
     pointL: 0,
     pixelL: 0,
     widthPx: 0,
@@ -337,10 +346,12 @@ export class LevelView implements LevelScene {
     layer.washed = false;
     this.washItem = -1;
     this.marks = 0;
+    this.laying = list;
     for (let i = 0; i < list.length; i++) {
       this.item = i;
       layItem(list[i]!, this.sink, this.onPainter);
     }
+    this.laying = NO_ITEMS;
     // After every part of a picture that laid a wash, its count is ended.
     if (layer.tail) layer.tail.node.visible = layer.washed;
     this.hide(layer, layer.used);

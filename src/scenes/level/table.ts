@@ -63,6 +63,7 @@ export interface PictureSink extends PartSink {
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
   readonly flashing?: string;
+  inMark?: WorldSink['inMark'];
 }
 
 /** The seam holds: the scene's sink is the contract's, and its shapes are the contract's, one for one. */
