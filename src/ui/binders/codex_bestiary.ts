@@ -4,7 +4,8 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { catalogue } from '../../data/index';
+import { catalogue, planTable, rosters } from '../../data/index';
+import type { RosterBody } from '../../data/index';
 import { nameOf } from '../words';
 import { entryOf, isDark, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
@@ -12,7 +13,7 @@ import { saveA } from './fixtures/account';
 export const screens = ['codex_bestiary'] as const;
 
 /** What the tab shows: the wallet, the bodies met, and how many of each were slain (none where no tally is known). */
-export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number> }
+export interface BestiaryView { wallet: number; met: readonly string[]; slain: Record<string, number>; opened?: string }
 
 /**
  * The view shown until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md l.193, "header 5 of
@@ -32,17 +33,87 @@ export function bodyIds(): string[] {
 }
 const isBody = (id: string): boolean => (held ?? bodyIds()).includes(id);
 
-/**
- * The entries whose page the lists composed, each with its moment: a file holds the page of one body, and the
- * parts of a page differ by the kind of body (attacks, phases, a land's rule).
- * NOT WHOLE (see work/reports/screens_helper_3.md): a body pressed that is not one of these has no layout.
- */
-export const DETAILS: Readonly<Record<string, string>> = {
-  enemy_la1_gargoyle_hound: 'entry', enemy_la1_ironclad_captain: 'elite_entry', enemy_la1_castellan_vane: 'lord_entry', enemy_la2_briar_thrall: 'land_rule_entry',
-};
+/** The kinds of a body's page: the composed moments, one a kind. */
+export const PAGES = { body: 'entry', elite: 'elite_entry', lord: 'lord_entry', rule: 'land_rule_entry' } as const;
 const GRID = 'grid';
-/** The moment of a body's page, the grid where no body is opened, or null where the lists composed no page. */
-export const bestiaryMoment = (opened: string | null): string | null => (opened === null ? GRID : DETAILS[opened] ?? null);
+const KIND = 'Kind and role';
+const LAND = 'Land';
+const cellOf = (id: string, cell: string): string | null => {
+  for (const g of Object.keys(catalogue)) if (LAND_GROUP.test(g) && catalogue[g]!.items[id] !== undefined) return catalogue[g]!.items[id]![cell]?.raw ?? null;
+  return null;
+};
+/** The land of a body, by its code (the catalogue's cell). */
+export const landOf = (id: string): string | null => cellOf(id, LAND);
+/** The kind of a body, as the catalogue's cell opens: Regular, Named elite, Giant, Boss or Lord. */
+export const kindOf = (id: string): string | null => cellOf(id, KIND)?.split(':')[0]!.trim() ?? null;
+const [REGULAR, ELITE, LORD] = ['enemy_la1_boar_raider', 'enemy_la1_ironclad_captain', 'enemy_la1_castellan_vane'].map((id) => kindOf(id)) as [string, string, string];
+
+const RULES_TABLE = 'Land page';
+const TEACHERS = 'Teaching enemies in Levels 1, 2 and 3';
+/**
+ * The bodies that teach their land's rule (game-plan/SCREENS-menus.md l.246, the table of the land pages): a
+ * land's page names them, and their own pages carry the rule's plate (the composed land_rule_entry is one).
+ */
+export function teachesRule(id: string): boolean {
+  const table = planTable('SCREENS-menus').tables.find((t) => t.header[0] === RULES_TABLE);
+  if (table === undefined) throw new Error("The plan's table of the land pages is not in the data.");
+  const at = table.header.indexOf(TEACHERS);
+  return kindOf(id) === REGULAR && table.rows.some((row) => row[0] === nameOf(landOf(id)!) && row[at]!.split(',').some((n) => n.trim() === nameOf(id)));
+}
+/**
+ * The moment of a body's page, or the grid where no body is opened (the lead's ruling of Dec 3, 2026, 1:37 AM
+ * MT: a body with no composed page of its own is shown on the composed page of its kind): a lord's on the
+ * lord's, a named elite's on the elite's, a regular that teaches its land's rule on the rule's, every other
+ * body (a regular, a giant, a boss) on the plain one. Null for an id that is no body.
+ */
+export function bestiaryMoment(opened: string | null): string | null {
+  if (opened === null) return GRID;
+  const kind = kindOf(opened);
+  if (kind === null) return null;
+  if (kind === LORD) return PAGES.lord;
+  if (kind === ELITE) return PAGES.elite;
+  return teachesRule(opened) ? PAGES.rule : PAGES.body;
+}
+
+const LORE = 'Bestiary entry';
+const STATS = 'Stats';
+const rosterOf = (id: string): RosterBody | null => {
+  const land = rosters.find((l) => l.code === landOf(id));
+  return land?.bodies.find((b) => b.name === nameOf(id)) ?? null;
+};
+/** The two sentences of a body (game-plan/ENEMIES-rosters.md, its line "Bestiary entry"), or null where the data holds none. */
+export const loreOf = (id: string): string | null => rosterOf(id)?.lines[LORE]?.raw ?? null;
+/**
+ * The class words of a body, in the footer's order (health, damage, speed), or null where the data holds none.
+ * PICK (game-plan/ENEMIES-rosters.md l.91, "Walk gait (Ram uses card travel distance and time)"; SCREENS-menus.md
+ * l.504, "health, damage and speed class words"): a body whose roster writes its pace as a gait shows that
+ * class word under the footer's speed.
+ */
+export function classesOf(id: string): [string, string, string] | null {
+  const classes = rosterOf(id)?.fields[STATS]?.classes;
+  const [health, damage, speed] = [classes?.['health']?.class, classes?.['damage']?.class, (classes?.['speed'] ?? classes?.['gait'])?.class];
+  return health === undefined || damage === undefined || speed === undefined ? null : [health, damage, speed];
+}
+const ATTACKS = 'Bestiary / Attacks';
+/** The named attacks of a body, in the catalogue's order. */
+export function attacksOf(id: string): string[] {
+  const group = catalogue[ATTACKS];
+  if (group === undefined) return [];
+  return group.order.filter((a) => group.items[a]!['Body ID']?.raw === id).map((a) => group.items[a]!['Shown name']!.raw);
+}
+/**
+ * What a body's page cannot show because src/data does not hold it (each a line of OWED in the report): a
+ * giant's, a boss's and a lord's two sentences and class words, and which attack each phase of a lord brings
+ * (game-plan/ENEMIES-lords.md and ENEMIES-bosses.md hold them in prose; the catalogue names a lord's attacks
+ * with no phase). The page leaves those boxes out rather than show another body's words.
+ */
+export function lacks(id: string): string[] {
+  const out: string[] = [];
+  if (loreOf(id) === null) out.push('lore');
+  if (classesOf(id) === null) out.push('classes');
+  if (kindOf(id) === LORD) out.push('phase attacks');
+  return out;
+}
 
 const TILE = 'tile ';
 const UNMET = 'unmet ';
@@ -75,23 +146,93 @@ export function entryIn(elements: LayoutElement[]): string | null {
   return null;
 }
 
+const ART = /(enemy_[a-z0-9_]+?)(\.phase\d+)?\.webp$/;
+const LAND_ART = /LA\d+(?=\.webp$)/;
+const RULE_KEYS = /^(menu\.codex\.rule_|run\.hud\.land_rule_)la\d+$/;
+const ATTACK = 'attack ';
+const WORDS = ' words';
+/**
+ * The elements of a body's page: the group `entry`, or on the sideways phone (whose page is the whole view,
+ * with no group) the picture or the phases, the panel and the words that stand beside the header.
+ */
+export function pageOf(elements: LayoutElement[]): LayoutElement[] {
+  const group = named(elements, 'entry');
+  if (group !== null) return [group];
+  return named(elements, 'bodies') !== null ? [] : elements.filter((el) => el.name.startsWith(TILE) || el.name.startsWith('entry ') || el.name === 'phases');
+}
+const leaveOut = (el: LayoutElement | null | undefined): void => { if (el !== null && el !== undefined) el.hidden = true; };
+/**
+ * Give the page of a file composed for one body to another body of its kind: its name, its land, its
+ * pictures, its two sentences, its class words, its attacks' names and its land's rule, each from the data.
+ * A box whose words the data does not hold is left out (see lacks).
+ */
+function retarget(elements: LayoutElement[], sample: string, opened: string): void {
+  const page = pageOf(elements);
+  if (page.length === 0) return;
+  const land = landOf(opened)!;
+  for (const el of each(page)) {
+    if (el.picture !== undefined) el.picture = ART.test(el.picture) ? el.picture.replace(ART, (_whole, _was: string, phase?: string) => `${opened}${phase ?? ''}.webp`) : el.picture.replace(LAND_ART, land);
+    if (el.name.includes(nameOf(sample))) el.name = el.name.replace(nameOf(sample), nameOf(opened));
+    if (el.text_key !== undefined && RULE_KEYS.test(el.text_key)) el.text_key = el.text_key.replace(/[a-z0-9]+$/, land.toLowerCase());
+  }
+  const head = [...each(page)].find((el) => el.vars?.['item_caps'] !== undefined);
+  if (head !== undefined) head.vars = { ...head.vars, item_caps: nameOf(opened).toUpperCase() };
+  const where = named(page, 'land');
+  if (where !== null) where.vars = { ...where.vars, land_caps: nameOf(land).toUpperCase() };
+  const lore = named(page, 'lore');
+  const sentences = loreOf(opened);
+  if (sentences === null) leaveOut(lore);
+  else setText(lore, sentences);
+  const classes = classesOf(opened);
+  const plate = named(page, 'classes');
+  if (classes === null) leaveOut(plate);
+  else kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]!.toUpperCase() }; });
+  // A named elite's rows, one an attack; a lord's phases keep their pictures and their count, and lose the attacks' names.
+  const rows = [...each(page)].filter((k) => k.name.startsWith(ATTACK) && !k.name.endsWith(WORDS) && k.text_key === undefined);
+  const attacks = attacksOf(opened);
+  if (rows.length > 0 && rows.length !== attacks.length) throw new Error(`The Bestiary's page holds ${rows.length} rows of attacks and "${opened}" has ${attacks.length}.`);
+  rows.forEach((row, i) => {
+    row.name = `${ATTACK}${attacks[i]!}`;
+    for (const k of kids(row)) { k.name = `${row.name}${WORDS}`; if (k.vars?.['attack'] !== undefined) k.vars = { ...k.vars, attack: attacks[i]! }; }
+  });
+  for (const el of each(page)) if (rows.length === 0 && el.vars?.['attack'] !== undefined) leaveOut(el);
+}
+
 /** Lay a view over a copy of a file of the tab. */
 export function show(elements: LayoutElement[], view: BestiaryView): void {
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
-  const entry = entryIn(elements);
+  const sample = entryIn(elements);
+  const entry = view.opened ?? sample;
   if (entry !== null && !view.met.includes(entry)) throw new Error(`The Bestiary's layouts hold no page of a body not met ("${entry}").`);
+  if (entry !== sample && (sample === null || bestiaryMoment(entry) !== bestiaryMoment(sample))) {
+    throw new Error(`The Bestiary's page of "${entry}" is the moment ${bestiaryMoment(entry)}, not this file's (the page of "${sample}").`);
+  }
   const dark = structuredClone(tiles.find((t) => isDark(t.tile))?.tile ?? null);
-  const open = structuredClone(tiles.find((t) => !isDark(t.tile) && t.id !== entry)?.tile ?? null);
+  const open = structuredClone(tiles.find((t) => !isDark(t.tile) && t.id !== sample)?.tile ?? null);
+  // The look of the chosen tile goes from the file's body to the view's.
+  type Loose = LayoutElement & Record<string, unknown>;
+  const from = tiles.find((t) => t.id === sample && !isDark(t.tile) && tiles.filter((o) => o.tile.part === t.tile.part).length === 1)?.tile as Loose | undefined;
+  const look = from === undefined ? null : { part: from.part, effect: from['effect'] };
+  if (entry !== sample && from !== undefined) {
+    if (open === null) throw new Error("The Bestiary's layout holds no sample tile of a body met to take the chosen look off by.");
+    from.part = open.part;
+    delete from['effect'];
+  }
   for (const { tile, id } of tiles) {
     const met = view.met.includes(id);
     if (met !== isDark(tile)) continue;
-    const sample = met ? open : dark;
-    if (sample === null) throw new Error(`The Bestiary's layout holds no sample tile ${met ? 'of a body met' : 'of a body not met'} to show "${id}" by.`);
+    const worn = met ? open : dark;
+    if (worn === null) throw new Error(`The Bestiary's layout holds no sample tile ${met ? 'of a body met' : 'of a body not met'} to show "${id}" by.`);
     const head = met ? nameOf(id) : `${UNMET}${id}`;
     tile.name = `${TILE}${head}`;
-    wear(tile, head, sample);
+    wear(tile, head, worn);
   }
+  if (entry !== sample && look !== null) {
+    const to = tiles.find((t) => t.id === entry)?.tile as Loose | undefined;
+    if (to !== undefined) { to.part = look.part; if (look.effect !== undefined) to['effect'] = look.effect; }
+  }
+  if (entry !== null && sample !== null && entry !== sample) retarget(elements, sample, entry);
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
   const slain = named(elements, 'slain');
