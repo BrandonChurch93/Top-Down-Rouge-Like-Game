@@ -1,4 +1,4 @@
-// The interface kit's script (pipeline/art/ui_kit.mjs): every name the three screens ask has a part of the
+// The interface kit's script (pipeline/art/ui_kit.mjs): every name the kit's screens ask has a part of the
 // register, is drawn by code, or is listed as lacking with the screens that ask it; every row has its file,
 // byte for byte its original; the slices are the record's and lie inside the picture; the same sources give
 // the same bytes; and the check names what moved.
@@ -24,14 +24,14 @@ const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/s
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen and the chest opening', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory and Defeat', () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
-    expect(SCREENS).toEqual(['hud', 'level_up', 'chest']);
+    expect(SCREENS).toEqual(['hud', 'level_up', 'chest', 'victory', 'defeat']);
   });
 
-  it('every part and icon the three layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
+  it('every part and icon the screens\' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
     const asks = asksOf(ROOT);
     expect(asks.size).toBeGreaterThan(0);
     const unanswered: string[] = [];

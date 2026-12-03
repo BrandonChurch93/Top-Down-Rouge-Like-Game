@@ -2,6 +2,32 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 5 (Victory and Defeat in the kit; the words measured against the rule)
+
+Holds main 7fcf9876 (T29), merged, not rebased. By the lead's mails of Dec 3, 2026, 8:09 AM and 8:18 AM MT. No take was made: 5 made, 2 kept, as before.
+
+Whose each word was (answered to the lead at 8:18 AM MT):
+
+- (1) GOLD on the head plate: the KIT's. MEASURED: the register was cut for hud, level_up and chest, so `section.strip` held state iron alone; Victory asks state `gold` with the dark ink of `button_on_gold`; the painter fell to the iron strip: #2e1b07 on #2d2620, 1.12 to 1 (the still through the door on 616775ec).
+- (2) NEXT LEVEL: the BINDER's. MEASURED on a ride of my own (playproof wide-keyboard, step 41303, tree 616775ec): the control is off there and `src/ui/compose.ts` l.343 to 344 halves an off control's alpha, plate and word alike: #5b350c on #8d5a11, 1.84 to 1, under the 3 of `contrast.disabled`. Live, through the door: #2e1b07 on #f79406, 7.20 to 1.
+- Two more of the binder's, passed by the lead to G and G3 (his word of 8:18 AM MT): `compose.ts` reads no `pad` of a word (the G of GOLD under the left rivet); `compose.ts` reads no `states.<state>.label` (a disabled word keeps its live ink).
+
+What KIT 5 holds:
+
+- `pipeline/art/ui_kit.mjs`: `SCREENS` is hud, level_up, chest, victory, defeat. Nine parts more, all rows of the slicing record, 0 lacking: `box.block`, `button.iron`, `icon.skull.large`, `icon.stat.hourglass`, `icon.stat.level`, `pennant.victory`, `plate.row`, `plate.stat`, `section.strip.gold`. Seven files more under `original/`. The register: 68 parts on 61 pictures, 3 by code, 0 lacking, 65 files, 10,912,141 bytes (MEASURED, the script's line; it was 59 parts, 56 files, 8,733,919 bytes).
+- `pipeline/art/ui_kit.contrast.mjs` (new): every word of the kit's screens, its ink against the face of the kit's picture behind it, held to `src/data/ui/rules.json` `contrast` by name (LR307, `game-plan/LEAD-RULINGS.md` l.394). MEASURED on Victory and Defeat, every moment, family and Text size (72 layout files): `ui kit contrast: 2008 words in sight (608 more out of sight in a list that scrolls), 2008 measured, 0 under their floor, 0 not measured; floors normal 4.5, large 3, disabled 3 (src/data/ui/rules.json)`. The least pair there: `cut_in` #2e1b07 on `button.gold` #f38906, 6.58 to 1 against the floor of 3 (large); the gold strip 7.91 to 1. The whole table: `assets-src/ui-kit/RECIPE.md`, Victory and Defeat (KIT 5). On the five screens: 7,267 words in sight, 6,229 measured, 0 under their floor, 1,038 not measured (they lie on the field or on a part drawn by code; the script names each).
+- What the measure is not: it reads the layout and the styles, as LR307 orders for a composed screen. It does not see what the binder does to a word beyond them (the half alpha of (2)). The ink of a gradient is its first solid stop, which is all the binder paints today (`src/ui/compose.ts` l.72); the stop nearest the ground is printed beside it: the title's gold on the panel would stand at 2.68 to 1 at its darkest stop and the item name's on `plate.row` at 3.03, should a gradient ever be painted. STATED so that nobody reads the table as a pass of a painted gradient.
+- Tests: `tests/world/kit/ui_kit.contrast.test.ts` (5, new): the mathematics; every measured word at its floor or more; Victory and Defeat wholly measured and wholly on parts of the register; the head plate is the gold strip and the same ink on the iron strip is under every floor; one row a pair. `ui_kit.test.ts`: the five screens.
+- `tests/world/kit/stills.mjs` takes its screens from the script. `assets-src/ui-kit/proof_words.py` (new) lays stills side by side under a caption.
+- ASSETS.md: one row at the end for the seven files. RECIPE.md: seven rows in its table, and the section Victory and Defeat (KIT 5).
+- The sheets: `assets-src/ui-kit/proof/Dusk Knight - kit words, Victory in the wide window, before, in the run and after KIT 5 - 5856x1158.png`; `assets-src/ui-kit/proof/Dusk Knight - kit words, Defeat in the wide window and Victory on the upright phone after KIT 5 - 3171x2634.png`.
+
+It rides in Q1's WORLD: it moves `assets-src/ui-kit/` and, when Q1 runs `npm run kit`, the kit's pack `public/assets/ui/` (11 files more than main holds: the nine parts' and the two pieces of KIT 3 and KIT 4; `kit/register.json` and `pack.json` written anew). I commit nothing under `public/assets/`.
+
+A fresh eye on the stills (kinds of `kit/FAULTS.md`; no number given): the G of GOLD under the rivet (the binder's `pad`); the damage rows' art wells are empty squares (stand-ins of the binder); `plate.row` carries the record's own fault, a cap join read by eye.
+
+Not done: Pause is not in the kit. LISTED before anything is generated (the package's rule): Pause asks six parts more, of which three the record holds only as placeholders: `icon.quit`, `icon.restart`, `icon.resume` (asked by pause). The licence frame's `from` waits for R49 on main. The stills through the door on Q1's WORLD 5 tree wait for its mail.
+
 ## KIT 4 (the kept close icon as a piece; the kit lacks no name)
 
 Holds main b636686e (T28). By the lead's mail of Dec 3, 2026, 6:36 AM MT. No take was made: the count stands at 5 made; kept 2 (`icon.guide_arrow` take 1, `icon.close` take 2).
