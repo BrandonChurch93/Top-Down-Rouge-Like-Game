@@ -1,7 +1,7 @@
 // The registry of the rules: every module by its folder's name. It starts with every stub; the lead swaps
 // one line for each merged module (import its object from ./<folder>/index and put it in the stub's place).
-import { stubBoss } from './contract/index';
 import type { Modules } from './contract/index';
+import { boss } from './boss/index';
 import { cards } from './cards/index';
 import { chests } from './chests/index';
 import { director } from './director/index';
@@ -18,7 +18,7 @@ export function buildModules(): Modules {
     weapons,
     enemies,
     director,
-    boss: stubBoss,
+    boss,
     cards,
     chests,
   };
