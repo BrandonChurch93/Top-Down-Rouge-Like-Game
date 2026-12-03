@@ -6,6 +6,40 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### SCREEN ROAD 3 (Dec 3, 2026, 5:52 AM MT): the six carried moments bound
+
+- Holds G's origin/agent/screens-carry6 c0f50cb1 (a fast-forward on aa3522af: CARRY.json, MANIFEST.json and
+  72 files, all G's; I wrote none of the three) and the bindings of its six moments.
+- Main (`src/ui/binders/main_menu.ts`): `momentOf` now names six moments. With a ride saved: `second_tab`
+  under the other tab's banner, else `saved`. With none: `view_victory` where a presentation is owed, else
+  `locked_row_tooltip` (Stable) or `locked_row_tooltip_codex` (Codex) for the open tip, else `early_locked`.
+  `MainView` gained `victory?` and `trouble?` (named only when set). VIEW VICTORY opens `OPENS.victory`
+  with `{ presentation }`. Read-only (exact rules H6; LR500), the four the composed moment dims (Resume
+  card, Level Select, Upgrades, Store) take no press; the Stable and the Codex open.
+- Land view (`land_view.ts`): `level_locked` is the moment of a pick past the frontier; a seal picks its
+  level, a locked one too; START takes no press on it; `viewOf` keeps a locked pick of the land. The old
+  PICK (a locked seal takes no press) is gone: SCREENS-menus.md l.581 and the composed moment answer it.
+- Title (`title.ts`): `first_ride_cannot_save` is the moment of a fresh profile under the storage banner;
+  `TitleView.trouble?` is the app's to lay and stays from view to view.
+- `src/ui/binders/g2/trouble.ts` (new, not a binder): `BANNERS`, the two troubles that lay a banner on
+  the Title and on Main, by the names of G3's `save_notices.ts` TROUBLES (held equal by two tests). A
+  banner's offers (`menu.save.retry`, `menu.save.export_btn`, `menu.save.take_over`) are taken by G3's
+  `save_notices` `press({ trouble, ground }, control)`, not by a reducer of mine: named DEAD in my tests
+  with that reason, and each test presses them through G3's reducer and finds a deed.
+- `g2/account.ts`: `Kept.pending?`; `g2/deeds.ts`: `OPENS.victory`.
+- MEASURED (focused, as the lead ordered beside trial t28; no whole npm test): `npx vitest run tests/ui`:
+  67 files passed, 0 failed; 768 tests passed, 0 failed, 1 skipped. `npx tsc --noEmit -p .` printed nothing.
+  The 12 tests G named red on c0f50cb1 are green. UNKNOWN until a trial: the whole `npm test`.
+- PICK, new (1): `main_menu.ts` l.103, `viewOf`: the first entry of the account's `pending` is read as the
+  oldest (GAME-PLAN-exact-rules.md l.89, F6, "show the oldest first"; the save names no order).
+- NOT SHOWN, for no file is composed with them (each falls to the plain moment, held by a test): a lock
+  tip or VIEW VICTORY beside the Resume card; the other tab's banner on Main with no ride saved; the
+  storage banner on Main; the storage banner on a returning Title; the other tab's banner on the Title.
+- ASK to G (the frame): `src/ui/compose.ts` l.193 `OFF_STATES` holds `locked`, so a locked door of Main
+  and a locked seal are not live: the lock tip (SCREENS-menus.md l.576) and the locked level's panel
+  (l.581) cannot be reached by a pointer, though my reducers take those presses. And the app hands a
+  banner's offers to `save_notices.press`, and lays `trouble` on the view.
+
 ### SCREEN ROAD 2 on 431fda14 (Dec 3, 2026, 5:36 AM MT): WORLD BOOT 3 merged, one whole trial
 
 - Holds: main 4d7e88cd (T26 LANDED; merge 78f31232) and G's WORLD BOOT 3, origin/agent/screens 0946ed4d
