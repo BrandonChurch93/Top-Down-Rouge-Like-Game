@@ -33,81 +33,205 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
   return Object.assign(out, { body, feet, pictures, badges, pips });
 }
 
-/** The places of a box's left, top and width among its four numbers. */
+/** The places of a box's left, top, width and height among its four numbers. */
 const X = 0;
 const Y = 1;
 const WIDTH = 2;
+const HEIGHT = 3;
+type Box = [number, number, number, number];
+const boxOf = (el: LayoutElement | undefined): Box | undefined => el?.box as Box | undefined;
+const endOf = (el: LayoutElement): number => (el.box?.[Y] ?? 0) + (el.box?.[HEIGHT] ?? 0);
 
 /**
  * The share of its size a glyph of the stand-in face is wide, on average: only to tell how many lines a
- * description takes, so the lines under it stand clear of it. Not a value of the game.
+ * text takes and how wide a foot's words are, so the lines stand clear of each other. Not a value of the game.
  */
 const GLYPH_SHARE = 9 / 20;
-
-/** What the hand's file tells of a body: the height of one stat line and the lines a description may take, from any card that carries one. */
-interface BodyForm { statHeight: number | undefined; descLines: number | undefined }
+/** How wide the words of a line are in the stand-in face, about. */
+const wide = (line: Line, size: number): number => words(line.key, line.vars).length * size * GLYPH_SHARE;
+/** The lines a text takes in a width, of the lines it may take. */
+const linesIn = (width: number, room: number, may: number): number => Math.min(Math.max(1, may), Math.max(1, Math.ceil(width / Math.max(1, room))));
+/** The passes of the fitting of a card's lines into its room: the lines' count changes as they are set smaller. Not a value of the game. */
+const FIT_PASSES = 8;
+/** Less than this of a layout's unit under the room is the rounding of the sums, not a line that left the card. */
+const HAIR = 1 / 100;
 
 /**
- * The body of a card: the sample's lines are the pattern (where they stand, how they are set), the card's own
- * lines are the content, one under the other from where the sample's first line stands. Returns how far the
- * card's lines end under the sample's (0 where they do not).
+ * What the hand's file tells of a card's form, from any card of it that carries the thing: the height of one
+ * stat line and of one line of a foot, the lines a description may take, the least room the cards leave between
+ * their lowest line and their lower edge and between a body's end and the foot rule under it, the step from one
+ * foot picture to the next, and the width of a tag by its words.
  */
-function bindBody(card: LayoutElement, body: LayoutElement[], lines: Line[], form: BodyForm): number {
-  const slots = [...body].sort((a, b) => (a.box?.[1] ?? 0) - (b.box?.[1] ?? 0));
-  const first = slots[0];
-  if (first?.box === undefined) return 0;
-  const [x, top, width] = first.box as [number, number, number, number];
-  const lineH = form.statHeight ?? slots.find((s) => / stat \d+$/.test(s.name))?.box?.[3] ?? first.box[3]!;
-  const sampleEnd = Math.max(...slots.map((s) => (s.box?.[1] ?? 0) + (s.box?.[3] ?? 0)));
-  let y = top;
-  const made = lines.map((line, i) => {
-    const isDesc = !line.key.startsWith('card.stat.') && Object.keys(line.vars).length === 0 || line.key.startsWith('run.card.fallback_');
-    const pattern = slots.find((s) => isDesc === / description$/.test(s.name)) ?? first;
-    const copy = structuredClone(pattern);
-    if (isDesc) copy.lines = form.descLines ?? copy.lines ?? 1;
-    const takes = isDesc ? Math.min(copy.lines ?? 1, Math.max(1, Math.ceil(words(line.key, line.vars).length * (copy.size ?? 0) * GLYPH_SHARE / width))) : 1;
-    // A description that stands alone has the whole room of the sample's lines.
-    const h = isDesc && lines.length === 1 ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
-    copy.box = [x, y, width, h];
-    copy.name = `${card.name} line ${i + 1}`;
-    copy.text_key = line.key;
-    copy.vars = line.vars;
-    delete copy.text;
-    y += h;
-    return copy;
-  });
-  card.children = [...kids(card).filter((k) => !slots.includes(k)), ...made];
-  return Math.max(0, y - sampleEnd);
+interface CardForm { statHeight: number | undefined; descLines: number | undefined; footLine: number | undefined; pad: number; ruleGap: number; picStep: number | undefined; tagWidths: Record<string, number> }
+
+/** The foot rule lies under the body (the upright forms), not beside it (the sideways phone's row). */
+function footsUnderBody(p: ReturnType<typeof cardParts>): boolean {
+  const body = boxOf(p.body[0]);
+  const rule = boxOf(p['footRule']);
+  return body !== undefined && rule !== undefined && rule[X] + rule[WIDTH] > body[X] && rule[X] <= body[X] + body[WIDTH];
 }
 
-function bindCard(card: LayoutElement, c: HandCard, land: number, form: BodyForm): void {
+function formOf(cards: LayoutElement[]): CardForm {
+  const parts = cards.flatMap((el) => kids(el));
+  let pad = Infinity;
+  let ruleGap = Infinity;
+  let picStep: number | undefined;
+  let footLine: number | undefined;
+  const tagWidths: Record<string, number> = {};
+  for (const card of cards) {
+    const p = cardParts(card);
+    const height = card.box?.[HEIGHT];
+    const low = [...p.body, ...p.feet, ...p.pictures].filter((el) => el.box !== undefined).map(endOf);
+    if (height !== undefined && low.length > 0) pad = Math.min(pad, height - Math.max(...low));
+    const rule = boxOf(p['footRule']);
+    if (rule !== undefined && p.body.length > 0 && footsUnderBody(p)) ruleGap = Math.min(ruleGap, rule[Y] - Math.max(...p.body.map(endOf)));
+    for (const foot of p.feet) {
+      if (foot.box !== undefined) footLine = Math.min(footLine ?? Infinity, foot.box[HEIGHT]!);
+      const [one, two] = p.pictures.filter((el) => el.name.startsWith(`${foot.name} `)).map((el) => el.box?.[X]).filter((x): x is number => x !== undefined).sort((a, b) => a - b);
+      if (one !== undefined && two !== undefined) picStep = two - one;
+    }
+    for (const tag of p.badges) if (tag.text_key !== undefined && tag.box !== undefined) tagWidths[tag.text_key] ??= tag.box[WIDTH]!;
+  }
+  return {
+    statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[HEIGHT], descLines: parts.find((k) => / description$/.test(k.name))?.lines, footLine,
+    pad: Number.isFinite(pad) ? Math.max(0, pad) : 0, ruleGap: Number.isFinite(ruleGap) ? Math.max(0, ruleGap) : 0, picStep, tagWidths,
+  };
+}
+
+/** A card's lower part as it would stand with its lines set at a share of their size: the body's lines, the foot rule, the foot's words and pictures. */
+interface Lower { lines: LayoutElement[]; rule: number | undefined; foot: { box: Box; lines: number; size: number | undefined } | null; pictures: Box[]; from: number; end: number }
+
+/**
+ * The lower part of a card. The sample's lines are the pattern (where they stand, how they are set), the
+ * card's own lines are the content, one under the other from where the sample's first line stands; each line
+ * is as high as the lines its words take. The foot rule stands where the sample's stands, or under a body
+ * that ends lower; the foot is its pictures, then its words, set as the sample sets them (from the left on
+ * the phones, one centred group on the iPad and the computer: research/round7/compose/look/level_up/RULES.md
+ * l.95, P2C-56 (b)), so the words never stand on a picture.
+ */
+function layLower(card: LayoutElement, p: ReturnType<typeof cardParts>, lines: Line[], partner: Line | null, form: CardForm, share: number): Lower {
+  const slots = [...p.body].sort((a, b) => (a.box?.[Y] ?? 0) - (b.box?.[Y] ?? 0));
+  const first = boxOf(slots[0]);
+  const made: LayoutElement[] = [];
+  let from = 0;
+  let bodyEnd = 0;
+  if (first !== undefined) {
+    const [x, top, width] = first;
+    const lineH = (form.statHeight ?? slots.find((s) => / stat \d+$/.test(s.name))?.box?.[HEIGHT] ?? first[HEIGHT]) * share;
+    const sampleEnd = Math.max(...slots.map(endOf));
+    let y = top;
+    lines.forEach((line, i) => {
+      const isDesc = !line.key.startsWith('card.stat.') && Object.keys(line.vars).length === 0 || line.key.startsWith('run.card.fallback_');
+      const pattern = slots.find((s) => isDesc === / description$/.test(s.name)) ?? slots[0]!;
+      const copy = structuredClone(pattern);
+      const size = (copy.size ?? 0) * share;
+      const may = isDesc ? form.descLines ?? copy.lines ?? 1 : copy.lines ?? 1;
+      const takes = linesIn(wide(line, size), width, may);
+      // A description that stands alone has the whole room of the sample's lines, and every line it may take.
+      const alone = isDesc && lines.length === 1;
+      const h = alone ? Math.max(lineH * takes, sampleEnd - top) : lineH * takes;
+      copy.box = [x, y, width, h];
+      copy.lines = alone ? may : takes;
+      if (copy.size !== undefined) copy.size = size;
+      copy.name = `${card.name} line ${i + 1}`;
+      copy.text_key = line.key;
+      copy.vars = line.vars;
+      delete copy.text;
+      y += h;
+      made.push(copy);
+    });
+    from = top;
+    bodyEnd = y;
+  }
+  const out: Lower = { lines: made, rule: undefined, foot: null, pictures: [], from, end: bodyEnd };
+  const foot = p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
+  const footBox = boxOf(foot);
+  if (partner === null || foot === undefined || footBox === undefined) return out;
+  const under = footsUnderBody(p);
+  const rule = boxOf(p['footRule']);
+  // The partner line takes the first foot's place where the sample's card held another line over it.
+  const firstTop = Math.min(...p.feet.map((el) => el.box?.[Y] ?? Infinity));
+  if (rule !== undefined) out.rule = under && made.length > 0 ? Math.max(rule[Y], bodyEnd + form.ruleGap) : rule[Y];
+  const top = out.rule === undefined || rule === undefined ? Math.max(firstTop, under ? bodyEnd : firstTop) : out.rule + (firstTop - rule[Y]) * share;
+  const [areaX, , areaW] = rule ?? footBox;
+  const own = p.pictures.filter((el) => el.name.startsWith(`${foot.name} `));
+  const picture = boxOf(own[0] ?? p.pictures[0]);
+  const count = picture === undefined ? 0 : Object.keys(partner.vars).length;
+  const size = (foot.size ?? 0) * share;
+  const [picW, picH] = picture === undefined ? [0, 0] : [picture[WIDTH], picture[HEIGHT]];
+  const fromLeft = foot.align === 'left';
+  const sampleGap = picture !== undefined && footBox[X] > picture[X] + picW ? footBox[X] - picture[X] - picW : undefined;
+  const gap = form.picStep !== undefined && form.picStep > picW ? form.picStep - picW : sampleGap ?? size * GLYPH_SHARE;
+  const lead = count === 0 ? 0 : count * picW + count * gap;
+  const room = areaW - lead;
+  const width = wide(partner, size);
+  const takes = linesIn(width, room, foot.lines ?? 1);
+  const wordsH = (form.footLine ?? footBox[HEIGHT]) * share * takes;
+  const rowH = Math.max(wordsH, picH);
+  const left = fromLeft || takes > 1 ? areaX : areaX + (room - Math.min(width, room)) / 2;
+  for (let i = 0; i < count; i++) out.pictures.push([left + i * (picW + gap), top + (rowH - picH) / 2, picW, picH]);
+  out.foot = { box: [left + lead, top + (rowH - wordsH) / 2, areaX + areaW - left - lead, wordsH], lines: takes, size: foot.size === undefined ? undefined : size };
+  // Beside the body (the sideways phone's row) the column that ends lower is the one to fit.
+  if (under || top + rowH > bodyEnd) { out.end = top + rowH; if (!under) out.from = out.rule ?? top; }
+  return out;
+}
+
+/** The tags over a card: what it is, `New`, `Held`, each as wide as the file draws that tag, one centred row where the sample's row stands. */
+function bindTags(card: LayoutElement, places: LayoutElement[], keys: string[], form: CardForm): void {
+  const sorted = places.filter((el) => el.box !== undefined).sort((a, b) => a.box![X]! - b.box![X]!);
+  const last = sorted[sorted.length - 1];
+  if (last === undefined) return;
+  const [a, b] = sorted;
+  const gap = b === undefined ? 0 : Math.max(0, b.box![X]! - a!.box![X]! - a!.box![WIDTH]!);
+  const middle = (sorted[0]!.box![X]! + last.box![X]! + last.box![WIDTH]!) / 2;
+  const widths = keys.map((key, i) => form.tagWidths[key] ?? (sorted[i] ?? last).box![WIDTH]!);
+  let x = middle - (widths.reduce((sum, w) => sum + w, 0) + gap * (keys.length - 1)) / 2;
+  const made = keys.map((key, i) => {
+    const copy = structuredClone(sorted[i] ?? last);
+    copy.box = copy.box!.map((v, at) => (at === X ? x : at === WIDTH ? widths[i]! : v));
+    copy.name = `badge ${key}`;
+    copy.text_key = key;
+    delete copy.text;
+    delete copy.vars;
+    delete copy.icon;
+    x += widths[i]! + gap;
+    return copy;
+  });
+  card.children = [...kids(card).filter((k) => !places.includes(k)), ...made];
+}
+
+function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm): void {
   const p = cardParts(card);
   card.name = `card ${c.item ?? c.kind}`;
-  const under = bindBody(card, p.body, bodyLines(c.kind, c.item, c.rank, land), form);
-  // Where the feet stand under the body (not beside it) and the card's lines end lower than the sample's, the rule and the feet go down with them.
-  const bodyX = p.body[0]?.box?.[0];
-  const below = under > 0 && bodyX !== undefined && p['footRule']?.box !== undefined && p['footRule'].box[0]! + p['footRule'].box[2]! > bodyX && p['footRule'].box[0]! <= bodyX + (p.body[0]!.box![2] ?? 0);
-  if (below) for (const el of [p['footRule']!, ...p.feet, ...p.pictures]) if (el.box !== undefined) el.box = el.box.map((v, i) => (i === Y ? v + under : v));
+  const lines = bodyLines(c.kind, c.item, c.rank, land);
   // The feet: the partner line where the plan gives one. The mount's line ("Your mount gains {stage}") is not
   // told by the rules' state for a card not yet picked: it is taken off, not shown as the sample's.
   const partner = partnerLine(c.kind, c.item);
-  const foot = p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
-  for (const el of p.feet) if (el !== foot || partner === null) el.hidden = true;
-  if (foot !== undefined && partner !== null) { foot.text_key = partner.key; foot.vars = partner.vars; }
-  // The partner line takes the first foot's place where the sample's card held another line over it.
-  const firstTop = Math.min(...p.feet.map((el) => el.box?.[1] ?? Infinity));
-  const lift = foot?.box === undefined || partner === null || !Number.isFinite(firstTop) ? 0 : foot.box[1]! - firstTop;
-  const marks = partner === null || foot === undefined ? 0 : Object.keys(partner.vars).length;
-  const own = p.pictures.filter((el) => foot !== undefined && el.name.startsWith(foot.name));
-  for (const el of p.pictures) if (!own.includes(el) || own.indexOf(el) >= marks) el.hidden = true;
-  // A line set from the left that names fewer partners than the sample's begins where the first picture not shown stood.
-  const spare = own[marks];
-  if (marks > 0 && foot?.box !== undefined && foot.align === 'left' && spare?.box !== undefined && spare.box[X]! < foot.box[X]!) {
-    const gained = foot.box[X]! - spare.box[X]!;
-    foot.box = foot.box.map((v, i) => (i === X ? v - gained : i === WIDTH ? v + gained : v));
+  // PICK (research/round7/compose/look/level_up/RULES.md l.70, l.86: a hand gives way by its arrival, the
+  // pictures, the padding, the strip, then one choice open, and "a stat line ... is never set smaller"; that
+  // composing is not carried into the build, only its files are): where a card's lines end under the room its
+  // file gives it, the card's lines are set smaller together until they hold, so nothing leaves the card.
+  const room = (card.box?.[HEIGHT] ?? Infinity) - form.pad;
+  let share = 1;
+  let lower = layLower(card, p, lines, partner, form, share);
+  for (let pass = 0; pass < FIT_PASSES && lower.end > room + HAIR && room > lower.from; pass++) {
+    share *= (room - lower.from) / (lower.end - lower.from);
+    lower = layLower(card, p, lines, partner, form, share);
   }
-  if (lift > 0) for (const el of [foot!, ...own]) if (el.box !== undefined) el.box = el.box.map((v, i) => (i === Y ? v - lift : v));
-  if (p['footRule'] && (partner === null || foot === undefined)) p['footRule'].hidden = true;
+  card.children = [...kids(card).filter((k) => !p.body.includes(k) && !p.pictures.includes(k)), ...lower.lines];
+  const foot = lower.foot === null ? undefined : p.feet.find((el) => el.text_key?.startsWith('run.card.partner_'));
+  for (const el of p.feet) if (el !== foot) el.hidden = true;
+  if (foot !== undefined && lower.foot !== null && partner !== null) {
+    foot.text_key = partner.key;
+    foot.vars = partner.vars;
+    foot.box = lower.foot.box;
+    foot.lines = lower.foot.lines;
+    foot.align = 'left';
+    if (lower.foot.size !== undefined) foot.size = lower.foot.size;
+    const pattern = p.pictures.find((el) => el.name.startsWith(`${foot.name} `)) ?? p.pictures[0];
+    if (pattern !== undefined) card.children.push(...lower.pictures.map((box, i) => ({ ...structuredClone(pattern), box, name: `${foot.name} picture ${i + 1}` })));
+  }
+  if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
   const fallback = c.kind === 'heal' || c.kind === 'gold';
   if (p['name']) setText(p['name'], fallback ? words(`run.card.fallback_${c.kind}_name`) : nameOf(c.item ?? ''));
   const element = c.kind === 'weapon' && c.item !== null ? (weapons[c.item] as unknown as { element?: string } | undefined)?.element : undefined;
@@ -118,12 +242,8 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: BodyForm
     else { p['rankWords'].text_key = 'run.card.rank_change'; p['rankWords'].vars = { from: c.rank - 1, to: c.rank }; }
   }
   if (fallback) for (const pip of p.pips) pip.hidden = true; else setPips(p.pips, c.rank);
-  const [what, note] = p.badges;
-  if (what) { what.text_key = fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`; delete what.icon; }
-  if (note) {
-    const key = c.held ? 'run.card.badge_held' : c.isNew && !fallback ? 'run.card.badge_new' : null;
-    if (key === null) note.hidden = true; else { note.text_key = key; delete note.icon; }
-  }
+  // The tags: what the card is, then `New` and `Held` where they hold; no tag of the sample's stays on a card it does not tell of.
+  bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? ['run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
 }
 
 const isCard = (el: LayoutElement): boolean => el.role === 'row' && el.name.startsWith('card ');
@@ -157,9 +277,8 @@ function bindHand(elements: LayoutElement[], { state }: BindContext & { state: N
   const overlay = state.run.overlay;
   if (overlay === null || overlay.kind !== 'hand') return;
   const cards = [...each(elements)].filter(isCard);
-  // The form of a body on this shape, from any card of the file that carries it.
-  const parts = cards.flatMap((el) => kids(el));
-  const form: BodyForm = { statHeight: parts.find((k) => / stat \d+$/.test(k.name))?.box?.[3], descLines: parts.find((k) => / description$/.test(k.name))?.lines };
+  // The form of a card on this shape, from the cards of the file as it stands.
+  const form = formOf(cards);
   cards.forEach((el, i) => { const c = overlay.cards[i]; if (c === undefined) el.hidden = true; else bindCard(el, c, state.meta.level.land, form); });
   // PICK (game-plan/SCREENS-run.md, the hand's counter "{from} of {to}"): the hand on show is the first of those still owed.
   setVars(elements, 'run.card.queue', { from: 1, to: 1 + state.xp.handQueue.length });
@@ -182,7 +301,7 @@ function bindBanish(elements: LayoutElement[], { state }: BindContext & { state:
   const name = c.item === null ? '' : nameOf(c.item);
   for (const key of ['run.card.banish_title', 'run.card.banish_carried', 'run.card.banish_new']) setVars(elements, key, { item: name, name, weapon: name });
   const card = [...each(elements)].find(isCard);
-  if (card) bindCard(card, c, state.meta.level.land, { statHeight: kids(card).find((k) => / stat \d+$/.test(k.name))?.box?.[3], descLines: kids(card).find((k) => / description$/.test(k.name))?.lines });
+  if (card) bindCard(card, c, state.meta.level.land, formOf([card]));
 }
 export const bind: Binder = (elements, ctx) => {
   const { state } = ctx;

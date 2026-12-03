@@ -87,3 +87,5 @@ elite_due_in_fight_arrives_after_s_spine	ENEMIES-bosses.md	If play moves a time 
 field_clearing_ash_fade_s	ENEMIES-bosses.md	each crumples and fades to grey ash in <n> s	
 obsidian_lance_charge_recovery_push_share_front, obsidian_lance_charge_recovery_push_share_flanks_or_rear	ENEMIES-elites.md	(<n>x guarded push front) while rear bronze wing-cases flare open and take <n>x elite recovery push from flanks or rear	
 cardinal_bastion_march_recovery_push_share_front, cardinal_bastion_march_recovery_push_share_rear	ENEMIES-elites.md	<n>x guarded push front / <n>x elite recovery push rear per	
+heavy_shieldbearer_GuardArc_deg	ENEMIES-behaviours.md	`GuardArc` <n> degrees full centred on its facing	
+heavy_shieldbearer_tougher_tier_GuardArc_deg	ENEMIES-behaviours.md	Tougher tier stays Heavy and uses a <n>-degree `GuardArc`	
