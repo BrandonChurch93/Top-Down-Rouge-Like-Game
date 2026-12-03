@@ -3,7 +3,7 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
 
-## After MARKS 3 (Dec 3, 2026, 4:34 AM MT; not a rev: one sum for the scene, on the branch)
+## After MARKS 3 (Dec 3, 2026, 4:34 to 4:42 AM MT; on the branch, mailed with the next rev)
 
 - The lead's mail of 4:31 AM MT: QUESTION 1 (the health row) and QUESTION 2 (a digit 0.69 em tall) stand
   as picked; my 14 requests are R27 to R40 of kit/REQUESTS.md (12 is R38, 13 is R39, 14 is R40).
@@ -15,6 +15,23 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
   that read Q8's files); `tsc --noEmit` clean. The whole `npm test` is not run again for it: it runs with
   the next rev.
 - To the tools agent (R37): the method of `dev/screen.py`, in one mail.
+- THE ROUND FRONTS' BRIGHTENING IS MEASURED (it was a pick of MARKS, "not measured off FX6-7 and FX6-9"):
+  `dev/measure-round.py <moment 2> <moment 3>` (4:37 AM MT). Its lines:
+  - FX6-7 (the Disk): the head's ring 514 x 257 px, 0.72 of the outer edge's half width; 242 of 360 rays
+    kept; `Bright interior motion` over the fill of moment 3 (#D15859), by the distance behind the head as
+    a share of the head's radius: -0.06 at 0.30, -0.05 at 0.22, -0.05 at 0.14, -0.02 at 0.10, +0.00 at 0.08,
+    +0.08 at 0.06, +0.23 at 0.04, +0.34 at 0.03, +0.46 at 0.02.
+  - FX6-9 (the shockwave): the head's ring 889 x 448 px, 0.75 of the outer edge's half width; 119 of 360
+    rays kept; +0.03 from 0.30 to 0.08, +0.05 at 0.06, +0.10 at 0.04, +0.15 at 0.03, +0.29 at 0.02.
+  So a round front brightens over about 0.06 to 0.08 of its head's radius, where the lane does over 0.22
+  of its length. In `numbers.ts`: `GLOW_ROUND_SHARE = 0.07` (PICK 11 changed: the middle of the two measured
+  reaches, kit/00-README.md l.46), rising to the lane's 0.5 at the head (the Disk's measure; the
+  shockwave's is weaker: a fault a fresh eye may see on a shockwave). Before it was the lane's 0.22.
+- Made again with it (4:40 AM MT; 13 stills, each state hash equal to headless): the pairs of the circle,
+  the sector, the ring and the stand-in ground; the stills of steps 14655 and 21664. The screen again on
+  the three round shapes: PASS, 4.19:1 / 4.18:1 (39155), 4.23:1 / 4.24:1 (39356), 4.14:1 / 4.12:1 (14655):
+  the same as before, as the edge did not change.
+- MEASURED after it: `npx vitest run tests/world/marks`: 2 files, 109 passed, 0 failed, 3 skipped; tsc clean.
 
 ## MARKS 3 (Dec 3, 2026, about 4:30 AM MT; holds main 1f6cef35; the code and the proof are rev de0ef4ad, the commit after it adds this report)
 
