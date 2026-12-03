@@ -1,0 +1,980 @@
+// The Dawn Archon's eight cards, one test a card and more where a card has more to say, each from its warning
+// to its strike and its recovery (game-plan/ENEMIES-lords.md l.662 to l.748). What a test expects is the
+// plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the
+// boss's tests). Where the plan's line is silent the test holds the PICK that archon.ts names.
+import { describe, expect, it } from 'vitest';
+import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
+import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
+import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, until, untilStep, view } from './helpers';
+import type { LordFixture } from './helpers';
+import { lasts, rawOf, toTell } from './lord-suite';
+import { take, takeWords } from './plan-lords';
+
+const R1 = 'R1. Justiciar Point, The Dawn Archon';
+const R2 = 'R2. Divide the Terrace, The Dawn Archon';
+const R3 = 'R3. Procession of Blades, The Dawn Archon';
+const R4 = 'R4. Marble Sentence, The Dawn Archon';
+const R5 = 'R5. The Three Edicts, The Dawn Archon';
+const R6 = 'R6. First Light, The Dawn Archon';
+const R7 = 'R7. Hinge Line, The Dawn Archon';
+const R8 = 'R8. A Terrace Apart, The Dawn Archon';
+const LAND = 8;
+const TURN = 2 * Math.PI;
+const QUARTER = Math.PI / 2;
+const HALF = Math.PI;
+/** A small turn beside an edge, and a turn off an axis that is nearer to it than to any other: of the test, no number of the game. */
+const BESIDE = radians(1);
+const OFF_AXIS = QUARTER / 9;
+/** Words of the plan's prose for a count: words of English, no numbers of the game. */
+const COUNTS = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
+/** The phases as the plan writes them. */
+const ROMAN = ['', 'I', 'II', 'III'];
+
+const archon = (rider = false): LordFixture => lordFixture({ land: LAND, rider });
+const ringOf = (f: LordFixture) => f.state.boss!.ring!;
+/** The direction from the ring's middle to the gate. */
+const gate = (f: LordFixture): number => view(f).gate;
+/** A point of the ring by its bearing and its radius from the ring's middle. */
+const on = (f: LordFixture, angle: number, r: number): Vec => at(ringOf(f), angle, r);
+/** True when a point is in any standing mark of his. */
+const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => inside(h.shape, p));
+/** True when a point is in a mark of his that hurts now. */
+const hurts = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => h.phase === 'live' && inside(h.shape, p));
+const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+const bearingOf = (from: Vec, to: Vec): number => Math.atan2(to.y - from.y, to.x - from.x);
+/** The difference of two angles, from 0 to half a turn. */
+const turnBetween = (a: number, b: number): number => Math.abs(((((a - b) % TURN) + 3 * HALF) % TURN) - HALF);
+/** The ticks of a tell: with the first pass's hold in the first loop of Phase I (l.33). */
+const tellTicks = (f: LordFixture, tellS: number): number =>
+  f.ctx.ticks(tellS + (own(f).phase === 1 && own(f).loop === 0 ? kit(f).firstLoopExtraS : 0));
+/** The hits the rider took from one card. */
+const hitsOf = (f: LordFixture, attack: string) => events(f, 'riderHit').filter((e) => e.attack === attack);
+/** The marks of one card that stand. */
+const marksOf = (f: LordFixture, attack: string): Hazard[] => hazards(f).filter((h) => h.attack === attack);
+/** The later pair of R6 while it is shown and no mark. */
+const previews = (f: LordFixture) => view(f).props.filter((p) => p.kind === 'preview');
+/** How far it is from a point to the ring's wall along a direction. */
+function toRim(f: LordFixture, p: Vec, dir: number): number {
+  const ring = ringOf(f);
+  const dx = p.x - ring.x;
+  const dy = p.y - ring.y;
+  const b = dx * Math.cos(dir) + dy * Math.sin(dir);
+  return -b + Math.sqrt(b * b - (dx * dx + dy * dy - ring.r * ring.r));
+}
+/** The real rider is kept alive by the test's hand, so that a later beat's hit can be counted. */
+function whole(f: LordFixture): void {
+  f.state.rider.hp = f.state.rider.maxHp;
+}
+/** Bring the fight to the first tell of a phase (from 1), the rider put where `place` says on every tick of each break. */
+function phaseWith(f: LordFixture, phase: number, place: () => Vec): void {
+  const put = (): boolean => { whole(f); rideTo(f, place()); return own(f).step !== 'break'; };
+  while (own(f).phase < phase) {
+    until(f, put, 'the break ends');
+    toGate(f);
+    until(f, put, 'the break ends');
+  }
+}
+/** Run to the tell of a card with the rider held at a place. */
+function tellWith(f: LordFixture, card: string, place: () => Vec): void {
+  toTell(f, card, () => { whole(f); rideTo(f, place()); });
+}
+/** Run a card of the real rider's fight to its recovery, the rider put where `place` says on every tick. */
+function struckBy(f: LordFixture, card: string, place: () => Vec | null): void {
+  until(f, () => {
+    whole(f);
+    const p = place();
+    if (p) rideTo(f, p);
+    return own(f).step === 'recovery' && own(f).card === card;
+  }, `${card}'s recovery`);
+}
+/** The ticks into the strike under way. */
+const into = (f: LordFixture): number => f.state.clock.tick - own(f).from;
+
+describe('R1 Justiciar Point', () => {
+  const [stepL] = take(R1, 'When', 'The body steps up to NUM L inside that lane');
+  const [wide, long, tellS] = take(R1, 'Tell', '^NUM L wide Bolt line to NUM L, NUM s\\.');
+  const [strikeS, depth] = take(R1, 'Strike', '^NUM s, Heavy\\. .*only the moving head \\(NUM L deep');
+  const [recoveryS] = take(R1, 'Recovery', '^NUM s\\.');
+
+  it('from its warning to its strike: a lane from his front foot through the rider; the head alone hurts as it runs the lane; he steps his named step inside the lane, and no farther', () => {
+    const f = archon();
+    const body = enter(f);
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'R1', slot: 0, fallback: false });
+    const aim = own(f).aim;
+    expect(aim).toBeCloseTo(bearingOf(body.pos, f.state.rider.pos));
+    const start = { ...body.pos };
+    const foot = at(start, aim, body.hurtRadius);
+    const marks = hazards(f);
+    expect(marks).toHaveLength(1);
+    expect(marks[0]).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Justiciar Point', owner: 'boss', ownerId: body.id, once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    const line = marks[0]!.shape;
+    expect(inside(line, at(foot, aim, long! - NEAR))).toBe(true);
+    expect(inside(line, at(foot, aim, long! + NEAR))).toBe(false);
+    expect(inside(line, at(foot, aim, -NEAR))).toBe(false);
+    for (const side of [-1, 1]) {
+      expect(inside(line, at(at(foot, aim, long! / 2), aim + QUARTER, side * (wide! / 2 - NEAR)))).toBe(true);
+      expect(inside(line, at(at(foot, aim, long! / 2), aim + QUARTER, side * (wide! / 2 + NEAR)))).toBe(false);
+    }
+    expect(lasts(f)).toBe(tellTicks(f, tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R1' });
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      const lead = (long! * (t + 1)) / of;
+      expect(hazards(f)).toHaveLength(1);
+      expect(hurts(f, at(foot, aim, lead - NEAR))).toBe(true);
+      expect(hurts(f, at(foot, aim, lead + NEAR))).toBe(false);
+      // "only the moving head ... hurts".
+      if (lead - depth! > NEAR) expect(hurts(f, at(foot, aim, lead - depth! - NEAR))).toBe(false);
+      // PICK (l.664): the step is taken through the strike at an even pace.
+      expect(away(body.pos, start)).toBeCloseTo((stepL! * (t + 1)) / of);
+      tick(f);
+    }
+    // "The body steps up to 0.65 L inside that lane ... and never crosses it."
+    expect(away(body.pos, at(start, aim, stepL!))).toBeLessThan(NEAR);
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R1' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(false);
+    expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+  });
+
+  it('his step stops where his body would meet the locked rider\'s: it never sets him on the knight (PICK l.664, addendum 008)', () => {
+    const f = archon();
+    const body = enter(f);
+    untilStep(f, 'strike', 'R1');
+    const k = kit(f);
+    const beside = (): Vec => at(lordBody(f).pos, gate(f) + HALF, body.radius + k.riderBodyR + stepL! / 2);
+    tellWith(f, 'R1', beside);
+    const start = { ...body.pos };
+    untilStep(f, 'recovery', 'R1');
+    expect(away(body.pos, start)).toBeCloseTo(stepL! / 2);
+    expect(away(body.pos, f.state.rider.pos)).toBeGreaterThanOrEqual(body.radius + k.riderBodyR - NEAR);
+  });
+
+  it('hurts the rider once, as a Heavy hit of a lord; the rider who crosses the line is not hurt', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const stood = { ...f.state.rider.pos };
+    struckBy(f, 'R1', () => stood);
+    const hits = hitsOf(f, 'Justiciar Point');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+    // "Cross the line": beside the lane by the lane's own width.
+    const aside = (): Vec => at(stood, own(f).aim + QUARTER, wide!);
+    untilStep(f, 'rest', 'R1');
+    until(f, () => { whole(f); if (own(f).card === 'R1' && own(f).step !== 'rest') rideTo(f, aside()); return own(f).card === 'R1' && own(f).step === 'recovery' && own(f).loop > 0; }, 'R1\'s recovery in the next loop');
+    expect(hitsOf(f, 'Justiciar Point')).toHaveLength(1);
+  });
+});
+
+describe('R2 Divide the Terrace', () => {
+  const [turnDeg, countsFrom] = take(R2, 'When', 'rotate the full cross NUM degrees around the same center.* only from NUM L from the centre outward');
+  const [turnedIn] = takeWords(R2, 'When', 'In Phase (\\w+) rotate');
+  const [rays] = takeWords(R2, 'Tell', '^(\\w+) radial');
+  const [wide, tellS] = take(R2, 'Tell', 'radial NUM L Bolt lines, NUM s\\.');
+  const [strikeS, onS] = take(R2, 'Strike', '^NUM s, Heavy\\. At NUM s all four center-to-rim rays light together');
+  const [recoveryS] = take(R2, 'Recovery', '^NUM s\\.');
+  const count = COUNTS.indexOf(rays!.toLowerCase());
+
+  function cross(f: LordFixture, first: number): void {
+    const ring = ringOf(f);
+    const marks = hazards(f);
+    expect(marks).toHaveLength(count);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Divide the Terrace', once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    for (let i = 0; i < count; i++) {
+      const way = first + (i * TURN) / count;
+      // "center-to-rim rays".
+      expect(marked(f, on(f, way, ring.r - NEAR))).toBe(true);
+      expect(marked(f, on(f, way, NEAR))).toBe(true);
+      for (const side of [-1, 1]) {
+        expect(marked(f, at(on(f, way, ring.r / 2), way + QUARTER, side * (wide! / 2 - NEAR)))).toBe(true);
+        expect(marked(f, at(on(f, way, ring.r / 2), way + QUARTER, side * (wide! / 2 + NEAR)))).toBe(false);
+      }
+      // The blank quadrant between this ray and the next.
+      expect(marked(f, on(f, way + TURN / count / 2, ring.r / 2))).toBe(false);
+    }
+  }
+
+  it('from its warning to its strike: four rays from the arena\'s middle along and across the gate line; all four hurt together from the named instant to the strike\'s end', () => {
+    const f = archon();
+    enter(f);
+    expect(count).toBeGreaterThan(0);
+    untilStep(f, 'tell', 'R2');
+    expect(own(f)).toMatchObject({ phase: 1, slot: 1, fallback: false });
+    cross(f, gate(f));
+    const ring = ringOf(f);
+    const body = { ...lordBody(f).pos };
+    expect(lasts(f)).toBe(tellTicks(f, tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R2' });
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      const live = t >= f.ctx.ticks(onS!);
+      expect(hazards(f)).toHaveLength(count);
+      for (let i = 0; i < count; i++) {
+        expect(hurts(f, on(f, gate(f) + (i * TURN) / count, ring.r / 2))).toBe(live);
+        expect(hurts(f, on(f, gate(f) + (i * TURN) / count + TURN / count / 2, ring.r / 2))).toBe(false);
+      }
+      tick(f);
+    }
+    expect(away(lordBody(f).pos, body)).toBe(0);
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R2' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(false);
+    expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+  });
+
+  it('in the phase the plan names the whole cross is turned by the named angle about the same middle, and nowhere else', () => {
+    const turnedPhase = ROMAN.indexOf(turnedIn!);
+    expect(turnedPhase).toBeGreaterThan(0);
+    for (const phase of [1, turnedPhase]) {
+      const f = archon();
+      enter(f);
+      phaseWith(f, phase, () => f.state.rider.pos);
+      untilStep(f, 'tell', 'R2');
+      expect(own(f)).toMatchObject({ phase, fallback: false });
+      cross(f, gate(f) + (phase === turnedPhase ? radians(turnDeg!) : 0));
+    }
+  });
+
+  it('a blank quadrant counts as the way out only from the named distance from the middle outward', () => {
+    const f = archon();
+    const body = enter(f);
+    const fight = f.state.boss!;
+    const c: CardCtx = { state: f.state, ctx: f.ctx, fight, own: lordOwn(fight), body, kit: kit(f), lord: lordOf(f.ctx, LAND) };
+    const card = lordOf(f.ctx, LAND).cards['R2']!;
+    for (let i = 0; i < count; i++) {
+      const blank = gate(f) + (i * TURN) / count + TURN / count / 2;
+      expect(card.refuge!(c, on(f, blank, countsFrom! + NEAR))).toBe(true);
+      expect(card.refuge!(c, on(f, blank, countsFrom! - NEAR))).toBe(false);
+    }
+    expect(card.refuge!(c, { x: ringOf(f).x, y: ringOf(f).y })).toBe(false);
+  });
+
+  it('hurts the rider on a ray once, as a Heavy hit of a lord; the rider in a blank quadrant is not hurt', () => {
+    for (const where of ['ray', 'blank'] as const) {
+      const f = archon(true);
+      const body = enter(f);
+      const spot = (): Vec => on(f, gate(f) + QUARTER + (where === 'ray' ? 0 : TURN / count / 2), ringOf(f).r / 2);
+      untilStep(f, 'recovery', 'R1');
+      struckBy(f, 'R2', spot);
+      const hits = hitsOf(f, 'Divide the Terrace');
+      expect(hits).toHaveLength(where === 'ray' ? 1 : 0);
+      if (where === 'ray') expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+    }
+  });
+});
+
+describe('R3 Procession of Blades', () => {
+  const [wide, off] = take(R3, 'When', 'Set a pair of parallel NUM L strips, each with its center NUM L off that axis');
+  const [tellS] = take(R3, 'Tell', '^Two Stampede lanes, NUM s\\.');
+  const [strikeS, depth] = take(R3, 'Strike', '^NUM s, Heavy\\. .*The moving fronts alone hurt, each NUM L deep');
+  const [plainS, openS] = take(R3, 'Recovery', '^NUM s plain, NUM s open');
+  const [diagonalIn] = takeWords(R3, 'What changes', '^In (\\w+) use the diagonal instead of the (?:\\w+) cardinal axis');
+  /** The two strips beside an axis: each its start at the wall, its way and its length (PICK l.686: the strip on the side of the growing angle runs with the axis, the other against it). */
+  function strips(f: LordFixture, axis: number): { from: Vec; aim: number; length: number }[] {
+    const ring = ringOf(f);
+    const half = Math.sqrt(ring.r * ring.r - off! * off!);
+    return [1, -1].map((side) => {
+      const aim = side === 1 ? axis : axis + HALF;
+      return { from: at(on(f, axis + side * QUARTER, off!), aim, -half), aim, length: 2 * half };
+    });
+  }
+  function lanes(f: LordFixture, axis: number): void {
+    const marks = hazards(f);
+    expect(marks).toHaveLength(2);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Procession of Blades', once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    // "The wide middle aisle stays clear."
+    expect(marked(f, on(f, axis, 0))).toBe(false);
+    expect(marked(f, on(f, axis, ringOf(f).r - NEAR))).toBe(false);
+    for (const s of strips(f, axis)) {
+      // "across their rim-to-rim chords".
+      expect(marked(f, at(s.from, s.aim, NEAR))).toBe(true);
+      expect(marked(f, at(s.from, s.aim, s.length - NEAR))).toBe(true);
+      for (const side of [-1, 1]) {
+        expect(marked(f, at(at(s.from, s.aim, s.length / 2), s.aim + QUARTER, side * (wide! / 2 - NEAR)))).toBe(true);
+        expect(marked(f, at(at(s.from, s.aim, s.length / 2), s.aim + QUARTER, side * (wide! / 2 + NEAR)))).toBe(false);
+      }
+    }
+  }
+
+  it('from its warning to its strike, in Phase I: two lanes beside the cardinal axis nearer the rider\'s bearing; two fronts run them opposite ways and they alone hurt; open in the last slot of the loop', () => {
+    const f = archon();
+    enter(f);
+    const across = gate(f) + QUARTER;
+    tellWith(f, 'R3', () => on(f, across + OFF_AXIS, ringOf(f).r / 2));
+    expect(own(f)).toMatchObject({ phase: 1, slot: 3, fallback: false });
+    lanes(f, across);
+    const pair = strips(f, across);
+    expect(lasts(f)).toBe(tellTicks(f, tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R3' });
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      expect(hazards(f)).toHaveLength(2);
+      for (const s of pair) {
+        const lead = (s.length * (t + 1)) / of;
+        expect(hurts(f, at(s.from, s.aim, lead - NEAR))).toBe(true);
+        if (s.length - lead > NEAR) expect(hurts(f, at(s.from, s.aim, lead + NEAR))).toBe(false);
+        if (lead - depth! > NEAR) expect(hurts(f, at(s.from, s.aim, lead - depth! - NEAR))).toBe(false);
+      }
+      tick(f);
+    }
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R3' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(true);
+    expect(lasts(f)).toBe(f.ctx.ticks(openS!));
+    expect(openS).toBeGreaterThan(plainS!);
+  });
+
+  it('in Phase I the gate line is taken for a rider near it, and of two axes as near the gate line first', () => {
+    const f = archon();
+    enter(f);
+    tellWith(f, 'R3', () => on(f, gate(f) + HALF + OFF_AXIS, ringOf(f).r / 2));
+    lanes(f, gate(f));
+    const g = archon();
+    enter(g);
+    // The rider on the middle is as near every axis: the gate line.
+    tellWith(g, 'R3', () => on(g, gate(g), 0));
+    lanes(g, gate(g));
+  });
+
+  it('in the phase the plan names the diagonal nearer the rider\'s bearing is taken instead, with a plain recovery in its slot', () => {
+    const phase = ROMAN.indexOf(diagonalIn!);
+    expect(phase).toBeGreaterThan(0);
+    for (const side of [1, -1]) {
+      const f = archon();
+      enter(f);
+      const across = gate(f) + QUARTER;
+      const spot = (): Vec => on(f, across + side * OFF_AXIS, ringOf(f).r / 2);
+      phaseWith(f, phase, spot);
+      tellWith(f, 'R3', spot);
+      expect(own(f)).toMatchObject({ phase, fallback: false });
+      lanes(f, across + (side * QUARTER) / 2);
+      untilStep(f, 'recovery', 'R3');
+      expect(f.state.boss!.open).toBe(false);
+      expect(lasts(f)).toBe(f.ctx.ticks(plainS!));
+    }
+  });
+
+  it('hurts the rider in a lane once, as a Heavy hit of a lord; the rider in the middle aisle is not hurt', () => {
+    for (const where of ['lane', 'aisle'] as const) {
+      const f = archon(true);
+      const body = enter(f);
+      const across = gate(f) + QUARTER;
+      const spot = (): Vec => (where === 'lane' ? at(on(f, across, ringOf(f).r / 2), across + QUARTER, off!) : on(f, across + OFF_AXIS, ringOf(f).r / 2));
+      untilStep(f, 'recovery', 'R1');
+      struckBy(f, 'R3', spot);
+      const hits = hitsOf(f, 'Procession of Blades');
+      expect(hits).toHaveLength(where === 'lane' ? 1 : 0);
+      if (where === 'lane') expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+    }
+  });
+});
+
+describe('R4 Marble Sentence', () => {
+  const [side] = take(R4, 'When', '^Any range, Phase II only\\. Lock four adjacent NUM L square slabs');
+  const [slabsWord] = takeWords(R4, 'Tell', '^(\\w+) square Landing patches');
+  const [tellS] = take(R4, 'Tell', 'square Landing patches, NUM s\\.');
+  const [strikeS, firstOn, firstOff, lowers, secondOn, secondOff] = take(R4, 'Strike', '^NUM s, Heavy once\\. At NUM s one wing stamps and the first opposite pair rises instantly, live through NUM s\\. At NUM s it lowers .* At NUM s the other wing stamps, lifting the other pair through NUM s\\.');
+  const [recoveryS] = take(R4, 'Recovery', '^NUM s\\.');
+  const slabs = COUNTS.indexOf(slabsWord!.toLowerCase());
+  /** The middles of the standing slabs: each the circle that stands inside its square (PICK, H1). */
+  function middles(f: LordFixture): Vec[] {
+    return marksOf(f, 'Marble Sentence').map((h) => {
+      const s = h.shape as Shape & { kind: 'circle' };
+      expect(s.kind).toBe('circle');
+      expect(s.r).toBeCloseTo(side! / 2);
+      return { x: s.x, y: s.y };
+    });
+  }
+  const middleOf = (list: Vec[]): Vec => ({ x: list.reduce((a, p) => a + p.x, 0) / list.length, y: list.reduce((a, p) => a + p.y, 0) / list.length });
+  /** The slab of the gate-aligned layout that lies `i` quarters on from the first met from the gate line going clockwise. */
+  const slab = (f: LordFixture, board: Vec, i: number): Vec => at(board, gate(f) + QUARTER / 2 + i * QUARTER, side! / Math.SQRT2);
+
+  it('from its warning to its strike: four slabs in a checkerboard about the rider\'s point, gate-aligned; the first opposite pair hurts through its beat, nothing hurts between the beats, the other pair hurts through the second', () => {
+    const f = archon();
+    const body = enter(f);
+    // Four slabs about one point: a quarter of a turn apart.
+    expect(TURN / slabs).toBeCloseTo(QUARTER);
+    const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    untilStep(f, 'tell', 'R4');
+    expect(own(f)).toMatchObject({ phase: 2, slot: 0, fallback: false });
+    const board = spot();
+    const marks = hazards(f);
+    expect(marks).toHaveLength(slabs);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'Marble Sentence', ownerId: body.id, once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    const mids = middles(f);
+    expect(away(middleOf(mids), board)).toBeLessThan(NEAR);
+    for (let i = 0; i < slabs; i++) expect(mids.some((m) => away(m, slab(f, board, i)) < NEAR)).toBe(true);
+    // "Opposite corners pair by beat": the slabs of a pair lie across the board's middle from each other.
+    const first = [slab(f, board, 0), slab(f, board, 2)];
+    const second = [slab(f, board, 1), slab(f, board, 3)];
+    expect(lasts(f)).toBe(f.ctx.ticks(tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R4' });
+    expect(firstOn).toBe(0);
+    expect(lowers).toBe(firstOff);
+    expect(secondOff).toBe(strikeS);
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      const one = t < f.ctx.ticks(firstOff!);
+      const two = t >= f.ctx.ticks(secondOn!);
+      for (const p of first) expect(hurts(f, p)).toBe(one);
+      for (const p of second) expect(hurts(f, p)).toBe(two);
+      expect(hazards(f)).toHaveLength(one ? slabs : slabs / 2);
+      // "Staying outside all four is always valid."
+      expect(hurts(f, at(board, gate(f), 2 * side!))).toBe(false);
+      tick(f);
+    }
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R4' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(false);
+    expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+  });
+
+  it('no part of a slab crosses the rim: for a rider at the wall the board is drawn in along his bearing until its four outer corners stand inside', () => {
+    for (const bearing of [QUARTER, QUARTER + OFF_AXIS, HALF, -QUARTER / 2]) {
+      const f = archon();
+      enter(f);
+      const ring = ringOf(f);
+      const way = gate(f) + bearing;
+      const spot = (): Vec => on(f, way, ring.r - kit(f).riderBodyR);
+      phaseWith(f, 2, spot);
+      untilStep(f, 'tell');
+      if (own(f).card !== 'R4') continue;
+      const mids = middles(f);
+      expect(mids).toHaveLength(slabs);
+      const board = middleOf(mids);
+      expect(turnBetween(bearingOf(ring, board), way)).toBeLessThan(BESIDE);
+      // The squares' own corners, of which the rounded slab falls short: the outer four and the rest.
+      const turnOf = bearingOf(board, mids[0]!);
+      const reach = Array.from({ length: slabs }, (_, i) => away(at(board, turnOf + i * QUARTER, side! * Math.SQRT2), ring));
+      expect(Math.max(...reach)).toBeLessThanOrEqual(ring.r + NEAR);
+      // Drawn in no farther than the rim asks.
+      expect(Math.max(...reach)).toBeGreaterThan(ring.r - NEAR);
+    }
+  });
+
+  it('hurts the rider once, as a Heavy hit of a lord, though he stands on a slab of the first pair and then on one of the second', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    untilStep(f, 'tell', 'R4');
+    const board = spot();
+    struckBy(f, 'R4', () => (own(f).step === 'strike' && into(f) >= f.ctx.ticks(firstOff!) ? slab(f, board, 1) : slab(f, board, 0)));
+    const hits = hitsOf(f, 'Marble Sentence');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+    // The second beat lies past the grace of the first hit: the cap is the card's own.
+    expect(secondOn! - firstOn!).toBeGreaterThan(kit(f).hitGraceS);
+  });
+
+  it('the rider who waits on a second-beat slab and leaves it between the beats, and the rider who stays outside all four, are not hurt', () => {
+    for (const how of ['off-beat', 'outside'] as const) {
+      const f = archon(true);
+      enter(f);
+      const spot = (): Vec => on(f, gate(f) + QUARTER, ringOf(f).r / 3);
+      phaseWith(f, 2, spot);
+      untilStep(f, 'tell', 'R4');
+      const board = spot();
+      const out = at(board, gate(f), 2 * side!);
+      struckBy(f, 'R4', () => {
+        if (how === 'outside') return out;
+        return own(f).step === 'strike' && into(f) >= f.ctx.ticks(firstOff!) ? out : slab(f, board, 1);
+      });
+      expect(hitsOf(f, 'Marble Sentence')).toHaveLength(0);
+    }
+  });
+});
+
+describe('R5 The Three Edicts', () => {
+  const [vertexR] = take(R5, 'When', 'with vertices at radius NUM L');
+  const [sidesWord] = takeWords(R5, 'Tell', '^(\\w+) ');
+  const [wide, tellS] = take(R5, 'Tell', '^Three NUM L Bolt line segments, NUM s\\.');
+  const [strikeS, oneOn, oneOff, , , twoOn, , twoOff, threeOn, , threeOff] = take(R5, 'Strike', '^NUM s, Heavy\\. S1, NUM to NUM s: .* S2, NUM to NUM s: .* S3, NUM to NUM s: .* harmless at NUM s; S4, NUM to NUM s: .* harmless after NUM s\\.');
+  const [plainS, openS] = take(R5, 'Recovery', '^NUM s plain, NUM s open');
+  const sides = COUNTS.indexOf(sidesWord!.toLowerCase());
+  const spans: [number, number][] = [[oneOn!, oneOff!], [twoOn!, twoOff!], [threeOn!, threeOff!]];
+  const vertex = (f: LordFixture, first: number, i: number): Vec => on(f, first + (i * TURN) / sides, vertexR!);
+  /** The middle of a side, numbered clockwise from the first vertex (the state's growing angle turns clockwise on the screen). */
+  const mid = (f: LordFixture, first: number, i: number): Vec => {
+    const a = vertex(f, first, i);
+    const b = vertex(f, first, i + 1);
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+  function triangle(f: LordFixture, first: number): void {
+    const marks = hazards(f);
+    expect(marks).toHaveLength(sides);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'The Three Edicts', once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    // "Triangle interior and exterior are unfilled."
+    expect(marked(f, on(f, first, 0))).toBe(false);
+    for (let i = 0; i < sides; i++) {
+      const a = vertex(f, first, i);
+      const b = vertex(f, first, i + 1);
+      const way = bearingOf(a, b);
+      expect(marked(f, mid(f, first, i))).toBe(true);
+      for (const s of [-1, 1]) {
+        expect(marked(f, at(mid(f, first, i), way + QUARTER, s * (wide! / 2 - NEAR)))).toBe(true);
+        expect(marked(f, at(mid(f, first, i), way + QUARTER, s * (wide! / 2 + NEAR)))).toBe(false);
+      }
+      // "Live sides end at their vertices, not past them."
+      expect(marked(f, at(a, way, NEAR))).toBe(true);
+      expect(marked(f, on(f, first + (i * TURN) / sides, vertexR! + NEAR))).toBe(false);
+      expect(marked(f, on(f, first + ((i + 0.5) * TURN) / sides, vertexR!))).toBe(false);
+    }
+  }
+
+  it('from its warning to its strike: three sides of a triangle about the arena\'s middle, a vertex on the rider\'s bearing; the sides light one after the other in their named beats, clockwise; open in the last slot of the loop', () => {
+    const f = archon();
+    enter(f);
+    expect(sides).toBe(spans.length);
+    const first = gate(f) + QUARTER + OFF_AXIS;
+    const spot = (): Vec => on(f, first, ringOf(f).r / 3);
+    phaseWith(f, 2, spot);
+    tellWith(f, 'R5', spot);
+    expect(own(f)).toMatchObject({ phase: 2, slot: 3, fallback: false });
+    triangle(f, first);
+    expect(lasts(f)).toBe(f.ctx.ticks(tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R5' });
+    expect(oneOn).toBe(0);
+    const of = f.ctx.ticks(strikeS!);
+    const seen = [0, 0, 0];
+    for (let t = 0; t < of; t++) {
+      for (let i = 0; i < sides; i++) {
+        const live = t >= f.ctx.ticks(spans[i]![0]) && t < f.ctx.ticks(spans[i]![1]);
+        expect(hurts(f, mid(f, first, i))).toBe(live);
+        if (live) seen[i]! += 1;
+      }
+      tick(f);
+    }
+    // Each side had its beat, and no two at once: "S2 ...: no side active".
+    for (let i = 0; i < sides; i++) expect(seen[i]).toBe(f.ctx.ticks(spans[i]![1]) - f.ctx.ticks(spans[i]![0]));
+    expect(twoOn).toBeGreaterThan(oneOff!);
+    expect(threeOn).toBeGreaterThan(twoOff!);
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R5' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(true);
+    expect(lasts(f)).toBe(f.ctx.ticks(openS!));
+    expect(openS).toBeGreaterThan(plainS!);
+  });
+
+  it('for a rider on the arena\'s middle the first vertex is the gate\'s', () => {
+    const f = archon();
+    enter(f);
+    const spot = (): Vec => on(f, gate(f), 0);
+    phaseWith(f, 2, spot);
+    tellWith(f, 'R5', spot);
+    triangle(f, gate(f));
+  });
+
+  it('hurts the rider once, as a Heavy hit of a lord, though he stands on side one and then on side three; the rider in the triangle\'s middle is not hurt', () => {
+    for (const where of ['sides', 'middle'] as const) {
+      const f = archon(true);
+      const body = enter(f);
+      const first = gate(f) + QUARTER + OFF_AXIS;
+      const lock = (): Vec => on(f, first, ringOf(f).r / 3);
+      phaseWith(f, 2, lock);
+      tellWith(f, 'R5', lock);
+      struckBy(f, 'R5', () => {
+        if (where === 'middle') return on(f, first, 0);
+        return own(f).step === 'strike' && into(f) >= f.ctx.ticks(oneOff!) ? mid(f, first, 2) : mid(f, first, 0);
+      });
+      const hits = hitsOf(f, 'The Three Edicts');
+      expect(hits).toHaveLength(where === 'sides' ? 1 : 0);
+      if (where === 'sides') {
+        expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+        // Side three lights past the grace of the first hit: the cap is the card's own.
+        expect(threeOn! - oneOn!).toBeGreaterThan(kit(f).hitGraceS);
+      }
+    }
+  });
+});
+
+describe('R6 First Light', () => {
+  const [fullDeg] = take(R6, 'When', 'Four alternating sectors, each NUM degrees from center to rim');
+  const [refugeR] = take(R6, 'When', 'Leave a refuge of radius NUM L at the center');
+  const [tellS] = take(R6, 'Tell', '^Four Cone marks in two opposite pairs, NUM s before the first blow');
+  const [strikeS, , , , firstOff, , , secondOn, secondOff, handoverS] = take(R6, 'Strike', '^NUM s minimum, Crushing once\\. S1, NUM to NUM s: .* S2, NUM to NUM s: .* S3, NUM to NUM s: .* S4, NUM to NUM s: .* The NUM s handover is fully harmless');
+  const [plainS, openS] = take(R6, 'Recovery', '^NUM s plain, NUM s open');
+  const half = radians(fullDeg!) / 2;
+  /**
+   * The handover's ticks. PICK (l.722 "the longest legal side-step at starting speed plus the read margin"):
+   * from the centre line of a later sector at the wall, square to its nearer edge, to half the safe gap past it.
+   */
+  function handover(f: LordFixture): number {
+    const k = kit(f);
+    const sideStep = (ringOf(f).r - k.riderBodyR) * Math.sin(half) + k.safeGapL / 2;
+    return f.ctx.ticks(Math.max(handoverS!, sideStep / k.rideLs + k.reachMarginS));
+  }
+  /** The middle bearings of the preview's two sectors. */
+  const shown = (f: LordFixture): number[] => previews(f).map((p) => {
+    const s = p.shape as Shape & { kind: 'sector' };
+    expect(p.solid).toBe(false);
+    expect(s).toMatchObject({ kind: 'sector', rInner: refugeR, rOuter: ringOf(f).r });
+    expect(s.halfAngle).toBeCloseTo(half);
+    return s.dir;
+  });
+  const points = (f: LordFixture, axis: number, r: number): Vec[] => [on(f, axis, r), on(f, axis + HALF, r)];
+
+  it('from its warning to its strike: the first pair on the fixed axis nearest the rider\'s bearing, the later pair shown and no mark; the first fronts sweep out from the refuge and go out; the handover hurts nowhere and warns the later pair; the later pair sweeps; open in the last slot of the loop', () => {
+    const f = archon();
+    const body = enter(f);
+    const axis = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, axis + OFF_AXIS, ringOf(f).r / 2);
+    phaseWith(f, 3, spot);
+    tellWith(f, 'R6', spot);
+    expect(own(f)).toMatchObject({ phase: 3, slot: 3, fallback: false });
+    const ring = ringOf(f);
+    const stood = { ...body.pos };
+    const marks = hazards(f);
+    expect(marks).toHaveLength(2);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'First Light', ownerId: body.id, once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Crushing'));
+    const firstPair = points(f, axis, ring.r / 2);
+    const laterPair = points(f, axis + QUARTER, ring.r / 2);
+    for (const way of [axis, axis + HALF]) {
+      expect(marked(f, on(f, way, ring.r - NEAR))).toBe(true);
+      expect(marked(f, on(f, way, refugeR! + NEAR))).toBe(true);
+      // "Leave a refuge ... at the center, never marked and never damaging."
+      expect(marked(f, on(f, way, refugeR! - NEAR))).toBe(false);
+      for (const s of [-1, 1]) {
+        expect(marked(f, on(f, way + s * (half - BESIDE), ring.r / 2))).toBe(true);
+        expect(marked(f, on(f, way + s * (half + BESIDE), ring.r / 2))).toBe(false);
+      }
+    }
+    // "The later pair is a preview ... so it does not close floor on the first beat."
+    for (const p of laterPair) expect(marked(f, p)).toBe(false);
+    const dirs = shown(f);
+    expect(dirs).toHaveLength(2);
+    for (const way of [axis + QUARTER, axis - QUARTER]) expect(dirs.some((d) => turnBetween(d, way) < BESIDE)).toBe(true);
+    expect(lasts(f)).toBe(f.ctx.ticks(tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R6' });
+    const one = f.ctx.ticks(firstOff!);
+    const hand = handover(f);
+    const two = f.ctx.ticks(secondOff! - secondOn!);
+    expect(secondOff).toBe(strikeS);
+    expect(hand).toBeGreaterThanOrEqual(f.ctx.ticks(handoverS!));
+    const of = one + hand + two;
+    for (let t = 0; t < of; t++) {
+      for (const p of points(f, axis, refugeR! / 2)) expect(hurts(f, p)).toBe(false);
+      if (t < one) {
+        // "the first sectors sweep from the refuge ... first fronts reach the rim and go out".
+        const front = refugeR! + ((ring.r - refugeR!) * (t + 1)) / one;
+        for (const way of [axis, axis + HALF]) {
+          expect(hurts(f, on(f, way, front - NEAR))).toBe(true);
+          if (ring.r - front > NEAR) expect(hurts(f, on(f, way, front + NEAR))).toBe(false);
+          // PICK (l.722): the floor a front has swept stays live behind it until the front goes out.
+          expect(hurts(f, on(f, way, refugeR! + NEAR))).toBe(true);
+        }
+        for (const p of laterPair) expect(marked(f, p)).toBe(false);
+        expect(previews(f)).toHaveLength(2);
+      } else if (t < one + hand) {
+        // "The 2.00 s handover is fully harmless ... the later quarters are already under warning".
+        expect(hazards(f)).toHaveLength(2);
+        for (const h of hazards(f)) expect(h.phase).toBe('tell');
+        for (const p of firstPair) expect(marked(f, p)).toBe(false);
+        for (const p of laterPair) expect(marked(f, p)).toBe(true);
+        expect(previews(f)).toHaveLength(0);
+      } else {
+        const front = refugeR! + ((ring.r - refugeR!) * (t - one - hand + 1)) / two;
+        for (const way of [axis + QUARTER, axis - QUARTER]) {
+          expect(hurts(f, on(f, way, front - NEAR))).toBe(true);
+          if (ring.r - front > NEAR) expect(hurts(f, on(f, way, front + NEAR))).toBe(false);
+        }
+        for (const p of firstPair) expect(hurts(f, p)).toBe(false);
+      }
+      tick(f);
+    }
+    // "It plants where the slot starts."
+    expect(away(body.pos, stood)).toBe(0);
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R6' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(previews(f)).toHaveLength(0);
+    expect(f.state.boss!.open).toBe(true);
+    expect(lasts(f)).toBe(f.ctx.ticks(openS!));
+    expect(openS).toBeGreaterThan(plainS!);
+  });
+
+  it('the axis is the fixed one nearest the rider\'s bearing: a diagonal for a rider near it; the gate line for a rider on the arena\'s middle and for one as near two axes', () => {
+    const cases: [string, (f: LordFixture) => Vec, (f: LordFixture) => number][] = [
+      ['near a diagonal', (f) => on(f, gate(f) + QUARTER / 2 + OFF_AXIS, ringOf(f).r / 2), (f) => gate(f) + QUARTER / 2],
+      ['near the other diagonal', (f) => on(f, gate(f) - QUARTER / 2 - OFF_AXIS, ringOf(f).r / 2), (f) => gate(f) - QUARTER / 2],
+      ['on the middle', (f) => on(f, gate(f), 0), (f) => gate(f)],
+      ['behind the gate line', (f) => on(f, gate(f) + HALF, ringOf(f).r / 2), (f) => gate(f)],
+    ];
+    for (const [what, spot, axis] of cases) {
+      const f = archon();
+      enter(f);
+      phaseWith(f, 3, () => spot(f));
+      tellWith(f, 'R6', () => spot(f));
+      expect(own(f).fallback, what).toBe(false);
+      const r = ringOf(f).r / 2;
+      for (const p of points(f, axis(f), r)) expect(marked(f, p), what).toBe(true);
+      for (const p of points(f, axis(f) + QUARTER, r)) expect(marked(f, p), what).toBe(false);
+    }
+  });
+
+  it('hurts the rider once, as a Crushing hit of a lord: after the first pair has landed the later pair is never laid', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const axis = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, axis, ringOf(f).r / 2);
+    phaseWith(f, 3, spot);
+    tellWith(f, 'R6', spot);
+    let later = 0;
+    struckBy(f, 'R6', () => {
+      if (own(f).step !== 'strike' || into(f) <= f.ctx.ticks(firstOff!)) return spot();
+      later = Math.max(later, hazards(f).length + previews(f).length);
+      return on(f, axis + QUARTER, ringOf(f).r / 2);
+    });
+    const hits = hitsOf(f, 'First Light');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Crushing', from: body.id });
+    expect(later).toBe(0);
+  });
+
+  it('the rider who steps into a first gap and crosses back over a spent edge in the handover, and the rider in the refuge, are not hurt', () => {
+    for (const how of ['gap', 'refuge'] as const) {
+      const f = archon(true);
+      enter(f);
+      const axis = gate(f) + QUARTER;
+      const lock = (): Vec => on(f, axis, how === 'gap' ? ringOf(f).r / 2 : refugeR! / 2);
+      phaseWith(f, 3, lock);
+      tellWith(f, 'R6', lock);
+      const firstGap = on(f, axis + QUARTER, ringOf(f).r / 2);
+      let laid = 0;
+      struckBy(f, 'R6', () => {
+        if (how === 'refuge') return lock();
+        if (own(f).step === 'strike' && into(f) > f.ctx.ticks(firstOff!)) {
+          laid = Math.max(laid, marksOf(f, 'First Light').length);
+          return lock();
+        }
+        return firstGap;
+      });
+      expect(hitsOf(f, 'First Light')).toHaveLength(0);
+      // Nothing had landed: the later pair was laid and swept the gap he had left.
+      if (how === 'gap') expect(laid).toBe(2);
+    }
+  });
+});
+
+describe('R7 Hinge Line', () => {
+  const [wide, long] = take(R7, 'When', 'lock a NUM L wide, NUM L line along the nearest legal cardinal');
+  const [tellS] = take(R7, 'Tell', '^NUM s\\.');
+  const [strikeS, onS, depth, paceL, paceS] = take(R7, 'Strike', '^Up to NUM s, Hit\\. At NUM s heel breaks the seam; a NUM L deep front runs at NUM L per NUM s');
+  const [recoveryS] = take(R7, 'Recovery', '^NUM s\\.');
+  // PICK (l.730): the hinges are where the four fixed axes cross the inlay's circle, the radius R8 names as the inlay's.
+  const [inlayR] = take(R8, 'When', '^Any range, III\\. From the inlay lock two opposing NUM-degree sectors from radius NUM to NUM L').slice(1);
+  // The four fixed arena axes (l.719), each with its two ends on the inlay's circle.
+  const [axesWord] = takeWords(R6, 'When', 'along one of the (\\w+) fixed arena axes');
+  const HINGES = 2 * COUNTS.indexOf(axesWord!.toLowerCase());
+  const hingeAt = (f: LordFixture, i: number): Vec => on(f, gate(f) + (i * TURN) / HINGES, inlayR!);
+
+  it('from its warning to its strike: a line from the hinge nearest the rider along the cardinal nearest the way to him; a front runs it at the named pace and alone hurts', () => {
+    const f = archon();
+    const body = enter(f);
+    const across = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, across, inlayR! + long! / 2);
+    tellWith(f, 'R7', spot);
+    expect(own(f)).toMatchObject({ phase: 1, slot: 2, fallback: false });
+    expect(HINGES).toBeGreaterThan(0);
+    const hinge = hingeAt(f, HINGES / 4);
+    expect(away(hinge, on(f, across, inlayR!))).toBeLessThan(NEAR);
+    const marks = hazards(f);
+    expect(marks).toHaveLength(1);
+    expect(marks[0]).toMatchObject({ phase: 'tell', class: 'Hit', attack: 'Hinge Line', ownerId: body.id, once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Hit'));
+    const line = marks[0]!.shape;
+    expect(inside(line, at(hinge, across, long! - NEAR))).toBe(true);
+    expect(inside(line, at(hinge, across, long! + NEAR))).toBe(false);
+    expect(inside(line, at(hinge, across, -NEAR))).toBe(false);
+    for (const side of [-1, 1]) {
+      expect(inside(line, at(at(hinge, across, long! / 2), across + QUARTER, side * (wide! / 2 - NEAR)))).toBe(true);
+      expect(inside(line, at(at(hinge, across, long! / 2), across + QUARTER, side * (wide! / 2 + NEAR)))).toBe(false);
+    }
+    expect(lasts(f)).toBe(tellTicks(f, tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R7' });
+    expect(onS).toBe(0);
+    expect(paceL).toBe(long);
+    expect(paceS).toBe(strikeS);
+    const of = f.ctx.ticks((long! * paceS!) / paceL!);
+    for (let t = 0; t < of; t++) {
+      const lead = (long! * (t + 1)) / of;
+      expect(hazards(f)).toHaveLength(1);
+      expect(hurts(f, at(hinge, across, lead - NEAR))).toBe(true);
+      if (long! - lead > NEAR) expect(hurts(f, at(hinge, across, lead + NEAR))).toBe(false);
+      if (lead - depth! > NEAR) expect(hurts(f, at(hinge, across, lead - depth! - NEAR))).toBe(false);
+      tick(f);
+    }
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R7' });
+    expect(hazards(f)).toHaveLength(0);
+    expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
+  });
+
+  it('the hinge is the nearest of the eight and the cardinal the nearest to the way from it to the rider', () => {
+    for (let i = 0; i < HINGES; i++) {
+      for (const turn of [0, 1, 2, 3]) {
+        const f = archon();
+        enter(f);
+        const cardinal = gate(f) + turn * QUARTER;
+        // Off the cardinal by less than half a quarter, and nearer this hinge than any other.
+        const spot = (): Vec => at(hingeAt(f, i), cardinal + OFF_AXIS, inlayR! / 4);
+        tellWith(f, 'R7', spot);
+        if (own(f).fallback) continue;
+        const marks = hazards(f);
+        expect(marks).toHaveLength(1);
+        const hinge = hingeAt(f, i);
+        // "Clip at rim": in his own ring no line from a hinge is long enough to meet the wall.
+        expect(toRim(f, hinge, cardinal)).toBeGreaterThan(long!);
+        expect(inside(marks[0]!.shape, at(hinge, cardinal, long! - NEAR))).toBe(true);
+        expect(inside(marks[0]!.shape, at(hinge, cardinal, long! + NEAR))).toBe(false);
+        expect(inside(marks[0]!.shape, at(hinge, cardinal, -NEAR))).toBe(false);
+      }
+    }
+  });
+
+  it('hurts the rider on the line once, as a Hit of a lord; the rider who crosses its short side is not hurt', () => {
+    for (const where of ['line', 'aside'] as const) {
+      const f = archon(true);
+      const body = enter(f);
+      const across = gate(f) + QUARTER;
+      const lock = (): Vec => on(f, across, inlayR! + long! / 2);
+      untilStep(f, 'recovery', 'R1');
+      struckBy(f, 'R7', () => (where === 'aside' && own(f).card === 'R7' ? at(lock(), across + QUARTER, wide!) : lock()));
+      const hits = hitsOf(f, 'Hinge Line');
+      expect(hits).toHaveLength(where === 'line' ? 1 : 0);
+      if (where === 'line') expect(hits[0]).toMatchObject({ class: 'Hit', from: body.id });
+    }
+  });
+});
+
+describe('R8 A Terrace Apart', () => {
+  const [fullDeg, inner, reach] = take(R8, 'When', 'lock two opposing NUM-degree sectors from radius NUM to NUM L');
+  const [tellS] = take(R8, 'Tell', '^Two opposed, hollow-centered Cone sectors, NUM s\\.');
+  const [strikeS, holdS] = take(R8, 'Strike', '^NUM s, Heavy once\\. .*The dotted sector stays live for another NUM s if followed by R7');
+  const [recoveryS] = take(R8, 'Recovery', '^NUM s\\.');
+  const half = radians(fullDeg!) / 2;
+  const dottedWay = (f: LordFixture): number => (marksOf(f, 'A Terrace Apart').find((h) => h.own['dotted'] === true)!.shape as Shape & { kind: 'sector' }).dir;
+
+  it('from its warning to its strike: two opposed sectors on the fixed axis nearest the rider\'s bearing, hollow at the middle, the dotted one on his side; both hurt through the strike; the undotted drops away and the dotted lingers its named time into R7\'s warning', () => {
+    const f = archon();
+    const body = enter(f);
+    const axis = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, axis + OFF_AXIS, (inner! + reach!) / 2);
+    phaseWith(f, 3, spot);
+    untilStep(f, 'tell', 'R8');
+    expect(own(f)).toMatchObject({ phase: 3, slot: 0, fallback: false });
+    const marks = hazards(f);
+    expect(marks).toHaveLength(2);
+    for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Heavy', attack: 'A Terrace Apart', ownerId: body.id, once: true });
+    expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Heavy'));
+    for (const way of [axis, axis + HALF]) {
+      expect(marked(f, on(f, way, reach! - NEAR))).toBe(true);
+      expect(marked(f, on(f, way, reach! + NEAR))).toBe(false);
+      expect(marked(f, on(f, way, inner! + NEAR))).toBe(true);
+      expect(marked(f, on(f, way, inner! - NEAR))).toBe(false);
+      for (const s of [-1, 1]) {
+        expect(marked(f, on(f, way + s * (half - BESIDE), (inner! + reach!) / 2))).toBe(true);
+        expect(marked(f, on(f, way + s * (half + BESIDE), (inner! + reach!) / 2))).toBe(false);
+      }
+    }
+    // "Empty connecting quarters stay open".
+    expect(marked(f, on(f, axis + QUARTER, (inner! + reach!) / 2))).toBe(false);
+    expect(turnBetween(dottedWay(f), axis)).toBeLessThan(BESIDE);
+    expect(lasts(f)).toBe(f.ctx.ticks(tellS!));
+
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'R8' });
+    const of = f.ctx.ticks(strikeS!);
+    const near = on(f, axis, (inner! + reach!) / 2);
+    const far = on(f, axis + HALF, (inner! + reach!) / 2);
+    // "Take the empty connector": the rider leaves the dotted sector, as its warning asks. (For a rider who
+    // stays in it R7 has no line with room to answer while it is live, and the frame waits for its cutoff.)
+    rideTo(f, on(f, axis + QUARTER, (inner! + reach!) / 2));
+    for (let t = 0; t < of; t++) {
+      expect(hurts(f, near)).toBe(true);
+      expect(hurts(f, far)).toBe(true);
+      expect(hurts(f, on(f, axis + QUARTER, (inner! + reach!) / 2))).toBe(false);
+      tick(f);
+    }
+    expect(own(f)).toMatchObject({ step: 'recovery', card: 'R8' });
+    // "it lifts the undotted wing and that sector drops away. The dotted sector stays live for another 1.24 s".
+    let lingered = 0;
+    let recovered = -1;
+    until(f, () => {
+      if (own(f).step !== 'recovery' && recovered < 0) recovered = lingered;
+      if (!hurts(f, near)) return true;
+      expect(hurts(f, far)).toBe(false);
+      lingered += 1;
+      return false;
+    }, 'the dotted sector\'s cutoff');
+    expect(lingered).toBe(f.ctx.ticks(holdS!));
+    expect(recovered).toBe(f.ctx.ticks(recoveryS!));
+    // It lingered into R7's warning, whose own line stands with it gone.
+    expect(own(f)).toMatchObject({ step: 'tell', card: 'R7', fallback: false });
+    expect(marksOf(f, 'A Terrace Apart')).toHaveLength(0);
+    expect(marksOf(f, 'Hinge Line')).toHaveLength(1);
+  });
+
+  it('for a rider inside the hollow the dotted sector is the one nearer the gate, or on the axis across the gate line the one first met going clockwise from the gate', () => {
+    const cases: [string, (f: LordFixture) => Vec, (f: LordFixture) => number][] = [
+      ['on the middle', (f) => on(f, gate(f), 0), (f) => gate(f)],
+      ['behind the gate line', (f) => on(f, gate(f) + HALF, inner! / 2), (f) => gate(f)],
+      ['clockwise on the line across', (f) => on(f, gate(f) + QUARTER, inner! / 2), (f) => gate(f) + QUARTER],
+      ['the other way on the line across', (f) => on(f, gate(f) - QUARTER, inner! / 2), (f) => gate(f) + QUARTER],
+      ['on a diagonal away from the gate', (f) => on(f, gate(f) + HALF - QUARTER / 2, inner! / 2), (f) => gate(f) - QUARTER / 2],
+    ];
+    for (const [what, spot, way] of cases) {
+      const f = archon();
+      enter(f);
+      phaseWith(f, 3, () => spot(f));
+      untilStep(f, 'tell', 'R8');
+      expect(own(f).fallback, what).toBe(false);
+      expect(turnBetween(dottedWay(f), way(f)), what).toBeLessThan(BESIDE);
+    }
+  });
+
+  it('hurts the rider once, as a Heavy hit of a lord, though he stands in the undotted sector through the strike and in the dotted one as it lingers', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const axis = gate(f) + QUARTER;
+    const lock = (): Vec => on(f, axis, (inner! + reach!) / 2);
+    const far = (): Vec => on(f, axis + HALF, (inner! + reach!) / 2);
+    phaseWith(f, 3, lock);
+    untilStep(f, 'tell', 'R8');
+    struckBy(f, 'R8', () => (own(f).step === 'strike' ? far() : lock()));
+    expect(hitsOf(f, 'A Terrace Apart')).toHaveLength(1);
+    until(f, () => { whole(f); rideTo(f, lock()); return marksOf(f, 'A Terrace Apart').length === 0; }, 'the dotted sector\'s cutoff');
+    const hits = hitsOf(f, 'A Terrace Apart');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+    expect(holdS).toBeGreaterThan(kit(f).hitGraceS);
+  });
+
+  it('the dotted sector still hurts as it lingers: the rider who rode the connector through the strike and steps into it is hurt, once', () => {
+    const f = archon(true);
+    const body = enter(f);
+    const axis = gate(f) + QUARTER;
+    const lock = (): Vec => on(f, axis, (inner! + reach!) / 2);
+    const connector = (): Vec => on(f, axis + QUARTER, (inner! + reach!) / 2);
+    phaseWith(f, 3, lock);
+    untilStep(f, 'tell', 'R8');
+    struckBy(f, 'R8', connector);
+    expect(hitsOf(f, 'A Terrace Apart')).toHaveLength(0);
+    until(f, () => { whole(f); rideTo(f, lock()); return marksOf(f, 'A Terrace Apart').length === 0; }, 'the dotted sector\'s cutoff');
+    const hits = hitsOf(f, 'A Terrace Apart');
+    expect(hits).toHaveLength(1);
+    expect(hits[0]).toMatchObject({ class: 'Heavy', from: body.id });
+  });
+});

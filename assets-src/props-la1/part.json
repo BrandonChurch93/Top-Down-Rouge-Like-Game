@@ -1,0 +1,75 @@
+{
+  "part": "props-la1",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "setting": "prop_small_radius_L",
+    "times": 2
+  },
+  "anchor": "centre",
+  "frames": [
+    {
+      "name": "crate",
+      "file": "crate.png",
+      "anchor": [
+        262.29,
+        419.83
+      ],
+      "from": "original/prop_crate_t1.png"
+    },
+    {
+      "name": "food_barrel",
+      "file": "food_barrel.png",
+      "anchor": [
+        262.51,
+        612.38
+      ],
+      "from": "original/prop_food_barrel_t1.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "prop",
+      "look": "standard",
+      "form": "*",
+      "sets": {
+        "still": [
+          "crate"
+        ]
+      }
+    },
+    {
+      "kind": "prop",
+      "look": "food",
+      "form": "*",
+      "sets": {
+        "still": [
+          "food_barrel"
+        ]
+      }
+    }
+  ],
+  "made_by": "assets-src/props-la1/make.py",
+  "facts": {
+    "crate": {
+      "original": "original/prop_crate_t1.png",
+      "original_sha256": "6fd0700f289b92f37ae530c5d20133db50e3807ddd1356dd363a38752ea6c068",
+      "body_px_in_the_original": 733,
+      "scaled_by": 0.698499,
+      "px": [
+        604,
+        511
+      ]
+    },
+    "food_barrel": {
+      "original": "original/prop_food_barrel_t1.png",
+      "original_sha256": "00e06af032fedd005314bd83230de52f0cf6a50b8c64629115641c5a5f83566b",
+      "body_px_in_the_original": 708,
+      "scaled_by": 0.723164,
+      "px": [
+        586,
+        711
+      ]
+    }
+  }
+}

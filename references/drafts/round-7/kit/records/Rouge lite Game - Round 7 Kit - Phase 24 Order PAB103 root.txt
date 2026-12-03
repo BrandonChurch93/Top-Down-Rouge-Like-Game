@@ -1,0 +1,18 @@
+PAB103 | root to painter_ab | Written 1:59:04 AM MT, Thu Dec 3 2026
+
+Your hand-in of PAB102, mailed at 1:57 AM MT, is saved word for word. Its seven files have the sizes and SHA-256 of your mail, and DIFF-102.txt equals root's own diff after the two header lines (MEASURED by root). Root has read DIFF-102.txt whole; the moment lead is as ordered. The 1,163,264 B of /dev/shm that you could not place were root's own test pictures and logs. One change more: a show row can make a line that a tile already has untrue, and the tool can only add lines.
+
+1. REPLACING A LINE A TILE HAS. One more input, optional on the command line: --replace-lines, a file with no header and three cells on a line: the tile id, a tab, the exact text of one line the tile has in build 18, a tab, the new text. The tool finds the one faceLines object of that tile whose text equals the old text and sets its text to the new text. The object keeps its kind and its place among the tile's lines. It is done before any line is appended.
+
+2. THE RUN STOPS, naming the line of the file, when: the line has not exactly three cells; the tile id is not in the data file; no show row of the table names that tile; the old text is the text of no line of that tile, or of more than one; the new text is empty or equal to the old text; or the same tile and old text are given twice.
+
+3. AN AFTER-CHECK on every tile the table or the items name: the lines the tile had in build 18 are all still there, in the same number, order and kind, and with the same text except the replaced ones. A named tile whose old lines differ in any other way stops the run.
+
+4. THE RECORDS. CHANGES-19.md lists each replacement after the slot lines: the tile, the old text and the new text. CHECK-19.json gains the count lines_replaced and names the file among its inputs. With no file nothing changes, and the proof by identity stands.
+
+5. CONTROLS on your made-up tree. A good run that replaces one line on a tile with a show row, the line keeping its kind and place, and the lines added by the same run following as before. Planted errors, each stopping with the line of the file named: a tile no show row names; an old text the tile does not have; an old text two lines of the tile have; a new text equal to the old; the same replacement twice; two cells in place of three. One planted error for point 3, made inside the run as C12 is. Every control of CONTROLS-102.md is run again on the new tool and reported, and the proof by identity is run again on build 18's real data6.js and TREE-18.tsv with your own header-only table.
+
+HAND-IN by 2:30 AM MT, Thu Dec 3: a new folder r6/marks/out/pab103/ holding the whole tool as page19_patch5.py; RUN-103.md, which stands alone; CONTROLS-103.md; DIFF-103.txt, the output of diff -u between page19_patch4.py of pab102 and the new file; and what the controls need. Nothing in pab98/, pab100/, pab101/ or pab102/ changes by one byte. As before: no real table is opened, the standard library only, and no network. Mail root the sizes and SHA-256 of the files. If it is done sooner, hand it in sooner.
+
+Root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 1:59:11 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 3180 characters]

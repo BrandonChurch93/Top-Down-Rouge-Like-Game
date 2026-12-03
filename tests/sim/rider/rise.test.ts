@@ -5,16 +5,15 @@
 // the Revive's own), l.624 (a rider who owns the Revive can rise twice, once by each) and l.631 (a rise by
 // an ad counts as a use for the Unbroken Oath; `Revives left` counts bought charges only).
 //
-// Every test here is SKIPPED BY NAME until B1 is built: the routine and its three names are not in the
-// contract yet (CONTRACT 3, item 7), and my files are t21's until T21 LANDED. The names below are the ones
-// asked of the mapper on Dec 3, 12:32 AM MT; they are read through AWAITED alone, so a name the contract
-// cuts differently is one line here. Run once unskipped on a4665707, all seven were red (no routine, no
-// names); against a trial of the routine in the rider, not committed, all seven were green.
+// The routine is built (B1, Dec 3, 2026): rider.rise(state, ctx, source). Its three names are not in the
+// contract yet (CONTRACT 3, item 7): the rider holds them as a stand-in (state.run.extraTryUsed,
+// state.stats.rises, the revived event's source), and they are read here through AWAITED alone, so a name
+// the contract cuts differently is one line here.
 // No expected number is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, stubModules, ticksOf } from '../../../src/sim/contract/index';
-import type { Ctx, EndRoute, Fixture, Hazard, RunStart, State } from '../../../src/sim/contract/index';
+import type { EndRoute, Fixture, Hazard, RunStart } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { body, hazard } from './helpers';
 
@@ -26,9 +25,7 @@ type RiseSource = (typeof SOURCES)[number];
 const AWAITED = {
   /** `RiderModule.rise(state, ctx, source)`: the one routine that raises the knight. */
   rise(f: Fixture, source: RiseSource): void {
-    const routine = (rider as unknown as { rise?: (state: State, ctx: Ctx, source: RiseSource) => void }).rise;
-    if (!routine) throw new Error('the rider holds no rise routine yet (CONTRACT 3, item 7)');
-    routine(f.state, f.ctx, source);
+    rider.rise(f.state, f.ctx, source);
   },
   /** `state.run.extraTryUsed`: the plan's `extra_try_used`. */
   extraTryUsed: (f: Fixture): boolean | undefined => (f.state.run as unknown as { extraTryUsed?: boolean }).extraTryUsed,
@@ -90,14 +87,14 @@ function risen(f: Fixture): unknown {
 }
 
 describe('the run\'s extra try (STORES.md l.184, l.620)', () => {
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7 names state.run.extraTryUsed): it is in the run\'s state from the start, false when the Ride starts, with the Revive bought or not', () => {
+  it('it is in the run\'s state from the start, false when the Ride starts, with the Revive bought or not', () => {
     for (const start of [{}, BOUGHT]) {
       const f = makeFixture({ start, modules: { rider } });
       expect(AWAITED.extraTryUsed(f)).toBe(false);
     }
   });
 
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7): a Rise again by the prompt, the showcase\'s only way, leaves it false and is a rise by the Revive', () => {
+  it('a Rise again by the prompt, the showcase\'s only way, leaves it false and is a rise by the Revive', () => {
     const { f, routes } = fallen();
     rider.death(f.state, f.ctx);
     const overlay = f.state.run.overlay as { inputFrom: number };
@@ -111,7 +108,7 @@ describe('the run\'s extra try (STORES.md l.184, l.620)', () => {
 });
 
 describe('the rise, one routine that takes its source (STORES.md l.184, l.621; exact-rules G2)', () => {
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7 names rider.rise): each source gives the rise of exact-rules G2: revive_health of the maximum, shots and tells cleared and a pool kept, the push and the boss\'s rest asked once, revive_safety_s', () => {
+  it('each source gives the rise of exact-rules G2: revive_health of the maximum, shots and tells cleared and a pool kept, the push and the boss\'s rest asked once, revive_safety_s', () => {
     for (const source of SOURCES) {
       const { f, routes, pushes, rests, shot, tell, pool } = fallen();
       const r = f.state.rider;
@@ -130,7 +127,7 @@ describe('the rise, one routine that takes its source (STORES.md l.184, l.621; e
     }
   });
 
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7): the two sources give the same rise: the whole state is equal but for the charge and extraTryUsed, and the events but for their source', () => {
+  it('the two sources give the same rise: the whole state is equal but for the charge and extraTryUsed, and the events but for their source', () => {
     const [byCharge, byTry] = SOURCES.map((source) => {
       const fall = fallen();
       AWAITED.rise(fall.f, source);
@@ -140,14 +137,14 @@ describe('the rise, one routine that takes its source (STORES.md l.184, l.621; e
     expect(byTry).toEqual(byCharge);
   });
 
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7): the Revive\'s rise spends one charge and leaves extraTryUsed false', () => {
+  it('the Revive\'s rise spends one charge and leaves extraTryUsed false', () => {
     const { f } = fallen();
     AWAITED.rise(f, 'revive');
     expect(f.state.rider.reviveLeft).toBe(settingNumber('revive_charges') - 1);
     expect(AWAITED.extraTryUsed(f)).toBe(false);
   });
 
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7): the extra try\'s rise spends no charge and sets extraTryUsed, with the Revive bought or not (STORES.md l.620, l.622, l.631 "Revives left counts bought charges only")', () => {
+  it('the extra try\'s rise spends no charge and sets extraTryUsed, with the Revive bought or not (STORES.md l.620, l.622, l.631 "Revives left counts bought charges only")', () => {
     for (const start of [{}, BOUGHT]) {
       const { f } = fallen(start);
       const charges = f.state.rider.reviveLeft;
@@ -158,7 +155,7 @@ describe('the rise, one routine that takes its source (STORES.md l.184, l.621; e
     }
   });
 
-  it.skip('SKIPPED until B1 (STORES.md l.184; CONTRACT 3 item 7 names state.stats.rises): a rider who owns the Revive can rise twice in a run, once by each, and each is counted as a use (STORES.md l.624, l.631)', () => {
+  it('a rider who owns the Revive can rise twice in a run, once by each, and each is counted as a use (STORES.md l.624, l.631)', () => {
     const { f, pool } = fallen();
     expect(AWAITED.rises(f)).toBe(0);
     SOURCES.forEach((source, i) => {

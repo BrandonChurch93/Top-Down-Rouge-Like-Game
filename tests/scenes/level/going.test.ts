@@ -14,6 +14,7 @@ import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR } from '../../../src/scenes/level/standin-style';
 import { rowOf } from '../../../src/scenes/level/table';
+import { leavingOf } from '../../../src/ui/edge-marker';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
 /** The slack of a sum of floats, no number of the game. */
@@ -174,8 +175,9 @@ describe('the going of an elite at a boss\'s warning', () => {
     const it = shown(model, state, e.id, 1)!;
     const speed = far / ((lasts - 1) * stepSeconds() - by.haltS);
     expect(speed).toBeGreaterThan(by.speedLs);
-    // Of four equal edges the first stands: the left.
-    expect(it.x).toBeCloseTo(at.x - ((lasts - 2) * stepSeconds() - by.haltS) * speed, 9);
+    // Of four equal edges a side one stands, and of the two sides the one the rider faces (the app's cue's rule).
+    const side = state.rider.facing > 0 ? WAY.right.dx : WAY.left.dx;
+    expect(it.x).toBeCloseTo(at.x + side * ((lasts - 2) * stepSeconds() - by.haltS) * speed, 9);
     expect(it.y).toBe(at.y);
     state.clock.tick = born + lasts - 1;
     model.tick(state, []);
@@ -205,6 +207,44 @@ describe('the going of an elite at a boss\'s warning', () => {
     expect(it.x).toBe(at.x);
     expect(it.y).toBeLessThan(at.y);
     expect(Math.sin(it.angle)).toBeCloseTo(WAY.up.dy, 12);
+  });
+
+  it('leaves by the border the app\'s cue stands on, a tie between two borders too: straight above or below the middle, to the side the rider faces', () => {
+    const SIDE_WAY: Record<string, Edge> = { left: 'left', right: 'right', top: 'up', bottom: 'down' };
+    const sides = new Set<string>();
+    let ties = 0;
+    for (const n of Object.keys(config.windows).filter((k) => typeof config.windows[k] === 'object')) {
+      for (const facing of [1, -1] as const) {
+        // At the view's very middle (every border in a tie with the one across), and a little inside each border.
+        for (const where of ['middle', ...EDGES] as const) {
+          const dev = demoScene(aspectOf(n));
+          const state = dev.state;
+          state.rider.facing = facing;
+          const e = state.enemies.find((o) => ELITE_FORMS.includes(o.form))!;
+          if (where === 'middle') {
+            e.pos = { x: state.view.x, y: state.view.y };
+            e.prev = { ...e.pos };
+            e.vel = { x: 0, y: 0 };
+            ties++;
+          } else putNear(state, e, where);
+          const model = new SceneModel();
+          model.tick(state, []);
+          state.clock.tick++;
+          // What the app keeps of him on this tick (src/app/elite-cue.ts reads it by this one function).
+          const cue = leavingOf(state, e.id, e.pos);
+          model.tick(state, [withdraw(state, e)]);
+          const it = shown(model, state, e.id, 1)!;
+          const way = WAY[SIDE_WAY[cue.side]!];
+          const what = `${n}, the rider faces ${facing}, the elite ${where}: the cue stands ${cue.side}`;
+          expect(Math.cos(it.angle), what).toBeCloseTo(way.dx, 12);
+          expect(Math.sin(it.angle), what).toBeCloseTo(way.dy, 12);
+          if (where === 'middle') sides.add(cue.side);
+        }
+      }
+    }
+    expect(ties).toBeGreaterThan(0);
+    // The tie was decided both ways by the rider's facing in some window: the test bites.
+    expect(sides.has('left') && sides.has('right')).toBe(true);
   });
 
   // The judged windows by name, as the config keeps them. The long test below is one test a window: each does

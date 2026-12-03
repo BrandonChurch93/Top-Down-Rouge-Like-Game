@@ -95,6 +95,19 @@ describe('the knight and the solids of the field', () => {
     expect(solidGap(s, stub.state.rider.pos.x, stub.state.rider.pos.y, BODY)).toBeLessThan(-BODY);
   });
 
+  it('a field without the call (a stub) whose list holds a cleared solid: it stops him no more (kit/addenda/009-a-lords-ring.md, rule 2)', () => {
+    const real = fixture();
+    const solid = solidsNear(real.state, real.ctx, { x: 0, y: 0 }, SIDE * WAYS.length).find((x) => x.class === 'medium')!;
+    const s = solid.shape;
+    const stub = makeFixture({ seed: BED_SEEDS[0], modules: { rider } });
+    // The list keeps a cleared solid for its picture, with the tick it was cleared.
+    stub.state.field.solids = [{ ...solid, clearedAt: stub.state.clock.tick } as Solid];
+    stand(stub, s.x - s.r - BODY - BODY, s.y);
+    steer(stub, 1, 0);
+    tick(stub, ticksFor(BODY + s.r));
+    expect(solidGap(s, stub.state.rider.pos.x, stub.state.rider.pos.y, BODY)).toBeLessThan(-BODY);
+  });
+
   it('a field without the call (a stub) whose state holds a list: he is stopped by the list as it stands (the contract\'s solidsOf)', () => {
     const real = fixture();
     const solid = solidsNear(real.state, real.ctx, { x: 0, y: 0 }, SIDE * WAYS.length).find((x) => x.class === 'medium')!;
