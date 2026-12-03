@@ -4,14 +4,18 @@
 // `warning` and never on `hazard`, a boss's does not shake the picture, and the scene's own rider does not
 // flee it. One whose effect is solid has a look of its own and is drawn as
 // game-plan/ENEMIES-behaviours.md l.562 has it, with none of danger's shapes (LEAD-RULINGS.md l.377, LR290).
+// No hazard with an effect is listed under a danger look (the lead's ruling of Dec 3, 2026, 11:34 AM MT, on
+// the Sapper's Dead Fuse and the Captain's Shield-Wall Rally painted as crimson danger circles on main's
+// built page): every other effect is listed under the look `neutral`; an event's warning (no effect, raw 0)
+// keeps its shape's look.
 // The state is the scene's demo state with hazards put on it by hand; every length is the test's own, in
 // the knight's radii, and no number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { addHazard, shapeBox, stepHz, ticksOf } from '../../../src/sim/contract/index';
-import type { AnyShape, DamageClass, Hazard, Shape, State } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, Shape, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { rideInputs } from '../../../src/scenes/level/dev/ride';
-import { EFFECT_SOLID, HAZARD_SHAPES, WARNING_LOOKS, WARNING_SOLID, hazardLook, isNeutralHazard, isSolidHazard, riderRadius, warningLook } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, EFFECT_SOLID, HAZARD_SHAPES, WARNING_DANGER_LOOKS, WARNING_LOOKS, WARNING_NEUTRAL, WARNING_SOLID, hazardLook, isNeutralHazard, isPlainNeutral, isSolidHazard, riderRadius, warningLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ALPHA, BRACKET, COLOUR, LIFE_S, RATIO } from '../../../src/scenes/level/standin-style';
@@ -61,30 +65,37 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
     const circle = shapesAt(b)[0]!;
     const raw = rawOf(b);
     expect(raw).toBeGreaterThan(0);
-    const rows: [Partial<Hazard>, boolean, boolean][] = [
-      [{}, false, false],
-      [{ raw }, false, false],
-      [{ raw: 0 }, true, false],
-      [{ effect: 'none' }, true, false],
-      [{ effect: 'none', raw }, true, false],
-      [{ effect: 'slow', share: 1, raw }, true, false],
-      [{ effect: SOLID }, true, true],
-      [{ effect: SOLID, raw }, true, true],
-      [{ effect: SOLID, raw: 0 }, true, true],
+    // [the hazard, neutral, solid, an effect with no look of its own]
+    const rows: [Partial<Hazard>, boolean, boolean, boolean][] = [
+      [{}, false, false, false],
+      [{ raw }, false, false, false],
+      [{ raw: 0 }, true, false, false],
+      [{ effect: 'none' }, true, false, true],
+      [{ effect: 'none', raw }, true, false, true],
+      [{ effect: 'none', raw: 0 }, true, false, true],
+      [{ effect: 'slow', share: 1, raw }, true, false, true],
+      [{ effect: SOLID }, true, true, false],
+      [{ effect: SOLID, raw }, true, true, false],
+      [{ effect: SOLID, raw: 0 }, true, true, false],
     ];
-    for (const [more, neutral, solid] of rows) {
+    for (const [more, neutral, solid, plain] of rows) {
       const h = lay(b, circle, more);
-      expect([isNeutralHazard(h), isSolidHazard(h)], JSON.stringify(more)).toEqual([neutral, solid]);
+      expect([isNeutralHazard(h), isSolidHazard(h), isPlainNeutral(h)], JSON.stringify(more)).toEqual([neutral, solid, plain]);
     }
     // The look of a solid's mark is one of the row's, and has its cases.
     expect(WARNING_LOOKS).toContain(WARNING_SOLID);
     expect((HAZARD_SHAPES as readonly string[]).includes(WARNING_SOLID)).toBe(false);
     expect(casesOf('warning').some(([look]) => look === WARNING_SOLID)).toBe(true);
+    // So is the look of every other hazard with an effect; and neither is a look of danger's.
+    expect(WARNING_LOOKS).toContain(WARNING_NEUTRAL);
+    expect(casesOf('warning').some(([look]) => look === WARNING_NEUTRAL)).toBe(true);
+    expect(WARNING_NEUTRAL).not.toBe(WARNING_SOLID);
+    for (const look of [WARNING_SOLID, WARNING_NEUTRAL]) expect(WARNING_DANGER_LOOKS).not.toContain(look);
+    expect(WARNING_DANGER_LOOKS).toEqual(HAZARD_SHAPES);
   });
 
   it('lists a hazard with an effect on the row `warning` and never on `hazard`, whatever its raw and its class, in the tell and live; one with none stays danger\'s', () => {
-    const classes: DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
-    for (const cls of classes) {
+    for (const cls of DAMAGE_CLASSES) {
       for (const phase of ['tell', 'live'] as const) {
         const b = bed();
         for (const [i, shape] of shapesAt(b).entries()) {
@@ -92,31 +103,69 @@ describe('a hazard that is no danger mark, read from its effect too', () => {
           const danger = lay(b, shape, { class: cls, phase, raw });
           const none = lay(b, shape, { class: cls, phase, raw, effect: 'none' });
           const bare = lay(b, shape, { class: cls, phase, effect: 'none' });
+          const slow = lay(b, shape, { class: cls, phase, raw, effect: 'slow', share: 1 });
+          const event = lay(b, shape, { class: cls, phase, raw: 0 });
           const solid = lay(b, shape, { class: cls, phase, raw, effect: SOLID });
           const kind = HAZARD_SHAPES[i]!;
           expect(shape.kind).toBe(kind);
           expect(itemsOf(b, danger).map((it) => [it.kind, it.look])).toEqual([['hazard', hazardLook(kind, cls)]]);
-          expect(itemsOf(b, none).map((it) => [it.kind, it.look, it.shape])).toEqual([['warning', warningLook(kind), undefined]]);
-          expect(itemsOf(b, bare).map((it) => [it.kind, it.look, it.shape])).toEqual([['warning', warningLook(kind), undefined]]);
-          const got = itemsOf(b, solid);
-          expect(got.map((it) => [it.kind, it.look, it.shape, it.form])).toEqual([['warning', WARNING_SOLID, kind, phase]]);
-          // Its geometry is the hazard's own item's, field for field.
+          // An event's warning (no effect, raw 0) keeps its shape's look, and says no geometry beside it.
+          expect(itemsOf(b, event).map((it) => [it.kind, it.look, it.shape])).toEqual([['warning', warningLook(kind), undefined]]);
           const as = itemsOf(b, danger)[0]!;
-          expect([got[0]!.x, got[0]!.y, got[0]!.x2, got[0]!.y2, got[0]!.size, got[0]!.size2, got[0]!.angle, got[0]!.arc]).toEqual([as.x, as.y, as.x2, as.y2, as.size, as.size2, as.angle, as.arc]);
-          expect([got[0]!.liveAt, got[0]!.endAt]).toEqual([solid.liveAt, solid.endAt]);
+          for (const [h, look] of [[none, WARNING_NEUTRAL], [bare, WARNING_NEUTRAL], [slow, WARNING_NEUTRAL], [solid, WARNING_SOLID]] as const) {
+            const got = itemsOf(b, h);
+            expect(got.map((it) => [it.kind, it.look, it.shape, it.form]), `${h.effect}`).toEqual([['warning', look, kind, phase]]);
+            // Its geometry is the hazard's own item's, field for field.
+            expect([got[0]!.x, got[0]!.y, got[0]!.x2, got[0]!.y2, got[0]!.size, got[0]!.size2, got[0]!.angle, got[0]!.arc]).toEqual([as.x, as.y, as.x2, as.y2, as.size, as.size2, as.angle, as.arc]);
+            expect([got[0]!.liveAt, got[0]!.endAt]).toEqual([h.liveAt, h.endAt]);
+          }
         }
       }
     }
-    // A box is given as the lane that lies in it, a solid's too.
+    // A box is given as the lane that lies in it, a solid's and a neutral's too.
     const b = bed();
     const box = lay(b, shapeBox(b.x + R * 2, b.y, b.x + R * 8, b.y, R) as AnyShape as Shape, { raw: rawOf(b), effect: SOLID });
     expect(itemsOf(b, box).map((it) => [it.kind, it.look, it.shape])).toEqual([['warning', WARNING_SOLID, 'capsule']]);
+    const plain = lay(b, shapeBox(b.x + R * 2, b.y, b.x + R * 8, b.y, R) as AnyShape as Shape, { raw: rawOf(b), effect: 'none' });
+    expect(itemsOf(b, plain).map((it) => [it.kind, it.look, it.shape])).toEqual([['warning', WARNING_NEUTRAL, 'capsule']]);
   });
 
-  it('draws a solid\'s mark with none of danger\'s shapes: pale, no flat fill, thin lines only, in separate pieces that close no loop, nothing that grows with the tell', () => {
+  it('lists no hazard with an effect under a danger look, whatever its effect, raw, class, shape and phase (red control: the judge says danger of main\'s listing)', () => {
+    /** True for an item a painter paints in a danger family: a hazard's, a shot's, or a warning under one of the event marks' looks. */
+    const underDanger = (it: DrawItem): boolean => it.kind === 'hazard' || it.kind === 'shot' || (it.kind === 'warning' && WARNING_DANGER_LOOKS.includes(it.look));
+    const effects: [Hazard['effect'], Partial<Hazard>][] = [['none', {}], ['slow', { share: 1 }], [SOLID, {}]];
+    let asked = 0;
+    for (const cls of DAMAGE_CLASSES) {
+      for (const phase of ['tell', 'live'] as const) {
+        const b = bed();
+        for (const shape of [...shapesAt(b), shapeBox(b.x + R * 2, b.y, b.x + R * 8, b.y, R) as AnyShape as Shape]) {
+          for (const [effect, more] of effects) {
+            for (const raw of [undefined, 0, rawOf(b)]) {
+              const h = lay(b, shape, { class: cls, phase, effect, ...more, ...(raw === undefined ? {} : { raw }) });
+              const got = itemsOf(b, h);
+              expect(got.length, `${effect} ${shape.kind}`).toBe(1);
+              expect(underDanger(got[0]!), `${effect} ${shape.kind} ${cls} ${phase} raw ${raw}: ${got[0]!.kind} ${got[0]!.look}`).toBe(false);
+              asked++;
+            }
+          }
+          // RED CONTROL. The same shape with no effect is under a danger look, hurting or not: main 34a176cf
+          // listed a hazard with effect none exactly as these two (as a hazard with its raw, as an event's
+          // warning with raw 0), and the judge says danger of both.
+          expect(underDanger(itemsOf(b, lay(b, shape, { class: cls, phase, raw: rawOf(b) }))[0]!)).toBe(true);
+          expect(underDanger(itemsOf(b, lay(b, shape, { class: cls, phase, raw: 0 }))[0]!)).toBe(true);
+          // And the judge says danger of an effect's item put back under its shape's look, as main had it.
+          const back = itemsOf(b, lay(b, shape, { class: cls, phase, effect: 'none' }))[0]!;
+          expect(underDanger({ ...back, look: warningLook(back.shape as (typeof HAZARD_SHAPES)[number]) })).toBe(true);
+        }
+      }
+    }
+    expect(asked).toBeGreaterThan(0);
+  });
+
+  it('draws a solid\'s mark, and the mark of every other hazard with an effect, with none of danger\'s shapes: pale, no flat fill, thin lines only, in separate pieces that close no loop, nothing that grows with the tell', () => {
     const b = bed();
-    for (const shape of shapesAt(b)) {
-      const h = lay(b, shape, { raw: rawOf(b), effect: SOLID });
+    for (const [shape, effect] of shapesAt(b).flatMap((sh): [Shape, Hazard['effect']][] => [[sh, SOLID], [sh, 'none']])) {
+      const h = lay(b, shape, { raw: rawOf(b), effect });
       const item = itemsOf(b, h)[0]!;
       const parts = partsOf(item);
       const line = item.size * RATIO.warningEdge;

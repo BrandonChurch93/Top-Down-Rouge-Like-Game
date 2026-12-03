@@ -11,7 +11,7 @@ import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksO
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, isNeutralHazard, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, isGroundShape,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, isGroundShape,
   STATUS_MARKS,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -1394,11 +1394,16 @@ export class SceneModel {
       it.kind = 'warning';
       it.look = WARNING_SOLID;
       it.shape = shape;
+    } else if (!shot && isPlainNeutral(h)) {
+      // A hazard with an effect that is no solid (kinds.ts, WARNING_NEUTRAL): never under a danger look, a
+      // look of its own, its geometry said in `shape`.
+      it.kind = 'warning';
+      it.look = WARNING_NEUTRAL;
+      it.shape = shape;
     } else if (!shot && isNeutralHazard(h)) {
-      // A mark that hurts nobody (kinds.ts, isNeutralHazard: it deals nothing, or it has an effect): the
-      // warning of an event (the director's ground mark) and its like, drawn as a notice. The ring's gap is
-      // read from the two keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need
-      // of the contract.
+      // A mark that hurts nobody and has no effect (kinds.ts, isNeutralHazard: it deals nothing): the
+      // warning of an event (the director's ground mark), drawn as a notice. The ring's gap is read from the
+      // two keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need of the contract.
       it.kind = 'warning';
       it.look = warningLook(shape);
       if (s.kind === 'ring') {

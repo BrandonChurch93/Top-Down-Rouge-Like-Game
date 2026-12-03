@@ -14,7 +14,7 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { EFFECT_SOLID, ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
+import { EFFECT_SOLID, ELITE_FORMS, FLAG, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
@@ -411,7 +411,7 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'am
   const st = sim.state;
   return {
     end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, enemies: st.enemies.length, hazards: st.hazards.length,
-    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
+    warnings: st.hazards.filter((h) => isNeutralHazard(h)).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
     helperRadius: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.radius ?? 0, helperBody: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.body ?? '', hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
     ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
     // The rectangle the rules show, and their zoom where the view carries one (work/CAMERA.md).
