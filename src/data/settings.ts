@@ -719,6 +719,8 @@ export type SettingName =
   | "rider_stop_s"
   | "rider_turn_instant"
   | "right_stick_facing"
+  | "route_probe_directions"
+  | "route_probe_step_s"
   | "run_checkpoint_s"
   | "run_schema_version"
   | "runner.burst_every_s"

@@ -31,6 +31,12 @@
 //   If several are deferred, show the oldest first"): a list, oldest first, of the Victories with something
 //   unseen, each by its run's id with what is still unseen of F6's three: the mount's reveal, the land whose
 //   fog lifts, the ending. PICK: the names `run_id`, `mount`, `land`, `ending`; the plan names none.
+//   OLDEST FIRST IS KEPT BY THE SAVE (F6, l.89: "If several are deferred, show the oldest first"): the
+//   first entry is the oldest presentation owed, and Main's View victory opens it. An account whose
+//   `pending` names a ride before an older one is no account: such a change is refused, and so is such a
+//   code. Who adds a Victory adds it at the end; who has shown one takes it from the front.
+//   PICK (the plan names no measure of "oldest"): the ride begun first, read from the run's id
+//   (run-id.ts: the id carries the count of rides the profile had begun).
 //
 // SAVES 3 (Dec 3, 2026: the ask of the Main menu, work/reports/screens_helper_2.md on agent/screens-2). One
 // key more, which may be left out of a code:
@@ -49,6 +55,7 @@ import { catalogue, dataTable, dataTableIds, levels, strings } from '../../data/
 import { copy, isObject } from './json';
 import type { Json } from './json';
 import type { SaveRules } from './numbers';
+import { rideOf } from './run-id';
 import { initialSettings, settingsFault } from './setting-rules';
 import type { SettingValue } from './setting-rules';
 
@@ -278,6 +285,7 @@ function receiptFault(id: string, value: unknown, known: KnownIds): string | nul
 function pendingFault(value: unknown, known: KnownIds): string | null {
   if (!Array.isArray(value)) return 'pending is not a list';
   const seen = new Set<string>();
+  let before: number | null = null;
   for (const entry of value) {
     const fault = shapeFault('a pending presentation', entry, {
       run_id: (v) => (isName(v) && !seen.has(v) ? null : `pending names the run ${JSON.stringify(v)} twice, or names none`),
@@ -288,6 +296,11 @@ function pendingFault(value: unknown, known: KnownIds): string | null {
     if (fault !== null) return fault;
     const e = entry as Pending;
     if (e.mount === '' && e.land === '' && !e.ending) return `the pending presentation of ${e.run_id} has nothing unseen`;
+    // Oldest first (F6, l.89): each ride named was begun after the one named before it.
+    const ride = rideOf(e.run_id);
+    if (ride === null) return `pending names ${JSON.stringify(e.run_id)}, which is no id of a ride`;
+    if (before !== null && ride <= before) return `pending is not oldest first: ${e.run_id} stands after a ride begun later`;
+    before = ride;
     seen.add(e.run_id);
   }
   return null;

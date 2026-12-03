@@ -46,7 +46,10 @@ function composedRow(file: LayoutFile, shape: (typeof SHAPES)[number]) {
   const resting = atRest.controls.find((c) => c.id === ROW)!;
   const scroll: Record<string, number> = {};
   for (const list of atRest.scrolls) scroll[list.name] = Math.min(list.over, Math.max(0, resting.drawn.y + resting.drawn.height - (list.rect.y + list.rect.height) + list.at));
-  return composedFor(file, shape, scroll).controls.find((c) => c.id === ROW)!;
+  const row = composedFor(file, shape, scroll).controls.find((c) => c.id === ROW)!;
+  // In sight: the composer calls a control `unseen` that waits out of its list's window.
+  expect(row.unseen, `${file.screen} ${shape.family}`).toBe(false);
+  return row;
 }
 const everyWindow = async (run: (shape: (typeof SHAPES)[number], pct: number) => Promise<void>): Promise<void> => {
   for (const shape of SHAPES) for (const pct of TEXT_PCTS) await run(shape, pct);

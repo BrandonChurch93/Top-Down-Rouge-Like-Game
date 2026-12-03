@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import { EVENT_TYPES, firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
+import { firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
 import type {
   AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, State, Tick, Vec, WeaponBeat,
   WeaponShape,
@@ -173,9 +173,11 @@ export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBe
  * a barrier that stops shots (src/sim/contract/types.ts, Barrier.stopsShots; game-plan/ENEMIES-behaviours.md
  * l.564, "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the
  * near edge ... no bounce or penetration"); null when no such barrier is in its way.
- * PICK (ENEMIES-behaviours.md l.564 names the rider's arrows and no other weapon): of the weapons' shots the
- * Longbow's arrows alone are straight floor-level shots. The Wild Hunt's arrows curve, a hatchet, a glaive
- * and a stone are thrown and turn, and every other weapon is an area or a strike with no flight.
+ * PICK (ENEMIES-behaviours.md l.564 names the rider's arrows and no other weapon): every body of a weapon that
+ * flies along the floor ends at it: the Longbow's and The Wild Hunt's arrows, a hatchet, a glaive on either
+ * leg, a stone (each file calls this). What comes from above reads no barrier (a falcon's dive, a bolt, a
+ * lobbed fireball), nor does what the knight swings or lays (a cut, a ball on its chain, a wave, a field).
+ * To undo for one weapon: take its call out.
  * PICK (l.564, "at the near edge"): the shot ends where its own circle first touches the barrier's shape.
  */
 export function shotStop(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): Vec | null {
@@ -203,25 +205,12 @@ function formOf(f: Pick<Fire, 'id' | 'slot'>): Slot['form'] {
 }
 
 /**
- * Whether the weapons send their two events of contract 3, weaponFired and statusLaid.
- * A stand-in on my side, not a rule: on main 4d7e88cd the two names stand in CONTRACT_3_EVENTS and not in
- * EVENT_TYPES (src/sim/contract/events.ts l.207 to l.226, the contract's pick 14), and the integration bed
- * faults every event whose name is not in EVENT_TYPES (tests/sim/integration/bed.ts l.326, l.331), so the first
- * weapon that sends one turns the bed's rides red. Until the names are in EVENT_TYPES the weapons work the two
- * events out and send neither; the day the contract moves the names, this reads true with no edit here. The
- * weapons' own tests set `on` and so prove the events as they will be sent. To undo: `on: true`.
- */
-export const contract3Events = {
-  on: (EVENT_TYPES as readonly string[]).includes('weaponFired') && (EVENT_TYPES as readonly string[]).includes('statusLaid'),
-};
-
-/**
  * A named moment of a weapon (the event weaponFired): `pos` is where it happens. `last` is given only with
  * the beat `end`: true when none of that weapon's things is open on the field after it (V8).
  */
 export function beat(f: Fire, name: WeaponBeat, pos: Vec, last?: boolean): void {
   const event = { type: 'weaponFired' as const, slot: slotIndex(f), weapon: f.id, form: formOf(f), beat: name, pos: { x: pos.x, y: pos.y } };
-  if (contract3Events.on) f.ctx.emit(last === undefined ? event : { ...event, last });
+  f.ctx.emit(last === undefined ? event : { ...event, last });
 }
 
 /** What a weapon says of one of its shapes on a tick it stands. */
@@ -665,6 +654,9 @@ export function deal(state: State, ctx: Ctx, e: Enemy, sent: EnemyHit, charge: C
   if (sent.amount <= 0 && (own.startsWith(MUTATION) || sent.kind === 'status')) return { dealt: 0, killed: false };
   const rotted = best > 0;
   const before = e.hp;
+  // Contract 3A2 (W4; src/sim/contract/modules.ts, EnemyHit.shockSpent): this hit took the Shock off the
+  // body; whoever lands the hit copies the flag to the event enemyHit. Absent when it spent none.
+  if (charge) sent.shockSpent = true;
   const result = ctx.modules.enemies.damage(state, ctx, sent);
   credit(state, own, result.dealt);
   if (books && result.dealt > 0) {
@@ -1185,7 +1177,7 @@ export function showStatuses(state: State, ctx: Ctx): void {
     for (const status of LAID_STATUSES) {
       const name = status === 'freeze' ? 'frozen' : status;
       const weapon = noted?.get(`${e.id}|${status}`);
-      if (contract3Events.on && weapon !== undefined && holds[name] && !before.includes(name)) ctx.emit({ type: 'statusLaid', id: e.id, status, weapon });
+      if (weapon !== undefined && holds[name] && !before.includes(name)) ctx.emit({ type: 'statusLaid', id: e.id, status, weapon });
     }
   }
   layers.delete(state);

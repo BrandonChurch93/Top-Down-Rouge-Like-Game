@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -189,6 +189,41 @@ export interface ShoveWay {
 }
 
 /**
+ * Contract 3A5 (B's ask, B WAY OUT, the lead's order of Dec 3, 2026, 7:41 AM MT; ENEMIES-behaviours.md l.39,
+ * "Keep a way out"; LEAD-RULINGS.md, LR458 and LR471 (1)): a damage shape as a hand lays it before it starts
+ * an attack: where it lies, the tick it first hurts and the tick it ends. It hurts on every tick from `from`
+ * and before `to`.
+ * PICK (the lead's order leaves it open, "if the contract may import no type from a module's folder, lay the
+ * types in the contract"; this file's head, "never another module's folder"): the four types of the way out
+ * are laid here, word for word B's of src/sim/rider/way-out.ts (agent/rider-field 2806a947), and the rider
+ * reads them from here. B's `Laid` is `LaidShape` here, beside LaidStatus a word of its own; the fields are
+ * the same, so B's own type fits until he turns his import. To undo: nothing.
+ */
+export interface LaidShape {
+  shape: AnyShape;
+  from: Tick;
+  to: Tick;
+}
+
+/**
+ * Contract 3A5: a way out. `place` the middle of the clear disk, `at` the tick the knight's pivot comes to
+ * it, `still` true where he need not move for it.
+ */
+export interface WayOut {
+  place: Vec;
+  at: Tick;
+  still: boolean;
+}
+
+/**
+ * Contract 3A5: how a start that asked the way out went, as its hand tells it. 'begun': a way out was found
+ * and the attack began. 'cancelled': none, and it was given up. 'begunWithNone': none, and it began all the
+ * same. 'delayed': none yet, and the attack waits; told at most once for a start, beside its end.
+ */
+export const WAY_OUT_OUTCOMES = ['begun', 'delayed', 'cancelled', 'begunWithNone'] as const;
+export type WayOutOutcome = (typeof WAY_OUT_OUTCOMES)[number];
+
+/**
  * Contract 3 (S1): what field.raise is told of a barrier. `shape` as a solid's; `until` the tick the field
  * takes it off (in step 15); `owner`, `ownerId`, `passUntilClear` and `stopsShots` as Barrier has them.
  */
@@ -269,6 +304,23 @@ export interface RiderModule {
    * that has none is read guarded, `ctx.modules.rider.shoveWay?.(...)`.
    */
   shoveWay?(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null;
+  /**
+   * Contract 3A5 (B WAY OUT; ENEMIES-behaviours.md l.39; LR458, LR471 (1)), for a hand of the enemies, the
+   * elites or the boss that would start an attack: the damage shapes of its card, with their first and last
+   * tick, laid over the hazards that stand and the solids; the answer is the knight's way out, or null where
+   * he has none. One pure function of the state: it writes nothing, draws no random number and tells no
+   * event. Optional: a rider that has none is read guarded, `ctx.modules.rider.wayOut?.(...)`, and a hand
+   * that gets `undefined` goes on as it did before the call was there.
+   */
+  wayOut?(state: State, ctx: Ctx, laid: readonly LaidShape[]): WayOut | null;
+  /**
+   * Contract 3A5 (B WAY OUT; the capture's asks of Dec 3, 2026, 7:20 and 7:30 AM MT), the one teller: a hand
+   * tells how a start that asked `wayOut` went. Each start tells exactly one end, once ('begun', 'cancelled'
+   * or 'begunWithNone'), and beside it at most once 'delayed'. The rider counts it in its own bag
+   * (state.rider.own), plain data that a save and a replay hold; no event is sent and no rule reads the
+   * count. It takes no ctx (B's signature). Optional, read guarded as `wayOut`.
+   */
+  tellWayOut?(state: State, outcome: WayOutOutcome): void;
 }
 
 /** S9, src/sim/field/: the things on the ground, collection, gold credit, settlement, the results receipt. */

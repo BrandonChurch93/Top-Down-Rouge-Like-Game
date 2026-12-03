@@ -5,6 +5,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
+import { addHazard } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
@@ -12,12 +13,14 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, WIND_REACHED_SHARE, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
-import { CLEARED_SHOW_TICKS, LINE_SHARE, RATIO } from '../standin-style';
+import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
+import { shownRing } from '../model';
 import { rowOf } from '../table';
 import { capScene, demoScene } from './demo-state';
 import { rideUntil } from './ride';
+import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -120,6 +123,127 @@ function loadGoing(row: string, after: number, eased = false): { going: number; 
   run = null;
   const by = eliteGoing();
   return { going: elites.length, tick: state.clock.tick, haltTicks: ticksOf(by.haltS), lastTicks: ticksOf(by.lastS), zoom: v.zoom };
+}
+
+/** The class of the marks of the wash's proof: one class, so one colour of wash. */
+const WASH_PROOF_CLASS = 'Hit';
+
+/**
+ * The proof of the wash's count (kit/REQUESTS.md R28; wash.ts): the demo state with no body and no mark of
+ * its own, and `n` circle tells of one class in a row over the knight, their tells just begun (no front is
+ * laid yet), so spaced that the point `j` of the row lies under `j` + 1 of them and half a spacing from every
+ * edge line; a first point lies under none. `marked` false: the same state with no mark, for the ground under
+ * each point. Gives the points in pixels of the canvas with how many marks lie over each, and the wash's
+ * colour and strength (standin-style.ts) and the cap (kinds.ts), for the script to say what each point
+ * should show. The framing (the row's place and width in the view) is this page's own.
+ * `texture`: the picture of the tick is drawn into one texture first and that texture onto the canvas, as the
+ * picture before a cut is under Reduce motion (view.ts, fade): the gate then turns in a texture's own pass.
+ */
+function washProof(row: string, n: number, marked: boolean, texture = false): { points: { x: number; y: number; over: number }[]; colour: number; alpha: number; cap: number; radiusPx: number } {
+  const world = scene.root.children[0] as Container;
+  world.cacheAsTexture(false);
+  const dev = demoScene(width / height, capRow(row));
+  const state = dev.state;
+  state.enemies = [];
+  state.hazards = [];
+  state.shapes = [];
+  const v = state.view;
+  const k = Math.max(width / v.w, height / v.h);
+  // The row's whole width is a third of the narrower side of the view, a quarter of the view's height above its middle.
+  const span = Math.min(v.w, v.h) / 3;
+  const d = span / (2 * n - 1);
+  const r = (n * d) / 2;
+  const x0 = v.x - ((n - 1) * d) / 2;
+  const y = v.y - v.h / 4;
+  if (marked) {
+    for (let i = 0; i < n; i++) {
+      addHazard(state, { ownerId: -1, owner: 'enemies', attack: 'wash proof', class: WASH_PROOF_CLASS, phase: 'tell', shape: { kind: 'circle', x: x0 + i * d, y, r }, liveAt: state.clock.tick * 2, endAt: state.clock.tick * 4, once: true, own: {} });
+    }
+  }
+  scene.reset();
+  scene.tick(state, []);
+  shown = state;
+  run = null;
+  if (texture) {
+    // Laid once, so the texture has what to hold; one pixel of it is one pixel of the canvas.
+    scene.draw(state, 0);
+    world.cacheAsTexture({ resolution: k, antialias: true });
+  }
+  const points: { x: number; y: number; over: number }[] = [];
+  for (let j = -1; j < n; j++) {
+    const x = x0 + (j + 1 / 2 - n / 2) * d;
+    points.push({ x: Math.round(width / 2 + (x - v.x) * k), y: Math.round(height / 2 + (y - v.y) * k), over: j + 1 });
+  }
+  return { points, colour: COLOUR.tell[WASH_PROOF_CLASS], alpha: ALPHA.tellFill, cap: markWashCap(), radiusPx: r * k };
+}
+
+/**
+ * A boss's ring of the run shown, for the still of the faint ring near a prop (kit/addenda/007-a-ring-and-
+ * the-solids.md, rules 2 and 6): the wall's own spot (ring.x, y: through the warning, where the ring would
+ * lock on this tick), the spot the ring is drawn on (shownRing: by the contract the camera's aim as well,
+ * BossFight.ringShown), the knight and the middle of the rules' view (where the camera stands), each in L
+ * and, for a picture at the end of the tick with no shake, in pixels of the canvas; and the solid props of
+ * rule 2, measured twice with the ring's radius as its wall (its band is not counted): against a ring round
+ * the knight (`roundKnight`: does the prop make a pocket there, the wall crossing it or its edge inside and
+ * nearer the wall than way_out_clear_L; such a prop is what the ring slides off) and against the ring as it
+ * would lock (`side`, with `gapL` its edge's distance from the wall where it is whole on one side, and
+ * `depthL` how deep the wall is in it where it is crossed: the lesser of the prop's reach past the wall
+ * inward and outward). Listed are the props that make a pocket round the knight and those the would-be
+ * wall crosses or has inside nearer than way_out_clear_L, the nearest to the would-be wall first; `inside`
+ * counts the solids whole inside it. A ring slid to the nearest free spot has its prop at the very limit,
+ * so a crossing no deeper than the rules' own rounding is read from `depthL`, not from `side`. Null where
+ * no fight with a ring stands. `stripL` is the top HUD strip the rules were told of, in L at this tick's
+ * zoom (work/CAMERA.md, rule 4: a ring that fits is shown half of it under the view's middle). It reads
+ * the state and writes nothing.
+ */
+function ringSpot(): null | {
+  stage: string; locked: boolean; tick: number; r: number; rPx: number; zoom: number; clearL: number; stripL: number;
+  wall: Spot; shown: Spot; knight: Spot; view: Spot; inside: number;
+  atWall: { id: number; class: string; x: number; y: number; px: number; py: number; roundKnight: Side | 'clear'; side: Side | 'outside'; gapL: number; depthL: number }[];
+} {
+  const st = need();
+  const fight = st.boss;
+  if (!fight || !fight.ring) return null;
+  const v = st.view;
+  const k = Math.max(width / v.w, height / v.h);
+  const spot = (x: number, y: number): Spot => ({ x, y, px: Math.round(width / 2 + (x - v.x) * k), py: Math.round(height / 2 + (y - v.y) * k) });
+  const ring = fight.ring;
+  const shown = shownRing(fight);
+  const clearL = settingNumber('way_out_clear_L');
+  let inside = 0;
+  const atWall: NonNullable<ReturnType<typeof ringSpot>>['atWall'] = [];
+  const knight = st.rider.pos;
+  for (const so of st.field.solids ?? []) {
+    if (so.clearedAt !== undefined) continue;
+    const sh = so.shape;
+    const round = atRing(sh, knight.x, knight.y, ring.r, clearL);
+    const would = atRing(sh, ring.x, ring.y, ring.r, clearL);
+    if (would.side === 'inside') inside += 1;
+    if (!round.pocket && !would.pocket) continue;
+    const at = spot(sh.x, sh.y);
+    atWall.push({ id: so.id, class: so.class, x: sh.x, y: sh.y, px: at.px, py: at.py, roundKnight: round.pocket ? (round.side as Side) : 'clear', side: would.side, gapL: would.gapL, depthL: would.depthL });
+  }
+  atWall.sort((p, q) => p.gapL - q.gapL || q.depthL - p.depthL);
+  return {
+    stage: fight.stage, locked: ring.locked, tick: st.clock.tick, r: ring.r, rPx: ring.r * k, zoom: zoomOf(st), clearL, stripL: v.base.hudTop * v.zoom,
+    wall: spot(ring.x, ring.y), shown: spot(shown.x, shown.y), knight: spot(st.rider.pos.x, st.rider.pos.y), view: spot(v.x, v.y), inside, atWall,
+  };
+}
+interface Spot { x: number; y: number; px: number; py: number }
+type Side = 'inside' | 'crossed';
+
+/** The colour of the canvas at points of it, as the graphics card holds it: one picture drawn, then read. */
+function pixelsAt(points: readonly { x: number; y: number }[]): number[][] {
+  sceneDev.show(0, 'none');
+  const { gl } = stage;
+  const out: number[][] = [];
+  const px = new Uint8Array(4);
+  for (const p of points) {
+    // The graphics card counts the rows from the bottom.
+    gl.readPixels(p.x, height - 1 - p.y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    out.push([px[0]!, px[1]!, px[2]!]);
+  }
+  return out;
 }
 
 function need(): State {
@@ -263,7 +387,7 @@ const WIND_STILL = { edge: 4, apart: 14 } as const;
 
 /**
  * Ride on, from `seconds` of the clock, to the first tick at which a regular stands wound up in a tell (past
- * WIND_REACHED_SHARE of it) with another of its body walking near it, both well inside the window. Returns
+ * windReachedShare() of it) with another of its body walking near it, both well inside the window. Returns
  * where the two stand on the canvas, in pixels, for the still's crop.
  */
 function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string | boolean> {
@@ -288,7 +412,7 @@ function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string
         pair = { tell: e.id, walk: e.id };
         return true;
       }
-      if (state.clock.tick - act.since < (act.until - act.since) * WIND_REACHED_SHARE) continue;
+      if (state.clock.tick - act.since < (act.until - act.since) * windReachedShare()) continue;
       if (windUnhurt && (hurtOf.get(e.id)?.at ?? -1) >= act.since) continue;
       const near = state.enemies.find((o) => o.id !== e.id && o.body === e.body && !o.gone && (!o.act || o.act.state === 'move') && Math.hypot(o.vel.x, o.vel.y) > 0
         && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) < WIND_STILL.apart * e.radius && inside(state, o.pos.x, o.pos.y, o.radius));
@@ -465,6 +589,9 @@ const sceneDev = {
   },
   /** One more tick of the ride, following the body `rideTo('windUp', ...)` stopped on (the strip of a tell). */
   windStep,
+  washProof,
+  pixelsAt,
+  ringSpot,
   /** The same body as it stands now, with no step. */
   windNow(): Record<string, number | string | boolean> {
     return windNow(need());

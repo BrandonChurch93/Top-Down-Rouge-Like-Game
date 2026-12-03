@@ -9,7 +9,7 @@
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf } from '../contract/index';
-import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
 import { burrower, underground } from './burrower';
@@ -20,13 +20,14 @@ import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
 import type { Gait, Hand, Host, SmallChild } from './frame';
-import { strikeClass } from './hand';
+import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { hookCap, planNumber, warningBudget } from './plan';
+import { SWITCHES, weaponSide, hookCap, planNumber, startGapS, warningBudget } from './plan';
+import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
-export { hookCap, planNumber, warningBudget } from './plan';
+export { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
 
 /** The machine of one body, kept in enemy.ai. Every field is a number or a word: plain data. */
 interface Ai {
@@ -42,6 +43,9 @@ interface Ai {
   /** The locked bearing of the attack in progress. */
   dx: number;
   dy: number;
+  /** The locked origin of a lane under way: the feet where its hazard was laid. */
+  ox: number;
+  oy: number;
   /** The way the body faces (the guard reads it). */
   fx: number;
   fy: number;
@@ -57,6 +61,10 @@ interface Ai {
   rallyUntil: number;
   rallyBy: number;
   rallyHit: number;
+  /** A rally whose card caps the push: the most of a push the body takes while the link lasts; absent on any other. */
+  rallyPush?: number;
+  /** The way the body's picture faces, 1 to the right or -1 to the left: the sign of the last bearing that had one. */
+  face?: number;
   /** 1 for an event body that keeps the heading it was given (a stampede). */
   lane: number;
   /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
@@ -75,6 +83,15 @@ interface Ai {
   parent?: number;
   /** 1 for a Small Child (ENEMIES-behaviours.md l.343): it walks, whatever its body's gait, and pays nothing. */
   small?: number;
+  /** The tick the body took its place of the land's WarningBudget; absent while it holds none. */
+  place?: number;
+  /** 1 while that place stands outside the count (an unmarked strike with the switch off). */
+  off?: number;
+  /** Its claim on the next free place: the tick it was last refused one, and the first tick of that run. */
+  ask?: number;
+  since?: number;
+  /** The tick it last took a place: StartGap is measured from it. */
+  began?: number;
 }
 
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
@@ -125,10 +142,51 @@ function heldBack(state: State, e: Enemy): boolean {
  * the soil; 'air' for a body that flies, but for a Flier from the tick its feet touch to its recovery's
  * end; nothing, which reads as the ground, for every other.
  */
-function setPose(state: State, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  const was = e.pose;
   if (hand === burrower && underground(e)) e.pose = 'under';
   else if (def.flies && !(hand === flier && landed(state, e))) e.pose = 'air';
   else delete e.pose;
+  // Contract 3, V2 (SOUND.md, E032: the loop of a body under the ground starts and ends with these two).
+  if (e.pose === 'under' && was !== 'under') ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'under' });
+  if (was === 'under' && e.pose !== 'under') ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'surface' });
+}
+
+/**
+ * Where a hazard's strike lands.
+ * PICK (src/sim/contract/events.ts l.125, "`pos` at 'strike' is where the strike lands, not where the body
+ * stands": no point of a shape is named): the middle of its shape, a lane's half way, a sector's middle
+ * bearing at its middle radius, a circle's or a ring's centre. To undo: this one function.
+ */
+function landsAt(h: Hazard): Vec {
+  const s = h.shape;
+  if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
+  if (s.kind === 'sector') {
+    const mid = (s.rInner + s.rOuter) / 2;
+    return { x: s.x + cos(s.dir) * mid + 0, y: s.y + sin(s.dir) * mid + 0 };
+  }
+  return { x: s.x, y: s.y };
+}
+
+/**
+ * Contract 3, V1 (ENEMIES-behaviours.md l.81; SOUND.md, section 6): the beat of an attack on the tick its
+ * stage begins: 'tell' with the tick the strike goes live, 'strike', 'recovery'. The hazard is the one of the
+ * attack under way (-1 on a beat that lays none); the class is that hazard's, 'none' for a mark that hurts
+ * nothing, and the card's own where no hazard is laid yet. At a strike `pos` is where the strike lands.
+ * PICK (src/sim/contract/events.ts l.121, "one beat of an attack, one event a hazard"; a card of several
+ * hazards in one stage, a volley or a pair of cuts, is one attack whose stage begins once): one event a
+ * stage, with the first hazard of the attack. To undo: send one for each hazard where a hand lays them.
+ */
+function sendBeat(state: State, ctx: Ctx, e: Enemy, stage: 'tell' | 'strike' | 'recover', heading: string, own: CardDef | undefined, until: number): void {
+  const h = hazardOf(state, aiOf(e));
+  const neutral = h !== undefined && (h.effect !== undefined || h.own['effect'] === 'none');
+  const cls: DamageClass | 'none' = neutral ? 'none' : h ? h.class : own ? own.class : classOrNone(heading);
+  const pos = stage === 'strike' && h ? landsAt(h) : { x: e.pos.x, y: e.pos.y };
+  const beat = stage === 'recover' ? 'recovery' : stage;
+  ctx.emit({
+    type: 'attackBeat', id: e.id, hazard: h ? h.id : -1, body: e.body, attack: heading.split(',')[0]!.trim(), class: cls, beat, pos,
+    ...(stage === 'tell' ? { liveAt: until } : {}),
+  });
 }
 
 /**
@@ -149,15 +207,235 @@ function setAct(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | und
     delete e.act;
     return;
   }
-  const card = hand?.card ? hand.card(ctx, e) : def.cards[ai.card]!.heading;
+  const own = hand ? undefined : def.cards[ai.card]!;
+  const card = hand?.card ? hand.card(ctx, e) : own!.heading;
   const was = e.act;
-  const since = was && was.state === ai.st && was.card === card ? was.since : state.clock.tick;
+  const began = !(was && was.state === ai.st && was.card === card);
+  const since = began ? state.clock.tick : was.since;
   // A hand that locks no bearing (a Rally) leaves the keys at nought: the way the body faces then. The sum
   // with nought makes a plain zero of either zero.
   const locked = ai.dx !== 0 || ai.dy !== 0;
   e.act = { state: ai.st, since, until: ai.until, card, dir: { x: (locked ? ai.dx : ai.fx) + 0, y: (locked ? ai.dy : ai.fy) + 0 } };
   const h = hazardOf(state, ai);
   if (h && h.card === undefined) h.card = card;
+  if (began) sendBeat(state, ctx, e, ai.st, card, own, ai.until);
+}
+
+/**
+ * Contract 3, H6 (ENEMIES-behaviours.md l.37): the tick a hazard's tell began, on every hazard of the
+ * enemies that is first met in its tell: asked at the end of `move` and of `cleanUp`, so the tick is the
+ * one it was laid on. A hazard of a body the second hand plays is left to that hand.
+ */
+function stampTells(state: State): void {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.phase !== 'tell' || h.tellAt !== undefined) continue;
+    const by = h.ownerId < 0 ? undefined : enemyById(state, h.ownerId);
+    const hand = by ? handOf(by) : undefined;
+    if (hand && !hand.card) continue;
+    h.tellAt = state.clock.tick;
+  }
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331; ENEMIES-elites.md l.17): one count
+// of places across every card of the module and of every hand, regulars and elites together. A place is a
+// body's from the first tick of its tell to the last possible damage of its card, linked attacks included;
+// it is kept in the body's own bag, so that it leaves the field with the body.
+
+/** True for a body whose hand is the second hand as it stood before it asked `Host.place` (no `places`). */
+function byStage(e: Enemy): boolean {
+  return handOf(e) === elites && elites.places !== true;
+}
+
+/**
+ * The count as it stands in a tick's thought, kept beside the bodies' own bags so that a crowd of ready
+ * bodies costs no pass over the field for each: the counted places in use, the bodies of the second hand
+ * that are counted by their stage, the bodies whose claims live, and the last start of each behaviour. It is
+ * made from the state when the tick's thought begins and kept in step by every place taken or given back; it
+ * holds nothing the state does not, and it is dropped when the thought ends.
+ */
+interface Book {
+  /** The land's places and StartGap in ticks, as the data gives them. */
+  budget: number;
+  gap: number;
+  used: number;
+  stage: Enemy[];
+  claims: Enemy[];
+  starts: Map<string, { tick: number; id: number }>;
+  /**
+   * The lesson's beat: its role while the beat runs ('' else), true once its first tell was seen (the
+   * director's note), and the bodies of that role, elites apart, that hold a place.
+   */
+  beat: string;
+  told: boolean;
+  held: number;
+}
+
+/**
+ * True for a body the lesson's beat is about: of the beat's new role and no elite ("A timed elite still
+ * arrives but cannot steal that first tell place", ENEMIES-behaviours.md l.646).
+ */
+const ofLesson = (b: Book, e: Enemy): boolean => b.beat !== '' && e.role === b.beat && !isElite(e);
+
+let book: Book | null = null;
+
+function openBook(state: State, ctx: Ctx): Book {
+  const tick = state.clock.tick;
+  // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
+  // Cut-in's lesson cap: the contract names no field for it): its end, its role, its first tell.
+  const bag = state.director.own;
+  const until = bag['lessonUntil'];
+  const role = bag['lessonRole'];
+  const beat = typeof until === 'number' && tick < until && typeof role === 'string' ? role : '';
+  const b: Book = {
+    budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map(),
+    beat, told: bag['lessonTold'] !== undefined, held: 0,
+  };
+  for (const o of state.enemies) {
+    if (o.owner !== 'enemies' || o.gone) continue;
+    const ai = aiOf(o);
+    if (ai.place !== undefined) {
+      if (ai.off !== 1) b.used += 1;
+      if (ofLesson(b, o)) b.held += 1;
+    } else if (ai.ask !== undefined && ai.ask >= tick - 1) b.claims.push(o);
+    if (isElite(o) && byStage(o)) b.stage.push(o);
+    if (ai.began !== undefined) {
+      const last = b.starts.get(o.role);
+      if (!last || ai.began > last.tick) b.starts.set(o.role, { tick: ai.began, id: o.id });
+    }
+  }
+  return b;
+}
+
+/** The book of the tick's thought; outside it (no caller of the module asks there) one made for the call. */
+const bookOf = (state: State, ctx: Ctx): Book => book ?? openBook(state, ctx);
+
+/**
+ * The places of the land in use, but for the body's own: the counted places and, of the second hand before
+ * it asks for places, each body with a card under way and no place of its own.
+ */
+function placesUsed(b: Book, but: Enemy): number {
+  let n = b.used;
+  for (const o of b.stage) if (o.id !== but.id && !o.gone && aiOf(o).place === undefined && aiOf(o).st !== 'move') n += 1;
+  return n;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place). `unmarked`: the card lays no
+ * ground mark in its tell (a regular's close strike or shot, ENEMIES-behaviours.md l.36): THE SWITCH says
+ * whether it takes a counted place.
+ *  - StartGap first: no start within the gap of another body's start in the same behaviour, "even when two
+ *    places exist"; such a refusal notes no claim, for the body is not ready before the gap is over.
+ *  - Then the count: the places in use and the better claims that wait must leave one. "prioritize an
+ *    announced elite, then earliest ready ordinary enemy, ties by arrival order. An elite within range claims
+ *    the next free place, never steals an active one": a claim is a refusal of the tick before or of this
+ *    one; an elite's is better than an ordinary body's, then the one whose run of refusals began first, then
+ *    the lower id, which is the earlier arrival.
+ *  - The lesson's beat before both (l.38, "Give the first clear lesson tell its reserved place; otherwise
+ *    prioritize an announced elite ..."; l.646, "The 18 s `lesson_beat_s` reserves the new role's first
+ *    display and at most one active warning of that new role, with a familiar Swarmer as its only companion.
+ *    A timed elite still arrives but cannot steal that first tell place"): while the beat runs, a body of the
+ *    new role starts no card while another of that role holds a place; and until the first tell of that role
+ *    was seen, one of the land's places is kept from every other body, an elite too, and a body of the new
+ *    role takes it before every claim that waits. A place in use is never taken back.
+ *    PICK (l.646, "the new role's first display and at most one active warning of that new role"): the place
+ *    is kept until the role's first tell of the beat was seen under way (the director's note), and not for the
+ *    whole beat; after it the role is held to one warning and the others to the plain count. To undo: `reserve`
+ *    below without `!b.told`.
+ *    PICK (l.38, "earliest ready ordinary enemy"; l.646, "at most one active warning of that new role"): a
+ *    body of the new role that is refused by that hold notes no claim, as a StartGap refusal notes none: it is
+ *    not ready while the hold stands. To undo: note the claim before that return.
+ */
+function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
+  const ai = aiOf(e);
+  if (ai.place !== undefined) return true;
+  const tick = state.clock.tick;
+  const b = bookOf(state, ctx);
+  const gap = b.gap;
+  const last = b.starts.get(e.role);
+  if (last && tick < last.tick + gap) {
+    if (last.id !== e.id) return false;
+    // The behaviour's last start is the body's own: only another's start holds it.
+    for (const o of state.enemies) {
+      if (o.owner !== 'enemies' || o.gone || o.id === e.id || o.role !== e.role) continue;
+      const began = aiOf(o).began;
+      if (began !== undefined && tick < began + gap) return false;
+    }
+  }
+  const mine = ofLesson(b, e);
+  if (mine && b.held > 0) return false;
+  const reserve = b.beat !== '' && !b.told && b.held === 0;
+  const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
+  const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
+  const since = waiting ? ai.since! : tick;
+  if (counted) {
+    const free = b.budget - placesUsed(b, e) - (reserve && !mine ? 1 : 0);
+    let better = 0;
+    if (free > 0 && !(reserve && mine)) {
+      const elite = isElite(e);
+      for (const o of b.claims) {
+        const other = aiOf(o);
+        if (o.id === e.id || o.gone || other.place !== undefined) continue;
+        const first = isElite(o);
+        if (first !== elite ? first : other.since! < since || (other.since === since && o.id < e.id)) better += 1;
+      }
+    }
+    if (better >= free) {
+      if (!waiting) b.claims.push(e);
+      ai.ask = tick;
+      ai.since = since;
+      return false;
+    }
+    b.used += 1;
+  }
+  delete ai.ask;
+  delete ai.since;
+  ai.place = tick;
+  ai.began = tick;
+  if (!counted) ai.off = 1;
+  if (mine) b.held += 1;
+  b.starts.set(e.role, { tick, id: e.id });
+  return true;
+}
+
+function freePlace(e: Enemy): void {
+  const ai = aiOf(e);
+  if (book && ai.place !== undefined && ai.off !== 1) book.used -= 1;
+  if (book && ai.place !== undefined && ofLesson(book, e)) book.held -= 1;
+  delete ai.place;
+  delete ai.off;
+}
+
+/**
+ * The module's own rule for giving a place back (every body but one of a hand with `places`), asked once a
+ * tick after every body has thought. The place is kept "from first tell through last possible damage or
+ * active spawn cue, including linked attacks" (l.38): through the tell of any card ("Non-damaging buffs
+ * count while announced, not while their links sit on screen"); through the strike of a card that hurts;
+ * while a hand says the card keeps it (Hand.keeps) or a second cut of the module's own pair may follow the
+ * recovery; and while a hazard of the body that can hurt is in its tell or live (a shot in flight; a pool,
+ * l.268: "Reserve the original Skirmisher and warning place through the last live damage if there is a
+ * pool"; a mark that hurts nothing holds none). The strike is named beside the hazards so that a tick of a
+ * strike on which no mark of it lies keeps the place as well.
+ * PICK (ENEMIES-behaviours.md l.38 says nothing of a place whose body is gone while its shot still flies or
+ * its pool still stands): the place is the body's and leaves with it. To undo: count the owners of such
+ * hazards that are no longer on the field.
+ */
+function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  const ai = aiOf(e);
+  if (ai.place === undefined || hand?.places === true) return;
+  if (ai.st === 'tell') return;
+  if (hand) {
+    if (ai.st === 'strike' && (!hand.card || classOrNone(hand.card(ctx, e)) !== 'none')) return;
+    if (hand.keeps?.(state, ctx, e) === true) return;
+  } else {
+    if (ai.st === 'strike') return;
+    if (ai.st === 'recover' && def.cards[ai.card]!.pair && ai.cut === 0) return;
+  }
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    if (h.effect === undefined && h.own['effect'] !== 'none') return;
+  }
+  freePlace(e);
 }
 
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
@@ -181,6 +459,7 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyUntil = 0;
       ai.rallyBy = -1;
       ai.rallyHit = 0;
+      delete ai.rallyPush;
       // Contract 3, E5: the scene's pennant falls with the link.
       delete e.rallyUntil;
     }
@@ -191,17 +470,29 @@ function rallied(state: State, ai: Ai): boolean {
   return state.clock.tick < ai.rallyUntil;
 }
 
-/** The gait of a body in pursuit: its body's, a Small Child's Walk; a class up while a rally links it. */
+/**
+ * The gait of a body in pursuit: its body's, a Small Child's Walk; a class up while a rally links it, and no
+ * higher than Run ("1 speed class up: Slow to Walk, Walk to Run; Run stays Run", ENEMIES-elites.md l.25).
+ * PICK (ENEMIES-elites.md l.25 names Slow, Walk and Run, and no gait past Run): a body whose own gait is
+ * past Run keeps its own; a rally slows no body. To undo: drop the Math.max.
+ */
 function gaitOf(state: State, ctx: Ctx, e: Enemy, gait: number): number {
   const ai = aiOf(e);
-  return (ai.small === 1 ? GAITS.indexOf('Walk') : gait) + (rallied(state, ai) ? ctx.data.number('rally_speed_classes_up') : 0);
+  const own = ai.small === 1 ? GAITS.indexOf('Walk') : gait;
+  if (!rallied(state, ai)) return own;
+  return Math.max(own, Math.min(own + ctx.data.number('rally_speed_classes_up'), GAITS.indexOf('Run')));
 }
 
 function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
   return gaitSpeed(ctx.data, gaitOf(state, ctx, e, def.gait)) * e.slowMult;
 }
 
-/** The most attacks of a card in progress at once (ENEMIES-behaviours.md l.80, l.129; BALANCE.md l.331). */
+/**
+ * The most attacks of a card in progress at once, the behaviour's own cap (ENEMIES-behaviours.md l.80, l.129),
+ * which stands beside the land's count of places (takePlace). The plan gives an elite's card no cap of its
+ * own: the land's WarningBudget, which no count of one card can pass, is written here so that the land's
+ * count alone binds it.
+ */
 function capOf(state: State, e: Enemy, card: CardDef): number {
   if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
   if (card.kind === 'lane') {
@@ -228,11 +519,24 @@ function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
 /** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
 const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedElite';
 
-/** True for an elite of the enemies' own in a tell or a strike: planted where its tell began. */
-function planted(e: Enemy): boolean {
-  if (!isElite(e) || e.owner !== 'enemies') return false;
-  const st = aiOf(e).st;
-  return st === 'tell' || st === 'strike';
+/**
+ * True for a body of the enemies' own that no push moves on this tick: an elite in a tell or a strike,
+ * planted where its tell began; a body that is no elite in the tell of a card of the module ("the body stays
+ * planted for the tell and the aim stays locked from its first frame", ENEMIES-behaviours.md l.36; "During
+ * a planted tell, damage still lands but the feet and locked geometry do not move", l.28) and in the travel
+ * of a lane ("Ignore external push during authored strike travel", l.28); a body a hand plays, where its
+ * hand says so (Hand.planted).
+ * PICK (l.28 names the planted tell and the strike's travel, and no strike that stands): a cone's strike of a
+ * body that is no elite takes its push as before; the cone lies where it was laid. To undo: `st !== 'recover'`.
+ */
+function planted(ctx: Ctx, e: Enemy): boolean {
+  if (e.owner !== 'enemies') return false;
+  const ai = aiOf(e);
+  if (ai.st !== 'tell' && ai.st !== 'strike') return false;
+  if (isElite(e)) return true;
+  const hand = handOf(e);
+  if (hand) return hand.planted?.(e) ?? false;
+  return ai.st === 'tell' || bodyDef(ctx.data, e.body, e.form).cards[ai.card]?.kind === 'lane';
 }
 
 /**
@@ -261,18 +565,25 @@ function eliteCardInPlay(ctx: Ctx, e: Enemy): string | null {
  * own (l.57). A card whose Recovery names no share takes the table's. The card is the one the second hand
  * has under way (a pause between two acts of a card is read as its recovery: the hand writes the stage so).
  */
-function shareOf(ctx: Ctx, e: Enemy): number {
+function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   if (e.form === 'giant' || e.form === 'boss') return 0;
   if (e.form === 'namedElite') {
-    if (planted(e)) return planNumber('named_elite_push_share_planted');
+    if (planted(ctx, e)) return planNumber('named_elite_push_share_planted');
     if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
     const table = planNumber('named_elite_push_share_named_recovery');
     const heading = eliteCardInPlay(ctx, e);
     const card = heading === null ? null : recoveryPushOf(heading);
     return card === null ? table : Math.min(table, card);
   }
-  if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
-  return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+  if (e.form === 'elite') return planted(ctx, e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
+  // "A pose written as planted has zero movement" (BALANCE-build.md l.112).
+  if (planted(ctx, e)) return 0;
+  const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
+  // A rally whose card caps the push of the bodies it links (ENEMIES-elites.md l.45, "0.50x push cap on linked
+  // regulars while linked"): the lower of the class's share and the cap, once (BALANCE-build.md l.112).
+  if (e.owner !== 'enemies') return own;
+  const ai = aiOf(e);
+  return ai.rallyPush !== undefined && rallied(state, ai) ? Math.min(own, ai.rallyPush) : own;
 }
 
 /** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
@@ -372,16 +683,20 @@ function guardHalfOf(state: State, ctx: Ctx, def: BodyDef): number {
   return state.meta.level.level >= ctx.data.number('tier2_from_level') ? def.guardHalfTough : def.guardHalf;
 }
 
+/** The rider's line: his heading, or his facing when he stands still. */
+function riderLine(state: State): Vec {
+  const rider = state.rider;
+  const speed = hypot(rider.vel.x, rider.vel.y);
+  return speed > 0 ? { x: rider.vel.x / speed, y: rider.vel.y / speed } : { x: rider.facing, y: 0 };
+}
+
 /** Where a body in pursuit heads. */
 function goal(state: State, e: Enemy, def: BodyDef): Vec {
   const rider = state.rider;
   if (def.role !== 'Pack Flanker') return rider.pos;
   // The Pack Flanker: toward the lead point, from its side of the rider's line (the heading, or the facing
   // when the rider stands still).
-  const v = rider.vel;
-  const speed = hypot(v.x, v.y);
-  const hx = speed > 0 ? v.x / speed : rider.facing;
-  const hy = speed > 0 ? v.y / speed : 0;
+  const { x: hx, y: hy } = riderLine(state);
   const off = planNumber('flanker_side_offset_L') * aiOf(e).side;
   // PICK (ENEMIES-behaviours.md l.125, "within 1.70 L seek the attack or continue at Run toward that side"):
   // inside flank_near_L the body heads for its side of the rider himself; outside it, for its side of the
@@ -409,8 +724,28 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
 }
 
 /**
+ * A lane's hit shape between two distances along it from its locked origin: the capsule that lies in the
+ * rectangle of the lane's width between them, its ends rounded. Nothing of it lies behind `from`, past `to`
+ * or outside the width; a stretch shorter than the width takes the circle that fits it.
+ * PICK (ENEMIES-behaviours.md l.40, "a lane is length by width"; l.133, "clipping its feet-side edge at the
+ * locked origin"; the contract's Shape holds no rectangle): the rounded ends are the stand-in, by the
+ * manager's order of BUILD-26 point 2a, as the Charger's lane (./charger.ts). To undo: the box, when the
+ * contract holds one.
+ */
+function laneShape(ai: Ai, from: number, to: number, width: number): Shape {
+  const r = Math.min(width, to - from) / 2;
+  return { kind: 'capsule', x0: ai.ox + ai.dx * (from + r), y0: ai.oy + ai.dy * (from + r), x1: ai.ox + ai.dx * (to - r), y1: ai.oy + ai.dy * (to - r), r };
+}
+
+/** How far along its lane from the locked origin a body stands. */
+function along(e: Enemy, ai: Ai): number {
+  return (e.pos.x - ai.ox) * ai.dx + (e.pos.y - ai.oy) * ai.dy;
+}
+
+/**
  * The hazard of a card's strike, from the body's place along the locked bearing: laid in the tell as the
  * card's mark (live when the tell ends), or live on the strike's first tick for a card that lays no mark.
+ * A lane's origin is locked where the body stands as the hazard is laid.
  */
 function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 'tell' | 'live'): void {
   const ai = aiOf(e);
@@ -418,39 +753,61 @@ function strikeHazard(state: State, ctx: Ctx, e: Enemy, card: CardDef, phase: 't
   const cls = strikeClass(state, ctx, e, card.class);
   const { x, y } = e.pos;
   const { dx, dy } = ai;
+  ai.ox = x;
+  ai.oy = y;
   // In a tell the stage's end is the tick the hazard goes live; in a strike, the tick it ends.
   const liveAt = phase === 'tell' ? ai.until : state.clock.tick;
   const hazard = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, class: cls, phase,
     shape: card.kind === 'cone'
       ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: atan2(dy, dx), halfAngle: card.halfAngle }
-      : { kind: 'capsule', x0: x, y0: y, x1: x + dx * card.reachL, y1: y + dy * card.reachL, r: card.widthL / 2 },
+      : laneShape(ai, 0, card.reachL, card.widthL),
     liveAt, endAt: liveAt + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
   });
   ai.hz = hazard.id;
 }
 
-/** The bearing of a new attack; null when the card's "When" does not hold. */
-function aim(state: State, e: Enemy, card: CardDef, second: boolean): Vec | null {
+/**
+ * The bearing of a new attack; null when the card's "When" does not hold. `solids`: those that stop the body.
+ */
+function aim(state: State, e: Enemy, card: CardDef, second: boolean, solids: readonly Solid[]): Vec | null {
   const ai = aiOf(e);
   const rider = state.rider.pos;
   const d = dist(e.pos, rider);
   if (d > card.rangeL || d < card.minL) return null;
   if (card.kind === 'cone') {
     if (second) {
-      // PICK (ENEMIES-behaviours.md l.93): the second fan turns from the first bearing toward "the side on
-      // which the first swing finished"; the card names no side, so it turns toward the side the rider is on.
-      const cross = ai.dx * (rider.y - e.pos.y) - ai.dy * (rider.x - e.pos.x);
-      const a = atan2(ai.dy, ai.dx) + (cross >= 0 ? card.turn : -card.turn);
+      // "Second fan centred 35 degrees toward the side on which the first swing finished; never track after
+      // lock" (ENEMIES-behaviours.md l.93). The first swing "drags from the weapon side to the far edge"
+      // (l.82): it finishes on the far side from the weapon, which keeps its side of the screen in both
+      // facings (plan.ts, weaponSide). So the fan turns toward the far side of the screen, whichever way the
+      // rider went. Where the first bearing is straight up or down, the way the picture faces decides.
+      const right = ai.dx > 0 || (ai.dx === 0 && (ai.face ?? 1) > 0);
+      const a = atan2(ai.dy, ai.dx) + (right ? -weaponSide() : weaponSide()) * card.turn;
       return { x: cos(a), y: sin(a) };
     }
     return d > 0 ? { x: (rider.x - e.pos.x) / d, y: (rider.y - e.pos.y) / d } : { x: ai.fx, y: ai.fy };
   }
   // A lane: the first cut locks toward the predicted intercept, the second toward the rider where he is
   // (ENEMIES-behaviours.md l.129, l.142).
+  if (!second) {
+    // "After approaching the assigned half of the rider's facing line" (l.129; l.141, "assigned half"): the
+    // body stands on its own side of that line.
+    // PICK (l.129 does not say how near the half is approached): on its side of the line at all. To undo:
+    // a least distance from the line here.
+    const line = riderLine(state);
+    const across = (e.pos.y - rider.y) * line.x - (e.pos.x - rider.x) * line.y;
+    if (!(across * ai.side > 0)) return null;
+  }
   const to = second ? rider : leadPoint(state);
   const len = dist(e.pos, to);
-  return len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
+  const dir = len > 0 ? { x: (to.x - e.pos.x) / len, y: (to.y - e.pos.y) / len } : { x: ai.fx, y: ai.fy };
+  // "If the intercept would cross a blocked surface, wait and use the next sampled location" (l.129); the
+  // second cut: "recheck range, terrain and safe route; skip the follow-up if any fail" (l.141). The way to
+  // the intercept, "clipped to the lane length", is asked of the solids and of a locked ring's wall.
+  const reach = Math.min(len, card.reachL);
+  if (clipShare(state, e, { x: dir.x * reach, y: dir.y * reach }, solids) < 1) return null;
+  return dir;
 }
 
 
@@ -487,7 +844,7 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  const share = (planted(ctx, e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
@@ -591,7 +948,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.until = tick + ctx.ticks(card.recoveryS);
     ai.hz = -1;
   } else if (ai.st === 'recover' && tick >= ai.until) {
-    const again = card.pair && ai.cut === 0 ? aim(state, e, card, true) : null;
+    const again = card.pair && ai.cut === 0 ? aim(state, e, card, true, solids) : null;
     if (again) {
       ai.cut = 1;
       startTell(state, ctx, e, def, ai.card, again.x, again.y);
@@ -605,18 +962,39 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
 
   const grace = graceOver(state, ctx, e);
   if (ai.st === 'strike') {
-    // A lane's strike carries the body the lane's length in the strike's ticks; its hit shape is the body's
-    // sweep of this tick (the swept test). A cone stands.
+    // A lane's strike carries the body the lane's length in the strike's ticks. A cone stands.
     if (card.kind === 'lane') {
       const step = card.reachL / ctx.ticks(card.strikeS);
-      // A solid stops a travelling strike body (ENEMIES-behaviours.md l.25): it slides along the solid's
-      // edge as any ground step does and loses the part of its travel that goes into it.
-      e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, ai.dx * step, ai.dy * step);
-      e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
+      const was = along(e, ai);
+      // "A solid obstacle ends travel and starts Recovery, without a second impact" (ENEMIES-behaviours.md
+      // l.133; l.144, "stop at walls as in Cut-in"; l.25): the body goes as far along its line as it is free,
+      // with no slide, and what is left of its hit is spent where it stops.
+      // "If Root interrupts a travelling strike, stop the body, clear the unreached mark immediately and
+      // enter Recovery at the stop point" (l.28; BALANCE-build.md LR80): a rooted body goes no step.
+      const share = rooted(state, e) ? 0 : clipShare(state, e, { x: ai.dx * step, y: ai.dy * step }, solids);
+      e.pos = { x: e.pos.x + ai.dx * step * share, y: e.pos.y + ai.dy * step * share };
       const h = hazardOf(state, ai);
-      if (h && h.phase !== 'spent') h.shape = { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x, y1: e.pos.y, r: card.widthL / 2 };
+      if (share < 1) {
+        if (h && h.phase !== 'spent') h.phase = 'spent';
+        ai.st = 'recover';
+        ai.until = tick + ctx.ticks(card.recoveryS);
+        ai.hz = -1;
+        e.vel = { x: 0, y: 0 };
+      } else {
+        e.vel = { x: ai.dx * step / dt, y: ai.dy * step / dt };
+        // "Move the front of a 0.52 L deep hurtbox along the lane, using the full width and clipping its
+        // feet-side edge at the locked origin" (l.133): the box behind the leading edge, and with it the
+        // ground the edge crossed on this tick (the swept test); never behind the origin, never past the
+        // lane's length.
+        // PICK (l.133 does not say where the body stands on its hurtbox): the leading edge is where the
+        // body's centre is, since both go the lane's length in the strike's time; as the Charger's.
+        const front = Math.min(along(e, ai), card.reachL);
+        const rear = Math.max(Math.min(front - card.depthL, was), 0);
+        if (h && h.phase !== 'spent' && front > rear) h.shape = laneShape(ai, rear, front, card.widthL);
+      }
     }
     e.contact = false;
+    if (ai.st !== 'strike') e.contact = mayTouch(state, ctx, e);
     return;
   }
   e.contact = mayTouch(state, ctx, e);
@@ -633,8 +1011,11 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
       if ((active.get(next.name) ?? 0) >= capOf(state, e, next)) continue;
-      const dir = aim(state, e, next, false);
+      const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
+      // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
+      // to reposition", l.38).
+      if (!takePlace(state, ctx, e, !next.mark)) continue;
       active.set(next.name, (active.get(next.name) ?? 0) + 1);
       startTell(state, ctx, e, def, at, dir.x, dir.y);
       return;
@@ -687,19 +1068,23 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
  * What the module lends the hands (./frame.ts, Host): each call is a rule of this file, so that a hand
  * writes no rule of the body twice.
  */
-function hostOf(state: State, ctx: Ctx): Host {
+export function hostOf(state: State, ctx: Ctx): Host {
   const dt = 1 / ctx.data.stepHz;
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
-      if (!isElite(e)) return true;
-      // PICK (BALANCE.md l.331, the WarningBudget of a land: "elite attacks in progress at once"): an elite
-      // may start a card while fewer elites than the budget have one under way, whatever the cards.
-      let under = 0;
-      for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && o.id !== e.id && isElite(o) && aiOf(o).st !== 'move') under += 1;
-      return under < warningBudget(state.meta.level.land);
+      // The second hand before it asks `place`: its card begins only while a place of the land is free, and
+      // its body holds one by its stage (holdsPlace). Every other hand asks `place` itself.
+      if (!byStage(e)) return true;
+      const b = bookOf(state, ctx);
+      return placesUsed(b, e) < b.budget;
     },
+    place(e: Enemy): boolean {
+      const card = handOf(e)?.card;
+      return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true));
+    },
+    free: (e: Enemy): void => freePlace(e),
     stride(e: Enemy, gait: Gait): number {
       return gaitSpeed(ctx.data, gaitOf(state, ctx, e, GAITS.indexOf(gait))) * e.slowMult * dt;
     },
@@ -712,7 +1097,7 @@ function hostOf(state: State, ctx: Ctx): Host {
       e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
       return share;
     },
-    link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean): void {
+    link(by: Enemy, targets: Enemy[], until: number, speedOnly: boolean, pushCap?: number): void {
       for (const o of targets) {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
@@ -721,6 +1106,8 @@ function hostOf(state: State, ctx: Ctx): Host {
         o.rallyUntil = until;
         ai.rallyBy = by.id;
         ai.rallyHit = speedOnly ? 0 : 1;
+        if (pushCap === undefined) delete ai.rallyPush;
+        else ai.rallyPush = pushCap;
       }
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
@@ -905,6 +1292,8 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   const hand = handOf(e);
   if (hand) hand.leave(state, ctx, e);
   else spendHazards(state, e.id);
+  // Its place of the land's count leaves with it.
+  freePlace(e);
   e.gone = true;
   e.targetable = false;
   e.contact = false;
@@ -939,48 +1328,60 @@ export const enemies: EnemiesModule = {
   },
 
   move(state: State, ctx: Ctx): void {
-    const tick = state.clock.tick;
-    for (const h of state.hazards) {
-      if (h.owner !== 'enemies') continue;
-      if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
-      if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
-    }
-    // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
-    const host = hostOf(state, ctx);
-    for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
-    // The bodies of this tick, the children of that step among them; a child born while the bodies think
-    // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
-    const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
-    const hands = all.map((e) => handOf(e));
-    const active = new Map<string, number>();
-    all.forEach((e, i) => {
-      const ai = aiOf(e);
-      if (hands[i] === undefined && ai.st !== 'move') {
-        const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
-        active.set(name, (active.get(name) ?? 0) + 1);
+    // The count of the land's places stands open for the tick's thought, and for no longer.
+    book = openBook(state, ctx);
+    try {
+      const tick = state.clock.tick;
+      for (const h of state.hazards) {
+        if (h.owner !== 'enemies') continue;
+        if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
+        if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
       }
-    });
-    all.forEach((e, i) => {
-      // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
-      if (e.gone) return;
-      const def = bodyDef(ctx.data, e.body, e.form);
-      const hand = hands[i];
-      if (hand) thinkHand(state, ctx, e, def, hand, host);
-      else think(state, ctx, e, def, active);
-    });
-    const mine = all.filter((e) => !e.gone);
-    separate(ctx, mine);
-    holdGap(state, ctx, mine);
-    // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
-    // is put straight out of any it stands in.
-    for (const e of mine) {
-      const def = bodyDef(ctx.data, e.body, e.form);
-      const solids = solidsFor(state, def);
-      if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
-      plainZeros(e);
-      const hand = handOf(e);
-      setPose(state, e, def, hand);
-      setAct(state, ctx, e, def, hand);
+      // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
+      const host = hostOf(state, ctx);
+      for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
+      // The bodies of this tick, the children of that step among them; a child born while the bodies think
+      // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
+      const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+      const hands = all.map((e) => handOf(e));
+      const active = new Map<string, number>();
+      all.forEach((e, i) => {
+        const ai = aiOf(e);
+        if (hands[i] === undefined && ai.st !== 'move') {
+          const name = bodyDef(ctx.data, e.body, e.form).cards[ai.card]!.name;
+          active.set(name, (active.get(name) ?? 0) + 1);
+        }
+      });
+      all.forEach((e, i) => {
+        // A body another body's card took from the field on this tick (a blast, a death) thinks no more.
+        if (e.gone) return;
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const hand = hands[i];
+        if (hand) thinkHand(state, ctx, e, def, hand, host);
+        else think(state, ctx, e, def, active);
+      });
+      const mine = all.filter((e) => !e.gone);
+      separate(ctx, mine);
+      holdGap(state, ctx, mine);
+      // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
+      // is put straight out of any it stands in.
+      for (const e of mine) {
+        const def = bodyDef(ctx.data, e.body, e.form);
+        const solids = solidsFor(state, def);
+        if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
+        plainZeros(e);
+        const hand = handOf(e);
+        const ai = aiOf(e);
+        if (ai.fx > 0) ai.face = 1;
+        else if (ai.fx < 0) ai.face = -1;
+        setPose(state, ctx, e, def, hand);
+        setAct(state, ctx, e, def, hand);
+        // Contract 3, E4 (ENEMIES-behaviours.md l.163): the way the body faces, the one its guard is measured by.
+        e.facing = { x: ai.fx, y: ai.fy };
+        settlePlace(state, ctx, e, def, hand);
+      }
+    } finally {
+      book = null;
     }
   },
 
@@ -1007,8 +1408,14 @@ export const enemies: EnemiesModule = {
         e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
         e.prev = { x: e.pos.x, y: e.pos.y };
         ai.far = -1;
+        // "With a fresh edge cue and arrival grace" (ENEMIES-behaviours.md l.29; ENEMIES-elites.md l.18):
+        // the grace counts again from the first tick it is back on screen, and it harms nothing by touch
+        // until then.
+        e.onScreenTick = -1;
+        e.contact = false;
       } else enemies.remove(state, ctx, e.id, 'silent');
     }
+    stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
@@ -1032,7 +1439,7 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.125): "alternating members by arrival order": the side follows the
       // body's id, which rises in arrival order.
       side: id % 2 === 0 ? 1 : -1,
-      slot: request.slot, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
+      slot: request.slot, ox: 0, oy: 0, far: -1, hz: -1, rallyUntil: 0, rallyBy: -1, rallyHit: 0, lane: 0, wait: 0, gap: 0, gx: 0, gy: 0, left: [], round: 0, roundOf: -1,
     };
     const e = addEnemy(state, {
       body: request.body, role: def.role, hpClass: def.hpClass, form: request.form, owner: 'enemies',
@@ -1153,8 +1560,8 @@ export const enemies: EnemiesModule = {
   // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
   // Contract 2 hands the place the push comes from as a fourth argument, for the cards that split the share
   // by side; no card this module reads by name splits it, so it is not taken.
-  pushShare(_state: State, ctx: Ctx, enemy: Enemy): number {
-    return shareOf(ctx, enemy);
+  pushShare(state: State, ctx: Ctx, enemy: Enemy): number {
+    return shareOf(state, ctx, enemy);
   },
 
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
@@ -1166,7 +1573,7 @@ export const enemies: EnemiesModule = {
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
       if (e.gone || e.hp <= 0) continue;
-      const share = shareOf(ctx, e);
+      const share = shareOf(state, ctx, e);
       if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;

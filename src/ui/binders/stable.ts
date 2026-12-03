@@ -7,7 +7,7 @@ import { catalogue, levels, planTable } from '../../data/index';
 import type { LandLevels } from '../../data/index';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
 import { ITEMS, kindOf, stateOf as stockState } from './store';
 import { STEPPER_ENDS } from '../compose';
@@ -15,7 +15,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
-import { turnView } from './g2/turn';
+import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 
 export const screens = ['stable'] as const;
@@ -159,7 +159,7 @@ export function openWell(picked: string | undefined, locked: string | undefined)
 }
 
 /** Show a view on a file's elements, in place. */
-export function show(elements: LayoutElement[], view: StableView): void {
+export function show(elements: LayoutElement[], view: StableView, sibling: (moment: string) => LayoutFile | null = () => null): void {
   for (const el of elements) if (el.name === 'wallet') setText(el, view.gold === null ? NO_VALUE : count(view.gold));
   const picked = pickedOf(view), ridden = riddenOf(view);
 
@@ -216,6 +216,9 @@ export function show(elements: LayoutElement[], view: StableView): void {
   const previewed = rows.find(({ line }) => stageOf(view, line) > 0);
   const shownArt = previewed === undefined ? picked?.id : namedStage(view, previewed.line);
   if (art !== null && art.picture !== undefined && shownArt !== undefined) { art.picture = stem(art.picture, shownArt); art.name = `${ART}${shownArt}`; }
+  // The turn: a mount turned from its front shows the build's composed stand-in (not approved: no mount is painted turned) in its own box; at the front, its picture.
+  const back = standTurned(elements, turnOf(view), sibling, STANDS.stable);
+  if (back !== null && back.picture !== undefined && shownArt !== undefined) { back.picture = stem(back.picture, shownArt); back.name = `${ART}${shownArt}`; }
 
   // The horse cloth worn.
   const cloth = clothOf(view);
@@ -244,7 +247,7 @@ export function newSaveView(): StableView {
   return { gold: null, cleared: {}, mount: null, picked: null, cloth: null, preview: {}, legend: null };
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView());
+export const bind: Binder = (elements, ctx) => show(elements, viewIn<StableView>(ctx) ?? newSaveView(), (moment) => ctx.sibling?.(moment) ?? null);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
