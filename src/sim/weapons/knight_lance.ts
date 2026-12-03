@@ -3,10 +3,11 @@
 // has ridden straight for the row's couch time, a Couched Thrust (every foe in the lane; Smite from rank 3).
 // Evolved (Sunderlance): the couched line is 12 L, w_lance_far_share_evolved past the old reach, and ends
 // in a burst. Area scales the lanes' length and width, not Sunderlance's line.
+import { proseNumber } from '../../data/index';
 import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json } from '../contract/index';
-import { animScale, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps, wrap } from './frame';
+import { animScale, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps, wrap } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -29,6 +30,19 @@ export function couchClock(f: Fire): { from: number; heading: number } {
   return { from, heading };
 }
 
+/**
+ * The hit window and the end of an attack of the lance, in seconds from its start (BALANCE-weapons.md l.125):
+ * the jab by the row's own columns (wind-up, hit span, end); the couched thrust by the words of the row,
+ * "wind-up 0.08 s, hit from 0.08 to 0.23 s, end 0.40 s", read through the data's views.
+ */
+export function lanceTimes(couched: boolean): { from: number; to: number; end: number } {
+  if (couched) {
+    return { from: proseNumber('w_lance_couched_hit_from_s'), to: proseNumber('w_lance_couched_hit_to_s'), end: proseNumber('w_lance_couched_end_s') };
+  }
+  const windup = num('w_lance_windup_s');
+  return { from: windup, to: windup + num('w_lance_hit_s'), end: num('w_lance_anim_s') };
+}
+
 function tick(f: Fire): void {
   const r = f.state.rider;
   const couch = couchClock(f);
@@ -46,13 +60,11 @@ function tick(f: Fire): void {
   }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
-  // PICK (WPN l.125): the couched thrust's own times (0.08 s, 0.23 s, 0.40 s) are written only in the prose
-  // of the timing table; both attacks take the three settings of the lance (wind-up, hit span, end).
-  const scale = animScale(periodS(f, cooldown), num('w_lance_anim_s'));
-  const windup = num('w_lance_windup_s');
-  if (!inWindow(f, startAt, windup * scale, (windup + num('w_lance_hit_s')) * scale)) return;
-
   const couched = f.own['couched'] === true;
+  const times = lanceTimes(couched);
+  const scale = animScale(periodS(f, cooldown), times.end);
+  if (!inWindow(f, startAt, times.from * scale, times.to * scale)) return;
+
   const sunder = couched && rowHas(f, 'burst_share');
   const half = sized(f, num('w_lance_lane_width_L')) / 2;
   let length = sized(f, row(f, couched ? 'couch_length_L' : 'jab_length_L'));
@@ -66,9 +78,8 @@ function tick(f: Fire): void {
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));
   if (couched) {
-    // PICK (WPN l.209): "past 4.5 L" is written in prose; the far part starts at the last rank's couched reach,
-    // which is that length (w_lance_couch_length_L).
-    const near = nums('w_lance_couch_length_L').at(-1)!;
+    // The far part of Sunderlance's line starts "past 4.5 L from the knight" (WPN l.209), the data's view.
+    const near = proseNumber('w_lance_far_past_L_evolved');
     for (const e of inLane) {
       taken.push(e.id);
       const far = sunder && dist(e.pos, r.pos) > near;

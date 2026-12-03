@@ -34,6 +34,8 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
 }
 
 /** The place of a box's top among its four numbers. */
+const X = 0;
+const WIDTH = 2;
 const Y = 1;
 
 /**
@@ -98,6 +100,12 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: BodyForm
   const marks = partner === null || foot === undefined ? 0 : Object.keys(partner.vars).length;
   const own = p.pictures.filter((el) => foot !== undefined && el.name.startsWith(foot.name));
   for (const el of p.pictures) if (!own.includes(el) || own.indexOf(el) >= marks) el.hidden = true;
+  // A line set from the left that names fewer partners than the sample's begins where the first picture not shown stood.
+  const spare = own[marks];
+  if (marks > 0 && foot?.box !== undefined && foot.align === 'left' && spare?.box !== undefined && spare.box[X]! < foot.box[X]!) {
+    const gained = foot.box[X]! - spare.box[X]!;
+    foot.box = foot.box.map((v, i) => (i === X ? v - gained : i === WIDTH ? v + gained : v));
+  }
   if (lift > 0) for (const el of [foot!, ...own]) if (el.box !== undefined) el.box = el.box.map((v, i) => (i === Y ? v - lift : v));
   if (p['footRule'] && (partner === null || foot === undefined)) p['footRule'].hidden = true;
   const fallback = c.kind === 'heal' || c.kind === 'gold';

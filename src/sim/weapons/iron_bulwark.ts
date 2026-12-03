@@ -7,6 +7,7 @@
 // The block is `weapons.block` of the contract's revision 1: rider.hurt asks it after the safety windows
 // and before armour (BALANCE-build.md l.41), through index.ts, which asks each carried weapon in slot order.
 // `bulwarkBlock` below is this weapon's answer.
+import { proseNumber } from '../../data/index';
 import type { Ctx, Json, JsonObject, Slot, State, Tick } from '../contract/index';
 import { addBleed, animScale, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
@@ -51,12 +52,12 @@ function tick(f: Fire): void {
   for (const w of waves) {
     const into = f.now - (w.at + from);
     if (into < 0 || into >= span) continue;
-    // PICK (BALANCE-weapons.md l.133, "the wave grows from 0.3 L to its radius between 0.10 and 0.40 s"):
-    // the 0.3 L it starts at is written only in the prose of the timing table and is no setting; no number
-    // is read out of prose (ruling O9). The wave here is the whole disc inside its front, and the front
-    // grows evenly from the knight to the row's radius over the hit span, reaching it on the span's last
-    // tick; a foe is hit on the tick the front reaches it.
-    const front = (radius * (into + 1)) / span;
+    // "The wave grows from 0.3 L to its radius between 0.10 and 0.40 s" (BALANCE-weapons.md l.133): the 0.3 L
+    // is the data's view w_bulwark_wave_from_L; the two times are the row's own wind-up and hit span. The
+    // wave is the whole disc inside its front; the front grows evenly from that start to the row's radius
+    // over the hit span, reaching it on the span's last tick; a foe is hit on the tick the front reaches it.
+    const start = Math.min(proseNumber('w_bulwark_wave_from_L'), radius);
+    const front = start + ((radius - start) * (into + 1)) / span;
     strikeProps(f, (b) => inCircle(b, at.x, at.y, front));
     for (const e of foes(f.state)) {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;

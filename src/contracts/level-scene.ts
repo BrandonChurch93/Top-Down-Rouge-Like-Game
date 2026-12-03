@@ -23,8 +23,13 @@ export type SceneDiagnostic = 'none' | 'standins';
 export interface LevelScene {
   /** The container the caller adds to its stage, under the screens. */
   readonly root: Container;
-  /** The canvas changed, in device pixels. The logical view is `state.view`; the scene fills the canvas with it, with no bar. */
-  resize(widthPx: number, heightPx: number): void;
+  /**
+   * The canvas changed, in device pixels. The logical view is `state.view`; the scene fills the canvas with it, with no bar.
+   * `pxPerPt` is the device pixels of one point of the screen (the window's device pixel ratio: 1 on the plan's computer,
+   * 2 on its iPad, 3 on its phones), so a floor the plan gives in points (`danger_border_min_pt`) holds on every device.
+   * Absent is 1.
+   */
+  resize(widthPx: number, heightPx: number, pxPerPt?: number): void;
   /** After each tick of the rules, with the events of that tick. Draws nothing. */
   tick(state: State, events: readonly SimEvent[]): void;
   /**

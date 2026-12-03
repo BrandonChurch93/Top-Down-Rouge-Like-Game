@@ -528,18 +528,7 @@ function leave(state: State, e: Enemy): void {
   unlink(state, e.id);
 }
 
-/**
- * The call the lead settled on Dec 2, 2026 (8:01 PM MT), with the contract agent's signature of 8:03 PM MT
- * (EnemiesModule.pushShare?), kept here until the contract's line is on main: the share of a requested push a body takes for its class and its pose on this tick (BALANCE-build.md l.100
- * to l.112). A number from 0 to 1; the asker multiplies its distance by it once, then caps the product at
- * control_push_cap_L. It reads the body alone (a boss's body too) and moves nothing; it does not ask
- * whether the body lives.
- */
-export interface PushShareCall {
-  pushShare(state: State, ctx: Ctx, enemy: Enemy): number;
-}
-
-export const enemies: EnemiesModule & PushShareCall = {
+export const enemies: EnemiesModule = {
   init(): void {
     // Nothing to set: the lists start empty and every body carries its own machine.
   },
@@ -684,6 +673,10 @@ export const enemies: EnemiesModule & PushShareCall = {
     noteDeparture(state, e, false, null);
   },
 
+  // The contract's enemies.pushShare (the lead's ruling of Dec 2, 2026, 8:01 PM MT): the share of a requested
+  // push a body takes for its class and its pose on this tick (BALANCE-build.md l.100 to l.112). A number
+  // from 0 to 1; the asker multiplies its distance by it once, then caps the product at control_push_cap_L.
+  // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
   pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
     return shareOf(enemy);
   },
