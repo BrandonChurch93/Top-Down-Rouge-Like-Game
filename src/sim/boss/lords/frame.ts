@@ -95,6 +95,12 @@ export type LordOwn = {
   breakFrom: { x: number; y: number };
   /** The card's own memory, emptied when a card ends. */
   mem: JsonObject;
+  /**
+   * The lord's own memory that outlives a card (`mem` is emptied at each tell): the frame never reads it and
+   * never empties it; it lasts the fight. Absent until a lord writes it, so a fight that keeps nothing
+   * carries the state it carried before. Asked by L2 (a count of the Queen's figures), Dec 3, 2026, 5:10 AM MT.
+   */
+  keep?: JsonObject;
   /** The Freeze of LR67: a stun older than this tick is not held again. */
   unheld: number;
   /**
@@ -214,6 +220,14 @@ export interface Lord {
    * moving own.until while its own condition waits).
    */
   tend?(c: CardCtx): void;
+  /**
+   * Wherever the frame writes what the fight says of itself (seam.ts shows: at the warning and at the end of
+   * the module's move, damage and rest for a lord), right after it: what a lord writes on the fight beside
+   * the frame's words (the Queen's copies, BossFight.figures), so that it is true on the tick a gate, the
+   * death or a Rise again took his things off, not a tick later at his next `tend`. It writes what is shown
+   * and changes nothing the rules read. Asked by L2, Dec 3, 2026, 5:10 AM MT.
+   */
+  shown?(c: CardCtx): void;
 }
 
 /** Makes the lord of a land from the data. */
@@ -597,7 +611,7 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
     openUntil: 0,
     own,
   };
-  shows(ctx.data, state.boss);
+  showsFight(state, ctx);
   ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name, role: LORD_ROLE });
   moment(ctx, body, 'lordEnters');
   ctx.checkpoint('bossWarning');
@@ -1222,7 +1236,22 @@ export function lordMove(state: State, ctx: Ctx): void {
   const was = stoodMarks(state, ctx);
   moveLord(state, ctx);
   saysMarks(state, ctx, was, false);
-  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+  showsFight(state, ctx);
+}
+
+/**
+ * What the fight says of itself outside its bag, written wherever the frame has moved it: at the warning and
+ * at the end of each of the module's three steps for a lord. After the frame's own words (seam.ts shows) the
+ * lord writes his (Lord.shown).
+ */
+function showsFight(state: State, ctx: Ctx): void {
+  const fight = state.boss;
+  if (!isLordFight(fight)) return;
+  shows(ctx.data, fight);
+  const lord = lordOf(ctx, lordOwn(fight).land);
+  if (!lord.shown) return;
+  const body = enemyById(state, fight.enemyId);
+  if (body) lord.shown(ctxOf(state, ctx, fight, body));
 }
 
 /** The lord's marks as they stand now, for the beats (beats.ts): none where no lord fights. */
@@ -1362,7 +1391,7 @@ export function lordDamage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit):
   const result = damageLord(state, ctx, enemy, hit);
   // A gate or the death came by this hit: the fight says so on this tick, and his marks say their end.
   saysMarks(state, ctx, was, false);
-  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+  showsFight(state, ctx);
   return result;
 }
 
@@ -1403,7 +1432,7 @@ export function lordRest(state: State, ctx: Ctx, seconds: number): void {
   restLord(state, ctx, seconds);
   // "every tell and strike cancelled" (l.43): each mark says its end, none as a hit (beats.ts, the pick).
   saysMarks(state, ctx, was, true);
-  if (isLordFight(state.boss)) shows(ctx.data, state.boss);
+  showsFight(state, ctx);
 }
 
 function restLord(state: State, ctx: Ctx, seconds: number): void {

@@ -3,7 +3,100 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
-## Rev 9, LORD 009 1, Dec 3, 2026, 5:05 AM MT: 4972807e, the lords on CONTRACT 3
+## Rev 10, LORD BEATS and LORD 009 2, Dec 3, 2026: a lord's attacks say their beats, his marks their ends
+
+The rev's hash and the whole run's counts are in the mail to the lead (the report is in the commit it would
+have to name). ON THE BRANCH: d47708a8 (LORD BEATS, pushed 5:13 AM MT) and the commit after it. It touches
+src/sim/boss/lords/ (the new beats.ts; frame.ts) and tests/sim/boss/lords/ (the new beats.test.ts and
+shown.test.ts; hold.test.ts, over-ride.test.ts, ride-suite.ts) and nothing else. No merge of main since
+08aa13e8 (main 4d7e88cd).
+
+MEASURED on this head before the whole run, 5:20 AM MT: tsc 0; tests/sim/boss/lords 35 files, 511 passed, 0
+failed (Rev 9: 33 files, 475).
+
+What it holds:
+
+- LORD BEATS, `attackBeat` (contract 3, V1 and V6): the row "J, boss, and the lords" is now whole on the
+  lords' side. For every lord of the eight, with no line in a card:
+  - a mark (a hazard laid by `lay`): 'tell' on the tick it is laid, 'strike' on the tick it goes live (hit or
+    miss), with `hazard` its id, `class` its own, `pos` where it lies; a mark laid live says 'strike' alone;
+  - a card that hurts nobody (a call: `cls` null): 'tell' at its tell's first tick with `liveAt` (the tick its
+    strike begins), 'strike' at that tick, `hazard: -1`, `class: 'none'`, `pos` the lord's;
+  - every card: 'recovery' when its recovery begins (`hazard: -1`, the card's class). The harmless recovery of
+    a card that was never told says none.
+  - HOW (beats.ts, its head): the frame's three wrappers (lordMove, lordDamage, lordRest) look at the lord's
+    marks before the step and after it (the two lists of the bag, `hazards` and `held`) and say what changed.
+    A mark laid and taken back in one step says nothing. No new saved state.
+- `hazardEnded` (V2, V7) for every mark that leaves the lists: `hit: true` where a step that is not the lord's
+  spent it (the rider's step spends a mark that landed), `hit: false` where the frame or the card ended it;
+  with `id` and `body`. The `hit: true` end is said at the lord's next step, a tick after the hit (the rider's
+  step 10 runs after this module's step 6).
+- TWO PLACES FOR A LORD, asked by L2 (5:10 AM MT), both used by no lord of lands 1 to 4:
+  - `Lord.shown?(c)`: called right after the frame writes what the fight says of itself (the warning, and the
+    end of the move, a hit and a rest), so that what a lord shows on the fight (the Queen's `figures`) is true
+    on the tick a gate, the death or a Rise again took his things off.
+  - `LordOwn.keep?: JsonObject`: the lord's memory that outlives a card (`mem` is emptied at each tell).
+    Absent until written, so the saved state of a fight that keeps nothing is what it was.
+- LORD 009 2, the clock (the lead's question, 5:17 AM MT): over-ride.test.ts named no limit, so vitest's 5 s
+  stood on its 8 tests. MEASURED alone: on trial/t27's tree (750dc773, read in the scratch, B INSIDE in it)
+  land 2's test of rule 8 (b) takes 3,275 ms (lands 1, 3, 4: 164 to 183 ms; my head: 302 ms); 2,124 of 2,291
+  ms of a profile of the same 54,000 ticks are `rider.move` with the knight pressed at the body. The 8 tests
+  now carry `OVER_RIDE_MS` (the rides' 60,000); the rides' test of rule 8's locks (1.2 to 1.8 s alone, no
+  limit until now) carries `RIDE_MS`. Nothing in the file reads the order of files or a shared state. STATED,
+  not seen by me: that J2's one failure read "timed out".
+
+PICKS: 2, both in src/sim/boss/lords/beats.ts.
+1. `placeOf`, the one point `attackBeat.pos` carries for a mark that is a shape (events.ts: "`pos` at 'strike'
+   is where the strike lands"): a circle's and a ring's middle; the middle of a capsule's two ends; of a
+   sector, the point on its heading halfway between its rims.
+2. At a Rise again's rest every mark ends as not hit, the one that felled him too (ENEMIES-lords.md l.43
+   "every tell and strike cancelled"; the event has one `hit`): `riderHit` has said the blow.
+
+`liveAt` IS LEFT OFF A MARK'S TELL, and why (QUESTION 1 of the mail). `Hazard.liveAt` as the cards lay it is
+the tick the card's STRIKE begins; a stamp, a far part or a second beat goes live at its own instant inside
+the strike. MEASURED by beats.test.ts on one whole fight of each lord (it logs the line): marks that went live
+after their `Hazard.liveAt`: 195 of 410 (land 1: 6 of 27; land 2: 17 of 44; land 3: 58 of 85; land 4: 25 of
+48; land 5: 35 of 63; land 6: 17 of 47; land 7: 7 of 29; land 8: 30 of 67). A `liveAt` that is wrong for
+nearly half would time a sound early; the contract says "on a 'tell' whose sender knows it". To say it, each
+card must lay each mark with its own live tick: a later rev, with L2 for lands 5 to 8.
+
+PROOF (tests/sim/boss/lords/beats.test.ts, 32 tests; hold.test.ts +1; shown.test.ts 3):
+- a second reading: on every tick of a whole fight of each of the eight lords (the stub rider; and the real
+  rider standing still) the test reads the state's own list of hazards, never the frame's lists, works out
+  what began, went live and ended, and holds the events sent against it, no more and no fewer;
+- the `hit: true` ends of a fight equal the `riderHit` events of the lord's marks, attack by attack;
+- lands 1 to 4: a gate reached in a tell ends every mark on the tick of the hit, none as a hit, and says no
+  recovery; a Rise again's rest ends every mark as not hit; a mark the rider's step spent ends as a hit at
+  the lord's next step and its fellows as not hit;
+- a mark kept past its card (hold.test.ts): no end while it is kept; its end when its wait ends.
+- FAULTS BY HAND, MEASURED: 27 faults put into beats.ts and frame.ts one at a time (each beat dropped, each
+  wrapper's look dropped, `hit` false, true and flipped, `cancelled` dropped, a mark's `liveAt` said, each
+  field of the event wrong, the held marks not looked at, `shown` dropped or called before the frame's words),
+  run against beats, hold, shown and contract3: 25 red at first. The 2 that stayed green (a mark laid live
+  saying 'tell'; an end named by the card's code while its hazard stands) got a test of their own, and are
+  red now: 27 of 27.
+
+FOUND, not built here: B INSIDE and rule 8 (b). MEASURED on trial/t27's tree: the rider who steers at the
+lord's middle for the whole fight is over the body at 0 locks on all four lands (my head: 127 on land 2), so
+the half of that test that rides the check's way proves nothing there; it passes on `if (m.over > 0)`. The
+file's first 4 tests (the lord put over the knight at eight places) still prove rules 3, 6 and 7. When B
+INSIDE is on main the test is rewritten to hold what B INSIDE gives.
+
+The lead's rulings on Rev 9 (5:07 AM MT): QUESTION 1, the switch `LORD_WRITES_BREAK_AND_DYING_STAGES` stays
+off until G, F and B read 'break' and 'dying'; QUESTION 2, no contract field for the shield, the reader's rule
+goes into the contract's README. J (5:10 AM MT): its index.ts writes nothing on a lord's row; a lord's row
+writes `fight.role` 'lord' (seam.ts `shows`, since 4972807e).
+
+NOT DONE:
+- `liveAt` on a mark's tell (above).
+- the beats 'preview', 'lock' and 'end': none sent. UNKNOWN whether a cue of lands 1 to 4 asks for one; I
+  read none in the cards' rows as far as I read them.
+- the march's 'step' beat: waits on DV18 `lord_march_step_L`.
+- LORD DATA: the swap of the `lordSection` word-reads in numbers.ts for DV16 `views.lordFightOfLand(land)` and
+  DV17's names, once both are on main.
+- rule 8 (b)'s test on B INSIDE (above).
+
+## Rev 9, LORD 009 1, Dec 3, 2026, 5:03 AM MT: 4972807e, the lords on CONTRACT 3
 
 ON THE BRANCH: main 4d7e88cd (T26 LANDED) merged at 08aa13e8, the work laid on it as 4972807e. It touches
 src/sim/boss/lords/ (baron, frame, pharaoh, seam, vane, warden) and tests/sim/boss/lords/ (clear.test.ts,

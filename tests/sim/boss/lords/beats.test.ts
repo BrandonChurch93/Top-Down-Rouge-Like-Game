@@ -304,4 +304,21 @@ describe('beats.ts by itself', () => {
       { type: 'hazardEnded', attack: 'named by its code', hit: true, id: body.id, body: body.body, tick: f.state.clock.tick },
     ]);
   });
+
+  it('a mark laid live says its strike and no tell; a mark that leaves the lists while its hazard stands ends by the hazard\'s own name, not hit', () => {
+    const f = lordFixture({ land: 1 });
+    warn(f);
+    const body = lordBody(f);
+    const from = f.ctx.events.length;
+    const look = (ids: number[]) => marksOf(f.state, ids, 'x', [], () => 'named by its code');
+    const h: Hazard = { id: 901, ownerId: body.id, owner: 'boss', attack: 'a card', class: 'Hit', phase: 'live', shape: { kind: 'circle', x: 2, y: 3, r: 1 }, liveAt: 5, endAt: 9, once: false, own: {} };
+    f.state.hazards.push(h);
+    const live = look([901]);
+    sayMarks(f.state, f.ctx, body, look([]), live, false);
+    sayMarks(f.state, f.ctx, body, live, look([]), false);
+    expect(f.ctx.events.slice(from)).toEqual([
+      { type: 'attackBeat', id: body.id, hazard: 901, body: body.body, attack: 'a card', class: 'Hit', beat: 'strike', pos: { x: 2, y: 3 }, tick: f.state.clock.tick },
+      { type: 'hazardEnded', attack: 'a card', hit: false, id: body.id, body: body.body, tick: f.state.clock.tick },
+    ]);
+  });
 });
