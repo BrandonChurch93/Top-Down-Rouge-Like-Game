@@ -2,6 +2,45 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## O55, the loan under the real rules: one new test file. Dec 3, 2026, 2:42 AM MT
+Branch agent/cards-chests, on 1b91a26 (holds main d3960359). Row O55 of work/OWED.md rev 1 (the mapper's mail of 2:40 AM MT).
+
+File: tests/sim/cards/loan.real.test.ts (new; no rule changed, src/ untouched).
+
+What it rides (createSim with buildModules(), the real rider, field and weapons; the hand earned by a gem of a
+level's need under the rider; every ride checked by checkReplay):
+- A3, E1: each of the eight found weapons, lent, is in the run's pool and a legal pick at Ride, takes no slot, and
+  adds nothing else to the pool; not lent and not bought it is not in the pool.
+- B2, E2, E3: on every seed the first hand holds the loan first, a new weapon at the first rank that meets the
+  guarantee, and the handOpened event of that step names it; with no loan no found weapon shows; with the weapon
+  row full the loan is not reserved and no weapon is put out.
+- J15, C2, E4: Reroll leaves the loan in its place, spends one Reroll, changes an unprotected card.
+- E4: Hold reserves it for the next hand (shown held, still new, not owned); Banish (after its confirm) takes it
+  out of this run's legal picks and out of the later hand, its place filled; Skip spends no charge, takes no loan,
+  and the loan is then an ordinary card (a later hand shows it on some seeds, not on all).
+- E2, the pick: one test a found weapon, skipped while the weapon has no file (the registry throws on a pick of
+  it); they start by themselves when the files stand.
+
+MEASURED:
+- npx vitest run tests/sim/cards/loan.real.test.ts: 24 passed, 8 skipped (the eight picks: no found weapon has a file on this tree).
+- Mutation check on src/sim/cards/hand.ts (each run on a changed copy, the file restored after; git status clean of it):
+  5 mutations (the loan not admitted to the pool; not reserved on the first hand; reserved without asking legality;
+  reserved on every hand; not kept by a Reroll), 5 caught, 0 lived.
+- The whole run on this tree (the commit adds the report's own lines after it): npm test exit 0: 193 files passed,
+  2,859 tests passed, 0 failed, 83 skipped, 3 todo (before this file: 192 files, 2,835 passed, 75 skipped).
+  npm run build exit 0. npm run mathcheck exit 0.
+
+NOT DONE, and whose:
+- STATED (rg of src/ for "loan": src/sim/cards/hand.ts, src/sim/contract/types.ts and state.ts only): nothing in
+  src/ reads the reveal schedule (E1) to write RunStart.loan at Ride; createState leaves it null. The tests give
+  the loan in the start, as the contract gives it. Who writes it at Ride is not the cards' (the run's start).
+- E3 (the reveal flag, the Armoury, the Store and Loadout sale, "Weapon revealed" on Results) and E5 (the buy) are
+  the save's and the screens': the sim's part is the handOpened event, held above.
+- E2 "the loan remains eligible later if space opens": no ride frees a weapon slot here (a fusion would); held on
+  the rig only (tests/sim/cards/weights.test.ts).
+- The pick of a loan in a real ride: UNKNOWN until a found weapon has a file (8 tests skipped).
+
+
 ## CARDS P2 (E1), wave 0: new test files only. Dec 3, 2026, 12:59 AM MT
 
 Branch `agent/cards-chests`. Four new test files; no file of `src/` and no older test file is touched
