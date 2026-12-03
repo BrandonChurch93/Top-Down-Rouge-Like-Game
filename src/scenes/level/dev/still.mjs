@@ -119,7 +119,8 @@ try {
       const p = await open(w.widthPx, w.heightPx);
       await p.page.evaluate(([r, s, d]) => { window.sceneDev.startRun(r, s); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale]);
       for (const [label, stop, seconds] of [['warning', 'bossWarning', 1], ['rise', 'locked', RISE_AFTER_S], ['wall', 'ring', 4], ['fade', 'bossDead', FADE_AFTER_S]]) {
-        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
+        // A stop told from the stop before it is a function of that stop's facts (the rules' clock).
+        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, typeof seconds === 'function' ? seconds(facts[facts.length - 1]) : seconds]);
         if (got.end !== 'reached') { failed = true; console.error(`scene camera: ${name}: the stop ${label} was not reached (${got.end})`); break; }
         for (const zoom of cap > 1 ? [1, cap] : [1]) {
           const view = await p.page.evaluate((z) => window.sceneDev.zoom(z), zoom);
@@ -159,8 +160,13 @@ try {
     };
     // With --reduce the scene's Reduce motion is on: the last stop is half the ease's length after the boss's death, in the rules' ease back.
     const reduce = Boolean(a.reduce);
-    const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')],
-      reduce ? ['ease-back', 'bossDead', number('boss_camera_ease_s') / 2] : ['locked', 'ring', 4]];
+    const zoomStops = [['warning-t60', 'bossWarning', WARNING_TICK / number('sim_step_hz')], ['ease-end', 'bossWarning', number('boss_camera_ease_s')], ['locked', 'ring', 4]];
+    // With --reduce the option is on in the rules and in the scene: the rules step the zoom at the warning's first
+    // tick and back at the tick the ease back would end, and the scene cross-fades each step. The stops are the
+    // step's own tick, the middle of the cross-fade, the tick after it, and the middle of the fade of the step back.
+    const tickS = 1 / number('sim_step_hz');
+    const reduceStops = (fadeS) => [['before-step', 'bossWarning', 0], ['mid-fade', 'bossWarning', fadeS / 2], ['after-fade', 'bossWarning', fadeS + tickS],
+      ['before-step-back', 'bossDead', number('boss_camera_ease_s') - 2 * tickS], ['step-back-mid-fade', 'clock', (last) => last.clockS + 2 * tickS + fadeS / 2]];
     const facts = [];
     for (const name of typeof a.windows === 'string' ? a.windows.split(',') : ['wide', 'ipad', 'phoneSideways', 'phoneUpright']) {
       const w = plan.windows[name];
@@ -171,16 +177,20 @@ try {
         : await p.page.evaluate(() => window.sceneDev.composedHudShare());
       await p.page.evaluate(([r, s, d, h, m]) => { window.sceneDev.startRun(r, s, h); window.sceneDev.pointScale(d); window.sceneDev.reduceMotion(m); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale, share, reduce]);
       console.log(`scene zoom: ${name}: top HUD share ${share.toFixed(4)} (${a.nohud ? 'none' : a.planhud ? "the plan's table" : 'the composed strip'})`);
-      for (const [label, stop, seconds] of w.heightPx > w.widthPx ? [['fight', 'ring', 4]] : zoomStops) {
-        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
+      const fadeS = await p.page.evaluate(() => window.sceneDev.cutFadeS());
+      for (const [label, stop, seconds] of w.heightPx > w.widthPx ? [['fight', 'ring', 4]] : reduce ? reduceStops(fadeS) : zoomStops) {
+        // A stop told from the stop before it is a function of that stop's facts (the rules' clock).
+        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, typeof seconds === 'function' ? seconds(facts[facts.length - 1]) : seconds]);
         if (got.end !== 'reached') { failed = true; console.error(`scene zoom: ${name}: the stop ${label} was not reached (${got.end})`); break; }
         const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0.5, 'none')));
         const floors = await p.page.evaluate(([d, radii]) => window.sceneDev.floors(d, radii), [w.deviceScale, [number('enemy_fodder_body_radius_L'), number('boss_arena_radius_L')]]);
         const drawnPxPerL = await p.page.evaluate(() => window.sceneDev.drawnPxPerL());
         const shake = await p.page.evaluate(() => window.sceneDev.shake());
+        const cutFade = await p.page.evaluate(() => window.sceneDev.cutFade());
         const file = `${OUT}/zoom-${reduce ? 'reduce-' : ''}${name}-${label}.png`;
         writeFileSync(at(file), bytes);
-        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, hudTopShare: share, reduceMotion: reduce, stop: label, ...got, drawnPxPerL, shake, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+        facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, hudTopShare: share, reduceMotion: reduce, stop: label, ...got, drawnPxPerL, shake, cutFade, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+        console.log(`scene zoom: cross-fade left ${cutFade}`);
         console.log(`scene zoom: ${file}  ${w.widthPx}x${w.heightPx}  tick ${got.tick} (${got.clockS.toFixed(2)} s): zoom ${got.zoom}, view ${got.viewW.toFixed(3)} x ${got.viewH.toFixed(3)} L, ${got.pxPerL.toFixed(2)} px a L; boss ${got.boss}, ring locked ${got.ringLocked}, ring r ${got.ringR} at ${got.ringDx.toFixed(2)}, ${got.ringDy.toFixed(2)} L from the view's middle; hp ${got.hp}; drawn at ${drawnPxPerL.toFixed(2)} px a L${reduce ? ' with Reduce motion' : ''}; shake ${shake.amplitudeL.toFixed(4)} L, moved ${shake.x.toFixed(4)}, ${shake.y.toFixed(4)} L, rolled ${shake.roll.toFixed(5)} rad`);
       }
       if (p.errors.length) { failed = true; console.error(`scene zoom: errors of the page at ${name}: ${p.errors.join(' | ')}`); }

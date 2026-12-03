@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, arenaBandL, arenaWarningShare, lineFloorPt, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -587,10 +587,14 @@ function ring(it: DrawItem, s: PartSink): void {
   s.add('edgeThin', it.x, it.y, r, r, 0, colour, 1 - it.t);
 }
 
+let numberFace: { big: number; plain: number } | null = null;
+
 /** A damage number: its digits as strokes drawn by code, no typeface. It rises and fades. */
 function number(it: DrawItem, s: PartSink): void {
-  const crit = (it.flags & FLAG.crit) !== 0;
-  const tall = Math.max(it.size * (crit ? RATIO.digitCrit : RATIO.digit) * 2, numberFloorL(s));
+  // A big hit in gold and the larger size, the others light and the smaller (kinds.ts, numberColours).
+  const big = (it.flags & FLAG.big) !== 0;
+  if (!numberFace) numberFace = numberColours();
+  const tall = Math.max(it.size * (big ? RATIO.digitBig : RATIO.digit) * 2, numberFloorL(s));
   const step = tall * RATIO.digitStep;
   const value = Math.max(0, Math.floor(it.value));
   let count = 1;
@@ -604,7 +608,7 @@ function number(it: DrawItem, s: PartSink): void {
     const x = it.x + (i - (count - 1) / 2) * step;
     const shape = DIGITS[v % 10]!;
     s.add(shape, x + tall * 0.06, y + tall * 0.06, tall, tall, 0, COLOUR.numberEdge, a);
-    s.add(shape, x, y, tall, tall, 0, crit ? COLOUR.numberCrit : COLOUR.number, a);
+    s.add(shape, x, y, tall, tall, 0, big ? numberFace.big : numberFace.plain, a);
     v = Math.floor(v / 10);
   }
 }

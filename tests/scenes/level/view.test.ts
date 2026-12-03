@@ -3,6 +3,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import type { LevelScene } from '../../../src/contracts/level-scene';
+import { proseNumber, settingNumber } from '../../../src/data/index';
+import { ZOOM_NONE, ticksOf } from '../../../src/sim/contract/index';
 import { capScene, demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_IN_FLAG_COLOUR } from '../../../src/scenes/level/standin-style';
@@ -117,7 +119,7 @@ describe('the view of a level\'s scene', () => {
       const t = viewModule.flagged(p.colour);
       for (const shift of [16, 8, 0]) expect((t >>> shift) & 255).toBeLessThanOrEqual((STAND_IN_FLAG_COLOUR >>> shift) & 255);
     }
-    const frame = scene.root.children[1] as Container;
+    const frame = scene.root.children[scene.root.children.length - 1] as Container;
     expect(frame.tint).toBe(STAND_IN_FLAG_COLOUR);
     expect(frame.getLocalBounds().width).toBe(px.width);
     expect(frame.getLocalBounds().height).toBe(px.height);
@@ -180,6 +182,57 @@ describe('the view of a level\'s scene', () => {
     fresh.draw(quiet.dev.state, 0.5);
     expect(snapshot(a)).toEqual(snapshot(fresh));
     for (const s of [a, b, fresh]) s.destroy();
+  });
+
+  it('lays the picture before a step of the zoom over the picture of the tick under Reduce motion, and lets it fade', () => {
+    const px = windowPx('wide');
+    const dev = demoScene(aspectOf('wide'));
+    const state = dev.state;
+    const base = state.view.base;
+    const end = settingNumber('boss_camera_max_zoom_out');
+    const fades = ticksOf(proseNumber('reduce_motion_boss_camera_crossfade_s'));
+    const scene = indexModule.createLevelScene();
+    scene.resize(px.width, px.height);
+    scene.setReduceMotion(true);
+    const ghost = scene.root.children[1] as Container;
+    const tick = (zoom: number): void => {
+      state.clock.tick++;
+      state.view.zoom = zoom;
+      state.view.w = base.w * zoom;
+      state.view.h = base.h * zoom;
+      scene.tick(state, []);
+    };
+    tick(ZOOM_NONE);
+    tick(ZOOM_NONE);
+    scene.draw(state, 1);
+    expect(ghost.visible).toBe(false);
+    const scaleBefore = world(scene).scale.x;
+    // The step: the picture of the tick at the new scale, and over it the picture before at the old one, whole.
+    tick(end);
+    scene.draw(state, 0);
+    expect(world(scene).scale.x).toBeCloseTo(scaleBefore / end);
+    expect(ghost.visible).toBe(true);
+    expect(ghost.alpha).toBe(1);
+    expect(ghost.scale.x).toBeCloseTo(scaleBefore);
+    // The rectangle before was the smaller: it holds parts, and no more than the picture of the tick does.
+    const before = (ghost.children as Container[]).filter((c) => c.visible).length;
+    expect(before).toBeGreaterThan(0);
+    expect(before).toBeLessThanOrEqual(laid(scene).length);
+    // It fades by the tick, is laid once, and is gone when the cross-fade has run.
+    const parts = ghost.children.length;
+    tick(end);
+    scene.draw(state, 0);
+    expect(ghost.alpha).toBeCloseTo(1 - 1 / fades);
+    expect(ghost.children.length).toBe(parts);
+    for (let i = 1; i < fades; i++) tick(end);
+    scene.draw(state, 0);
+    expect(ghost.visible).toBe(false);
+    // With motion nothing is laid over the picture.
+    scene.setReduceMotion(false);
+    tick(ZOOM_NONE);
+    scene.draw(state, 0);
+    expect(ghost.visible).toBe(false);
+    scene.destroy();
   });
 
   it('says so when asked for a picture before it has a canvas, or given a canvas of no size', () => {
