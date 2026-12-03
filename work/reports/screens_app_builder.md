@@ -2,6 +2,45 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## ROAD 4: the save behind the app: the account, the settings, a ride kept and settled once. Dec 3, 2026, 6:56 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 3 (791c680f) and holds V1's SAVES 5 9876a09c (`agent/saves`, merged whole, no line of it changed): it must stand after SAVES 5. The code of the rev is e2d764d7.
+
+### What the rev holds
+
+- `src/app/core.ts`: `CoreOptions.saves` (the save, opened by the caller). With it: the account the screens read is the save's; a deed (buy, refund, equip) is laid in the save's account at once and committed (exact-rules l.121, H2); Delete Save asks the save and reads the account's settings anew; a ride begun from a screen (the Title's Ride, a Ride of the Land view, Retry, Restart) is counted and kept by `beginRun`, each checkpoint of the rules is handed to `checkpoint` with the rules' own saved state, and the ride's end is settled once (l.127, H5); the next ride's seed is drawn from the profile's count of rides; `RunStart.clearedBefore` is read from the account's clears. A run given from outside (`startRun`: a replay, a capture) is none of the profile's. Without `saves` everything is as it was (the capture's page, every earlier test).
+- `src/app/saved-store.ts` (new): the app's store of settings with the save behind it: read from the save when made, each change written at once (a switch as the save's flag); `reread` after Delete Save.
+- `src/app/settle.ts` (new): the settlement of an ended ride: the level, the route, the gold banked, the mount ridden (the saved ride's own), the rules' end; a level won is added to the account's clears, once.
+- `src/app/game.ts`: `createAppGame(options, saves?)`; `createGame` (the contract's) is the same without a save.
+- `src/app/main.ts`, `src/app/mode.ts`: the live page makes the save on the page's storage (`webDoor(pageStore(), ...)`, `pageTabs(...)`) and opens it before the game is made (l.141, I1); the driven page does so only where the address says `save=page` beside `scene=game`; a replay's page never. A page with no storage gets a door that refuses, so the save itself says `cannotSave` (H7) and plays in memory.
+- `tests/app/save-wiring.test.ts` (new, 13 tests), `tests/app/page-check.mjs` `only=save` (new, 6 checks; also in the whole check).
+
+### MEASURED
+
+- No whole `npm test` (the lead's ruling of 5:40 AM MT). On my tree at e2d764d7: `npx tsc --noEmit` clean; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 131 files passed, 0 failed; 1,700 tests passed, 0 failed, 2 skipped.
+- `npm run build`: exit 0; dist/ 2,558 files, 54,301,767 bytes in this clone; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs only=save`: 6 PASS, 0 FAIL: the capture's page that asks for none writes no key; with `save=page` a ride from the Title ended by Pause's prompts leaves the keys `dusk-knight.account.a` and `dusk-knight.claim`, the account with one ride and one receipt (LA1.1, endRun, the gold banked); the page loaded again opens on `title/returning_main` with the same account, and its Title leads to Main; the live page in the same browser opens on `title/returning_main`; page faults 0.
+- `node tests/app/page-check.mjs` (whole, without `bound`): 58 PASS, 0 FAIL, exit 0.
+- Over the trial's tree: `origin/trial/t29b` at be70a28f with this rev's code merged (scratch, never pushed; no conflict): `npx tsc --noEmit` clean; the six folders: 141 files passed, 1 failed; 1,830 tests passed, 1 failed, 4 skipped. The one is tests/world/sheets/held.test.ts (not mine), "Test timed out in 5000ms" beside the other files; alone, `npx vitest run tests/world/sheets/held.test.ts`: 1 file passed, 3 tests passed.
+- What the page showed me that the test in memory did not: the save answers its asks in turn, so the page's storage is written when the page's task ends, not inside the call; several asks of one task become one write. Read in the page: after a whole ride in one task, one record, count 0.
+
+### PICKS (4, each marked `PICK` with the plan's line)
+
+- `src/app/core.ts`, `returning`: a returning profile is one that has begun a ride (exact-rules l.141, I1, says what each Title shows and not what makes a profile a returning one).
+- `src/app/core.ts`, `keepRide`: the store's answer to the ride's start is not waited for before the ride moves (l.143, I2). The page's own storage has written by the end of the task; a slower store behind the same doorway would not have.
+- `src/app/main.ts`: the keys of the store and the name of the pages' claim begin with the project's slug of config/showcase.json (l.119, H1, names no key).
+- `src/app/mode.ts`: the word `save=page` for the driven page (no line of the plan names one); without it a still reads no storage.
+
+### NOT DONE
+
+- Resume. A ride left in the store by a closed page is kept by the save and shown by nothing: the account the screens read holds no ride (l.145, I3: no Resume that leads nowhere), `resume_panel` and `abandon_confirm` are on no road, and the next Ride replaces the kept ride unsettled.
+- The other tab and the banner (H6, H7): `status()` is shown nowhere; G2's `trouble` on Main's and the Title's view, the banner's offers handed to G3's `save_notices` press, `onClaim`, `takeOver`, `retry` are not wired. In a page that reads only, a deed and Delete Save are refused by the core and the save keeps no ride, but a Ride still starts in memory and nothing is dimmed. Those refusals of mine are untested: no test of mine makes a second page.
+- The checkpoint when the page is hidden (`src/app/save/page-hidden.ts`) is not wired; the rules' own `background` checkpoint is handed on as every other.
+- What the account bought does not reach the ride: `RunStart.permanentRanks`, `purchases` and `poolUnlocks` are still a new save's; `firstRun` is still "begun at the Title".
+- The settlement's `also` holds the clear only: the tallies (the Bestiary's counts, the records, the deeds), Main's earned doors, a mount awarded and the pending presentations are not written. VIEW VICTORY's `open` (G2's fourth ask) is not on the road.
+- Export and Import do not go through the save; the keys remapped are not saved.
+- ROAD 3's, ROAD 2's and ROAD 1's lists stand, less "the save is not wired".
+
 ## ROAD 3: a locked control takes a press (Main's lock tips, the locked level's panel); the six moments bound; the found weapon's banner through its fade. Dec 3, 2026, 6:35 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It holds main b636686e (T28 LANDED), ROAD 2 (a5ef701a), G2's `agent/screens-2` at ee6722bf (SCREEN ROAD 3 061972df: the six moments carried on c0f50cb1 and bound; 03b344b1: its test on the save's `Pending`; its road test restated) and G3's 154711f6 (the banner's fade). It must stand after ROAD 2. No file of src/data/ is moved by a commit of mine; the six moments' lines of `src/ui/layouts/MANIFEST.json` and CARRY.json come with c0f50cb1.
