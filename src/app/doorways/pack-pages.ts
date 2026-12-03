@@ -56,8 +56,10 @@ export interface PackPages {
 
   /** The Settings row. */
   restoreRow(where: PackWhere): PackRestoreRow;
-  /** A press on the Settings row. */
+  /** A press on the Settings row. A dimmed row takes none. */
   pressRestoreRow(where: PackWhere): Promise<void>;
+  /** Settings was left: the row's answer goes with its tooltip. */
+  leftSettings(): void;
 
   /** A run starts: the things of the owned packs, as the run keeps them to its end (PACKS.md l.169). */
   runStarts(): readonly string[];
