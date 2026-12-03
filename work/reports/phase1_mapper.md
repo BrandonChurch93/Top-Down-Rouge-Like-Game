@@ -1,5 +1,29 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 8:59 AM MT. The reports of 8:41 to 8:53 AM MT read to the end (9 moved); rev 8's writer made ready; no rev, no mail
+
+Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:59 AM MT: main is b370ceda; trial/t30 is 1827c42b; T30 has not landed.
+
+**The store at this minute** (not a rev): 382 open of 498 ids; the lead 153, nothing 110, another owner 75, not owed 23, Brandon 10, CONTRACT 4 8, the data 3, UNKNOWN 0. Against rev 7: 55 closed, 143 new, 87 moved.
+
+**Read, oldest first** (the added lines of each report against my extract of 8:41 AM MT; every one to its end; all STATED by the report unless marked):
+
+- J, J ADDENDUM 011 (`agent/boss` 44f53dfe, code f86b0e45; 8:41): rules 1 to 4 and the two measures of rule 6 built and measured; the Heavy's rider who rides away "reads as he did"; J's whole `npm test` NOT RUN. The two rows of addendum 011 move from nothing and another owner to the lead.
+- Q1, WORLD 6 (`agent/world-sheets` 4ae95788; 8:42): WORLD 5 with MARKS 7, FX 13, BODY CROSSING, RIDER 8, and FLOOR 5 rev 4 and MARKS 8 joined after the whole run by the lead's order. The pack and the ledger did not move. Waits for WORLD 7: the giants' 2a77aebe, KIT 5.
+- D, ENEMIES 9 (`agent/enemies` c7e0aeed; 8:42): the Toad's pool and the Crow Sweep's lane now ask the way out; `wayHeld` closes the sum. Whole `npm test` and build NOT RUN by D.
+- G, RESULTS 1 (read at 8:48 for the last block). MEASURED since by `git log`: `agent/screens` is 0c33ad59, five commits on, in no report block yet: CARRY 4 (G2's 84 files), G3's pairs merged, the Bestiary's row of the road. A new row, waits on nothing (G's own measures and block).
+- B, B PILLAR (`agent/rider-field` c37faa17, code 2579b5e0; 8:45): a Courtyard's pillars carry the class `pillar`; a clearing takes props only. B's first whole run had one red test of its own, mended; the second run's count is not in the report yet.
+- Q8, KIT 5 after the mail (8:47): its whole run has 1 failed, `tests/doorways/picture-memory.test.ts` (M12.8), until Q1 packs the kit and makes the ledger anew: it rides WORLD 7 (the lead's answer of 8:46). KIT 6 (Pause) ordered for after WORLD 7: a new row.
+- F, SCENE 28 so far (`agent/scene-28` a9f0cead; 8:48): the lane's cut at the back of the body's circle; the search of other kinds done (one more found and cured: the death). "NOT YET A FINISHED REV"; for t32.
+- G3, the five pairs of the Bestiary (`agent/screens-3` 29e285fb; 8:43 and 8:51): built, carried by G3 itself, hostcheck PASS after the merge of G's cure; seven faults a fresh eye would name, each also on the lists' own page.
+- D2, ELITES 10 (`agent/elites` a6a590e9, code 0b198170; 8:52): each live capsule prints its card's own footprint; D2's whole run green (533 files, 8,210 passed, 45 skipped, 21 todo). The row moves from nothing to the lead.
+
+**No line mailed to the lead:** none of the nine holds a thing that would change a trial's list which its owner has not mailed itself (WORLD 6 in WORLD 5's place and KIT 5's ride in WORLD 7 are the lead's own words in the reports).
+
+**Rev 8's writer** (`/tmp/o/gen9.py`, `gen9sec.py`; scratch, not committed): run once as a draft against main b370ceda to find its faults (1,234 lines; exit 0). It holds a table of t30's 24 revs with "on main" read by ancestry at the minute of writing, T29's landing, the revs built after t30's list with where each stands, the branches against the new main, the skips and todos read from the whole run's own record. Nothing of it is in `work/OWED.md` until T30 LANDED.
+
+NOT DONE: rev 8 (waits for T30 LANDED, then the merge, one whole `npm test`, tsc, build, the file, the mails). The reports that move after 8:53 AM MT.
+
 ## Dec 3, 2026, 8:49 AM MT. The reports of 8:31 to 8:43 AM MT read to the end (7 moved); a second line mailed to the lead (the data set of DV21 against the six replays); no rev
 
 Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:47 AM MT: main is b370ceda; trial/t30 is 1827c42b; T30 has not landed.
