@@ -23,7 +23,7 @@ import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
 import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
 import type { SettingsView } from '../ui/binders/settings';
-import { emptyKept, levelName } from '../ui/binders/g2/account';
+import { LANDS_KEPT, emptyKept, levelName } from '../ui/binders/g2/account';
 import type { Kept } from '../ui/binders/g2/account';
 import { change } from '../ui/binders/g2/change';
 import { DEED } from '../ui/binders/g2/deeds';
@@ -33,6 +33,9 @@ import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, settingRow } from '../ui/settings-rows';
+import type { PackPages } from './doorways/pack-pages';
+import { NEXT } from '../ui/binders/results';
+import { landCode } from './save/index';
 import type { Saves } from './save/index';
 import { savedStore } from './saved-store';
 import { settlementOf } from './settle';
@@ -62,6 +65,12 @@ export interface CoreOptions {
    * that is held in memory and is gone with the page, as before.
    */
   saves?: Saves;
+  /**
+   * The pack pages' word on a run (src/app/doorways/pack-pages.ts; game-plan/PACKS.md l.169: "A run in flight
+   * keeps what it began with"): told when a ride begins from a screen and when a run is over or left. Null or
+   * absent in a build with `packs` off.
+   */
+  packs?: Pick<PackPages, 'runStarts' | 'runEnds'> | null;
 }
 
 /** Whether a press was taken, and what it became: an input of the rules, a move between screens, or nothing. */
@@ -119,6 +128,8 @@ export interface Core {
   frame(frameS: number): number;
   ui(): RunUi;
   state(): State | null;
+  /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
+  packThings(): readonly string[];
   /** The elites that withdrew at the boss's warning that stands, for their edge cue (src/app/elite-cue.ts); none outside a run. */
   leaving(): readonly Leaving[];
   stateHash(): string | null;
@@ -265,7 +276,16 @@ export function createCore(options: CoreOptions): Core {
     if (!stand(menu.id, road, view, menu.moment)) menuView = view;
   }
 
+  // The pack pages' run: told of a ride begun from a screen, and once of its end, however the run goes.
+  const packs = options.packs ?? null;
+  let packThings: readonly string[] | null = null;
+  function endPacksRun(): void {
+    if (packThings === null) return;
+    packThings = null;
+    packs?.runEnds();
+  }
   function begin(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void {
+    endPacksRun();
     sim = createSim(start, seed, capRow, modules(), { data, buildCommit: buildCommit ?? options.buildCommit ?? '' });
     ours = false;
     last = { start: structuredClone(start), capRow };
@@ -300,6 +320,9 @@ export function createCore(options: CoreOptions): Core {
     // Whether the level was won before is the save's to say (the first-clear bonus reads it, exact-rules G3).
     if (saves !== null) start.clearedBefore = clearedBefore(String(start.level));
     begin(start, seed, capRowOfWindow());
+    // The things of the owned packs as this ride keeps them to its end. NOT DONE: nothing of a ride reads them
+    // yet (RunStart has no place for a pack's thing: the contract's).
+    if (packs !== null) packThings = packs.runStarts();
     keepRide();
   }
   /** Whether the account holds the level as cleared, by the level as the rules name it. */
@@ -359,6 +382,7 @@ export function createCore(options: CoreOptions): Core {
   }
   function leaveRun(): void {
     sim = null;
+    endPacksRun();
     aside = false;
     store.setHasSave(true);
     fixed = null;
@@ -386,6 +410,29 @@ export function createCore(options: CoreOptions): Core {
     if (!stand(id, road, seen(id, road, given), null)) return 'none';
     if (push) trail.push(from);
     return 'screen';
+  }
+  /** The level after a level of a land, as the data orders the land's levels; null after its last. */
+  function nextLevel(land: string, level: number): number | null {
+    const all = LANDS_KEPT.find((l) => l.code === land)?.levels.map((l) => l.level) ?? [];
+    const i = all.indexOf(level);
+    return i < 0 ? null : all[i + 1] ?? null;
+  }
+  /**
+   * Leave the ended run for the Loadout of a level. Its way back is the plan's own: the Loadout's parent is
+   * the Land view, "Returns to selected land and level, including after Next or Retry"
+   * (game-plan/GAME-PLAN-exact-rules.md l.157), whose parent is the World Map (l.155), whose parent is Main (l.154). False, with the run as it was, where this window's family
+   * holds no Loadout.
+   */
+  function toLoadout(land: string, level: number): boolean {
+    const road = ROADS.loadout;
+    if (road === undefined) return false;
+    const here = where('loadout'), moment = road.moment(seen('loadout', road, { level: levelName(land, level) }), here) ?? road.opensOn ?? null;
+    if (moment === null || !here.moments.includes(moment)) return false;
+    leaveRun();
+    // A parent this family holds no layout of is left out of the way back; the Loadout then returns to the one before it.
+    openTo('world_map', undefined, true, undefined);
+    openTo('land_view', { land, level }, true, undefined);
+    return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
   }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
   function back(): Taken {
@@ -528,7 +575,34 @@ export function createCore(options: CoreOptions): Core {
     const run = state.run;
     const overlay = run.overlay;
     if (run.end !== null) {
-      if (control === 'run.result.retry') { if (readsOnly()) return 'none'; store.setHasSave(true); ride(false); return 'screen'; }
+      const land = landCode(state.meta.level.land), level = state.meta.level.level;
+      // "Victory Retry opens Loadout on the same level" (game-plan/GAME-PLAN-exact-rules.md l.89, F6); "Defeat;
+      // Retry opens same level Loadout" (the same file l.110; GAME-PLAN-systems.md l.566). A page that reads
+      // only starts no ride (l.129, H6). Where this window's family holds no Loadout, today's road: the ride at once.
+      if (control === 'run.result.retry') {
+        if (readsOnly()) return 'none';
+        if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
+        return 'screen';
+      }
+      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6). On a lord's level the button reads
+      // CONTINUE and "never opens a level": STAND-IN, it takes no press (src/ui/binders/results.ts).
+      if (control === NEXT) {
+        const after = land === null ? null : nextLevel(land, level);
+        if (run.end.route !== 'clear' || state.stats.lordKilled !== undefined || land === null || after === null || readsOnly()) return 'none';
+        return toLoadout(land, after) ? 'screen' : 'none';
+      }
+      // Upgrades over the results: Back "returns to the exact opener with new wallet shown" (l.174), so the
+      // ended run stays under it, as the paused run under its Settings.
+      if (control === 'run.result.upgrades') {
+        const road = ROADS.upgrades;
+        if (road === undefined) return 'none';
+        const from = { menu, menuView, trail };
+        trail = [];
+        if (!stand('upgrades', road, seen('upgrades', road, undefined), null)) { ({ menu, menuView, trail } = from); return 'none'; }
+        aside = true;
+        sounds.app('panelOpens');
+        return 'screen';
+      }
       if (control === 'run.result.main_menu') { leaveRun(); return 'screen'; }
       return 'none';
     }
@@ -789,7 +863,7 @@ export function createCore(options: CoreOptions): Core {
       // The two routes of the gate open here: the Title of a first launch and the Title of a save.
       if (id === 'title' && (moment === undefined || moment === 'first_ride' || moment === 'returning_main')) {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
-        if (sim !== null) { sim = null; ui = freshRunUi(); }
+        if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
         menu = at('title', titleMoment());
         menuView = undefined;
         aside = false;
@@ -798,12 +872,12 @@ export function createCore(options: CoreOptions): Core {
         return;
       }
       // A fixed moment is shown from outside with no press and no state: a run on hand is left (the rules stop; nothing steps under the screen).
-      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       fixed = at(id, moment ?? id);
     },
     openLive(id, moment) {
-      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      if (sim !== null) { sim = null; ui = freshRunUi(); endPacksRun(); }
       aside = false;
       toMain();
       trail.push({ at: { ...menu }, view: menuView });
@@ -858,6 +932,7 @@ export function createCore(options: CoreOptions): Core {
     ui: () => ui,
     view: () => (fixed !== null || (sim !== null && !aside) ? undefined : menu.id === SETTINGS ? settingsView() : menuView),
     state: () => (sim === null ? null : sim.state),
+    packThings: () => packThings ?? [],
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),

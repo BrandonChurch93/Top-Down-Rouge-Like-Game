@@ -2,6 +2,34 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A, the 3B line: the Hart's gap reads a box's reach. Dec 3, 2026, 8:19 AM MT
+Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev da0a8435, on top of
+LA5 2 8f72dd8c (in trial t30): holds main 7fcf9876; main is not merged again until T30 LANDED is broadcast
+(the lead's mail of 8:01 AM MT).
+
+Why: J2's mail of 7:53 AM MT. Contract 3B turns Hazard.shape into AnyShape after T30 lands;
+src/sim/boss/runner-la2.ts handed `hazard.shape` to `reachOf`, which took a Shape.
+
+What changed:
+- src/sim/boss/runner-la2.ts: `reachOf(shape: AnyShape)`. A box answers the circle from its middle to a
+  corner, worked from BoxShape's half-length vector and half width (src/sim/contract/types.ts l.631): the
+  same rule the function's other shapes follow, "a circle that holds the whole shape". No number of the game.
+- tests/sim/boss/runner-la2.test.ts: one new test (35 to 36). A square box made with shapeBox, its corner
+  the gap disk's half from its middle, a hair inside the keep shuts the gap and a hair outside does not. The
+  box is laid past the type (`as unknown as Hazard['shape']`) until 3B widens it; after 3B the cast says nothing.
+
+MEASURED:
+- `npx tsc --noEmit -p .` exit 0 on da0a8435 (Hazard.shape still a Shape).
+- With src/sim/contract/types.ts l.728 widened to AnyShape on the side (never committed, restored by
+  `git checkout`): tsc reports 115 errors on this tree, 0 of them in a file of mine (the twelve signatures,
+  src/sim/cards, src/sim/chests and their tests). The 115 are other owners' lines on main 7fcf9876.
+- Hand mutants on the box's line, 4 of 4 caught (the width dropped; the half length plus the width; the
+  width alone; the middle moved to the box's end).
+- One whole run on da0a8435, 8:03 to 8:18 AM MT: npm test exit 0: 521 files, 521 passed, 0 failed; 7,973 tests passed, 0 failed, 46 skipped, 16 todo. npm run build exit
+  0 (2,536 files, 67,975,087 bytes); npm run mathcheck exit 0.
+
+PICKS: none. NOT DONE: nothing of this line. The Clapper's size stands as in the section below.
+
 ## SIGNS A (J3), LA5 2, with CARDS O195 and the chests' clear call gone. Dec 3, 2026, 7:58 AM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev 4f5caaaf: holds main
 7fcf9876 (T29: DV18, B C3, CONTRACT 3 owners' rows), merged as d8db6f24, never rebased. Main's 717d0290

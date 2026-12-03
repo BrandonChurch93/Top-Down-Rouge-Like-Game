@@ -9,13 +9,16 @@
 // asks of WebGL 2 and every one it gives back. The proof holds when the count sees the page's pictures at all,
 // the peak stands under the plan's danger line, no texture is wider than the plan's sheet side, and every
 // picture file of the build stands in the ledger. The two numbers are read from the plan's sentence.
+// "Loaded per land and released": the run is then left and ridden again, and the proof holds when the bytes of
+// the ledger's group of the level's land are loaded with the run, given back when the run is left (the count of
+// textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { LEDGER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -31,7 +34,8 @@ const measures = [];
 
 try {
   // The files: every picture of the build stands in the ledger.
-  const ledger = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')[1]);
+  const rows = readFileSync(at(LEDGER), 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).slice(1).map((l) => l.split('\t')).map(([group, file, , , bytes]) => ({ group, file, bytes: Number(bytes) }));
+  const ledger = rows.map((r) => r.file);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
@@ -53,13 +57,34 @@ try {
       if (g.state() === null) return { fault: 'Ride started no run.' };
       for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
       const canvas = document.getElementById('stage');
-      return { title, run: { ...window.__pictureMemory }, canvas: { width: canvas.width, height: canvas.height }, screen: g.screen().id };
+      const run = { ...window.__pictureMemory };
+      const screen = g.screen().id;
+      const level = g.replay()?.start?.level ?? null;
+      // The run is left (the contract's own call; no run stands after it) and the page draws: the land is left.
+      g.openScreen('title', 'first_ride');
+      await g.draw(); await g.draw();
+      const left = { ...window.__pictureMemory, runStands: g.state() !== null };
+      // And ridden again: the land is entered again.
+      g.pressControl('menu.title.ride');
+      const rides = g.state() !== null;
+      if (rides) for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
+      const again = { ...window.__pictureMemory, runStands: rides };
+      return { title, run, left, again, level, canvas: { width: canvas.width, height: canvas.height }, screen };
     }, STEPS);
     if (m.fault || faults.length) { say(false, `${name}: ${m.fault ?? faults.join(' | ').slice(0, 300)}`); await context.close(); continue; }
     measures.push({ window: name, ...m });
     say(m.run.peakBytes > 0 && m.run.made > 0, `${name}: the count sees the page's pictures (${m.run.made} made, ${m.run.released} released, ${m.run.textures} textures and ${m.run.buffers} render buffers held on ${m.screen})`);
     say(m.run.peakBytes < plan.dangerBytes, `${name}: the peak is ${mb(m.run.peakBytes)} MB (${mb(m.title.peakBytes)} MB on the Title), under the danger line of ${plan.dangerMb} MB; the canvas itself, ${m.canvas.width} by ${m.canvas.height}, is not in the count`);
     say(m.run.largestSide <= plan.sideMax, `${name}: the widest texture is ${m.run.largestSide} px a side, of ${plan.sideMax} px at most`);
+    // Loaded per land and released: the ledger's group of the level's land (its code opens the level's id) is
+    // loaded with the run, given back when the run is left, and loaded again, never twice, by the next ride.
+    const land = rows.filter((r) => r.group !== BASE && m.level !== null && m.level.toLowerCase().startsWith(r.group.toLowerCase()));
+    const landBytes = land.reduce((n, r) => n + r.bytes, 0);
+    const of = `the ledger's group ${land[0]?.group ?? 'none'} of level ${m.level}: ${land.length} files, ${mb(landBytes)} MB`;
+    say(land.length > 0 && m.run.liveBytes - m.title.liveBytes >= landBytes, `${name}: the land's sheets are loaded with the run (${mb(m.title.liveBytes)} MB held on the Title, ${mb(m.run.liveBytes)} MB in the run; ${of})`);
+    const freed = m.run.liveBytes - m.left.liveBytes;
+    say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
+    say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
     await context.close();
   }
   mkdirSync(at('out', 'work', 'picture-memory'), { recursive: true });

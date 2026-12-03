@@ -22,6 +22,8 @@ export interface Lock {
   ux: number; uy: number;
   ax: number; ay: number;
   vx: number; vy: number;
+  /** For a mark that follows a shot (`Mark.ends`): how far that shot's middle went, when a wall ended it short of its length. */
+  far?: number;
 }
 
 /** How a live mark's shape moves from tick to tick. Kept in `Hazard.own.m`. */
@@ -64,6 +66,11 @@ export interface Mark {
   live: number;
   /** It is not laid when a mark of this group of the cast has landed. */
   unless: number;
+  /**
+   * It follows the shot of this group of the cast: it is laid where that shot ended and when (at its length,
+   * or at the wall that ended it short, `Lock.far`), and not at all when the shot landed on the rider.
+   */
+  ends: number;
   make(l: Lock): Laid;
 }
 
@@ -168,8 +175,10 @@ export interface Rally {
  * `capLater` from it on.
  */
 export interface Pool {
+  /** The name the Troll's cap counts its pools under, whichever of his cards laid them (l.177: "across all Troll moves"). */
+  of: string;
   cls: DamageClass;
-  /** The trail spots lie this far apart along the wake, from its start. */
+  /** The trail spots lie this far apart along the wake, from its start; 0 for the pools of no wake. */
   spot: number;
   r: number;
   tell: number;
@@ -179,6 +188,23 @@ export interface Pool {
   cap: number;
   capLater: number;
   laterFrom: number;
+}
+
+/** The ring a veteran leaves where a kill felled him (l.390): warned, then one pulse. */
+export interface Death {
+  cls: DamageClass;
+  r: number;
+  tell: number;
+  live: number;
+}
+
+/** The pools a veteran's card spills on its flanks as its strike begins (l.192). */
+export interface Spill {
+  pool: Pool;
+  /** No more than this many of one cast. */
+  most: number;
+  /** The sites, in the order they are attempted, from the body's feet and the bearing to the rider. */
+  sites(feet: Vec, ux: number, uy: number): Vec[];
 }
 
 /**
@@ -238,6 +264,8 @@ export interface Card {
   summon: Summon | null;
   rally: Rally | null;
   pool: Pool | null;
+  spill: Spill | null;
+  death: Death | null;
   ridge: Ridge | null;
   /** The plan's name of the veteran trim this card plays (l.24), on a veteran's card; null on a plain elite's and on a card that bears none. */
   trim: string | null;
@@ -274,7 +302,8 @@ function unit(x: number, y: number, fx: number, fy: number): Vec {
 }
 
 /**
- * The shapes. A lane, a strip, a lash and a shot's line are capsules SET IN by half their width at both ends:
+ * The shapes. A lane, a strip and a lash are capsules SET IN by half their width at both ends (a shot's line
+ * is not a lane and is not set in: `flight`):
  * the round ends lie inside the card's length, so the shape reaches nothing behind its origin and nothing past
  * its length (the lead's pick of Dec 3, 2026, 6:22 AM MT, until the manager rules, as the module's own lanes,
  * ../charger.ts, ../crow.ts, ../splitter.ts; the cards' words: l.111, l.442 "hurtbox clipped inside lane",
@@ -292,6 +321,13 @@ export function lane(x: number, y: number, ux: number, uy: number, len: number, 
   const b = inside(to - r);
   const a = Math.min(inside(from + r), b);
   return { kind: 'capsule', x0: x + ux * a, y0: y + uy * a, x1: x + ux * b, y1: y + uy * b, r };
+}
+/**
+ * The ground a disk of radius `r` sweeps as its middle goes from `from` to `to` along a line from (x, y):
+ * round at both ends and half a disk past each (the manager's BUILD-28, 2d).
+ */
+export function flight(x: number, y: number, ux: number, uy: number, from: number, to: number, r: number): Shape {
+  return { kind: 'capsule', x0: x + ux * from, y0: y + uy * from, x1: x + ux * to, y1: y + uy * to, r };
 }
 /** A mark that stands on a lane: its shape and the lane it was cut from. */
 function strip(x: number, y: number, ux: number, uy: number, len: number, wide: number): Laid {
@@ -315,12 +351,13 @@ interface MarkInit {
   from?: 'tell' | 'strike';
   lay?: number;
   unless?: number;
+  ends?: number;
   make(l: Lock): Laid;
 }
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, make: m.make };
 }
 
 /**
@@ -329,14 +366,15 @@ function mark(m: MarkInit): Mark {
  * diameter, the others say disk alone): every shot's size is read as its diameter. To undo: change `across / 2`.
  * PICK (the contract holds three hazard forms and no shot that travels, CONTRACT 3): a shot in flight is the
  * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
- * The disk stays round, by the cards' own word, and its EDGE travels the length (the lead's pick of Dec 3,
- * 2026, 6:22 AM MT, asked of the manager; l.143 "two 0.24 L Hit disks travel ... up to 5.20 L", l.286, l.309,
- * l.341, l.407, l.486 name the disk and the length and not which point of the disk goes it): its back edge is
- * at the origin as it leaves and its front edge at the length as it ends, so its centre goes the length less
- * its own width in the card's time. To undo: `disk` on the motion (./play.ts `headAt`).
+ * The manager's ruling (BUILD-28, point 2c and 2d, Dec 3, 2026, 7:47 AM MT; l.286 "travelling exactly 3.00 L
+ * over 0.62 s along the drawn line"; BALANCE-feel.md l.203 "The disk sits under the middle of the missile"):
+ * the disk's MIDDLE flies from the shot's origin to the card's length in the card's time, as the regular's
+ * shot does (../skirmisher.ts), and the shot's line is the ground that disk sweeps: as wide as the disk, round
+ * at both ends, half a disk past the length and half a disk behind the origin. "A shot's line is not a lane,
+ * and 2a does not set it in."
  */
 function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
-  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true, disk: true } };
+  return { shape: flight(x, y, ux, uy, 0, len, across / 2), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0, walls: true, disk: true } };
 }
 
 interface CardInit {
@@ -358,6 +396,8 @@ interface CardInit {
   summon?: Summon;
   rally?: Rally;
   pool?: Pool;
+  spill?: Spill;
+  death?: Death;
   ridge?: Ridge;
   trim?: string;
 }
@@ -378,7 +418,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
     });
   };
   /** The trim a card bears, on a veteran's card alone. */
@@ -566,20 +606,34 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   {
     const h = 'Crossed Hex-Wands, Elder Briar Witch';
     const n = (k: string): number => eliteNumber(h, k);
-    const wand = (side: number) => (l: Lock): Laid => {
+    const wand = (side: number, off: number) => (l: Lock): Laid => {
       const s = turn(l.ux, l.uy, side);
-      const x = l.ox + s.x * n('side_L');
-      const y = l.oy + s.y * n('side_L');
+      const x = l.ox + s.x * off;
+      const y = l.oy + s.y * off;
       const u = unit(l.ax - x, l.ay - y, l.ux, l.uy);
       return shotLaid(x, y, u.x, u.y, n('travel_L'), n('shot_L'));
     };
+    // "Level 6 veteran trim adds Double-X Volley: after R1, if rider stays in 4.80 L and safe route passes, she
+    // spreads her wand tips further apart (determinate twin origins 0.95 L left and 0.95 L right of her torso
+    // ...) and locks both fresh straight Bolt lines through the rider's ground centre at Wave 2 onset (fresh
+    // 0.82 s tell, 4 Wind-up keys, 4 Strike keys, Hit once, no second Hex-Cross Root Glyph), then plays her
+    // 0.56 s Recovery" (l.147). The bolts fly as the card's own (its strike, its travel, its disk).
+    // PICK (l.147 "after R1": R1 is the first key of her Recovery, l.144, and the plan names no length of a key):
+    // the trim is asked as the release pose ends, where the Recovery would begin, with no pause before its tell.
+    // To undo: `rest` of the act.
+    const t = trimOf(h);
+    const doubleX: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
+      marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: trimCls(h, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(n('travel_s')), make: wand(side, t.n('trimOriginSide_L')) })),
+    }] : [];
     add({
-      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging',
-      waits: ['the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3', 'the Level 6 Double-X (l.147)'],
+      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging', ...(t ? { trim: t.name } : {}),
+      waits: ['the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3', TRIM_WAY_OUT],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side) })),
-      }],
+        marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side, n('side_L')) })),
+      }, ...doubleX],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     // PICK (l.151 "0.95 L ahead of her bramble skirt (centre, 50 degrees left, 50 degrees right; ..."): the three
@@ -592,6 +646,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 5. Bile-Belly Troll (l.164).
   {
     const h = 'Acid Stampede, Bile-Belly Troll';
+    // The Troll's pools are counted under the name of the card that words them and their cap (l.174, l.177).
+    const POOLS = h.slice(0, h.indexOf(',')).trim();
     add({
       heading: h, line: 172, form: 'rush', forms: 'rush + pools of the wake',
       waits: [
@@ -602,7 +658,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // "Troll Bile Pools ... each legal pool locks a fixed 1.00 L diameter ... 0.74 s tell ... live 2.50 s, Graze
       // once per rider overlap ... obeying `LandRule.SiteRest` 1.50 s" (l.177). The class is the card's second.
       pool: {
-        cls: cls(h, 1), spot: eliteNumber(h, 'poolTrailSpot_L'), r: eliteNumber(h, 'poolDiameter_L') / 2,
+        of: POOLS, cls: cls(h, 1), spot: eliteNumber(h, 'poolTrailSpot_L'), r: eliteNumber(h, 'poolDiameter_L') / 2,
         tell: ticks(eliteNumber(h, 'poolTell_s')), live: ticks(eliteNumber(h, 'poolLive_s')), rest: ticks(eliteNumber(h, 'poolSiteRest_s')),
         cap: eliteNumber(h, 'poolCap'), capLater: eliteNumber(h, 'poolCapLater'), laterFrom: eliteNumber(h, 'poolCapLaterFromLevel'),
       },
@@ -610,8 +666,30 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     });
     const b = 'Belly Belch, Bile-Belly Troll';
     const n = (k: string): number => eliteNumber(b, k);
+    // "Level 6 veteran trim adds Flank Bile Spill (LR54): after S1, attempts up to `min(2, TrollBilePoolCap -
+    // live_troll_pools, legal_sites)` elite-only Troll Bile Pools (1.00 L diameter ... 0.74 s tell ... live
+    // 2.50 s, Graze once) on opposite flanks of the 2.00 L ring edge (90 degrees left and right of rider
+    // bearing), obeying `LandRule.SiteRest` 1.50 s, no overlap ... (omitting any pool cleanly if cap or site
+    // checks fail ...)" (l.192). The pool's own numbers are the trim's; the cap is the Troll's, which the
+    // Stampede's card words (l.174) and the trim names without a number.
+    // PICK (l.192 "left and right": no order is named, and one pool alone may be left under the cap): the left
+    // flank is attempted first. To undo: the order of `sites`.
+    const t = trimOf(b);
+    const spill: Spill | null = t ? {
+      pool: {
+        of: POOLS, cls: trimCls(b, t), spot: 0, r: t.n('poolDiameter_L') / 2,
+        tell: ticks(t.n('poolTell_s')), live: ticks(t.n('poolLive_s')), rest: ticks(t.n('poolSiteRest_s')),
+        cap: eliteNumber(h, 'poolCap'), capLater: eliteNumber(h, 'poolCapLater'), laterFrom: eliteNumber(h, 'poolCapLaterFromLevel'),
+      },
+      most: t.n('trimPools'),
+      sites: (feet, ux, uy) => [LEFT, RIGHT].map((side) => {
+        const u = turn(ux, uy, Math.sign(side) * radians(t.n('trimFlank_deg')));
+        return { x: feet.x + u.x * t.n('trimRing_L'), y: feet.y + u.y * t.n('trimRing_L') };
+      }),
+    } : null;
     add({
-      heading: b, line: 183, form: 'disk', forms: 'disk at the feet', waits: ['the disk clipped at walls (l.188)', 'the Level 6 bile wedge (l.192)'],
+      heading: b, line: 183, form: 'disk', forms: t ? 'disk at the feet + pools on the flanks' : 'disk at the feet', ...(t ? { trim: t.name } : {}), ...(spill ? { spill } : {}),
+      waits: ['the disk clipped at walls (l.188)', ...(t ? ['the spilt pool\'s way out at poolEscapeGap_L (l.192)'] : [])],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // PICK (l.188 "S1 bursts ... on exact impact frame", "No damage after S1 beat"; the plan names no length
@@ -650,11 +728,22 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: 'disk', cls: cls(g), tell: ticks(m(tell)), live: ticks(m('strike_s')),
       make: (l) => ({ shape: disk(l.ax + l.vx * m(ahead), l.ay + l.vy * m(ahead), m('reach_L')), motion: STAND }),
     });
+    // "Level 6 veteran trim adds Three-Ring Snare: locks a third staggered 1.35 L Landing ring at W1 onset 2.80 L
+    // along the same bearing with a 1.55 s tell ... and a dedicated third 0.14 s Strike impact beat S3b at 1.55 s
+    // (extending total Strike phase by 0.30 s, with Recovery starting only after Ring 3 clears)" (l.224).
+    // PICK (l.224 names no class for Ring 3 and the data's trim class is null; l.220 "each fixed 1.35 L disk
+    // dealing Hit once"): the third ring is of the card's own class. To undo: `t.cls ?? cls(g)`.
+    const t = trimOf(g);
+    const third: Mark[] = t ? [mark({
+      form: 'disk', cls: t.cls ?? cls(g), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+      make: (l) => ({ shape: disk(l.ax + l.vx * t.n('trimAlong_L'), l.ay + l.vy * t.n('trimAlong_L'), t.n('trimRing_L')), motion: STAND }),
+    })] : [];
+    // The strike runs from the first ring's beat to the end of the last ring's (l.220, l.221).
+    const last = t ? ticks(t.n('trimTell_s')) + ticks(t.n('trimStrike_s')) : ticks(m('tell2_s')) + ticks(m('strike_s'));
     add({
-      heading: g, line: 215, form: 'disk', forms: 'disk x2, remote, staggered',
-      waits: ['the rings clamped to clear ground with the EscapeGap (l.218)', 'the Level 6 third ring (l.224)'],
-      // The strike runs from the first ring's beat to the end of the second's (l.220).
-      acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('tell2_s')) - ticks(m('tell_s')) + ticks(m('strike_s')), rush: 0, marks: [ring('ahead_L', 'tell_s'), ring('ahead2_L', 'tell2_s')] }],
+      heading: g, line: 215, form: 'disk', forms: t ? 'disk x3, remote, staggered' : 'disk x2, remote, staggered', ...(t ? { trim: t.name } : {}),
+      waits: ['the rings clamped to clear ground with the EscapeGap (l.218)'],
+      acts: [{ tell: ticks(m('tell_s')), strike: last - ticks(m('tell_s')), rush: 0, marks: [ring('ahead_L', 'tell_s'), ring('ahead2_L', 'tell2_s'), ...third] }],
       when: (look) => (inRange(g, look) ? look.lock() : null),
     });
   }
@@ -716,18 +805,28 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       [], true);
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
-    const split = (side: number): Mark => mark({
-      form: 'shot', cls: cls(h, 1), group: 2, unless: 1, from: 'strike', lay: ticks(n('travel_s')), tell: ticks(n('pause_s')), live: ticks(n('split_s')),
-      make: (l) => { const u = turn(l.ux, l.uy, side); return shotLaid(l.ox + l.ux * n('travel_L'), l.oy + l.uy * n('travel_L'), u.x, u.y, n('split_L'), n('splitShot_L')); },
+    // "Level 6 veteran trim upgrades a legal Stage 2 stop into a Four-Way Solar Cross (adds 1.80 L forward and
+    // backward rays (0.20 L disks, as the side pair) alongside the two 2.20 L side rays, 0.76 s cross tell, ...
+    // Hit once for the cross, leaving all four diagonal corners wide open)" (l.290): a veteran's four rays are
+    // one group of the trim's class, warned for the trim's tell.
+    // PICK (l.290 names the two new rays' length and disk and no time of flight; l.286 "travelling 2.20 L outward
+    // over 0.38 s" is the one time the split names): the four rays fly the split's one time and end together.
+    // To undo: `live` of the two rays.
+    const t = trimOf(h);
+    const split = (side: number, len: number, across: number): Mark => mark({
+      form: 'shot', cls: t ? trimCls(h, t) : cls(h, 1), group: 2, unless: 1, from: 'strike', lay: ticks(n('travel_s')),
+      tell: ticks(t ? t.n('trimTell_s') : n('pause_s')), live: ticks(n('split_s')),
+      make: (l) => { const u = turn(l.ux, l.uy, side); return shotLaid(l.ox + l.ux * n('travel_L'), l.oy + l.uy * n('travel_L'), u.x, u.y, len, across); },
     });
+    const cross: Mark[] = t ? [AHEAD, BEHIND].map((a) => split(a, t.n('trimRay_L'), t.n('trimDisk_L'))) : [];
     add({
-      heading: h, line: 281, form: 'shot', forms: 'shot, then a split pair', sight: true,
-      waits: ['the split\'s re-probe of clear floor (l.286)', 'the Level 6 four-way split (l.290)'],
+      heading: h, line: 281, form: 'shot', forms: t ? 'shot, then a split cross of four' : 'shot, then a split pair', sight: true, ...(t ? { trim: t.name } : {}),
+      waits: ['the split\'s re-probe of clear floor (l.286)', ...(t ? [TRIM_WAY_OUT] : [])],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [
           mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => shotLaid(l.ox, l.oy, l.ux, l.uy, n('travel_L'), n('shot_L')) }),
-          split(LEFT), split(RIGHT),
+          split(LEFT, n('split_L'), n('splitShot_L')), split(RIGHT, n('split_L'), n('splitShot_L')), ...cross,
         ],
       }],
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -741,14 +840,19 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const spot = (l: Lock): Vec => ({ x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L') });
     // PICK (l.309 "from his buried axe blade facing forward and 35 degrees left and right"): the blade lies
     // buried at the axe's strike spot of the Tell (l.307), and the splinters leave that spot along the cleave's bearing.
+    // "Level 6 veteran trim widens Jarl Frost-Splinters to five elite-only rays (centre, 35 degrees left/right
+    // and 70 degrees left/right, 0.78 s tell, 3 / 1 / 3 effect keys, Graze once for the group ...)" (l.313).
+    const t = trimOf(h);
     const splinter = (a: number): Mark => mark({
-      form: 'shot', cls: cls(h, 1), group: 2, from: 'strike', lay: ticks(n('strike_s')), tell: ticks(n('splinterTell_s')), live: ticks(n('splinter_s')),
+      form: 'shot', cls: t ? trimCls(h, t) : cls(h, 1), group: 2, from: 'strike', lay: ticks(n('strike_s')), tell: ticks(t ? t.n('trimTell_s') : n('splinterTell_s')), live: ticks(n('splinter_s')),
       make: (l) => { const p = spot(l); const u = turn(l.ux, l.uy, a); return shotLaid(p.x, p.y, u.x, u.y, n('splinter_L'), n('splinterShot_L')); },
     });
     const side = radians(n('splinter_deg'));
+    const fan = t ? [AHEAD, ...[t.n('trimSpread_deg'), t.n('trimSpreadFar_deg')].flatMap((deg) => [-radians(deg), radians(deg)])] : [AHEAD, -side, side];
+    if (t && fan.length !== t.n('trimRays')) throw new Error(`The veteran trim of "${h}" names ${t.n('trimRays')} rays and ${fan.length} bearings`);
     add({
-      heading: h, line: 304, form: 'band', forms: 'shockwave (a core disk, then a band that grows) + shots x3',
-      waits: ['the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.309)', 'the Level 6 wider fan (l.313)'],
+      heading: h, line: 304, form: 'band', forms: `shockwave (a core disk, then a band that grows) + shots x${fan.length}`, ...(t ? { trim: t.name } : {}),
+      waits: ['the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.309)'],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [
@@ -757,7 +861,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
             form: 'band', cls: cls(h), group: 1, tell: ticks(n('tell_s')) + ticks(n('wave_s')), live: ticks(n('grow_s')),
             make: (l) => { const p = spot(l); return { shape: { kind: 'ring', x: p.x, y: p.y, rInner: n('core_L'), rOuter: n('reach_L') }, motion: { k: 'grow', x: p.x, y: p.y, r0: n('core_L'), r1: n('reach_L'), thick: n('thick_L') } }; },
           }),
-          splinter(AHEAD), splinter(-side), splinter(side),
+          ...fan.map(splinter),
         ],
       }],
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -771,13 +875,41 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const n = (k: string): number => eliteNumber(h, k);
     // The rays of the fan: the whole span at equal steps (l.339), so span / step + 1 of them, the middle one on the rider.
     const rays = Math.round(n('span_deg') / n('step_deg')) + 1;
-    const turns = Array.from({ length: rays }, (_, i) => radians(i * n('step_deg') - n('span_deg') / 2));
+    const degs = Array.from({ length: rays }, (_, i) => i * n('step_deg') - n('span_deg') / 2);
+    const shard = (deg: number, c: DamageClass, group: number, tell: number): Mark => mark({
+      form: 'shot', cls: c, group, tell, live: ticks(n('travel_s')),
+      make: (l) => { const u = turn(l.ux, l.uy, radians(deg)); return shotLaid(l.ox, l.oy, u.x, u.y, n('travel_L'), n('shot_L')); },
+    });
+    // "Level 6 veteran trim upgrades Crystal Hail Fan to Staggered Twin-Wave using the exact five base bearings
+    // locked to Wave 1's aim: Wave 1 locks and fires the 3 alternating rays (-90, 0 and +90 degrees) on a 1.00 s
+    // tell (Hit once); 0.20 s after Wave 1 release (S1, cleanly after Wave 1's 0.16 s release clip ends ...),
+    // Wave 2 starts its fresh 0.90 s tell (4 Wind-up keys) on the 2 exact complementary gap rays (-45 and +45
+    // degrees) ..., releasing 1.10 s post-Wave-1-release (4 Strike keys, Hit once ...)" (l.345). The second wave
+    // is a second act of the body, on the first wave's lock; its rays are the card's own bearings the first
+    // wave left, and the data's counts and the gap rays' angle are held against them.
+    const t = trimOf(h);
+    const acts: Act[] = [];
+    if (t) {
+      const first = Array.from({ length: t.n('trimWave1Rays') }, (_, i) => (i - (t.n('trimWave1Rays') - 1) / 2) * t.n('trimWave1Step_deg'));
+      const second = degs.filter((deg) => !first.includes(deg));
+      if (first.some((deg) => !degs.includes(deg)) || second.length !== t.n('trimWave2Rays') || second.some((deg) => Math.abs(deg) !== t.n('trimWave2Step_deg'))) {
+        throw new Error(`The veteran trim of "${h}" names waves that are not the card's own bearings`);
+      }
+      acts.push({
+        tell: ticks(t.n('trimWave1Tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: first.map((deg) => shard(deg, trimCls(h, t), 1, ticks(t.n('trimWave1Tell_s')))),
+      }, {
+        // The release is the strike's first tick (S1): the pause from the release pose's end is what is left of it.
+        tell: ticks(t.n('trimWave2Tell_s')), strike: ticks(n('strike_s')), rush: 0, rest: Math.max(0, ticks(t.n('trimWave2After_s')) - ticks(n('strike_s'))),
+        gate: (_look, was) => was,
+        marks: second.map((deg) => shard(deg, trimCls(h, t), 2, ticks(t.n('trimWave2Tell_s')))),
+      });
+    } else {
+      acts.push({ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: degs.map((deg) => shard(deg, cls(h), 1, ticks(n('tell_s')))) });
+    }
     add({
-      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['the Level 6 twin wave (l.345)'],
-      acts: [{
-        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: turns.map((a) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, n('travel_L'), n('shot_L')); } })),
-      }],
+      heading: h, line: 336, form: 'shot', forms: t ? `shots x${rays}, a fan in two waves` : `shots x${rays}, a fan`, waits: t ? [TRIM_WAY_OUT] : [], ...(t ? { trim: t.name } : {}),
+      acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], CHILD_WAITS);
@@ -800,8 +932,16 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // Each cone runs from near_deg to far_deg off the centre line (l.384): its middle is half their sum.
       make: (l) => { const u = turn(l.ux, l.uy, sign * radians((m('near_deg') + m('far_deg')) / 2)); return { shape: cone(l.ox, l.oy, u.x, u.y, m('reach_L'), m('cone_deg')), motion: STAND }; },
     });
+    // "Level 6 veteran trim adds Ashen Finality on death (... an explicit elite-only death detonation ...): an
+    // actual lethal hit on a visible Level 6 Dread Champion warns a 1.10 L radius double-rimmed crimson Landing
+    // ring (0.90 s tell ...; 3 effect Wind-up keys as magma core swells, 1 impact key pulsing Hit once over
+    // 0.14 s clipped at walls, and 3 ash-fade keys over 0.40 s with zero fire pool; skipped cleanly on arena
+    // clear, withdrawal or blocked exit, leaving ordinary death art harmless)" (l.390). The fade is the art's.
+    const t = trimOf(x);
+    const death: Death | null = t ? { cls: trimCls(x, t), r: t.n('finalityRadius_L'), tell: ticks(t.n('finalityTell_s')), live: ticks(t.n('finalityStrike_s')) } : null;
     add({
-      heading: x, line: 381, form: 'cone', forms: 'cone x2, one to each side', waits: ['the Level 6 Ashen Finality on death (l.390): a hazard that outlives its body, CONTRACT 3'],
+      heading: x, line: 381, form: 'cone', forms: t ? 'cone x2, one to each side; a ring where he is killed' : 'cone x2, one to each side', ...(t ? { trim: t.name } : {}), ...(death ? { death } : {}),
+      waits: t ? ['the ring\'s own warning place once its body is gone, its way out at finalityEscapeGap_L and its skip on an arena clear (l.390): the module\'s count holds a body\'s place', 'the ring clipped at walls (l.390)'] : [],
       acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
@@ -815,12 +955,30 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: 0,
       marks: [mark({ form: 'shot', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('travel_s')), make: (l) => shotLaid(l.ox, l.oy, l.ux, l.uy, n('travel_L'), n('shot_L')) })],
     });
+    // "Level 6 veteran trim adds Cinder Burst (... an explicit elite-only Orb-3 detonation ... using Warlock's
+    // existing elite `WarningBudget` place): wherever Orb 3 terminates on visible floor (wall or 5.20 L max
+    // range ...), it locks a separately warned 1.00 L radius radial-spoke crimson Landing ring (0.80 s tell, 3
+    // Wind-up / 1 impact / 3 fade effect keys, Graze once over 0.14 s, zero fire pool)" (l.411). A mark of the
+    // third orb's act that follows the orb: laid where the orb's middle ended, on the tick it ended.
+    // PICK (l.411 names two ends, "wall or 5.20 L max range", and not the third, the rider): an Orb 3 that
+    // landed on the rider bursts nothing. To undo: `ends` of the mark (./play.ts `lay`).
+    const t = trimOf(h);
+    const third = orb('tell3_s');
+    if (t) {
+      third.marks = [
+        { ...third.marks[0]!, group: 1 },
+        mark({
+          form: 'disk', cls: trimCls(h, t), from: 'strike', lay: ticks(n('travel_s')), ends: 1, tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+          make: (l) => { const d = l.far ?? n('travel_L'); return { shape: disk(l.ox + l.ux * d, l.oy + l.uy * d, t.n('trimRadius_L')), motion: STAND }; },
+        }),
+      ];
+    }
     add({
-      heading: h, line: 402, form: 'shot', forms: 'shots x3, one after another',
+      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', ...(t ? { trim: t.name } : {}),
       // l.405: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
-      waits: ['the Level 6 Cinder Burst (l.411)'],
-      acts: [orb('tell_s'), orb('tell2_s'), orb('tell3_s')],
+      waits: t ? [TRIM_WAY_OUT] : [],
+      acts: [orb('tell_s'), orb('tell2_s'), third],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (inRange(h, look) ? look.lock() : null),
     });
@@ -873,11 +1031,24 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
         return { x: l.ox + l.ux * n('ahead_L') + u.x * off, y: l.oy + l.uy * n('ahead_L') + u.y * off };
       }),
     };
+    // "Level 6 veteran trim adds Closing Rim Echo (elite-only secondary ring on Countess's existing warning
+    // place): 0.20 s after S1, locks a separately warned hollow outer crimson ring from 1.40 L to 2.10 L radius
+    // with a 0.85 s tell, 3 effect Wind-up keys ..., 1 impact key (0.14 s active Graze pulse clipped at walls,
+    // safe inside 1.40 L or outside 2.10 L ...), and 3 fade keys (0.30 s dissolve)" (l.479). Its keys are the
+    // effect's and none of hers: a mark of the same cast round the disk's centre, laid while she recovers; the
+    // fade is the picture's.
+    // PICK (l.479 "0.20 s after S1"; l.475 "S1 stops the silver armillary hoop ... as the 1.40 L marked disk
+    // pulses"): S1 is the pulse, the strike's first tick, and the echo is laid that long after it. To undo: `lay`.
+    const t = trimOf(h);
+    const echo: Mark[] = t ? [mark({
+      form: 'donut', cls: trimCls(h, t), from: 'strike', lay: ticks(t.n('trimAfter_s')), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+      make: (l) => ({ shape: { kind: 'ring', x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L'), rInner: t.n('trimInner_L'), rOuter: t.n('trimOuter_L') }, motion: STAND }),
+    })] : [];
     add({
-      heading: h, line: 470, form: 'disk', forms: 'disk + summon', waits: [...CHILD_WAITS, 'the Level 6 Closing Rim Echo (l.479)'],
+      heading: h, line: 470, form: 'disk', forms: t ? 'disk + summon, then a ring round it' : 'disk + summon', waits: [...CHILD_WAITS, ...(t ? [TRIM_WAY_OUT, 'the echo clipped at walls (l.479)'] : [])], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
-        marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) })],
+        marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) }), ...echo],
       }],
       summon,
       when: (look) => {
@@ -953,14 +1124,27 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   {
     const h = 'Resonant Chime-Staff, Chime Caller';
     const n = (k: string): number => eliteNumber(h, k);
+    // "Level 6 veteran trim adds Harmonic Echo-Ring: if the planted Chime-Staff survives unbroken through S1,
+    // instead of recalling at once it remains planted for a second separately warned 0.90 s tell covering the
+    // previously open 120-degree entrance wedge (2.60 L radius Cone, 120 degrees, 3 staff Wind-up keys / 1
+    // Strike impact key pulsing Hit once over 0.16 s / 3 recall fade keys ...), then recalls to Chime Caller"
+    // (l.547). The Caller holds through it (the staff comes back to its hand only after, l.544 "R2 chime-staff
+    // settles vertical in right gauntlet"): one more act on the card's own lock, the wedge towards the rider as
+    // he was locked. The staff that may be broken, and with it the echo's cancel, waits as the card's does.
+    const t = trimOf(h);
+    const echo: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(t.n('trimStrike_s')), rush: 0, rest: 0, recovery: ticks(n('recovery_s')),
+      gate: (_look, was) => was,
+      marks: [mark({ form: 'cone', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), l.ux, l.uy, t.n('trimRadius_L'), t.n('trimCone_deg')), motion: STAND }) })],
+    }] : [];
     add({
-      heading: h, line: 538, form: 'arc', forms: 'arc from a planted prop',
-      waits: ['the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery', 'the arc clipped at a boundary wall only (LR71)', 'the Level 6 echo (l.547)'],
+      heading: h, line: 538, form: 'arc', forms: t ? 'arc from a planted prop, then the wedge it left' : 'arc from a planted prop', ...(t ? { trim: t.name } : {}),
+      waits: ['the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery', 'the arc clipped at a boundary wall only (LR71)', ...(t ? [TRIM_WAY_OUT] : [])],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // The arc is the whole turn less the notch that opens on the rider (l.541): it is centred on the staff and faces away from him.
         marks: [mark({ form: 'arc', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
-      }],
+      }, ...echo],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const c = 'Harmonic Cadence, Chime Caller';

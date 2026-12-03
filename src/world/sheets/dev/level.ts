@@ -18,6 +18,7 @@ import { levelId } from '../../../sim/contract/data';
 import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint, SHARED, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED, installBodies } from '../../bodies/index';
+import { deviceSide, holdSide } from '../load';
 
 const PACK = 'test';
 /** Ticks of the rules a frame of the turning body is held: the test part's own (its manifest says the same). */
@@ -101,6 +102,14 @@ const sheetsLevel = {
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null };
   },
+  /**
+   * The device's largest picture as the loader reads it (WebGL's MAX_TEXTURE_SIZE). With a number, the loader is
+   * held to that side first, as a device that draws no more would answer; with null it asks the device anew.
+   */
+  side(px?: number | null): number | null {
+    if (px !== undefined) holdSide(px);
+    return deviceSide();
+  },
   /** The door's `leave` of the run's level, as the app calls it at a level's end. */
   worldLeave(): boolean {
     const level = levelId(need().state.meta.level);
@@ -108,9 +117,10 @@ const sheetsLevel = {
     return entered(packOf(level));
   },
   /** The shared pack let go too (the door keeps it for the page's life): after it nothing painted is left. */
-  // the door never lets the shared pack go; this page does, for the proof, and takes with it the one row that
-  // was named on the pack's frames without hanging on the pack (the field's numbers, `installField`)
-  leaveShared(): boolean { leave(SHARED); unregister('number', ANY, ANY); return entered(SHARED); },
+  // the door never lets the shared pack go; this page does, for the proof, and takes with it the two rows that
+  // were named on the pack's frames without hanging on the pack (the field's numbers and, since MARKS 5, the
+  // health mark: `installField` of src/world/marks/index.ts)
+  leaveShared(): boolean { leave(SHARED); unregister('number', ANY, ANY); unregister('health', ANY, ANY); return entered(SHARED); },
   leave: (pack: string = PACK) => leave(pack),
   entered: (pack: string = PACK) => entered(pack),
   /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */

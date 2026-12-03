@@ -1,0 +1,20 @@
+{
+  "part": "fx-sunder",
+  "pack": "common",
+  "size": {
+    "px": 330,
+    "setting": "w_lance_burst_radius_L_evolved"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "burst",
+      "file": "pieces/burst.png",
+      "from": "original/t1_sunder.png"
+    }
+  ]
+}

@@ -13,7 +13,7 @@
       "ready": false,
       "pictures": 0,
       "parts": 819,
-      "standIns": 22,
+      "standIns": 29,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
@@ -28,8 +28,8 @@
     "ground": true,
     "left": {
       "entered": false,
-      "pictures": 15,
-      "parts": 798
+      "pictures": 20,
+      "parts": 800
     },
     "bare": {
       "entered": false,
@@ -50,7 +50,7 @@
     "pool": 823,
     "dynamicShapes": 0,
     "pictures": 0,
-    "standIns": 25,
+    "standIns": 32,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -76,11 +76,18 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number"
+      "level.number",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
-        "count": 64,
+        "count": 65,
         "painted": false
       },
       "enemy_la1_gargoyle_hound": {
@@ -94,26 +101,32 @@
     }
   },
   "after": {
-    "parts": 431,
+    "parts": 469,
     "pool": 823,
     "dynamicShapes": 0,
-    "pictures": 374,
-    "standIns": 10,
+    "pictures": 453,
+    "standIns": 16,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
-      "level.enemy.health",
       "level.enemy.flash",
       "level.elite.going",
       "level.shot",
       "level.weapon.trace",
       "level.weapon.spark",
       "level.guard.spark",
-      "level.ring"
+      "level.ring",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
-        "count": 64,
+        "count": 65,
         "painted": true
       },
       "enemy_la1_gargoyle_hound": {
@@ -129,13 +142,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door stand-in, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 148727,
-      "sha256": "9696cb1186e00346f4de4b19435ff0c5dc0e3cf4ca672a6e304d6b5790b8fcba"
+      "bytes": 151604,
+      "sha256": "cccbdd3adea2e4df338b33f83da3d4ed9f8cf54d1783120d37fbf7a2b6b43968"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 5076100,
-      "sha256": "0d4fefca4ff6921a3cfd501b03d26dedbbea114020dbb60ceb3fb2e4f9d84608"
+      "bytes": 5158153,
+      "sha256": "204cf852014f11c0e855fc7183fbccf6a8b8e9017405c46bfe00f7c14c659c62"
     }
   },
   "outside": 0,

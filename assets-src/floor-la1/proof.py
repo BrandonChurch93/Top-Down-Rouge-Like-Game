@@ -50,7 +50,7 @@ def sheet(window, box_w):
     la1, sc1 = approved('LA1'), approved('SC1')
     W, H = level.size
     box_h = round(box_w * H / W)
-    pictures = [('the floor alone', alone, (0.5, 0.5)), ('the real level on it, second 30, stand-in bodies', level, (0.5, 0.5)),
+    pictures = [('the floor alone', alone, (0.5, 0.5)), ('the real level on it, second 30, my own ride', level, (0.5, 0.5)),
                 ('approved LA1', la1, (0.56, 0.62)), ('approved SC1', sc1, (0.5, 0.5))]
     gap, cap = 8, 26
     out = Image.new('RGB', (4 * box_w + 3 * gap, cap + box_h + gap + cap + box_w), '#1c1c1c')
