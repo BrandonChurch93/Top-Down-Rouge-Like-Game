@@ -521,7 +521,7 @@ function lastCourt(code: string, heading: string): LordCard {
     tell(c, strikeAt) {
       const ring = c.fight.ring!;
       const p = c.state.rider.pos;
-      // PICK (l.641 names the angle between the two axes and not where they point; l.29 "Sample the rider's
+      // PICK (l.641 names the angle between the two axes and not where they point; l.28 "Sample the rider's
       // ground point"): the first sector's axis is the rider's bearing from the rosette (her locked aim
       // turned about when he stands on it), the second lies 145 degrees on with the state's growing angle;
       // "Rotate to keep a reachable clear seam through both": the second to the other side next, then the
