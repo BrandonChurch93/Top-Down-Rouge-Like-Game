@@ -7,9 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
 import { settingNumber } from '../../../src/data/index';
 import type { Enemy, Fixture } from '../../../src/sim/contract/index';
-import { DEG, facingAngle, LEFT, TURN } from '../../../src/sim/weapons/frame';
+import { DEG, facingAngle, LEFT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
-import { planWord } from '../../../src/sim/weapons/plan_words';
+import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
 import { checkRows, checkTolerance, crowdReads, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
@@ -41,7 +41,7 @@ const behind = (fx: Fixture, i: number) => -(first + i * gap) * fx.state.rider.f
 
 /** The place of jaw `i` of the Maw's drop, as an offset from the knight. */
 function jaw(fx: Fixture, i: number, ring = planWord('w_snares_ring_L_evolved')): { x: number; y: number } {
-  const a = facingAngle(fx.state) + LEFT * (planWord('w_snares_ring_first_deg_evolved') * DEG + (i * TURN) / count(evolved));
+  const a = facingAngle(fx.state) + LEFT * planWords('w_snares_ring_deg_evolved')[i]! * DEG;
   return { x: cos(a) * ring, y: sin(a) * ring };
 }
 
@@ -281,7 +281,19 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     expect(snares(fx).length).toBe(count(r) - 1);
   });
 
-  it('a jaw that springs pulls the foes within its pull radius toward it, no further than the jaw; a boss not at all', () => {
+  /** The body's owner carries a push out in its next move: here the test does, before each tick's fire. */
+  const carry = (fx: Fixture) => {
+    for (const e of fx.state.enemies) {
+      const ask = e.status['push'] as { x: number; y: number } | undefined;
+      if (!ask) continue;
+      e.pos.x += ask.x;
+      e.pos.y += ask.y;
+      delete e.status['push'];
+    }
+  };
+  const pullTicks = (fx: Fixture) => fx.ctx.ticks(planWord('w_snares_pull_s_evolved'));
+
+  it('a jaw that springs pulls the foes within its pull radius toward it over the pull\'s time, no further than the jaw; a boss not at all', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const at = jaw(fx, 0);
     const reach = settingNumber('w_snares_pull_radius_L_evolved');
@@ -294,27 +306,39 @@ describe('the Iron Snares: the Maw of the Pit', () => {
     const near = place((trigger + pullL) / 2);
     const out = place(reach + trigger);
     const boss = place(-(pullL + reach) / 2, 'boss');
+    const from = [far, near, out, boss].map((e) => ({ ...e.pos }));
     run(fx, armAt(fx) + 1);
+    // The tick the jaw springs: one step of the pull, the distance over the ticks of its time.
     const asked = (e: Enemy) => e.status['push'] as { x: number; y: number } | undefined;
-    expect(asked(far)!.x).toBeCloseTo(-dir.x * pullL);
-    expect(asked(far)!.y).toBeCloseTo(-dir.y * pullL);
-    expect(asked(near)!.x).toBeCloseTo((-dir.x * (trigger + pullL)) / 2);
-    expect(asked(near)!.y).toBeCloseTo((-dir.y * (trigger + pullL)) / 2);
+    expect(asked(far)!.x).toBeCloseTo((-dir.x * pullL) / pullTicks(fx));
+    expect(asked(far)!.y).toBeCloseTo((-dir.y * pullL) / pullTicks(fx));
     expect(asked(out)).toBeUndefined();
     expect(asked(boss)).toBeUndefined();
+    // Carried out tick by tick to the pull's end and past it: the far body has come the whole distance and
+    // no further, the near one stands on the jaw, the others where they stood.
+    run(fx, pullTicks(fx) + pullTicks(fx), carry);
+    expect(far.pos.x - from[0]!.x).toBeCloseTo(-dir.x * pullL);
+    expect(far.pos.y - from[0]!.y).toBeCloseTo(-dir.y * pullL);
+    const jawAt = { x: fx.state.rider.pos.x + at.x, y: fx.state.rider.pos.y + at.y };
+    expect(near.pos.x).toBeCloseTo(jawAt.x);
+    expect(near.pos.y).toBeCloseTo(jawAt.y);
+    expect(out.pos).toEqual(from[2]);
+    expect(boss.pos).toEqual(from[3]);
   });
 
-  it('a body pulled into the jaws is bitten by the bites still to come', () => {
+  it('a body pulled into the jaws is bitten by the bites still to come when it is there', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const at = jaw(fx, 0);
     still(fx, at.x, at.y);
     const pulled = still(fx, at.x, at.y + (snapL(r) + settingNumber('w_snares_pull_radius_L_evolved')) / 2);
-    run(fx, armAt(fx) + 1);
-    // The body's owner carries the pull out in its next move: here the test does.
-    const ask = pulled.status['push'] as { x: number; y: number };
-    pulled.pos.x += ask.x;
-    pulled.pos.y += ask.y;
-    run(fx, fx.ctx.ticks(cooldown(r)) - armAt(fx) - 1);
-    expect(blows(fx).filter((h) => h.enemyId === pulled.id).length).toBe(bites);
+    const sprang = armAt(fx);
+    run(fx, fx.ctx.ticks(cooldown(r)), carry);
+    const mine = blows(fx).filter((h) => h.enemyId === pulled.id);
+    // It stood outside the jaws when they sprang, and the last bite, after the pull's end, finds it.
+    expect(mine.length).toBeGreaterThan(0);
+    expect(mine.length).toBeLessThanOrEqual(bites);
+    const gap = fx.ctx.ticks(settingNumber('w_snares_bite_gap_s_evolved'));
+    expect((bites - 1) * gap).toBeGreaterThanOrEqual(pullTicks(fx));
+    expect(mine.at(-1)!.tick).toBeGreaterThanOrEqual(sprang + (bites - 1) * gap);
   });
 });

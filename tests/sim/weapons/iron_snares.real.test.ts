@@ -13,7 +13,7 @@ const ID = 'iron_snares';
 /** A ride and its replay take seconds of the machine, not of the game: the test's own time limit, in milliseconds. */
 const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;
 
-function whole(r: Ride, strikesBoss = true): void {
+function whole(r: Ride, inFight = true): void {
   expect(r.threw).toBeNull();
   // It came to the first fight, at or after the fight's time on the wave clock, and rode a checkpoint's time into it.
   expect(r.route).toBeNull();
@@ -23,8 +23,10 @@ function whole(r: Ride, strikesBoss = true): void {
   expect(r.dealt).toBeGreaterThan(0);
   expect(r.dealt).toBeCloseTo(r.told);
   // In the fight the knight rides at the boss, and the weapon strikes the boss's own body.
-  expect(r.dealtInFight).toBeGreaterThan(0);
-  if (strikesBoss) expect(r.toBoss).toBeGreaterThan(0);
+  if (inFight) {
+    expect(r.dealtInFight).toBeGreaterThan(0);
+    expect(r.toBoss).toBeGreaterThan(0);
+  }
   // Over the seconds in which it dealt any, its damage a second stands within an order of size of its check
   // rows: no less than the One target of the row it began at over ORDER, no more than the Crowd of the row it
   // ended at times ORDER.
@@ -47,8 +49,10 @@ describe('the Iron Snares in the real loop: the first level to the first fight a
     const r = ride(ID, RANK_CAP, 'evolved');
     // The Maw's jaws lie in a ring round the knight (BALANCE-weapons.md l.134), and this ride's knight rides
     // onto the boss: the boss stands inside the ring, further from every jaw than its hurt circle and the
-    // trigger reach, so no jaw springs on it. The jaws bite what comes at the knight from round him; the
-    // boss's own body is not asked of this ride (the snares of the ranks, behind the knight, strike it above).
+    // trigger reach, so no jaw springs on it. The jaws bite what comes at the knight from round him, and in
+    // the fight's one checkpoint of time that is whether a body of the fight's own wave walks onto a jaw: it
+    // is not a thing the rules promise, so neither the boss's body nor the fight's seconds are asked of this
+    // ride (the snares of the ranks, behind the knight, strike the boss above).
     whole(r, false);
     expect(r.rank).toBe(RANK_CAP);
     expect(r.endRow.label).toBe('Evolved');
