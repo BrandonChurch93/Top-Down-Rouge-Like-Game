@@ -6,6 +6,94 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 3, Dec 3, 2026, 10:45 AM MT: Geometric Formation (LA8), the Acolytes' file: its march, its release, its bracket
+
+Branch agent/land-rules-78, on rev 2 (01b12cf3) and a merge of ENEMIES 14 (d14b3d24, merge 73b8e38d).
+`src/data/MANIFEST.json` not moved by me. No line of mine in the frame's files and none in the frame's
+tests: the rule answers three more of the calls the frame's owner placed (ENEMIES 13: `tick`, `march`,
+`died`). By the lead's ruling (mail of 10:16 AM MT) the sending of a file is the director's, D's, in a
+rev of its own (ENEMIES 15); it was not pushed when this rev was made (origin/agent/enemies at d14b3d24,
+MEASURED 10:43 AM MT), so every file of this rev's tests is written by the test, as D said it will
+write it: `e.ai.file = { id, x, y }` at a body's birth (D's mail, 10:30 AM MT: STATED).
+
+### What it holds
+
+- `src/sim/enemies/formation.ts`: beside the Cantor's and the Lancer's axis of rev 1, the file.
+  THE WORD: `e.ai.file = { id, x, y }` (FILE_KEY), read with a guard of its types and no cast; a word
+  that is not whole is no word. TAKEN on the first tick the rule sees a file's bodies (`tick`): Marble
+  Acolytes all, no more than the card's count (l.605, "up to three bodies per file", by its word), one
+  bearing that is a floor axis, a place of `LandRule.GeometricFormationCap` free (l.605, "counts each
+  active file"; the rule's own count, `formationInPlay`, now holds the marching files beside the axis
+  bolts and rams), and in a lesson no other file marching. A file that is not taken loses its word at
+  once and its bodies chase as ever (l.609). A body that joins a marching file is taken while the count
+  holds and it is an Acolyte of the file's bearing, else it is let go alone. THE MARCH (`march`): the
+  card's gait by its word (l.608, "Column marches at Walk"), straight down the bearing under the solids'
+  rule (Host.step), turned to it; no card begins and the touch stands as the module wrote it (l.606, "no
+  inside-lane attack"; l.608, "individual Graze touch only, no group hit"). LET GO, the whole file
+  (l.608): a member within the release length of the rider, centre to centre; a member's health lower
+  than the rule last saw, or a member killed (`died`); a member's march stopped short by a solid; and
+  the file's first body level with the rider along the bearing (a PICK, below). Let go, each body loses
+  its word and is the module's own from its next thought (l.609, "no body pause or bonus damage"). THE
+  BRACKET (l.606): one hazard that hurts nothing (`effect: 'none'`, the neutral class, never live), a
+  capsule from the file's first centre to its last, of a body's radius, moved with the file, from the
+  tick after a member is first in view until every member's arrival grace is over (`out: 'faded'`), or
+  until the file is let go (`out`: near, hit, blocked, past, denied).
+- `tests/sim/enemies/formation.test.ts`: 34 tests (18 of rev 1, two of them changed for the Acolyte's
+  part and the note's two new words; 16 of the file) in the real module, every number read from the
+  data: the three measures by the card's sentences; the march (straight, the gait's stride, the spacing
+  kept, facing, velocity, no card, a body with no word chases); the touch after the grace; the bracket
+  (a tick after first view, neutral, never live, its shape tick by tick, faded at the grace's end, none
+  after; held to the last body's grace for a file that comes into view body by body); each release
+  (near and not before, level with the rider, a hit, a death, a hit after a mend, a blocked footing);
+  the cap (files counted, none beyond it, a taught Cantor's plain aim with the cap full of files); one
+  file in a lesson and the cap's count after; no file of too many bodies, of another body, of two kinds,
+  of two bearings, off the axes; a joining body (taken, another body, another bearing, beyond the
+  count); a word that is not whole; an Acolyte asked for an aim gets the plain one.
+- `tests/sim/enemies/formation.m9.ts`: the row now plays the card whole: the Lancer's lane of rev 1,
+  then a file of the card's count marches through its arrival grace in the real module and its bracket
+  is counted with the neutral cues; the row throws if the file did not march straight or laid no
+  bracket. D's m9.test.ts is unchanged.
+
+### PICKS (4 new, each marked in `src/sim/enemies/formation.ts` with its plan line; 9 in the file)
+
+1. The release length is read as the first length of the card's Strike, by place (l.608; the table's
+   l.734 names it `column_release_L`, a name the data holds nowhere). To undo: the place in `fileRelease`.
+2. "first a single open file" (l.605) names no time: one file marches at a time while a lesson's beat
+   runs; after it, as many as the cap holds. To undo: the lesson's line in `tick`.
+3. A file whose first body is level with the rider along its bearing, or past him, is let go (l.608
+   names three releases and none for a file whose row misses the rider by more than the release length:
+   it would march off the field holding its place of the cap). To undo: the line of 'past' in `tick`.
+4. The bracket's shape: the plan gives it no measure (l.606); it is the capsule from the first centre
+   to the last, of a body's radius. To undo: the shape in `tick`.
+
+The hit is known by a fall of the member's health since the rule last looked (l.608): the PICK of Fae
+Glamour's l.597 (rev 2), used again, not counted twice.
+
+### NOT BUILT, by name
+
+- The sending of a file (l.605, "the waves' rostered column budget"; how many files a wave sends, where,
+  the spacing at birth): the director's, D's ENEMIES 15. No test here plays a file the real director
+  sent: UNKNOWN until that rev is pushed. If a file of mine must change for it, a rev 4 follows.
+- The bracket's picture ("broken ivory", "opens then fades", l.606, l.609) and any sound: the picture's
+  side; the sim gives the hazard, its shape each tick and the word of its end (`own.out`).
+- The bracket stands from the tick after a member's first tick in view: the module notes a body's first
+  tick in view as that body's own tick begins, after the rules' look.
+- A body pulled back to the ring by the module's far rule keeps marching if its file still marches: the
+  plan names no rule for it.
+- Of rev 1, unchanged: "clear" for the Cantor's ray (no solid stops a shot in the state).
+
+### MEASURED (this sandbox, the clone at this rev's tree, niced, 10:41 to 10:44 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 99 files, 1,569 passed, 0 failed, 0 skipped. The M9 line:
+  with a ground mark 26 (the list's 26), without 9 (the list's 9).
+- `npm run build`: exit 0 (dist: 2,708 files).
+- Rule-offs, in the dev copy of this tree's three files on rev 2's tree (before the merge of ENEMIES
+  14): 68 of 68 red (the 23 of rev 1 again, 45 of the file), among them "rule off, the M9 row", "tick
+  off, the M9 row", "march off, the M9 row" and "bracket off, the M9 row" against m9.test.ts.
+- No whole `npm test` of mine beside a trial (the lead's word): the trial in a fresh clone is the judge.
+
 ## LAND RULES 7-8 rev 2, Dec 3, 2026, 10:29 AM MT: Fae Glamour (LA7), the copy, the step to it and the parent's tell from there
 
 Branch agent/land-rules-78, on rev 1 (9ef5e25d). `src/data/MANIFEST.json` not moved by me. No line of

@@ -3,21 +3,23 @@
 // independent parallel charge warnings as a grid with gaps". An authored variant of three bodies' own attacks
 // (l.504: "not new enemy classes"): the Choir Cantor's Single Bolt goes down a floor axis, the Dawn Lancer's
 // Ram goes down a floor axis, the Marble Acolytes enter in a file.
-// BUILT HERE: the Cantor's and the Lancer's axis (gridAim) and the rule's count of them.
-// NOT BUILT HERE: the Acolytes' file (l.605, "the waves' rostered column budget"): it waits for the side
-// that sends a file onto the field.
+// BUILT HERE: the Cantor's and the Lancer's axis (gridAim); the Acolytes' file from the tick its bodies
+// stand on the field (its march, its release, its bracket); the rule's count of all three.
+// NOT BUILT HERE: the sending of a file (l.605, "the waves' rostered column budget"): the director's, which
+// writes the file's word in each body's bag at its birth (FILE_KEY below).
 // The parent attack is the hand's own from its tell to its recovery (l.606 to l.609: its warning, its hit,
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
 // independently at least `StartGap` apart"; l.612, "Never synchronize the two damage beats").
-import { CLOCKWISE } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import { CLOCKWISE, addHazard } from '../contract/index';
+import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, rosterBody } from './bodies';
-import type { Host, LandRule } from './frame';
+import type { Gait, Host, LandRule } from './frame';
 import { bagOf, inLesson, keysOf } from './hand';
 import { ruleCap } from './landrule';
-import { COUNT_WORDS, cardOf } from './reads';
+import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 /** The rule's name, as the plan's table has it (l.515). */
@@ -56,6 +58,36 @@ export function formationMeasures(): { boltSide: number; ramSide: number; ramFro
   return { boltSide: whenLength(1), ramSide: whenLength(3), ramFrom: enemyCardNumber(CARD, 'When', 'from_L'), ramTo: enemyCardNumber(CARD, 'When', 'to_L') };
 }
 
+/**
+ * How near the rider a file is let go (l.608, "release each member to its usual chase within 2.00 L of
+ * rider"; the table at l.734 names it `column_release_L`). PICK (the data holds that name in the plan's
+ * table alone, as prose, and names no measure of the card's Strike): it is read as the first length of the
+ * Strike, by place. To undo: this place, when the data names it.
+ */
+export function fileRelease(): number {
+  const v = measure(cardOf(CARD), 'Strike', 'L', 0);
+  if (v === null) throw new Error(`The card "${CARD}" holds no length in its Strike`);
+  return v;
+}
+
+/** "up to three bodies per file" (l.605): the count, by its word on the card. */
+export function fileMost(): number {
+  const word = /up to (\w+) bodies per file/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
+  const n = COUNT_WORDS.findIndex((w) => w === word);
+  if (n < 0) throw new Error(`The card "${CARD}" names no count of bodies per file in its When`);
+  return n;
+}
+
+const GAITS: readonly Gait[] = ['Slow', 'Walk', 'Run', 'Sprint'];
+
+/** "Column marches at Walk" (l.608): the gait, by its word on the card. */
+export function fileGait(): Gait {
+  const word = /marches at (\w+)/.exec(cardOf(CARD).fields['Strike']?.raw ?? '')?.[1];
+  const gait = GAITS.find((g) => g === word);
+  if (!gait) throw new Error(`The card "${CARD}" names no gait of the march in its Strike`);
+  return gait;
+}
+
 /** "After the lesson at most two parallel Lancers may advertise" (l.605): the count, by its word on the card. */
 export function parallelLancers(): number {
   const word = /at most (\w+) parallel Lancers/.exec(cardOf(CARD).fields['When']?.raw ?? '')?.[1];
@@ -64,19 +96,67 @@ export function parallelLancers(): number {
   return n;
 }
 
-/** What a body does in the grid: a Cantor's bolt, a Lancer's ram; null for a body that carries neither. */
-export function gridPart(ctx: Ctx, e: Enemy): 'bolt' | 'ram' | null {
+/** What a body does in the grid: an Acolyte's file, a Cantor's bolt, a Lancer's ram; null for a body that carries none. */
+export function gridPart(ctx: Ctx, e: Enemy): 'file' | 'bolt' | 'ram' | null {
   if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return null;
   const name = rosterBody(ctx.data, e.body).name;
+  if (name === FORMATION_CARRIERS.file) return 'file';
   if (name === FORMATION_CARRIERS.bolt) return 'bolt';
   return name === FORMATION_CARRIERS.ram ? 'ram' : null;
 }
 
-/** The rule's note in a body's bag: the tick the rule gave it an axis (-1: none), and the axis. */
-interface Note extends JsonObject { at: number; x: number; y: number }
+/**
+ * The rule's note in a body's bag. `at`: the tick the rule gave it an axis (-1: none); `x`, `y`: the axis.
+ * `file`: where the body stands with its file (FILE_STAGES); `hp`: its health when the rule last looked.
+ */
+interface Note extends JsonObject { at: number; x: number; y: number; file: number; hp: number }
+
+/** A body and its file: not looked at yet, marching in it, let go of it. */
+const FILE_STAGES = ['new', 'march', 'free'] as const;
 
 const KEY = 'formation';
-const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ at: -1, x: 0, y: 0 }));
+const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ at: -1, x: 0, y: 0, file: FILE_STAGES.indexOf('new'), hp: e.hp }));
+
+const stageAt = (word: (typeof FILE_STAGES)[number]): number => FILE_STAGES.indexOf(word);
+
+/**
+ * The key of a file's word in a body's bag: `{ id, x, y }`, written at the body's birth by the side that
+ * sends the file (the director's): `id`, the number the bodies of one file share; `x`, `y`, the file's
+ * bearing, a unit vector on a floor axis (GRID_AXES). The rule takes the word away when it lets the body go.
+ */
+export const FILE_KEY = 'file';
+/** The bracket's hazard, by its `own.hand`. */
+export const BRACKET = 'landrule.formation';
+
+/** A body's file word as the bag holds it; null for a body with none, or with a word that is not whole. */
+function fileWord(e: Enemy): { id: number; x: number; y: number } | null {
+  const w = e.ai[FILE_KEY];
+  if (w === undefined || w === null || typeof w !== 'object' || Array.isArray(w)) return null;
+  const { id, x, y } = w;
+  return typeof id === 'number' && typeof x === 'number' && typeof y === 'number' ? { id, x, y } : null;
+}
+
+/** The file a body marches in: its id; -1 for a body that marches in none. */
+export function marchingIn(e: Enemy): number {
+  const w = fileWord(e);
+  const note = e.ai[KEY] as Note | undefined;
+  return w && note && !e.gone && note.file === stageAt('march') ? w.id : -1;
+}
+
+/** The files that march, by their ids. */
+function filesInPlay(state: State): Set<number> {
+  const ids = new Set<number>();
+  for (const o of state.enemies) {
+    const id = marchingIn(o);
+    if (id >= 0) ids.add(id);
+  }
+  return ids;
+}
+
+/** A file's bracket while it stands; undefined when it has none. */
+export function bracketOf(state: State, id: number): Hazard | undefined {
+  return state.hazards.find((h) => h.own['hand'] === BRACKET && h.own['file'] === id && h.phase !== 'spent');
+}
 
 /** True while a hazard of the body can hurt (a bolt in flight, a charge's front). */
 const flies = (state: State, e: Enemy): boolean => state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase === 'live');
@@ -102,7 +182,7 @@ export function inPattern(state: State, e: Enemy): boolean {
  * (l.606), so the frame's count of hazards (ruleInPlay) cannot see it.
  */
 export function formationInPlay(state: State, but = -1): number {
-  let n = 0;
+  let n = filesInPlay(state).size;
   for (const o of state.enemies) if (o.id !== but && o.owner === 'enemies' && inPattern(state, o)) n += 1;
   return n;
 }
@@ -177,7 +257,7 @@ function pickAxis(e: Enemy, rider: Vec, plain: Vec, legal: (axis: Vec, along: nu
  */
 export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec): Vec | null {
   const part = gridPart(ctx, e);
-  if (part === null) return plain;
+  if (part === null || part === 'file') return plain;
   // A body whose own pattern or shot is still in play starts nothing: the hand's own rule; nothing is noted.
   if (inPattern(state, e) || flies(state, e)) return plain;
   const note = noteOf(e);
@@ -208,11 +288,176 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
 }
 
 /**
- * The rule as the module's list holds it (rules.ts): its name, and the one call it answers. `aim`: asked by
- * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place (the call is
- * the frame's, placed by its owner); `heading` is the card that would begin.
+ * Let a file go (l.608: "release each member to its usual chase"; l.609: "Column bracket opens then fades as
+ * individual motion resumes, with no body pause or bonus damage"): every body of it loses its word and is
+ * the module's own again from its next thought, and the bracket goes. `why`, for whoever reads the bracket's
+ * end: the rider came near, a member was hit, a member's footing was blocked, the file came level with the
+ * rider, or the file was never taken.
+ */
+function letGo(state: State, id: number, why: 'near' | 'hit' | 'blocked' | 'past' | 'denied'): void {
+  for (const o of state.enemies) {
+    if (fileWord(o)?.id !== id) continue;
+    delete o.ai[FILE_KEY];
+    noteOf(o).file = stageAt('free');
+  }
+  const h = bracketOf(state, id);
+  if (h) {
+    h.own['out'] = why;
+    h.phase = 'spent';
+  }
+}
+
+/** True once a body's arrival grace is over: it came into view that long ago (l.606, "their full visible `arrival_grace_s`"). */
+function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
+  return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
+}
+
+/**
+ * Once a tick, before any body thinks: the files.
+ * A FILE IS TAKEN on the first tick the rule sees its bodies (l.605: "Marble Acolyte may use the waves'
+ * rostered column budget, first a single open file, up to three bodies per file ... along the grid
+ * bearing. ... `LandRule.GeometricFormationCap` counts each active file"): its bodies are Marble Acolytes,
+ * no more than the card's count, with one bearing on a floor axis, and a place of the rule's cap is free.
+ * PICK ("first a single open file" names no time): while a lesson's beat runs one file marches at a time;
+ * after it, as many as the cap holds. To undo: the lesson's line below.
+ * A file that is not taken is let go at once and its bodies chase as ever (l.609, "a denied formation may
+ * fall back to the ... plain parent move"). A body that joins a marching file later is taken into it while
+ * the count holds, else let go alone.
+ * A FILE IS LET GO (l.608: "release each member to its usual chase within 2.00 L of rider, when any member
+ * is hit, or when any member's footing is blocked"): a member stands within the release length of the
+ * rider, centre to centre; a member's health is lower than when the rule last looked (the PICK of Fae
+ * Glamour's l.597, here for l.608: a rule is told of no hit), or a member was killed (`died`); a member's
+ * march was stopped short (`march`).
+ * PICK (l.608 names three releases and none for a file whose row misses the rider by more than the release
+ * length: it would march off the field with its place of the cap): a file whose first body is level with
+ * the rider along its bearing, or past him, is let go as well; its march can bring it no nearer. To undo:
+ * the line of 'past' below.
+ * THE BRACKET (l.606: "Columns give a neutral broken ivory file bracket for their full visible
+ * `arrival_grace_s`; no inside-lane attack"): a hazard that hurts nothing round the file, from its first
+ * to its last body, as wide as a body, moved with the file, from the first tick a member is in view
+ * until the last member's grace is over.
+ * PICK (the plan gives the bracket no measure): its shape is the capsule from the file's first centre to
+ * its last, of a body's radius. To undo: the shape below.
+ */
+function tick(state: State, ctx: Ctx, _host: Host): void {
+  const files = new Map<number, Enemy[]>();
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    const w = fileWord(e);
+    if (!w) continue;
+    const of = files.get(w.id);
+    if (of) of.push(e);
+    else files.set(w.id, [e]);
+  }
+  if (files.size === 0) return;
+  const cap = ruleCap(state, ctx, 'LandRule.GeometricFormationCap');
+  const lesson = inLesson(state);
+  const release = fileRelease();
+  const most = fileMost();
+  const rider = state.rider.pos;
+  for (const id of [...files.keys()].sort((a, b) => a - b)) {
+    const all = files.get(id)!;
+    const marching = all.filter((e) => noteOf(e).file === stageAt('march'));
+    if (marching.length === 0) {
+      const w = fileWord(all[0]!)!;
+      const legal = all.length <= most
+        && all.every((e) => gridPart(ctx, e) === 'file' && fileWord(e)!.x === w.x && fileWord(e)!.y === w.y)
+        && GRID_AXES.some((a) => a.x === w.x && a.y === w.y)
+        && formationInPlay(state) < cap
+        && !(lesson && filesInPlay(state).size > 0);
+      if (!legal) {
+        letGo(state, id, 'denied');
+        continue;
+      }
+    }
+    const w = fileWord(all[0]!)!;
+    for (const e of all) {
+      const note = noteOf(e);
+      if (note.file === stageAt('march')) continue;
+      const own = fileWord(e)!;
+      if (marching.length >= most || gridPart(ctx, e) !== 'file' || own.x !== w.x || own.y !== w.y) {
+        delete e.ai[FILE_KEY];
+        note.file = stageAt('free');
+        continue;
+      }
+      note.file = stageAt('march');
+      note.hp = e.hp;
+      marching.push(e);
+    }
+    const along = (e: Enemy): number => e.pos.x * w.x + e.pos.y * w.y;
+    const first = marching.reduce((a, b) => (along(b) > along(a) ? b : a));
+    const last = marching.reduce((a, b) => (along(b) < along(a) ? b : a));
+    let why: 'near' | 'hit' | 'past' | null = null;
+    for (const e of marching) {
+      const note = noteOf(e);
+      if (e.hp < note.hp) why = 'hit';
+      else if (why === null && hypot(rider.x - e.pos.x, rider.y - e.pos.y) <= release) why = 'near';
+      note.hp = e.hp;
+    }
+    if (why === null && rider.x * w.x + rider.y * w.y <= along(first)) why = 'past';
+    if (why !== null) {
+      letGo(state, id, why);
+      continue;
+    }
+    // The bracket: from the file's first body to its last along the bearing, from the first tick after a
+    // member came into view (the module notes a body's first tick in view as the body's own tick begins)
+    // until the last member's grace is over.
+    const shape = { kind: 'capsule' as const, x0: first.pos.x, y0: first.pos.y, x1: last.pos.x, y1: last.pos.y, r: first.radius };
+    const h = bracketOf(state, id);
+    if (!marching.some((e) => e.onScreenTick >= 0) || marching.every((e) => graceOver(state, ctx, e))) {
+      if (h) {
+        h.own['out'] = 'faded';
+        h.phase = 'spent';
+      }
+    } else if (h) h.shape = shape;
+    else {
+      const never = Number.MAX_SAFE_INTEGER;
+      addHazard(state, {
+        ownerId: first.id, owner: 'enemies', attack: FORMATION_RULE, class: NEUTRAL_CLASS, phase: 'tell', shape,
+        liveAt: never, endAt: never, once: false, raw: 0, effect: 'none', tellAt: state.clock.tick, card: CARD,
+        own: { hand: BRACKET, rule: FORMATION_RULE, effect: 'none', file: id },
+      });
+    }
+  }
+}
+
+/**
+ * A body of a marching file, between its cards: "Column marches at Walk in straight file, individual Graze
+ * touch only, no group hit" (l.608). The body goes its stride down the file's bearing under the solids' rule
+ * (Host.step), turned to it; it begins no card (l.606, "no inside-lane attack") and its touch stands as the
+ * module wrote it. A march that a solid stops short lets the whole file go (l.608, "when any member's
+ * footing is blocked"): the body moved what it could on this tick and chases from the next.
+ */
+function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
+  const id = marchingIn(e);
+  if (id < 0) return false;
+  const w = fileWord(e)!;
+  const k = keysOf(e);
+  k.fx = w.x;
+  k.fy = w.y;
+  const d = host.stride(e, fileGait());
+  const went = host.step(e, w.x * d, w.y * d);
+  e.vel = { x: w.x * d * went * ctx.data.stepHz, y: w.y * d * went * ctx.data.stepHz };
+  if (went < 1) letGo(state, id, 'blocked');
+  return true;
+}
+
+/** A body was killed: "when any member is hit" (l.608): its file is let go. */
+function died(state: State, _ctx: Ctx, _host: Host, e: Enemy): void {
+  const w = fileWord(e);
+  if (w) letGo(state, w.id, 'hit');
+}
+
+/**
+ * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
+ * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
+ * the card that would begin. `tick`, `march`, `died`: the Acolytes' file. Each call is the frame's, placed
+ * by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
   rule: FORMATION_RULE,
   aim: (state, ctx, host, e, _heading, plain) => gridAim(state, ctx, host, e, plain),
+  tick,
+  march,
+  died,
 };

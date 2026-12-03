@@ -1,17 +1,18 @@
 // Geometric Formation, the land rule of LA8 (game-plan/ENEMIES-behaviours.md l.603 to l.612; the table's row
 // l.515; its cap l.533; the shared rules l.517 to l.523): the Choir Cantor's bolt and the Dawn Lancer's ram
 // on the floor's axes, played in the real module. Every number is read from the data: the card's measures,
-// the settings, the views. The Acolytes' file is not built and has no test here.
+// the settings, the views. The Acolytes' file marches from the tick its bodies stand on the field with the
+// file's word in their bags: the test writes the word, as the side that sends a file does at a body's birth.
 import { describe, expect, it } from 'vitest';
-import { CLOCKWISE } from '../../../src/sim/contract/index';
+import { CLOCKWISE, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, Vec } from '../../../src/sim/contract/index';
 import { enemyCards } from '../../../src/data/index';
-import { bodyId, hostOf } from '../../../src/sim/enemies/index';
-import { FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, formationInPlay, formationMeasures, gridAim, gridPart, inPattern, parallelLancers } from '../../../src/sim/enemies/formation';
+import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
+import { BRACKET, FILE_KEY, FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formationInPlay, formationMeasures, gridAim, gridPart, inPattern, marchingIn, parallelLancers } from '../../../src/sim/enemies/formation';
 import type { Host } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { ruleCap } from '../../../src/sim/enemies/landrule';
-import { COUNT_WORDS, num } from '../../../src/sim/enemies/reads';
+import { COUNT_WORDS, NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -90,7 +91,7 @@ describe('Geometric Formation: what the rule reads', () => {
     for (const name of [ACOLYTE, CANTOR, LANCER]) expect(() => idOf(bed, name)).not.toThrow();
     expect(gridPart(bed.ctx, put(bed, CANTOR, midBolt(), 0))).toBe('bolt');
     expect(gridPart(bed.ctx, put(bed, LANCER, 0, midRam()))).toBe('ram');
-    expect(gridPart(bed.ctx, put(bed, ACOLYTE, 0, 0 - midRam()))).toBe(null);
+    expect(gridPart(bed.ctx, put(bed, ACOLYTE, 0, 0 - midRam()))).toBe('file');
   });
 
   it('gives a body of another land its own aim back, and notes nothing on it (l.517)', () => {
@@ -345,7 +346,7 @@ describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.
     const next = put(bed, LANCER, 0 - midRam(), 0);
     const plain = { x: 1, y: 0 };
     expect(gridAim(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), next, plain)).toBe(plain);
-    expect(next.ai['formation']).toEqual({ at: -1, x: 0, y: 0 });
+    expect(next.ai['formation']).toMatchObject({ at: -1, x: 0, y: 0 });
   });
 
   it('an axis whose way to the rider is not passable is no legal axis: the plain Ram (l.605, "legal")', () => {
@@ -370,5 +371,345 @@ describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.
     expect(asked(m.ramTo)).toEqual({ x: -1, y: 0 });
     expect(asked(m.ramTo + m.ramSide)).toBe(plain);
     expect(asked(m.ramFrom - m.ramSide / 2)).toBe(plain);
+  });
+});
+
+describe('Geometric Formation: the Acolytes\' file', () => {
+  it('gives an Acolyte no axis of a bolt or a ram: its part is the file (l.605)', () => {
+    const bed = bedAt();
+    const e = put(bed, ACOLYTE, midRam(), 0);
+    const plain = { x: Math.SQRT1_2, y: Math.SQRT1_2 };
+    expect(gridAim(bed.state, bed.ctx, hostOf(bed.state, bed.ctx), e, plain)).toBe(plain);
+    expect(e.ai['formation']).toBeUndefined();
+  });
+
+  /** The card's spacing of a file's bodies, by its sentence. */
+  const fileGap = (): number => Number(/([\d.]+) L apart along the grid bearing/.exec(raw('When'))![1]);
+  /** The bearing the files of these scenes march on: down the floor's x. */
+  const WEST = GRID_AXES.find((a) => a.x < 0)!;
+  const dist = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
+  const hasWord = (e: Enemy): boolean => e.ai[FILE_KEY] !== undefined;
+  const brackets = (bed: Bed): Hazard[] => bed.state.hazards.filter((h) => h.own['hand'] === BRACKET && h.phase !== 'spent');
+
+  /**
+   * A file of `n` bodies, the first at (dx, dy) from the rider and each next one the card's spacing behind
+   * it, with the file's word in each bag as the side that sends a file writes it at the body's birth.
+   */
+  function file(bed: Bed, id: number, n: number, dx: number, dy: number, bearing: Vec = WEST, name: string = ACOLYTE): Enemy[] {
+    const out: Enemy[] = [];
+    for (let i = 0; i < n; i++) {
+      const e = put(bed, name, dx - bearing.x * fileGap() * i, dy - bearing.y * fileGap() * i);
+      e.ai[FILE_KEY] = { id, x: bearing.x, y: bearing.y };
+      out.push(e);
+    }
+    return out;
+  }
+
+  /** A row of the floor that a file can march down with the rider never within the release length of it. */
+  const clearRow = (): number => fileRelease() + fileGap();
+  /** How far east of the rider a file begins: in view, and a march away from him. */
+  const east = (bed: Bed): number => bed.state.view.w / 4;
+
+  it('reads its release length, its count of bodies and its gait from the card, each by its sentence (l.605, l.608)', () => {
+    expect(fileRelease()).toBe(Number(/within ([\d.]+) L of rider/.exec(raw('Strike'))![1]));
+    expect(COUNT_WORDS[fileMost()]).toBe(/up to (\w+) bodies per file/.exec(raw('When'))![1]);
+    expect(fileMost()).toBeGreaterThan(1);
+    expect(fileGait()).toBe(/Column marches at (\w+)/.exec(raw('Strike'))![1]);
+  });
+
+  it('marches the file straight down its bearing at the card\'s gait, its spacing kept, with no card begun (l.605, l.606, l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    const free = put(bed, ACOLYTE, east(bed), -clearRow());
+    const from = all.map((e) => ({ ...e.pos }));
+    const n = graceTicks(bed) * 2;
+    const stride = hostOf(bed.state, bed.ctx).stride(all[0]!, fileGait());
+    bed.step(n, () => {
+      for (const e of all) {
+        expect(marchingIn(e)).toBe(1);
+        expect(keysOf(e).st).toBe('move');
+        expect({ x: keysOf(e).fx, y: keysOf(e).fy }).toEqual(WEST);
+        expect(e.vel.x).toBeCloseTo(WEST.x * stride * bed.ctx.data.stepHz);
+        expect(e.vel.y).toBeCloseTo(0);
+      }
+    });
+    all.forEach((e, i) => {
+      expect(e.pos.y).toBe(from[i]!.y);
+      expect(e.pos.x).toBeCloseTo(from[i]!.x + WEST.x * stride * n);
+    });
+    for (let i = 1; i < all.length; i++) expect(dist(all[i]!.pos, all[i - 1]!.pos)).toBeCloseTo(fileGap());
+    // A body of the same roster with no word chases the rider as ever: off its row.
+    expect(marchingIn(free)).toBe(-1);
+    expect(Math.abs(free.pos.y - bed.state.rider.pos.y)).toBeLessThan(clearRow());
+    expect(formationInPlay(bed.state)).toBe(1);
+  });
+
+  it('keeps each body\'s own touch through the march, once its grace is over (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(graceTicks(bed));
+    for (const e of all) expect(e.contact).toBe(false);
+    bed.step(2);
+    for (const e of all) {
+      expect(marchingIn(e)).toBe(1);
+      expect(e.contact).toBe(true);
+    }
+  });
+
+  it('lays a bracket that hurts nothing round the file through its arrival grace, and takes it away after (l.606, l.609)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    // The module notes a body's first tick in view as that body's tick begins: the rule sees it one tick on.
+    bed.step(1);
+    expect(brackets(bed)).toHaveLength(0);
+    bed.step(1);
+    const h = bracketOf(bed.state, 1)!;
+    expect(h).toBeDefined();
+    expect(h.ownerId).toBe(all[0]!.id);
+    expect(h.effect).toBe('none');
+    expect(h.own['effect']).toBe('none');
+    expect(h.own['rule']).toBe(FORMATION_RULE);
+    expect(h.class).toBe(NEUTRAL_CLASS);
+    expect(h.raw).toBe(0);
+    expect(h.phase).toBe('tell');
+    expect(h.liveAt).toBeGreaterThan(bed.state.clock.tick + bed.ctx.data.stepHz * bed.ctx.data.stepHz);
+    expect(h.attack).toBe(FORMATION_RULE);
+    const first = all[0]!;
+    const last = all[all.length - 1]!;
+    bed.step(graceTicks(bed) - 2, () => {
+      expect(h.phase).toBe('tell');
+      // Round the file as it stood when the tick began: the rule looks before the bodies move.
+      expect(h.shape).toEqual({ kind: 'capsule', x0: first.prev.x, y0: first.prev.y, x1: last.prev.x, y1: last.prev.y, r: first.radius });
+    });
+    expect(brackets(bed)).toHaveLength(1);
+    bed.step(2);
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBe('faded');
+    expect(brackets(bed)).toHaveLength(0);
+    // The file marches on with no bracket, and no second one is laid.
+    bed.step(graceTicks(bed));
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('lets the whole file go when a member comes within the release length of the rider, and not before (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), 0);
+    const rider = bed.state.rider.pos;
+    const limit = bed.ctx.data.stepHz * bed.ctx.data.stepHz;
+    bed.step(1);
+    expect(marchingIn(all[0]!)).toBe(1);
+    let i = 0;
+    for (; i < limit; i++) {
+      bed.step(1);
+      if (marchingIn(all[0]!) !== 1) break;
+      // Where the rule saw the bodies on this tick: it looks before they move.
+      for (const e of all) expect(dist(e.prev, rider)).toBeGreaterThan(fileRelease());
+    }
+    expect(i).toBeLessThan(limit);
+    // The first body stood within the length when the tick began; the bodies behind it did not.
+    expect(dist(all[0]!.prev, rider)).toBeLessThanOrEqual(fileRelease());
+    expect(dist(all[1]!.prev, rider)).toBeGreaterThan(fileRelease());
+    for (const e of all) {
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    expect(formationInPlay(bed.state)).toBe(0);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('lets a file go that comes level with the rider on a row beyond the release length (PICK at l.608)', () => {
+    const bed = bedAt();
+    const stride = hostOf(bed.state, bed.ctx).stride(put(bed, ACOLYTE, 0, clearRow() * 2), fileGait());
+    const all = file(bed, 1, fileMost(), stride * graceTicks(bed) / 2, clearRow());
+    const rider = bed.state.rider.pos;
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    let i = 0;
+    for (; i < graceTicks(bed); i++) {
+      bed.step(1);
+      if (marchingIn(all[0]!) !== 1) break;
+      expect(all[0]!.prev.x).toBeGreaterThan(rider.x);
+    }
+    expect(i).toBeLessThan(graceTicks(bed));
+    expect(all[0]!.prev.x).toBeLessThanOrEqual(rider.x);
+    for (const e of all) {
+      expect(dist(e.prev, rider)).toBeGreaterThan(fileRelease());
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    expect(h.own['out']).toBe('past');
+  });
+
+  it('lets the whole file go when a member is hit, and when a member is killed (l.608)', () => {
+    for (const kill of [false, true]) {
+      const bed = bedAt();
+      const all = file(bed, 1, fileMost(), east(bed), clearRow());
+      bed.step(2);
+      const h = bracketOf(bed.state, 1)!;
+      const hit = all[all.length - 1]!;
+      if (kill) enemies.kill(bed.state, bed.ctx, hit.id, null);
+      else expect(enemies.damage(bed.state, bed.ctx, { enemyId: hit.id, amount: hit.hp / 2, weapon: bed.state.meta.start.loadout.starter, crit: false }).killed).toBe(false);
+      bed.step(1);
+      for (const e of all) {
+        expect(marchingIn(e), String(kill)).toBe(-1);
+        expect(hasWord(e), String(kill)).toBe(false);
+      }
+      expect(h.phase).toBe('spent');
+      expect(h.own['out']).toBe('hit');
+      expect(formationInPlay(bed.state)).toBe(0);
+      // Let go, the bodies that live chase the rider: off the file's row.
+      const row = all[0]!.pos.y;
+      bed.step(graceTicks(bed) * 2);
+      for (const e of all) if (!e.gone) expect(Math.abs(e.pos.y - bed.state.rider.pos.y)).toBeLessThan(Math.abs(row - bed.state.rider.pos.y));
+    }
+  });
+
+  it('knows a hit by the health it saw last: a body mended since is let go by the next hit (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    const e = all[0]!;
+    e.hp = e.maxHp / 2;
+    bed.step(1);
+    e.hp = e.maxHp;
+    bed.step(1);
+    expect(marchingIn(e)).toBe(1);
+    e.hp -= e.maxHp / 4;
+    bed.step(1);
+    for (const o of all) expect(marchingIn(o)).toBe(-1);
+  });
+
+  it('holds the bracket until the last body\'s grace is over, for a file that comes into view body by body (l.606)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), bed.state.view.w / 2, clearRow());
+    const first = all[0]!;
+    const last = all[all.length - 1]!;
+    const limit = bed.ctx.data.stepHz * bed.ctx.data.stepHz;
+    bed.step(2);
+    expect(first.onScreenTick).toBeGreaterThanOrEqual(0);
+    expect(last.onScreenTick).toBeLessThan(0);
+    const h = bracketOf(bed.state, 1)!;
+    expect(h).toBeDefined();
+    let i = 0;
+    for (; i < limit && h.phase !== 'spent'; i++) bed.step(1);
+    expect(i).toBeLessThan(limit);
+    expect(last.onScreenTick).toBeGreaterThan(first.onScreenTick);
+    // Spent by the rule's look on the tick the last body's grace is over.
+    expect(bed.state.clock.tick).toBe(last.onScreenTick + graceTicks(bed));
+    expect(h.own['out']).toBe('faded');
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+  });
+
+  it('marches no body whose word is not whole, and stumbles on none (l.605)', () => {
+    const bed = bedAt();
+    const e = put(bed, ACOLYTE, east(bed), clearRow());
+    e.ai[FILE_KEY] = { id: 1 };
+    bed.step(2);
+    expect(marchingIn(e)).toBe(-1);
+    expect(formationInPlay(bed.state)).toBe(0);
+    expect(Math.abs(e.pos.y - bed.state.rider.pos.y)).toBeLessThan(clearRow());
+  });
+
+  it('lets the whole file go when a member\'s footing is blocked (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    const first = all[0]!;
+    bed.step(2);
+    expect(marchingIn(first)).toBe(1);
+    const h = bracketOf(bed.state, 1)!;
+    bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle(first.pos.x + WEST.x * (first.radius + first.radius), first.pos.y, first.radius / 2) }];
+    for (let i = 0; i < bed.ctx.data.stepHz && marchingIn(first) === 1; i++) bed.step(1);
+    for (const e of all) {
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    expect(h.own['out']).toBe('blocked');
+  });
+
+  it('counts each marching file on the rule\'s cap, and marches no file beyond it (l.605, l.533)', () => {
+    const bed = bedAt();
+    const cap = ruleCap(bed.state, bed.ctx, CAP);
+    const rows = Array.from({ length: cap + 1 }, (_, i) => clearRow() + i * fileGap() * 2);
+    const files = rows.slice(0, cap).map((row, i) => file(bed, i + 1, 1, east(bed), row));
+    bed.step(1);
+    expect(formationInPlay(bed.state)).toBe(cap);
+    const over = file(bed, cap + 1, fileMost(), east(bed), rows[cap]!);
+    bed.step(1);
+    files.forEach((f, i) => expect(marchingIn(f[0]!)).toBe(i + 1));
+    for (const e of over) {
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    expect(formationInPlay(bed.state)).toBe(cap);
+    expect(brackets(bed)).toHaveLength(cap);
+    // A Cantor on an axis of the rider with the cap full of files: once taught, its plain aim (l.609).
+    const cantor = put(bed, CANTOR, -midBolt(), formationMeasures().boltSide / 2);
+    expect(untilTell(bed, cantor, seek(bed))).toBeGreaterThan(0);
+    expect(isAxis(locked(cantor))).toBe(false);
+  });
+
+  it('marches one file at a time while a lesson\'s beat runs, and as many as the cap holds after it (l.605)', () => {
+    for (const lesson of [true, false]) {
+      const bed = bedAt();
+      expect(ruleCap(bed.state, bed.ctx, CAP)).toBeGreaterThan(1);
+      if (lesson) lessonOn(bed);
+      const a = file(bed, 1, fileMost(), east(bed), clearRow());
+      const b = file(bed, 2, fileMost(), east(bed), -clearRow());
+      bed.step(1);
+      for (const e of a) expect(marchingIn(e)).toBe(1);
+      for (const e of b) expect(marchingIn(e), String(lesson)).toBe(lesson ? -1 : 2);
+      expect(formationInPlay(bed.state)).toBe(lesson ? 1 : 2);
+    }
+  });
+
+  it('marches no file of more bodies than the card\'s count, of another body, or off the floor\'s axes (l.605, l.517)', () => {
+    const bed = bedAt();
+    const long = file(bed, 1, fileMost() + 1, east(bed) / 2, clearRow());
+    const cantors = file(bed, 2, 1, east(bed), -clearRow(), WEST, CANTOR);
+    // A file of two kinds of body, and a file of two bearings: neither is a file of the card.
+    const mixed = [...file(bed, 4, 1, east(bed), clearRow() * 3), ...file(bed, 4, 1, east(bed) + fileGap(), clearRow() * 3, WEST, CANTOR)];
+    const north = GRID_AXES.find((a) => a.y < 0)!;
+    const split = [...file(bed, 5, 1, east(bed), -clearRow() * 2), ...file(bed, 5, 1, east(bed) + fileGap(), -clearRow() * 2, north)];
+    const skew = Math.SQRT1_2;
+    const slant = file(bed, 3, 1, east(bed), clearRow() * 2, { x: -skew, y: -skew });
+    bed.step(1);
+    for (const e of [...long, ...cantors, ...slant, ...mixed, ...split]) {
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    expect(formationInPlay(bed.state)).toBe(0);
+    expect(brackets(bed)).toHaveLength(0);
+  });
+
+  it('takes a body that joins a marching file while the count holds, and lets a body beyond it go alone (l.605)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost() - 1, east(bed), clearRow());
+    bed.step(1);
+    const last = all[all.length - 1]!;
+    let row = 0;
+    const join = (name: string = ACOLYTE, bearing: Vec = WEST): Enemy => {
+      row += 1;
+      const e = bed.put(idOf(bed, name), 'regular', { x: last.pos.x - WEST.x * fileGap(), y: last.pos.y + fileGap() * row });
+      e.ai[FILE_KEY] = { id: 1, x: bearing.x, y: bearing.y };
+      return e;
+    };
+    // Another body, and a body of another bearing, are let go alone; the file marches on.
+    const other = join(CANTOR);
+    const turned = join(ACOLYTE, GRID_AXES.find((a) => a.y < 0)!);
+    bed.step(1);
+    for (const e of [other, turned]) {
+      expect(marchingIn(e)).toBe(-1);
+      expect(hasWord(e)).toBe(false);
+    }
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+    const third = join();
+    bed.step(1);
+    expect(marchingIn(third)).toBe(1);
+    const fourth = join();
+    bed.step(1);
+    expect(marchingIn(fourth)).toBe(-1);
+    expect(hasWord(fourth)).toBe(false);
+    for (const e of [...all, third]) expect(marchingIn(e)).toBe(1);
+    expect(formationInPlay(bed.state)).toBe(1);
   });
 });
