@@ -74,8 +74,8 @@ export const allWords = (file: LayoutFile): string[] => [...each(file.elements)]
 export const controls = (file: LayoutFile): Record<string, boolean> =>
   Object.fromEntries([...each(file.elements)].filter((el) => el.control !== undefined).map((el) => [el.control!, el.off !== true]));
 /** The page as the game composes it for a shape. */
-export const composedFor = (file: LayoutFile, shape: (typeof SHAPES)[number]): Composed =>
-  compose(file, shape.lay, { overScene: false, words, nameOf, deviceScale: 1 });
+export const composedFor = (file: LayoutFile, shape: (typeof SHAPES)[number], scroll: Record<string, number> = {}): Composed =>
+  compose(file, shape.lay, { overScene: false, words, nameOf, deviceScale: 1, scroll });
 
 /** The page that stands, laid for a shape. */
 export async function laid(p: Phone, family: Family, pct: number = BASE_PCT): Promise<LayoutFile> {

@@ -4,9 +4,10 @@
 import { describe, expect, it } from 'vitest';
 import { makeHandBed } from '../handbed';
 import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
-import { half, idByName, makeEliteBed, runOut, start } from './bed';
+import { half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 
 const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
+const probeBed = makeEliteBed('Houndmaster');
 
 describe('the elites\' hand', () => {
   it('holds two cards for each of the sixteen named elites, and plays those bodies only', () => {
@@ -208,6 +209,72 @@ describe('the elites\' hand', () => {
     expect(led).toBe(strikes);
     expect(bed.e.pos.x).toBeCloseTo(n('reach_L'));
     expect(past).toBe(false);
+  });
+
+  it('a lash clips at solid masonry: the lane laid ends at the solid, the head stops there, and no ground past it is hurt (l.88)', () => {
+    const heading = 'Chain-Collar Lash, Houndmaster';
+    const n = num(heading);
+    // The rider stands in the near half of the card's range; the solid stands between him and the lane's end.
+    const near = half(n('rangeFrom_L') + half(n('rangeFrom_L') + n('range_L')));
+    const wall = half(near + n('reach_L'));
+    const lay = (): ReturnType<typeof makeEliteBed> => {
+      const bed = makeEliteBed('Houndmaster');
+      bed.rider(near, 0);
+      return bed;
+    };
+    // What the lane's own half width and the rider's reach past a place, and a place past the solid by more.
+    const own = half(n('laneWidth_L')) + probeBed.data.number('rider_hurt_radius_L');
+    expect(n('reach_L')).toBeGreaterThan(wall + own);
+    const past = { x: half(wall + own + n('reach_L')), y: 0 };
+    const run = (bed: ReturnType<typeof makeEliteBed>, at: number): { nearHurt: boolean; pastHurt: boolean; strike: number } => {
+      let nearHurt = false;
+      let pastHurt = false;
+      const seen = runOut(bed, at, () => {
+        if (bed.touched({ x: half(wall), y: 0 })) nearHurt = true;
+        if (bed.touched(past)) pastHurt = true;
+      });
+      return { nearHurt, pastHurt, strike: seen.stages['strike']! };
+    };
+    // No solid: the lane is laid to its whole reach and the place past the wall-to-be is hurt.
+    const open = lay();
+    const atOpen = start(open, heading);
+    expect(open.hazards()[0]!.shape).toMatchObject({ kind: 'capsule', x1: n('reach_L') });
+    expect(run(open, atOpen)).toMatchObject({ nearHurt: true, pastHurt: true });
+    // A solid in the lane at the lock: the mark on the ground ends at it, and so does the strike.
+    const shut = lay();
+    shut.wall = wall;
+    const atShut = start(shut, heading);
+    const laid = shut.hazards()[0]!.shape;
+    expect(laid.kind === 'capsule' ? laid.x1 : NaN).toBeCloseTo(wall);
+    const cut = run(shut, atShut);
+    expect(cut).toMatchObject({ nearHurt: true, pastHurt: false });
+    // A clipped lash is no shorter card.
+    expect(cut.strike).toBe(shut.cards[atShut]!.acts[0]!.strike);
+    // A solid that rises after the lock (the lane was laid whole) stops the head all the same.
+    const late = lay();
+    const atLate = start(late, heading);
+    late.wall = wall;
+    expect(run(late, atLate)).toMatchObject({ nearHurt: true, pastHurt: false });
+  });
+
+  it('a card that asks a clear line of sight begins only while no solid stands between the body and the rider (l.85, l.283)', () => {
+    for (const [name, heading] of [['Houndmaster', 'Chain-Collar Lash, Houndmaster'], ['Sun-Priestess', 'Sunburst Split-Orb, Sun-Priestess']] as const) {
+      const n = num(heading);
+      const bed = makeEliteBed(name);
+      const at = bed.cards.findIndex((c) => c.heading === heading);
+      const bag = bed.bag();
+      bag.cds = bag.cds.map((_, i) => (i === at ? 0 : NEVER));
+      const d = half(n('rangeFrom_L') + n('range_L'));
+      bed.rider(d, 0);
+      bed.wall = half(d);
+      bed.step();
+      expect(bed.bag().card, `${heading}: no card behind a solid`).toBe(-1);
+      expect(bed.hazards().length).toBe(0);
+      bed.wall = null;
+      bed.e.pos = { x: 0, y: 0 };
+      bed.step();
+      expect(bed.bag().card, `${heading}: in sight it begins`).toBe(at);
+    }
   });
 
   it('a root in a rush halts the body where it stands, clears the lane and ends the card into its recovery (l.20)', () => {

@@ -2,17 +2,17 @@
 // 3:06, 3:08 and 3:13 AM MT): at the tick a lord's ring locks the frame asks the field to clear every solid
 // prop of which any part lies inside the ring's outer edge, and on his walk in the ones under his body.
 //
-// The clearing itself is the field's (`FieldModule.clearSolids?`, B 009), which is on no tree this folder can
-// merge yet. So the field here is the fixture's stub with a clearing HANDED IN BY THE TEST (fieldClears,
-// below): what is proved in this file is what the frame asks, when, and what it does with the answer. The
-// test on the real field of every level 10 is in ride-suite.ts and takes the field's own clearing the day it
-// has one.
+// The clearing itself is the field's (contract 3, `FieldModule.clearSolids?`; B 009). The field here is the
+// fixture's stub with a clearing HANDED IN BY THE TEST (fieldClears, below), which writes every call down:
+// what is proved in this file is what the frame asks, when, and what it does with the answer; one test at
+// the end takes the contract's own stub clearing. The test on the real field of every level 10 is in
+// ride-suite.ts, on the field's own clearing.
 //
 // No number of the game is typed: the ring, the band, the bodies and the props are read from the data.
 import { describe, expect, it } from 'vitest';
 import { proseNumber } from '../../../../src/data/index';
 import { solidCircle, solidGap, solidsOf } from '../../../../src/sim/contract/index';
-import type { Solid, State, Vec } from '../../../../src/sim/contract/index';
+import type { Solid, Vec } from '../../../../src/sim/contract/index';
 import { LORD_RING_CLEARS_PROPS } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, events, hazards, kit, lordBody, lordFixture, own, rideTo, tick, until, warn } from './helpers';
 import type { LordFixture } from './helpers';
@@ -25,7 +25,7 @@ interface Call { tick: number; x: number; y: number; r: number; ids: number[] }
  */
 function fieldClears(f: LordFixture): Call[] {
   const calls: Call[] = [];
-  (f.ctx.modules.field as { clearSolids?: (state: State, ctx: unknown, x: number, y: number, r: number) => Solid[] }).clearSolids = (state, _ctx, x, y, r) => {
+  f.ctx.modules.field.clearSolids = (state, _ctx, x, y, r) => {
     const all = state.field.solids ?? [];
     const cleared = all.filter((s) => solidGap(s.shape, x, y) < r).sort((a, b) => a.id - b.id);
     state.field.solids = all.filter((s) => !cleared.includes(s));
@@ -40,7 +40,7 @@ function fieldClears(f: LordFixture): Call[] {
  * clears, so the test takes the call away from this fixture's own copy of the field).
  */
 function fieldClearsNothing(f: LordFixture): void {
-  (f.ctx.modules.field as { clearSolids?: unknown }).clearSolids = undefined;
+  delete f.ctx.modules.field.clearSolids;
 }
 
 /** The ring's outer edge: its radius and the stake and wall band (BALANCE-feel.md l.132), each by its name. */
@@ -179,5 +179,18 @@ describe('LORD 009: the field is cleared when a lord\'s ring locks (addendum 009
     expect(solidsOf(f.state).map((s) => s.id)).toEqual([1, 2]);
     expect(own(f).propsCleared).toBe(0);
     expect(own(f).propsClearedOnWay).toBe(0);
+  });
+
+  it('on the contract\'s own stub field (contract 3): the props the lock cleared carry the lock\'s tick in clearedAt, stay in the field\'s list and are left out of solidsOf', () => {
+    const { f, mid, gate } = warned(1);
+    // Beside the gate line, clear of his walk: one inside the wall, one whole outside the outer edge.
+    const outside = outerOf(f) + prop(f) * 2;
+    f.state.field.solids = [propAt(f, 1, mid, kit(f).ringR / 2, gate + Math.PI / 2), propAt(f, 2, mid, outside, gate + Math.PI / 2)];
+    toLock(f);
+    const at = f.state.clock.tick;
+    expect(own(f).propsCleared).toBe(1);
+    expect(own(f).propsClearedOnWay).toBe(0);
+    expect(f.state.field.solids.map((s) => [s.id, s.clearedAt])).toEqual([[1, at], [2, undefined]]);
+    expect(solidsOf(f.state).map((s) => s.id)).toEqual([2]);
   });
 });

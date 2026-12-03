@@ -316,9 +316,17 @@ function silverFootfall(code: string, heading: string): LordCard {
   const keys = /^(\w+) wind-up keys/.exec(words(heading, 'Keys'));
   if (!between || !keys) throw new Error(`${code} names no keys of its wind-up that her step lies between`);
   const keyCount = countWord(keys[1]!);
-  // PICK (l.632 names the keys her step lies between and no time of a key): the wind-up's keys stand evenly
-  // through the tell, the first on its first tick and the last at the strike; her pace between the two is
-  // even (the ease is the picture's).
+  // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7; the lead's mail of 3:45 AM MT,
+  // C.7): "G7: eased, not an even pace (ENEMIES-lords.md l.632), and the disk is locked at the actual endpoint
+  // before moving (l.630)". Her step is one ease in and out from the earlier key to the later one over the
+  // distance marked: she starts from rest, is fastest midway and comes to rest on the disk's middle.
+  // STAND-IN, two things the rules cannot read by name today (src/data holds neither; asked of the lead):
+  // the keys' times and the curve. game-plan/ENEMIES-animation.md l.47 to l.48 put the last key at a share of
+  // the tell and the others evenly before it, and l.49 names the picture's curve between keys. Until the data
+  // names them the keys stand evenly through the whole tell, the first on its first tick and the last at the
+  // strike, and the curve is the plain cubic that starts and ends at rest (arithmetic alone, no number of the
+  // game). LORD 7 rev 1 said "no line names a key's time"; that was wrong, l.47 to l.48 do.
+  const ease = (s: number): number => s * s * (3 - 2 * s);
   const stepFrom = (ordinal(between[1]!) - 1) / (keyCount - 1);
   const stepTo = (ordinal(between[2]!) - 1) / (keyCount - 1);
   /** Her copies' places beside a point of her path. */
@@ -357,12 +365,16 @@ function silverFootfall(code: string, heading: string): LordCard {
     tend(c) {
       // She goes the path between the two keys of the wind-up (l.632) and stands at its end from the later
       // one on: "Lock ... before moving" (l.630), "real heel reaches the endpoint; foot rises over disk"
-      // (l.632), "no teleport" (l.637).
+      // (l.632), "no teleport" (l.637). Nothing stops her short of the disk: the wall and the locked rider's
+      // body were counted before the disk was locked (tell), a tell holds no stun (frame.ts, frozen), and a
+      // rider who rides into her path after the lock does not stop her (the soft shove that parts the two is
+      // l.28's and addendum 008's, not this card's). A Rise again or her death in the step ends the card: the
+      // disk goes with it and she stands where it caught her.
       const from = c.own.mem['from'] as number;
       const strikeAt = c.own.mem['strikeAt'] as number;
       const travel = c.own.mem['travel'] as number;
       const told = (c.state.clock.tick - from + 1) / Math.max(1, strikeAt - from);
-      const share = Math.max(0, Math.min(1, (told - stepFrom) / (stepTo - stepFrom)));
+      const share = ease(Math.max(0, Math.min(1, (told - stepFrom) / (stepTo - stepFrom))));
       const at = along({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }, c.own.aim, travel * share);
       c.body.pos.x = at.x;
       c.body.pos.y = at.y;

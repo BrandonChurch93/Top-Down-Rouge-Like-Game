@@ -1,7 +1,7 @@
 // The data reader: the type of ctx.data and the one function that builds it from src/data/. Thin: a module
 // may also call the typed access of src/data/index.ts itself.
 import {
-  DATA_SET_HASH, PLAN_COMMIT, bossCards, catalogue, enemyCards, enemyCardsByBehaviour, firstRun, fusions, levels,
+  DATA_SET_HASH, PLAN_COMMIT, bossCards, catalogue, eliteTimesS, enemyCards, enemyCardsByBehaviour, firstRun, fusions, levels,
   rosters, settingColumns, settingFlag, settingNumber, settingNumbers, settingWord, settings, strings, weapons,
 } from '../../data/index';
 import type { Fight, LandLevel, SettingName } from '../../data/index';
@@ -30,10 +30,19 @@ export interface LevelData {
   level: number;
   /** The land's code ("LA1"). */
   landCode: string;
-  /** The length of the wave clock, in seconds. */
+  /**
+   * The length of the wave clock, in seconds: the Length of the level's own card where it writes one, else
+   * lord_level_length_s on the level a lord fights on and level_length_s on every other (contract 3A).
+   */
   lengthS: number;
   fights: LevelFight[];
-  /** The elite slots' times on the wave clock, in seconds. */
+  /**
+   * The elite slots' times on the wave clock, in seconds: the row of elite_times_s for the level's number in
+   * its land (game-plan/BALANCE.md l.313 to l.317 and l.927; eliteTimesS of src/data), the same in every land.
+   * Contract 3A (the lead's order of Dec 3, 2026, 3:59 AM MT): no longer the Elites cell of the level's own
+   * card, which only land 1's levels 1, 3 and 10 carry as clocks ("as level 3" on the others, none in lands 2
+   * to 8), so 77 of the 80 levels held no time.
+   */
   eliteTimesS: number[];
   /** The quarter marks on the wave clock, in seconds (quarter_bonus_marks). */
   quarterMarksS: number[];
@@ -110,8 +119,14 @@ function levelData(id: LevelId): LevelData {
   const row = land?.levels.find((l) => l.level === ref.level);
   if (!land || !row) throw new Error(`The data holds no level ${id}`);
   const length = row.columns?.['Length'];
-  const lengthS = length && typeof length.value === 'number' ? length.value * S_PER_MIN : settingNumber('level_length_s');
-  const elites = row.columns?.['Elites']?.value;
+  // Contract 3A: a card that writes no Length (every card of lands 2 to 8) takes the plan's two settings
+  // (game-plan/BALANCE.md l.924, "Length of levels 1 to 9"; l.925, "Length of level 10"): the level a lord
+  // fights on is the lord's level. Before, such a level 10 was as long as a level 1, so its lord came after
+  // its end and its last elite times lay past it.
+  const lordLevel = row.fights.some((f) => f.lord === true);
+  const lengthS = length && typeof length.value === 'number'
+    ? length.value * S_PER_MIN
+    : settingNumber(lordLevel ? 'lord_level_length_s' : 'level_length_s');
   const fights = row.fights.filter((f): f is Fight & { at_s: number } => typeof f.at_s === 'number');
   return {
     id,
@@ -120,7 +135,7 @@ function levelData(id: LevelId): LevelData {
     landCode: land.code ?? `LA${ref.land}`,
     lengthS,
     fights: fights.map((f, i) => ({ atS: f.at_s, card: f.cardName ?? f.who, last: i === fights.length - 1, row: f })),
-    eliteTimesS: Array.isArray(elites) ? elites.filter((x): x is number => typeof x === 'number') : [],
+    eliteTimesS: eliteTimesS(ref.level),
     quarterMarksS: quarterMarksS(lengthS),
     row,
   };
