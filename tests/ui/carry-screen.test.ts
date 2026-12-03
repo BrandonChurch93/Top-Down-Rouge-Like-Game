@@ -13,6 +13,9 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const list = carry as unknown as { families: string[]; textSizes: number[] };
 const lists: { screen: string; source: string; moments: string[]; files: Record<string, { sha256: string; bytes: number }> }[] = screenLists();
 
+/** The time the whole comparison may take, in ms: every layout of every carried screen is read from git. A test's patience, not a number of the game. */
+const CHECK_MS = 120_000;
+
 describe('a screen carried by its folder alone', () => {
   it('a layout\'s name tells its moment, for each family and each text size; another name tells none', () => {
     const [first, ...larger] = list.textSizes;
@@ -40,5 +43,5 @@ describe('a screen carried by its folder alone', () => {
     const out = execFileSync('node', ['src/ui/carry-screen.mjs', ...lists.map((l) => l.screen), '--check'], { cwd: root }).toString();
     for (const l of lists) expect(out).toContain(`carry-screen: ${l.screen}: `);
     for (const line of out.split('\n').filter((l) => l !== '')) expect(line).toMatch(/; 0 copies differ$/);
-  });
+  }, CHECK_MS);
 });

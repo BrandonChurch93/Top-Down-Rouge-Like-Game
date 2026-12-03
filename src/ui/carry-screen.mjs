@@ -21,7 +21,10 @@ const SOURCE = 'research/round7/compose/layouts';
 const LISTS = join(here, 'carry');
 const shared = JSON.parse(readFileSync(join(here, 'layouts', 'CARRY.json'), 'utf8'));
 const sum = (buf) => createHash('sha256').update(buf).digest('hex');
-const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: 1 << 28 });
+/** The most bytes one answer of git may hold: a tool's limit, far over any screen's layouts. */
+const BATCH_BYTES = 1 << 28;
+const LINE_FEED = '\n'.charCodeAt(0);
+const git = (args) => execFileSync('git', args, { cwd: root, maxBuffer: BATCH_BYTES });
 
 /** The tails a layout's name may end on: a family, then a text size past the first. */
 const TAILS = shared.families.flatMap((family) => shared.textSizes.map((size) => ({ family, size, tail: `_${family}${size === shared.textSizes[0] ? '' : `_t${size}`}.json` })));
@@ -53,7 +56,25 @@ function sourceOf(screen) {
   const folder = `${SOURCE}/${screen}`;
   if (existsSync(join(root, folder))) return { names: readdirSync(join(root, folder)).sort(), read: (name) => readFileSync(join(root, folder, name)) };
   const names = git(['ls-tree', '--name-only', 'HEAD', `${folder}/`]).toString().split('\n').filter((line) => line !== '').map((line) => line.slice(folder.length + 1)).sort();
-  return { names, read: (name) => git(['cat-file', 'blob', `HEAD:${folder}/${name}`]) };
+  // One git for the whole folder, not one a file: a screen of some hundred layouts is read in a moment.
+  let held = null;
+  const all = () => {
+    if (held !== null) return held;
+    held = new Map();
+    const out = execFileSync('git', ['cat-file', '--batch'], { cwd: root, maxBuffer: BATCH_BYTES, input: names.map((name) => `HEAD:${folder}/${name}\n`).join('') });
+    let at = 0;
+    for (const name of names) {
+      // Each answer: "<id> blob <bytes>", a line feed, the bytes, a line feed.
+      const end = out.indexOf(LINE_FEED, at);
+      const head = out.subarray(at, end).toString().split(' ');
+      if (head[1] !== 'blob') throw new Error(`carry-screen: git did not give ${folder}/${name} (${head.join(' ')}).`);
+      const size = Number(head[2]);
+      held.set(name, out.subarray(end + 1, end + 1 + size));
+      at = end + 1 + size + 1;
+    }
+    return held;
+  };
+  return { names, read: (name) => all().get(name) };
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
