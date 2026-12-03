@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:14 AM MT, Dec 3: FLOOR LAND (the ground's painter answers for land 1 alone); holds main 1f6cef3
+
+F's fault (mail of 4:02 AM MT, SCENE 17 of agent/scene 5a7c428f, not on main) and the lead's order of 4:06 AM MT: from SCENE 17 on the ground's item carries the code of the land its level lies in as its look ('LA1' to 'LA8'; '' where no level stands behind it), and the scene drops a land's stand-in ground when a painter answers for that code. The floor was named for every ground (`ANY`), so LA1's painted ground would have lain under LA2 to LA8.
+
+- `src/world/floors/index.ts`: `LANDS` = 'LA1' and ''. `paintFloors()`, `registerFloors()` and `unregisterFloors()` name the ground's painter for these two looks and no other. '' stays: it is the look of the ground on main today (before SCENE 17) and of a ground with no level behind it.
+- `tests/world/floors/floor.test.ts`: the painter is found for 'LA1' and '', and for none of 'LA2' to 'LA8'.
+- No picture, no take, no pick. No new call for Q1: `paintFloors()` as before.
+
+MEASURED on this tree: `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (4:07 to 4:14 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files.
+
 ## 4:05 AM MT, Dec 3: GEMS (the three gems retaken to PA3 by the manager's ruling; the chests open; the keg retaken); holds main 1f6cef3
 
 The gems are built as HIS RULING, not as a pick: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT (the lead's mail of 3:45 AM MT, point C.2): ruled against red; all three tiers are PA3's, small a slim cyan shard, middle a broad violet diamond, large three emerald peaks on one base, each in PA3's own shape; the breaks stay BALANCE.md l.351's numbers; the dark edge of l.352 on each. The open chest and the keg are the lead's order of 3:26 AM MT.
