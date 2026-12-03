@@ -2,6 +2,52 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:50 AM MT)
+
+Rev 360a8300, one commit on 5c12da87. First of the NOT DONE of the d8477104 mail, by the lead's word of 7:39 AM
+MT. MANIFEST.json not moved. Files: src/ui/binders/codex_bestiary.ts, tests/ui/binders/codex_bestiary.test.ts,
+tests/ui/binders/codex_owed.json.
+
+- What was missing: a lord shown on the composed lord's page (Vane's) kept his phases' pictures and count and
+  lost every attack's name (`lacks`: "no phase attacks in src/data"; seven lords held by name as holes).
+- The data now holds it: `lordFightOfLand(land)` of src/data/index (each phase's loop of cards, each phase's
+  entry card, the fallback, the signature, the card that calls the helpers), and the catalogue's
+  'Bestiary / Attacks' names every card of a body by its `Card`.
+- PICK (game-plan/SCREENS-menus.md l.246: "all three ... phases on each lord's entry, with the visible change
+  and a new attack, from its own card"; l.264, Vane written out: Gate Sweep / Pike Wall / Banner Reversal and
+  Last Gate; which card is "a new attack" where a phase brings several is not written): `phaseCards(id)`: a
+  phase names the first card it brings that no earlier phase brought (its entry card, then its loop in order),
+  the fallback and the helpers' call card aside; and the signature, in the phase whose loop holds it. MEASURED:
+  for Vane the rule gives the plan's own line, and the four composed files' own words (a test holds it).
+- MEASURED, the rule's lines (card codes in brackets), printed from the built binder:
+  - Castellan Vane: Gate Sweep (V1) / Pike Wall (V3) / Banner Reversal + Last Gate (V5, V4)
+  - The Horned Warden: Root Snare (W3) / Cut Down the Trail (W5) / Crown in the Oak (W6)
+  - The Drowned Baron: Anchor Fall (B1) / Undertow Mooring (B4) / Empty Basin + The Toll Returns (B6, B5)
+  - Pharaoh of Dust: Twin Pillar Sight (D1) / Beneath the Crown (D3) / Crossed Horizons + Pillars of the Last Door (D5, D7)
+  - The Winter Sovereign: Boreal Sweep (F1) / Glacier Draws In (F3) / Glass Faults + Crown of Rime (F5, F7)
+  - The Ashen Monarch: Furnace Lance (A1) / Hung Chain (A6) / Ember Litany + Last Draught (A5, A7)
+  - The Gloaming Queen: Thorn Courtesy (G1) / Thorn Through Glass (G6) / Silver Footfall + Last Court (G7, G8)
+  - The Dawn Archon: Justiciar Point (R1) / Marble Sentence (R4) / A Terrace Apart + First Light (R8, R6)
+  The Warden's third phase brings nothing new but his signature: one line, where the others have two.
+- The room: the file marks the first of phase III's two lines `own_words` (it takes the lines of its own
+  words). Built so: `settlePhases` gives a line the height of its own words, the line under it begins where
+  it ends, and the last ends where the file ended it; only where the last has no room for its words does the
+  rule of own words grow it and the tile (the lines are in `isOwn`). A phase of one attack on a tile composed
+  for two (the Warden's third) stands on the boxes of a tile of the page composed for one (the lead's ruling
+  of 1:37 AM MT: the composed boxes of its kind). MEASURED: on all twelve lord files and all eight lords no
+  phase line fails `judge`, and no tile grew in the eight files I printed (computer, iPad, both phones, at
+  1 and 1.5); the files at 1.25 I did not print, the fit test covers them.
+- Tests: the holes list is gone (`lacks` removed, no body's page lacks a thing of the data now);
+  `codex_bestiary_phases_picked` holds the seven lords' cards by name (21 lines) until the pick is answered;
+  a new test holds Vane's composed lines to the rule and, for every lord, three phases, each with an attack,
+  none twice, each a name of his own catalogue cards.
+- MEASURED on this tree, 7:45 to 7:47 AM MT: quick list (tests/ui tests/app tests/packs engine-math no-clock)
+  100 files passed; 1,255 tests: 1,254 passed, 0 failed, 1 skipped; tsc --noEmit clean; npm run build exit 0,
+  dist 2,612 files, 68,603,548 bytes; npm run hostcheck -- --no-build exit 0 (PASS). Whole npm test not run.
+- NOT DONE: no still of a lord's page (the door reaches none; the lead's ruling of 6:34 AM MT: wait for the
+  save wiring). QUESTION for the lead, with my pick: one new attack a phase (as the plan's Vane line), or
+  every card a phase brings? My pick: one, as built; the composed tile holds one line (two in phase III).
+
 ## HOSTCHECK's two faults cured: the kit's register named by no path from the root (Dec 3, 2026, 7:39 AM MT)
 
 By the lead's order of 7:36 AM MT. Rev 2b32fe11, one commit on d8477104 (which holds main 7fcf9876). MANIFEST.json
