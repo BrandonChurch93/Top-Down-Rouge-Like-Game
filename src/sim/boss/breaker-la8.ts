@@ -24,7 +24,7 @@
 // ring and the Titan's line; as the Smash ends it has the field lay the drum for its time (the contract's
 // field.raise: a solid that blocks and never hurts); tick by tick it shows the roll line, takes the knight's
 // push, rolls the drum and breaks it; a drum that broke on the Titan stuns it on the first tick the frame
-// asks (a tell: `stunned`, the tell's marks cleared; a rest or a closed recovery: `earned`).
+// asks (`stunned`): the tick it broke, or, where it broke in a strike, the tick after the strike's last.
 //
 // The lying drum is the field's barrier; the rolling drum and the roll line are neutral: nothing of the three
 // is a hazard and nothing of them hurts. The picture reads them from this signature's state
@@ -259,16 +259,14 @@ export function looseDrum(): BreakerSignature {
           else lies(state, ctx, own, drum);
         }
       },
-      // PICK (l.57 "knocked off balance for `titan.drum_stagger_open_s` = 1.8 s, open ... any of its marks not
-      // yet live are cleared (the shared interrupt rule)"; ENEMIES-bosses.md l.161 "marks already striking
-      // finish"; neither names a drum that strikes a Titan in a strike, in a Wall Stun or already open): the
-      // stagger begins on the first tick of a tell, a rest or a closed recovery at or after the hit. In a
-      // tell the attack is cleared with its marks and its place in the loop is used up; the rest after the
-      // stagger is not taken, as after every opening the rider earned. To undo: breaker.ts, `stunned`.
+      // The stagger (l.57 "knocked off balance for `titan.drum_stagger_open_s` = 1.8 s, open ... any of its
+      // marks not yet live are cleared (the shared interrupt rule)"; ENEMIES-bosses.md l.161 "marks already
+      // striking finish"), as the manager ruled it on Dec 3, 2026 (BUILD-31, item 6 c): "the stagger begins
+      // on the hit's tick, or on the tick after a live strike's last. If the Titan is open then, or an
+      // opening would begin then, it is open until the later of the two ends; the times are not added. It
+      // clears the marks not yet live on that tick (l.57) and no tell that begins later." The frame plays
+      // it so (index.ts, stuns); this signature answers once for each drum that broke on the Titan.
       stunned(_state, ctx, fight) {
-        return stagger(ctx, fight);
-      },
-      earned(_state, ctx, fight) {
         return stagger(ctx, fight);
       },
       low(fight) {

@@ -122,6 +122,12 @@ export type BossOwn = {
   /** The ticks a signature added to the recovery of the attack now playing (BreakerSeams.recovering); 0 with none. */
   longer: number;
   /**
+   * The open phase a signature's stun was laid over (stuns): the phase and the tick it ends, moved on with
+   * `until` by a freeze that holds it. That phase goes on, or ends as itself, when the stun is over. Null
+   * with none.
+   */
+  under: { phase: BossPhase; until: Tick } | null;
+  /**
    * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
    * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
    * is fight.ring. ringShown is the spot of this tick, for the scene. ringShownOff is what the camera reads:
@@ -2074,6 +2080,7 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   own.until += 1;
   own.from += 1;
   own.since += 1;
+  if (own.under !== null) own.under.until += 1;
   if (fight.open) fight.openUntil += 1;
   return true;
 }
@@ -2225,22 +2232,62 @@ function earns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
 }
 
 /**
- * A tell of the Breaker, tick by tick: the land's signature may stun it (breaker.ts, BreakerSeams.stunned;
- * land 8: Loose Drum, breaker-la8.ts). The shared rule on interrupts (ENEMIES-bosses.md l.161): "if the boss
- * is stunned ... its marks not yet live are cleared; marks already striking finish". The mark of the tell is
- * spent, and the Breaker stands open as after an opening the rider earned; the loop goes on from the attack's
- * place, its rest used up. Gives true when it was stunned.
+ * The land's signature is asked whether it stuns the Breaker now (breaker.ts, BreakerSeams.stunned; land 8:
+ * Loose Drum, breaker-la8.ts). The signature answers once for each stun: who asks takes it.
+ */
+function stunOf(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { sign: BreakerSignature; openS: number } | null {
+  const sign = signOf(state);
+  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
+  return sign === null || got === null ? null : { sign, openS: got.openS };
+}
+
+/**
+ * A stun of the Breaker by its land's signature, asked on every tick that is not a strike's, after the
+ * tick's own turn of the loop: so a mark that goes live on this tick is live, and its strike is played out
+ * (ENEMIES-bosses.md l.161 "marks already striking finish"; l.164 "A mark and its strike never come apart");
+ * the stun that waited is taken on the tick after the strike's last. The manager's ruling of Dec 3, 2026
+ * (BUILD-31, item 6 c): "the stagger begins on the hit's tick, or on the tick after a live strike's last. If
+ * the Titan is open then, or an opening would begin then, it is open until the later of the two ends; the
+ * times are not added. It clears the marks not yet live on that tick (l.57) and no tell that begins later."
+ *  - In a tell: the tell's marks are spent, the attack is not played, and the Breaker stands open in its
+ *    place; the loop goes on from the attack's place, its rest used up.
+ *  - In a rest or a recovery that is not open: it stands open in place of the rest, as after an opening the
+ *    rider earned (`earns`).
+ *  - Open (the loop's opening, an open recovery, a Wall Stun, the first tick of each included): the stun is
+ *    laid over that opening. It stays open to the later of the two ends, and the opening it was laid over
+ *    ends as itself (nextPhase, 'earned'): no place of the loop is used up and no tell is cleared.
+ *  - Open by a stun already (`earned`): that one runs to the later of the two ends.
+ * Gives true when it was stunned.
+ * PICK (the ruling names how long it is open and no pose; LA8-dawnreach-terrace.md l.60 "4, it plants its
+ * feet with a grinding thud (the stagger ends)"): a stun laid over an opening shows the stun's own pose for
+ * the stun's own seconds, and the rest of a longer opening shows that opening's pose again. To undo: keep
+ * the phase and move its end, in place of `under`.
  */
 function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   const own = bossOwn(fight);
-  const sign = signOf(state);
-  const got = sign?.seams.stunned?.(state, ctx, fight, boss) ?? null;
-  if (sign === null || got === null) return false;
-  for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
-  own.hazard = -1;
-  own.pieces = [];
-  own.lee = null;
-  openBy(state, ctx, fight, sign, got.openS);
+  if (own.phase === 'entry' || own.phase === 'strike' || own.phase === 'sign') return false;
+  const got = stunOf(state, ctx, fight, boss);
+  if (got === null) return false;
+  if (fight.open) {
+    const end = state.clock.tick + ctx.ticks(got.openS);
+    if (own.phase === 'earned') {
+      own.until = Math.max(own.until, end);
+    } else {
+      own.under = { phase: own.phase, until: own.until };
+      own.phase = 'earned';
+      own.until = end;
+    }
+    own.sign = got.sign.name;
+    fight.openUntil = Math.max(fight.openUntil, end);
+    return true;
+  }
+  if (own.phase === 'tell') {
+    for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
+    own.hazard = -1;
+    own.pieces = [];
+    own.lee = null;
+  }
+  openBy(state, ctx, fight, got.sign, got.openS);
   return true;
 }
 
@@ -2339,7 +2386,16 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         return;
       }
       // The first run of a Twin Charge stopped short of the wall: the second lane appears at once (l.292).
-      if (own.attack === 'twin' && own.run === 0) return secondRun(state, ctx, fight, boss);
+      if (own.attack === 'twin' && own.run === 0) {
+        // PICK (the manager's ruling of Dec 3, 2026, BUILD-31 item 6 c, "the stagger begins ... on the tick
+        // after a live strike's last ... It clears the marks not yet live on that tick" names no second run,
+        // whose lane would be told on that tick; ENEMIES-bosses.md l.296 has a Wall Stun after the first run
+        // cancel the second "before its lane shows"): a stun that waited out the first run begins here, the
+        // second run is not told, and the loop goes on as after the Twin Charge. To undo: these two lines.
+        const got = own.kind === 'breaker' ? stunOf(state, ctx, fight, boss) : null;
+        if (got !== null) return openBy(state, ctx, fight, got.sign, got.openS);
+        return secondRun(state, ctx, fight, boss);
+      }
       // A lunge of a Pounce Chain landed and a further lane is told: it crouches till that lane's tell is
       // over (card G2, l.641 "Between lunges it lands and crouches for 0.15 s"), turned along it.
       const next = own.attack === 'pounce' ? own.chain[own.run + 1] : undefined;
@@ -2405,9 +2461,24 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     case 'wallStun':
       setOpen(state, ctx, fight, false, tick);
       return afterAttack(state, ctx, fight, boss, true);
-    case 'earned':
-      setOpen(state, ctx, fight, false, tick);
+    case 'earned': {
       own.sign = '';
+      const under = own.under;
+      own.under = null;
+      if (under !== null) {
+        // A stun that was laid over an opening is over (stuns): that opening goes on to its own end, or,
+        // that end passed, ends on this tick as itself, so that what followed it follows.
+        // PICK (the manager's ruling of Dec 3, 2026, BUILD-31 item 6 c, names how long the Titan is open
+        // and nothing of the loop; breaker.ts, `earned`, uses the rest up for an opening earned in a rest
+        // or a closed recovery): a stun laid over an open recovery (card B2, the Overhead Smash) leaves the
+        // rest after it in the loop, as one laid over the loop's opening leaves the next loop's first tell.
+        // To undo: end a recovery here by afterAttack with the rest skipped.
+        own.phase = under.phase;
+        own.until = under.until;
+        if (own.until > tick) return;
+        return nextPhase(state, ctx, fight, boss);
+      }
+      setOpen(state, ctx, fight, false, tick);
       // "The rest is used up, so the next attack's tell starts as the opening ends."
       // PICK (the same card): a trip in the recovery of the loop's last attack is followed by the loop's own
       // opening, as the loop has no rest there to use up.
@@ -2415,6 +2486,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // manager's ruling on l.145 gives a rest in an attack's place a second rest after it): a trip in the
       // rest that took an attack's place uses the loop's own rest up, as a trip in a recovery does.
       return afterAttack(state, ctx, fight, boss, true);
+    }
     case 'rest':
       if (own.attack === '' && own.step >= FIRST_STEP) {
         // The rest that took an attack's place is over (l.145; restInstead): the loop goes on as after that
@@ -2464,6 +2536,9 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
   if (frozen(state, fight, boss)) {
+    // A stun begins on a held tick too (stuns: "on the hit's tick"); the Freeze holds it from the next, as
+    // it holds every opening.
+    if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
     boss.vel.x = 0;
     boss.vel.y = 0;
     return;
@@ -2473,6 +2548,8 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
 
   // A Pounce Chain tells its later lanes while the first is told and while it lunges and crouches.
   if (own.attack === 'pounce' && (own.phase === 'tell' || own.phase === 'strike' || own.phase === 'crouch')) showNextLane(state, ctx, fight, boss);
+
+  if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
 
   switch (own.phase) {
     case 'approach':
@@ -2488,9 +2565,6 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
       break;
     case 'sign':
       signOf(state)?.seams.beat?.(state, ctx, fight, boss);
-      break;
-    case 'tell':
-      if (own.kind === 'breaker') stuns(state, ctx, fight, boss);
       break;
     case 'strike': {
       const hazard = hazardOf(state, own);
@@ -2914,6 +2988,7 @@ export const boss: BossModule = {
       since: tick,
       shown: '',
       longer: 0,
+      under: null,
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
       ringShownOff: { x: spot.x - state.rider.pos.x, y: spot.y - state.rider.pos.y },
@@ -3037,6 +3112,7 @@ export const boss: BossModule = {
     own.endRing = -1;
     own.rose = true;
     own.sign = '';
+    own.under = null;
     if (own.kind === 'breaker') signOf(state)?.seams.rose?.(state, ctx, fight, body);
     body.vel.x = 0;
     body.vel.y = 0;
