@@ -13,12 +13,123 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers`, `called` |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
 `flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
-`caltrop|flick|cart|gore`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
+`caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## MARKSMAN r1: the Marksman, M1 to M4 (Dec 3, 2026, 3:27 AM MT)
+
+Code rev 7c8ded3 (holds main fa0ae7a1, T22). Files: `src/sim/boss/marksman.ts`,
+`tests/sim/boss/marksman.test.ts` (39 tests: 38 pass, 1 todo). Nothing else of the tree is touched.
+The rev carries STANDARD r1 too (cd02eaf's code, unchanged), now on fa0ae7a1.
+
+### MEASURED (3:18 to 3:25 AM MT, on 7c8ded3, which holds main fa0ae7a1)
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), whole, exit 0: 240 files, 239 passed, 0 failed, 1 skipped; 3,399 tests, 3,341 passed, 0 failed, 50 skipped, 8 todo.
+- `npm run build`, exit 0: dist/ holds 702 files, 14,877,482 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sim/boss` (3:17 AM MT, the same tree): 27 files, 384 passed, 0 failed, 10 skipped, 8 todo.
+- `tests/sim/boss/marksman.test.ts`: 39 tests, 38 passed, 1 todo (the Graze clock the Marksman shares with every boss, which the frame owns).
+- `npx tsc --noEmit` exit 0; `npm run mathcheck`: the same bits.
+- The STANDARD r1 code (cd02eaf) is unchanged in this rev: 7c8ded3 is that code and the Marksman on fa0ae7a1.
+
+### What it holds
+
+- The loop (ENEMIES-bosses.md l.308): Fan Volley, rest, Tracking Burst, rest, Fan Volley, opening (the
+  Reload, open for `boss_opening_s`); the stronger form plays the Bolt Wall between the Tracking Burst and
+  the second Fan Volley (l.346). The first loop's tells are longer by `boss_first_loop_extra_tell_s`.
+- M1 Fan Volley: the card's count of Bolt lines (five) in the card's angle, the fan's middle on the rider,
+  from the bow to the ring wall, each a capsule of the card's width, class Hit, spent by its first landed
+  hit; locked together, one way-out check on all five (l.320); tell `marksman.fan.tell_s`; strike and
+  recovery the card's.
+- M2 Tracking Burst, the plain attack (l.145): the card's count of single lines `marksman.burst.gap_s`
+  apart, each aimed where the rider is when it shows, each with its own way-out check, each fired
+  `marksman.burst.tell_s` after it shows, each on its own clock. A later line with no way out cancels
+  itself and those after it, and the recovery starts when the lines that locked have flown (l.158). With no
+  way out of its first line: the rest.
+- M3 Fall Back, the trigger: asked when a rest would begin and on every tick of a rest, at most once a loop;
+  the card's count of Landing rings (four) of the card's radius, the first on its feet, the others the
+  card's spacing apart toward the rider, class Graze, lying for the card's `for_s`; it leaps the card's
+  length in the card's `in_s` straight away from the rider, the spot moved along the wall to stay the card's
+  length inside it; after the card's recovery the loop's next attack follows with no rest (l.339).
+- M4 Bolt Wall (stronger form): `marksman.wall.slots` slots across `marksman.wall.fan_deg`, the rider's slot
+  (the card's "slot 6") on the rider, the card's two slots empty `marksman.wall.gap_lines_over` lines over;
+  the gap to his left as the bow sees him in the fight's first loop and every odd one, to his right in even
+  ones (the contract's `CLOCKWISE`); nearer than the card's 4.17 L the lines beyond the gap swing outward
+  until the gap is `marksman.wall.gap_L` clear at his distance, no farther than the fit at
+  `marksman.wall.gap_fit_min_range_L`; with no way out the gap is tried on the other side, then one line
+  over on each side, then the Tracking Burst is played (l.349); open for the card's recovery (l.351).
+- A bolt in its strike is the piece of its line it flies through on the tick (l.156 "a shot covers its whole
+  line in the card's strike time"), as the Runner's knives.
+- How it moves (l.304): in its rests and in the leap only. Nearer than `marksman.keep_L` it backs off at Run
+  (role.ts `fleeStep`), no farther than the kept length; else it circles sideways at Walk, along the wall
+  where the wall is in its way, turning about when the wall stops it. It never closes in.
+- Freeze (LR67): holds its rest, its recovery and its opening, each longer by the hold; no tell, no strike.
+  Rise again (LR34): its marks are spent, an opening closes, it rests the seconds given, the loop starts
+  again with plain tells. Helpers: none (`bossHelperCap('Marksman')`); a signature's helpers come under it.
+- Addenda 007 and 008: the role lays no rest and no attack that pins the knight; it shoves nothing. Every
+  mark goes through the frame's shared `wayOut` (lines, rings, a signature's marks with them).
+
+### MarksmanSeams (for the eight signatures; SIGNS A lands 2 to 5, SIGNS B lands 6 to 8)
+
+| Seam | When | Answer |
+| --- | --- | --- |
+| `before(attack)` | an attack of the loop would begin (`fan`, `burst`, `wall`), and again after a stand it answered | `{ at, openS }`: it walks there and stands, open while `openS` > 0, then the attack is asked for again; `{ skip: true }`: the attack is left out; null |
+| `lines(attack, nth, lines)` | lines would lock, before their check (the five, each line of a burst, the ten) | `{ lines, also?, delayS? }`: the lines in the kit's place, marks that lock and strike with them (class null: neutral, no hazard), a delay a line after the tell's end; null |
+| `locked(attack, nth, lines)` | lines passed their check and locked | told |
+| `flown(bolt)` | a line's strike is over (`hit`: it landed) | `Ground` laid beside the loop (its own tell and life, checked), or null |
+| `staggers()` | every tick but the first, an opening, a beat or stand, the leap | `{ openS }`: lines and rings not yet live are cleared, lines in flight finish (l.160), it stands open, what follows the attack follows |
+| `recovers(attack)` | an attack's recovery would begin (`fan`, `burst`, `wall`, `fallback`) | `{ openS }`: it stands open in the recovery's place; null |
+| `retreatL()` | a Fall Back locks | the leap's length in the card's place |
+| `leaps(leap)` | a Fall Back has locked | told `{ from, to, rings, tellS }` |
+
+Which land needs which, as I read the eight cards: LA1 Crank Wind `staggers`; LA2 Thorn Stakes `locked`,
+`flown`, `recovers`; LA3 Acid Backwash `flown` (ground), `retreatL`, `leaps`, `recovers`, `lines.delayS`;
+LA4 Sun-Mirror `lines`, `staggers`; LA5 Ricochet `flown`, `staggers`; LA6 Slag Groove `lines` (+`also`),
+`recovers`; LA7 `leaps`, `staggers`, `lines`; LA8 Fixed Angles `before`, `lines`. STATED from the cards, not
+built: no signature of the Marksman is in this rev.
+
+### PICKS (10, all in `src/sim/boss/marksman.ts`, each with its plan line in its comment)
+
+1. l.153: the body card names no weapon point yet; the bolts leave the edge of its body on its line of aim.
+2. l.315: "a fan of 40 degrees aimed at the rider": the angle is the whole fan, its middle on the rider.
+3. l.349: the two lines beyond the gap swing by one angle and keep their spacing.
+4. l.349: "to his left as the bow sees him": the bow's own left hand as it faces the rider; the loops are
+   counted from one, so the fight's first loop is an odd one.
+5. l.336: the landing spot near the wall is the place the card's length inside the wall that is the leap's
+   length from the Marksman, on the side of the spot straight away (the leap keeps its length and time).
+6. l.144: a Fall Back with no way out of its rings is not played, the rest is, and it is not tried again in
+   that rest.
+7. l.314: a Fan Volley whose When does not hold (the rider nearer than 2.5 L) gives way to the Tracking Burst.
+8. l.304: it moves in its rests and in the leap only (l.152, l.135, l.316, l.310).
+9. l.304: the side of the circling is kept in its bag; along the wall where the wall is in its way.
+10. l.308: the trigger is asked when a rest would begin and on every tick of a rest.
+
+### WAITS (marked in the file's head)
+
+- The weapon point of the body card (PICK 1 stands in).
+- Lingering ground's one shared clock (l.157, l.338 "at most once a second"): a test marked todo; the
+  caltrops are hazards that stay.
+- A solid on a bolt's line or on the leap's way (l.154): the role clips at the ring wall only.
+- A line that is no straight one (LA7's arc): a line is one or several capsules.
+- Names the data does not hold yet, read off the cards' words until then: M1's When (2.5 L), M1's count and
+  angle, M2's count, M3's count, spacing (1.4 L), leap (3 L), inside (1 L), M4's rider slot (6) and gap
+  slots (two). `marksman.fan.angle_deg` is read by name the moment the data holds it.
+
+### A thing the tests showed: a far rider gets no Fan Volley (MEASURED 3:26 AM MT by a probe, with the test's own way-out check `wayOutByTrying`, not the frame's; the probe is not in the rev)
+
+The probe: the plain Marksman at its first place on the ring's rim, the rider held at a length from it on the line through the ring's middle, in steps of 0.25 L from 3 L to 11 L, two loops played at each length.
+
+- A plain loop (the second): the Fan Volley is played up to 6.00 L; from 6.25 L on its way-out check fails and the Tracking Burst is played in its place (l.144), at both of the loop's Fan Volleys.
+- The first loop (its tells longer by `boss_first_loop_extra_tell_s`): the Fan Volley up to 8.50 L, the Tracking Burst from 8.75 L on.
+- The Marksman did not walk in at any length: it backs off and circles and never closes (l.304 "It is the one boss the rider has to chase").
+
+Why (STATED, the rule as `wayOutByTrying` and the frame's own comment write it): the rider's reach is (the tell less `boss_reach_margin_s`) at the ride speed plus half `way_out_clear_L`; the fan's lines part with the length from the bow, so far off the gaps between them are wider than the rider but the nearest gap's middle is beyond that reach, and the fan's outer edge is farther still.
+
+What it means for the fight (STATED): a rider who stays across the ring from it sees three Tracking Bursts a loop and no fan; the lesson "close in to stop the shooting" still stands, the lesson "move across a line" is taught by the burst alone. The role's pick: it stands, as the plan's own rule (l.144 the attack with no way out gives place to the plain attack). UNKNOWN: whether the frame's way-out check (B's and J's, with solids and the body) gives the same lengths; no ridden fight of the Marksman exists.
 
 ## STANDARD r1: the Warchief's standard is a body of the fight (Dec 3, 2026, 3:05 AM MT)
 
