@@ -7,7 +7,7 @@ Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 The lead's order of 8:25 AM MT, from its reading of WORLD 5's changed tests. My fault, in floor pass 4 (7e4a9726, in FLOOR 4 ff5ca6ca): in `tests/world/floors/floor.test.ts` I changed `expect(v.seam_with_decals.pass).toBe(true)` to a check of its type and took the dummies' least count from 6 to 5, when the meter stopped finding the unjoined take 9 with the decals on. That loosened a test; a dummy that is no longer found is owed by name, not dropped.
 
 - Put back: `expect(v.seam_with_decals.pass).toBe(true)` (l.349), with the comment that since pass 4 its dummy is not found, so it is a weak check and no proof.
-- Owed by name: an `it.todo` (l.369) for a meter that tells the tool's take 9 laid without its join with the decals on, the sixth dummy. The count of found dummies stays at 5.
+- Owed by name: an `it.todo` (l.368) for a meter that tells the tool's take 9 laid without its join with the decals on, the sixth dummy. The count of found dummies stays at 5.
 - MEASURED on the test commit, 8:26 AM MT: `npx vitest run tests/world/floors` 3 files, 34 passed, 1 todo; `npx tsc --noEmit` 0. `seam_with_decals.pass` is true on all ten readings of `tests/world/floors/readings.json` (the lead read the same on WORLD 5 a126f7e6), so the old line holds. No whole test: a test file alone, by the order.
 - No picture, no take, nothing of assets-src.
 
