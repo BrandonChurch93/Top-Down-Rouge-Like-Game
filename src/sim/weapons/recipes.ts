@@ -1,7 +1,7 @@
 // The recipes (GAME-PLAN-exact-rules.md D3, D4; GAME-PLAN-systems.md l.142 to l.214): the ten evolved forms
 // of the pool, the fusions whose parents are carried, and the mount's mutation stage by element
 // (BALANCE-build.md l.138). The stage is kept and announced here; the stage EFFECTS are in mutation.ts.
-import { catalogue, firstRun, fusions, settings, weapons as weaponRows } from '../../data/index';
+import { catalogue, firstRun, fusions, proseNumber, settings, weapons as weaponRows } from '../../data/index';
 import type { Ctx, DataId, Recipe, Slot, State } from '../contract/index';
 import { num } from './frame';
 
@@ -57,19 +57,15 @@ export function readyRecipes(state: State, _ctx: Ctx): Recipe[] {
   return out;
 }
 
-/** The three stages by their order (BLD l.138): names of the stages, no numbers of the game. */
-const STAGE_CARRIED = 1;
-const STAGE_RANKED = 2;
-const STAGE_FINAL = 3;
-
 /**
- * PICK (BALANCE-build.md l.140, "take a matching weapon to rank 3 for stage 2"): the rank of stage 2 is
- * written only in prose and is no setting. It is taken here as the middle rank of rank_cap, which is that
- * rank; a setting for it is asked of the lead.
+ * The three stages and the rank of the second (BALANCE-build.md l.140: "Carry one matching weapon to show
+ * stage 1, take a matching weapon to rank 3 for stage 2, and evolve it or fuse ... for stage 3"), read
+ * through the data's views.
  */
-function stageTwoRank(): number {
-  return Math.ceil(num('rank_cap') / 2);
-}
+const stageCarried = () => proseNumber('mutation_carried_stage');
+const stageRanked = () => proseNumber('mutation_ranked_stage');
+const stageFinal = () => proseNumber('mutation_final_stage');
+const stageTwoRank = () => proseNumber('mutation_ranked_stage_rank');
 
 /** The mutation stage each element has reached (BLD l.138): 1 carried, 2 at rank 3, 3 evolved or fused. Never falls. */
 export function updateMutation(state: State, ctx: Ctx): void {
@@ -83,7 +79,7 @@ export function updateMutation(state: State, ctx: Ctx): void {
     for (const p of parents) {
       const f = factsOf(p);
       if (!f) continue;
-      reach(f.element, slot.form !== 'base' ? STAGE_FINAL : slot.rank >= stageTwoRank() ? STAGE_RANKED : STAGE_CARRIED);
+      reach(f.element, slot.form !== 'base' ? stageFinal() : slot.rank >= stageTwoRank() ? stageRanked() : stageCarried());
     }
   }
 }
