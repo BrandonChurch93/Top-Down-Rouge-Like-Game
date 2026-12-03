@@ -3,6 +3,44 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE BEFORE COLUMN (Dec 3, 2026, 12:59 PM MT): the fall of the tells met is the mends', all of it
+
+The lead's word of 12:32 PM. MEASURED in a scratch tree at 219e26602 (main 34a176cf merged, data 9572e632,
+without the two mends), niced, alone: `node bots/run.mjs --level LA1.1 --seeds 20 --out
+out/work/bots/LA1.1-before.md`, exit 0, 60 of 60 rides to an end, 12:29 to 12:58 PM (1,708.4 s). The after
+column is 9967ae66c's ride of the section below: the same main, the same data, the two mends alone between
+them. Nothing of it is committed as a table.
+
+T30 (data d48a39fe) | before (34a176cf, no mends) | after (34a176cf, the mends):
+- tell attacks met, none: 692 | 706 | 524; hits 20 | 19 | 18; really avoided 97.1% | 97.3% | 96.6%.
+  all: 391 | 390 | 285; hits 21 | 21 | 15; 94.6% | 94.6% | 94.7%.
+  SO: T31's main moved the count by +14 (none) and -1 (all); the mends took 706 to 524 (-182, a quarter) and
+  390 to 285 (-105). The whole fall is the mends', and the share really avoided does not move with it.
+- contact, none: met 20,764 | 22,006 | 21,295; hits 278 | 279 | 305; 98.7% | 98.7% | 98.6%. all: hits
+  69 | 68 | 66.
+- boss, none: met 330 | 341 | 341; hits 71 | 69 | 73; 78.5% | 79.8% | 78.6%. all: met 148 | 148 | 137; hits
+  55 | 52 | 46; 62.8% | 64.9% | 66.4%.
+- health lost a minute, none and expected: 12.0% | 11.3% | 10.8%; all 2.8% | 2.7% | 2.4%.
+- worst minute, none and expected: 47.5% | 43.4% | 43.5%; all 14.2% | 13.6% | 12.6%.
+- clear, none and expected: 90% | 95% | 85% (deaths: seeds 1, 3 | 3 | 3, 11, 18); all 100% each.
+- giant, none: won 18 | 19 | 18 of 20, 31.5 | 30.8 | 37.2 s; all 11.9 | 11.9 | 11.1 s. The last boss, none:
+  26.0 s (18 won) | 26.9 s (19) | 25.0 s (17).
+- events, all runs of none: riderHit 369 | 367 | 396; riderHealed 3,760 | 3,787 | 3,850; pickupCollected
+  73,207 | 81,152 | 75,510 (median a run 3,616.5 | 4,242 | 3,772); xpGained 70,763 | 78,550 | 73,031; enemyKilled
+  93,568 | 99,146 | 94,555; toolUsed 0 | 0 | 0. Of all: pickupCollected 130,992 | 130,712 | 131,128.
+- before against after: 25 of 43 numbers moved, 2 readings (expected's clear rate and its last boss's kill
+  time, each from met to at the edge); every one of the 60 rides' end hashes moved.
+
+SAID PLAINLY, the other side of the mends: with them the rider with no cards takes 7% fewer pickups in all
+(81,152 to 75,510; the median ride 11% fewer), kills 5% fewer, is hit 8% more (367 to 396) and dies in 3
+seeds of 20 where he died in 1. The clear rates' 95% spans overlap (76.4 to 99.1 against 64.0 to 94.8), so 20
+seeds do not tell a mend's cost from the seeds' own spread: UNKNOWN which of the two mends, if either, carries
+it. The rider with all the cards does not show it (pickups 130,712 | 131,128, hits 141 | 127, clear 100%).
+T30's own column (73,207 pickups, 2 deaths) lies as far from the before column as the after one does, which
+speaks for the seeds' spread; it does not settle it.
+NOT DONE here, and next on my machine: the two mends ridden apart (none, 20 seeds each), to say which one
+moves the pickups and the deaths.
+
 ## THE 60 RIDES WITH THE TWO MENDS (Dec 3, 2026, 12:31 PM MT): the after column, not committed as a table
 
 The lead's word of 12:03 PM. MEASURED on 9967ae66c's tree (main 34a176cf, data 9572e632), niced, alone:
