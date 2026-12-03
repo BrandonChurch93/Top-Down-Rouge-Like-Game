@@ -2,6 +2,109 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE KIT'S MEASURE: WHAT THE CARRIED LAYOUTS NAME AND THE REGISTER LACKS (Dec 3, 2026, 9:00 AM MT)
+
+The lead's order of 8:56 AM MT, after fault 3's cause (a chosen tile drawn as the same dark plate as a locked
+one). HIS RULING, not a pick: no fallback in `rowOf`; the plain plate is the honest sign of a lacking piece.
+
+- THE CAUSE OF FAULT 3 (MEASURED): `public/assets/ui/kit/register.json` l.1456 holds the one row `well.art`
+  and no row `well.art.chosen` nor `well.art.locked`; `src/ui/kit-register.ts` l.151 (`rowOf`,
+  `register.parts[piece.part]`) finds no row, `src/ui/paint.ts` l.165-166 draws the stand-in. The painted
+  pieces are on origin/main (`references/kit/parts/redraw/well.art.chosen.png`, `well.art.locked.png`);
+  `assets-src/ui-kit/original/redraw/` holds `well.art.normal.png` alone. Owner: Q8 (mailed 8:56 AM MT).
+- BUILT: `tests/ui/kit_lacking.test.ts` (1 test; a reported number, not a red). It walks every file of every
+  folder of `src/ui/layouts/` and looks each element's `part` up as the painter does. Say it with
+  `PRINT_LACKING=1 npx vitest run tests/ui/kit_lacking.test.ts`.
+- MEASURED (8:58 AM MT, 2,724 files): 123,508 elements name a part; 76,937 are drawn by a row; 46,571 name
+  one of 60 parts with no row (the stand-in). The register's note says it was written for three screens (the
+  HUD, Level up, the chest) and holds 57 rows. Three of the 60 (`bar.fill.cyan`, `bar.fill.red`,
+  `button.tool.spent`) stand under the register's `by_code`, which no file of `src/` reads (MEASURED by `rg`).
+- MEASURED: 15 pairs of a part with a row and a state the row names no part for (12,525 elements; the
+  second table); such an element is drawn as the part itself (kit-register.ts l.25), so an empty pip is a filled one.
+- MEASURED on this head (8:58-8:59 AM MT, STATED to the lead's log): quick list 109 files passed, 0 failed;
+  1,323 tests: 1,321 passed, 0 failed, 2 skipped. `tsc --noEmit` clean.
+
+| part with no row | elements | screens |
+|---|---|---|
+| `well.art.locked` | 15,088 | 8 |
+| `tab` | 5,091 | 16 |
+| `plate.row` | 4,530 | 20 |
+| `button.iconbox` | 2,653 | 22 |
+| `button.iron` | 1,953 | 23 |
+| `plate.lesson.stud` | 1,714 | 3 |
+| `plate.wallet` | 1,414 | 17 |
+| `chip` | 1,290 | 2 |
+| `header.bar` | 815 | 10 |
+| `path.dash` | 777 | 1 |
+| `button.dock` | 765 | 4 |
+| `bar.fill.red` | 734 | 24 |
+| `medallion.element` | 720 | 1 |
+| `plaque.land` | 702 | 1 |
+| `bar.fill.cyan` | 614 | 23 |
+| `plate.stat` | 612 | 8 |
+| `icon.turn_left` | 443 | 6 |
+| `key.wide` | 440 | 19 |
+| `box.block` | 426 | 6 |
+| `bar.fill.gold` | 390 | 1 |
+| `bar.groove.track` | 390 | 1 |
+| `frame.page.rails.t1` | 375 | 2 |
+| `node` | 360 | 1 |
+| `well.art.chosen` | 331 | 7 |
+| `plinth` | 329 | 5 |
+| `cap.bumper` | 300 | 6 |
+| `badge` | 298 | 9 |
+| `plate.notice.stud` | 252 | 4 |
+| `banner.save` | 240 | 4 |
+| `panel.parchment.ornament` | 234 | 3 |
+| `cap.round` | 231 | 9 |
+| `cap.trigger.wide` | 182 | 5 |
+| `tag.new` | 159 | 4 |
+| `panel.parchment.frame` | 156 | 3 |
+| `plate.name.mount` | 144 | 2 |
+| `panel.gold` | 132 | 4 |
+| `plate.notice` | 126 | 4 |
+| `button.warn` | 120 | 7 |
+| `frame.page.corners.t2` | 120 | 2 |
+| `button.second2` | 111 | 3 |
+| `flourish.rule` | 96 | 1 |
+| `plate.lesson` | 89 | 2 |
+| `tooltip` | 72 | 3 |
+| `tooltip.pointer` | 72 | 3 |
+| `ring.medallion` | 60 | 2 |
+| `card.frame.gold` | 51 | 1 |
+| `button.tool.spent` | 48 | 2 |
+| `field.text` | 48 | 1 |
+| `banner.danger` | 36 | 2 |
+| `base.knight` | 36 | 1 |
+| `card.frame.evolved` | 36 | 2 |
+| `seal.collar` | 34 | 2 |
+| `scroll.thumb` | 27 | 1 |
+| `scroll.track` | 27 | 1 |
+| `button.disabled.run970` | 24 | 2 |
+| `pill.dark.plain.h160` | 18 | 2 |
+| `cap.small` | 12 | 1 |
+| `pennant.victory` | 12 | 1 |
+| `button.danger.c.t1` | 9 | 1 |
+| `button.danger` | 3 | 1 |
+
+| part with a row, state with no part | elements | screens |
+|---|---|---|
+| `pips | square empty` | 6,684 | 3 |
+| `pips | dot empty` | 2,100 | 1 |
+| `pips | square filled` | 1,116 | 3 |
+| `slot | filled` | 901 | 6 |
+| `button.disabled | disabled` | 651 | 12 |
+| `button.iconbox.pause | dimmed` | 371 | 15 |
+| `key.square | empty` | 342 | 1 |
+| `slot | ready` | 96 | 1 |
+| `section.strip | gold` | 72 | 2 |
+| `card.frame.default | selected` | 66 | 3 |
+| `pips | dot filled` | 60 | 1 |
+| `button.small.gold | armed` | 36 | 2 |
+| `button.small.gold | selected` | 12 | 1 |
+| `card.frame.default | held` | 12 | 1 |
+| `key.square | listening` | 6 | 1 |
+
 ## THE CURE MERGED, AND THE STILLS OF THE FIVE PAIRS (Dec 3, 2026, 8:51 AM MT)
 
 Merge 27342707 of origin/agent/screens 83242668 (G's RESULTS 1: the seal's 24 files carried again from G2's
