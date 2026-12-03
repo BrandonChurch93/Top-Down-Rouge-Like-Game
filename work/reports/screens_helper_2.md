@@ -6,6 +6,47 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### SCREEN ROAD 2 on 431fda14 (Dec 3, 2026, 5:36 AM MT): WORLD BOOT 3 merged, one whole trial
+
+- Holds: main 4d7e88cd (T26 LANDED; merge 78f31232) and G's WORLD BOOT 3, origin/agent/screens 0946ed4d
+  (merge 431fda14). Merged, never rebased. No code of mine moved in the two merges.
+- MEASURED in a fresh worktree of 431fda14 (trial 17, niced): `npm test` exit 0: 395 files, 395 passed, 0
+  failed, 0 skipped; 5,285 tests passed, 0 failed, 91 skipped, 11 todo; `tsc --noEmit` clean inside it;
+  `npm run build` exit 0 (0 outside addresses that could be loaded). page-check on the build, 32 PASS and 0
+  FAIL each: main_menu, title, land_view, loadout, store.
+- What moved since SCREEN ROAD 0b93eedc: tests/ui/binders/settings.test.ts no longer asks that the 51
+  `settings/packs_*` files lie under src/ui/layouts (WORLD BOOT 3 takes them to K1's src/packs/layouts/settings):
+  it binds whatever file holds no row of a setting and finds it equal to the file as it came.
+- CONTRACT 3 (src/sim/contract/README.md l.447 to l.459): no row names G2; nothing of mine is open on it.
+- K1's seam `settingsLayout(where, family, textPct)`: YES (said to K1 and to G); my binder lays no restore row.
+- CORRECTION of the two MISSING MOMENT lines below (MEASURED against research/round7/compose/layouts on
+  main): Main's lock tip IS composed (`main_menu/locked_row_tooltip_*`, `locked_row_tooltip_codex_*`), as are
+  `main_menu/view_victory`, `land_view/level_locked`, `title/first_ride_cannot_save` (the storage banner on
+  Title) and `main_menu/second_tab` (the other-tab banner on Main): composed and only not carried by
+  src/ui/layouts/CARRY.json. The Loadout's turn is truly not composed, nor the Outfitter's or the Stable's.
+
+### The composer (the lead's order of 5:22 AM MT): what I hold, and what the tool does here
+
+- The tool runs in a scratch copy (/tmp/compose; nothing written under research/). MEASURED: `make.py
+  upgrades --shape computer --no-render --no-board` gives 9 files, each byte-equal to main's;
+  `make.py refund_confirm` gives 8 files at 100%, each byte-equal to main's, and the two sideways files at
+  150% byte-equal to main's `_t150`. For that the kit must lie where the tool looks: `kit/` is
+  references/kit, and parts/parts.json names its pieces by the path of the sandbox that made it
+  (/home/user/workspace/tdr_r6/references/kit/parts/..., and four draft takes under
+  references/drafts/round-7/kit/proofs/); with those paths empty the tool still runs but an ornament's inset
+  comes out 1.5 pt off (MEASURED on refund_ipad), so a rebuilt file is proven by `cmp` against main first.
+- BLOCKER for every screen that places painted art: `research/round7/compose/art/` (`artlib.py`,
+  `art_index.json`; owner then: the art indexer) is in no tree of main (STATED by `dk/art.py` l.1 to l.20;
+  MEASURED: `ModuleNotFoundError: No module named 'artlib'` on title, main_menu, loadout, outfitter, stable,
+  store, codex_armoury, codex_bestiary, and on the Settings' two pack and save moments). Without it no moment
+  of those screens can be laid or mended. What builds today: upgrades, refund_confirm, save_notices (7
+  files of the computer), settings (20 of 22 on the computer).
+- O70, both rows are rulings, not faults (no mend, no file): (1) the refund with a saved run on the
+  sideways phone at 150% holds no wallet above the dim by research/round7/lead/g2/RULINGS-G2.md l.2324, (y)
+  step (3), which names this very file (the file's own note says `WALLET STEP 3`); (2) `nothing to refund`
+  is not drawn on the computer at 100% by PART2-CORRECTIONS-2.md l.722, P2C-121 (f): where the ten ranks are
+  in view no room is kept over REFUND. My binders take both as the files give them (MEASURED by their tests).
+
 ### After the lead's mail of 4:25 AM MT on SCREEN ROAD 0b93eedc (no code moved)
 
 - MISSING MOMENT, Main's lock tip: Main is composed in two moments, `early_locked` and `saved`; none shows a
