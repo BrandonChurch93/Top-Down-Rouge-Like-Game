@@ -38,9 +38,9 @@ bytes; `dist/assets/face-table-*.js` 86,137 bytes, its own chunk; `game-*.js` 1,
 `origin/agent/screens-3-banner` 154711f6 (one commit on 206f1619; not on agent/screens-3). The banner stays
 `found_weapon_banner_s` and then fades over `found_weapon_banner_fade_s` (SCREENS-run.md l.927, "followed by a
 0.4 s fade-out"): `momentOf` holds the screen through the fade (`endsAt()`), the binder lowers the banner's
-opacity alone. MEASURED on that tree: `tests/ui/binders/found_banner.test.ts` 7 passed; `tests/app/run-screens.test.ts`
-4 failed of 11 (l.75, one a window: the tick at which the HUD comes back reads the stay and the fade, the test
-expects the stay). tests/app is G's: G was mailed the line at 6:20 AM MT (`expect(...tick).toBe(endsAt())`) to
+opacity alone. MEASURED on that tree: `tests/ui/binders/found_banner.test.ts` and `tests/app/run-screens.test.ts` run
+together: 18 tests, 14 passed, 4 failed, all four in run-screens (l.75, one a window: the tick at which the HUD
+comes back reads the stay and the fade, the test expects the stay); found_banner's file passed. tests/app is G's: G was mailed the line at 6:20 AM MT (`expect(...tick).toBe(endsAt())`) to
 take with the commit in a rev of its own. Not for a trial alone.
 
 ### Stills of the pages the door opens (owed since the lead's mail of 4:42 AM MT)
