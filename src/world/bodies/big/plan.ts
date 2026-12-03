@@ -1,0 +1,135 @@
+// What the big bodies (a giant, a boss, a named elite) read of the plan, every number by its name in src/data/
+// or, for the three that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
+// plan-lines.mjs). The fight's own times are the rules' own reading (src/sim/boss/kit.ts), so the picture and
+// the rules cannot part. Nothing is typed.
+import { catalogue, settingNumber } from '../../../data/index';
+import { buildData } from '../../../sim/contract/data';
+import { ticksOf } from '../../../sim/contract/ticks';
+import { kitOf } from '../../../sim/boss/kit';
+import type { Kit } from '../../../sim/boss/kit';
+import type { BodyOfPlan, CodeMotion } from '../plan';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber, regularClipTable } from '../plan';
+import planLinesJson from './plan-lines.json';
+import keysJson from './keys.json';
+
+type LineName = keyof typeof planLinesJson.values;
+/** A number the plan gives on a line of prose (plan-lines.json: its file and line stand beside it). */
+export function bigLineNumber(name: LineName): number {
+  return planLinesJson.values[name].value;
+}
+
+export type PartName = keyof typeof keysJson.parts;
+/** What a part of assets-src/ holds for its one look: the pack, the look, the form and the count of keys of each clip. */
+export interface PartKeys { readonly pack: string; readonly look: string; readonly form: string; readonly clips: Readonly<Record<string, number>> }
+export function partKeys(part: PartName): PartKeys {
+  return keysJson.parts[part];
+}
+
+function row(id: string): Record<string, { raw: string } | undefined> {
+  for (const group of Object.values(catalogue)) {
+    const item = group.items[id];
+    if (item) return item as Record<string, { raw: string } | undefined>;
+  }
+  throw new Error(`The data's catalogue holds no "${id}"`);
+}
+
+/** The land of a body, from 1, as its row of the catalogue names it (`LA1`). */
+export function landOf(id: string): number {
+  const m = /^LA(\d+)$/.exec(row(id)['Land']?.raw ?? '');
+  if (!m) throw new Error(`The catalogue gives "${id}" no land`);
+  return Number(m[1]);
+}
+
+/**
+ * The regular a giant grows from: the body of the same land whose kind and role is the giant's own role as a
+ * regular (the catalogue's `Giant: Swarmer` beside `Regular: Swarmer`; game-plan/ENEMIES-bosses.md l.612, "a
+ * regular made large").
+ */
+export function regularOfGiant(id: string): BodyOfPlan {
+  const own = row(id);
+  const m = /^Giant: (.+)$/.exec(own['Kind and role']?.raw ?? '');
+  if (!m) throw new Error(`The catalogue does not call "${id}" a giant`);
+  const found: string[] = [];
+  for (const group of Object.values(catalogue)) {
+    for (const [other, item] of Object.entries(group.items)) {
+      const it = item as Record<string, { raw: string } | undefined>;
+      if (it['Land']?.raw === own['Land']?.raw && it['Kind and role']?.raw === `Regular: ${m[1]}`) found.push(other);
+    }
+  }
+  if (found.length !== 1) throw new Error(`The catalogue holds ${found.length} regulars of the role ${m[1]} in the land of "${id}"; one is read`);
+  return bodyOfPlan(found[0]!);
+}
+
+let kits: Map<number, Kit> | null = null;
+/** The kit of a land's fights, as the rules read it. */
+export function kitOfLand(land: number): Kit {
+  kits ??= new Map();
+  let kit = kits.get(land);
+  if (!kit) { kit = kitOf(buildData(), land); kits.set(land, kit); }
+  return kit;
+}
+
+/** The times of the states no card times, in ticks (game-plan/ENEMIES-bosses.md l.225 to l.231; LR108, LR39). */
+export interface BigTimes {
+  /** boss_entry_key_s: each entry key. */
+  entryKey: number;
+  /** boss_flinch_s: the whole flinch. */
+  flinch: number;
+  /** The land's rest between two attacks (boss_rest_by_land_s), and the opening (boss_opening_s). */
+  rest: number;
+  opening: number;
+  /** boss_first_loop_extra_tell_s: spent in the last tell key (LR79). */
+  extraTell: number;
+  /** boss_max_still_s: no picture stands still longer. */
+  hold: number;
+  /** boss_tell_pose_every_s, in seconds (the count of tell keys is ceil(T / this)), and boss_tell_pose_min. */
+  tellKeyEveryS: number;
+  tellKeysMin: number;
+  /** A tell's last key is reached at this share of the tell (ENEMIES-animation.md l.47). */
+  tellLastKeyShare: number;
+  /** A boss's death: the hitstop, each key, the whole fall and fade. */
+  deathHitstop: number;
+  deathKey: number;
+  deathFall: number;
+}
+export function bigTimes(land: number): BigTimes {
+  const kit = kitOfLand(land);
+  return {
+    entryKey: ticksOf(settingNumber('boss_entry_key_s')),
+    flinch: ticksOf(settingNumber('boss_flinch_s')),
+    rest: ticksOf(kit.restS),
+    opening: ticksOf(kit.openingS),
+    extraTell: ticksOf(kit.firstLoopExtraTellS),
+    hold: ticksOf(settingNumber('boss_max_still_s')),
+    tellKeyEveryS: settingNumber('boss_tell_pose_every_s'),
+    tellKeysMin: settingNumber('boss_tell_pose_min'),
+    tellLastKeyShare: lineNumber('tell_last_key_share'),
+    deathHitstop: ticksOf(bigLineNumber('boss_death_hitstop_s')),
+    deathKey: ticksOf(bigLineNumber('boss_death_key_s')),
+    deathFall: ticksOf(bigLineNumber('boss_death_fall_s')),
+  };
+}
+
+/**
+ * What code drives on a giant and on a boss: the regular's own limits (game-plan/ENEMIES-animation.md, section 3,
+ * the rows Giant, "As regular, scaled", and Boss, "As regular").
+ */
+export function codeMotionOfBig(): CodeMotion {
+  return codeMotionOfRegular();
+}
+
+/** Poses a second of a giant's walk: the walk of the regular it grows from, at that regular's gait (the same row Giant). */
+export function giantMovePoseRate(id: string): number {
+  return regularClipTable().movePoseRate[regularOfGiant(id).gait];
+}
+
+/**
+ * The share of the shared shadow's frame a giant wears. PICK (game-plan/ENEMIES-animation.md l.32, the row
+ * Giant: "As regular, scaled"; game-plan/BALANCE-feel.md l.222 gives the one shadow of every enemy): the
+ * regular's shadow as /root/bodies_builder's painter lays it (no wider than the regular's drawn length), grown
+ * by the giant's drawn length over the regular's.
+ */
+export function giantShadowShare(id: string): number {
+  const regularL = drawnLengthL(regularOfGiant(id).className);
+  return (Math.min(1, regularL / edgeAndShadow().shadowWL) * drawnLengthL('Giant')) / regularL;
+}

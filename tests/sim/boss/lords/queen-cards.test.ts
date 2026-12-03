@@ -626,6 +626,8 @@ describe('G6 Thorn Through Glass', () => {
 });
 
 describe('G7 Silver Footfall', () => {
+  /** The plain cubic that starts and ends at rest (queen.ts, STAND-IN for ENEMIES-animation.md l.49's curve). */
+  const ease = (s: number): number => s * s * (3 - 2 * s);
   const [far, r, aside] = take(G7, 'When', 'up to NUM L toward the locked rider along a straight visible path; shorten to nearest legal stop\\. Lock a NUM L radius disk at the actual endpoint before moving\\. Two harmless copies track parallel at fixed NUM L left and right offsets');
   const [tellR, tellS] = take(G7, 'Tell', '^One real NUM L Landing ring, NUM s');
   const [strikeS, from, holdS] = take(G7, 'Strike', '^NUM s, Heavy once from NUM s\\. .* If followed by G1 the disk itself remains live until NUM s after strike end');
@@ -663,10 +665,12 @@ describe('G7 Silver Footfall', () => {
     expect(marks[0]!.shape).toMatchObject({ kind: 'circle', r });
     expect(away(marks[0]!.shape as unknown as Vec, stop)).toBeLessThan(NEAR);
     const tell = f.ctx.ticks(tellS!);
+    const gone: number[] = [];
     for (let i = 1; i <= tell; i++) {
-      // After the i-th tick of the tell: she stands until the earlier key, goes evenly to the later one, then stands at the stop.
-      const share = Math.max(0, Math.min(1, (i / tell - stepFrom) / (stepTo - stepFrom)));
+      // After the i-th tick of the tell: she stands until the earlier key, goes eased to the later one, then stands at the stop.
+      const share = ease(Math.max(0, Math.min(1, (i / tell - stepFrom) / (stepTo - stepFrom))));
       const here = at(start, aim, far! * share);
+      gone.push(away(body.pos, start));
       expect(own(f).step).toBe('tell');
       expect(away(body.pos, here)).toBeLessThan(NEAR);
       const figures = copies(f);
@@ -678,6 +682,22 @@ describe('G7 Silver Footfall', () => {
     }
     expect(own(f)).toMatchObject({ step: 'strike', card: 'G7' });
     expect(away(body.pos, stop)).toBeLessThan(NEAR);
+    // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7): "eased, not an even pace
+    // (l.632)". Her steps of one tick each: none goes back; they grow to the middle of the way and shrink
+    // from it, the same going in as coming out; the longest is longer than an even pace would make it.
+    const first = gone.findIndex((d) => d > NEAR);
+    const last = gone.findIndex((d) => d > far! - NEAR);
+    const paces = gone.slice(first, last + 1).map((d, i) => d - (gone[first + i - 1] ?? 0));
+    expect(paces.length).toBeGreaterThan(4);
+    const mid = Math.floor(paces.length / 2);
+    paces.forEach((p, i) => {
+      expect(p).toBeGreaterThan(0);
+      if (i > 0 && i <= mid - 1) expect(p).toBeGreaterThan(paces[i - 1]!);
+      if (i > mid + 1) expect(p).toBeLessThan(paces[i - 1]!);
+      expect(Math.abs(p - paces[paces.length - 1 - i]!)).toBeLessThan(NEAR);
+    });
+    expect(Math.max(...paces)).toBeGreaterThan(far! / paces.length + NEAR);
+    expect(paces[0]!).toBeLessThan(far! / paces.length - NEAR);
     expect(from).toBe(0);
     const of = f.ctx.ticks(strikeS!);
     for (let t = 0; t < of; t++) {
@@ -691,6 +711,65 @@ describe('G7 Silver Footfall', () => {
     expect(f.state.boss!.open).toBe(false);
     expect(lasts(f)).toBe(f.ctx.ticks(recoveryS!));
     expect(copies(f)).toHaveLength(0);
+  });
+
+  // HIS RULING (the same mail, point 7): "the disk is locked at the actual endpoint before moving (l.630)".
+  it('the disk is locked on the tell\'s first tick at the place her heel will reach and never moves, wherever the rider rides after; a rider who rides into her path does not stop her short of it', () => {
+    const f = queen();
+    toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
+    const body = lordBody(f);
+    const aim = own(f).aim;
+    const start = { ...body.pos };
+    const stop = at(start, aim, far!);
+    const disk = () => hazards(f)[0]!.shape as unknown as Vec;
+    // Locked before she has moved.
+    expect(away(body.pos, start)).toBe(0);
+    expect(away(disk(), stop)).toBeLessThan(NEAR);
+    const locked = { x: disk().x, y: disk().y };
+    // The rider rides onto the middle of her path, his body where hers will pass.
+    rideTo(f, at(start, aim, far! / 2));
+    let most = 0;
+    while (own(f).step === 'tell') {
+      expect(hazards(f)).toHaveLength(1);
+      expect(disk()).toMatchObject(locked);
+      expect(own(f).aim).toBe(aim);
+      tick(f);
+    }
+    expect(own(f)).toMatchObject({ step: 'strike', card: 'G7' });
+    const of = f.ctx.ticks(strikeS!);
+    for (let t = 0; t < of; t++) {
+      expect(disk()).toMatchObject(locked);
+      most = Math.max(most, away(body.pos, locked));
+      expect(away(body.pos, locked)).toBeLessThan(NEAR);
+      tick(f);
+    }
+    console.log(`G7, a rider put on the middle of her path after the lock: her heel from the disk's middle through the strike, at most ${most.toFixed(6)} L`);
+  });
+
+  it('a Rise again in her step: the card ends, the disk goes with it and hurts no one, and she stands where it caught her, short of the place the disk was locked at', () => {
+    const f = queen();
+    toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
+    const body = lordBody(f);
+    const start = { ...body.pos };
+    const stop = at(start, own(f).aim, far!);
+    // Half of her way.
+    until(f, () => away(body.pos, start) >= far! / 2, 'half of her step');
+    expect(own(f).step).toBe('tell');
+    const caught = { ...body.pos };
+    f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+    tick(f);
+    expect(own(f).step).toBe('rest');
+    expect(hazards(f)).toHaveLength(0);
+    expect(copies(f)).toHaveLength(0);
+    expect(hurts(f, stop)).toBe(false);
+    expect(away(body.pos, caught)).toBe(0);
+    expect(away(body.pos, stop)).toBeGreaterThan(NEAR);
+    until(f, () => {
+      if (own(f).step !== 'rest') return true;
+      expect(away(body.pos, caught)).toBe(0);
+      expect(hazards(f)).toHaveLength(0);
+      return false;
+    }, 'the rest ends');
   });
 
   it('followed by G1: the disk stays live for the hold after the strike, into the tell of G1; then it is gone', () => {

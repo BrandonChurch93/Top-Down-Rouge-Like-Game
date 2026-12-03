@@ -2,6 +2,108 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:00 AM MT: PACKS on t26, holds 4d7e88cd
+
+Main 4d7e88cd merged at 7e6b04f2 with no conflict. MEASURED on 7e6b04f2, 4:49 to 4:59 AM MT:
+- `npm test` exit 0: 348 files, 348 passed, 0 failed, 0 skipped; 4750 tests, 4648 passed, 0 failed, 91 skipped,
+  11 todo; tsc exit 0 inside it. (The trial t26 on main: 346 files, 4641 passed; mine add 2 files and 7 tests:
+  tests/packs/save-ids.test.ts 2, tests/packs/settings-row.test.ts 5.)
+- `npm run build` exit 0: 703 files, 18,557,122 bytes, the same count and bytes as main's own build in t26: the
+  51 Settings moments of src/packs/layouts/settings/ and src/packs/settings.ts are in no file of the showcase build.
+- `npm run packs` PASS: the proof build made, 50 tests in 7 files, 50 passed, 0 failed, 0 did not run; all 29
+  names of PACKS.md section 12 stand in a passed test's title on the proof build (read from
+  out/work/packs/vitest.json), and on the showcase build in the whole run above.
+- `picture-memory.mjs --check` PASS (3 pictures, peak 11.9 MB of 300 MB; the ledger is the lead's landing's);
+  `touch-wordings.mjs --check` current; `src/packs/carry.mjs --check` 384 layouts, 0 copies differ.
+NOT MEASURED on this tree: the three browser checks (last PASS on 15be0c8).
+Since PACKS dfeb0609 the rev holds: the card pressed where it is in sight (t25's red 1); the 51 Settings moments
+carried under src/packs/ (t25's red 2, my part); `settingsLayout` on the seam with its 5 tests; the test that
+every pack thing is an id the save's reader knows.
+CONTRACT 3 (README "What each owner fills"): none of the lines the lead's mail names is mine.
+
+## Dec 3, 2026, 4:31 AM MT: the seam's `settingsLayout` (the lead's ruling of 4:25 AM MT on Q1; G2: yes, 4:28 AM MT)
+
+Built: `packPages.settingsLayout(where, family, textPct, reason?)` (src/app/doorways/pack-pages.ts; the model in
+src/packs/pages.ts; the binder src/packs/settings.ts, new). It returns Settings' Save group as it was composed
+with the row RESTORE PURCHASES in it (the 51 carried files of src/packs/layouts/settings/), with the row's state
+laid on it and nothing else touched:
+- the row takes a press: `packs_save`; a restore runs: `packs_restore_running`; an answer: `packs_restore_answer`
+  with the line `line restore_answer` given the answer's own key; from Pause: `packs_from_pause`, or with
+  `reason` on the shape that has it (the sideways phone) `packs_from_pause_reason`;
+- the row's control is its text key `menu.settings.restore` (as Main's door's is); a press is `pressRestoreRow`;
+- PICK (PACKS.md l.186; no `packs_` moment was composed for the read-only second tab): there the plain Save
+  group stands and the row takes the part and state of the composed dimmed row of `packs_from_pause`.
+The Settings binder lays the rest (G2, STATED: its binder leaves a `packs_` file as handed, tested on
+agent/screens-2 6ebb8050). G2's measure (the row not live on three sideways-phone files as composed at rest) is
+the list's place: MEASURED on t25's composer (its in-sight rule) with my files and tests copied in: with the
+list moved to the row, the row takes a press on all 12 windows of each state.
+Tests: tests/packs/settings-row.test.ts, 5 tests on the four shapes at the three Text sizes: the row's place
+(after DELETE SAVE, before CREDITS) and press; running; the three answers over the row, drawn, gone when
+Settings is left; from Pause with the reason line; the second tab. Each holds the returned file equal to the
+carried file but for the row's control, part, state and the answer's key.
+MEASURED on my tree: tests/packs and tests/doorways, 11 files, 67 tests passed; tsc exit 0; on t25's tree
+tests/packs passes but for M12.5 (G's 51 files, G's mend). The whole npm test and `npm run packs`: at the T26
+merge (the lead's word). PICKS now 14 (src/packs/settings.ts 1 more).
+
+## Dec 3, 2026, 4:25 AM MT: G's answer on the two reds (crossed with my mail)
+
+G (4:22 AM MT, STATED): it takes both reds as its own. Red 1: the composer's `enabled` says live again, in sight
+or not, and a new `Control.unseen` says out of sight. Red 2: src/ui/carry-screen.mjs leaves out every moment
+whose name begins `packs_`, and the 51 files leave src/ui/layouts/settings/. My mend of red 1 in 8eada9cd stays:
+MEASURED it passes with the rule (t25's tree) and without it (my tree); that G's mend alone would also turn
+red 1 green is STATED by G's words, not measured by me (its rev is not pushed yet). NOT DONE: once
+`Control.unseen` is on main the test also wants the pressed card not `unseen`.
+
+## Dec 3, 2026, 4:22 AM MT: the two reds between PACKS and the door (trial t25)
+
+Read on origin/trial/t25 bfaa6d7b in a scratch worktree (read only, removed). MEASURED there: tests/packs and
+tests/doorways, 9 files, 60 tests, 2 failed. The lead's trial stopped at the first; the second is news.
+
+1. `packs_card_opens_page_only` (tests/packs/states.test.ts). What it does: on each of the four shapes, for each of
+   the three sample packs, it composes the list at rest, wants the pack's card to take a press, presses it and
+   wants the pack's page with no call `buy`. What it sees with the door: on the iPad and both phones the third
+   card (`sample_long`) lies below the foot of the list at rest (iPad: 244 of its 732 px in the window), and the
+   screens' new rule of 8f9e07fb (src/ui/compose.ts, `IN_SIGHT`: a control more than half out of its list's
+   window takes no press) turns it off; with the list moved to its end the card is on (MEASURED on all three).
+   Verdict: PACKS.md section 4 ("A card opens the pack's page. It never starts a purchase.") is NOT broken; the
+   test leaned on a thing no line says, a press on a card that is out of sight. MINE, mended: the test moves the
+   list (compose's own `scroll`, never past the list's end) until the card stands in the window, then wants it
+   on, wants the press point inside the list's window, presses, and wants the page and no `buy`. No assertion
+   is loosened; one is added. MEASURED: passes on my tree (the composer before the rule) and on t25's tree.
+2. `M12.5: packs_off_build_holds_no_purchase_code` (tests/packs/off-build.test.ts): 51 faults, all of one kind:
+   `src/ui/layouts/settings/packs_*.json holds menu.settings.restore`. The door's commit 8f9e07fb carried the
+   composed Settings folder whole into src/ui/layouts/settings/, with its five `packs_` moments (from_pause,
+   from_pause_reason, restore_answer, restore_running, save: 51 files). src/ui/layouts.ts takes every file of
+   src/ui/layouts/ into every build (`import.meta.glob('./layouts/*/*.json')`), so the showcase build would hold
+   the Settings row. Verdict: PACKS.md section 2 l.58 (a build with `packs` off holds no "Settings row
+   `RESTORE PURCHASES`") IS broken by the carry; the mend is G's: its carry leaves the `packs_` moments of
+   `settings` out of src/ui/layouts/, as it does for `main_menu`. MEASURED on t25's tree with the 51 removed:
+   M12.5 passes. My part, done: src/packs/carry.mjs now carries those 51 into src/packs/layouts/settings/
+   (384 layouts in the MANIFEST; byte for byte the files G carried), where only a build with `packs` on takes
+   them; `loadPackLayout('settings', moment, family, textPct)` of src/packs/layouts.ts reads them. NOT DONE: a
+   call of the seam that hands the Settings binder that layout (offered to G and G2; my pick below).
+MEASURED on my tree after both: tests/packs and tests/doorways, 10 files, 62 tests passed; tsc exit 0. The whole
+npm test was not run (the lead's word of 4:17 AM MT: the trial needs the cores).
+
+## Dec 3, 2026, 3:59 AM MT: the wiring's answers; a pack thing in a save
+
+No rev mailed: PACKS dfeb0609 stands in trial t24; the next mail is the merge of T24.
+- G (3:26 AM MT, STATED): it wires the doorways' calls in src/app and src/ui (boot, the door on Main, the pages,
+  the notices, the run and the Store, the phone) once agent/packs is on main, after the lead's order for it. The
+  Save group's restore row is drawn by screens_helper_2 from `restoreRow(where)`; G hands the press on.
+- V1 (3:27 AM MT, MEASURED by V1 on agent/saves 00daab4): the save's load holds an id only against the
+  catalogue (`knownIds`, src/app/save/account.ts), owned or not, and keeps the choice; nothing of the save
+  lays or draws the restore row. An id outside the groups it reads makes the whole account read as invalid.
+  Held on my side by a new test, `tests/packs/save-ids.test.ts` (2 tests, MEASURED passed): every thing of
+  `pack-list.json` and of `sample-list.json` is an id `knownIds()` holds as a weapon, a mount or a cosmetic;
+  a pack that gives a thing of another group turns it red with the group's name, which then goes to V1.
+  MEASURED today: all 20 things of the sample list stand in "Store and Outfitter / <kind>" (the four weapons
+  also in "Armoury and build IDs"); the real list is empty.
+- G2 (3:58 AM MT, STATED, on agent/screens-2, not yet on main): `previewPlaces()` and `previewOn(elements)` of
+  src/ui/binders/store.ts name the place of each Store tab's preview: the weapons' tab in the medallion, the
+  five look tabs on the plinth. That is my pick Q2 as built in src/packs/bind.ts. NOT DONE: a test that holds
+  bind.ts's rule against `previewPlaces()`; it is written when that file is on main.
+
 ## Dec 3, 2026, 3:22 AM MT: PACKS on t22, holds fa0ae7a1
 
 Main fa0ae7a merged at cf374df with no conflict; no file of mine moved. MEASURED on cf374df: `npm test` exit 0;

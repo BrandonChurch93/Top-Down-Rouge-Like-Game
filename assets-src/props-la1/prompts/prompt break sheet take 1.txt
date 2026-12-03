@@ -1,0 +1,15 @@
+A sprite sheet of four game objects, cut-outs on a fully transparent background, in two rows with wide clear empty space between them, none touching another: the wooden supply crate and the food barrel of picture 1 at the moment they are smashed, each painted twice.
+
+Top row, the crate of picture 1 (its left object), the same weathered oak planks in warm honey and umber, the same dark iron corner straps:
+1. the crate bursting: still standing where it stood, its lid and front boards split and thrown a little outward and upward, pale splintered wood at the breaks, the iron straps bent open, a few splinters in the air close by.
+2. the crate's wreck: a low flat heap of its broken planks and bent iron straps lying on the ground where it stood, as wide as the crate was and a quarter as high, pale splintered ends, the rope handle among them.
+
+Bottom row, the barrel of picture 1 (its right object), the same dark oak staves and iron hoops:
+3. the barrel bursting: still standing where it stood, its staves splayed outward like an opening flower, its top hoop sprung loose, pale splintered wood at the breaks, a few splinters in the air close by; it is empty.
+4. the barrel's wreck: a low flat heap of its broken staves and two bent hoops lying on the ground where it stood, as wide as the barrel was and a quarter as high; it is empty.
+
+Each is seen from the front corner and steeply from above, exactly as in picture 1, with a crisp dark outline all round every piece. No shadow at all: nothing under or beside them, no ground, no floor, no grass, no dust cloud; the game lays the shadows itself.
+
+Style and finish: the hand-painted game art of picture 2 (the finished game view): rich painterly colour, a little worn and hand-brushed rather than glossy, few and large parts, so that each still reads when it is drawn only 80 pixels wide. Light from the upper left.
+
+No letters, no numbers, no symbols, no emblems, no red, no crimson, no orange-red, no magenta, no pink, no food, no meat, no coins, no flame, no fire, no smoke, no spark, no sparkle stars, no glow, no light rays, no shadow, no people, no frame, no border, no background colour, no text.

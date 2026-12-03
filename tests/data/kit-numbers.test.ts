@@ -20,7 +20,10 @@ describe('the numbers of the kit cards in their own view', () => {
       for (const [key, value] of Object.entries(card.numbers)) {
         const dot = key.indexOf('.'), field = key.slice(0, dot), name = key.slice(dot + 1), p = prov.cards[code]!.names[key]!;
         expect(view.names).toContain(key);
-        expect(p.field, `${code} ${key}`).toBe(field);
+        // a number read from the field's note (the words between its label and its colon) says so
+        const note = field + ' note';
+        expect([field, note], `${code} ${key}`).toContain(p.field);
+        if (p.field === note) expect((kitCard(code as KitCardCode).fields[field] as { note?: string } | undefined)?.note, `${code} ${key}`).toBeTruthy();
         expect(kitCard(code as KitCardCode).fields[field], `${code} ${key}`).toBeDefined();
         // the card names no such measure itself: the number has one home
         expect(Object.keys(kitCard(code as KitCardCode).fields[field]!.named), `${code} ${key}`).not.toContain(name);
