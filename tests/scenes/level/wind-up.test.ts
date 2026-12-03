@@ -142,6 +142,31 @@ describe('the wind-up by code on a regular\'s and an elite\'s stand-in', () => {
     }
   });
 
+  it('lays a body that winds up or strikes after every body that does not, and back in its place by its y once it recovers', () => {
+    const b = bed();
+    const tick = b.state.clock.tick;
+    const living = (): number[] => b.model.list(b.state, 0).filter((it) => it.kind === 'enemy' && it.deadAt === undefined).map((it) => it.id);
+    const before = living();
+    // The body the list holds first of the regulars: the farthest up the screen, under the others.
+    const first = b.state.enemies.find((e) => e.id === before.find((id) => b.state.enemies.find((o) => o.id === id)!.form === 'regular'))!;
+    expect(before.indexOf(first.id)).toBeLessThan(before.length - 1);
+    const dir = { x: 0, y: 1 };
+    for (const state of ['tell', 'strike'] as const) {
+      first.act = { state, since: tick - 1, until: tick + TELL, card: HOOK, dir };
+      const now = living();
+      expect(now[now.length - 1]).toBe(first.id);
+      expect(now.filter((id) => id !== first.id)).toEqual(before.filter((id) => id !== first.id));
+    }
+    for (const state of ['recover', 'move'] as const) {
+      first.act = { state, since: tick - 1, until: tick + TELL, card: HOOK, dir };
+      expect(living()).toEqual(before);
+    }
+    // A giant or a boss in a tell keeps its place in the order.
+    first.act = undefined;
+    b.giant.act = { state: 'tell', since: tick - 1, until: tick + TELL, card: HOOK, dir };
+    expect(living()).toEqual(before);
+  });
+
   it('shows no wind-up by code on a giant or a boss, nor over a painted body: the painter draws its own from the item\'s state', () => {
     const b = bed();
     const tick = b.state.clock.tick;

@@ -957,11 +957,15 @@ export class SceneModel {
       if (flashed !== undefined && now - flashed < this.life.flash) it.flags |= FLAG.flash;
     }
 
-    // Bodies by their y, the farther first; two at one y in id order.
+    // Bodies by their y, the farther first; two at one y in id order. A regular or an elite that winds up
+    // or strikes is laid after all that do not, over the pack it stands in.
+    // PICK, game-plan/ENEMIES-behaviours.md l.81 ("No ground mark for a regular ... The wind-up is the
+    // warning"): the plan orders no body over another; a wind-up hidden behind the body in front of it warns
+    // nobody, so the warning is laid on top for as long as it lasts. One key of the sort; easy to undo.
     const bodies = this.bodies;
     bodies.length = 0;
     for (const e of state.enemies) if (!e.gone) bodies.push(e);
-    bodies.sort((p, q) => lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    bodies.sort((p, q) => winds(p) - winds(q) || lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
     for (const e of bodies) {
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
@@ -1218,6 +1222,12 @@ const NO_SHAPES: readonly WeaponShape[] = [];
 
 /** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
 interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }
+
+/** 1 for a regular or an elite in its tell or its strike (Enemy.act), 0 for every other body: the bodies' order (list). */
+function winds(e: Enemy): number {
+  const act = e.act;
+  return act !== undefined && (act.state === 'tell' || act.state === 'strike') && WIND_UP_FORMS.includes(e.form) ? 1 : 0;
+}
 
 /**
  * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
