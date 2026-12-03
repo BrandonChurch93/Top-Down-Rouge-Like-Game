@@ -11,7 +11,19 @@ Branch `agent/sound`, main f878077 merged in (a merge, no rebase). New files, an
 - `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
 - `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
 - `npx vitest run tests/sound`: 3 files, 35 tests passed (pairing 4, engine 19, count 12).
-- The commit after 4ded049 adds this section and two comments in `src/sound/engine.ts` (a PICK, a NOT DONE); its own measure stands in the mail that names it.
+- The commit after 4ded049 (93b1117) adds this section and two comments in `src/sound/engine.ts` (a PICK, a NOT DONE).
+
+### MEASURED on 93b1117 (Dec 3, 1:43 AM MT); the head after it adds only lines of this file
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
+
+### MEASURED: H's table reads the counter (Dec 3, 1:46 AM MT)
+
+- In a scratch branch of my clone, never pushed and deleted after: origin/agent/riders f568046 merged with 93b1117 (no conflict). `node bots/probe.mjs --levels LA1.1 --windows wide --rider expected --seeds 1 --out tmp/probe-try.md`: `probe: PASS`, 1 ride, 15.3 s.
+- The table's section `The sound cues fired (M10)` reads: `The map: src/sound/count.ts, SoundCounter (last commit 93b1117), with CUES_OF_TODAY of src/sound/pairing.ts; the list is cueOrder of src/data/sound.json. 64 cues fired in 1 rides, of 353 the rules of today can fire, of 1356 in the sound list.` The record out/work/bots/probe-part.json holds `cues` with 64 ids (E027 3,633 askings in that one ride; W061 7,570).
+- STATED (read by `git ls-tree origin/agent/riders src/sound/`): H's own tree at f568046 holds only `src/sound/cues.ts`, so on its own tree H's probe still reads Phase 1's table; its bots/probe.mjs l.58 turns to my counter by itself as soon as `src/sound/count.ts` is in the tree (my branch merged into H's, or landed on main).
+- UNKNOWN: the count over the rides of the 80 levels (`npm run levels` is H's, not yet on origin/agent/riders).
 
 ### 1. A loop that already sounds (the lead, 1:04 AM)
 
