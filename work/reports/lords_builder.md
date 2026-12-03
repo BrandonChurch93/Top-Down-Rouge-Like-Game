@@ -85,11 +85,13 @@ Tests (all new):
   locks of rule 8 above. `clearing-field.ts` uses the field's own `clearSolids` when the field has one and
   says in the test's log line which of the two measured.
 - NOT TESTED WITH THE SWITCH OFF BY A TEST: the switch is a constant of the module and a test cannot turn it.
-  MEASURED by hand instead (the constant set to false, the lords' tests run, the constant put back): the 8
-  tests of clear.test.ts fail and the 4 rides fail their rule 2 test; nothing else moves.
+  MEASURED by hand instead (the constant set to false, the lords' tests run, the constant put back): 16 tests
+  fail (the 8 of clear.test.ts, and in each of the 4 rides its rule 2 test and its 50 locks of rule 8); the
+  other 228 pass.
 
-Faults put in and taken out again (MEASURED, each run of the lords' folder): the switch off: 8 fail; the band
-left out of the edge (`ringR` alone): the 4 lock tests fail; the walk's clearing off: 5 fail.
+Faults put in and taken out again (MEASURED, each a run of the lords' folder, 244 tests): the switch off: 16
+fail; the band left out of the edge (`ringR` alone): 8 fail (the 4 lock tests, the 4 rides' 50 locks); the
+walk's clearing off: 5 fail (rule 6 and the 4 lock tests).
 
 ### The knight over a lord's body (kit/addenda/008-a-boss-over-the-knight.md, rules 3, 4, 6, 7)
 
