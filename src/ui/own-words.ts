@@ -74,16 +74,36 @@ export const over = (w: number, room: number): boolean => Math.ceil(w * SUB - 1e
 const isDigit = (c: string): boolean => c >= '0' && c <= '9';
 const isAlnum = (c: string): boolean => /[\p{L}\p{N}]/u.test(c);
 
-/** dk/measure.py _w: the width of one line in the layout's units; `hangs` when a space that hangs follows it. */
-function lineWidth(line: string, face: Face, tracking: number, size: number, hangs: boolean): number {
+/** The most lines a face keeps the measure of: a count of entries of this module's own memory, no number of the game. */
+const LINES_KEPT = 16384;
+const measured = new WeakMap<Face, Map<string, readonly [number, number]>>();
+
+/** One line in em of a face, before any size or spacing: [its advances and pairs summed, its letters that take spacing]. Kept by the line: the same words are measured at every size and room. */
+function lineEm(line: string, face: Face, hangs: boolean): readonly [number, number] {
+  let kept = measured.get(face);
+  if (kept === undefined) { kept = new Map(); measured.set(face, kept); }
+  const key = hangs ? line + '\u0000' : line;
+  const had = kept.get(key);
+  if (had !== undefined) return had;
   const chars = [...line];
   let em = 0;
+  let spaced = 0;
   chars.forEach((c, i) => {
     em += face.adv[c] ?? 0;
     const next = i + 1 < chars.length ? chars[i + 1]! : hangs ? ' ' : null;
     if (next !== null) em += face.pair[c + next] ?? 0;
+    if (c !== WJ) spaced += 1;
   });
-  return (em + (chars.length - chars.filter((c) => c === WJ).length) * tracking) * size;
+  const out = [em, spaced] as const;
+  if (kept.size >= LINES_KEPT) kept.clear();
+  kept.set(key, out);
+  return out;
+}
+
+/** dk/measure.py _w: the width of one line in the layout's units; `hangs` when a space that hangs follows it. */
+function lineWidth(line: string, face: Face, tracking: number, size: number, hangs: boolean): number {
+  const [em, spaced] = lineEm(line, face, hangs);
+  return (em + spaced * tracking) * size;
 }
 
 /** dk/measure.py _breaks: where a line may end (before t[i]). */

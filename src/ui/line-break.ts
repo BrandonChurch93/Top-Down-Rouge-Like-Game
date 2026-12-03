@@ -588,7 +588,7 @@ const wordsOf = (text: string, dots: boolean): string[] => bare(text).split(/\s+
 
 const known = new Map<string, string[]>();
 /** The most answers kept: a count of entries of this module's own memory, no number of the game. */
-const KEPT = 4096;
+const KEPT = 16384;
 
 /**
  * The lines the record's tool gives the words `said` of an element in its box, in a file composed for a window
