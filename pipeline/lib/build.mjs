@@ -23,6 +23,7 @@ import { readLordFights, LordFightError } from './lordfights.mjs';
 import { readLordRules, LordRuleError } from './lordrules.mjs';
 import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
 import { readEliteTrims, EliteTrimError } from './elitetrims.mjs';
+import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.mjs';
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
@@ -404,6 +405,20 @@ export function buildData(root, opt = {}) {
     views.provenance.eliteTrims = r.provenance;
     return r;
   })();
+  // The numbers of the veteran trims and the class each deals: a view of their own (views.eliteTrimNumbers), by
+  // the elite's name, from the Changes of the card that bears the trim.
+  const eliteTrimsWhere = 'pipeline/elite-trims.where.tsv';
+  const eliteTrimNumbers = (() => {
+    let r;
+    try {
+      r = readEliteTrimNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-elites.md`, eliteTrims.value, attackCards.value.classes,
+        { path: eliteTrimsWhere, text: fs.readFileSync(path.join(root, eliteTrimsWhere), 'utf8') });
+    } catch (e) { if (e instanceof EliteTrimNumberError) throw new BuildError(e.message); throw e; }
+    views.values.eliteTrimNumbers = r.value;
+    views.counts.views++;
+    views.provenance.eliteTrimNumbers = r.provenance;
+    return r;
+  })();
   // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
   // The view of the enemy attacks stands as it was: the enemies' machine of main takes every card of it as one
   // of its six (the behaviours owner's word of Dec 3, 2026, 1:59 AM MT).
@@ -613,6 +628,7 @@ export function buildData(root, opt = {}) {
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;
   counts.eliteTrims = eliteTrims.counts;
+  counts.eliteTrimNumbers = eliteTrimNumbers.counts;
   counts.bestiaryWords = bestiaryWords.counts;
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;

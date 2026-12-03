@@ -191,6 +191,7 @@ export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
 export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
 /** A named elite's veteran trim: the one attack card that bears it (the plan's heading), how the card's Changes word it and the plan's name of the thing. */
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
+export interface EliteTrimMeasures { name: string; card: string; trim: string; class: string | null; numbers: Record<string, number> }
 /** The three class words of a Bestiary entry in capitals, as the capitals lines menu.codex.health, menu.codex.damage and menu.codex.speed show them. */
 export interface BestiaryEntryClasses { health: string; damage: string; speed: string }
 /** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
@@ -259,6 +260,7 @@ export interface Views {
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
+  eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
@@ -386,6 +388,22 @@ export function eliteTrimClasses(elite: string): string[] {
   const c = (views.eliteTrims.strikeClasses as Record<string, string[] | undefined>)[elite];
   if (c === undefined) throw new Error('the plan names no elite called ' + elite);
   return c;
+}
+/** The numbers and the class of the veteran trim of a named elite, by the elite's name (the keys are the names of pipeline/elite-trims.where.tsv). Throws for an elite the view holds no trim of. */
+export function eliteTrimMeasures(elite: string): EliteTrimMeasures {
+  const t = (views.eliteTrimNumbers.elites as Record<string, EliteTrimMeasures | undefined>)[elite];
+  if (t === undefined) throw new Error('the view of the numbers of the trims holds no elite called ' + elite);
+  return t;
+}
+/** One number of the veteran trim of a named elite, by the elite's name and the key. Throws for an elite or a key the view does not hold. */
+export function eliteTrimNumber(elite: string, key: string): number {
+  const n = (eliteTrimMeasures(elite).numbers as Record<string, number | undefined>)[key];
+  if (n === undefined) throw new Error('the veteran trim of ' + elite + ' names no ' + key);
+  return n;
+}
+/** The damage class the veteran trim of a named elite deals, or null where the plan's Changes write none. Throws for an elite the view holds no trim of. */
+export function eliteTrimClass(elite: string): string | null {
+  return eliteTrimMeasures(elite).class;
 }
 /** The veteran trim an attack card of a named elite bears (the card by the plan's heading), or null for a card that bears none. Throws for a heading that is no attack card of a named elite. */
 export function eliteTrimOfCard(heading: string): EliteTrim | null {
