@@ -1,5 +1,46 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 4 and ASKS rev 23 on T26 (Dec 3, 2026, 5:08 AM MT)
+
+Ordered by the lead at 3:32 AM MT (rev 4 after the landings: the order by name in 2.2; the UNKNOWN rows, each with its one question) and at 4:49 AM MT (T26 LANDED: "OWED rev 4 on this main: the owners' rows of CONTRACT 3 as they stand, R24 to R47 beside them"). `work/OWED.md` and `work/CONTRACT-3-ASKS.md` on `agent/phase2-map`, rev `2de657e8`, which holds main `4d7e88cd` (merge `751fa6e6`). `agent/parts` holds it by merge `4ed13699`; no file of PARTS moved (PARTS 4 `0e63f02` is on main). `src/data/MANIFEST.json` is not moved.
+
+### Since the last block
+
+- ASKS rev 22 `3e5170d` (3:41 AM MT): section 7, what waits for CONTRACT 4 (N1 to N3, F's). On main with T26.
+- The mend of OWED rev 3, `6007b94` (3:42 AM MT): five rows stood under the wrong painter (O253, O259 to O262); main holds rev 3 without the mend, and rev 4 replaces it.
+- T26: both branches merged with 4d7e88cd (no conflict), each merge message amended with the trailer before the push.
+
+### What OWED rev 4 holds
+
+- 256 open rows of 297 ids (MEASURED by the script): nothing 94, another owner 60, the lead 40, UNKNOWN 29, not owed 18, CONTRACT 4 7, Brandon 6, the data 2, CONTRACT 3 0. Closed in this rev 22 (19 by a rev MEASURED on main; O13, O116, O117 by the test run); 30 new (O268 to O297); 69 moved.
+- 2.2: the order by name (CONTRACT 3 83b27c6f first, DV16 d79eb59 behind it, then every mailed green rev on fa0ae7a1), kept: MEASURED by `git log --first-parent origin/main`, fifteen merges in that order. Trial t27's eleven revs: each in the trial's tree, none on main (MEASURED).
+- 2.4: 35 branches; 26 hold T26, 9 hold T23 and not T26 (the heads fetched at 5:02 AM MT).
+- 2.5: the contract's table "What each owner fills" word for word, and for each word the count of files in the owner's folder on main that name it. Named nowhere: B rider 8 of 13 words, B field 6 of 9, C 4 of 6, D 6 of 16, E 1 of 1, J and the lords 5 of 11, F 4 of 7, G 2 of 4, H and I 1 of 2. Nothing under `src/sim/rider` reads `Hazard.effect`, `again` or `group`, and no row of the table names their reader (O268, UNKNOWN).
+- 2.6: R19 to R47 of `kit/REQUESTS.md`, each beside its row. 2.7: the 31 rows whose wait or gate line is UNKNOWN, each with one question and whom it is asked of (the lead 11, D 6, B 3, T1 2, J 2, V1 2, D2, F, G3, H, G 1 each). Of rev 3's 30, 26 are UNKNOWN still and 4 are placed (O67, O122, O142, O260).
+- 4.1: the 92 skipped and the 11 todo of main by name. New skips since fa0ae7a1: 48 of the cards and the chests that start by themselves when a weapon's file stands in the registry (O294), 8 of J2's long rides behind `WARCHIEF_RIDES=1` (O295). No todo waits on a landing any more.
+
+### What ASKS rev 23 holds
+
+- No line of sections 1 to 6 changed. Section 7.1: N4 (J: a word for a signature's neutral ground, R26; A's lean `BossFight.grounds?`), N5 (J2: `Enemy.goTo?` and `Enemy.harmlessUntil?`), N6 (J2: `Enemy.pausedUntil?`). 7.2: where the lines of CONTRACT 3B stand (S1's three done in SOUND 6 cdd9dcfc, not landed). 7.5: three candidates named by R29, R45, R19, and S1's ask that the senders of `hazardEnded` send `body`.
+
+### MEASURED on agent/parts 4ed13699 (main 4d7e88cd and this file), 4:49 to 5:04 AM MT
+
+- `npm test` exit 0 (the plan-values check, `tsc --noEmit`, vitest): 346 files passed, 0 failed, 0 skipped; 4,743 tests, 4,640 passed, 0 failed, 92 skipped, 11 todo. The lead's trial t26: 4,641 passed, 91 skipped, 11 todo: the same sum; two of my skips are the clone's (`tests/tools/review.test.ts`, `tests/ui/carry.test.ts`), so one of them skips in the trial's clone too; which: UNKNOWN.
+- `npm run build` exit 0: 703 files, 18,557,122 bytes (the lead's trial: the same two numbers).
+- `node pipeline/parts.mjs --check`: PASS, 2,310 parts, 27 lines kept; `npx vitest run tests/tools/parts`: 17 passed.
+
+### PICKS
+
+None new. Standing: the placing of O132.
+
+### NOT DONE
+
+- Of the owners' reports I read the NOT DONE sections and the blocks dated after rev 3, not every line (about 480 KB of text is new since rev 3). 120 of the 256 open rows carry no mark: not read again.
+- 2.5 counts where a word is named, not whether the fill is done: I read no code of the fills.
+- The gate line of each of the 30 new rows is my reading of `kit/07-QUALITY-BAR.md` l.33 to l.47 and l.71, not its owner's word.
+- The 2.7 questions were not mailed to anybody. The owners were not mailed their rows again. The Phase 2 gate was not run by me.
+- BUILD-22: a ruling has a row only where a report or the lead's mail says a line is still owed; the rulings a report says are built were not checked against the ruling.
+
 ## OWED rev 3 on T22 (Dec 3, 2026, 3:32 AM MT)
 
 Ordered by the lead at 2:08 AM MT (keep OWED at each landing) and 3:15 AM MT (T22 LANDED). `work/OWED.md` on `agent/phase2-map`, rev 3 = `dd31931`, which holds main `fa0ae7a1` (merge `33f6862`). ASKS stays rev 21 (`36ec599`): no form moved.
