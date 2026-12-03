@@ -425,6 +425,20 @@ export type Shape =
   | { kind: 'ring'; x: number; y: number; rInner: number; rOuter: number };
 
 /**
+ * Revision 1 (the manager's ruling of Dec 2, 2026, 7:08 PM MT; GAME-PLAN-exact-rules.md l.99, G4;
+ * BALANCE-build.md l.200 and l.213): the kill's credit has three kinds.
+ *  - 'kill': a true kill. It counts everywhere: on-kill effects, the run's raw kills, lifetime kills, the
+ *    Bestiary, progress achievements; it pays its XP, gold and chest.
+ *  - 'helperKill': a boss's or a lord's helper that the rider kills. It counts for on-kill effects and for
+ *    the run's raw kills, and not for lifetime kills, the Bestiary or progress achievements; by LR1 it pays
+ *    no XP, gold or chest.
+ *  - 'removal': a leaving the rider did not earn. It counts for nothing.
+ * A boss's kill-equivalent event (boss_kill_proc_every_share) is none of the three: it sets off kill
+ * effects under the same caps, sends no enemyKilled, leaves no Departure and is a kill in no tally.
+ */
+export type KillKind = 'kill' | 'helperKill' | 'removal';
+
+/**
  * Revision 1: a body that left the field, kept for one tick after it left so that a module can read a death
  * across a tick (the events are taken every tick, and a gone body leaves the list in the same tick's
  * clean-up). Written by whoever takes the body off: enemies.kill, enemies.remove, the far removal, the
@@ -444,6 +458,11 @@ export interface Departure {
    * removal, a withdrawal, helpers removed with their boss, the level's end).
    */
   credit: boolean;
+  /**
+   * The body was a helper of a boss or of a lord (form 'helper'). With `credit` it gives the three kinds of
+   * a leaving (KillKind; read it with killKind of state.ts). noteDeparture fills it from the body.
+   */
+  helper: boolean;
   /** The weapon that killed it; null when none. */
   weapon: DataId | null;
   /** Where it stood. */

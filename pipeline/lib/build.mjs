@@ -14,6 +14,7 @@ import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { readViews } from './views.mjs';
+import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
 import { makeIndexTs } from './indexts.mjs';
@@ -142,6 +143,16 @@ export function buildData(root, opt = {}) {
   // The views: values the settings hold only as text, or that stand in the prose, each read into a typed shape.
   const viewsWhere = 'pipeline/views.where.tsv';
   const views = readViews(firstRun.byPath, planDir, settings, settingsProv, { path: viewsWhere, text: fs.readFileSync(path.join(root, viewsWhere), 'utf8') });
+
+  // The enemy attacks under one set of names (a view over the enemy cards).
+  {
+    const attacksWhere = 'pipeline/attacks.where.tsv';
+    const attacks = readEnemyAttacks(enemyCards.values, enemyCards.provenance, planDir, settings, settingsProv, { path: attacksWhere, text: fs.readFileSync(path.join(root, attacksWhere), 'utf8') });
+    views.values.enemyAttacks = attacks.value;
+    views.provenance.enemyAttacks = attacks.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+  }
 
   // The kit cards of the bosses file as fields, and the named measures of the enemy cards.
   const kitCards = readKitCards(firstRun.byPath, planDir, 'ENEMIES-bosses.md', settings);

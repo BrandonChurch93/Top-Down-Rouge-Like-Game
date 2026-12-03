@@ -172,6 +172,42 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     prov.pricePerRank = { ...s.at, how: 'the setting\'s text: the weights of the ranks in order, after the word weights' };
   }
   {
+    // "<a> to <b> by <c>, last <word> <b>": a ladder of prices, and how many sets stand on its last rung. The
+    // row's note says how many sets there are; the catalogue binds each set to its rung. The prices of the cell,
+    // in order of size, must be the prices of the catalogue's sets, in order of size.
+    const name = 'price_armour_sets', s = setting(name);
+    const MONEY = '\\d{1,3}(?:,\\d{3})*', money = (t) => Number(t.replace(/,/g, ''));
+    const m = new RegExp(`^(${MONEY}) to (${MONEY}) by (${MONEY}), last (${Object.keys(NUMBER_WORDS).join('|')}) (${MONEY})$`).exec(s.raw);
+    if (!m) throw new ViewError(`${s.where}: the text is not "<a> to <b> by <c>, last <word> <price>"`);
+    const from = money(m[1]), to = money(m[2]), by = money(m[3]), lastCount = NUMBER_WORDS[m[4]], lastPrice = money(m[5]);
+    if (!(by > 0) || to < from || (to - from) % by !== 0 || lastPrice !== to || !Number.isInteger(lastCount)) throw new ViewError(`${s.where}: the ladder does not end on the price of its last sets`);
+    const rungs = [];
+    for (let x = from; x <= to; x += by) rungs.push(x);
+    const prices = [...rungs.slice(0, -1), ...new Array(lastCount).fill(lastPrice)];
+    const note = /\| (\d+) gold sets\. \|$/.exec(byPath.get(s.at.file).lines[s.at.line - 1].trim());
+    if (!note) throw new ViewError(`${s.where}: the row's note does not say "<n> gold sets."`);
+    if (Number(note[1]) !== prices.length) throw new ViewError(`${s.where}: the cell gives ${prices.length} prices and the note says ${note[1]} gold sets`);
+    const head = `${name.replace(/^price_/, '').replace(/_sets$/, '')}_`;
+    let table = null, tableFile = null;
+    for (const [file, md] of byPath) for (const t of md.tables) {
+      if (!t.rows.length || !t.rows.every((r) => r.cells[0].startsWith(head))) continue;
+      if (table) throw new ViewError(`view: two tables hold the sets ${head}<name> (${tableFile}:${table.line}, ${file}:${t.line})`);
+      table = t; tableFile = file;
+    }
+    const col = table ? table.header.findIndex((h) => /^Price\b/.test(h)) : -1;
+    if (col < 0) throw new ViewError(`view: no table of the plan holds the sets ${head}<name> with a column of prices`);
+    const sets = {}, order = [], lines = {};
+    for (const r of table.rows) {
+      const c = r.cells[col];
+      if (!new RegExp(`^${MONEY}$`).test(c) || !(money(c) > 0)) continue; // owned from the start, or opened by a deed: no price in gold
+      sets[r.cells[0]] = money(c); order.push(r.cells[0]); lines[r.cells[0]] = r.line;
+    }
+    const bySize = (list) => [...list].sort((x, y) => x - y);
+    if (!same(bySize(prices), bySize(order.map((id) => sets[id])))) throw new ViewError(`${s.where}: the prices of the cell (${bySize(prices).join(', ')}) are not the prices of the sets of ${tableFile}:${table.line} (${bySize(order.map((id) => sets[id])).join(', ')})`);
+    values.armourSetPrices = { setting: name, raw: s.raw, from, to, by, lastCount, lastPrice, prices: bySize(prices), order, sets };
+    prov.armourSetPrices = { ...s.at, how: 'the setting\'s text: the rungs of the ladder, with the named count of sets on its last; the same prices, in order of size, as the priced sets of the catalogue\'s table, which binds each set to its rung', catalogue: { file: tableFile, line: table.line, rows: lines } };
+  }
+  {
     // "<n> items <p>%, <n> items <p>%"
     const name = 'war_chest_odds', s = setting(name);
     const odds = s.raw.split(', ').map((item) => {
@@ -340,16 +376,24 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     prov.touchStickSize = { file: h.file, line: h.line, how: 'the one line that opens with the setting and its word: the radius of each word in mm, pt and px on the device the line names' };
   }
 
-  // The level in the name of boss_chest_odds_from_level<n>: the setting's name ends with it and its row says it again.
+  // The level from which boss_chest_odds_from_level<n> holds. It does not stand in the name alone: the one line
+  // of the plan that names the setting in code marks and says "From level <n> of a land" gives it, and the cell
+  // of the setting's own row says it again. Where the two differ the build stops.
   {
     const found = Object.keys(settings).filter((k) => /^boss_chest_odds_from_level\d+$/.test(k));
     if (found.length !== 1) throw new ViewError(`view: ${found.length} settings are named boss_chest_odds_from_level<n>; one is needed`);
-    const name = found[0], p = settingsProv[name], level = Number(/\d+$/.exec(name)[0]);
-    const line = byPath.get(p.file).lines[p.line - 1];
-    const m = /from level (\d+)\b/.exec(line.replace(`\`${name}\``, ''));
-    if (!m || Number(m[1]) !== level) throw new ViewError(`${p.file}:${p.line}: the row of ${name} does not say "from level ${level}"`);
-    values.bossChestOddsFromLevel = { ofSetting: name, level };
-    prov.bossChestOddsFromLevel = { file: p.file, line: p.line, how: 'the number the setting\'s name ends with, the same as the level its row names in words' };
+    const name = found[0], p = settingsProv[name], hits = [];
+    for (const [file, md] of byPath) md.lines.forEach((l, i) => {
+      const m = l.includes(`\`${name}\``) ? /\bFrom level (\d+) of a land\b/.exec(l) : null;
+      if (m) hits.push({ file, line: i + 1, level: Number(m[1]) });
+    });
+    if (hits.length !== 1) throw new ViewError(`view: ${hits.length} lines of the plan name ${name} and say "From level <n> of a land"; one is needed`);
+    const row = byPath.get(p.file).lines[p.line - 1];
+    const cell = /from level (\d+)\b/.exec(row.replace(`\`${name}\``, ''));
+    if (!cell) throw new ViewError(`${p.file}:${p.line}: the row of ${name} does not say "from level <n>"`);
+    if (Number(cell[1]) !== hits[0].level) throw new ViewError(`${hits[0].file}:${hits[0].line} says from level ${hits[0].level} and the cell of ${p.file}:${p.line} says from level ${cell[1]}: the two lines of ${name} differ`);
+    values.bossChestOddsFromLevel = { ofSetting: name, level: hits[0].level };
+    prov.bossChestOddsFromLevel = { file: hits[0].file, line: hits[0].line, how: 'the words "From level <n> of a land" of the one line of the plan that names the setting in code marks; the cell of the setting\'s own row says the same level', agreesWith: { file: p.file, line: p.line } };
   }
 
   // The attacks and speed classes of the feel file's table (the enemies' shots among them): a row's name, the

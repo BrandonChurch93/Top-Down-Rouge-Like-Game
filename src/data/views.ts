@@ -68,6 +68,30 @@ export type CardWeightWord =
   | "other relic"
   | "owned weapon rank"
   | "recipe relic";
+/** A card of the enemies' attacks that the view reads under one set of names (pipeline/attacks.where.tsv). */
+export type EnemyAttackCard =
+  | "Crossing Pair, elite Pack Flanker"
+  | "Cut-in, Pack Flanker"
+  | "Heavy Cleave, Ironclad Captain"
+  | "Hook, Swarmer"
+  | "Raking Pair, elite Swarmer"
+  | "Shield-Wall Rally, Ironclad Captain";
+/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
+export type EnemyAttackMeasure =
+  | "CaptainRallyDuration_s"
+  | "GuardArc_deg"
+  | "cone_deg"
+  | "cooldown_s"
+  | "cuts"
+  | "laneWidth_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "reach_L"
+  | "recovery_s"
+  | "secondFanTurn_deg"
+  | "strike_s"
+  | "tell_s";
+export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -87,6 +111,8 @@ export interface Views {
   touchStickSize: { ofSetting: SettingName; on: string; order: TouchStickSizeWord[]; readFromProse: boolean; sizes: Record<TouchStickSizeWord, { radius_mm: number; radius_pt: number; radius_px: number; times?: number; diameter_mm?: number; diameter_pt?: number; diameter_px?: number }> };
   bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
   attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
+  armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
+  enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -149,8 +175,26 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
   if (!s) throw new Error('the plan names no radius of the touch stick for ' + size);
   return s.radius_pt;
 }
-/** The level from which boss_chest_odds_from_level<n> holds: the number its name ends with. */
+/** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** price_armour_sets: the price of every gold set, in order of size (the ladder's rungs, with the named count of sets on its last). */
+export function armourSetPrices(): number[] { return [...views.armourSetPrices.prices]; }
+/** price_armour_sets: the price of one gold set by its id of the catalogue. Throws for a set that has no price in gold. */
+export function armourSetPrice(id: string): number {
+  const price = views.armourSetPrices.sets[id];
+  if (price === undefined) throw new Error('the catalogue gives ' + id + ' no price in gold');
+  return price;
+}
+/** An enemy attack under the one set of names: its numbers and the damage class of its strike (null: no direct damage). */
+export function enemyAttack(card: EnemyAttackCard): EnemyAttack { return views.enemyAttacks.cards[card]; }
+/** True when the card names this measure. */
+export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure): boolean { return views.enemyAttacks.cards[card].numbers[name] !== undefined; }
+/** One measure of an enemy attack by its name. Throws when the card's words name none. */
+export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
+  const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
 /** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
 export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }
 /** The speed of an attack or speed class in L/s; a row of several speeds (the gaits) needs the word of one. */
