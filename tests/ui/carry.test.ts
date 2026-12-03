@@ -34,6 +34,9 @@ const CARRY_MS = 120_000;
 const names: string[] = [...carriedNames(), ...screenNames()];
 const sums: Sums = { ...(manifest as unknown as { files: Sums }).files, ...(screenSums() as Sums) };
 
+/** A string that names a place from a root: of a host or a machine (a slash or a backslash first), of a drive, or by `file:`. */
+const fromRoot = (text: string): boolean => /^(?:[\\/]|[A-Za-z]:[\\/]|file:)/.test(text);
+
 describe('the carried layouts', () => {
   it('no screen is named by both lists', () => {
     const shared = Object.keys((carry as unknown as { screens: Record<string, string[]> }).screens);
@@ -50,10 +53,22 @@ describe('the carried layouts', () => {
     expect(Object.keys(sums).sort()).toEqual([...names].sort());
     for (const name of names) expect(sha(`${COPIES}/${name}`), name).toBe(sums[name]!.sha256);
   });
-  it('no copy names a path from the root of a host: the built site loads everything by a relative path (tools/hostcheck.mjs, "js path from the root")', () => {
-    // A string value of a layout that starts with a slash and names a file is a path from a root.
-    const rooted = /"\/[^"\s]*\.[a-z0-9]+"/i;
-    const faults = names.filter((name) => rooted.test(readFileSync(here(`${COPIES}/${name}`), 'utf8')));
+  it('no string of any file under src/ui/layouts/ or src/ui/carry/ is a path from a root: the built site loads everything by a relative path (tools/hostcheck.mjs, "js path from the root")', () => {
+    /** Every string of a file's JSON, its keys too. */
+    const strings = (value: unknown, into: string[] = []): string[] => {
+      if (typeof value === 'string') into.push(value);
+      else if (Array.isArray(value)) for (const v of value) strings(v, into);
+      else if (value !== null && typeof value === 'object') for (const [k, v] of Object.entries(value)) { into.push(k); strings(v, into); }
+      return into;
+    };
+    // The control: the string the 24 files of Main held (the lead's mail of Dec 3, 2026, 8:41 AM MT) is caught, and the planning's own is not.
+    expect(fromRoot('/home/user/workspace/tdr_r6/references/kit/parts/redraw/seal.seal.png')).toBe(true);
+    expect(fromRoot('references/kit/parts/redraw/seal.seal.png')).toBe(false);
+    const filesIn = (folder: string): string[] => readdirSync(here(folder), { withFileTypes: true })
+      .flatMap((d) => (d.isDirectory() ? filesIn(`${folder}/${d.name}`) : d.name.endsWith('.json') ? [`${folder}/${d.name}`] : []));
+    const files = [...filesIn(COPIES), ...filesIn('src/ui/carry')];
+    expect(files.length).toBeGreaterThanOrEqual(names.length);
+    const faults = files.filter((file) => strings(JSON.parse(readFileSync(here(file), 'utf8'))).some(fromRoot));
     expect(faults).toEqual([]);
   });
   const source = existsSync(here(SOURCE));

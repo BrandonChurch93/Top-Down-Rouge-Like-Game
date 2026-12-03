@@ -2,6 +2,48 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## RESULTS 1 (holds CARRY 3, the cure of DOORWAYS 1's hostcheck): the results' buttons open what the plan names. Dec 3, 2026, 8:45 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`, on top of DOORWAYS 1 595a1b8c. Main is not merged (7fcf9876 still; T30 not broadcast as landed).
+
+### FAULT of mine, and its cure (CARRY 3)
+
+- DOORWAYS 1 595a1b8c was mailed green without `npm run hostcheck`. MEASURED on its tree (8:28 AM MT): `npm run hostcheck -- --no-build`: FAIL, 26 faults: 24 are the files `src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_*.json`, carried by me (2602db37) from G2's composed files, each holding the seal's icon as a path from the planning machine's root; 2 are `src/ui/kit-register.ts` l.62 and l.112 (G3's, `/public/assets/ui/kit/register.json`; cured by G3's 2b32fe11, in t30's list). G3 found it (its mail headed 8:30 AM MT).
+- Who cured: G2 mended the source (d1588b38: the 24 files and lay.py's write; fc1d1588: its test), taken here by cherry-pick (6b393444, 08dd32cd), NOT by a merge of fc1d1588: MEASURED, a merge of agent/screens-2 f7af5175 into this tree made 3 tests red (tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts: 48 composed files of `mount_won` with no copy; tests/ui/binders/g2-road.test.ts, the Stable's EQUIP: 'stay' where 'deed' was expected). I carried the 24 again (71062661). The lead's test (8:41 AM MT mail, point 2) is in `tests/ui/carry.test.ts`: every string, keys too, of every .json under `src/ui/layouts/` and `src/ui/carry/` (2,721 files) is no path from a root (a slash or backslash first, a drive, `file:`). Control MEASURED: with one of the 24 put back as 595a1b8c held it, the test is red and names that file; restored, green.
+- From this rev `npm run hostcheck -- --no-build` is run before every mail.
+
+### What it holds
+
+- `src/app/core.ts`: on the results, NEXT (`run.victory.next`) opens the Loadout of the level after the one cleared (exact-rules l.89, F6); RETRY opens the Loadout of the same level on the Victory (l.89, F6) and on the Defeat (l.110; GAME-PLAN-systems.md l.566); the Loadout's way back is the Land view on that level, the World Map, Main (l.157 "including after Next or Retry", l.155, l.154). UPGRADES opens the Upgrades over the ended run, and Back returns to the results (l.174 "Returns to the exact opener"). A page that reads only takes no Retry and no Next (l.129, H6). Where a window's family holds no Loadout, Retry rides at once, as before (no family lacks it today: MEASURED by the test over the showcase's windows).
+- `src/ui/binders/results.ts`: NEXT LEVEL and UPGRADES are no longer turned off; a lord's CONTINUE is (STAND-IN, as before).
+- `src/ui/compose.ts`, `src/ui/layouts.ts` (the lead's 8:18 point 3): a word lies, and is fitted, inside its box less the `pad` its file gives (SCHEMA.md l.135); the strip GOLD's word clears the strip's rivets.
+- Tests: `tests/app/results.test.ts` (8, each naming its line), `tests/ui/compose-pad.test.ts` (2; 1,611 words of the carried files keep a room), the guard in `tests/ui/carry.test.ts`; `tests/app/flow.test.ts`, `doors.test.ts`, `save-wiring.test.ts` and `page-check.mjs` follow Retry through the Loadout.
+
+### MEASURED (on the rev's tree)
+
+- `npx tsc --noEmit`: clean. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 150 files passed, 0 failed; 1,908 passed, 4 skipped. No whole `npm test` (the lead's 5:40 ruling).
+- `npm run build`: exit 0; dist/ 2,780 files, 69,622,669 bytes; paths not relative 0; outside addresses 0.
+- `npm run hostcheck -- --no-build` on this tree: `hostcheck: FAIL. 2 faults`, both `assets/game-*.js ... /public/assets/ui/kit/register.json` (G3's, cured on trial/t30). The same tree with G3's 2b32fe11 laid over it (a scratch tree, not committed): `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,724,606 bytes; 144 the build's own; 0 missing; 0 differ.
+- `node tests/app/page-check.mjs` (whole, on that build): 64 PASS, 0 FAIL, exit 0.
+- After the quick run only `tests/ui/carry.test.ts` changed (the lead's test in place of my first guard); it and `tests/ui/carry-screen.test.ts` run again alone: 2 files, 13 passed.
+
+### PICKS
+
+1. `src/ui/compose.ts` (SCHEMA.md l.135, "default 8 on a control with a plate, else 0"): only a `pad` the file gives is kept; the default stands in no file of src/data/ and no number is typed.
+
+### NOT DONE
+
+- The lead's 8:18 point 2 (a dead word takes `states.<state>.label`'s ink) and the contrast pairs of every word of the Victory and the Defeat against rules.json: the next rev (RESULTS 2). A dead plate must also go through the state's filter for the pair to reach `contrast.disabled` (STATED, worked by hand and not by a command: #b9b1a1 on the half-shown gold plate #8d5a11 that Q8 measured is about 2.7 to 1), which asks a tint in G3's paint.ts by a field compose gives.
+- A lord's CONTINUE stays dim (the mount's reveal, the World Map: asks the account's first win).
+- NEXT asks no proof that the next level is open: after a Clear it is (the settle clears the level), and a core with no save keeps no clears.
+- G2's composed `mount_won` (48 files) and `upgrades` (36), and G3's Bestiary row of the road (roads.ts l.92): not carried, not wired; the rev after (t32).
+- All that DOORWAYS 1 lists.
+
+### The carry and a partial clone (the lead's 8:41 AM MT mail, point 3)
+
+The planning's layouts are read from the commit by `src/ui/carry-layouts.mjs` and `src/ui/carry-screen.mjs` (one `git ls-tree` and one `git cat-file --batch` a folder, with and without `--check` and `--to`). The tests that run them: `tests/ui/carry.test.ts` (the carry into a folder aside) and `tests/ui/carry-screen.test.ts` (`--check`). `tests/app/page-check.mjs` and the fit tests read no commit.
+
 ## DOORWAYS 1 (holds CARRY 2): the doorways made once at boot; a word past its window carries its part in sight. Dec 3, 2026, 8:17 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on G2's MAIN MOMENTS 1 10f6a020, which is CHEVRONS 1 6cbad24e + my carry 2602db37 + G2's binder of Main. It holds main 7fcf9876 (t30 runs; main is merged again after T30 LANDED).
