@@ -489,7 +489,7 @@ Skill: `dodge_contact`, `dodge_tell`, `dodge_boss`, `dodge_lord` (BAL l.495; K07
 - Each second: the director's minimum and flow rise evenly with the clock, with the ramp, the dip and the top-up, held under the computer's cap; a class mix that drifts from Fodder toward tougher classes with the clock; crowd damage against the average health; elites take part of the single-target damage first; contact attempts and special attacks are dodged by the shares; healing, food and props; quarters counted (MODEL l.540 to l.613).
 - A boss fight is an inner loop a second at a time: the field is cleared and its experience collected, the boss takes single-target damage with the opening gain, attacks come at a fixed interval and are dodged by `dodge_boss` (MODEL l.479 to l.540).
 - The build: a starter at rank 1; each hand is three shuffled offers, the first two hands forced to hold a new weapon; the rider takes the best by a fixed score (new weapons first up to three, then ranks, recipe relics before other relics) (MODEL `Build` l.225 to l.288).
-- Banked gold: on a clear, collected gold plus three quarters, the clear bonus and the first-clear bonus; on a defeat, the kept share plus quarters plus the floor (MODEL l.618 to l.624).
+- Banked gold: on a clear, collected gold plus three quarters, the clear bonus and the first-clear bonus; on a defeat, the kept share plus quarters plus the floor (MODEL l.619 to l.624).
 - What it is not: it knows no attack shape, no ground, no crowd motion, no role (BAL l.490, l.498). Every boss fight of a land is one pooled fight (BAL l.496). So the riders are compared with it by its measures and their spread, never tick by tick (K05 l.65).
 
 ### 5.3 The target rows that hold for land 1, level 1
