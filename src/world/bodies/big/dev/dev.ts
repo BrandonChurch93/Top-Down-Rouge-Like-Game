@@ -132,7 +132,7 @@ function elite(): Record<string, unknown> | null {
     tick: state.clock.tick, warningUntil: 0, open: false, onScreenTick: (e as { onScreenTick?: number }).onScreenTick ?? -1,
     count: state.enemies.filter((x) => x.body === id && x.hp > 0).length,
     body: { id: e.body, form: e.form, x: e.pos.x, y: e.pos.y, radius: e.radius, health: e.hp },
-    view: { x: v.x, y: v.y, w: v.w, h: v.h }, asked,
+    view: { x: v.x, y: v.y, w: v.w, h: v.h }, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, asked,
   };
 }
 
@@ -153,7 +153,7 @@ function fight(): Record<string, unknown> | null {
   return {
     ...f, tick: state.clock.tick, warningUntil: state.boss!.warningUntil, open: state.boss!.open,
     body: e ? { id: e.body, form: e.form, x: e.pos.x, y: e.pos.y, radius: e.radius, health: e.hp } : null,
-    view: { x: v.x, y: v.y, w: v.w, h: v.h }, asked,
+    view: { x: v.x, y: v.y, w: v.w, h: v.h }, rider: { x: state.rider.pos.x, y: state.rider.pos.y }, asked,
   };
 }
 
