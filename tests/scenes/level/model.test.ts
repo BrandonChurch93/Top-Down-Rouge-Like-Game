@@ -163,7 +163,11 @@ describe('the model of a level\'s scene', () => {
       const n = numbersFor(plain.id, true)[0]!;
       expect(n).toMatchObject({ value: Math.round(amount), x: plain.pos.x, y: plain.pos.y });
       expect(n.flags & FLAG.crit).toBe(FLAG.crit);
+      // A crit is a big hit; so is a plain hit on a boss's body; a plain hit on a plain body is not.
+      expect(n.flags & FLAG.big).toBe(FLAG.big);
     }
+    if (expected![2] === 1) expect(numbersFor(boss.id, false)[0]!.flags & (FLAG.big | FLAG.crit)).toBe(FLAG.big);
+    if (expected![0] === 1) expect(numbersFor(plain.id, false)[0]!.flags & (FLAG.big | FLAG.crit)).toBe(0);
     // Every hit flashes its body and leaves a trace and a spark, whatever the setting.
     const model = new SceneModel();
     model.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } }]);
@@ -488,7 +492,7 @@ describe('the model of a level\'s scene', () => {
     }
   });
 
-  it('cuts under Reduce motion: out to the end of the ease at the warning\'s first tick, back when the ease back starts', () => {
+  it('cuts under Reduce motion: out to the end of the ease at the warning\'s first tick, back at the tick the ease back ends, each a cross-fade', () => {
     // A window the ring does not fit at 1.00x: the upright phone turned on its side.
     const dev = demoScene(1 / aspectOf('phoneUpright'));
     const state = dev.state;
@@ -514,10 +518,17 @@ describe('the model of a level\'s scene', () => {
       plain.tick(state, []);
     };
     const size = (m: SceneModel): { w: number; h: number } => { m.list(state, 1); return { w: m.camera.w, h: m.camera.h }; };
+    // The cross-fade's length in ticks, from the data: shorter than the ease, so each fade is over within it.
+    const fades = ticksOf(proseNumber('reduce_motion_boss_camera_crossfade_s'));
+    expect(fades).toBeGreaterThan(1);
+    expect(fades).toBeLessThan(steps);
     fight.stage = 'warning';
     ring.locked = false;
     tick(ZOOM_NONE);
     expect(size(model)).toEqual({ w: base.w, h: base.h });
+    expect(model.cutTick).toBe(-1);
+    expect(model.cutFade(state, 0)).toBe(0);
+    const rest = { x: state.view.x, y: state.view.y, w: base.w, h: base.h };
     // The ease out: the rules' zoom grows; from its first tick the cut shows the end of the ease, the ring's
     // centre (the knight, until the lock) at the middle of the HUD-clear rectangle; the plain picture follows the rules.
     for (let i = 1; i <= steps; i++) {
@@ -525,6 +536,17 @@ describe('the model of a level\'s scene', () => {
       expect(size(model), `tick ${i} of the ease out`).toEqual({ w: base.w * end, h: base.h * end });
       expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y - (base.hudTop * end) / 2 });
       expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
+      // The cut is the ease's first tick; the picture before it fades over the cross-fade's ticks, by the tick
+      // and the picture's alpha alone, and the plain picture has no cut.
+      expect(model.cutTick).toBe(state.clock.tick - i + 1);
+      expect(model.cutFade(state, 0)).toBeCloseTo(i <= fades ? 1 - (i - 1) / fades : 0);
+      expect(model.cutFade(state, 1)).toBeCloseTo(i < fades ? 1 - i / fades : 0);
+      expect(plain.cutTick).toBe(-1);
+      if (i === 1) {
+        // The picture before the cut: the rectangle the tick before showed, everything where that tick left it.
+        model.list(state, 1, true);
+        expect(model.camera).toEqual(rest);
+      }
     }
     // The ease has ended (the zoom stands): the rules' rectangle, held through the fight.
     fight.stage = 'fight';
@@ -535,22 +557,32 @@ describe('the model of a level\'s scene', () => {
     expect(model.camera).toMatchObject({ x: state.view.x, y: state.view.y });
     tick(end);
     expect(size(model)).toEqual({ w: base.w * end, h: base.h * end });
-    // The boss dies and the rules ease back: the cut is back at 1.00x on the first tick, on the knight.
+    // The boss dies and the rules ease back: the picture holds the rectangle of the tick before the ease
+    // back, and nothing is cut, while the plain picture follows the rules.
+    const outCut = model.cutTick;
+    const held = { x: state.view.x, y: state.view.y, w: base.w * end, h: base.h * end };
     fight.stage = 'dead';
-    state.view.x = state.rider.pos.x + stride * steps;
     for (let i = 1; i < steps; i++) {
+      state.view.x += stride;
       tick(end - ((end - ZOOM_NONE) * i) / steps);
-      expect(size(model), `tick ${i} of the ease back`).toEqual({ w: base.w, h: base.h });
-      expect(model.camera).toMatchObject({ x: state.rider.pos.x, y: state.rider.pos.y });
+      model.list(state, 1);
+      expect(model.camera, `tick ${i} of the ease back`).toEqual(held);
+      expect(model.cutTick).toBe(outCut);
       expect(size(plain)).toEqual({ w: state.view.w, h: state.view.h });
     }
-    // The ease back has ended: the rules' view again.
-    state.view.x = state.rider.pos.x;
-    state.view.y = state.rider.pos.y;
+    // The ease back has ended (the zoom stands again): the step back, to the rules' view, as a cross-fade
+    // from the held rectangle.
+    state.view.x += stride;
     tick(ZOOM_NONE);
     tick(ZOOM_NONE);
     model.list(state, 1);
     expect(model.camera).toEqual({ x: state.view.x, y: state.view.y, w: base.w, h: base.h });
+    expect(model.cutTick).toBe(state.clock.tick);
+    expect(model.cutFade(state, 0)).toBe(1);
+    model.list(state, 1, true);
+    expect(model.camera).toEqual(held);
+    for (let i = 1; i <= fades; i++) tick(ZOOM_NONE);
+    expect(model.cutFade(state, 0)).toBe(0);
     // Off again: the rules' view at every tick.
     model.setReduceMotion(false);
     tick(end);
@@ -621,9 +653,10 @@ describe('the model of a level\'s scene', () => {
     const first = { ...model.shake };
     model.list(state, 1);
     expect(model.shake).toEqual(first);
-    // Reduce motion shakes nothing.
+    // Reduce motion takes its own share of the slider, the plan's nothing.
     model.setReduceMotion(true);
-    expect(step([riderHit()])).toBe(0);
+    expect(n.reduceShare).toBe(proseNumber('reduce_motion_screen_shake_pct') / (settingNumber('screen_shake_pct') / n.share));
+    expect(step([riderHit()])).toBe(n.riderHitL * n.reduceShare);
     model.setReduceMotion(false);
     model.list(state, 1);
     expect(model.shake.amplitudeL).toBeGreaterThan(0);

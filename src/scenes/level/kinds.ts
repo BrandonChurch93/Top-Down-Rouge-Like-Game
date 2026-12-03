@@ -1,6 +1,7 @@
 // The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
 // tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
 import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 
@@ -23,6 +24,8 @@ export const FLAG = {
   open: 32,
   /** A crit, on a damage number. */
   crit: 64,
+  /** A big hit, on a damage number: it wears the gold and the larger size (numberLook). */
+  big: 512,
   /** A chest the rider touched; an arena ring that is locked. */
   set: 128,
   /** The rider at zero health or under. */
@@ -277,6 +280,30 @@ export function damageNumbersWord(): string {
   return settingWord('damage_numbers');
 }
 
+/**
+ * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
+ * of research/round7/compose/look/hud/RULES.md rule 44 (l.96): "big hits in `value` in gold, the other damage
+ * numbers in `small`". The gold is the face of the HUD's gold numerals (the style `number_gold`) and the
+ * light the face of its style `small`, both read from src/data/ui/styles.json. The two sizes of that rule
+ * are sizes of table 7 of game-plan/rulings/LR487.md (l.25), which is in no data file and goes by the
+ * window's family, which the scene is not told: a need, and until then the two ratios of standin-style.ts.
+ */
+export function numberColours(): { big: number; plain: number } {
+  const st = styles as unknown as { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
+  const face = (style: string): number => {
+    const treatment = st.styles[style]?.treatment;
+    const m = /^#([0-9a-fA-F]{6})$/.exec((treatment !== undefined ? st.treatments[treatment]?.color : undefined) ?? '');
+    if (!m) throw new Error(`The style "${style}" of src/data/ui/styles.json has no plain colour for a damage number`);
+    return parseInt(m[1]!, 16);
+  };
+  return { big: face('number_gold'), plain: face('small') };
+}
+
+/** The seconds of the cross-fade that stands for the zoom's ease under Reduce motion (GAME-PLAN-settings.md l.96). */
+export function cutFadeS(): number {
+  return proseNumber('reduce_motion_boss_camera_crossfade_s');
+}
+
 /** The most bodies of any cap row, for a pool's first size (the cap rows of the plan, read from the data). */
 export function largestCap(): number {
   let most = 0;
@@ -338,6 +365,8 @@ const HALF_TURN_DEG = 180;
 export interface ShakeNumbers {
   /** The player's slider, as a share from 0 to 1 (`screen_shake_pct`). */
   share: number;
+  /** The slider's share under Reduce motion (game-plan/BALANCE-feel.md l.178, `reduce_motion_screen_shake_pct`). */
+  reduceShare: number;
   /** The ceiling at 100%: the most the picture moves, in L, and rolls, in radians. */
   maxL: number;
   maxRad: number;
@@ -356,6 +385,7 @@ export interface ShakeNumbers {
 export function shakeNumbers(): ShakeNumbers {
   return {
     share: settingNumber('screen_shake_pct') / PERCENT,
+    reduceShare: proseNumber('reduce_motion_screen_shake_pct') / PERCENT,
     maxL: settingNumber('camera_shake_max_L'),
     maxRad: (settingNumber('camera_shake_max_deg') * Math.PI) / HALF_TURN_DEG,
     decayS: settingNumber('camera_shake_decay_s'),

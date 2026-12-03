@@ -10,11 +10,11 @@ import { hashUnit } from '../../core/rng';
 import { ZOOM_NONE, enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
   pickupLook, pickupSize, propLook, riderRadius, ringZoomGoal, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
+import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
@@ -123,6 +123,17 @@ export class SceneModel {
   private easing: 'none' | 'out' | 'back' = 'none';
   /** In the ease out: whether the whole ring fits the window at the zoom the ease goes to. */
   private goalFits = false;
+  /** Through the ease back: the rules' rectangle of the tick before it began, which the picture holds. */
+  private held: ViewAt | null = null;
+  /**
+   * The last cut: the tick the zoom shown stepped under Reduce motion (-1 for none), and the rectangle shown
+   * at the end of the tick before it. `shown` is the rectangle at the end of the last tick, and that tick.
+   */
+  private cutAt = -1;
+  private readonly cutFrom: Camera = { x: 0, y: 0, w: 0, h: 0 };
+  private readonly shown: Camera = { x: 0, y: 0, w: 0, h: 0 };
+  private shownTick = -1;
+  private readonly cutFades = ticksOf(cutFadeS());
   private readonly wallRises = ticksOf(arenaWallRisesS());
   private readonly bandFades = ticksOf(arenaBandFadesS());
 
@@ -155,6 +166,9 @@ export class SceneModel {
     this.zoomShown = ZOOM_NONE;
     this.easing = 'none';
     this.goalFits = false;
+    this.held = null;
+    this.cutAt = -1;
+    this.shownTick = -1;
     this.hazardSeen.clear();
     this.hazardLive.clear();
     this.traumaNow = 0;
@@ -169,7 +183,7 @@ export class SceneModel {
   /**
    * Reduce motion on or off: the scene's own side of the player's option (src/contracts/level-scene.ts,
    * setReduceMotion; work/CAMERA.md rule 8 leaves the cut to the drawing). The app sets it from the one value
-   * of Settings; off until it is called. Under it the zoom's ease is a cut and nothing shakes.
+   * of Settings; off until it is called. Under it the zoom's ease is a cut, drawn as a cross-fade, and nothing shakes.
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
@@ -186,18 +200,23 @@ export class SceneModel {
     // The zoom's ease, read from the rules' zoom of two ticks: it stands (no ease, or the ease's end), it falls
     // with the boss dead or gone (the ease back), or it goes to a ring's zoom (the ease out, or a window that
     // changed in a fight: work/CAMERA.md rule 7). Reduce motion's cut shows the rules' zoom when it stands;
-    // cuts back to 1.00x at the first tick of the ease back; and, by the lead's pick of 9:10 PM MT on Dec 2,
-    // cuts out to the end of the ease at its first tick, the first of the ring's warning, so that the ring is
-    // whole in the window from the tick it is first drawn (kinds.ts, ringZoomGoal).
+    // holds the picture through the ease back and steps to the rules' view at its end; and, by the lead's
+    // pick of 9:10 PM MT on Dec 2, cuts out to the end of the ease at its first tick, the first of the ring's
+    // warning, so that the ring is whole in the window from the tick it is first drawn (kinds.ts,
+    // ringZoomGoal). Each of the two steps is drawn as a cross-fade (cutFade).
     const zoomBefore = before ? before.zoom : v.zoom;
+    const zoomShownBefore = this.zoomShown;
+    const wasBack = this.easing === 'back';
     const ringNow = state.boss && state.boss.stage !== 'dead' ? state.boss.ring : null;
     this.goalFits = false;
     if (v.zoom === zoomBefore) {
       this.easing = 'none';
       this.zoomShown = v.zoom;
     } else if (v.zoom < zoomBefore && !ringNow) {
+      // The ease back: the picture holds the rules' rectangle of the tick before it began.
+      if (!wasBack) this.held = this.viewBefore;
       this.easing = 'back';
-      this.zoomShown = ZOOM_NONE;
+      this.zoomShown = this.held ? this.held.zoom : v.zoom;
     } else {
       this.easing = 'out';
       if (ringNow) {
@@ -206,6 +225,17 @@ export class SceneModel {
         this.goalFits = goal.fits;
       }
     }
+    if (this.easing !== 'back') this.held = null;
+    // A cut: under Reduce motion the zoom shown steps from the tick before to this one.
+    if (this.reduceMotion && this.shownTick === now - 1 && Math.abs(this.zoomShown - zoomShownBefore) > CUT.sameZoom) {
+      this.cutAt = now;
+      this.cutFrom.x = this.shown.x;
+      this.cutFrom.y = this.shown.y;
+      this.cutFrom.w = this.shown.w;
+      this.cutFrom.h = this.shown.h;
+    }
+    this.cameraAt(state, 1, this.shown);
+    this.shownTick = now;
     // The shake: what is left of it after this tick, before the tick's own jolts.
     this.traumaBefore = this.traumaNow;
     this.traumaNow *= this.shakeKeeps;
@@ -265,7 +295,8 @@ export class SceneModel {
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        if (this.numbered(state, e.id, slot, e.crit)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit);
+        const big = this.bigHit(state, e.id, slot, e.crit);
+        if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
       case 'bossKilled':
@@ -302,29 +333,35 @@ export class SceneModel {
   }
 
   /**
-   * Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` crits,
-   * evolved hits and boss hits. PICK (the same line names "Smite hits" too; the event enemyHit does not say
-   * a hit was a Smite): a Smite hit gets a number only when it is also one of the other three.
+   * Whether a hit is a big hit (GAME-PLAN-settings.md l.38, `big_hits`: "crits, Smite hits, evolved hits and
+   * boss hits"): a crit, a hit of a weapon past its base form, a hit on a boss's or a giant's body. PICK (the
+   * same line names "Smite hits" too; the event enemyHit does not say a hit was a Smite, and gets its flag
+   * with the contract's next revision): until then a Smite hit is big only when it is one of the other three.
    */
-  private numbered(state: State, enemyId: number, slot: number, crit: boolean): boolean {
-    if (this.numbers === 'all') return true;
-    if (this.numbers === 'off') return false;
-    if (this.numbers !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${this.numbers}"`);
+  private bigHit(state: State, enemyId: number, slot: number, crit: boolean): boolean {
     if (crit) return true;
     if (slot >= 0 && state.build.weapons[slot]!.form !== 'base') return true;
     const body = enemyById(state, enemyId);
     return body !== undefined && (body.form === 'boss' || body.form === 'giant');
   }
 
+  /** Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` the big ones. */
+  private numbered(big: boolean): boolean {
+    if (this.numbers === 'all') return true;
+    if (this.numbers === 'off') return false;
+    if (this.numbers !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${this.numbers}"`);
+    return big;
+  }
+
   /**
    * A hit's number. One body wears one figure at a time. PICK (game-plan/BALANCE-feel.md l.153 to l.161 gives
    * the floors of the screen and says nothing of several numbers on one body; game-plan/GAME-PLAN-settings.md
    * l.38 says which hits get a number and not where they stand): a hit on a body whose figure still shows is
-   * added to that figure, which starts its rise over again at the new hit's place; a crit among them keeps
-   * the figure a crit's. So the figure over a body is the damage of the blows since it last stood bare. Over a
+   * added to that figure, which starts its rise over again at the new hit's place; a big hit among them
+   * keeps the figure a big hit's (gold and the larger size: research/round7/compose/look/hud/RULES.md rule 44). So the figure over a body is the damage of the blows since it last stood bare. Over a
    * body with a health bar the figure starts clear of the bar's top.
    */
-  private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean): void {
+  private number(state: State, enemyId: number, tick: number, x: number, y: number, amount: number, crit: boolean, big: boolean): void {
     const body = enemyById(state, enemyId);
     const lift = body && FORMS_WITH_HEALTH.includes(body.form) ? healthBarTop(body.form === 'namedElite', body.radius) : 0;
     for (const fx of this.effects) {
@@ -335,9 +372,10 @@ export class SceneModel {
       fx.y = y;
       fx.lift = lift;
       if (crit) fx.flags |= FLAG.crit;
+      if (big) fx.flags |= FLAG.big;
       return;
     }
-    const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, crit ? FLAG.crit : 0, false);
+    const fx = this.add('number', '', tick, this.life.number, x, y, 0, 0, this.loose, amount, (crit ? FLAG.crit : 0) | (big ? FLAG.big : 0), false);
     fx.owner = enemyId;
     fx.lift = lift;
   }
@@ -374,23 +412,13 @@ export class SceneModel {
   }
 
   /**
-   * The things to draw, in order. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`.
-   * The list and its items are the model's own and are used again by the next call: copy what you keep.
+   * The camera at a picture: the rules' view (State.view), with no offset of the scene's own. Between two
+   * ticks it lies between the view of the tick before and the view of this one, as every body lies between
+   * its `prev` and its `pos`. Where the model was not shown both ticks (a first picture, a state shown by
+   * hand) it is the state's view as it stands.
    */
-  list(state: State, alpha: number): readonly DrawItem[] {
-    const a = clamp01(alpha);
+  private cameraAt(state: State, a: number, cam: Camera): void {
     const now = state.clock.tick;
-    this.used = 0;
-    this.out.length = 0;
-
-    // The camera is the rules' view (State.view) and adds no offset of its own: between two ticks it lies
-    // between the view of the tick before and the view of this one, as every body lies between its `prev`
-    // and its `pos`. Where the model was not shown both ticks (a first picture, a state shown by hand) it is
-    // the state's view as it stands.
-    const rider = state.rider;
-    const rx = lerp(rider.prev.x, rider.pos.x, a);
-    const ry = lerp(rider.prev.y, rider.pos.y, a);
-    const cam = this.camera;
     const view = state.view;
     const to = this.viewNow;
     const from = this.viewBefore;
@@ -399,31 +427,79 @@ export class SceneModel {
     cam.y = between ? lerp(from.y, view.y, a) : view.y;
     cam.w = between ? lerp(from.w, view.w, a) : view.w;
     cam.h = between ? lerp(from.h, view.h, a) : view.h;
-    if (this.reduceMotion && to !== null && to.tick === now) {
-      // Reduce motion: the zoom never eases in the picture. The window at 1.00x times the zoom the cut shows.
-      cam.w = view.base.w * this.zoomShown;
-      cam.h = view.base.h * this.zoomShown;
-      // PICK (work/CAMERA.md rule 6: on the way back the rules' centre goes from the ring to the knight over
-      // the ease): the cut back shows the knight at once, the end of that way, and the rules' centre again
-      // when the ease has ended.
-      if (this.easing === 'back') {
-        cam.x = rx;
-        cam.y = ry;
-      } else if (this.easing === 'out' && this.goalFits && state.boss && state.boss.ring) {
-        // The cut out shows the end of the ease at once (work/CAMERA.md rule 4): the ring's centre, which is
-        // the knight until the lock, at the middle of the HUD-clear rectangle, so the picture's centre is
-        // that moved up by half the top strip at the zoom shown. Where the ring does not fit, the rules' centre.
-        const ring = state.boss.ring;
-        cam.x = ring.locked ? ring.x : rx;
-        cam.y = (ring.locked ? ring.y : ry) - (view.base.hudTop * this.zoomShown) / 2;
-      }
+    if (!this.reduceMotion || to === null || to.tick !== now) return;
+    // Reduce motion: the zoom never eases in the picture.
+    if (this.easing === 'back' && this.held) {
+      // Through the ease back the picture holds the rectangle of the tick before it began, and steps to the
+      // rules' view at the tick the ease back ends (the manager's point 7 of Dec 2, 2026, 9:39 PM MT: the
+      // step back is "at the tick the ease back would end").
+      cam.x = this.held.x;
+      cam.y = this.held.y;
+      cam.w = this.held.w;
+      cam.h = this.held.h;
+      return;
     }
-    // The shake: the scene's own, laid over the rules' view and never into it. Reduce motion shakes nothing
-    // (game-plan/BALANCE-feel.md l.178, "sets `screen_shake_pct = 0`"). PICK (l.177 gives the roll its ceiling
+    // The window at 1.00x times the zoom the cut shows.
+    cam.w = view.base.w * this.zoomShown;
+    cam.h = view.base.h * this.zoomShown;
+    if (this.easing === 'out' && this.goalFits && state.boss && state.boss.ring) {
+      // The cut out shows the end of the ease at once (work/CAMERA.md rule 4): the ring's centre, which is
+      // the knight until the lock, at the middle of the HUD-clear rectangle, so the picture's centre is
+      // that moved up by half the top strip at the zoom shown. Where the ring does not fit, the rules' centre.
+      const ring = state.boss.ring;
+      const rider = state.rider;
+      cam.x = ring.locked ? ring.x : lerp(rider.prev.x, rider.pos.x, a);
+      cam.y = (ring.locked ? ring.y : lerp(rider.prev.y, rider.pos.y, a)) - (view.base.hudTop * this.zoomShown) / 2;
+    }
+  }
+
+  /** The tick of the last cut, -1 for none. */
+  get cutTick(): number {
+    return this.cutAt;
+  }
+
+  /**
+   * How much of the picture before a cut still shows, from 1 at the cut to 0 when the cross-fade has run
+   * (GAME-PLAN-settings.md l.96, the Reduce Motion column: "Instant camera cut or 0.20 s cross-fade"; the
+   * lead's pick of Dec 2, 2026, 9:45 PM MT: the cross-fade, at both steps). By the tick and the picture's
+   * `alpha`, never a clock. 0 where no cut is in flight.
+   */
+  cutFade(state: State, alpha: number): number {
+    if (this.cutAt < 0 || this.cutFades <= 0) return 0;
+    const t = (state.clock.tick + clamp01(alpha) - this.cutAt) / this.cutFades;
+    return t < 0 || t >= 1 ? 0 : 1 - t;
+  }
+
+  /**
+   * The things to draw, in order. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`.
+   * The list and its items are the model's own and are used again by the next call: copy what you keep.
+   * `beforeCut`: the picture before the last cut, for the cross-fade: everything at the end of the tick
+   * before this one (`alpha` 0), in the rectangle that tick showed. It is a pure reading of the state and of
+   * the model's memory, so the fade is the same whatever pictures were drawn before it.
+   */
+  list(state: State, alpha: number, beforeCut = false): readonly DrawItem[] {
+    const a = beforeCut ? 0 : clamp01(alpha);
+    const now = state.clock.tick;
+    this.used = 0;
+    this.out.length = 0;
+
+    const rider = state.rider;
+    const rx = lerp(rider.prev.x, rider.pos.x, a);
+    const ry = lerp(rider.prev.y, rider.pos.y, a);
+    const cam = this.camera;
+    if (beforeCut) {
+      cam.x = this.cutFrom.x;
+      cam.y = this.cutFrom.y;
+      cam.w = this.cutFrom.w;
+      cam.h = this.cutFrom.h;
+    } else this.cameraAt(state, a, cam);
+    // The shake: the scene's own, laid over the rules' view and never into it. Reduce motion takes its own
+    // share of the slider, the plan's 0 (game-plan/BALANCE-feel.md l.178, "sets `screen_shake_pct = 0`"; the
+    // data's reduce_motion_screen_shake_pct). PICK (l.177 gives the roll its ceiling
     // and the jolts no roll of their own): the roll takes the same share of its ceiling as the move does. The
     // way it points is a noise of the tick, between two ticks as every body is.
     const shake = this.shake;
-    const trauma = this.reduceMotion ? 0 : lerp(this.traumaBefore, this.traumaNow, a) * this.shakeBy.share;
+    const trauma = lerp(this.traumaBefore, this.traumaNow, a) * (this.reduceMotion ? this.shakeBy.reduceShare : this.shakeBy.share);
     shake.amplitudeL = trauma * this.shakeBy.maxL;
     shake.x = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamX), noise(now, SHAKE.streamX), a);
     shake.y = shake.amplitudeL * lerp(noise(now - 1, SHAKE.streamY), noise(now, SHAKE.streamY), a);
