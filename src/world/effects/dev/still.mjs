@@ -7,6 +7,7 @@
 //                                                          effects' painters and with the scene's stand-ins
 //   node src/world/effects/dev/still.mjs --swing           the Greatsword's cut on a flat ground at the wide window's pixels a L:
 //                                                          the data's sector, cut 1, cut 2 and the evolved round cut, moment by moment
+//   node src/world/effects/dev/still.mjs --open            the six weapons a run opens on the data's shapes, the same way
 //   node src/world/effects/dev/still.mjs --starters        the Lance's thrust, the Flail's ball and the Longbow's arrow on the
 //                                                          data's shapes on a flat ground, at the wide window's pixels a L
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
@@ -179,6 +180,44 @@ try {
       const s = await w.page.evaluate(([m, p, g]) => window.effectsDev.starters(m, p, g), [moments, px, GROUND]);
       const file = `${OUT}/starters-${label}.png`;
       facts.push({ file, starters: label, width: s.width, height: s.height, pxPerL: px, moments, laid: s.laid, shapes: s.shapes, sha256: save(file, s.url) });
+      console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
+    }
+    if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
+    if (w.outside.length) failed = true;
+    await w.context.close();
+  }
+  if (a.open) {
+    const w = await open('wide');
+    const px = cfg.windows.wide.width / (await w.page.evaluate(() => window.effectsDev.startRun('computer', 1).w));
+    /** The moments of a life, as shares of it: the page's own choice of what to show. */
+    const LIFE = [0, 0.1, 0.2, 0.35, 0.55, 0.75, 0.95];
+    const SOME = LIFE.filter((_, i) => i % 2 === 0);
+    /** The Bulwark's front as shares of its radius beside the shares of its life: the rules grow it; the page shows it small, half and whole. */
+    const FRONT = [0.15, 0.3, 0.5, 0.75, 1, 1, 1];
+    const rows = {
+      'ball-rank-1': LIFE.map((t) => ({ what: 'ball', rank: 0, t, shape: true, bodies: true })),
+      'blast-rank-1-shape': LIFE.map((t) => ({ what: 'blast', rank: 0, t, shape: true })),
+      'blast-rank-1-bodies': LIFE.map((t) => ({ what: 'blast', rank: 0, t, bodies: true })),
+      'blast-evolved': SOME.map((t) => ({ what: 'blast', rank: -1, t, shape: true })),
+      'horn-rank-1-shape': LIFE.map((t) => ({ what: 'horn', rank: 0, t, shape: true })),
+      'horn-rank-1-bodies': LIFE.map((t) => ({ what: 'horn', rank: 0, t, bodies: true })),
+      'horn-evolved': SOME.map((t) => ({ what: 'horn', rank: -1, t, shape: true, bodies: true })),
+      'bulwark-rank-1-shape': LIFE.map((t, i) => ({ what: 'bulwark', rank: 0, t, front: FRONT[i], shape: true })),
+      'bulwark-rank-1-bodies': LIFE.map((t, i) => ({ what: 'bulwark', rank: 0, t, front: FRONT[i], bodies: true })),
+      'bulwark-evolved': SOME.map((t, i) => ({ what: 'bulwark', rank: -1, t, front: FRONT[i * 2], shape: true, bodies: true })),
+      'bell-shape': LIFE.map((t) => ({ what: 'bell', rank: 0, t, shape: true })),
+      'bell-bodies': LIFE.map((t) => ({ what: 'bell', rank: 0, t, bodies: true })),
+      'censer-rank-1-shape': LIFE.map((t, i) => ({ what: 'censer', rank: 0, t, now: i * 20, shape: true })),
+      'censer-rank-1-bodies': LIFE.map((t, i) => ({ what: 'censer', rank: 0, t, now: i * 20, bodies: true })),
+      'censer-evolved': SOME.map((t, i) => ({ what: 'censer', rank: -1, t, now: i * 40, shape: true, bodies: true })),
+      'curse-shape': [0.1, 0.3, 0.6, 0.9, 1.3, 1.7, 2.1].map((t) => ({ what: 'curse', rank: 0, t, gap: 0.55, shape: true, bodies: true })),
+      'curse-bodies': [0.1, 0.3, 0.6, 0.9, 1.3, 1.7, 2.1].map((t) => ({ what: 'curse', rank: 0, t, gap: 0.55, bodies: true })),
+    };
+    for (const [label, moments] of Object.entries(rows)) {
+      // at the game's size only: the proof's script enlarges a strip pixel by pixel
+      const s = await w.page.evaluate(([m, p, g]) => window.effectsDev.open(m, p, g), [moments, px, GROUND]);
+      const file = `${OUT}/open-${label}.png`;
+      facts.push({ file, open: label, width: s.width, height: s.height, pxPerL: px, moments, laid: s.laid, shapes: s.shapes, sha256: save(file, s.url) });
       console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
     }
     if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }

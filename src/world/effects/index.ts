@@ -8,7 +8,9 @@
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { ticksOf } from '../../sim/contract/ticks';
 import { greatswordCut } from './greatsword';
+import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { EffectSettings, FrameBook } from './steel';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
@@ -69,6 +71,41 @@ export function flailPainter(book: FrameBook): WorldPainter {
 }
 export function arrowPainter(book: FrameBook): WorldPainter {
   return arrowFlight(book, settingNumber(ARROW_PART_SETTING));
+}
+
+/** The whole angles of the Frost Horn's cone the data names, in degrees, each once, rising: the pieces are bent for these (assets-src/fx-horn/cut.py reads the same two settings). */
+export function hornAnglesOfTheData(): number[] {
+  return [...new Set([...settingNumbers('w_horn_angle_deg'), settingNumber('w_horn_angle_deg_evolved')])].sort((a, b) => a - b);
+}
+/** The ticks of the rules in which the Censer's smoke turns once: so many of its slowest gap between two ticks of damage (open.ts, CENSER.ticksATurn). */
+export function censerTurnTicks(): number {
+  return ticksOf(Math.max(...settingNumbers('w_censer_tick_s'))) * CENSER.ticksATurn;
+}
+
+/**
+ * The painters of the six weapons a run opens over a frame book (the pack's `frameInfo`), each with the size
+ * its part.json names, read by name. As the Greatsword's cut, they answer no row of the seam yet.
+ */
+export function fireballBlastPainter(book: FrameBook): WorldPainter {
+  return fireballBlast(book, effects, settingNumber(FIREBALL_PART_SETTING));
+}
+export function fireballFlightPainter(book: FrameBook): WorldPainter {
+  return fireballFlight(book, effects, settingNumber(FIREBALL_PART_SETTING));
+}
+export function hornPainter(book: FrameBook): WorldPainter {
+  return hornGust(book, effects, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING));
+}
+export function bulwarkPainter(book: FrameBook): WorldPainter {
+  return bulwarkWave(book, effects, settingNumber(BULWARK_PART_SETTING));
+}
+export function bellPainter(book: FrameBook): WorldPainter {
+  return bellBolt(book, effects, settingNumber(BELL_PART_SETTING));
+}
+export function censerPainter(book: FrameBook): WorldPainter {
+  return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks());
+}
+export function cursePainter(book: FrameBook): WorldPainter {
+  return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));
 }
 
 /**

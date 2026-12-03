@@ -13,6 +13,8 @@
 //                  painter of greatsword.ts through a sink of the page's own (the scene lists no such item yet).
 //   starters(...)  the Knight's Lance's thrust, the Spiked Flail's ball and the Longbow's arrow on the data's
 //                  shapes on a flat ground, a figure a moment, by the painters of starters.ts, the same way.
+//   open(...)      the six weapons a run opens (Fireball, Frost Horn, Iron Bulwark, Thunder Bell, Censer, Blight
+//                  Curse) on the data's shapes on a flat ground, by the painters of open.ts, the same way.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
@@ -27,7 +29,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, arrowPainter, bigDeathSpray, effects, flailPainter, greatswordPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -87,6 +89,7 @@ type StripMoment = { what: 'death' | 'hit' | 'guard' | 'big'; t: number; id: num
  * pair (BALANCE-weapons.md l.124), 3 the evolved cut all the way round. `rank`: 0 to 4, or -1 for the evolved
  * form. `shape`: the sector that hurts drawn as a thin line. `bodies`: painted Boar Raiders standing in it.
  */
+type OpenMoment = { what: 'ball' | 'blast' | 'horn' | 'bulwark' | 'bell' | 'censer' | 'curse'; rank: number; t?: number; front?: number; now?: number; gap?: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 type StarterMoment = { what: 'lance' | 'flail' | 'arrow'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
@@ -468,6 +471,145 @@ const effectsDev = {
       }
       painters[m.what](item as WorldItem, sink);
       if (m.shape) { line.scale.set(px); line.stroke({ ...LINE, width: 1 / px }); row.addChild(line); } else line.destroy();
+      laid.push(names);
+    });
+    app.renderer.render(app.stage);
+    return { url: alone.toDataURL('image/png'), width: w, height: h, laid, shapes };
+  },
+  /**
+   * The six weapons a run opens on a flat ground at `px` pixels a L, a figure a moment, the rider a disc of
+   * `rider_body_radius_L` (the page's own mark). Every size is the data's, read by name (`rank` from 0, -1 the
+   * evolved weapon):
+   *   ball:    the Fireball's ball on its lob from the rider to a place ahead of him, `t` the share of the lob;
+   *   blast:   its blast, radius of the rank; evolved: the middle blast and four more a child's offset away;
+   *   horn:    the cone from the rider along the right of the picture, length and angle of the rank;
+   *   bulwark: the wave round the rider, its front at `front` of the rank's radius (the rules grow it);
+   *   bell:    a bolt on each of three bodies, the strike's radius;
+   *   censer:  the circle round the rider, radius of the rank, at the tick `now`;
+   *   curse:   the vine from the rider to a body and on to two more, each jump begun `gap` of a life after
+   *            the one before, every jump within the range.
+   * `shape`: the outline of what hurts. `bodies`: boars in the way, for the size.
+   */
+  async open(moments: OpenMoment[], px: number, ground: number): Promise<{ url: string; width: number; height: number; laid: string[][]; shapes: Record<string, number>[] }> {
+    const riderR = settingNumber('rider_body_radius_L');
+    const DEG = Math.PI / 180;
+    /** The page's own: the room about a figure, in rider's radii. */
+    const ROOM = 1.5;
+    type Ranked = 'w_fireball_radius_L' | 'w_horn_length_L' | 'w_horn_angle_deg' | 'w_bulwark_radius_L' | 'w_censer_radius_L';
+    const of = (name: Ranked, rank: number): number => (rank < 0 ? settingNumber(`${name}_evolved`) : settingNumbers(name)[rank]!);
+    const span = (m: OpenMoment): { w: number; h: number; r: number } => {
+      if (m.what === 'ball') { const r = of('w_fireball_radius_L', m.rank); return { w: r * 5, h: r * 2.4, r }; }
+      if (m.what === 'blast') { const r = of('w_fireball_radius_L', m.rank); const d = 2 * (r + (m.rank < 0 ? settingNumber('w_fireball_child_offset_L') : 0)); return { w: d, h: d, r }; }
+      if (m.what === 'horn') { const r = of('w_horn_length_L', m.rank); return { w: r + riderR, h: 2 * r * Math.sin((of('w_horn_angle_deg', m.rank) * DEG) / 2), r }; }
+      if (m.what === 'bulwark') { const r = of('w_bulwark_radius_L', m.rank); return { w: 2 * r, h: 2 * r, r }; }
+      if (m.what === 'bell') { const r = settingNumber('w_bell_strike_radius_L'); return { w: riderR * 14, h: riderR * 14, r }; }
+      if (m.what === 'censer') { const r = of('w_censer_radius_L', m.rank); return { w: 2 * r, h: 2 * r, r }; }
+      const r = settingNumber('w_curse_jump_range_L');
+      return { w: r * 2.3, h: r * 1.3, r };
+    };
+    const spans = moments.map(span);
+    const cellW = Math.max(...spans.map((s) => s.w)) + 2 * ROOM * riderR, cellH = Math.max(...spans.map((s) => s.h)) + 2 * ROOM * riderR;
+    const w = Math.ceil(moments.length * cellW * px), h = Math.ceil(cellH * px);
+    const alone = document.getElementById('strip') as HTMLCanvasElement;
+    if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+    app.renderer.resize(w, h);
+    app.renderer.background.color = ground;
+    row.removeChildren().forEach((c) => c.destroy());
+    const painters = { ball: fireballFlightPainter(frameInfo), blast: fireballBlastPainter(frameInfo), horn: hornPainter(frameInfo), bulwark: bulwarkPainter(frameInfo), bell: bellPainter(frameInfo), censer: censerPainter(frameInfo), curse: cursePainter(frameInfo) };
+    const boar = regularBody(BOAR.id, BOAR.part);
+    const boarPainter = regularPainter(boar, frameInfo);
+    const laid: string[][] = [];
+    const shapes: Record<string, number>[] = [];
+    moments.forEach((m, i) => {
+      const names: string[] = [];
+      const sink: WorldSink = {
+        now: m.now ?? 0,
+        add: () => { /* an effect lays no shape */ },
+        picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
+          const t = frame(name);
+          if (!t) return;
+          const sp = new Sprite(t);
+          sp.anchor.set(ax, ay);
+          sp.position.set(x * px, y * px);
+          sp.scale.set((sx * px) / t.width, (sy * px) / t.height);
+          sp.rotation = rot;
+          sp.tint = tint;
+          sp.alpha = alpha;
+          if (add) sp.blendMode = 'add';
+          row.addChild(sp);
+          names.push(name);
+        },
+      };
+      const s = spans[i]!;
+      const t = m.t ?? 0;
+      const y = cellH / 2;
+      // the rider at the figure's middle, but at its left where the weapon goes out to the right
+      const x = m.what === 'ball' || m.what === 'horn' || m.what === 'curse' ? i * cellW + ROOM * riderR + riderR : (i + 0.5) * cellW;
+      const body = (bx: number, by: number, id: number, facing: 1 | -1 = -1): void => boarPainter({ id, kind: 'enemy', x: bx, y: by, x2: 0, y2: 0, size: paintedForL(), size2: 0, angle: 0, arc: 0, facing, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0 } as WorldItem, sink);
+      const line = new Graphics();
+      const item = (over: Partial<WorldItem>): WorldItem => ({ id: i + 1, kind: 'trace', x, y, x2: x, y2: y, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: m.what, form: '', t, value: 0, flags: 0, ...over } as WorldItem);
+      const mark = (): void => {
+        if (m.alone) return;
+        const g = new Graphics();
+        g.circle(x * px, y * px, riderR * px).fill({ color: 0x2a2a30, alpha: 0.9 });
+        row.addChild(g);
+      };
+      const later: (() => void)[] = [];
+      if (m.what === 'ball') {
+        const far = s.r * 3.4;
+        const bx = x + far * t;
+        if (m.bodies) body(x + far, y, 60 + i);
+        mark();
+        line.circle(x + far, y, s.r);
+        later.push(() => painters.ball(item({ x: bx, y, x2: bx - s.r / 10, y2: y, size: s.r }), sink));
+        shapes.push({ radiusL: s.r, lobL: far });
+      } else if (m.what === 'blast') {
+        const off = m.rank < 0 ? settingNumber('w_fireball_child_offset_L') : 0;
+        const at: [number, number][] = m.rank < 0 ? [[x, y], [x + off, y], [x, y + off], [x - off, y], [x, y - off]] : [[x, y]];
+        if (m.bodies) { body(x - s.r * 0.5, y + s.r * 0.3, 60 + i, 1); body(x + s.r * 0.55, y - s.r * 0.2, 80 + i); body(x + s.r * 0.1, y + s.r * 0.8, 90 + i); }
+        at.forEach(([bx, by], n) => { line.circle(bx, by, s.r); later.push(() => painters.blast(item({ id: i * 10 + n, x: bx, y: by, size: s.r }), sink)); });
+        shapes.push({ radiusL: s.r, blasts: at.length, childOffsetL: off });
+      } else if (m.what === 'horn') {
+        const half = (of('w_horn_angle_deg', m.rank) * DEG) / 2;
+        if (m.bodies) { body(x + s.r * 0.45, y - s.r * 0.12, 60 + i); body(x + s.r * 0.7, y + s.r * 0.22, 80 + i); body(x + s.r * 0.9, y - s.r * 0.3, 90 + i); }
+        mark();
+        line.moveTo(x, y).arc(x, y, s.r, -half, half).lineTo(x, y);
+        later.push(() => painters.horn(item({ size: s.r, angle: 0, arc: half }), sink));
+        shapes.push({ lengthL: s.r, angleDeg: (half * 2) / DEG });
+      } else if (m.what === 'bulwark') {
+        const front = s.r * (m.front ?? 1);
+        if (m.bodies) { body(x + s.r * 0.75, y - s.r * 0.2, 60 + i); body(x - s.r * 0.6, y + s.r * 0.5, 80 + i, 1); body(x + s.r * 0.2, y + s.r * 0.85, 90 + i); }
+        mark();
+        line.circle(x, y, front);
+        later.push(() => painters.bulwark(item({ size: front }), sink));
+        shapes.push({ radiusL: s.r, frontL: front });
+      } else if (m.what === 'bell') {
+        const at: [number, number][] = [[x + riderR * 4, y + riderR * 3], [x - riderR * 3.5, y + riderR * 4.5], [x + riderR * 0.5, y + riderR * 5.5]];
+        mark();
+        at.forEach(([bx, by], n) => { if (m.bodies) body(bx, by, 60 + i * 10 + n, bx > x ? -1 : 1); line.circle(bx, by, s.r); later.push(() => painters.bell(item({ id: i * 10 + n, x: bx, y: by, size: s.r }), sink)); });
+        shapes.push({ strikeRadiusL: s.r, bolts: at.length });
+      } else if (m.what === 'censer') {
+        later.push(() => painters.censer(item({ size: s.r }), sink));
+        if (m.bodies) { later.push(() => { body(x + s.r * 0.7, y - s.r * 0.3, 60 + i); body(x - s.r * 0.5, y + s.r * 0.6, 80 + i, 1); body(x + s.r * 1.3, y + s.r * 0.5, 90 + i); }); }
+        later.push(mark);
+        line.circle(x, y, s.r);
+        shapes.push({ radiusL: s.r });
+      } else {
+        const gap = m.gap ?? 0.5;
+        const at: [number, number][] = [[x, y], [x + s.r * 0.8, y - s.r * 0.3], [x + s.r * 1.5, y + s.r * 0.25], [x + s.r * 2.05, y - s.r * 0.2]];
+        mark();
+        for (let n = 1; n < at.length; n++) {
+          const [fx, fy] = at[n - 1]!, [tx, ty] = at[n]!;
+          if (m.bodies) body(tx, ty, 60 + i * 10 + n);
+          line.moveTo(fx, fy).lineTo(tx, ty);
+          // the life of the n-th jump began (n - 1) gaps after the first
+          const own = t - (n - 1) * gap;
+          if (own >= 0 && own <= 1) later.push(() => painters.curse(item({ id: i * 10 + n, x: fx, y: fy, x2: tx, y2: ty, t: own }), sink));
+        }
+        shapes.push({ rangeL: s.r, jumps: at.length - 1 });
+      }
+      for (const lay of later) lay();
+      if (m.shape) { line.scale.set(px); line.stroke({ color: 0x101014, width: 1 / px, alpha: 0.9 }); row.addChild(line); } else line.destroy();
       laid.push(names);
     });
     app.renderer.render(app.stage);
