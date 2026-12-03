@@ -4,6 +4,32 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 8: the licence's frame names its original; main 470a8a74 merged (1:16 PM MT, Dec 3, 2026)
+
+The lead's mail of 12:48 PM MT (T32 landed, merge main, build on it) and the standing order (the licence frame's `from` when R49 is on main).
+
+WHAT IT HOLDS
+- 3ebab482: the merge of origin/main 470a8a74 (`git merge --no-ff -m`, the trailer in its message, MEASURED by `git log -1 --format=%B`). No conflict. After it the kit's output was the same to the byte as KIT 7 (MEASURED: 182 parts on 171 pictures, 175 files, 22,520,070 bytes; `--take` changed no file of `assets-src/ui-kit/`).
+- 245f34ef, KIT 8: in `public/assets/ui/pack.json` the frame of `fonts/OFL.txt` is `OFL.txt/whole` with `from: ["assets-src/ui-kit/fonts/Vollkorn-OFL.txt"]`, and `originals` holds that text's sha256; `texts` is written no more; `assets-src/ui-kit/made/part.json` says one file is made by code. No picture and no row of the register changed. Files: `pipeline/art/ui_kit.mjs`, `tests/world/kit/ui_kit.test.ts`, `assets-src/ui-kit/made/part.json`, `assets-src/ui-kit/RECIPE.md`.
+- CORRECTION of my own earlier line: I wrote that R49 was not on main because `grep -c "licence text beside a font" tools/marks.mjs` gave 0. Those words are not in the file; the check was wrong, not the tree. R49 (e1b513d5) is in main 470a8a74 (MEASURED: `git log origin/main -- tools/marks.mjs`).
+
+MEASURED
+- `node pipeline/art/ui_kit.mjs`: 182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22,520,065 bytes; `--check` whole. Wells `--check` whole (5 masks).
+- `npm run marks`, with the removal of the two files KIT 7 no longer writes staged in a copy of the index (the working index untouched): PASS, 343 pictures, 1 typeface, `1 licence text beside a font held by sha256`, 0 faults. Without that staging it fails on those two files alone, as the sheets' painter said at 12:35 PM MT: the removal is its commit.
+- Quick list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts): 8 files, 70 passed; tsc 0.
+- Mutations of the new lines, each run and put back: no sha256 of the text in `originals`, 2 failed; no `from` on the frame, 2 failed.
+- The whole run on 245f34ef, a thrown-away worktree after `npm run art` and `npm run kit`, niced, 12:54 to 1:14 PM MT (vitest 1,110 s): plan-values passed; tsc passed; 623 files, 621 passed, 2 failed; 9,528 tests passed, 2 failed, 1 expected fail, 46 skipped, 14 todo; `npm run build` exit 0.
+
+THE TWO RED, neither in the kit's folders
+1. `tests/doorways/picture-memory.test.ts`, M12.8: `pipeline/PICTURE-MEMORY.tsv` is main's and the tree holds the kit as written. The ledger's keeper (1:15 PM MT, STATED): the file is made again by `node src/app/doorways/picture-memory.mjs` once the packed rev is on main.
+2. `tests/ui/compose-dead.test.ts` l.59 (new on main with DEAD 1, 1b5b0b92): `Error: not a PNG file`. The test opens every plate of `PAINTED_DEAD` (`src/ui/compose.ts` l.221) that the committed register holds with `decodePng`. `button.disabled.run970` is a WebP in the kit, a byte copy of its original. Main's register (74 parts) does not hold that row, so the test is green on main; any tree with the whole kit holds it. MEASURED the same red on WORLD 9's own `public/assets/ui` (13f452fb, checked out into the thrown-away worktree; 1 failed, 3 passed), so it is not of KIT 8 and it rides T33 with WORLD 9.
+   The plate itself reads: MEASURED by Pillow with the test's own rule (the ink `#b9b1a1` of `styles.json` `treatments[states.disabled.label]`, the middle row between the caps, whole pixels only), `button.disabled.run970.webp`: 1,724 pixels, least 7.23, middle 7.83, most 8.20 to 1; asked `rules.json` `contrast.disabled`, 3. The same script gives for `button.disabled.png` 1,995 pixels, 7.77, 8.09, 8.42, the numbers the test itself prints, so the script measures as the test does.
+   Whose: the test's (the build team's). No WebP reader stands in `tools/lib/` or `pipeline/art/lib/` (MEASURED: `webp.mjs` exports encoders only). Asked of the lead in one line.
+
+FROM THE LEDGER'S KEEPER (1:15 PM MT, STATED): its PACKS 0afbd850 reads `sheets[].hold`; on KIT 7 packed its ledger gives base 101.4 MB + LA1 71.2 MB = peak 172.6 MB, menus 54 pictures 27.1 MB, equal to my sum; its browser check is red in the four windows until the loader releases by hold (`src/ui/paint.ts`, the screens agent's), so the packed kit and that loader ride one trial.
+
+NOT DONE: nothing of the order. `seal.seal.png` stays the one lacking name. The two proof pictures of rev 4 are not yet looked at by the lead.
+
 ## KIT 7: the hold of every picture, one file for two rows of one original (12:12 PM MT, Dec 3, 2026)
 
 The lead's rulings of 12:03 PM MT on the proposal below: (1) two holds, yes, in the kit rev after WORLD 9; (2) the ledger's count stays the judge; (3) one file for each byte-same pair, with a test that both names still resolve; (4) node.open kept, hold menus. "Agree the field's name and values ... by mail before you cut."
