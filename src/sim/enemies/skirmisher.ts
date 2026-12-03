@@ -7,11 +7,12 @@
 // against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
 // (l.268); "A regular reveal teaches one pool before mixing it" (l.272); the other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse), whose deposits would count under the same cap.
-import { atan2, cos, sin } from '../../core/math';
+import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import type { Hand, Host, Laid } from './frame';
+import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import { noteSnagShot } from './landrule';
 import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
@@ -79,6 +80,7 @@ function reservePool(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: ACID.split(',')[0]!.trim(), class: cls, phase: 'tell',
     shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: never, endAt: never, once: true, raw: host.raw(cls),
+    effect: 'none',
     own: { hand: RESERVE, deposit: DEPOSIT, glob: -1, effect: 'none', stays: true },
   });
 }
@@ -121,10 +123,24 @@ export function rayBearings(heading: string, aim: Vec): Vec[] {
   return out;
 }
 
-function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
-  // The aim is taken once, at the rider's ground centre, and never steered after (l.242, l.245, l.256).
+/**
+ * What a shot's card would lay if its tell began on this tick, for Keep a way out (l.39): the whole ground
+ * each ray's shot crosses, from its release to the end of its travel. A Toad's pool is a warning of its own,
+ * asked for where its glob stops (poolsFollow).
+ */
+function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string, aim: Vec): Laid[] {
+  const reach = num(heading, 'shotReach_L');
+  const from = state.clock.tick + ctx.ticks(num(heading, 'tell_s'));
+  const to = from + ctx.ticks(num(heading, 'shotTravel_s'));
+  return rayBearings(heading, aim).map((dir) => ({
+    shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * reach, y1: e.pos.y + dir.y * reach, r: num(heading, 'shotDiameter_L') / 2 }, from, to,
+  }));
+}
+
+function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, aim: Vec): void {
+  // The aim is taken once, at the rider's ground centre, and never steered after (l.242, l.245, l.256): it
+  // is the one the place was asked with (a land rule's, when one has a say of it: Host.aim).
   const k = keysOf(e);
-  const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
   lock(e, aim);
   enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
   e.vel = { x: 0, y: 0 };
@@ -173,6 +189,8 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
     });
     if (group < 0) {
       group = h.id;
+      // Briar Snags (l.539): a Thorn Archer's bolt leaves a snag where it ends; of a fan, the centre bolt.
+      noteSnagShot(ctx, e, h);
       // "Only the centre glob can reserve and make a puddle" (l.270): the reservation rides the first ray.
       const pool = state.hazards.find((p) => p.own['hand'] === RESERVE && p.ownerId === e.id && p.own['glob'] === -1 && p.phase !== 'spent');
       if (pool && h.shape.kind === 'capsule') {
@@ -190,8 +208,10 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
  * window, "Graze once to the first eligible rider overlap". Until then the mark follows its glob's tip.
  * PICK (ENEMIES-behaviours.md l.270, "The fan as a group still deals at most one Hit", names no end for a
  * centre glob whose side glob landed): it stops with its group, and its pool is laid where it was.
+ * Keep a way out (l.39): the pool is a warning of its own, asked for where the glob stopped, before its ring;
+ * with none there is no pool (l.265, "it fires a glob with a harmless splash instead").
  */
-function poolsFollow(state: State, ctx: Ctx): void {
+function poolsFollow(state: State, ctx: Ctx, host: Host): void {
   // The list as it stands: the rings are added to it below.
   for (const held of [...state.hazards]) {
     if (held.own['hand'] !== RESERVE || held.phase === 'spent') continue;
@@ -204,12 +224,35 @@ function poolsFollow(state: State, ctx: Ctx): void {
     }
     held.phase = 'spent';
     const liveAt = state.clock.tick + ctx.ticks(num(ACID, 'poolTell_s'));
+    const endAt = liveAt + ctx.ticks(num(ACID, 'poolLive_s'));
+    const pool: AnyShape = { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 };
+    if (!hasRoom(host, null, [{ shape: pool, from: liveAt, to: endAt }])) continue;
     addHazard(state, {
       ownerId: held.ownerId, owner: 'enemies', attack: held.attack, class: held.class, phase: 'tell',
-      shape: { kind: 'circle', x: held.shape.x, y: held.shape.y, r: num(ACID, 'poolDiameter_L') / 2 },
-      liveAt, endAt: liveAt + ctx.ticks(num(ACID, 'poolLive_s')), once: true, raw: held.raw ?? 0,
+      shape: pool,
+      liveAt, endAt, once: true, raw: held.raw ?? 0,
       own: { hand: POOL, deposit: DEPOSIT, stays: true },
     });
+  }
+}
+
+/**
+ * The shots that ended on this tick (on the rider, at their reach, or with their group), before the spent
+ * leave the list: each is told to the land rules of the list (Host.ended) with its tip and its bearing; of
+ * a fan the centre ray alone (the first laid, whose number is its group's). A shot that went with its
+ * shooter was cancelled, not ended, and is told to none.
+ */
+export function shotsEnded(state: State, ctx: Ctx, host: Host): void {
+  for (const h of [...state.hazards]) {
+    if (h.own['hand'] !== SHOT || h.phase !== 'spent' || h.own['group'] !== h.id || h.shape.kind !== 'capsule') continue;
+    const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
+    if (!by) continue;
+    // The bearing is the shot's own, as it was locked: a step of its flight, made a unit.
+    const vx = h.own['vx'] as number;
+    const vy = h.own['vy'] as number;
+    const step = hypot(vx, vy);
+    if (step <= 0) continue;
+    host.ended?.(by, { at: { x: h.shape.x1, y: h.shape.y1 }, dir: { x: vx / step, y: vy / step }, card: isToad(ctx, by) ? ACID : headingOf(by), blocked: false });
   }
 }
 
@@ -225,7 +268,7 @@ export const skirmisher: Hand = {
   },
 
   /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
-  tick(state: State, ctx: Ctx): void {
+  tick(state: State, ctx: Ctx, host: Host): void {
     const left = new Map<number, number>();
     for (const h of state.hazards) {
       if (h.own['hand'] !== SHOT || h.phase !== 'live') continue;
@@ -244,7 +287,7 @@ export const skirmisher: Hand = {
       h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + (h.own['vx'] as number), y1: y1 + (h.own['vy'] as number), r };
       h.prev = { x: x1, y: y1 };
     }
-    poolsFollow(state, ctx);
+    poolsFollow(state, ctx, host);
   },
 
   think(state: State, ctx: Ctx, e: Enemy, host: Host) {
@@ -271,6 +314,31 @@ export const skirmisher: Hand = {
     const d = dist(e.pos, state.rider.pos);
     const from = num(heading, 'rangeFrom_L');
     const to = num(heading, 'range_L');
+    // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
+    // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
+    // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
+    // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
+    const able = (): boolean => {
+      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
+      return !inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state);
+    };
+    // The aim, taken at the rider's ground centre from where the body stands; a land rule may have a say
+    // of it (Host.aim; Geometric Formation, l.605), and null is no shot on this tick.
+    const aimed = (): Vec | null => {
+      const plain = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+      return host.aim ? host.aim(e, heading, plain) : plain;
+    };
+    // A land rule's start, before the body's own feet are tested (Host.ruleStart; Fae Glamour, l.593): the
+    // card's "When" and the shapes it would lay, read where the body stands when the rule asks.
+    const took = host.ruleStart !== undefined && able() ? host.ruleStart(e, () => {
+      const at = dist(e.pos, state.rider.pos);
+      const dir = at < from || at > to ? null : aimed();
+      return dir ? shotLaid(state, ctx, e, heading, dir) : null;
+    }) : 'none';
+    if (took === 'step') {
+      e.vel = { x: 0, y: 0 };
+      return 'busy';
+    }
     // Farther than the band: the module's pursuit at the body's gait brings it in.
     if (d > to) return 'free';
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
@@ -280,13 +348,10 @@ export const skirmisher: Hand = {
       // Nearer than the band: "retreat at Run directly away" (l.238).
       stepLen = host.stride(e, 'Run');
     } else {
-      // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
-      // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
-      // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
-      // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
-      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
-      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state) && takePlace(host, e)) {
-        startTell(state, ctx, e, host, heading);
+      // A rule that waits for a place (Host.ruleStart, 'wait'): no shot on this tick, the body moves as ever.
+      const aim = took === 'none' && able() ? aimed() : null;
+      if (aim !== null && takePlace(host, e, () => shotLaid(state, ctx, e, heading, aim))) {
+        startTell(state, ctx, e, host, heading, aim);
         return 'busy';
       }
       // In the band with no place to shoot from: "strafe with assigned side" (l.238), at its Walk.

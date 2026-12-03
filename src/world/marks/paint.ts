@@ -9,8 +9,10 @@
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { settingNumber } from '../../data/index';
-import { ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { attackCards, type AttackMarkShape } from '../../data/index';
+import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
+import { markOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -22,27 +24,78 @@ function layer(sink: WorldSink, colour: number, alpha: number): Lay {
   return (shape, x, y, sx, sy, rot, p0, p1) => sink.add(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
+/**
+ * The wash of a danger mark (GAME-PLAN-settings.md, "Marks that overlap": `mark_overlap_wash_cap`): laid
+ * through the sink's `wash` where it has one, so that the one who shows the scene counts it and lays it on
+ * no pixel where the cap's washes of marks laid earlier lie (kit/REQUESTS.md R28); through `add` where it has
+ * none. A painter sees one mark and holds no cap itself.
+ */
+function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
+  if (!sink.wash) return layer(sink, colour, alpha);
+  return (shape, x, y, sx, sy, rot, p0, p1) => sink.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+}
+
+/** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
+function numbersFor(sink: WorldSink): PaintNumbers {
+  return paintNumbers(sink.highlightAttacks, sink.markPalette);
+}
+
 /** The widths of the paint in L at this picture: each holds its floor in points of the screen. */
 export interface Widths { readonly dark: number; readonly pale: number; readonly surround: number; readonly point: number }
 
-export function widths(n: PaintNumbers, pointL: number | undefined): Widths {
+/**
+ * `danger`: a mark that hurts (GAME-PLAN-settings.md l.44: `Highlight enemy attacks` "widens every danger
+ * mark dark outer rim"); false for a neutral cue and the boss's ring, which the switch does not widen.
+ * `pixelL`: the length of one device pixel in L (the sink's): the surround's floor is the plan's in device
+ * pixels (l.144); absent or 0 (a list drawn for no screen), no such floor is held.
+ */
+export function widths(n: PaintNumbers, pointL: number | undefined, danger = true, pixelL?: number): Widths {
   const point = pointL && pointL > 0 ? pointL : 0;
+  const pixel = pixelL && pixelL > 0 ? pixelL : 0;
   const plain = Math.max(n.darkL, n.darkPt * point);
   return {
-    dark: plain + (n.highlight ? n.highlightDarkPt * point : 0),
+    dark: plain + (danger && n.highlight ? n.highlightDarkPt * point : 0),
     pale: Math.max(plain * n.paleShare, n.palePt * point),
-    surround: Math.max(n.surroundL, n.surroundPt * point),
+    surround: Math.max(n.surroundL, n.surroundPx * pixel),
     point,
   };
 }
 
-/** The card's shape of an item of the rows `hazard` and `warning`, by the first word of its look. */
-export function cardOf(it: WorldItem): Card {
+/**
+ * The ends of a lane by the footprint its item names (`item.mark`, the kind of the rules' Hazard.mark).
+ * The data says each footprint's shape in the plan's own word (src/data/attack-cards, `terms`): a `lane`
+ * (Charge lane, Stampede lane: the approved FX6-3 and FX6-5), a `box` (Clamp box: "the fixed rectangle",
+ * ENEMIES-behaviours.md l.319) and a `strip` (Fissure strip: "a fixed rectangular footprint", l.467) are
+ * rectangles, so their ends are square; a `line` (Bolt line) is the manager's word of a swept shot's line,
+ * "as wide as the disk, round at both ends, half a disk past the length and half a disk behind the origin"
+ * (the lead's mail of Dec 3, 2026, 7:55 AM MT, BUILD-28 2d): the capsule itself.
+ * PICK (those lines; the lead's rulings of 7:59 and 8:09 AM MT, mended by my mail of 8:27 AM MT): round
+ * where the data's shape of the kind's term is `line`; square for every other kind, for an item that names
+ * no footprint (every lane of main today), for `none` (types.ts l.653, "no mark at all") and for a word the
+ * data has no term of. tests/world/marks/footprints.test.ts holds every card of the data against it.
+ */
+export const ROUND_SHAPE: AttackMarkShape = 'line';
+/** A kind in the plan's words: `boltLine` reads "bolt line". */
+const wordsOf = (kind: string): string => kind.replace(/[A-Z]/g, (c) => ` ${c.toLowerCase()}`);
+/** The data's shapes of a footprint's kind: those of the terms that hold the kind's words (`lane`: both lanes). */
+export function shapesOf(kind: MarkKind | string): AttackMarkShape[] {
+  const words = ` ${wordsOf(kind)} `;
+  const shapes: AttackMarkShape[] = [];
+  for (const t of attackCards.terms) if (` ${t.term.toLowerCase()} `.includes(words) && !shapes.includes(t.shape)) shapes.push(t.shape);
+  return shapes;
+}
+/** True where a lane of that footprint has square ends. */
+export function squareEnded(mark: string | undefined): boolean {
+  return mark === undefined || !shapesOf(mark).includes(ROUND_SHAPE);
+}
+
+/** The card of a look this file has a case for, or null. */
+function known(it: WorldItem): Card | null {
   const dot = it.look.indexOf('.');
   const shape = dot < 0 ? it.look : it.look.slice(0, dot);
   switch (shape) {
     case 'circle': return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
-    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes };
+    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes && squareEnded(markOf(it)) };
     case 'sector': return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc };
     case 'ring':
       // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
@@ -50,20 +103,57 @@ export function cardOf(it: WorldItem): Card {
       if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true };
       return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
     default:
-      throw new Error(`The marks have no shape "${shape}" (${it.kind} ${it.id}, look "${it.look}")`);
+      return null;
   }
 }
 
-/** A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges. */
-export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink): void {
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+/**
+ * The card's shape of an item of the rows `hazard` and `warning`, by the first word of its look. It THROWS
+ * on a look it has no case for: the test of tests/world/marks/marks.test.ts asks it of every look the scene's
+ * own list names (src/scenes/level/table.ts, casesOf), and is red there, before a player meets the look.
+ */
+export function cardOf(it: WorldItem): Card {
+  const card = known(it);
+  if (!card) throw new Error(`The marks have no shape "${it.look}" (${it.kind} ${it.id}, look "${it.look}")`);
+  return card;
+}
+
+const unknown = new Set<string>();
+/** The looks a painter of this file was asked for and has no case for (`<kind> <look>`), in the order met. */
+export function unknownLooks(): readonly string[] {
+  return [...unknown];
+}
+
+/**
+ * The card a painter lays: the look's own, and for a look this file has no case for the mark's plain shape,
+ * a circle of the item's size at its place, painted as the danger mark it may be. A picture is never thrown
+ * away for a look (the fault of main 7fcf9876: the lead's mail of Dec 3, 2026, 7:50 AM MT); the look is said
+ * once on the console and kept in `unknownLooks()`.
+ */
+function cardFor(it: WorldItem): Card {
+  const card = known(it);
+  if (card) return card;
+  const key = `${it.kind} ${it.look}`;
+  if (!unknown.has(key)) {
+    unknown.add(key);
+    console.warn(`The marks have no shape for the look "${it.look}" of the row ${it.kind}: a plain circle of the mark's size is drawn in its place.`);
+  }
+  return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
+}
+
+/**
+ * A danger mark: the grown footprint, its wash, its front at the share `t` of the tell, its two edges.
+ * `accent`: the strike's first frame (numbers.ts, the rim accent): the dark outer edge is laid pale.
+ */
+export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSink, accent = false): void {
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
   const p = live ? 1 : t < 0 ? 0 : t > 1 ? 1 : t;
   // What is translucent ends under the middle of the pale edge, which is laid over it at full strength.
   const under = n.outsetL - w.dark - w.pale / 2;
-  fill(layer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
+  fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
-  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
@@ -252,28 +342,42 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
   }
 }
 
-/** The row `hazard`: a danger mark in its tell or its strike. */
-export function hazard(it: WorldItem, sink: WorldSink): void {
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+/**
+ * Whether this picture is the strike's first frame of a mark: it is live and the picture's moment lies
+ * within `ACCENT_TICKS` of the tick it went live, by the rules' own tick (kit/REQUESTS.md R29). False where the
+ * item carries no such tick or the sink no moment. Both ends count: the sink's moment is the state's tick
+ * plus the share between two ticks (src/contracts/world.ts, `now`), which a running game draws from 0 up to
+ * 1 and the capture's still at 1 whole (src/capture/game-interface.ts, `alpha ?? 1`), so the first live
+ * state is drawn at an age of 0 to 1 and the one after it from 1 on; with the far end left out a still of
+ * the first live step would never wear the accent.
+ */
+export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
+  const liveAt = it.liveAt;
+  if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
+  const age = sink.now - liveAt;
+  return age >= 0 && age <= ACCENT_TICKS;
 }
 
-let riderBody = -1;
+/** The row `hazard`: a danger mark in its tell or its strike. */
+export function hazard(it: WorldItem, sink: WorldSink): void {
+  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+}
+
+/** The look of an entry mark of a boss's call, on the row `warning` (src/contracts/world.ts, WorldItem.look; kit/REQUESTS.md R27). */
+export const ENTRY_LOOK = 'entry';
 
 /**
  * The row `warning`. Two things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
  * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
  * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; and the entry marks of a boss's
- * call, which hurt nobody and are a neutral cue. PICK (src/contracts/world.ts, WorldItem.look: the seam has
- * no word that tells the two apart): a circle of the rider's body radius is an entry mark, as the scene lays
- * it (model.ts, `wallMarks`); every other warning is an event's mark. A word of the look is asked for.
+ * call, which hurt nobody, wear the look `entry` and are a neutral cue.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
-  if (riderBody < 0) riderBody = settingNumber('rider_body_radius_L');
-  if (it.look === 'circle' && it.size === riderBody) {
+  if (it.look === ENTRY_LOOK) {
     entryMark(it, sink);
     return;
   }
-  paintDanger(cardOf(it), it.t, it.form === 'live', sink);
+  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
 /**
@@ -281,8 +385,8 @@ export function warning(it: WorldItem, sink: WorldSink): void {
  * graphite outer and an off-white inner; no wash, no front, no countdown. It is not grown (l.138).
  */
 function entryMark(it: WorldItem, sink: WorldSink): void {
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const wide = w.dark * CUE.widthInDarks;
   const r = it.size + wide / 2;
   const outer = layer(sink, NEUTRAL.outer, 1);
@@ -307,8 +411,8 @@ function entryMark(it: WorldItem, sink: WorldSink): void {
 export function arena(it: WorldItem, sink: WorldSink): void {
   const r = it.size;
   if (!(r > 0)) return;
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const dead = it.form === 'dead';
   const locked = (it.flags & FLAG_SET) !== 0 && !dead;
@@ -347,8 +451,8 @@ const RING_GROWS = { from: 0.6, to: 2.2 } as const;
  * never wears a danger colour and is never filled.
  */
 export function ring(it: WorldItem, sink: WorldSink): void {
-  const n = paintNumbers();
-  const w = widths(n, sink.pointL);
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, false, sink.pixelL);
   const t = it.t < 0 ? 0 : it.t > 1 ? 1 : it.t;
   const strength = 1 - t;
   if (!(strength > 0)) return;
@@ -357,4 +461,52 @@ export function ring(it: WorldItem, sink: WorldSink): void {
   // Straight pieces of the static box: a ring that grows makes no shape of its own.
   arcLine(layer(sink, NEUTRAL.outer, strength), it.x, it.y, r - w.dark / 2, 0, TURN, w.dark);
   arcLine(layer(sink, NEUTRAL.inner, strength), it.x, it.y, r - w.dark - w.pale / 2, 0, TURN, w.pale);
+}
+
+/** The look of the row `ring` that is the gold cue of an elite going off (src/contracts/world.ts, the row's look `going`). */
+export const GOING_LOOK = 'going';
+
+/**
+ * The row `ring`, the look `going` (kit/REQUESTS.md R36): the gold cue of an elite going off at a boss's
+ * warning. Open arrow heads ahead of him, pointing the way he goes (`angle`), in the elite rim's gold with
+ * its dark outside; `size` is his radius. Nothing of it lies over his painted body, nothing is filled,
+ * nothing counts down and nothing changes with `t` or with the moment: it is steady for as long as the scene
+ * lists it.
+ */
+export function going(it: WorldItem, sink: WorldSink): void {
+  const r = it.size;
+  if (!(r > 0)) return;
+  const w = widths(numbersFor(sink), sink.pointL, false, sink.pixelL);
+  const rim = eliteRim();
+  const wide = w.dark * GOING.lineInDarks;
+  const edge = w.dark * GOING.edgeInDarks;
+  const arm = r * GOING.armR;
+  const turn = GOING.armDeg * RAD;
+  // The half length of his painted body, which stands on his point (numbers.ts, GOING): the heads are laid
+  // from its middle and the first lies wholly beyond it.
+  const half = (drawnLengthL(ELITE_CLASS) / eliteRadiusL()) * r / 2;
+  const first = half + wide / 2 + arm * Math.cos(turn);
+  const ax = Math.cos(it.angle);
+  const ay = Math.sin(it.angle);
+  // Every dark line first, then every gold one, so that no gold lies under the dark of the head beside it.
+  // A line runs from half its width beyond the head's point (the two square ends close the point at the
+  // right angle of GOING.armDeg) back along its arm; the gold stops one edge short of each end.
+  const lines: readonly (readonly [Lay, number, number])[] = [
+    [layer(sink, rim.darkRgb, 1), wide, 0],
+    [layer(sink, rim.goldRgb, 1), wide - edge * 2, edge],
+  ];
+  for (const [lay, width, short] of lines) {
+    for (let i = 0; i < GOING.heads; i++) {
+      const d = first + r * GOING.stepR * i;
+      const px = it.x + ax * d;
+      const py = it.y - half + ay * d;
+      for (const side of [-1, 1]) {
+        const back = it.angle + Math.PI + side * turn;
+        const from = -wide / 2 + short;
+        const to = arm - short;
+        const mid = (from + to) / 2;
+        lay('box', px + Math.cos(back) * mid, py + Math.sin(back) * mid, to - from, width, back);
+      }
+    }
+  }
 }

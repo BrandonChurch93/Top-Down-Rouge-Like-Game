@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The interface kit's path from the approved kit (`UI17-1`) to the files the screens load.
 //
-//   node pipeline/art/ui_kit.mjs             the parts the three screens name, out of assets-src/ui-kit/
+//   node pipeline/art/ui_kit.mjs             the parts the kit's screens name, out of assets-src/ui-kit/
 //                                            into public/assets/ui/ with one index, kit/register.json
 //   node pipeline/art/ui_kit.mjs --check     writes nothing; exit 0 only when what lies in public/assets/ui/
 //                                            is whole and was made from the sources as they are now
@@ -10,8 +10,10 @@
 //        [--rev origin/main]                 record: the slicing record and the kit's own files, read from git
 //                                            one file at a time (references/ and research/ are never checked out)
 //
-// WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the three
-// screens under src/ui/layouts/ (hud, level_up, chest: the first run's HUD, Level up and chest opening).
+// WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
+// screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
+// victory and defeat, the run's two ends, since KIT 5).
+// And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -35,8 +37,22 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The three screens of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening). */
-export const SCREENS = ['hud', 'level_up', 'chest'];
+/**
+ * The kit's screens. The three of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening),
+ * and the run's two ends, Victory and Defeat (the lead's mail of 8:09 AM MT, Dec 3, 2026: Victory's head plate asked
+ * `section.strip` in state `gold`, which a register cut for the three screens did not hold, so its dark word lay on
+ * the iron strip. Defeat asks the same parts and the same state).
+ */
+export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
+
+/**
+ * Names taken ahead of their screens: parts the carried layouts of screens outside SCREENS name, laid in the
+ * register by the lead's order because every screen's painter reads the one register and draws a plain dark
+ * plate for a name it does not hold. `well.art.chosen` and `well.art.locked`: the chosen and the locked tile
+ * of every grid (the lead's order of Dec 3, 2026, 8:56 AM MT, on the screens' painter's finding: a chosen
+ * tile read like a locked one). The screens that ask each are read from the layouts, not typed.
+ */
+export const AHEAD = ['well.art.chosen', 'well.art.locked'];
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
@@ -111,7 +127,7 @@ export function faceOf(bytes) {
 }
 
 /**
- * What the three screens name: every `part` with the states it is asked in, and every `icon`, with the
+ * What the kit's screens name: every `part` with the states it is asked in, and every `icon`, with the
  * screens that ask it. Every family and Text size of every moment is read.
  * @returns {Map<string, { name: string, what: 'part' | 'icon', states: string[], screens: string[] }>}
  */
@@ -134,6 +150,33 @@ export function asksOf(root = ROOT) {
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
     }
   }
+  // The names taken ahead (AHEAD): asked by the screens outside the order, each read the same way.
+  // And every state the other screens ask of a part the order's screens ask: a part the register holds is held
+  // in every state a carried layout names, else the painter draws the part itself for that state and the
+  // picture lies (an empty pip drawn filled; the lead's order of Dec 3, 2026, 9:04 AM MT, on G3's measure).
+  // Such a state is added to the part's `states`, with the screens that ask it under `states_elsewhere`.
+  const ahead = new Set(AHEAD);
+  const held = new Set(asks.keys());
+  const elsewhere = (name, state, screen) => {
+    const a = asks.get(name);
+    if (!a.states.includes(state)) a.states.push(state);
+    const there = (a.states_elsewhere ??= {})[state] ??= [];
+    if (!a.screens.includes(screen) && !there.includes(screen)) there.push(screen);
+  };
+  const others = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory() && !SCREENS.includes(d.name)).map((d) => d.name).sort();
+  for (const screen of ahead.size ? others : []) {
+    const dir = join(root, LAYOUTS, screen);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const walk = (e) => {
+        if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
+        if (typeof e.icon === 'string' && ahead.has(e.icon)) add(e.icon, 'icon', undefined, screen);
+        for (const c of e.children ?? []) walk(c);
+      };
+      for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
+    }
+  }
+  for (const name of AHEAD) if (!asks.has(name)) throw new Error(`AHEAD names ${name}, which no carried layout asks`);
   for (const a of asks.values()) a.states.sort();
   return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
@@ -219,6 +262,8 @@ export function take(root = ROOT, rev = 'origin/main') {
       bytes = readFileSync(join(dir0, b.piece));
       row.original = b.piece;
       row.take = b.take;
+      // The take is the marked original the shipped file is traced to (tools/marks.mjs, rule 3): its sha256 is held beside the piece's.
+      row.take_sha256 = sha256(readFileSync(join(dir0, b.take)));
     } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
     row.size = sizeOf(bytes, row.original);
     row.sha256 = sha256(bytes);
@@ -240,7 +285,7 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
-  return { rows: Object.keys(rows).length, files: files.size };
+  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, files: files.size };
 }
 
 /**
@@ -272,9 +317,15 @@ export function build(root = ROOT) {
       const size = sizeOf(bytes, from);
       if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
       files.set(out, bytes);
-      originals[from] = row.sha256;
+      if (row.take) {
+        // A piece made from a kept take: the original is the tool's file as it came, not the piece.
+        const takePath = join(root, SRC, row.take);
+        if (!existsSync(takePath)) faults.push(`${name}: its take ${SRC}/${row.take} is not there`);
+        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${SRC}/${row.take} is not the file kit.json holds (sha256)`);
+        originals[`${SRC}/${row.take}`] = row.take_sha256;
+      } else originals[from] = row.sha256;
     }
-    return { file: out, from };
+    return { file: out, from: row.take ? `${SRC}/${row.take}` : from };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -369,7 +420,7 @@ export function build(root = ROOT) {
   for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; }
   const register = {
     version: VERSION,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen and the chest opening: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
     record: kit.record,
     screens: kit.screens,
     originals: sorted(originals),
@@ -410,7 +461,7 @@ export function build(root = ROOT) {
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = kit.rows[name].size;
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
@@ -469,7 +520,7 @@ function main(argv) {
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
-    console.log(`ui kit: took ${t.rows} rows of ${RECORD} and ${t.files} files into ${SRC}/`);
+    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound} of ${RECORD}, ${t.bound} bound by ${BINDS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));

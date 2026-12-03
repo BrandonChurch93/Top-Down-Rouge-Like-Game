@@ -14,87 +14,122 @@
     {
       "name": "move-1",
       "file": "keys/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "move-2",
       "file": "keys/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "move-3",
       "file": "keys/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "move-4",
       "file": "keys/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "move-5",
+      "file": "keys/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "move-6",
+      "file": "keys/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "idle-1",
       "file": "keys/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "idle-2",
       "file": "keys/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "idle-3",
+      "file": "keys/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "hit-1",
       "file": "keys/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
     },
     {
       "name": "hit-2",
       "file": "keys/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "hit-3",
+      "file": "keys/hit-3.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "arrival-1",
       "file": "keys/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "arrival-2",
       "file": "keys/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "arrival-3",
       "file": "keys/arrival-3.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "arrival-4",
+      "file": "keys/arrival-4.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "windup-1",
       "file": "keys/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "windup-2",
       "file": "keys/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "windup-3",
       "file": "keys/windup-3.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "windup-4",
+      "file": "keys/windup-4.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "strike-1",
       "file": "keys/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "strike-2",
       "file": "keys/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "strike-3",
       "file": "keys/strike-3.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "strike-4",
+      "file": "keys/strike-4.png",
+      "from": "original/e6_strike.png"
     },
     {
       "name": "recovery-1",
@@ -114,107 +149,142 @@
     {
       "name": "death-1",
       "file": "keys/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "death-2",
       "file": "keys/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "death-3",
       "file": "keys/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "death-4",
       "file": "keys/death-4.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "edge-move-1",
       "file": "edge/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "edge-move-2",
       "file": "edge/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "edge-move-3",
       "file": "edge/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "edge-move-4",
       "file": "edge/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "edge-move-5",
+      "file": "edge/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "edge-move-6",
+      "file": "edge/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "edge-idle-1",
       "file": "edge/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "edge-idle-2",
       "file": "edge/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "edge-idle-3",
+      "file": "edge/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "edge-hit-1",
       "file": "edge/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
     },
     {
       "name": "edge-hit-2",
       "file": "edge/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "edge-hit-3",
+      "file": "edge/hit-3.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "edge-arrival-1",
       "file": "edge/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "edge-arrival-2",
       "file": "edge/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "edge-arrival-3",
       "file": "edge/arrival-3.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "edge-arrival-4",
+      "file": "edge/arrival-4.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "edge-windup-1",
       "file": "edge/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "edge-windup-2",
       "file": "edge/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "edge-windup-3",
       "file": "edge/windup-3.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "edge-windup-4",
+      "file": "edge/windup-4.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "edge-strike-1",
       "file": "edge/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "edge-strike-2",
       "file": "edge/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "edge-strike-3",
       "file": "edge/strike-3.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "edge-strike-4",
+      "file": "edge/strike-4.png",
+      "from": "original/e6_strike.png"
     },
     {
       "name": "edge-recovery-1",
@@ -234,107 +304,142 @@
     {
       "name": "edge-death-1",
       "file": "edge/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "edge-death-2",
       "file": "edge/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "edge-death-3",
       "file": "edge/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "edge-death-4",
       "file": "edge/death-4.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-move-1",
       "file": "flash/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-move-2",
       "file": "flash/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-move-3",
       "file": "flash/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-move-4",
       "file": "flash/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-move-5",
+      "file": "flash/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-move-6",
+      "file": "flash/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-idle-1",
       "file": "flash/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-idle-2",
       "file": "flash/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "flash-idle-3",
+      "file": "flash/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-hit-1",
       "file": "flash/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
     },
     {
       "name": "flash-hit-2",
       "file": "flash/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "flash-hit-3",
+      "file": "flash/hit-3.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "flash-arrival-1",
       "file": "flash/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-arrival-2",
       "file": "flash/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-arrival-3",
       "file": "flash/arrival-3.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "flash-arrival-4",
+      "file": "flash/arrival-4.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-windup-1",
       "file": "flash/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-windup-2",
       "file": "flash/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-windup-3",
       "file": "flash/windup-3.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "flash-windup-4",
+      "file": "flash/windup-4.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-strike-1",
       "file": "flash/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-strike-2",
       "file": "flash/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-strike-3",
       "file": "flash/strike-3.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "flash-strike-4",
+      "file": "flash/strike-4.png",
+      "from": "original/e6_strike.png"
     },
     {
       "name": "flash-recovery-1",
@@ -354,87 +459,122 @@
     {
       "name": "flash-death-1",
       "file": "flash/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-death-2",
       "file": "flash/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-death-3",
       "file": "flash/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-death-4",
       "file": "flash/death-4.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "nohead-move-1",
       "file": "crest/nohead/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-2",
       "file": "crest/nohead/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-3",
       "file": "crest/nohead/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "nohead-move-4",
       "file": "crest/nohead/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "nohead-move-5",
+      "file": "crest/nohead/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "nohead-move-6",
+      "file": "crest/nohead/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "nohead-idle-1",
       "file": "crest/nohead/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "nohead-idle-2",
       "file": "crest/nohead/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "nohead-idle-3",
+      "file": "crest/nohead/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "nohead-hit-1",
       "file": "crest/nohead/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "nohead-hit-2",
+      "file": "crest/nohead/hit-2.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "nohead-arrival-1",
       "file": "crest/nohead/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "nohead-arrival-2",
       "file": "crest/nohead/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "nohead-arrival-3",
+      "file": "crest/nohead/arrival-3.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "nohead-windup-1",
       "file": "crest/nohead/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "nohead-windup-2",
       "file": "crest/nohead/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "nohead-windup-3",
+      "file": "crest/nohead/windup-3.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "nohead-strike-1",
       "file": "crest/nohead/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "nohead-strike-2",
       "file": "crest/nohead/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "nohead-strike-3",
+      "file": "crest/nohead/strike-3.png",
+      "from": "original/e2_strike.png"
     },
     {
       "name": "nohead-recovery-1",
@@ -454,102 +594,137 @@
     {
       "name": "nohead-death-1",
       "file": "crest/nohead/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "nohead-death-2",
       "file": "crest/nohead/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "nohead-death-3",
       "file": "crest/nohead/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "head-move-1",
       "file": "crest/head/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "head-move-2",
       "file": "crest/head/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "head-move-3",
       "file": "crest/head/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "head-move-4",
       "file": "crest/head/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "head-move-5",
+      "file": "crest/head/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "head-move-6",
+      "file": "crest/head/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "head-idle-1",
       "file": "crest/head/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "head-idle-2",
       "file": "crest/head/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "head-idle-3",
+      "file": "crest/head/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "head-hit-1",
       "file": "crest/head/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
     },
     {
       "name": "head-hit-2",
       "file": "crest/head/hit-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "head-hit-3",
+      "file": "crest/head/hit-3.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "head-arrival-1",
       "file": "crest/head/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "head-arrival-2",
       "file": "crest/head/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "head-arrival-3",
       "file": "crest/head/arrival-3.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "head-arrival-4",
+      "file": "crest/head/arrival-4.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "head-windup-1",
       "file": "crest/head/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "head-windup-2",
       "file": "crest/head/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "head-windup-3",
       "file": "crest/head/windup-3.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "head-windup-4",
+      "file": "crest/head/windup-4.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "head-strike-1",
       "file": "crest/head/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "head-strike-2",
       "file": "crest/head/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "head-strike-3",
       "file": "crest/head/strike-3.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "head-strike-4",
+      "file": "crest/head/strike-4.png",
+      "from": "original/e6_strike.png"
     },
     {
       "name": "head-recovery-1",
@@ -569,87 +744,122 @@
     {
       "name": "head-death-1",
       "file": "crest/head/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "head-death-2",
       "file": "crest/head/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "head-death-3",
       "file": "crest/head/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "head-death-4",
       "file": "crest/head/death-4.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-nohead-move-1",
       "file": "crest/flash-nohead/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-nohead-move-2",
       "file": "crest/flash-nohead/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-nohead-move-3",
       "file": "crest/flash-nohead/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-nohead-move-4",
       "file": "crest/flash-nohead/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-nohead-move-5",
+      "file": "crest/flash-nohead/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-nohead-move-6",
+      "file": "crest/flash-nohead/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-nohead-idle-1",
       "file": "crest/flash-nohead/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-nohead-idle-2",
       "file": "crest/flash-nohead/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "flash-nohead-idle-3",
+      "file": "crest/flash-nohead/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-nohead-hit-1",
       "file": "crest/flash-nohead/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "flash-nohead-hit-2",
+      "file": "crest/flash-nohead/hit-2.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "flash-nohead-arrival-1",
       "file": "crest/flash-nohead/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-nohead-arrival-2",
       "file": "crest/flash-nohead/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "flash-nohead-arrival-3",
+      "file": "crest/flash-nohead/arrival-3.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-nohead-windup-1",
       "file": "crest/flash-nohead/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-nohead-windup-2",
       "file": "crest/flash-nohead/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "flash-nohead-windup-3",
+      "file": "crest/flash-nohead/windup-3.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-nohead-strike-1",
       "file": "crest/flash-nohead/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-nohead-strike-2",
       "file": "crest/flash-nohead/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "flash-nohead-strike-3",
+      "file": "crest/flash-nohead/strike-3.png",
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-nohead-recovery-1",
@@ -669,82 +879,117 @@
     {
       "name": "flash-nohead-death-1",
       "file": "crest/flash-nohead/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-nohead-death-2",
       "file": "crest/flash-nohead/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-nohead-death-3",
       "file": "crest/flash-nohead/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-head-move-1",
       "file": "crest/flash-head/move-1.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-head-move-2",
       "file": "crest/flash-head/move-2.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-head-move-3",
       "file": "crest/flash-head/move-3.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-head-move-4",
       "file": "crest/flash-head/move-4.png",
-      "from": "original/t2_move.png"
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-head-move-5",
+      "file": "crest/flash-head/move-5.png",
+      "from": "original/e1_move.png"
+    },
+    {
+      "name": "flash-head-move-6",
+      "file": "crest/flash-head/move-6.png",
+      "from": "original/e1_move.png"
     },
     {
       "name": "flash-head-idle-1",
       "file": "crest/flash-head/idle-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-head-idle-2",
       "file": "crest/flash-head/idle-2.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e1_idle.png"
+    },
+    {
+      "name": "flash-head-idle-3",
+      "file": "crest/flash-head/idle-3.png",
+      "from": "original/e1_idle.png"
     },
     {
       "name": "flash-head-hit-1",
       "file": "crest/flash-head/hit-1.png",
-      "from": "original/t1_idlehit.png"
+      "from": "original/e4_hit.png"
+    },
+    {
+      "name": "flash-head-hit-2",
+      "file": "crest/flash-head/hit-2.png",
+      "from": "original/e4_hit.png"
     },
     {
       "name": "flash-head-arrival-1",
       "file": "crest/flash-head/arrival-1.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-head-arrival-2",
       "file": "crest/flash-head/arrival-2.png",
-      "from": "original/t2_arrival.png"
+      "from": "original/e2_arrival.png"
+    },
+    {
+      "name": "flash-head-arrival-3",
+      "file": "crest/flash-head/arrival-3.png",
+      "from": "original/e2_arrival.png"
     },
     {
       "name": "flash-head-windup-1",
       "file": "crest/flash-head/windup-1.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-head-windup-2",
       "file": "crest/flash-head/windup-2.png",
-      "from": "original/t2_windup.png"
+      "from": "original/e2_windup.png"
+    },
+    {
+      "name": "flash-head-windup-3",
+      "file": "crest/flash-head/windup-3.png",
+      "from": "original/e2_windup.png"
     },
     {
       "name": "flash-head-strike-1",
       "file": "crest/flash-head/strike-1.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-head-strike-2",
       "file": "crest/flash-head/strike-2.png",
-      "from": "original/t2_strike.png"
+      "from": "original/e2_strike.png"
+    },
+    {
+      "name": "flash-head-strike-3",
+      "file": "crest/flash-head/strike-3.png",
+      "from": "original/e2_strike.png"
     },
     {
       "name": "flash-head-recovery-1",
@@ -764,17 +1009,17 @@
     {
       "name": "flash-head-death-1",
       "file": "crest/flash-head/death-1.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-head-death-2",
       "file": "crest/flash-head/death-2.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     },
     {
       "name": "flash-head-death-3",
       "file": "crest/flash-head/death-3.png",
-      "from": "original/e1_death.png"
+      "from": "original/e3_death.png"
     }
   ],
   "looks": [
@@ -787,30 +1032,37 @@
           "move-1",
           "move-2",
           "move-3",
-          "move-4"
+          "move-4",
+          "move-5",
+          "move-6"
         ],
         "idle": [
           "idle-1",
-          "idle-2"
+          "idle-2",
+          "idle-3"
         ],
         "hit": [
           "hit-1",
-          "hit-2"
+          "hit-2",
+          "hit-3"
         ],
         "arrival": [
           "arrival-1",
           "arrival-2",
-          "arrival-3"
+          "arrival-3",
+          "arrival-4"
         ],
         "windup": [
           "windup-1",
           "windup-2",
-          "windup-3"
+          "windup-3",
+          "windup-4"
         ],
         "strike": [
           "strike-1",
           "strike-2",
-          "strike-3"
+          "strike-3",
+          "strike-4"
         ],
         "recovery": [
           "recovery-1",

@@ -7,10 +7,13 @@
 //                                                          effects' painters and with the scene's stand-ins
 //   node src/world/effects/dev/still.mjs --swing           the Greatsword's cut on a flat ground at the wide window's pixels a L:
 //                                                          the data's sector, cut 1, cut 2 and the evolved round cut, moment by moment
+//   node src/world/effects/dev/still.mjs --open            the six weapons a run opens on the data's shapes, the same way
 //   node src/world/effects/dev/still.mjs --starters        the Lance's thrust, the Flail's ball and the Longbow's arrow on the
 //                                                          data's shapes on a flat ground, at the wide window's pixels a L
+//   node src/world/effects/dev/still.mjs --rings           the field's small lights (a gem, a pickup, a chest, a heal, a level,
+//                                                          a revive), a row a look, moment by moment, bright and half bright
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
-//   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
+//   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50      --quality low
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
 //                        the rules refuse a file of another data set by name, and so does this
 //   --field own|wide     the window whose field the rules play in. Default own: each window plays its own run, as
@@ -37,9 +40,16 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const replay = typeof a.replay === 'string' ? JSON.parse(readFileSync(at(a.replay), 'utf8')) : null;
 const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
+/** The weapons the page's own rider takes where a hand offers one, the first named first (another ride than without: the still says so). */
+const want = typeof a.want === 'string' ? a.want.split(',') : [];
+const pulseAt = typeof a.pulse === 'string' ? Number(a.pulse) : 0;
+/** --weave 13000: from that tick the page's rider weaves across his own way (dev.ts, weave): another ride from then on, said in the facts. */
+const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
+const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
 const brightness = typeof a.brightness === 'string' ? Number(a.brightness) : 100;
+const quality = typeof a.quality === 'string' ? a.quality : 'high';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/effects';
 const PAGE = '/src/world/effects/dev/index.html';
 /** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
@@ -85,12 +95,19 @@ async function open(name) {
   if (replay) {
     const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
     if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
-  } else await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+  } else {
+    await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
+    await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
+    await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
+  }
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
   return { context, page, outside, errors, width, height, loaded };
 }
 
+/** The ways of a blow shown, as shares of a turn, and the share of the death they are shown at: the page's own choice. */
+const WAYS = [0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875];
+const WAY_AT = 0.3;
 try {
   mkdirSync(at(OUT), { recursive: true });
   if (a.strips) {
@@ -104,6 +121,14 @@ try {
       hit: { blood: true, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
       guard: { blood: true, moments: SHARES.map((t) => ({ what: 'guard', t, id: 3, body: true })) },
       'hit-half-bright': { blood: true, brightness: 50, moments: SHARES.map((t) => ({ what: 'hit', t, id: 3, body: true })) },
+      // R15: one moment of a death, the blow from eight ways (the dark dot: where the knight stands)
+      'death-ways-blood-on': { blood: true, moments: WAYS.map((way) => ({ what: 'death', t: WAY_AT, id: 7, body: true, way })) },
+      'death-ways-blood-off': { blood: false, moments: WAYS.map((way) => ({ what: 'death', t: WAY_AT, id: 7, body: true, way })) },
+      'hit-ways': { blood: true, moments: WAYS.map((way) => ({ what: 'hit', t: WAY_AT, id: 3, body: true, way })) },
+      // R16: a body of stone with blood on; an elite's death; the blow that kills a giant (its spray comes after its keys)
+      'death-stone-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, look: 'enemy_la1_gargoyle_hound' })) },
+      'death-elite-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, form: 'elite', radius: 'enemy_elite_body_radius_L' })) },
+      'death-giant-blow': { blood: true, moments: SHARES.map((t) => ({ what: 'death', t, id: 7, way: 0, form: 'giant', look: 'enemy_la1_giant_boar_raider', radius: 'enemy_giant_body_radius_L' })) },
       'giant-spray-blood-on': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
       'giant-spray-blood-off': { blood: false, moments: SHARES.map((t) => ({ what: 'big', t, id: 5 })) },
       'giant-spray-facing-left': { blood: true, moments: SHARES.map((t) => ({ what: 'big', t, id: 5, facing: -1 })) },
@@ -172,6 +197,8 @@ try {
       'flail-evolved-shape': TURNS.filter((_, i) => i % 2 === 0).map((turn) => ({ what: 'flail', rank: -1, turn, shape: true })),
       'arrow-shape': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, shape: true })),
       'arrow-bodies': TURNS.map((turn) => ({ what: 'arrow', rank: 0, turn, bodies: true })),
+      'sunder-shape': LIFE.map((t) => ({ what: 'sunder', rank: -1, t, shape: true })),
+      'sunder-bodies': LIFE.map((t) => ({ what: 'sunder', rank: -1, t, bodies: true })),
     };
     for (const [label, moments] of Object.entries(rows)) {
       // at the game's size only: the proof's script enlarges a strip pixel by pixel (a figure drawn at four
@@ -185,6 +212,81 @@ try {
     if (w.outside.length) failed = true;
     await w.context.close();
   }
+  if (a.open) {
+    const w = await open('wide');
+    const px = cfg.windows.wide.width / (await w.page.evaluate(() => window.effectsDev.startRun('computer', 1).w));
+    /** The moments of a life, as shares of it: the page's own choice of what to show. */
+    const LIFE = [0, 0.1, 0.2, 0.35, 0.55, 0.75, 0.95];
+    const SOME = LIFE.filter((_, i) => i % 2 === 0);
+    /** The Bulwark's front as shares of its radius beside the shares of its life: the rules grow it; the page shows it small, half and whole. */
+    const FRONT = [0.15, 0.3, 0.5, 0.75, 1, 1, 1];
+    const rows = {
+      'ball-rank-1': LIFE.map((t) => ({ what: 'ball', rank: 0, t, shape: true, bodies: true })),
+      'blast-rank-1-shape': LIFE.map((t) => ({ what: 'blast', rank: 0, t, shape: true })),
+      'blast-rank-1-bodies': LIFE.map((t) => ({ what: 'blast', rank: 0, t, bodies: true })),
+      'blast-evolved': SOME.map((t) => ({ what: 'blast', rank: -1, t, shape: true })),
+      'horn-rank-1-shape': LIFE.map((t) => ({ what: 'horn', rank: 0, t, shape: true })),
+      'horn-rank-1-bodies': LIFE.map((t) => ({ what: 'horn', rank: 0, t, bodies: true })),
+      'horn-evolved': SOME.map((t) => ({ what: 'horn', rank: -1, t, shape: true, bodies: true })),
+      'bulwark-rank-1-shape': LIFE.map((t, i) => ({ what: 'bulwark', rank: 0, t, front: FRONT[i], shape: true })),
+      'bulwark-rank-1-bodies': LIFE.map((t, i) => ({ what: 'bulwark', rank: 0, t, front: FRONT[i], bodies: true })),
+      'bulwark-evolved': SOME.map((t, i) => ({ what: 'bulwark', rank: -1, t, front: FRONT[i * 2], shape: true, bodies: true })),
+      'bell-shape': LIFE.map((t) => ({ what: 'bell', rank: 0, t, shape: true })),
+      'bell-bodies': LIFE.map((t) => ({ what: 'bell', rank: 0, t, bodies: true })),
+      'censer-rank-1-shape': LIFE.map((t, i) => ({ what: 'censer', rank: 0, t, now: i * 20, shape: true })),
+      'censer-rank-1-bodies': LIFE.map((t, i) => ({ what: 'censer', rank: 0, t, now: i * 20, bodies: true })),
+      'censer-evolved': SOME.map((t, i) => ({ what: 'censer', rank: -1, t, now: i * 40, shape: true, bodies: true })),
+      'curse-shape': [0.1, 0.3, 0.6, 0.9, 1.3, 1.7, 2.1].map((t) => ({ what: 'curse', rank: 0, t, gap: 0.55, shape: true, bodies: true })),
+      'curse-bodies': [0.1, 0.3, 0.6, 0.9, 1.3, 1.7, 2.1].map((t) => ({ what: 'curse', rank: 0, t, gap: 0.55, bodies: true })),
+    };
+    for (const [label, moments] of Object.entries(rows)) {
+      // at the game's size only: the proof's script enlarges a strip pixel by pixel
+      const s = await w.page.evaluate(([m, p, g]) => window.effectsDev.open(m, p, g), [moments, px, GROUND]);
+      const file = `${OUT}/open-${label}.png`;
+      facts.push({ file, open: label, width: s.width, height: s.height, pxPerL: px, moments, laid: s.laid, shapes: s.shapes, sha256: save(file, s.url) });
+      console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
+    }
+    if (w.errors.length) { failed = true; console.error(`effects still: errors of the page: ${w.errors.join(' | ')}`); }
+    if (w.outside.length) failed = true;
+    await w.context.close();
+  }
+  if (typeof a.shapes === 'string') {
+    // --shapes 600,15000: rides the wide window's run and says, weapon by weapon, the ticks its shapes began at
+    const [from, to] = a.shapes.split(',').map(Number);
+    const w = await open(names[0]);
+    for (let t = from; t <= to; t += 600) await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+    const got = await w.page.evaluate(() => window.effectsDev.shapes());
+    console.log(`effects still: carried at the end: ${got.build.map((b) => `${b.weapon} ${b.form} rank ${b.rank}`).join(', ')}`);
+    console.log(`effects still: the mount's stages at the end: ${Object.entries(got.mutation).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+    const sharp = [...got.turns].sort((x, y) => y.deg - x.deg).slice(0, 16);
+    console.log(`effects still: the trail's sharpest turns (tick deg length): ${sharp.map((t) => `${t.tick} ${t.deg} ${t.wayL}`).join('; ')}`);
+    const by = new Map();
+    for (const b of got.begun) { const k = `${b.weapon} ${b.form} ${b.kind} ${b.phase}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
+    for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} begun, first ${ticks.slice(0, 4).join(' ')}, last ${ticks.slice(-6).join(' ')}`);
+    await w.context.close();
+  } else if (a.rings) {
+    // a chest's ring is larger by the scene's own share: read of its stand-in style, typed nowhere here
+    const style = readFileSync(at('src/scenes/level/standin-style.ts'), 'utf8');
+    const ratio = Number(/export const RATIO = \{[\s\S]*?\n  chest: ([0-9.]+),/.exec(style)?.[1]);
+    if (!(ratio > 0)) throw new Error('effects still: RATIO.chest was not found in src/scenes/level/standin-style.ts');
+    const looks = ['gem', 'pickup', 'chest', 'heal', 'level', 'revive'];
+    // one sheet a window asked (--windows; the wide one alone where none is named), at that window's pixels a L
+    for (const name of typeof a.windows === 'string' ? names : ['wide']) {
+      const w = await open(name);
+      const v = await w.page.evaluate(() => window.effectsDev.startRun('computer', 1));
+      const px = Math.max(w.width / v.w, w.height / v.h);
+      for (const b of name === 'wide' ? [100, 50] : [100]) {
+        await w.page.evaluate(([p]) => window.effectsDev.set(true, p), [b]);
+        const s = await w.page.evaluate(([l, m, p, g, r]) => window.effectsDev.rings(l, m, p, g, r), [looks, SHARES, px, GROUND, ratio]);
+        const file = `${OUT}/rings-${name}${b === 100 ? '' : `-b${b}`}.png`;
+        facts.push({ file, rings: looks, window: name, width: s.width, height: s.height, pxPerL: px, shares: SHARES, brightnessPct: b, chestRatio: ratio, sizes: s.sizes, laid: s.laid, sha256: save(file, s.url) });
+        console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
+      }
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      if (w.outside.length) failed = true;
+      await w.context.close();
+    }
+  }
   if (typeof a.find === 'string') {
     const [from, to] = a.find.split(',').map(Number);
     for (const name of names) {
@@ -192,6 +294,8 @@ try {
       await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
       await w.page.evaluate(() => window.effectsDev.deaths());
       const kills = [];
+      /** The ticks of the field's small lights in the view, by look (--rings' pieces in the real level). */
+      const lights = {};
       let last = { end: 'reached', tick: from, hz: 0 };
       const STEP = 600;
       for (let t = from + STEP; t <= to && last.end === 'reached'; t += STEP) {
@@ -199,6 +303,7 @@ try {
         last = got.g;
         // a place of the window as it was when the list was asked: near enough for a search (the still says what it shows)
         for (const d of got.d) if (d.type === 'kill' && d.inView) kills.push(d.tick);
+        for (const d of got.d) if (d.type !== 'kill' && d.type !== 'hit' && d.inView) (lights[d.type] ??= []).push(d.tick);
       }
       // the tick with the most deaths in the `--young` ticks before it (the search's own window, default 12)
       const young = typeof a.young === 'string' ? Number(a.young) : 12, lifeTicks = young * 2;
@@ -211,24 +316,47 @@ try {
       const said = [];
       for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
       console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
+      for (const [look, ticks] of Object.entries(lights)) console.log(`effects still: ${name}: ${look}: ${ticks.length} in the view; the first: ${ticks.slice(0, 12).join(', ')}${look === 'gem' ? `; the last: ${ticks.slice(-6).join(', ')}` : ''}`);
       await w.context.close();
     }
   }
   if (tick > 0) {
     for (const name of names) {
       const w = await open(name);
-      await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [blood, brightness]);
+      let pulsed = null;
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
       const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
+      const bodies = await w.page.evaluate(() => window.effectsDev.bodies());
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
-        const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, counts: shot.counts, recent, sha256: save(file, shot.url) });
+        const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => window.effectsDev.paint(true));
+      if (a.whole) {
+        // --whole: THE CONTROL of the trail's cap: the same tick with every stamp of the trail laid whole, and the reading of both (dev.ts, trailWhole, trailRead)
+        const shot = await w.page.evaluate(() => { window.effectsDev.trailWhole(true); window.effectsDev.show(0); const url = window.effectsDev.png(0); window.effectsDev.trailWhole(false); window.effectsDev.show(0); return { url, read: window.effectsDev.trailRead() }; });
+        const file = `${OUT}/level-${name}-t${tick}-whole.png`;
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, mode: 'the control: the stamps of the trail whole', want, weave: weaveAt, trail: shot.read, sha256: save(file, shot.url) });
+        console.log(`effects still: ${file}  the trail read: ${JSON.stringify(shot.read)}`);
+      }
+      // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
+      for (const t of more) {
+        // --pulse 14880: at that tick the page shows the scene the steel line's pulse (dev.ts, pulseHere): said in the still's facts
+        if (pulseAt > 0 && !pulsed && pulseAt <= t) {
+          await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [pulseAt]);
+          pulsed = { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
+        }
+        const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
+        const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
+        const file = `${OUT}/level-${name}-t${t}-painted.png`;
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
+      }
       if (clipS > 0 && name === 'wide') {
         const dir = `${OUT}/clip`;
         rmSync(at(dir), { recursive: true, force: true });
@@ -246,7 +374,7 @@ try {
     }
   }
   // one FACTS file a tick: a later run of the same tick (another window, blood off) adds to it; a file made again replaces its line
-  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`);
+  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : a.rings ? '-rings' : tick > 0 ? `-t${tick}` : ''}.json`);
   let before = [];
   if (existsSync(factsFile)) {
     const old = JSON.parse(readFileSync(factsFile, 'utf8'));

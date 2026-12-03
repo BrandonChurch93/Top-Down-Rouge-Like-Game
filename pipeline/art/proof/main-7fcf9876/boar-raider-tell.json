@@ -1,0 +1,111 @@
+{
+  "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
+  "tree": "7fcf98766807906ec508e7a11ff43b3f79c4bd62",
+  "head": "7fcf98766807906ec508e7a11ff43b3f79c4bd62",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 156,
+  "now": 156.5,
+  "alpha": 0.5,
+  "door": {
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true
+  },
+  "watch": {
+    "forms": [
+      "regular",
+      "event",
+      "helper"
+    ],
+    "ground": "LA1"
+  },
+  "counts": {
+    "parts": 171,
+    "pool": 180,
+    "dynamicShapes": 2,
+    "pictures": 111,
+    "standIns": 20,
+    "standInIds": [
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.shot",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.ring",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
+    ]
+  },
+  "tellClip": "windup",
+  "walkClip": "move",
+  "tellersInWindow": 1,
+  "walkersInWindow": 2,
+  "teller": {
+    "id": 4,
+    "form": "regular",
+    "state": "tell",
+    "stateSince": 130,
+    "until": 172,
+    "card": "Hook, Swarmer",
+    "x": 5.013109105762438,
+    "y": 5.90445011227913,
+    "size": 0.2,
+    "facing": 1,
+    "px": 925.5993518114767,
+    "py": 468.41303276077406,
+    "rPx": 16,
+    "share": 0.6309523809523809,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-boar-raider/windup-2",
+      "body-la1-boar-raider/edge-windup-2"
+    ]
+  },
+  "walker": {
+    "id": 6,
+    "form": "regular",
+    "state": null,
+    "stateSince": null,
+    "until": null,
+    "card": null,
+    "x": 6.737261627477054,
+    "y": 10.667865797089318,
+    "size": 0.2,
+    "facing": -1,
+    "px": 1063.531553548646,
+    "py": 849.4862875455891,
+    "rPx": 16,
+    "share": null,
+    "frames": [
+      "body-common/shadow",
+      "body-la1-boar-raider/move-4",
+      "body-la1-boar-raider/edge-move-4"
+    ]
+  },
+  "file": "pipeline/art/proof/main-7fcf9876/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 156 - 1920x1080.png",
+  "bytes": 5052808,
+  "sha256": "abe49249efbfcd8ab74f88772e965629afcbb2f3432550ab0e357b66782b936e",
+  "outside": 0,
+  "errors": [],
+  "madeIn": "a tree detached at main 7fcf9876 with the tool's files tell.* laid on it untracked; written there to out/work/sheets/main-tell"
+}

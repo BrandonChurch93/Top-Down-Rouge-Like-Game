@@ -4,11 +4,11 @@
 // by its name; the two the data does not name yet are read off the plan's own lines here, apart from the
 // module's read.
 import { describe, expect, it } from 'vitest';
-import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
+import { enemyCardNumber, inheritedAttackNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, inside, own, rideTo, tick, tickWithWall, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const RAM = 'Giant Ram, inherited giant Telegraphed Charger move';
@@ -127,10 +127,15 @@ function tellBreaker(f: BossFixture, giantAt: Vec, riderAt: Vec): { l: LungeTold
 }
 
 describe('the data of the Giant Charger', () => {
-  it('the two numbers of card G3 the data does not name yet are read by the kit as the plan writes them, and the Ram is as long as card G3\'s lane', () => {
+  it('the names the data gives card G3 and the Ram (DV20) hold what the plan writes, and the Ram is as long as card G3\'s lane', () => {
     expect(kitCard('G3').fields['When']!.measures.map((m) => m.value)).toContain(breakerFrom());
     expect(kitCard('G3').fields['Strike']!.measures.map((m) => m.value)).toContain(ringS());
     expect(ringS()).not.toBe(g3('Strike', 'in_s'));
+    // The kit reads these four by the data's names; the card's own words say the same.
+    expect(kitNumber('G3', 'When', 'from_L')).toBe(breakerFrom());
+    expect(kitNumber('G3', 'Strike', 'ring_s')).toBe(ringS());
+    expect(inheritedAttackNumber(RAM, 'laneLength_L')).toBe(long());
+    expect(inheritedAttackNumber(RAM, 'frontDepth_L')).toBe(ram('Strike', 'wide_L'));
     // The plan writes the Ram's lane and the Wall Breaker's by the same numbers (ENEMIES-behaviours.md l.229;
     // ENEMIES-bosses.md l.648, l.650).
     expect(g3('Tell', 'wide_L')).toBe(ram('Strike', 'wide_L'));
@@ -186,10 +191,17 @@ describe('the loop of the Giant Battering Rammer', () => {
 });
 
 describe('the Giant Ram', () => {
-  it('is tried from its near range to its far range, and at no distance outside them', () => {
+  // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: "At giant size the
+  // inherited rush has no near end. The When of ... the Giant Ram hold[s] from the row's far end down to the
+  // touch and nearer."
+  it('is tried from its far range down to the touch and nearer, and at no distance beyond its far range', () => {
+    const n = bossFixture().data.number;
+    const touch = n('enemy_giant_body_radius_L') + n('rider_body_radius_L');
+    expect(touch).toBeLessThan(ram('When', 'from_L'));
     for (const [away, tells] of [
       [ram('When', 'to_L') + NEAR, false], [ram('When', 'to_L') - NEAR, true],
-      [ram('When', 'from_L') + NEAR, true], [ram('When', 'from_L') - NEAR, false],
+      [ram('When', 'from_L') + NEAR, true], [ram('When', 'from_L') - NEAR, true],
+      [touch, true], [touch / 2, true],
     ] as const) {
       const f = rammer();
       until(f, () => {
@@ -317,7 +329,7 @@ describe('the Wall Breaker (card G3)', () => {
     const from = { x: ring.x - long() / 2, y: ring.y };
     const { l, lane, ring: end } = tellBreaker(f, from, { x: from.x + bothRange(), y: ring.y });
     const now = f.state.clock.tick;
-    expect(f.state.hazards.length).toBe(2);
+    expect(f.state.hazards.filter((h) => h.phase !== 'spent').length).toBe(2);
     expect(own(f).chain.length).toBe(1);
     expect(own(f).hazard).toBe(lane.id);
     expect(l.aim).toBeCloseTo(0);
@@ -442,7 +454,7 @@ describe('the Wall Breaker (card G3)', () => {
     ring.r = whole;
     expect(own(f).phase).toBe('rest');
     expect(own(f).attack).toBe('');
-    expect(f.state.hazards).toEqual([]);
+    expect(f.state.hazards.filter((h) => h.phase !== 'spent')).toEqual([]);
     until(f, () => own(f).phase !== 'rest', 'the end of the rest');
     expect(own(f).phase).toBe('opening');
   });
@@ -481,31 +493,41 @@ describe('the Wall Breaker (card G3)', () => {
   });
 });
 
+// The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4: "On the first tick of that
+// place the added attack starts if its card's When holds. If it does not, the giant's inherited move is told in
+// that place, with its own full tell, and the opening follows as written ... The place is not passed."
 describe('the Wall Breaker\'s place in the loop', () => {
-  it('is tried from its near range on; nearer, the giant walks on and tries on every tick', () => {
-    for (const [away, tells] of [[breakerFrom() + NEAR, true], [breakerFrom() - NEAR, false]] as const) {
+  it('starts the Wall Breaker on its first tick where the rider is as far as its When; nearer, the Ram is told in it', () => {
+    expect(breakerFrom()).toBeLessThan(ram('When', 'to_L'));
+    for (const [away, attack] of [[breakerFrom() + NEAR, 'wallbreaker'], [breakerFrom() - NEAR, 'ram']] as const) {
       const f = rammer();
       const ring = f.state.boss!.ring!;
       beforePlace(f, 2);
       place(f, { x: ring.x - away / 2, y: ring.y });
       rideTo(f, { x: ring.x + away / 2, y: ring.y });
       tick(f);
-      expect(own(f).attack, `at ${away} L`).toBe('wallbreaker');
-      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'approach');
-      if (tells) continue;
-      // The slot is open: it walks at him, and starts on the first tick he is far enough.
-      expect(bossBody(f).pos.x).toBeGreaterThan(ring.x - away / 2);
-      expect(f.state.hazards).toEqual([]);
-      rideTo(f, at(bossBody(f).pos, 0, bothRange()));
-      tick(f);
-      expect(own(f).phase).toBe('tell');
+      expect(own(f).attack, `at ${away} L`).toBe(attack);
+      expect(own(f).phase, `at ${away} L`).toBe('tell');
+      expect(own(f).step).toBe(2);
+      // The tell locks where the test put the giant: no tick of the place was a walk before it.
+      expect(bossBody(f).pos).toEqual({ x: ring.x - away / 2, y: ring.y });
+      // A Ram in the place lays no ring at its lane's end.
+      expect(own(f).endRing === -1).toBe(attack === 'ram');
+      // The opening follows what stood in the place, and no other attack is told before it.
+      const told = new Set<string>();
+      until(f, () => {
+        if (own(f).phase === 'tell') told.add(own(f).attack);
+        return own(f).phase === 'opening';
+      }, 'the opening');
+      expect([...told], `at ${away} L`).toEqual([attack]);
+      expect(own(f).loop).toBe(0);
     }
   });
 
-  it('a place that closes with nothing started is passed: it stays open for as long as the whole attack lasts, and the opening follows', () => {
+  it('is not passed by a rider who stands on the giant: the Ram is told with its own full tell, strikes and recovers, and the opening follows', () => {
     const f = rammer();
     const T = (s: number) => f.ctx.ticks(s);
-    const slot = T(g3('Tell', 'over_s')) + T(g3('Strike', 'in_s')) + T(ringS()) + T(kitCardDurationS('G3', 'Recovery'));
+    const n = f.data.number;
     beforePlace(f, 2);
     const log: [string, string, number][] = [];
     let was = '';
@@ -518,8 +540,17 @@ describe('the Wall Breaker\'s place in the loop', () => {
       was = key;
       return o.loop === 1;
     }, 'the next loop');
-    expect(log.slice(1, 3)).toEqual([['approach', 'wallbreaker', slot], ['opening', 'wallbreaker', T(f.data.number('boss_opening_s'))]]);
-    expect(f.state.hazards).toEqual([]);
+    expect(log.slice(1, 3)).toEqual([
+      ['tell', 'ram', T(ram('Tell', 'time_s') + n('boss_first_loop_extra_tell_s'))],
+      ['strike', 'ram', log[2]![2]],
+    ]);
+    // The run is the lane's, cut by the wall where it is (LungeTold.travel): never longer than the card's.
+    expect(log[2]![2]).toBeGreaterThan(0);
+    expect(log[2]![2]).toBeLessThanOrEqual(T(ram('Strike', 'in_s')));
+    expect(log[3]!.slice(0, 2)).toEqual(['recovery', 'ram']);
+    expect(log[log.length - 2]).toEqual(['opening', 'ram', T(n('boss_opening_s'))]);
+    // The last line of the log is the first tick of the next loop.
+    expect(log.slice(0, -1).some((p) => p[0] === 'approach' || p[1] === 'wallbreaker')).toBe(false);
   });
 });
 
@@ -574,42 +605,87 @@ const hugs: Steer = (f) => {
   return Math.hypot(b.x - r.x, b.y - r.y) > touch + stride ? unit(b.x - r.x, b.y - r.y) : { x: 0, y: 0 };
 };
 
+/**
+ * He stays against its body as `hugs`, and leaves each told mark by the way the way-out check counted for it
+ * (BossOwn.way, the latest check's place): at full speed to that place, and on it until the strike is over.
+ */
+const sidesteps: Steer = (f) => {
+  const o = own(f);
+  if ((o.phase !== 'tell' && o.phase !== 'strike') || !o.way) return hugs(f);
+  const r = f.state.rider.pos;
+  const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+  const to = o.way.place;
+  return Math.hypot(to.x - r.x, to.y - r.y) > stride ? unit(to.x - r.x, to.y - r.y) : { x: 0, y: 0 };
+};
+
+/** The place of the added attack in a giant's loop, counted from nothing (ENEMIES-bosses.md l.614: the third attack). */
+const ADDED_PLACE = 2;
+
 /** Ride the span; what the giant did in it. */
-function reading(steer: Steer): { loops: number; openings: number; rams: number; breakers: number; passed: number } {
+function reading(steer: Steer): { loops: number; openings: number; rams: number; breakers: number; passed: number; rests: number; hits: number; byAdded: number; byInherited: number; byRest: number; twice: number } {
   const f = rammer(true);
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-  const got = { loops: 0, openings: 0, rams: 0, breakers: 0, passed: 0 };
+  const got = { loops: 0, openings: 0, rams: 0, breakers: 0, passed: 0, rests: 0, hits: 0, byAdded: 0, byInherited: 0, byRest: 0, twice: 0 };
+  // What stood in the place of the added attack, loop by loop (addendum 010, rule 4): the added attack, the
+  // inherited move told there, or the land's rest. A loop with none of the three did nothing in that place.
+  const ends = new Map<number, 'added' | 'inherited' | 'rest'>();
+  const end = (loop: number, by: 'added' | 'inherited' | 'rest'): void => {
+    if (ends.has(loop)) got.twice += 1;
+    ends.set(loop, by);
+  };
   let before = '';
   for (let i = 0, span = f.ctx.ticks(ADDENDUM_SPAN_S); i < span; i++) {
     const way = steer(f);
     const r = f.state.rider.pos;
     rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
-    tickWithWall(f);
+    tickWithHits(f);
     const o = own(f);
     const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
     if (now !== before) {
+      if (o.phase === 'tell' && o.attack === 'wallbreaker') end(o.loop, 'added');
+      if (o.phase === 'tell' && o.attack === 'ram' && o.step === ADDED_PLACE) end(o.loop, 'inherited');
+      if (o.phase === 'rest' && o.attack === '' && o.step === ADDED_PLACE) end(o.loop, 'rest');
       if (o.phase === 'tell' && o.attack === 'ram') got.rams += 1;
       if (o.phase === 'tell' && o.attack === 'wallbreaker') got.breakers += 1;
       if (o.phase === 'opening' && before.startsWith('approach/')) got.passed += 1;
+      if (o.phase === 'opening' && before.startsWith('rest/')) got.rests += 1;
       if (o.phase === 'opening') got.openings += 1;
     }
     before = now;
   }
   got.loops = own(f).loop;
+  // Only the loops that are over are counted: the one under way has not reached its last place yet, or has.
+  for (const [loop, by] of ends) {
+    if (loop >= got.loops) continue;
+    if (by === 'added') got.byAdded += 1;
+    else if (by === 'inherited') got.byInherited += 1;
+    else got.byRest += 1;
+  }
+  got.hits = events(f, 'riderHit').length;
   return got;
 }
 
-describe('addendum 005, rule 6: the rider who stays out of the range of the Wall Breaker for 300 s', () => {
-  it('he who only rides away meets the loop: an opening in every loop', () => {
+// The measures of addendum 010, rule 8 (kit/addenda/010-a-giant-against-its-body.md): "on the Giant Charger with
+// this addendum built, the rider who stays against the body for 300 s: loops, openings, inherited moves told,
+// added attacks told, and hits landed on him. Second ... the rider who only rides away, who should read as he
+// does in the measures above". The hits are the real rider's (step 10, rider.takeHits), kept alive by the test.
+describe('addendum 010, rule 8: 300 s against the Giant Charger', () => {
+  it('he who only rides away meets the loop: a Wall Breaker and an opening in every loop', () => {
     const got = reading(kites);
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.breakers + got.passed).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G3 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    // The place of the Wall Breaker is never passed (rule 4).
+    expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    expect(got.breakers).toBeGreaterThan(0);
+    console.log(`READING G3 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 
-  it('he who stays against its body is nearer than both ranges: the Wall Breaker\'s place is passed and the opening comes in every loop', () => {
+  it('he who stays against its body is struck at: Rams are told at him in every loop, no place of the Wall Breaker is passed, and the opening comes in every loop', () => {
     const n = bossFixture().data.number;
     expect(n('enemy_giant_body_radius_L') + n('rider_body_radius_L')).toBeLessThan(ram('When', 'from_L'));
     expect(ram('When', 'from_L')).toBeLessThan(breakerFrom());
@@ -617,8 +693,29 @@ describe('addendum 005, rule 6: the rider who stays out of the range of the Wall
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.breakers).toBe(0);
-    expect(got.passed).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G3 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    expect(got.rams).toBeGreaterThan(got.loops);
+    // He who does not leave the lane is struck: the rush lands.
+    expect(got.hits).toBeGreaterThan(got.loops);
+    console.log(`READING G3 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+  });
+
+  it('he who stays against its body and leaves each told mark by the check\'s way: the marks are told at him all the same, and the opening comes in every loop', () => {
+    const got = reading(sidesteps);
+    expect(got.loops).toBeGreaterThan(0);
+    expect(got.openings).toBeGreaterThanOrEqual(got.loops);
+    expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
+    expect(got.passed).toBe(0);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
+    // the land's rest, one of the three and once. A loop that did nothing there is red.
+    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    expect(got.twice).toBe(0);
+    // No mark lands on him: the way the check counted is ridden in the tell's time.
+    expect(got.hits).toBe(0);
+    console.log(`READING G3 sidestepper ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 });

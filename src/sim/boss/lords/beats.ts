@@ -5,8 +5,13 @@
 // HOW: a lord's marks are the contract's hazards, laid by `lay` alone, and the frame keeps the ones that
 // stand in two lists of the fight's own (`LordOwn.hazards`, the card under way; `LordOwn.held`, the marks kept
 // past their card). What stood before a step and what stands after it are compared:
-//   - a mark that stands now and did not before: its 'tell', or its 'strike' when it was laid live;
-//   - a mark that stood as a tell and stands live now: its 'strike', on the tick it goes live, hit or miss;
+//   - a mark that stands now and did not before: its 'tell', or its 'strike' when it was laid live; its
+//     'preview' in the tell's place when its mark is a preview yet (types.ts HazardMark.preview; events.ts
+//     "'preview' when such an outline is first shown");
+//   - a mark that stood as a preview and stands in its tell with the key cleared: its 'tell' (events.ts "for
+//     a lane shown as a preview first: when its fill starts"); a card clears the key, the frame only looks;
+//   - a mark that stood as a tell and stands live now: its 'strike', on the tick it goes live, hit or miss
+//     (a preview cleared on that very tick says the strike and no tell after it);
 //   - a mark that stood and stands no more: `hazardEnded`.
 // So a mark a card lays and takes back on the same tick (a placement tried and given up, a card swapped for
 // the plain fallback by the way-out check) says nothing, and a mark of any lord says its beats without a line
@@ -35,6 +40,8 @@ export interface StoodMark {
   attack: string;
   /** 'gone': the hazard is spent or already swept out of the state's list. */
   phase: 'tell' | 'live' | 'gone';
+  /** True while the hazard's mark is a preview (types.ts, HazardMark.preview). */
+  preview: boolean;
 }
 
 /** The marks the two lists hold now. `nameOf` gives a card's name by its code (the name its hazards carry). */
@@ -42,7 +49,7 @@ export function marksOf(state: State, hazards: readonly number[], card: string, 
   const out: StoodMark[] = [];
   const look = (id: number, code: string): void => {
     const h = state.hazards.find((x) => x.id === id);
-    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase });
+    out.push({ id, attack: h ? h.attack : nameOf(code), phase: !h || h.phase === 'spent' ? 'gone' : h.phase, preview: h?.mark?.preview === true });
   };
   for (const id of hazards) look(id, card);
   for (const m of held) look(m.id, m.card);
@@ -96,7 +103,9 @@ export function sayMarks(state: State, ctx: Ctx, body: { id: number; body: DataI
     if (m.phase === 'gone') continue;
     const h = state.hazards.find((x) => x.id === m.id)!;
     const old = before.get(m.id);
-    if (!old) say(h, m.phase === 'tell' ? 'tell' : 'strike');
+    // events.ts: 'preview' "when such an outline is first shown", and 'tell' for such a mark "when its fill starts".
+    if (!old) say(h, m.phase === 'tell' ? (m.preview ? 'preview' : 'tell') : 'strike');
     else if (old.phase === 'tell' && m.phase === 'live') say(h, 'strike');
+    else if (old.preview && !m.preview && m.phase === 'tell') say(h, 'tell');
   }
 }

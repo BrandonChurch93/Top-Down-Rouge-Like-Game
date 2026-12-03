@@ -4,8 +4,8 @@
 // while turning a blind corner" (l.201: the state holds no sight line).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
-import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
+import type { Hand, Host, Laid } from './frame';
+import { bagOf, bearing, dist, enter, hasRoom, faceRider, hazardBy, keysOf, lock, over, rooted, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -63,6 +63,19 @@ function mayCharge(state: State, e: Enemy, dir: Vec, len: number): boolean {
  * PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the lane is the capsule that
  * lies in the rectangle, its ends rounded: as wide as the lane, from the origin to the lane's far end.
  */
+/** The whole lane of a leg from the body's feet along a bearing: the capsule that lies in the rectangle. */
+function laneOf(e: Enemy, heading: string, dir: Vec, len: number): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
+  const r = num(heading, 'laneWidth_L') / 2;
+  return { kind: 'capsule', x0: e.pos.x + dir.x * r, y0: e.pos.y + dir.y * r, x1: e.pos.x + dir.x * (len - r), y1: e.pos.y + dir.y * (len - r), r };
+}
+
+/** What a leg would lay if its tell began on this tick, for Keep a way out (l.39): the whole lane the charge crosses, from the tell's end through the travel. */
+function legLaid(state: State, ctx: Ctx, e: Enemy, heading: string, leg: number, dir: Vec): Laid[] {
+  const lane = legOf(state, ctx, e, leg);
+  const from = state.clock.tick + ctx.ticks(lane.tell);
+  return [{ shape: laneOf(e, heading, dir, lane.len), from, to: from + ctx.ticks(lane.seconds) }];
+}
+
 function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, leg: number, dir: Vec): void {
   const k = keysOf(e);
   const play = playOf(e);
@@ -75,11 +88,10 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   play.len = lane.len;
   play.n = ctx.ticks(lane.seconds);
   play.leg = leg;
-  const r = num(heading, 'laneWidth_L') / 2;
   const cls = classOf(heading);
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
-    shape: { kind: 'capsule', x0: e.pos.x + dir.x * r, y0: e.pos.y + dir.y * r, x1: e.pos.x + dir.x * (lane.len - r), y1: e.pos.y + dir.y * (lane.len - r), r },
+    shape: laneOf(e, heading, dir, lane.len),
     liveAt: k.until, endAt: k.until + play.n, once: true, raw: host.raw(cls), own: { hand: LANE },
   });
   k.hz = h.id;
@@ -114,13 +126,26 @@ function advance(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   return went >= 1;
 }
 
-function endStrike(state: State, ctx: Ctx, e: Enemy, heading: string): void {
+/** A leg's end as the land rules of the list are told of it (Host.ended): the stopped feet, the leg's locked bearing. */
+function tellEnd(e: Enemy, host: Host, heading: string, blocked: boolean): void {
   const k = keysOf(e);
+  host.ended?.(e, { at: { x: e.pos.x, y: e.pos.y }, dir: { x: k.dx, y: k.dy }, card: heading, blocked });
+}
+
+/** The travel is over; `blocked`: a solid or a root stopped it short of the lane's end. */
+function endStrike(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, blocked: boolean): void {
+  const k = keysOf(e);
+  const play = playOf(e);
   const h = hazardBy(state, k.hz);
   if (h) h.phase = 'spent';
   k.hz = -1;
   e.vel = { x: 0, y: 0 };
   enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
+  // "Only the last completed movement of a pair" (l.568): a regular's Ram and an elite's return end here;
+  // an elite's first leg ends at its recovery's end, when no return follows (the note is kept until then).
+  if (tierOf(e) === 'elite' && play.leg === 0) {
+    if (blocked) play['short'] = 1;
+  } else tellEnd(e, host, heading, blocked);
 }
 
 export const charger: Hand = {
@@ -155,7 +180,9 @@ export const charger: Hand = {
       // "Stop the body at a wall, pillar or ridge and cut the remaining lane; no extra collision hit" (l.207).
       // A root stops the travel as a solid does: the unreached lane is cleared and the Recovery begins where
       // the body stands (l.28; BALANCE-build.md LR80).
-      if (over(state, e) || rooted(state, e) || !advance(state, ctx, e, host, heading)) endStrike(state, ctx, e, heading);
+      const done = over(state, e);
+      const blocked = !done && (rooted(state, e) || !advance(state, ctx, e, host, heading));
+      if (done || blocked) endStrike(state, ctx, e, host, heading, blocked);
       return 'busy';
     }
     if (k.st === 'recover') {
@@ -166,12 +193,16 @@ export const charger: Hand = {
       // The return (l.216): "test again from the real landed feet; skip the return if the rider, terrain or
       // safe route fails".
       if (tierOf(e) === 'elite' && play.leg === 0) {
+        const short = play['short'] === 1;
+        delete play['short'];
         const dir = toRider();
         const back = legOf(state, ctx, e, 1);
-        if (inRange() && host.way(e, dir.x * back.len, dir.y * back.len) >= 1) {
+        if (inRange() && host.way(e, dir.x * back.len, dir.y * back.len) >= 1 && hasRoom(host, e, legLaid(state, ctx, e, heading, 1, dir))) {
           startTell(state, ctx, e, host, heading, 1, dir);
           return 'busy';
         }
+        // The first leg was the last completed movement: no return follows it.
+        tellEnd(e, host, heading, short);
       }
       k.st = 'move';
       // PICK (ENEMIES-behaviours.md l.205 names the Ram's cooldown and not what it runs from; l.216, "Cooldown
@@ -186,12 +217,16 @@ export const charger: Hand = {
 
     // Between attacks the module walks the body after the rider (l.201).
     if (tick < (k.cds[0] ?? 0) || !inRange() || !host.mayStart(e)) return 'free';
-    const dir = toRider();
+    // The first leg's bearing: at the rider, or a land rule's (Host.aim; Geometric Formation, l.605, "a legal
+    // grid-axis Ram"); null is no Ram on this tick. A return leg is never asked.
+    const plain = toRider();
+    const dir = host.aim ? host.aim(e, heading, plain) : plain;
+    if (dir === null) return 'free';
     const lane = legOf(state, ctx, e, 0);
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    if (!takePlace(host, e)) return 'free';
+    if (!takePlace(host, e, () => legLaid(state, ctx, e, heading, 0, dir))) return 'free';
     startTell(state, ctx, e, host, heading, 0, dir);
     return 'busy';
   },

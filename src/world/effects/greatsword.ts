@@ -13,7 +13,7 @@
 // the sweep: W1's sector names none; see `senseOf`). The scene lists no such item yet: until it does the
 // painter is proved on the dev page (src/world/effects/dev/) and named for no row of the seam.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import type { EffectSettings, FrameBook } from './steel';
+import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (part.json). */
 export const PART = 'fx-greatsword';
@@ -83,7 +83,7 @@ export function lightAt(t: number): number {
  * pack's part: part.json's setting). A piece is laid twice, as paint and then as light, added (`SWING.body`, `SWING.glow`); `vfx_brightness_pct` dims both
  * (game-plan/GAME-PLAN-settings.md l.34).
  */
-export function greatswordCut(book: FrameBook, settings: () => EffectSettings, arcsDeg: readonly number[], paintedRadiusL: number): WorldPainter {
+export function greatswordCut(book: FrameBook, settings: SettingsOf, arcsDeg: readonly number[], paintedRadiusL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(item.arc > 0) || !(paintedRadiusL > 0) || arcsDeg.length === 0) return;
     const t = item.t < 0 ? 0 : item.t > 1 ? 1 : item.t;
@@ -99,7 +99,7 @@ export function greatswordCut(book: FrameBook, settings: () => EffectSettings, a
     const f = book(name);
     if (!f) return;
     const scale = item.size / paintedRadiusL;
-    const alpha = (round ? 1 : lightAt(t)) * settings().brightness;
+    const alpha = (round ? 1 : lightAt(t)) * settings(sink).brightness;
     if (alpha <= 0) return;
     // A piece lies about the direction 0 with its tail anticlockwise and its flare clockwise (y down). The other
     // sense is the piece mirrored top to bottom about its middle line, which is the sector's middle line.

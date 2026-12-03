@@ -160,6 +160,16 @@ export function bossMovePoseRate(): number {
 }
 
 /**
+ * Poses a second of a boss's charging run. PICK (game-plan/ENEMIES-behaviours.md l.624, the row Move, gives a run's
+ * four keys, "near step, rise, far step, drop", and its poses a second by gait; game-plan/boss-cards/
+ * LA1-borderland-keep.md l.31 names "a charging run" and gives it no rate): the rate of the gait Sprint, the
+ * fastest the table names, the Charge being the fastest a boss travels. To undo: name another gait here.
+ */
+export function bossChargePoseRate(): number {
+  return regularClipTable().movePoseRate.Sprint;
+}
+
+/**
  * The share of the shared shadow's frame a boss wears. PICK (the same row Boss, "As regular"; game-plan/
  * BALANCE-feel.md l.222 gives the one shadow of every enemy): as wide as the body is drawn, as
  * /root/bodies_builder's painter lays a regular's (its drawn length over the shadow's width) and as a giant of

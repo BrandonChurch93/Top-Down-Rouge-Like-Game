@@ -7,7 +7,7 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import carry from '../../src/ui/layouts/CARRY.json';
-import { listMoments, momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
+import { gather, listMoments, momentOf, screenLists, screenNames, screenSums } from '../../src/ui/carry-screen.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const list = carry as unknown as { families: string[]; textSizes: number[] };
@@ -44,4 +44,42 @@ describe('a screen carried by its folder alone', () => {
     for (const l of lists) expect(out).toContain(`carry-screen: ${l.screen}: `);
     for (const line of out.split('\n').filter((l) => l !== '')) expect(line).toMatch(/; 0 copies differ$/);
   }, CHECK_MS);
+});
+
+describe('a source read from the commit of a partial clone (the lead\'s mail of Dec 3, 2026, 9:13 AM MT)', () => {
+  /** A git that holds some files of a source and lacks the others; it keeps what it was asked. */
+  function clone(held: readonly string[], lacked: readonly string[]) {
+    const asked: { args: string[]; input: string }[] = [];
+    const run = (args: string[], more: { input?: string; env?: Record<string, string> } = {}): Buffer => {
+      asked.push({ args, input: more.input ?? '' });
+      if (args[0] === 'ls-tree') return Buffer.from([...held, ...lacked].map((id, i) => `100644 blob ${id}\tsource/screen/m${i}.json\n`).join(''));
+      if (args[0] === 'cat-file') {
+        // The clone is asked what it holds without leave to fetch a file alone.
+        expect(more.env?.['GIT_NO_LAZY_FETCH']).toBeDefined();
+        return Buffer.from(more.input!.split('\n').filter((id) => id !== '').map((id) => (lacked.includes(id) ? `${id} missing\n` : `${id} blob 1\n`)).join(''));
+      }
+      if (args[0] === 'config') return Buffer.from('remote.far.promisor true\n');
+      return Buffer.from('');
+    };
+    return { asked, run };
+  }
+  const fetches = (asked: { args: string[]; input: string }[]) => asked.filter((a) => a.args.includes('fetch'));
+
+  it('every file the clone lacks is asked of the server in ONE request, by the remote the clone names', () => {
+    const lacked = ['b1', 'b2', 'b3'];
+    const { asked, run } = clone(['a1', 'a2'], lacked);
+    expect(gather('source', run)).toBe(lacked.length);
+    const sent = fetches(asked);
+    expect(sent.length).toBe(1);
+    expect(sent[0]!.input.split('\n').filter((id) => id !== '')).toEqual(lacked);
+    expect(sent[0]!.args).toContain('far');
+    expect(sent[0]!.args).toContain('--stdin');
+  });
+
+  it('a clone that holds every file asks the server nothing; a git that fails asks nothing and does not throw', () => {
+    const whole = clone(['a1', 'a2'], []);
+    expect(gather('source', whole.run)).toBe(0);
+    expect(fetches(whole.asked)).toEqual([]);
+    expect(gather('source', () => { throw new Error('no git'); })).toBe(0);
+  });
 });

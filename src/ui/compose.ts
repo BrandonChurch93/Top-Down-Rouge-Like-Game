@@ -20,9 +20,13 @@ export interface Paint { color: number; alpha: number }
  */
 export type { Piece } from './kit-register';
 
+/**
+ * `clip`: a word or a mark that is kept in a window that cuts (a list, a pane) and reaches past it carries the
+ * part of itself inside the window; the painter draws no more of it than that. An item whole in sight has none.
+ */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -121,6 +125,7 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
 const st = styles as unknown as {
   styles: Record<string, { treatment: string; weight?: number }>;
   treatments: Record<string, { color?: string; fill?: string }>;
+  states: Record<string, { label?: string } | string>;
   hl_color: string;
   icon_colors: { dark: string; light: string };
   focus_ring: { dark: string; gold: string };
@@ -141,6 +146,7 @@ const FACE = {
 
 /** Which stand-in face a part of the kit wears, by the kit's own name of it. */
 function faceOf(part: string, role: string | undefined, state: string | undefined): Paint {
+  if (PAINTED_DEAD.includes(part)) return FACE.dark;
   if (part.startsWith('pips')) return state !== undefined && state.includes('filled') ? FACE.gold : FACE.dark;
   if (part.includes('danger') || part.startsWith('bar.fill.red')) return FACE.danger;
   if (part.includes('warn')) return FACE.warn;
@@ -206,6 +212,32 @@ const OFF_STATES = ['disabled', 'dimmed'];
  * stood (l.581). What the press does is its binder's to say (the lead's mail of Dec 3, 2026, 6:11 AM MT).
  */
 const DIM_STATES = [...OFF_STATES, 'locked'];
+/** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
+export const DEAD_STATE = OFF_STATES[0]!;
+/**
+ * The kit's plates that are painted in the dead state already (research/round7/compose/SCHEMA.md l.555,
+ * `painted_as`): the state's grey is not laid on them a second time, so they are drawn whole, not dim.
+ */
+export const PAINTED_DEAD: readonly string[] = ['button.disabled', 'button.disabled.run970', 'button.tool.spent'];
+/**
+ * The dead plate of a live plate, as the composed files give it: the same button of a screen is `button.gold`,
+ * `button.iron` or a small one alive and `button.disabled` dead (tests/ui/compose-dead.test.ts reads every
+ * pair off the files). A control a binder turned off wears it; a part with no row here keeps its own plate, dim.
+ * PICK (the files give a dead `button.small.gold` two plates, `button.disabled` and Level up's
+ * `button.tool.spent`; game-plan/SCREENS-run.md names no plate): the one the kit holds, `button.disabled`.
+ */
+export const DEAD_PLATE: Readonly<Record<string, string>> = Object.fromEntries(['button.gold', 'button.iron', 'button.small.gold', 'button.small.iron'].map((live) => [live, PAINTED_DEAD[0]!]));
+/**
+ * The ink of a dead label: the colour of the treatment styles.json names under `states.<state>.label`
+ * (SCHEMA.md l.265: "The label of a `disabled` or `locked` control is drawn in the disabled label colour by
+ * the tool, whatever its style"). Null for a state with no label of its own.
+ */
+export function deadInk(state: string | undefined): Paint | null {
+  const row = state !== undefined ? st.states[state] : undefined;
+  const label = typeof row === 'object' ? row.label : undefined;
+  const css = label !== undefined ? st.treatments[label]?.color : undefined;
+  return css !== undefined ? must(css) : null;
+}
 /**
  * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
  * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
@@ -253,8 +285,8 @@ export function controlId(el: LayoutElement, cards: number): string {
 }
 
 /**
- * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a word or a
- * mark shows when its middle is inside. A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
+ * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a mark shows
+ * when its middle is inside, a word when any part of it is, and then only the part of it inside (its `clip`). A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
@@ -276,10 +308,31 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     const left = x ? Math.max(r.x, box.x) : r.x;
     const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
     if (bottom <= top || right <= left) continue;
-    if (item.kind === 'rect') { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
+    if (item.kind === 'rect' && item.piece === undefined) { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
+    if (item.kind === 'rect') {
+      // A part of the kit is laid by its whole box (a plate by its slices, a piece at its own shape): shrunk, it
+      // would be drawn small and whole. It keeps its box and carries the part in sight, as a word does.
+      if (bottom - top < r.height || right - left < r.width) {
+        const seen = sight(item.clip ?? r, box, y, x);
+        if (seen === null) continue;
+        item.clip = seen;
+      }
+      kept.push(item);
+      continue;
+    }
     const midX = r.x + r.width / 2;
     const midY = r.y + r.height / 2;
-    if ((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width))) kept.push(item);
+    // A mark shows when its middle is inside. A word shows by any part of it in sight (the lore of a pane whose
+    // box begins a line over the pane's foot keeps that line: LR363, "one cut row"), cut to that part below.
+    if (item.kind !== 'text' && !((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
+    // Kept, and past the window on an axis it cuts (lore grown past a pane's foot, a chip's word past its row):
+    // the part in sight goes with it, inside any window that cut it before.
+    if (bottom - top < r.height || right - left < r.width) {
+      const seen = sight(item.clip ?? r, box, y, x);
+      if (seen === null) continue;
+      item.clip = seen;
+    }
+    kept.push(item);
   }
   items.push(...kept);
 }
@@ -326,7 +379,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; grey: boolean } = { ink: null, grey: false }): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -347,8 +400,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
-    // A control a binder turned off shows dim (half, as the kit's own disabled states are drawn here).
-    const a = alpha * (el.opacity ?? 1) / (el.off === true ? 2 : 1);
+    // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
+    // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
+    // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
+    const state = el.off === true ? DEAD_STATE : el.state;
+    const labelled = el.as_label === true && above.ink !== null;
+    const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
@@ -359,16 +416,20 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       for (const f of found) f.covered = true;
     } else {
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
-      const off = el.state !== undefined && DIM_STATES.includes(el.state);
+      const off = state !== undefined && DIM_STATES.includes(state);
+      const ink = off ? deadInk(state) : labelled ? above.ink : null;
+      const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
+      // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
+      const dimmed = off && !(part !== undefined && PAINTED_DEAD.includes(part));
       let fill: Paint | null = el.fill !== undefined ? parsePaint(el.fill) : null;
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
       let plain = false;
       const pt = scale * unitsPerPt(lay.family);
-      const piece: Piece | null = el.part === undefined ? null : { part: el.part, ...(el.state !== undefined ? { state: el.state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
-      if (el.part !== undefined) {
-        fill = faceOf(el.part, el.role, el.state);
-        plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !el.part.startsWith('bar') && !el.part.startsWith('pips'));
+      const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
+      if (part !== undefined) {
+        fill = faceOf(part, el.role, state);
+        plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !part.startsWith('bar') && !part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
       } else if (el.picture !== undefined && !top) {
@@ -380,12 +441,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a, ...(piece !== null ? { piece } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       if (el.icon !== undefined) {
         const h = (el.icon_h ?? bh / 2) * scale;
-        const on = el.part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
+        const on = part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
         const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
         const alone = el.text_key === undefined && el.text === undefined;
         // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
@@ -404,16 +465,26 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const words = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
       if (words !== null && el.size !== undefined) {
         const paint = textPaint(el.style);
-        const isControl = el.role !== undefined && el.role !== 'read';
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
-        const mark = codeMark(words, rect, sizeAt(el, file) * scale, paint.color, off ? a / 2 : a);
+        // The room a word keeps free left and right (research/round7/compose/SCHEMA.md l.135, `pad`): its words
+        // lie, and are fitted, inside the box less that room, so a strip's word clears the strip's rivets.
+        // PICK (the same line: "default 8 on a control with a plate, else 0"): only a `pad` the file gives is
+        // kept; the default stands in no file of src/data/, and no number is typed here.
+        const [padL, padR] = Array.isArray(el.pad) ? [el.pad[0] ?? 0, el.pad[1] ?? el.pad[0] ?? 0] : [el.pad ?? 0, el.pad ?? 0];
+        const room = padL === 0 && padR === 0 ? rect : { ...rect, x: rect.x + padL * scale, width: Math.max(0, rect.width - (padL + padR) * scale) };
+        // A dead label is its state's ink, whole (styles.json states.<state>.label); a dead state with no label of its own stays dim.
+        const color = ink ?? paint.color;
+        const wordAlpha = ink === null && off ? a / 2 : a;
+        const mark = codeMark(words, room, sizeAt(el, file) * scale, color, wordAlpha);
         if (mark !== null) items.push(...mark);
         else items.push({
-          kind: 'text', rect, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
+          kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
-          valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
-          lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
+          // A word that names no place in its room stands in its middle, top to bottom (SCHEMA.md l.132, "defaults: center";
+          // LR472 (1): "a title with fewer lines than its room is centred in the room").
+          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
+          lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
         });
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
@@ -431,7 +502,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     }
     const from = items.length;
     const foundFrom = found.length;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect);
+    const dead = state !== undefined && DIM_STATES.includes(state) ? deadInk(state) : null;
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, grey: el.off === true });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -441,7 +513,11 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const over = Math.max(0, bottom - (rect.y + rect.height));
       if (over >= 1) {
         const at = Math.min(over, Math.max(0, options.scroll?.[el.name] ?? 0));
-        for (let i = from; i < items.length; i++) items[i]!.rect = { ...items[i]!.rect, y: items[i]!.rect.y - at };
+        for (let i = from; i < items.length; i++) {
+          const item = items[i]!;
+          item.rect = { ...item.rect, y: item.rect.y - at };
+          if (item.clip !== undefined) item.clip = { ...item.clip, y: item.clip.y - at };
+        }
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         scrolls.push({ name: el.name, rect, over, at });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole

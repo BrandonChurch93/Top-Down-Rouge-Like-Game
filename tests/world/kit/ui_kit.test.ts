@@ -1,4 +1,4 @@
-// The interface kit's script (pipeline/art/ui_kit.mjs): every name the three screens ask has a part of the
+// The interface kit's script (pipeline/art/ui_kit.mjs): every name the kit's screens ask has a part of the
 // register, is drawn by code, or is listed as lacking with the screens that ask it; every row has its file,
 // byte for byte its original; the slices are the record's and lie inside the picture; the same sources give
 // the same bytes; and the check names what moved.
@@ -6,7 +6,8 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { AHEAD, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
@@ -23,14 +24,14 @@ const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/s
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen and the chest opening', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory and Defeat', () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
-    expect(SCREENS).toEqual(['hud', 'level_up', 'chest']);
+    expect(SCREENS).toEqual(['hud', 'level_up', 'chest', 'victory', 'defeat']);
   });
 
-  it('every part and icon the three layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
+  it('every part and icon the screens\' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
     const asks = asksOf(ROOT);
     expect(asks.size).toBeGreaterThan(0);
     const unanswered: string[] = [];
@@ -55,13 +56,51 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
     }
   });
 
-  it('writes a row only with its file, a byte copy of the original its `from` names', () => {
+  it('lays the names taken ahead of their screens: the chosen and the locked tile, each a picture of its own, asked by screens outside the order', () => {
+    expect(AHEAD).toEqual(['well.art.chosen', 'well.art.locked']);
+    const asks = asksOf(ROOT);
+    const files = new Set<string>([register.parts['well.art'].file]);
+    for (const name of AHEAD) {
+      const row = register.parts[name];
+      expect(row, name).toBeDefined();
+      expect(row.from, name).toBe(`assets-src/ui-kit/original/redraw/${name}.png`);
+      expect(row.size, name).toEqual(register.parts['well.art'].size);
+      expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
+      expect(row.asked_by?.length ?? 0, name).toBeGreaterThan(0);
+      for (const screen of row.asked_by ?? []) expect(SCREENS, `${name} asked by ${screen}`).not.toContain(screen);
+      files.add(row.file);
+    }
+    // Three tiles, three pictures: no one of them stands in for another.
+    expect(files.size).toBe(AHEAD.length + 1);
+  });
+
+  it('holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code', () => {
+    const asks = asksOf(ROOT);
+    const elsewhere: string[] = [];
+    for (const a of asks.values()) {
+      for (const [state, screens] of Object.entries((a as { states_elsewhere?: Record<string, string[]> }).states_elsewhere ?? {})) {
+        expect(a.states, `${a.name} | ${state}`).toContain(state);
+        for (const screen of screens) expect(SCREENS, `${a.name} | ${state} asked by ${screen}`).not.toContain(screen);
+        const row = register.parts[a.name];
+        if (row?.states?.[state] !== undefined) { expect(register.parts[row.states[state]], `${a.name} | ${state}`).toBeDefined(); elsewhere.push(`${a.name} | ${state}`); }
+        else expect(codeStates, `${a.name} | ${state}`).toContain(state);
+      }
+    }
+    // The pips of the lists' pages: an empty one is a picture of its own, never the filled one.
+    for (const state of ['square empty', 'square filled', 'dot empty', 'dot filled']) expect(elsewhere, state).toContain(`pips | ${state}`);
+    const pips = register.parts.pips.states!;
+    expect(register.parts[pips['square empty']].file).not.toBe(register.parts[pips['square filled']].file);
+    expect(register.parts[pips['dot empty']].file).not.toBe(register.parts[pips['dot filled']].file);
+  });
+
+  it('writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names)', () => {
     for (const [name, row] of Object.entries(register.parts)) {
       // The painter's rule of a file (src/ui/kit-register.ts): under assets/ui/, no way out of it.
       expect(/^[a-z0-9][A-Za-z0-9._/-]*$/.test(row.file) && !row.file.includes('..'), name).toBe(true);
       const bytes = files.get(row.file);
       expect(bytes, `${name}: ${row.file}`).toBeDefined();
-      expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
+      // A piece made from a kept take is no byte copy of it: its own test below holds it to the take.
+      if ((row as { take?: string }).take === undefined) expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
       expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
@@ -159,6 +198,96 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
   it('holds what lies in public/assets/ui/, where it lies there, to the sources as they are now', () => {
     if (!existsSync(join(ROOT, OUT))) return; // public/assets/ is committed by the packs' owner alone; a tree without it has nothing to hold
     expect(check(ROOT).faults).toEqual([]);
+  });
+
+  it('lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool\'s file as it came', () => {
+    const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece?: string; take?: string }>;
+    const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
+    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow']);
+    const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
+    const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
+    for (const [name, b] of taken) {
+      const take = `${SRC}/${b.take}`;
+      // The take lies with the tool's files, and is the file the kit holds.
+      expect(b.take, name).toMatch(/^original\/takes\//);
+      expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
+      // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
+      const row = register.parts[name]!;
+      expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, SRC, b.piece!))), name).toBe(true);
+      expect(row.from, name).toBe(take);
+      expect(register.originals[take], name).toBe(kit[name]!.take_sha256);
+      expect(pack.frames[`${name}/whole`].from, name).toEqual([take]);
+      expect(pack.originals[take], name).toBe(kit[name]!.take_sha256);
+      expect(Object.keys(pack.originals), name).not.toContain(`${SRC}/${b.piece}`);
+      expect(register.lacking.map((l) => l.name), name).not.toContain(name);
+    }
+  });
+
+  it('holds the guide arrow\'s piece to its shape: a square of the kit\'s icon size, pointing up, whole inside, the take\'s share of its box', () => {
+    const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
+    const piece = px('pieces/icon.guide_arrow.png');
+    const take = px('original/takes/icon_guide_arrow_t1.png');
+    const alpha = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3]!;
+    const box = (img: { width: number; height: number; data: Uint8Array }) => {
+      let x0 = img.width, y0 = img.height, x1 = -1, y1 = -1, drawn = 0;
+      for (let y = 0; y < img.height; y++) for (let x = 0; x < img.width; x++) if (alpha(img, x, y) > 127) { drawn++; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      return { x0, y0, x1, y1, w: x1 - x0 + 1, h: y1 - y0 + 1, drawn };
+    };
+    const pauseWide = (JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows['icon.pause'].size as [number, number])[0];
+    expect([piece.width, piece.height]).toEqual([pauseWide, pauseWide]);
+    const p = box(piece), t = box(take);
+    // It fills the square across and lies in its middle.
+    expect(p.w).toBe(piece.width);
+    expect(Math.abs(p.y0 - (piece.height - 1 - p.y1))).toBeLessThanOrEqual(1);
+    // The take, turned a quarter: its height is the piece's width, and the drawn share of the box is the take's.
+    expect(Math.abs(p.h / p.w - t.w / t.h)).toBeLessThan(1 / pauseWide);
+    expect(Math.abs(p.drawn / (p.w * p.h) - t.drawn / (t.w * t.h))).toBeLessThan(1 / pauseWide);
+    // It points up: one point at the top in the middle, the full width at the foot.
+    const run = (y: number) => { let n = 0, sum = 0; for (let x = 0; x < piece.width; x++) if (alpha(piece, x, y) > 127) { n++; sum += x; } return { n, mid: n ? sum / n : NaN }; };
+    const top = run(p.y0 + 1), foot = run(p.y1 - 1);
+    expect(top.n).toBeLessThan(piece.width / 4);
+    expect(Math.abs(top.mid - (piece.width - 1) / 2)).toBeLessThanOrEqual(1);
+    expect(foot.n).toBeGreaterThan(top.n);
+    expect(alpha(piece, 0, p.y1 - 1) > 127 || alpha(piece, 1, p.y1 - 1) > 127).toBe(true);
+    // Whole inside: the middle of the face is whole, where the take's is not quite.
+    const mid = Math.round((piece.width - 1) / 2);
+    const faceY = p.y0 + Math.round(p.h / 3);
+    expect(alpha(piece, mid, faceY)).toBe(255);
+  });
+
+  it('holds the close icon\'s piece to its shape: a square of the kit\'s icon size, the X in its middle with a clear margin, its line the banish\'s', () => {
+    const px = (path: string) => decodePng(readFileSync(join(ROOT, SRC, path)), path) as { width: number; height: number; data: Uint8Array };
+    const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { size: [number, number]; original: string }>;
+    const piece = px('pieces/icon.close.png');
+    const banish = px(rows['icon.banish']!.original);
+    const drawn = (img: { width: number; data: Uint8Array }, x: number, y: number) => img.data[(y * img.width + x) * 4 + 3]! > 127;
+    const side = rows['icon.pause']!.size[0];
+    expect([piece.width, piece.height]).toEqual([side, side]);
+    let x0 = side, y0 = side, x1 = -1, y1 = -1;
+    for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) if (drawn(piece, x, y)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    // In the middle, as wide as high, with a clear margin on every side.
+    expect(Math.abs(x0 - (side - 1 - x1))).toBeLessThanOrEqual(1);
+    expect(Math.abs(y0 - (side - 1 - y1))).toBeLessThanOrEqual(1);
+    expect(Math.abs((x1 - x0) - (y1 - y0))).toBeLessThanOrEqual(1);
+    expect(x0).toBeGreaterThan(0);
+    // An X: drawn at its four corners' diagonals and its middle, clear at the middle of each side.
+    const mid = Math.round((side - 1) / 2);
+    expect(drawn(piece, mid, mid)).toBe(true);
+    for (const [x, y] of [[mid, y0 + 1], [mid, y1 - 1], [x0 + 1, mid], [x1 - 1, mid]] as const) expect(drawn(piece, x, y), `${x},${y}`).toBe(false);
+    // The line: the run through the crossing, along the middle row, is the same part of the picture's height as
+    // the run through the crossing of the banish's cross is of the banish (both cross at half a right angle), to a pixel.
+    const run = (img: { width: number; height: number; data: Uint8Array }) => {
+      const y = Math.round((img.height - 1) / 2), m = Math.round((img.width - 1) / 2);
+      let a = m, b = m;
+      while (a > 0 && drawn(img, a - 1, y)) a--;
+      while (b < img.width - 1 && drawn(img, b + 1, y)) b++;
+      return drawn(img, m, y) ? b - a + 1 : 0;
+    };
+    expect(run(piece)).toBeGreaterThan(0);
+    expect(run(banish)).toBeGreaterThan(0);
+    expect(Math.abs(run(piece) / piece.height - run(banish) / banish.height)).toBeLessThanOrEqual(1 / banish.height);
+    // Whole in the middle of the line.
+    expect(piece.data[(mid * side + mid) * 4 + 3]).toBe(255);
   });
 
   it('prints the list of parts, of parts by code and of parts lacking', () => {

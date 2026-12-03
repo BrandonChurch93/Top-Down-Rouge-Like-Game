@@ -1,0 +1,179 @@
+{
+  "made": "node src/world/sheets/dev/side.mjs --box 743,77,983,347",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "window": "wide",
+  "width": 1920,
+  "height": 1080,
+  "seed": 20261202,
+  "tick": 1800,
+  "clockS": 30,
+  "end": "reached",
+  "base": "/assets/",
+  "device": {
+    "MAX_TEXTURE_SIZE": 8192
+  },
+  "heldTo": 2048,
+  "noDoor": {
+    "parts": 295,
+    "pool": 295,
+    "dynamicShapes": 1,
+    "pictures": 0,
+    "standIns": 32,
+    "standInIds": [
+      "level.ground",
+      "level.rider",
+      "level.enemy",
+      "level.enemy.form",
+      "level.enemy.health",
+      "level.enemy.flash",
+      "level.elite.going",
+      "level.hazard",
+      "level.warning",
+      "level.arena",
+      "level.shot",
+      "level.gem",
+      "level.coin",
+      "level.pickup",
+      "level.chest",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
+      "level.prop",
+      "level.weapon.trace",
+      "level.weapon.spark",
+      "level.guard.spark",
+      "level.burst",
+      "level.ring",
+      "level.number",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
+    ]
+  },
+  "held": {
+    "side": 2048,
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": false,
+    "faults": [
+      "la1: The pack la1 was not loaded: its sheet la1-0.webp is 4096 by 4056 px, and this device draws no picture over 2048 px a side (WebGL MAX_TEXTURE_SIZE)."
+    ],
+    "ground": false,
+    "counts": {
+      "parts": 275,
+      "pool": 295,
+      "dynamicShapes": 1,
+      "pictures": 13,
+      "standIns": 25,
+      "standInIds": [
+        "level.ground",
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.gem",
+        "level.coin",
+        "level.pickup",
+        "level.chest",
+        "level.solid.small",
+        "level.solid.medium",
+        "level.solid.long",
+        "level.prop",
+        "level.weapon.trace",
+        "level.weapon.spark",
+        "level.guard.spark",
+        "level.ring",
+        "level.ground.LA2",
+        "level.ground.LA3",
+        "level.ground.LA4",
+        "level.ground.LA5",
+        "level.ground.LA6",
+        "level.ground.LA7",
+        "level.ground.LA8"
+      ]
+    },
+    "bodies": {
+      "named": 4,
+      "packs": [
+        "la1"
+      ],
+      "looks": {
+        "enemy_la1_boar_raider": {
+          "count": 27,
+          "painted": false
+        }
+      }
+    },
+    "asked": [
+      "/assets/common/pack.json",
+      "/assets/common/common-0.webp",
+      "/assets/la1/pack.json"
+    ],
+    "sheetsOfTheRefusedPackAsked": 0
+  },
+  "whole": {
+    "side": 8192,
+    "level": "LA1.1",
+    "pack": "la1",
+    "ready": true,
+    "stood": true,
+    "faults": [],
+    "ground": true,
+    "counts": {
+      "parts": 240,
+      "pool": 295,
+      "dynamicShapes": 1,
+      "pictures": 239,
+      "standIns": 16,
+      "standInIds": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace",
+        "level.weapon.spark",
+        "level.guard.spark",
+        "level.ring",
+        "level.ground.LA2",
+        "level.ground.LA3",
+        "level.ground.LA4",
+        "level.ground.LA5",
+        "level.ground.LA6",
+        "level.ground.LA7",
+        "level.ground.LA8"
+      ]
+    },
+    "bodies": {
+      "named": 4,
+      "packs": [
+        "la1"
+      ],
+      "looks": {
+        "enemy_la1_boar_raider": {
+          "count": 27,
+          "painted": true
+        }
+      }
+    },
+    "asked": [
+      "/assets/la1/pack.json",
+      "/assets/la1/la1-0.webp",
+      "/assets/la1/la1-1.webp"
+    ]
+  },
+  "file": {
+    "file": "pipeline/art/proof/Dusk Knight - the level through the door on a device held to 2048 px, la1 refused, seed 20261202 tick 1800 - 1920x1080.png",
+    "bytes": 161419,
+    "sha256": "ca3f771285b02772d719caf80ee49d4844d5f1d0f6a840de71a78f3444691a51"
+  },
+  "outside": 0,
+  "errors": []
+}

@@ -19,6 +19,14 @@ import { heldBy } from '../../../src/world/sheets/pack';
 import { ROOT, checkAll, heldOf, readPart } from '../../../pipeline/art/pack.mjs';
 
 const PACK = 'held-test';
+/**
+ * The time the whole check may take, in ms. It reads every source and every original under assets-src/ and takes
+ * the sha256 of each (MEASURED Dec 3, 2026, on 25 parts: 2.1 s here, of them 1.2 s the hashing and 0.7 s the
+ * reading; 4.4 to 5.6 s on a trial's machine beside other folders, over vitest's 5 s). It grows with every
+ * painted part, so it has a time of its own (the lead's order of Dec 3, 2026, 6:59 AM MT: 30 s, named in the test);
+ * what it checks is not changed.
+ */
+const CHECK_MS = 30_000;
 const packOf = (held: PackJson['held']): PackJson => ({ pack: PACK, packer: 1, format: 'webp', pxPerL: 1, sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0, ...(held ? { held } : {}) });
 const painter: WorldPainter = () => undefined;
 const view = {} as State['view'];
@@ -56,7 +64,7 @@ describe('a look the pack holds back', () => {
       }
     }
     expect(checkAll({ src: join(ROOT, 'assets-src'), out: join(ROOT, 'public/assets'), root: ROOT }).faults).toEqual([]);
-  });
+  }, CHECK_MS);
 });
 
 describe('the feed of the drawn props that sound', () => {

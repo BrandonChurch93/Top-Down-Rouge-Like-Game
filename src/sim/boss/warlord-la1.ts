@@ -27,10 +27,8 @@
 // WAITS:
 // - The names of the two sizes in the data (`warchief.standard_radius_L`, `warchief.standard_radius_strong_L`):
 //   read by name where the data holds them, else the two PICKs below.
-// - The form `'part'` (CONTRACT 3, the mapper's B15) and the frame's hand for it (a part's health is lowered
-//   and the body never removed). Until then: role.ts, PART_FORM.
-// - The guards' smaller damage near the banner is the kit's and waits for CONTRACT 3 (warlord.ts). The glow
-//   is out while the role's bag says `toppled`.
+// The guards' smaller damage near the banner is the kit's (warlord.ts, `Enemy.takenMult`). The glow is out
+// while the role's bag says `toppled`.
 import type { BossFight, Json } from '../contract/index';
 import { laySignOwn, namedOrNull, signOwn } from './role';
 import type { Signature } from './role';

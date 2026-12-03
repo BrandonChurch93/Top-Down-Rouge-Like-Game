@@ -29,10 +29,12 @@ import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
+import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
+import { readAddendaSettings } from './addenda.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
 import { readSoundEnds } from './soundends.mjs';
@@ -107,6 +109,14 @@ export function buildData(root, opt = {}) {
   const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
   Object.assign(settings, proseSettings.values);
   Object.assign(settingsProv, proseSettings.provenance);
+
+  // The settings an addendum of the kit lays (the plan asks for them and gives no number): one place for all of them,
+  // pipeline/addenda.where.tsv. An addendum that is read is a source of the manifest beside the plan's files.
+  const addendaWhere = 'pipeline/addenda.where.tsv';
+  const addendaSettings = readAddendaSettings((p) => (fs.existsSync(path.join(root, p)) ? readSource(p) : null), config.paths.addenda.replace(/\/$/, ''), settings,
+    { path: addendaWhere, text: fs.readFileSync(path.join(root, addendaWhere), 'utf8') });
+  Object.assign(settings, addendaSettings.values);
+  Object.assign(settingsProv, addendaSettings.provenance);
   for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
 
   const notParsed = [];
@@ -376,6 +386,26 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The names of the bosses' signatures, by the boss's id of the Bestiary (views.bossSignatures): the sound's
+  // lines name a signature by these words.
+  const bossSignatures = (() => {
+    const signaturesWhere = 'pipeline/boss-signatures.where.tsv';
+    const shown = new Map();
+    for (const [group, g] of Object.entries(catalogue.values.groups)) {
+      const m = /^Bestiary \/ LA(\d+): /.exec(group);
+      if (!m) continue;
+      for (const id of g.order) { const key = `${m[1]}|${g.items[id]['Shown name'].raw}`; shown.set(key, shown.has(key) ? null : id); }
+    }
+    let r;
+    try {
+      r = readBossSignatures({ path: signaturesWhere, text: fs.readFileSync(path.join(root, signaturesWhere), 'utf8') }, levels.values.lands, levels.provenance.lands, firstRun.byPath, (name, land) => shown.get(`${land}|${name}`) ?? undefined);
+    } catch (e) { if (e instanceof BossSignatureError) throw new BuildError(e.message); throw e; }
+    views.values.bossSignatures = r.value;
+    views.provenance.bossSignatures = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The values no line of the plan gives, each laid by an order with its source beside it (views.picks).
   const picks = (() => {
     const picksWhere = 'pipeline/picks.where.tsv';
@@ -480,6 +510,24 @@ export function buildData(root, opt = {}) {
     return r;
   })();
 
+  // The numbers of the land rules' own cards (the cards of the behaviours under "Land rule caps and frequency":
+  // "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"): the same reader, their own where file, their own view
+  // (views.landRuleAttacks), so that the list of the behaviours' cards stands as the agents read it. Asked by the
+  // enemies' owner through the lead (Dec 3, 2026, 9:13 AM MT): its module read them from a named elite's card.
+  const landRuleNumbersWhere = 'pipeline/landrule-numbers.where.tsv';
+  const landRuleNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'behaviours').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-behaviours.md`,
+      (heading) => { if (!classes.has(heading)) throw new BuildError(`${landRuleNumbersWhere}: the attack cards hold no behaviour card "${heading}"`); return classes.get(heading); },
+      { path: landRuleNumbersWhere, text: fs.readFileSync(path.join(root, landRuleNumbersWhere), 'utf8') });
+    for (const h of r.order) for (const other of ['behaviourAttacks', 'inheritedAttacks']) if (views.values[other].order.includes(h)) throw new BuildError(`${landRuleNumbersWhere}: the card "${h}" is already a card of views.${other}`);
+    views.values.landRuleAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.landRuleAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: landRuleNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+
   // The numbers of the bosses' kit cards that the cards name no measure for: the same reads, their own where
   // file, a view of their own (views.kitNumbers). kit-cards.json stands as it was.
   const kitNumbersWhere = 'pipeline/kit-numbers.where.tsv';
@@ -499,7 +547,7 @@ export function buildData(root, opt = {}) {
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
-  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values, mutations: ownTables.values.tables.mutations, lordFights: views.values.lordFights, lordRules: views.values.lordRules },
+  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values, mutations: ownTables.values.tables.mutations, lordFights: views.values.lordFights, lordRules: views.values.lordRules, eliteAttacks: views.values.eliteAttacks, attackCards: attackCards.value, bossSignatures: views.values.bossSignatures },
     { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
   // What ends each loop: the sound owner's rules over the starts, with pipeline/sound-ends.where.tsv.
   const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
@@ -600,6 +648,8 @@ export function buildData(root, opt = {}) {
     settingsFromTables: Object.values(settingsProv).filter((p) => p.source === 'table').length,
     settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
     settingsFromProse: proseSettings.count,
+    settingsFromAddenda: addendaSettings.count,
+    addendaRead: addendaSettings.files,
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
@@ -680,5 +730,6 @@ export function buildData(root, opt = {}) {
   counts.runnerLands = runnerLands.counts;
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
+  counts.bossSignatures = bossSignatures.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

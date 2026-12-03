@@ -7000,6 +7000,206 @@
     "how": "the list \"<Role> <n>; ...\" of the one line of the plan that names the setting in brackets and code marks; the row of the decision record its section names says the same numbers in the same order; the roles are those of the boss cards",
     "line": 107
   },
+  "bossSignatures": {
+    "bosses": {
+      "enemy_la1_battlement_gargoyle": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 695
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 693
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 697
+      },
+      "enemy_la1_powder_badger": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 694
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 692
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 696
+      },
+      "enemy_la2_briar_huntmistress": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 708
+      },
+      "enemy_la2_hollow_sentinel": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 707
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 710
+      },
+      "enemy_la2_reliquary_hart": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 712
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 709
+      },
+      "enemy_la2_wolfmother_thane": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 711
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 727
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 728
+      },
+      "enemy_la3_drowned_colossus": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 725
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 724
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 726
+      },
+      "enemy_la3_toadback_smuggler": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 729
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 743
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 741
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 746
+      },
+      "enemy_la4_great_roc": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 744
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 742
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 745
+      },
+      "enemy_la5_avalanche_ettin": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 759
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 762
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 763
+      },
+      "enemy_la5_frostbow_draugr": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 760
+      },
+      "enemy_la5_icebound_mortarman": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 761
+      },
+      "enemy_la5_mammoth_bull": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 758
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 780
+      },
+      "enemy_la6_basalt_behemoth": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 776
+      },
+      "enemy_la6_ember_wyrm": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 778
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 779
+      },
+      "enemy_la6_ruin_arbalester": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 777
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 775
+      },
+      "enemy_la7_briar_boggart": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 794
+      },
+      "enemy_la7_deaths_head_moth": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 797
+      },
+      "enemy_la7_hob_horse_thief": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 799
+      },
+      "enemy_la7_hollow_herald": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 798
+      },
+      "enemy_la7_lantern_courtier": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 795
+      },
+      "enemy_la7_spore_duchess": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 796
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 814
+      },
+      "enemy_la8_gold_seam_titan": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 813
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 817
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 816
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 815
+      },
+      "enemy_la8_treasury_chariot": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 818
+      }
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the cell \"Signature\" of each row of a land's table of bosses, parted at its first colon into the signature's name and the words after it; the boss by the cell \"Name\" (a mark in capitals between brackets after it set apart) as a body of its land's Bestiary; the header words by the rows of pipeline/boss-signatures.where.tsv",
+    "line": 692,
+    "where": "pipeline/boss-signatures.where.tsv"
+  },
   "bossTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",
@@ -13941,6 +14141,73 @@
     },
     "tableLine": 256
   },
+  "landRuleAttacks": {
+    "cards": {
+      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 537,
+        "names": {
+          "diameter_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /root circle, ([\\d.]+) L diameter/",
+            "line": 540,
+            "read": "Tell/root circle, ([\\d.]+) L diameter/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 3
+            }
+          },
+          "live_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^For ([\\d.]+) s the visible root disk/",
+            "line": 542,
+            "read": "Strike/^For ([\\d.]+) s the visible root disk/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) s harmless fade/",
+            "line": 543,
+            "read": "Recovery/^([\\d.]+) s harmless fade/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "how": "the plan's words at the group of the pattern /^([\\d.]+) s broken amber root circle/",
+            "line": 540,
+            "read": "Tell/^([\\d.]+) s broken amber root circle/",
+            "where": {
+              "file": "pipeline/landrule-numbers.where.tsv",
+              "line": 2
+            }
+          }
+        }
+      }
+    },
+    "counts": {
+      "byCard": 0,
+      "byName": 0,
+      "byPattern": 4,
+      "byPlace": 0,
+      "byWords": 0,
+      "cards": 1,
+      "numbers": 4
+    },
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, the plan's words before the number, the plan's words as a pattern, or the number another card holds)",
+    "line": 537,
+    "where": "pipeline/landrule-numbers.where.tsv"
+  },
   "landRuleDamageShare": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
@@ -14109,6 +14376,12 @@
         "how": "the plan's words \"enemies play <n> s `HitFlash` and recoil\" (pipeline/views.where.tsv line 64)",
         "line": 97,
         "words": "enemies play 0.05 s `HitFlash` and recoil"
+      },
+      "LandRule.SiteRest": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "the plan's words \"use `LandRule.SiteRest` <n> s from the end of the live phase before the same footprint may host another instance\" (pipeline/views.where.tsv line 118)",
+        "line": 523,
+        "words": "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another instance"
       },
       "StartGap": {
         "file": "game-plan/ENEMIES-behaviours.md",
@@ -14428,6 +14701,26 @@
         "line": 144,
         "words": "never under 2 px, written as a width in L"
       },
+      "giant_cut_in_from_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "line": 152,
+        "overridden": {
+          "date": "2026-12-03",
+          "new_value": "0",
+          "overridesLine": 4,
+          "plan_value": "1.05",
+          "reason": "addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: at giant size the inherited rush has no near end; the When of the Giant Cut-in holds from the row's far end down to the touch and nearer (by the plan's numbers the Giant Pack Flanker starts no attack at a rider who stays against its body)",
+          "who_asked": "the manager, addendum 010 of Dec 3, 2026, 7:41 AM MT (rule 3); the lead's mail of Dec 3, 2026, 7:50 AM MT"
+        },
+        "words": "Try from 1.05 to 2.40 L on a clear flank with a safe route"
+      },
+      "giant_cut_in_to_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "line": 152,
+        "words": "Try from 1.05 to 2.40 L on a clear flank with a safe route"
+      },
       "giant_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
@@ -14439,6 +14732,26 @@
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
         "line": 165,
         "words": "and a giant's three take 0.75 s"
+      },
+      "giant_ram_from_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "line": 227,
+        "overridden": {
+          "date": "2026-12-03",
+          "new_value": "0",
+          "overridesLine": 5,
+          "plan_value": "1.65",
+          "reason": "addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: at giant size the inherited rush has no near end; the When of the Giant Ram holds from the row's far end down to the touch and nearer (by the plan's numbers the Giant Charger starts no attack at a rider who stays against its body)",
+          "who_asked": "the manager, addendum 010 of Dec 3, 2026, 7:41 AM MT (rule 3); the lead's mail of Dec 3, 2026, 7:50 AM MT"
+        },
+        "words": "from 1.65 to 4.50 L with a passable straight path and safe route"
+      },
+      "giant_ram_to_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "line": 227,
+        "words": "from 1.65 to 4.50 L with a passable straight path and safe route"
       },
       "ground_enemy_feeler_ahead_L": {
         "file": "game-plan/BALANCE-feel.md",
@@ -14482,6 +14795,36 @@
         "how": "the plan's words \"raises `MarkFill` opacity by +<n> percentage points\" (pipeline/views.where.tsv line 104)",
         "line": 44,
         "words": "raises `MarkFill` opacity by +10 percentage points"
+      },
+      "land_rule_cap_setting_from_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "line": 523,
+        "words": "The table gives starting settings for levels 4 to 10"
+      },
+      "land_rule_cap_setting_to_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"The table gives starting settings for levels <n> to <n>\" (pipeline/views.where.tsv line 120)",
+        "line": 523,
+        "words": "The table gives starting settings for levels 4 to 10"
+      },
+      "land_rule_early_cap": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 3 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
+      },
+      "land_rule_early_from_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
+      },
+      "land_rule_early_to_level": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 3 of the plan's words \"Levels <n> to <n> use a cap of <w> across the land\" (pipeline/views.where.tsv line 119)",
+        "line": 523,
+        "words": "Levels 1 to 3 use a cap of one across the land"
       },
       "lesson_beat_s": {
         "file": "game-plan/ENEMIES-behaviours.md",

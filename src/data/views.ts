@@ -16,6 +16,7 @@ export type ProseValueName =
   | "GuardMultiplier"
   | "HitFlash_lasts_s"
   | "HitFlash_s"
+  | "LandRule.SiteRest"
   | "StartGap"
   | "WarningBudget"
   | "bell_chain_jump_gap_s"
@@ -66,8 +67,12 @@ export type ProseValueName =
   | "flash_hit_pulse_s"
   | "flash_vignette_pulse_max_per_s"
   | "front_surround_min_px"
+  | "giant_cut_in_from_L"
+  | "giant_cut_in_to_L"
   | "giant_entry_keys"
   | "giant_entry_s"
+  | "giant_ram_from_L"
+  | "giant_ram_to_L"
   | "ground_enemy_feeler_ahead_L"
   | "ground_enemy_feeler_rays"
   | "heavy_regular_push_share"
@@ -75,6 +80,11 @@ export type ProseValueName =
   | "heavy_shieldbearer_tougher_tier_GuardArc_deg"
   | "highlight_dark_rim_add_pt"
   | "highlight_mark_fill_add_pct"
+  | "land_rule_cap_setting_from_level"
+  | "land_rule_cap_setting_to_level"
+  | "land_rule_early_cap"
+  | "land_rule_early_from_level"
+  | "land_rule_early_to_level"
   | "lesson_beat_s"
   | "mark_fill_from_pct"
   | "mark_fill_release_pct"
@@ -497,6 +507,16 @@ export type InheritedAttackMeasure =
   | "laneWidth_L"
   | "strike_s";
 export interface InheritedAttack { heading: InheritedAttackCard; file: string; numbers: Partial<Record<InheritedAttackMeasure, number>>; strikeClass: string | null }
+/** A land rule's own card (a card of the behaviours) whose numbers the view reads by the keys of pipeline/landrule-numbers.where.tsv. */
+export type LandRuleAttackCard =
+  | "Briar Snags, LA2 Swarmer, Skirmisher and Splitter";
+/** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
+export type LandRuleAttackMeasure =
+  | "diameter_L"
+  | "live_s"
+  | "recovery_s"
+  | "tell_s";
+export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =
@@ -521,6 +541,8 @@ export interface BestiaryEntryClasses { health: string; damage: string; speed: s
 export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
 /** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
 export interface PickValue { value: string; source: string }
+/** A boss's signature as its land's table of bosses names it: the land's code, the boss's role and shown name (a mark in capitals the plan sets after the name, or null), the signature's name and the words after it. */
+export interface BossSignature { land: string; role: string; shown: string; mark: string | null; name: string; words: string }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
@@ -651,6 +673,7 @@ export interface Views {
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
+  landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -658,6 +681,7 @@ export interface Views {
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
   picks: { order: string[]; values: Record<string, PickValue> };
+  bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
@@ -759,6 +783,12 @@ export function bestiaryHealthCaps(id: string): string {
 export function bestiaryClasses(id: string): BestiaryEntryClasses {
   const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e;
+}
+/** A boss's signature by the boss's id of the Bestiary (enemy_la2_briar_huntmistress): its name and the words the plan sets after it. Throws for an id that is no boss of a land's table. */
+export function bossSignature(id: string): BossSignature {
+  const e = (views.bossSignatures.bosses as Record<string, BossSignature | undefined>)[id];
+  if (e === undefined) throw new Error('no land names a boss ' + id);
   return e;
 }
 /** The word of a value no line of the plan gives, laid by an order, by its name (elite_boar_raider_weapon_hand). Throws for a name the picks do not hold. */
@@ -896,6 +926,14 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 /** One number of a named elite's card by its key. Throws when the card holds none. */
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A land rule's own card: its numbers by key and the damage class of its strike (null: no direct damage). */
+export function landRuleAttack(card: LandRuleAttackCard): LandRuleAttack { return views.landRuleAttacks.cards[card]; }
+/** One number of a land rule's own card by its key. Throws when the card holds none. */
+export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAttackMeasure): number {
+  const v = views.landRuleAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
