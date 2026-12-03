@@ -1,0 +1,57 @@
+// The riders' command (kit/07-QUALITY-BAR.md, M5; work/PHASE-1-MAP.md, 5.4):
+//
+//   node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way] [--out FILE]
+//
+// It plays every seed of each rider to an end through the loop of the rules, writes each run's replay file
+// under out/work/bots/ and prints the table. It fails (exit 1) only when a run did not reach an end without
+// error; a row that reads not met is no failed check. The wall time printed at the end is read here, outside
+// the rules, and reaches neither a rule nor a pixel nor the table.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { openTs } from '../tools/load-ts.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+function commit() {
+  try {
+    return execFileSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return '';
+  }
+}
+
+const ts = await openTs();
+let code = 0;
+try {
+  const bots = await ts.load('bots/index.ts');
+  const sim = await ts.load('src/sim/index.ts');
+  const args = bots.parseArgs(process.argv.slice(2));
+  const began = process.hrtime.bigint();
+  const io = {
+    read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'),
+    write: (file, text) => {
+      const full = path.join(ROOT, file);
+      fs.mkdirSync(path.dirname(full), { recursive: true });
+      fs.writeFileSync(full, text);
+    },
+    progress: (done, total) => {
+      if (process.stderr.isTTY || done === total || done % 20 === 0) process.stderr.write(`\rruns played: ${done} of ${total}${done === total ? '\n' : ''}`);
+    },
+  };
+  const result = bots.runCommand(args, sim, io, commit());
+  const seconds = Number(process.hrtime.bigint() - began) / 1e9;
+  process.stdout.write(result.text);
+  process.stderr.write(`${result.runs} runs in ${seconds.toFixed(1)} s of wall time: ${(seconds / result.runs).toFixed(2)} s a run. Replay files under ${bots.REPLAY_FOLDER}/${args.level}/.\n`);
+  if (result.failures.length > 0) {
+    process.stderr.write(`FAILED: ${result.failures.length} of ${result.runs} runs did not reach an end without error.\n`);
+    code = 1;
+  }
+} catch (error) {
+  process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+  code = 1;
+} finally {
+  await ts.close();
+}
+process.exit(code);

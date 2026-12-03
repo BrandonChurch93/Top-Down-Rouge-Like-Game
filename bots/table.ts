@@ -1,0 +1,325 @@
+// The table of the riders (work/PHASE-1-MAP.md, 5.4; kit/07-QUALITY-BAR.md, M5): one line per target row of
+// game-plan/BALANCE.md, section 1, and rider, with the band and the model's reading read by script with their
+// lines, the riders' reading with its seed count and 95% interval, the reading in the words of LR93 and the
+// lever where the reading is not inside its band. Under it: the gold, the middle boss, the attacks avoided, the
+// lines by minute, the opening minute, the cap and the events. Nothing here is a number of the game.
+import { MANAGER_DATE, MANAGER_GOLD_ON_CLEAR, MANAGER_LEVEL, MANAGER_MIDDLE_BOSS_LEVERS, MANAGER_MIDDLE_BOSS_S } from './manager';
+import { BALANCE_FILE, MODEL_OUTPUT_FILE, modelGold, modelReading, readLevers } from './plan';
+import type { Band, LevelFacts, Measure, ModelOutput, RiderName, TargetRow } from './plan';
+import type { RunRecord } from './play';
+import { ATTACK_KINDS } from './policy';
+import { inside, median, medianInterval, rateInterval, readLr93, reaches } from './stats';
+import type { Interval } from './stats';
+
+/** The runs of one rider, the steering way or the model's way (ruling O10: printed in rows apart). */
+export interface RiderRuns {
+  rider: RiderName;
+  modelWay: boolean;
+  records: RunRecord[];
+}
+
+export interface TableInput {
+  levelId: string;
+  level: LevelFacts;
+  seedFrom: number;
+  seeds: number;
+  dataHash: string;
+  buildCommit: string;
+  capRow: { name: string; ordinary: number; event: number };
+  targets: TargetRow[];
+  model: ModelOutput;
+  /** The text of BALANCE.md, for the levers. */
+  balanceText: string;
+  runs: RiderRuns[];
+  /** A note under the heading: what the rules under the riders were (the real modules or stand-ins). */
+  note?: string;
+}
+
+/** The riders' reading of a measure: the number, its 95% interval, the runs it is of and the runs played. */
+export interface Reading {
+  value: number | null;
+  interval: Interval | null;
+  /** The runs the number is of (a median of clears is of the clears). */
+  of: number;
+  played: number;
+  /** What the runs it is of are, in words. */
+  ofWhat: string;
+}
+
+const present = (values: (number | null)[]): number[] => values.filter((v): v is number => v !== null);
+
+function medianReading(values: number[], played: number, ofWhat: string): Reading {
+  return { value: median(values), interval: medianInterval(values), of: values.length, played, ofWhat };
+}
+
+/** The riders' reading of a measure over the runs of one rider, counted as the model counts it (balance_model.py, `cell`). */
+export function readingOf(measure: Measure, records: readonly RunRecord[], level: LevelFacts): Reading {
+  const played = records.length;
+  const clears = records.filter((r) => r.cleared);
+  switch (measure) {
+    case 'clearRate': {
+      const interval = rateInterval(clears.length, played);
+      return { value: played === 0 ? null : (clears.length / played) * 100, interval: interval && { lo: interval.lo * 100, hi: interval.hi * 100 }, of: played, played, ofWhat: 'runs' };
+    }
+    case 'lostPerMin': return medianReading(records.map((r) => r.lostPerMinPct), played, 'runs');
+    case 'worstMinute': return medianReading(records.map((r) => r.worstMinutePct), played, 'runs');
+    case 'firstEvolutionMin': return medianReading(present(records.map((r) => r.firstEvolutionMin)), played, 'runs with an evolution');
+    case 'cards': return medianReading(clears.map((r) => r.cards), played, 'clears');
+    case 'chests': return medianReading(clears.map((r) => r.chests), played, 'clears');
+    case 'bossMiddleS': return medianReading(present(records.map((r) => r.bossKillS[0] ?? null)), played, 'runs that won it');
+    case 'bossLastS': return medianReading(present(records.map((r) => r.bossKillS[level.fights - 1] ?? null)), played, 'runs that won it');
+    case 'firstCardS': return medianReading(present(records.map((r) => r.firstCardS)), played, 'runs with a card');
+    case 'firstChestS': return medianReading(present(records.map((r) => r.firstChestS)), played, 'runs with a chest');
+    case 'fullBuild': {
+      const full = records.filter((r) => r.fullBuild).length;
+      const interval = rateInterval(full, played);
+      return { value: played === 0 ? null : full, interval: interval && { lo: interval.lo * played, hi: interval.hi * played }, of: played, played, ofWhat: 'runs' };
+    }
+  }
+}
+
+/** A number as the table prints it: whole when whole, else one decimal. */
+export function show(value: number | null, unit = ''): string {
+  if (value === null) return '-';
+  const text = Number.isInteger(value) ? String(value) : value.toFixed(1);
+  return unit === '%' ? `${text}%` : unit === '' ? text : `${text} ${unit}`;
+}
+
+function showReading(r: Reading, measure: Measure, band: Band): string {
+  if (r.value === null) return `- (0 of ${r.played} ${r.ofWhat === 'runs' ? 'runs' : r.ofWhat})`;
+  const unit = measure === 'clearRate' || measure === 'lostPerMin' || measure === 'worstMinute' ? '%' : band.unit === '%' ? '' : band.unit || (measure === 'firstEvolutionMin' ? 'min' : measure.endsWith('S') ? 's' : '');
+  if (measure === 'fullBuild') return `${r.value} of ${r.played} runs`;
+  const seeds = r.of === r.played ? `${r.played} seeds` : `${r.of} ${r.ofWhat} of ${r.played} seeds`;
+  const interval = r.interval ? `, 95% ${show(r.interval.lo)} to ${show(r.interval.hi)}` : ', no interval at this count';
+  return `${show(r.value, unit)} (${seeds}${interval})`;
+}
+
+/** The words of LR93 for a reading against a band; other words where the plan gives no band with edges. */
+export function verdictOf(r: Reading, band: Band): string {
+  if (band.kind === 'none') return 'no band for this rider';
+  if (r.value === null) return 'no reading';
+  if (band.kind === 'about') return 'not judged: the plan gives no edge';
+  if (band.kind === 'never') return r.value === 0 ? 'met' : 'not met';
+  return readLr93(r.value, r.interval, band);
+}
+
+const wayName = (modelWay: boolean) => (modelWay ? "the model's way (a hit waived by a draw, RunStart.modelWay)" : 'steering');
+
+function leversOf(input: TableInput, measure: Measure, rider: RiderName): string {
+  if (measure === 'bossMiddleS' && input.levelId === MANAGER_LEVEL) {
+    const [first, ...then] = MANAGER_MIDDLE_BOSS_LEVERS;
+    return `\`${first}\` first, then ${then.map((l) => `\`${l}\``).join(' or ')} (${MANAGER_DATE}, ruling O8)`;
+  }
+  const levers = readLevers(input.balanceText, measure, rider, input.level);
+  if (!levers || levers.value.length === 0) return `none named (${BALANCE_FILE}, "Targets met or not")`;
+  return `${levers.value.map((l) => `\`${l}\``).join(', ')} (${BALANCE_FILE} l.${levers.line})`;
+}
+
+function bar(cells: (string | number)[]): string {
+  return `| ${cells.join(' | ')} |`;
+}
+
+function targetLines(input: TableInput, group: RiderRuns[]): string[] {
+  const out = [
+    bar(['Target row (BALANCE.md line)', 'Rider', 'Band', 'Model (seeds, line)', 'Riders (seeds, 95% interval)', 'Reading (LR93)', 'Lever if not met']),
+    bar(['---', '---', '---', '---', '---', '---', '---']),
+  ];
+  for (const row of input.targets) {
+    if (!row.holds || row.measure === null) {
+      out.push(bar([`${row.name} (l.${row.line})`, 'all', '-', '-', '-', row.holds ? 'no measure of the riders answers this row' : 'not this level', '-']));
+      continue;
+    }
+    for (const runs of group) {
+      const band = row.bands[runs.rider];
+      const m = modelReading(input.model, row.measure, runs.rider, input.level);
+      const r = readingOf(row.measure, runs.records, input.level);
+      const verdict = verdictOf(r, band);
+      const lever = verdict === 'not met' || verdict === 'at the edge' ? leversOf(input, row.measure, runs.rider) : '-';
+      const model = `${m.text}${row.measure === 'fullBuild' ? ' rank points of the build (median)' : ''} (${m.seeds ?? '-'} seeds, l.${m.line})`;
+      out.push(bar([`${row.name} (l.${row.line})`, runs.rider, band.kind === 'none' ? '-' : band.text, model, showReading(r, row.measure, band), verdict, lever]));
+    }
+  }
+  return out;
+}
+
+function goldLines(input: TableInput, group: RiderRuns[]): string[] {
+  const out = [
+    bar(['Rider', 'Riders, banked on a clear (median)', 'Model, printed (line)', `Corrected reading (${MANAGER_DATE}, ruling O4)`, 'Riders, banked on a defeat (median)', 'Model, printed']),
+    bar(['---', '---', '---', '---', '---', '---']),
+  ];
+  for (const runs of group) {
+    const clear = runs.records.filter((r) => r.cleared).map((r) => r.goldBanked);
+    const defeat = runs.records.filter((r) => !r.cleared).map((r) => r.goldBanked);
+    const g = modelGold(input.model, runs.rider);
+    const one = (values: number[], what: string) => {
+      const i = medianInterval(values);
+      return values.length === 0 ? `- (0 ${what})` : `${show(median(values))} (${values.length} ${what}${i ? `, 95% ${show(i.lo)} to ${show(i.hi)}` : ''})`;
+    };
+    const corrected = input.levelId === MANAGER_LEVEL ? show(MANAGER_GOLD_ON_CLEAR[runs.rider]) : 'none given for this level';
+    out.push(bar([runs.rider, one(clear, 'clears'), `${show(g.clear)} (${g.seeds} seeds, l.${g.line})`, corrected, one(defeat, 'defeats'), show(g.defeat)]));
+  }
+  return out;
+}
+
+function middleBossLines(input: TableInput, group: RiderRuns[]): string[] {
+  const row = input.targets.find((t) => t.measure === 'bossMiddleS');
+  if (!row || !row.holds) return ['Not this level.'];
+  const out = [
+    bar(['Rider', 'Band', 'Riders (median)', 'Reading (LR93)', 'Model, printed (line)', 'Reading', `Corrected reading (${MANAGER_DATE}, ruling O8)`, 'Reading', 'Levers']),
+    bar(['---', '---', '---', '---', '---', '---', '---', '---', '---']),
+  ];
+  const plain = (value: number | null, band: Band) => (band.kind !== 'range' ? 'no band for this rider' : value === null ? 'no reading' : inside(value, band) ? 'met' : 'not met');
+  for (const runs of group) {
+    const band = row.bands[runs.rider];
+    const r = readingOf('bossMiddleS', runs.records, input.level);
+    const m = modelReading(input.model, 'bossMiddleS', runs.rider, input.level);
+    const corrected = input.levelId === MANAGER_LEVEL ? MANAGER_MIDDLE_BOSS_S[runs.rider] : null;
+    out.push(bar([
+      runs.rider, band.kind === 'none' ? '-' : band.text, showReading(r, 'bossMiddleS', band), verdictOf(r, band),
+      `${m.text} (${m.seeds ?? '-'} seeds, l.${m.line})`, plain(m.value, band),
+      corrected === null ? 'none given for this level' : show(corrected, 's'), plain(corrected, band), leversOf(input, 'bossMiddleS', runs.rider),
+    ]));
+  }
+  return out;
+}
+
+function attackLines(input: TableInput, group: RiderRuns[]): string[] {
+  const share = input.model.dodge;
+  const out = [
+    bar(['Rider', 'Kind', 'Attacks met', 'Reacted to in time', 'Hits landed', 'Really avoided (95% interval)', `Model's share (${MODEL_OUTPUT_FILE} l.${share.line})`]),
+    bar(['---', '---', '---', '---', '---', '---', '---']),
+  ];
+  for (const runs of group) {
+    for (const kind of ATTACK_KINDS) {
+      let met = 0;
+      let reacted = 0;
+      let landed = 0;
+      for (const r of runs.records) {
+        met += r.attacks[kind].met;
+        reacted += r.attacks[kind].reacted;
+        landed += r.attacks[kind].landed;
+      }
+      // A hit can land from an attack the rider never met as one (a body that came from behind); the share never reads under 0.
+      const avoided = Math.max(0, met - landed);
+      const i = rateInterval(avoided, met);
+      const model = kind === 'boss' && input.level.lord ? `${share.value.boss} (a lord: ${share.value.lord})` : String(share.value[kind]);
+      out.push(bar([
+        runs.rider, kind, met, met === 0 ? '-' : `${reacted} (${show((reacted / met) * 100, '%')})`, landed,
+        met === 0 || !i ? '-' : `${show((avoided / met) * 100, '%')} (${show(i.lo * 100)} to ${show(i.hi * 100)})`, model,
+      ]));
+    }
+  }
+  return out;
+}
+
+function clockText(seconds: number): string {
+  const s = Math.round(seconds);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kills'): string[] {
+  const model = what === 'level' ? input.model.levelByMinute : input.model.killsByMinute;
+  const first = what === 'level' ? 0 : 1;
+  const count = model.value.length;
+  const heads = Array.from({ length: count }, (_, i) => clockText((i + first) * 60));
+  const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
+  out.push(bar([`Model, expected rider (l.${model.line})`, ...model.value.map((v) => show(v))]));
+  for (const runs of group) {
+    const of = what === 'level' ? runs.records : runs.records.filter((r) => r.cleared);
+    const line = heads.map((_, i) => show(median(of.map((r) => (what === 'level' ? r.levelByMinute[i] : r.killsByMinute[i]) ?? 0))));
+    out.push(bar([`Riders, ${runs.rider} (${of.length} ${what === 'level' ? 'runs' : 'clears'})`, ...line]));
+  }
+  return out;
+}
+
+function openingLines(input: TableInput, group: RiderRuns[]): string[] {
+  const o = input.model.opening;
+  if (!o) return ['The model prints no opening minute for this level.'];
+  const heads = o.value.alive.map((a) => clockText(a.atS));
+  const out = [bar(['Line (least / median / most)', ...heads]), bar(['---', ...heads.map(() => '---')])];
+  out.push(bar([`Model, no upgrades (${o.value.seeds} seeds, l.${o.line})`, ...o.value.alive.map((a) => `${a.least} / ${a.median} / ${a.most}`)]));
+  for (const runs of group) {
+    const cells = o.value.alive.map((_, i) => {
+      const values = present(runs.records.map((r) => r.aliveAt[i] ?? null));
+      return values.length === 0 ? '-' : `${Math.min(...values)} / ${show(median(values))} / ${Math.max(...values)}`;
+    });
+    out.push(bar([`Riders, ${runs.rider} (${runs.records.length} seeds)`, ...cells]));
+  }
+  return out;
+}
+
+function capLines(input: TableInput, group: RiderRuns[]): string[] {
+  const cap = input.capRow;
+  const out = [
+    bar(['Rider', 'Most bodies alive in any run', 'Seed', 'Most on screen', `Cap, ordinary (cap_${cap.name})`, `Cap, event (cap_event_${cap.name})`, 'Within the cap (M6)']),
+    bar(['---', '---', '---', '---', '---', '---', '---']),
+  ];
+  for (const runs of group) {
+    const top = runs.records.reduce<RunRecord | null>((a, r) => (a === null || r.maxAlive > a.maxAlive ? r : a), null);
+    const screen = Math.max(0, ...runs.records.map((r) => r.maxOnScreen));
+    const most = top?.maxAlive ?? 0;
+    out.push(bar([runs.rider, most, top?.seed ?? '-', screen, cap.ordinary, cap.event, most <= cap.ordinary ? 'yes, within the ordinary cap' : most <= cap.event ? 'within the event cap only' : 'NO: over the event cap']));
+  }
+  return out;
+}
+
+function eventLines(group: RiderRuns[], eventTypes: readonly string[]): string[] {
+  const out = [bar(['Event', ...group.map((g) => `${g.rider}, all runs`), ...group.map((g) => `${g.rider}, median a run`)]), bar(['---', ...group.map(() => '---'), ...group.map(() => '---')])];
+  const names = [...eventTypes];
+  for (const g of group) for (const r of g.records) for (const name of Object.keys(r.events)) if (!names.includes(name)) names.push(name);
+  for (const name of names) {
+    const sums = group.map((g) => g.records.reduce((a, r) => a + (r.events[name] ?? 0), 0));
+    const medians = group.map((g) => show(median(g.records.map((r) => r.events[name] ?? 0))));
+    out.push(bar([name, ...sums, ...medians]));
+  }
+  return out;
+}
+
+function endLines(group: RiderRuns[]): string[] {
+  const out = [bar(['Rider', 'Runs', 'Ends by route', 'Median calls of step() a run']), bar(['---', '---', '---', '---'])];
+  for (const g of group) {
+    const routes: Record<string, number> = {};
+    for (const r of g.records) routes[r.route] = (routes[r.route] ?? 0) + 1;
+    out.push(bar([g.rider, g.records.length, Object.entries(routes).map(([k, v]) => `${k} ${v}`).join(', ') || '-', show(median(g.records.map((r) => r.steps)))]));
+  }
+  return out;
+}
+
+/** The whole print of the command, as text with bars. */
+export function printTable(input: TableInput, eventTypes: readonly string[] = []): string {
+  const out: string[] = [];
+  const last = input.seedFrom + input.seeds - 1;
+  out.push(`# Dusk Knight riders, ${input.levelId} (land ${input.level.land}, level ${input.level.level})`);
+  out.push('');
+  out.push(`${input.seeds} seeds a rider (seeds ${input.seedFrom} to ${last}), data ${input.dataHash}, build ${input.buildCommit || 'not known'}, cap row ${input.capRow.name}.`);
+  if (input.note) out.push('', input.note);
+  out.push('', `The words of LR93: met, the reading is inside its band; at the edge, it is outside but its 95% interval reaches the band; not met, the whole interval is outside. A row that reads not met is no failed check: it is listed with its lever and not tuned. The interval of a rate is Wilson's; the interval of a median is of its order statistics.`);
+  for (const modelWay of [false, true]) {
+    const group = input.runs.filter((r) => r.modelWay === modelWay);
+    if (group.length === 0) continue;
+    const reach = group.some((g) => g.records.length > 0);
+    out.push('', `## Rows of ${wayName(modelWay)}`, '');
+    out.push(...targetLines(input, group));
+    if (!reach) continue;
+    out.push('', '### Gold banked (ruling O4)', '', `The model counts a caught gold runner's purse, which no run of ${MANAGER_LEVEL} can bank; the corrected reading leaves it out. The corrected numbers are the manager's reading, not settings.`, '', ...goldLines(input, group));
+    out.push('', '### The middle boss (ruling O8)', '', "The model plays the middle boss at the full Boss class; the plan's Giant has that health times `giant_hp_share`, which the rules build. Listed and not tuned (LR93).", '', ...middleBossLines(input, group));
+    out.push('', '### Attacks really avoided, by kind (ruling O10)', '', 'An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed.', '', ...attackLines(input, group));
+    out.push('', '### Rider level by minute (median of all runs; an ended run counts as 0)', '', ...minuteLines(input, group, 'level'));
+    out.push('', '### Kills by minute (median of clears)', '', ...minuteLines(input, group, 'kills'));
+    out.push('', '### Bodies alive in the opening minute', '', ...openingLines(input, group));
+    out.push('', '### The highest count of bodies alive beside the cap (M6)', '', ...capLines(input, group));
+    out.push('', '### Events fired (the sound cues are mapped from these outside the rules)', '', ...eventLines(group, eventTypes));
+    out.push('', '### How the runs ended', '', ...endLines(group));
+  }
+  return `${out.join('\n')}\n`;
+}
+
+/** True when some reading of the group is outside its band: for the tests of the printer only. */
+export function anyOutside(input: TableInput): boolean {
+  return input.runs.some((runs) => input.targets.some((row) => {
+    if (!row.holds || row.measure === null) return false;
+    const band = row.bands[runs.rider];
+    const r = readingOf(row.measure, runs.records, input.level);
+    return band.kind === 'range' && r.value !== null && !inside(r.value, band) && !(r.interval && reaches(r.interval, band));
+  }));
+}
