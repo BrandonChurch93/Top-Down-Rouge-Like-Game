@@ -58,7 +58,14 @@
       ],
       "kept": 266
     },
-    "kept_source": "game-plan/SCREENS-menus.md l.483: Abandon pays 'You keep 266 gold' from the checkpoint's exact credited gold and the Balance share; 'do not calculate from that already rounded display' (355). The exact credited gold is not written, so the fixture holds the amount kept, which is the save's to reckon (exact rules G6)."
+    "kept_source": "game-plan/SCREENS-menus.md l.483: Abandon pays 'You keep 266 gold' from the checkpoint's exact credited gold and the Balance share; 'do not calculate from that already rounded display' (355). The exact credited gold is not written, so the fixture holds the amount kept, which is the save's to reckon (exact rules G6).",
+    "achievements": {
+      "achievement_dawnbringer": 3,
+      "achievement_rider_of_every_beast": 0,
+      "achievement_unbroken_oath": 0
+    },
+    "granted": [],
+    "achievements_source": "research/round7/compose/list/SCREENS-menus.md l.200: Save A: Dawnbringer 3 of 80, Rider of Every Beast 0 of 9; none done. Unbroken Oath 0 of 8 is the composed file's (src/ui/layouts/codex_achievements/list_save_a_*.json) and the list's l.202. game-plan/SCREENS-menus.md l.492: the sample only uses achievement progress derivable from its cleared levels and lords; a task with no derivable tally shows the mark of no value."
   },
   "save_b_code": {
     "source": "research/round7/compose/list/SCREENS-menus.md l.101: The pasted code is Save B: Borderland Keep 9/10, Gold 4,825, Unlocked mounts Destrier, Unlocked weapons Greatsword; save version 1. game-plan/SCREENS-menus.md l.547 (the Import preview's rows).",
@@ -74,5 +81,19 @@
     "weapons": [
       "greatsword"
     ]
+  },
+  "save_b": {
+    "source": "research/round7/compose/list/SCREENS-menus.md l.202: Save B (later Keep): wallet 4,825, Keep Levels 1 to 9 cleared, Pyre Nova and Rune Stones revealed at 400 each; Dawnbringer 9 of 80, Unbroken Oath 0 of 8, Rider of Every Beast 0 of 9. No saved run is named for Save B.",
+    "wallet": 4825,
+    "open": {
+      "land": "LA1",
+      "level": 10
+    },
+    "achievements": {
+      "achievement_dawnbringer": 9,
+      "achievement_rider_of_every_beast": 0,
+      "achievement_unbroken_oath": 0
+    },
+    "granted": []
   }
 }
