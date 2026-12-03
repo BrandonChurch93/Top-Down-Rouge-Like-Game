@@ -1415,13 +1415,34 @@ function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Atta
 }
 
 /**
- * How long an inherited slot of a giant's loop stays open (addendum 005, rule 1): "for as long as its own
- * move lasts: the tell, the strike and the recovery ... at their plain values". The place of the added attack
- * is no slot (addendum 010, rule 4; beginStep).
+ * How long a slot of a giant's loop stays open. An inherited slot (addendum 005, rule 1): "for as long as its
+ * own move lasts: the tell, the strike and the recovery ... at their plain values". The slot of an added
+ * attack whose When fails on the far side (addendum 011, rule 3): "for as long as the added attack itself
+ * lasts, from the start of its tell to the end of its recovery at their plain values, read from the data by
+ * name". For the Pounce Chain that is the first lane's tell, every lunge, the crouch between two, and the
+ * recovery (card G2, Timeline); for the Wall Breaker the run and the end ring's time are its strike.
  */
 function slotTicks(ctx: Ctx, kit: Kit, move: AttackName): number {
   const card = attackOf(kit, move);
-  return ctx.ticks(card.tellS) + Math.max(1, ctx.ticks(card.strikeS ?? 0)) + ctx.ticks(card.recoveryS);
+  const strike = Math.max(1, ctx.ticks(card.strikeS ?? 0));
+  const p = kit.giant.pounce;
+  const strikes = move === 'pounce' ? p.lanes * strike + (p.lanes - 1) * ctx.ticks(p.crouchS)
+    : move === 'wallbreaker' ? strike + ctx.ticks(kit.giant.wallbreaker.ringS)
+    : strike;
+  return ctx.ticks(card.tellS) + strikes + ctx.ticks(card.recoveryS);
+}
+
+/**
+ * The rider is beyond the far end of an added attack's When (addendum 011, rule 3: "farther than the far end
+ * of the When (4 L for the Bulwark Slam, 6 L for the Pounce Chain)"), middle to middle (addendum 010, rule
+ * 6). The Wall Breaker's When has no far end (card G3, l.648 "the rider is 3 L or more away").
+ */
+function tooFar(state: State, ctx: Ctx, boss: Enemy, move: AttackName): boolean {
+  const g = kitFor(state, ctx).giant;
+  const away = dist(state.rider.pos, boss.pos);
+  if (move === 'bulwark') return away > g.bulwark.withinL;
+  if (move === 'pounce') return away > g.pounce.toL;
+  return false;
 }
 
 /**
@@ -1736,12 +1757,15 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // check: the land's rest stands in the place, and then the opening." The inherited move starts as it
     // does in its own slot, where its whole When holds on this tick (its range, its run and the way-out check
     // for the mark that would lock).
-    // PICK (addendum 010, rule 4 "The place of a giant's added attack", against its part "The fact", "nothing of it
-    // changes here", said of the Giant Heavy and the rider at its body): rule 4 is read for the Bulwark Slam's
-    // place as for the other two. For a rider beyond the Slam's range the Shove, whose range is the nearer,
-    // cannot start either, so the land's rest stands in the place where the giant walked up and tried before.
-    // To undo: keep the slot below for the Giant Heavy (one condition here).
-    if (step === LAST_STEP) {
+    // The manager's addendum 011 (kit/addenda/011-a-mend-to-010.md), rules 1 to 4: "Rule 4 of addendum 010 is
+    // read by the side on which the When fails." Too near, it stands as written: the inherited move is told in
+    // the place, and where it cannot start the land's rest stands there. Too far, "the place is a slot, as
+    // rules 1 and 2 of addendum 005 have it for an inherited slot. It stays open for as long as the added
+    // attack itself lasts ... While it is open the giant walks at the rider and tries on every tick. On the
+    // first tick the When holds, the added attack starts and plays whole ... A slot of rule 3 that closes with
+    // nothing started is passed, and the opening follows ... No rest is laid in its place and no inherited
+    // move is told there." The slot is the one below, with the added attack's own length.
+    if (step === LAST_STEP && !tooFar(state, ctx, boss, move)) {
       if (tries(state, ctx, fight, boss, plainOf(own))) return;
       return restInstead(state, ctx, fight);
     }

@@ -87,6 +87,11 @@ function beforePlace(f: BossFixture, step: number): void {
   }, `the last tick before place ${step}`);
 }
 
+/** The ticks the Bulwark Slam lasts at its plain values: its tell, its strike and its recovery (card G4). */
+function slamSlot(f: BossFixture): number {
+  return f.ctx.ticks(g4('Tell', 'filling_s')) + f.ctx.ticks(g4('Strike', 'duration_s')) + f.ctx.ticks(kitCardDurationS('G4', 'Recovery'));
+}
+
 /** The Bulwark Slam told from a place of the test's, at a rider at a place of the test's. */
 function tellSlam(f: BossFixture, giantAt: Vec, riderAt: Vec): Hazard {
   beforePlace(f, 2);
@@ -219,29 +224,57 @@ describe('the Giant Shield Shove', () => {
 });
 
 describe('the Bulwark Slam (card G4)', () => {
-  // Addendum 010, rule 4 (kit/addenda/010-a-giant-against-its-body.md): the place of the added attack is no
-  // slot. The Slam starts on its first tick where its When holds; beyond its range the Shove, whose range is
-  // the nearer, cannot start either, and the land's rest stands in the place.
-  it('starts on the first tick of its place with the rider within its range; beyond it the land\'s rest stands in the place', () => {
+  // Addendum 011 (kit/addenda/011-a-mend-to-010.md), rules 3 and 4: the Slam starts on the first tick of its
+  // place where its When holds. Beyond its far end the place is a slot, as long as the Slam itself lasts at
+  // its plain values: the giant walks at the rider and tries on every tick, the Slam starts on the first tick
+  // the When holds and plays whole, and a slot that closes with nothing started is passed.
+  it('starts on the first tick of its place with the rider within its range; beyond it the place is a slot: the giant walks at him, tries on every tick, and the Slam starts on the first tick he is within it and plays whole', () => {
     expect(shove('When', 'within_L')).toBeLessThan(g4('When', 'within_L'));
     for (const [away, tells] of [[g4('When', 'within_L') - NEAR, true], [g4('When', 'within_L') + NEAR, false]] as const) {
       const f = heavy();
+      const T = (s: number) => f.ctx.ticks(s);
       const ring = f.state.boss!.ring!;
       beforePlace(f, 2);
       place(f, { x: ring.x - away / 2, y: ring.y });
       rideTo(f, { x: ring.x + away / 2, y: ring.y });
       tick(f);
-      expect(own(f).attack, `at ${away} L`).toBe(tells ? 'bulwark' : '');
-      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'rest');
+      expect(own(f).attack, `at ${away} L`).toBe('bulwark');
+      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'approach');
       expect(own(f).step).toBe(2);
       if (tells) continue;
       expect(unspent(f)).toEqual([]);
-      // He rides into its range in the rest: nothing is told, and the opening follows the rest.
+      // The slot is open. He keeps a hair beyond the far end: on every tick the giant tries, starts
+      // nothing, and walks at him.
+      const walked = T(shove('Tell', 'duration_s'));
+      expect(walked).toBeLessThan(slamSlot(f) - 1);
+      for (let i = 0; i < walked; i++) {
+        const x = bossBody(f).pos.x;
+        rideTo(f, at(bossBody(f).pos, 0, g4('When', 'within_L') + NEAR));
+        tick(f);
+        expect(own(f).phase, `tick ${i} of the slot`).toBe('approach');
+        expect(bossBody(f).pos.x, `tick ${i} of the slot`).toBeGreaterThan(x);
+        expect(unspent(f)).toEqual([]);
+      }
+      // The first tick the When holds: the Slam is told on it, and it plays whole, the opening after it.
+      const log: [string, string, number][] = [];
+      let was = '';
       until(f, () => {
-        rideTo(f, at(bossBody(f).pos, 0, bothRange()));
-        return own(f).phase !== 'rest';
-      }, 'the end of the rest');
-      expect(own(f).phase).toBe('opening');
+        if (own(f).phase === 'approach') rideTo(f, at(bossBody(f).pos, 0, g4('When', 'within_L') - NEAR));
+        const o = own(f);
+        const key = `${o.phase}/${o.attack}`;
+        if (key === was) log[log.length - 1]![2] += 1;
+        else log.push([o.phase, o.attack, 1]);
+        was = key;
+        return o.loop === 1;
+      }, 'the next loop');
+      // The slot's one tick more is the tick he rode in on, read before the giant tried.
+      expect(log.slice(0, 5)).toEqual([
+        ['approach', 'bulwark', 1],
+        ['tell', 'bulwark', T(g4('Tell', 'filling_s') + f.data.number('boss_first_loop_extra_tell_s'))],
+        ['strike', 'bulwark', T(g4('Strike', 'duration_s'))],
+        ['recovery', 'bulwark', T(kitCardDurationS('G4', 'Recovery'))],
+        ['opening', 'bulwark', T(f.data.number('boss_opening_s'))],
+      ]);
     }
   });
 
@@ -433,14 +466,15 @@ describe('the Bulwark Slam (card G4)', () => {
   // told in that place ... Where the inherited move cannot start on that tick either ... the land's rest stands
   // in the place, and then the opening." The Shove's range is the nearer of the two (the test says so), so a
   // rider beyond the Slam's is beyond both.
-  it('a rider beyond the Slam\'s range and the Shove\'s: the place is not passed, the land\'s rest stands in it and the opening follows', () => {
+  it('a rider who stays beyond the Slam\'s range for the whole slot: the place is passed when the slot closes, as long as the Slam lasts at its plain values; no rest is laid in it, no Shove is told there, and the opening follows', () => {
     const f = heavy();
     const T = (s: number) => f.ctx.ticks(s);
     expect(shove('When', 'within_L')).toBeLessThan(g4('When', 'within_L'));
-    const rest = T(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
     beforePlace(f, 2);
+    const laid = f.state.hazards.length;
     const log: [string, string, number][] = [];
     let was = '';
+    let nearest = Infinity;
     until(f, () => {
       keep(f, g4('When', 'within_L') + f.data.number('knight_ride_speed_L_s'));
       const o = own(f);
@@ -448,11 +482,20 @@ describe('the Bulwark Slam (card G4)', () => {
       if (key === was) log[log.length - 1]![2] += 1;
       else log.push([o.phase, o.attack, 1]);
       was = key;
+      if (o.phase === 'approach' && o.step === 2) nearest = Math.min(nearest, Math.hypot(f.state.rider.pos.x - bossBody(f).pos.x, f.state.rider.pos.y - bossBody(f).pos.y));
       return o.loop === 1;
     }, 'the next loop');
-    // While the rest stands in the place the bag names no attack; the opening names the place's plain attack.
-    expect(log.slice(1, 3)).toEqual([['rest', '', rest], ['opening', 'shove', T(f.data.number('boss_opening_s'))]]);
+    // The slot's length is the Slam's own, tell, strike and recovery at their plain values (addendum 011,
+    // rule 3): the loop's first tell is longer and the slot is not.
+    expect(f.data.number('boss_first_loop_extra_tell_s')).toBeGreaterThan(0);
+    expect(log.slice(1, 3)).toEqual([['approach', 'bulwark', slamSlot(f)], ['opening', 'bulwark', T(f.data.number('boss_opening_s'))]]);
+    expect(nearest).toBeGreaterThan(g4('When', 'within_L'));
     expect(unspent(f)).toEqual([]);
+    // Nothing was told from the place's first tick to the next loop: no hazard was laid at all.
+    expect(f.state.hazards.length).toBe(laid);
+    // "the manager's sum for the Slam is 1.0 + 0.8 + 1.0 s" (the lead's order of Dec 3, 2026, 8:33 AM MT): read
+    // beside the card's three by name, typed by nobody here.
+    console.log(`READING G4 slot: tell ${g4('Tell', 'filling_s')} s, strike ${g4('Strike', 'duration_s')} s, recovery ${kitCardDurationS('G4', 'Recovery')} s, ${slamSlot(f)} ticks`);
   });
 });
 
@@ -524,14 +567,15 @@ const sidesteps: Steer = (f) => {
 };
 
 /** Ride the span; what the giant did in it. */
-function reading(steer: Steer): { loops: number; openings: number; shoves: number; slams: number; swapped: number; passed: number; rests: number; hits: number; byAdded: number; byInherited: number; byRest: number; twice: number } {
+function reading(steer: Steer): { loops: number; openings: number; shoves: number; slams: number; swapped: number; passed: number; rests: number; hits: number; byAdded: number; byInherited: number; byRest: number; byPassed: number; idle: number; twice: number } {
   const f = heavy(true);
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-  const got = { loops: 0, openings: 0, shoves: 0, slams: 0, swapped: 0, passed: 0, rests: 0, hits: 0, byAdded: 0, byInherited: 0, byRest: 0, twice: 0 };
-  // What stood in the place of the added attack, loop by loop (addendum 010, rule 4): the added attack, the
-  // inherited move told there, or the land's rest. A loop with none of the three did nothing in that place.
-  const ends = new Map<number, 'added' | 'inherited' | 'rest'>();
-  const end = (loop: number, by: 'added' | 'inherited' | 'rest'): void => {
+  const got = { loops: 0, openings: 0, shoves: 0, slams: 0, swapped: 0, passed: 0, rests: 0, hits: 0, byAdded: 0, byInherited: 0, byRest: 0, byPassed: 0, idle: 0, twice: 0 };
+  // What stood in the place of the added attack, loop by loop (addendum 010, rule 4, as addendum 011 mends
+  // it): the added attack, the inherited move told there, the land's rest, or a far slot that closed with
+  // nothing started and was passed. A loop with none of the four did nothing in that place.
+  const ends = new Map<number, 'added' | 'inherited' | 'rest' | 'passed'>();
+  const end = (loop: number, by: 'added' | 'inherited' | 'rest' | 'passed'): void => {
     if (ends.has(loop)) got.twice += 1;
     ends.set(loop, by);
   };
@@ -540,8 +584,14 @@ function reading(steer: Steer): { loops: number; openings: number; shoves: numbe
     const way = steer(f);
     const r = f.state.rider.pos;
     rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
+    // A tick of the far slot on which the added attack's When holds: the giant tries on it, so the slot must
+    // be over after it (addendum 011, rule 3). One on which it is still open is a tick the giant did nothing.
+    const slot = own(f).phase === 'approach' && own(f).step === SLAM_PLACE;
+    const away = Math.hypot(f.state.rider.pos.x - bossBody(f).pos.x, f.state.rider.pos.y - bossBody(f).pos.y);
+    const holds = away <= g4('When', 'within_L');
     tickWithHits(f);
     const o = own(f);
+    if (slot && holds && o.phase === 'approach') got.idle += 1;
     const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
     if (now !== before) {
       if (o.phase === 'tell' && o.attack === 'bulwark') end(o.loop, 'added');
@@ -551,6 +601,7 @@ function reading(steer: Steer): { loops: number; openings: number; shoves: numbe
       if (o.phase === 'tell' && o.attack === 'shove' && o.step === SLAM_PLACE) got.swapped += 1;
       else if (o.phase === 'tell' && o.attack === 'shove') got.shoves += 1;
       if (o.phase === 'tell' && o.attack === 'bulwark') got.slams += 1;
+      if (o.phase === 'opening' && before.startsWith('approach/')) end(o.loop, 'passed');
       if (o.phase === 'opening' && before.startsWith('approach/')) got.passed += 1;
       if (o.phase === 'opening' && before.startsWith('rest/')) got.rests += 1;
       if (o.phase === 'opening') got.openings += 1;
@@ -563,7 +614,8 @@ function reading(steer: Steer): { loops: number; openings: number; shoves: numbe
     if (loop >= got.loops) continue;
     if (by === 'added') got.byAdded += 1;
     else if (by === 'inherited') got.byInherited += 1;
-    else got.byRest += 1;
+    else if (by === 'rest') got.byRest += 1;
+    else got.byPassed += 1;
   }
   got.hits = events(f, 'riderHit').length;
   return got;
@@ -571,19 +623,26 @@ function reading(steer: Steer): { loops: number; openings: number; shoves: numbe
 
 // Addendum 010, rule 8 (kit/addenda/010-a-giant-against-its-body.md), the third measure: "on the Giant Heavy as
 // it is built today, the hits landed in 300 s on the rider who stays against its front." The hits are the real
-// rider's (step 10, rider.takeHits), kept alive by the test. The rider who only rides away is read beside him.
+// rider's (step 10, rider.takeHits), kept alive by the test. The rider who only rides away is read beside him:
+// addendum 011, rule 6, asks his loops, Shoves, Slams and places passed with the far slot built.
 describe('addendum 010, rule 8: 300 s against the Giant Heavy', () => {
-  it('he who only rides away meets the loop: an opening in every loop, and no place of the Slam is passed', () => {
+  it('he who only rides away meets the loop: an opening in every loop, and the Slam\'s place holds the Slam or a far slot that closed', () => {
     const got = reading(kites);
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.passed).toBe(0);
-    // Every loop of the ride is answered for: its last place held the added attack, the inherited move or
-    // the land's rest, one of the three and once. A loop that did nothing there is red.
-    expect(got.byAdded + got.byInherited + got.byRest).toBe(got.loops);
+    // Every loop of the ride is answered for: its last place held the added attack, the inherited move, the
+    // land's rest, or a far slot that closed with nothing started (addendum 011, rule 4), one of the four and
+    // once. A loop that did nothing there is red, and so is a tick of the slot on which the Slam's When held
+    // and nothing started.
+    expect(got.byAdded + got.byInherited + got.byRest + got.byPassed).toBe(got.loops);
     expect(got.twice).toBe(0);
-    expect(got.slams + got.swapped + got.rests).toBeGreaterThanOrEqual(got.loops);
+    expect(got.idle).toBe(0);
+    // Beyond the Slam's range the Shove's does not hold either: nothing but the Slam stands in the place of
+    // one who keeps away, and no rest is laid in it (addendum 011, rule 4).
+    expect(got.byInherited + got.byRest).toBe(0);
+    expect(got.slams + got.passed).toBeGreaterThanOrEqual(got.loops);
+    expect(got.slams).toBeGreaterThan(0);
     console.log(`READING G4 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 
