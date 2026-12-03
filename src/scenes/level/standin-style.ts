@@ -1,0 +1,130 @@
+// STAND-IN. Every colour, ratio and length of the stand-in art of a level's scene, in one file.
+// None of these is a number of the game: they say how a stand-in looks, and they end with the stand-in
+// (STAND-INS.md beside this file). Every size of a body, a reach or a hit shape comes from the state of
+// the rules or from src/data/, never from here: what stands here is a share of such a size, a colour, or
+// how long a mark of the scene's own stays (in seconds, turned into ticks by the contract's ticksOf).
+
+/** The one colour laid over every stand-in in the `standins` view (the same as the test scene's). */
+export const STAND_IN_FLAG_COLOUR = 0xff2bd6;
+
+export const COLOUR = {
+  ground: 0x3d5a34,
+  groundTuft: [0x4a6b3c, 0x35502e, 0x587a45],
+  shadow: 0x0d1408,
+  flash: 0xffffff,
+  // The rider.
+  horse: 0x6b4428,
+  horseDark: 0x3f2616,
+  knight: 0xc9d2dc,
+  cape: 0xb3202a,
+  lance: 0xe8e0c8,
+  // The marks of a form.
+  elite: 0xffc93a,
+  namedElite: 0xffe9a0,
+  giant: 0xff7a1a,
+  boss: 0xb04cff,
+  bossOpen: 0x5ff2ff,
+  helper: 0xd8d8d8,
+  event: 0xff5a5a,
+  hpBack: 0x1a0d0d,
+  hpFill: 0xff4040,
+  stun: 0xfff36b,
+  slow: 0x6bb8ff,
+  goldCarrier: 0xffd84a,
+  // Hazards: the tell and the strike, by the damage class.
+  tell: { Graze: 0xffe27a, Hit: 0xffb347, Heavy: 0xff7a3d, Crushing: 0xff3b3b },
+  strike: { Graze: 0xfff1b8, Hit: 0xffd08a, Heavy: 0xffa070, Crushing: 0xff6b6b },
+  shot: 0xfff7d6,
+  arena: 0xb04cff,
+  arenaOpen: 0x8d7aa8,
+  // Things on the ground.
+  gem: [0x4fd1ff, 0x53e07a, 0xff5fa8],
+  gemEdgeFallback: 0x141018,
+  coin: 0xffd84a,
+  pouch: 0xd9a441,
+  purse: 0xfff0a0,
+  food: 0xb5673a,
+  bone: 0xf2ead8,
+  horn: 0xe9c46a,
+  keg: 0x8c2f2f,
+  phial: 0x8fe8ff,
+  halo: 0xffffff,
+  chestElite: 0xa8743a,
+  chestBoss: 0xe0b84a,
+  chestBand: 0x4a3018,
+  chestLock: 0xfff4c2,
+  crate: 0x8a6a42,
+  crateDark: 0x5a4226,
+  barrel: 0x7a5236,
+  // Marks of the scene's own.
+  weapon: [0xffffff, 0xffe08a, 0xff9d5c, 0x9ad7ff, 0xc9a7ff, 0x9dffb0],
+  spark: 0xffffff,
+  burst: 0xffe9c2,
+  number: 0xffffff,
+  numberCrit: 0xffd23a,
+  numberEdge: 0x1a1208,
+  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, riderHit: 0xff4040, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
+} as const;
+
+export const ALPHA = {
+  shadow: 0.35,
+  untargetable: 0.45,
+  down: 0.4,
+  tellEdge: 0.9,
+  tellFill: 0.3,
+  tellGrow: 0.35,
+  strike: 0.75,
+  arena: 0.85,
+  halo: 0.5,
+  trace: 0.6,
+  tuft: 0.8,
+} as const;
+
+/** How long a mark of the scene's own stays, in seconds of the rules' clock. */
+export const LIFE_S = {
+  flash: 0.07,
+  riderFlash: 0.2,
+  trace: 0.1,
+  spark: 0.15,
+  burst: 0.3,
+  ring: 0.35,
+  number: 0.75,
+} as const;
+
+/** The most marks of the scene's own kept at once; the oldest gives way. */
+export const EFFECT_CAP = 768;
+
+/** Shares of a body's radius (from the state) or of the pickup's collect radius (from the data). */
+export const RATIO = {
+  /** A thing is left out of the list when it lies this many of its sizes past the view's edge. */
+  cull: 3,
+  shadowX: 1.15,
+  shadowY: 0.5,
+  shadowDrop: 0.4,
+  formRing: 1.35,
+  formRingOuter: 1.6,
+  spike: 0.45,
+  hpWide: 2.4,
+  hpTall: 0.28,
+  hpLift: 2.2,
+  gemByTier: [0.45, 0.62, 0.85],
+  coin: 0.4,
+  pouch: 0.6,
+  purse: 0.8,
+  pickup: 0.8,
+  chest: 1.5,
+  spark: 0.5,
+  burstFrom: 1,
+  burstTo: 2.4,
+  ringFrom: 0.6,
+  ringTo: 2.2,
+  traceWide: 0.12,
+  /** A digit's height, and the step from one digit to the next, as shares of the pickup's collect radius. */
+  digit: 0.42,
+  digitCrit: 0.6,
+  digitStep: 0.62,
+  numberRise: 2,
+} as const;
+
+/** The ground's pattern repeats at this many L. A number of the stand-in's look alone. */
+export const GROUND_TILE_L = 4;

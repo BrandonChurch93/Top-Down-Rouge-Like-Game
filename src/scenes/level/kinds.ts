@@ -1,0 +1,272 @@
+// The kinds of things the scene draws, and the looks inside a kind. No PixiJS here: the model and the
+// tests read this file. A kind or a look the tables lack throws by name: nothing is ever drawn as nothing.
+import { catalogue, settingNumber, settingNumbers, settingWord } from '../../data/index';
+import { CAP_ROW_NAMES } from '../../sim/contract/index';
+import type { DamageClass, EnemyForm } from '../../sim/contract/index';
+
+/** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
+export const ITEM_KINDS = [
+  'ground', 'prop', 'arena', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
+  'shot', 'trace', 'spark', 'burst', 'ring', 'number',
+] as const;
+export type ItemKind = (typeof ITEM_KINDS)[number];
+
+/** Yes or no facts of a thing, as bits of `flags`. */
+export const FLAG = {
+  /** A body hit a moment ago. */
+  flash: 1,
+  stunned: 2,
+  slowed: 4,
+  untargetable: 8,
+  carriesGold: 16,
+  /** A boss in its opening. */
+  open: 32,
+  /** A crit, on a damage number. */
+  crit: 64,
+  /** A chest the rider touched; an arena ring that is locked. */
+  set: 128,
+  /** The rider at zero health or under. */
+  down: 256,
+} as const;
+
+/**
+ * One thing to draw. Places and sizes are in L, on the ground of the rules (x to the right, y down the
+ * screen). The fields a kind does not use are 0 or ''.
+ */
+export interface DrawItem {
+  kind: ItemKind;
+  /** The id the state gives the thing; the scene's own count for a mark of its own; 0 where there is one only. */
+  id: number;
+  x: number;
+  y: number;
+  /** A second place: the far end of a capsule or a trace. For the ground: the view's width and height. */
+  x2: number;
+  y2: number;
+  /** The radius, or the outer radius. */
+  size: number;
+  /** The inner radius of a ring or a sector; the half length of the rider's mount. */
+  size2: number;
+  /** The direction and the half angle of a sector, in radians (the lead's convention 1 of Dec 2, 2026, 6:34 PM MT). */
+  angle: number;
+  arc: number;
+  facing: 1 | -1;
+  /** The row inside the kind: a body's look, a hazard's shape, a gem's tier, a pickup's kind, a ring's cause. */
+  look: string;
+  /** An enemy's form; a hazard's phase (`tell` or `live`); a chest's source; a damage class where it colours. */
+  form: string;
+  /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
+  t: number;
+  /** A damage number's value; a body's share of health left. */
+  value: number;
+  flags: number;
+}
+
+export function blankItem(): DrawItem {
+  return { kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Enemies: the look of a body, by the role the plan's bestiary gives it
+
+/** The stand-in silhouettes. One draw function each, in table.ts. */
+export const SILHOUETTES = ['biped', 'beast', 'shield', 'hulk', 'plain'] as const;
+export type Silhouette = (typeof SILHOUETTES)[number];
+
+/**
+ * A role word of the bestiary (catalogue.json, the column "Kind and role", the word after the colon) to its
+ * stand-in silhouette and colour. The four silhouettes of Phase 1 are told apart by shape as well as colour;
+ * every other role of the plan wears `plain` until its land is built.
+ */
+const ROLE_LOOK: Record<string, { silhouette: Silhouette; colour: number; accent: number }> = {
+  'Swarmer': { silhouette: 'biped', colour: 0xa8322c, accent: 0xf2ead8 },
+  'Pack Flanker': { silhouette: 'beast', colour: 0x6f7f95, accent: 0xaab8cc },
+  'Heavy Shieldbearer': { silhouette: 'shield', colour: 0x7b8794, accent: 0xd0d6dd },
+  'Named elite': { silhouette: 'shield', colour: 0x4e5a6b, accent: 0xe6c36a },
+  'Breaker': { silhouette: 'hulk', colour: 0x6f8f3a, accent: 0x8a6a42 },
+  'Skirmisher': { silhouette: 'plain', colour: 0x8a6f3a, accent: 0xf2ead8 },
+  'Sapper': { silhouette: 'plain', colour: 0x8f5a2a, accent: 0xf2ead8 },
+  'War Banner': { silhouette: 'plain', colour: 0x9a3a6a, accent: 0xf2ead8 },
+  'Telegraphed Charger': { silhouette: 'plain', colour: 0x7a4a3a, accent: 0xf2ead8 },
+  'Flier': { silhouette: 'plain', colour: 0x5a6a8a, accent: 0xf2ead8 },
+  'Plunderer': { silhouette: 'plain', colour: 0x9a8a3a, accent: 0xf2ead8 },
+  'Splitter': { silhouette: 'plain', colour: 0x5a8a6a, accent: 0xf2ead8 },
+  'Summoner': { silhouette: 'plain', colour: 0x6a4a8a, accent: 0xf2ead8 },
+  'Burrower': { silhouette: 'plain', colour: 0x6a5a4a, accent: 0xf2ead8 },
+  'Marksman': { silhouette: 'plain', colour: 0x3a6a8a, accent: 0xf2ead8 },
+  'Bombardier': { silhouette: 'plain', colour: 0x8a3a3a, accent: 0xf2ead8 },
+  'Skylord': { silhouette: 'plain', colour: 0x4a5a9a, accent: 0xf2ead8 },
+  'Warlord': { silhouette: 'plain', colour: 0x8a2a4a, accent: 0xf2ead8 },
+  'Runner': { silhouette: 'plain', colour: 0xb89a2a, accent: 0xf2ead8 },
+  'Lord': { silhouette: 'hulk', colour: 0x3a2a4a, accent: 0xe6c36a },
+};
+
+export interface BodyLook {
+  /** The body's id of the data. */
+  id: string;
+  /** Its shown name of the plan, for a reader of the list. */
+  name: string;
+  silhouette: Silhouette;
+  colour: number;
+  accent: number;
+}
+
+/** A body's id or shown name, written one way: small letters, every run of other marks one underscore. */
+export function bodyKey(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+}
+
+function buildBodyLooks(): Map<string, BodyLook> {
+  const looks = new Map<string, BodyLook>();
+  for (const [groupName, group] of Object.entries(catalogue)) {
+    if (!groupName.startsWith('Bestiary / LA')) continue;
+    for (const id of group.order) {
+      const row = group.items[id]!;
+      const kindAndRole = row['Kind and role']?.raw ?? '';
+      const name = row['Shown name']?.raw ?? id;
+      const role = (kindAndRole.includes(':') ? kindAndRole.slice(kindAndRole.indexOf(':') + 1) : kindAndRole).replace(/\(.*\)/, '').trim();
+      const look = ROLE_LOOK[role];
+      if (!look) throw new Error(`The scene's body table has no row for the role "${role}" of the body ${id} (${groupName})`);
+      const entry: BodyLook = { id, name, ...look };
+      // PICK (src/sim/contract/types.ts l.325, "The body's data id": the contract does not say which id): a body
+      // is found by its id of the bestiary (catalogue.json) or by its shown name, written one way by bodyKey.
+      looks.set(bodyKey(id), entry);
+      if (!looks.has(bodyKey(name))) looks.set(bodyKey(name), entry);
+      // The id without its "enemy_<land>_" head, as a card or a roster may name it.
+      const short = bodyKey(id).replace(/^enemy_la\d+_/, '');
+      if (!looks.has(short)) looks.set(short, entry);
+    }
+  }
+  return looks;
+}
+
+let bodyLooks: Map<string, BodyLook> | null = null;
+/** The looks already found, by the text as the state writes it: one look-up a body a picture. */
+const bodyLookAsWritten = new Map<string, BodyLook>();
+
+/** The look of a body of the data. Throws by name on a body the bestiary does not hold. */
+export function bodyLook(body: string): BodyLook {
+  const known = bodyLookAsWritten.get(body);
+  if (known) return known;
+  bodyLooks ??= buildBodyLooks();
+  const look = bodyLooks.get(bodyKey(body));
+  if (look) bodyLookAsWritten.set(body, look);
+  if (!look) throw new Error(`The scene has no look for the body "${body}": it is no id and no shown name of the bestiary in src/data/catalogue.json`);
+  return look;
+}
+
+/** Every form of the contract. The draw table has a mark for each (table.ts, FORM_MARK). */
+export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];
+
+/** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
+export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
+
+export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
+
+/** The four shapes of the contract. */
+export const HAZARD_SHAPES = ['circle', 'capsule', 'sector', 'ring'] as const;
+export type HazardShape = (typeof HAZARD_SHAPES)[number];
+
+const HAZARD_LOOKS: Record<string, Record<string, string>> = {};
+for (const shape of HAZARD_SHAPES) {
+  HAZARD_LOOKS[shape] = {};
+  for (const cls of DAMAGE_CLASSES) HAZARD_LOOKS[shape]![cls] = `${shape}.${cls}`;
+}
+
+/** The look of a hazard: its shape and its damage class, "<shape>.<class>". Throws by name on either unknown. */
+export function hazardLook(shape: string, cls: string): string {
+  const look = HAZARD_LOOKS[shape]?.[cls];
+  if (!look) throw new Error(`The scene has no row for a hazard of the shape "${shape}" and the class "${cls}"`);
+  return look;
+}
+
+/** The two halves of a hazard's look. */
+export function hazardLookParts(look: string): { shape: HazardShape; cls: DamageClass } {
+  const dot = look.indexOf('.');
+  return { shape: look.slice(0, dot) as HazardShape, cls: look.slice(dot + 1) as DamageClass };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The things on the ground
+
+/** How many tiers a gem has: one more than the breaks of gem_tier_breaks. */
+export function gemTiers(): number {
+  return settingNumbers('gem_tier_breaks').length + 1;
+}
+
+/** The look of a gem of a tier. Throws on a tier the data does not make. */
+export function gemLook(tier: number): string {
+  if (!Number.isInteger(tier) || tier < 0 || tier >= gemTiers()) throw new Error(`The scene has no gem of tier ${tier}: gem_tier_breaks makes tiers 0 to ${gemTiers() - 1}`);
+  return `tier${tier}`;
+}
+
+/** The colour of a gem's edge: the plan's own (gem_edge_rgb), as a number. */
+export function gemEdgeColour(fallback: number): number {
+  const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('gem_edge_rgb'));
+  return m ? parseInt(m[1]!, 16) : fallback;
+}
+
+/**
+ * The look of loose gold by what it holds: a purse from the setting `purse` up, a pouch from `pouch` up,
+ * else a coin. PICK (src/sim/contract/types.ts l.396: a coin's `line` is an open word and many lines pay
+ * the same object): the look reads the amount against the plan's three objects, never the line.
+ */
+export function coinLook(gold: number): 'coin' | 'pouch' | 'purse' {
+  if (gold >= settingNumber('purse')) return 'purse';
+  if (gold >= settingNumber('pouch')) return 'pouch';
+  return 'coin';
+}
+
+/** The pickup kinds the scene can draw (GAME-PLAN-systems.md l.118 to l.129; the words are the field module's). */
+export const PICKUP_LOOKS = ['food', 'horn', 'keg', 'phial'] as const;
+export type PickupLook = (typeof PICKUP_LOOKS)[number];
+
+export function pickupLook(kind: string): PickupLook {
+  if ((PICKUP_LOOKS as readonly string[]).includes(kind)) return kind as PickupLook;
+  throw new Error(`The scene has no look for the pickup "${kind}": its rows are ${PICKUP_LOOKS.join(', ')}`);
+}
+
+/** The prop kinds the scene can draw (the field module's words: a standard breakable, a food breakable). */
+export const PROP_LOOKS = ['standard', 'food'] as const;
+export type PropLook = (typeof PROP_LOOKS)[number];
+
+export function propLook(kind: string): PropLook {
+  if ((PROP_LOOKS as readonly string[]).includes(kind)) return kind as PropLook;
+  throw new Error(`The scene has no look for the prop "${kind}": its rows are ${PROP_LOOKS.join(', ')}`);
+}
+
+export const CHEST_SOURCES = ['elite', 'boss'] as const;
+
+/** What a ring of the scene's own marks. */
+export const RING_LOOKS = ['pickup', 'gem', 'riderHit', 'heal', 'level', 'chest', 'revive'] as const;
+export type RingLook = (typeof RING_LOOKS)[number];
+
+// ---------------------------------------------------------------------------------------------------
+// Sizes read from the data
+
+/** The reach at which a pickup is taken: the measure every loose thing's stand-in is sized by. */
+export function pickupSize(): number {
+  return settingNumber('pickup_collect_radius_L');
+}
+
+/** The rider's body radius. */
+export function riderRadius(): number {
+  return settingNumber('rider_body_radius_L');
+}
+
+/**
+ * Half the mount's length. L is the mount's length, rump to muzzle (game-plan/BALANCE-feel.md, section 1,
+ * "Horse body 1 L"): the unit itself, so one half of one, and no setting.
+ */
+export const MOUNT_HALF_LENGTH_L = 1 / 2;
+
+/** Which hits get a damage number: the setting damage_numbers (GAME-PLAN-settings.md l.38), `off`, `big_hits` or `all`. */
+export function damageNumbersWord(): string {
+  return settingWord('damage_numbers');
+}
+
+/** The most bodies of any cap row, for a pool's first size (the cap rows of the plan, read from the data). */
+export function largestCap(): number {
+  let most = 0;
+  for (const name of CAP_ROW_NAMES) most = Math.max(most, settingNumber(`cap_${name}`), settingNumber(`cap_event_${name}`));
+  return most;
+}

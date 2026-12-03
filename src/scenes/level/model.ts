@@ -1,0 +1,356 @@
+// The scene's model: from the state of the rules, the events and alpha, the list of things to draw.
+// No PixiJS, no browser, no clock of the machine. The list is in the order of drawing:
+//   the ground, props, the arena ring and hazards under bodies, gems, coins, pickups, chests,
+//   bodies by their y, the rider, shots, the scene's own marks, damage numbers on top.
+//
+// The scene's own memory is small and moves only in tick(): marks whose life began at an event (a damage
+// number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
+// tick count, so the same run gives the same lists whatever draw() calls came between.
+import { enemyById, ticksOf } from '../../sim/contract/index';
+import type { Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
+import {
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
+  pickupLook, pickupSize, propLook, riderRadius,
+} from './kinds';
+import type { DrawItem, ItemKind, RingLook } from './kinds';
+import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
+
+type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+
+/** A mark of the scene's own: it began at an event and lives a count of ticks. */
+interface Effect {
+  kind: EffectKind;
+  id: number;
+  look: string;
+  /** The tick of the rules it began on, and how many ticks it lives. */
+  born: number;
+  life: number;
+  x: number;
+  y: number;
+  x2: number;
+  y2: number;
+  size: number;
+  value: number;
+  flags: number;
+  /** True when it rides with the rider (a ring round him) and not at a place on the ground. */
+  follow: boolean;
+}
+
+/** The centre of the picture, in L. */
+export interface Camera {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
+
+export class SceneModel {
+  /** The camera of the last list. */
+  readonly camera: Camera = { x: 0, y: 0, w: 0, h: 0 };
+
+  private effects: Effect[] = [];
+  private nextEffectId = 1;
+  /** An enemy's id to the tick its hit flash ends. */
+  private readonly flashUntil = new Map<number, number>();
+  private riderFlashUntil = 0;
+  /** A hazard's id to the tick the scene first saw it: where its tell began. */
+  private readonly hazardSeen = new Map<number, number>();
+
+  private readonly pool: DrawItem[] = [];
+  private used = 0;
+  private readonly out: DrawItem[] = [];
+  private readonly bodies: Enemy[] = [];
+
+  private readonly life = {
+    flash: ticksOf(LIFE_S.flash),
+    riderFlash: ticksOf(LIFE_S.riderFlash),
+    trace: ticksOf(LIFE_S.trace),
+    spark: ticksOf(LIFE_S.spark),
+    burst: ticksOf(LIFE_S.burst),
+    ring: ticksOf(LIFE_S.ring),
+    number: ticksOf(LIFE_S.number),
+  };
+  private readonly numbers = damageNumbersWord();
+  private readonly loose = pickupSize();
+  private readonly riderR = riderRadius();
+
+  /** Forget everything of a run. */
+  reset(): void {
+    this.effects = [];
+    this.nextEffectId = 1;
+    this.flashUntil.clear();
+    this.riderFlashUntil = 0;
+    this.hazardSeen.clear();
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The memory: moved here and nowhere else
+
+  /** After each tick of the rules, with the events of that tick. */
+  tick(state: State, events: readonly SimEvent[]): void {
+    const now = state.clock.tick;
+    for (const e of events) this.onEvent(state, e);
+
+    // Marks whose life is spent, flashes that ended.
+    let kept = 0;
+    for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
+    this.effects.length = kept;
+    for (const [id, until] of this.flashUntil) if (until <= now) this.flashUntil.delete(id);
+
+    // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
+    const hazards = state.hazards;
+    for (const [id] of this.hazardSeen) if (!hazardPresent(hazards, id)) this.hazardSeen.delete(id);
+    for (const h of hazards) if (!this.hazardSeen.has(h.id)) this.hazardSeen.set(h.id, now);
+  }
+
+  private onEvent(state: State, e: SimEvent): void {
+    const r = state.rider.pos;
+    switch (e.type) {
+      case 'enemyHit': {
+        this.flashUntil.set(e.id, e.tick + this.life.flash);
+        const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
+        this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        if (this.numbered(state, e.id, slot, e.crit)) {
+          this.add('number', '', e.tick, this.life.number, e.pos.x, e.pos.y, 0, 0, this.loose, Math.max(1, Math.round(e.amount)), e.crit ? FLAG.crit : 0, false);
+        }
+        break;
+      }
+      case 'enemyKilled': {
+        const body = enemyById(state, e.id);
+        this.add('burst', e.form, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        break;
+      }
+      case 'riderHit':
+        this.riderFlashUntil = e.tick + this.life.riderFlash;
+        this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
+        break;
+      case 'riderHealed':
+        this.ring('heal', e.tick, r.x, r.y, this.riderR, true);
+        break;
+      case 'revived':
+        this.ring('revive', e.tick, r.x, r.y, this.riderR, true);
+        break;
+      case 'levelEarned':
+        this.ring('level', e.tick, r.x, r.y, this.riderR, true);
+        break;
+      case 'pickupCollected':
+        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick, e.pos.x, e.pos.y, this.loose, false);
+        break;
+      case 'chestDropped':
+        this.ring('chest', e.tick, e.pos.x, e.pos.y, this.loose * RATIO.chest, false);
+        break;
+      default:
+        break;
+    }
+  }
+
+  /**
+   * Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` crits,
+   * evolved hits and boss hits. PICK (the same line names "Smite hits" too; the event enemyHit does not say
+   * a hit was a Smite): a Smite hit gets a number only when it is also one of the other three.
+   */
+  private numbered(state: State, enemyId: number, slot: number, crit: boolean): boolean {
+    if (this.numbers === 'all') return true;
+    if (this.numbers === 'off') return false;
+    if (this.numbers !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${this.numbers}"`);
+    if (crit) return true;
+    if (slot >= 0 && state.build.weapons[slot]!.form !== 'base') return true;
+    const body = enemyById(state, enemyId);
+    return body !== undefined && (body.form === 'boss' || body.form === 'giant');
+  }
+
+  private ring(look: RingLook, tick: number, x: number, y: number, size: number, follow: boolean): void {
+    this.add('ring', look, tick, this.life.ring, x, y, 0, 0, size, 0, 0, follow);
+  }
+
+  private add(
+    kind: EffectKind, look: string, born: number, life: number, x: number, y: number, x2: number, y2: number,
+    size: number, value: number, flags: number, follow: boolean,
+  ): void {
+    // At the cap the oldest gives way: the list is in the order the marks began.
+    if (this.effects.length >= EFFECT_CAP) this.effects.shift();
+    this.effects.push({ kind, id: this.nextEffectId++, look, born, life, x, y, x2, y2, size, value, flags, follow });
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The list: changes nothing a later picture depends on
+
+  private item(kind: ItemKind, id: number, x: number, y: number, size: number): DrawItem {
+    let it = this.pool[this.used];
+    if (!it) {
+      it = blankItem();
+      this.pool.push(it);
+    }
+    this.used++;
+    it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
+    it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
+    this.out.push(it);
+    return it;
+  }
+
+  /**
+   * The things to draw, in order. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`.
+   * The list and its items are the model's own and are used again by the next call: copy what you keep.
+   */
+  list(state: State, alpha: number): readonly DrawItem[] {
+    const a = clamp01(alpha);
+    const now = state.clock.tick;
+    this.used = 0;
+    this.out.length = 0;
+
+    // The camera: the rules' centre, moved with the rider's place between two ticks.
+    const rider = state.rider;
+    const rx = lerp(rider.prev.x, rider.pos.x, a);
+    const ry = lerp(rider.prev.y, rider.pos.y, a);
+    const cam = this.camera;
+    cam.x = state.view.x - (rider.pos.x - rx);
+    cam.y = state.view.y - (rider.pos.y - ry);
+    cam.w = state.view.w;
+    cam.h = state.view.h;
+    const halfW = cam.w / 2;
+    const halfH = cam.h / 2;
+    const seen = (x: number, y: number, size: number): boolean =>
+      Math.abs(x - cam.x) <= halfW + size * RATIO.cull && Math.abs(y - cam.y) <= halfH + size * RATIO.cull;
+
+    const ground = this.item('ground', 0, cam.x, cam.y, 0);
+    ground.x2 = cam.w;
+    ground.y2 = cam.h;
+
+    for (const p of state.field.props) {
+      if (!seen(p.pos.x, p.pos.y, p.radius)) continue;
+      this.item('prop', p.id, p.pos.x, p.pos.y, p.radius).look = propLook(p.kind);
+    }
+
+    const fight = state.boss;
+    if (fight && fight.ring) {
+      const it = this.item('arena', fight.fight, fight.ring.x, fight.ring.y, fight.ring.r);
+      it.form = fight.stage;
+      if (fight.ring.locked) it.flags |= FLAG.set;
+    }
+
+    // Hazards under the bodies: every tell, and every strike that is no shot.
+    for (const h of state.hazards) if (h.phase !== 'spent' && !isShot(h)) this.hazard(h, now, a, false);
+
+    for (const g of state.field.gems) {
+      if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
+      this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
+    }
+    for (const c of state.field.coins) {
+      if (!seen(c.pos.x, c.pos.y, this.loose)) continue;
+      this.item('coin', c.id, c.pos.x, c.pos.y, this.loose).look = coinLook(c.gold);
+    }
+    for (const p of state.field.pickups) {
+      if (!seen(p.pos.x, p.pos.y, this.loose)) continue;
+      this.item('pickup', p.id, p.pos.x, p.pos.y, this.loose).look = pickupLook(p.kind);
+    }
+    for (const c of state.field.chests) {
+      if (c.opened || !seen(c.pos.x, c.pos.y, this.loose)) continue;
+      const it = this.item('chest', c.id, c.pos.x, c.pos.y, this.loose);
+      it.form = c.source;
+      if (c.touched) it.flags |= FLAG.set;
+    }
+
+    // Bodies by their y, the farther first; two at one y in id order.
+    const bodies = this.bodies;
+    bodies.length = 0;
+    for (const e of state.enemies) if (!e.gone) bodies.push(e);
+    bodies.sort((p, q) => lerp(p.prev.y, p.pos.y, a) - lerp(q.prev.y, q.pos.y, a) || p.id - q.id);
+    for (const e of bodies) {
+      const x = lerp(e.prev.x, e.pos.x, a);
+      const y = lerp(e.prev.y, e.pos.y, a);
+      if (!seen(x, y, e.radius)) continue;
+      const it = this.item('enemy', e.id, x, y, e.radius);
+      it.look = bodyLook(e.body).id;
+      it.form = e.form;
+      // A body faces the way it moves; one that stands faces the rider.
+      const toward = e.vel.x !== 0 ? e.vel.x : rx - x;
+      it.facing = toward < 0 ? -1 : 1;
+      if (FORMS_WITH_HEALTH.includes(e.form)) it.value = e.maxHp > 0 ? clamp01(e.hp / e.maxHp) : 0;
+      if ((this.flashUntil.get(e.id) ?? 0) > now) it.flags |= FLAG.flash;
+      if (e.stunUntil > now) it.flags |= FLAG.stunned;
+      if (e.slowMult < 1) it.flags |= FLAG.slowed;
+      if (!e.targetable) it.flags |= FLAG.untargetable;
+      if (e.carriesGold) it.flags |= FLAG.carriesGold;
+      if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
+    }
+
+    const r = this.item('rider', 0, rx, ry, this.riderR);
+    r.size2 = MOUNT_HALF_LENGTH_L;
+    r.facing = rider.facing;
+    r.value = rider.maxHp > 0 ? clamp01(rider.hp / rider.maxHp) : 0;
+    if (this.riderFlashUntil > now) r.flags |= FLAG.flash;
+    if (rider.hp <= 0) r.flags |= FLAG.down;
+
+    // Shots over the rider.
+    for (const h of state.hazards) if (h.phase !== 'spent' && isShot(h)) this.hazard(h, now, a, true);
+
+    // The scene's own marks, in the order they began; the numbers last, on top of all.
+    for (const fx of this.effects) if (fx.kind !== 'number') this.effect(fx, now, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
+
+    return this.out;
+  }
+
+  private hazard(h: Hazard, now: number, alpha: number, shot: boolean): void {
+    const s = h.shape;
+    let it: DrawItem;
+    if (s.kind === 'circle') {
+      it = this.item('hazard', h.id, s.x, s.y, s.r);
+    } else if (s.kind === 'capsule') {
+      if (shot) {
+        // A shot: the capsule runs from where it was to where it is, so its head lies between the two.
+        it = this.item('shot', h.id, lerp(s.x0, s.x1, alpha), lerp(s.y0, s.y1, alpha), s.r);
+        it.x2 = s.x0;
+        it.y2 = s.y0;
+      } else {
+        it = this.item('hazard', h.id, s.x0, s.y0, s.r);
+        it.x2 = s.x1;
+        it.y2 = s.y1;
+      }
+    } else if (s.kind === 'sector') {
+      it = this.item('hazard', h.id, s.x, s.y, s.rOuter);
+      it.size2 = s.rInner;
+      it.angle = s.dir;
+      it.arc = s.halfAngle;
+    } else if (s.kind === 'ring') {
+      it = this.item('hazard', h.id, s.x, s.y, s.rOuter);
+      it.size2 = s.rInner;
+    } else {
+      throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
+    }
+    it.look = hazardLook(s.kind, h.class);
+    it.form = h.phase;
+    if (h.phase === 'tell') {
+      const from = this.hazardSeen.get(h.id) ?? now;
+      const span = h.liveAt - from;
+      it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
+    } else {
+      it.t = 1;
+    }
+  }
+
+  private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): void {
+    const t = clamp01((now - fx.born + alpha) / fx.life);
+    const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.x, fx.follow ? ry : fx.y, fx.size);
+    it.x2 = fx.x2;
+    it.y2 = fx.y2;
+    it.look = fx.look;
+    it.t = t;
+    it.value = fx.value;
+    it.flags = fx.flags;
+  }
+}
+
+/** A shot: a live capsule that is spent by its first landed hit. It flies over the bodies. */
+function isShot(h: Hazard): boolean {
+  return h.phase === 'live' && h.once && h.shape.kind === 'capsule';
+}
+
+function hazardPresent(hazards: readonly Hazard[], id: number): boolean {
+  for (const h of hazards) if (h.id === id) return true;
+  return false;
+}
