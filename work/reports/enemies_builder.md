@@ -1,5 +1,46 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 2:01 AM MT. WAVE 0, D1 rev 2: the Toad's card, M9 against the data's list, elites rev 3
+
+Supersedes the two lines of the 1:47 AM section that say otherwise (Acid Glob NOT BUILT; M9 20 with, 3 without).
+
+- **Acid Glob and Puddle, LA3 Venom Toad** (EB l.263 to l.272) is BUILT in `skirmisher.ts`; test file
+  `tests/sim/enemies/toad.test.ts` (10 tests; 18 hand-made faults of the new code each fail a test, MEASURED).
+  The Toad plays the Bolt's band, aim, cooldown and cap (and the Fan as an elite). At its tell it reserves a
+  place under `LandRule.LingeringBileCap` (in the data; my 1:47 note that it is not was wrong): a neutral
+  hazard of no size (`own.effect 'none'`, `own.hand 'skirmisher.reserve'`) that follows its glob's tip. When
+  the glob stops (rider impact or maximum range) the ring is laid as a hazard of its own (`own.hand
+  'skirmisher.pool'`, `own.deposit 'Lingering Bile'`, `own.stays true`): tell `poolTell_s`, circle
+  `poolDiameter_L` across, live `poolLive_s`, the card's second class once. Cap full: a plain glob, no pool.
+  The Toad falls in its tell: nothing is left; after the release: glob and pool stay (l.268). The pool holds
+  the Toad's place of the Skirmisher cap through its last live tick. Elite: three lines, three globs, the
+  centre glob's pool alone (l.270). Three new stand-ins (poolTell_s, poolDiameter_L, poolLive_s): 267 in all.
+- PICKS added (skirmisher.ts, 3): the reservation is a hazard of no size, the warning place is the module's
+  budget and not held here (l.266, l.268); a Toad starts no tell while its own pool is in play (l.268); a
+  centre glob that stops with its group (a side glob landed) lays its pool where it was (l.270).
+- NOT BUILT of the pool (named in the head of skirmisher.ts): the way-out recheck at the lock (l.266, l.39);
+  the clip at solid terrain and the stop at a wall (l.266, l.267: CONTRACT 3's SolidClass 'wall'); "A boss
+  boundary cancels both" (l.268); "A regular reveal teaches one pool" (l.272); the land rule's other two
+  carriers (l.550: Marsh Leech, Bloat Corpse), whose deposits count under the same cap by `own.deposit`.
+- **M9** (`tests/sim/enemies/m9.test.ts`): 24 cards played, 0 not built. A ground mark is a hazard first seen
+  in its tell that carries no `own.effect 'none'`; the neutral cues (birth circles, a rally's outline, a dead
+  fuse's spark, the pool's reservation) are no mark. The console line: `M9: enemies' hands: with a ground
+  mark 14 (the plan's 14), without 10 (the plan's 10); 24 cards played, 0 not built; ...`. The plan's side
+  is `attackCardLaysMark('behaviours', heading, form === 'regular')` of src/data/index as soon as this tree
+  holds it (DV15, 8eb5b56 on agent/data-views; the test looks for the export by name) and a stand-in by the
+  plan's mark terms until then. MEASURED by a one-off read of origin/agent/data-views
+  pipeline/GROUND-MARKS.tsv: for my 24 plays the list reads 14 with, 10 without, the same cards as the hands
+  lay (with: Fan Shot, Acid Glob (the regular keeps its Landing ring), Lit Fuse, Deep Fuse, Ram, Turnback
+  Ram, Elite Shell Snap, the two Fairy-ring Raises, Dive, Echo Dive, Erupt, Double Break, Crow Sweep; without:
+  Single Bolt, Shell Snap, Back Kick as regulars; Dead Fuse, Split, Backlog Brood, Raise, Rank Raise, Rally,
+  Marching Rally). The other 17 behaviour cards of the list are the module's own six (Hook and the rest, the
+  old code: M9's mend of the regular Hook's tell hazard waits for T21), the four giant moves (J's) and the
+  seven land twists (not built). The 32 elites' cards are held by the elites' own tests.
+- The second hand: origin/agent/elites merged at 48f87e5 (its e72a138, rev 3, with main c3d63e1).
+- Asked of the data (1:47 and 1:59 AM): a view of their own for the hands' cards (not views.enemyAttacks: the
+  old reader of bodies.ts l.85 to l.93 takes every card of that view as one of its six); the 267 names; the
+  settings burrower_soil_travel_s, flier_orbit_L, the Summoner's retreat distance.
+
 ## Dec 3, 2026, 1:47 AM MT. WAVE 0, D1: a hand a behaviour, the event, the hands' list, M9's test
 
 Head of agent/enemies at this note: the commit that holds it (see `git log`). New files only (T21 has not
