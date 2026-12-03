@@ -1,0 +1,49 @@
+TWIN-SURVEY-10 (MEASURED) start 04:42:07 AM MT, Thu Dec 03 2026, end 04:42:10 AM MT
+root's list: r6/state/disk10/CLONE-SINGLE-LINK-1.tsv, 1464316 B, sha256 f33445dc0c1d6692738e7bb1f34df8c7a31ba4958e052de194e097ca70a23cab, 10674 rows (10673 with bytes > 0)
+walked: every folder under /home/user/workspace/ except game/, r6/state/, rr6-deploy/, closed and never-open names; regular files seen 78855; of a row's size: hashed 16578 (42,322,472 B); with more than one link, not taken: 3217
+left out by name or system: closed file 166, closed folder 51, never-open file 105, never-open folder 27
+plan rows (twins): 7653, on disk 47,157,248 B; clone files with a twin: 6219 (1276 of them with more than one twin); twins that match more than one clone file (one taken): 678
+
+by the twin's top folder: rows, on disk B
+  r5/	2774	11,988,992
+  r6/run-tools/	1221	7,880,704
+  r6/prompts/	1562	6,733,824
+  r6/marks/	15	3,866,624
+  r6/pp/	232	3,338,240
+  r6/kit/	114	2,539,520
+  r6/code/	244	2,260,992
+  r6/review/	488	2,101,248
+  r3/	189	1,003,520
+  r6/sweep/	186	933,888
+  r4/	202	888,832
+  r6/inbox/	56	815,104
+  blender-test/	86	778,240
+  motion-test/	52	331,776
+  r6/tmp/	26	315,392
+  r6/blind/	52	212,992
+  r6/tools/	27	204,800
+  bt-deploy/	15	188,416
+  mt-deploy/	11	114,688
+  r6/tk/	6	106,496
+  r6/tests/	10	90,112
+  motion-test-raw/	15	69,632
+  round2/	13	69,632
+  r6/log/	10	61,440
+  r6/notes/	10	57,344
+  r6/packets/	12	57,344
+  sw/	5	40,960
+  r6/keep/	4	28,672
+  r6/ground/	4	28,672
+  round1/	6	24,576
+  r6/stage14/	2	8,192
+  r6/jobs/	2	8,192
+  r6/extra/	1	4,096
+  r6/outline/	1	4,096
+
+by the clone file's folder: rows, on disk B (twin blocks)
+  references/drafts	4855	23,662,592
+  research	2790	20,807,680
+  game-plan	1	1,314,816
+  references/ROUND6-ENTRIES.json	1	1,310,720
+  kit	5	40,960
+  prompts	1	20,480
