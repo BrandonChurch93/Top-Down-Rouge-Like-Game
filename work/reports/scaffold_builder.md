@@ -1,5 +1,100 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 10 on main d6a3d888: the guard at the write, Dec 3, 2026
+
+Written Dec 3, 2026, 11:51 AM MT, on the lead's mail of 11:14 AM MT ("Name the guard that stops the write if
+that order fails once (a check made at the write itself, under the claim), with a test that forces the wrong
+order and a red control; or say plainly why none can exist, and what a player loses then."). The code is
+6 files over SAVES 9 35a46beb (src/app/save/claim.ts, saves.ts, page-hidden.ts one doc line;
+tests/app/save/tabs.test.ts, page-check.mjs, page/entry.ts); the merge of main d6a3d888 is 05ae0d17 (kit files
+only, trailer on the merge). No data rev is in it and src/data/MANIFEST.json is not moved.
+
+### The guard, named
+
+`WriterClaim.holds()`, src/app/save/claim.ts l.241 (its word on the interface, l.56 to l.71). Before a write,
+one answer of the browser's locks (`locks.query()`) must name one and the same page as the holder of the
+profile's claim and of this page's own lock (`<claim>.page.<k>`, the first free k, taken once and held for the
+page's life, `own()` l.138). The browser alone says who holds the claim; no word of the storage and no order
+of the browser's words is read. It is asked in src/app/save/saves.ts:
+
+- l.223, in `owns()`: before every write of a slot (the account, the device, the ride's record, the previous
+  copy), ahead of the token's reading. Refused: `ClaimLost`, the page releases, reads only, says
+  `elsewhere` once.
+- l.231, `mark()`: before the token's own write, at the launch (l.418) and at Retry save (l.749).
+- PICK (addendum 012, "writes nothing"; file and line: claim.ts l.241, saves.ts l.223): where the browser
+  gives no answer that can be read, or one that does not name the page's own lock, nothing is written and the
+  page says `cannotSave` with Retry save. Why: a write on an answer not understood is the very write the rule
+  forbids; the price is a page that cannot save in a browser that answers wrongly, and it says so. Where the
+  browser has no `locks.query` at all, the token is the one check, as before SAVES 10 (STATED: every browser
+  that has `locks.request` has `query`; not measured beyond Chromium 159).
+
+### The tests that force the wrong order, and the red control
+
+tests/app/save/tabs.test.ts (38 tests). The stand-in browser now holds back the word of the taking and the
+storage's news from the old tab (`Tab.holdNews()`), so the old tab still reads its own token where the store
+holds the new writer's.
+
+- l.624, the asking that waited: the old tab is asked for its checkpoint; the write asks the browser, is
+  refused, the store stands letter for letter, the tab is told once.
+- l.648, the old tab's first task is its own write: a click on its ride and a change of the wallet; both
+  refused, the new writer's ride and wallet stand.
+- l.669, THE RED CONTROL: the same wrong order with the guard taken out of the old tab (`holds` answers
+  true): its checkpoint lands on the new writer's ride, its wallet (1) stands where the new writer paid (30),
+  and a page opened then reads 1. The test asserts that loss, so it is green only while the stand-in really
+  forces the order.
+- l.792 a browser that does not say; l.816 the token is a write as any other (launch and Retry save);
+  l.1354 and l.1411 the claim's own tests.
+- In the real browser, tests/app/save/page-check.mjs section 7 (l.241), line 24: the first tab's first task
+  after its silence is its own click and its change of the wallet; it still reads its own token (5; the
+  storage holds 6); the browser's answer refuses both. RED CONTROL MEASURED: with saves.ts l.223 taken out,
+  that line FAILs and the check ends `1 FAILED` (23 lines pass), put back after.
+- One test retitled and re-timed, no assertion dropped: l.559, "an old tab whose write comes before the
+  browser's word: ... refused by the token ..." is now "... the write waits for the browser's answer and is
+  refused by it, and the tab is told once that the profile is gone". The write is begun before the tab wakes,
+  asserted unwritten while the answer is out, awaited after; its last assertions are the same. No test is
+  loosened.
+
+### What the guard does not stop, said plainly (the manager's open item)
+
+1. THE WRITE OF A PAGE GOING OUT OF SIGHT. MEASURED earlier in Chromium 159: a write made after a browser
+   answer at a page's end lands 0 times of 5; a write in the same task lands 5 of 5. With the guard on that
+   write, page-check went `2 FAILED` (the checkpoint of a page put away was lost). So `Saves.leave(state,
+   why)` (saves.ts l.629, interface l.141) writes the ride's record in the calling task on the token alone;
+   the account and the device still wait for the browser there. An old tab whose claim was taken while it ran
+   no task, and whose first task after is its own going out of sight, therefore writes. MEASURED in the real
+   browser (page-check's NOTE line, not judged): it read token 7 where the storage held 8, its save answered
+   true, and the third tab's ride record was written over. tabs.test.ts l.758 holds the bound: only the ride's
+   record; the wallet and the settings stand. WHAT A PLAYER LOSES: nothing of the account. A launch in that
+   window is offered the old tab's ride in place of the one taken over, until the new writer's next
+   checkpoint, which stands over it again.
+2. A PAGE THAT FALLS SILENT BETWEEN THE BROWSER'S ANSWER AND ITS OWN WRITE while another page takes the
+   claim. The answer is then stale. No check made by a page can close it: the storage has no write that is
+   made only if a value still stands. STATED, not forced in the real browser (the stand-in cannot freeze a
+   task between two lines either). The loss would be one write of any kind, the account's too.
+3. READ, not run, and not my file: the app never calls `leave` or `watchPageHidden`. src/app/game.ts l.435 to
+   l.439 (`toBackground`) only presses `background`; the checkpoint comes with the next frame's step
+   (src/app/core.ts l.803), and a hidden page gets no frame. So in today's app hole 1 cannot be reached, and
+   the checkpoint "a tab that sleeps has saved" is not made at the hiding itself. Whose it is to wire is the
+   lead's word.
+
+THE WHOLE CURE, PRICED, NOT BUILT: a late key. The write at a page's end goes into its own key, stamped with
+the writer's token, and a page that opens adopts it only if the store's token equals the stamp. It needs the
+adoption in the store's reading (with the previous token), the read-only view, and clearing at settle,
+discard, delete and import: by my estimate 60 to 80 lines and their tests, and one more key in the durable
+layout. That last is why it is the manager's to rule, not mine to pick.
+
+### MEASURED on 05ae0d17 (runs niced, one at a time)
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 175 files, 3048 passed, 11 skipped, 11 todo, 0 failed
+  (run on the code before the merge of main, which moved kit files only). `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 24 lines and the NOTE, ALL PASS; `hidden-page-check.mjs` 11 lines ALL
+  PASS; `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- Changes put into the code one at a time and put back, against tabs.test.ts: claim.ts 11 of 11 red;
+  saves.ts 12 of 13 red. The one not red: "leave on a page that reads only writes" changes nothing that can
+  be seen, since such a page's commit writes nothing (the same guard line as `checkpoint`).
+- NOT RUN: a whole `npm test`. The counts above are mine, STATED to the trial, which judges.
+
 ## SAVES 9 on main 34a176cf (T31, holds 2b954df4): handed in for t33, Dec 3, 2026
 
 Written Dec 3, 2026, 11:11 AM MT, on the lead's mail of 11:02 AM MT ("YOURS for t33: addendum 012's rules 5
