@@ -5,6 +5,8 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
+import type { WordsOwn } from './words';
 import type { Barrier, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -47,6 +49,8 @@ interface RiderOwn {
   kinds: Record<HitKind, KindCount>;
   /** The camera at a ring (work/CAMERA.md). */
   cam: CameraOwn;
+  /** What he remembers of the hazards' `group` and `again` (./words.ts); absent while it holds nothing. */
+  words?: WordsOwn;
 }
 
 /**
@@ -1337,7 +1341,8 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     if (own.speedUnits < target) own.speedUnits = Math.min(target, own.speedUnits + stopTicks);
     else if (own.speedUnits > target) own.speedUnits = Math.max(target, own.speedUnits - accelTicks);
     // BALANCE-build.md l.39: the mount's speed after its cap, then the input's share.
-    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
+    // Contract 3 (H5): a slow patch over his centre leaves him its share of that speed (./words.ts).
+    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) * slowShare(state.hazards, r.pos) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
     // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
@@ -1390,16 +1395,39 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const r = state.rider;
     if (r.hp <= 0 || state.run.phase !== 'live') return;
     const radius = ctx.data.number('rider_hurt_radius_L');
+    // Contract 3 (H2 to H5): a hazard's `effect`, `again` and `group` (./words.ts). His memories of them
+    // are in his own part only while they hold something.
+    const own = ownOf(state);
+    const words: WordsOwn = own.words ?? {};
+    const now = state.clock.tick;
+    wordsBegin(words, state.hazards, now);
+    const touched: string[] = [];
     for (const h of state.hazards) {
+      if (h.phase === 'spent' || !hurts(h)) continue;
+      // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
+      if (ofSpentGroup(words, h)) {
+        h.phase = 'spent';
+        continue;
+      }
       if (h.phase !== 'live') continue;
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
+      const clock = overlapClock(h);
+      if (clock !== null) touched.push(clock);
+      if (!mayLand(words, h)) continue;
       const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
       const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
       const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
-      // A shot is spent by its first landed hit; a pool stays.
-      if (result.landed && h.once) h.phase = 'spent';
-      if (r.hp <= 0) return;
+      if (result.landed) {
+        // A shot is spent by its first landed hit; a pool stays.
+        if (h.once) h.phase = 'spent';
+        wordsLanded(words, state.hazards, h, now);
+      }
+      if (r.hp <= 0) break;
     }
+    wordsEnd(words, touched);
+    if (Object.keys(words).length > 0) own.words = words;
+    else delete own.words;
+    if (r.hp <= 0) return;
     for (const e of state.enemies) {
       if (!e.contact || e.gone) continue;
       const dx = e.pos.x - r.pos.x;
