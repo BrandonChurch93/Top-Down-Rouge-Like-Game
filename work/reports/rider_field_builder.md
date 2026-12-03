@@ -2,6 +2,27 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 2:39 AM MT: the look-ahead's cost, timed on the densest tick of LA1.1, rider none, seed 0 (the lead's order of 2:35 AM; OWED O7)
+
+MEASURED on 788eb66 (code 5759c04), by a scratch test that is not committed (kept outside the repo as `look-ahead-time.test.ts.txt`, its output as `look-ahead-time.log.txt`): `npx vitest run` of that one file, 34 s, node v20.20.2, 4 cores of this sandbox, one run. The times are of this machine; a phone is slower by a factor that is UNKNOWN.
+
+- The ride on this tree: the riders' no-upgrades rider, LA1.1, seed 0, the riders' window: 40,752 steps, ends in a clear at tick 40,080. Its densest tick has 141 bodies, first at tick 37,474. At tick 35,384 it has 105. The lead's 142 bodies at tick 35,384 are of the committed replay, recorded on an older tree; this tree's ride differs, so the densest tick of this ride is taken. No boss or giant is alive at that tick.
+- The state at that tick, copied; the knight set against the nearest solid of the field (a medium one); a boss's body laid over him, dead in line with the solid: 142 bodies.
+
+| What | Mean | Least | Most |
+|---|---|---|---|
+| A whole step of the rules at the densest tick (30 copies) | 6.19 ms | 3.78 ms | 18.53 ms |
+| `rider.move` at that tick as it is, no body over him (30 copies) | 0.069 ms | 0.050 ms | 0.221 ms |
+| The look-ahead alone (both walks; 300 calls), at the solid, half the reach deep | 0.191 ms | 0.152 ms | 1.466 ms |
+| The same, nine tenths deep | 0.219 ms | 0.204 ms | 1.335 ms |
+| The same, a tenth deep | 0.102 ms | 0.075 ms | 4.201 ms |
+| `rider.move` of that tick with the look-ahead in it, half deep (40 copies) | 0.304 ms | 0.204 ms | 0.714 ms |
+| The same, nine tenths deep | 0.248 ms | 0.234 ms | 0.339 ms |
+| The same, a tenth deep | 0.113 ms | 0.102 ms | 0.199 ms |
+| The look-ahead alone on open ground (what `shoveWay` costs the boss's check at a lock), half, nine tenths, a tenth deep | 0.132, 0.204, 0.023 ms | | |
+
+So: a tick in which a wall stops a boss's shove costs about 0.2 ms more (0.1 to 0.22 by the depth), which is 3% of the whole step at the densest tick (6.19 ms) and 1.2% of a tick's time at the rules' rate. It is paid only on such a tick: on open ground `rider.move` with a boss over him is 0.03 ms, and the look-ahead does not run. The cost goes with the count of bodies, since each step of a walk reads the list of bodies once.
+
 ## Dec 3, 2026, 2:35 AM MT: B SHOVE 5759c04 (addendum 008 rules 1 and 2, the switch on, `rider.shoveWay`)
 
 On the branch now, on B CAMERA b72cf0d and main d3960359. Files: `src/sim/rider/index.ts`, `tests/sim/rider/shove.test.ts`, `tests/sim/rider/solids.test.ts`, new `tests/sim/rider/shove-round.test.ts` (48 tests). What is built, the five bounds, the tie rule, the picks and the rule 8 (a) table are the 2:04 AM entry below, unchanged: that entry described the trial, and the trial is what was committed (the file is byte for byte the trial's, `cmp`).
