@@ -45,6 +45,12 @@ function gitWord(...words) {
   }
 }
 
+/** The line of a file that begins with these words, from 1; '?' when none does. */
+function lineOf(file, words) {
+  const at = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n').findIndex((l) => l.startsWith(words));
+  return at < 0 ? '?' : at + 1;
+}
+
 function lastCommit(file) {
   try {
     return execFileSync('git', ['log', '-1', '--format=%h', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -83,7 +89,7 @@ try {
   const textPct = windowRule.textScales()[0] * 100;
   const strip = {
     shareOf: (name, size) => hudTop.hudTopShareOf(windowRule.referenceWindow(name, size), textPct),
-    from: `src/ui/hud-top.ts hudTopShareOf at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}`,
+    from: `src/ui/hud-top.ts l.${lineOf('src/ui/hud-top.ts', 'export const hudTopShareOf')}, hudTopShareOf, the block composed with the boss's bar, at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}`,
   };
   const result = record === null
     ? bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip)

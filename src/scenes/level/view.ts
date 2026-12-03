@@ -13,6 +13,7 @@ import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
 import { rowOf } from './table';
 import type { DynamicShape, PartSink, ShapeName, StaticShape } from './table';
+import type { DrawItem } from './kinds';
 
 /** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
 const DYNAMIC_SHAPES_KEPT = 96;
@@ -33,16 +34,30 @@ export function flagged(colour: number): number {
   return (r << 16) | (g << 8) | b;
 }
 
+/** One picture's parts: a container at the camera's place and scale, and its pool of parts. */
+interface Layer {
+  box: Container;
+  parts: Graphics[];
+  used: number;
+  shown: number;
+}
+
+function makeLayer(): Layer {
+  return { box: new Container(), parts: [], used: 0, shown: 0 };
+}
+
 export class LevelView implements LevelScene {
   readonly root = new Container();
-  private readonly world = new Container();
+  /** The picture of the tick, and over it the picture before a cut while Reduce motion's cross-fade runs. */
+  private readonly world = makeLayer();
+  private readonly ghost = makeLayer();
+  /** The tick of the cut the ghost holds the picture before (-1: none), and whether it is one texture now. */
+  private ghostOf = -1;
+  private into: Layer = this.world;
   private readonly frame = new Graphics();
   private readonly model = new SceneModel();
   private readonly shapes: Record<StaticShape, GraphicsContext> = makeStaticShapes();
   private readonly dynamic = new Map<string, GraphicsContext>();
-  private readonly parts: Graphics[] = [];
-  private used = 0;
-  private shown = 0;
   private width = 0;
   private height = 0;
   private diagnostic: SceneDiagnostic = 'none';
@@ -54,8 +69,10 @@ export class LevelView implements LevelScene {
   };
 
   constructor() {
-    this.root.addChild(this.world);
+    this.root.addChild(this.world.box);
+    this.root.addChild(this.ghost.box);
     this.root.addChild(this.frame);
+    this.ghost.box.visible = false;
   }
 
   /**
@@ -65,6 +82,8 @@ export class LevelView implements LevelScene {
   resize(widthPx: number, heightPx: number, pxPerPt = 1): void {
     if (!(widthPx > 0) || !(heightPx > 0)) throw new Error(`The scene's canvas has a size above 0, got ${widthPx} by ${heightPx}`);
     if (!(pxPerPt > 0)) throw new Error(`A point of the screen is more than 0 pixels, got ${pxPerPt}`);
+    // A picture before a cut was laid for the old canvas: it is let go.
+    if (this.ghostOf >= 0) this.dropGhost();
     this.pxPerPt = pxPerPt;
     this.width = widthPx;
     this.height = heightPx;
@@ -92,48 +111,98 @@ export class LevelView implements LevelScene {
 
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
-    const list = this.model.list(state, alpha);
+    // The shapes made for their numbers are dropped only while no picture before a cut holds them.
+    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
+    this.fade(state, alpha);
+    this.lay(this.world, this.model.list(state, alpha));
+  }
+
+  /**
+   * Reduce motion's cross-fade (model.ts, cutFade): while it runs, the picture before the cut lies over the
+   * picture of the tick as one texture, and fades. It is laid once, at the first picture after the cut, from
+   * the state and the model's memory alone (model.ts, list, `beforeCut`), and from no picture drawn before.
+   * One texture, so that it fades as a whole picture and its parts do not show through each other.
+   */
+  private fade(state: State, alpha: number): void {
+    const left = this.model.cutFade(state, alpha);
+    const box = this.ghost.box;
+    if (left <= 0) {
+      if (this.ghostOf >= 0) this.dropGhost();
+      return;
+    }
+    const cut = this.model.cutTick;
+    if (this.ghostOf !== cut) {
+      if (this.ghostOf >= 0) this.dropGhost();
+      const k = this.lay(this.ghost, this.model.list(state, alpha, true));
+      // The texture is no larger than the canvas's longer side: parts that reach past the picture's edge make it softer, not larger.
+      const bounds = box.getLocalBounds();
+      const longest = Math.max(bounds.width, bounds.height);
+      box.cacheAsTexture({ resolution: longest > 0 ? Math.min(k, Math.max(this.width, this.height) / longest) : k, antialias: true });
+      box.visible = true;
+      this.ghostOf = cut;
+    }
+    box.alpha = left;
+  }
+
+  /** How much of the picture before a cut the last picture still showed, from 1 to 0: for the dev page. */
+  fadeLeft(): number {
+    return this.ghostOf >= 0 ? this.ghost.box.alpha : 0;
+  }
+
+  private dropGhost(): void {
+    const g = this.ghost;
+    g.box.cacheAsTexture(false);
+    g.box.visible = false;
+    for (let i = 0; i < g.shown; i++) g.parts[i]!.visible = false;
+    g.shown = 0;
+    this.ghostOf = -1;
+  }
+
+  /** Lays a list in a layer at the model's camera of that list; gives the device pixels of one L. */
+  private lay(layer: Layer, list: readonly DrawItem[]): number {
     const cam = this.model.camera;
+    const box = layer.box;
     // The logical view fills the canvas with no bar: where the two shapes differ the larger scale holds.
     const k = Math.max(this.width / cam.w, this.height / cam.h);
-    this.world.scale.set(k);
+    box.scale.set(k);
     // One point of the screen in L at this picture: the floors of a mark's line and of a digit hold in it.
     this.sink.pointL = this.pxPerPt / k;
     // The shake is the drawing's own (work/CAMERA.md rule 8): the picture moved and rolled about its centre.
     const shake = this.model.shake;
     if (shake.amplitudeL === 0) {
-      this.world.pivot.set(0, 0);
-      this.world.rotation = 0;
-      this.world.position.set(this.width / 2 - cam.x * k, this.height / 2 - cam.y * k);
+      box.pivot.set(0, 0);
+      box.rotation = 0;
+      box.position.set(this.width / 2 - cam.x * k, this.height / 2 - cam.y * k);
     } else {
-      this.world.pivot.set(cam.x + shake.x, cam.y + shake.y);
-      this.world.rotation = shake.roll;
-      this.world.position.set(this.width / 2, this.height / 2);
+      box.pivot.set(cam.x + shake.x, cam.y + shake.y);
+      box.rotation = shake.roll;
+      box.position.set(this.width / 2, this.height / 2);
     }
-
-    if (this.dynamic.size > DYNAMIC_SHAPES_KEPT) this.dropDynamicShapes();
-    this.used = 0;
+    this.into = layer;
+    layer.used = 0;
     for (let i = 0; i < list.length; i++) {
       const it = list[i]!;
       rowOf(it.kind).parts(it, this.sink);
     }
-    for (let i = this.used; i < this.shown; i++) this.parts[i]!.visible = false;
-    this.shown = this.used;
+    for (let i = layer.used; i < layer.shown; i++) layer.parts[i]!.visible = false;
+    layer.shown = layer.used;
+    return k;
   }
 
   private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number): void {
     if (sx === 0 || sy === 0 || alpha <= 0) return;
     const ctx = shape === 'annulus' || shape === 'sector' ? this.dynamicShape(shape, p0, p1) : this.shapes[shape];
     if (!ctx) throw new Error(`The scene has no shape "${shape}"`);
-    let g = this.parts[this.used];
+    const layer = this.into;
+    let g = layer.parts[layer.used];
     if (!g) {
       g = new Graphics(ctx);
-      this.parts.push(g);
-      this.world.addChild(g);
+      layer.parts.push(g);
+      layer.box.addChild(g);
     } else if (g.context !== ctx) {
       g.context = ctx;
     }
-    this.used++;
+    layer.used++;
     g.position.set(x, y);
     g.scale.set(sx, sy);
     g.rotation = rot;
@@ -154,7 +223,7 @@ export class LevelView implements LevelScene {
 
   /** Every part lets go of a shape made for its numbers, and those shapes are destroyed. */
   private dropDynamicShapes(): void {
-    for (const g of this.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
+    for (const layer of [this.world, this.ghost]) for (const g of layer.parts) if (g.context !== this.shapes.disc) g.context = this.shapes.disc;
     for (const ctx of this.dynamic.values()) ctx.destroy();
     this.dynamic.clear();
   }
@@ -183,13 +252,14 @@ export class LevelView implements LevelScene {
 
   reset(): void {
     this.model.reset();
-    for (let i = 0; i < this.shown; i++) this.parts[i]!.visible = false;
-    this.shown = 0;
+    for (let i = 0; i < this.world.shown; i++) this.world.parts[i]!.visible = false;
+    this.world.shown = 0;
+    if (this.ghostOf >= 0) this.dropGhost();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
   counts(): { parts: number; pool: number; dynamicShapes: number } {
-    return { parts: this.shown, pool: this.parts.length, dynamicShapes: this.dynamic.size };
+    return { parts: this.world.shown, pool: this.world.parts.length, dynamicShapes: this.dynamic.size };
   }
 
   destroy(): void {
