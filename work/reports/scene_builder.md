@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 24: the owed picture: the faint ring near a prop, the camera's aim marked (written Dec 3, 6:56 AM MT)
+## SCENE 24: the owed picture: the faint ring near a prop, the camera's aim marked (written Dec 3, 6:55 AM MT)
 
 Branch `agent/scene-24`, on SCENE 23 5066cee6: one commit of code (7b0fb920) and this report. Nothing
 outside my folders. `src/data/MANIFEST.json` not moved. Main in the tree: b636686e (not merged since; main
@@ -34,10 +34,10 @@ What it holds (the dev page and a script; nothing of the game's picture changed)
   typeface (tests/scenes/level/standins.test.ts). That the stills are from my own ride is said here, in
   the script's head and in FACTS.json's place, not on the picture.
 
-MEASURED (Dec 3, 6:51 to 6:53 AM MT, on 7b0fb920):
+MEASURED (Dec 3, 6:51 to 6:54 AM MT, on 7b0fb920; the tests and tsc run again at 6:54 on this report's commit):
 
 - `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 27 files, 179 passed, 0 failed, 0 skipped
-  (3 new, tests/scenes/level/ring-reach.test.ts). `npx tsc --noEmit`: no line.
+  (3 new, tests/scenes/level/ring-reach.test.ts). `npx tsc --noEmit`: no line. `node pipeline/parts.mjs --check`: PASS.
 - Three controls on ring-reach.ts, each red and restored (`cmp`): a prop inside near the wall counted no
   pocket (2 failed); a long prop read by its middle only (1 failed); the depth the greater reach (1 failed).
 - The new test holds the measure against the rules' own `ringSpot` (src/sim/boss/index.ts) in seven cases
@@ -45,7 +45,7 @@ MEASURED (Dec 3, 6:51 to 6:53 AM MT, on 7b0fb920):
   where they leave it; where the rules put the ring, the wall no deeper in the prop than the arithmetic's
   slack and a prop inside no nearer the wall than way_out_clear_L.
 - `node src/scenes/level/dev/ring-spot-still.mjs` (seeds 1 to 8, the wide window 1920 x 1080, the row
-  `computer`; exit 0; run twice, the stills byte-same). The warning stands from tick 18000 (300 s), 179
+  `computer`; exit 0; the run before the commit gave the same 22 hashes). The warning stands from tick 18000 (300 s), 179
   ticks read a seed after its first, the ring locked at tick 18180; 1432 ticks in all:
   - the ring would lock off the knight on 825 of the 1432 ticks, by 1.88 L at most; on each of the 825 a
     prop makes a pocket round the knight by my measure, and on no tick is the ring off him without one;
