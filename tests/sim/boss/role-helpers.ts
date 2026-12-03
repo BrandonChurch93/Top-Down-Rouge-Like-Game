@@ -11,8 +11,10 @@
 // settings, a helper as the stub of the enemies puts it. No number of the game is typed here.
 import { levels, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
+import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
+import type { WordsOwn } from '../../../src/sim/rider/words';
 import type { Frame, LoopOwn, Role, RoleKit, RoleName } from '../../../src/sim/boss/role';
 import { bodyOfBehaviour, catalogueId } from './helpers';
 
@@ -55,8 +57,16 @@ export function fightOf(role: RoleName, strong: boolean, inLand?: number): { lev
 // The test's frame
 
 /** How far a place is from a shape's edge: nothing or less inside it. */
-export function awayFrom(s: Shape, p: Vec): number {
+export function awayFrom(s: AnyShape, p: Vec): number {
   switch (s.kind) {
+    case 'box': {
+      // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
+      const half = Math.hypot(s.hx, s.hy);
+      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y) - s.w;
+      const along = Math.abs(((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half) - half;
+      const across = Math.abs(((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half) - s.w;
+      return along <= 0 && across <= 0 ? Math.max(along, across) : Math.hypot(Math.max(along, 0), Math.max(across, 0));
+    }
     case 'circle':
       return Math.hypot(p.x - s.x, p.y - s.y) - s.r;
     case 'ring': {
@@ -299,8 +309,9 @@ export function events(f: RoleFixture, type: SimEvent['type']): SimEvent[] {
 }
 
 /** True when a point lies in a shape, read the way step 10 reads it (as helpers.ts). */
-export function inside(s: Shape, p: Vec): boolean {
+export function inside(s: AnyShape, p: Vec): boolean {
   switch (s.kind) {
+    case 'box':
     case 'circle':
     case 'ring':
     case 'capsule':
@@ -321,3 +332,54 @@ export function at(from: Vec, angle: number, away: number): Vec {
 
 /** A small length for a test that stands just inside or just outside an edge: no number of the game. */
 export const NEAR = 1 / 1000;
+
+/**
+ * The rider's own reading of hazards that stay, played over the ticks they are live (src/sim/rider/words.ts:
+ * wordsBegin, mayLand and wordsLanded, the three it calls in its step 10): on each tick `touched` names the
+ * hazards he touches, and each that may land by its words lands. Gives the ticks at which a hit landed, a
+ * tick once for each hit. His safety after a hit is not played: only the hazards' own words space the hits.
+ */
+export function landings(hazards: Hazard[], from: number, upTo: number, touched: (tick: number) => Hazard[]): number[] {
+  const words: WordsOwn = {};
+  const landed: number[] = [];
+  for (let now = from; now < upTo; now++) {
+    wordsBegin(words, hazards, now);
+    for (const h of touched(now)) {
+      if (!mayLand(words, h)) continue;
+      wordsLanded(words, hazards, h, now);
+      landed.push(now);
+    }
+  }
+  return landed;
+}
+
+/**
+ * Lingering ground's one shared clock (ENEMIES-bosses.md l.158: "touching any number of patches of the same
+ * attack is one Graze at most once a second, on one shared clock"), asked of the patches of one cast as the
+ * rider reads them: they stay, they are one group, and whichever of them he touches, all at once or one
+ * after another, a hit lands at most once in lingering_ground_every_s. Gives the count of hits of a rider
+ * who touches all of them through their whole life.
+ */
+export function sharedClock(f: RoleFixture, patches: Hazard[]): number {
+  if (patches.length < 2) throw new Error('a shared clock is asked of two patches or more');
+  const every = f.ctx.ticks(f.data.number('lingering_ground_every_s'));
+  if (every < 2) throw new Error('the clock is shorter than two ticks: this test cannot tell it from none');
+  const first = patches[0]!;
+  const live = patches.map((h): Hazard => ({ ...h, phase: 'live' }));
+  for (const h of patches) {
+    if (h.once) throw new Error(`patch ${h.id} does not stay`);
+    if (h.group !== first.id) throw new Error(`patch ${h.id} is of group ${String(h.group)}, the first of ${first.id}`);
+    if (h.again === undefined || h.again === 'overlap' || h.again.every !== every) throw new Error(`patch ${h.id} lands again by ${JSON.stringify(h.again)}, the data's clock is ${every} ticks`);
+  }
+  const { liveAt, endAt } = first;
+  const expected: number[] = [];
+  for (let t = liveAt; t < endAt; t += every) expected.push(t);
+  // He stands on all of them; he stands on one; he steps from one to the next every tick.
+  const ways: ((tick: number) => Hazard[])[] = [() => live, () => [live[live.length - 1]!], (tick) => [live[(tick - liveAt) % live.length]!]];
+  for (const way of ways) {
+    const got = landings(live, liveAt, endAt, way);
+    if (JSON.stringify(got) !== JSON.stringify(expected)) throw new Error(`hits landed at ${JSON.stringify(got)}, one clock of ${every} ticks lands at ${JSON.stringify(expected)}`);
+  }
+  return expected.length;
+}
+

@@ -58,8 +58,14 @@ export const NO_KIT: KitRegister = { version: 0, fonts: {}, parts: {} };
 
 /** Where the pack lies in the built site, relative to the page (the site plays from any folder). */
 export const PACK = 'assets/ui/';
-/** Where the register lies in the tree. */
-export const REGISTER_FILE = '/public/assets/ui/kit/register.json';
+/**
+ * Where the register lies in the tree, from the tree's top. No path from the root of a host stands in this
+ * file: the built script would carry it, and the host check reads every such string as a file the site loads
+ * (`npm run hostcheck`; the site plays from any folder).
+ */
+export const REGISTER_FILE = 'public/assets/ui/kit/register.json';
+/** The same file as this module names it for the build (import.meta.glob keys a relative pattern as it is written). */
+const FROM_HERE = '../../';
 
 export const addressOf = (file: string): string => PACK + file;
 
@@ -109,8 +115,9 @@ export function readRegister(raw: unknown): { register: KitRegister; faults: str
   return { register: { version: isSize(raw.version) ? raw.version : NO_KIT.version, fonts, parts }, faults };
 }
 
-const found = import.meta.glob<unknown>('/public/assets/ui/kit/register.json', { import: 'default', eager: true });
-const read = readRegister(found[REGISTER_FILE]);
+// Read at build time: nothing is loaded from this path by the page. The pattern is relative to this file.
+const found = import.meta.glob<unknown>('../../public/assets/ui/kit/register.json', { import: 'default', eager: true });
+const read = readRegister(found[FROM_HERE + REGISTER_FILE]);
 
 /** The register committed in the tree (NO_KIT where the tree has no pack), and what of it could not be read. */
 export const COMMITTED: KitRegister = read.register;

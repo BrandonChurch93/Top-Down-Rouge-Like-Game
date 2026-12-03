@@ -79,6 +79,7 @@ describe('the door (PACKS.md section 3)', () => {
 
 describe('the list and a pack\'s page (PACKS.md sections 4 and 5)', () => {
   it('packs_card_opens_page_only: a press on a card opens the pack\'s page and starts no purchase', async () => {
+    const waited: string[] = [];
     for (const shape of SHAPES) for (const id of [A, B, LONG]) {
       const p = await launched();
       await toList(p);
@@ -96,6 +97,11 @@ describe('the list and a pack\'s page (PACKS.md sections 4 and 5)', () => {
       const made = composedFor(file, shape, scroll);
       const card = made.controls.find((c) => c.id === CONTROL.card(id));
       expect(card?.enabled, `${shape.family} ${id}`).toBe(true);
+      // In sight: the composer calls a control `unseen` that waits out of its list's window.
+      expect(card?.unseen, `${shape.family} ${id}`).toBe(false);
+      // At rest a card under the list's foot is live and unseen: it waits for the list to be moved, it is not off.
+      expect(resting.enabled, `${shape.family} ${id}`).toBe(true);
+      if (resting.unseen) waited.push(`${shape.family} ${id}`);
       // The press lands inside the list's window, on the card.
       const press = { x: card!.hit.x + card!.hit.width / 2, y: card!.hit.y + card!.hit.height / 2 };
       for (const list of made.scrolls) {
@@ -109,6 +115,8 @@ describe('the list and a pack\'s page (PACKS.md sections 4 and 5)', () => {
       expect(p.pages.screen()?.id).toBe('pack_page');
       expect(count(p.store.calls, 'buy')).toBe(0);
     }
+    // The case is met and not only allowed: on a shape whose list scrolls a card waits under the foot at rest.
+    expect(waited.length).toBeGreaterThan(0);
   });
 
   it('packs_price_is_the_stores_string: the price shown is the string the adapter returned, unchanged, and $0.00 and Rp 249.000,00 show whole', async () => {

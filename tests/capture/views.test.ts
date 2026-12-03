@@ -47,14 +47,16 @@ describe('a unit\'s views, by name from the config', () => {
   });
 
   it('says what each view of the config lacks today, and nothing of a view that is whole', () => {
-    // The config as it stands: a view lacks exactly the fields the config holds as null (a clip its window too).
+    // The config as it stands: a view lacks exactly the fields the config holds as null (a clip its window too);
+    // a still that names a screen needs no seed, level or second (the first screen of `game`, once it is set).
     for (const [id, unit] of Object.entries(units)) {
       for (const entry of unitViews(id)) {
         const lacks = viewLacks(entry, windowNames);
         const view = unit.views[entry.name];
         if (view === null) { expect(lacks, `${id}.${entry.name}`).toEqual(['the whole view (it is null)']); continue; }
         const nulls = Object.keys(view).filter((k) => view[k] === null);
-        expect(lacks, `${id}.${entry.name}`).toEqual(['window', 'seed', 'level', 'second', 'lengthSeconds', 'replay'].filter((k) => nulls.includes(k)));
+        const ofARun = typeof view.screen === 'string' && entry.kind === 'still' ? [] : ['seed', 'level', 'second'];
+        expect(lacks, `${id}.${entry.name}`).toEqual(['window', ...ofARun, 'lengthSeconds', 'replay'].filter((k) => nulls.includes(k)));
       }
     }
     const still = { window: firstWindow, shows: 'x', seed: 0, level, second: 1.5 };

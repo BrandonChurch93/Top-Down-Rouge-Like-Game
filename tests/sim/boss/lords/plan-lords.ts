@@ -52,6 +52,14 @@ export function takeWords(heading: string, field: string, pattern: string): stri
   return m.slice(1);
 }
 
+/** What a pattern takes from the one line of the file that it matches (a sentence outside a card): the groups and the line. */
+export function takeLine(pattern: string): { groups: string[]; line: number } {
+  const re = new RegExp(pattern.replaceAll('NUM', NUM));
+  const found = lines.map((l, i) => ({ m: re.exec(l), line: i + 1 })).filter((x) => x.m);
+  if (found.length !== 1) throw new Error(`${LORDS_FILE}: /${pattern}/ matches ${found.length} lines, not one`);
+  return { groups: found[0]!.m!.slice(1), line: found[0]!.line };
+}
+
 /** The row of a lord in the table of the fight tempo, by the table's header names. */
 export function tempoRow(land: number): Record<string, string> {
   const head = lines.findIndex((l) => l.startsWith('| Lord |') && l.includes('Base rest, s'));

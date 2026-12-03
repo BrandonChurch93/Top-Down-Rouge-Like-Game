@@ -1,0 +1,526 @@
+# The riders (agent H, /root/riders_builder): reports, newest on top
+
+Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
+read from `TZ=America/Boise date`.
+
+## ON T29 (Dec 3, 2026, 7:44 AM MT), branch agent/riders: main 7fcf9876 merged, the stand-in gone
+
+The lead's mails of 7:30 and 7:37 AM: T29 landed (main 7fcf9876, data 941f3be4, DV18); merge it; do not ride
+main; ride once on trial/t30 when its sha is mailed, the levels after the gate's ride and BUILD-25's lines.
+
+- The merge is 35eb55b1e (no conflict, the trailer on it). No file of bots/, tests/bots/ or replays/ moved by
+  it. MEASURED on it: `npx tsc --noEmit` exit 0; tests/bots with tests/engine-math.test.ts and
+  tests/no-clock.test.ts: 14 files, 180 passed.
+- The code moved onto it: the rider module reads `RunStart.keptAlive` now (src/sim/rider/index.ts l.1170,
+  KEPT_ALIVE_HP), so the stand-in `keepAlive` of bots/levels-ride.ts, its one call and its test are gone, and
+  one PICK with them (bots/levels-ride.ts holds 6 now); the table's heading and bots/README.md say the rule
+  as it is. The double of tests/bots/levels.test.ts keeps the contract's rule itself, as the rider module
+  does. MEASURED: `node bots/levels.mjs --levels LA1.1,LA1.3,LA3.7 --out ...` on the merge with the stand-in
+  gone: exit 0, 12 of 12 rides clear, 0 throw, 138.0 s (a part's ride: it writes levels-part.json, not the
+  gate's record).
+- The committed tables (bots/out/LA1.1.md, bots/out/levels.md) and the three replays are still those of T28's
+  rules and data 63ca7460: they are made again on trial/t30, as ordered. STATED: `npm run replay` on this tree
+  would refuse them by the data's hash; not run. The heading of the committed levels' table names the
+  stand-in, which is true of the ride it prints.
+- Mailed to J by the lead's order (low; I wrote 7:44 AM on it without reading the clock: the clock read
+  7:42 AM when it went): the fights met and not killed in levels that clear are the level's Runner and no
+  other fight, 24 levels in at least one window, 18 in the wide one (read from the record of the ride,
+  out/work/bots/levels.json, and data 63ca7460's src/data/levels.json). The line "LEVELS T28" below says 7:30
+  AM in its heading; the clock read 7:26 AM when it was committed.
+
+## LEVELS T28 (Dec 3, 2026, 7:30 AM MT), branch agent/riders
+
+The ride of the 80 levels on T28's rules. MEASURED in the scratch worktree of trial/t28 (detached 7b30eec72,
+never pushed: trial/t28 001e0d06 merged with agent/riders 9a2789c00), whose src/ is the tree 6453bc8b, the
+same as main b636686e's and this branch's (`git rev-parse HEAD:src` on both), data 63ca7460. The table
+bots/out/levels.md is that ride's, copied here whole and not touched by hand: its heading therefore names the
+build 7b30eec72, "the tree holds main 4d7e88cd" (the scratch's merge base of that hour) and the boss module's
+trial commit 1057bd6a4, where main's is abe0379e6. STATED: a ride on this branch's own commit would print
+the same lines but for those three names, since the rules, the data and bots/ are equal; it was not ridden.
+
+- `node bots/run.mjs --out bots/out/LA1.1.md` in the scratch chained `node bots/levels.mjs`: exit 0, 320 rides
+  in 4,807.8 s of wall time, 4 side by side (about 11 minutes of it held still by me for the whole test, and
+  the rest shared with the gate's ride and the whole tests).
+- 56 of 80 levels reach their own end (clear) in every ride; 24 do not. Of 320 rides, 224 reach the level's
+  own end, 0 end another way, 96 throw. On trial/t24 it was 29 of 80, 116 of 320, 204 throws.
+- Every throw is one line, src/sim/boss/index.ts l.2129 (the boss module, J): "The fight ... is no fight the
+  boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord, the Runner and the
+  Marksman". 96 rides, 24 levels: LA1.2 LA1.4 LA1.10 LA2.1 LA2.4 LA2.10 LA3.2 LA3.4 LA3.10 LA4.1 LA4.4 LA4.10
+  LA5.2 LA5.4 LA5.10 LA6.1 LA6.4 LA6.10 LA7.2 LA7.4 LA7.10 LA8.1 LA8.2 LA8.10: the giants not yet built and
+  the eight lords' levels (a lord's level throws where its lord's ring would lock, at 15:00 on LA1.10).
+- The caps (M6): every one of the six holds. phone ordinary 150 of 150 (LA3.10, phoneSideways), phone event
+  191 of 220 (LA6.7, phoneUpright), ipad ordinary 176 of 220, ipad event 220 of 300 (LA7.7), computer
+  ordinary 177 of 300, computer event 229 of 450 (LA8.7). A level that throws before its densest minute has
+  not shown its highest count.
+- M10, `bots:` last line: 273 cues fired in 320 rides of the levels, 1,002 not reached, 0 outside the list;
+  the table: of 1,275 the rules of today can fire, of 1,356 in the sound list (trial/t24: 250 fired of 353
+  the rules could fire then, 103 not reached). The 1,002 are named in the table, line 404.
+- The events of the rules: 28 of 35 fired; never fired in any ride: riderHealed, toolUsed, handSkipped,
+  chestRedrawn, fused, revivePrompt, revived (the test rider is kept alive and takes a card at every hand).
+- STATED, read from the table's column "Fights won" in the first window: 18 levels clear with a fight
+  not won by the level's end (LA1.6, LA1.7 and 16 more, each 2 of 3 or fewer); the ride does not
+  say why and I did not look into the boss module for it.
+
+Also in this rev: the merge f43929014 of origin/main 5e88c7a78 (a planning record of 36 files under
+research/round7/compose/art/, none of them in my sparse tree; no file of src/, tests/, bots/ or tools/
+moves by it, MEASURED by `git diff HEAD~1 HEAD --stat` on those folders: empty).
+
+CONTRACT 3B, my line (the lead's mail of 7:25 AM; Hazard.shape becomes AnyShape; bots/policy.ts l.266 and
+tests/bots/policy.test.ts l.323, l.324 on A's tree, which holds main's bots/, older than this branch): DONE on
+this branch since bf6aa2932. MEASURED here: Hazard.shape widened to AnyShape in my working tree
+(src/sim/contract/types.ts l.728, then put back by `git checkout`), `npx tsc --noEmit`: 0 errors under bots/
+and tests/bots/ (376 errors in other owners' files).
+
+## RIDE T28 (Dec 3, 2026, 6:48 AM MT), branch agent/riders
+
+The lead's mail of 6:11 AM: T28 landed, main b636686e (data set 63ca7460, DV17); ride main's tree now. The
+merge is 29b53669a (no conflict mended, the trailer on it). Its src/ is the tree 6453bc8b of the scratch ride
+of trial/t28 (MEASURED: `git rev-parse HEAD:src` on both), so the rules ridden here are the trial's.
+
+MEASURED, all on 29b53669a, in my clone:
+
+- `node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md` (the gate's 60 rides, named by their
+  level and seeds so that the ride of the levels is not chained): exit 0, 60 of 60 rides reached an end without
+  error, 1,822.9 s of wall time with the whole test and the levels' ride beside it. The table equals the one
+  of the scratch ride of trial/t28 line for line but for the build stamp and the name of main (lines 3 and
+  11), and that one equals trial/t27's but for the commits.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 152.4 s, build stamp 29b53669a: none seed 0 clear at
+  tick 40633 (41,279 steps, 113 checkpoints, 279,963 characters); none seed 1 death at tick 11172 (11,433
+  steps, 37 checkpoints); all seed 0 clear at tick 38220 (39,170 steps, 130 checkpoints, 291,388 characters).
+- `npm run replay`: exit 0, PASS 3 of 3 at every checkpoint, at the end and at 30, 60, 120 pictures a second.
+  `node tools/determinism.mjs --replays-only`: exit 0, PASS 3 of 3 over two plays.
+- `npm test`, the whole, with the new replays in the tree: exit 0, 399 files passed, 0 failed; 5,868 tests
+  passed, 0 failed, 94 skipped, 22 todo (618.8 s). A first whole run, started while four shares of the levels'
+  ride, the table's ride, the replay check and the determinism check all ran on these four cores (load 9),
+  ended with 4 tests timed out (tests/sim/director/sweep.test.ts, tests/sim/weapons/frost_horn.real.test.ts,
+  tests/sim/boss/lords/over-ride.test.ts and over-ride-late.test.ts: three at 5,000 ms, one at 72,000 ms);
+  the run above is the second, with the levels' shares held still, and no file changed between the two.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 703 files, 23,535,492 bytes, 3 replays in
+  dist/replays/, 0 paths that are not relative, 0 outside addresses.
+
+The table (data 63ca7460; rider 178c0b730, field 287e55f06, weapons ade637fe8, enemies b43e9106a, director
+2bc7639af, boss abe0379e6, cards b3469868c, chests b3469868c). Judged readings: 14 met, 3 at the edge, 6 not
+met. Against RIDE T22's table (main fa0ae7a1, data eaac330b): 28 of 43 numbers moved, 7 readings moved:
+
+| Row | Rider | T22 | T28 |
+| --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 (l.45) | none | 70%, at the edge | 95%, met |
+| Clear rate, first attempt, level 1 (l.45) | expected | 70%, not met | 95%, met |
+| Health lost per minute (l.51) | none | 16.8%, at the edge | 10.5%, not met |
+| Health lost per minute (l.51) | expected | 16.8%, met | 10.5%, not met |
+| Worst single minute (l.52) | none | 52.5%, at the edge | 38.2%, not met |
+| Worst single minute (l.52) | expected | 52.5%, met | 38.2%, at the edge |
+| Cards per 10 minute clear (l.54) | expected | 23 (14 clears), at the edge | 25 (19 clears), met |
+
+The giant (ruling O8: listed, not tuned): won by none and expected in 19 of 20 seeds, median 31.6 s (95% 22.6
+to 42.9; met for expected, 30 to 70 s); by all in 20 of 20, median 12.2 s (95% 9.3 to 14.7; not met, 20 to 60
+s). The last boss: none 28.1 s in 19 of 20; all 13.3 s, at the edge. T22: the giant 15 of 20 at 35.5 s, 20 of
+20 at 13.0 s.
+
+The lines owed to the manager stand on main's tree: the 20 rides of the no-upgrades rider here equal those
+of trial/t27 with `SOLID_INSIDE` on (the end, the inputs and the steps of each run's file, 20 of 20), so the
+table of the six rides under "The ride on trial/t27" below is main's too. The rides with the switch off were
+ridden on trial/t27 alone.
+
+NOT DONE in this rev: LEVELS on T28 (the ride runs in the scratch of trial/t28, whose src/ is main's; its
+table and lines come as LEVELS); `--check` (the ride above made the table on this very tree); 300 seeds;
+`--model-way` rows; the rider who skips the Revive; the frames half of determinism (UNKNOWN). BUILD-25: the
+gate's riders before and after ENEMIES BUDGET are owed when it lands; this table is the "before".
+
+## The ride on trial/t27 (Dec 3, 2026, 5:23 AM MT): measured in a scratch, nothing of it committed yet
+
+The lead's mail of 4:56 AM: ride now, once, niced, in a scratch worktree at trial/t27 750dc7737 (main 4d7e88cd
+with CONTRACT 3A, DV17, B INSIDE and nine revs more); commit nothing from the scratch until a LANDED. The
+lead's mail of 5:03 AM: t27 will be red (two tests of the Bombardier), the ride goes on. The scratch is
+750dc7737 merged with agent/riders bf6aa2932, head 603edbf3a, never pushed. Every command ran under
+`nice -n 10`. The made files are kept in /tmp/t27 on my machine, not in the repo.
+
+MEASURED on 603edbf3a (data 63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97; rider
+178c0b730, field 287e55f06, weapons ade637fe8, enemies ef46f0288, director 2bc7639af, boss 2ce9dd30f, cards
+d9fec88e8, chests 2dfc96edf):
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides played, the table written at 5:22 AM (the 60
+  rides took about 21 minutes with the replay checks and the second scratch beside them).
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 in 136.4 s: none seed 0 clear at tick 40633 (41,279
+  steps, 113 checkpoints), none seed 1 death at tick 11172 (11,433 steps, 37 checkpoints), all seed 0 clear at
+  tick 38220 (39,170 steps, 130 checkpoints).
+- `npm run replay`: exit 0, PASS 3 of 3 at every checkpoint, at the end and at 30, 60, 120 pictures a second.
+  `node tools/determinism.mjs --replays-only`: exit 0, PASS 3 of 3 over two plays.
+- The table against trial/t24's: no reading moved, 21 of 43 numbers moved. Judged readings: 14 met, 3 at the
+  edge, 6 not met. Clear rate 95% (none), 95% (expected), 100% (all). The giant: won by none and expected in
+  19 of 20 (median 31.6 s, 95% 22.6 to 42.9; met for expected), by all in 20 of 20 (12.2 s, not met). The last
+  boss: none 28.1 s in 19 of 20; all 13.3 s, at the edge.
+
+The lines owed to the manager (mailed to the lead at 5:23 AM):
+
+(a) The six rides of the no-upgrades rider with B INSIDE's switch on and off. PICK (the lead's mail names "the
+six no-upgrades rides of LA1.1" and no seeds): I read them as his six deaths on T22, seeds 1, 3, 5, 16, 17
+and 18. The switch is `SOLID_INSIDE`, src/sim/rider/index.ts l.437: on as trial/t27 has it; off in a second
+scratch of the same commit with that one line flipped (`node bots/run.mjs --rider none`, 20 of 20 rides to an
+end, exit 0). The fight's ticks are read by playing each run's own file again and listing `bossWarning`,
+`ringLocked`, `bossKilled` and `runEnded` (a scratch script, not committed). The giant is warned of at tick
+18000 and its ring locks at 18180 in every ride that reaches it.
+
+| Seed | T22, death at | Switch on | Switch off |
+| --- | --- | --- | --- |
+| 1 | t11744 | death t11172, before the giant | death t11172, before the giant |
+| 3 | t9731 | giant killed t19315, clear t39253 | giant killed t19275, clear t38654 |
+| 5 | t19692 | giant killed t20073, clear t40238 | giant killed t20271, clear t40094 |
+| 16 | t8227 | giant killed t19566, clear t38772 | giant killed t19623, clear t39253 |
+| 17 | t40510 | giant killed t20754, clear t41842 | giant killed t20754, clear t41748 |
+| 18 | t14125 | giant killed t19798, clear t39562 | giant killed t19780, clear t39218 |
+
+All 20 seeds of his: 19 clear and 1 death (seed 1), with the switch on and off alike. No ride of his dies in
+the giant's fight either way. With the switch off the five clears end at the ticks of trial/t24's rides. STATED
+(read in bots/policy.ts, not measured): the riders steer round a body and never at its middle, so the death
+J's bed finds (the knight who steers at the giant's middle, t19156) is a case these riders do not ride into.
+
+(b) The gate's riders on LA1.1 with the slide on (`RING_SLIDES_OFF_PROPS = true`, src/sim/boss/index.ts l.235
+on trial/t27; `SOLID_INSIDE` on): 60 of 60 rides to an end; the giant won by none in 19 of 20, by expected in
+19 of 20, by all in 20 of 20; clear rate 95%, 95%, 100%. Beside it T22 (slide on, main fa0ae7a1, data
+eaac330b): 15 of 20, 15 of 20, 20 of 20; clear rate 70%, 70%, 100%. No ride with the slide off was run.
+
+LEVELS on trial/t27: riding (the gate's ride chains it); its lines come under this section when it ends.
+
+## ON T26 (Dec 3, 2026, 5:00 AM MT), branch agent/riders, bf6aa2932
+
+The lead's mail of 4:49 AM: T26 landed, main 4d7e88cd (what its mails called T24 and T25); t24 itself ended red
+and never landed. The merge is b0f664e03 (no conflict mended, the trailer on it). The lead's mail of 4:56 AM
+then orders the ride on trial/t27 and no rev before T27 LANDED, so this rev is pushed and not mailed as a rev.
+
+MEASURED on b0f664e03 with the edits of bf6aa2932 in the tree (the replays are those of the scratch ride of
+trial/t24, data 23fe4078, which is main's data set):
+
+- `npm run replay`: exit 0, `PASS 3 of 3 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second`. So the rules of T26 play LA1.1's three runs as trial/t24's did.
+- `node tools/determinism.mjs --replays-only`: exit 0, `PASS 3 of 3 committed replays equal over two plays`.
+- `npx tsc --noEmit`: exit 0. `npx vitest run tests/bots`: 12 files, 164 passed, 0 failed.
+- NOT run: the whole npm test and the build on this rev (the lead's word: one whole run on the rev that is
+  mailed, RIDE T27); `--check` of the table on T26's tree (the lead's word: do not ride yet).
+
+CONTRACT 3, my row of src/sim/contract/README.md, "What each owner fills":
+
+- AnyShape: done. bots/policy.ts, `shapeDistance` takes the contract's `AnyShape` and measures the box
+  (`boxDistance`: the middle, the half length as a vector, the half width); `threatShape` and the list of the
+  shapes he steers by are `AnyShape` too, so that `Hazard.shape` can take the box with no break here. One PICK:
+  a box of no length is read as its middle. tests/bots/policy.test.ts measures a slanted box at its middle,
+  its four sides, off an end, off a side and off a corner.
+- `keptAlive` in a ride: the test rider's start says `keptAlive: true` and no other rider's does
+  (bots/levels-ride.ts, levelRide; tests/bots/levels.test.ts). No file of src/sim/rider/ reads the field on
+  main 4d7e88cd (STATED: `rg keptAlive src tests` names the contract's files alone), so the stand-in
+  `keepAlive` rides on beside it; its PICK names the day it goes.
+- `buildCommit` handed to the run: it already is (bots/command.ts l.279, bots/record.ts l.72,
+  bots/levels-ride.ts, each through `createSim`'s options). The riders do not go through `Game.startRun`.
+
+LEVELS on trial/t24 (the scratch tree 7d06e98e7; its src/ is not T26's: T26 left SIGNS B of lands 6 and 7 out
+and mended the lords' frame). MEASURED, the gate's ride chained it: 29 of 80 levels reach their own end in
+every ride (T22: 1 of 80); of 320 rides 116 reach the level's own end, 0 end another way, 204 throw, every one
+at src/sim/boss/index.ts l.2032 (a fight the boss module does not hold yet; 51 levels, J's). No ride throws in
+the enemies' module any more. M6, all six caps hold: phone 150 of 150 and 191 of 220 (LA2.10), ipad 182 of 220
+(LA7.9) and 223 of 300 (LA7.10), computer 191 of 300 (LA8.7) and 216 of 450 (LA6.10). M10: 250 cues fired, of
+353 the rules of today can fire, of 1,356 in the list; 103 not reached; 0 outside the list. The command's last
+line: `bots: PASS 60 of 60 rides reached an end without error; ... M10: 250 cues fired in 320 rides of the
+levels, 103 not reached, 0 outside the list`, exit 0. The ride of the levels took about 43 minutes with four
+commands side by side (it began at 4:10 AM and its last share ended near 4:53 AM; T22's took 655 s, when 316
+rides threw early). That table is committed as bots/out/levels.md until the ride on trial/t27 replaces it.
+
+The six rides of the no-upgrades rider that ended in death on T22 (seeds 1, 3, 5, 16, 17, 18 of LA1.1; the
+other 14 cleared), beside the same seeds on trial/t24 (MEASURED, the end of each run's own file):
+
+| Seed | T22 (main fa0ae7a1, data eaac330b) | trial/t24 (data 23fe4078) |
+| --- | --- | --- |
+| 1 | death at tick 11744 | death at tick 11172 |
+| 3 | death at tick 9731 | clear at tick 38654 |
+| 5 | death at tick 19692 | clear at tick 40094 |
+| 16 | death at tick 8227 | clear at tick 39253 |
+| 17 | death at tick 40510 | clear at tick 41748 |
+| 18 | death at tick 14125 | clear at tick 39218 |
+
+## RIDE T24, the scratch ride of trial/t24 (Dec 3, 2026, 4:12 AM MT), branch agent/riders
+
+The lead's order of 3:45 AM: in a scratch clone check out origin/trial/t24 (2a4755c10: main 1f6cef35 and the 16
+revs of trial t24), merge agent/riders there, ride LA1.1, and commit the table, the three replays and
+replays/README.md onto agent/riders. The scratch tree is a worktree beside my clone, its head the merge
+7d06e98e7 (trial/t24 2a4755c10 with agent/riders 9aaa4ecba, no conflict), never pushed and never merged into
+agent/riders: only the four made things are copied over. So the build stamp of the table and of the replays,
+7d06e98e7, names a commit no remote holds. The table's line `The tree holds main fa0ae7a1` was read from my
+clone's origin/main before I fetched it; MEASURED after the fetch: `git merge-base 7d06e98e7 origin/main` gives
+1f6cef350 (T23). The check of the table sets the commits apart, so neither line turns it red.
+
+The data set moved: eaac330b... to 23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759. The last
+commit of each module on the scratch tree: rider c7c22e853, field 287e55f06, weapons ade637fe8, enemies
+ef46f0288, director 2bc7639af, boss 7d1464003, cards d9fec88e8, chests 2dfc96edf.
+
+MEASURED, all on the scratch tree 7d06e98e7:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides reached an end without error (the last line of
+  the command, with M10, is under "LEVELS on t24" below).
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 recorded in 128.6 s. none seed 0: clear at tick 40583
+  (41,354 steps, 120 checkpoints); none seed 1: death at tick 11172 (11,433 steps, 37 checkpoints); all seed 0:
+  clear at tick 38089 (39,019 steps, 129 checkpoints). The largest file is 298,636 characters.
+- `npm run replay`: exit 0, `PASS 3 of 3 replays equal at every checkpoint and at the end, and at 30, 60, 120
+  pictures a second`.
+- `node tools/determinism.mjs --replays-only`: exit 0, `PASS 3 of 3 committed replays equal over two plays`.
+- NOT run on the scratch tree: npm test, tsc, the build (the trial's own gate runs them; mine run on main after
+  T24 lands).
+
+The table against RIDE T22's (the rows of the plan, the python row-diff): 28 of 43 numbers moved, 7 readings
+moved. Of the 23 judged readings: 14 met, 3 at the edge, 6 not met (T22: 13, 6, 4).
+
+| Row | Rider | T22 | t24 |
+| --- | --- | --- | --- |
+| Clear rate, first attempt, level 1 (l.45) | none | 70%, at the edge | 95%, met |
+| Clear rate, first attempt, level 1 (l.45) | expected | 70%, not met | 95%, met |
+| Health lost per minute (l.51) | none | 16.8%, at the edge | 9.2%, not met |
+| Health lost per minute (l.51) | expected | 16.8%, met | 9.2%, not met |
+| Worst single minute (l.52) | none | 52.5%, at the edge | 43.4%, not met |
+| Worst single minute (l.52) | expected | 52.5%, met | 43.4%, at the edge |
+| Cards per 10 minute clear (l.54) | expected | 23 (14 clears), at the edge | 25 (19 clears), met |
+
+The giant (ruling O8: listed, not tuned): none and expected won it in 19 of 20 seeds, median 33.8 s (95% 24.1
+to 42.9), met for expected (30 to 70 s); all won it in 20 of 20, median 12.2 s (95% 9.1 to 14.7), not met (20
+to 60 s). T22: 15 of 20 at 35.5 s, 20 of 20 at 13.0 s.
+
+BUILD-22, C.7 (the gate's riders on LA1.1 with the slide on): `RING_SLIDES_OFF_PROPS = true` on both trees
+(src/sim/boss/index.ts l.222 on main fa0ae7a1, l.227 on trial/t24; STATED, read). MEASURED with it on: T22,
+60 of 60 rides to an end, clear rate 70% none, 100% all, the giant won in 15 of 20 (none); t24, 60 of 60 rides
+to an end, clear rate 95% none, 100% all, the giant won in 19 of 20 (none). No ride with the slide off was
+run here.
+
+`node bots/run.mjs --check` on agent/riders 9aaa4ecba (main fa0ae7a1), the NOT DONE of RIDE T22: MEASURED exit
+0, `bots: PASS 60 of 60 rides reached an end without error; the table equals bots/out/LA1.1.md, commits apart;
+M10: 160 cues fired in 320 rides of the levels, 193 not reached, 0 outside the list`.
+
+## RIDE T22 (Dec 3, 2026, 3:37 AM MT), branch agent/riders
+
+The lead's order of 3:15 AM: T22 landed on main fa0ae7a11; ride main's tree. The merge is bd6b5034d (clean, no
+conflict mended; it also holds batch 1, d8ad8b5ba, merged at ff38b0abf). The data set did not move (eaac330b);
+the rules did (rider 5759c04e0, boss 02ac19596).
+
+MEASURED, all on bd6b5034d:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides played and the table written. Its head: 20 seeds
+  a rider (seeds 0 to 19), data eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327, build
+  bd6b5034d, cap row computer; the tree holds main fa0ae7a1; the last commit of each module: rider 5759c04e0,
+  field ba5868bb6, weapons ade637fe8, enemies 81e9eb03b, director e1c8a8044, boss 02ac19596, cards d9fec88e8,
+  chests 2dfc96edf. The command's own last line and exit are NOT in this section: after the table it rides
+  the levels for M10 (below), which was still riding when this was committed.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3, each ending as its line says (none seed 0 clear at
+  tick 40521; none seed 1 death at tick 11744; all seed 0 clear at tick 38146).
+- `npm run replay`: exit 0, 3 of 3 equal at every checkpoint and at the end, at 30, 60 and 120 pictures a second.
+- `node tools/determinism.mjs --replays-only`: exit 0, 3 of 3 equal over two plays.
+- `npm test`: 232 files passed, 1 skipped; 3,163 tests passed, 0 failed, 43 skipped (with the new replays in
+  the tree, beside the table's ride). `npx tsc --noEmit` exit 0. `npm run build` exit 0 (702 files,
+  14,882,318 bytes, 0 outside addresses).
+- Against RIDE DV15's table (t21's rules, the same data): 20 of 43 judged cells moved their number; one reading
+  moved: the last boss's kill time of the all-upgrades rider, not met to at the edge (12.7 s to 13.1 s).
+  Readings now: 13 met, 6 at the edge, 4 not met.
+- Addendum 007, rule 9, rules 1 and 2 (t22), by the table's riders: the giant killed in 15 of 20 runs by the
+  no-upgrades rider (median 35.5 s; on t21 15 of 20, 44.0 s) and in 20 of 20 by the all-upgrades rider (13.0 s;
+  on t21 12.0 s). The six rides and the seconds in a pocket are J's (the lead's word of 2:42 AM).
+- The ride's time: the table was written 19 minutes after the start (3:16 to 3:35 AM; the command's own count:
+  60 runs in 1,164.7 s), with the record, replay, determinism and npm test (520 s) beside it on 4 cores.
+- That command's end (it is the gate's ride, so it rode the levels for M10 after its table): exit 0, `bots:
+  PASS  60 of 60 rides reached an end without error; the table was not compared (no --check); M10: 160 cues
+  fired in 320 rides of the levels, 193 not reached, 0 outside the list`. The levels' ride inside it: 320
+  rides in 655.5 s, 4 side by side; it wrote `bots/out/levels.md` again.
+
+### LEVELS on t22 (bots/out/levels.md, made on bd6b5034d; MEASURED by that ride)
+
+- 1 of 80 levels reach their own end in every ride (LA1.1: clear at 10:00, 38,146 ticks, 10 of 10 waves, 5 of
+  5 elites, giant met, boss met, 2 of 2 fights won, 66 cues 40,569 times); 79 are `not built`; of 320 rides 4
+  reach the level's own end, 0 end another way, 316 throw.
+- What each `not built` waits on: `src/sim/boss/index.ts` l.1746 (the fight is no fight the boss module
+  holds), 200 rides, 50 levels: the boss module (J; BOSSES P2 is in trial t24, not on this tree);
+  `src/sim/enemies/bodies.ts` l.105 (a card holds no L or s measure in its field), 116 rides, 29 levels: the
+  enemies module (D; ENEMIES 2 after T24 LANDED).
+- M6, the highest count beside each cap (all hold; a ride that throws counts to its throw): phone 150 of
+  `cap_phone` and 180 of `cap_event_phone` (LA3.10); ipad 179 and 217 (LA3.10); computer 173 (LA7.9) and 182
+  (LA3.10).
+- M10: 160 cues fired 5,584,115 times in 320 rides, of 353 the rules of today can fire; 193 not reached
+  (named in the table); 0 outside the list. The counter is origin/agent/sound 4ded049b5's as merged with
+  main's SOUND 3.
+- NOT DONE on this tree: `node bots/run.mjs --check` (a second whole ride of the table).
+
+Addendum 009, my readers of solids (STATED, read in the files): `bots/policy.ts` l.511 reads the list through
+the contract's `solidsOf(state)`; `bots/solids.ts` takes the list it is handed. No file of `bots/` reads
+`state.field.solids` bare, and none calls `field.solidsNear`.
+
+### O90 (the mapper's row), in f43200b00: edits of existing files, after T21 LANDED
+
+- `npm run bots` (the gate's ride of `bots/run.mjs`: no `--level`, `--seeds`, `--rider`, `--model-way`) prints
+  M10 under the riders' table: the count of every sound cue over the rides of the levels, the cues never
+  reached, and it fails on a cue the list does not name, or when there is no record. It reads
+  `out/work/bots/levels.json`; when that record is not of this tree's `src/` (`git rev-parse HEAD:src`, a new
+  field `srcTree` of the record) it rides the levels first (`node bots/levels.mjs`). PICK twice:
+  `bots/levels-ride.ts` (`soundRecordFresh`: of this tree when the tree of src/ is the same) and `bots/run.mjs`
+  (the gate's ride alone prints it). Tests: tests/bots/levels.test.ts, three new (31 in the file).
+- `bots/command.ts` reads the targets through `readTargetsMore` (every band form).
+- `bots/index.ts` exports `bands` and `levels-ride`; `bots/README.md` names the ride of the levels.
+- The record of the levels gains `srcTree`, `cuesRead`, `cuesNotReached`, `ridesCount` (none removed).
+
+## RIDE DV15 (Dec 3, 2026, 2:42 AM MT), branch agent/riders
+
+The lead's order of 2:21 AM: ride the tree that holds origin/agent/data-views 6079b13bb (DV15 on main d39603596,
+t21), not main's own data set. The merge is 22602f531 (clean, no conflict mended).
+
+MEASURED, all on 22602f531:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: exit 0, 60 of 60 rides reached an end without error. The table's
+  head: 20 seeds a rider (seeds 0 to 19), data eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327,
+  build 22602f531, cap row computer; the tree holds main d3960359; the last commit of each module: rider
+  587b9964f, field ba5868bb6, weapons ade637fe8, enemies 81e9eb03b, director e1c8a8044, boss 42426d474, cards
+  d9fec88e8, chests 2dfc96edf.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3 recorded, each ending as its line says (none seed 0
+  clear at tick 40728; none seed 1 death at tick 11744; all seed 0 clear at tick 38078); 657,187 bytes together.
+- `npm run replay`: exit 0, 3 of 3 equal at every checkpoint and at the end, at 30, 60 and 120 pictures a second.
+- `node tools/determinism.mjs --replays-only`: exit 0, 3 of 3 equal over two plays.
+- `npm test`: 198 files, 2,698 passed, 0 failed, 35 skipped (it ran on the merge with the new replays in the
+  tree, while the table's ride ended; `npx vitest run tests/bots` again with the new table: 12 files, 159
+  passed). `npx tsc --noEmit` exit 0. `npm run build` exit 0 (698 files, 13,679,385 bytes, 0 outside addresses).
+- Against the table before t21 (main 5e0d6de6's, data c6ca5081): 24 of 43 judged cells moved their number; two
+  readings moved, both the no-upgrades rider's: health lost a minute, not met to at the edge (15.9% to 15.3%);
+  worst single minute, met to at the edge (60% to 50%). Readings now: 13 met, 5 at the edge, 5 not met.
+- Addendum 007, rule 9, rule 1 alone (t21's rules, DV15's data), by the riders of the table and not the six
+  rides of the boss agent's report (kiter, far, straight on two seeds: those are the bed's riders): the giant
+  killed in 15 of 20 runs by the no-upgrades rider (median 44.0 s) and in 20 of 20 by the all-upgrades rider
+  (median 12.0 s). The seconds shut in: NOT DONE, the riders have no measure of a pocket.
+
+How long a ride takes (MEASURED): the table's 60 rides alone on the machine, 575 s (the ride of Dec 2, before
+t21); here 1,047 s, with the replays' record, replay, determinism and the last nine minutes the whole npm test
+beside it on 4 cores. The record 114 s, `npm run replay` about 270 s, determinism about 120 s, npm test 439 s
+beside the ride (219 s alone before t21, 422 s alone on t21). From the order to the mail: about 22 minutes.
+
+The ride on d39603596's own data set (RIDE T21) was stopped at 40 of 60 rides by the same order; it left no
+table. Its replays were recorded, replayed (exit 0) and proved (determinism exit 0) and then dropped unpushed.
+
+STALE: `bots/out/levels.md` is still the table of 8c7da2501 (before t21, data c6ca5081). It is made again next.
+`node bots/run.mjs --check` was not run on this tree (it is a second whole ride).
+
+## LEVELS, H2 (Dec 3, 2026, about 2:00 AM MT), branch agent/riders
+
+The lead's order of 1:28 AM (BUILD-19) stands over the H2 of 12:27 AM: the name `probe` is the measurement
+page's, so everything of mine that bore it is named `levels`; the ride is by a test rider the ride keeps alive;
+the table is one line a level and committed.
+
+**The branch holds origin/agent/sound 4ded049b5, merged** (the sound owner's counter, at its owner's word, mails
+of 12:53 AM and 1:35 AM): `src/sound/`, `tests/sound/` and `work/reports/core_math_builder.md` ride in with a
+merge of agent/riders. Nothing of those folders is edited by me.
+
+### What it holds (new files only, as Wave 0 orders; package.json is as main has it)
+
+| File | What it is |
+| --- | --- |
+| `bots/levels-ride.ts` | The ride of the levels: one ride a level, window and seed, each to its end or to its throw; the level's line; the table; the record. A ride never throws out: the throw is caught, named by its words and by the first frame of its stack inside `src/`, `bots/`, `tools/` or `tests/` (file and line) and by whose that file is, and the next ride is played. |
+| `bots/levels.mjs` | The command, `node bots/levels.mjs` (`npm run levels` when the tools agent's line of package.json lands). Words: `--levels A,B`, `--land N`, `--windows a,b`, `--rider none/expected/all/kept-alive`, `--seeds N`, `--out FILE`, `--jobs N`. It rides side by side in child commands (one a core by default) and gathers their rides into one table, the same table for every count of commands. Exit 0 only when every level reached its own end in every ride and no sound cue fired that the list does not name. |
+| `bots/bands.ts` | The band forms of game-plan/BALANCE.md's targets table that the reader of `bots/plan.ts` refuses, read beside that reader, which is left as it is (`readTargetsMore`, `parseBandMore`, `bandFormOf`). |
+| `tests/bots/levels.test.ts`, `tests/bots/bands.test.ts` | Their tests (28 and 9; the ride's over the double sim of `tests/bots/doubles.ts`; the bands' over the plan's own text and the data's 80 levels). |
+| `bots/out/levels.md` | The table, committed: 80 levels, 4 windows, 320 rides. Its head names the test rider, the commit, the data hash and the last commit of each module it was made on. |
+
+The record the gate reads is `out/work/bots/levels.json` (not committed; `out/` is bulk): `commit`, `tree`,
+`dataHash`, `table`, `pass`, `levels` (each level's line: `level`, `seed`, `window`, `end`, `ownEnd`, `named`,
+`atS`, `ticks`, `waves`, `elites`, `fights` by giant, boss and lord with `of`, `met`, `killed`, `throws`,
+`rides`, `error`, `file`, `line`, `whose`, `cues`, `cuesFired`, `others`), `cues: { id: count }`, `cuesOutside`,
+`caps` (always six), `levelsEnded`, `thrown`, `rides`. A ride of a part of the levels writes `levels-part.json`
+beside it, never over it. The names are the tools agent's (its mails of 12:52 AM and 1:37 AM); I mailed it
+the fields.
+
+### The test rider
+
+`kept-alive` (`TEST_RIDER`): he starts and thinks as the plan's all-upgrades rider, and before every step the
+ride sets his health to his whole health (`keepAlive`, a stand-in, PICK). He is named as a test rider in the
+table's head. The command of M5's table (`bots/command.ts`, `parseArgs`) takes the plan's three riders alone
+and refuses his name: MEASURED by the test "names the test rider apart from the plan's riders, and the command
+of M5's table refuses him". The contract holds no run option to keep a rider alive, so I asked the mapper at
+1:39 AM for `RunStart.keptAlive?: boolean` in CONTRACT 3 (the rider module holds the health at 1 or more while
+it is on; a hit still lands and is sent). Until then the stand-in writes `sim.state.rider.hp` from `bots/`;
+a single hit of his whole health or more would still kill him, and the line would name that end.
+MEASURED: with the rider `all` three rides of the 320 died before their level's throw (the 1:21 AM run); with
+the test rider none does (the 1:51 AM run: 0 end another way).
+
+### MEASURED
+
+- The whole ride, `node bots/levels.mjs`, on 8c7da2501 (holds main c3d63e1de and agent/sound 4ded049b5), 4
+  commands side by side, 424.8 s of wall time: **1 of 80 levels reach their own end in every ride; 79 are
+  `not built`. Of 320 rides, 4 reach the level's own end (LA1.1 in the four windows), 0 end another way, 316
+  throw**; exit 1.
+- What each `not built` waits on (the table's second section):
+  `src/sim/boss/index.ts` l.1150, "The fight ... is no fight of Phase 1: the boss module holds the Giant
+  Swarmer and the Breaker": 200 rides, 50 levels; whose: the boss module (J: the roles' fights, J1 to J3).
+  `src/sim/enemies/bodies.ts` l.104, "The card ... holds no L measure / no s measure ... in its field When /
+  Strike": 116 rides, 29 levels; whose: the enemies module (D). STATED by D (mail of 1:35 AM): 45 roster bodies
+  throw at their spawn (Skirmisher, Sapper, Telegraphed Charger, Summoner, Plunderer, Burrower, the event's
+  crow-swarm); D1's wiring after T21 LANDED mends them; Flier, Splitter and War Banner bodies do not throw but
+  run as a wrong card.
+  A level counts under the first throw its rides meet: a level listed under the enemies' line may also hold a
+  fight the boss module does not hold, which shows only when the first is mended.
+- LA1.1's line: seed 0, the level's own end (clear at 10:00), 38,139 ticks, 10 of 10 waves, 5 of 5 elites,
+  giant met, boss met, no lord in the level, 2 of 2 fights won, 0 throws, 64 cues fired 40,167 times.
+- **The data holds elite times for 3 of the 80 levels** (LA1.1, LA1.3, LA1.10; `LevelData.eliteTimesS` is
+  empty for the other 77: lands 2 to 8 have no Elites column in `src/data/levels.json`, and LA1.2's cell reads
+  "as level 1 (two-boss times)" with no value). The line of such a level reads `no elite times in the data`,
+  not "none in the level". Whose: the data (DATA1/DATA2) or the plan; not mine to mend.
+- The same table from one process and from four (measured on the earlier name, the same code path): the whole
+  run on 6bad2aeba in one process (1,563.9 s) and on 3b757d100 with four side by side (426.4 s): `diff` of
+  the two tables gives the head's line alone. On six rides, `--jobs 3` against `--jobs 1`: `cmp`, the same bytes.
+- M6, the six caps (the highest count seen under each; all hold): phone 150 of `cap_phone` and 190 of
+  `cap_event_phone` (LA3.10, phoneUpright); ipad 185 of `cap_ipad` (LA6.9) and 211 of `cap_event_ipad`
+  (LA8.8); computer 154 of `cap_computer` (LA7.9) and 185 of `cap_event_computer` (LA3.10). The numbers are
+  the table's, copied; the caps are read by name. The phone's ordinary count reaches its cap exactly and does
+  not pass it. **A ride that throws counts only to its throw**, so 79 levels have not shown their densest
+  minute: M6 is measured for today's rides, not for the levels played whole.
+- M10, through the sound owner's `SoundCounter` and `reachOf`: 157 cues fired in 320 rides, of 353 the rules
+  of today can fire, of 1,356 in the list; 196 not reached (named in the table); **0 fired that the list does
+  not name**. STATED by the sound owner (1:46 AM): a rider who lives cannot reach the cues of a death (M013,
+  S025, M014 to M022, U006, R027); they stand among the not reached.
+- The reader of `bots/plan.ts` refuses five forms over the 80 levels, not two: BALANCE.md l.45 "may be near 0
+  (the gap to grow into)" and l.47 "near 0" (the 70 levels of lands 2 to 8), l.49 "reported, no target", l.50
+  "Many or never" and "0", l.58 "each land's kill target ..., within ... s" (the lord levels).
+  `readTargetsMore` reads all 80 levels without a throw and gives `readTargets`' own rows wherever that one
+  reads (tests/bots/bands.test.ts).
+- Tests, type check and build of the rev mailed: the mail's line holds the counts.
+
+### PICKS (10, each marked in its file with the plan line or the mail it rests on)
+
+| Where | The pick | To undo |
+| --- | --- | --- |
+| `bots/levels-ride.ts` l.55 | `keepAlive`: the ride sets the test rider's health to his whole health before every step, from outside the modules, until the contract holds a run option. | The function and its one call. |
+| `bots/levels-ride.ts` l.139 | `capRowOfFamily`: a stand-in for the app's `capRowOfWindow` (`src/app/core.ts`), which is a closure this file cannot call. | Call the app's function when it is exported. |
+| `bots/levels-ride.ts` l.257 | The windows are every window of `config/showcase.json`, each on its reference size, Text 100%; a level's line is its ride in the first (wide). | `--windows`. |
+| `bots/levels-ride.ts` l.337 | M6 counts every enemy alive; a step is an event's while a body of the form `event` lives, else ordinary. | The one place that sorts a step. |
+| `bots/levels-ride.ts` l.565 | A wave is a minute of the level's wave clock (BALANCE.md l.215), met when the ride's wave clock ran into it. | `wavesOf`. |
+| `bots/levels-ride.ts` l.599 | A fight is met when its ring locks (`ringLocked`); an elite slot when an elite arrives in it (`eliteArrived`). | `levelLine`. |
+| `bots/levels.mjs` l.151 | As many commands side by side as the machine has cores. | `--jobs N`. |
+| `bots/levels.mjs` l.169 | A ride of a part of the levels writes `levels-part.json`, not the whole one's record. | One line. |
+| `bots/bands.ts` l.99 | `near 0`, `Many or never` and `reported` are read as a band with no edge (kind `about`: printed, not judged); a number alone as itself; the lords' line as the land's own number give or take the line's "within". | The form's line of `parseBandMore`. |
+| `bots/bands.ts` l.112 | A row with a `reported` cell answers to no measure of the three riders (its rider, who skips the Revive, is not built). | Leave `measure` as plan.ts gave it. |
+
+### NOT DONE
+
+- `npm run bots` does not print the sound count (BUILD-19, 2): `bots/run.mjs` is no new file, so the line
+  waits for T21 LANDED (Wave 0, rule 2). Today `node bots/levels.mjs` prints it and fails on a cue outside the
+  list. My pick for after: `npm run bots` ends with the section "The sound events fired (M10)" read from the
+  ride of the levels (it runs that ride when the record is not of HEAD), and fails as that ride fails.
+- `npm run levels`: the line of package.json is the tools agent's (agent/gate); on my branch the command is
+  `node bots/levels.mjs`.
+- `bots/command.ts` does not yet call `readTargetsMore`; `bots/index.ts` and `bots/README.md` do not name the
+  ride of the levels: edits of files that are not new, after T21 LANDED.
+- The kept-alive rider through the contract (asked; the stand-in rides until CONTRACT 3).
+- 79 levels are `not built`: the ride can only say so. The table is made again when the modules land and when
+  the data moves.
+- RIDE T21 and addendum 007's rule 9 (the giant killed or not, the seconds the knight sat shut in): they wait
+  for the lead's `RIDE T21 <rev>`. Which "six rides" rule 9 means is UNKNOWN to me.
+- Standing from before: 300 seeds; `--model-way` rows on real modules; the rider who skips the Revive; the
+  frames half of determinism (UNKNOWN).
+
+### Things found on the way (for whoever meets them next)
+
+- `git fetch` in a sparse, partial clone of this repo starts an automatic repack that tries to copy the two
+  7 GB promisor packs and fills the disk (it leaves a `tmp_pack_*` of about 4 GB in `.git/objects/pack`, and a
+  file being written at that moment is cut short). Cure, MEASURED in my clone: remove the `tmp_pack_*` when no
+  git runs; `git config gc.auto 0`, `git config maintenance.auto false`, `git config gc.autoDetach false`.
+- A test that imports `'../../bots/probe'` got `bots/probe.mjs`, not `bots/probe.ts`: the loader tries `.mjs`
+  before `.ts`, and the whole command ran inside vitest. So the module is `bots/probe-rides.ts`. Never give a
+  `.ts` module the name of a `.mjs` beside it.
+- `tsconfig.json` includes `src` and `tests` only: a file of `bots/` is type-checked only through a test that
+  imports it.

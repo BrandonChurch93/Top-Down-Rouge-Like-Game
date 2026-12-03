@@ -168,8 +168,10 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
     { id: 1, class: 'small', shape: solidCircle(w * -0.43, h * 0.1, settingNumber('prop_small_radius_L')) },
     { id: 2, class: 'medium', shape: solidCircle(w * 0.44, h * 0.13, settingNumber('prop_medium_radius_L')) },
     { id: 3, class: 'long', shape: solidCapsule(w * -0.37, h * -0.11, proseNumber('prop_long_length_L'), proseNumber('prop_long_depth_L'), longAngle) },
-    // A Walled Courtyard's pillar: the Small solid size class (game-plan/BALANCE-feel.md l.305).
-    { id: 4, class: 'pillar', shape: solidCircle(w * 0.4, h * -0.3, settingNumber('prop_small_radius_L')) },
+    // A Walled Courtyard's pillar: the Small solid size class (game-plan/BALANCE-feel.md l.305). It stands
+    // at the right, between the boss and the Medium solid, clear of the food barrel and of the boss's bar
+    // (asked by the floors' painter, kit/REQUESTS.md, update 17: a dev still must show it whole).
+    { id: 4, class: 'pillar', shape: solidCircle(w * 0.43, h * -0.03, settingNumber('prop_small_radius_L')) },
   ];
 
   // The events of this tick: hits (one a crit, one on the boss), a death, a pickup taken, a chest dropped, a level.

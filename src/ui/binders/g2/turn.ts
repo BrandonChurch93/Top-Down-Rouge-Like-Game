@@ -54,3 +54,71 @@ export function showTurn(elements: LayoutElement[], turn: number, sibling: (mome
   }
   return null;
 }
+
+/**
+ * The build's own composed stand-ins of a turned figure (pipeline/compose/layouts/, carried as not approved:
+ * Brandon has not seen them), for the two screens the planning composed no turn for. `turned` is the moment
+ * that holds the stand-in, `front` the moment it was laid over, `art` the head of the figure's picture's name.
+ * `own`: the stand-in takes the box of the picture it stands in for (the Stable's is laid in the mount's own
+ * box, pipeline/compose/moments/stable.py); else it keeps the box its file gives it (the Outfitter's is the
+ * figure's box on the plinth, the library's own form), and is laid only where the file's plinth is its own.
+ */
+export interface Stand { turned: string; front: string; art: string; own: boolean }
+export const STANDS = {
+  stable: { turned: 'stall_turned_not_approved', front: 'stall_save_a', art: 'mount art ', own: true },
+  outfitter: { turned: 'look_turned_not_approved', front: 'owned_equip', art: 'preview art ', own: false },
+} as const satisfies Record<string, Stand>;
+const PLINTH = 'plinth';
+
+interface Place { list: LayoutElement[]; at: number; el: LayoutElement }
+/** The first element a test holds for, with the list that holds it, however deep. */
+function place(elements: LayoutElement[], is: (el: LayoutElement) => boolean): Place | null {
+  for (const [at, el] of elements.entries()) {
+    if (is(el)) return { list: elements, at, el };
+    const within = el.children === undefined ? null : place(el.children, is);
+    if (within !== null) return within;
+  }
+  return null;
+}
+const sameBox = (a: number[] | undefined, b: number[] | undefined): boolean => a !== undefined && b !== undefined && a.length === b.length && a.every((n, i) => n === b[i]);
+/** A stand-in in another box: its own children keep their edges' distance from its edges. */
+function boxed(stand: LayoutElement, box: number[]): LayoutElement {
+  const was = stand.box;
+  if (was === undefined) return stand;
+  const grown = box.map((n, i) => n - was[i]!).slice(-was.length / 2);
+  for (const kid of stand.children ?? []) if (kid.box !== undefined) kid.box = kid.box.map((n, i) => (i < grown.length ? n : n + grown[i - grown.length]!));
+  stand.box = [...box];
+  return stand;
+}
+
+/**
+ * The turn on a screen whose stand-in is the build's own (STANDS): where the figure stands turned from its
+ * front and the file holds the figure's picture, the stand-in of the sibling `turned` takes the picture's
+ * place, wherever in the file it lies; at the front, on the file of the stand-in itself, the picture of the
+ * sibling `front` takes the stand-in's. With no sibling at hand (the moment is not carried) the file stays.
+ * Returns the picture laid back, for the caller to set to the thing picked.
+ */
+export function standTurned(elements: LayoutElement[], turn: number, sibling: (moment: string) => LayoutFile | null, of: Stand): LayoutElement | null {
+  const isArt = (el: LayoutElement): boolean => el.name.startsWith(of.art) && el.picture !== undefined;
+  const isStand = (el: LayoutElement): boolean => el.name === TURNED.name;
+  const stand = place(elements, isStand), art = place(elements, isArt);
+  if (turn !== 0 && stand === null && art !== null) {
+    const file = sibling(of.turned);
+    const from = file === null ? null : place(file.elements, isStand)?.el;
+    if (file === null || from === null || from === undefined) return null;
+    if (of.own) { if (art.el.box !== undefined) art.list.splice(art.at, 1, boxed(structuredClone(from), art.el.box)); return null; }
+    const plinth = (list: LayoutElement[]): number[] | undefined => place(list, (el) => el.name === PLINTH)?.el.box;
+    if (sameBox(plinth(elements), plinth(file.elements))) art.list.splice(art.at, 1, structuredClone(from));
+  } else if (turn === 0 && stand !== null) {
+    const file = sibling(of.front);
+    const from = file === null ? null : place(file.elements, isArt)?.el;
+    if (from !== null && from !== undefined) {
+      const back = structuredClone(from);
+      // A stand-in in the picture's own box hands that box back: a picture's box is its file's, not the front's.
+      if (of.own && stand.el.box !== undefined) back.box = [...stand.el.box];
+      stand.list.splice(stand.at, 1, back);
+      return back;
+    }
+  }
+  return null;
+}

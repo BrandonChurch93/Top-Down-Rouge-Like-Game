@@ -32,3 +32,6 @@ Bo3	Tell.away_L	Tell~centred
 Bo4	Tell.count	Tell/(\w+) fuse marks/
 Bo1	Wind-up.before_s	Wind-up note/^([\d.]+) s before the first throw/
 B4	Recovery.skid_s	Recovery/Otherwise a ([\d.]+) s skid after the second run/
+G2	Tell.count	Tell/^(\w+) Charge lanes/
+G3	When.from_L	When~the rider is
+G3	Strike.ring_s	Strike~the end ring hurts, Heavy,
