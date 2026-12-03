@@ -139,6 +139,15 @@ describe('the config validator', () => {
     cfg.working.cap_phone = 150;
     expect(errorsOf(cfg).join('\n')).toMatch(/working\.cap_phone: "cap_phone" is a setting of the plan/);
   });
+  it('says, and does not fail, a key that shares its name with a setting and holds a word of the kit', () => {
+    const cfg = real();
+    const e = env({ planSettingNames: ['language', 'cap_phone'], settingsListed: true });
+    const r = validateConfig(cfg, e as never);
+    expect(r.errors.join('\n')).not.toMatch(/stack\.language/);
+    expect(r.notes.join('\n')).toMatch(/stack\.language/);
+    cfg.stack.language = 3;
+    expect(errorsOf(cfg, e).join('\n')).toMatch(/stack\.language: "language" is a setting of the plan/);
+  });
   it('fails when a name is not the project name', () => {
     const cfg = real();
     cfg.pageTitle = 'Top Down Rogue Like Game';

@@ -14,6 +14,8 @@
     "check-config": "node tools/check-config.mjs",
     "build": "node tools/build.mjs",
     "test": "node tools/plan-values.mjs --check && tsc --noEmit && vitest run",
+    "data": "node pipeline/data.mjs && node --test pipeline/tests/",
+    "data:check": "node pipeline/data.mjs --check",
     "caps": "node tools/caps.mjs",
     "budget": "node tools/budget.mjs",
     "still": "node tools/still.mjs",

@@ -15,6 +15,7 @@
  * @property {(file: string) => string | null} sha256  the sha256 of a file on disk, or null when it is not there
  * @property {{ exists: boolean, commit: string | null }} data  src/data/ and the plan commit it was made from
  * @property {string[]} planSettingNames  names of settings of the plan; none may be a key of the config
+ * @property {boolean} [settingsListed]  true when the names are every setting src/data/ lists
  */
 
 const REQUIRED = [
@@ -49,7 +50,7 @@ function everyKey(value, visit, path = '') {
   if (value === null || typeof value !== 'object') return;
   if (Array.isArray(value)) { value.forEach((v, i) => everyKey(v, visit, `${path}[${i}]`)); return; }
   for (const [k, v] of Object.entries(value)) {
-    visit(k, path ? `${path}.${k}` : k);
+    visit(k, path ? `${path}.${k}` : k, v);
     everyKey(v, visit, path ? `${path}.${k}` : k);
   }
 }
@@ -219,11 +220,21 @@ export function validateConfig(cfg, env) {
   }
 
   // 10. The config holds no number of the game: no key of it is a setting of the plan.
+  // A key that only shares its name with a setting and holds a word of the kit (as stack.language,
+  // beside the player's setting "language") is no number of the game: it is said in a note.
   const settings = new Set(env.planSettingNames);
-  everyKey(cfg, (key, path) => {
-    if (settings.has(key)) errors.push(`${path}: "${key}" is a setting of the plan; its place is ${cfg.paths.data}`);
+  const sameNameOnly = [];
+  everyKey(cfg, (key, path, held) => {
+    if (!settings.has(key)) return;
+    const holdsANumber = typeof held === 'number' || (typeof held === 'string' && held.trim() !== '' && Number.isFinite(Number(held)));
+    if (holdsANumber || held === null || typeof held === 'boolean' || typeof held === 'object') {
+      errors.push(`${path}: "${key}" is a setting of the plan; its place is ${cfg.paths.data}`);
+    } else {
+      sameNameOnly.push(path);
+    }
   });
-  notes.push(`numbers of the game in the config: searched for ${settings.size} setting names of the plan as keys, none found. The search is by name only until src/data/ lists every setting.`);
+  notes.push(`numbers of the game in the config: searched for ${settings.size} setting names of the plan as keys, none found. ${env.settingsListed ? `They are every setting that ${cfg.paths.data}settings.json lists.` : 'The search is by name only until src/data/ lists every setting.'}` +
+    `${sameNameOnly.length ? ` ${sameNameOnly.length} key${sameNameOnly.length === 1 ? ' shares its' : 's share their'} name with a setting and hold${sameNameOnly.length === 1 ? 's' : ''} a word of the kit, no number: ${sameNameOnly.join(', ')}.` : ''}`);
 
   return { errors, notChecked, notes };
 }

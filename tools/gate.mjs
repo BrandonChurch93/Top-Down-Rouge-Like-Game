@@ -1,6 +1,6 @@
 // npm run gate -- --phase 0: one pass or fail line for each machine check this scaffold owns
 // (M1, M6, M15), with the evidence the table of kit/07-QUALITY-GATES.md names.
-// M3 belongs to the data pipeline: it is printed as "not built here".
+// M3 is the data pipeline's check: npm run data (pipeline/), and src/data/ as committed equals what it makes.
 //   --frames 120   the frames looked at in each window for M6      --gpu
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -57,8 +57,24 @@ function run(script) {
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-0.log`);
 }
 
-// ---- M3: not this agent's.
-say('M3', 'NOT BUILT HERE', `the plan's numbers against the built data is the data pipeline's check (npm run data, branch agent/pipeline); nothing is measured here`);
+// ---- M3: the plan's numbers equal the built data: data equals plan plus the overrides (npm run data).
+{
+  const data = run('data');
+  const num = (re) => { const m = data.out.match(re); return m ? Number(m[1]) : null; };
+  const read = num(/settings read: (\d+)/);
+  const differ = num(/settings that differ from the plan plus the overrides: (\d+)/);
+  const rows = num(/rows of [^:\n]+: (\d+)/);
+  const passed = num(/# pass (\d+)/);
+  const failedTests = num(/# fail (\d+)/);
+  // The run writes src/data/ anew: what is committed must be what the run made.
+  const moved = git('status', '--porcelain', '--', cfg.paths.data).stdout.split('\n').filter(Boolean);
+  const ok = data.code === 0 && read !== null && read > 0 && differ === 0 && rows !== null && failedTests === 0 && passed !== null && passed > 0 && moved.length === 0;
+  const say0 = (v) => (v === null ? 'not printed' : String(v));
+  say('M3', ok ? 'PASS' : 'FAIL',
+    `npm run data exit code ${data.code} (${data.seconds.toFixed(1)} s); settings read ${say0(read)}; settings that differ from the plan plus the overrides ${say0(differ)}` +
+    `; rows of ${cfg.plan.overrides} ${say0(rows)}; the first tests (the plan's five check scripts and the data against them) ${say0(passed)} passed, ${say0(failedTests)} failed; ` +
+    `${moved.length ? `${moved.length} path(s) of ${cfg.paths.data} differ from what is committed after the run: ${moved.slice(0, 5).join(', ')}` : `${cfg.paths.data} as committed equals what the run made`}`);
+}
 
 // ---- M6: the caps by device hold in the densest scene (here: the test scene).
 try {
@@ -177,7 +193,7 @@ const failed = lines.filter((l) => l.state === 'FAIL').map((l) => l.id);
 const unchecked = lines.filter((l) => l.state === 'NOT CHECKED').map((l) => l.id);
 const green = lines.filter((l) => l.state === 'PASS').map((l) => l.id);
 console.log(
-  `gate: phase 0, the checks built here: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length ? 'NOT GREEN' : 'PASS'}` +
+  `gate: phase 0, the machine checks (M1, M3, M6, M15): ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length ? 'NOT GREEN' : 'PASS'}` +
   `; pass: ${green.join(', ') || 'none'}; fail: ${failed.join(', ') || 'none'}; not checked: ${unchecked.join(', ') || 'none'}` +
-  `; M3 is not built here, so the Phase 0 gate as a whole is not shown by this run`);
+  `; the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here`);
 process.exit(failed.length || unchecked.length ? 1 : 0);

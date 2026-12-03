@@ -62,8 +62,15 @@ export function makeEnv(cfg = config()) {
   const planCommitKnown = haveGit && git('cat-file', '-e', `${cfg.plan.commit}^{commit}`) !== null;
   let planSettingNames = [];
   try { planSettingNames = Object.keys(readJson('src/scenes/test/plan-values.json').values).filter((n) => !n.startsWith('cap_row_')); } catch { /* not made yet */ }
+  // Once the pipeline has made src/data/, every named setting of the plan is searched for.
+  let settingsListed = false;
+  try {
+    const all = Object.keys(readJson(`${cfg.paths.data}settings.json`));
+    if (all.length) { planSettingNames = [...new Set([...planSettingNames, ...all])]; settingsListed = true; }
+  } catch { /* src/data/ is not made yet */ }
   let dataCommit = null;
-  for (const candidate of ['src/data/SOURCE.json', 'src/data/source.json', 'src/data/meta.json', 'src/data/index.json']) {
+  // The pipeline writes the plan commit it read into src/data/MANIFEST.json (planCommit).
+  for (const candidate of [`${cfg.paths.data}MANIFEST.json`, 'src/data/SOURCE.json', 'src/data/source.json', 'src/data/meta.json', 'src/data/index.json']) {
     if (!existsSync(at(candidate))) continue;
     try {
       const j = readJson(candidate);
@@ -86,6 +93,7 @@ export function makeEnv(cfg = config()) {
     sha256(file) { return existsSync(at(file)) ? sha256File(at(file)) : null; },
     data: { exists: existsSync(at(cfg.paths.data)), commit: dataCommit },
     planSettingNames,
+    settingsListed,
   };
 }
 
