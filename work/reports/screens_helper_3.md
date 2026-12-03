@@ -2,6 +2,108 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE THREE NOT REACHED OF THE RIDE WALK; THE FADE; MAIN f7c9f80aa (KIT 7) AND G'S 6a2f7ebe4 MERGED (Dec 3, 2026, 3:45 PM MT)
+
+Heads: `agent/screens-3` code on 62eb7eb2e (merge of origin/agent/screens 6a2f7ebe4; this file's commit after it
+changes nothing else) <- 51a3dda9e (merge of origin/main f7c9f80aa, t33d landed) <- 3cd20ce61 <- 1d3e92be2 <-
+b12a0a11d (the fade) <- 679f15f3f (merge of origin/agent/screens 9cde7f222) <- 561fb6eca (the ride walk) <-
+8ae1cadc9. Both merges went with no conflict. Not on trial/t34 (the lead, 3:35 PM: through the screens agent's
+sha, for the trial after).
+
+### 1. The lead's three NOT REACHED (`tests/ui/paint-hold-ride.test.ts`, 561fb6eca; 18 tests)
+
+The walk of 5c4adec35 came to none of `controller_lost`, `mount_won`, `save_notices`. What each is now, a window:
+
+- THE CONTROLLER LOST: REACHED IN A RIDE, STRICT. Three rides open on the notice (the controller lost over the
+  field, over a pause, over a hand; `core.setControllerLost(true)`), and the walk goes on from it through every
+  press. MEASURED (the file alone, the committed register): wide 24 places of 13 screens, 486 presses, 6 of them
+  left the ride, 49 pictures asked, 0 let go in a ride; ipad 23 places of 12 screens, 477 presses, 48 pictures, 0.
+  With KIT 7's register (`DK_KIT_REGISTER=/tmp/register-t33d.json`, the one that names `hold`): wide 79 pictures
+  asked, 0 let go; ipad 65, 0; upright phone 60, 0; sideways phone 61, 0. The two places are
+  `controller_lost/ctrl_lost_live` and `controller_lost/ctrl_lost_over_overlay`. The test fails on one miss.
+- THE SAVE'S NOTICES: NONE LIES WITH A RIDE ON HAND (printed, not asserted as a rule of the game). Two rides of
+  a page whose storage refuses (H7: it rides in memory) are walked: wide 17 places of 10 screens, 187 presses,
+  37 pictures asked (65 with KIT 7's register), 0 let go, "a banner of the save on 0 places". STATED from the
+  code read, not mine: `src/app/trouble.ts` `GROUND_OF` lays a banner on the title and the main menu only. Drawn
+  with no ride in its 7 carried moments, the screen asks 6 pictures of KIT 7's `hold: menus` in the wide, iPad
+  and sideways windows and 4 upright (`button.dock`, `icon.book`, `icon.castle`, `icon.crossed_swords`,
+  `icon.horse.gold`, `panel.gold`): right while it lies on a menu, a fault the day a banner is laid over a ride.
+- THE MOUNT WON: NO OPENER IN THE APP (STATED from the read: only a row of `src/app/roads.ts`, no press steps
+  to it). Drawn with no ride in its 8 carried moments: 0 pictures a ride has let go, on both registers.
+  NOT DONE and not mine: the press that opens it; when it has one the walk reaches it with no change.
+
+Patience rows (ms, two busy loops beside the run, 3:14 PM MT): `holdRideLost` 3,224; `holdRideUnsaved` 638. The
+walk of the two screens no ride comes to took 19 ms at most and holds no row (vitest's own limit).
+
+### 2. THE FADE (G's ask of 3:08 PM MT; BUILD-33 11 (d); `src/ui/paint.ts`, b12a0a11d)
+
+- `Faded`: the holder of the things that follow one another with one window's `Item.fade`; ONE MASK A WINDOW,
+  laid by its light (`AlphaMask` asked by name, as `Shaped`), nothing laid over the ground. `fadeBands(fade, top,
+  height)`: the ramp at the left, the whole middle, the ramp at the right; no band at a side with no fade; two
+  fades wider than the window meet. `laidOf(root)`: what a painter laid, read in the holders' place.
+- The ramp is a picture of three dots made of bytes (clear, whole, clear), each ramp one dot wide from a dot's
+  middle to the next's, stretched over its band: the canvas's own smoothing is the straight ramp. FOUND on the
+  way: `FillGradient` asks a canvas when it is made (red in node: "document is not defined"), and Pixi's mask
+  reads the red times the alpha, so a white ramp by alpha would fade by the square; the dots are opaque.
+- PICK (research/round7/compose/SCHEMA.md l.627 names no reach for "what hangs out over and under the window"):
+  the mask is as high as its things and the window and the window's own height more over and under. Pixi draws
+  the mask into a picture of its own size each frame, so it is not made as high as the page.
+- MEASURED (`tests/ui/paint-fade.test.ts`, 4 tests): 138 carried files tell a fade (codex_armoury 22,
+  codex_bestiary 116); 138 masks laid, one a window, over 1,264 things, 248 of them cut by the window too.
+  Patience `paintFadeEveryFile` 2,579 (loaded, 3:28 PM MT); `paintClipMask` raised to 3,862 (the same run).
+- SEEN (the build of b12a0a11d, `STILL_MOMENT=grid_scrolled node tests/ui/stills/screens3.mjs codex_bestiary`,
+  12 stills; the crop `out/work/stills/screens-3/fade/land_row_right_end_four_windows.png`): in the four windows
+  the land row's last chip and its word go over into the painted ground across the fade's width (wide 38 px,
+  iPad 56, phones 72), the ground's grain showing through; no hard edge. Read on one line of pixels under the
+  word: the plate's (35, 21, 10) rises step by step to the ground's about (36, 31, 27). NOT MEASURED: the ramp
+  pixel for pixel against the same row with the fade off; the mask's cost a frame (UNKNOWN: Pixi draws the
+  holder and the mask into pictures each frame).
+- `tests/ui/paint-clip.test.ts` (mine): reads a fading row's cut things through `laidOf`, and knows a stepper's
+  filled arrows beside the stroked ones (red after the merge without it: G's rev lays the two arrows' rings).
+
+### 3. The stepper's arrows SEEN
+
+`STILL_MOMENT=slider_forced_zero node tests/ui/stills/screens3.mjs settings` on the same build, the crop
+`out/work/stills/screens-3/stepper/stepper_three_windows.png`: the plate with its two filled arrows in the
+label's cream, no ring, in the wide, iPad and upright windows (the sideways file of that moment holds no stepper).
+
+### 4. To K1 and G, 3:29 PM MT (STATED, not built)
+
+K1's (b) for O732 (the menus' 54 files fetched again at a ride's end) is possible in my seam `KitIo`
+(`src/ui/paint.ts`), not through `Assets.unload`: an io that fetches each file once as a Blob, keeps it, makes the
+picture by `createImageBitmap` and on unload destroys the picture only. The decode stays (UNKNOWN ms). I build it
+on the lead's word. My two mails gave the time as 3:33 PM; the clock said 3:29.
+
+### 5. KIT 7 on the branch (main f7c9f80aa): the shaped well and the hold, on the committed register
+
+- The committed `public/assets/ui/kit/register.json` is now the one I measured as `/tmp/register-t33d.json`
+  (`cmp`: the same bytes; 5 rows name `well_mask`, 182 name `hold`). So the ride walk's strict test now judges
+  the real hold with no switch: MEASURED on 62eb7eb2e, wide: 53 places of 25 screens, 815 presses, 96 pictures
+  asked, 0 let go in a ride; the controller lost 79 asked, 0; a page that cannot save 65 asked, 0.
+- THE SHAPED WELL SEEN on the branch's own build (62eb7eb2e, `STILL_MOMENT=wave node tests/ui/stills/screens3.mjs
+  hud`, 12 stills; the crop `out/work/stills/screens-3/kit7/xp_left_end_and_fill_end_four_windows.png`, the left
+  end and the fill's end at 600 percent): in the four windows the experience fill ends in the well's own pointed
+  shape inside the gold frame at the left and square at its amount at the right. Known and the kit's: a nick of
+  two dark pixels at the well's top left in the iPad and the phones (told to the kit, 1:40 PM).
+- The fade's 12 stills were taken again on this build: the same.
+
+### 6. Quick lists (niced, one at a time; tsc --noEmit no output before each)
+
+- 3cd20ce61 (before the merges), 3:30 to 3:33 PM MT: MEASURED 144 files passed, 1,587 tests: 1,585 passed, 0
+  failed, 2 skipped; build 0 (3,234 files, 82,594,651 bytes); hostcheck PASS.
+- 62eb7eb2e (main f7c9f80aa and G's 6a2f7ebe4 in it), 3:34 to 3:39 PM MT: MEASURED 144 files passed, 1,611
+  tests: 1,609 passed, 0 failed, 2 skipped; build 0 (3,338 files, 93,636,101 bytes); hostcheck PASS.
+- No whole `npm test` on either: STATED none. The trial judges.
+
+### NOT DONE
+
+- A whole `npm test` on main f7c9f80aa or trial/t34's tip (the lead's word of 3:30 PM: each rev needs one).
+- The fade's ramp measured pixel for pixel; the mask's cost a frame, and the shaped well's (both UNKNOWN).
+- "The panel grows" (no place asks it). The kit's `band_pt` on frames: RULED my pick at 3:35 PM (asked of the
+  kit's painter; until its register is on main my 10.5 pt stands as PICK 1 of 3:10 PM, held against the
+  record's 11.46 pt for `panel.frame`); `frameIn` already reads `band_pt` first.
+- O732 (b), on the lead's word.
+
 ## QUARRELMASTER REACHES INTO ITS PANEL'S PADDING; A STEPPER'S TWO ARROWS (Dec 3, 2026, 3:10 PM MT)
 
 Heads: `agent/screens-3` code on fd7c63da8 (this file's commit after it changes nothing else) <- 7488cea94 <-
