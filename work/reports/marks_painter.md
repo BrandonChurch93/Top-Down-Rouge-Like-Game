@@ -1,9 +1,9 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:24 AM MT (352 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes).
 
-## MARKS 7 (Dec 3, 2026, 8:00 to 8:24 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
+## MARKS 7 (Dec 3, 2026, 8:00 to 8:22 AM MT): a swept shot's line is round at both ends; nothing of my folder throws the picture away
 
 Branch `agent/world-marks`, rev 04d84865 (the code) and the commit after it (the proof made again and this
 report). Main is NOT merged past 7fcf9876 (the lead's mail of 8:01 AM MT: merge only after T30 LANDED).
