@@ -7849,6 +7849,75 @@
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
   },
+  "rosterChildren": {
+    "bodies": {
+      "Bramble Pod": {
+        "body": "Bramble Pod",
+        "child": "Briarling",
+        "count": 3,
+        "land": 2,
+        "twistWords": "splits into 3 Briarling children",
+        "words": "3 small Briarling children"
+      },
+      "Ember Husk": {
+        "body": "Ember Husk",
+        "child": "Ash Thrall",
+        "count": 2,
+        "land": 6,
+        "twistWords": null,
+        "words": "2 Ash Thrall brood children"
+      },
+      "Frost Revenant": {
+        "body": "Frost Revenant",
+        "child": "Rime Shard",
+        "count": 2,
+        "land": 5,
+        "twistWords": null,
+        "words": "2 Rime Shard children"
+      },
+      "Glamour Changeling": {
+        "body": "Glamour Changeling",
+        "child": "Changeling Shard",
+        "count": 2,
+        "land": 7,
+        "twistWords": null,
+        "words": "2 Changeling Shard children"
+      },
+      "Leech Broodmother": {
+        "body": "Leech Broodmother",
+        "child": "Marsh Leech",
+        "count": 3,
+        "land": 3,
+        "twistWords": "Splits into 3 small Marsh Leech brood children",
+        "words": "3 Marsh Leech children"
+      },
+      "Sand Wraith": {
+        "body": "Sand Wraith",
+        "child": "Dust Shade",
+        "count": 2,
+        "land": 4,
+        "twistWords": null,
+        "words": "2 smaller Dust Shade children"
+      },
+      "Shattered Idol": {
+        "body": "Shattered Idol",
+        "child": "Idol Shard",
+        "count": 2,
+        "land": 8,
+        "twistWords": null,
+        "words": "2 small winged bronze Idol Shard children"
+      }
+    },
+    "order": [
+      "Bramble Pod",
+      "Leech Broodmother",
+      "Sand Wraith",
+      "Frost Revenant",
+      "Ember Husk",
+      "Glamour Changeling",
+      "Shattered Idol"
+    ]
+  },
   "runnerLands": {
     "byLand": {
       "LA1": {

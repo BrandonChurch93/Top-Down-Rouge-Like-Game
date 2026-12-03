@@ -15437,6 +15437,48 @@
       }
     }
   },
+  "rosterChildren": {
+    "bodies": {
+      "Bramble Pod": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 197,
+        "twistLine": 198
+      },
+      "Ember Husk": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 653,
+        "twistLine": null
+      },
+      "Frost Revenant": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 541,
+        "twistLine": null
+      },
+      "Glamour Changeling": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 759,
+        "twistLine": null
+      },
+      "Leech Broodmother": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 309,
+        "twistLine": 310
+      },
+      "Sand Wraith": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 429,
+        "twistLine": null
+      },
+      "Shattered Idol": {
+        "file": "game-plan/ENEMIES-rosters.md",
+        "line": 881,
+        "twistLine": null
+      }
+    },
+    "file": "game-plan/ENEMIES-rosters.md",
+    "how": "each body by its own line \"Attack on this body\": \"<n> <words> children\", the count and the name the words write in capitals; where its \"Land twist\" says \"splits into <n> ... children\" the count and the name are held against it (twistLine); a line of the rosters that says \"children\" and is not read so stops the build; the line of each body stands under bodies",
+    "line": 197
+  },
   "runnerLands": {
     "byLand": {
       "LA1": {

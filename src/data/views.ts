@@ -646,6 +646,17 @@ export type FieldNumberFamily =
   | "sideways_phone"
   | "upright_phone";
 export interface FieldNumberSize { role: string; growsWithTextSize: boolean; sizes: Record<FieldNumberFamily, number>; raw: string }
+/** A body of the rosters whose own lines name the child it leaves when it dies. */
+export type RosterChildBody =
+  | "Bramble Pod"
+  | "Ember Husk"
+  | "Frost Revenant"
+  | "Glamour Changeling"
+  | "Leech Broodmother"
+  | "Sand Wraith"
+  | "Shattered Idol";
+/** The child of a roster body: the land's number, the child's name as the body's line writes it, how many, and the words read (twistWords: the Land twist's, where it says so too). */
+export interface RosterChild { land: number; body: RosterChildBody; child: string; count: number; words: string; twistWords: string | null }
 /** A key of a composed element that the schema of the composed lists gives a default for (pipeline/compose-defaults.where.tsv names its row). */
 export type ComposeDefaultKey =
   | "line_height";
@@ -696,6 +707,7 @@ export interface Views {
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   composeDefaults: { order: ComposeDefaultKey[]; defaults: Record<ComposeDefaultKey, ComposeDefault> };
+  rosterChildren: { order: RosterChildBody[]; bodies: Record<RosterChildBody, RosterChild> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -990,6 +1002,10 @@ export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily
   const v = f.sizes[family];
   if (v === undefined) throw new Error('the number size ' + face + ' holds no size for the window family ' + family);
   return v;
+}
+/** The child a body of the rosters leaves when it dies, as the body's own lines name it; null where its lines name none. */
+export function rosterChild(body: string): RosterChild | null {
+  return (views.rosterChildren.bodies as Record<string, RosterChild | undefined>)[body] ?? null;
 }
 /** What a key of a composed element stands at when the element does not give it (the schema's own default; line_height: a word's line height as a multiple of its size). */
 export function composeDefault(key: ComposeDefaultKey): number {
