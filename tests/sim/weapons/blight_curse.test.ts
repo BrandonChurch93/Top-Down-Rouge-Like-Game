@@ -8,6 +8,7 @@ import { settingFlag, settingNumber, weapons as weaponRows } from '../../../src/
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy } from '../../../src/sim/contract/index';
 import { PERCENT } from '../../../src/sim/weapons/frame';
+import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, checkTolerance, crowdReads, liftMarks, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
@@ -291,14 +292,107 @@ describe('Pestilence: the burst of a cursed foe that dies', () => {
     expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
   });
 
-  it('PICK: a cursed foe that has left the list before the next look is read as dead, and bursts', () => {
+  /** A body leaves the list as step 15 takes it out: with its death counted, as enemies.kill counts it, or without. */
+  function leaves(fx: WeaponFixture, e: Enemy, died: boolean): void {
+    fx.state.enemies.splice(fx.state.enemies.indexOf(e), 1);
+    if (died) fx.state.stats.kills += 1;
+  }
+  const pests = (fx: WeaponFixture) => (fx.slot.own['threads'] as { pest: boolean }[]).filter((t) => t.pest).length;
+  /** One tick as the loop orders it: the weapons fire, then `after` (the rest of the tick), then the clock goes on. */
+  function tickThen(fx: WeaponFixture, after: () => void): void {
+    weapons.fire(fx.state, fx.ctx);
+    after();
+    fx.state.clock.tick += 1;
+  }
+
+  it('PICK: a cursed foe that left the list since the last look, with a death counted since, is read as dead, and bursts', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const foes = line(fx, 2);
     run(fx, chain(fx), liftMarks);
     const from = fx.hits.length;
-    fx.state.enemies.splice(fx.state.enemies.indexOf(foes[0]!), 1);
+    leaves(fx, foes[0]!, true);
     run(fx, gap(fx) + 1, liftMarks);
     expect(fx.hits.slice(from).map((h) => [h.enemyId, isBurst(r, h)])).toEqual([[foes[1]!.id, true]]);
+  });
+
+  it('a cursed foe that left the list with no death counted since the last look was removed: it bursts into nothing', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const foes = line(fx, 2);
+    run(fx, chain(fx), liftMarks);
+    const from = fx.hits.length;
+    leaves(fx, foes[0]!, false);
+    run(fx, 1, liftMarks);
+    expect(pests(fx)).toBe(0);
+    expect(fx.slot.own['marks']).toHaveLength(1);
+    run(fx, gap(fx) + gap(fx), liftMarks);
+    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
+  });
+
+  it('a cursed foe killed by the curse\'s own strike is seen dead in the list, and bursts at the next look though no death is counted after it', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const frail = body(fx, reach / 4, damage(r));
+    const beside = still(fx, reach / 4 + range / 2, 0);
+    // The cast's first strike kills the frail body; the rest of that tick takes it out of the list (step 15).
+    while (!frail.gone) tickThen(fx, () => { liftMarks(fx); if (frail.gone) fx.state.enemies.splice(fx.state.enemies.indexOf(frail), 1); });
+    const from = fx.hits.length;
+    run(fx, gap(fx) + 1, liftMarks);
+    expect(fx.hits.slice(from).filter((h) => isBurst(r, h)).map((h) => h.enemyId)).toEqual([beside.id]);
+  });
+
+  it('a cursed foe that lay where the far removal takes a body (despawn_far_margin_L past the edge) and left the list was removed: no burst, though a death was counted since', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const foes = line(fx, 2);
+    run(fx, chain(fx), liftMarks);
+    const from = fx.hits.length;
+    // The body is carried past the edge of the view by more than the margin; the weapon sees it there once.
+    const view = fx.state.view;
+    foes[0]!.pos.x = view.x + view.w / 2 + foes[0]!.radius + settingNumber('despawn_far_margin_L') + settingNumber('despawn_far_margin_L');
+    run(fx, 1, liftMarks);
+    leaves(fx, foes[0]!, true);
+    run(fx, 1, liftMarks);
+    expect(pests(fx)).toBe(0);
+    run(fx, gap(fx) + gap(fx), liftMarks);
+    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
+  });
+
+  it('a body inside the margin past the edge is not far: it left with a death counted, and bursts', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const foes = line(fx, 2);
+    run(fx, chain(fx), liftMarks);
+    const view = fx.state.view;
+    foes[0]!.pos.x = view.x + view.w / 2 + foes[0]!.radius + settingNumber('despawn_far_margin_L') / 2;
+    run(fx, 1, liftMarks);
+    leaves(fx, foes[0]!, true);
+    run(fx, 1, liftMarks);
+    expect(pests(fx)).toBe(1);
+  });
+
+  it('a cursed helper that left the list on the tick its boss died faded with it (ENEMIES-bosses.md l.111): no burst', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const helper = still(fx, reach / 4, 0, 'helper');
+    still(fx, reach / 4 + range / 2, 0);
+    run(fx, chain(fx), liftMarks);
+    expect((fx.slot.own['marks'] as { id: number }[]).some((m) => m.id === helper.id)).toBe(true);
+    const from = fx.hits.length;
+    // After the curse fired, a later weapon kills the boss: its death is counted, its tick kept, the helper fades.
+    tickThen(fx, () => {
+      fx.state.stats.bossKillTicks.push(fx.state.clock.tick);
+      leaves(fx, helper, true);
+    });
+    run(fx, 1, liftMarks);
+    expect(pests(fx)).toBe(0);
+    run(fx, gap(fx) + gap(fx), liftMarks);
+    expect(fx.hits.slice(from).some((h) => isBurst(r, h))).toBe(false);
+  });
+
+  it('a cursed helper that left the list with a death counted and no boss dead was killed: it bursts', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const helper = still(fx, reach / 4, 0, 'helper');
+    still(fx, reach / 4 + range / 2, 0);
+    run(fx, chain(fx), liftMarks);
+    tickThen(fx, () => leaves(fx, helper, true));
+    run(fx, 1, liftMarks);
+    expect(pests(fx)).toBe(1);
   });
 
   it(`w_curse_pest_cascade is ${settingFlag('w_curse_pest_cascade') ? 'yes' : 'no'}: a foe killed by a Pestilence curse ${settingFlag('w_curse_pest_cascade') ? 'bursts again' : 'does not burst again'}`, () => {

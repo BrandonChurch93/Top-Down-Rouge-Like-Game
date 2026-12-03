@@ -30,10 +30,52 @@ interface Mark extends JsonObject {
   id: number; until: Tick; x: number; y: number;
   /** For a boss: the whole steps of boss_kill_proc_every_share of its health it had lost at the last look. */
   steps: number;
+  /**
+   * As it stood at the end of the weapon's last tick: dead in the list (its death is seen at the next look),
+   * out where the far removal takes a body, a helper of a fight.
+   */
+  dead: boolean; far: boolean; helper: boolean;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.hp > 0;
-const bossSteps = (e: Enemy) => Math.floor((e.maxHp - Math.max(e.hp, 0)) / (num('boss_kill_proc_every_share') * e.maxHp));
+
+/**
+ * The whole steps of boss_kill_proc_every_share of its full health a boss has lost, counted by whole numbers.
+ * PICK (ENEMIES-bosses.md l.175; BALANCE-weapons.md l.112): the share is read as one part of a whole count of
+ * parts (the count is the nearest whole number to one over the share), and a step is passed when the health
+ * lost times that count reaches a whole multiple of the full health. Health lost over (share times full
+ * health) rounds twice, and at an exact step, the death among them, comes out one short for some healths.
+ */
+const bossSteps = (e: Enemy) => {
+  const parts = Math.round(1 / num('boss_kill_proc_every_share'));
+  return Math.floor(((e.maxHp - Math.max(e.hp, 0)) * parts) / e.maxHp);
+};
+
+/** Whether a body lies where the far removal takes it (BALANCE-feel.md l.400): past the view's edge by more than the margin. */
+function isFar(f: Fire, e: Enemy): boolean {
+  const view = f.state.view;
+  const dx = Math.abs(e.pos.x - view.x) - view.w / 2 - e.radius;
+  const dy = Math.abs(e.pos.y - view.y) - view.h / 2 - e.radius;
+  return Math.max(dx, dy) > num('despawn_far_margin_L');
+}
+
+/**
+ * Whether a cursed body that stood at the end of the weapon's last tick and has left the list since is read
+ * as dead.
+ * PICK (src/sim/contract/types.ts, Enemy.gone "died or was removed"; steps.ts: step 15 takes a gone body out
+ * of the list before the next step 7): the contract keeps no death across a tick, so a body that left
+ * between two looks is read by what the state still shows. It was removed, and does not burst, when no death
+ * was counted since the last look (stats.kills stands as it stood); when it lay where the far removal takes
+ * a body (BALANCE-feel.md l.400); when it was a helper and its boss died since (it faded, ENEMIES-bosses.md
+ * l.111: "no kill, no on-kill effect"). Otherwise it is read as dead.
+ */
+function leftDead(f: Fire, m: Mark): boolean {
+  if (f.state.stats.kills === ownNumber(f.own, 'kills', f.state.stats.kills)) return false;
+  if (m.far) return false;
+  const seen = ownNumber(f.own, 'seen', f.now);
+  if (m.helper && f.state.stats.bossKillTicks.some((t) => t >= seen)) return false;
+  return true;
+}
 
 /** One strike of a curse on a body: the hit, Rot, the curse's mark. */
 function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
@@ -56,6 +98,7 @@ function strike(f: Fire, t: Thread, e: Enemy, marks: Mark[]): void {
   marks.push({
     id: e.id, until: f.now + f.ctx.ticks(row(f, 'rot_s')), x: e.pos.x, y: e.pos.y,
     steps: quiet ? bossSteps(e) : old?.steps ?? before,
+    dead: false, far: false, helper: e.form === 'helper',
   });
 }
 
@@ -101,10 +144,9 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
     if (m.until <= f.now) {
       // Its Rot time ran out before it died: cursed no more.
     } else if (e === undefined) {
-      // PICK (src/sim/contract/types.ts l.368: `gone` is "died or was removed", and step 15 takes a gone body
-      // out of the list before the next step 7): a cursed body that has left the list since the last look is
-      // read as dead; one that is gone with health left was removed, and does not burst.
-      born = 1;
+      // It has left the list since the last look: dead if it lay dead in the list at the end of the weapon's
+      // last tick (step 15 took it out), else by leftDead's reading.
+      born = m.dead || leftDead(f, m) ? 1 : 0;
     } else if (e.form === 'boss') {
       // PICK (BALANCE-weapons.md l.112; ENEMIES-bosses.md l.175): a cursed boss bursts once for each whole
       // boss_kill_proc_every_share of its full health it has lost since the last look; its death is the
@@ -153,7 +195,16 @@ function tick(f: Fire): void {
   }
   for (const t of threads) if (t.left > 0 && f.now >= t.nextAt) advance(f, t, marks);
   f.own['threads'] = threads.filter((t) => t.left > 0) as Json;
+  // How each cursed body stands as the weapon leaves it, for the next look (leftDead).
+  for (const m of marks) {
+    const e = f.state.enemies.find((b) => b.id === m.id);
+    if (e === undefined) continue;
+    m.dead = e.gone && e.hp <= 0;
+    m.far = isFar(f, e);
+  }
   f.own['marks'] = marks as Json;
+  f.own['kills'] = f.state.stats.kills;
+  f.own['seen'] = f.now;
 }
 
 export const blightCurse: WeaponDef = { id: 'blight_curse', key: 'curse', prefix: 'w', tick };
