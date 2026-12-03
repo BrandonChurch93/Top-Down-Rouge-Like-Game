@@ -1612,18 +1612,26 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       break;
     }
   }
-  layTell(state, ctx, fight, boss, card, shape, tellS, strikeS);
+  layTell(state, ctx, fight, boss, card, shape, tellS, strikeS, attack === 'charge' || attack === 'twin');
 }
 
-/** A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given. */
-function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: Shape, tellS: number, strikeS: number): void {
+/**
+ * A tell begins: its mark is laid for the seconds of the tell, and the strike that follows it is as long as given.
+ * A run's lane (`printed`: the Breaker Charge, both runs of the Twin Charge) is kept on the hazard as its
+ * printed footprint, the contract's Hazard.mark, with the tick its tell began: over the strike the hazard's
+ * shape becomes the leading body, and the scene still holds the lane to paint ahead of the body and clear
+ * behind it (ENEMIES-animation.md l.113 "the lane behind it is cleared"). No rule reads the mark.
+ */
+function layTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, card: AttackTimes, shape: Shape, tellS: number, strikeS: number, printed = false): void {
   const own = bossOwn(fight);
-  const liveAt = state.clock.tick + ctx.ticks(tellS);
+  const tick = state.clock.tick;
+  const liveAt = tick + ctx.ticks(tellS);
   // A strike is at least one tick long.
   const endAt = liveAt + Math.max(1, ctx.ticks(strikeS));
   const hazard = addHazard(state, {
     ownerId: boss.id, owner: 'boss', attack: card.name, card: card.code, class: card.class, phase: 'tell', shape, liveAt, endAt, once: false,
     raw: rawOf(state, ctx, card.class), own: {},
+    ...(printed ? { tellAt: tick, mark: { kind: 'lane' as const, shape: { ...shape }, from: tick } } : {}),
   });
   own.hazard = hazard.id;
   own.phase = 'tell';
@@ -1688,7 +1696,7 @@ function secondRun(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
     own.until = state.clock.tick + ctx.ticks(card.recoveryS);
     return;
   }
-  layTell(state, ctx, fight, boss, card, lane, tellS, own.lane / kit.breaker.charge.paceLs);
+  layTell(state, ctx, fight, boss, card, lane, tellS, own.lane / kit.breaker.charge.paceLs, true);
 }
 
 /** The attack of a place of the loop begins (ENEMIES-bosses.md l.253 the Breaker; l.614 a giant). */
