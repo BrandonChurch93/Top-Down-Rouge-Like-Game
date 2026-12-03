@@ -304,7 +304,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         items.push({
           kind: 'text', rect, text: words, color: paint.color, sizePx: el.size * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
-          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
+          valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
         });
       }
