@@ -81,7 +81,7 @@ const WORN = 'tab_horse_cloth';
 /**
  * The composed moments that can show a view, the best first (research/round7/compose/list/SCREENS-menus.md,
  * outfitter). EQUIP is composed on the armour tab only, the achievement's task on the dyes' only, the lord's
- * lock for the upright phone only, and the worn look picked, under its Equipped pill, on the horse cloth's tab
+ * lock for the upright phone only (in the other windows the build's own, not approved), and the worn look picked, under its Equipped pill, on the horse cloth's tab
  * only (research/round7/compose/screens/outfitter.py, foot_bar: "P2C-45 (e): the Equipped pill at the bar's
  * trailing end", for the worn look of any tab): on a file of another tab the binder lays the view's tab on
  * the file's grid, and where a family has no file of the first moment the next one says as much as it has
@@ -93,11 +93,25 @@ export function momentsOf(view: OutfitView): string[] {
   if (form === 'worn') return [WORN];
   if (form === 'owned') return ['owned_equip'];
   if (form === 'deed') return ['grid_scrolled'];
-  if (form === 'lord') return ['locked_look_lord', 'locked_look'];
+  if (form === 'lord') return [LORD, LORD_BUILT, 'locked_look'];
   // The worn look's file has no line to say where a look is sold.
   return tab === WORN ? ['locked_look'] : [tab];
 }
-export const momentOf = (view: OutfitView): string => momentsOf(view)[0]!;
+const LORD = 'locked_look_lord';
+/**
+ * The build's moment of a look under a lord not beaten, in the windows the planning's list lays none for (not
+ * approved; pipeline/compose/moments/outfitter.py): the lord's line and the place's, as `locked_look_lord` says
+ * them on the upright phone. The file of `locked_look` holds one line: the lord, and not where.
+ */
+export const LORD_BUILT = `${LORD}_not_approved`;
+/**
+ * The moment of a view: the best of `momentsOf` that `moments`, the moments the screen holds in this window,
+ * has; with none given or none held, the best.
+ */
+export const momentOf = (view: OutfitView, moments: readonly string[] = []): string => {
+  const all = momentsOf(view);
+  return all.find((m) => moments.includes(m)) ?? all[0]!;
+};
 
 type Loose = LayoutElement & Record<string, unknown>;
 const TILE = 'tile ';

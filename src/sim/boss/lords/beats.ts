@@ -27,7 +27,7 @@
 // `hit` of `hazardEnded`: true where the mark was spent by a step that is not the lord's (the rider's step
 // spends a hazard that landed), which the frame finds at its next look, a tick after the hit (the rider's
 // step 10 runs after this module's step 6); false where the frame or the card ended it.
-// PICK (ENEMIES-lords.md l.43 "every tell and strike cancelled" at a Rise again; the event has one `hit`):
+// PICK (ENEMIES-lords.md l.43 "Clear every attack in flight and its mark" at a Rise again; the event has one `hit`):
 // at a Rise again's rest every mark ends as not hit, the one that felled him too: the rider's own step
 // spends his marks at his death, and `riderHit` has said the blow. To undo: drop `cancelled` in `sayMarks`.
 import type { AnyShape, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../../contract/index';

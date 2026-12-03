@@ -188,7 +188,7 @@ export function lordKit(data: SimData, land: number): LordKit {
  * A lord's health (BALANCE.md l.178, l.269): hp_lord times the shared scaling (a boss's share of the level's
  * and the land's growth, as the two built bosses take it) times the land's lord_hp_land_mult, with the lever
  * lord_land_step (BALANCE.md l.1022, off).
- * PICK (BALANCE.md l.269 "times the shared scaling"): the shared scaling is the bosses' own line of l.232,
+ * PICK (BALANCE.md l.269 "times the shared scaling"): the shared scaling is the bosses' own line of l.242,
  * 1 + boss_scaling_share x (growth - 1), with no slot factor and no stronger form: a lord has neither.
  */
 export function lordHealth(data: SimData, land: number, level: number): number {
@@ -233,7 +233,7 @@ export interface LordSection {
   /**
    * The one-time card a phase begins with, by code; null for a phase with none (l.40 "any phase-entry card is
    * used once and does not stand in for the loop's last card"; the Sovereign's "II: F3 once to set the rim,
-   * then F4, F2, F6", l.377).
+   * then F4, F2, F6", l.378).
    */
   entry: (string | null)[];
   fallback: string;

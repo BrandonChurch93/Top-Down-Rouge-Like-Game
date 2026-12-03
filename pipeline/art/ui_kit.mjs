@@ -12,8 +12,9 @@
 //
 // WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
 // screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
-// victory and defeat, the run's two ends, since KIT 5).
+// victory and defeat, the run's two ends, since KIT 5; pause since KIT 6).
 // And the names taken ahead of their screens (AHEAD): parts the layouts of screens outside that list name.
+// And the names the plan's part list builds a thing from that no carried layout names (BUILT): the knob.
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -26,8 +27,12 @@
 // `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
 // on its file), what the record says more of the part (`floor`, `floor_inset_pt`, `floor_fill`,
 // `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`;
-// the words of a fault stay in assets-src/ui-kit/kit.json), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
+// the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
+// picture, see WELLS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
+// And on every row with a `file`, `hold`: `run` or `menus`, when the picture is held (see HOLDS below); the same
+// word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
+// the record gives one original ship as one file; the second row says whose it is (`copy_of`).
 //
 // It reads no clock and no random number: the same sources give the same bytes.
 import { execFileSync } from 'node:child_process';
@@ -41,9 +46,10 @@ export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..')
  * The kit's screens. The three of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening),
  * and the run's two ends, Victory and Defeat (the lead's mail of 8:09 AM MT, Dec 3, 2026: Victory's head plate asked
  * `section.strip` in state `gold`, which a register cut for the three screens did not hold, so its dark word lay on
- * the iron strip. Defeat asks the same parts and the same state).
+ * the iron strip. Defeat asks the same parts and the same state). And Pause, by the lead's order of 8:46 AM MT,
+ * Dec 3, 2026 (KIT 6).
  */
-export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
+export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat', 'pause'];
 
 /**
  * Names taken ahead of their screens: parts the carried layouts of screens outside SCREENS name, laid in the
@@ -52,8 +58,79 @@ export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
  * of every grid (the lead's order of Dec 3, 2026, 8:56 AM MT, on the screens' painter's finding: a chosen
  * tile read like a locked one). The screens that ask each are read from the layouts, not typed.
  */
-export const AHEAD = ['well.art.chosen', 'well.art.locked'];
+export const AHEAD = [
+  'well.art.chosen', 'well.art.locked',
+  // KIT 6 rev 2 (the lead's order of Dec 3, 2026, 9:04 AM MT, step 2): the parts with no row, by G3's count of
+  // the elements that name them (its measure 7b2aa78d), worst first: the first twenty that have a painted file.
+  'tab', 'button.iconbox', 'plate.lesson.stud', 'plate.wallet', 'chip', 'header.bar', 'path.dash', 'button.dock',
+  'medallion.element', 'plaque.land', 'icon.turn_left', 'key.wide', 'bar.fill.gold', 'bar.groove.track',
+  'frame.page.rails.t1', 'node', 'plinth', 'cap.bumper', 'badge', 'plate.notice.stud',
+  // KIT 6 rev 3: the next twenty of the same list, in its order. `cap.trigger.wide` and `panel.gold` are held by
+  // the record as a proof's file (references/drafts/round-7/kit/proofs/), taken as its row names them by the
+  // lead's yes of Dec 3, 2026, 9:15 AM MT; their rows of the register say so (`proof`).
+  'banner.save', 'panel.parchment.ornament', 'cap.round', 'cap.trigger.wide', 'tag.new', 'panel.parchment.frame',
+  'plate.name.mount', 'panel.gold', 'plate.notice', 'button.warn', 'frame.page.corners.t2', 'button.second2',
+  'flourish.rule', 'plate.lesson', 'tooltip', 'tooltip.pointer', 'ring.medallion', 'card.frame.gold', 'field.text',
+  'banner.danger',
+  // KIT 6 rev 4: the last ten of the list. `scroll.thumb` and `scroll.track` are the two the record marks
+  // `turned`; the register carries the word (the lead's yes of Dec 3, 2026, 9:15 AM MT; kit/REQUESTS.md R61).
+  'base.knight', 'card.frame.evolved', 'seal.collar', 'scroll.thumb', 'scroll.track', 'button.disabled.run970',
+  'pill.dark.plain.h160', 'cap.small', 'button.danger.c.t1', 'button.danger',
+];
+/**
+ * Names taken for the painter that no carried layout names: a part the plan's part list builds a thing from
+ * (src/data/ui/kit_parts.json, `built_from_parts`: a row's `built_from` names its parts in code marks). KIT 6
+ * rev 4, `knob.round`: the knob of the Slider and of the Toggle (asked by the screens' painter, G3, by mail of
+ * Dec 3, 2026, 10:44 AM MT, with bar.groove.track; the lead's yes of 11:14 AM MT). The things it is built into
+ * are read from the list (the register's `built_into`), not typed.
+ */
+export const BUILT = ['knob.round'];
+export const BUILT_LIST = 'src/data/ui/kit_parts.json';
 export const LAYOUTS = 'src/ui/layouts';
+/**
+ * THE HOLD OF A PICTURE (the lead's ruling of Dec 3, 2026, 12:03 PM MT; the shape agreed by mail with the
+ * ledger's keeper, the sheets' painter and the screens' painter, 12:08 PM MT). Every picture of the kit has one
+ * of two words: `run`, it stays loaded while the page stands; `menus`, it is released while a land is loaded
+ * and loaded again when the menus stand, never held together with a land. The word is the FILE's: it stands on
+ * every row of the register that has that `file` and on the file's row of pack.json's `sheets` (the ledger
+ * reads it there). A track's well mask has its track's word.
+ * How a picture gets its word, worked out and not typed: `run` when a carried layout of a screen that can
+ * stand while a land is loaded names it, or it is built into a control (`built_into`); else `menus`.
+ * The screens that can stand while a land is loaded: every screen of the run half (HALVES.run, its `screens`),
+ * and the screens of the menus half listed in OVER_A_RUN, each with what lets it stand there: `by`, a cross
+ * reference of the run half's own list, or `app`, the app's road as the screens' agent stated it. The build
+ * fails on a cross reference of the data that no row of the list stands by, and on a name of the list the data
+ * does not hold. Where a row names `moments`, only those moments of the screen stand in a run.
+ * PICK (src/data/ui/screens_run.json l.13-19, `pause_settings`, "Settings opened from Pause"; the screens'
+ * agent, by mail of Dec 3, 2026, 12:07 PM MT, STATED from src/app/roads.ts l.108-115, SETTINGS_OPENS and
+ * NOT_IN_RUN): Settings, and from it Remap keys and Credits. Import and Delete take no press in a run.
+ * PICK (src/data/ui/screens_run.json l.21-28, `progress_cannot_be_saved`, "The banner 'Progress cannot be
+ * saved' over a run screen"; src/data/ui/screens_menus.json l.2120, the moment `cannot_save_banner`, "over
+ * Settings Display", and the moment `other_tab`, "over Settings"): those two moments of the save notices (the
+ * screens' painter's asking, 12:08 PM MT).
+ * PICK (src/data/ui/screens_run.json l.30-37, `mount_won`; the screens' agent, the same mail: "keep run ...
+ * the run's state stands under it", game-plan/GAME-PLAN-exact-rules.md l.172): Mount won.
+ * PICK (the screens' agent, the same mail, STATED from src/app/core.ts l.596-604: "Upgrades opened from
+ * Victory or Defeat ... and its two prompts buy_confirm and refund_confirm"): Upgrades, the refund prompt, and
+ * of the buy prompt the moments that stand over Upgrades (src/data/ui/screens_menus.json l.4556 and l.4620,
+ * `upgrade_rank` and `single_purchase`, "over Upgrades"; l.4643, `focus_trap`, names no opener and is taken
+ * with them, the safe side). Its other moments stand over the Store or the Loadout, which stand only after the
+ * run is left (the same mail).
+ * THE SAFE SIDE: a wrong `run` costs memory; a wrong `menus` is a picture released under a screen that stands.
+ */
+export const HOLDS = ['run', 'menus'];
+export const HALVES = { run: 'src/data/ui/screens_run.json', menus: 'src/data/ui/screens_menus.json' };
+const APP_ROAD = 'src/app/core.ts';
+export const OVER_A_RUN = [
+  { screen: 'settings', by: 'pause_settings' },
+  { screen: 'remap_keys', by: 'pause_settings' },
+  { screen: 'credits', by: 'pause_settings' },
+  { screen: 'save_notices', moments: ['cannot_save_banner', 'other_tab'], by: 'progress_cannot_be_saved' },
+  { screen: 'mount_won', by: 'mount_won' },
+  { screen: 'upgrades', app: APP_ROAD },
+  { screen: 'refund_confirm', app: APP_ROAD },
+  { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
+];
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
@@ -75,12 +152,93 @@ export const BINDS = 'binds.json';
 export const TAKES = 'takes';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
+/**
+ * The shapes of the wells (KIT 6 rev 4; asked by the screens' painter, G3, by mail of Dec 3, 2026, 11:00 AM MT:
+ * "for each track with a `well` ... a picture of the well's shape and one field on the track's row,
+ * `well_mask`. The picture has the track picture's own size ..., white and opaque where the well is, clear
+ * everywhere else"). The pictures and their index are made by assets-src/ui-kit/wells/make.py with the record's
+ * own measure and lie in that folder; this script ships each beside its track as kit/<name>.well.png, names it
+ * on the track's row and gives the row the mask's own bounds as `well` (where they are not the record's, the
+ * record's stay beside them as `well_record`).
+ */
+export const WELLS = 'wells/wells.json';
+export const WELL_FILE = (name) => `kit/${name}.well.png`;
 /** What a row of the register carries over from the record as it stands. */
-const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
+const CARRIED = ['turned', 'slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
-const BY_CODE = ['ramp', 'dashed'];
+const BY_CODE = ['ramp', 'dashed', 'glyph'];
+/** The compose tool: what it draws a ramp by where the record's row names no number (its `ramp_rows`). */
+export const COMPOSE = 'research/round7/compose/compose.py';
+/** What a ramp's gloss is drawn by: how strong (a share; 0 is no gloss), how high and where (shares of the fill's height). */
+export const GLOSS = ['gloss_strength', 'gloss_h', 'gloss_at'];
+/**
+ * The compose tool's own value of each of GLOSS for a ramp whose row names none, read from the tool's text and
+ * never typed here: every `e.get('<name>', <number>)` inside `def ramp_rows`. A name the function reads with two
+ * different numbers, or with none, is a fault (thrown): then the tool has no one value to carry.
+ * @param {string} text the compose tool's source
+ * @returns {{ values: Record<string, number>, lines: [number, number] }} `lines`: the function's first and last line, from 1
+ */
+export function glossOfTool(text) {
+  const all = text.split('\n');
+  const first = all.findIndex((l) => /^\s*def ramp_rows\(/.test(l));
+  if (first < 0) throw new Error(`${COMPOSE}: no ramp_rows`);
+  const indent = all[first].match(/^\s*/)[0].length;
+  let last = first + 1;
+  while (last < all.length && !(all[last].trim() !== '' && all[last].match(/^\s*/)[0].length <= indent)) last += 1;
+  while (all[last - 1].trim() === '') last -= 1;
+  const body = all.slice(first, last).join('\n');
+  const values = {};
+  for (const name of GLOSS) {
+    const found = [...body.matchAll(new RegExp(`\\.get\\('${name}', ([0-9.]+)\\)`, 'g'))].map((m) => Number(m[1]));
+    if (found.length === 0 || found.some((v) => v !== found[0] || !Number.isFinite(v))) throw new Error(`${COMPOSE}: ramp_rows gives ${name} no one value (${found.join(', ') || 'none'})`);
+    values[name] = found[0];
+  }
+  return { values, lines: [first + 1, last] };
+}
+/**
+ * Why a row drawn by code as a ramp cannot be drawn by a painter that types no number of the compose tool
+ * (the screens' reader, src/ui/kit-register.ts `codeFaultOf`): it gives `gloss_strength`, a share, and where
+ * that is above 0 `gloss_h` and `gloss_at`, shares too. Empty when the rows are whole.
+ * @param {Record<string, Record<string, unknown>>} byCode
+ */
+export function rampFaultsOf(byCode) {
+  const share = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= 1;
+  const faults = [];
+  for (const [name, row] of Object.entries(byCode)) {
+    if (row.kind !== 'ramp') continue;
+    if (!share(row.gloss_strength)) { faults.push(`${name}: a ramp with no gloss_strength (0: no gloss)`); continue; }
+    if (row.gloss_strength > 0) for (const f of GLOSS.slice(1)) if (!share(row[f])) faults.push(`${name}: a ramp with a gloss and no ${f}`);
+  }
+  return faults;
+}
+/**
+ * The compose tool's icons drawn by code (the lead's ruling of Dec 3, 2026, 9:21 AM MT: `icon.arrow` and
+ * `icon.plus` are not lacking; the record draws them by code, so they go under `by_code` with the record's
+ * numbers, as the bar fills do). The file: each glyph is the inside of an SVG the tool draws in a square box,
+ * strokes in the label's colour with round ends and round joins (research/round7/compose/compose.py,
+ * `icon_html`); the box's side is told by the file's own note, read here, never typed.
+ */
+export const GLYPHS = 'research/round7/compose/icons.json';
+const GLYPH_ENDS = { cap: 'round', join: 'round' };
+
+/** A glyph of the record as a row by code: its strokes (each path's `d` and width) and its box, from the record's own words. */
+function glyphRow(icons, name, sha) {
+  if (!name.startsWith('icon.')) return null;
+  const short = icons.aliases?.[name.slice('icon.'.length)] ?? name.slice('icon.'.length);
+  const glyph = icons.glyphs?.[short];
+  if (typeof glyph !== 'string') return null;
+  const box = /(\d+) by (\d+)/.exec(icons._note ?? '');
+  if (!box) throw new Error(`${GLYPHS}: its note tells no box ("N by N")`);
+  const strokes = [...glyph.matchAll(/<path d='([^']+)'([^>]*)\/>/g)].map(([, d, rest]) => {
+    const w = /stroke-width='([\d.]+)'/.exec(rest);
+    if (!w || !/fill='none'/.test(rest)) throw new Error(`${GLYPHS}: ${short} holds a path that is no plain stroke`);
+    return { d, width: Number(w[1]) };
+  });
+  if (strokes.length === 0 || strokes.length !== (glyph.match(/</g) ?? []).length) throw new Error(`${GLYPHS}: ${short} holds a shape that is no path`);
+  return { kind: 'glyph', by_code: true, box: [Number(box[1]), Number(box[2])], strokes, ...GLYPH_ENDS, ink: 'the label\'s colour', glyph, record: GLYPHS, record_sha256: sha, status: 'placeholder' };
+}
 
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
@@ -88,6 +246,9 @@ const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 
 /** The size of a PNG or a WebP, read from its header. */
+/** The size of a row's picture as its file lies: the record's `size`, turned back where the record says `turned`. */
+const own = (row) => (row.turned === true ? [row.size?.[1], row.size?.[0]] : [row.size?.[0], row.size?.[1]]);
+
 export function sizeOf(bytes, name = 'the picture') {
   const b = Buffer.from(bytes);
   if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
@@ -155,6 +316,9 @@ export function asksOf(root = ROOT) {
   // in every state a carried layout names, else the painter draws the part itself for that state and the
   // picture lies (an empty pip drawn filled; the lead's order of Dec 3, 2026, 9:04 AM MT, on G3's measure).
   // Such a state is added to the part's `states`, with the screens that ask it under `states_elsewhere`.
+  // And every icon of every carried layout (the lead's asking of Dec 3, 2026, 9:15 AM MT): where the register
+  // holds no row of an icon's name the composer lays its stand-in, a ring (src/ui/compose.ts, "every other icon
+  // is a ring until the kit's icons are cut"), and the ring stood on every screen outside the order.
   const ahead = new Set(AHEAD);
   const held = new Set(asks.keys());
   const elsewhere = (name, state, screen) => {
@@ -170,13 +334,22 @@ export function asksOf(root = ROOT) {
       const walk = (e) => {
         if (typeof e.part === 'string' && ahead.has(e.part)) add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
         else if (typeof e.part === 'string' && typeof e.state === 'string' && held.has(e.part)) elsewhere(e.part, e.state, screen);
-        if (typeof e.icon === 'string' && ahead.has(e.icon)) add(e.icon, 'icon', undefined, screen);
+        if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
         for (const c of e.children ?? []) walk(c);
       };
       for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
     }
   }
   for (const name of AHEAD) if (!asks.has(name)) throw new Error(`AHEAD names ${name}, which no carried layout asks`);
+  // The names the plan's part list builds a thing from (BUILT): no screen asks them; the things are read from the list.
+  const builds = BUILT.length ? readJson(join(root, BUILT_LIST)).built_from_parts ?? [] : [];
+  for (const name of BUILT) {
+    const into = builds.filter((b) => typeof b.built_from === 'string' && b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+    if (into.length === 0) throw new Error(`BUILT names ${name}, which ${BUILT_LIST} builds nothing from`);
+    const a = asks.get(name) ?? { name, what: 'part', states: [], screens: [] };
+    a.built_into = into;
+    asks.set(name, a);
+  }
   for (const a of asks.values()) a.states.sort();
   return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
 }
@@ -226,7 +399,25 @@ export function take(root = ROOT, rev = 'origin/main') {
   const rows = {};
   const files = new Map();
   for (const name of [...want].sort()) {
-    const { file, made: _made, ...row } = record[name];
+    const { file, made, ...row } = record[name];
+    // A row by code the record's own words call a proposal (the lead's pick of Dec 3, 2026, 11:14 AM MT, of
+    // bar.fill.gold: "the register takes the record's row as it stands ..., marked in the register as the
+    // record's proposal, not approved"): the words are carried whole, read and not typed.
+    if (BY_CODE.includes(row.kind) && typeof made === 'string' && made.includes('PROPOSAL')) row.proposal = made;
+    // A ramp whose row of the record names no number of its gloss (bar.fill.gold): the compose tool draws it by
+    // its own values (compose.py `ramp_rows`), and the screens' reader types none of them (src/ui/kit-register.ts
+    // `codeFaultOf`), so the row carries them, read from the tool's text, with the place they were read (`gloss_from`).
+    // PICK (the lead's order of Dec 3, 2026, 1:31 PM MT: "each number read from the record"): the record's row
+    // names a gloss colour and no strength, so the strength is the tool's, not 0: that is the gloss the composed
+    // pictures were drawn with. Easy to undo: a `gloss_strength` in the record's row is taken as it stands.
+    if (row.kind === 'ramp') {
+      const named = GLOSS.filter((f) => row[f] === undefined && (f === GLOSS[0] || (row[GLOSS[0]] ?? 1) > 0));
+      if (named.length > 0) {
+        const tool = glossOfTool(recordFile(root, rev, COMPOSE).toString('utf8'));
+        for (const f of named) row[f] = tool.values[f];
+        row.gloss_from = { file: COMPOSE, blob: execFileSync('git', ['rev-parse', `${rev}:${COMPOSE}`], { cwd: root }).toString().trim(), lines: tool.lines, names: named, what: 'the compose tool\'s own value for a ramp whose row of the record names none' };
+      }
+    }
     if (row.states) row.states = sorted(Object.fromEntries(Object.entries(row.states).filter(([, to]) => want.has(to))));
     if (typeof file === 'string') {
       // The record names its files by the path of the machine it was made on; the repo's path begins at `references/`.
@@ -269,6 +460,14 @@ export function take(root = ROOT, rev = 'origin/main') {
     row.sha256 = sha256(bytes);
     rows[bound] = row;
   }
+  // The icons the record has no row for and no bind holds: the compose tool's own glyph of that name, by code.
+  const iconsBytes = recordFile(root, rev, GLYPHS);
+  const icons = JSON.parse(iconsBytes.toString('utf8'));
+  for (const a of asks.values()) {
+    if (a.what !== 'icon' || rows[a.name] || record[a.name]) continue;
+    const row = glyphRow(icons, a.name, sha256(iconsBytes));
+    if (row) rows[a.name] = row;
+  }
   const face = recordFile(root, rev, FACE.from), licence = recordFile(root, rev, FACE.licence);
   const name = (p) => p.slice(p.lastIndexOf('/') + 1);
   files.set(`fonts/${name(FACE.from)}`, face);
@@ -285,7 +484,73 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
-  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, files: files.size };
+  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, glyphs: Object.values(rows).filter((r) => r.kind === 'glyph').length, files: files.size };
+}
+
+/**
+ * The hold of every picture of the register's rows (see HOLDS): the file to its word, and the screens that
+ * name each file. A file no layout names and no control is built from is of the menus (the lead's ruling of
+ * Dec 3, 2026, 12:03 PM MT, on node.open).
+ * @returns {{ holds: Map<string, string>, askedBy: Map<string, string[]>, faults: string[] }}
+ */
+export function holdsOf(root, parts) {
+  const faults = [];
+  const run = readJson(join(root, HALVES.run));
+  const menus = readJson(join(root, HALVES.menus));
+  const runScreens = new Set(run.screens.map((s) => s.id));
+  const menuScreens = new Map(menus.screens.map((s) => [s.id, s]));
+  const crosses = (run.cross_references ?? []).map((x) => x.id);
+  for (const id of crosses) if (!OVER_A_RUN.some((o) => o.by === id)) faults.push(`${HALVES.run} holds the cross reference ${id}, which no row of OVER_A_RUN stands by: say which screens of the menus half it lets stand in a run`);
+  /** screen to its moments that can stand in a run; null, every moment. */
+  const over = new Map();
+  for (const { screen, moments, by } of OVER_A_RUN) {
+    if (by !== undefined && !crosses.includes(by)) faults.push(`OVER_A_RUN names the cross reference ${by}, which ${HALVES.run} does not hold`);
+    const s = menuScreens.get(screen);
+    if (!s) { faults.push(`OVER_A_RUN names the screen ${screen}, which ${HALVES.menus} does not hold`); continue; }
+    for (const m of moments ?? []) if (!(s.moments ?? []).some((x) => x.id === m)) faults.push(`OVER_A_RUN names the moment ${m} of ${screen}, which ${HALVES.menus} does not hold`);
+    over.set(screen, moments ?? null);
+  }
+  const askedBy = new Map();
+  const inRun = new Set();
+  const folders = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  for (const screen of folders) {
+    if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`the layouts' folder ${screen} is a screen of neither half of the data`); continue; }
+    const dir = join(root, LAYOUTS, screen);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const layout = readJson(join(dir, f));
+      // The moment of a layout: its file's name before its shape (the layout's own `shape`).
+      const stem = f.slice(0, -'.json'.length);
+      const at = typeof layout.shape === 'string' ? stem.lastIndexOf(`_${layout.shape}`) : -1;
+      const moment = at > 0 ? stem.slice(0, at) : stem;
+      const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
+      const walk = (e) => {
+        for (const [name, state] of [[e.part, e.state], [e.icon, undefined]]) {
+          if (typeof name !== 'string' || !parts[name]) continue;
+          const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
+          const row = to && parts[to] ? parts[to] : parts[name];
+          for (const file of [row.file, row.well_mask]) {
+            if (!file) continue;
+            const list = askedBy.get(file) ?? [];
+            if (!list.includes(screen)) list.push(screen);
+            askedBy.set(file, list);
+            if (stands) inRun.add(file);
+          }
+        }
+        for (const c of e.children ?? []) walk(c);
+      };
+      for (const e of layout.elements ?? []) walk(e);
+    }
+  }
+  const holds = new Map();
+  for (const row of Object.values(parts)) {
+    const built = (row.built_into ?? []).length > 0;
+    for (const file of [row.file, row.well_mask]) {
+      if (!file) continue;
+      if (built || inRun.has(file)) holds.set(file, HOLDS[0]);
+      else if (!holds.has(file)) holds.set(file, HOLDS[1]);
+    }
+  }
+  return { holds, askedBy, faults };
 }
 
 /**
@@ -303,19 +568,50 @@ export function build(root = ROOT) {
   const byCode = {};
   const lacking = [];
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
+  const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
+  /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
+  const ownerOf = new Map();
+  for (const name of Object.keys(kit.rows).sort()) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
+  /** The shipped masks: path to the track's name. */
+  const wellFiles = new Map();
+
+  /** The mask of a track's well: shipped once, held to its index and to the track's picture it was read on. */
+  const wellOf = (name) => {
+    const w = wells[name];
+    const row = kit.rows[name];
+    if (!w) return null;
+    const from = `${SRC}/${w.file}`;
+    const out = WELL_FILE(name);
+    if (!existsSync(join(root, from))) { faults.push(`${name}: the picture of its well ${from} is not there (run ${SRC}/wells/make.py)`); return null; }
+    const bytes = readFileSync(join(root, from));
+    if (sha256(bytes) !== w.sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${WELLS} holds (sha256)`);
+    if (w.of !== row.original || w.of_sha256 !== row.sha256) faults.push(`${name}: ${from} was read on another picture than the track's (${SRC}/${WELLS}: run ${SRC}/wells/make.py)`);
+    if (JSON.stringify(w.record_well) !== JSON.stringify(row.well)) faults.push(`${name}: ${SRC}/${WELLS} holds another well of the record than kit.json (run ${SRC}/wells/make.py)`);
+    const size = sizeOf(bytes, from);
+    const said = own(row);
+    if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, its track ${said.join(' x ')}`);
+    files.set(out, bytes);
+    wellFiles.set(out, name);
+    return { file: out, well: w.well, record: w.record_well };
+  };
 
   /** The picture of a row: copied once, its header's size held to the record's. */
   const picture = (name) => {
     const row = kit.rows[name];
     const from = `${SRC}/${row.original}`;
-    const out = `kit/${name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
+    // Two rows the record gives one and the same original are one picture: it ships once, under the first of
+    // their names, and the other row says `copy_of` (the lead's ruling of Dec 3, 2026, 12:03 PM MT; a picture
+    // shipped twice is held twice). Each row keeps its own kind and numbers.
+    const owner = ownerOf.get(row.original) ?? name;
+    const out = `kit/${owner}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
     if (!files.has(out)) {
       const path = join(root, from);
       if (!existsSync(path)) { faults.push(`${name}: its original ${from} is not there (run --take)`); return null; }
       const bytes = readFileSync(path);
       if (sha256(bytes) !== row.sha256) faults.push(`${name}: ${from} is not the file kit.json holds (sha256)`);
       const size = sizeOf(bytes, from);
-      if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
+      const said = own(row);
+      if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${said.join(' x ')}${row.turned ? ' (its size, turned back)' : ''}`);
       files.set(out, bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
@@ -325,7 +621,7 @@ export function build(root = ROOT) {
         originals[`${SRC}/${row.take}`] = row.take_sha256;
       } else originals[from] = row.sha256;
     }
-    return { file: out, from: row.take ? `${SRC}/${row.take}` : from };
+    return { file: out, from: row.take ? `${SRC}/${row.take}` : from, ...(owner !== name ? { owner } : {}) };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -337,12 +633,28 @@ export function build(root = ROOT) {
     if (kind === 'plate' && !Array.isArray(row.caps)) return { why: 'a plate with no caps in the record' };
     const pic = picture(name);
     if (!pic) return { why: 'its original is not there' };
-    const out = { file: pic.file, size: row.size, frame: { x: 0, y: 0, w: row.size[0], h: row.size[1] }, kind };
+    // `size` and `frame` are the picture's own, as the file lies. A row the record marks `turned` is a picture
+    // painted upright that the record measured lying down: its `size` there is after a quarter turn, and its
+    // caps lie along the picture's height (the first at the top, the second at the bottom). The register says
+    // `turned` and gives the file's own box; the painter lays it (kit/REQUESTS.md R61).
+    const [w, h] = own(row);
+    const out = { file: pic.file, size: [w, h], frame: { x: 0, y: 0, w, h }, kind };
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
     if (row.kind !== kind) out.kit_kind = row.kind;
+    const mask = wellOf(name);
+    if (mask) {
+      out.well = mask.well;
+      if (JSON.stringify(mask.well) !== JSON.stringify(mask.record)) out.well_record = mask.record;
+      out.well_mask = mask.file;
+    }
+    // A row whose file the record holds outside the kit's parts (references/kit/parts/): a draft's or a proof's
+    // file, not a part's. The row says so by the record's path, so that Brandon's list can name it (the lead's
+    // word of Dec 3, 2026, 9:15 AM MT).
+    if (typeof row.source === 'string' && !row.source.startsWith(KIT_FILES)) out.not_a_part = row.source;
     out.from = pic.from;
+    if (pic.owner) out.copy_of = pic.owner;
     return { row: out };
   };
 
@@ -350,7 +662,9 @@ export function build(root = ROOT) {
     if (parts[name] || byCode[name]) return true;
     const row = kit.rows[name];
     if (!row) return false;
-    if (BY_CODE.includes(row.kind)) { const { status: _s, by_code: _b, ...rest } = row; byCode[name] = rest; return true; }
+    // A row by code: the record's numbers. Where the record calls the row a proposal the row keeps the record's
+    // words (`proposal`) and the record's own word of how far it is judged (`status`).
+    if (BY_CODE.includes(row.kind)) { const { status, by_code: _b, ...rest } = row; byCode[name] = typeof rest.proposal === 'string' ? { ...rest, status } : rest; return true; }
     if (typeof row.copy_of === 'string') {
       // The same picture in another colour: one file, the colour given by the code (`ink`).
       const base = kit.rows[row.copy_of];
@@ -417,7 +731,15 @@ export function build(root = ROOT) {
   }
 
   const asked = (name) => asks.get(name)?.screens;
-  for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; }
+  for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; const into = asks.get(name)?.built_into; if (into) row.built_into = into; }
+  // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
+  for (const row of Object.values(parts)) if (typeof row.copy_of === 'string' && !parts[row.copy_of]) delete row.copy_of;
+  // The hold of every picture, on every row of it (see HOLDS).
+  const held = holdsOf(root, parts);
+  faults.push(...held.faults);
+  for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
+  // A ramp by code gives every number of its gloss: the screens' reader types none.
+  faults.push(...rampFaultsOf(byCode));
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
@@ -444,7 +766,7 @@ export function build(root = ROOT) {
   const texts = {};
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
-    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes) });
+    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
     if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
     const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path);
     if (font) {
@@ -459,8 +781,11 @@ export function build(root = ROOT) {
     // holds the bytes.
     const licence = licences.get(path);
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
+    // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
+    const track = wellFiles.get(path);
+    if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
-    const [w, h] = kit.rows[name].size;
+    const [w, h] = own(kit.rows[name]);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
@@ -481,8 +806,7 @@ export function build(root = ROOT) {
 const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
 
 /** --check: what lies in public/assets/ui/ against what the sources give now. The faults by name; none when whole. */
-export function check(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function check(root = ROOT, out = join(root, OUT), made = build(root)) {
   const faults = [...made.faults];
   const have = walk(out);
   for (const [path, bytes] of made.files) {
@@ -494,8 +818,7 @@ export function check(root = ROOT, out = join(root, OUT)) {
 }
 
 /** Write public/assets/ui/ whole: what was there and is no longer made goes. */
-export function write(root = ROOT, out = join(root, OUT)) {
-  const made = build(root);
+export function write(root = ROOT, out = join(root, OUT), made = build(root)) {
   if (made.faults.length) return made;
   rmSync(out, { recursive: true, force: true });
   for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
@@ -520,7 +843,7 @@ function main(argv) {
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
-    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound} of ${RECORD}, ${t.bound} bound by ${BINDS}) and ${t.files} files into ${SRC}/`);
+    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound - t.glyphs} of ${RECORD}, ${t.bound} bound by ${BINDS}, ${t.glyphs} glyphs by code of ${GLYPHS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));

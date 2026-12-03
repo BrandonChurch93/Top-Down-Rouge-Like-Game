@@ -14,7 +14,7 @@ import type { LordKit, LordSection } from './numbers';
 export const VANE_LAND = 1;
 
 /**
- * V3 Pike Wall (l.83 to l.91): two pike rows on one broken diameter, a gap at the ring's middle. The tips
+ * V3 Pike Wall (l.83 to l.92): two pike rows on one broken diameter, a gap at the ring's middle. The tips
  * hurt once, at the card's named instant; then the pikes stand until the recovery ends.
  */
 function pikeWall(code: string, heading: string): LordCard {
@@ -39,7 +39,7 @@ function pikeWall(code: string, heading: string): LordCard {
       const ring = c.fight.ring!;
       const of = c.ctx.ticks(strikeS);
       // PICK (l.85 "Draw a broken diameter across the gate-to-back axis, leaving a 2.1 L gap at the center";
-      // l.89 "use the clean middle if crossing the yard to punish Vane"): the diameter crosses the gate line
+      // l.91 "use the clean middle if crossing the yard to punish Vane"): the diameter crosses the gate line
       // at right angles at the ring's middle, so that the wall parts the gate's half, where he resets, from
       // the back's, and its gap lies on the gate line. Each row runs from half the gap out to the rim.
       for (const side of [-1, 1]) {
@@ -58,7 +58,7 @@ function pikeWall(code: string, heading: string): LordCard {
         return;
       }
       if (c.own.props.some((p) => p.card === code)) return;
-      // "Upright pikes block but do not hurt" and "the pikes sink before the next tell" (l.87, l.90): the
+      // "Upright pikes block but do not hurt" and "the pikes sink before the next tell" (l.88, l.89): the
       // rows stand as props to the recovery's end, laid with the field as barriers (frame.ts, standProp;
       // contract 3, S1), and say their two moments (V3: 'propsRise' here; 'propsSink' wherever they are taken
       // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
@@ -82,8 +82,8 @@ export function vane(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
     // "Two base Battering Rammers, cap two ... Post-call rest" (l.57), from the data's view of his fight.
     helpers: lordHelpers(ctx.data, section.land),
     cards: {
-      // PICK (V1 l.65 "A bright edge sweeps through the fill in the blade's direction" names no direction;
-      // V5 l.110 "sweeps in the opposite direction to V1"): V1's blade crosses with the state's growing
+      // PICK (V1 l.64 "A bright edge sweeps through the fill in the blade's direction" names no direction;
+      // V5 l.108 "sweeps in the opposite direction to V1"): V1's blade crosses with the state's growing
       // angle, clockwise on the screen, and V5's against it.
       V1: sweepCard('V1', h['V1']!, 1),
       V2: thrustCard('V2', h['V2']!),
