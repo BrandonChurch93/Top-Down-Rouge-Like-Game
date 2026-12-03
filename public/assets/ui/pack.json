@@ -1070,8 +1070,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 129155,
-      "sha256": "e8e60d5eedcd0c1de34f16aefe9c9185b7e888174fc7bc67b091deec84e87ca3"
+      "bytes": 129240,
+      "sha256": "10434e2a75ed284eecad2b9bb6371842c637f96ca9c1a887e4c658f23c96947a"
     },
     {
       "file": "kit/ring.medallion.png",
