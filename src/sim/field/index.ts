@@ -5,13 +5,12 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data. Another module is reached only through ctx.modules.
-import { enemyById, stepSeconds, takeId } from '../contract/index';
-import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, RunPhase, State, Vec } from '../contract/index';
+import { PICKUP_KINDS, enemyById, stepSeconds, takeId } from '../contract/index';
+import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObject, PickupKind, RunPhase, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
-import type { ClearedSolid } from './solids';
 import { borderInside, gatesOf, nearestOnBorder, wallGap, wallsOf } from './maps';
 import type { Gate, Walls } from './maps';
 
@@ -208,8 +207,18 @@ function placeCoin(state: State, ctx: Ctx, pos: Vec, gold: number, line: string)
   coins.push({ id: takeId(state, 'coin'), pos: freePlace(state, ctx, pos, 0), gold, line });
 }
 
+/**
+ * A pickup kind of the plan (the contract's PICKUP_KINDS, Contract 3, S4) from a word kept in the state or
+ * given by another module: the state keeps a word, and a word that is no kind of the plan is an error said
+ * aloud, never a pickup that does nothing.
+ */
+function pickupKind(word: string): PickupKind {
+  if (!(PICKUP_KINDS as readonly string[]).includes(word)) throw new Error(`"${word}" is no pickup kind of the plan (${PICKUP_KINDS.join(', ')})`);
+  return word as PickupKind;
+}
+
 /** The cap of a pickup kind on the field, if the data holds one (food_field_cap, horn_field_cap ...). */
-function pickupCap(ctx: Ctx, kind: string): number | null {
+function pickupCap(ctx: Ctx, kind: PickupKind): number | null {
   const name = `${kind}_field_cap`;
   return name in ctx.data.tables.settings ? ctx.data.number(name as SettingName) : null;
 }
@@ -229,7 +238,7 @@ function foodCount(state: State): number {
  * The tactical items of a kind on the field, reserved and loose (BALANCE-build.md l.123 to l.125, "reserved+loose"):
  * the loose pickups, the props that hold one and the marked carriers.
  */
-export function tacticalCount(state: State, kind: string): number {
+export function tacticalCount(state: State, kind: PickupKind): number {
   const own = ownOf(state);
   let n = 0;
   for (const p of state.field.pickups) if (p.kind === kind) n++;
@@ -243,14 +252,14 @@ export function tacticalCount(state: State, kind: string): number {
  * the pickup of a reservation made at a spawn: its place under the cap was taken then and it always falls
  * ("transfer the same reservation to the loose pickup", l.132).
  */
-function placePickup(state: State, ctx: Ctx, pos: Vec, kind: string, amount: number, reserved = false): boolean {
+function placePickup(state: State, ctx: Ctx, pos: Vec, kind: PickupKind, amount: number, reserved = false): boolean {
   const cap = pickupCap(ctx, kind);
   if (cap !== null && !reserved && (kind === PICKUP.food ? loosePickups(state, kind) : tacticalCount(state, kind)) >= cap) return false;
   state.field.pickups.push({ id: takeId(state, 'pickup'), pos: freePlace(state, ctx, pos, 0), kind, amount });
   return true;
 }
 
-function loosePickups(state: State, kind: string): number {
+function loosePickups(state: State, kind: PickupKind): number {
   let n = 0;
   for (const p of state.field.pickups) if (p.kind === kind) n++;
   return n;
@@ -260,7 +269,7 @@ function loosePickups(state: State, kind: string): number {
 // The tactical items: the Rallying Horn, the Powder Keg, the Stillwater Phial
 
 /** The kind word of a tactical item of the plan's drop_chances: its short word ("Horn", "Keg", "Phial"). */
-function tacticalKind(word: string): string {
+function tacticalKind(word: string): PickupKind {
   const kind = word.toLowerCase();
   if (kind !== PICKUP.horn && kind !== PICKUP.keg && kind !== PICKUP.phial) throw new Error(`The plan's drop_chances name "${word}", which is no tactical item of the field`);
   return kind;
@@ -270,7 +279,7 @@ function tacticalKind(word: string): string {
  * Reserve a tactical item of a kind at a spawn. A roll that lands on a kind at its field limit loses only
  * the new reservation: nothing loose is removed and nothing is rolled again (BALANCE-build.md l.132).
  */
-function reserveTactical(state: State, ctx: Ctx, kind: string, into: Record<string, string>, id: number): void {
+function reserveTactical(state: State, ctx: Ctx, kind: PickupKind, into: Record<string, string>, id: number): void {
   const cap = pickupCap(ctx, kind);
   if (cap !== null && tacticalCount(state, kind) >= cap) return;
   into[String(id)] = kind;
@@ -492,14 +501,14 @@ function breakProp(state: State, ctx: Ctx, index: number): void {
     // Its reserved tactical item, as rolled at its spawn, falls with the gold (BALANCE-build.md l.130, l.132).
     const item = own.propItem[String(prop.id)];
     delete own.propItem[String(prop.id)];
-    if (item !== undefined) placePickup(state, ctx, prop.pos, item, 0, true);
+    if (item !== undefined) placePickup(state, ctx, prop.pos, pickupKind(item), 0, true);
   }
 }
 
 // ---------------------------------------------------------------------------------------------------
 // The pickups' effects
 
-function usePickup(state: State, ctx: Ctx, kind: string, amount: number, at: Vec): void {
+function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at: Vec): void {
   if (kind === PICKUP.food) {
     // food_heal of missing health, not a share (BALANCE-build.md l.122).
     ctx.modules.rider.heal(state, ctx, amount, PICKUP.food);
@@ -646,14 +655,8 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
   return false;
 }
 
-/** The field as it is built: CONTRACT 2's three calls of the solids are optional on a field and are here. */
-type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace'>> & {
-  /**
-   * Addendum 009 (kit/addenda/009-a-lords-ring.md, rule 2; the lead's second mail of Dec 3, 2026): whoever
-   * locks a lord's ring calls it at the lock with the ring's centre and its outer edge's radius. A stand-in
-   * of the field's until the contract's FieldModule carries it as clearSolids?.
-   */
-  clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[];
+/** The field as it is built: CONTRACT 2's three calls of the solids and Contract 3's clearSolids (addendum 009) are optional on a field and are here. */
+type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace' | 'clearSolids'>> & {
   /**
    * The walls of the run's level by the clear ground inside them, or null on an Open Field (./maps.ts). A
    * stand-in of the field's until the contract carries the bounds (the ask L1 of CONTRACT 3).
@@ -806,7 +809,7 @@ export const field: BuiltField = {
       if (taken.length > 0) {
         f.pickups = f.pickups.filter((p) => distSq(p.pos, at) > touchSq);
         for (const p of taken) {
-          usePickup(state, ctx, p.kind, p.amount, p.pos);
+          usePickup(state, ctx, pickupKind(p.kind), p.amount, p.pos);
           ctx.emit({ type: 'pickupCollected', kind: p.kind, amount: p.amount, pos: { x: p.pos.x, y: p.pos.y } });
         }
       }
@@ -869,7 +872,7 @@ export const field: BuiltField = {
     const tactic = own.carriers[String(from.id)];
     if (tactic !== undefined) {
       delete own.carriers[String(from.id)];
-      if (credit) placePickup(state, ctx, from.pos, tactic, 0, true);
+      if (credit) placePickup(state, ctx, from.pos, pickupKind(tactic), 0, true);
     }
     if (from.form === 'helper' || from.form === 'giant' || from.form === 'boss') return;
     // Exact-rules F2, ruling O14: at a field clearing only a body on screen leaves its gem and its carried
@@ -886,7 +889,7 @@ export const field: BuiltField = {
   place(state, ctx, thing: GroundThing) {
     if (thing.kind === 'gem') placeGem(state, ctx, thing.pos, thing.xp);
     else if (thing.kind === 'coin') placeCoin(state, ctx, thing.pos, thing.gold, thing.line);
-    else placePickup(state, ctx, thing.pos, thing.pickup, thing.amount);
+    else placePickup(state, ctx, thing.pos, pickupKind(thing.pickup), thing.amount);
   },
 
   /** For any module: credit raw land-1 gold at once to a gold line of the plan. */

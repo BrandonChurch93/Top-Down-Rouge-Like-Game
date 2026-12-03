@@ -5,7 +5,7 @@
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
 import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
-import type { Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, Solid, State, Vec } from '../contract/index';
+import type { Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { exp, hypot, pow, powInt } from '../../core/math';
@@ -140,7 +140,8 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
  *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
  *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
- *    offset (state.boss.own.ringShownOff: the shown spot's offset for this tick, from the knight's place
+ *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
+ *    spot's offset for this tick, from the knight's place
  *    while the ring is not locked, from the locked centre once it is; the boss builder's mail of
  *    Dec 3, 2026, 1:58 AM MT), and the rectangle stands on that sum, not on the rules' ring (fight.ring
  *    is the wall's spot). The boss writes the same sum as own.ringShown for the scene, so the camera
@@ -213,8 +214,11 @@ function camera(state: State, ctx: Ctx, rides = true): void {
       onXTo = fit.fitsX ? 1 : ringShare;
       onYTo = fit.fitsY ? 1 : ringShare;
     }
-    // The shown spot, as the boss's glide has it for this tick.
-    const off = placeOf(fight?.own.ringShownOff);
+    // The shown spot, as the boss's glide has it for this tick: the fight's own field (Contract 3, B12:
+    // BossFight.ringShownOff), and where the fight has none yet, the key of the boss's own part that held
+    // it before the contract did (its owner moves it from fight.own to the fight; README, "What each
+    // owner fills"). The field stands over the key.
+    const off = fight?.ringShownOff ?? placeOf(fight?.own.ringShownOff);
     cam.ax = (ring.locked ? ring.x : r.pos.x) + (off !== null ? off.x : 0);
     cam.ay = (ring.locked ? ring.y : r.pos.y) + (off !== null ? off.y : 0);
   }
@@ -993,13 +997,6 @@ function standingWay(state: State, ctx: Ctx, body: Enemy, from: Vec, forced: 1 |
   return out;
 }
 
-/**
- * The way out from under a body (shoveWay): a unit, the way of the first step; the place his circle is
- * first clear of the body; the length of the way in L. Asked of the contract as RiderModule.shoveWay and
- * ShoveWay (the mapper's R12); until it carries them, the type stands here.
- */
-export interface ShoveWay { x: number; y: number; at: Vec; far: number }
-
 /** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
 function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
   followMaxHp(state);
@@ -1093,20 +1090,11 @@ function holdInRing(state: State, ctx: Ctx): boolean {
  * The solids near a place of his, in id order (CONTRACT 2). Where the field has the call, by its solidsNear:
  * a pure function of the level's seed and the place, so he meets every solid wherever the view stands.
  * Where it has none (a stub), by the state's list as it stands (solidsOf), which is empty until a field
- * fills it. Either way a solid that was cleared is not among them.
+ * fills it. Either way a solid that a lord's ring cleared is not among them (kit/addenda/009-a-lords-ring.md,
+ * rule 2): the field's solidsNear gives none such, and the contract's solidsOf leaves them out (Contract 3).
  */
 function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
-  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state).filter(blocks);
-}
-
-/**
- * A solid that a lord's ring cleared stops no body (kit/addenda/009-a-lords-ring.md, rule 2): the list
- * keeps it for its picture, with the tick it was cleared. The field's solidsNear gives none such; the
- * contract's reader of the list is to leave them out (the lead's mail of Dec 3, 2026, 3:06 AM MT), and
- * until it does they are left out here.
- */
-function blocks(s: Solid): boolean {
-  return (s as { clearedAt?: number }).clearedAt === undefined;
+  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
 }
 
 /**
@@ -1249,23 +1237,11 @@ function holdBySolids(state: State, ctx: Ctx): void {
   r.vel.y = 0;
 }
 
-/** The sources of a rise: the bought Revive's charge, and the extra try of version 1.1 (STORES.md l.620). */
-export type RiseSource = 'revive' | 'extraTry';
-
 /**
- * The names of the rise that the contract does not carry yet (asked as CONTRACT 3, item 7, Dec 3, 2026,
- * 12:32 AM MT): state.run.extraTryUsed (the plan's extra_try_used, STORES.md l.184) and state.stats.rises
- * (every rise of the run, by either source: the Unbroken Oath, STORES.md l.631). A stand-in on the
- * rider's side until the contract has them: read and written here alone, set at the rider's init.
+ * The rider as he is built: the contract's two optional calls of his (shoveWay, R12; rise, item 7 of
+ * CONTRACT 3) are here.
  */
-function awaited(state: State): { run: { extraTryUsed: boolean }; stats: { rises: number } } {
-  return state as unknown as { run: { extraTryUsed: boolean }; stats: { rises: number } };
-}
-
-export const rider: RiderModule & {
-  shoveWay(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null;
-  rise(state: State, ctx: Ctx, source: RiseSource): void;
-} = {
+export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'>> = {
   /**
    * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
    * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
@@ -1295,9 +1271,8 @@ export const rider: RiderModule & {
     r.safetyUntil = 0;
     r.contactUntil = 0;
     // STORES.md l.184: "The run save carries extra_try_used from day one, false when the Ride starts."
-    const waits = awaited(state);
-    waits.run.extraTryUsed = false;
-    waits.stats.rises = 0;
+    state.run.extraTryUsed = false;
+    state.stats.rises = 0;
     // The start's ranks reach the rider through build.derived, which the weapons module makes from the
     // start's permanent ranks in its own init, after this one (MODULE_NAMES). PICK (src/sim/contract/README.md,
     // "rider.maxHp follows maxHp"): the rider does not work the stat order a second time; he starts on the
@@ -1483,10 +1458,9 @@ export const rider: RiderModule & {
   rise(state, ctx, source) {
     const r = state.rider;
     followMaxHp(state);
-    const waits = awaited(state);
     if (source === 'revive') r.reviveLeft -= 1;
-    else waits.run.extraTryUsed = true;
-    waits.stats.rises += 1;
+    else state.run.extraTryUsed = true;
+    state.stats.rises += 1;
     r.hp = r.maxHp * ctx.data.number('revive_health');
     // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
     // him during the safety.
@@ -1503,9 +1477,8 @@ export const rider: RiderModule & {
     // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
     ownOf(state).riseTick = state.clock.tick;
     r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
-    // The event carries its source (asked of CONTRACT 3, item 7; until the contract's event has the field
-    // it is added here).
-    ctx.emit({ type: 'revived', source } as { type: 'revived' });
+    // The event carries its source (CONTRACT 3, item 7).
+    ctx.emit({ type: 'revived', source });
   },
 
   /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */

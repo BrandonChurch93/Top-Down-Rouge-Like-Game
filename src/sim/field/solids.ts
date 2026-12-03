@@ -188,13 +188,6 @@ function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: numbe
 // ---------------------------------------------------------------------------------------------------
 // The solids a lord's ring cleared (kit/addenda/009-a-lords-ring.md)
 
-/**
- * A solid as the list carries it once it is cleared: the world tick of the clearing. A stand-in of the
- * field's until the contract's Solid has the field (asked of the contract on Dec 3, 2026, 3:05 AM MT; the
- * lead's second mail on addendum 009).
- */
-export type ClearedSolid = Solid & { clearedAt?: number };
-
 const NONE_CLEARED: Readonly<Record<string, number>> = Object.freeze({});
 
 /**
@@ -219,10 +212,10 @@ function clearedOf(state: State): Readonly<Record<string, number>> {
  * The solids' places are made from the seed on every tick and are not kept, so a mark on a list entry
  * alone would be gone by the next tick: the clearing is kept here and laid on what is made.
  */
-export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[] {
+export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[] {
   const own = state.field.own as { cleared?: Record<string, number> };
   if (own.cleared === undefined) own.cleared = {};
-  const out: ClearedSolid[] = [];
+  const out: Solid[] = [];
   for (const s of solidsOfCells(state, ctx, x - r, y - r, x + r, y + r)) {
     if (own.cleared[s.id] !== undefined || !(solidGap(s.shape, x, y, 0) < r)) continue;
     own.cleared[s.id] = state.clock.tick;
@@ -256,7 +249,7 @@ export function solidsWindow(state: State, ctx: Ctx): void {
   const v = state.view;
   const far = cellSide(ctx);
   const cleared = clearedOf(state);
-  const list: ClearedSolid[] = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
+  const list: Solid[] = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
   for (const s of list) {
     const at = cleared[s.id];
     if (at !== undefined) s.clearedAt = at;
