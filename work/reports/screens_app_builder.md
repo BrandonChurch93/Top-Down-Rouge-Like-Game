@@ -2,6 +2,63 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## CARRY 7 for t33: main c406e7bc, G3's painter of R58 and G2's view_victory copies merged; a stroked icon lays no ring; a dim part the kit has is told whole; a bar's fill lies in its track's well and names its track; VIEW VICTORY wears the seal. Dec 3, 2026, 11:38 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It is CARRY 6 f44de1ea with the commits below, up to 85a1dc33, then two merges that add words alone and this report. 4319ae48 merges main c406e7bc: over 85a1dc33 it adds `kit/addenda/013-the-rear-hoof-point.md`, `kit/addenda/014-the-hierarchs-standard.md` and a change of `kit/addenda/README.md` (nothing of the screens in either addendum, read). 2b4d5d7f merges G2's 95925efaf (VICTORY SEAL 1): over 85a1dc33 it adds G2's report `work/reports/screens_helper_2.md` alone; all of G2's code in 95925efaf stood in 85a1dc33 already (a57b3289 and 36a74691). MEASURED: `git diff --name-status 85a1dc33 HEAD` before this commit lists those 4 files and no other; `rg` finds no test, tool or source file that reads `kit/addenda` or `work/reports` (comments and two reasons in `src/data/provenance/views.json` name an addendum). So the whole `npm test` below was run on 85a1dc33 and NOT on this sha; the quick list, tsc, the build and hostcheck were run again on this sha's tree and stand under their own heading.
+
+### What it holds (first-parent line over f44de1ea)
+
+- fb53b703 merge of G3's 0ca0a25cf: the painter's side of R58 (`src/ui/beside.ts`), `STROKED_ICONS`, the states of the styles, a part turned, flip (R65), the glyph rows (R66), a bar's fill by its ramp (R68).
+- 382b536d `src/ui/compose.ts`: an icon alone that is stroked (`STROKED_ICONS`) or cut lays no stand-in ring; a part in a dim state is told at full alpha where the kit has its picture (the painter lays the state's own filter, so it is not dimmed twice). `tests/ui/compose-icon.test.ts` MEASURED: 114 stroked icons lay no ring, 9,141 others still do; 833 dim-state parts whole where cut.
+- 917a519a `src/ui/compose.ts`, `src/app/game.ts`: compose option `well(piece, rect)`, given by the page as `wellOf(kit.register, piece, rect)`. A fill with `well: true` lies in the well of its track's picture, its `amount` over the well's width (SCHEMA.md l.544). `tests/ui/compose-well.test.ts` MEASURED: 1,218 drawn fills in the carried files; 1,159 in the well of bar.boss.track, bar.health.track or bar.xp.track; 59 as before (bar.groove.track has no well in the register); with no pack in the tree nothing moves.
+- a57b3289 merge of G2's f71b60c8f (its f4aa943a5: 12 files `view_victory_not_approved` under pipeline/compose, and `main_menu.momentOf(view, moments)`).
+- f4cc800e CARRY 7: the 12 carried under CARRY.json `build`; the road's row of main_menu hands `where.moments`. `tests/app/view-victory.test.ts` (4 windows): with a presentation owed the road shows `main_menu/view_victory_not_approved`, VIEW VICTORY is live, its icon is a row of the register; the planning's file names a path that is no row.
+- 1f6bfb60 `src/ui/compose.ts`: a fill's item carries `well: { piece, rect }`, its track's piece and the rect the track is drawn in (G3's ask of 10:55, for the painter that cuts a fill to the well's shape); it moves with a list that scrolls. The same test MEASURED: 138 carried files with a bar and a list that scrolls, the bar laid again as the list's first row; 187 bars moved with their list, each fill telling its track's rect before and after. With the line that moves `well.rect` taken out the test fails (tried, put back).
+- 2806eb22, 0cd5c87b, 36a74691, 85a1dc33: merges of main 34a176cf (T31's 2b954df4 and kit landing 32), G3's e33139057 and then 01574aa02 (the well's shape in the painter, the rows in one ink, `tests/ui/paint-fill-rows.test.ts`), G2's 1a8ce8cb.
+
+### What the 12 drew before, and draw now (the lead's ask of 10:41)
+
+- MEASURED by eye on stills of the built page (`node tests/app/page-check.mjs stills bound only=main_menu/view_victory`, the four windows): before, the planning's file drew VIEW VICTORY with a plain ring in the button's dark ink where the seal belongs (the stand-in of an icon with no picture). This corrects my line of 10:35 below, which said "the seal's stand-in" without having looked. Now (`only=main_menu/view_victory_not_approved`) the button wears the kit's red seal.
+- MEASURED: each of the 12 copies differs from the planning's file of the same window and text size in 2 leaves, the icon (`seal` for the path) and the `screen` name. The planning's 12 are carried byte for byte (`carry-layouts --check`: 0 differ).
+
+### The three faults of the lead's mails of 11:02 and 11:14 (answered by mail between 11:21 and 11:22 AM MT by the clock; the mail's heading says 11:23, written without reading the clock, my fault; no file changed)
+
+Method: the record's own proof `research/round7/compose/gallery/<screen>/<moment>_<window>.webp` (read by `git show`) against a still of the build's page of the same carried file (`page-check.mjs stills only=level_up/hand_standard`, `only=hud/hud_wave`, tree 85a1dc33's content), same size; a script counts pixels by threshold. Upright phone 1179 px wide, 3 px a pt.
+
+- Pause nearly black on Level up: the record's. Mean brightness in the Pause's box, of 255: record 15.8, build 12.1 (upright phone); 12.1 and 11.0 (computer). The file lays Pause with `state: dimmed` before the dim layer.
+- The health number at the stud: the record's whole. MEASURED on rows y 272, 277 and 282 of the proof and of the page's still (hud_wave and level_up/hand_standard, upright phone): the stud's first lit column is x 518 in all four pictures; the number's fill ends at x 507 in the proof (its dark outline to 509) and at x 508 on the page. My mail of 11:21 said the stud stood at 524 in the proof and 519 on the page and called that the build's: WRONG, a colour threshold of my script; G3 measured row 277 (its mail of 11:33 by its heading), I re-read the rows and corrected it to the lead at 11:27. The one thing of the build's there: the page draws no outline round the numerals where the record draws the treatment `outline` (`textPaint` in `src/ui/compose.ts` tells a colour only).
+- Level up's third card, last row: the record's. Ink ends at y 1994, the frame's dark line begins at 2004 in the proof; 1989 and 2003 on the page. `level_up/hand_standard_upright_phone.json`, `Whetstone foot 1`, box [144, 94, 169, 26.5], two lines, card 128.5 high.
+
+### MEASURED on 85a1dc33
+
+- `npm test` (whole, `nice -n 15`, alone), 11:21 to 11:38 AM MT: 614 files passed, 0 failed; 9,255 passed, 45 skipped, 15 todo (9,315 in all); 1,001.82 s; exit 0.
+- Quick list (the six folders, engine-math, no-clock): 177 files passed; 2,186 passed, 4 skipped, 1 todo.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist 3,183 files, 79,227,077 bytes.
+- `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 912 layouts, 18,799,414 bytes, 156 the build's own, 0 missing, 0 differ.
+- Before the merges of main, on f4cc800e: `npm test` whole, 10:52 to 11:08 AM MT: 593 files passed, 0 failed; 8,952 passed, 45 skipped, 14 todo; 966.50 s; exit 0.
+
+### MEASURED on this sha's tree (2b4d5d7f with this report; read at 11:41 AM MT)
+
+- Quick list (the six folders, engine-math, no-clock): 177 files passed, 0 failed; 2,186 passed, 4 skipped, 1 todo; 134.16 s; exit 0.
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist 3,183 files, 79,227,077 bytes (the same count and bytes as on 85a1dc33).
+- `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 912 layouts, 18,799,414 bytes, 156 the build's own, 0 missing, 0 differ.
+- The whole `npm test` was NOT run on this sha (4 files of words over 85a1dc33, see Rev above); the trial judges.
+
+### PICKS (1 new by the lead, 3 standing)
+
+- New, the lead's (10:41): the build's copy of `view_victory` is shown in the planning's place (`src/ui/binders/main_menu.ts` `VICTORY_BUILT`, G2's; `src/app/roads.ts`, `src/ui/layouts/CARRY.json`, mine). Undone by taking the moment out of CARRY.json.
+- Standing in `src/ui/compose.ts`: DEAD_PLATE; half alpha as a dim state's grey, now only where the kit lacks the part's picture; the gap of an icon beside words defaults to `rules.label_inset_pt`.
+
+### NOT DONE
+
+- A fill is the well's bounding rect until the kit gives a track a `well_mask` (G3's painter reads it; no row has one). SEEN on the wide `hud_wave` still: at the pointed left tip of bar.xp.track the fill's corners lie over the rim's point and the gold stud, about 3 px at 1920 wide. G3 (11:19): mostly the register's `well` left of 9 where the floor begins at column 30; asked of the kit's painter.
+- The layers of a treatment (the outline of the HUD's numerals, the base and edge of cream, gold and their kin: 8 treatments) are not drawn; the page's words are flat. G3's pick (11:33): one field on the text item, `treatment`, the name of the styles.json row; the painter lays the layers. Owed by me next rev, with a test.
+- 15 icon names beside words have no picture and no strokes and stay a ring in their ink (G3's count: 1,677 words): the kit's.
+- Addendum 012 rules 4 and 9: built and tested on a local branch over DV22 0012a75e, not pushed; they come the hour DV22 is on main. MEASURED today: the commit picks clean onto 85a1dc33 with DV22 merged (local, `carry-layouts --check` 948 layouts, 0 differ; tsc 0); its tests not run there yet.
+- Carried over, unchanged: the reveal's tap-anywhere skip and sounds; Resume and Abandon (ROAD 6); the lord's CONTINUE; setFlashing; take over in two real tabs; O352 to O355; remapped keys not saved; the chevron's stand-in; H4 in `resumeSim`; contrast not re-measured after ROOM 1.
+
 ## CARRY 6 for t33: an icon beside words and a mirrored part reach the painter; the page frame is cut, not squeezed, and held by a test; the Store, the Stable and their kin carried. Dec 3, 2026, 10:35 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2b 145d421c with the commits below, up to 3007e3ae; this commit adds the report alone.
