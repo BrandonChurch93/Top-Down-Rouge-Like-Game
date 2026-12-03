@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 8:30 AM MT, Dec 3: the look through the door on WORLD 5 86378726 (the lead's order of 7:21 AM MT); no rev of the game's files
+## 8:25 AM MT, Dec 3: the look through the door on WORLD 5 86378726 (the lead's order of 7:21 AM MT); no rev of the game's files
 
 Q1 mailed WORLD 5 at 8:22 AM MT (agent/world-sheets 86378726, tested tree a126f7e6; it holds FLOOR 5 rev 3 2b426cd7 on main 7fcf9876). Looked at in a thrown-away worktree of that rev, with Q1's own tool and nothing of mine in it: `node src/world/sheets/dev/painted.mjs --what "look <window>" --door --at 120 --window <window> --out /tmp/w5look` for `wide` and `phoneUpright` (the app's `install`, the door's `enter` of the run's level LA1.1, a run of the real rules ridden by the dev rider, seed 20261202, tick 7200; no committed replay; Chromium 159.0.8154.6 on SwiftShader). `proof_door.py` lays each still beside the approved LA1 scaled to the window's pixels a L.
 
