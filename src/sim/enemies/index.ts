@@ -203,18 +203,41 @@ interface Book {
   stage: Enemy[];
   claims: Enemy[];
   starts: Map<string, { tick: number; id: number }>;
+  /**
+   * The lesson's beat: its role while the beat runs ('' else), true once its first tell was seen (the
+   * director's note), and the bodies of that role, elites apart, that hold a place.
+   */
+  beat: string;
+  told: boolean;
+  held: number;
 }
+
+/**
+ * True for a body the lesson's beat is about: of the beat's new role and no elite ("A timed elite still
+ * arrives but cannot steal that first tell place", ENEMIES-behaviours.md l.646).
+ */
+const ofLesson = (b: Book, e: Enemy): boolean => b.beat !== '' && e.role === b.beat && !isElite(e);
 
 let book: Book | null = null;
 
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
-  const b: Book = { budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map() };
+  // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
+  // Cut-in's lesson cap: the contract names no field for it): its end, its role, its first tell.
+  const bag = state.director.own;
+  const until = bag['lessonUntil'];
+  const role = bag['lessonRole'];
+  const beat = typeof until === 'number' && tick < until && typeof role === 'string' ? role : '';
+  const b: Book = {
+    budget: warningBudget(state.meta.level.land), gap: ctx.ticks(startGapS()), used: 0, stage: [], claims: [], starts: new Map(),
+    beat, told: bag['lessonTold'] !== undefined, held: 0,
+  };
   for (const o of state.enemies) {
     if (o.owner !== 'enemies' || o.gone) continue;
     const ai = aiOf(o);
     if (ai.place !== undefined) {
       if (ai.off !== 1) b.used += 1;
+      if (ofLesson(b, o)) b.held += 1;
     } else if (ai.ask !== undefined && ai.ask >= tick - 1) b.claims.push(o);
     if (isElite(o) && byStage(o)) b.stage.push(o);
     if (ai.began !== undefined) {
@@ -249,6 +272,17 @@ function placesUsed(b: Book, but: Enemy): number {
  *    the next free place, never steals an active one": a claim is a refusal of the tick before or of this
  *    one; an elite's is better than an ordinary body's, then the one whose run of refusals began first, then
  *    the lower id, which is the earlier arrival.
+ *  - The lesson's beat before both (l.38, "Give the first clear lesson tell its reserved place; otherwise
+ *    prioritize an announced elite ..."; l.646, "The 18 s `lesson_beat_s` reserves the new role's first
+ *    display and at most one active warning of that new role, with a familiar Swarmer as its only companion.
+ *    A timed elite still arrives but cannot steal that first tell place"): while the beat runs, a body of the
+ *    new role starts no card while another of that role holds a place; and until the first tell of that role
+ *    was seen, one of the land's places is kept from every other body, an elite too, and a body of the new
+ *    role takes it before every claim that waits. A place in use is never taken back.
+ *    PICK (l.646, "the new role's first display and at most one active warning of that new role"): the place
+ *    is kept until the role's first tell of the beat was seen under way (the director's note), and not for the
+ *    whole beat; after it the role is held to one warning and the others to the plain count. To undo: `reserve`
+ *    below without `!b.told`.
  */
 function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
   const ai = aiOf(e);
@@ -266,13 +300,16 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean
       if (began !== undefined && tick < began + gap) return false;
     }
   }
+  const mine = ofLesson(b, e);
+  if (mine && b.held > 0) return false;
+  const reserve = b.beat !== '' && !b.told && b.held === 0;
   const counted = SWITCHES.unmarkedStrikeTakesPlace || !unmarked;
   const waiting = ai.ask !== undefined && ai.ask >= tick - 1;
   const since = waiting ? ai.since! : tick;
   if (counted) {
-    const free = b.budget - placesUsed(b, e);
+    const free = b.budget - placesUsed(b, e) - (reserve && !mine ? 1 : 0);
     let better = 0;
-    if (free > 0) {
+    if (free > 0 && !(reserve && mine)) {
       const elite = isElite(e);
       for (const o of b.claims) {
         const other = aiOf(o);
@@ -294,6 +331,7 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean
   ai.place = tick;
   ai.began = tick;
   if (!counted) ai.off = 1;
+  if (mine) b.held += 1;
   b.starts.set(e.role, { tick, id: e.id });
   return true;
 }
@@ -301,6 +339,7 @@ function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean
 function freePlace(e: Enemy): void {
   const ai = aiOf(e);
   if (book && ai.place !== undefined && ai.off !== 1) book.used -= 1;
+  if (book && ai.place !== undefined && ofLesson(book, e)) book.held -= 1;
   delete ai.place;
   delete ai.off;
 }
