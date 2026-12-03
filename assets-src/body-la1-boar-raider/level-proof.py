@@ -135,8 +135,8 @@ def main():
             rows.append(row)
         strips = []
         for s in ('hook', 'snap', 'walk', 'rest'):
-            a = Image.open(os.path.join(OUT, f'strip-{window}-{s}-1x.png')).convert('RGBA')
-            b = Image.open(os.path.join(OUT, f'strip-{window}-{s}-4x.png')).convert('RGBA')
+            a = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-1x.png')).convert('RGBA')
+            b = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-4x.png')).convert('RGBA')
             strips += [a, b]
         W = max([r.width for r in rows] + [s.width + PAD * 2 for s in strips])
         H = sum(r.height for r in rows) + sum(s.height + PAD for s in strips) + PAD
