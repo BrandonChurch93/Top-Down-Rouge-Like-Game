@@ -33,9 +33,8 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - The land table's other overrides of the kit's cards (l.147 to l.155) are the role's kit by land, a view
-//   of the data by land (asked of J2 on Dec 3, 2026, who asks the data agent). The puddles' life alone is
-//   handed here, through the seam `patchLifeS`, because the cooling hangs on it.
+// - Nothing of the land table's Overrides: the Rider's four rows (l.152 to l.155) write one, the puddles'
+//   life (l.152 `tithe_rider.r1_patch_life_s`), and it is handed here through the seam `patchLifeS`.
 // - `tithe_rider.greed_coins` and `tithe_rider.greed_window_s` (l.159 "at least three ... within 2.0 s"): two
 //   numbers the card writes with no name, asked of the data agent on Dec 3, 2026 (laid for its DV16). While
 //   the data holds none of a name the Rider never turns.
