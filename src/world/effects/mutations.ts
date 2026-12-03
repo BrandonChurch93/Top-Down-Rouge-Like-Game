@@ -276,16 +276,24 @@ export function stormSparks(book: FrameBook, settings: SettingsOf): WorldPainter
 export const WINGS = {
   /** The colour the blade's light is laid in: the gold of the holy line (the level's ring and the pickup's glint of fx-rings are of this gold). A colour, not a number of the game. */
   tint: 0xffdc82,
+  /**
+   * A wing is light before paint: the upper one lies over the knight (a shape is listed over the bodies and
+   * the knight, src/contracts/world.ts), and paint at the blade's own share veiled him in the real level.
+   */
+  body: 0.2,
+  glow: 0.85,
 } as const;
 
 /**
  * The holy line's wings (Wings of Light: a box out from each flank, across the facing, mutation.ts l.423 to
  * l.432). The item is a box: x, y its middle, x2, y2 the middle of its far short side, size its half width.
  * `cut`: the Greatsword's painter over ONE arc of the data (`wingArcDeg`), laid in gold (index.ts). A wing is
- * two cuts back to back: each a crescent whose chord is the box's long middle line, from the knight to the
- * far end, one bulging to each side, the two mirrored so that both sweep from the knight outward and both
- * flares meet on the far end; a feather of light a side. The chord and the arc give the radius; with the
- * plan's numbers the feather lies inside the box (tests/world/effects/mutations.test.ts holds it).
+ * two cuts back to back: each a crescent whose chord lies on the box's long middle line, one bulging to each
+ * side, the two mirrored so that both sweep outward and both flares meet on the far end; a feather of light
+ * a side. The chord begins at the knight's flank (`riderBodyL` out from his place along the box: "out from
+ * the flank", mutation.ts l.430; the rules' box begins in his middle, where a feather would lie on him) and
+ * ends on the box's far end. The chord and the arc give the radius; with the plan's numbers the feather lies
+ * inside the box (tests/world/effects/flashes.test.ts holds it).
  */
 export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
   return (item, sink): void => {
@@ -298,12 +306,16 @@ export function wingsOf(cut: WorldPainter, facts: MutationFacts): WorldPainter {
     const halfLong = Math.hypot(hx, hy);
     if (!(halfLong > 0)) return;
     const ux = hx / halfLong, uy = hy / halfLong;
-    const radius = halfLong / Math.sin(half), back = radius * Math.cos(half);
+    // the chord: from the flank to the far end
+    const flank = Math.min(Math.max(facts.riderBodyL ?? 0, 0), halfLong);
+    const halfChord = halfLong - flank / 2;
+    const mx = item.x + (ux * flank) / 2, my = item.y + (uy * flank) / 2;
+    const radius = halfChord / Math.sin(half), back = radius * Math.cos(half);
     // the side one crescent bulges to: the long way turned a quarter against the clock (y down)
     const nx = uy, ny = -ux;
     const turn = Math.atan2(ny, nx);
-    cut({ ...item, shape: 'sector', x: item.x - nx * back, y: item.y - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, sink);
-    cut({ ...item, shape: 'sector', x: item.x + nx * back, y: item.y + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, sink);
+    cut({ ...item, shape: 'sector', x: mx - nx * back, y: my - ny * back, size: radius, arc: half, angle: turn, facing: 1, t }, sink);
+    cut({ ...item, shape: 'sector', x: mx + nx * back, y: my + ny * back, size: radius, arc: half, angle: turn + Math.PI, facing: -1, t }, sink);
   };
 }
 
@@ -318,6 +330,12 @@ export const PUFF = {
   /** At a death: the strike in the middle is laid at the most as large as the pack holds it, from this share of that. */
   most: 1,
   strikeFrom: 0.6,
+  /**
+   * A circle whose middle is within this share of its radius of the knight's shown place is his own puff: no
+   * strike on him. (A puff is laid at his place on one tick and listed on where it lay while he rides on, so
+   * the two places are not one after that tick.)
+   */
+  own: 0.3,
 } as const;
 
 /**
@@ -326,7 +344,7 @@ export const PUFF = {
  * the circle's middle; size = its radius; x2, y2 = the knight's shown place (kit/REQUESTS.md R48); t = the
  * share of the shown life. `radiusL`: the radius the smoke's rim was painted for (the Censer's part.json).
  * The smoke's ring is thrown out to the rules' radius in the blight's green and thins to nothing. Where the
- * circle is not the knight's own (a death's), the Blight Curse's strike is laid in its middle: the rot
+ * circle is not the knight's own (a death's; `PUFF.own`), the Blight Curse's strike is laid in its middle: the rot
  * bursts from the body. A puff is a flash of a few ticks and no ground effect that stays: the cap of
  * game-plan/BALANCE-weapons.md l.1211 is not read here (a PICK, said in work/reports).
  */
@@ -344,7 +362,7 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const rot = shareOf(Number(item.id) || 0, 0) * TURN;
     sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, alpha * PUFF.body, smoke.ax, smoke.ay, false);
     sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, -smoke.wL * k, smoke.hL * k, -rot, PUFF.tint, alpha * PUFF.glow, smoke.ax, smoke.ay, true);
-    if (item.x2 === item.x && item.y2 === item.y) return;
+    if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
     const strike = book(`${CURSE_PART}/strike`);
     if (!strike || !(strike.wL > 0)) return;
     const s = Math.min(PUFF.most, (2 * item.size) / strike.wL) * (PUFF.strikeFrom + (1 - PUFF.strikeFrom) * out);
@@ -364,6 +382,8 @@ export interface MutationFacts {
   flashLifeTicks: number;
   /** The arc, in degrees, of the Greatsword's piece a wing is laid from (index.ts: the least arc of the data, `w_greatsword_arc_deg`); absent: no wing. */
   wingArcDeg?: number;
+  /** The radius of the rider's body (`rider_body_radius_L`): a wing's feather begins this far from his place; absent: in his middle. */
+  riderBodyL?: number;
 }
 
 /** The share of a one-tick shape's shown life at this picture, or -1 where it is over or cannot be told. */

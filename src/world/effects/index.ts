@@ -264,9 +264,9 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
     gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
     wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
     sparks: (s) => stormSparks(book, s),
-    wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint),
+    wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
     puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING)),
-  }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg() });
+  }, effects, { flashLifeTicks: sunderLifeTicks(), wingArcDeg: wingArcDeg(), riderBodyL: settingNumber(RINGS_PART_SETTING) });
 }
 
 /**

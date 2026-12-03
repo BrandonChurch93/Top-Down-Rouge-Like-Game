@@ -43,6 +43,7 @@ const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
 /** The weapons the page's own rider takes where a hand offers one, the first named first (another ride than without: the still says so). */
 const want = typeof a.want === 'string' ? a.want.split(',') : [];
 const pulseAt = typeof a.pulse === 'string' ? Number(a.pulse) : 0;
+const flash = typeof a.flash === 'string' ? a.flash.split(',') : [];
 /** --weave 13000: from that tick the page's rider weaves across his own way (dev.ts, weave): another ride from then on, said in the facts. */
 const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
@@ -287,6 +288,23 @@ try {
       await w.context.close();
     }
   }
+  if (typeof a.read === 'string') {
+    // --read 600,13800,30: rides the wide window's run and writes, every 30 ticks, what the ground effects' painters lay (dev.ts, groundLaid) into <out>/ground.json
+    const [from, to, step] = a.read.split(',').map(Number);
+    const w = await open(names[0]);
+    const samples = [];
+    let last = { end: 'reached', tick: from };
+    for (let t = from; t <= to && last.end === 'reached'; t += step) {
+      const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); window.effectsDev.show(0); return { g, laid: window.effectsDev.groundLaid() }; }, [t]);
+      last = got.g;
+      if (got.g.end === 'reached') samples.push(got.laid);
+    }
+    const got = await w.page.evaluate(() => window.effectsDev.shapes());
+    const file = `${OUT}/ground.json`;
+    writeFileSync(at(file), JSON.stringify({ seed, want, from, to, step, endedAt: last.tick, end: last.end, build: got.build, mutation: got.mutation, samples }));
+    console.log(`effects still: ${file}: ${samples.length} pictures read, one every ${step} ticks, to tick ${last.tick} (${last.end}); carried: ${got.build.map((b) => `${b.weapon} ${b.form} ${b.rank}`).join(', ')}; the mount: ${Object.entries(got.mutation).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+    await w.context.close();
+  }
   if (typeof a.find === 'string') {
     const [from, to] = a.find.split(',').map(Number);
     for (const name of names) {
@@ -349,7 +367,10 @@ try {
         // --pulse 14880: at that tick the page shows the scene the steel line's pulse (dev.ts, pulseHere): said in the still's facts
         if (pulseAt > 0 && !pulsed && pulseAt <= t) {
           await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [pulseAt]);
-          pulsed = { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
+          // --flash storm,holy,blight,spread,curse,return: the shapes the page shows the scene at the tick of --pulse in place of the steel line's pulse (dev.ts, flashHere)
+          pulsed = flash.length
+            ? { tick: pulseAt, laid: await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [flash]), by: 'the dev page, into a copy of the list of shapes: not of a ride' }
+            : { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
         }
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });

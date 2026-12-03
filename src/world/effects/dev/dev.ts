@@ -249,6 +249,36 @@ const effectsDev = {
     scene.tick({ ...st, shapes: [...(st.shapes ?? []), pulse] } as unknown as State, []);
     return r;
   },
+  /**
+   * For a still of a shape no ride of the page lays (the storm line's sparks, the holy line's wings, the
+   * blight line's puff and spread, the Blight Curse's thread and its return): the scene is shown the shapes
+   * the rules would lay now, in a copy of the list, for this tick, with the data's numbers and no growth of
+   * the mount's power; the state of the rules is not written (as `pulseHere`). A thread runs from the knight
+   * to the nearest body, a return and a spread lie on that body. Answers what was laid.
+   */
+  flashHere(whats: string[]): { what: string; weapon: string; shape: unknown }[] {
+    const st = need().state;
+    const now = st.clock.tick;
+    const at = st.rider.pos;
+    const near = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0).sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y))[0]?.pos ?? { x: at.x + 1, y: at.y };
+    const laid: { what: string; weapon: string; shape: unknown }[] = [];
+    const lay = (what: string, weapon: string, shape: unknown): void => { laid.push({ what, weapon, shape }); };
+    for (const what of whats) {
+      if (what === 'storm') lay(what, 'mutation_storm', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_storm_static_charge')[2] ?? 0 });
+      if (what === 'holy') {
+        const [, reach, wide] = settingNumbers('mutation_holy_wings_of_light');
+        const long = settingNumber('rider_body_radius_L') + (reach ?? 0);
+        for (const side of [1, -1]) lay(what, 'mutation_holy', { kind: 'box', x: at.x, y: at.y + (side * long) / 2, hx: 0, hy: (side * long) / 2, w: (wide ?? 0) / 2 });
+      }
+      if (what === 'blight') lay(what, 'mutation_blight', { kind: 'circle', x: at.x, y: at.y, r: settingNumbers('mutation_blight_plague_hide')[1] ?? 0 });
+      if (what === 'spread') lay(what, 'mutation_blight', { kind: 'circle', x: near.x, y: near.y, r: settingNumbers('mutation_blight_blightborn')[1] ?? 0 });
+      if (what === 'curse') lay(what, 'blight_curse', { kind: 'capsule', x0: at.x, y0: at.y, x1: near.x, y1: near.y, r: 0 });
+      if (what === 'return') lay(what, 'blight_curse', { kind: 'capsule', x0: near.x, y0: near.y, x1: near.x, y1: near.y, r: 0 });
+    }
+    const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: 'base', from: now, until: now, phase: 'live', shape: l.shape }));
+    scene.tick({ ...st, shapes: [...(st.shapes ?? []), ...shapes] } as unknown as State, []);
+    return laid;
+  },
   /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
   /**
@@ -305,6 +335,31 @@ const effectsDev = {
       out.most = Math.max(out.most, g);
       out.wholeMost = Math.max(out.wholeMost, w);
       if (w > cap + 1e-9) { out.sharedPlaces++; out.mostAtShared = Math.max(out.mostAtShared, g); }
+    }
+    return out;
+  },
+  /**
+   * MEASURED for the ground's cap (game-plan/BALANCE-weapons.md l.1211; the lead's Q2 of Dec 3, 2026, 9:51 AM
+   * MT): what the painters of this folder lay for the ground effects of the picture last shown, kind by
+   * kind, into a sink that only keeps what is laid: the Censer's smoke, the fire line's trail, and the
+   * Fireball's blast (the plan's "Fireball scorch": the rules lay no scorch, the blast's dying ring of flame
+   * is the nearest thing a painter of this folder draws). The model's own list, read only, in its order;
+   * places in L. The opacity is read from these and the pack's own pictures by assets-src/fx-trail/ground_read.py.
+   */
+  groundLaid(): { tick: number; rider: { x: number; y: number }; listed: Record<string, number>; laid: { kind: string; frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number }[] } {
+    const st = need().state;
+    const kinds: Record<string, string> = { censer: 'smoke', [MUTATION_FIRE]: 'trail', fireball: 'blast' };
+    const lines = new Map([...weaponLines(frameInfo), ...mutationLines(frameInfo)].map((l) => [l.look, l.painter]));
+    const out = { tick: st.clock.tick, rider: { x: st.rider.pos.x, y: st.rider.pos.y }, listed: {} as Record<string, number>, laid: [] as { kind: string; frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number }[] };
+    let kind = '';
+    const sink = { now: st.clock.tick, add: () => undefined, picture: (frame: string, x: number, y: number, sx: number, sy: number, rot: number, _t: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { out.laid.push({ kind, frame, x, y, sx, sy, rot, alpha, add: add === true, ax: ax ?? 0.5, ay: ay ?? 0.5 }); } } as unknown as WorldSink;
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== 'shape' || !(it.look in kinds)) continue;
+      kind = kinds[it.look]!;
+      // a blast in its tell is the ball in the air, no thing of the ground
+      if (kind === 'blast' && it.state === 'tell' && it.endAt === undefined) continue;
+      out.listed[kind] = (out.listed[kind] ?? 0) + 1;
+      lines.get(it.look)?.(it, sink);
     }
     return out;
   },

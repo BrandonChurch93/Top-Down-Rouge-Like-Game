@@ -74,26 +74,31 @@ describe('the storm line\'s sparks', () => {
 
 describe('the holy line\'s wings', () => {
   const [, reach, width] = settingNumbers('mutation_holy_wings_of_light') as [number, number, number];
-  const long = settingNumber('rider_body_radius_L') + reach;
+  const BODY = settingNumber('rider_body_radius_L');
+  const long = BODY + reach;
   // the rules' box of one side: from the knight (2, 1) out across his facing, as shapeBox lays it and the scene lists it
   const wing = (side: 1 | -1): WorldItem => item({ look: MUTATION_HOLY, shape: 'box', id: 9, x: 2, y: 1 + (side * long) / 2, x2: 2, y2: 1 + side * long, size: width / 2, angle: (side * Math.PI) / 2, stateSince: 200, until: 200, t: 1 });
   it('lay the narrowest blade of the data, in gold', () => {
     expect(wingArcDeg()).toBe(Math.min(...arcsOfTheData()));
     for (const p of run(by(MUTATION_HOLY), wing(1), 203)) { expect(p.frame.startsWith(`fx-greatsword/cut-${wingArcDeg()}-`)).toBe(true); expect(p.tint).toBe(WINGS.tint); }
+    // light before paint: the upper wing lies over the knight
+    const [paint, light] = run(by(MUTATION_HOLY), wing(1), 200);
+    expect(paint!.alpha / light!.alpha).toBeCloseTo(WINGS.body / WINGS.glow, 12);
+    expect(WINGS.body).toBeLessThan(WINGS.glow);
   });
-  it('a wing is two crescents back to back on the box\'s long middle line: both pass through the knight and the far end, mirrored, and neither bulges out of the box', () => {
+  it('a wing is two crescents back to back on the box\'s long middle line: both pass through the knight\'s flank and the far end, mirrored, and neither bulges out of the box', () => {
     const half = (wingArcDeg() * Math.PI) / 360;
     for (const side of [1, -1] as const) {
       const seen: WorldItem[] = [];
-      wingsOf((it) => { seen.push(it); }, { flashLifeTicks: LIFE, wingArcDeg: wingArcDeg() })(wing(side), { now: 200, add: () => undefined, picture: () => undefined });
+      wingsOf((it) => { seen.push(it); }, { flashLifeTicks: LIFE, wingArcDeg: wingArcDeg(), riderBodyL: BODY })(wing(side), { now: 200, add: () => undefined, picture: () => undefined });
       expect(seen).toHaveLength(2);
       const [a, b] = seen as [WorldItem, WorldItem];
       expect([a.facing, b.facing]).toEqual([1, -1]);
       for (const c of seen) {
         expect(c.shape).toBe('sector');
         expect(c.arc).toBeCloseTo(half, 12);
-        // the knight and the box's far end lie on the crescent's rim, at the two ends of its arc
-        expect(Math.hypot(2 - c.x, 1 - c.y)).toBeCloseTo(c.size, 9);
+        // the knight's flank and the box's far end lie on the crescent's rim, at the two ends of its arc
+        expect(Math.hypot(2 - c.x, 1 + side * BODY - c.y)).toBeCloseTo(c.size, 9);
         expect(Math.hypot(2 - c.x, 1 + side * long - c.y)).toBeCloseTo(c.size, 9);
         // the far point of its bulge is inside the box's half width
         const bulge = Math.abs(c.x + Math.cos(c.angle) * c.size - 2);
@@ -158,6 +163,9 @@ describe('the blight line\'s puff and its spread', () => {
     const strike = book(`${CURSE_PART}/strike`)!;
     for (const p of laid.slice(2)) { expect([p.x, p.y]).toEqual([4, 2]); expect(p.sx).toBeLessThanOrEqual(strike.wL * PUFF.most + 1e-12); expect(p.sx).toBeLessThanOrEqual(2 * spreadR); }
     expect(run(by(MUTATION_BLIGHT), puff, 302)).toHaveLength(2);
+    // the knight rides on while his puff is listed on where it lay: it is still his own
+    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 0.9 } as WorldItem, 302)).toHaveLength(2);
+    expect(run(by(MUTATION_BLIGHT), { ...puff, x2: 1 + puffR * PUFF.own * 1.1 } as WorldItem, 302)).toHaveLength(4);
   });
   it('answer a circle alone and are dimmed by the brightness', () => {
     expect(run(by(MUTATION_BLIGHT), { ...puff, shape: 'box' } as WorldItem, 300)).toEqual([]);
