@@ -40,8 +40,8 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 ## WALL SHOTS: a shot ends at a map's wall; three owed tests; one line of mine corrected (Dec 3, 2026, 7:16 AM MT)
 
-A CORRECTION FIRST. ROLES SOLIDS said, and my mail of 6:41 AM MT carried it: "on a Bridge the ring is wider
-than the way, so both gates lie beyond the parapets". WRONG. The Runner's ring is 18.8 L at its outer edge
+A CORRECTION FIRST. ROLES SOLIDS said, and the lead's word of 6:45 AM MT reads my pick (1) by it: "on a
+Bridge the ring is wider than the way, so both gates lie beyond the parapets". WRONG. The Runner's ring is 18.8 L at its outer edge
 and the Bridge is 22 L wide (BALANCE-feel.md l.306; MEASURED today: the Runner's ring of the fixture has
 r 9, `bridge_width_L` reads 22), as RUNNER RING's own arithmetic below has it. What is true:
 
