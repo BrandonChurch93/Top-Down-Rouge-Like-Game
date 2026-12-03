@@ -2,6 +2,56 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV18, written Dec 3, 2026, 4:58 AM MT
+
+Branch agent/data-views, on a tree that holds main 4d7e88cd (T26, the lead's mail of 4:49 AM MT; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `d9375066852a09901e29a5a76be535344d62fc69ece7ee0f8acdbb29d55f522c` (DV17: 63ca7460...). One move, pushed no sooner than 5:28:04 AM MT (DV17 was pushed 4:28:04 AM MT).
+
+### MEASURED (this clone, node v20, one chain on the tree of 69936cef, exit 0; the rev's last commit adds this report and nothing else)
+
+- `npm run data`: exit 0. settings read: 1224 (765 from setting tables, 349 from sentences, 110 from the plan's words by a row of pipeline/settings.prose.tsv; DV17: 1191 and 77); "settings that differ from the plan plus the overrides: 0 (none)" (2 rows of pipeline/OVERRIDES.tsv, as in DV17). Settings not parsed: 24. Views: 36 (34 in DV17); values of the prose: 144 (128).
+- `npm run data:check`: --check: src/data/ equals a fresh build, 99 files.
+- Pipeline tests (`node --test pipeline/tests/`): 128 pass, 0 fail (DV17: 120).
+- `npm test`: 353 files, 353 passed, 0 failed, 4,665 tests passed, 0 failed, 92 skipped, 11 todo (the trial t26 on main alone, STATED by the lead: 346 files, 4,641 passed, 91 skipped, 11 todo). `npx tsc --noEmit`: exit 0. `npm run build`: dist/ holds 703 files. `npm run hostcheck`: PASS.
+- Additive against DV17 (d30a6ea3), by a script over the made JSON (/tmp, not committed): in `settings.json`, `views.json` and their provenance no entry of DV17 is gone or changed; the only entries that differ are 20 counts of `MANIFEST.json`. `git diff d30a6ea3 -- src/data/*.ts` removes one line, the type of `views.eliteTrims`, which stands again with one key more (`strikeClasses`); no export is renamed or removed. `src/data/text.json` is unchanged, so the seven strings of `src/app/doorways/app-wordings.json` did not move (no `touch-wordings` run was needed).
+- NOT MEASURED: a fresh clone on another machine (the lead's trial does that).
+
+### What this rev holds
+
+1. The Bestiary's three class words by id (G3, 4:16 AM MT; GAME-PLAN-text.md row `{class_caps}`): `views.bestiaryClasses` (`pipeline/lib/bestiaryclasses.mjs`), `bestiaryClasses(id)` = `{ health, damage, speed }` in capitals for all 176 ids. 96 of the rosters from the "Stats" line; 8 lords from the capitals line (LORD, CRUSHING, WALK); 48 bosses and 24 giants by the rule in the module's head. MEASURED by role: Breaker BOSS, HEAVY, WALK; Marksman BOSS, HIT, RUN; Bombardier BOSS, HEAVY, RUN; Skylord BOSS, HEAVY, RUN; Warlord BOSS, HEAVY, SLOW; Runner BOSS, HEAVY, SPRINT; giants: Swarmer BOSS, HIT, WALK; Pack Flanker BOSS, HIT, RUN; Telegraphed Charger BOSS, HEAVY, WALK; Heavy Shieldbearer BOSS, HEAVY, SLOW. Two PICKS (comments of the module): a giant's SPEED is its regular's gait (the plan writes none for a giant; ENEMIES-bosses.md l.601, LR74); the Runner's SPEED counts its Sprint bursts ("How it flees", ENEMIES-bosses.md l.541).
+2. SIGNS A's nine of land 5 (R44), names as asked, each a PICK of the name, game-plan/boss-cards/LA5-frostpeak-pass.md: `matriarch.breath_cone_deg` 90 and `matriarch.breath_len_L` 3.0 (l.106), `matriarch.breath_s` 0.4 (l.107), `mammoth.crew_bolt_tell_s` 0.90, `mammoth.crew_bolt_len_L` 5.0, `mammoth.crew_bolt_wide_L` 0.25, `mammoth.crew_arc_deg` 240 (l.132), `sled.cut_loose_tell_s` 0.9 (l.159), `sled.cut_loose_arrival_grace_s` 0.60 (l.160). Nine, not eight: the ninth is the arrival grace of l.160.
+3. The lords' march step (L1, 4:14 AM MT; L2): `lord_march_step_L` 1.2 (game-plan/ENEMIES-lords.md l.840), a setting, PICK of the name.
+4. The paint of the danger marks by name (R31; the marks' painter's PICKS 1 to 7, `src/world/marks/numbers.ts` on agent/world-marks), 16 values of the prose (`proseNumber(name)`, rows of `pipeline/views.where.tsv`, the names are this file's) and 2 settings:
+   - pick 1, GAME-PLAN-settings.md l.118: `mark_fill_from_pct` 25, `mark_fill_release_pct` 35;
+   - pick 2, l.44: `highlight_dark_rim_add_pt` 1.0, `highlight_mark_fill_add_pct` 10;
+   - pick 3, l.137: `core_stroke_strength` 0.82;
+   - pick 4, BALANCE-feel.md l.160: `danger_border_L` 0.06;
+   - pick 5, GAME-PLAN-settings.md l.144: `pale_edge_dark_share` 0.5 (the plan's word "half"), `pale_edge_min_pt` 1.0, `front_surround_min_px` 2;
+   - pick 6, l.135: `cone_arc_side_deg` 1.5; `cone_front_from` 0.25, `cone_front_run` 0.46, `cone_front_of` 0.71; `disk_front_from` 0.17, `disk_front_run` 1.10, `disk_front_of` 1.35 (the lane's law holds no number);
+   - pick 7, l.120: the settings `neutral_cue_outer_rgb` #30343C and `neutral_cue_inner_rgb` #DEDFDD (PICK of the names).
+   NOT DONE of pick 7 and of the painter's file: what stands only in `research/round6/tools/mark_paint.py` (the band's material colours, the shockwave's law, the cue's arcs, the arena's ticks) is in no file of game-plan/ and is not read.
+5. The Breakers' signature measures (J, 4:37 AM MT), 20 settings, each a PICK of the name in the manner of the card's own names, game-plan/boss-cards/:
+   - LA4-scorched-wastes.md: `scorpion.spray_lines` 8 (the word "eight"), `scorpion.spray_line_wide_L` 0.25, `scorpion.spray_line_apart_deg` 45, `scorpion.spray_line_len_L` 5 (l.41); `scorpion.spray_strike_s` 0.25, `scorpion.spray_clear_from_L` 3.1 (l.42); `scorpion.spray_flank_within_L` 2.5 (l.43);
+   - LA5-frostpeak-pass.md l.28: `ettin.blind_arc_deg` 120, `ettin.blind_from_L` 1.5, `ettin.blind_to_L` 3.5, `ettin.chunk.ring_L` 1.2, `ettin.chunk.tell_s` 1.0, `ettin.chunk.bearing_first_deg` 90, `ettin.chunk.bearing_second_deg` 180, `ettin.chunk.bearing_third_deg` 270;
+   - LA7-gloaming-glade.md: `boggart.stone_across_L` 1.5 (l.53), `boggart.stone_min_from_L` 1.2 (l.56);
+   - LA8-dawnreach-terrace.md l.56: `titan.drum_long_L` 1.0, `titan.drum_across_L` 0.7, `titan.drum_line_within_L` 1.
+   NOT DONE: the class words of the spray ("Hit each") and of the chunks' rings ("Hit"): they are words, not numbers, and no view of a signature's class exists yet.
+6. The clock of lingering ground (J; J2's ask of 1:22 AM MT): `lingering_ground_every_s` 1 (game-plan/ENEMIES-bosses.md l.158, "is one Graze at most once a second, on one shared clock"). The plan writes no figure. PICK, said in `pipeline/lib/prosesettings.mjs` and in the row: the word "a" before a unit reads as one of it, only in a row that sets `<w>` in that place; the checker (`pipeline/lib/verify.mjs`) and the test hold the same reading on their own lists. The setting's raw text is "a".
+7. The Runner of each land (J2, 1:22 AM MT; the mapper's O137): `views.runnerLands` (`pipeline/lib/runnerlands.mjs`), `runnerLand(land)` = `{ boss, runner, unreachable_max_s, spill: { pouches, coins }, events }`. The role's word and the three names are read from the code marks `<runner>.<name>` of game-plan/ENEMIES-bosses.md (l.542, l.545); none is typed. MEASURED: LA1 fox (spill 1 pouch, 5 coins; events cart_thump 5, headoff 5); LA2 hart (0, 15); LA3 smuggler (2, 0); LA4 goldthief (1, 5; unreachable 1.5 s; collapse 5, sledge_thump 5); LA5 sled (1, 5; fishtail 5); LA6 tithe_rider (1, 5; trail_puddle 1, whip 5); LA7 horsethief (1, 5; coffer_thump 5); LA8 chariot (1, 5; lid_slam 5); unreachable 0 on the seven others. The shape is a PICK where J2 asked for `spillPouches`, `spillCoins`, `cartCoins`, `headoffCoins`, `unreachableMaxS`: the plan's own dotted names are kept (the manager's third rule), and the events differ by land.
+8. The classes a veteran trim writes (the elites' owner, 4:37 AM MT): `views.eliteTrims.strikeClasses`, `eliteTrimClasses(elite)`: the damage classes the Changes of the card that bears the trim write as "<Class> once", in the plan's order. Dread Champion: ["Hit"] (Ashen Finality, game-plan/ENEMIES-elites.md l.390). 14 of the 16 elites have one class, two have none (Armillary Countess, Coven Mire-Witch). PICK of the place: a key of its own beside the trims, not `strikeClasses` of the attack card (the card's strike stays Heavy; the trim's hit stands only from the level of the trim). The entries of `elites` and `cards` stand as they were.
+
+### PICKS new in this rev
+
+- 33 rows of `pipeline/settings.prose.tsv` whose last column opens "PICK: " (106 of its 110 rows now; DV17: 73 of 77. The count of 24 in my DV17 mail was not the file's count: MEASURED now by `awk` over the file at d30a6ea3, 73).
+- 16 names of `pipeline/views.where.tsv` (item 4): the file has no column that says PICK; the names are said here and in `pipeline/README.md`.
+- 2 comments in `pipeline/lib/bestiaryclasses.mjs` (item 1); 1 in `pipeline/lib/prosesettings.mjs` (the word "a", item 6); the shape of `runnerLands` (item 7) and the place of the trims' classes (item 8), said here.
+
+### NOT DONE (asked, not in this rev)
+
+- The class words of a signature (item 5). The elites' other Level 6 trims' numbers (the owner mails the rows). The 33 CONTRACT-3 re-keys and the 16 lord gates of the sound (not before the SOUND 6 mail). `warchief.standard_radius_*` (no plan line; the lead's ruling).
+- G2's items (parsed locks, mount land, value kind, charge setting); the lesson-showing rules (SCREENS-run.md l.883 to l.907); the other 8 word-valued rows of the appendix (BALANCE.md l.1249 to l.1283); a view of the land cards' Overrides.
+- The length of R2's lines: the plan's Tell gives none (ENEMIES-bosses.md l.568); the kit card names `within_L` 6 on its When and `wide_L` 0.25 on its Tell already (MEASURED: a row of mine for either is refused, "names ... itself already").
+- What stands only in research/round6/tools/mark_paint.py (item 4).
+
 ## DV17, written Dec 3, 2026, 4:19 AM MT
 
 Branch agent/data-views, on a tree that holds main 1f6cef35 (T23, merged, never rebased). origin/main is 4db6db71 at 4:18 AM MT; it adds only files under kit/, references/ and work/ over 1f6cef35 (MEASURED: `git diff --name-only 1f6cef35 origin/main`, 92 files, none under src/, pipeline/ or tests/) and is NOT merged into this rev (STATED, the lead's mail of 4:17 AM MT: "merge it or not"). src/data/MANIFEST.json MOVED: data set sha256 63ca746001f29ce1a71deec1fefe7defdf72454078c999e9a38c86ba6762ca97 (DV16 was 23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759, pushed 3:28 AM MT; the block below says "written 3:29 AM", the push was 3:28 AM MT).
