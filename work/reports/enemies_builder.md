@@ -1,5 +1,164 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 4:04 PM MT. ENEMIES 23: the director's budget of the Formation's files (BUILD-34 point 1, BUILD-35, O711); the folder's rides name their limit; a withdrawn elite and the warning, measured: no fault
+
+On ENEMIES 22 (6ec49aba), with origin/main f7c9f80a (t33d landed) merged in (9d0d2247). MANIFEST MOVED, by the
+merge of DV26 alone. Merged in, each with its own merge commit:
+LAND RULES 7-8 rev 6 68de3c38, rev 7 067bd0de, rev 8 e68685c7 (origin/agent/land-rules-78; rev 8 is the land
+rules' agent's mend of its own share test for the budget); DV26 48488ac6 and its report b2ff0f35
+(origin/agent/data-views). Code b49fe855 (the budget), 20e5f2f9 (the limits), 25a765c7 (the elite's test). Files
+of mine:
+`src/sim/director/file-budget.ts` (new), `src/sim/director/index.ts`, `tests/sim/director/file-budget.test.ts`
+(new), `tests/sim/director/driver.ts` and the limit named in `events`, `first-minute`, `lesson`, `part`,
+`sweep`, `file-budget` of tests/sim/director; `tests/sim/director/warning-return.test.ts` (new).
+
+### The budget, as ordered (the lead's mails of 2:23, 2:26 and 2:35 PM MT)
+
+- On the row's levels alone (`views.landRuleTargets.levels`, 4 to 10) and only on a level whose roster holds
+  the file's body: a place for one file opens every 60 s divided by the row's upper number of starts
+  (`landRuleTarget('Geometric Formation').starts[0].max`), on the wave clock; so a held clock opens none.
+- An arrival of the body asks for a file only while a place is open; with none open it is an ordinary
+  arrival and no request (`state.director.own.files` stays the count of requests, the land rules' agent's
+  need).
+- A place asked for is held from the request until the rule answers; no second arrival asks on it. A file
+  that entered keeps it taken; a fallback frees it on the tick the answer is read, and is counted.
+- The places that wait never number more than the rule's own cap of the level
+  (`settingNumber(landRuleTarget(...).cap)`, the name read from the row); an opening that finds the cap
+  full is dropped and counted, the pace kept.
+- Nothing is rolled. The rule's cap and its releases are not touched; the director imports nothing of the
+  enemies' folder and reads the answer in the state alone.
+- The book: `state.director.own.fileBook` = { open, nextAt, held [{id, at}], opened, dropped, asked,
+  entered, fellBack }; absent on every level the row does not hold for.
+
+**How the answer is read** (each tick, in the director's step, before the enemies move): entered when a
+hazard that is not spent carries `own.rule` = the rule's name and `own.file` = the file's number; fallen
+back when a body of the file was in view through one whole move of the enemies and no such hazard stands,
+or when no body of the file is left. READ by the land rules' agent (3:11 PM MT, on b49fe855): "No NO from
+me"; the bracket is the rule's only hazard with `own.file`, and it rises in the rule's first tick after a
+marching body's first tick in view, so the reading is a true NO. Its two points checked: (a) READ:
+`src/sim/loop/sim.ts` l.346 to l.348 steps the director and the enemies on every tick alike, and the
+enemies' move has no return before the rules' tick; (b) a body set back to the edge makes a held file wait
+longer, no wrong answer.
+
+**PICKS** (3 new, marked in `src/sim/director/file-budget.ts`)
+- The first place opens on the first tick of the waves (the order names the pace, not the first), so the
+  level's first Acolyte may come in a file as before. To undo: `nextAt` one pace later.
+- A place asked for and not answered yet counts with the open ones under the cap ("the cap is what the
+  rule can take at once"). To undo: `book.open < cap`.
+- The rule's private note of a march is not read: a file refused at its birth is read as fallen back when
+  its first body comes into view, not on the tick after its birth.
+
+**Tests** `tests/sim/director/file-budget.test.ts` (19)
+- The row: the upper number of starts and the levels as the plan's own file writes them, against the data's
+  names; the rule's name is the card's and the rule's own.
+- The places as pure parts: one each pace; never more waiting than the cap; a held place is no open place.
+- The answer read in the state, the rule's side a double: held from the request with no second request;
+  entered by the bracket; a fallback frees the place on the tick it is read; a file gone unseen fell back.
+- THE LAWS, on a ride of a minute on the row's first level, the rule's side a double that answers yes, no,
+  by turns, or lets every file leave unseen (4 x 2 tests): over any stretch no more brackets than the
+  places that waited at its start plus those opened in it (BUILD-35's bound, checked over every stretch
+  by a running maximum); with a body of the kind arriving in every second, no stretch of the plan's
+  drought (`views.landRuleTargets.review.droughtS`) passes without a request.
+- The levels: a level under the row's has no book and every arrival of the kind asks (more requests than
+  the budget would let); each level of the row keeps a book from the waves' first tick.
+- The real rule (`src/sim/enemies/formation.ts`) on LA8.4: the files the director counts as entered are
+  the files whose bracket the rule raised, each of them. Printed: "asked 3, entered 3, fell back 0".
+
+**Red controls** (MEASURED on the budget's code, `/tmp/mut26.py`, the tree left as it was): 14 red of 14:
+every arrival asks; the cap doubled; a fallback that frees nothing; the in-view clause dropped; every level
+budgeted; the pace doubled; a request that takes no place; an entered file that frees its place; the
+request not written; the answers never read; the answer read a move early; a spent bracket read; the
+bracket by the file's number alone; by the rule's name alone.
+
+**"A level of 1 to 3 is as before to the last hash"**: MEASURED by a scratch test (not kept) in two trees,
+the same ride of 45 s (2,700 ticks) with the real enemies: the tree before the budget (7a0af82e) and with
+it gave the same `sim.hash()` on LA8.1 (15d9d4db2c45f13b), LA8.2 (2ec525f5025f4fd0), LA8.3
+(e469e594f37eebf4), and on LA1.5 and LA7.9 (lands with no file); LA8.4 differed, as it must (4ac682c3...
+before, fcd7f713... after).
+
+**What the measure of BUILD-34 1 (g) will meet** (the land rules' agent's to measure; MEASURED here on a
+standing stub rider only): LA8.4, LA8.7 and LA8.10, 120 s each: 16 files asked, 16 entered, 16 brackets, 17
+places opened: 8 a minute. With every file entering, the share entered stands at 100% in that bed, above
+the row's 65 to 85%; a fallback opens its place at once, so where the rule refuses, the requests go on
+past the pace (the "no" ride of the test).
+
+### The rides' limit (the lead's order of 2:59 PM MT)
+
+`tests/sim/director/sweep.test.ts`, 'a level with no flock runs its stampede as before': since ENEMIES 21
+it is one ride in three tests (O696); each now names `RIDE_LIMIT_MS` (60,000 ms, `tests/sim/director/driver.ts`).
+MEASURED, the three parts: inside a whole run alone on the machine (fe8c31d2) 990, 1,197 and 1,828 ms;
+inside a whole run with other work of mine beside it (3a263ae7) 876, 1,119 and 1,863 ms; alone: 744, 839 and 1,509 ms.
+**Whether any other test of tests/sim/director rides as long with no named limit**: YES, before this rev;
+each is given the same limit here. By their time inside the two whole runs (first alone, second loaded):
+- `events.test.ts`: the first stampede warns 1,714 / 4,248 ms; three quarters of the way 995 / 1,415; half
+  the way 866 / 972; comes back through the edge 482 / 1,478.
+- `first-minute.test.ts`: each of the 80 levels' first minute, the longest 2,137 / 2,991 ms; on for half as
+  long 1,459 / 1,859; the rest 1,746 / 1,899; until a body of a hand 1,315 / 1,343.
+- `lesson.test.ts`: 1,171 / 1,726; 1,147 / 1,539; 1,096 / 1,410. `part.test.ts`: 1,350 / 1,911.
+- `sweep.test.ts`, two more: forms a flock 1,315 / 1,823; marks the flock's lane 1,237 / 1,438.
+Tests of the folder that already named a limit: `caps` (19,912 / 35,452 and 15,620 / 28,009 ms, limit
+300,000), `run` (5,758 / 5,167, limit 120,000; two of 600,000), `events` (two of 600,000), `solids` (two of
+120,000). No other test of the folder took 700 ms inside either whole run.
+
+### A withdrawn elite and the giant's warning (the lead's line of 3:30 PM MT, STATED by the screens' agent)
+
+The line: `returnAt` stands at 0 before the first fight, a held elite returns when `tick >= returnAt`, and the
+step's early return holds only while the clock is held or a warning is due; so a withdrawn elite could come
+back inside the warning, against ENEMIES-bosses.md l.71. **NOT A FAULT, MEASURED on main f7c9f80a + mine
+(9d0d2247), on the real modules.** The reading of the code is right as far as it goes: the director's own bar
+(`returnAt`) does not hold through a warning. What holds is the clock: the boss module sets
+`state.clock.held = 'warning'` on the warning's first tick, in the call that withdraws the elites
+(src/sim/boss/index.ts, `warning`; src/sim/boss/lords/frame.ts for a lord), then 'fight', and 'none' only as
+it calls `director.resume` at a middle boss's death; no other line of src/ writes that key. So the step
+returns early on every tick between.
+- The test `tests/sim/director/warning-return.test.ts` (3, each names `RIDE_LIMIT_MS`): the every-tick rider
+  of tests/sim/integration/bed.ts on `buildModules()`, to the first elite on the field; the warning falls
+  due as the loop marks it (`state.due.bossWarning`); for each fight of the first ride's level (the Giant
+  Boar Raider, the Siege-Breaker Ogre): the elite withdraws on the warning's first tick; through the 180
+  ticks to the ring's lock and a second of the fight after it, no eliteReturned and no eliteArrived, the
+  held list keeps its one, the clock is 'warning' then 'fight'. Alone: 3,787, 3,874 and 3,485 ms.
+- The control, in the same file: the clock handed back by hand on the warning's second tick, and the elite is
+  back on the next step (eliteReturned). So the watch sees a return where there is one, and the hold is the
+  clock's alone: a boss module that did not hold the clock would let him back.
+- MEASURED wider by a scratch test (not kept), the tenth level of each of the eight lands, each of its three
+  fights (24 warnings: 16 of a middle boss and 8 of a lord): back 0 in every one, the clock 'warning' then
+  'fight' in every one.
+- A FINDING beside it, for the lords' agent, not mine to mend: MEASURED on LA1.10 and LA4.10 (the same ride, the lord's
+  warning made due over a living elite): the elite stays on the field for the warning's first 60 ticks and
+  withdraws on tick +60, with fieldCleared (src/sim/boss/lords/frame.ts calls `withdrawElites` inside its
+  `clearField`); at a boss's warning he withdraws on the first tick (tests/sim/boss/elites-t0.test.ts, the
+  manager's ruling of Dec 2, 2026, 11:57 PM MT; ENEMIES-elites.md l.19, "The instant a boss or lord ...
+  warning begins"). Whether the ruling was meant for a lord as well is the lead's to say.
+- A belt of the director's own (a mark set by `withdrawElites` and lifted by `resume`) is NOT built: it adds a
+  key to `state.director.own`, and so moves the hash of every state after a warning and the stored rides.
+  Mine to build on a word.
+
+**MEASURED** (this machine, niced)
+- The scratch for the trial after t34, never pushed: 67506155 = trial/t34 5e001e6f + agent/enemies 25a765c7
+  (its two parents; merged with no conflict), alone of my work, the machine's load 4.3: `npm test` EXIT 0:
+  711 files passed; 10,865 tests passed, 1 expected fail, 47 skipped, 13 todo, 0 failed; 1,098.62 s.
+  `npm run build` EXIT 0. tsc 0.
+- 25a765c7 itself (main f7c9f80a + mine): tsc 0; the quick list (tests/sim/enemies, tests/sim/director,
+  engine-math, no-clock, tests/data/land-rule-targets.test.ts, tests/sound/pairing.test.ts) 103 files passed,
+  1,617 tests passed, 0 failed, 124.23 s; `npm run build` EXIT 0.
+- e0202154 (before main f7c9f80a was merged; the budget and the limits on ENEMIES 22): `npm test` EXIT 1:
+  635 of 636 files passed; 9,682 passed, 2 failed, 1 expected fail, 47 skipped, 14 todo; the 2 are
+  tests/sound/pairing.test.ts, DV25's W076 on a tree without SOUND 12 (STATED by the data agent); green in
+  the quick list above once main brought SOUND 12. Build EXIT 0.
+- The sweep's ride inside the scratch's whole run, the machine loaded by others: 725 and 808 ms (half,
+  three quarters); the file 5,559 ms for its 13 tests.
+- The land rules' agent's measure of the budget (STATED by it, 3:54 PM MT, on 20e5f2f9, 16 rides): the book
+  and its own count agree to the file in 12 of 12 rides; brackets a minute 7.3 to 8.0; entered of requests
+  83.8 to 91.6% (the row says 65 to 85%); the longest stretch without a BRACKET while Acolytes arrived 30.6,
+  47.0 and 43.4 s on the new build. The law built here is of REQUESTS (the lead's 2:26 PM words), which a
+  fallback answers with no bracket; a bound on brackets is not built.
+
+**PICKS**: 113 lines of 21 files of mine at 25a765c7 (ENEMIES 22: 110 of 20); the 3 new are in `src/sim/director/file-budget.ts`.
+
+**NOT DONE**: LAND RULES 7-8 rev 9 540acfa4 is not merged here (rev 8 e68685c7 is); `landRuleMet` (written,
+not measured, not in this rev); the site barred by a `solid` hazard (the lead's 11:34 AM ruling; written, not
+measured, not in this rev); then ENEMIES 21's list.
+
 ## Dec 3, 2026, 3:16 PM MT. ENEMIES 22: the tell's zero push by ruling (BUILD-34 point 2, O708); hazardEnded for the Skirmisher's shots (E066)
 
 On ENEMIES 21 (0a752a7f; origin/main 3717e06c, not moved). Code fe8c31d2 (hazardEnded), 3a263ae7 (the tell).
