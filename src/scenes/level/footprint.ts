@@ -76,6 +76,9 @@ export function laneOf(s: AnyShape): Lane | null {
   return { x0: s.x - ux * inner, y0: s.y - uy * inner, x1: s.x + ux * inner, y1: s.y + uy * inner, r: s.w };
 }
 
+/** The circle of a body in the picture: its drawn middle and its radius. */
+export interface BodyCircle { x: number; y: number; r: number }
+
 /**
  * The lane of a run while the body runs it (game-plan/ENEMIES-animation.md l.113: "the lane behind it is
  * cleared"; the lead's order of Dec 3, 2026, 7:21 AM MT: "the part behind the body cleared, the part ahead
@@ -87,8 +90,14 @@ export function laneOf(s: AnyShape): Lane | null {
  * that is neither a capsule nor a circle clears nothing. To undo: this function gives the lane back whole.
  * Where less of the lane is left than it is wide the two ends are one place, the far end (the same square
  * as laneOf's).
+ * `body` (the lead's ruling of Dec 3, 2026, 8:41 AM MT: "the lane's cut lies at the back of the body's
+ * circle where that is farther back than the hurt shape's back, so it never crosses the painted body"): the
+ * circle of the body that owns the hazard, or null where it has none. The cut is the farther back of the two.
+ * PICK (the ruling says nothing of a body that stands off its lane: a lord beside the herd he sends): a
+ * body whose circle does not touch the lane's band, or lies past either of its ends, cannot be crossed by a
+ * cut of it and is not read. To undo: drop the test of `onLane`.
  */
-export function keptLane(lane: Lane, hurt: Shape): Lane {
+export function keptLane(lane: Lane, hurt: Shape, body: BodyCircle | null = null): Lane {
   const dx = lane.x1 - lane.x0;
   const dy = lane.y1 - lane.y0;
   const len = Math.hypot(dx, dy);
@@ -100,6 +109,12 @@ export function keptLane(lane: Lane, hurt: Shape): Lane {
   if (hurt.kind === 'capsule') back = Math.min(along(hurt.x0, hurt.y0), along(hurt.x1, hurt.y1)) - hurt.r;
   else if (hurt.kind === 'circle') back = along(hurt.x, hurt.y) - hurt.r;
   else return lane;
+  if (body) {
+    const at = along(body.x, body.y);
+    const off = Math.abs((body.x - lane.x0) * -uy + (body.y - lane.y0) * ux);
+    const onLane = off < lane.r + body.r && at + body.r > -lane.r && at - body.r < len + lane.r;
+    if (onLane) back = Math.min(back, at - body.r);
+  }
   // The lane's own back edge lies its half width behind its first end.
   const start = Math.max(0, Math.min(len, back + lane.r));
   return { x0: lane.x0 + ux * start, y0: lane.y0 + uy * start, x1: lane.x1, y1: lane.y1, r: lane.r };
