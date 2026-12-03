@@ -76,7 +76,7 @@ export function valueOf(kind: string, rank: number): { key: string; vars: Record
   return hasWords(own) ? { key: own, vars: { s: worth.toFixed(ONE_DECIMAL) } } : { key: `${VALUE}pct`, vars: { pct: Math.round(worth * PERCENT) } };
 }
 /** The vars a line of words asks for, of those the forge knows. */
-function varsOf(key: string): Record<string, string | number> | undefined {
+export function varsOf(key: string): Record<string, string | number> | undefined {
   return (strings as Record<string, string>)[key]?.includes('{pct}') === true ? { pct: Math.round(settingNumber('revive_health') * PERCENT) } : undefined;
 }
 

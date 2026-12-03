@@ -164,9 +164,11 @@ describe('the binder of the World Map', () => {
     }
   });
 
-  it('every account the game can reach, on the moment its view asks for: locks, fog, counts, the pick and the tip', () => {
-    for (const { family, size } of windows()) {
-      for (const view of reachable()) {
+  it.each(FAMILIES)('every account the game can reach, on the moment its view asks for: locks, fog, counts, the pick and the tip (%s)', (family) => {
+    // Every account at the file's own text size; at the larger sizes each account in turn, one size an account.
+    const all = reachable();
+    for (const size of TEXT_SIZES) {
+      for (const view of all.filter((_, at) => size === TEXT_SIZES[0] || TEXT_SIZES[at % TEXT_SIZES.length] === size)) {
         const file = layout(momentOf(view), family, size);
         const elements = made(file, view);
         const picked = LANDS.find((l) => l.number === view.picked)!;

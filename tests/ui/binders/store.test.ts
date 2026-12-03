@@ -9,7 +9,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, said, sayings, storeOn, uncontrolled } from './g2-kit';
 
 const FILES = carried('store');
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
@@ -20,29 +20,7 @@ const lands = levels.filter((l) => l.code !== undefined);
 /** What an element says: its words, or the shown name of the thing it names. */
 const told = (el: LayoutElement): string => (el.name_id !== undefined ? nameOf(el.name_id) : said(el));
 
-/** The account a composed file shows, read off the file itself. */
-function viewOn(elements: LayoutElement[]): StoreView {
-  const tiles = tilesOf(elements);
-  const ids = tiles.map((t) => idOn(t)!);
-  const cleared: Record<number, number> = {};
-  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'lord' && stateOn(t) !== 'lord') cleared[lock.land.number] = lock.land.levels.length; }
-  const deeds: Record<string, number> = {};
-  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'deed' && stateOn(t) === 'owned') deeds[lock.deed] = deedTarget(lock.deed)!; }
-  const task = find(elements, (el) => el.text_key === `${KEY}achievement_task`);
-  const picked = named(elements, 'selected thing')!.name_id!;
-  const lock = itemOf(picked)!.lock;
-  if (task !== null && lock.kind === 'deed') deeds[lock.deed] = plain(String(task.vars!['done']));
-  return {
-    gold: plain(named(elements, 'wallet')!.text!),
-    tab: tabOn(elements)!,
-    picked,
-    owned: tiles.filter((t) => stateOn(t) === 'owned' && itemOf(idOn(t)!)!.lock.kind === 'none').map((t) => idOn(t)!),
-    cleared,
-    revealed: ids.filter((id) => itemOf(id)!.lock.kind === 'reveal'),
-    deeds,
-    fresh: tiles.filter(tagged).map((t) => idOn(t)!),
-  };
-}
+const viewOn = storeOn;
 const shown = (file: LayoutFile, view: StoreView): LayoutElement[] => { const elements = structuredClone(file.elements); show(elements, view); return elements; };
 const live = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter((el) => el.hidden !== true);
 const buyOn = (elements: LayoutElement[]): LayoutElement | null => find(elements, (el) => el.control === BUY);

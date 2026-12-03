@@ -1,0 +1,142 @@
+// The binder of Buy confirm: the one prompt that stands over the Store, the Loadout and the forge before gold
+// is spent. A menu: no run is on hand (state is null). Under the dim stands the screen the prompt was opened
+// from, shown by that screen's own binder (./store, ./loadout, ./upgrades); over it the thing, its price and
+// what the purchase means. See src/ui/bind.ts for a binder's shape.
+import { NO_VALUE, count, each, find, named, setText } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { nameOf, words } from '../words';
+import { shownStart, showMount, showStarter } from './loadout';
+import { ITEMS, itemOf, newSaveView as newStore, pickedOf, show as showStore, stateOf, tabOn } from './store';
+import type { StoreView } from './store';
+import { isSingle, newSaveView as newForge, priceOf as forgePrice, rankOf, rowsOf, show as showForge, valueOf, varsOf } from './upgrades';
+import type { ForgeView } from './upgrades';
+
+export const screens = ['buy_confirm'] as const;
+
+/** What the prompt shows: the screen under it with its account, and by that the thing to buy. */
+export type BuyView =
+  /** Over the Store: the thing is the Store's picked thing. */
+  | { over: 'store'; store: StoreView }
+  /** Over the Loadout: a weapon bought from its tile there, by id; the mount and the starter of the Loadout under it. */
+  | { over: 'loadout'; gold: number | null; mount: string; starter: string; thing: string }
+  /** Over the forge: the thing is the forge's picked row, a kind's next rank or a single purchase. */
+  | { over: 'upgrades'; forge: ForgeView };
+
+const UP = 'menu.upgrades.';
+const PRICE = 'menu.store.price';
+const FOUND_NOTE = 'menu.store.found_note';
+/** The control of the prompt's BUY: the purchase done. Its word is the BUY of the screen under it, so it is named apart. */
+export const CONFIRM = 'menu.store.buy.confirm';
+/** The control of CANCEL: its own text key (src/ui/compose.ts, controlId). */
+export const CANCEL = 'menu.common.cancel';
+
+/** The id of the thing to buy. */
+export function thingOf(view: BuyView): string | undefined {
+  return view.over === 'store' ? pickedOf(view.store)?.id : view.over === 'loadout' ? view.thing : view.forge.selected;
+}
+/** Its price: the catalogue's for a weapon or a look, the forge's for a rank or a single; null where it has none. */
+export function priceOf(view: BuyView): number | null {
+  const id = thingOf(view);
+  if (id === undefined) return null;
+  return view.over === 'upgrades' ? forgePrice(view.forge, id) : itemOf(id)?.price ?? null;
+}
+/** Its name in capitals, for the title (game-plan/GAME-PLAN-text.md l.65, {item_caps}). */
+export function capsOf(view: BuyView): string {
+  const id = thingOf(view);
+  if (id === undefined) return NO_VALUE;
+  return (view.over === 'upgrades' ? words(`${UP}${id}`) : nameOf(id)).toUpperCase();
+}
+const gold = (view: BuyView): number | null => (view.over === 'store' ? view.store.gold : view.over === 'loadout' ? view.gold : view.forge.gold);
+const isFound = (id: string | undefined): boolean => id !== undefined && itemOf(id)?.lock.kind === 'reveal';
+
+/**
+ * The composed moment of a view (research/round7/compose/list/SCREENS-menus.md, buy_confirm): over the Store a
+ * look or a weapon, over the Loadout a starter or a found weapon, over the forge a rank or a single. Over the
+ * Store only two are composed: a look on the tab of the lands' sets, and a found weapon; a starter bought at
+ * the Store is shown on the found weapon's, without the found weapon's line.
+ */
+export function momentOf(view: BuyView): string {
+  const id = thingOf(view);
+  if (view.over === 'upgrades') return id !== undefined && isSingle(id) ? 'single_purchase' : 'upgrade_rank';
+  if (view.over === 'loadout') return isFound(id) ? 'found_weapon_over_loadout' : 'starter_weapon';
+  const weapons = ITEMS.find((i) => i.lock.kind === 'reveal')?.tab;
+  return id !== undefined && itemOf(id)?.tab === weapons ? 'found_weapon_over_store' : 'look';
+}
+
+/** The elements of a file under its dim, and those from the dim on. */
+export function split(elements: LayoutElement[]): { under: LayoutElement[]; over: LayoutElement[] } {
+  const at = elements.findIndex((el) => (el as LayoutElement & { dim?: boolean }).dim === true);
+  return at < 0 ? { under: elements, over: [] } : { under: elements.slice(0, at), over: elements.slice(at) };
+}
+/** The screen a file's prompt stands over, told by what lies under its dim. */
+export function overOn(elements: LayoutElement[]): BuyView['over'] {
+  const { under } = split(elements);
+  if (tabOn(under) !== undefined) return 'store';
+  return rowsOf(under).length > 0 ? 'upgrades' : 'loadout';
+}
+
+const say = (el: LayoutElement, key: string, vars?: Record<string, string | number>): void => {
+  delete el.text; delete el.name_id;
+  el.text_key = key;
+  if (vars === undefined) delete el.vars; else el.vars = vars;
+};
+const hide = (el: LayoutElement, hidden: boolean): void => { if (hidden) el.hidden = true; else delete el.hidden; };
+
+/** Show the prompt on the elements from the dim on: the thing, its price, what the purchase means. */
+export function showPrompt(over: LayoutElement[], view: BuyView): void {
+  const id = thingOf(view), price = priceOf(view), purse = gold(view);
+  for (const el of over) if (el.name.startsWith('wallet')) setText(el, purse === null ? NO_VALUE : count(purse));
+  const single = view.over === 'upgrades' && id !== undefined && isSingle(id);
+  for (const el of each(over)) {
+    if (el.text_key === `${UP}buy_title`) el.vars = { item_caps: capsOf(view) };
+    if (el.text_key === PRICE) el.vars = { price: price === null ? NO_VALUE : count(price) };
+    // The thing's own picture: the file's picture of its sample, by the thing's id.
+    if (el.picture !== undefined && id !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.[a-z0-9]+$)/, id);
+    if (el.text_key === FOUND_NOTE) hide(el, !isFound(id));
+    if (el.text_key === `${UP}single_note`) hide(el, !single);
+    if (el.text_key !== undefined && el.text_key.startsWith(UP) && el.text_key.endsWith('_desc') && id !== undefined) say(el, `${UP}${id}_desc`, varsOf(`${UP}${id}_desc`));
+  }
+  // A rank's worth now and after the purchase, by the kind's own words.
+  if (view.over === 'upgrades' && id !== undefined && !single) {
+    const rank = rankOf(view.forge, id);
+    const [now, next] = [named(over, 'now figure'), named(over, 'next figure')];
+    if (now !== null) { const v = valueOf(id, rank); say(now, v.key, v.vars); }
+    if (next !== null) { const v = valueOf(id, rank + 1); say(next, v.key, v.vars); }
+  }
+  const confirm = find(over, (el) => el.role === 'primary');
+  if (confirm !== null) confirm.control = CONFIRM;
+}
+
+/** Show the prompt and the screen under it on a file's elements, in place. */
+export function show(elements: LayoutElement[], view: BuyView): void {
+  const { under, over } = split(elements);
+  if (view.over === 'store') showStore(under, view.store);
+  else if (view.over === 'upgrades') showForge(under, view.forge);
+  else {
+    setText(named(under, 'wallet'), view.gold === null ? NO_VALUE : count(view.gold));
+    showMount(under, view.mount);
+    showStarter(under, view.starter);
+  }
+  showPrompt(over, view);
+}
+
+/**
+ * The view of a new save over the screen a file is composed over. PICK (game-plan/GAME-PLAN-exact-rules.md
+ * l.119, H1: a new profile holds nothing bought; l.199, I8: BUY with the coin price; no save is on hand until
+ * T21): over the Store the first thing for sale of the file's tab; over the Loadout the first weapon for sale,
+ * with the mount and the starter of the first ride; over the forge the first rank of the first kind.
+ */
+export function newSaveView(over: BuyView['over'], tab?: string): BuyView {
+  if (over === 'upgrades') return { over, forge: newForge() };
+  const store = newStore(tab ?? ITEMS.find((i) => i.lock.kind === 'reveal')?.tab ?? '');
+  const first = ITEMS.find((i) => i.tab === store.tab && stateOf(store, i) === 'priced' && i.lock.kind !== 'reveal');
+  if (over === 'store') return { over, store: { ...store, picked: first?.id ?? null } };
+  const start = shownStart();
+  return { over, gold: null, mount: start.loadout.mount, starter: start.loadout.starter, thing: first?.id ?? start.loadout.starter };
+}
+
+export const bind: Binder = (elements) => {
+  const over = overOn(elements);
+  show(elements, newSaveView(over, over === 'store' ? tabOn(split(elements).under) : undefined));
+};

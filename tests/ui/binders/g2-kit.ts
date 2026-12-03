@@ -1,6 +1,8 @@
 // What the tests of the G2 menu screens share: the files of a screen as carried, and the account a forge shows.
 import { readFileSync, readdirSync } from 'node:fs';
-import { each, kids, named } from '../../../src/ui/bind';
+import { each, find, kids, named } from '../../../src/ui/bind';
+import { deedTarget, idOn, itemOf, stateOn, tabOn, tilesOf } from '../../../src/ui/binders/store';
+import type { StoreView } from '../../../src/ui/binders/store';
 import { endCell, isKind, isSingle, rowsOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView } from '../../../src/ui/binders/upgrades';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
@@ -36,5 +38,28 @@ export function forgeOn(elements: LayoutElement[]): ForgeView {
     ranks,
     singles: rows.filter(({ row, id }) => isSingle(id) && endCell(row)?.text_key === 'menu.upgrades.owned').map((r) => r.id),
     selected: rows.find((r) => r.row.state === 'selected')!.id,
+  };
+}
+/** The account a composed Store shows, read off the file itself. */
+export function storeOn(elements: LayoutElement[]): StoreView {
+  const tiles = tilesOf(elements);
+  const ids = tiles.map((t) => idOn(t)!);
+  const cleared: Record<number, number> = {};
+  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'lord' && stateOn(t) !== 'lord') cleared[lock.land.number] = lock.land.levels.length; }
+  const deeds: Record<string, number> = {};
+  for (const t of tiles) { const lock = itemOf(idOn(t)!)!.lock; if (lock.kind === 'deed' && stateOn(t) === 'owned') deeds[lock.deed] = deedTarget(lock.deed)!; }
+  const task = find(elements, (el) => el.text_key === 'menu.store.achievement_task');
+  const picked = named(elements, 'selected thing')!.name_id!;
+  const lock = itemOf(picked)!.lock;
+  if (task !== null && lock.kind === 'deed') deeds[lock.deed] = plain(String(task.vars!['done']));
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    tab: tabOn(elements)!,
+    picked,
+    owned: tiles.filter((t) => stateOn(t) === 'owned' && itemOf(idOn(t)!)!.lock.kind === 'none').map((t) => idOn(t)!),
+    cleared,
+    revealed: ids.filter((id) => itemOf(id)!.lock.kind === 'reveal'),
+    deeds,
+    fresh: tiles.filter((t) => kids(t).some((k) => k.text_key === 'menu.main.new')).map((t) => idOn(t)!),
   };
 }
