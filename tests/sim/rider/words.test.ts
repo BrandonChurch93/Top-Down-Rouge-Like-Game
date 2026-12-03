@@ -56,7 +56,8 @@ describe('B C3 HAZARD, `effect`: what a touch does', () => {
     const plain = bed();
     pool(plain);
     expect(landings(plain, SAFETY + SAFETY).length).toBeGreaterThan(0);
-    for (const effect of ['none', 'slow'] as const) {
+    // 'solid' (a solid to be, the Sand Ridges): STAND-IN, the word is cast until the contract's Hazard.effect holds it (CONTRACT 3B).
+    for (const effect of ['none', 'slow', 'solid' as unknown as 'none'] as const) {
       for (const once of [true, false]) {
         const f = bed();
         const hp = f.state.rider.hp;

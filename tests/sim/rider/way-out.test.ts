@@ -55,12 +55,20 @@ function solid(f: Fixture, shape: Solid['shape']): Solid {
   list.push(s);
   return s;
 }
+/**
+ * A solid to be (a hazard of effect 'solid', the Sand Ridges): in its tell unless the test says its phase;
+ * it stands from so many steps on until so many.
+ * STAND-IN: the word is cast until the contract's Hazard.effect holds it (CONTRACT 3B).
+ */
+const SOLID_TO_BE = 'solid' as unknown as NonNullable<Hazard['effect']>;
+const ridge = (f: Fixture, shape: Shape, fromSteps: number, toSteps: number, phase: Hazard['phase'] = 'tell'): Hazard =>
+  hazard(f, shape, 'Hit', { effect: SOLID_TO_BE, phase, liveAt: now(f) + STEP * fromSteps, endAt: now(f) + STEP * toSteps });
 /** A slow patch that is live. */
 const patch = (f: Fixture, shape: Shape, share: number = settingNumber('BriarSpeedShare')): Hazard => hazard(f, shape, 'Hit', { effect: 'slow', share });
 
 // Straight things that run along y, long past any ride, with their near edge `off` to the side of him
 // (`side` -1: to his left; 1: to his right). Each is thicker than any ride of a test crosses.
-type Thing = 'shape' | 'solid' | 'patch' | 'wall';
+type Thing = 'shape' | 'solid' | 'patch' | 'ridge' | 'wall';
 function put(f: Fixture, thing: Thing, side: 1 | -1, off: number, into: Laid[]): void {
   const o = at(f);
   const half = longOf(f);
@@ -69,6 +77,8 @@ function put(f: Fixture, thing: Thing, side: 1 | -1, off: number, into: Laid[]):
   if (thing === 'shape') into.push(laid(f, shapeBox(x, o.y - long, x, o.y + long, half), N));
   else if (thing === 'solid') solid(f, solidCapsule(x, o.y, (long + half) * TWO, half + half, QUARTER));
   else if (thing === 'patch') patch(f, { kind: 'capsule', x0: x, y0: o.y - long, x1: x, y1: o.y + long, r: half });
+  // A solid to be that does not stand yet at the asking, and stands on past any ride.
+  else if (thing === 'ridge') ridge(f, { kind: 'capsule', x0: x, y0: o.y - long, x1: x, y1: o.y + long, r: half }, N, N * N);
   else f.state.field.bounds = { x0: side < 0 ? o.x - off : null, y0: null, x1: side > 0 ? o.x + off : null, y1: null };
 }
 /** The least the middle of a clear disk keeps from a thing. */
@@ -255,6 +265,9 @@ describe('the widths are between two things, across the tightest point', () => {
     { left: 'patch', right: 'shape', width: 'way_out_solid_L' },
     { left: 'patch', right: 'solid', width: 'way_out_clear_L' },
     { left: 'patch', right: 'patch', width: 'way_out_clear_L' },
+    { left: 'ridge', right: 'shape', width: 'way_out_solid_L' },
+    { left: 'ridge', right: 'solid', width: 'way_out_clear_L' },
+    { left: 'ridge', right: 'ridge', width: 'way_out_clear_L' },
   ];
   for (const pair of pairs) {
     it(`${pair.width} between a ${pair.left} and a ${pair.right}: at the width the disk between them counts; a pad narrower it does not`, () => {
@@ -391,6 +404,115 @@ describe('swept travel against a solid', () => {
     const out = wayOut(f.state, f.ctx, lanes)!;
     expect(out.still).toBe(false);
     expect(diskCounts(out.place, lanes.map((l) => l.shape), FROM_DAMAGE, solidsOf(f.state), [], FROM_SOLID)).toBe(true);
+  });
+});
+
+describe('a solid to be: a hazard of effect `solid` in its tell (the Sand Ridges, ENEMIES-behaviours.md l.561, l.562)', () => {
+  it('the plan\'s two lines are as this file reads them', () => {
+    const plan = readFileSync(join(ROOT, 'game-plan', 'ENEMIES-behaviours.md'), 'utf8');
+    for (const words of ['No solid collision in the tell', 'its exact footprint is solid for mounted and ordinary grounded movement', 'At solid expiry collision drops immediately']) expect(plan, words).toContain(words);
+  });
+
+  // The ground of the wall's test: a thin ridge to be across his way, and every place on his side of its
+  // spine comes to hurt, from so many steps on.
+  function scene(fromSteps: number, toSteps: number, hurtFrom: number, phase: Hazard['phase'] = 'tell'): { f: Fixture; lanes: Laid[]; spine: number; edge: number; stride: number; made: Hazard } {
+    const f = bed();
+    const o = at(f);
+    const depth = PAD;
+    const stride = depth + (BODY + PAD) * TWO * TWO;
+    f.state.build.derived.mountSpeed = stride / (stepSeconds() * STEP);
+    const spine = o.x + BODY + PAD + PAD + depth / TWO;
+    const long = stride * N * TWO;
+    const made = ridge(f, { kind: 'capsule', x0: spine, y0: o.y - long, x1: spine, y1: o.y + long, r: depth / TWO }, fromSteps, toSteps, phase);
+    return { f, lanes: [laid(f, shapeBox(spine - long, o.y, spine, o.y, long), hurtFrom, hurtFrom + N)], spine, edge: spine + depth / TWO, stride, made };
+  }
+
+  it('from the tick it stands it stops the swept travel as a wall does: a stride that would end clear on its far side is not free, and he has no way out', () => {
+    const { f, lanes, edge, stride, made } = scene(1, N * N, TWO);
+    const o = at(f);
+    expect(made.phase).toBe('tell');
+    // The end of the stride straight at it is clear of it by his body and the pad; no solid is in the state.
+    expect(o.x + stride - edge).toBeGreaterThan(BODY + PAD);
+    expect(solidsOf(f.state)).toEqual([]);
+    expect(wayOut(f.state, f.ctx, lanes)).toBeNull();
+  });
+
+  it('before it stands it stops nothing (\"No solid collision in the tell\"): he rides over its footprint in one stride, and the disk keeps way_out_clear_L / 2 from the solid it will be', () => {
+    const { f, lanes, spine, edge } = scene(TWO, N * N, TWO);
+    const out = wayOut(f.state, f.ctx, lanes)!;
+    expect(out.at).toBe(now(f) + STEP);
+    expect(out.still).toBe(false);
+    expect(out.place.x).toBeGreaterThanOrEqual(spine + FROM_DAMAGE - HAIR);
+    expect(out.place.x).toBeGreaterThanOrEqual(edge + FROM_SOLID - HAIR);
+  });
+
+  it('when it has ended it stops nothing (\"At solid expiry collision drops immediately\"): he rides over it in the first step it no longer stands in', () => {
+    // It stands through the first step alone; his side comes to hurt a step later than he needs.
+    expect(STEP).toBeGreaterThan(1);
+    const { f, lanes, spine } = scene(0, 1, TWO + 1);
+    const out = wayOut(f.state, f.ctx, lanes)!;
+    expect(out.at).toBe(now(f) + STEP * TWO);
+    expect(out.still).toBe(false);
+    expect(out.place.x).toBeGreaterThanOrEqual(spine + FROM_DAMAGE - HAIR);
+    // The twin that stands on: none.
+    const twin = scene(0, N * N, TWO + 1);
+    expect(wayOut(twin.f.state, twin.f.ctx, twin.lanes)).toBeNull();
+  });
+
+  it('once it is live or spent the hazard is not read (the field\'s barrier is): with no barrier in the state he rides as on open ground', () => {
+    for (const phase of ['live', 'spent'] as const) {
+      const { f, lanes, spine, made } = scene(0, N * N, TWO, phase);
+      expect(made.phase).toBe(phase);
+      const out = wayOut(f.state, f.ctx, lanes)!;
+      expect(out.at).toBe(now(f) + STEP);
+      // The disk keeps from the lane alone: his pivot's own stride is its middle.
+      expect(out.place.x).toBeGreaterThanOrEqual(spine + FROM_DAMAGE - HAIR);
+    }
+  });
+
+  // He stands in the hollow of a ring, too small for a disk and too tight to ride in; a pool is laid over
+  // the hollow, to hurt later.
+  function hollow(f: Fixture): { o: Vec; inner: number; outer: number; pool: Laid[] } {
+    const o = at(f);
+    const inner = Math.max(BODY, HURT) + PAD + PAD;
+    return { o, inner, outer: inner + GAP, pool: [laid(f, { kind: 'circle', x: o.x, y: o.y, r: inner }, N + N)] };
+  }
+
+  it('a ring of it about him: no bearing is free while it stands; he waits it out where he stands, and rides out in the first step it no longer stands in', () => {
+    const f = bed();
+    const { o, inner, outer, pool } = hollow(f);
+    const ring = ridge(f, { kind: 'ring', x: o.x, y: o.y, rInner: inner, rOuter: outer }, 1, N);
+    expect(inner - strideOf(f)).toBeLessThan(BODY + PAD);
+    const out = wayOut(f.state, f.ctx, pool)!;
+    expect(out.still).toBe(false);
+    expect(far(out.place, o)).toBeGreaterThanOrEqual(inner + FROM_DAMAGE - HAIR);
+    expect(out.at).toBe(ring.endAt + STEP * Math.ceil((inner + HURT + PAD) / strideOf(f)));
+    // The twin that still stands when the pool comes to hurt: none.
+    const twin = bed();
+    const again = hollow(twin);
+    ridge(twin, { kind: 'ring', x: again.o.x, y: again.o.y, rInner: again.inner, rOuter: again.outer }, 1, N * N);
+    expect(wayOut(twin.state, twin.ctx, again.pool)).toBeNull();
+  });
+
+  it('a place it comes to stand on is followed no more: held in the hollow of a ring (one that hurts, or a solid to be), with a solid to be over his place for one step, he has no way out, though the ring ends and he could have ridden', () => {
+    const held = (by: 'hurt' | 'ridge', over: boolean): ReturnType<typeof wayOut> => {
+      const f = bed();
+      const { o, inner, outer, pool } = hollow(f);
+      const band: Shape = { kind: 'ring', x: o.x, y: o.y, rInner: inner, rOuter: outer };
+      if (by === 'hurt') hazard(f, band, 'Hit', { once: false, endAt: now(f) + STEP * N });
+      else ridge(f, band, 1, N);
+      if (over) ridge(f, { kind: 'circle', x: o.x, y: o.y, r: PAD }, 1, TWO);
+      return wayOut(f.state, f.ctx, pool);
+    };
+    for (const by of ['hurt', 'ridge'] as const) {
+      expect(held(by, false), by).not.toBeNull();
+      expect(held(by, true), by).toBeNull();
+    }
+  });
+
+  it('with nothing laid and nothing that hurts a solid to be is nothing to get out of: he is where he is', () => {
+    const { f } = scene(1, N * N, TWO);
+    expect(wayOut(f.state, f.ctx, [])).toEqual({ place: at(f), at: now(f), still: true });
   });
 });
 
