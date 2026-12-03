@@ -409,6 +409,9 @@ try {
       const w = await open(name);
       let pulsed = null;
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      // --ringas level:revive: the scene's ring of the first look is painted by the painter of the second (dev.ts, ringAs): said in the still's facts
+      const ringAs = typeof a.ringas === 'string' ? a.ringas.split(':') : null;
+      if (ringAs) await w.page.evaluate(([l, o]) => window.effectsDev.ringAs(l, o), ringAs);
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
@@ -419,7 +422,7 @@ try {
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -443,7 +446,7 @@ try {
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

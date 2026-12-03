@@ -14,7 +14,9 @@
     "level": 1.0,
     "burst": 1.0,
     "gem": 0.5,
-    "pickup": 0.5
+    "pickup": 0.5,
+    "spark": 1.0,
+    "dash": 1.0
   },
   "sizePx": {
     "gem": [
@@ -36,7 +38,33 @@
     "level": [
       368,
       361
+    ],
+    "spark": [
+      33,
+      34
+    ],
+    "dash": [
+      58,
+      15
     ]
+  },
+  "redraw": {
+    "spark": {
+      "at": [
+        60,
+        177
+      ],
+      "brightPx": 169,
+      "brightWide": 17,
+      "half": 22
+    },
+    "dash": {
+      "inner": 122,
+      "outer": 129,
+      "halfDeg": 14,
+      "softDeg": 5,
+      "atDeg": 90
+    }
   },
   "pieces": {
     "gem": {
@@ -77,6 +105,22 @@
         76,
         440,
         437
+      ]
+    },
+    "spark": {
+      "paintBox": [
+        240,
+        238,
+        273,
+        272
+      ]
+    },
+    "dash": {
+      "paintBox": [
+        227,
+        374,
+        285,
+        389
       ]
     }
   }

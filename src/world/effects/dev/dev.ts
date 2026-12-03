@@ -176,6 +176,10 @@ type OpenMoment = { what: 'ball' | 'blast' | 'horn' | 'bulwark' | 'bell' | 'cens
 type StarterMoment = { what: 'lance' | 'flail' | 'arrow' | 'sunder'; rank: number; reach?: 'jab' | 'couch' | 'evolved'; t?: number; turn?: number; facing?: 1 | -1; shape?: boolean; bodies?: boolean; alone?: boolean };
 type SwingMoment = { cut: 1 | 2 | 3; rank: number; t: number; shape?: boolean; bodies?: boolean; alone?: boolean };
 
+/** The rings a sheet asked to see painted as another look (`ringAs`): laid again after every `installEffects()`. */
+const ringsAs = new Map<RingLook, RingLook>();
+function reRing(): void { for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo)); }
+
 const effectsDev = {
   width, height,
   /** The app's way in (R8) and the effects beside it; the run's land entered. */
@@ -183,6 +187,7 @@ const effectsDev = {
     const level = levelId(need().state.meta.level);
     door = install(base);
     const named = installEffects();
+    reRing();
     const ready = await door.ready;
     const stood = await door.enter(level);
     // the pack as this branch's sources make it (still.mjs packs assets-src/ into out/work/effects/assets/)
@@ -191,7 +196,7 @@ const effectsDev = {
   },
   /** The effects' lines out of the register (the stand-ins show) or in again. */
   paint(on: boolean): void {
-    if (on) { installEffects(); return; }
+    if (on) { installEffects(); reRing(); return; }
     for (const l of [...weaponLines(() => null), ...mutationLines(() => null)]) unregister('shape', l.look, ANY);
     unregister('trace', ANY, ANY);
     unregister('burst', ANY, ANY);
@@ -370,6 +375,12 @@ const effectsDev = {
    */
   bareHooks(on: boolean): boolean { bare = on; return bare; },
   /**
+   * For a sheet alone: the scene's ring of one look is painted by the painter of another (`ringAs('level',
+   * 'revive')`: no ride of the page revives the knight, so a level earned stands in for the place and the
+   * moment of a revive). The same look twice names its own painter again. Said in the still's facts.
+   */
+  ringAs(look: RingLook, as: RingLook): boolean { ringsAs.set(look, as); reRing(); return true; },
+  /**
    * MEASURED off the rules' state at this tick: the living bodies whose own act is in `strike`, all of them
    * and those of form regular that play the Hook, and of these the ones in the window, each with its id, the
    * ticks of its strike, its place as a point of this window and how far it stands from the knight in L.
@@ -453,7 +464,7 @@ const effectsDev = {
    * asks); false names the game's own lines again.
    */
   trailWhole(on: boolean): void {
-    if (!on) { installEffects(); return; }
+    if (!on) { installEffects(); reRing(); return; }
     const whole = trailFire(frameInfo, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL(), false);
     register('shape', MUTATION_FIRE, ANY, (item, sink) => { if (item.shape === 'capsule') whole(item, sink); });
   },
