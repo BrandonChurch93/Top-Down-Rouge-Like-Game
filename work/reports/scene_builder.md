@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 29 rev 4: the gold cue of an elite coming on (R67); no floor ring at the knight's hit; his flash by the plan's name; a weapon's shape by its edge alone; a hazard with an effect is neutral, a solid's its own look (written Dec 3, 11:00 AM MT)
+## SCENE 29 rev 4: the gold cue of an elite coming on (R67); no floor ring at the knight's hit; his flash by the plan's name; a weapon's shape by its edge alone; a hazard with an effect is neutral, a solid's its own look (written Dec 3, 10:55 AM MT)
 
 Branch `agent/scene-29`, for t33, on rev 3's e4e3f7fd. `src/data/MANIFEST.json` not moved. Nothing of
 `src/contracts/`, `src/sim/`, `src/world/` moved. Files: in `src/scenes/level/` kinds.ts, model.ts, table.ts,
@@ -81,7 +81,7 @@ WHAT IT HOLDS
      mark as a danger mark. So "none of danger's shapes" for a solid is true of the scene's stand-in only,
      until the marks' painter has the case `solid`.
 
-MEASURED (Dec 3, 10:56 AM MT, on the tree of this commit)
+MEASURED (Dec 3, the tests ended 10:53 AM MT, the build 10:54 AM MT, by the logs' own times; on the tree of code commit f009bf60)
 - `npx tsc --noEmit`: exit 0.
 - `nice -n 15 npx vitest run tests/scenes/level tests/world/marks tests/world/rider tests/world/floors
   tests/world/kit tests/tools/parts.test.ts tests/no-clock.test.ts tests/engine-math.test.ts`: 49 files,
