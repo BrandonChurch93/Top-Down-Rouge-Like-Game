@@ -174,7 +174,8 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
     spawnTick: state.clock.tick,
     onScreenTick: state.clock.tick,
     targetable: true,
-    // Its body hurts only in a strike (l.128), and every strike is a hazard: the body itself never does.
+    // PICK (ENEMIES-bosses.md l.128): its body hurts only in a strike, and every strike is a hazard: the body
+    // itself never does, so `contact` stays false for the whole fight.
     contact: false,
     contactClass: 'Hit',
     slowMult: 1,
@@ -207,7 +208,10 @@ function hazardOf(state: State, own: BossOwn): Hazard | undefined {
   return own.hazard < 0 ? undefined : state.hazards.find((h) => h.id === own.hazard);
 }
 
-/** The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152). */
+/**
+ * The point at the front edge of the body, on the aim (ENEMIES-bosses.md l.152).
+ * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
+ */
 function front(boss: Enemy, aim: number): Vec {
   return { x: boss.pos.x + Math.cos(aim) * boss.hurtRadius, y: boss.pos.y + Math.sin(aim) * boss.hurtRadius };
 }
@@ -222,7 +226,10 @@ function toRingWall(ring: { x: number; y: number; r: number }, from: Vec, aim: n
   return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
 }
 
-/** The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155). */
+/**
+ * The leading edge of a travelling body: a band as wide as the lane and boss_leading_edge_L deep at its front (l.155).
+ * PICK (the same line gives the depth and no shape): a capsule across the lane, its radius half the depth.
+ */
 function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
   const r = kit.leadingEdgeL / 2;
   const f = front(boss, aim);
@@ -389,8 +396,8 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
-  // "at their own strength tier for that level" (l.103): the growth of the clock, the level and the land
-  // (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
+  // PICK (ENEMIES-bosses.md l.103 "at their own strength tier for that level" names no setting): the growth of
+  // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
   const n = ctx.data.number;
   const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
@@ -404,7 +411,11 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   }
 }
 
-/** Walk straight at the rider (Walk), held inside the ring; no step while a weapon's stun holds the body. */
+/**
+ * Walk straight at the rider (Walk), held inside the ring; no step while a weapon's stun holds the body.
+ * PICK (game-plan/LEAD-RULINGS.md l.93, LR67 "the attack's timing does not change"): `stunUntil` holds the walk
+ * and nothing else; a tell, a strike, a rest and a recovery run on. The hold of a rest or a recovery is not built.
+ */
 function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   if (state.clock.tick < boss.stunUntil) return;
   const kit = kitFor(state, ctx);
