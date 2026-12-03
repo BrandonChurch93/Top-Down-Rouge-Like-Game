@@ -11,7 +11,7 @@
 // settings, a helper as the stub of the enemies puts it. No number of the game is typed here.
 import { levels, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
 import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
@@ -57,8 +57,16 @@ export function fightOf(role: RoleName, strong: boolean, inLand?: number): { lev
 // The test's frame
 
 /** How far a place is from a shape's edge: nothing or less inside it. */
-export function awayFrom(s: Shape, p: Vec): number {
+export function awayFrom(s: AnyShape, p: Vec): number {
   switch (s.kind) {
+    case 'box': {
+      // Its middle, its half length along (hx, hy) and its half width across (types.ts, BoxShape).
+      const half = Math.hypot(s.hx, s.hy);
+      if (half === 0) return Math.hypot(p.x - s.x, p.y - s.y) - s.w;
+      const along = Math.abs(((p.x - s.x) * s.hx + (p.y - s.y) * s.hy) / half) - half;
+      const across = Math.abs(((p.x - s.x) * -s.hy + (p.y - s.y) * s.hx) / half) - s.w;
+      return along <= 0 && across <= 0 ? Math.max(along, across) : Math.hypot(Math.max(along, 0), Math.max(across, 0));
+    }
     case 'circle':
       return Math.hypot(p.x - s.x, p.y - s.y) - s.r;
     case 'ring': {
@@ -301,8 +309,9 @@ export function events(f: RoleFixture, type: SimEvent['type']): SimEvent[] {
 }
 
 /** True when a point lies in a shape, read the way step 10 reads it (as helpers.ts). */
-export function inside(s: Shape, p: Vec): boolean {
+export function inside(s: AnyShape, p: Vec): boolean {
   switch (s.kind) {
+    case 'box':
     case 'circle':
     case 'ring':
     case 'capsule':

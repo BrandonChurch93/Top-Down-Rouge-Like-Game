@@ -25,7 +25,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, solidNormal, solidsOf } from '../contract/index';
-import type { BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -356,6 +356,15 @@ export function toRingWall(ring: Ring, from: Vec, aim: number): number {
   const c = ox * ox + oy * oy - ring.r * ring.r;
   const disc = b * b - c;
   return disc <= 0 ? 0 : Math.max(0, -b + Math.sqrt(disc));
+}
+
+/**
+ * A hazard's shape as a mark of a role: a role lays circles, rings, sectors and capsules, and the frame's
+ * way-out check reads those (Frame.wayOut). A box (contract 3, H1: AnyShape, a weapon's shape) is none of a
+ * role's and answers null. Asked where a role reads back the shape of a hazard it laid.
+ */
+export function ownShape(shape: AnyShape): Shape | null {
+  return shape.kind === 'box' ? null : shape;
 }
 
 /**
