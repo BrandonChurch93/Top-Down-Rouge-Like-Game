@@ -59,7 +59,9 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       return screen.id === 'level_up' ? core.act('run.card.tool_reroll') : 'none';
     case 'banish': return HAND.includes(screen.id) ? core.act('run.card.tool_banish') : 'none';
     case 'hold': return screen.id === 'level_up' ? core.act('run.card.tool_hold') : 'none';
-    case 'skip': return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
+    case 'skip':
+      if (screen.id === 'chest') return core.act('run.chest.skip');
+      return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
     case 'tab':
       if (screen.id !== 'pause') return 'none';
       return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');

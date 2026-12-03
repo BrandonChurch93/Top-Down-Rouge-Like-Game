@@ -219,6 +219,7 @@ export function createCore(options: CoreOptions): Core {
       }
     }
     if (overlay.kind === 'chest') {
+      if (overlay.stage === 'reveal') return control === 'run.chest.skip' ? send({ type: 'skip' }) : 'none';
       if (overlay.stage === 'choice') {
         const card = /^card:(\d+)$/.exec(control);
         if (card) {
@@ -255,7 +256,7 @@ export function createCore(options: CoreOptions): Core {
     const view = viewNow();
     held.push({ type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L) });
     held.push({ type: 'thaw' });
-    if (changeAsksPause(before, lay, windowSideChangeShare(data)) && sim.state.run.pause === null) held.push({ type: 'pause' });
+    if (changeAsksPause(before, lay, windowSideChangeShare()) && sim.state.run.pause === null) held.push({ type: 'pause' });
   }
 
   function step(): boolean {
@@ -334,11 +335,9 @@ export function createCore(options: CoreOptions): Core {
     capRow: () => (sim !== null && last !== null ? last.capRow : capRowOfWindow()),
     setWindow(spec) {
       if (sim === null || sim.state.run.end !== null) { applyWindow(spec); return; }
-      // LR515 (h): the run freezes at once; after the rest the window is laid again (open.ts: the rest is not in the data).
+      // LR515 (h): the run freezes at once; after the rest the window is laid again. A change during the rest starts the rest again.
       if (relay === null) held.push({ type: 'freeze' });
-      const rest = windowRestS(data);
-      if (rest === null) { applyWindow(spec); return; }
-      relay = { spec, stepsLeft: Math.round(rest * data.stepHz) };
+      relay = { spec, stepsLeft: Math.round(windowRestS() * data.stepHz) };
     },
     setTextSize(pct) { store.setTextSizePct(pct); },
     startRun(start, seed, capRow) { begin(start, seed, capRow); },

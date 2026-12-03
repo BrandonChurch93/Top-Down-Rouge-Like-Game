@@ -30,7 +30,7 @@ export class TouchStick {
     if (this.origin === null) return { x: 0, y: 0 };
     let x = ((this.at.x - this.origin.x) / this.reachPx) * settingNumber('touch_stick_sensitivity');
     let y = ((this.at.y - this.origin.y) / this.reachPx) * settingNumber('touch_stick_sensitivity');
-    const len = Math.hypot(x, y);
+    const len = Math.sqrt(x * x + y * y);
     if (len < settingNumber('touch_stick_deadzone')) return { x: 0, y: 0 };
     if (len > 1) { x /= len; y /= len; }
     return { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) };

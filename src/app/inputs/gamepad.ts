@@ -23,12 +23,12 @@ export class PadReader {
     const intents: Intent[] = [];
     let x = pad.axes[PAD_AXES.leftX] ?? 0;
     let y = pad.axes[PAD_AXES.leftY] ?? 0;
-    let len = Math.hypot(x, y);
+    let len = Math.sqrt(x * x + y * y);
     if (len < dead) { x = 0; y = 0; len = 0; } else if (len > 1) { x /= len; y /= len; len = 1; }
     if (len === 0) {
       x = (down(PAD.right) ? 1 : 0) - (down(PAD.left) ? 1 : 0);
       y = (down(PAD.down) ? 1 : 0) - (down(PAD.up) ? 1 : 0);
-      const d = Math.hypot(x, y);
+      const d = Math.sqrt(x * x + y * y);
       if (d > 0) { x /= d; y /= d; }
     }
     const active = len > 0 || pad.buttons.some((b) => b.pressed);

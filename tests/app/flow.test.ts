@@ -11,7 +11,7 @@ import { redrawDim } from '../../src/ui/binders/chest';
 import { freshRunUi, runScreen } from '../../src/ui/flow';
 import { words } from '../../src/ui/words';
 import { nameOf } from '../../src/ui/words';
-import { weapons } from '../../src/data/index';
+import { fusions, weapons } from '../../src/data/index';
 import { composed, layoutFile, makeCore, quietField, toHand } from './helpers';
 
 /** The events of every step from now on. */
@@ -160,6 +160,21 @@ describe('a chest', () => {
     overlay.stage = 'choice';
     overlay.choices = [Object.keys(weapons)[0]!];
     expect(core.screen()).toEqual({ id: 'evolve_fuse_choice', moment: 'choice_one_evolution' });
+  });
+  it('a single ready fusion shows the fusion\'s file; the reveal shows the chest landing with Skip alone', () => {
+    const core = makeCore();
+    const state = withChest(core, 'choice');
+    const overlay = state.run.overlay;
+    if (overlay === null || overlay.kind !== 'chest') throw new Error('no chest');
+    overlay.choices = [Object.keys(fusions)[0]!];
+    expect(core.screen()).toEqual({ id: 'evolve_fuse_choice', moment: 'choice_one_fusion' });
+    overlay.stage = 'reveal';
+    expect(core.screen()).toEqual({ id: 'chest', moment: 'chest_lands' });
+    expect(composed(core).controls.filter((c) => c.enabled).map((c) => c.id)).toEqual(['run.chest.skip']);
+    expect(core.act('run.chest.collect')).toBe('none');
+    expect(core.act('run.chest.skip')).toBe('input');
+    core.step();
+    expect(core.replay()!.inputs.at(-1)).toMatchObject({ type: 'skip' });
   });
   it('Collect and Not now are prompts of the rules; Redraw is taken only with a charge', () => {
     const core = makeCore();

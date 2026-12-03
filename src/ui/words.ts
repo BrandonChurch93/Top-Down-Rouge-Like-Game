@@ -63,6 +63,10 @@ export function nameOf(id: string): string {
   if (shown.size === 0) {
     for (const group of Object.values(catalogue)) {
       for (const [itemId, row] of Object.entries(group.items as Record<string, Record<string, { raw?: string } | undefined>>)) {
+        // An evolved weapon is named in its base weapon's row.
+        const evolvedId = row['Evolved ID']?.raw;
+        const evolvedName = row['Evolved name']?.raw;
+        if (evolvedId !== undefined && evolvedName !== undefined) { shown.set(norm(evolvedId), evolvedName); shown.set(norm(evolvedName), evolvedName); }
         const name = row['Shown name']?.raw;
         if (name === undefined) continue;
         shown.set(norm(itemId), name);

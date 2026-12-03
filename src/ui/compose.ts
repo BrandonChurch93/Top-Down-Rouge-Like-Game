@@ -121,7 +121,12 @@ function readFaces(items: Item[], plain: Set<Item>): void {
     }
   }
   faces = [];
-  for (const [face, vote] of votes) if (face.kind === 'rect' && vote !== 0) face.fill = { ...(vote > 0 ? FACE.dark : FACE.light), alpha: face.fill?.alpha ?? 1 };
+  for (const [face, vote] of votes) {
+    if (face.kind !== 'rect' || vote === 0) continue;
+    // A gold face keeps its gold under dark words (a primary button); under light words it goes dark like any other.
+    if (face.fill?.color === FACE.gold.color && vote < 0) continue;
+    face.fill = { ...(vote > 0 ? FACE.dark : FACE.light), alpha: face.fill?.alpha ?? 1 };
+  }
 }
 
 function textPaint(style: string | undefined): { color: Paint; weight: number } {
@@ -142,6 +147,27 @@ export function controlId(el: LayoutElement, cards: number): string {
   if (el.name.startsWith('tool ')) return `run.card.tool_${el.name.slice('tool '.length)}`;
   if (el.text_key !== undefined) return el.text_key;
   return el.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+}
+
+/**
+ * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a word or a
+ * mark shows when its middle is inside. The list stands at its top: scrolling it is not built (flagged in the report).
+ */
+function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
+  const kept: Item[] = [];
+  for (const item of items.splice(from)) {
+    const r = item.rect;
+    const top = y ? Math.max(r.y, box.y) : r.y;
+    const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
+    const left = x ? Math.max(r.x, box.x) : r.x;
+    const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
+    if (bottom <= top || right <= left) continue;
+    if (item.kind === 'rect') { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
+    const midX = r.x + r.width / 2;
+    const midY = r.y + r.height / 2;
+    if ((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width))) kept.push(item);
+  }
+  items.push(...kept);
 }
 
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
@@ -187,7 +213,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let plain = false;
       if (el.part !== undefined) {
         fill = faceOf(el.part, el.role, el.state);
-        plain = fill === FACE.light || fill === FACE.dark;
+        plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !el.part.startsWith('bar') && !el.part.startsWith('pips'));
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
       } else if (el.picture !== undefined && !top) {
@@ -227,7 +253,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         found.push({ el, id, drawn: rect, covered: false });
       }
     }
+    const from = items.length;
     for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+    if (el.clip !== undefined && el.clip !== false) cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);

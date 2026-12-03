@@ -1,6 +1,7 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
 import type { State } from '../sim/contract/index';
+import { fusions } from '../data/weapons';
 import { redrawDim } from './binders/chest';
 
 export interface ScreenNow { id: string; moment: string | null }
@@ -51,9 +52,13 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     return at('level_up', 'hand_standard');
   }
   if (overlay !== null && overlay.kind === 'chest') {
+    // exact-rules D7: the reveal plays before the first decision; its one press is Skip.
+    if (overlay.stage === 'reveal') return at('chest', 'chest_lands');
     if (overlay.stage === 'choice') {
       if (overlay.choices.length > 1) return at('evolve_fuse_choice', 'choice_two_changes');
-      return at('evolve_fuse_choice', 'choice_one_evolution');
+      // One ready recipe: the file of its kind, a fusion when the result is a row of the fusions.
+      const first = overlay.choices[0];
+      return at('evolve_fuse_choice', first !== undefined && first in fusions ? 'choice_one_fusion' : 'choice_one_evolution');
     }
     const one = overlay.places.length <= 1;
     // Not bought: no Redraw is offered. Bought and dim: the file that carries the line saying why.

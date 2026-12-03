@@ -20,6 +20,8 @@ export interface LayoutElement {
   picture?: string;
   dim?: boolean | string;
   bleed?: boolean;
+  /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
+  clip?: boolean | string;
   pin?: string;
   opacity?: number;
   text_key?: string;
