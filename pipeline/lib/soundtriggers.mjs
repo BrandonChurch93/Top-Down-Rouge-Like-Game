@@ -173,6 +173,17 @@ export function readSoundTriggers(made, coverage, where) {
     return opened + 1;
   };
 
+  // The attacks of the named elites, by the headings of their cards ("<attack>, <elite>": view eliteAttacks). A
+  // cue row that names an attack by the last words of its heading is keyed by the heading's whole name; a row
+  // whose elite has no such card keeps its own words.
+  const eliteCards = (made.eliteAttacks?.order ?? []).map((h) => { const at = h.lastIndexOf(', '); return { attack: h.slice(0, at), elite: h.slice(at + 2) }; });
+  const eliteCardAttack = (elite, said) => {
+    const cards = eliteCards.filter((c) => plain(c.elite) === plain(elite)).map((c) => c.attack);
+    if (cards.some((c) => plain(c) === plain(said))) return said;
+    const hits = cards.filter((c) => c.endsWith(` ${said}`));
+    return hits.length === 1 ? hits[0] : said;
+  };
+
   const unresolved = [], loose = [], failed = [], usedBeat = new Set();
   const out = {}, provenance = {};
 
@@ -283,8 +294,10 @@ export function readSoundTriggers(made, coverage, where) {
       const body = named ? bodyOf(named[1], Number(named[2])) : bodyOf(name.split(':')[0]);
       if (named && body && / arrival:/.test(name)) say('the arrival of a named elite', 'name', [pair('eliteArrived', body.id)]);
       else if (named && body) {
-        const [attack, beatWord] = named[3].split(',').map((s) => s.trim());
-        say('a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>"', 'name', [pair('attackBeat', key(body.id, attack, beatOf(beatWord ?? '')))]);
+        const [said, beatWord] = named[3].split(',').map((s) => s.trim());
+        // The attack is keyed by the name its card's heading gives it ("Obsidian Lance-Charge" for the row's "Lance-Charge").
+        const attack = eliteCardAttack(named[1], said);
+        say(attack === said ? 'a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>"' : 'a beat of an elite\'s attack: "<elite> (<land>, <picture>): <attack>, <beat>", the attack by the name of its card\'s heading, which ends with the row\'s words', 'name', [pair('attackBeat', key(body.id, attack, beatOf(beatWord ?? '')))]);
       } else if (body && /on death/.test(name)) say('a named elite\'s moment at its death', 'name', [pair('enemyKilled.body', body.id)]);
       else if (body) {
         // A named elite's own moment that is no tell and no strike.
@@ -400,7 +413,8 @@ export function readSoundTriggers(made, coverage, where) {
       else {
         // A land rule: an attack of ENEMIES-behaviours.md that a body of the land starts.
         const rule = /land rule, ([^:]+): (.*)$/.exec(name);
-        if (rule) say('a land rule: "land rule, <attack>: <words>"', 'name', [pair('attackBeat', key(ANY, rule[1].trim(), /starts?\b/.test(rule[2]) ? 'tell' : 'strike'))]);
+        // A beat its owner names in a `beat` row of the where file stands before the row's own words.
+        if (rule) say('a land rule: "land rule, <attack>: <words>"', 'name', [pair('attackBeat', key(ANY, rule[1].trim(), beatRow('attackBeat') ?? (/starts?\b/.test(rule[2]) ? 'tell' : 'strike')))]);
       }
     } else if (group === 'S' && land) {
       const code = landCode(Number(land[1]));

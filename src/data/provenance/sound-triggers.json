@@ -352,7 +352,10 @@
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
       "how": "a land rule: \"land rule, <attack>: <words>\"",
-      "line": 1318
+      "line": 1318,
+      "whereLines": [
+        336
+      ]
     },
     "A060": {
       "field": "name",
@@ -7619,13 +7622,13 @@
     "L032": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\"",
+      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\", the attack by the name of its card's heading, which ends with the row's words",
       "line": 263
     },
     "L033": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\"",
+      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\", the attack by the name of its card's heading, which ends with the row's words",
       "line": 264
     },
     "L034": {

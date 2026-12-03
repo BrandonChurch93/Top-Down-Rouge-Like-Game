@@ -333,3 +333,4 @@ beatAsked	L080	Chime Caller: Harmonic Cadence refresh pulse	enemyBeat	cadence
 beat	D078	D7 Pillars of the Last Door: the pillars pivot	bossBeat	pivot
 beat	D090	F3 Glacier Draws In: the rim closes	bossBeat	rimRises
 beat	E096	Geometric Formation: a file marches in step	attackBeat	tell
+beat	A059	LA4 Scorched Wastes land rule, Sand Ridges: the ridge crumbles after 2.00 s	attackBeat	recovery

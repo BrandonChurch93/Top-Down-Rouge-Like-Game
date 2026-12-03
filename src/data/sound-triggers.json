@@ -463,7 +463,7 @@
     ],
     "A059": [
       {
-        "key": "*|Sand Ridges|strike",
+        "key": "*|Sand Ridges|recovery",
         "trigger": "attackBeat"
       }
     ],
@@ -9485,13 +9485,13 @@
     ],
     "L032": [
       {
-        "key": "enemy_la4_obsidian_scarab_guard|Lance-Charge|tell",
+        "key": "enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell",
         "trigger": "attackBeat"
       }
     ],
     "L033": [
       {
-        "key": "enemy_la4_obsidian_scarab_guard|Lance-Charge|strike",
+        "key": "enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|strike",
         "trigger": "attackBeat"
       }
     ],

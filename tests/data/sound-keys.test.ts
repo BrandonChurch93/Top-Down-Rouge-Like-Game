@@ -1,10 +1,12 @@
 // The keys of the sound's lines that name a thing by its id or its number (DV19): a lord's gate by the phase it
-// opens, a mutation stage by its id, a shot that stopped by its body, the land's music by both ring locks.
-// Every expected value is read from the made data; none is typed here.
+// opens, a mutation stage by its id, a shot that stopped by its body, the land's music by both ring locks, an
+// elite's attack by the name of its card's heading. Every expected value is read from the made data; none is
+// typed here.
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_JOIN, SOUND_KEY_ANY, soundCues, soundEndLines, soundTrigger, soundTriggerLines, soundTriggers, views } from '../../src/data/index';
+import { SOUND_KEY_JOIN, SOUND_KEY_ANY, proseNumber, soundCues, soundEndLines, soundTrigger, soundTriggerLines, soundTriggers, views } from '../../src/data/index';
 import tablesJson from '../../src/data/tables.json';
 import catalogueJson from '../../src/data/catalogue.json';
+import viewsProvenance from '../../src/data/provenance/views.json';
 
 const names = soundCues as unknown as Record<string, { name: string; group: string }>;
 const ids = Object.keys(names);
@@ -77,5 +79,33 @@ describe('the keys of the sound lines', () => {
     for (const id of ids) for (const l of linesOf(id)) kinds.add(sources.get(l.trigger)!);
     expect([...kinds].sort()).toEqual(['app', 'rules', 'scene']);
     for (const t of soundTriggers.triggers) if (t.source === 'rules' && 'event' in t) expect(String(t.event).length, t.name).toBeGreaterThan(0);
+  });
+
+  it('keys an attack of a named elite by the name its card heading gives it', () => {
+    const order = (views as unknown as { eliteAttacks: { order: string[] } }).eliteAttacks.order;
+    const cards = order.map((h) => ({ attack: h.slice(0, h.lastIndexOf(', ')), elite: h.slice(h.lastIndexOf(', ') + 2) }));
+    let widened = 0;
+    for (const id of ids) {
+      if (names[id]!.group !== 'L') continue;
+      const m = /^(.+?) \(LA\d+,[^)]*\): ([^,]+), /.exec(names[id]!.name);
+      if (!m) continue;
+      const mine = cards.filter((c) => c.elite === m[1]);
+      const said = m[2]!;
+      const whole = mine.filter((c) => c.attack !== said && c.attack.endsWith(` ${said}`));
+      if (mine.some((c) => c.attack === said) || whole.length !== 1) continue;
+      for (const l of linesOf(id).filter((x) => x.trigger === 'attackBeat')) expect(l.key.split(SOUND_KEY_JOIN)[1], id).toBe(whole[0]!.attack);
+      widened++;
+    }
+    expect(widened).toBeGreaterThan(0);
+  });
+});
+
+describe('StartGap', () => {
+  it('is the plan\'s own name and number, on its line of the behaviours', () => {
+    const p = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number; words: string }> } }).prose.values['StartGap']!;
+    expect(p.file).toBe('game-plan/ENEMIES-behaviours.md');
+    expect(p.words.startsWith('`StartGap` is ')).toBe(true);
+    expect(p.words).toContain(String(proseNumber('StartGap')));
+    expect(proseNumber('StartGap')).toBeGreaterThan(0);
   });
 });

@@ -13,7 +13,7 @@ const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.jso
 const wherePath = prov.where, mapPath = prov.map;
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8'), mapText = recordText(mapPath);
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules },
+const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks },
   { path: mapPath, text: o.map ?? mapText }, { path: wherePath, text: o.where ?? whereText });
 const whereRows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 
