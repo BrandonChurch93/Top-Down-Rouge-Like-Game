@@ -28,7 +28,12 @@ finds the lords' frame.ts alone), and SOUND 13's list did not hold them: a line 
   (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 93 passed, 0 failed, 0 skipped. Build
   not run on this rev (it moves two files of tests/sound).
 - SOUND 14 on the same three (scratch 160d9688, 2:02 PM): lowered to 153 lines in 139 cues of 58 bosses, the same
-  file byte for byte as on the scratch of 1:50 PM. The whole npm test runs on that scratch since 2:02 PM.
+  file byte for byte as on the scratch of 1:50 PM.
+- The whole npm test, on that scratch 160d9688 (origin trial/t33d 50d5c2e4 + SOUND 14 bc031a8c + J BEATS 2cbabb62,
+  tests/sound/owed.json lowered and not committed), niced, 2:02 to 2:22 PM: exit 0 (the plan's values, tsc, vitest);
+  659 files, 659 passed; 10,237 tests: 10,175 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo; 1,187.67 s.
+  No red. It is SOUND 14's run: SOUND 15 moves tests/sound/owed.test.ts and owed.json after it, measured by the
+  focused set above, not by a whole run.
 - The two counts on one tree: bossBeat 140 and 140; attackBeat 19 and his 19 (16 signature tells, Powder Ring
   recovery twice, Briar Snags). No line disagrees.
 
