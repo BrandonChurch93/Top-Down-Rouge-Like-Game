@@ -3,7 +3,7 @@
 src/world/bodies/dev/still.mjs --act wrote under out/work/bodies/ (ACT.json) and the approved picture of the
 elite versions.
 
-Run: node src/world/bodies/dev/still.mjs --seed <seed> --act <second> --cuts <cuts> --meet --part <this part>
+Run: node src/world/bodies/dev/still.mjs --seed <seed> --act <second> --cuts <cuts> --meet (or --cross) --part <this part>
      python3 assets-src/<the part>-elite/act-proof.py <approved EN27 sheet>
 
 One sheet (JPEG, quality 92) on a dark ground. A row a window that ACT.json holds (wide, iPad, upright phone,
@@ -73,7 +73,9 @@ def main():
             rows.append(D.row_of(big, DARK))
     first = stills[0]
     card = first['card'].split(',')[0]
-    P.save(D.sheet_of(rows, DARK), f"{D.NAMES[P.SHORT]} plays its {card} in the level, {cuts} cut{'s' if cuts > 1 else ''} as the rules say them, beside EN27 at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}")
+    # the ride is named on the sheet's name (the picture holds no word): what ACT.json says of the page's rider
+    ride = {'round': 'the round rider', 'meet': 'the meeting rider', 'cross': 'the crossing rider'}[act['rider']] + (' kept alive' if act['keptAlive'] else '')
+    P.save(D.sheet_of(rows, DARK), f"{D.NAMES[P.SHORT]} plays its {card} in the level, {cuts} cut{'s' if cuts > 1 else ''} as the rules say them, beside EN27 at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}, {ride}")
 
 
 if __name__ == '__main__':
