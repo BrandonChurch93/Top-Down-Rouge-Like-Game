@@ -3,6 +3,98 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 24: the owed picture: the faint ring near a prop, the camera's aim marked (written Dec 3, 6:56 AM MT)
+
+Branch `agent/scene-24`, on SCENE 23 5066cee6: one commit of code (7b0fb920) and this report. Nothing
+outside my folders. `src/data/MANIFEST.json` not moved. Main in the tree: b636686e (not merged since; main
+stood at 5e88c7a7, a planning record, at 6:52 AM, and no mail has said to merge it).
+
+What it holds (the dev page and a script; nothing of the game's picture changed):
+
+- `sceneDev.ringSpot()` (src/scenes/level/dev/dev.ts): a boss's ring of the run shown, read from the state
+  and nothing written: the spot the wall would lock on at this tick (BossRing.x, y), the spot the ring is
+  drawn on (`shownRing` of model.ts, now exported: the field `BossFight.ringShown`, else the same name in
+  the fight's bag, as the lead ordered at 4:38 AM), the knight, the middle of the rules' view, each in L
+  and in pixels of the canvas; and the solid props of addendum 007's rule 2, measured twice: against a
+  ring round the knight (does the prop make a pocket there) and against the ring as it would lock.
+- `src/scenes/level/dev/ring-reach.ts`: that measure, pure (the nearest and farthest point of a round and
+  of a long solid from a spot; the side, the gap, the depth, the pocket). The wall is the ring's radius;
+  the band outside it is not counted, as the rules count none.
+- `src/scenes/level/dev/ring-spot-still.mjs [--seeds 1,2,3] [--windows wide]`: rides of its own (the dev
+  rider, the real rules, the tree it is run from; no committed replay is read) to the first boss's
+  warning. Every tick of the warning is read; then the seed is ridden again and up to three ticks are
+  stilled (`rest`, `behind`, `last`), with the script's own marks laid over the picture. The second ride
+  must hold the first ride's tick to the last bit or the script fails. Stills and FACTS.json go to
+  out/work/scene/ring-spot/ (git ignores it).
+- The marks, which are the script's and in no build: a black slanted cross (white rim) = the middle of the
+  ring as shown, which by the contract is the camera's aim; a white upright cross (black rim) = the middle
+  of the rules' view, where the camera stands; a white square = the spot the wall would lock on, wide
+  enough to frame the crosses where the three are one; a white ring on each prop that makes a pocket round
+  the knight (what the ring slides off). No word is written on a still: the scene's folder may name no
+  typeface (tests/scenes/level/standins.test.ts). That the stills are from my own ride is said here, in
+  the script's head and in FACTS.json's place, not on the picture.
+
+MEASURED (Dec 3, 6:51 to 6:53 AM MT, on 7b0fb920):
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 27 files, 179 passed, 0 failed, 0 skipped
+  (3 new, tests/scenes/level/ring-reach.test.ts). `npx tsc --noEmit`: no line.
+- Three controls on ring-reach.ts, each red and restored (`cmp`): a prop inside near the wall counted no
+  pocket (2 failed); a long prop read by its middle only (1 failed); the depth the greater reach (1 failed).
+- The new test holds the measure against the rules' own `ringSpot` (src/sim/boss/index.ts) in seven cases
+  made of the data's lengths: a pocket round the knight by my measure where the rules slide the ring, none
+  where they leave it; where the rules put the ring, the wall no deeper in the prop than the arithmetic's
+  slack and a prop inside no nearer the wall than way_out_clear_L.
+- `node src/scenes/level/dev/ring-spot-still.mjs` (seeds 1 to 8, the wide window 1920 x 1080, the row
+  `computer`; exit 0; run twice, the stills byte-same). The warning stands from tick 18000 (300 s), 179
+  ticks read a seed after its first, the ring locked at tick 18180; 1432 ticks in all:
+  - the ring would lock off the knight on 825 of the 1432 ticks, by 1.88 L at most; on each of the 825 a
+    prop makes a pocket round the knight by my measure, and on no tick is the ring off him without one;
+  - at the would-be spot the wall is at most 4.1e-14 L deep in a prop (the arithmetic; no crossing), and
+    a prop whole inside is at least 1.1599999999999646 L from the wall (way_out_clear_L is 1.16);
+  - the would-be spot jumps by up to 3.507 L in one tick (seed 2, as the knight passes a long prop); the
+    shown ring then moves 0.2 L a tick at most (the knight's own step is 0.067 L) and is up to 3.445 L
+    behind the spot it glides to;
+  - the camera: on each of the 720 ticks read after `boss_camera_ease_s` the middle of the rules' view is
+    the shown ring's middle to the last bit (0 L); the zoom of this window is 1;
+  - 22 stills; each stilled tick of the second ride is the first ride's (22 of 22).
+- PICKS of my folders (`node tools/picks.mjs`, then the file put back): 59, as before. None new.
+
+The three stills I attach, each looked at (copies in out/work/scene/attach/, hashes from the copies):
+
+- scene24-ring-spot-wide-seed3-rest.png, sha256 5ad7f394fd36 (tick +177, 302.95 s). The faint ring, a grey
+  band, stands whole in the window. The knight is left of its middle and a little above, 1.88 L off. A
+  medium stone, marked with the white ring, stands inside at the right, 1.16 L from the wall: a ring
+  round the knight would have run through it. The two crosses lie on one another in the square at the
+  picture's middle: shown, camera and would-be spot are one within 2 pixels (0.022 L). A small stone lies
+  outside at the left. Pickups lie about. No boss yet. Nothing wrong seen. Stand-ins all.
+- scene24-ring-spot-wide-seed2-rest.png, sha256 621a2931139f (tick +148, 302.467 s). The ring is 1.72 L up
+  and right of the knight. A long stone at the lower left, marked, touches the wall from outside (0 L).
+  FAULT SEEN: the band lies over the stone's right end, tinted. The band is drawn outside the wall, 0.40 L
+  wide, as BALANCE-feel.md l.132 has it, and the rules clear a prop outside by the radius, not by the
+  band's outer edge. A large heap of blue pickups lies left of the knight.
+- scene24-ring-spot-wide-seed2-behind.png, sha256 b333fcf86b8a (tick +149, one tick later). The knight has
+  ridden 0.067 L; the would-be spot (the square) has jumped 3.5 L to the lower left, onto the heap; the
+  faint ring and the camera (the crosses, at the middle) have not followed yet. So for some ticks the
+  faint ring is drawn with the long stone under its band while the rules would now hold that stone whole
+  inside: rule 6's glide, seen.
+- Not attached, looked at: seed1-rest (tick +63, in the camera's ease: the view 0.256 L from the shown
+  ring; the wall touches a long stone above and a medium one below, the band over both; the scene shook
+  that picture by 0.027 L, under 3 pixels, and the marks are laid without the shake).
+
+STATED, not run: the fight's field `ringShown` is not written on this tree (the boss writes its bag;
+J's rev 664d8549, in t29, is said to write the field); the scene reads either. Whole `npm test` and
+`npm run build`: NOT RUN (the lead's word of 5:40 AM: focused folders beside a trial).
+
+NOT DONE: the picture in the other three windows (the script takes `--windows`; not run); the contract's
+sum `(ring.locked ? ring : rider.pos) + ringShownOff` not checked (the field is absent on this tree and I
+do not read the bag for it: the camera's place is read instead, from `state.view`); a ring past its lock;
+DV18's words, `veteran`, O59 (each waits for its rev on main).
+
+QUESTION, with my pick: the band over a prop that touches the wall from outside (seed2-rest). My pick:
+leave it; the stone under the band reads as the wall meeting a stone, and the knight cannot stand there.
+The other reading is the boss's: clear props by the band's outer edge. Nothing of the scene changes
+either way.
+
 ## SCENE 23: R36, the going's gold cue as an item of its own; propsInView; the wind-up's share and curve from the data (written Dec 3, 6:34 AM MT)
 
 Branch `agent/scene-23`, on SCENE 22 3d797b09: two commits (8337de93, e68b62a2) and this report. Outside my
