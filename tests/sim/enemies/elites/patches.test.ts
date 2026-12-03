@@ -9,6 +9,7 @@ import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Patch } from '../../../../src/sim/enemies/elites/cards';
+import { restSite } from '../../../../src/sim/enemies/landrule';
 import { hurts, slowShare } from '../../../../src/sim/rider/words';
 import { beatsOf, cued, half, makeEliteBed, momentsOf, NEVER, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
@@ -434,5 +435,24 @@ describe('the Hex-Cross Root Glyph of Crossed Hex-Wands, Elder Briar Witch (ENEM
     expect(count({ taken: solid(1) })).toBe(1);
     expect(count({ taken: solid(-1) })).toBe(1);
     expect(count({ taken: (p) => solid(1)(p) || solid(-1)(p) })).toBe(0);
+  });
+
+  // ENEMIES-behaviours.md l.523: a rule's site rests "before the same footprint may host another instance":
+  // an instance of the rule. The glyph is "separately named" and no rule of the land (l.143), and the rest
+  // "shows nothing, hurts nothing and holds no place of the land" (../frame.ts, Host.rest): the module's mark
+  // of a snag's site at rest, laid here by the module's own restSite, is nothing the glyph may not lie on.
+  it('a snag\'s site at rest under the crossing does not refuse the glyph: the rest is the rule\'s, and the glyph is none of it', () => {
+    const open = ride(h, rider);
+    expect(open.patches.length).toBe(1);
+    const snag = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!;
+    const site: Hazard['shape'] = { kind: 'circle', x: rider.x, y: rider.y, r: snag.r };
+    let rest: Hazard | undefined;
+    const r = ride(h, rider, { setup: (bed) => { rest = restSite(bed.state, bed.ctx, { id: NEVER }, snag.of, undefined, site, open.patches[0]!.at, NEVER); } });
+    fired(r);
+    expect(rest!.own['rest']).toBe(true);
+    expect(rest!.endAt, 'the rest still stands as the glyph is laid').toBeGreaterThan(open.patches[0]!.at);
+    expect(r.patches.length).toBe(1);
+    expect(r.patches[0]!.centre.x).toBeCloseTo(rider.x);
+    expect(r.patches[0]!.centre.y).toBeCloseTo(rider.y);
   });
 });
