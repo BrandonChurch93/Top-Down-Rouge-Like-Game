@@ -1,5 +1,5 @@
 // The stand-in for a value that src/data/ does not hold: the two entry times of LR108 (a boss's and a
-// giant's), granted as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is
+// giant's) and the step by which the Quake's gap turns (card B3's Tell), granted as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is
 // matched on its own line of game-plan/, the way tools/plan-values.mjs does, and written to
 // src/sim/boss/kit-from-plan.json with its file and line. The kit cards' own numbers, which this file read
 // at first, come from the data's views now (kitCardNumber, kitCardDurationS, proseNumber).
@@ -70,8 +70,22 @@ export function readKitFromPlan(): KitFromPlan {
     ['giant.entry_s', 's'],
   ]);
 
+  // Card B3, the Tell: the step by which the Quake's gap turns toward the rider (LR29).
+  const bosses = 'game-plan/ENEMIES-bosses.md';
+  take(whole(bosses, fileLines(bosses)), `the gap turns toward the rider in ${NUM} degree steps until it is in reach`, [
+    ['breaker.quake.gap_turn_step_deg', 'deg'],
+  ]);
+  // The same line's own check outputs, read by the tests only: where the gap counts from, and the reach.
+  take(whole(bosses, fileLines(bosses)), `The gap counts as the way out from ${NUM} L from the Ogre's centre`, [
+    ['breaker.quake.gap_from_L', 'L'],
+  ]);
+  take(whole(bosses, fileLines(bosses)), `out of reach \\(${NUM} L in ${NUM} s for this`, [
+    ['breaker.quake.reach_L', 'L'],
+    ['breaker.quake.reach_s', 's'],
+  ]);
+
   return {
-    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.',
+    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108 and the turn step of the Quake gap.',
     values,
   };
 }

@@ -8,9 +8,9 @@
 //   kitCardDurationS);
 // - two values the plan holds only in its words, by the data's view of them (proseNumber): the moment the
 //   field clears and the thickness of a travelling band;
-// - the two entry times of LR108, for which src/data/ holds no view: the stand-in kit-from-plan.json beside
-//   this file (made from the line of game-plan/LEAD-RULINGS.md by tests/sim/boss/plan-kit.ts, kept true by a
-//   test). Every read of it goes through `plan()` below: when the data holds them, swap that one function.
+// - the two entry times of LR108 and the step by which the Quake's gap turns (ENEMIES-bosses.md l.280), for
+//   which src/data/ holds no view: the stand-in kit-from-plan.json beside this file (made from the lines of
+//   game-plan/ by tests/sim/boss/plan-kit.ts, kept true by a test). Every read of it goes through `plan()` below: when the data holds them, swap that one function.
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
@@ -58,6 +58,11 @@ export interface Kit {
   /** Walk, in L a second, and the leading edge of a travelling body. */
   walkLs: number;
   leadingEdgeL: number;
+  /** The way-out check (LR29): the rider's plain riding speed, the margin off the tell, the widths. */
+  rideLs: number;
+  reachMarginS: number;
+  safeGapL: number;
+  wayOutClearL: number;
   helperClearanceL: number;
   killProcShare: number;
   giant: {
@@ -76,7 +81,7 @@ export interface Kit {
     openBonus: number;
     charge: AttackTimes & { lengthL: number; paceLs: number; rangeMinL: number };
     smash: AttackTimes & { rangeL: number; radiusL: number; offsetL: number };
-    quake: AttackTimes & { innerL: number; outerL: number; bandL: number; gap: number; gapOffset: number };
+    quake: AttackTimes & { innerL: number; outerL: number; bandL: number; gap: number; gapOffset: number; gapTurnStep: number };
     wallStunS: number;
     wrongFoot: { turn: number; windowS: number; openS: number };
   };
@@ -126,6 +131,10 @@ export function kitOf(data: SimData, land: number): Kit {
     reviveRestS: n('revive_boss_rest_s'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
     leadingEdgeL: n('boss_leading_edge_L'),
+    rideLs: n('knight_ride_speed_L_s'),
+    reachMarginS: n('boss_reach_margin_s'),
+    safeGapL: n('boss_safe_gap_L'),
+    wayOutClearL: n('way_out_clear_L'),
     helperClearanceL: n('boss_helper_clearance_L'),
     killProcShare: n('boss_kill_proc_every_share'),
     giant: {
@@ -192,6 +201,7 @@ export function kitOf(data: SimData, land: number): Kit {
         bandL: kitCardNumber('B3', 'Strike', 'thick_L'),
         gap: rad(n('breaker.quake.gap_deg')),
         gapOffset: rad(n('breaker.quake.gap_offset_deg')),
+        gapTurnStep: rad(plan('breaker.quake.gap_turn_step_deg')),
       },
       wallStunS: n('breaker.wall_stun_s'),
       wrongFoot: {

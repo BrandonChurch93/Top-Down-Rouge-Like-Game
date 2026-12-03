@@ -1,11 +1,35 @@
 {
-  "note": "Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.",
+  "note": "Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108 and the turn step of the Quake gap.",
   "values": {
     "boss.entry_s": {
       "value": 1,
       "unit": "s",
       "file": "game-plan/LEAD-RULINGS.md",
       "line": 165
+    },
+    "breaker.quake.gap_from_L": {
+      "value": 1.83,
+      "unit": "L",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 280
+    },
+    "breaker.quake.gap_turn_step_deg": {
+      "value": 15,
+      "unit": "deg",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 280
+    },
+    "breaker.quake.reach_L": {
+      "value": 2.8,
+      "unit": "L",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 280
+    },
+    "breaker.quake.reach_s": {
+      "value": 0.7,
+      "unit": "s",
+      "file": "game-plan/ENEMIES-bosses.md",
+      "line": 280
     },
     "giant.entry_s": {
       "value": 0.75,

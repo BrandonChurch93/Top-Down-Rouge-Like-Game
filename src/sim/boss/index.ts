@@ -56,6 +56,8 @@ export type BossOwn = {
   /** A Charge: the length of its lane and whether the lane ends in the ring wall. */
   lane: number;
   toWall: boolean;
+  /** A Quake Stomp: the middle of its gap, in radians, locked with the tell (the way-out check may turn it). */
+  gapMid: number;
   /** Warcry Rally: the entry marks on the ring wall, locked with the tell. */
   marks: { x: number; y: number }[];
   /** Wrong Foot: the facing, whether it is set, the turns of the last ticks, and whether this loop had its trip. */
@@ -87,6 +89,11 @@ function wrap(a: number): number {
 
 function dist(a: Vec, b: Vec): number {
   return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+/** The step of length one along an angle. */
+function unitOf(angle: number): Vec {
+  return { x: Math.cos(angle), y: Math.sin(angle) };
 }
 
 function kitFor(state: State, ctx: Ctx): Kit {
@@ -214,7 +221,8 @@ function hazardOf(state: State, own: BossOwn): Hazard | undefined {
  * PICK (the same line names "the front edge of the body" and no radius): the edge is the hurt radius from the centre.
  */
 function front(boss: Enemy, aim: number): Vec {
-  return { x: boss.pos.x + Math.cos(aim) * boss.hurtRadius, y: boss.pos.y + Math.sin(aim) * boss.hurtRadius };
+  const u = unitOf(aim);
+  return { x: boss.pos.x + u.x * boss.hurtRadius, y: boss.pos.y + u.y * boss.hurtRadius };
 }
 
 /** How far a point may go along an aim before it meets the ring wall. */
@@ -247,12 +255,8 @@ function leadingEdge(boss: Enemy, aim: number, kit: Kit): Shape {
 /** The Quake's band at a share of its strike, with its gap (card B3). */
 function quakeShape(boss: Enemy, own: BossOwn, kit: Kit, share: number): Shape {
   const q = kit.breaker.quake;
-  // The gap's middle sits gap_offset round from the line to the rider: on the left in odd loops (the first,
-  // the third), on the right in even ones.
-  // PICK (ENEMIES-bosses.md l.280): "left" is read as seen from the Ogre looking at the rider, on a ground
-  // whose y grows down the screen: the aim less the offset. The right is the aim plus the offset.
-  const oddLoop = own.loop % 2 === 0;
-  const gapMid = own.aim + (oddLoop ? -q.gapOffset : q.gapOffset);
+  // The gap's middle was locked with the tell (quakeGap, below).
+  const gapMid = own.gapMid;
   // PICK (l.282): the band's outer edge runs from inner_L to outer_L over the strike and the band is band_L
   // thick behind it, never nearer than inner_L. As a tell (share null) it is the whole path.
   const outer = q.innerL + (q.outerL - q.innerL) * share;
@@ -272,6 +276,179 @@ function warcryShape(boss: Enemy, kit: Kit, share: number, whole: boolean): Shap
   const w = kit.giant.warcry;
   const outer = w.radiusL * share;
   return { kind: 'ring', x: boss.pos.x, y: boss.pos.y, rInner: whole ? 0 : Math.max(0, outer - w.bandL), rOuter: outer };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The way out (lead ruling LR29; ENEMIES-bosses.md l.144, l.280)
+
+interface Circle {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** A slack of the arithmetic for a point that stands on an edge: no number of the game. */
+const EDGE = 1 / (1 << 30);
+
+function within(c: Circle, p: Vec): boolean {
+  const dx = p.x - c.x;
+  const dy = p.y - c.y;
+  return dx * dx + dy * dy <= (c.r + EDGE) * (c.r + EDGE);
+}
+
+function beyond(c: Circle, p: Vec): boolean {
+  const dx = p.x - c.x;
+  const dy = p.y - c.y;
+  const r = Math.max(0, c.r - EDGE);
+  return dx * dx + dy * dy >= r * r;
+}
+
+/** The point of a circle nearest a place (none for a place at its centre). */
+function nearestOn(c: Circle, p: Vec): Vec[] {
+  const dx = p.x - c.x;
+  const dy = p.y - c.y;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  return d > 0 ? [{ x: c.x + (dx / d) * c.r, y: c.y + (dy / d) * c.r }] : [];
+}
+
+/** Where two circles cross. */
+function circlesCross(a: Circle, b: Circle): Vec[] {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const d = Math.sqrt(dx * dx + dy * dy);
+  if (d <= 0 || d > a.r + b.r || d < Math.abs(a.r - b.r)) return [];
+  const along = (d * d + a.r * a.r - b.r * b.r) / (d + d);
+  const off = Math.sqrt(Math.max(0, a.r * a.r - along * along));
+  const mx = a.x + (dx / d) * along;
+  const my = a.y + (dy / d) * along;
+  return [
+    { x: mx - (dy / d) * off, y: my + (dx / d) * off },
+    { x: mx + (dy / d) * off, y: my - (dx / d) * off },
+  ];
+}
+
+/** Where a line, given by a point of it and its step of length one, crosses a circle. */
+function lineCrosses(p: Vec, e: Vec, c: Circle): Vec[] {
+  const ox = p.x - c.x;
+  const oy = p.y - c.y;
+  const b = ox * e.x + oy * e.y;
+  const disc = b * b - (ox * ox + oy * oy - c.r * c.r);
+  if (disc < 0) return [];
+  const root = Math.sqrt(disc);
+  return [
+    { x: p.x + e.x * (-b - root), y: p.y + e.y * (-b - root) },
+    { x: p.x + e.x * (-b + root), y: p.y + e.y * (-b + root) },
+  ];
+}
+
+/** The point of a line nearest a place. */
+function footOn(p: Vec, e: Vec, q: Vec): Vec {
+  const t = (q.x - p.x) * e.x + (q.y - p.y) * e.y;
+  return { x: p.x + e.x * t, y: p.y + e.y * t };
+}
+
+/** How far a place is from the nearest of the candidates that counts; Infinity when none does. */
+function nearest(from: Vec, candidates: Vec[], counts: (p: Vec) => boolean): number {
+  let least = Infinity;
+  for (const p of candidates) {
+    if (!counts(p)) continue;
+    const dx = p.x - from.x;
+    const dy = p.y - from.y;
+    least = Math.min(least, Math.sqrt(dx * dx + dy * dy));
+  }
+  return least;
+}
+
+/**
+ * How far the rider may ride in a tell before its strike: the tell less boss_reach_margin_s, at the plain
+ * riding speed of the knight with no upgrades (l.144).
+ */
+function reachOf(kit: Kit, tellS: number): number {
+  return Math.max(0, tellS - kit.reachMarginS) * kit.rideLs;
+}
+
+/** The floor a clear disk of way_out_clear_L may stand on: the ring, less half the disk from its wall. */
+function floorOf(fight: BossFight, kit: Kit): Circle {
+  const ring = fight.ring!;
+  return { x: ring.x, y: ring.y, r: ring.r - kit.wayOutClearL / 2 };
+}
+
+/**
+ * How far the rider is from the nearest place of the Quake's gap that counts as a way out, for a gap whose
+ * middle is at an angle: a place of the gap where a clear disk of way_out_clear_L fits (clear of both edges
+ * of the band and of the ring wall), from where the gap is boss_safe_gap_L wide (l.280: "from 1.83 L from the
+ * Ogre's centre, where it is 2.1 L wide").
+ * PICK (l.144 "by a path clear of the ring wall, map walls, solid blocks and every mark live then"): the path
+ * is the straight line. Inside a ring with no solid on it (the Open Field) a straight line never leaves the
+ * floor; no mark of the boss is live while a tell is laid; the Ogre's own body is not counted as a block.
+ */
+function gapAway(fight: BossFight, boss: Enemy, kit: Kit, mid: number, rider: Vec): number {
+  const half = kit.breaker.quake.gap / 2;
+  const clear = kit.wayOutClearL / 2;
+  const floor = floorOf(fight, kit);
+  const o = boss.pos;
+  // Where the gap is as wide as the safe gap: the chord of that width.
+  const wide: Circle = { x: o.x, y: o.y, r: kit.safeGapL / (unitOf(half).y + unitOf(half).y) };
+  // The two edges of the gap, each moved into the gap by half the disk.
+  const e1 = unitOf(mid - half);
+  const e2 = unitOf(mid + half);
+  const p1 = { x: o.x - e1.y * clear, y: o.y + e1.x * clear };
+  const p2 = { x: o.x + e2.y * clear, y: o.y - e2.x * clear };
+  // Where the two moved edges meet.
+  const m = unitOf(mid);
+  const apex = { x: o.x + (m.x * clear) / unitOf(half).y, y: o.y + (m.y * clear) / unitOf(half).y };
+  const counts = (p: Vec): boolean => {
+    const vx = p.x - o.x;
+    const vy = p.y - o.y;
+    return e1.x * vy - e1.y * vx >= clear - EDGE && vx * e2.y - vy * e2.x >= clear - EDGE && beyond(wide, p) && within(floor, p);
+  };
+  return nearest(rider, [
+    rider,
+    footOn(p1, e1, rider), footOn(p2, e2, rider),
+    ...nearestOn(wide, rider), ...nearestOn(floor, rider),
+    ...lineCrosses(p1, e1, wide), ...lineCrosses(p2, e2, wide),
+    ...lineCrosses(p1, e1, floor), ...lineCrosses(p2, e2, floor),
+    apex,
+    ...circlesCross(wide, floor),
+  ], counts);
+}
+
+/**
+ * Where the Quake's gap goes (card B3, l.280; LR29): its middle sits gap_offset round from the line between
+ * the Ogre and the rider, on the left in odd loops (the first, the third) and the right in even ones. If that
+ * gap is out of the rider's reach or off the floor it turns toward the rider, a step at a time, until it is in
+ * reach. Gives null when even a gap on the rider's own line is not: the attack is then swapped (l.144).
+ * PICK (l.280): "left" is read as seen from the Ogre looking at the rider, on a ground whose y grows down the
+ * screen: the aim less the offset. The right is the aim plus the offset.
+ */
+function quakeGap(fight: BossFight, boss: Enemy, kit: Kit, rider: Vec, tellS: number): number | null {
+  const own = bossOwn(fight);
+  const q = kit.breaker.quake;
+  const side = own.loop % 2 === 0 ? -1 : 1;
+  const reach = reachOf(kit, tellS);
+  if (!(q.gapTurnStep > 0)) throw new Error('the step by which the Quake gap turns is not above nothing');
+  for (let offset = q.gapOffset; ; offset -= q.gapTurnStep) {
+    const off = Math.max(0, offset);
+    const mid = own.aim + side * off;
+    if (gapAway(fight, boss, kit, mid, rider) <= reach) return wrap(mid);
+    if (off <= 0) return null;
+  }
+}
+
+/**
+ * True when the rider can ride clear of a round mark in its tell: to a place outside it where a clear disk of
+ * way_out_clear_L fits, on the floor, in his reach (l.144). The path is the straight line, as for the gap.
+ */
+function clearOfRound(fight: BossFight, kit: Kit, mark: Circle, rider: Vec, tellS: number): boolean {
+  const floor = floorOf(fight, kit);
+  const out: Circle = { x: mark.x, y: mark.y, r: mark.r + kit.wayOutClearL / 2 };
+  const away = nearest(rider, [rider, ...nearestOn(out, rider), ...nearestOn(floor, rider), ...circlesCross(out, floor)], (p) => beyond(out, p) && within(floor, p));
+  return away <= reachOf(kit, tellS);
+}
+
+/** The plain attack of a role, which aims at the knight and whose safe ground is a sideways step (l.145). */
+function plainOf(own: BossOwn): AttackName {
+  return own.kind === 'giant' ? 'hook' : 'charge';
 }
 
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
@@ -299,6 +476,8 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
     }
     case 'warcry': {
       shape = warcryShape(boss, kit, 1, true);
+      // The way-out check (LR29): no place clear of the cry in reach, and the giant plays its plain attack.
+      if (!clearOfRound(fight, kit, { x: boss.pos.x, y: boss.pos.y, r: kit.giant.warcry.radiusL }, rider, tellS)) return startTell(state, ctx, fight, boss, plainOf(own));
       // The entry marks: as many as the cap, evenly round the ring wall (card G1).
       // PICK (ENEMIES-bosses.md l.628 gives "six points of the ring wall" and no angles): the first mark stands
       // half a step round from the line to the rider, the others at even steps from it.
@@ -325,9 +504,16 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const s = kit.breaker.smash;
       const f = front(boss, own.aim);
       shape = { kind: 'circle', x: f.x + Math.cos(own.aim) * s.offsetL, y: f.y + Math.sin(own.aim) * s.offsetL, r: s.radiusL };
+      // The way-out check (LR29): no place clear of the ring in reach, and the Ogre plays its plain attack.
+      if (!clearOfRound(fight, kit, shape, rider, tellS)) return startTell(state, ctx, fight, boss, plainOf(own));
       break;
     }
     case 'quake': {
+      // The way-out check (LR29): the gap turns toward the rider until he can reach it; if he cannot reach
+      // even a gap on his own line, the Ogre plays its plain attack with its own full tell.
+      const mid = quakeGap(fight, boss, kit, rider, tellS);
+      if (mid === null) return startTell(state, ctx, fight, boss, plainOf(own));
+      own.gapMid = mid;
       shape = quakeShape(boss, own, kit, 1);
       (shape as Shape & { kind: 'sector' }).rInner = kit.breaker.quake.innerL;
       break;
@@ -727,6 +913,7 @@ export const boss: BossModule = {
       hazard: -1,
       lane: 0,
       toWall: false,
+      gapMid: 0,
       marks: [],
       face: 0,
       faceSet: false,
