@@ -9,9 +9,8 @@
 // pale lines, dark edge, pale edge. A painter reads the item and the sink and nothing else: no clock, no
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
-import { settingNumber } from '../../data/index';
 import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
-import { WARNING_ENTRY, sinkOf, ticksOf } from './seam';
+import { sinkOf } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -35,10 +34,9 @@ function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
   return (shape, x, y, sx, sy, rot, p0, p1) => s.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
-/** The numbers of the paint for this picture: by the two settings the sink hands (seam.ts, R30), or their starts. */
+/** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
 function numbersFor(sink: WorldSink): PaintNumbers {
-  const s = sinkOf(sink);
-  return paintNumbers(s.highlightAttacks, s.markPalette);
+  return paintNumbers(sink.highlightAttacks, sink.markPalette);
 }
 
 /** The widths of the paint in L at this picture: each holds its floor in points of the screen. */
@@ -283,7 +281,7 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
 
 /**
  * Whether this picture is the strike's first frame of a mark: it is live and the picture's moment lies
- * within `ACCENT_TICKS` of the tick it went live, by the rules' own tick (seam.ts, R29). False where the
+ * within `ACCENT_TICKS` of the tick it went live, by the rules' own tick (kit/REQUESTS.md R29). False where the
  * item carries no such tick or the sink no moment. Both ends count: the sink's moment is the state's tick
  * plus the share between two ticks (src/contracts/world.ts, `now`), which a running game draws from 0 up to
  * 1 and the capture's still at 1 whole (src/capture/game-interface.ts, `alpha ?? 1`), so the first live
@@ -291,7 +289,7 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
  * the first live step would never wear the accent.
  */
 export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
-  const liveAt = ticksOf(it).liveAt;
+  const liveAt = it.liveAt;
   if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
   const age = sink.now - liveAt;
   return age >= 0 && age <= ACCENT_TICKS;
@@ -302,20 +300,17 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
   paintDanger(cardOf(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
 }
 
-let riderBody = -1;
+/** The look of an entry mark of a boss's call, on the row `warning` (src/contracts/world.ts, WorldItem.look; kit/REQUESTS.md R27). */
+export const ENTRY_LOOK = 'entry';
 
 /**
  * The row `warning`. Two things reach it (src/scenes/level/model.ts, `hazard` and `wallMarks`): the mark of
  * an event of the level (the Stampede lane, the Ring, a Landing ring), which is a tell of the families the
  * plan approved as danger marks (FX6-4 to FX6-7) and is painted as one; and the entry marks of a boss's
- * call, which hurt nobody and are a neutral cue. An entry mark wears the look `entry` (seam.ts, R27).
- * PICK (src/contracts/world.ts, WorldItem.look, on a main before R27): there the seam has no word that tells
- * the two apart, and a circle of the rider's body radius is an entry mark, as that scene lays it (model.ts,
- * `wallMarks`). This second reading goes when the contract of main names the look.
+ * call, which hurt nobody, wear the look `entry` and are a neutral cue.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
-  if (riderBody < 0) riderBody = settingNumber('rider_body_radius_L');
-  if (it.look === WARNING_ENTRY || (it.look === 'circle' && it.size === riderBody)) {
+  if (it.look === ENTRY_LOOK) {
     entryMark(it, sink);
     return;
   }

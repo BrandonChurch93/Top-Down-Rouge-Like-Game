@@ -158,7 +158,7 @@ export function healthTopL(radius: number): number {
 const UNTARGETABLE_STRENGTH = 0.45;
 
 /**
- * The row `health` (kit/REQUESTS.md R38; seam.ts): the health mark of one living body that has one, an item
+ * The row `health` (kit/REQUESTS.md R38): the health mark of one living body that has one, an item
  * of its own laid over the bodies: the bar's middle at `x`, `y` (the lift over a painted body is the
  * scene's: R12), the body's radius as `size`, the share of health left as `value`, and of the flags the
  * body's `untargetable` alone, which lays it faint. It lays nothing turned (the scene measures its top by

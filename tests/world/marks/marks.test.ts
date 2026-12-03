@@ -5,8 +5,8 @@ import { proseNumber, settingNumber, settingWord } from '../../../src/data/index
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, paintLook } from '../../../src/world/marks/numbers';
-import { arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
-import { WARNING_ENTRY, type MarkSink } from '../../../src/world/marks/seam';
+import { ENTRY_LOOK, arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
+import type { MarkSink } from '../../../src/world/marks/seam';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
@@ -317,7 +317,7 @@ describe('the rows', () => {
 
     const entry = recorder(1 / 32);
     const r = settingNumber('rider_body_radius_L');
-    warning(item('warning', { look: 'circle', form: 'tell', t: 0.3, size: r }), entry.sink);
+    warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: r }), entry.sink);
     expect(entry.parts.length).toBeGreaterThan(0);
     for (const p of entry.parts) expect(danger.has(p.colour)).toBe(false);
     // Open between its arcs, and nothing in its middle.
@@ -382,9 +382,9 @@ describe('the rows', () => {
   });
 });
 
-// What the scene's seam carries after kit/REQUESTS.md R27 to R30 (src/world/marks/seam.ts): read where it is
-// there, and nothing changes where it is not.
-describe('the seam to come', () => {
+// What the scene's seam carries by kit/REQUESTS.md R27 to R30. R28's `wash` is not in the contract of main
+// yet (src/world/marks/seam.ts): it is read where it is there, and nothing changes where it is not.
+describe('the scene\'s words of a mark', () => {
   const pal = n.palette;
   const lane = { look: 'capsule.Heavy', size: 0.8, x2: 5, y2: 1 } as const;
   const withTicks = (more: Partial<WorldItem>, liveAt: number, endAt: number): WorldItem => ({ ...item('hazard', more), liveAt, endAt }) as WorldItem;
@@ -412,7 +412,7 @@ describe('the seam to come', () => {
   it('R28: a neutral cue, the boss\'s ring and the scene\'s ring lay no wash', () => {
     const rec = recorder(1 / 32);
     const sink = { ...rec.sink, wash() { throw new Error('a mark that hurts nobody has no wash'); } } as WorldSink;
-    warning(item('warning', { look: WARNING_ENTRY, form: 'tell', t: 0.3, size: 0.5 }), sink);
+    warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size: 0.5 }), sink);
     arena(item('arena', { size: 6, form: 'fight', flags: 128, t: 1 }), sink);
     ring(item('ring', { look: 'riderHit', size: 1, t: 0.2 }), sink);
     expect(rec.parts.length).toBeGreaterThan(3);
@@ -422,7 +422,7 @@ describe('the seam to come', () => {
     const danger = new Set([n.edge, pal.core, pal.fill, pal.bright]);
     for (const size of [0.3, 1.7]) {
       const entry = recorder(1 / 32);
-      warning(item('warning', { look: WARNING_ENTRY, form: 'tell', t: 0.3, size }), entry.sink);
+      warning(item('warning', { look: ENTRY_LOOK, form: 'tell', t: 0.3, size }), entry.sink);
       expect(entry.parts.length).toBeGreaterThan(0);
       for (const p of entry.parts) expect(danger.has(p.colour)).toBe(false);
       expect(count(entry.parts, 0, 0)).toBe(0);

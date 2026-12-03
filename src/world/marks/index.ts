@@ -9,7 +9,6 @@ import type { WorldKind, WorldPainter } from '../../contracts/world';
 import { ANY, register as world } from '../index';
 import { fieldPictures, health, number } from './field';
 import { arena, hazard, ring, warning } from './paint';
-import { HEALTH } from './seam';
 
 export { paintDanger, cardOf, strikesNow, widths } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
@@ -43,11 +42,11 @@ export function installMarks(register: Register = world): number {
  * mark's three of the pack `common`), and gives whether it did. To be called once the shared pack stands.
  * Where the pictures are not there nothing is registered and the scene's stand-in digits and bar show: a
  * painter cannot give a thing back to its stand-in, so a pack of before the part `ui-kit` must never meet
- * these rows registered. On a main whose scene lists no `health` item (before R38) its line is never asked.
+ * these rows registered.
  */
 export function installField(register: Register = world): boolean {
   if (!fieldPictures()) return false;
   register('number', ANY, ANY, number);
-  register(HEALTH, ANY, ANY, health);
+  register('health', ANY, ANY, health);
   return true;
 }

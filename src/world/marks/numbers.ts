@@ -182,7 +182,7 @@ let atStart: PaintNumbers | null = null;
 /**
  * The numbers of the paint, read once from src/data for each pair of the two settings a player can turn:
  * `highlight` (`highlight_enemy_attacks`) and `name` (the word of `danger_mark_palette`), as the sink hands
- * them (seam.ts, R30). Absent, each is the setting's own start.
+ * them (kit/REQUESTS.md R30). Absent, each is the setting's own start.
  */
 export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): PaintNumbers {
   if (highlightAttacks === undefined && markPalette === undefined && atStart) return atStart;
