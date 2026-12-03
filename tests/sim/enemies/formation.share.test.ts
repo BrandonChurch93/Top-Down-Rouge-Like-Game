@@ -5,7 +5,9 @@
 // "These are play-review targets, not measured frequencies"): it is counted and written, never asserted.
 //
 // As it runs with the whole of the tests: one ride of the sample's first level with the late build, a
-// minute of steps long. The whole sample (three levels, two builds, the bed's two seeds, each level whole)
+// minute of steps long, and one of the level below the table's levels (lowLevel), where the director asks a
+// file of every arrival and the rule's cap is one: there the rule refuses, on any build of the director (the
+// director budgets what it asks on the table's levels: the manager's BUILD-34, Dec 3, 2026). The whole sample (three levels, two builds, the bed's two seeds, each level whole)
 // is a hand's run, about twenty-five minutes of this machine:
 //   FORMATION_SHARE=whole npx vitest run tests/sim/enemies/formation.share.test.ts
 // It writes its lines to out/work/formation-share.txt. FORMATION_SHARE_SKIP=<n> passes over the first n rides
@@ -16,7 +18,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { fileMost } from '../../../src/sim/enemies/formation';
 import { BED_SEEDS, data } from '../integration/bed';
-import { LAND, SECONDS_A_MINUTE, planRow, rideShare, sampleLevels, shareLine } from './formation.share';
+import { LAND, SECONDS_A_MINUTE, lowLevel, planRow, rideShare, sampleLevels, shareLine } from './formation.share';
 import type { Build, Share } from './formation.share';
 
 const WHOLE = process.env['FORMATION_SHARE'] === 'whole';
@@ -27,7 +29,7 @@ const PERCENT = 100;
 const MINUTE = SECONDS_A_MINUTE * data.stepHz;
 /**
  * PICK (a raised limit): the ride takes seconds of the machine, not of the game. MEASURED alone on this
- * sandbox: 3.4 s for the minute's ride. The limit is the level's length in steps, as milliseconds; the
+ * sandbox: 6.0 s for the two rides of a minute. The limit is the level's length in steps, as milliseconds; the
  * hand's run of the whole sample has none.
  */
 const LIMIT = WHOLE ? 0 : data.level(sampleLevels()[0]!).lengthS * data.stepHz;
@@ -69,20 +71,25 @@ describe('Geometric Formation: the share of file requests that enter as files (l
     }
   });
 
-  it(WHOLE ? 'the whole sample: three levels, two builds, two seeds, each level whole' : 'a minute of the sample\'s first level: every file the director sent is counted once, in one place', () => {
+  it(WHOLE ? 'the whole sample: three levels, two builds, two seeds, each level whole' : 'a minute of the sample\'s first level and one of the level below the table\'s: every file the director sent is counted once, in one place', () => {
     if (!WHOLE) {
       const s = rideShare(sampleLevels()[0]!, BED_SEEDS[0], 'late', MINUTE);
       sound(s);
       expect(s.steps).toBe(MINUTE);
-      // The director sent files, the rule marched some under a bracket and refused some.
+      // The director sent files and the rule marched some under a bracket; how many it asks on the table's
+      // levels is the director's budget, and is not asked here.
       expect(s.requests).toBeGreaterThan(0);
       expect(s.entered).toBeGreaterThan(0);
-      expect(s.entered).toBeLessThan(s.requests);
-      expect(s.why.cap).toBeGreaterThan(0);
-      // The count's reading of why: of the files not marched, fewer had a free place at their birth than a full cap.
-      expect(s.why.atBirth).toBeLessThan(s.why.cap);
       // A file of as many bodies as the card lets was among them.
       expect(s.sizes[fileMost()] ?? 0).toBeGreaterThan(0);
+      // Below the table's levels every arrival asks and the cap is one: the rule marched some and refused some.
+      const low = rideShare(lowLevel(), BED_SEEDS[0], 'late', MINUTE);
+      sound(low);
+      expect(low.entered).toBeGreaterThan(0);
+      expect(low.entered).toBeLessThan(low.requests);
+      expect(low.why.cap).toBeGreaterThan(0);
+      // The count's reading of why: of the files not marched, fewer had a free place at their birth than a full cap.
+      expect(low.why.atBirth).toBeLessThan(low.why.cap);
       return;
     }
     const row = planRow();

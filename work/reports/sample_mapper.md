@@ -6,6 +6,128 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 8, Dec 3, 2026, 3:10 PM MT: the share's test holds on the director's budget of the files
+
+On rev 7 (2bb3e75b). `src/data/MANIFEST.json` not moved by me. No file of `src` changed; D's files untouched.
+
+WHY: the enemies' agent's mail of 3:03 PM MT: on its budget (b49fe855, origin/agent/enemies-budget
+20e5f2f9; the manager's BUILD-34 point 1 and BUILD-35) my test `formation.share.test.ts` went red in the
+minute of LA8.4: "expected 8 to be less than 8". The director there asks 8 files and all 8 enter, so
+`entered < requests`, `why.cap > 0` and `why.atBirth < why.cap` no longer hold on the table's levels. That
+is the budget working, not a fault of the count. The enemies' agent hands in when this mend is on my branch.
+
+### What it holds
+
+- `tests/sim/enemies/formation.share.ts`: `lowLevel()` (new): one level below the table's levels, the last
+  on which the director sends files (the director's own `fileBody`). PICK (BUILD-34 (g): "one level of 1 to
+  3, where the cap is one"; which one is not said): the last, the most bodies taught.
+- `tests/sim/enemies/formation.share.test.ts`: the minute of the sample's first level asks only that the
+  director sent files, that some entered and that a file of the card's most bodies was among them (how many
+  it asks there is the director's budget). The refusals (entered fewer than requested, the cap read full,
+  fewer free places at birth than full caps) are asked of a minute of `lowLevel()`, where the director asks
+  a file of every arrival on any build of it. The raised limit's comment holds the new seconds (6.0 s, two
+  rides).
+
+### MEASURED
+
+- On this rev's tree (no budget): the file 2 tests, 2 passed. On the enemies' agent's 20e5f2f9 (the
+  budget; its tree with these two files laid over): 2 tests, 2 passed.
+- The 9 rule-offs of the count (rev 6's), on this rev's tree: 9 of 9 red.
+- `tests/sim/enemies` + `tests/sim/director`: 86 files, 1,343 tests, 1,343 passed, 0 failed, 0 skipped
+  (3:08 to 3:10 PM, alone). `npx tsc --noEmit -p .` 0. The whole `npm test` not run on this rev (two files
+  of tests moved; the trial judges).
+
+### READ: the enemies' agent's budget, b49fe855 (its diff, before it is handed in)
+
+- It reads my rule's answer by the bracket's `own.rule` and `own.file`, not spent: those are the keys the
+  bracket carries (`formation.ts`, tested), and no other hazard of the rule carries `own.file`.
+- Its timing ("no bracket a whole move after a body of the file came into view: fallen back") fits the rule:
+  the bracket rises in the rule's first tick after a marching body's first tick in view, and every body of
+  a director's file marches or none does. STATED from the code of both; the count will hold it (my count's
+  entered beside the book's, in the measure of (g)).
+
+### NOT DONE
+
+- The measure of (g) with BUILD-35's lowest and highest minute (written in my working copy; the grid's
+  Bolts and Rams read nought in the first minutes of LA8.4 and LA8.10 and are not yet proven to count).
+
+## LAND RULES 7-8 rev 7, Dec 3, 2026, 3:02 PM MT: the land asked first (on a land a rule is not of, nothing is asked of a body)
+
+On rev 6 (68de3c38). `src/data/MANIFEST.json` not moved by me. D's files untouched (`landrule.ts`,
+`index.ts`, `bodies.ts`, the director, `m9.test.ts`: no line). No rule moved on its own land.
+
+WHY: the lead's order of 2:08 PM MT on the weapons' agent's measure (STATED: its Bulwark rank 1 ride of
+LA1.1 grew from 53.6 s to 65.6 s with T32, 3.96 s of it in `rosterBody`, asked for every body on every
+tick through `carries` from `carriesGlamour`, on a land the Fae Glamour is not of). "BUILD: the land is
+asked first (on a land the rule is not of, nothing is asked of a body), in your own files, no rule moved".
+That row was measured on main's code, my rev 2; rev 5 (01ee6803, on the trial, not in main then) already
+keeps the name's answer by the body's id, so on rev 6 `rosterBody` was no longer asked by the Glamour, but
+the rule still asked every body on every tick on every land. Rev 7 ends that.
+
+### What it holds
+
+- `src/sim/enemies/ruleland.ts` (new): `onRuleLand(state, ctx, carriers)`: true on a level of a land whose
+  roster (`ctx.data.tables.rosters`, by name) holds one of the rule's carriers; the answer is kept by the
+  data and the rule's list, by the land's number, and compared with `state.meta.level.land`. No number of
+  the game is typed: the land is found by the carriers' names in the roster.
+- `src/sim/enemies/glamour.ts`: `tick`, `start` and `step` ask the land before they ask a body.
+- `src/sim/enemies/formation.ts`: `gridAim` (it gives the plain aim back), `tick`, `march` and `died` ask
+  the land first.
+- `tests/sim/enemies/glamour.test.ts` (+2 tests) and `tests/sim/enemies/formation.test.ts` (+2 tests):
+  every body of the bed stands behind a Proxy that notes each word asked of it; on the first Ride, with
+  the rule's carriers and the Ride's own bodies on the field, each call of the rule asks no word of any
+  body (the list of words asked is empty); the control: on the rule's own land the same call asks. And the
+  PICK's tests: a carrier on a level of another land lays no copy, marches in no file, gets no bracket;
+  on its own land it does.
+
+### PICK (1 new; `src/sim/enemies/ruleland.ts`, its header)
+
+- A carrier that stands on a level of another land keeps its plain attack (l.517: "Other regular bodies
+  of that role and arena helpers keep the plain attack unless the fight explicitly calls for the land
+  variant"; the table l.506 to l.515 names each rule under its land; the plan has no word on such a body).
+  The director takes a level's bodies from its own land's roster, so no ride of the game holds one
+  (STATED from the director's code, not measured over every level). To undo: `onRuleLand` true always.
+
+### MEASURED
+
+- The weapons' agent's command (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1"`
+  under `--cpu-prof`, one profile, own samples summed by callFrame), alone on the machine:
+  | | whole profile | `rosterBody` | `carriesGlamour` | `onRuleLand` | all of glamour.ts | formation.ts | ruleland.ts |
+  |---|---|---|---|---|---|---|---|
+  | before, rev 6 68de3c38 | 70.7 s | 0.001 s (none through the Glamour) | 0.424 s | none | 0.618 s | 0.395 s | none |
+  | after, rev 7 code 067bd0de | 65.4 s | 0.000 s | 0.000 s | 0.084 s | 0.116 s | 0.016 s | 0.143 s |
+  The whole seconds wander with the machine (one ride each); the own times are the measure: the two
+  rules together 1.01 s before, 0.28 s after, of a ride and its replay.
+- The same game: `RIDE_FACTS` over `tests/sim/weapons/*.real.test.ts`, 30 lines before (scratch ea642679
+  = trial/t33d 50d5c2e4 + rev 6; 17 files, 66 passed, 1 skipped, 2:27 to 2:35 PM) and 30 lines after (the
+  whole run below, scratch e3b35c43 = 50d5c2e4 + 067bd0de): sorted, then `cmp`: equal, 30 lines of 30.
+- Focused, on the rev's tree (a copy of it, alone on the machine, 2:37 to 2:39 PM): `tests/sim/enemies`,
+  `tests/sim/director`, `tests/no-clock.test.ts`, `tests/engine-math.test.ts`,
+  `tests/data/modules.test.ts`: 89 files, 1,362 tests, 1,362 passed, 0 failed, 0 skipped. (A first run of
+  them beside the 17 rides, niced, had 5 reds, each "Test timed out in 5000ms" and none an assertion; the
+  run alone is the one counted.) D's `m9.test.ts` unchanged and green in it.
+- Rule-offs, each red by the tests named above (2 files, 80 tests): the gate out of glamour `tick` (2
+  red), `start` (1), `step` (1); out of formation `gridAim` (1), `tick` (2), `march` (1), `died` (1);
+  `onRuleLand` true on every land (4). Eight of eight red.
+- STATED by the weapons' agent (its mail of 2:50 PM MT, its machine, its tree 0f7b644a + three of its own +
+  067bd0de): `rosterBody` 4.00 s to 0.01 s, `carriesGlamour` 0.27 s to 0.00 s, `onRuleLand` 0.07 s; 4.8 s
+  given back of a 59.8 s ride; its 17 real rides 66 passed, 0 failed, 1 skipped; its 30 facts lines
+  identical to its WEAPONS 12's by sort and cmp.
+- `node tools/plan-values.mjs --check` 0, `npx tsc --noEmit -p .` 0, `npm run build` 0, on 067bd0de.
+- THE WHOLE `npm test` on a never-pushed scratch e3b35c43 (origin trial/t33d's tip 50d5c2e4 + 067bd0de),
+  niced, alone, 2:42 to 3:01 PM MT: exit 0; 657 files, 657 passed; 10,197 tests: 10,136
+  passed, 1 expected fail, 0 failed, 46 skipped, 14 todo; 1,188 s. No red.
+- OWED from rev 6, the whole `npm test` on the never-pushed scratch ea642679 (50d5c2e4 + 68de3c38), niced,
+  2:03 to 2:24 PM MT: exit 0; 657 files, 657 passed; 10,193 tests: 10,132 passed, 1 expected fail, 0
+  failed, 46 skipped, 14 todo; 1,270 s. No red.
+
+### NOT DONE
+
+- The measure of BUILD-34 (g) in `formation.share.ts` (requests, brackets, the grid's Bolts and Rams a
+  minute, the share entered, the longest stretch without a bracket, the first-Hook share, the lowest and
+  highest minute per BUILD-35): the next rev, on the enemies' agent's budget.
+- The director's budget of the Formation's files (BUILD-34 point 1): the enemies' agent's; I read its diff.
+
 ## LAND RULES 7-8 rev 6, Dec 3, 2026, 2:01 PM MT: the count of the files (the mapper's O608), with the real director on LA8
 
 On rev 5 (01ee6803) and two merges of origin/main: 470a8a74 (T32 LANDED; merge ccb1c529) and 3717e06c
