@@ -2,39 +2,161 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 14, UNDER WAY and not handed in (Dec 3, 2026, 12:31 PM MT), branch agent/elites
+## ELITES 14, BUILD-31 item 7 a to d, and the snag through the frame's follow (Dec 3, 2026, 1:15 PM MT), branch agent/elites, code rev e1d79b6e
 
-NOT A REV YET. The tip of agent/elites from this note on is a pair with the enemies agent's ENEMIES 10
-59df98da (the frame's `Host.follow`), which is in trial t32 and not on main d6a3d888: alone on main the tip
-does not compile (MEASURED: `npx tsc --noEmit`, one error, play.ts `Property 'follow' does not exist on type
-'Host'`). ELITES 13 24ae089e, below, stays the rev for t33 as it is. No whole `npm test` is run on this tip.
+Holds ELITES 13 whole (code rev 512d1c4e, riding T33 as d80f173d). Built on main 470a8a74 (T32 LANDED),
+merged in 86483000. `src/data/MANIFEST.json` is not moved by me. One rev, as ordered. Every number is read by
+its name from src/data; no test holds one.
 
-### 1. The Wolf's Briar Snag through the frame's follow, and the regulars' sites (item 1 of ELITES 13's list)
+### 7a. Pack Snarl links Briar Thrall, Dire Wolf and Briarling and no other (ENEMIES-elites.md l.119)
+
+- cards.ts: `Whom.names`; the Snarl's `SNARL_PACK.names` are the three names of the When line's bracket,
+  typed as a summon's child is and held to the data's line by a test (rallies.test.ts reads the bracket out
+  of the card's When and compares). The four other rallies carry `names: null`.
+- play.ts `eligibleNear`: a card with names links a body by its name; a card with none links no body that
+  came of another (`o.parent === undefined`: l.42 and ENEMIES-behaviours.md l.414, "pets or children", as
+  the owner's banner.ts).
+- The Briarling is no body of the catalogue: it is the Bramble Pod's child (ENEMIES-rosters.md l.198).
+  PICK 1 (behaviours l.343 "Children are Fodder", l.347; the owner's `ai.small` is private to it): a child is
+  a body with `parent` set whose `hpClass` is not its roster body's; it bears its child's name, not its
+  body's. To undo: a word of the frame for a Small Child.
+  PICK 2 (l.119 names the Briar Thrall; a Thrall a Summoner called up looks as any other): the Snarl links a
+  named body whether it came of another or not. To undo: `o.parent === undefined` beside `named`.
+  STAND-IN: `rosterNamesChild` (play.ts) reads "<child> children" out of the roster body's own lines; asked
+  of the data agent (12:55 PM MT, low): a named field of the roster body. It goes when that is on main.
+- Tests (rallies.test.ts): Thorn Archer, Coven Hexer and the whole Bramble Pod alone: no Snarl; the three
+  named: it begins and links; every body together: the named ones and no other; a whole Pod with a parent is
+  no Briarling; a child of a body whose lines name none is none; the Captain's Rally does not begin for a
+  Briarling; in the real module a child of the module's own `spawnChild` is linked and goes Walk to Run.
+- RED CONTROL, MEASURED: before the mend 9 tests red. Rule off "links any body": 7 red. Rule off "children
+  in the other rallies": 1 red.
+
+### 7b. `switches.backOffToLeastRange` OFF; the code and both tests stay
+
+- play.ts `switches = { backOffToLeastRange: false }`. bands.test.ts and module.test.ts: the tests of the
+  switch on set it and put it back; one test says it is off.
+- RED CONTROL, MEASURED: the switch true: "is off ..." red (1). Before the tests were turned: 8 of the real
+  module's red with it off.
+- MEASURED in the real-module bed (tests/sim/enemies/driver.ts), a rider who stands, 60 s, one elite alone.
+  This is a bed, not a ride: the ride's measure is OWED.
+
+| Elite | OFF: cards laid | ON: cards laid |
+|---|---|---|
+| Alpha Dire Wolf | none | Triple Briar Lunge 7 |
+| Troll | none | Acid Stampede 9, Belly Belch 9 |
+| Mire-Witch | none | Drowned Toll 7, Mire Grasp 8 |
+| Scarab | none | Lance-Charge 9, Horn-Toss Fissure 9 |
+| Frost Giant Jarl | Glacial Cleave 9 | Glacial Cleave 9, Frost-Wake Drag 8 |
+| Dread Champion | none | Twin-Blade Rush 7, X-Cleave Finish 13 |
+| Warlock | none | Cinder Muster 2, Tri-Orb Barrage 6 |
+| Huntsman | none | Spear-Vault 10, Chain-Snare Orbit 9 |
+| Judicator | none | Bastion March 9, Halberd-Cross 9 |
+| Chime Caller | none | Chime-Staff 8 |
+
+  With it off nine of the ten walk to 0.00 L of a rider who stands and lay nothing, each card's least range
+  being above it. That is what the ruled reading does in this bed; I tuned nothing to change it.
+
+### 7c. An attack's sight is cut only by what would clip that attack
+
+- play.ts `inSight`: the line from the body's middle to the rider's, tested against `wallsOf` alone: the
+  solids of class 'wall', and for a card whose first act lays a shot the barriers that stop shots (the Sand
+  Ridge), l.20. Never a pillar, a prop, a gate or the body's own way.
+  PICK 3 (l.140, l.338, l.483 "centre sightline"; l.85, l.283, l.404 name no width): the line has no width
+  for all six. To undo: hand the attack's half width to `openTo` there.
+- The same test on the four cards owed (cards.ts `sight: true`): Crossed Hex-Wands l.140, Crystal Hail Fan
+  l.338, Tri-Orb Barrage l.404, Armillary Ring-Volley l.483, beside Chain-Collar Lash l.85 and Sunburst
+  Split-Orb l.283. Tri-Orb asks again before each later orb (l.404).
+- The Lash's own clip (l.88 "Clips at solid masonry") ends at the first wall on its centre line; it no
+  longer reads the body's way (`host.way`), which a pillar shut. One PICK went with it.
+- Tests: sight.test.ts, new, 67 tests: the list of sight cards is the data's When lines that say "sight";
+  a card each: open, a wall between, a pillar, a small, a medium, a long, a gate, the body's way shut, a wall
+  beside the line, a Sand Ridge (cuts a shot's sight, not the lash's), Tri-Orb's wall rising after orb 1 and
+  orb 2. machine.test.ts: the lash clips at a wall; a pillar and the body's way clip nothing. walls.test.ts:
+  for a sight card the wall rises after the lock (behind a wall it no longer begins).
+- RED CONTROL, MEASURED: before the mend 16 of sight.test.ts red. Rules off: sight cut by every solid (16
+  and more red, the list cut at 16); sight never cut (13 red); a shot's sight not cut by a ridge (5 red); the lash clips at
+  every solid (1 red); the lash clips at nothing (1 red).
+
+### 7d. Ashen Finality holds an elite place from the lethal hit through its Hit (l.390; behaviours l.38)
+
+- play.ts `died`: the ring is laid through the frame's follow-up, `Host.follow(e, init)`, with `own.place`:
+  the module passes the body's own place to it on the lethal tick, or takes a free one; with none free it
+  lays nothing; then it asks the rider's way out with the ring on the ground, and with none takes it off.
+  Nothing waits and nothing is laid on a later tick. The place is held from the tell to the ring's `endAt`,
+  the last tick of its Hit (the module's `holdsPlace`).
+- What the body had warned is ended first (as `leave` ends it on the same tick), so the way out is asked of
+  the ring and not of a mark that dies with the body. No pick: l.390 "leaving ordinary death art harmless".
+- A host with no `follow` (a test's) keeps the old way: `room(null, ...)`, no place.
+- Tests: way-out.test.ts (bed: none held and one free: shown, asked once as his follow-up; held: passes with
+  none free beside it, nothing given back twice; asked with his own marks ended; none held and none free:
+  skipped with no asking, nothing later; blocked exit twice; plain Champion; host with no follow).
+  module.test.ts (the real module's `kill` on a Level 6 Dread Champion: the place is counted from the lethal
+  tick through the Hit and no longer; ceiling full of rings: the next is skipped and never comes late; his
+  card's place passes with every other place held, the count unchanged; blocked exit: asked once with the
+  ring alone of him on the ground, told 'cancelled', no place left held; open exit: told 'begun').
+- RED CONTROL, MEASURED: the old `died` under the new tests: 11 red. Rules off: his marks not ended first
+  (2 red); the ring holds no place (5 red); the ring asks with no body (12 red). A fourth, "the hand keeps
+  its note of the place", stayed green: `leave` forgets it on the same tick, so I took the line out.
+- How a ride counts the three (OWED, no ride of mine has them): at each `kill` of a Level 6 Dread Champion,
+  a live hazard of his with `own.stays` = shown; none and the rider told 'cancelled' on that tick = blocked
+  exit; none and nothing told = a full ceiling.
+
+### The Wolf's Briar Snag through the frame's follow, and the regulars' sites (item 1 of ELITES 13's list)
 
 - play.ts `seedPatch`: the land's rule (`patch.rule`, the Wolf's snag alone of the 32 cards) is laid through
-  `Host.follow(e, init)`: the module passes the body's place to it, or a free one, and asks the rider's way out
-  with it on the ground; null and "the lunge brakes cleanly with no snag" (l.111). The snag carries `own.rule`
-  and `own.place`; the hand holds no place from that tick and gives none back. A host with no `follow` has the
-  hand lay it as before. The Hex-Cross Root Glyph, the Troll's pools and the Sand Ridge are not through follow
-  (l.26: an elite's own things, on the body's place; the owner reads l.26 the same, its mail of 12:23 PM MT).
+  `Host.follow(e, init)`: the module passes the body's place to it, or a free one, and asks the rider's way
+  out with it on the ground; null and "the lunge brakes cleanly with no snag" (l.111). The snag carries
+  `own.rule` and `own.place`; the hand holds no place from that tick and gives none back. The Hex-Cross Root
+  Glyph, the Troll's pools and the Sand Ridge are not through follow (l.26: an elite's own things, on the
+  body's place; the owner reads l.26 the same, its mail of 12:23 PM MT).
 - play.ts `ruleSiteFree`: before the snag is asked for, the site is read beside the regulars' by the owner's
-  four words on hazards (`own.rule`, `own.rest` with `own.site`, `own.claim`; the owner's mail of 12:23 PM MT:
-  "I will not rename the four without mailing you first"): a rule's effect that stands on the site, a site at
-  rest on it, a mark of an attack in its tell on it: no snag. PICK (ENEMIES-behaviours.md l.519, "or obscure
-  another mark" names no measure; the owner's same pick for the regulars): obscured where the two shapes meet.
-- The owner's gap, in its words NOT DONE and its own: the rest of my snag's site stays in the hand's bag
-  (`bag.sites`), unseen by the regulars' `siteFree`, until it offers `Host.rest?(e, hazard)`.
-- MEASURED on a local tree, never pushed (this tip merged with origin/agent/enemies b4cbf83e): tsc clean;
-  `tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts tests/sim/boss/elites-t0.test.ts`: 74
-  files, 1125 passed, 1 failed (the Obsidian tell cue, absent DV23, as ELITES 12 and 13).
-- Each rule taken off once and the folder run (MEASURED, red each time, beside the Obsidian one): no
-  `ruleSiteFree`; the rest not read; a rest that bars everywhere; the claim not left out; the tell mark not
-  read; a live mark read too; a spent hazard read; no follow; the glyph through follow; no `own.place`; the
-  place kept by the hand (red by the bed's new `places.stray`: a place given back that is not held).
-- Tests: patches.test.ts (the site beside the regulars'; a host with no follow; `proveSlow` reads the place
-  passed), way-out.test.ts (the snag is the frame's follow-up; no place to pass and none free), module.test.ts
-  (the real module: `own.place` on the snag, the Wolf's `ai.place` gone on that tick), bed.ts (the bed's
-  `follow`, `places.passed`, `places.stray`), trims.test.ts (a card that leaves the rule passes its place).
+  four words on hazards (`own.rule`, `own.rest` with `own.site`, `own.claim`): a rule's effect that stands on
+  the site, a site at rest on it, a mark of an attack in its tell on it: no snag. PICK 4 (behaviours l.519,
+  "or obscure another mark" names no measure; the owner's same pick for the regulars): obscured where the
+  two shapes meet.
+- THE OWNER'S GAP, in its words NOT DONE and its own: the rest of my snag's site stays in the hand's bag
+  (`bag.sites`), unseen by the regulars' `siteFree`, until the frame offers `Host.rest?(e, hazard)`. Main
+  470a8a74's frame.ts holds no `rest` (MEASURED by rg).
+- RED CONTROL, MEASURED at 12:29 PM MT on 2120e94b: eleven rules taken off one by one, each red.
+- Tests: patches.test.ts, way-out.test.ts, module.test.ts, trims.test.ts, bed.ts (`follow`,
+  `places.passed`, `places.stray`).
+
+### MEASURED
+
+- On e1d79b6e, the working tree clean, nothing beside, niced: `npm test` exit 0: 622 files passed, 0 failed;
+  9688 tests passed, 0 failed, 1 expected fail, 46 skipped, 14 todo; 1146 s. plan-values --check and
+  `tsc --noEmit` are in that run and passed. `npm run build` exit 0.
+- The red controls above: each on the tree of its time, the rule put back after; the twelve of
+  this rev (7a two, 7b one, 7c five, 7d four) on 89bb7a41's play.ts, each with its own test files: eleven
+  red, one green and its line removed in e1d79b6e.
+- 7b's table: run at about 12:35 PM MT on my scratch tree with the same switch, not rerun on e1d79b6e.
+- STATED by the lead: T33 rides ELITES 13 d80f173d. UNKNOWN: how ELITES 14 rides a fresh clone.
+
+### PICKS
+
+66 in src/sim/enemies/elites by `rg -c PICK`: play.ts 40, cards.ts 25, reads.ts 1. ELITES 13 held 65 (38, 26,
+1). New in this rev, 4 (numbered above): the child read; the Snarl links a named body that came of another;
+the sight line of no width (it replaces the old sight pick); the snag's site obscured where two shapes meet.
+Gone, 2: the Snarl's examples pick (cards.ts, ruled by 7a) and the Lash's clip by the body's way (ruled by
+7c). 1 STAND-IN: `rosterNamesChild`.
+
+### NOT DONE
+
+- The Fae Glamour copy and step of the Huntsman (l.439 to l.441), and with it the beat 'copyStep'.
+- The beat 'linksSnap' (the mapper's row O451): sent by no rev. My pick, mailed to the mapper: once by the
+  caster on the tick its links end; the kill case is the module's.
+- The rings of l.218 clamped to clear ground; the walls' clips of l.188, l.390 and l.479 (the contract
+  holds no clipped shape).
+- The owner's `Host.rest` (above).
+- OWED, a ride's: 7b the cards one such elite lays in a minute with the switch off and on; 7d of the lethal
+  hits on a Level 6 Dread Champion, how many showed the ring, were skipped for a full ceiling, for a blocked
+  exit.
+
+### QUESTION
+
+- 7b, for the manager: with the switch off, in the bed above, nine of ten banded elites lay no card at a
+  rider who stands, for the body walks inside its cards' least range. My pick: leave it off as ruled and read
+  the ride's measure first.
 
 ## ELITES 13, the way out asked and the Chime-Staff a part (Dec 3, 2026, 11:44 AM MT), branch agent/elites, code rev 512d1c4e
 
