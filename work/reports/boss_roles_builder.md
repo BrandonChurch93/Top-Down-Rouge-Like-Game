@@ -41,6 +41,92 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## BUILD-32B: the manager's three asks, measured (Dec 3, 2026, 4:30 PM MT)
+
+The lead's mail of 4:05 PM MT. Nothing is built for any of it. All three measured on 20d4dc9c (main
+f7c9f80a's tree), by scratch tests in my folder, each deleted after its run; no file of the branch changed.
+
+### 1 (b), item 10: what the state holds of the Fox's trail from the tick R3 is told
+
+MEASURED 4:25 PM MT: `npx vitest run tests/sim/boss/runner-la1.test.ts`, 19 passed of 19; among them "a
+trail shows only a path it will run: on the tick it plants its feet for the Wheel and Gore the trail is
+gone, and it is laid anew when it runs again".
+
+- From the tick R3's tell begins `fight.own['runner.la1'].trail` is EMPTY: on that tick, through the whole
+  tell, the charge and the opening after it. On the tick it flees again the trail is laid anew, whole
+  (`fox.path_preview_s` of places from where it stands). So the build is the manager's reading: none ahead
+  of the Fox until it runs again.
+- How: `runner.ts` calls the signature's seam `halt` on every tick the Runner does not flee (its start, an
+  opening, the Wheel and Gore from its tell on, the ride for the gate, a beat); `runner-la1.ts` `halt`
+  empties the trail. PICK already logged there (LA1 l.178, ENEMIES-bosses.md l.579, l.542).
+- What the build does NOT cure, and it is the manager's point: the places the trail showed on the ticks
+  BEFORE R3 is told (up to `fox.path_preview_s` of path) are not ridden. Neither lever is built (R3 held
+  back while a rider stands on the trail ahead; the trail drawn only as far as it runs before its next
+  card).
+- STATED by reading `runner.ts` (l.1003), not by a test of its own: through the tells of R1, R2 and R4 it
+  runs on and the trail stands.
+
+### 1 (d), item 11: of the flights to a gate, how many met a block
+
+MEASURED 4:27 to 4:28 PM MT: the ride of `tests/sim/boss/runner-ring.test.ts` (`RUNNER_RING=all`, the real loop with
+every real module, 10 seeds a level, 24 levels, 240 fights, a rider who never catches it), with a count
+laid in by a scratch copy. "Met a block" is counted as: on a tick of its ride for the gate the role's bag
+held a turn round a solid (`round.of`), named by the solid's class. The Runner got away in 240 of 240.
+
+| | Open Field (90) | Bridge (70) | Walled Courtyard (80) |
+| --- | --- | --- | --- |
+| flights that met a block | 4 | 1 | 10 |
+| the block | a prop: medium 2, long 2 | a prop: medium | a pillar of the map, each |
+| ticks it rode round it | 1, 4, 4, 108 | 10 | 94 to 130 |
+| a prop on its straight way from where it left for the gate (by geometry) | 4 | 1 | 0 (a pillar is no prop class) |
+| a prop on the gate's own place | 0 | 0 | 0 |
+| the gate's place lay beyond a map's wall | none stands | 8 | 0 |
+| rings with a prop's edge inside the wall | 80 | 45 | 0 |
+
+So 15 of 240 met a block (5 a prop, 10 a pillar), and all 15 got away. The Bridge's one is a flight whose
+gate lay beyond a wall as well (its goal 5.46 L from the gate's place). In 2 of the 80 Courtyard fights no
+tick of a ride for the gate was seen after a step (it got away all the same); they are in the 80.
+This is the ring's law of main f7c9f80a; the boss agent's 8b35da13 (rule 5) is not in it.
+The counts differ from the mail the manager read ("70 of 70 where a gate lay beyond a wall"): that was
+before the ring's slide off a map's wall; today a gate's place lies beyond a wall in 8 of 70 Bridge
+flights.
+NOT MEASURED: a side narrower than the Runner's body (the manager's "no free side"); none was looked for.
+
+### 5 (b) B: the Great Barrel under two Chill stacks for half their time, and under the Phial
+
+MEASURED 4:25 and 4:27 PM MT, the role alone as in BARREL RUN's first table (the stronger Bombardier, the
+data's kit, 12 Great Barrels a rider, the five riders of that table), the slow written into
+`Enemy.slowMult` by the measure's hand on the ticks named; every number by its name
+(`status_chill_slow_per_stack`, `status_chill_s`, `boss_freeze_resistance`, `phial_hard_body_slow`,
+`phial_hard_body_slow_s`). Its run is 109 ticks in the first loop (the longer tell) and 97 after. The five
+riders give the same count in every row they rode: the run reads nothing of the rider. The row of one
+stack and the two "from so many ticks" lines under the table were ridden by the first rider alone.
+
+| The slow | On which ticks | Caught, of 12 | Nearest; the one not caught |
+| --- | --- | --- | --- |
+| none | | 0 | 0.82 L clear |
+| two Chill stacks (0.76 of its speed), half their time (75 ticks) | from the first tick of its run | 11 | the first barrel, 0.50 L clear |
+| the same | the last 75 ticks before the burst | 11 | the first, 0.50 L clear |
+| two Chill stacks kept up | the whole run | 11 | the first, 0.08 L clear |
+| one Chill stack (0.88) | 75 ticks, or the whole run | 0 | 0.34 L and 0.21 L clear |
+| the Phial (0.70 of its speed, 120 ticks) | the whole run (120 ticks cover it) | 12 | |
+
+- Two stacks catch a later barrel from 64 ticks under BOTH stacks (of the 75 a stack lasts on a boss), so
+  the second stack lands no later than 11 ticks after the first and both within its run. The first barrel
+  of a fight is caught by no Chill.
+- The Phial catches a later barrel from 52 ticks of its run under it, and all 12 from 91.
+- IN THE REAL LOOP (MEASURED before, 8:53 AM MT, on an earlier tree; "The Chill line" below): the Frost
+  Horn at rank 1 caught it by 25 of 96, at the rank cap by 80 of 96. STATED by reading
+  `src/sim/weapons/frame.ts` (l.904, l.993): the weapons already give a boss a Chill stack for
+  `status_chill_s` times `boss_freeze_resistance`, so those counts were with half the time. UNKNOWN: the
+  Phial in the real loop; not ridden.
+
+### Faults of mine in the texts of this branch
+
+- The stamp of the section below says 4:27 PM MT; the clock read 4:25 PM. Commit 02b6ed35 says "4:07 PM
+  MT"; the clock read 4:05 PM.
+- BARREL RUN's line "In a fight no prop stands in the ring" was WRONG; corrected in its place.
+
 ## THE ROC BEYOND A MAP'S WALL: on the ground the Skylord stands inside the map's walls (Dec 3, 2026, 4:27 PM MT)
 
 The lead's mails of 2:43, 2:49, 3:38 and 3:40 PM MT. The head's code is 02b6ed35: (a) alone and a mended test of mine, over main f7c9f80a.
@@ -997,6 +1083,12 @@ What does catch it in what is built (MEASURED in the role alone):
   l.164 gives a boss's Freeze, push and root to BALANCE-build.md; not read for this);
 - a solid prop or a map's wall where its straight way ends (the role's test, blasted 1). In a fight no prop
   stands in the ring (addendum 007: every ring locks clear of solid props), so this is no rider's doing.
+  CORRECTED Dec 3, 2026, 4:30 PM MT (see BUILD-32B at the top): the sentence before this one was WRONG.
+  Addendum 007, rule 2, keeps a prop out of a POCKET at the ring's wall; a prop may stand inside a ring
+  way_out_clear_L or more from its wall, and does in most (MEASURED for the Runner's rings today). What
+  stands: the rider lays no prop, the way is chosen as the one open longest, and in the 1,728 runs of the
+  real loop above no stride was cut. UNKNOWN: whether a rider can herd it to set a barrel where every way
+  is short.
 
 MEASURED (Dec 3, 2026, on my machine; the trial in a fresh clone stays the judge):
 - On 9213fbaa (the barrel alone): tsc --noEmit exit 0; tests/sim/boss/bombardier.test.ts 40 passed; with
