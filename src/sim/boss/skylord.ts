@@ -9,6 +9,11 @@
 // plan's words by the data's view of them). Three lengths and one count the data holds in a card's words and
 // does not name yet are read off that card (cardMeasure, cardCount): WAITS for a name of the data agent.
 //
+// The land's own kit (ENEMIES-bosses.md l.750, "Kit overrides the card lists"): where the land's Skylord card
+// names a roll (`<body>.roll_len_L`, `.roll_s`, `.roll_width_L`: the Great Roc's column drum,
+// LA4-scorched-wastes.md l.123, l.128, l.131) the block of S2 rolls on after it landed (`drop.roll`,
+// `rollOn`). It is the role's, not a signature's (the lead's word to SIGNS A, Dec 3, 2026, 4:25 AM MT).
+//
 // WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026):
 // - A boss in the air. Today the body carries `targetable` alone: it is false while the Skylord is out of the
 //   view (the Swoop's wind-up, l.433) and true otherwise (l.421 "It can be hit whenever it is on screen").
@@ -20,7 +25,7 @@
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
 //   the phase `tell` from the first moment and says `mark_state` in its own bag until its fill starts.
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
@@ -76,12 +81,44 @@ export interface SkylordKit extends RoleKit {
   insideL: number;
   helperCap: number;
   swoop: Card & { wideL: number; paceLs: number; leadingL: number };
-  drop: Card & { radiusL: number; strikeS: number; flightS: number; blockLifeS: number; blockR: number };
+  drop: Card & {
+    radiusL: number; strikeS: number; flightS: number; blockLifeS: number; blockR: number;
+    /**
+     * The land's own S2 where its block rolls on after it landed (ENEMIES-bosses.md l.750 "Great Roc S2 drum
+     * rolls 3 L after landing"; LA4-scorched-wastes.md l.123, l.128): how far, in how long, how wide the lane
+     * is, and the class of the rolling drum. Null in a land whose Skylord's card names no roll.
+     */
+    roll: { class: DamageClass; lenL: number; s: number; wideL: number } | null;
+    /**
+     * The land's own S2 whose block is longer than it is across (ENEMIES-bosses.md l.716 "Hollowmoon Owl S2
+     * block 2 L long"; LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width
+     * stay"): how long. Null in a land whose Skylord's card names no length: the block is round.
+     */
+    logL: number | null;
+  };
   call: Card & { strikeS: number; recoveryS: number; radiusL: number; bandL: number; fliers: number };
   cross: Card & { wideL: number; turn: number };
 }
 
 const cache = new WeakMap<SimData, Map<number, SkylordKit>>();
+
+/** One of the land's Skylord card's own settings, by the end of its name (`<skylord>.roll_s`); null when the card names none. */
+function ofLandCardOrNull(data: SimData, land: number, ending: string): number | null {
+  const card = (bossCards[`LA${land}`] ?? []).find((c) => c.role === 'Skylord');
+  const name = card?.settings.find((s) => s.endsWith(ending));
+  return name === undefined ? null : data.number(name);
+}
+
+/** The roll of the land's block (the kit's `drop.roll`): the three names of the land's card, or none of it. */
+function rollOf(data: SimData, land: number): SkylordKit['drop']['roll'] {
+  const lenL = ofLandCardOrNull(data, land, '.roll_len_L');
+  const s = ofLandCardOrNull(data, land, '.roll_s');
+  const wideL = ofLandCardOrNull(data, land, '.roll_width_L');
+  if (lenL === null || s === null || wideL === null) return null;
+  // The land card's row of S2 (LA4-scorched-wastes.md l.123): "rolling drum travel pose along the attached
+  // 3.0 L lane over 0.6 s (Hit)".
+  return { class: 'Hit', lenL, s, wideL };
+}
 
 /** The Skylord's kit in a land (the rest between attacks is the land's: boss_rest_by_land_s). */
 export function skylordKit(data: SimData, land: number): SkylordKit {
@@ -131,6 +168,8 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       blockLifeS: data.number('skylord.block_life_s'),
       // WAITS for a name: "a solid obstacle 1 L across" (l.444), the one length of the field; half of it.
       blockR: cardMeasure('S2', 'Strike', 'L') / 2,
+      roll: rollOf(data, land),
+      logL: ofLandCardOrNull(data, land, '.drop.obstacle_length_L'),
     },
     call: {
       name: kitCard('S3').name,
@@ -161,8 +200,55 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
 /** A lane from ring wall to ring wall: its two ends on the wall and its length. */
 export type Lane = { x0: number; y0: number; x1: number; y1: number; length: number };
 
-/** A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away. */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick };
+/**
+ * A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away.
+ * A land's block that is longer than it is across (the kit's `drop.logL`) says `hx`, `hy` too: from its middle
+ * to the middle of one of its round ends. A round block says neither.
+ */
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number };
+
+/**
+ * The ground a block covers: a circle, or the long block from round end to round end.
+ * PICK (LA2-blackwood-weald.md l.108 "`owl.drop.obstacle_length_L` = 2.0; kit life and width stay" names a
+ * length and a width and no corners): the long block's ends are round, half its width in radius, and its
+ * whole length from end to end is the land's; the contract's shapes hold no box.
+ */
+export function blockShape(block: Block): Shape {
+  if (block.hx === undefined || block.hy === undefined) return { kind: 'circle', x: block.x, y: block.y, r: block.r };
+  return { kind: 'capsule', x0: block.x - block.hx + 0, y0: block.y - block.hy + 0, x1: block.x + block.hx + 0, y1: block.y + block.hy + 0, r: block.r };
+}
+
+/** How far a place is from a block's middle: from its middle point, or from the middle line of a long block. */
+export function blockDist(block: Block, p: Vec): number {
+  const hx = block.hx ?? 0;
+  const hy = block.hy ?? 0;
+  const len2 = hx * hx + hy * hy;
+  const dx = p.x - block.x;
+  const dy = p.y - block.y;
+  const s = len2 > 0 ? Math.min(1, Math.max(-1, (dx * hx + dy * hy) / len2)) : 0;
+  return Math.sqrt((dx - hx * s) * (dx - hx * s) + (dy - hy * s) * (dy - hy * s));
+}
+
+/**
+ * From a long block's middle to the middle of one of its round ends, for a block dropped along a way; null
+ * for a round block.
+ * PICK (LA2-blackwood-weald.md l.108 "owl levels log, eyes under it; feet pull bark to breast" names no way
+ * the log lies): it is carried level across the breast, so it lies across the way the Skylord flies to above
+ * the rider, from where it is at the lock to the locked spot.
+ */
+function layOf(logL: number | null, r: number, aim: number): { hx: number; hy: number } | null {
+  const half = logL === null ? 0 : logL / 2 - r;
+  if (!(half > 0)) return null;
+  const u = unitOf(aim);
+  return { hx: -u.y * half + 0, hy: u.x * half + 0 };
+}
+
+/**
+ * The roll of a land's block (the kit's `drop.roll`), from the lock of its Block Drop: the hazard of its lane,
+ * the way from where the block lands to where it halts, and the ticks it rolls between; -1 for both until the
+ * block has landed.
+ */
+export type Roll = { hazard: number; x0: number; y0: number; x1: number; y1: number; from: Tick; until: Tick };
 
 /**
  * The moments of the Skylord a land's signature may take (role.ts, Signature). Each is optional; without it
@@ -240,6 +326,10 @@ export type SkylordOwn = LoopOwn & BeatsOwn & {
   /** The fallen blocks, and how many have fallen in this fight (the next one's number). */
   blocks: Block[];
   fallen: number;
+  /** The roll of the block of the Block Drop under way, or of the one that rolls now; null: none. */
+  roll: Roll | null;
+  /** How the long block of the Block Drop under way, or of the last one, lies (`Block.hx`, `hy`); null: round. */
+  lay: { hx: number; hy: number } | null;
   /**
    * The number of the fallen block the lane under way ends at, and the second lane of a Cross Swoop; -1 for a
    * lane from wall to wall. Only a land's signature cuts a lane (SkylordSeams.lane).
@@ -288,6 +378,62 @@ function onLane(lane: Lane, inside: number, along: number): Vec {
   const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
   const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
   return { x: lane.x0 + ux * s, y: lane.y0 + uy * s };
+}
+
+/**
+ * How far a land's block rolls from where it lands, along `u`: its length, or less where the ring wall or a
+ * fallen block stops it first (LA4-scorched-wastes.md l.128 "stopping cleanly at 3.0 L or at the first solid
+ * pillar or wall").
+ * PICK (l.128 names the stop and no measure of it): the drum halts where its rim, half the kit's block
+ * across, touches the wall or the fallen block; a drum that lands touching one does not roll.
+ */
+function rollLength(ring: { x: number; y: number; r: number }, blocks: readonly Block[], from: Vec, u: Vec, lenL: number, r: number): number {
+  /** The first place along the way where the drum's middle is `reach` from `c`, coming from inside (`inside`) or from outside. */
+  const meets = (c: Vec, reach: number, inside: boolean): number | null => {
+    const dx = from.x - c.x;
+    const dy = from.y - c.y;
+    const b = dx * u.x + dy * u.y;
+    const q = dx * dx + dy * dy - reach * reach;
+    if (inside) return q >= 0 ? 0 : -b + Math.sqrt(b * b - q);
+    if (q <= 0) return 0;
+    const disc = b * b - q;
+    if (disc < 0 || b >= 0) return null;
+    return -b - Math.sqrt(disc);
+  };
+  let far = Math.min(lenL, meets(ring, Math.max(0, ring.r - r), true) ?? lenL);
+  for (const block of blocks) {
+    const hx = block.hx ?? 0;
+    const hy = block.hy ?? 0;
+    const ends = hx === 0 && hy === 0 ? [block] : [{ x: block.x - hx, y: block.y - hy }, { x: block.x + hx, y: block.y + hy }];
+    for (const end of ends) {
+      const at = meets(end, block.r + r, false);
+      if (at !== null && at < far) far = at;
+    }
+    if (ends.length < 2) continue;
+    // The long block's sides: where the drum's middle comes within its rim of the middle line, between the ends.
+    const half = Math.sqrt(hx * hx + hy * hy);
+    const ax = hx / half;
+    const ay = hy / half;
+    const px = (from.x - block.x) * ax + (from.y - block.y) * ay;
+    const py = -(from.x - block.x) * ay + (from.y - block.y) * ax;
+    const vx = u.x * ax + u.y * ay;
+    const vy = -u.x * ay + u.y * ax;
+    const reach = block.r + r;
+    let at: number | null = null;
+    if (Math.abs(py) <= reach) at = Math.abs(px) <= half ? 0 : null;
+    else if (vy !== 0 && py * vy < 0) {
+      const t = (Math.abs(py) - reach) / Math.abs(vy);
+      if (Math.abs(px + vx * t) <= half) at = t;
+    }
+    if (at !== null && at < far) far = at;
+  }
+  return Math.max(0, far) + 0;
+}
+
+/** Where a rolling drum is on a tick: on its way, in the share of its time that is over. */
+function rollPlace(roll: Roll, tick: Tick): Vec {
+  const s = Math.min(1, Math.max(0, (tick - roll.from) / Math.max(1, roll.until - roll.from)));
+  return { x: roll.x0 + (roll.x1 - roll.x0) * s + 0, y: roll.y0 + (roll.y1 - roll.y0) * s + 0 };
 }
 
 /** The Skylord, on the frame's hand. */
@@ -410,6 +556,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       spend(state, own.preview);
       own.hazard = -1;
       own.preview = -1;
+      // The lane of a block that has not landed goes with the Block Drop; a drum that rolls rolls on.
+      if (own.roll && own.roll.from < 0) haltRoll(state, ctx, fight, body);
       own.dive = 0;
       own.stop = -1;
       own.secondStop = -1;
@@ -464,9 +612,25 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const d = kit.drop;
     const tellS = tellSeconds(ctx.data, own, d.tellS);
     const mark: Shape = { kind: 'circle', x: rider.x, y: rider.y, r: d.radiusL };
-    // The way-out check on the plain attack itself (l.145): no place clear of the ring in reach, and it rests.
-    if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return restNow(state, ctx, fight, body);
-    own.aim = angleTo(body.pos, rider, own.aim);
+    const aim = angleTo(body.pos, rider, own.aim);
+    // The land's block rolls on (the kit's `drop.roll`): its lane is told with the ring, "both filling 1.0 s"
+    // (LA4-scorched-wastes.md l.123), "never ... without showing its full ... lane during the ... tell" (l.131).
+    // PICK (l.123 "3.0 L long in flight direction" names no flight): the way it flies to above the rider,
+    // from where it is at the lock to the locked spot; the lane runs from the ring's middle, where the drum
+    // lands ("rolls 3 L after landing", ENEMIES-bosses.md l.750), to where the drum halts.
+    const liveAt = tick + ctx.ticks(tellS);
+    const landsAt = liveAt + Math.max(1, ctx.ticks(d.strikeS));
+    let lane: Shape | null = null;
+    if (d.roll) {
+      const u = unitOf(aim);
+      const lies = own.blocks.filter((b) => b.until > landsAt);
+      const far = rollLength(fight.ring!, lies, rider, u, d.roll.lenL, d.blockR);
+      if (far > 0) lane = { kind: 'capsule', x0: rider.x + 0, y0: rider.y + 0, x1: rider.x + u.x * far + 0, y1: rider.y + u.y * far + 0, r: d.roll.wideL / 2 };
+    }
+    // The way-out check on the plain attack itself (l.145): no place clear of the ring, and of the lane with
+    // it, in reach, and it rests.
+    if (!frame.wayOut(state, ctx, fight, rider, tellS, lane ? [mark, lane] : [mark])) return restNow(state, ctx, fight, body);
+    own.aim = aim;
     own.attack = 'drop';
     own.asked = false;
     bt.count(fight, 'drop');
@@ -475,12 +639,29 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.goal = { x: rider.x, y: rider.y };
     own.air = 'air';
     body.targetable = true;
-    const liveAt = tick + ctx.ticks(tellS);
+    // A drum that still rolls when the next block is locked halts where it is, lying as it was dropped.
+    haltRoll(state, ctx, fight, body);
+    // The land's long block (the kit's `drop.logL`): the ground it will cover is told with the ring, in the
+    // ring's own bag as `footprint`, for the scene ("Landing ring FX6-6 and footprint preview; solid footprint
+    // after blast", LA2-blackwood-weald.md l.108). It hurts nobody: what hurts is the ring.
+    own.lay = layOf(d.logL, d.blockR, aim);
+    const footprint = own.lay ? blockShape({ id: own.fallen, x: rider.x, y: rider.y, r: d.blockR, until: landsAt, ...own.lay }) : null;
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: d.name, class: d.class, phase: 'tell', shape: mark,
-      liveAt, endAt: liveAt + Math.max(1, ctx.ticks(d.strikeS)), once: false, raw: frame.raw(state, ctx, d.class), own: {},
+      liveAt, endAt: landsAt, once: false, raw: frame.raw(state, ctx, d.class), own: footprint ? { footprint } : {},
     });
     own.hazard = hazard.id;
+    if (d.roll && lane && lane.kind === 'capsule') {
+      // PICK (l.123 "along the attached 3.0 L lane over 0.6 s" names the whole lane's time): a drum stopped
+      // short rolls at the same pace, for the lesser time; one tick at least.
+      const far = dist({ x: lane.x0, y: lane.y0 }, { x: lane.x1, y: lane.y1 });
+      const rolls = Math.max(1, ctx.ticks((d.roll.s * far) / d.roll.lenL));
+      const told = addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: d.name, class: d.roll.class, phase: 'tell', shape: lane,
+        liveAt: landsAt, endAt: landsAt + rolls, once: false, raw: frame.raw(state, ctx, d.roll.class), own: {},
+      });
+      own.roll = { hazard: told.id, x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1, from: -1, until: -1 };
+    }
     own.phase = 'tell';
     own.from = tick;
     own.until = liveAt;
@@ -716,6 +897,48 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     setOpen(state, ctx, fight, true, own.until);
   }
 
+  /** A block lies at a place from this tick (l.444): the land's signature is told (SkylordSeams.landed). */
+  function lieBlock(state: State, ctx: Ctx, fight: BossFight, body: Enemy, at: Vec): void {
+    const kit = kitFor(state, ctx);
+    const own = skylordOwn(fight);
+    const tick = state.clock.tick;
+    const block: Block = { id: own.fallen, x: at.x + 0, y: at.y + 0, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS), ...(own.lay ?? {}) };
+    own.fallen += 1;
+    // The land's signature may give the block another life (none: no block lies) and lay lines from it.
+    const landed = seamsFor(state)?.landed?.(state, ctx, fight, body, block) ?? null;
+    if (landed?.lifeS !== undefined) block.until = tick + ctx.ticks(landed.lifeS);
+    if (block.until > tick) own.blocks.push(block);
+    if (landed?.lines) bt.ground(state, ctx, fight, body, landed.lines);
+  }
+
+  /**
+   * The land's block rolls (the kit's `drop.roll`), a tick of it: what hurts is the drum, as wide as its lane,
+   * over the way it rolled in this tick; at the roll's end it halts, "a solid ... obstacle for 6.0 s"
+   * (LA4-scorched-wastes.md l.123), the kit's block and its life from there.
+   */
+  function rollOn(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    const roll = own.roll;
+    if (!roll || roll.from < 0) return;
+    const tick = state.clock.tick;
+    const hazard = state.hazards.find((h) => h.id === roll.hazard);
+    if (tick >= roll.until || !hazard || hazard.phase === 'spent') return haltRoll(state, ctx, fight, body);
+    const was = rollPlace(roll, tick - 1);
+    const is = rollPlace(roll, tick);
+    const wide = kitFor(state, ctx).drop.roll?.wideL ?? 0;
+    hazard.shape = { kind: 'capsule', x0: was.x, y0: was.y, x1: is.x, y1: is.y, r: wide / 2 };
+  }
+
+  /** The drum halts where it is on this tick, the kit's block from here; the lane of a block that has not landed is taken off. */
+  function haltRoll(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    const roll = own.roll;
+    if (!roll) return;
+    spend(state, roll.hazard);
+    own.roll = null;
+    if (roll.from >= 0) lieBlock(state, ctx, fight, body, rollPlace(roll, state.clock.tick));
+  }
+
   /** After a Block Drop: the flight to the ring wall for a new block, counted once, in the rest's place (l.425, l.445). */
   function flightNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const own = skylordOwn(fight);
@@ -757,13 +980,19 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           // The block stays where it fell (l.444). The rest that follows is the flight to the ring wall for a
           // new block, counted once (l.425, l.445).
           const mark = own.goal;
-          const block: Block = { id: own.fallen, x: mark.x, y: mark.y, r: kit.drop.blockR, until: tick + ctx.ticks(kit.drop.blockLifeS) };
-          own.fallen += 1;
-          // The land's signature may give the block another life (none: no block lies) and lay lines from it.
-          const landed = seamsFor(state)?.landed?.(state, ctx, fight, body, block) ?? null;
-          if (landed?.lifeS !== undefined) block.until = tick + ctx.ticks(landed.lifeS);
-          if (block.until > tick) own.blocks.push(block);
-          if (landed?.lines) bt.ground(state, ctx, fight, body, landed.lines);
+          const roll = own.roll;
+          const told = roll ? state.hazards.find((h) => h.id === roll.hazard) : undefined;
+          if (roll && told) {
+            // The land's block rolls on, on its own clock, while the Skylord flies to the wall: it lies where
+            // it halts (`rollOn`).
+            roll.from = tick;
+            roll.until = told.endAt;
+            told.phase = 'live';
+            told.shape = { kind: 'circle', x: roll.x0, y: roll.y0, r: (kit.drop.roll?.wideL ?? 0) / 2 };
+          } else {
+            haltRoll(state, ctx, fight, body);
+            lieBlock(state, ctx, fight, body, mark);
+          }
           return flightNow(state, ctx, fight, body);
         }
         if (own.attack === 'call') {
@@ -935,6 +1164,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         marks: [],
         blocks: [],
         fallen: 0,
+        roll: null,
+        lay: null,
         stop: -1,
         secondStop: -1,
         crashed: false,
@@ -953,6 +1184,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // lies until that dive has ended (SkylordSeams.lane).
         const lies = (b: Block): boolean => tick < b.until || b.id === own.stop || b.id === own.secondStop;
         if (!own.blocks.every(lies)) own.blocks = own.blocks.filter(lies);
+        // The land's block that rolls rolls on its own clock, a held tick too.
+        rollOn(state, ctx, fight, body);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
         const part = own.inter?.part;
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
@@ -976,6 +1209,9 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       const tick = state.clock.tick;
       if (own.phase === 'start') return;
       for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      // A drum that rolls halts where it is, a fallen block as the others ("its fallen blocks stay"); the
+      // lane of a block that has not landed is gone with the other marks.
+      haltRoll(state, ctx, fight, body);
       own.hazard = -1;
       own.preview = -1;
       own.dive = 0;
@@ -1008,7 +1244,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       if (own.phase === 'start') return;
       if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
-      const block = own.blocks.find((b) => dist(b, body.pos) <= b.r);
+      const block = own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
       if (!mine || !block) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
