@@ -1,0 +1,1204 @@
+{
+  "lands": [
+    {
+      "bodies": [
+        {
+          "fields": 43,
+          "line": 42,
+          "lines": {
+            "Attack on this body": 45,
+            "Bestiary entry": 48,
+            "Land twist": 46,
+            "Look": 44,
+            "Tougher tier from level 6": 47
+          },
+          "name": "Boar Raider"
+        },
+        {
+          "fields": 51,
+          "line": 50,
+          "lines": {
+            "Attack on this body": 53,
+            "Bestiary entry": 56,
+            "Land twist": 54,
+            "Look": 52,
+            "Tougher tier from level 6": 55
+          },
+          "name": "Gargoyle Hound"
+        },
+        {
+          "fields": 59,
+          "line": 58,
+          "lines": {
+            "Attack on this body": 61,
+            "Bestiary entry": 64,
+            "Land twist": 62,
+            "Look": 60,
+            "Tougher tier from level 6": 63
+          },
+          "name": "Ogre-Knight"
+        },
+        {
+          "fields": 67,
+          "line": 66,
+          "lines": {
+            "Attack on this body": 69,
+            "Bestiary entry": 72,
+            "Land twist": 70,
+            "Look": 68,
+            "Tougher tier from level 6": 71
+          },
+          "name": "Brigand Crossbowman"
+        },
+        {
+          "fields": 75,
+          "line": 74,
+          "lines": {
+            "Attack on this body": 77,
+            "Bestiary entry": 80,
+            "Land twist": 78,
+            "Look": 76,
+            "Tougher tier from level 6": 79
+          },
+          "name": "Siege Sapper"
+        },
+        {
+          "fields": 83,
+          "line": 82,
+          "lines": {
+            "Attack on this body": 85,
+            "Bestiary entry": 88,
+            "Land twist": 86,
+            "Look": 84,
+            "Tougher tier from level 6": 87
+          },
+          "name": "Warhorn Herald"
+        },
+        {
+          "fields": 91,
+          "line": 90,
+          "lines": {
+            "Attack on this body": 93,
+            "Bestiary entry": 96,
+            "Land twist": 94,
+            "Look": 92,
+            "Tougher tier from level 6": 95
+          },
+          "name": "Battering Rammer"
+        },
+        {
+          "fields": 99,
+          "line": 98,
+          "lines": {
+            "Attack on this body": 101,
+            "Bestiary entry": 104,
+            "Land twist": 102,
+            "Look": 100,
+            "Tougher tier from level 6": 103
+          },
+          "name": "Rookery Gargoyle"
+        },
+        {
+          "fields": 107,
+          "line": 106,
+          "lines": {
+            "Attack on this body": 109,
+            "Bestiary entry": 112,
+            "Land twist": 110,
+            "Look": 108,
+            "Tougher tier from level 6": 111
+          },
+          "name": "Carrion Crow-Swarm"
+        },
+        {
+          "fields": 115,
+          "line": 114,
+          "lines": {
+            "Attack on this body": 117,
+            "Bestiary entry": 120,
+            "Land twist": 118,
+            "Look": 116,
+            "Tougher tier from level 6": 119
+          },
+          "name": "Camp Looter"
+        },
+        {
+          "fields": 127,
+          "line": 126,
+          "lines": {
+            "Attacks": 129,
+            "Bestiary entry": 132,
+            "Land twist": 130,
+            "Look": 128,
+            "Tougher tier from level 6": 131
+          },
+          "name": "Ironclad Captain"
+        },
+        {
+          "fields": 135,
+          "line": 134,
+          "lines": {
+            "Attacks": 137,
+            "Bestiary entry": 140,
+            "Land twist": 138,
+            "Look": 136,
+            "Tougher tier from level 6": 139
+          },
+          "name": "Houndmaster"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 34
+    },
+    {
+      "bodies": [
+        {
+          "fields": 155,
+          "line": 154,
+          "lines": {
+            "Attack on this body": 157,
+            "Bestiary entry": 160,
+            "Land twist": 158,
+            "Look": 156,
+            "Tougher tier from level 6": 159
+          },
+          "name": "Briar Thrall"
+        },
+        {
+          "fields": 163,
+          "line": 162,
+          "lines": {
+            "Attack on this body": 165,
+            "Bestiary entry": 168,
+            "Land twist": 166,
+            "Look": 164,
+            "Tougher tier from level 6": 167
+          },
+          "name": "Dire Wolf"
+        },
+        {
+          "fields": 171,
+          "line": 170,
+          "lines": {
+            "Attack on this body": 173,
+            "Bestiary entry": 176,
+            "Land twist": 174,
+            "Look": 172,
+            "Tougher tier from level 6": 175
+          },
+          "name": "Barkskin Treant"
+        },
+        {
+          "fields": 179,
+          "line": 178,
+          "lines": {
+            "Attack on this body": 181,
+            "Bestiary entry": 184,
+            "Land twist": 182,
+            "Look": 180,
+            "Tougher tier from level 6": 183
+          },
+          "name": "Thorn Archer"
+        },
+        {
+          "fields": 187,
+          "line": 186,
+          "lines": {
+            "Attack on this body": 189,
+            "Bestiary entry": 192,
+            "Land twist": 190,
+            "Look": 188,
+            "Tougher tier from level 6": 191
+          },
+          "name": "Spore Puff"
+        },
+        {
+          "fields": 195,
+          "line": 194,
+          "lines": {
+            "Attack on this body": 197,
+            "Bestiary entry": 200,
+            "Land twist": 198,
+            "Look": 196,
+            "Tougher tier from level 6": 199
+          },
+          "name": "Bramble Pod"
+        },
+        {
+          "fields": 203,
+          "line": 202,
+          "lines": {
+            "Attack on this body": 205,
+            "Bestiary entry": 208,
+            "Land twist": 206,
+            "Look": 204,
+            "Tougher tier from level 6": 207
+          },
+          "name": "Coven Hexer"
+        },
+        {
+          "fields": 211,
+          "line": 210,
+          "lines": {
+            "Attack on this body": 213,
+            "Bestiary entry": 216,
+            "Land twist": 214,
+            "Look": 212,
+            "Tougher tier from level 6": 215
+          },
+          "name": "Night Owlkin"
+        },
+        {
+          "fields": 219,
+          "line": 218,
+          "lines": {
+            "Attack on this body": 221,
+            "Bestiary entry": 224,
+            "Land twist": 222,
+            "Look": 220,
+            "Tougher tier from level 6": 223
+          },
+          "name": "Root Creeper"
+        },
+        {
+          "fields": 227,
+          "line": 226,
+          "lines": {
+            "Attack on this body": 229,
+            "Bestiary entry": 232,
+            "Land twist": 230,
+            "Look": 228,
+            "Tougher tier from level 6": 231
+          },
+          "name": "Relic Stag"
+        },
+        {
+          "fields": 239,
+          "line": 238,
+          "lines": {
+            "Attacks": 241,
+            "Bestiary entry": 244,
+            "Land twist": 242,
+            "Look": 240,
+            "Tougher tier from level 6": 243
+          },
+          "name": "Alpha Dire Wolf"
+        },
+        {
+          "fields": 247,
+          "line": 246,
+          "lines": {
+            "Attacks": 249,
+            "Bestiary entry": 252,
+            "Land twist": 250,
+            "Look": 248,
+            "Tougher tier from level 6": 251
+          },
+          "name": "Elder Briar Witch"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 144
+    },
+    {
+      "bodies": [
+        {
+          "fields": 267,
+          "line": 266,
+          "lines": {
+            "Attack on this body": 269,
+            "Bestiary entry": 272,
+            "Land twist": 270,
+            "Look": 268,
+            "Tougher tier from level 6": 271
+          },
+          "name": "Bog Drowned"
+        },
+        {
+          "fields": 275,
+          "line": 274,
+          "lines": {
+            "Attack on this body": 277,
+            "Bestiary entry": 280,
+            "Land twist": 278,
+            "Look": 276,
+            "Tougher tier from level 6": 279
+          },
+          "name": "Marsh Leech"
+        },
+        {
+          "fields": 283,
+          "line": 282,
+          "lines": {
+            "Attack on this body": 285,
+            "Bestiary entry": 288,
+            "Land twist": 286,
+            "Look": 284,
+            "Tougher tier from level 6": 287
+          },
+          "name": "Mire Troll"
+        },
+        {
+          "fields": 291,
+          "line": 290,
+          "lines": {
+            "Attack on this body": 293,
+            "Bestiary entry": 296,
+            "Land twist": 294,
+            "Look": 292,
+            "Tougher tier from level 6": 295
+          },
+          "name": "Venom Toad"
+        },
+        {
+          "fields": 299,
+          "line": 298,
+          "lines": {
+            "Attack on this body": 301,
+            "Bestiary entry": 304,
+            "Land twist": 302,
+            "Look": 300,
+            "Tougher tier from level 6": 303
+          },
+          "name": "Bloat Corpse"
+        },
+        {
+          "fields": 307,
+          "line": 306,
+          "lines": {
+            "Attack on this body": 309,
+            "Bestiary entry": 312,
+            "Land twist": 310,
+            "Look": 308,
+            "Tougher tier from level 6": 311
+          },
+          "name": "Leech Broodmother"
+        },
+        {
+          "fields": 315,
+          "line": 314,
+          "lines": {
+            "Attack on this body": 317,
+            "Bestiary entry": 320,
+            "Land twist": 318,
+            "Look": 316,
+            "Tougher tier from level 6": 319
+          },
+          "name": "Swamp Hag"
+        },
+        {
+          "fields": 323,
+          "line": 322,
+          "lines": {
+            "Attack on this body": 325,
+            "Bestiary entry": 328,
+            "Land twist": 326,
+            "Look": 324,
+            "Tougher tier from level 6": 327
+          },
+          "name": "Plague Mosquito"
+        },
+        {
+          "fields": 331,
+          "line": 330,
+          "lines": {
+            "Attack on this body": 333,
+            "Bestiary entry": 336,
+            "Land twist": 334,
+            "Look": 332,
+            "Tougher tier from level 6": 335
+          },
+          "name": "Mud Lurker"
+        },
+        {
+          "fields": 339,
+          "line": 338,
+          "lines": {
+            "Attack on this body": 341,
+            "Bestiary entry": 344,
+            "Land twist": 342,
+            "Look": 340,
+            "Tougher tier from level 6": 343
+          },
+          "name": "Sunken Peddler"
+        },
+        {
+          "fields": 351,
+          "line": 350,
+          "lines": {
+            "Attacks": 353,
+            "Bestiary entry": 356,
+            "Land twist": 354,
+            "Look": 352,
+            "Tougher tier from level 6": 355
+          },
+          "name": "Bile-Belly Troll"
+        },
+        {
+          "fields": 359,
+          "line": 358,
+          "lines": {
+            "Attacks": 361,
+            "Bestiary entry": 364,
+            "Land twist": 362,
+            "Look": 360,
+            "Tougher tier from level 6": 363
+          },
+          "name": "Coven Mire-Witch"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 256
+    },
+    {
+      "bodies": [
+        {
+          "fields": 379,
+          "line": 378,
+          "lines": {
+            "Attack on this body": 381,
+            "Bestiary entry": 384,
+            "Land twist": 382,
+            "Look": 380,
+            "Tougher tier from level 6": 383
+          },
+          "name": "Sand Skitterer"
+        },
+        {
+          "fields": 387,
+          "line": 386,
+          "lines": {
+            "Attack on this body": 389,
+            "Bestiary entry": 392,
+            "Land twist": 390,
+            "Look": 388,
+            "Tougher tier from level 6": 391
+          },
+          "name": "Jackal Raider"
+        },
+        {
+          "fields": 395,
+          "line": 394,
+          "lines": {
+            "Attack on this body": 397,
+            "Bestiary entry": 400,
+            "Land twist": 398,
+            "Look": 396,
+            "Tougher tier from level 6": 399
+          },
+          "name": "Sandstone Golem"
+        },
+        {
+          "fields": 403,
+          "line": 402,
+          "lines": {
+            "Attack on this body": 405,
+            "Bestiary entry": 408,
+            "Land twist": 406,
+            "Look": 404,
+            "Tougher tier from level 6": 407
+          },
+          "name": "Sun-Cult Archer"
+        },
+        {
+          "fields": 411,
+          "line": 410,
+          "lines": {
+            "Attack on this body": 413,
+            "Bestiary entry": 416,
+            "Land twist": 414,
+            "Look": 412,
+            "Tougher tier from level 6": 415
+          },
+          "name": "Cinder Scarab"
+        },
+        {
+          "fields": 419,
+          "line": 418,
+          "lines": {
+            "Attack on this body": 421,
+            "Bestiary entry": 424,
+            "Land twist": 422,
+            "Look": 420,
+            "Tougher tier from level 6": 423
+          },
+          "name": "Dune Scorpion"
+        },
+        {
+          "fields": 427,
+          "line": 426,
+          "lines": {
+            "Attack on this body": 429,
+            "Bestiary entry": 432,
+            "Land twist": 430,
+            "Look": 428,
+            "Tougher tier from level 6": 431
+          },
+          "name": "Sand Wraith"
+        },
+        {
+          "fields": 435,
+          "line": 434,
+          "lines": {
+            "Attack on this body": 437,
+            "Bestiary entry": 440,
+            "Land twist": 438,
+            "Look": 436,
+            "Tougher tier from level 6": 439
+          },
+          "name": "Mirage Priest"
+        },
+        {
+          "fields": 443,
+          "line": 442,
+          "lines": {
+            "Attack on this body": 445,
+            "Bestiary entry": 448,
+            "Land twist": 446,
+            "Look": 444,
+            "Tougher tier from level 6": 447
+          },
+          "name": "Desert Roc-Chick"
+        },
+        {
+          "fields": 451,
+          "line": 450,
+          "lines": {
+            "Attack on this body": 453,
+            "Bestiary entry": 456,
+            "Land twist": 454,
+            "Look": 452,
+            "Tougher tier from level 6": 455
+          },
+          "name": "Dune Wyrmling"
+        },
+        {
+          "fields": 463,
+          "line": 462,
+          "lines": {
+            "Attacks": 465,
+            "Bestiary entry": 468,
+            "Land twist": 466,
+            "Look": 464,
+            "Tougher tier from level 6": 467
+          },
+          "name": "Obsidian Scarab-Guard"
+        },
+        {
+          "fields": 471,
+          "line": 470,
+          "lines": {
+            "Attacks": 473,
+            "Bestiary entry": 476,
+            "Land twist": 474,
+            "Look": 472,
+            "Tougher tier from level 6": 475
+          },
+          "name": "Sun-Priestess"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 368
+    },
+    {
+      "bodies": [
+        {
+          "fields": 491,
+          "line": 490,
+          "lines": {
+            "Attack on this body": 493,
+            "Bestiary entry": 496,
+            "Land twist": 494,
+            "Look": 492,
+            "Tougher tier from level 6": 495
+          },
+          "name": "Frost Draugr"
+        },
+        {
+          "fields": 499,
+          "line": 498,
+          "lines": {
+            "Attack on this body": 501,
+            "Bestiary entry": 504,
+            "Land twist": 502,
+            "Look": 500,
+            "Tougher tier from level 6": 503
+          },
+          "name": "Snow Stalker"
+        },
+        {
+          "fields": 507,
+          "line": 506,
+          "lines": {
+            "Attack on this body": 509,
+            "Bestiary entry": 512,
+            "Land twist": 510,
+            "Look": 508,
+            "Tougher tier from level 6": 511
+          },
+          "name": "Icebound Huskarl"
+        },
+        {
+          "fields": 515,
+          "line": 514,
+          "lines": {
+            "Attack on this body": 517,
+            "Bestiary entry": 520,
+            "Land twist": 518,
+            "Look": 516,
+            "Tougher tier from level 6": 519
+          },
+          "name": "Rime Javelineer"
+        },
+        {
+          "fields": 523,
+          "line": 522,
+          "lines": {
+            "Attack on this body": 525,
+            "Bestiary entry": 528,
+            "Land twist": 526,
+            "Look": 524,
+            "Tougher tier from level 6": 527
+          },
+          "name": "Shatter Wisp"
+        },
+        {
+          "fields": 531,
+          "line": 530,
+          "lines": {
+            "Attack on this body": 533,
+            "Bestiary entry": 536,
+            "Land twist": 534,
+            "Look": 532,
+            "Tougher tier from level 6": 535
+          },
+          "name": "Glacial Ram"
+        },
+        {
+          "fields": 539,
+          "line": 538,
+          "lines": {
+            "Attack on this body": 541,
+            "Bestiary entry": 544,
+            "Land twist": 542,
+            "Look": 540,
+            "Tougher tier from level 6": 543
+          },
+          "name": "Frost Revenant"
+        },
+        {
+          "fields": 547,
+          "line": 546,
+          "lines": {
+            "Attack on this body": 549,
+            "Bestiary entry": 552,
+            "Land twist": 550,
+            "Look": 548,
+            "Tougher tier from level 6": 551
+          },
+          "name": "Runecarver"
+        },
+        {
+          "fields": 555,
+          "line": 554,
+          "lines": {
+            "Attack on this body": 557,
+            "Bestiary entry": 560,
+            "Land twist": 558,
+            "Look": 556,
+            "Tougher tier from level 6": 559
+          },
+          "name": "Crag Wyvern"
+        },
+        {
+          "fields": 563,
+          "line": 562,
+          "lines": {
+            "Attack on this body": 565,
+            "Bestiary entry": 568,
+            "Land twist": 566,
+            "Look": 564,
+            "Tougher tier from level 6": 567
+          },
+          "name": "Ice Burrower"
+        },
+        {
+          "fields": 575,
+          "line": 574,
+          "lines": {
+            "Attacks": 577,
+            "Bestiary entry": 580,
+            "Land twist": 578,
+            "Look": 576,
+            "Tougher tier from level 6": 579
+          },
+          "name": "Frost Giant Jarl"
+        },
+        {
+          "fields": 583,
+          "line": 582,
+          "lines": {
+            "Attacks": 585,
+            "Bestiary entry": 588,
+            "Land twist": 586,
+            "Look": 584,
+            "Tougher tier from level 6": 587
+          },
+          "name": "Blizzard Caller"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 480
+    },
+    {
+      "bodies": [
+        {
+          "fields": 603,
+          "line": 602,
+          "lines": {
+            "Attack on this body": 605,
+            "Bestiary entry": 608,
+            "Land twist": 606,
+            "Look": 604,
+            "Tougher tier from level 6": 607
+          },
+          "name": "Ash Thrall"
+        },
+        {
+          "fields": 611,
+          "line": 610,
+          "lines": {
+            "Attack on this body": 613,
+            "Bestiary entry": 616,
+            "Land twist": 614,
+            "Look": 612,
+            "Tougher tier from level 6": 615
+          },
+          "name": "Hellhound"
+        },
+        {
+          "fields": 619,
+          "line": 618,
+          "lines": {
+            "Attack on this body": 621,
+            "Bestiary entry": 624,
+            "Land twist": 622,
+            "Look": 620,
+            "Tougher tier from level 6": 623
+          },
+          "name": "Obsidian Knight"
+        },
+        {
+          "fields": 627,
+          "line": 626,
+          "lines": {
+            "Attack on this body": 629,
+            "Bestiary entry": 632,
+            "Land twist": 630,
+            "Look": 628,
+            "Tougher tier from level 6": 631
+          },
+          "name": "Cinder Acolyte"
+        },
+        {
+          "fields": 635,
+          "line": 634,
+          "lines": {
+            "Attack on this body": 637,
+            "Bestiary entry": 640,
+            "Land twist": 638,
+            "Look": 636,
+            "Tougher tier from level 6": 639
+          },
+          "name": "Magma Imp"
+        },
+        {
+          "fields": 643,
+          "line": 642,
+          "lines": {
+            "Attack on this body": 645,
+            "Bestiary entry": 648,
+            "Land twist": 646,
+            "Look": 644,
+            "Tougher tier from level 6": 647
+          },
+          "name": "Iron Juggernaut"
+        },
+        {
+          "fields": 651,
+          "line": 650,
+          "lines": {
+            "Attack on this body": 653,
+            "Bestiary entry": 656,
+            "Land twist": 654,
+            "Look": 652,
+            "Tougher tier from level 6": 655
+          },
+          "name": "Ember Husk"
+        },
+        {
+          "fields": 659,
+          "line": 658,
+          "lines": {
+            "Attack on this body": 661,
+            "Bestiary entry": 664,
+            "Land twist": 662,
+            "Look": 660,
+            "Tougher tier from level 6": 663
+          },
+          "name": "Dread Herald"
+        },
+        {
+          "fields": 667,
+          "line": 666,
+          "lines": {
+            "Attack on this body": 669,
+            "Bestiary entry": 672,
+            "Land twist": 670,
+            "Look": 668,
+            "Tougher tier from level 6": 671
+          },
+          "name": "Banner of Ruin"
+        },
+        {
+          "fields": 675,
+          "line": 674,
+          "lines": {
+            "Attack on this body": 677,
+            "Bestiary entry": 680,
+            "Land twist": 678,
+            "Look": 676,
+            "Tougher tier from level 6": 679
+          },
+          "name": "Ash Drake"
+        },
+        {
+          "fields": 687,
+          "line": 686,
+          "lines": {
+            "Attacks": 689,
+            "Bestiary entry": 692,
+            "Land twist": 690,
+            "Look": 688,
+            "Tougher tier from level 6": 691
+          },
+          "name": "Dread Champion"
+        },
+        {
+          "fields": 695,
+          "line": 694,
+          "lines": {
+            "Attacks": 697,
+            "Bestiary entry": 700,
+            "Land twist": 698,
+            "Look": 696,
+            "Tougher tier from level 6": 699
+          },
+          "name": "Brimstone Warlock"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 592
+    },
+    {
+      "bodies": [
+        {
+          "fields": 717,
+          "line": 716,
+          "lines": {
+            "Attack on this body": 719,
+            "Bestiary entry": 722,
+            "Land twist": 720,
+            "Look": 718,
+            "Tougher tier from level 6": 721
+          },
+          "name": "Redcap Cutthroat"
+        },
+        {
+          "fields": 725,
+          "line": 724,
+          "lines": {
+            "Attack on this body": 727,
+            "Bestiary entry": 730,
+            "Land twist": 728,
+            "Look": 726,
+            "Tougher tier from level 6": 729
+          },
+          "name": "Gloam Hound"
+        },
+        {
+          "fields": 733,
+          "line": 732,
+          "lines": {
+            "Attack on this body": 735,
+            "Bestiary entry": 738,
+            "Land twist": 736,
+            "Look": 734,
+            "Tougher tier from level 6": 737
+          },
+          "name": "Blackthorn Knight"
+        },
+        {
+          "fields": 741,
+          "line": 740,
+          "lines": {
+            "Attack on this body": 743,
+            "Bestiary entry": 746,
+            "Land twist": 744,
+            "Look": 742,
+            "Tougher tier from level 6": 745
+          },
+          "name": "Will-o'-Wisp"
+        },
+        {
+          "fields": 749,
+          "line": 748,
+          "lines": {
+            "Attack on this body": 751,
+            "Bestiary entry": 754,
+            "Land twist": 752,
+            "Look": 750,
+            "Tougher tier from level 6": 753
+          },
+          "name": "Cap-Blight Toadstool"
+        },
+        {
+          "fields": 757,
+          "line": 756,
+          "lines": {
+            "Attack on this body": 759,
+            "Bestiary entry": 762,
+            "Land twist": 760,
+            "Look": 758,
+            "Tougher tier from level 6": 761
+          },
+          "name": "Glamour Changeling"
+        },
+        {
+          "fields": 765,
+          "line": 764,
+          "lines": {
+            "Attack on this body": 767,
+            "Bestiary entry": 770,
+            "Land twist": 768,
+            "Look": 766,
+            "Tougher tier from level 6": 769
+          },
+          "name": "Ring-Weaver"
+        },
+        {
+          "fields": 773,
+          "line": 772,
+          "lines": {
+            "Attack on this body": 775,
+            "Bestiary entry": 778,
+            "Land twist": 776,
+            "Look": 774,
+            "Tougher tier from level 6": 777
+          },
+          "name": "Gloom Piper"
+        },
+        {
+          "fields": 781,
+          "line": 780,
+          "lines": {
+            "Attack on this body": 783,
+            "Bestiary entry": 786,
+            "Land twist": 784,
+            "Look": 782,
+            "Tougher tier from level 6": 785
+          },
+          "name": "Gorget Moth"
+        },
+        {
+          "fields": 789,
+          "line": 788,
+          "lines": {
+            "Attack on this body": 791,
+            "Bestiary entry": 794,
+            "Land twist": 792,
+            "Look": 790,
+            "Tougher tier from level 6": 793
+          },
+          "name": "Gilded Hob"
+        },
+        {
+          "fields": 801,
+          "line": 800,
+          "lines": {
+            "Attacks": 803,
+            "Bestiary entry": 806,
+            "Land twist": 804,
+            "Look": 802,
+            "Tougher tier from level 6": 805
+          },
+          "name": "Huntsman of the Glade"
+        },
+        {
+          "fields": 809,
+          "line": 808,
+          "lines": {
+            "Attacks": 811,
+            "Bestiary entry": 814,
+            "Land twist": 812,
+            "Look": 810,
+            "Tougher tier from level 6": 813
+          },
+          "name": "Armillary Countess"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 704
+    },
+    {
+      "bodies": [
+        {
+          "fields": 831,
+          "line": 830,
+          "lines": {
+            "Attack on this body": 833,
+            "Bestiary entry": 836,
+            "Land twist": 834,
+            "Look": 832,
+            "Tougher tier from level 6": 835
+          },
+          "name": "Marble Acolyte"
+        },
+        {
+          "fields": 839,
+          "line": 838,
+          "lines": {
+            "Attack on this body": 841,
+            "Bestiary entry": 844,
+            "Land twist": 842,
+            "Look": 840,
+            "Tougher tier from level 6": 843
+          },
+          "name": "Brazen Eye-Wheel"
+        },
+        {
+          "fields": 847,
+          "line": 846,
+          "lines": {
+            "Attack on this body": 849,
+            "Bestiary entry": 852,
+            "Land twist": 850,
+            "Look": 848,
+            "Tougher tier from level 6": 851
+          },
+          "name": "Marble Praetor"
+        },
+        {
+          "fields": 855,
+          "line": 854,
+          "lines": {
+            "Attack on this body": 857,
+            "Bestiary entry": 860,
+            "Land twist": 858,
+            "Look": 856,
+            "Tougher tier from level 6": 859
+          },
+          "name": "Choir Cantor"
+        },
+        {
+          "fields": 863,
+          "line": 862,
+          "lines": {
+            "Attack on this body": 865,
+            "Bestiary entry": 868,
+            "Land twist": 866,
+            "Look": 864,
+            "Tougher tier from level 6": 867
+          },
+          "name": "Votive Censer"
+        },
+        {
+          "fields": 871,
+          "line": 870,
+          "lines": {
+            "Attack on this body": 873,
+            "Bestiary entry": 876,
+            "Land twist": 874,
+            "Look": 872,
+            "Tougher tier from level 6": 875
+          },
+          "name": "Dawn Lancer"
+        },
+        {
+          "fields": 879,
+          "line": 878,
+          "lines": {
+            "Attack on this body": 881,
+            "Bestiary entry": 884,
+            "Land twist": 882,
+            "Look": 880,
+            "Tougher tier from level 6": 883
+          },
+          "name": "Shattered Idol"
+        },
+        {
+          "fields": 887,
+          "line": 886,
+          "lines": {
+            "Attack on this body": 889,
+            "Bestiary entry": 892,
+            "Land twist": 890,
+            "Look": 888,
+            "Tougher tier from level 6": 891
+          },
+          "name": "Gate Prelate"
+        },
+        {
+          "fields": 895,
+          "line": 894,
+          "lines": {
+            "Attack on this body": 897,
+            "Bestiary entry": 900,
+            "Land twist": 898,
+            "Look": 896,
+            "Tougher tier from level 6": 899
+          },
+          "name": "Standard of Dawn"
+        },
+        {
+          "fields": 903,
+          "line": 902,
+          "lines": {
+            "Attack on this body": 905,
+            "Bestiary entry": 908,
+            "Land twist": 906,
+            "Look": 904,
+            "Tougher tier from level 6": 907
+          },
+          "name": "Winged Sentinel"
+        },
+        {
+          "fields": 915,
+          "line": 914,
+          "lines": {
+            "Attacks": 917,
+            "Bestiary entry": 920,
+            "Land twist": 918,
+            "Look": 916,
+            "Tougher tier from level 6": 919
+          },
+          "name": "Judicator of the Gate"
+        },
+        {
+          "fields": 923,
+          "line": 922,
+          "lines": {
+            "Attacks": 925,
+            "Bestiary entry": 928,
+            "Land twist": 926,
+            "Look": 924,
+            "Tougher tier from level 6": 927
+          },
+          "name": "Chime Caller"
+        }
+      ],
+      "file": "game-plan/ENEMIES-rosters.md",
+      "line": 818
+    }
+  ]
+}

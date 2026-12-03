@@ -1,0 +1,472 @@
+{
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L24",
+      "rows": [
+        [
+          "Breakwater Rush",
+          "B1",
+          "4: stone knees bow, visor peers over bell; waist leans and bell rolls mouth forward; free arm sculls backward, eyes narrow; stone chest holds behind bell lip and slit aims down lane",
+          "Impact: bell lip drives a bow wave and eyes flash; travel: knees wade hard and head stays level behind the iron",
+          "3: knees lock, eyes dip; bell swings ahead, free wrist catches it; stone feet square and visor returns. Wall Stun: bell recoils, eye spins aside, free hand braces; clapper shakes during the open hold",
+          "Charge lane FX6-2/3 from bell side to the stop",
+          "none"
+        ],
+        [
+          "Sunken Bell Fall",
+          "B2",
+          "4: free hand cups bell arm, eyes on marked centre; elbows lift bell mouth first; hips brace while clapper dangles overhead; bell hangs above brow, slit fixes the spot",
+          "Impact: bell lip hits full ring, clapper sinks and visor drops",
+          "3: free hand pries the lip, eyes at ground; bell tilts onto a rim and eye turns toward rider; arm levers free as weeds drip. Use signature tripped keys if earned",
+          "Landing ring FX6-7 with neutral dashed sinkhole rim when legal",
+          "none"
+        ],
+        [
+          "Deadwater Stamp",
+          "B3",
+          "4: bell hooks against hip, eyes down; free arm lifts for balance; bare stone heel rises clear of the water; bent knee holds high, eyes through helm slit fixed",
+          "Impact: heel drops into mire; travel: outward black wake runs from greave as bell trembles",
+          "3: front knee unlocks, eyes half shut; bell lip lowers beside boot; free arm props the opening as water rolls off eyes",
+          "Outward Shockwave ring FX6-8, with proper reachable gap",
+          "none"
+        ],
+        [
+          "Cracked Bell Rush",
+          "B4",
+          "4 first: crack lights with eyes level; bell swings low and free shoulder tucks; hips settle behind bell; rim points forward, slit fixes. 4 second: knees break water outward; bell swings past visor; one foot braces for pivot; green crack and eye align to new lane",
+          "Beat 1 impact: bright rim pushes water; travel: heavy steps below stable visor. Beat 2 impact: same rim bites from the new side; travel: cracked bell streams water over lower arm",
+          "3: free wrist checks the swinging bell; visor dims and weeds fold in; feet set as gaze rises. Use B1 wall keys and cancel second beat after first-wall stop",
+          "Two independent Charge lanes, same edge rules as B1",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Drowned Colossus (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L50",
+      "rows": [
+        [
+          "Five-Throat Fan",
+          "M1",
+          "4: five frills flare and turn outward, spare head looks low; five jaws part and eyes sight respective rays; throats swell pink and eyes narrow; necks pull back against a low locked coil",
+          "Impact: five heads snap forward together, spare head blinks; travel: five pink globs stretch down the marked fan",
+          "3: frills rock shut, eyes drop; necks unwind over one another; coil draws back and eyes take new bearings",
+          "Five Bolt lines FX6-1, fixed endpoints; one reserved endpoint may also show striped Landing ring",
+          "none"
+        ],
+        [
+          "Three-Neck Pursuit",
+          "M2",
+          "4 per line: next head rises while its neighbours hold; frill opens, eye on new bearing; throat tightens as lower coil steadies; jaw points down locked ray. Use separate layers for overlapping tells",
+          "3 impacts: high left throat spits and eye follows; high right head snaps back from its own shot; low forward head sends the last with eye level. Travel per shot: glob lengthens and wobbles inside line",
+          "3: fired heads lower, eyes blink in order; frills close over them; coil ripples and forward eyes resight",
+          "Three sequential Bolt lines FX6-1",
+          "none"
+        ],
+        [
+          "Backwater Submerge",
+          "M3",
+          "4: lowest eyes dip, heads fan behind; mouths puff bubbles at four fixed spots, high eyes watch exit; coil flattens and frills fold; only eyes and frill spines break surface as marks end",
+          "Impact: four acid bubbles break surface at original marks as eyes vanish; travel: visible wake runs away, six frills pressed flat under it",
+          "3: eye ridges reappear; heads spread and eyes check shore; jaws clear water as coil gathers. Signature splash pose follows only if wake intercepts live acid",
+          "Four Landing rings and striped patches as kit, plus neutral surfacing mark and wake",
+          "`hydra.fallback.retreat_L` = 4.0; kit travel duration unchanged, continuous submerge not a jump"
+        ],
+        [
+          "Ten-Glob Wall",
+          "M4",
+          "4: bone-white frills fan as the four outer eyes find first paths; two inner heads rise through the middle and all throats glow; outer jaws seat first, inner eyes on their own lines; whole coil braces with all six locked",
+          "Beat 1 impact: four outer heads spit, furthest necks recoil as inner eyes hold. Travel: four globs stretch outward. Beat 2 impact: all six spit; outer necks angle onto their second marked lines and jaws snap. Travel: six globs run the remaining lines",
+          "3: six chins drop, eyes blink in a wave; frills fold over black coil; throat glow and belly move in opening",
+          "All ten fanned Bolt lines FX6-1 with full tell; two neighbouring slots left empty as the one gap (LR471 (4)), neutral beat identifiers and mouth-side starts",
+          "`hydra.wall.first_globs` = 4; `hydra.wall.second_globs` = 6; `hydra.wall.second_volley_s` = 0.2"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Fen Hydra-Spawn (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L77",
+      "rows": [
+        [
+          "Marsh Jar Toss",
+          "Bo1",
+          "4 per jar: pole stakes in mud, eyes lift; wrist lifts jar from rack, lid slopes; elbow swings beside hood, eyes lock chosen ring; hand opens and eye follows falling glow",
+          "3 impacts: first jar bursts while eyes up; second breaks while head tilts across shoulder; third bursts as rack strap jerks and his eyes drop. Travel per jar: crooked lid trails as bottle tumbles",
+          "3: hand checks empty loop, eye down; shoulder squares behind pole; eyes look along pole and regrip",
+          "Landing rings FX6-6/7 at kit marks",
+          "none"
+        ],
+        [
+          "Bladder Punt",
+          "Bo2",
+          "4: knees fold, eye down, bladder unhooks; punt-pole seats behind bladder; ribs rotate, eye along lane; free hand clears as pole points low",
+          "Beat 1 impact: pole flicks bladder along lane; travel: skin distorts as it rolls and he peers. Beat 2 impact: bladder bursts in end ring, eyes close and pole recoils",
+          "3: teeing shoulder unwinds; eye peers over free hand; pole heel returns to water",
+          "Charge lane FX6-2 and end Landing ring FX6-6",
+          "none"
+        ],
+        [
+          "Quayside Lamps",
+          "Bo3",
+          "7: pole braces under arm, hood low; hand lifts jar pair; eyes turn left, first jar down; other wrist plants second, eyes right; far jar slides out as hood tips; fourth lid lifts and hands rise; empty pole hand braces head as eyes find centre",
+          "Impact: four fixed jars burst together, coat hems jump as he crouches behind the pole",
+          "3 into opening: shoulders lift; pole takes weight as eyes check lids; coat and lit jars breathe",
+          "Four Landing rings FX6-7; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+          "none"
+        ],
+        [
+          "Cage Release",
+          "Bo4",
+          "8: cage pulls hood back, eyes show; he threads pole under straps; both elbows lever the cage clear; cage plants and eyes seek rim; one jar glows at first tick; pole scuffs away at second; coat streams as he steps clear; at final tick eye peers back from under hood",
+          "Impact: jars flash out as body leans away and eyes shut",
+          "3 into opening: lids stop rattling, pole lowers; knees fold over the shaft; face looks down and coat wrings slowly",
+          "Landing ring FX6-7, three sequential ticks",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Marsh-Gas Ferryman (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L104",
+      "rows": [
+        [
+          "Lance-Beak Dive",
+          "S1",
+          "4: amber compound eye tilts down; forelegs tuck under needle; torn wings lift to steep V, shadow draws to lane start; proboscis drops level and eye fixes lane",
+          "Impact: needle point enters at kit attack start; travel: hind legs stream and abdomen flattens behind",
+          "3: legs catch ground, eyes level; needle lifts while wing roots stretch; legs gather and eyes snap back",
+          "Stampede lane FX6-4/5 and edge marker",
+          "none"
+        ],
+        [
+          "Mud Clot Drop",
+          "S2",
+          "4: legs clasp wet clot, eye low; wings fan light under it; front legs roll clot into line, eyes on shadow; last hooked foot holds clot at ring lock point",
+          "Impact: clot lands and mounds; travel: hooked legs release, clot tumbles end over end while eye follows",
+          "3 in role rest: legs hook peat at rim; abdomen counterweights it, eyes look back; legs roll load and lift",
+          "Landing ring FX6-6, visible neutral mound outline in separated segments",
+          "none; use kit block solid dimensions and life"
+        ],
+        [
+          "Swarm Whine",
+          "S3",
+          "4: legs spread on ground, needle points up; abdomen slants as eyes narrow; wings flare with trembling tips; needle goes level while wing roots pull in",
+          "Impact: abdomen kicks as whine band starts; travel: wing tips quiver and eyes peer over outward band",
+          "3: wings spread wider, legs bend; needle rises while eyes turn toward clear air; forelegs pull away as she lifts",
+          "Shockwave ring FX6-8/9 plus helper entry edge markers",
+          "none"
+        ],
+        [
+          "Double-Whine Cross",
+          "S4",
+          "4 first: belly glows, needle tips down; large wings lift and small wings tip; shadow pulls to first start, eye aims; wings fold in tandem and eye fixes. 4 second: small wings yaw the needle; belly glow shifts to other side, eye turns; larger wings pull up while shadow crosses; forelegs hug needle, eye on second lane",
+          "Beat 1 impact: needle carries leading body into first lane; travel: two wing pairs stream. Beat 2 impact: forelegs tuck into new charge; travel: abdomen pulses under double wing fold",
+          "3: feet spread, eye narrows; wings fold, needle lifts; red belly heaves while legs still planted",
+          "Two independent Stampede lane FX6-4/5 fills, outlined from first lock",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Bloodfen Mosquito Queen (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L132",
+      "rows": [
+        [
+          "Green Watch Call",
+          "W1",
+          "4: boathook comes upright, lantern covered, eyes dim; pole plants and off hand lifts cage; green glint shows through weeds, eyes look to bank; cage opens and eyes hold",
+          "Release: lantern flares upward, guard heads rise at dashed marks, captain watches",
+          "3: cage swings back in, eyes blink; heel shifts along pole and weed falls; light steadies, eyes down",
+          "Neutral W1 entry marks for regular guard calls",
+          "none"
+        ],
+        [
+          "Bank-Turn Toll",
+          "W2",
+          "4: captain lowers chin and braces hook; lantern lifts above helm and eyes flash; wrist twists the cage, gaze seeks first bank; cage tips in a fixed direction, eyes up",
+          "Release: cage opens and green flare shines; travel: the gust of marsh mist and reed chaff rolls out and living guards get pale rims",
+          "3: lantern shuts, eyes dip; shoulder rolls hook down; straightens toward bank; then signature only after full W2 resolution",
+          "Neutral haste gust as kit (separated thin pale puffs of marsh mist and reed chaff, no ring line, no band edge, no fill, no glow on the floor); bank transfer has separate broken routes",
+          "none"
+        ],
+        [
+          "Rust Hook Sweep",
+          "W3",
+          "4: he bends into lead boot, eyes on cone; pole slides behind hip, lantern sways; rear elbow winds and hook points aft; hook holds clear of weeds and gaze fixes across shoulder",
+          "Impact: hook sweeps under lamp with wet coat flare, eyes follow arc",
+          "3: lower elbow tucks into ribs; hook draws back, gaze dips; boot slides toward lantern and eyes lift",
+          "Cone FX6 in front",
+          "none"
+        ],
+        [
+          "Lantern Procession",
+          "W4",
+          "4: pole draws low, eye to far bank; both hands hike three lanterns; light cuts under visor as outside cages swing; boathook tilts down marked lane, eyes still",
+          "Impact: hook points and pale row walks through start; travel: fixed row advances while lights stay steady",
+          "3: hook relaxes, eyes follow row; pole heel plants; cages sway back and gaze levels",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path, LR471 (5)); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Drowned Bell-Captain (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L160",
+      "rows": [
+        [
+          "Spawn Spill",
+          "R1",
+          "4: rider looks back, one hand loosens a wet sack; toad lifts forefeet, eyes forward; dark shapes slide to bag lip; rider holds it over marked wake and closes one eye",
+          "Impact: leech-spawn land in the marked rings as harmless drawings until the marked patch activates, no live enemy spawn",
+          "3 blended into gait: rider jerks bag up, eyes back; toad's front feet catch, eyes forward; rear legs release and chest follows",
+          "Five Landing rings FX6-6, then striped patches",
+          "none"
+        ],
+        [
+          "Hook-Knife Flick",
+          "R2",
+          "4: toad eyes forward, rider looks around box; fingers fan hooked knives; chest strap braces elbow and gaze fixes behind; knives level across locked lines",
+          "Impact: rider flicks behind shoulder and eye follows; travel: three spinning hooks follow fixed lines",
+          "3: wrist rolls into loose sleeve; rider swivels gaze forward; toad bounds and box settles",
+          "Three rear Bolt lines FX6-1",
+          "none"
+        ],
+        [
+          "Toad Wheel Leap",
+          "R3",
+          "4: front toes plant spread, one eye seeks rider; hips swing around as rider grips box; hind legs coil, both eyes level; body crouches low with forelegs aimed in lane",
+          "Impact: forward body enters marked lane; travel: rear legs trail and front legs reach while eyes hold",
+          "3 into opening: feet slap down and cheeks sag; rider tilts over box, eyes blink; throat pumps as rear feet gather",
+          "Charge lane FX6-2/3; signature landing ring is separately cued only when eligible",
+          "none"
+        ],
+        [
+          "Sea-Chest Swing",
+          "R4",
+          "4: toes fan, eyes to turn; toad pulls sideways and rider bears down on reins; chains stretch broad behind chest, rider eyes aft; chest cants at furthest reach and holds, toad gaze fixed",
+          "Impact: landing foretoe anchors and chest sweeps across rear Cone, rider eyes on the arc",
+          "3: chains bounce back, eyes blink; chest rocks inward as toad crouches; box settles on saddle and gaze goes ahead",
+          "Rear Cone FX6 behind chain pivot",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Toadback Smuggler (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Spill setting",
+        "Count per spill"
+      ],
+      "id": "L176",
+      "rows": [
+        [
+          "`smuggler.spill.pouches`",
+          "2"
+        ],
+        [
+          "`smuggler.spill.coins`",
+          "0"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Bosses",
+        "Toadback Smuggler (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L215",
+      "rows": [
+        [
+          "Drowned Colossus",
+          "Base and Dread, separate clapper, dashed sinkhole rim and trapped bell keys",
+          "To be drawn"
+        ],
+        [
+          "Fen Hydra-Spawn",
+          "Base pose sheets, six head layers, submerge wake, acid and throat states, Dread and M4",
+          "Base look EN23-3; rest to be drawn"
+        ],
+        [
+          "Marsh-Gas Ferryman",
+          "Both jar loads, pole and cage, spot states, gas burst and deflate keys",
+          "To be drawn"
+        ],
+        [
+          "Bloodfen Mosquito Queen",
+          "Base and Dread, clot and shadow, needle and abdomen pump, feeding rim and deflation keys",
+          "To be drawn"
+        ],
+        [
+          "Drowned Bell-Captain",
+          "Base and Dread, separate bells and clappers, bank trail, pale formation and kneel",
+          "To be drawn"
+        ],
+        [
+          "Toadback Smuggler",
+          "Base and Dread, hop shadow, belly-first impact, box catch and chain swing",
+          "To be drawn"
+        ],
+        [
+          "Giant Bog Drowned",
+          "Giant painting, independent hook and shackle, rally and Hook keys",
+          "Parent EN14-1; giant to be drawn"
+        ],
+        [
+          "Giant Marsh Leech",
+          "Giant painting and separated ring coils, jaw and chain pounce keys",
+          "Parent EN14-2; giant to be drawn"
+        ],
+        [
+          "Giant Mire Troll",
+          "Giant painting, shield and club layers, Shove and Bulwark Slam keys",
+          "Parent EN14-3; giant to be drawn"
+        ],
+        [
+          "Rotten pilings and shared marks",
+          "Arena wall, neutral hole, feeding rim and bank marks, submerged wake, Cone, stripe variants",
+          "FX6 drawn shapes as listed; these variants to be drawn"
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Pictures still needed"
+      ]
+    },
+    {
+      "header": [
+        "Choice",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L232",
+      "rows": [
+        [
+          "Bellside Sinkhole",
+          "Mad Forest has encircling mobs as map events; post-slam sinkholes are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "The Raging Bull can be punished after it stops ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "A marked lip lets the rider exploit a bad footing angle during a known recovery rather than hope a sinkhole spawns in a useful place. Not the Baron's expanding attack."
+        ],
+        [
+          "Acid Backwash",
+          "Fixed-direction shots that intentionally foul their shooter are UNKNOWN; enemies can use fixed straight directions ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Toxinator leaves a poison trail players avoid ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "The reserved acid endpoint gives the rider a choice about where to close. A single coil reacts as one body, with two visible M4 beats rather than five new targets. Hades uses variant Bone Hydra heads ([Game Design Lab, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/))."
+        ],
+        [
+          "False Moorings",
+          "Pressure plates in Dairy Plant and Gallo Tower trigger a random event once stepped on ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Sapper Worm uses explosive projectiles; chained environment pockets are UNKNOWN ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "Bait the first blast into either visibly linked pocket and make that vent travel to the other. The vented rack opens regardless of blast overlap, unlike a standard self-blast."
+        ],
+        [
+          "Feeding Reach",
+          "Bosses can have higher stats or resistances than the wave enemies; deprivation of a stored blood meal is UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Queen Papillon rushes, sprays projectiles and spawns flying helpers ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "A side dodge still escapes the marked cone, but staying beyond the wider feeding rim spends her blood reserve and earns a return opening. LR51 replaces the old prop collision."
+        ],
+        [
+          "Empty-Bank Clapper",
+          "Wave events can encircle players; a breakable switch that cancels enemy guard rotation is UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Purple Engineer stops to spawn, allowing time to reposition ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "An alternate bank and exposed clapper turn already-present guards into a route puzzle, not another spawn or the Baron's area toll."
+        ],
+        [
+          "Committed Landing",
+          "Boss hops with punishable mounted gear are UNKNOWN; some enemies move in fixed directions ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Chairman hops and causes a blue explosion, then throws phones between hops ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Only the fully marked large hop hits. The inside route to the chest gives a reason to keep pressing after the dodge, without slowing every small chase hop or changing escape."
+        ]
+      ],
+      "section": [
+        "Blighted Mire boss and giant body cards",
+        "Decision records"
+      ]
+    }
+  ]
+}

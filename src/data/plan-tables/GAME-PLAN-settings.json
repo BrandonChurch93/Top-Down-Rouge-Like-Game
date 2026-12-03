@@ -1,0 +1,887 @@
+{
+  "file": "game-plan/GAME-PLAN-settings.md",
+  "tables": [
+    {
+      "header": [
+        "Group",
+        "Name on screen",
+        "Setting name",
+        "Default",
+        "Range or choices",
+        "Unit",
+        "What it changes",
+        "Where saved"
+      ],
+      "id": "L26",
+      "rows": [
+        [
+          "Sound",
+          "Master volume",
+          "`audio_master_pct`",
+          "100",
+          "0 to 100, step 5",
+          "%",
+          "Scales all game audio together.",
+          "Account save"
+        ],
+        [
+          "Sound",
+          "Music volume",
+          "`audio_music_pct`",
+          "80",
+          "0 to 100, step 5",
+          "%",
+          "Scales background music; starts below 100 so boss tells and hits stay clear.",
+          "Account save"
+        ],
+        [
+          "Sound",
+          "Effects volume",
+          "`audio_sfx_pct`",
+          "100",
+          "0 to 100, step 5",
+          "%",
+          "Scales weapon hits, enemy tells, pickups, chests and menu cues.",
+          "Account save"
+        ],
+        [
+          "Sound",
+          "Mute in background",
+          "`audio_mute_background`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Silences all game audio when the tab or app moves to the background.",
+          "Device local"
+        ],
+        [
+          "Display",
+          "Health bar under mount",
+          "`show_mount_health_bar`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Shows or hides the thin health bar under the mount during a run (LR10).",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Blood",
+          "`blood_effects`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "When `off`, replaces Steel blood sprays with dark dust and sparks carrying the same hit signal (Systems D50).",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Effect brightness",
+          "`vfx_brightness_pct`",
+          "100",
+          "25 to 100, step 5",
+          "%",
+          "Single settings-owned effect brightness value (LR86). Dims player weapon, explosion and mutation layers without dimming enemy danger marks, enemy shots in flight (LR474 (8) point 7), pickups or the knight; `BALANCE-weapons.md` multiplies weapon rendering by this slider and then by its own `effect_in_mark_alpha`.",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Screen shake",
+          "`screen_shake_pct`",
+          "100",
+          "0 to 100, step 10",
+          "%",
+          "Linearly scales camera shake caps in `BALANCE-feel.md`; forced to 0 under Reduce Motion.",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Flashing",
+          "`flashing`",
+          "on",
+          "`on`, `reduced`, `off`",
+          "enum",
+          "`reduced` caps luminance pulses and drops bright strike flares; `off` removes all flashes and uses steady outlines. Defaults to `reduced` under Reduce Motion unless set `off`.",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Reduce motion",
+          "`reduce_motion`",
+          "auto",
+          "`auto`, `on`, `off`",
+          "enum",
+          "When `auto`, reads the device OS reduce-motion setting before frame 1 (LR28). Full effect list in Section 2.",
+          "Device local"
+        ],
+        [
+          "Display",
+          "Damage numbers",
+          "`damage_numbers`",
+          "big_hits",
+          "`off`, `big_hits`, `all`",
+          "enum",
+          "`off` hides hit numbers; `big_hits` shows crits, Smite hits, evolved hits and boss hits only; `all` shows every hit.",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Guide arrows",
+          "`offscreen_arrows`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Shows or hides informative HUD-safe edge arrows for off-screen chests and elites (`BALANCE-feel.md`; player caption `menu.settings.offscreen_arrows.help`: Arrows at the screen edge to chests and elites. Danger warnings always show.). Attack-entry chevrons, the boss, lord and Runner marker, and the Runner gate marks stay always on and are never hidden by this toggle (LR83).",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Text size",
+          "`text_size_pct`",
+          "100",
+          "100, 125, 150",
+          "%",
+          "Scales live UI body and card text while preserving 48 x 48 pt touch targets and screen reflow (`SCREENS-menus.md`). What scales is reading text, every word set in mixed case (sentences, names, descriptions, values, row labels, tooltips, lock lines, prompt bodies, captions, teach lines, card text). What does not: a label set in capitals on a control or a bar (buttons, tabs, header titles), the title lettering, and the HUD's numerals and name plate; the layout role carries the flag, not the typeface style. Every badge grows, and its plate with it, whatever case its word is set in; the word is set in the case its text key gives (LR321).",
+          "Account save"
+        ],
+        [
+          "Display",
+          "Graphics quality",
+          "`graphics_quality`",
+          "high",
+          "`low`, `medium`, `high`",
+          "enum",
+          "Scales cosmetic dust, ambient particles and ground decals; danger marks, enemy shots in flight (LR474 (8) point 7) and silhouettes stay full quality at every tier.",
+          "Device local"
+        ],
+        [
+          "Display",
+          "Frame cap",
+          "`frame_cap`",
+          "60",
+          "`30`, `60`, `120`, `unlimited`",
+          "fps",
+          "Caps render frame rate while the simulation stays fixed at `sim_step_hz` = 60 (`BALANCE-feel.md`).",
+          "Device local"
+        ],
+        [
+          "Danger marks",
+          "Danger mark colour",
+          "`danger_mark_palette`",
+          "default",
+          "`default`, `red_green`, `blue_yellow`",
+          "enum",
+          "Switches all enemy danger marks, boss rings, danger edge chevrons and the coded lines and tail of an enemy shot in flight (LR474 (8) points 2 and 3) among the three palettes in Section 3.",
+          "Account save"
+        ],
+        [
+          "Danger marks",
+          "Highlight enemy attacks",
+          "`highlight_enemy_attacks`",
+          "off",
+          "`on`, `off`",
+          "flag",
+          "Widens every danger mark dark outer rim by +1.0 pt above `danger_border_min_pt`, raises `MarkFill` opacity by +10 percentage points (to 35% climbing to 45%), dims non-danger ground clutter by 20% while a tell is live, and doubles the dark rim of an enemy shot in flight to 0.062 L (`shot_rim_dark_L`, owned by `BALANCE-feel.md`; LR474 (8) point 2).",
+          "Account save"
+        ],
+        [
+          "Controls",
+          "Touch stick placement",
+          "`touch_stick_mode`",
+          "floating",
+          "`floating`, `fixed`",
+          "enum",
+          "Virtual stick placement on touch devices; zone and chase numbers in `BALANCE-feel.md`. Shown while touch is present, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Touch stick size",
+          "`touch_stick_size`",
+          "medium",
+          "`small`, `medium`, `large`",
+          "enum",
+          "Virtual stick radius on touch devices; mm/pt/px sizes in `BALANCE-feel.md`. Shown while touch is present, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Touch stick dead zone",
+          "`touch_stick_deadzone`",
+          "0.14",
+          "0.05 to 0.30, step 0.01",
+          "ratio",
+          "Inner neutral zone as share of touch stick radius (`BALANCE-feel.md`). Shown while touch is present, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Touch stick sensitivity",
+          "`touch_stick_sensitivity`",
+          "1.0",
+          "0.6 to 1.6, step 0.1",
+          "mult",
+          "Scales drag distance needed to reach full riding speed (`BALANCE-feel.md`). Shown while touch is present, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Mouse control",
+          "`mouse_control_mode`",
+          "off",
+          "`off`, `steer`, `face`",
+          "enum",
+          "Optional desktop mouse mode, mutually exclusive per D4 (`steer` rides toward pointer; `face` aims forward weapons; distances in `BALANCE-feel.md`). Shown while a pointer is attached, not by the device's shape (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Hold click to steer",
+          "`mouse_steer_hold_required`",
+          "off",
+          "`on`, `off`",
+          "flag",
+          "Always shown under `Mouse control`; while Mouse control is not Steer it is dimmed with `Needs Mouse control set to Steer` (`menu.settings.needs_steer`), and nothing in the list moves when the mode changes (LR399). Active only when `mouse_control_mode` is `steer`; requires holding left mouse button to ride instead of following cursor hover (`BALANCE-feel.md`).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Right-stick facing",
+          "`right_stick_facing`",
+          "off",
+          "`on`, `off`",
+          "flag",
+          "Lets the controller right stick aim forward weapons during a run; releasing returns facing to riding direction (Systems section 3, D4). Shown while a controller is attached (LR394).",
+          "Account save"
+        ],
+        [
+          "Controls",
+          "Controller dead zone",
+          "`gamepad_deadzone`",
+          "0.15",
+          "0.05 to 0.35, step 0.01",
+          "ratio",
+          "Radial dead zone on both controller sticks (`BALANCE-feel.md`). Shown while a controller is attached (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Controller vibration",
+          "`gamepad_vibration`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Enables controller rumble on hits, boss slams, chest opens and evolutions; inactive when hardware has no haptics. Shown while a controller is attached (LR394).",
+          "Account save"
+        ],
+        [
+          "Controls",
+          "Button prompts",
+          "`gamepad_prompts`",
+          "auto",
+          "`auto`, `xbox`, `playstation`, `nintendo`",
+          "enum",
+          "Chooses on-screen controller glyph labels; `auto` reads the connected pad and falls back to `xbox`. Shown while a controller is attached (LR394).",
+          "Device local"
+        ],
+        [
+          "Controls",
+          "Remap keys",
+          "`key_bindings`",
+          "defaults",
+          "A tapped row that opens its view: a full view, not a panel with an X (Section 4; LR403)",
+          "map",
+          "Rebinds remappable keyboard actions (`key_remap_enabled` = on in `BALANCE-feel.md`), with Reset to defaults. Shown while a keyboard is attached (or a controller, while the controller list of Section 4 stays), not by the device's shape (LR394).",
+          "Account save"
+        ],
+        [
+          "Gameplay",
+          "Pause on focus loss",
+          "`pause_on_focus_loss`",
+          "on",
+          "`on`, `off`",
+          "flag",
+          "Pauses live play when the browser window loses focus while still visible; backgrounding always saves and pauses (Exact Rules I6).",
+          "Device local"
+        ],
+        [
+          "Gameplay",
+          "Quick chests",
+          "`quick_chests`",
+          "off",
+          "`on`, `off`",
+          "flag",
+          "Skips the five-moment chest reveal and jumps directly to the chest summary with Collect and Redraw; evolution and fusion choices still show normally.",
+          "Account save"
+        ],
+        [
+          "Gameplay",
+          "Card input delay",
+          "`card_input_delay_s`",
+          "0.35",
+          "0.00, 0.20, 0.35, 0.50",
+          "s",
+          "Guard delay after a hand opens, rerolls or refills before a card commit is accepted (owned by `BALANCE-feel.md`, mirrored in `BALANCE.md`; Exact Rules B5, LR91). Focus still moves during the guard.",
+          "Account save"
+        ],
+        [
+          "Language",
+          "Language",
+          "`language`",
+          "en",
+          "`en` (browser launch)",
+          "code",
+          "Row is hidden in the English-only browser build and appears only when a build ships two or more languages (LR36, D53).",
+          "Account save"
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "1. Every player setting",
+        "Master settings table (32 settings, 31 active in the English browser build)"
+      ]
+    },
+    {
+      "header": [
+        "Row",
+        "Shown when",
+        "Behaviour"
+      ],
+      "id": "L65",
+      "rows": [
+        [
+          "Save status",
+          "Always",
+          "Read-only status showing storage scope (`Saved on this device`, `Saved in this browser` (`menu.settings.save_browser`; LR396, LR460 (1)), `Progress cannot be saved` with `Retry save`, or `Dusk Knight is open in another tab` read-only notice), `account_schema_version` as `Save version {version}` (`menu.settings.save_version`), and the device-scope overwrite notice `This save stays on this device. Importing a code replaces it.` (`menu.settings.save_scope`; LR396; Exact Rules H6, H7, I7)."
+        ],
+        [
+          "Export save code",
+          "Always (disabled in read-only duplicate tab)",
+          "Generates and copies the portable account code (`export_code_format`, Section 5). Allowed from Title, Main and Pause; exports account progress only, never an active run (Exact Rules H8)."
+        ],
+        [
+          "Import save code",
+          "Title and Main (dimmed from Pause; its reason line stands under `Delete save`, the last of the two dimmed rows, LR396)",
+          "Opens paste box, validates strict unpadded base64url canonical round-trip, CRC32C, `account_schema_version`, and keys and catalogue IDs in that order (LR85), then shows Import preview (version, land/clear counts, gold, mounts, weapons, explicit replacement warning) before Confirm or Cancel (Exact Rules H8)."
+        ],
+        [
+          "Delete save",
+          "Title and Main (dimmed from Pause with one reason line under it, which serves `Import save code` too: `Not during a run. Open Settings from the main menu.`, `menu.settings.not_in_run`; LR396)",
+          "Opens two-step confirmation; Confirm twice clears local profile, active run and receipts without touching other devices (Exact Rules H8)."
+        ],
+        [
+          "Credits",
+          "Always",
+          "Opens the Credits screen. When opened from Settings, Back returns to that caller: Credits open from Settings only, wherever Settings was opened (LR457); a later viewing of the Credits shows Back alone, and `WORLD MAP` shows only in the campaign's finale (LR456); during the campaign finale, Back returns to the Ending screen with continuation pending, while `WORLD MAP` opens the World Map (LR456; Exact Rules I4)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "1. Every player setting",
+        "Save and About rows in Settings (5 action rows)"
+      ]
+    },
+    {
+      "header": [
+        "Effect or screen element",
+        "Normal (`reduce_motion` inactive)",
+        "With Reduce Motion active"
+      ],
+      "id": "L93",
+      "rows": [
+        [
+          "Screen shake (`screen_shake_pct`)",
+          "Linearly scaled up to `camera_shake_max_L` = 0.28 L and `camera_shake_max_deg` = 1.2 deg (`BALANCE-feel.md`).",
+          "Forced to `0` (zero camera translation and zero roll). Slider shows `0 (Reduce Motion)` (`menu.settings.shake_reduced`, LR396) while active."
+        ],
+        [
+          "Flashes (`flashing`)",
+          "Follows player setting (`on` by default): 0.05 s local warm-white hit pulse, strike rim flares, boss warning edge vignette pulse (up to 1/s).",
+          "Defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose `off`). Removes bright rim flares and vignette pulses; replaces them with steady outline highlights."
+        ],
+        [
+          "Pause on a hit and hit flinch",
+          "No global horde freeze (`ENEMIES-behaviours.md`); rider hit plays `rider_hit_recoil_L` = 0.18 L sprite jolt over `0.12 s`; enemies play 0.05 s `HitFlash` and recoil.",
+          "Zero hit-stop frames; rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt; enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse."
+        ],
+        [
+          "Chest reveal",
+          "Five-moment animated reveal with spin, glow rise and item fanfare (`SCREENS-run.md`).",
+          "Replaces animated spin and zoom with a calm open-chest frame and a 0.20 s opacity fade straight into the chest summary (same clarity as `quick_chests`; evolution and fusion choices still show normally)."
+        ],
+        [
+          "Title and Main Menu motion",
+          "Slow drifting sunset clouds, floating embers, swaying grass and fluttering cape/banner.",
+          "Still painted scene; clouds, embers, grass and banner/cape hold on a calm static keyframe."
+        ],
+        [
+          "Card spark and evolution/fusion loop",
+          "Animated `UI14-3` spark loop, card entrance slide and hover tilt (`SCREENS-run.md`).",
+          "Steady golden glow border and crisp 0.15 s opacity fade; zero flying sparks, slide-ins or card tilt."
+        ],
+        [
+          "Camera easing out for a boss ring",
+          "1.5 s smooth zoom-out ease (`boss_camera_ease_s` = 1.5 s) plus `camera_lead_s` = 0.25 s velocity lead (`BALANCE-feel.md`).",
+          "Replaces zoom swoop with a 0.20 s opacity cross-fade (or single step cut) to the framed ring view; sets `camera_lead_s` = 0.0 s so camera never drifts ahead of movement."
+        ],
+        [
+          "Mount horizontal turn (`facing_flip_s`)",
+          "0.10 s horizontal squash-flip (`BALANCE-feel.md`).",
+          "0.00 s crisp instant mirror flip."
+        ],
+        [
+          "Danger mark interior motion",
+          "Fixed footprint with moving Way A chevrons/ticks or Way B advancing fill (LR17).",
+          "Keeps the same directional progress and endpoint. Holds edge contrast steady with zero strobing; a steady positional step at 0%, 50% and 90% of the authored tell can replace smooth travel, with the endpoint reached at the same release event. See Section 3."
+        ],
+        [
+          "A preview mark turning live",
+          "Every dash of the dashed outline grows at both ends until it meets its neighbours, over `mark_preview_close_s` (0.15 s).",
+          "The missing pieces of the edge fade in over the same 0.15 s without growing along the outline. See Section 3 (PROPOSAL of Project Planner, Nov 30, 2026)."
+        ],
+        [
+          "Plinth rotation in Store and Outfitter",
+          "Smooth 90 deg/s continuous turn on drag or stick hold.",
+          "Crisp 45 deg angle snaps on button press, arrow tap or drag threshold; zero continuous spin inertia."
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "2. Reduce Motion",
+        "Exact list of what Reduce Motion changes (PROPOSAL)"
+      ]
+    },
+    {
+      "header": [
+        "Palette (`danger_mark_palette`)",
+        "Audience",
+        "Dark outer rim",
+        "Core stroke",
+        "Translucent fill (25% to 35%)",
+        "Bright interior motion",
+        "Internal contrast: Core vs Rim (MEASURED)",
+        "Internal contrast: Motion vs Rim (MEASURED)"
+      ],
+      "id": "L195",
+      "rows": [
+        [
+          "`default` (Magenta Crimson)",
+          "Default (passed FX3 / FX6 art)",
+          "`#240812`",
+          "`#CD2449`",
+          "`#E63962`",
+          "`#FF9EB5`",
+          "3.53:1",
+          "9.66:1"
+        ],
+        [
+          "`red_green` (Cobalt and Ice)",
+          "Red-green colour blind (deuteranopia, protanopia)",
+          "`#0A1633`",
+          "`#1A75FF`",
+          "`#2E86FF`",
+          "`#A6E9FF`",
+          "4.28:1",
+          "13.37:1"
+        ],
+        [
+          "`blue_yellow` (Vermilion and Cream)",
+          "Blue-yellow colour blind (tritanopia)",
+          "`#260904`",
+          "`#E03A14`",
+          "`#F05024`",
+          "`#FFD6C2`",
+          "4.26:1",
+          "13.93:1"
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "3. Danger marks in colour",
+        "Three danger-mark colour sets"
+      ]
+    },
+    {
+      "header": [
+        "Land (central 60% per axis, 36% of area)",
+        "Median ground hex (Lum)",
+        "Default Rim / Motion / Best",
+        "Red-Green Rim / Motion / Best",
+        "Blue-Yellow Rim / Motion / Best"
+      ],
+      "id": "L213",
+      "rows": [
+        [
+          "LA1 Borderland Keep",
+          "`#95842F` (0.231)",
+          "5.02 / 1.92 / **5.02:1**",
+          "4.78 / 2.80 / **4.78:1**",
+          "5.00 / 2.78 / **5.00:1**"
+        ],
+        [
+          "LA2 Blackwood Weald",
+          "`#484A49` (0.068)",
+          "2.10 / 4.60 / **4.60:1**",
+          "2.00 / 6.69 / **6.69:1**",
+          "2.09 / 6.66 / **6.66:1**"
+        ],
+        [
+          "LA3 Blighted Mire",
+          "`#5D523B` (0.087)",
+          "2.45 / 3.95 / **3.95:1**",
+          "2.33 / 5.75 / **5.75:1**",
+          "2.44 / 5.72 / **5.72:1**"
+        ],
+        [
+          "LA4 Scorched Wastes",
+          "`#DD9960` (0.390)",
+          "7.87 / 1.23 / **7.87:1**",
+          "7.49 / 1.79 / **7.49:1**",
+          "7.83 / 1.78 / **7.83:1**"
+        ],
+        [
+          "LA5 Frostpeak Pass",
+          "`#9CAAC1` (0.397)",
+          "7.99 / 1.21 / **7.99:1**",
+          "7.60 / 1.76 / **7.60:1**",
+          "7.95 / 1.75 / **7.95:1**"
+        ],
+        [
+          "LA6 Ashen Citadel",
+          "`#61514E` (0.090)",
+          "2.50 / 3.87 / **3.87:1**",
+          "2.38 / 5.62 / **5.62:1**",
+          "2.49 / 5.60 / **5.60:1**"
+        ],
+        [
+          "LA7 Gloaming Glade",
+          "`#376C53` (0.122)",
+          "3.07 / 3.15 / **3.15:1**",
+          "2.92 / 4.58 / **4.58:1**",
+          "3.06 / 4.56 / **4.56:1**"
+        ],
+        [
+          "LA8 Highdawn Terrace",
+          "`#9BA4B3` (0.368)",
+          "7.47 / 1.29 / **7.47:1**",
+          "7.11 / 1.88 / **7.11:1**",
+          "7.44 / 1.87 / **7.44:1**"
+        ],
+        [
+          "Worst-case across 8 land medians",
+          "8 sampled medians",
+          "**3.15:1** (PASS)",
+          "**4.58:1** (PASS)",
+          "**4.56:1** (PASS)"
+        ],
+        [
+          "Theoretical opaque floor (any luminance)",
+          "Uniform 0.0 to 1.0",
+          "**3.109:1** (PASS)",
+          "**3.657:1** (PASS)",
+          "**3.733:1** (PASS)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "3. Danger marks in colour",
+        "Measured contrast against the eight land medians (scope and limits)"
+      ]
+    },
+    {
+      "header": [
+        "Logical action",
+        "Keyboard default",
+        "Xbox (`xbox`)",
+        "PlayStation (`playstation`)",
+        "Nintendo (`nintendo`)"
+      ],
+      "id": "L256",
+      "rows": [
+        [
+          "Confirm",
+          "`Enter` / `Space`",
+          "`A`",
+          "`Cross`",
+          "`A` (east face)"
+        ],
+        [
+          "Back",
+          "`Esc`",
+          "`B`",
+          "`Circle`",
+          "`B` (south face)"
+        ],
+        [
+          "Secondary action (Reroll / Redraw)",
+          "`R`",
+          "`X`",
+          "`Square`",
+          "`Y` (west face)"
+        ],
+        [
+          "Tertiary action (Banish)",
+          "`B`",
+          "`Y`",
+          "`Triangle`",
+          "`X` (north face)"
+        ],
+        [
+          "Previous tab / Hold",
+          "`Q` / `H`",
+          "`LB`",
+          "`L1`",
+          "`L`"
+        ],
+        [
+          "Next tab / Skip",
+          "`E` / `S`",
+          "`RB`",
+          "`R1`",
+          "`R`"
+        ],
+        [
+          "Turn plinth left / Page up",
+          "`[`",
+          "`LT`",
+          "`L2`",
+          "`ZL`"
+        ],
+        [
+          "Turn plinth right / Page down",
+          "`]`",
+          "`RT`",
+          "`R2`",
+          "`ZR`"
+        ],
+        [
+          "Pause / Menu",
+          "`Esc` or `P`",
+          "`Menu`",
+          "`Options`",
+          "`+`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "4. Keys, buttons, touch and focus",
+        "Controller glyph labels (`gamepad_prompts`)"
+      ]
+    },
+    {
+      "header": [
+        "Screen group",
+        "Action",
+        "Touch",
+        "Keyboard and Mouse",
+        "Controller (Xbox labels)"
+      ],
+      "id": "L276",
+      "rows": [
+        [
+          "Run HUD (live play)",
+          "Move",
+          "Virtual stick in lower 40% (`BALANCE-feel.md`)",
+          "`W`, `A`, `S`, `D` or Arrow keys; optional `Mouse` in `steer` mode",
+          "Left Stick (analog) or D-pad (8-way digital)"
+        ],
+        [
+          "Run HUD (live play)",
+          "Optional forward-weapon facing",
+          "Not used (facing follows riding direction)",
+          "`Mouse` pointer when `mouse_control_mode = face`",
+          "Right Stick when `right_stick_facing = on`"
+        ],
+        [
+          "Run HUD (live play)",
+          "Pause",
+          "Tap Pause button (top right); Android Back",
+          "`Esc` or `P`",
+          "`Menu` or `B`"
+        ],
+        [
+          "Level-up cards",
+          "Move focus / pick card",
+          "Tap card",
+          "`Left`/`Right` (wide) or `Up`/`Down` (phone), `Tab`/`Shift+Tab`, `Enter`/`Space`, click; quick-pick `1`, `2`, `3` (visible slots only, Exact Rules B5)",
+          "D-pad or Left Stick (neutral-reset) + `A`"
+        ],
+        [
+          "Level-up cards",
+          "Reroll",
+          "Tap `Reroll`",
+          "`R` (or focus button + `Enter`/`Space`)",
+          "`X` (or focus button + `A`)"
+        ],
+        [
+          "Level-up cards",
+          "Banish",
+          "Tap `Banish`, then confirm target",
+          "`B` (or focus button + `Enter`/`Space`; keyboard `B` only, Exact Rules C6)",
+          "`Y` (or focus button + `A`; controller `B` does nothing)"
+        ],
+        [
+          "Level-up cards",
+          "Hold",
+          "Tap `Hold`, then pick card",
+          "`H` (or focus button + `Enter`/`Space`)",
+          "`LB` (or focus button + `A`)"
+        ],
+        [
+          "Level-up cards",
+          "Skip",
+          "Tap `Skip` (shows live XP gain)",
+          "`S` (or focus button + `Enter`/`Space`)",
+          "`RB` (or focus button + `A`)"
+        ],
+        [
+          "Level-up cards",
+          "Back",
+          "Disabled (does nothing, LR28)",
+          "`Esc` does nothing (Exact Rules C6)",
+          "`B` does nothing (LR28)"
+        ],
+        [
+          "Chest opening and Evolution/Fusion",
+          "Skip reveal / Collect / Choose",
+          "Tap anywhere during reveal to skip; tap `COLLECT`, `Redraw`, or choice card",
+          "`Space`/`Enter`/click skips reveal; Arrows/`Tab` + `Enter`/`Space` picks or collects; `R` triggers `Redraw`",
+          "`A` skips reveal or confirms; D-pad navigates; `X` triggers `Redraw`; `B` does nothing (LR28)"
+        ],
+        [
+          "Pause and Leave/Restart confirm",
+          "Navigate, switch `BUILD`/`STATS`, confirm, resume",
+          "Tap tabs or buttons; Android Back cancels/resumes",
+          "Arrows/`Tab` navigate; `Q`/`E` switch `BUILD`/`STATS`; `Enter`/`Space` confirms; `Esc`/`P` resumes or cancels confirm (LR59)",
+          "D-pad navigates; `LB`/`RB` switch `BUILD`/`STATS`; `A` confirms; `B`/`Menu` resumes or cancels"
+        ],
+        [
+          "Revive prompt",
+          "Choose `RISE AGAIN` or `FALL`",
+          "Tap button",
+          "Arrows/`Tab` + `Enter`/`Space` or click; `Esc` does nothing (LR28)",
+          "D-pad + `A`; `B` does nothing (LR28)"
+        ],
+        [
+          "Victory, Defeat, Mount reveal, Ending, Credits",
+          "Navigate, Continue, Retry, Upgrades",
+          "Tap button",
+          "Arrows/`Tab` + `Enter`/`Space` or click; `Esc` returns on Credits (Exact Rules I4), and from the Mount reveal to its Victory with the reveal still pending (LR451)",
+          "D-pad + `A`; `B` returns on Credits (Exact Rules I4), and from the Mount reveal to its Victory with the reveal still pending (LR451)"
+        ],
+        [
+          "Title and Main menu (Layout B)",
+          "Navigate, Ride, Resume, open Settings",
+          "Tap action or gear icon; no Back arrow is drawn on Main on touch shapes, Android Back still returns to Title (LR124)",
+          "Arrows/`Tab` + `Enter`/`Space`; `G` opens Settings; `Esc` closes Resume/Abandon detail, else returns Main to Title",
+          "D-pad + `A`; `Menu` opens Settings; `B` closes open detail, else returns Main to Title"
+        ],
+        [
+          "World Map (Realm and Land)",
+          "Move stops, inspect, Start, Back",
+          "Tap land/level stop, `START`, or Back arrow",
+          "Arrows/`WASD` move stops; `Enter`/`Space` opens or starts; `Esc` returns to Realm then Main",
+          "D-pad/Left Stick move stops; `A` opens or starts; `B` goes back"
+        ],
+        [
+          "Upgrades (Forge)",
+          "Navigate 10 rows + 3 singles + Refund",
+          "Scroll and tap",
+          "Arrows/`Tab` + `Enter`/`Space`; `Esc` returns to opener (Main, Victory or Defeat)",
+          "D-pad + `A`; `B` returns to opener"
+        ],
+        [
+          "Store (Layout B), Outfitter, Loadout, Stable",
+          "Change tab (Store 6 tabs; Outfitter 5 tabs)",
+          "Tap tab",
+          "`Q` (previous tab), `E` (next tab), or click tab",
+          "`LB` (previous tab), `RB` (next tab)"
+        ],
+        [
+          "Store, Outfitter, Loadout, Stable",
+          "Turn the plinth",
+          "Drag plinth horizontally, or tap the two curved gold arrows (45 deg per tap)",
+          "`[` and `]` (or `J` and `L`) step 45 deg left/right; hold turns at 90 deg/s (snaps 45 deg under Reduce Motion); mouse drag rotates",
+          "Right Stick horizontal turns smoothly (90 deg/s, dead zone `gamepad_deadzone`); `LT` and `RT` step 45 deg left/right (single-press digital alternative, XAG 107)"
+        ],
+        [
+          "Codex (Armoury, Bestiary, Achievements)",
+          "Switch tab, scroll, inspect detail, Back",
+          "Tap tab, swipe list, tap entry, tap Back",
+          "`Q`/`E` switch tab; Arrows/`PageUp`/`PageDown` scroll; `Enter`/`Space` opens detail; `Esc` closes detail first then returns Main",
+          "`LB`/`RB` switch tab; D-pad/Right Stick/`LT`/`RT` scroll; `A` opens detail; `B` closes detail first then returns Main"
+        ],
+        [
+          "Settings and Save modals",
+          "Switch category, adjust slider, toggle, Back",
+          "Tap a group's tab, drag a slider or tap its groove, tap a toggle's row, tap a stepper's arrow, tap the Back arrow (LR240, LR244, LR242)",
+          "Arrows/`Q`/`E` switch category; `Left`/`Right` adjust sliders in single-press steps; `Enter`/`Space` toggles; `Esc` returns to opener or cancels modal",
+          "`LB`/`RB` or D-pad switch category; D-pad `Left`/`Right` adjust sliders; `A` toggles; `B` returns to opener or cancels modal"
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "4. Keys, buttons, touch and focus",
+        "Bindings for every screen (20 action rows across all run and menu screens)"
+      ]
+    },
+    {
+      "header": [
+        "Topic",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Accessibility Guidelines (GAG and XAG)",
+        "Dusk Knight choice (`PROPOSAL`) and why"
+      ],
+      "id": "L350",
+      "rows": [
+        [
+          "Audio controls",
+          "Separate Sounds and Music sliders, plus Classic Sound Effects toggle ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)). Background mute `UNKNOWN`.",
+          "Sound and music toggles in Settings; separate SFX toggle reported in community threads; exact slider range `UNKNOWN` ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "Separate volume controls or mutes for effects, speech and music ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [GAG Intermediate](https://gameaccessibilityguidelines.com/intermediate/)).",
+          "Master, Music (default 80%) and Effects sliders (0 to 100%, step 5) plus Mute in background (`on`). Keeps combat tells clear over music and stops tab audio leaks."
+        ],
+        [
+          "Visual clutter, shake and flashing",
+          "Flashing VFX toggle, Weapons ScreenShake toggle, Disable blood toggle, Damage Numbers toggle, Pixel Font, V-Sync and FPS Cap ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "Reduced VFX toggle (dims player skills), Show Joystick toggle, Vibration toggle and Graphics quality noted in update coverage; exact defaults `UNKNOWN` ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "Avoid flickering and repetitive patterns ([GAG Basic](https://gameaccessibilityguidelines.com/basic/)); avoid >3 flashes/s over 20% screen or saturated red flashes ([XAG 118](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/118)); let players scale or disable screen shake and animated backgrounds ([XAG 117](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/117)).",
+          "`screen_shake_pct` (0 to 100), `flashing` (`on`/`reduced`/`off`), `vfx_brightness_pct` (25 to 100%), `blood_effects` (`on`/`off`), `damage_numbers` (`off`/`big_hits`/`all`), and frame-1 OS `reduce_motion` (`auto`). Protects photosensitive and motion-sensitive players without hiding enemy tells."
+        ],
+        [
+          "Danger marks and colour blindness",
+          "No dedicated danger-mark colour-blind palette documented on the Options page ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "Colour-blind options `UNKNOWN` from opened pages.",
+          "Never convey critical information by colour alone; pair with shape/pattern/icon and let players pick colours ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [XAG 103](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/103)); meet 3:1 contrast for large elements and 4.5:1 for standard elements ([XAG 102](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/102)).",
+          "Three measured palettes (`default`, `red_green`, `blue_yellow`) plus `highlight_enemy_attacks`, always paired with unbroken FX6 shapes and Way A/B interior motion. All three clear 3:1 against the 8 sampled land medians (`3.15:1` to `7.99:1`) and in opaque arithmetic over any uniform floor (`3.109:1` to `3.733:1`, `MEASURED`); rendered in-engine legibility is `UNKNOWN` until drawn (LR90)."
+        ],
+        [
+          "Touch, keyboard, mouse and controller controls",
+          "Touch screen control stick with `Legacy` and `Default` joystick types; mobile orientation chooser (Portrait default, Landscape available); controller assignment and shoulder-button scrolling ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)). Full key remapping `UNKNOWN`.",
+          "Virtual joystick with Show Joystick toggle; controller support on native mobile `UNKNOWN` from opened pages.",
+          "Allow full control remapping, single-press digital alternatives for analog inputs, both portrait and landscape support, and full menu navigation by keyboard or controller ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [XAG 107](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/107), [XAG 112](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/112), [XAG 113](https://learn.microsoft.com/en-us/xbox/accessibility/xbox-accessibility-guidelines/113)).",
+          "Touch stick settings owned by `BALANCE-feel.md`, remappable keyboard keys, mutually exclusive mouse steer/face, optional right-stick facing (off by default), `LT`/`RT` digital 45 deg plinth steps alongside Right Stick, logical focus order and `Controller lost` pause."
+        ],
+        [
+          "Text size and Language",
+          "13 languages listed in Account/Favorites; Pixel Font toggle; numeric text scaling `UNKNOWN` ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "Language options exist in mobile builds; exact count and text scaling `UNKNOWN` from opened pages.",
+          "Readable default font and resizable UI/text ([GAG Basic](https://gameaccessibilityguidelines.com/basic/), [GAG Intermediate](https://gameaccessibilityguidelines.com/intermediate/)).",
+          "`text_size_pct` (100, 125, 150%) with live reflow; built for localization from day 1, with `language` row hidden in the English-only browser launch (LR36)."
+        ],
+        [
+          "Save transfer and deletion",
+          "Delete Save hidden behind 7 taps on Account plus confirmations; Restore Backup / Data Recovery; cross-platform Poncle Account ([VS Wiki Options](https://vampire.survivors.wiki/w/Options)).",
+          "Account restore via platform store; local export code `UNKNOWN`.",
+          "Clear confirmation for destructive actions; remember all settings ([GAG Basic](https://gameaccessibilityguidelines.com/basic/)).",
+          "Visible two-step Delete save (disabled mid-run), plus `DK1.<payload>.<check>` portable export code with CRC32C and replacement preview (Exact Rules H8). No account wall required to play or transfer."
+        ]
+      ],
+      "section": [
+        "Dusk Knight settings, accessibility and controls (Nov 28, 2026)",
+        "6. Competitor options and accessibility guidelines (Decision records)"
+      ]
+    }
+  ]
+}

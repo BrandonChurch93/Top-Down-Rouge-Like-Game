@@ -1,0 +1,2901 @@
+{
+  "file": "game-plan/ENEMIES-bosses.md",
+  "tables": [
+    {
+      "header": [
+        "Land",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "id": "L137",
+      "rows": [
+        [
+          "Rest, s",
+          "0.800",
+          "0.764",
+          "0.729",
+          "0.693",
+          "0.657",
+          "0.621",
+          "0.586",
+          "0.550"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "1. The rules of a boss fight",
+        "The pattern of a fight"
+      ]
+    },
+    {
+      "header": [
+        "Giant",
+        "Inherited move at giant size (from the behaviours part)",
+        "Added attack"
+      ],
+      "id": "L605",
+      "rows": [
+        [
+          "Giant Swarmer",
+          "Hook: Cone 1.9 L, 55 degrees, tell 0.9 s, strike 0.10 s, Hit, recovery 0.5 s",
+          "Warcry Rally (card G1)"
+        ],
+        [
+          "Giant Pack Flanker",
+          "Cut-in: Charge lane 1.3 L wide, 2.25 L long, tell 0.9 s, strike 0.30 s (travel 2.25 L in 0.30 s, pace 7.5 L/s, not a gait), Hit, recovery 0.6 s",
+          "Pounce Chain (card G2)"
+        ],
+        [
+          "Giant Charger",
+          "Ram: Charge lane 1.9 L wide, 4.8 L long, tell 1.0 s, strike 0.70 s, Heavy, recovery 0.9 s",
+          "Wall Breaker (card G3)"
+        ],
+        [
+          "Giant Heavy",
+          "Shield Shove: Cone 2.25 L, 70 degrees, tell 0.9 s, strike 0.16 s, Hit, recovery 0.7 s",
+          "Bulwark Slam (card G4)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "3. The giants"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L690",
+      "rows": [
+        [
+          "Breaker",
+          "Siege-Breaker Ogre",
+          "EN4-1",
+          "a green-grey ogre in a horned iron helm with a spiked log club",
+          "Wrong Foot: a close pass that makes it turn too fast trips it open; the Wall Stun is the kit's counter (LR51) (PROPOSAL, card sets it)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ],
+        [
+          "Marksman",
+          "Brigand Quarrelmaster (WN)",
+          "EN4-2",
+          "a masked brigand in a ragged green and gold cloak with a five-bolt repeating crossbow",
+          "Crank Wind: a dash in past the fan as the bolts pass jams the crank (PROPOSAL, card sets it; LR471 (3) point 5)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ],
+        [
+          "Bombardier",
+          "Powder-Badger (WN)",
+          "EN4-3",
+          "a broad badger in cap and apron with a frame of three kegs and a lit match cord",
+          "Hold Still: stop dead through a Keg Lob tell and it loses the rider and burns its paw; the self-blast is the kit's counter (LR51) (PROPOSAL, card sets it)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ],
+        [
+          "Skylord",
+          "Battlement Gargoyle (WN)",
+          "EN5-1",
+          "a winged moss-stone gargoyle with ram's horns carrying a block of masonry",
+          "Stone on Stone: a fallen block stops its next dive and drops it open (PROPOSAL, card sets it)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ],
+        [
+          "Warlord",
+          "Skull-Banner Warchief (WN)",
+          "EN5-2",
+          "a boar-headed warchief in white fur with an ox-skull standard and a scimitar",
+          "Strike the Standard: hit the planted banner until it topples and the guards lose their glow (PROPOSAL, card sets it)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ],
+        [
+          "Runner",
+          "Fox Plunder-Rider (WN)",
+          "EN5-3",
+          "a fox in a teal hooded cloak on a tusked war boar with a spilling treasure chest",
+          "Head Off: cut onto the path it shows and it must turn, giving up ground (PROPOSAL, card sets it)",
+          "`boss-cards/LA1-borderland-keep.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.1 Borderland Keep (land 1)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L705",
+      "rows": [
+        [
+          "Breaker",
+          "Hollow Sentinel",
+          "EN22-3",
+          "hollow, moss-grown tree giant with an ember heart in its split trunk",
+          "Crossed Graft: after the Quake, cross a hoof seam and back before the tell closes, and the roots braid and hold its heart open (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ],
+        [
+          "Marksman",
+          "Briar Huntmistress (WN)",
+          "to be drawn",
+          "a tall, gaunt huntress of grey bark and moss, a hood of dead leaves",
+          "Thorn Stakes: two marked stakes form a tether; bait a Tracking Burst across it to jam the bow (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ],
+        [
+          "Bombardier",
+          "Rotcap Sporemother (WN)",
+          "to be drawn",
+          "a hunched, hag-shaped mass of grey shelf fungus and rags, a sack of swollen spore bulbs on her back",
+          "Backdraft Bloom: bait the rolled puffball across the last spore cloud to collapse her sack (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ],
+        [
+          "Skylord",
+          "Hollowmoon Owl (WN)",
+          "to be drawn",
+          "a vast moon-pale disc owl with broken-horn ear tufts, bark talon guards and a clutched black deadfall log (`2.40 L` wingspan, `1.60 L` body)",
+          "Bare-Wing Volley: feather darts at the second perch; hit the stripped wing (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ],
+        [
+          "Warlord",
+          "Wolfmother Thane (WN)",
+          "to be drawn",
+          "a hulking wolf-headed hunter chief in bark mail and a cloak of pelts",
+          "Broken Hunt Count: hit her forearm in the first recovery to stop the wolves attacking in turn (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ],
+        [
+          "Runner",
+          "Reliquary Hart (WN)",
+          "to be drawn",
+          "a gaunt great stag with a tawny fawn hide and a cream belly (`LR115`), long black moss and briar pods on wide antlers, a hinged gold reliquary chest lashed between them",
+          "Bramble Cutoff: a solid bramble trail; strike the hinge from alongside (PROPOSAL, card sets it)",
+          "`boss-cards/LA2-blackwood-weald.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.2 Blackwood Weald (land 2)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L722",
+      "rows": [
+        [
+          "Marksman",
+          "Fen Hydra-Spawn",
+          "EN23-3",
+          "a six-headed serpent with orange frills, coiled in bog water",
+          "Acid Backwash: draw the leap's wake across its own marked acid pool (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ],
+        [
+          "Breaker",
+          "Drowned Colossus (WN)",
+          "to be drawn",
+          "a sunken, weed-hung statue of an armoured knight, crusted with barnacles",
+          "Bellside Sinkhole: catch the bell on the marked lip and the smash recovery turns open (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ],
+        [
+          "Bombardier",
+          "Marsh-Gas Ferryman (WN)",
+          "to be drawn",
+          "a tall hooded ferryman with a punt-pole and a back-rack of glass jars full of glowing green marsh gas",
+          "False Moorings: bait the first of a linked pair of gas pockets so its vent kicks his jar rack open (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ],
+        [
+          "Skylord",
+          "Bloodfen Mosquito Queen (WN)",
+          "to be drawn",
+          "a brood-crowned queen mosquito (`2.40 L` wingspan, `1.60 L` torso) with tattered pale-grey wings, spiked thorax crest, lance-straight proboscis and swollen plum-black abdomen (zero danger crimson)",
+          "Feeding Reach: stay beyond her tasting rim through the needle pulse and she spends her blood and droops open (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ],
+        [
+          "Warlord",
+          "Drowned Bell-Captain (WN)",
+          "to be drawn",
+          "a drowned soldier captain in a rusted open helm, weed for hair",
+          "Empty-Bank Clapper: hit the far clapper to cancel the second move of his guards (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ],
+        [
+          "Runner",
+          "Toadback Smuggler (WN)",
+          "to be drawn",
+          "a hunched leech-skinned smuggler riding a huge warty toad, a sodden strongbox strapped on behind",
+          "Committed Landing: take the inside angle of its marked landing to reach the strongbox (PROPOSAL, card sets it)",
+          "`boss-cards/LA3-blighted-mire.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.3 Blighted Mire (land 3)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L739",
+      "rows": [
+        [
+          "Breaker",
+          "Giant Dune Scorpion",
+          "EN24-3",
+          "a giant stone-plated scorpion with a small ruined tower on its back and a dripping red stinger",
+          "Venom Spray: ride into a wedge between eight venom lines while the stinger is pinned (PROPOSAL, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ],
+        [
+          "Marksman",
+          "Jackal Sun-Archer (WN)",
+          "to be drawn",
+          "a lean jackal-headed archer in gilt scale and a sun-faded blue sash",
+          "Sun-Mirror Flank: ride round a lit mirror into the Archer's shaded side to cancel the shot (PROPOSAL, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ],
+        [
+          "Bombardier",
+          "Cinder Dung-Roller (WN)",
+          "to be drawn",
+          "a beetle the size of a cart, black carapace with glowing seams",
+          "Chain Blast: herd a Sand Skitterer under it so its own blast flips it over (PROPOSAL, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ],
+        [
+          "Skylord",
+          "Great Roc (WN)",
+          "to be drawn",
+          "a vast sand-coloured roc with bronze talon caps, a ragged crest",
+          "Buck the Downdraft: after its Eyrie Cry ring, ride straight up the harmless gust of its takeoff to close range, so the downstroke fails and it stalls on the sand, open (PROPOSAL, rewritten under LR73, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ],
+        [
+          "Warlord",
+          "Sand-Khan of the Jackals (WN)",
+          "to be drawn",
+          "a tall jackal-headed chieftain in a lion-skin mantle, a sun-disc standard on a spear, a khopesh",
+          "Outrider Fork: kill one tethered Outrider in time to snap the fork and open the Khan (PROPOSAL, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ],
+        [
+          "Runner",
+          "Gold-Thief on a Sand Strider (WN)",
+          "to be drawn",
+          "a wiry masked desert thief riding a long-legged racing lizard, saddlebags bursting with gold",
+          "Sand-Plunge Collapse: ride onto its digging swirl to collapse the pit (PROPOSAL, card sets it)",
+          "`boss-cards/LA4-scorched-wastes.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.4 Scorched Wastes (land 4)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L756",
+      "rows": [
+        [
+          "Warlord",
+          "Mammoth Bull",
+          "EN25-3",
+          "a woolly war mammoth in iron-studded harness, a wooden war platform on its back with two large blue frost-sigil banners and a small frost-sigil pennant hanging at the left",
+          "Platform Crew: strike the flank behind the hind legs to rattle the platform and silence the crew (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ],
+        [
+          "Breaker",
+          "Avalanche Ettin (WN)",
+          "to be drawn",
+          "a two-headed frost giant in frozen furs, one head bearded and one bald and blind",
+          "Two-Head Quarrel: hold the blind head's marked flank for 1.5 s and the two heads fight over the club, open (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ],
+        [
+          "Marksman",
+          "Frostbow Draugr (WN)",
+          "to be drawn",
+          "a frozen dead jarl in rimed mail, a longbow of black ice, a quiver of blue-white arrows",
+          "Wall-Shatter Ricochet: make its shot hit the ice wall beside it so the shard strikes its bow arm (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ],
+        [
+          "Bombardier",
+          "Icebound Mortarman (WN)",
+          "to be drawn",
+          "a broad frost-giant thrall with a stone mortar strapped to his back",
+          "Ice-Spike Box-In: stay close through the lobs so all three spike clusters hem his mortar in, open (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ],
+        [
+          "Skylord",
+          "Crag Wyvern Matriarch (WN)",
+          "to be drawn",
+          "a dark slate-indigo wyvern matriarch (`2.40 L` wingspan, `1.60 L` body) with twin-horn ice crown, glowing pale-blue throat sac, deep bronze-amber inner wing membranes and spiked tail-mace",
+          "Interruptible Frost Breath: ride behind her folded wings during the inhale to break the breath (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ],
+        [
+          "Runner",
+          "Draugr Sled-Robber (WN)",
+          "to be drawn",
+          "a frozen dead raider on a sled heaped with plunder, pulled by two Snow Stalkers in traces",
+          "Cut Loose: break half its health before the bar runs low and the sled slows to Walk (PROPOSAL, card sets it)",
+          "`boss-cards/LA5-frostpeak-pass.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.5 Frostpeak Pass (land 5)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L773",
+      "rows": [
+        [
+          "Bombardier",
+          "Twin Forge-Wardens",
+          "EN26-3",
+          "two hulking iron wardens with furnace grilles in their chests; one with a molten forge hammer",
+          "Crossfire: lead one warden into the other's shells to stun it open (PROPOSAL, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ],
+        [
+          "Breaker",
+          "Basalt Behemoth (WN)",
+          "to be drawn",
+          "a `1.70x1.85 L` chained golem of calcified ash-pale basalt (`2.10 L` column span) with bright amber-gold molten cracks",
+          "Cracked Step Plates: ride onto a cooled step plate before the smash to break its armour and open it (PROPOSAL, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ],
+        [
+          "Marksman",
+          "Ruin Arbalester (WN)",
+          "to be drawn",
+          "a `1.45x1.75 L` knight in brushed ash-steel plate and bleached cinder surcoat carrying a `2.05 L` iron arbalest with an amber-lit bolt-box",
+          "Slag-Fused Groove: dodge each Cinder Bead bolt with a tight sidestep and stay inside the first shot's bearing, so all three shots go down one bearing and the uncooled groove fuses shut, open (PROPOSAL, rewritten under LR73, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ],
+        [
+          "Skylord",
+          "Ember Wyrm (WN)",
+          "to be drawn",
+          "a `1.60 L` ash-bone and pale-cinder wyrm (`2.40 L` wingspan) with bright amber-lit wing membranes and a pale iron collar",
+          "Shatter the Hot Slab: break the glowing slab with three hits to bring the Wyrm down open (PROPOSAL, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ],
+        [
+          "Warlord",
+          "Marshal of Ruin (WN)",
+          "to be drawn",
+          "a `1.45x1.75 L` knight-marshal in fluted ash-steel plate with a `2.45 L` burning iron Citadel banner (eight-rayed star with plain rays, no arrowheads) and a `1.95 L` greatsword",
+          "Empty the Banner: lead his guards out of his banner's aura, keeping at least two alive, so the banner sputters out (PROPOSAL, rewritten under LR73, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ],
+        [
+          "Runner",
+          "Ashen Tithe-Rider (WN)",
+          "to be drawn",
+          "a `1.95x1.70 L` collector in pale ash-parchment mantle with bright brass chests and molten-gold cauldron riding an ash-spined Hellhound",
+          "Molten Trail and Greed Turn: scoop the cooled coins in time and he turns greedy and skids open (PROPOSAL, card sets it)",
+          "`boss-cards/LA6-ashen-citadel.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.6 Ashen Citadel (land 6)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L792",
+      "rows": [
+        [
+          "Breaker",
+          "Briar Boggart (WN)",
+          "to be drawn",
+          "a huge hunched fae brute with mossy bark hide and long ears torn ragged",
+          "Standing Stone: bait the smash so its stone falls between you and the Boggart, then shelter behind it from the Quake (PROPOSAL, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ],
+        [
+          "Marksman",
+          "Lantern Courtier (WN)",
+          "to be drawn",
+          "a tall fae noble in a moth-wing gown and a porcelain half-mask",
+          "Follow Her Through: when she slips away through an arch, follow her through it instead of riding round (PROPOSAL, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ],
+        [
+          "Bombardier",
+          "Spore Duchess (WN)",
+          "to be drawn",
+          "a towering dowager whose skirts are mushroom gills, her head crowned by a split ochre toadstool cap",
+          "Trample the Buds: ride back over the buds in the rings you just left before they grow into Sappers (PROPOSAL, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ],
+        [
+          "Skylord",
+          "Death's-Head Moth (WN)",
+          "to be drawn",
+          "a moth with a wingspan wider than a cart, velvety charcoal wings with cream skull markings and pale gold eye-spots",
+          "Lost in the Dust: wait inside the dust cloud while the Moth is at the wall, so it loses you (PROPOSAL, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ],
+        [
+          "Warlord",
+          "Hollow Herald (WN)",
+          "to be drawn",
+          "a stilt-tall fae herald in a plum-black tabard, a face like carved bone",
+          "Between the Stilts: reach the Herald when it plants its stilts and ride straight under it (PROPOSAL, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ],
+        [
+          "Runner",
+          "Hob Horse-Thief (WN)",
+          "to be drawn",
+          "a wiry silver-haired fae imp in a tarnished gold waistcoat and iron shoes",
+          "Pin the Shadow: chase it after Pin Flick and cover the head of its stretched shadow, so the horse stops dead and the Hob tugs at it, open (PROPOSAL, rewritten under LR73, card sets it)",
+          "`boss-cards/LA7-gloaming-glade.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.7 Gloaming Glade (land 7)"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Name",
+        "Picture",
+        "Look",
+        "Signature",
+        "Card"
+      ],
+      "id": "L811",
+      "rows": [
+        [
+          "Breaker",
+          "Gold-Seam Titan (WN)",
+          "to be drawn",
+          "a giant marble statue of a faceless warrior, gold seams in its cracks",
+          "Loose Drum: push the fallen drum along its compass line into the Titan to stagger it open (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ],
+        [
+          "Marksman",
+          "Arbiter of Rays (WN)",
+          "to be drawn",
+          "a tall dark-bronze sentinel in navy vestments with a sun-disc halo of notched blades",
+          "Fixed Angles: stay between its compass bearings so it must sidestep twice and jams its halo (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ],
+        [
+          "Bombardier",
+          "Smoke-Chain Bearer (WN)",
+          "to be drawn",
+          "a towering hooded prelate in midnight blue swinging a great chained censer of blackened bronze with a blazing core",
+          "Snag the Chain: cross the censer chain while the haul-back fills to yank him to his knees (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ],
+        [
+          "Skylord",
+          "Seraph of the Long Watch (WN)",
+          "to be drawn",
+          "a faceless winged construct of dark bronze with six iron-feathered wings and a blindfold halo",
+          "Keep the Head: stand by its fallen head so it cannot lift it back and hovers open (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ],
+        [
+          "Warlord",
+          "Hierarch of the Host (WN)",
+          "to be drawn",
+          "a robed figure in navy and gold under a towering sun-standard topped by a three-ring astrolabe",
+          "Break the Square: come in through the open side of the guard square to break it and open the Hierarch (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ],
+        [
+          "Runner",
+          "Treasury Chariot (WN)",
+          "to be drawn",
+          "a gilded chariot drawn by a winged marble horse, a faceless statue driver",
+          "Rails: herd it onto the tight inner rail, where it tips up on one wheel, open (PROPOSAL, card sets it)",
+          "`boss-cards/LA8-dawnreach-terrace.md`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.8 Highdawn Terrace (land 8)"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "Boss",
+        "Signature",
+        "The rider's play",
+        "Status"
+      ],
+      "id": "L828",
+      "rows": [
+        [
+          "1",
+          "Siege-Breaker Ogre",
+          "Wrong Foot",
+          "close pass, it spins and trips",
+          "Keeps (rewritten under LR51)"
+        ],
+        [
+          "1",
+          "Brigand Quarrelmaster",
+          "Crank Wind",
+          "dash in past the fan, jam the crank",
+          "Keeps (reworded under LR471 (3) point 5)"
+        ],
+        [
+          "1",
+          "Powder-Badger",
+          "Hold Still",
+          "stop dead, it loses your sound",
+          "Keeps (rewritten under LR51)"
+        ],
+        [
+          "1",
+          "Battlement Gargoyle",
+          "Stone on Stone",
+          "bait the dive into its block",
+          "Keeps (LR51, LR73)"
+        ],
+        [
+          "1",
+          "Skull-Banner Warchief",
+          "Strike the Standard",
+          "hit the banner, not the guards",
+          "Keeps"
+        ],
+        [
+          "1",
+          "Fox Plunder-Rider",
+          "Head Off",
+          "cut the chord to its trail",
+          "Keeps"
+        ],
+        [
+          "2",
+          "Hollow Sentinel",
+          "Crossed Graft",
+          "recross a seam to braid roots",
+          "Keeps (rewritten under LR51)"
+        ],
+        [
+          "2",
+          "Briar Huntmistress",
+          "Thorn Stakes",
+          "bait a burst across the tether",
+          "Keeps"
+        ],
+        [
+          "2",
+          "Rotcap Sporemother",
+          "Backdraft Bloom",
+          "roll her puffball through a cloud",
+          "Keeps"
+        ],
+        [
+          "2",
+          "Hollowmoon Owl",
+          "Bare-Wing Volley",
+          "tag the stripped wing after quills",
+          "Keeps"
+        ],
+        [
+          "2",
+          "Wolfmother Thane",
+          "Broken Hunt Count",
+          "hit her hand before wolf two",
+          "Keeps"
+        ],
+        [
+          "2",
+          "Reliquary Hart",
+          "Bramble Cutoff",
+          "ride level, strike the chest hinge",
+          "Keeps"
+        ],
+        [
+          "3",
+          "Drowned Colossus",
+          "Bellside Sinkhole",
+          "reach the bell-side lip after smash",
+          "Keeps"
+        ],
+        [
+          "3",
+          "Fen Hydra-Spawn",
+          "Acid Backwash",
+          "steer its retreat wake through acid",
+          "Keeps"
+        ],
+        [
+          "3",
+          "Marsh-Gas Ferryman",
+          "False Moorings",
+          "bait one linked pocket, the vent kicks",
+          "Keeps"
+        ],
+        [
+          "3",
+          "Bloodfen Mosquito Queen",
+          "Feeding Reach",
+          "outrange the needle through its pulse",
+          "Keeps (rewritten under LR51; kept by LR73)"
+        ],
+        [
+          "3",
+          "Drowned Bell-Captain",
+          "Empty-Bank Clapper",
+          "take the empty bank, hit clapper",
+          "Keeps"
+        ],
+        [
+          "3",
+          "Toadback Smuggler",
+          "Committed Landing",
+          "meet its landing on the inside",
+          "Keeps"
+        ],
+        [
+          "4",
+          "Giant Dune Scorpion",
+          "Venom Spray",
+          "ride into a wedge by its flank",
+          "Keeps"
+        ],
+        [
+          "4",
+          "Jackal Sun-Archer",
+          "Sun-Mirror Flank",
+          "round the lit mirror into shade",
+          "Keeps"
+        ],
+        [
+          "4",
+          "Cinder Dung-Roller",
+          "Chain Blast",
+          "herd a Skitterer under its blast",
+          "Keeps (LR73: works through a different third body)"
+        ],
+        [
+          "4",
+          "Great Roc",
+          "Buck the Downdraft",
+          "charge straight up its takeoff gust",
+          "Keeps (rewritten under LR73; Wall-Plume was the Gargoyle's crash, Rolling Drum Wake the Smoke-Chain Bearer's lane crossing, Pace the Shadow the Moth's hiding and the Horse-Thief's shadow)"
+        ],
+        [
+          "4",
+          "Sand-Khan of the Jackals",
+          "Outrider Fork",
+          "kill one Outrider inside the fork",
+          "Keeps"
+        ],
+        [
+          "4",
+          "Gold-Thief on a Sand Strider",
+          "Sand-Plunge Collapse",
+          "spur onto its swirl as it digs",
+          "Keeps"
+        ],
+        [
+          "5",
+          "Avalanche Ettin",
+          "Two-Head Quarrel",
+          "hold the blind head's flank 1.5 s",
+          "Keeps (rewritten under LR51)"
+        ],
+        [
+          "5",
+          "Frostbow Draugr",
+          "Wall-Shatter Ricochet",
+          "make its shot hit the wall beside it",
+          "Keeps (LR73)"
+        ],
+        [
+          "5",
+          "Icebound Mortarman",
+          "Ice-Spike Box-In",
+          "dodge close so spikes hem him",
+          "Keeps (rewritten under LR51 and LR73)"
+        ],
+        [
+          "5",
+          "Crag Wyvern Matriarch",
+          "Interruptible Frost Breath",
+          "ride behind her during the inhale",
+          "Keeps"
+        ],
+        [
+          "5",
+          "Mammoth Bull",
+          "Platform Crew",
+          "cut behind the hind legs, rattle",
+          "Keeps"
+        ],
+        [
+          "5",
+          "Draugr Sled-Robber",
+          "Cut Loose",
+          "break half its health early",
+          "Keeps"
+        ],
+        [
+          "6",
+          "Basalt Behemoth",
+          "Cracked Step Plates",
+          "make the smash break the plate",
+          "Keeps (LR73: an area strike baited onto a place in the floor)"
+        ],
+        [
+          "6",
+          "Ruin Arbalester",
+          "Slag-Fused Groove",
+          "dodge tight, stack three shots one bearing",
+          "Keeps (rewritten under LR73; Burst Bolts was its own shot off a prop, as the Frostbow, and Starve the Bolt-Box steered his retreat off a floor place, as the Chariot's Rails)"
+        ],
+        [
+          "6",
+          "Twin Forge-Wardens",
+          "Crossfire",
+          "lead one warden into other's shells",
+          "Keeps (LR51)"
+        ],
+        [
+          "6",
+          "Ember Wyrm",
+          "Shatter the Hot Slab",
+          "break the slab, Wyrm drops open",
+          "Keeps"
+        ],
+        [
+          "6",
+          "Marshal of Ruin",
+          "Empty the Banner",
+          "lure guards out of his aura",
+          "Keeps (rewritten under LR73; Banner-Linked Rifts was killing called guards in time, as the Sand-Khan)"
+        ],
+        [
+          "6",
+          "Ashen Tithe-Rider",
+          "Molten Trail and Greed Turn",
+          "scoop the cooled coins in time",
+          "Keeps (LR73)"
+        ],
+        [
+          "7",
+          "Briar Boggart",
+          "Standing Stone",
+          "shelter behind its fallen stone",
+          "Keeps"
+        ],
+        [
+          "7",
+          "Lantern Courtier",
+          "Follow Her Through",
+          "follow her through the arch",
+          "Keeps"
+        ],
+        [
+          "7",
+          "Spore Duchess",
+          "Trample the Buds",
+          "ride back over the buds",
+          "Keeps"
+        ],
+        [
+          "7",
+          "Death's-Head Moth",
+          "Lost in the Dust",
+          "wait in the cloud, unseen",
+          "Keeps"
+        ],
+        [
+          "7",
+          "Hollow Herald",
+          "Between the Stilts",
+          "ride under it as it plants",
+          "Keeps"
+        ],
+        [
+          "7",
+          "Hob Horse-Thief",
+          "Pin the Shadow",
+          "chase down, cover its shadow's head",
+          "Keeps (rewritten under LR73; Greedy Hands needed coins left lying, and Let It Gloat rewarded falling back, as Feeding Reach)"
+        ],
+        [
+          "8",
+          "Gold-Seam Titan",
+          "Loose Drum",
+          "push the drum into it",
+          "Keeps (LR73: the rider moves the prop himself)"
+        ],
+        [
+          "8",
+          "Arbiter of Rays",
+          "Fixed Angles",
+          "stay between bearings, it sidesteps",
+          "Keeps"
+        ],
+        [
+          "8",
+          "Smoke-Chain Bearer",
+          "Snag the Chain",
+          "cross the chain during refill",
+          "Keeps"
+        ],
+        [
+          "8",
+          "Seraph of the Long Watch",
+          "Keep the Head",
+          "stand by its fallen head",
+          "Keeps"
+        ],
+        [
+          "8",
+          "Hierarch of the Host",
+          "Break the Square",
+          "enter by the open side",
+          "Keeps"
+        ],
+        [
+          "8",
+          "Treasury Chariot",
+          "Rails",
+          "herd it onto the inner rail",
+          "Keeps"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.9 Every signature in six words (lead ruling LR51)"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "Lord",
+        "Signature card",
+        "The rider's play"
+      ],
+      "id": "L883",
+      "rows": [
+        [
+          "1",
+          "Castellan Vane",
+          "V4 Last Gate",
+          "cross, wait for skid, hit flank"
+        ],
+        [
+          "2",
+          "The Horned Warden",
+          "W6 Crown in the Oak",
+          "take the widening notch of its root fork to the shorn shoulder"
+        ],
+        [
+          "3",
+          "The Drowned Baron",
+          "B5 The Toll Returns",
+          "hold the dry notch between both wake beats"
+        ],
+        [
+          "4",
+          "Pharaoh of Dust",
+          "D7 Pillars of the Last Door",
+          "hold the intersection, cross in the pause (pivot 90 degrees)"
+        ],
+        [
+          "5",
+          "The Winter Sovereign",
+          "F7 Crown of Rime",
+          "ride the wedge into staff brace"
+        ],
+        [
+          "6",
+          "The Ashen Monarch",
+          "A7 Last Draught",
+          "ride the bend between two funnel mouths to the dry hub"
+        ],
+        [
+          "7",
+          "The Gloaming Queen",
+          "G8 Last Court",
+          "trust the true mark's clear seam"
+        ],
+        [
+          "8",
+          "The Dawn Archon",
+          "R6 First Light",
+          "step gap to gap in order"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "4. The 48 bosses",
+        "4.9 Every signature in six words (lead ruling LR51)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Length",
+        "First boss",
+        "Second boss",
+        "Last boss",
+        "Elites",
+        "What it teaches"
+      ],
+      "id": "L910",
+      "rows": [
+        [
+          "1",
+          "10 min",
+          "5:00 Giant S",
+          "",
+          "10:00 Breaker",
+          "1:30, 3:00, 6:15, 7:30, 8:45",
+          "Bosses exist and must be killed; leave a lane"
+        ],
+        [
+          "2",
+          "10 min",
+          "5:00 Giant F",
+          "",
+          "10:00 Marksman",
+          "as level 1 (two-boss times)",
+          "Lines show before shots"
+        ],
+        [
+          "3",
+          "10 min",
+          "3:30 Breaker",
+          "7:00 Runner",
+          "10:00 Bombardier",
+          "1:30, 2:45, 5:00, 6:15, 8:30",
+          "Chase on horseback; leave circles"
+        ],
+        [
+          "4",
+          "10 min",
+          "3:30 Marksman",
+          "7:00 Giant C",
+          "10:00 Skylord",
+          "as level 3",
+          "Attacks from above"
+        ],
+        [
+          "5",
+          "10 min",
+          "3:30 Bombardier",
+          "7:00 Skylord",
+          "10:00 Breaker+",
+          "as level 3",
+          "The first stronger form"
+        ],
+        [
+          "6",
+          "10 min",
+          "3:30 Runner",
+          "7:00 Marksman+",
+          "10:00 Warlord",
+          "as level 3",
+          "Reach a boss through its guards; the tougher regular tier starts"
+        ],
+        [
+          "7",
+          "10 min",
+          "3:30 Skylord+",
+          "7:00 Runner+",
+          "10:00 Bombardier+",
+          "as level 3",
+          "Stronger forms only"
+        ],
+        [
+          "8",
+          "10 min",
+          "3:30 Warlord",
+          "7:00 Breaker+",
+          "10:00 Marksman+",
+          "as level 3",
+          "Mixed pressure"
+        ],
+        [
+          "9",
+          "10 min",
+          "3:30 Bombardier+",
+          "7:00 Skylord+",
+          "10:00 Warlord+",
+          "as level 3",
+          "The last test before the lord"
+        ],
+        [
+          "10",
+          "15 min",
+          "5:00 Warlord+",
+          "10:00 Breaker+",
+          "15:00 the lord",
+          "2:00, 4:00, 7:30, 12:00, 13:30",
+          "The lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Borderland Keep (land 1)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L927",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Dire Wolf",
+          "Giant Pack Flanker"
+        ],
+        [
+          "1",
+          "10:00",
+          "Briar Huntmistress",
+          "Marksman"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Briar Thrall",
+          "Giant Swarmer"
+        ],
+        [
+          "2",
+          "10:00",
+          "Hollow Sentinel",
+          "Breaker"
+        ],
+        [
+          "3",
+          "3:30",
+          "Reliquary Hart",
+          "Runner"
+        ],
+        [
+          "3",
+          "7:00",
+          "Wolfmother Thane",
+          "Warlord"
+        ],
+        [
+          "3",
+          "10:00",
+          "Rotcap Sporemother",
+          "Bombardier"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Barkskin Treant",
+          "Giant Heavy"
+        ],
+        [
+          "4",
+          "7:00",
+          "Hollowmoon Owl",
+          "Skylord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Briar Huntmistress",
+          "Marksman"
+        ],
+        [
+          "5",
+          "3:30",
+          "Rotcap Sporemother",
+          "Bombardier"
+        ],
+        [
+          "5",
+          "7:00",
+          "Reliquary Hart",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Dread Hollow Sentinel",
+          "Breaker, stronger form"
+        ],
+        [
+          "6",
+          "3:30",
+          "Wolfmother Thane",
+          "Warlord"
+        ],
+        [
+          "6",
+          "7:00",
+          "Hollowmoon Owl",
+          "Skylord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Briar Huntmistress",
+          "Marksman, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Hollow Sentinel",
+          "Breaker"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Reliquary Hart",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Hollowmoon Owl",
+          "Skylord, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Briar Huntmistress",
+          "Marksman, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Rotcap Sporemother",
+          "Bombardier, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Wolfmother Thane",
+          "Warlord, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Hollow Sentinel",
+          "Breaker, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Hollowmoon Owl",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Rotcap Sporemother",
+          "Bombardier, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Wolfmother Thane",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Hollow Sentinel",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Blackwood Weald (land 2)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L962",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Bog Drowned",
+          "Giant Swarmer"
+        ],
+        [
+          "1",
+          "10:00",
+          "Marsh-Gas Ferryman",
+          "Bombardier"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Marsh Leech",
+          "Giant Pack Flanker"
+        ],
+        [
+          "2",
+          "10:00",
+          "Bloodfen Mosquito Queen",
+          "Skylord"
+        ],
+        [
+          "3",
+          "3:30",
+          "Fen Hydra-Spawn",
+          "Marksman"
+        ],
+        [
+          "3",
+          "7:00",
+          "Toadback Smuggler",
+          "Runner"
+        ],
+        [
+          "3",
+          "10:00",
+          "Drowned Colossus",
+          "Breaker"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Mire Troll",
+          "Giant Heavy"
+        ],
+        [
+          "4",
+          "7:00",
+          "Drowned Bell-Captain",
+          "Warlord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Marsh-Gas Ferryman",
+          "Bombardier"
+        ],
+        [
+          "5",
+          "3:30",
+          "Drowned Colossus",
+          "Breaker"
+        ],
+        [
+          "5",
+          "7:00",
+          "Toadback Smuggler",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Dread Bloodfen Mosquito Queen",
+          "Skylord, stronger form"
+        ],
+        [
+          "6",
+          "3:30",
+          "Fen Hydra-Spawn",
+          "Marksman"
+        ],
+        [
+          "6",
+          "7:00",
+          "Drowned Bell-Captain",
+          "Warlord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Marsh-Gas Ferryman",
+          "Bombardier, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Bloodfen Mosquito Queen",
+          "Skylord"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Toadback Smuggler",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Drowned Colossus",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Drowned Bell-Captain",
+          "Warlord, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Fen Hydra-Spawn",
+          "Marksman, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Drowned Colossus",
+          "Breaker, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Marsh-Gas Ferryman",
+          "Bombardier, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Bloodfen Mosquito Queen",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Fen Hydra-Spawn",
+          "Marksman, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Drowned Colossus",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Drowned Bell-Captain",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Blighted Mire (land 3)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L997",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Jackal Raider",
+          "Giant Pack Flanker"
+        ],
+        [
+          "1",
+          "10:00",
+          "Giant Dune Scorpion",
+          "Breaker"
+        ],
+        [
+          "2",
+          "5:00",
+          "Gold-Thief on a Sand Strider",
+          "Runner"
+        ],
+        [
+          "2",
+          "10:00",
+          "Giant Sand Skitterer",
+          "Giant Swarmer"
+        ],
+        [
+          "3",
+          "3:30",
+          "Jackal Sun-Archer",
+          "Marksman"
+        ],
+        [
+          "3",
+          "7:00",
+          "Cinder Dung-Roller",
+          "Bombardier"
+        ],
+        [
+          "3",
+          "10:00",
+          "Great Roc",
+          "Skylord"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Sandstone Golem",
+          "Giant Heavy"
+        ],
+        [
+          "4",
+          "7:00",
+          "Sand-Khan of the Jackals",
+          "Warlord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Giant Dune Scorpion",
+          "Breaker"
+        ],
+        [
+          "5",
+          "3:30",
+          "Gold-Thief on a Sand Strider",
+          "Runner"
+        ],
+        [
+          "5",
+          "7:00",
+          "Jackal Sun-Archer",
+          "Marksman"
+        ],
+        [
+          "5",
+          "10:00",
+          "Great Roc",
+          "Skylord"
+        ],
+        [
+          "6",
+          "3:30",
+          "Cinder Dung-Roller",
+          "Bombardier"
+        ],
+        [
+          "6",
+          "7:00",
+          "Sand-Khan of the Jackals",
+          "Warlord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Giant Dune Scorpion",
+          "Breaker, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Dread Great Roc",
+          "Skylord, stronger form"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Gold-Thief on a Sand Strider",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Jackal Sun-Archer",
+          "Marksman, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Giant Dune Scorpion",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Sand-Khan of the Jackals",
+          "Warlord, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Cinder Dung-Roller",
+          "Bombardier, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Great Roc",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Jackal Sun-Archer",
+          "Marksman, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Sand-Khan of the Jackals",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Cinder Dung-Roller",
+          "Bombardier, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Giant Dune Scorpion",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Scorched Wastes (land 4)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L1032",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Frost Draugr",
+          "Giant Swarmer"
+        ],
+        [
+          "1",
+          "10:00",
+          "Frostbow Draugr",
+          "Marksman"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Snow Stalker",
+          "Giant Pack Flanker"
+        ],
+        [
+          "2",
+          "10:00",
+          "Mammoth Bull",
+          "Warlord"
+        ],
+        [
+          "3",
+          "3:30",
+          "Avalanche Ettin",
+          "Breaker"
+        ],
+        [
+          "3",
+          "7:00",
+          "Draugr Sled-Robber",
+          "Runner"
+        ],
+        [
+          "3",
+          "10:00",
+          "Icebound Mortarman",
+          "Bombardier"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Glacial Ram",
+          "Giant Charger"
+        ],
+        [
+          "4",
+          "7:00",
+          "Crag Wyvern Matriarch",
+          "Skylord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Frostbow Draugr",
+          "Marksman"
+        ],
+        [
+          "5",
+          "3:30",
+          "Mammoth Bull",
+          "Warlord"
+        ],
+        [
+          "5",
+          "7:00",
+          "Draugr Sled-Robber",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Avalanche Ettin",
+          "Breaker"
+        ],
+        [
+          "6",
+          "3:30",
+          "Icebound Mortarman",
+          "Bombardier"
+        ],
+        [
+          "6",
+          "7:00",
+          "Crag Wyvern Matriarch",
+          "Skylord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Avalanche Ettin",
+          "Breaker, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Dread Frostbow Draugr",
+          "Marksman, stronger form"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Draugr Sled-Robber",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Mammoth Bull",
+          "Warlord, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Icebound Mortarman",
+          "Bombardier, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Avalanche Ettin",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Crag Wyvern Matriarch",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Mammoth Bull",
+          "Warlord, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Frostbow Draugr",
+          "Marksman, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Icebound Mortarman",
+          "Bombardier, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Crag Wyvern Matriarch",
+          "Skylord, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Avalanche Ettin",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Frostpeak Pass (land 5)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L1067",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Hellhound",
+          "Giant Pack Flanker"
+        ],
+        [
+          "1",
+          "10:00",
+          "Twin Forge-Wardens",
+          "Bombardier"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Ash Thrall",
+          "Giant Swarmer"
+        ],
+        [
+          "2",
+          "10:00",
+          "Ruin Arbalester",
+          "Marksman"
+        ],
+        [
+          "3",
+          "3:30",
+          "Marshal of Ruin",
+          "Warlord"
+        ],
+        [
+          "3",
+          "7:00",
+          "Ashen Tithe-Rider",
+          "Runner"
+        ],
+        [
+          "3",
+          "10:00",
+          "Basalt Behemoth",
+          "Breaker"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Iron Juggernaut",
+          "Giant Charger"
+        ],
+        [
+          "4",
+          "7:00",
+          "Ember Wyrm",
+          "Skylord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Twin Forge-Wardens",
+          "Bombardier"
+        ],
+        [
+          "5",
+          "3:30",
+          "Ruin Arbalester",
+          "Marksman"
+        ],
+        [
+          "5",
+          "7:00",
+          "Ashen Tithe-Rider",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Marshal of Ruin",
+          "Warlord"
+        ],
+        [
+          "6",
+          "3:30",
+          "Basalt Behemoth",
+          "Breaker"
+        ],
+        [
+          "6",
+          "7:00",
+          "Ember Wyrm",
+          "Skylord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Ruin Arbalester",
+          "Marksman, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Dread Twin Forge-Wardens",
+          "Bombardier, stronger form"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Ashen Tithe-Rider",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Basalt Behemoth",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Ember Wyrm",
+          "Skylord, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Marshal of Ruin",
+          "Warlord, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Ruin Arbalester",
+          "Marksman, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Basalt Behemoth",
+          "Breaker, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Twin Forge-Wardens",
+          "Bombardier, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Marshal of Ruin",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Ember Wyrm",
+          "Skylord, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Basalt Behemoth",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Ashen Citadel (land 6)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L1102",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Redcap Cutthroat",
+          "Giant Swarmer"
+        ],
+        [
+          "1",
+          "10:00",
+          "Death's-Head Moth",
+          "Skylord"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Gloam Hound",
+          "Giant Pack Flanker"
+        ],
+        [
+          "2",
+          "10:00",
+          "Briar Boggart",
+          "Breaker"
+        ],
+        [
+          "3",
+          "3:30",
+          "Spore Duchess",
+          "Bombardier"
+        ],
+        [
+          "3",
+          "7:00",
+          "Hob Horse-Thief",
+          "Runner"
+        ],
+        [
+          "3",
+          "10:00",
+          "Lantern Courtier",
+          "Marksman"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Blackthorn Knight",
+          "Giant Heavy"
+        ],
+        [
+          "4",
+          "7:00",
+          "Hollow Herald",
+          "Warlord"
+        ],
+        [
+          "4",
+          "10:00",
+          "Death's-Head Moth",
+          "Skylord"
+        ],
+        [
+          "5",
+          "3:30",
+          "Lantern Courtier",
+          "Marksman"
+        ],
+        [
+          "5",
+          "7:00",
+          "Hob Horse-Thief",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Spore Duchess",
+          "Bombardier"
+        ],
+        [
+          "6",
+          "3:30",
+          "Briar Boggart",
+          "Breaker"
+        ],
+        [
+          "6",
+          "7:00",
+          "Hollow Herald",
+          "Warlord"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Lantern Courtier",
+          "Marksman, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Dread Death's-Head Moth",
+          "Skylord, stronger form"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Hob Horse-Thief",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Briar Boggart",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Spore Duchess",
+          "Bombardier, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Lantern Courtier",
+          "Marksman, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Hollow Herald",
+          "Warlord, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Briar Boggart",
+          "Breaker, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Death's-Head Moth",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Spore Duchess",
+          "Bombardier, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Hollow Herald",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Briar Boggart",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Gloaming Glade (land 7)"
+      ]
+    },
+    {
+      "header": [
+        "Level",
+        "Clock time",
+        "Body",
+        "Role"
+      ],
+      "id": "L1137",
+      "rows": [
+        [
+          "1",
+          "5:00",
+          "Giant Brazen Eye-Wheel",
+          "Giant Pack Flanker"
+        ],
+        [
+          "1",
+          "10:00",
+          "Hierarch of the Host",
+          "Warlord"
+        ],
+        [
+          "2",
+          "5:00",
+          "Giant Dawn Lancer",
+          "Giant Charger"
+        ],
+        [
+          "2",
+          "10:00",
+          "Arbiter of Rays",
+          "Marksman"
+        ],
+        [
+          "3",
+          "3:30",
+          "Seraph of the Long Watch",
+          "Skylord"
+        ],
+        [
+          "3",
+          "7:00",
+          "Treasury Chariot",
+          "Runner"
+        ],
+        [
+          "3",
+          "10:00",
+          "Gold-Seam Titan",
+          "Breaker"
+        ],
+        [
+          "4",
+          "3:30",
+          "Giant Marble Acolyte",
+          "Giant Swarmer"
+        ],
+        [
+          "4",
+          "7:00",
+          "Smoke-Chain Bearer",
+          "Bombardier"
+        ],
+        [
+          "4",
+          "10:00",
+          "Hierarch of the Host",
+          "Warlord"
+        ],
+        [
+          "5",
+          "3:30",
+          "Arbiter of Rays",
+          "Marksman"
+        ],
+        [
+          "5",
+          "7:00",
+          "Treasury Chariot",
+          "Runner"
+        ],
+        [
+          "5",
+          "10:00",
+          "Seraph of the Long Watch",
+          "Skylord"
+        ],
+        [
+          "6",
+          "3:30",
+          "Smoke-Chain Bearer",
+          "Bombardier"
+        ],
+        [
+          "6",
+          "7:00",
+          "Gold-Seam Titan",
+          "Breaker"
+        ],
+        [
+          "6",
+          "10:00",
+          "Dread Arbiter of Rays",
+          "Marksman, stronger form"
+        ],
+        [
+          "7",
+          "3:30",
+          "Dread Hierarch of the Host",
+          "Warlord, stronger form"
+        ],
+        [
+          "7",
+          "7:00",
+          "Dread Treasury Chariot",
+          "Runner, stronger form"
+        ],
+        [
+          "7",
+          "10:00",
+          "Dread Seraph of the Long Watch",
+          "Skylord, stronger form"
+        ],
+        [
+          "8",
+          "3:30",
+          "Dread Gold-Seam Titan",
+          "Breaker, stronger form"
+        ],
+        [
+          "8",
+          "7:00",
+          "Dread Smoke-Chain Bearer",
+          "Bombardier, stronger form"
+        ],
+        [
+          "8",
+          "10:00",
+          "Dread Arbiter of Rays",
+          "Marksman, stronger form"
+        ],
+        [
+          "9",
+          "3:30",
+          "Dread Seraph of the Long Watch",
+          "Skylord, stronger form"
+        ],
+        [
+          "9",
+          "7:00",
+          "Dread Gold-Seam Titan",
+          "Breaker, stronger form"
+        ],
+        [
+          "9",
+          "10:00",
+          "Dread Hierarch of the Host",
+          "Warlord, stronger form"
+        ],
+        [
+          "10",
+          "5:00",
+          "Dread Smoke-Chain Bearer",
+          "Bombardier, stronger form"
+        ],
+        [
+          "10",
+          "10:00",
+          "Dread Gold-Seam Titan",
+          "Breaker, stronger form"
+        ],
+        [
+          "10",
+          "15:00",
+          "the land's lord (`ENEMIES-lords.md`)",
+          "Lord"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "5. Which boss stands on which level",
+        "Order for Highdawn Terrace (land 8)"
+      ]
+    },
+    {
+      "header": [
+        "Land",
+        "Boss designs drawn",
+        "Boss designs to be drawn",
+        "Stronger forms drawn",
+        "Stronger forms to be drawn",
+        "Giants drawn",
+        "Giants to be drawn"
+      ],
+      "id": "L1182",
+      "rows": [
+        [
+          "1 Borderland Keep",
+          "6 (EN4, EN5)",
+          "0",
+          "6 (EN9, EN10)",
+          "0",
+          "3 (EN3)",
+          "0"
+        ],
+        [
+          "2 Blackwood Weald",
+          "1 (EN22-3)",
+          "5",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "3 Blighted Mire",
+          "1 (EN23-3)",
+          "5",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "4 Scorched Wastes",
+          "1 (EN24-3)",
+          "5",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "5 Frostpeak Pass",
+          "1 (EN25-3)",
+          "5",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "6 Ashen Citadel",
+          "1 (EN26-3)",
+          "5",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "7 Gloaming Glade",
+          "0",
+          "6",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "8 Highdawn Terrace",
+          "0",
+          "6",
+          "0",
+          "6",
+          "0",
+          "3"
+        ],
+        [
+          "All eight",
+          "11",
+          "37",
+          "6",
+          "42",
+          "3",
+          "21"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "6. What is to be drawn",
+        "Counts per land"
+      ]
+    },
+    {
+      "header": [
+        "Role",
+        "Moments to show (wind-up, strike, recovery, with the mark)"
+      ],
+      "id": "L1202",
+      "rows": [
+        [
+          "Breaker",
+          "Charge: club levelled and boot scuffing, over the full charge lane; the run, leading edge in the lane; the Wall Stun against the ring wall. Smash: club high overhead over the landing ring; the impact; the club stuck and hauled. Quake: foot raised over the shockwave path with its gap; the stamp and the band; planted. Twin Charge: the wheel round with the second lane showing"
+        ],
+        [
+          "Marksman",
+          "Fan Volley: sighting over five bolt lines; the release; stepping back. Tracking Burst: three lines at different fills. Fall Back: caltrops flung over four rings; the leap; landing. Reload opening. Bolt Wall: ten lines with one gap (LR471 (4))"
+        ],
+        [
+          "Bombardier",
+          "Keg Lob: reaching for a keg; the throw over a closing ring; the blast. Fuse Roll: bowling down the lane to its end ring. Powder Ring: four kegs dropped, the spinning fills, the cower in the safe middle. Self-blast stun. Great Barrel: the three fuse marks on the ring's rim"
+        ],
+        [
+          "Skylord",
+          "Swoop: the climb with the shadow shrinking at the lane's start; the dive along the lane; the perch. Block Drop: hovering over the ring with the shadow; the release; tearing a new block from the wall. Rookery Call: rearing over the band, helpers' edge markers. Cross Swoop: the X of two lanes"
+        ],
+        [
+          "Warlord",
+          "Call to Arms: banner planted, dashed entry marks; guards stepping in. Rallying Roar: the gust of separated litter puffs passing guards and their pale gold rim glow (never the danger colour). Scimitar Reave: drawn back over the cone; the sweep; recovery. Leaning opening. Muster Line: the spectral row and its gap"
+        ],
+        [
+          "Runner",
+          "The chase: the run, the Sprint burst with dust, the escape bar and the barred gates. Caltrop Spill over its rings. Knife Flick: twisted round in the saddle over three lines. Wheel and Gore: wheeling over the lane; the charge; the skid. Escape through the gate. Cart Fishtail: the cone behind the cart"
+        ],
+        [
+          "Giants",
+          "Warcry Rally on Giant Boar Raider, Pounce Chain on Giant Gargoyle Hound, Wall Breaker on Giant Battering Rammer (the Keep's three, EN3), and Bulwark Slam on Giant Barkskin Treant (the first Giant Heavy, Blackwood Weald; the Keep has none), each with its mark; the inherited move once at giant size beside the regular, to show the scale"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "6. What is to be drawn",
+        "Attack sheets: the moments to show"
+      ]
+    },
+    {
+      "header": [
+        "Finding",
+        "What it asked",
+        "Where it is answered",
+        "Still UNKNOWN"
+      ],
+      "id": "L1218",
+      "rows": [
+        [
+          "01",
+          "A rider can leave the ring during the warning; safe wedges out of reach",
+          "Section 1: the ring follows and locks (LR29); the way-out check by reach in the tell less 0.3 s at 4.0 L/s; the plain-attack swap; B3's gap placed 90 degrees round and turned until reachable; the shared rules (lock in world space, clipping)",
+          "How the ring sits on each screen until the camera height is set"
+        ],
+        [
+          "02",
+          "Lane lengths and travel speeds disagree",
+          "Every travel attack has a length and a time or pace (B1, B4, S1, S4, M3, R3, G2, G3); the shared rules clip a travel at the first solid thing",
+          "None"
+        ],
+        [
+          "03",
+          "Six templates are not 48 scripts; impossible poses on some bodies",
+          "One body card per boss and giant in `game-plan/boss-cards/`, with its own key poses, signature and stronger form; section 4 points to it; overrides are named",
+          "Four pairs of signatures are close and need the lead's ruling (sent); the rest pass"
+        ],
+        [
+          "04",
+          "The Runner's escape is unresolved",
+          "Section 2.6 and section 1 drops: live clock, finish the attack, far gate, helpers fade, half a middle boss's gems, no chest or gold pile, spilled coins stay, coin cap `runner.trail_gold_cap`, chest counts are maximums (LR32)",
+          "Whether 30 s feels fair: play review"
+        ],
+        [
+          "05",
+          "Kill events, the clearing and the revive are underspecified",
+          "Section 1: the clearing is no kill and sets off nothing (LR33); the revive transaction (LR34); the opening bonus names (LR44); the shared rules on interrupts and death",
+          "The exact proc budget per weapon is the balance part's"
+        ],
+        [
+          "07",
+          "Giants rescale moves and share Keep poses",
+          "Section 3 takes the inherited rows from the behaviours part as written; each giant's card holds its own poses and opening; G4 states its band, its safe ground and a behind-only opening",
+          "None"
+        ],
+        [
+          "09",
+          "Snapshot errors (elite times, names, phone bar)",
+          "Fixed earlier; LR4 return order in section 1",
+          "None"
+        ],
+        [
+          "10",
+          "The same role in the same slot on every land; Warlord at the level 9 to 10 seam",
+          "Section 5: an order of its own for each of lands 2 to 8 under LR31, the seam included; the Keep keeps its teaching order by ruling",
+          "Whether the orders feel different enough: play review"
+        ],
+        [
+          "12",
+          "Hydra heads and how M4's ten lines leave them",
+          "Six heads (MEASURED); M4 is now a fan from one weapon point; the Hydra's two timed volleys keep the gap fixed (LR471 (4))",
+          "None"
+        ],
+        [
+          "13",
+          "Frame tables and art lists",
+          "The frame table is gone; the key-pose rule (LR39) and the body cards replace it; section 6 counts looks, not frames",
+          "Pose counts per land until all cards are in"
+        ],
+        [
+          "Handoff B1 to G4",
+          "Origins, locks, hurt boxes, clipping, shot speed, shared Graze, X angle, band widths, cart on cartless bodies, G4 gap",
+          "Shared rules for every attack (section 1); card fixes in B3, M2, M3, M4, S1, S4, W2, W4, Bo3, R4, G4; the rest of the poses and timestamps on the body cards",
+          "Sound event keys are the sound plan's"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "Review findings closed"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why, and what the player gains"
+      ],
+      "id": "L1245",
+      "rows": [
+        [
+          "D1",
+          "A 3 s warning: name banner, horn, edge marker, three vignette pulses",
+          "UNKNOWN whether there is a general boss warning; one Steam thread asks for a warning by sound or by sight ([Steam](https://steamcommunity.com/app/1794680/discussions/0/4634861089657535404/))",
+          "STATED: the player is told when the fight begins ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); length UNKNOWN",
+          "3.0 s, `boss_warning_s`",
+          "Follows SIO; the 3 s lets the rider finish a pickup and turn to face the boss, and the marker says where it comes from"
+        ],
+        [
+          "D2",
+          "The field clears to ash on the screen; the clearing counts as no kill; gems and coins stay where they fall",
+          "Ordinary bosses join the waves at fixed times ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)); a general field clearing was not found in an opened source (UNKNOWN)",
+          "STATED: every other enemy on the map dies ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); the boss clears the mobs as the bomb item does (one player, [HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); what happens to their gems and to kill effects UNKNOWN",
+          "Lead ruling LR33: on-screen enemies die leaving gems and coins, no kill count, no on-kill effects; off-screen enemies removed with no gems; lead ruling LR62: no pull, the loot stays where it fell",
+          "SIO is the floor; counting the clearing as no kill stops every warning becoming a free burst of kill effects; leaving the loot on the ground keeps gathering a choice the rider makes during the warning and after the fight, and keeps pickup reach worth buying"
+        ],
+        [
+          "D3",
+          "Living elites withdraw and return; no free chest",
+          "No elite tier found (`bosses.md`)",
+          "One player post says the boss also clears the elite zombie that gives lucky drops (STATED) ([HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); whether that is current in every mode, and what the elite drops then, UNKNOWN",
+          "Lead ruling LR4",
+          "Goes beyond the one SIO report: the rider keeps the elite and its chest to win after the fight, instead of rushing to kill it before the boss arrives"
+        ],
+        [
+          "D4",
+          "A round ring, radius 6 L, the same on every device; the camera eases out on an iPad or wide screen only if it must",
+          "No boss arena found in an opened source (UNKNOWN); a Flower Wall ring event exists (`enemy_spawn_researcher.md`)",
+          "STATED: a fixed arena the player cannot leave ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); its size UNKNOWN",
+          "`boss_arena_radius_L` = 6; Runner 9; lords 8",
+          "The same fight on every screen; 12 L across leaves room for a 1.6 L body and 8 L lanes; the phone keeps large figures"
+        ],
+        [
+          "D5",
+          "The ring wall is solid and does not hurt (PROPOSAL)",
+          "Flower Wall is durable flowers to break through (`enemy_spawn_researcher.md`)",
+          "STATED: an arena the player cannot leave ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); whether its wall hurts UNKNOWN",
+          "Solid, a rasp and a puff, no damage",
+          "A charging boss plus a damaging wall would punish one mistake twice; 20 Minutes Till Dawn uses an electric barrier (`enemy_spawn_researcher.md`), which we judge worse for a large mount"
+        ],
+        [
+          "D6",
+          "Name and a large bar at the top; on the phone the bar fills the open space right of the slots",
+          "Players ask for larger boss health bars that show the name (`bosses.md`)",
+          "A red health bar at the top, from one player post about one mode ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1j6afjf/can_someone_explain/)); other modes UNKNOWN",
+          "HIS phone rule (message 37) as set by LR11: x 389 to 927 on the 941 px picture, name centred above",
+          "His words; all the space gives the longest bar a thumb-held screen can show"
+        ],
+        [
+          "D7",
+          "Stronger forms add Dread to the name and an iron band on the bar",
+          "New names for giant and recoloured versions (`bosses.md`)",
+          "STATED: the stronger form carries a new name, Mega Devourer ([Simple Game Guide](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/))",
+          "Dread prefix",
+          "The player knows before the first attack that this one has a new move"
+        ],
+        [
+          "D8",
+          "Helpers by role with caps (0, 0, 3, 4, 6, 2); no experience, gold or chest from helpers; the fight pays once when the ring breaks into gems (LR1)",
+          "The Giant Enemy Crab can summon Drowners (STATED) ([VS Wiki](https://vampire.survivors.wiki/w/Enemies)); what summons drop UNKNOWN",
+          "STATED: the Devourer can call mobs; Queen Papillon calls smaller papillon mobs ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); the cage walls dissolve and become ability energy (source in `GAME-PLAN-systems.md`, D28); what summoned mobs drop UNKNOWN",
+          "`boss_helper_cap`; ring-break payment sized in `BALANCE.md`",
+          "Both games use summons; caps keep the fight readable; one payment on the kill cannot be farmed (LR1) and gives the win a shower like SIO's dissolving cage"
+        ],
+        [
+          "D9",
+          "The clock stops from the warning to the boss's death",
+          "The wave table fires at fixed times; the clock is not stopped for bosses ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
+          "STATED: the timer stops for every level-up, chest open and boss fight (one player, [r/Survivorio](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/))",
+          "Clock parks",
+          "A boss fight never eats the level's time; follows SIO, whose boss rules we follow"
+        ],
+        [
+          "D10",
+          "No boss timer and no slow-kill",
+          "The Reaper ends the run at the time limit (`bosses.md`)",
+          "In the Regular Challenge mode the final boss has a time limit, then the player is struck by lightning until dead (STATED) ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1dfvp7y/whats_the_deal_with_the_regular_challenge_61424/)); players call it the most frustrating part ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1dz7bm6/nightmare_mode_next_to_impossible/)); other modes UNKNOWN",
+          "None",
+          "Brandon set no limit; players dislike it where it exists; the Runner's bar ends the chase, not the rider"
+        ],
+        [
+          "D11",
+          "No hit above Crushing; Crushing only with a tell of 1.0 s or more",
+          "The Reaper deals 65,535 damage (`bosses.md`)",
+          "Lightning that kills (above)",
+          "Cap at 35% of starting health",
+          "No instant kills; every big hit is earned by ignoring a long warning"
+        ],
+        [
+          "D12",
+          "A fixed loop with rests by land (0.80 s in land 1 to 0.55 s in land 8) and a 2.0 s opening; triggers at most once per loop",
+          "Enemies attack just by coming close (STATED) ([VS Wiki](https://vampire.survivors.wiki/w/Enemies))",
+          "A guide treats boss attacks as repeatable patterns (STATED) ([Tap Guides](https://tap-guides.com/2026/09/04/survivor-io-boss-guide-read-attack-patterns-and-survive-every-phase/)); the Manager leaves a second or two to hit back ([AppGamer](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); whether SIO bosses run one fixed loop UNKNOWN",
+          "`boss_rest_by_land_s` from 0.80 in land 1 to 0.55 in land 8 (LR64), `boss_opening_s` = 2.0",
+          "A fixed loop goes beyond repeatable patterns: it can be learned exactly, and a rest can be used; never random soup"
+        ],
+        [
+          "D13",
+          "The first loop of a boss in a run plays tells 0.2 s longer",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`boss_first_loop_extra_tell_s` = 0.2",
+          "Halls of Torment's Lord of Pain opens with a long first strike that gives time to dodge (STATED) ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc))"
+        ],
+        [
+          "D14",
+          "Crowd and kill weapons keep working: unused chain jumps return to a body already hit, per first strike and capped per weapon (LR78, LR82, `lone_return_total_share` in `BALANCE-weapons.md`; no lowering of damage by kind on a boss), kill effects every 4% of boss health, the boss counts as 5 for crowd effects",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`lone_return_total_share` (per weapon, in `BALANCE-weapons.md`), `boss_kill_proc_every_share`, `boss_crowd_count`",
+          "No build should go quiet in a boss fight; neither game was found to answer this, so it is our own rule, for the balance part to tune"
+        ],
+        [
+          "D15",
+          "Bosses resist knockback; a heavy hit in an opening staggers",
+          "STATED: bosses often resist some effects, knockback among them ([VS Wiki](https://vampire.survivors.wiki/w/Enemies))",
+          "UNKNOWN",
+          "Stagger only in openings",
+          "Follows VS; the stagger rewards hitting at the right time"
+        ],
+        [
+          "D16",
+          "A middle boss always drops a chest (1, 3 or 5) and gold; the last boss pays the clear bonus; the Runner's war chest is always 3 or 5",
+          "STATED: odds are set separately for each boss; evolving chests usually drop from bosses that spawn after 10:00 (STATED), with exceptions ([VS Wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "Bosses drop a chest with 1, 3 or 5 items plus gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Spine rule; better odds of 3 and 5 from level 5 (`boss_chest_odds_from_level5`)",
+          "Follows SIO; every middle boss is worth killing; later levels pay more, as VS's later chests do"
+        ],
+        [
+          "D17",
+          "A death ends the run as any death; a revive clears every shot and mark, makes pools harmless during the safety window, pushes near enemies back, and restarts the boss's loop after 2.0 s at rest",
+          "STATED: each Revival brings the player back once with 50% health ([VS Wiki, Revival](https://vampire.survivors.wiki/w/Revival)); what happens to shots in the air UNKNOWN",
+          "Players mention a revive token ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1n62cyo/regular_challenge/)); its rules UNKNOWN",
+          "Lead ruling LR34; `revive_boss_rest_s` = 2.0; the boss keeps its health, helpers stay",
+          "No death right after rising from a shot already in the air, no free reset of the boss, and a clean restart the rider can read from the first attack"
+        ],
+        [
+          "D18",
+          "From level 5 a stronger form: one added attack and one visible change",
+          "Giant and recoloured versions of the same enemies (`bosses.md`)",
+          "The Mega Devourer charges several times; the plain one only once (STATED) ([Simple Game Guide](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/), [The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a general SIO rule for stronger forms UNKNOWN",
+          "Six fourth cards (B4 to R4)",
+          "Our own rule (PROPOSAL), led by the one SIO example: the rider meets an old enemy with one new thing to learn and one sign on the body that warns him"
+        ],
+        [
+          "D19",
+          "Three giants per land, each its own painting, with one added attack",
+          "5 of Mad Forest's 9 boss designs are Giant regulars (`bosses.md`)",
+          "Elites are larger regulars with a red aura ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "G1 to G4",
+          "A giant that only grows would be dull; one new attack makes it a fight. Painted, not scaled, so it stays sharp"
+        ],
+        [
+          "D20",
+          "The Runner: a larger ring with two gates, a 30 s live escape clock, coins spilled on hits up to a cap, a war chest of 3 or 5 only if caught; on escape it finishes its attack, leaves by the gate farthest from the knight, and the ring pays half a middle boss's experience",
+          "UNKNOWN for a fleeing boss",
+          "UNKNOWN",
+          "Lead ruling LR32 (revised about 6:45 PM MT); `runner.escape_s` = 30, `runner.escape_payout_levels`, `runner.trail_gold_cap`, `runner_chest_min` = 3",
+          "Fleeing loot carriers exist in the genre: DRG: Survivor's Huuli Hoarders run away fast when attacked and drop a loot crate (STATED) ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)); the far gate gives a close rider the longest last chance, the lost chest is the price, and the experience keeps one miss from spoiling the run"
+        ],
+        [
+          "D21",
+          "Land 1 keeps the teaching order by role; lands 2 to 8 each have their own order under fixed rules (section 5)",
+          "Mad Forest has boss spawns at 21 distinct times before the Reaper at 30:00 (20 without Arcana), from 9 designs, in a fixed table per stage ([VS Wiki, Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))",
+          "Chapter 1 has bosses at 5, 10 and 15 minutes ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); other chapters UNKNOWN",
+          "Lead ruling LR31; 28 fights per land at the spine's times; every fight on levels 8 to 10 of lands 2 to 8 a stronger form",
+          "HIS (Nov 27, 2026): \"two or three bosses\"; one order for all eight lands would make later lands the Keep in new paint, so each land's order follows its theme while keeping the counts and the fairness rules"
+        ],
+        [
+          "D22",
+          "Every attack shows a mark; aim locks when the mark appears",
+          "No standard ground warnings found (`feel_and_telegraphs.md`)",
+          "Red arrows show a boss's charge direction ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)); red target areas on the ground ([TalkAndroid](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/))",
+          "FX6 marks, Cone and Arena ring to be drawn",
+          "His rule of Nov 28 on marks; follows SIO and goes further, every attack and not only some"
+        ],
+        [
+          "D23",
+          "Breaker charges into the wall are stunned 1.8 s",
+          "UNKNOWN",
+          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a wall stun UNKNOWN",
+          "`breaker.wall_stun_s`",
+          "A charge becomes something the rider can use, not only dodge"
+        ],
+        [
+          "D24",
+          "The Bombardier's blasts hurt its helpers and itself",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`bombardier.self_blast_share`",
+          "The spine's role; DRG: Survivor's exploders that hurt other bugs are praised (`enemy_spawn_researcher.md`)"
+        ],
+        [
+          "D25",
+          "Twin Forge-Wardens share one bar and can shell each other",
+          "UNKNOWN",
+          "UNKNOWN",
+          "One bar, Crossfire twist",
+          "DRG: Survivor's twins have a bar each and heal each other when their health drifts too far apart (STATED) ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)); one shared bar shows the pair's state in one place, and Crossfire gives the rider a trick to find (PROPOSAL)"
+        ],
+        [
+          "D26",
+          "Tricks in the Glade never show a mark; the mark is always the truth",
+          "UNKNOWN",
+          "UNKNOWN",
+          "Rule of land 7",
+          "Path of Exile 2's boss mechanics are built to be avoidable through clear warnings (STATED) (`feel_and_telegraphs.md`); trickery that hid a real attack would break that"
+        ],
+        [
+          "D27",
+          "Roles of the five drawn bosses (section 4)",
+          "Not a competitor question",
+          "Not a competitor question",
+          "Sentinel and Scorpion Breakers, Hydra Marksman, Mammoth Warlord, Wardens Bombardier",
+          "Each fits its drawn body and its old note; reasons in section 4"
+        ],
+        [
+          "D28",
+          "Scorched Wastes' third giant is its Heavy, not its Charger",
+          "Not a competitor question",
+          "Not a competitor question",
+          "Giant Sandstone Golem",
+          "Two bosses called Giant Dune Scorpion would confuse the player and the Codex"
+        ],
+        [
+          "D29",
+          "Key poses sized to each clip, not fixed frame counts; one facing, mirrored",
+          "LR39 says VS paints one facing and mirrors it; no source for this was opened in this job (UNKNOWN here)",
+          "UNKNOWN",
+          "Lead ruling LR39; section 1 rule; poses on each body card in `game-plan/boss-cards/`",
+          "A two second tell gets six poses and a short one three, so long moves never play as a slide show; layered parts keep everything moving"
+        ],
+        [
+          "D30",
+          "Every living elite withdraws during a fight, keeping its health and timers, and returns after a middle boss in the order it first arrived, 0.5 s apart, through the nearest clear edge; lost if the boss ends the level",
+          "UNKNOWN",
+          "One player post says the boss clears the elite ([HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); current behaviour in every mode UNKNOWN",
+          "`elite_return_gap_s` = 0.5; lead ruling LR4",
+          "Elites arrive on their own clock, so several may be alive; a fixed order and gap means they never pile in at once on a rider just out of a fight, and he keeps the chests he was chasing"
+        ],
+        [
+          "D31",
+          "During the warning the ring is faint and follows the knight; it locks at the end, slides off map walls, and every safe gap must be reachable in the tell less 0.3 s at 4.0 L/s or the attack becomes the role's plain attack",
+          "UNKNOWN (no boss arena found in an opened source)",
+          "STATED: the ring is a boss arena that does not move ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); whether it follows during a warning UNKNOWN",
+          "Lead ruling LR29; `boss_arena_slide_keep_inside_L` = 2, `boss_reach_margin_s` = 0.3, `boss_entry_min_L` = 4",
+          "Goes beyond SIO's fixed ring: a rider who rides during the warning is never left outside, nothing teleports, and no safe wedge is drawn where he cannot get to it"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the bosses",
+        "Decision records"
+      ]
+    }
+  ]
+}

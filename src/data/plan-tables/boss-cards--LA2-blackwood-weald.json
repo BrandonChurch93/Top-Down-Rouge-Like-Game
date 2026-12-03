@@ -1,0 +1,472 @@
+{
+  "file": "game-plan/boss-cards/LA2-blackwood-weald.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L24",
+      "rows": [
+        [
+          "Uproot Rush",
+          "B1",
+          "4: crown tips down, wrists hang; near fingers comb back, sockets level; heels pull loose, claws taper aft; body becomes a low wedge, sockets fixed down-lane",
+          "Impact: crown drives as forward root knuckles enter the lane; travel: shoulder plates rock, trailing claws furrow, sockets forward",
+          "3: leading roots brake, sockets dip; fingertips rake for purchase, crown tilts; feet root and sockets lift. Wall Stun: grips hedge, crown rebounds, claws slide down as sockets lose focus, then one hand props the tilt",
+          "Charge lane FX6-2/3 from feet, capped by the first solid hedge",
+          "none"
+        ],
+        [
+          "Twin Root Hammer",
+          "B2",
+          "4: hands rise past trunk, sockets down; elbows open to a Y, sockets seek the ring; crown arches as fingers curl overhead; claws hold side by side, sockets fixed at centre",
+          "Impact: both root fists hit together, crown gives, sockets drop",
+          "3: hooks stick, sockets down; heart pushes against the hold, wrists tremble; claws peel free and sockets lift",
+          "Landing ring FX6-7 ahead at kit centre",
+          "none"
+        ],
+        [
+          "Underroot Pulse",
+          "B3",
+          "4: elbows swing forward, crown dips; claws open like roots, sockets down; hips hinge over wide wrists; fingertips hold just above loam, sockets on the open wedge",
+          "Impact: both claws bore into soil and sockets jolt; travel: outward ground band buckles while wrists pulse and sockets stay down",
+          "3: elbows slip outward, crown rises; fingers emerge one row at a time; roots steady and ember breathes in the opening",
+          "Shockwave ring FX6-8 with full route and LR29 gap",
+          "none"
+        ],
+        [
+          "Split-Trunk Rush",
+          "B4",
+          "4 first: claws rake inward, crown bows; new arm thorns fan, sockets level; rear root tears up, wrists trail; split trunk points at lane as sockets lock. 4 second: toe roots spread, sockets turn; one wrist pivots around a root heel; shoulder pieces cant toward fresh lane; claws trail and sockets lock again",
+          "Beat 1 impact: white split lunges with foreknuckles; travel: chest pulses as roots run. Beat 2 impact: near root spears ground; travel: twisted crown and trailing thorn claws pull into line",
+          "3: roots splay, sockets dip; heavy arms drag to sides; chest pulses as sockets settle. Wall Stun keys as B1; first-wall stop cancels second beat before its tell",
+          "Separate full Charge lanes; show second only under B4 rule",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Hollow Sentinel (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L51",
+      "rows": [
+        [
+          "Briar Fan",
+          "M1",
+          "4: bow sweeps up, eye over grip; fingers fan darts, chin sinks; vine draws to cheek, feet split; bow limbs bend, one eye pins centre",
+          "Impact: draw hand opens and hood snaps back; travel: five red brambles streak out, eyes along middle ray",
+          "3: limbs recoil, eyes blink; hand leaves cheek, bow cants; heel steps back and eyes switch to rider",
+          "Five Bolt lines FX6-1; reserve eligible endpoints at lock if signature is available",
+          "none"
+        ],
+        [
+          "Drawn Thorn Burst",
+          "M2",
+          "4 per bolt: body leans side-on, eye takes new aim; thumb slides a thorn to string; elbow winds behind hood, eye narrows; shoulder locks and eye holds. Stage overlapping draws on wrist layer without sliding any earlier mark",
+          "3 impacts: near wrist releases, ribs pop back, eye follows first shaft; hip twists and eye follows second; last elbow whips back and hood eye stays on third. Travel key per thorn: fletching twists along its line",
+          "3: bow tip dips, eyes check ground; wrist rolls the grip flat; she sights past the vine",
+          "Three sequential Bolt lines FX6-1, each with its full kit tell",
+          "none"
+        ],
+        [
+          "Burr Leap",
+          "M3",
+          "4: loose hand dips behind leaf belt, eyes toward feet; she fans burrs, stick bow angles flat; back knee folds, eyes check away; free hand opens with marks still filling",
+          "Impact: burr nails hit their disks, bow held high, eyes aft; travel: rear foot springs back as hood flares",
+          "3: back toe lands first, eyes on rider; knees fold and bow heels down; hand retakes string as eyes clear hood",
+          "Four Landing rings FX6-7, then striped patches",
+          "none"
+        ],
+        [
+          "Living Bow Wall",
+          "M4",
+          "4: upper limb unfurls, eye peers between branches; second limb opens down, legs brace; two vines pull apart, eye drops into the fork; both limbs quiver under load, eye fixed",
+          "Impact: wrist unfurls both strings and ten darts release; travel: straight red thorns stitch along the locked lines",
+          "3: branch tips slap together and eyes blink; knees drop as she leans on grip; eyes stay down while loose strings twitch in the opening",
+          "Ten fanned Bolt lines FX6-1 from bow, with two neighbouring kit slots left empty as the one gap (LR471 (4))",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Briar Huntmistress (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L78",
+      "rows": [
+        [
+          "Spore Lob",
+          "Bo1",
+          "4 per ring: sack mouth yawns, eyes low; fingers lift bulb, cap bends back; elbow tips and eyes fix the ring; wrist lets go and tracks the bulb shadow through the last fill. Stage keys on each throw without moving locked rings",
+          "3 impacts: first bulb splits as head ducks; second bulb ruptures as the near hand braces the cap; last bulb bursts as both fingers spread and eyes follow. Per bulb travel: cap seam tumbles down its shadow",
+          "3: empty palm rolls up, eyes blink; cap stacks bob as she reties one loop; hands and eyes return to sack",
+          "Landing rings FX6-6/7, each with its own lock",
+          "none"
+        ],
+        [
+          "Puffball Bowl",
+          "Bo2",
+          "4: cap lifts to reveal eyes, fingers roll ball out; knees and hand lower to seat it, eyes on lane; seam swells, rear wrist cups ball; bent cap makes a flat ledge as eye fixes end",
+          "Beat 1 impact: fingers pitch ball with eyes low; travel: ball wobbles down lane as cap peers. Beat 2 impact: end ring pops; her hand fans dust away from eyes",
+          "3: wrists uncurl, eyes blink; sack rolls on shoulder; head nods back into shade. Use signature sack-burst opening only on success",
+          "Charge lane FX6-2 plus end Landing ring FX6-6",
+          "none"
+        ],
+        [
+          "Four-Cap Plot",
+          "Bo3",
+          "7: eyes vanish under cap; sack rises, fingers lift loops; she shows four bulbs tucked under cap shelves; knees lower and eyes look left; one hand sweeps left and right; fingers plant rear bulbs as eyes check front; cap closes over eyes and hands curl over ears",
+          "Impact: four bulbs split on one beat; crouched body fans rags while eyes remain under cap",
+          "3 into opening: ears uncup; eyes rise while fingers pat sack; she sits and cap breathes",
+          "Four Landing rings FX6-7; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+          "none"
+        ],
+        [
+          "Bellows Sack",
+          "Bo4",
+          "8: second sack swells as eyes rise; left arm slips the strap; fingers cradle gold bulb, eyes fix disk; bulb settles, eyes widen; seam peels at first rim tick; she cranes back at second tick; sleeves and bulb stretch opposite ways; bulb swells at last tick as she shields her eyes",
+          "Impact: bulb breaks outward; cap shuts low and fingers flatten over eyes",
+          "3 into opening: rags float down, face peeks; fingers bundle slack straps; she sits and cap pleats rise and fall",
+          "Landing ring FX6-7 with three sequential rim fills",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Rotcap Sporemother (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L105",
+      "rows": [
+        [
+          "Foldwing Dive",
+          "S1",
+          "4: talons pull to breast, eyes down; wings form a high V, disc rotates into lane; body rises and shadow shrinks, eyes briefly visible; tips knife backward above the start, eyes fixed on path",
+          "Impact: bark talons spear into lane first; travel: face flattens between swept wings, both eyes down-lane",
+          "3: tail opens and claws spread, eyes toward ground; claws hook in, wing tips fold unevenly; disc locks forward and wings breathe. Signature piggybacks on this perch",
+          "Stampede lane FX6-4/5 and edge marker",
+          "none"
+        ],
+        [
+          "Deadfall Drop",
+          "S2",
+          "4: owl levels log, eyes under it; feet pull bark to breast; one wrist tips log, eyes sink toward ring centre; toes spread to hook it just before release",
+          "Impact: shadow meets log and bark splits; travel: log rolls end over end as owl watches",
+          "3 in role rest: toes reach toward loose timber; eyes turn as talons strip it; wings cup its weight and eyes return",
+          "Landing ring FX6-6 and footprint preview; solid footprint after blast",
+          "`owl.drop.obstacle_length_L` = 2.0; kit life and width stay"
+        ],
+        [
+          "Rookery Screech",
+          "S3",
+          "4: feet grip earth, disc turns, eyes narrow; body rises, beak parts; wings flare vertical and eyes sink; beak yawns in a wide frame, eyes on rim",
+          "Impact: beak snaps wide and feather frame pulses; travel: shriek band runs out, shadow shivers, eyes fixed",
+          "3: beak shuts, eyes blink; toes gather and tail lifts; upper wing hooks air and eyes return forward",
+          "Shockwave ring FX6-8/9 and helper edge cues",
+          "none"
+        ],
+        [
+          "Four-Eye Cross Dive",
+          "S4",
+          "4 first: upper eyes lift; wings flare and lower eyes sight; shadow draws to first start; wings fold while both pairs fix. 4 second: far wing pitches up and feet hide; upper eyes bank to second line; disc rights and shadow runs; low eyes lock again under arched brow",
+          "Beat 1 impact: feet punch into first lane; travel: tail tucks straight. Beat 2 impact: opposite guard enters lane; travel: broken black wing tips cut a thin shape with four forward eyes",
+          "3: claw hook, disc dips; wings crease around both guards; lower eyes shutter as tail and back breathe",
+          "Two outlined Stampede lanes FX6-4/5, full independent fills",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Hollowmoon Owl (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L132",
+      "rows": [
+        [
+          "Gather the Pack",
+          "W1",
+          "4: spear heel lifts, muzzle low; pole plants, eyes on hedge; pelt fans as jaw opens; skull and eyes set toward first entry",
+          "Release: throat barks, skull swings, guard shoulders come through marks",
+          "3: muzzle closes, eyes to first guard; wrist turns standard back; spear heel roots and eyes settle",
+          "Dashed neutral entry rings at kit points",
+          "none"
+        ],
+        [
+          "Counting Howl",
+          "W2",
+          "4: eyes shut and muzzle tilts; elbows lift pole sideways; pelt spreads as throat fills; muzzle goes vertical and standard teeth show",
+          "Release: jaw extends and skull rattles; travel: the gust of dead leaves spreads while eyes stay half closed",
+          "3: chin dips, wrists unwind, eyes reopen. Use the signature continuation only if its full lane can show",
+          "Neutral gust from the standard (separated thin pale puffs of dead leaves, no ring line, no band edge, no fill, no glow on the floor); signature uses separate Charge lanes",
+          "none"
+        ],
+        [
+          "Hook Across the Moss",
+          "W3",
+          "4: nearest hock drops, eyes forward; hook folds across ribs; hands stretch apart as muzzle turns; blade rests under loose pelt, eyes lock",
+          "Impact: shoulder uncorks and hook rakes cone, eyes follow blade",
+          "3: staff ends out wide, eyes down; heels shuffle back during kit retreat; right hand scuffs spear into guard and eyes rise",
+          "Cone FX6 ahead",
+          "none"
+        ],
+        [
+          "Old Hunt Procession",
+          "W4",
+          "4: knees flex, eyes to near wall; pole rises two-handed; three skulls rotate forward, eyes above hands; pole angles along formation with gaze level",
+          "Impact: blade snaps down and spectral row moves off edge; travel: steady pale guards move with open gap, Thane holds bearing",
+          "3: elbows drop, eyes watch far wall; pelt shakes around staff; grip resets and gaze returns",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path, LR471 (5)); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Wolfmother Thane (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses",
+        "Strike poses",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L159",
+      "rows": [
+        [
+          "Scatter Briar Seeds",
+          "R1",
+          "4: ears tilt back, eye peeks behind; crown nods and shakes pods loose; toes lift over drifting seeds, eye back; moss threads stretch in the marked wake as eye returns ahead",
+          "Impact: pods touch five marked disks, hind feet rise and eye stays forward",
+          "3 blend into continuing gait: rear hoof plants, ear tilts; neck catches chest bounce; chest rights and eye returns to chase line",
+          "Five Landing rings FX6-6; use neutral broken contour rather than damage fill only on eligible signature link",
+          "none; signature link rules below"
+        ],
+        [
+          "Flint-Kick Fan",
+          "R2",
+          "4: near eye back, rump twists; one rear hoof scoops gravel, crown tilts; lifted hoof cups three stones; antlers pitch down as eye holds a backward glance",
+          "Impact: rear hoof flicks, antlers bow; travel: three flints spin through locked lines",
+          "3: hooves spread and eye turns; chest rocks back; legs gather as gaze leads the run",
+          "Three backward Bolt lines FX6-1",
+          "none"
+        ],
+        [
+          "Antler Wheel",
+          "R3",
+          "4: near foot spears ground, eyes to rider; body rocks round chest, antlers cross tall; hocks bend as crown levels; chest strap taut and eyes fix lane",
+          "Impact: crown tips enter lane; travel: all hooves drive and the eye stays down lane",
+          "3 into opening: front hooves brace; neck dips under chest; chest swings across nose and eyes squint",
+          "Charge lane FX6-2/3",
+          "none"
+        ],
+        [
+          "Shrine Swing",
+          "R4",
+          "4: lead hoof stamps, eyes to inside; front legs pivot as shrine strap pulls; crown tips out and golden shrine slews aft; neck and candles hold in a wide fork, eyes fixed",
+          "Impact: haunch and low crown sweep aft under the swinging shrine",
+          "3: neck uncants, eyes blink; loss of weight swings shrine forward; antlers settle and gaze returns to escape route",
+          "Rear Cone FX6, measured from rear body in place of cart",
+          "none"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Reliquary Hart (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Spill setting",
+        "Count per spill"
+      ],
+      "id": "L175",
+      "rows": [
+        [
+          "`hart.spill.pouches`",
+          "0"
+        ],
+        [
+          "`hart.spill.coins`",
+          "15"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Bosses",
+        "Reliquary Hart (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L214",
+      "rows": [
+        [
+          "Hollow Sentinel",
+          "Base animation, hoof seam and interlaced roots with splayed hold, Dread and B4",
+          "Base look EN22-3; rest to be drawn"
+        ],
+        [
+          "Briar Huntmistress",
+          "Base and Dread, bowed stake and break, dart release and burr keys",
+          "To be drawn"
+        ],
+        [
+          "Rotcap Sporemother",
+          "Base and Dread, sack seams and recoil, bulb tumbles, dust and cloud states",
+          "To be drawn"
+        ],
+        [
+          "Hollowmoon Owl",
+          "Base and Dread, log footprint and crumble, separated disc, quill, shadow and perch",
+          "To be drawn"
+        ],
+        [
+          "Wolfmother Thane",
+          "Base and Dread, hand and skull layers, ordered paw cue, spectral guard row",
+          "To be drawn"
+        ],
+        [
+          "Reliquary Hart",
+          "Base and Dread, kicked stones, chest and strap, pods and wall",
+          "To be drawn"
+        ],
+        [
+          "Giant Briar Thrall",
+          "Giant painting and separate Hook and Warcry Rally keys",
+          "Parent EN12-1; giant to be drawn"
+        ],
+        [
+          "Giant Dire Wolf",
+          "Giant painting and separate Cut-in and Pounce Chain keys",
+          "Parent EN12-2; giant to be drawn"
+        ],
+        [
+          "Giant Barkskin Treant",
+          "Giant painting and separate Shield Shove and Bulwark Slam keys",
+          "Parent EN12-3; giant to be drawn"
+        ],
+        [
+          "Black thorn hedge and shared marks",
+          "Arena wall, neutral graft seam, Cone, split reserve icons, striped patches",
+          "FX6 drawn shapes as listed; these variants to be drawn"
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Pictures still needed"
+      ]
+    },
+    {
+      "header": [
+        "Choice",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L231",
+      "rows": [
+        [
+          "Crossed Graft",
+          "Dairy Plant and Gallo Tower pressure plates trigger events on a step; deliberately recrossed root seams are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Corpsehound is dodged sideways across the charge and the guide recommends square turns ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Use a neutral seam to teach an out-and-back move. Crossing it once changes the cues; returning braids the two shoots and opens the heart. No wall stun or forced movement."
+        ],
+        [
+          "Thorn Stakes",
+          "Fixed-direction skill travels straight ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Yellow Tesla shoots repeating fixed directions and the guide says to find a gap ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Draw the next tracked shot across the bowed vine instead of just running through the fan, and use its warning time to get out."
+        ],
+        [
+          "Backdraft Bloom",
+          "Self-destruct is an enemy skill; a player-guided roll into lingering clouds is UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Toxinator leaves a damaging trail and Sapper Worm attacks with explosives ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "Mark the cloud before the blast; lure the roll through it later to earn the sack collapse. Holds and exact overlap at the proposed travel pace need play review."
+        ],
+        [
+          "Bare-Wing Volley",
+          "A wave event can sweep across the screen; wing-specific openings are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Queen Papillon rushes, sprays and spawns smaller foes ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "Take the exposed wing route after the dive and hit the stripped side. Halls of Torment also puts a dodgeable skull pattern next to a charge stop ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc))."
+        ],
+        [
+          "Broken Hunt Count",
+          "Waves can be predicted from timing; player-cancelled calls are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Guide suggests repositioning when Purple Engineer stops to spawn ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)).",
+          "The ordered paw ticks give a reliable route to punish the exposed arm instead of only thinning adds. The tell left in progress never changes."
+        ],
+        [
+          "Bramble Cutoff",
+          "Swarms can reserve ground; chest hinge openings are UNKNOWN ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)).",
+          "Toxinator's poison trail makes the player steer around its path ([Touch, Tap, Play](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)).",
+          "A neutral bramble line says to attack the hinge from alongside, not to head the Hart off. Escape cannot be paused by this extra opening."
+        ]
+      ],
+      "section": [
+        "Blackwood Weald boss and giant body cards",
+        "Decision records"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,866 @@
+{
+  "lands": [
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "giantNames": 908,
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            912
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            913
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            914
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            915
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            916
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            917
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            918
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            919
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            920
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            921
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          61,
+          72,
+          83,
+          94,
+          105,
+          116
+        ],
+        "endLine": 126,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 48,
+        "tables": []
+      },
+      "order": 906,
+      "roles": {
+        "headerLine": 690,
+        "rowLines": [
+          692,
+          693,
+          694,
+          695,
+          696,
+          697
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            929,
+            930
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            931,
+            932
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            933,
+            934,
+            935
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            936,
+            937,
+            938
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            939,
+            940,
+            941
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            942,
+            943,
+            944
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            945,
+            946,
+            947
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            948,
+            949,
+            950
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            951,
+            952,
+            953
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            954,
+            955,
+            956
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          139,
+          150,
+          161,
+          172,
+          183,
+          194
+        ],
+        "endLine": 204,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 127,
+        "tables": []
+      },
+      "order": 925,
+      "roles": {
+        "headerLine": 705,
+        "rowLines": [
+          707,
+          708,
+          709,
+          710,
+          711,
+          712
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            964,
+            965
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            966,
+            967
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            968,
+            969,
+            970
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            971,
+            972,
+            973
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            974,
+            975,
+            976
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            977,
+            978,
+            979
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            980,
+            981,
+            982
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            983,
+            984,
+            985
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            986,
+            987,
+            988
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            989,
+            990,
+            991
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          217,
+          228,
+          239,
+          250,
+          261,
+          272
+        ],
+        "endLine": 282,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 205,
+        "tables": []
+      },
+      "order": 960,
+      "roles": {
+        "headerLine": 722,
+        "rowLines": [
+          724,
+          725,
+          726,
+          727,
+          728,
+          729
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            999,
+            1000
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            1001,
+            1002
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            1003,
+            1004,
+            1005
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            1006,
+            1007,
+            1008
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            1009,
+            1010,
+            1011
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            1012,
+            1013,
+            1014
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            1015,
+            1016,
+            1017
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            1018,
+            1019,
+            1020
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            1021,
+            1022,
+            1023
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            1024,
+            1025,
+            1026
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          295,
+          306,
+          317,
+          328,
+          339,
+          350,
+          361
+        ],
+        "endLine": 371,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 283,
+        "tables": []
+      },
+      "order": 995,
+      "roles": {
+        "headerLine": 739,
+        "rowLines": [
+          741,
+          742,
+          743,
+          744,
+          745,
+          746
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            1034,
+            1035
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            1036,
+            1037
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            1038,
+            1039,
+            1040
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            1041,
+            1042,
+            1043
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            1044,
+            1045,
+            1046
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            1047,
+            1048,
+            1049
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            1050,
+            1051,
+            1052
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            1053,
+            1054,
+            1055
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            1056,
+            1057,
+            1058
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            1059,
+            1060,
+            1061
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          384,
+          395,
+          406,
+          417,
+          428,
+          439,
+          450
+        ],
+        "endLine": 460,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 372,
+        "tables": []
+      },
+      "order": 1030,
+      "roles": {
+        "headerLine": 756,
+        "rowLines": [
+          758,
+          759,
+          760,
+          761,
+          762,
+          763
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            1069,
+            1070
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            1071,
+            1072
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            1073,
+            1074,
+            1075
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            1076,
+            1077,
+            1078
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            1079,
+            1080,
+            1081
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            1082,
+            1083,
+            1084
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            1085,
+            1086,
+            1087
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            1088,
+            1089,
+            1090
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            1091,
+            1092,
+            1093
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            1094,
+            1095,
+            1096
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          473,
+          484,
+          495,
+          506,
+          517,
+          528,
+          539
+        ],
+        "endLine": 549,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 461,
+        "tables": []
+      },
+      "order": 1065,
+      "roles": {
+        "headerLine": 773,
+        "rowLines": [
+          775,
+          776,
+          777,
+          778,
+          779,
+          780
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            1104,
+            1105
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            1106,
+            1107
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            1108,
+            1109,
+            1110
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            1111,
+            1112,
+            1113
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            1114,
+            1115,
+            1116
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            1117,
+            1118,
+            1119
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            1120,
+            1121,
+            1122
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            1123,
+            1124,
+            1125
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            1126,
+            1127,
+            1128
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            1129,
+            1130,
+            1131
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          562,
+          573,
+          584,
+          595,
+          606,
+          617,
+          628,
+          639
+        ],
+        "endLine": 649,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 550,
+        "tables": []
+      },
+      "order": 1100,
+      "roles": {
+        "headerLine": 792,
+        "rowLines": [
+          794,
+          795,
+          796,
+          797,
+          798,
+          799
+        ]
+      }
+    },
+    {
+      "file": "game-plan/ENEMIES-bosses.md",
+      "levels": [
+        {
+          "level": 1,
+          "lines": [
+            1139,
+            1140
+          ]
+        },
+        {
+          "level": 2,
+          "lines": [
+            1141,
+            1142
+          ]
+        },
+        {
+          "level": 3,
+          "lines": [
+            1143,
+            1144,
+            1145
+          ]
+        },
+        {
+          "level": 4,
+          "lines": [
+            1146,
+            1147,
+            1148
+          ]
+        },
+        {
+          "level": 5,
+          "lines": [
+            1149,
+            1150,
+            1151
+          ]
+        },
+        {
+          "level": 6,
+          "lines": [
+            1152,
+            1153,
+            1154
+          ]
+        },
+        {
+          "level": 7,
+          "lines": [
+            1155,
+            1156,
+            1157
+          ]
+        },
+        {
+          "level": 8,
+          "lines": [
+            1158,
+            1159,
+            1160
+          ]
+        },
+        {
+          "level": 9,
+          "lines": [
+            1161,
+            1162,
+            1163
+          ]
+        },
+        {
+          "level": 10,
+          "lines": [
+            1164,
+            1165,
+            1166
+          ]
+        }
+      ],
+      "lord": {
+        "attackLines": [
+          662,
+          673,
+          684,
+          695,
+          706,
+          717,
+          728,
+          739
+        ],
+        "endLine": 749,
+        "file": "game-plan/ENEMIES-lords.md",
+        "line": 650,
+        "tables": []
+      },
+      "order": 1135,
+      "roles": {
+        "headerLine": 811,
+        "rowLines": [
+          813,
+          814,
+          815,
+          816,
+          817,
+          818
+        ]
+      }
+    }
+  ]
+}

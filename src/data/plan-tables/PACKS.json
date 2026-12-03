@@ -1,0 +1,826 @@
+{
+  "file": "game-plan/PACKS.md",
+  "tables": [
+    {
+      "header": [
+        "What",
+        "Whose"
+      ],
+      "id": "L31",
+      "rows": [
+        [
+          "The pages where a pack is bought are planned now, so that they are \"already built and ready\"",
+          "HIS"
+        ],
+        [
+          "The pages are not in the showcase",
+          "HIS: \"We won't be including that in the showcase\""
+        ],
+        [
+          "The pages are needed once the showcase is approved, so that content can be made and added",
+          "HIS: \"as soon as the showcase is approved, we need those there so we can start creating and adding that content\""
+        ],
+        [
+          "Nobody pays to play",
+          "HIS"
+        ],
+        [
+          "What a pack holds, its name, its picture and its price",
+          "His, at his brainstorm. Nothing of it is decided here"
+        ],
+        [
+          "Family Sharing for a pack, the prices, the lawyer's answer on the words",
+          "His alone, at the first pack (section 15)"
+        ],
+        [
+          "The word on the door, `PACKS`",
+          "His word for the thing. Its place on a door is PROPOSAL (P2C-184 c)"
+        ],
+        [
+          "How \"already built and ready\" is met: one build setting, off in the showcase, and the pages proven on a test adapter",
+          "PROPOSAL of Project Planner (P2C-184 b)"
+        ],
+        [
+          "The door's place and plain look, the list and its order, a page for each pack, the price alone on the button, the twelve states and their words, restore in two places",
+          "PROPOSAL (P2C-184 c to g and l, P2C-185)"
+        ],
+        [
+          "The order of the purchase plugins",
+          "PROPOSAL, decided against the researcher's recommendation (section 11)"
+        ],
+        [
+          "Version 1.0 without purchases, the pages going on with the first pack",
+          "PROPOSAL (S7, P2C-184 n)"
+        ],
+        [
+          "Nothing inside the game makes a new pack known",
+          "PROPOSAL (P2C-184 c and n)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "1. His words, what is his and what is Project Planner's"
+      ]
+    },
+    {
+      "header": [
+        "Build",
+        "`packs`",
+        "What it holds"
+      ],
+      "id": "L50",
+      "rows": [
+        [
+          "The showcase build",
+          "off",
+          "No door, no Settings row, no purchase code"
+        ],
+        [
+          "Every store version before the first pack",
+          "off",
+          "The same. Version 1.0 takes no money (S7)"
+        ],
+        [
+          "The proof build (section 12). It goes to no store",
+          "on, with the test adapter and the sample list",
+          "The pages, their words and every state. No plugin"
+        ],
+        [
+          "The store version that carries the first pack, whichever number it has",
+          "on, with the store adapter",
+          "The pages, the plugin of section 11 and the pack list"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "2. What is built, and when it is switched on"
+      ]
+    },
+    {
+      "header": [
+        "When",
+        "What",
+        "Who",
+        "What it needs first"
+      ],
+      "id": "L77",
+      "rows": [
+        [
+          "Showcase stage, before the pages are built",
+          "The pictures: the list, a pack's page and Main with four doors, on the four shapes, with sample packs marked SAMPLE; and the door's icon in three takes (P2C-184 m, P2C-185 e)",
+          "The reference chat makes them. Brandon sees them",
+          "nothing"
+        ],
+        [
+          "Showcase stage",
+          "The layouts: the list, a pack's page and their states on the four shapes at the three Text sizes (row LR517); Main with four doors (LR500); the Settings row (LR508)",
+          "`packs_layout_writer`, the Title writer, the Settings writer",
+          "the pictures"
+        ],
+        [
+          "Showcase stage, with the game",
+          "The pages, their words, every state, `PurchaseService`, the adapter that answers no, the test adapter, the sample list, the proof build and the tests of section 12",
+          "Showcase chat",
+          "the layouts"
+        ],
+        [
+          "Stage 2, once the shell runs on his Mac (`STORES.md` section 3)",
+          "The store adapter, and the plugin's proof on an iPhone in Xcode with a local StoreKit file (section 11)",
+          "Store chat writes it. Brandon runs it on his Mac",
+          "a Mac with Xcode. No paid developer account and nothing set up in App Store Connect. What account Xcode itself asks to put a build on his phone is UNKNOWN (looked on [Apple Developer Documentation: Setting up StoreKit Testing in Xcode](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)); `STORES.md` section 8 speaks of it"
+        ],
+        [
+          "Stage 2, after the Google Play developer account exists",
+          "Google's side of the proof (section 11)",
+          "Store chat writes it. Brandon runs it",
+          "the account, its payments profile and a build with the billing code published on a track"
+        ],
+        [
+          "The store version that carries the first pack",
+          "The setting goes on",
+          "Store chat builds it. Brandon makes the signed builds and uploads them",
+          "his brainstorm; the pack's pictures seen by him; the products in both consoles (`STORES.md` section 13)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "2. What is built, and when it is switched on"
+      ]
+    },
+    {
+      "header": [
+        "Point",
+        "Vampire Survivors on a phone",
+        "These pages",
+        "Why"
+      ],
+      "id": "L114",
+      "rows": [
+        [
+          "The order of the list",
+          "The oldest pack on top, in three captures; one capture at a launch shows the new pack above an older one (MEASURED by `menu_practice_reader`, [Cant Select New DLC?, Reddit r/VampireSurvivors](https://www.reddit.com/r/VampireSurvivors/comments/1oiiqow/cant_select_new_dlc/))",
+          "The newest first (P2C-185 d)",
+          "Nothing else in the game makes a new pack known (section 3). The top of the list is the one place a returning player meets it without scrolling. The order is a field of the pack list, so it is turned without code"
+        ],
+        [
+          "The wallet",
+          "Its gold counter stands in the pack list's header (MEASURED by Project Planner in the captures, P2C-185 f; the reader read the same, MEASURED by `menu_practice_reader`, [Expansions, Vampire Survivors Wiki](https://vampire.survivors.wiki/w/Expansions))",
+          "No wallet (P2C-184 d)",
+          "Gold buys nothing on these pages"
+        ],
+        [
+          "A page for each pack",
+          "None found. A row holds the picture, the name and the price, and nothing says what is inside (STATED, [Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games](https://primagames.com/tips/is-vampire-survivors-dlc-legacy-of-the-moonlight-available-on-mobile-android-and-ios-answered))",
+          "A page for each pack with what is inside (section 5)",
+          "The player sees what a pack gives before the store's sheet opens"
+        ],
+        [
+          "After a purchase",
+          "The app restarts to load the pack (STATED, [Vampire Survivors Legacy of the Moonspell DLC Is Out Now on iOS and Android, TouchArcade](https://toucharcade.com/2023/03/14/vampire-survivors-legacy-of-the-moonspell-dlc-mobile-download-release-date-price-iphone-android-ios-poncle/), STATED, [Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games](https://primagames.com/tips/is-vampire-survivors-dlc-legacy-of-the-moonlight-available-on-mobile-android-and-ios-answered))",
+          "No restart and no download (section 6, state 5)",
+          "The restart stands in Vampire Survivors players' fault reports (P2C-184 f)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "4. The list"
+      ]
+    },
+    {
+      "header": [
+        "State",
+        "What the player sees",
+        "What the game does",
+        "What Apple and Google ask"
+      ],
+      "id": "L148",
+      "rows": [
+        [
+          "1. The price is not yet read",
+          "A waiting mark in the price's place. It cannot be pressed",
+          "Asks the store for the price strings",
+          "Apple: `Display the total billing price for each in-app purchase you offer, regardless of type. People need to know the total billing amount for every purchase they consider.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)). Google: `Developers must clearly and accurately inform users about the terms and pricing of their app or any in-app features or subscriptions offered for purchase.` (STATED, read by me, [Google, Play Console Help: Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en))"
+        ],
+        [
+          "2. The store cannot be reached, or returns no product",
+          "`Cannot reach the store.` and `TRY AGAIN`. The cards, the pictures and the contents still show, from the game's own pack list. An owned pack still reads `Owned`",
+          "Asks the store again on `TRY AGAIN`",
+          "Google, of a billing fault: `you could show an error message specifying something went wrong and offer a Try again button to give the user the option of a manual retry after they address the issue.` (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors)). Apple names a network error among the errors of a purchase (STATED, [Apple Developer Documentation: StoreKitError](https://developer.apple.com/documentation/storekit/storekiterror)) and gives no words for the player: UNKNOWN (looked on [Apple Developer Documentation: Product.PurchaseError](https://developer.apple.com/documentation/storekit/product/purchaseerror))"
+        ],
+        [
+          "3. Purchases are not allowed on the phone",
+          "`Purchases are turned off on this device.` The price is shown and the button is dimmed",
+          "Asks the store whether payments can be made, before it offers the button",
+          "Apple: `consider hiding your store or displaying UI that explains why the store isnʼt available.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)); and `a person can’t authorize payments, so don’t offer Apple In-App Purchases or external purchases.` (STATED, read by me, [Apple Developer Documentation: canMakePayments](https://developer.apple.com/documentation/storekit/appstore/canmakepayments))"
+        ],
+        [
+          "4. Pressed",
+          "The button waits while the store's sheet lies over the game",
+          "Starts one purchase through `PurchaseService`. Shows no prompt of its own",
+          "Apple: `Use the default confirmation sheet. When someone makes a purchase using Apple In-App Purchase, the system displays a confirmation sheet to help prevent accidental purchases. Don’t modify or replicate this sheet.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)). Google: `In-app pricing must match the pricing displayed in the user-facing Play billing interface.` (STATED, read by me, [Google, Play Console Help: Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en))"
+        ],
+        [
+          "5. Bought",
+          "The page stays and reads `Owned`. One notice: `{pack} added.` The things can be worn at once. No restart and no download",
+          "Grants the things. Then it finishes the purchase (Apple) or acknowledges it (Google, within three days)",
+          "Apple: `Call finish() to complete a transaction after you deliver the purchased content or enable the purchased service.` (STATED, read by me, [Apple Developer Documentation: finish()](https://developer.apple.com/documentation/storekit/transaction/finish())). Google: `You should grant entitlement only when the state is PURCHASED.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate)); and the purchase is acknowledged `within three days so that the purchase isn't automatically refunded and entitlement revoked` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+        ],
+        [
+          "6. Cancelled",
+          "The price again. No message",
+          "Nothing",
+          "Apple gives a cancel its own result: `The user canceled the purchase.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult](https://developer.apple.com/documentation/storekit/product/purchaseresult)). Google: `This is informational only and can fail gracefully.` (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors))"
+        ],
+        [
+          "7. Failed",
+          "The notice `Purchase not completed.` and the price again. Nothing is said about a charge",
+          "Nothing is granted",
+          "Apple lists the errors and gives no words for the player: UNKNOWN (looked on [Apple Developer Documentation: Product.PurchaseError](https://developer.apple.com/documentation/storekit/product/purchaseerror)). Google: as in state 2 (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors))"
+        ],
+        [
+          "8. Waiting for approval (Ask to Buy, a pending payment)",
+          "The notice `Waiting for approval. The pack arrives when the purchase is approved.` Where the store's record lets the game read that a purchase waits, the action place reads `Pending` and cannot be pressed",
+          "Grants nothing. Listens for changes from launch on. The approval arrives while the game runs or at a later launch, and then the pack is granted with the notice of state 5",
+          "Apple: `The purchase is pending, and requires action from the customer.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult.pending](https://developer.apple.com/documentation/storekit/product/purchaseresult/pending)); `If a pending purchase succeeds, StoreKit delivers the resulting Transaction in the transaction updates.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult.pending](https://developer.apple.com/documentation/storekit/product/purchaseresult/pending)); `Create a Task to iterate through the transactions from the listener as soon as your app launches.` (STATED, read by me, [Apple Developer Documentation: updates](https://developer.apple.com/documentation/storekit/transaction/updates)). Google: `Your app must enable and support pending transactions for one-time products.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate)); `If the purchase is in PENDING state, your app should notify the user that they still need to complete actions to complete the purchase before entitlement is granted.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+        ],
+        [
+          "9. Already owned by the account",
+          "The page reads `Owned`",
+          "Reads what the account owns at launch and at every return to the game, during a run too, with no press",
+          "Apple's list of what is owned holds `A transaction for each non-consumable Apple In-App Purchase` (STATED, read by me, [Apple Developer Documentation: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements)). Google: `Your app should also call queryPurchasesAsync() in your app's onResume() method to handle purchases that have transitioned to the PURCHASED state while your app was not running.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+        ],
+        [
+          "10. Refunded or revoked",
+          "One notice: `{pack} is no longer owned and was removed.` The pack's things leave. What was worn falls back to the base thing",
+          "Takes the pack out of the owned set at the next read",
+          "Apple: `Products that the App Store has refunded or revoked don’t appear in the current entitlements.` (STATED, read by me, [Apple Developer Documentation: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements)). Google tells of a refund through a tool for a server (STATED, read by me, [Android Developers: One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)). With no server it is UNKNOWN whether a refunded pack leaves what Google returns (UNKNOWN, looked on [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time))"
+        ],
+        [
+          "11. A new phone or a reinstall",
+          "As state 9",
+          "As state 9",
+          "Apple: `When users reinstall your app or download it on a new device, the app automatically has all transactions available to it upon initial launch.` (STATED, read by me, [Apple Developer Documentation: sync()](https://developer.apple.com/documentation/storekit/appstore/sync())). Google: as state 9, and `you must call BillingClient.queryPurchasesAsync() to ensure your app processes all purchases.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+        ],
+        [
+          "12. No network",
+          "What the last read showed as owned still reads `Owned`, and its things are there",
+          "Keeps the last owned set that was read on the phone, and uses it",
+          "UNKNOWN: not on the pages read, for either store (`PACKS-STORE-RULES.md`, the table of states)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "6. The twelve states"
+      ]
+    },
+    {
+      "header": [
+        "Adapter",
+        "When",
+        "What it does"
+      ],
+      "id": "L220",
+      "rows": [
+        [
+          "none",
+          "`packs` off",
+          "Answers that no store is there. It is the only one in the showcase build and in every store version before the first pack"
+        ],
+        [
+          "test",
+          "`packs` on, in the browser, for the proof build and the tests",
+          "Plays scripted outcomes for every state of section 6. It loads the sample list"
+        ],
+        [
+          "store",
+          "`packs` on, in the store build",
+          "The plugin of section 11"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "10. The seam"
+      ]
+    },
+    {
+      "header": [
+        "Field",
+        "What it is",
+        "Its limit",
+        "Where the limit comes from"
+      ],
+      "id": "L228",
+      "rows": [
+        [
+          "id",
+          "The pack's own id in the game",
+          "none set by the ruling",
+          "P2C-184 (j)"
+        ],
+        [
+          "Apple's product id",
+          "The id of the product in App Store Connect",
+          "Letters, numbers, hyphens, periods and underscores, up to 100 characters. It cannot be edited afterwards",
+          "STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information); STATED, read by me, [Apple, App Store Connect Help: View and edit In-App Purchase information](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/view-and-edit-in-app-purchase-information)"
+        ],
+        [
+          "Google's product id",
+          "The id of the product in Play Console",
+          "It starts with a number or a lowercase letter and holds numbers, lowercase letters, underscores and periods. It cannot be changed or used again",
+          "STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en); STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)"
+        ],
+        [
+          "name",
+          "The pack's name. It is also the name typed into both consoles",
+          "2 to 25 characters",
+          "Apple's display name is 2 to 30 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). Google allows 55 and advises 25 (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+        ],
+        [
+          "line",
+          "The pack's one line. It is also the description typed into both consoles",
+          "45 characters at most",
+          "Apple's description (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). Google allows 200 (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+        ],
+        [
+          "picture",
+          "One painting",
+          "16 by 9, at 2560 by 1440 px or more, with no word and no number in it",
+          "P2C-185 (a)"
+        ],
+        [
+          "what it gives",
+          "Catalogue ids",
+          "none set by the ruling",
+          "P2C-184 (j)"
+        ],
+        [
+          "order",
+          "The pack's place in the list",
+          "The newest first (section 4). It is turned in this file, without code",
+          "P2C-185 (d)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "10. The seam"
+      ]
+    },
+    {
+      "header": [
+        "Sample",
+        "Its line",
+        "What it gives",
+        "Price string",
+        "Owned",
+        "What it tries"
+      ],
+      "id": "L247",
+      "rows": [
+        [
+          "`Sample Pack A`",
+          "`Sample only. Not a real pack.`",
+          "Six things, one of each kind the Store sells",
+          "`$0.00`",
+          "no",
+          "The plain case"
+        ],
+        [
+          "`Sample Pack B`",
+          "`Sample only. Not a real pack.`",
+          "Two things",
+          "none shown",
+          "yes",
+          "The owned case"
+        ],
+        [
+          "`Sample pack of 25 letters`",
+          "`Sample line at the longest a line may be: 45.`",
+          "Twelve things, two of each kind",
+          "`Rp 249.000,00`",
+          "no",
+          "The longest name, the longest line, a long price and a list that scrolls"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "10. The seam"
+      ]
+    },
+    {
+      "header": [
+        "",
+        "RevenueCat `@revenuecat/purchases-capacitor`",
+        "`cordova-plugin-purchase`",
+        "Capgo `@capgo/native-purchases`"
+      ],
+      "id": "L287",
+      "rows": [
+        [
+          "Capacitor today",
+          "8.0.0 and up declared; 9 not named (MEASURED by me, [npm registry: @revenuecat/purchases-capacitor](https://registry.npmjs.org/@revenuecat/purchases-capacitor); MEASURED by me, [Package.swift in @revenuecat/purchases-capacitor 15.0.0](https://unpkg.com/@revenuecat/purchases-capacitor@15.0.0/Package.swift))",
+          "6, 7 and 8; not 9 (MEASURED by me, [npm registry: capacitor-plugin-cdv-purchase](https://registry.npmjs.org/capacitor-plugin-cdv-purchase))",
+          "9, since Dec 1, 2026 (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+        ],
+        [
+          "StoreKit 2",
+          "Yes, by default (STATED, [CHANGELOG of RevenueCat/purchases-capacitor on GitHub](https://github.com/RevenueCat/purchases-capacitor/blob/main/CHANGELOG.md))",
+          "StoreKit 1 unless a second plugin is added (STATED, read by me, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
+          "Yes (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+        ],
+        [
+          "Play Billing Library",
+          "9.1.0 (STATED, [CHANGELOG of RevenueCat/purchases-capacitor on GitHub](https://github.com/RevenueCat/purchases-capacitor/blob/main/CHANGELOG.md))",
+          "9.0.0 (MEASURED by `ads_and_purchases_researcher`, [plugin.xml in cordova-plugin-purchase 13.20.0](https://unpkg.com/cordova-plugin-purchase@13.20.0/plugin.xml))",
+          "9.1.0 (MEASURED by me, [android/build.gradle in @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/android/build.gradle))"
+        ],
+        [
+          "Pending and Ask to Buy",
+          "An error with advice for the player (STATED, read by me, [RevenueCat docs: Error Handling](https://www.revenuecat.com/docs/test-and-launch/errors))",
+          "UNKNOWN (looked on [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
+          "Named codes on Android (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+        ],
+        [
+          "Restore",
+          "A call for the button and a silent call (STATED, read by me, [RevenueCat docs: Restoring Purchases](https://www.revenuecat.com/docs/getting-started/restoring-purchases))",
+          "Yes (STATED, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
+          "Yes (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+        ],
+        [
+          "Owned when offline",
+          "Kept on the phone (STATED, read by me, [RevenueCat docs: Getting Subscription Status](https://www.revenuecat.com/docs/customers/customer-info))",
+          "By checking receipts with a server (STATED, read by me, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
+          "UNKNOWN (looked on [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+        ],
+        [
+          "Price",
+          "Free up to a line of income (STATED, read by me, [RevenueCat, Pricing](https://www.revenuecat.com/pricing))",
+          "Free, MIT licence (MEASURED by `ads_and_purchases_researcher`, [npm registry: cordova-plugin-purchase](https://registry.npmjs.org/cordova-plugin-purchase))",
+          "Free, MPL-2.0 licence (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+        ],
+        [
+          "Data and the stores' privacy forms",
+          "Purchase history goes to RevenueCat; a line on both forms (STATED, read by me, [RevenueCat docs: Apple App Privacy](https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy); STATED, read by me, [RevenueCat docs: Google Play's Data Safety](https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety))",
+          "UNKNOWN (looked on [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
+          "UNKNOWN (looked on [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+        ],
+        [
+          "Newest release",
+          "15.0.0 on Nov 26, 2026 (MEASURED by me, [npm registry: @revenuecat/purchases-capacitor](https://registry.npmjs.org/@revenuecat/purchases-capacitor))",
+          "13.20.0 on Oct 27, 2026 (MEASURED by `ads_and_purchases_researcher`, [npm registry: cordova-plugin-purchase](https://registry.npmjs.org/cordova-plugin-purchase))",
+          "9.0.0 on Dec 1, 2026 (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+        ],
+        [
+          "Downloads from npm, week of Nov 24 to 30, 2026",
+          "390,343 (MEASURED by me, [npm downloads: @revenuecat/purchases-capacitor](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/@revenuecat/purchases-capacitor))",
+          "64,925 (MEASURED by me, [npm downloads: cordova-plugin-purchase](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/cordova-plugin-purchase))",
+          "138,520 (MEASURED by me, [npm downloads: @capgo/native-purchases](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/@capgo/native-purchases))"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "11. The plugin"
+      ]
+    },
+    {
+      "header": [
+        "Test",
+        "What it proves"
+      ],
+      "id": "L326",
+      "rows": [
+        [
+          "`packs_off_build_holds_no_purchase_code`",
+          "Section 2: a build with `packs` off holds no door, no Settings row and no purchase code"
+        ],
+        [
+          "`packs_door_is_plain`",
+          "Section 3: the door is the fourth `dock` door, is not gold, never has the first focus and wears no mark"
+        ],
+        [
+          "`packs_nothing_opens_unasked`",
+          "Section 3: at launch, after a run and inside a run nothing about packs opens without a press on the door"
+        ],
+        [
+          "`packs_card_opens_page_only`",
+          "Section 4: a press on a card opens the pack's page and starts no purchase"
+        ],
+        [
+          "`packs_price_is_the_stores_string`",
+          "Sections 4 and 5: the price shown is the string the adapter returned, unchanged, and `$0.00` and `Rp 249.000,00` show whole"
+        ],
+        [
+          "`packs_page_first_focus_is_the_frame`",
+          "Section 5: with keys or a controller the first focus on a pack's page stands on the pack's frame and never on a price button; a press carried over from the page before starts no purchase"
+        ],
+        [
+          "`packs_state_01_price_not_read`",
+          "State 1"
+        ],
+        [
+          "`packs_state_02_store_unreachable`",
+          "State 2, with the cards, pictures and contents still shown and an owned pack still `Owned`"
+        ],
+        [
+          "`packs_state_03_purchases_off`",
+          "State 3"
+        ],
+        [
+          "`packs_state_04_pressed`",
+          "State 4: one purchase is started, and no prompt of the game's own is shown"
+        ],
+        [
+          "`packs_state_05_bought`",
+          "State 5: granted, then finished or acknowledged; `{pack} added.`; the things can be worn with no restart"
+        ],
+        [
+          "`packs_state_06_cancelled`",
+          "State 6: the price again and no message"
+        ],
+        [
+          "`packs_state_07_failed`",
+          "State 7: `Purchase not completed.` and nothing granted"
+        ],
+        [
+          "`packs_state_08_waiting`",
+          "State 8: nothing granted while it waits; granted with the notice of state 5 when the approval comes, while the game runs and at a later launch"
+        ],
+        [
+          "`packs_state_09_already_owned`",
+          "State 9: `Owned` at launch and at every return to the game, with no press"
+        ],
+        [
+          "`packs_state_10_refunded`",
+          "State 10: the pack and its things leave, what was worn falls back, one notice"
+        ],
+        [
+          "`packs_state_11_new_phone`",
+          "State 11: with an empty phone and an account that owns a pack, the page reads `Owned` with no press"
+        ],
+        [
+          "`packs_state_12_no_network`",
+          "State 12: with no network the last owned set holds"
+        ],
+        [
+          "`packs_run_in_flight_keeps_its_owned_set`",
+          "P2C-189 (c), both ways. First: a pack becomes owned while a run is in flight. The run goes on with what it began with, no notice stands over the run or over a pause, the menus show the pack at once after the run, the notice stands on the first menu screen after the run, and the next run has the pack's things. Second: a pack is taken away while a run is in flight. The run keeps what it began with to its end, the notice of state 10 stands on the first menu screen after the run, and the next run wears the base thing"
+        ],
+        [
+          "`packs_paid_is_never_shown_as_not_bought`",
+          "The fault the baselines share. The adapter records a purchase as paid, and the game is closed before the grant. At the next launch, with no press, the pack reads `Owned` and its things are there. The price button is never shown for a pack the store's record holds as owned"
+        ],
+        [
+          "`packs_restore_only_on_press`",
+          "Section 7: the restore call is made only by a press on one of the two controls"
+        ],
+        [
+          "`packs_restore_three_answers`",
+          "Section 7: each of the three answers shows in its case, at the list's foot and in the tooltip over the Settings row"
+        ],
+        [
+          "`packs_controls_dimmed_where_ruled`",
+          "Sections 3 and 7: the Settings row is dimmed while a restore runs and takes no second press; it is dimmed when Settings is opened from Pause and in the read-only second tab; the door is disabled in the read-only second tab"
+        ],
+        [
+          "`packs_things_only_on_pack_pages_until_owned`",
+          "Section 8: a thing of a pack that is not owned shows nowhere but on the pack pages, and the Store never sells it"
+        ],
+        [
+          "`packs_base_counts_ignore_pack_things`",
+          "Section 8: no count, total, achievement or lock of the base game changes with a pack owned or not"
+        ],
+        [
+          "`packs_owned_is_not_in_the_save`",
+          "Section 9: neither the save nor the export code holds what is owned"
+        ],
+        [
+          "`packs_worn_thing_falls_back`",
+          "Section 9: a save that names a pack thing as worn wears the base thing where the pack is not owned, and keeps the choice"
+        ],
+        [
+          "`packs_list_file_limits`",
+          "Section 10: the build fails on a name outside 2 to 25 characters, a line over 45 characters, a product id outside a store's characters or a catalogue id that does not exist"
+        ],
+        [
+          "`packs_sample_list_only_with_test_adapter`",
+          "Section 10: no build with the store adapter holds the sample list"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "12. The proof build and the tests"
+      ]
+    },
+    {
+      "header": [
+        "Key",
+        "Words",
+        "Where"
+      ],
+      "id": "L364",
+      "rows": [
+        [
+          "`menu.main.packs`",
+          "`PACKS`",
+          "The door on Main"
+        ],
+        [
+          "`menu.packs.title`",
+          "`PACKS`",
+          "The list's title"
+        ],
+        [
+          "`menu.packs.contents`",
+          "`IN THIS PACK`",
+          "A pack's page"
+        ],
+        [
+          "`menu.packs.kind_weapon`",
+          "`WEAPON`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.kind_armour`",
+          "`ARMOUR`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.kind_dye`",
+          "`DYE`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.kind_banner`",
+          "`BANNER`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.kind_card_frame`",
+          "`CARD FRAME`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.kind_horse_cloth`",
+          "`HORSE CLOTH`",
+          "A tile on a pack's page"
+        ],
+        [
+          "`menu.packs.owned`",
+          "`Owned`",
+          "The price's place and the action place"
+        ],
+        [
+          "`menu.packs.pending`",
+          "`Pending`",
+          "The action place, state 8"
+        ],
+        [
+          "`menu.packs.unreachable`",
+          "`Cannot reach the store.`",
+          "State 2"
+        ],
+        [
+          "`menu.packs.try_again`",
+          "`TRY AGAIN`",
+          "State 2"
+        ],
+        [
+          "`menu.packs.payments_off`",
+          "`Purchases are turned off on this device.`",
+          "State 3"
+        ],
+        [
+          "`menu.packs.failed`",
+          "`Purchase not completed.`",
+          "State 7"
+        ],
+        [
+          "`menu.packs.waiting`",
+          "`Waiting for approval. The pack arrives when the purchase is approved.`",
+          "State 8"
+        ],
+        [
+          "`menu.packs.added`",
+          "`{pack} added.`",
+          "State 5"
+        ],
+        [
+          "`menu.packs.removed`",
+          "`{pack} is no longer owned and was removed.`",
+          "State 10"
+        ],
+        [
+          "`menu.packs.restore`",
+          "`RESTORE PURCHASES`",
+          "The list's foot"
+        ],
+        [
+          "`menu.settings.restore`",
+          "`RESTORE PURCHASES`",
+          "The Settings row (in capitals by P2C-187 a)"
+        ],
+        [
+          "`menu.packs.restored`",
+          "`Purchases restored.`",
+          "Restore"
+        ],
+        [
+          "`menu.packs.restore_none`",
+          "`Nothing to restore.`",
+          "Restore"
+        ],
+        [
+          "`menu.packs.restore_failed`",
+          "`Could not restore. Try again.`",
+          "Restore"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "13. The words, and the lawyer's question"
+      ]
+    },
+    {
+      "header": [
+        "What",
+        "Whose",
+        "Where it stands now"
+      ],
+      "id": "L416",
+      "rows": [
+        [
+          "The order of the plugins: the direct one first, RevenueCat as the stand-in",
+          "Decided for him by Project Planner; his to turn",
+          "Section 11"
+        ],
+        [
+          "Version 1.0 without purchases, the pages going on with the first pack",
+          "Decided for him (S7); his to turn",
+          "Section 2"
+        ],
+        [
+          "Nothing inside the game makes a new pack known",
+          "Decided for him; his to turn",
+          "Section 3"
+        ],
+        [
+          "At the first pack: Family Sharing for a pack; the prices; the lawyer's answer on the words",
+          "His alone",
+          "`STORES.md` section 13; section 13 of this file"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "15. What stays open, and whose it is"
+      ]
+    },
+    {
+      "header": [
+        "What",
+        "Who",
+        "Row"
+      ],
+      "id": "L427",
+      "rows": [
+        [
+          "The layouts of the list, a pack's page and their states, on the four shapes at the three Text sizes",
+          "`packs_layout_writer`",
+          "LR517"
+        ],
+        [
+          "Main with four doors (P2C-189 a)",
+          "The Title writer",
+          "LR500"
+        ],
+        [
+          "The note on the read-only second tab",
+          "`run_rows_writer`",
+          "LR410"
+        ],
+        [
+          "The Settings row `RESTORE PURCHASES`, in its place after `DELETE SAVE` (P2C-189 b)",
+          "The Settings writer",
+          "LR508"
+        ],
+        [
+          "The twenty-three keys in `GAME-PLAN-text.md`",
+          "The text tools builder",
+          "LR516"
+        ],
+        [
+          "The pictures and the door's icon `icon.packs`",
+          "The reference chat",
+          "LR516, LR517"
+        ],
+        [
+          "The ruling itself as a row, and what of LR513 it changes",
+          "`run_rows_writer`",
+          "LR516"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the pack pages",
+        "15. What stays open, and whose it is"
+      ]
+    }
+  ]
+}

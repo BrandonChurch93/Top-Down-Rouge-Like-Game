@@ -1,0 +1,26 @@
+{
+  "icons": {
+    "file": "research/round7/compose/icons.json",
+    "sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
+  },
+  "kit_parts": {
+    "file": "references/kit/kit_parts.json",
+    "sha256": "5b5624256aa89f664bca30c634319d3e392982f99859668370cf9b70ec602933"
+  },
+  "rules": {
+    "file": "research/round7/compose/rules.json",
+    "sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb"
+  },
+  "screens_menus": {
+    "file": "research/round7/compose/list/screens_menus.json",
+    "sha256": "ad621f3c935d20f89d2b4c64692d4d599b8fb66128b3c974876788c271ed412f"
+  },
+  "screens_run": {
+    "file": "research/round7/compose/list/screens_run.json",
+    "sha256": "f707761ef27b38d16d1d3714e0b0965ee6e04bee35e8911af308747e0831ecb6"
+  },
+  "styles": {
+    "file": "research/round7/compose/styles.json",
+    "sha256": "2bbf61356450cb7e4198609d829deead06c0f0fdbe65e9725a0cfe60a61fb851"
+  }
+}

@@ -1,0 +1,479 @@
+{
+  "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L48",
+      "rows": [
+        [
+          "Breaker Charge",
+          "B1",
+          "4: it swings the column down level, capital forward; lowers its blank face behind the capital; its back foot grinds on the marble, sparks of gold; seams blaze, body set (held as the lane fills)",
+          "2: travel, a heavy stiff-legged run, the capital levelled; impact pose, the capital at the lane's leading 1 L as the damage starts",
+          "3: it slides to a stop on its heels; grounds the capital; turns as one block to the rider. A run into the ring of light takes the kit's Wall Stun (`breaker.wall_stun_s`), poses: the capital rings off the light, gold sparks; it stands rigid, seams flickering; it shakes its helm",
+          "Charge lane FX6-2 and FX6-3 from its front edge",
+          "none"
+        ],
+        [
+          "Overhead Smash",
+          "B2",
+          "3: both hands slide to the column's base; the column rises overhead, capital high, body arched; held at the top, seams blazing",
+          "1: the capital crashes down as the ring's damage starts; the top drum cracks off and rolls out (signature)",
+          "3: capital stuck, it heaves; it braces a foot on the shaft; the column comes free, one drum shorter. Open as the kit's stuck window (`open_bonus_boss`)",
+          "Landing ring FX6-7 centred ahead of it",
+          "none"
+        ],
+        [
+          "Quake Stomp (Four Gaps)",
+          "B3",
+          "3: it raises the column upright, capital to the sky; lifts the right foot high; held on one leg, the floor's stars glowing brighter",
+          "1: the foot falls and the band starts at 1 L",
+          "3: both feet down; it lowers the column; turns to the rider",
+          "Shockwave ring FX6-8 with four gaps of 40 degrees, one on each compass point from its feet (a gap is 2.1 L wide from 3.07 L from its feet, `LR471 (9) point 5`), lined up with the floor's stars",
+          "`breaker.quake.gaps` = four, 40 degrees each, on the compass points (replaces the one turning gap). LR29: a place in a gap at least `boss_safe_gap_L` wide must be reachable in the tell less 0.3 s (no credit for the band's travel); if none is, the kit swaps in B1"
+        ],
+        [
+          "Twin Charge (stronger form)",
+          "B4",
+          "4 for the first lane: both columns swung level, one under each arm; face lowered; foot grinds; set (held). 4 for the second lane: it plants at the end of the first run; turns as one block, grinding; levels both capitals down the new lane; set (held)",
+          "2 per run: travel, the run with both capitals forward; impact, the leading 1 L",
+          "3 after the second run: as B1, or Wall Stun",
+          "Two Charge lanes, the second drawn only when the first run ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Gold-Seam Titan (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L76",
+      "rows": [
+        [
+          "Fan of Bearings (Fan Volley)",
+          "M1",
+          "3: the sceptre rises level at the rider; five halo blades light in a half circle; held, the slit and the five blades blazing",
+          "1: five rays leave the sceptre together, the vestments flaring back",
+          "3: sceptre lowered; a glide back; the halo clicks round",
+          "Five Bolt lines FX6-1 from the sceptre on five compass bearings 45 degrees apart, centred on the bearing nearest the rider (signature rule)",
+          "`marksman.fan.angle_deg` = 180 (five lines on bearings 45 degrees apart, not 40 degrees)"
+        ],
+        [
+          "Bearing Shots (Tracking Burst)",
+          "M2",
+          "3 for each line: the halo clicks to the bearing; the sceptre swings to it; held as that line fills",
+          "1 per ray: a short flash at the sceptre",
+          "3: as M1",
+          "Three single Bolt lines, each on the compass bearing nearest the rider when it appears, locked in world space",
+          "`marksman.burst.aim` = nearest compass bearing"
+        ],
+        [
+          "Fall Back",
+          "M3",
+          "3: it drives the sceptre's foot into the floor; a disc of light spreads under it; held, crouched, slit on the rider",
+          "1: travel, it is flung back 3 L in a streak of light; the rings go live as it leaves",
+          "3: lands upright; sceptre up; halo turns",
+          "Four Landing rings starting at its feet, 1.4 L apart toward the rider (kit), then the striped patch, drawn as scattered gold sparks",
+          "none"
+        ],
+        [
+          "Bolt Wall (stronger form)",
+          "M4",
+          "4: both halos turn, one each way; the sceptre rises high; ten blades across both halos light; held, the halos spinning against each other",
+          "1: ten rays leave together, the recoil pushing it back",
+          "3: it sways back; the sceptre droops; the halos slow. Open (`open_bonus_boss`)",
+          "Ten Bolt lines in the kit's M4 fan from the sceptre (12 slots over 120 degrees, two neighbouring slots left empty as the one gap, `LR471 (4)`); this fan is the kit's and is not held to the bearings",
+          "none"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Arbiter of Rays (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L104",
+      "rows": [
+        [
+          "Coal Cast (Keg Lob)",
+          "Bo1",
+          "3 per throw: the censer swings back behind him; swings forward to the top of its arc, a coal leaving a hole; his free arm points at the ring (held as that ring starts)",
+          "1 per coal: the coal bursts in its ring as the damage starts",
+          "3: the censer swings back into its pendulum; he lowers his arm; bows his head",
+          "Three Landing rings FX6-6 and FX6-7, one per throw",
+          "none"
+        ],
+        [
+          "Censer Bowl (Fuse Roll)",
+          "Bo2",
+          "3: he lets out the chain; crouches and swings the censer low along the floor; held, the censer at the end of its backswing",
+          "2: travel, the censer bowling along the lane on its chain, sparks trailing; impact, it bursts in the end ring as the damage starts",
+          "3, the haul-back (signature): the lane refills from its end back toward him; he wraps the chain round his forearm; held, leaning back, the chain taut across the floor. Then the haul: travel pose, the censer dragged back along the lane",
+          "Charge lane and end Landing ring; then the same lane refills back toward him for the haul-back, and the chain lies along its middle as a thin dark line, not the danger colour",
+          "`bombardier.fuse_roll.return_leg` = haul-back, tell `chainbearer.haul_tell_s` = 0.9 s (refill from the end), censer at Run, leading edge Hit"
+        ],
+        [
+          "Lattice (Powder Ring)",
+          "Bo3",
+          "6: he lifts the censer high; swings it north and a coal drops; east; south; west; he draws the chain in and kneels under the censer; held, hood bowed, eyes shut",
+          "1: all four bursts together as the damage starts; he kneels safe in the middle",
+          "3: straight into the opening pose: he coughs smoke, shakes the hood, sits",
+          "Four Landing rings in the kit's plus shape, turned to the compass points",
+          "`bombardier.powder_ring.orientation` = compass (north, east, south, west, not his facing)"
+        ],
+        [
+          "Great Censer (stronger form)",
+          "Bo4",
+          "7: he unhooks the second censer from his belt; sets it on the floor; strikes it with his chain hand; its first star hole lights; he turns to go; processing away at Run; looks back from inside the hood (held as the last hole lights)",
+          "1: the great censer bursts as the damage starts",
+          "3: wherever he stands, into the opening pose; if he is in his own blast, the kit's self-blast stun first",
+          "One large Landing ring with three star-hole marks lighting in turn",
+          "none"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Smoke-Chain Bearer (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L133",
+      "rows": [
+        [
+          "Clockwise Dive (Swoop)",
+          "S1",
+          "4: the upper wings rise for the climb; it climbs out of view, shadow shrinking; the shadow slides to the start of the diameter the watch hand shows; shadow small and still, a chime ringing (held)",
+          "2: travel, the dive with all six wings swept back, the head clutched to its chest; impact pose, the leading 1.8 L (the kit's S1 edge) as the damage starts",
+          "3: the perch 1 L inside the far wall: lands on its point; wings half folded; head bowed. Open (the kit's perch, `open_bonus_boss`)",
+          "Stampede lane FX6-4 and FX6-5 along a diameter of the ring, wall to wall, with an edge marker if its start is off screen",
+          "`skylord.swoop.aim` = the next clockwise diameter (`seraph.dive_step_deg` = 45), not through the rider"
+        ],
+        [
+          "Head Drop (Block Drop)",
+          "S2",
+          "3: it flies over the rider; hovers, wings beating hard; lifts the statue head high in both arms (held)",
+          "1: release, the head landing in its ring as the damage starts",
+          "3, during the loop's rest: it circles once over the head; drops low; reaches down to lift it (signature)",
+          "Landing ring FX6-6 with the head's shadow growing inside it",
+          "none"
+        ],
+        [
+          "Rookery Call",
+          "S3",
+          "3: it lands on its point; all six wings flung wide; the halo blazes behind the blindfold (held)",
+          "1: a tolling bell note as the band's damage starts; the knight is not moved (LR69)",
+          "3: the wings fold in turn; it rises; it takes off",
+          "Shockwave ring from its body; dashed grey entry marks for the Winged Sentinels",
+          "none"
+        ],
+        [
+          "Cross Dive (stronger form)",
+          "S4",
+          "4 for the first lane, as S1; 4 for the second: it banks out of view at the end of the first lane; the shadow wheels round a quarter turn; the shadow slides to the second diameter's start; still (held)",
+          "2 per dive, as S1",
+          "3: the perch after the second dive",
+          "Two Stampede lanes on diameters 90 degrees apart, both outlined from the first frame, the second filling only after the first dive ends",
+          "`skylord.cross.aim` = the next clockwise diameter and the one 90 degrees on"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Seraph of the Long Watch (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L162",
+      "rows": [
+        [
+          "Call to Arms",
+          "W1",
+          "3: it plants the standard with a ring of struck bronze; lifts the mace to the astrolabe; held, the rings flashing in turn",
+          "1: the mace points at a mark as the first guard steps in (no damage)",
+          "3: lowers the mace; points it at the rider; steps back into the square",
+          "Dashed grey entry marks at four points of the ring",
+          "none"
+        ],
+        [
+          "Rallying Roar",
+          "W2",
+          "3: it raises the standard; the rings spin fast; held, the brow sunburst blazing",
+          "1: a deep bell note as the gust starts (it never hurts the knight)",
+          "3: standard lowered; the rings slow; it turns to the rider",
+          "Neutral gust from the banner: separated thin pale puffs of pale stone dust, with no ring line, no band edge, no fill, no glow on the floor, never the danger colour; pale gold rim glow on the guards",
+          "none"
+        ],
+        [
+          "Mace Reave (Scimitar Reave)",
+          "W3",
+          "3: it draws the mace back across its body; crouches behind the standard; held, the mace head glinting",
+          "1: the mace sweeps across the cone as the damage starts",
+          "3: mace low; straightens; steps back toward the standard",
+          "Cone in front of it",
+          "none"
+        ],
+        [
+          "Muster Line (stronger form)",
+          "W4",
+          "4: it raises the standard; the fourth ring unfolds round the other three; the standard swings down along the lane; held pointing, six bell strokes",
+          "1: the point as the spectral row of marble guards starts to march",
+          "3: lowers the standard; plants it; the rings slow",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`, `LR471 (5)`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Hierarch of the Host (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L190",
+      "rows": [
+        [
+          "Nail Spill (Caltrop Spill)",
+          "R1",
+          "3: the driver reaches back to a gold casket on the car's side; tips it; holds it tipped (held as the rings fill)",
+          "1: gilt nails pour out as the patch's damage starts",
+          "3: rights the casket; faces ahead; shakes the reins",
+          "Five Landing rings behind it, then the striped patch, drawn as gilt nails",
+          "none"
+        ],
+        [
+          "Dart Throw (Knife Flick)",
+          "R2",
+          "3: the driver twists round; three gilt darts fanned in its hand; arm cocked (held)",
+          "1: the throw as the darts fly",
+          "3: turns forward; takes the reins; leans",
+          "Three Bolt lines backward",
+          "none"
+        ],
+        [
+          "Leap the Rail (Wheel and Gore)",
+          "R3",
+          "3: the horse rears on the rail; wheels round off it, wings opening; head down, wings swept forward (held)",
+          "2: travel, the charge off the rail, wings beating; impact pose, the horse's chest and forelegs at the lane's leading edge",
+          "3: into the opening pose, then it rolls back to the nearest rail at Walk",
+          "Charge lane from the horse toward the rider",
+          "none"
+        ],
+        [
+          "Coffer Flare (stronger form)",
+          "R4",
+          "3: the chest's lid lifts behind the driver; light pours from the gap; the lid stands open, blazing (held)",
+          "1: the flare of light through the cone as the damage starts",
+          "3: the lid slams shut; coins spill; the chariot runs on",
+          "Cone behind the chariot",
+          "`runner.fishtail.source` = chest light (a chariot on a rail cannot slew; same cone, tell and class)"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Treasury Chariot (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L253",
+      "rows": [
+        [
+          "Gold-Seam Titan, plain and stronger",
+          "Reference body with the drum column; stronger form with the second column and cracked halo",
+          "To be drawn"
+        ],
+        [
+          "Arbiter of Rays, plain and stronger",
+          "Reference body; stronger form with the counter-turning second halo",
+          "To be drawn"
+        ],
+        [
+          "Smoke-Chain Bearer, plain and stronger",
+          "Reference body with censer and chain; stronger form with the second, white-gold censer",
+          "To be drawn"
+        ],
+        [
+          "Seraph of the Long Watch, plain and stronger",
+          "Reference body with six wings and the statue head; stronger form with eight wings and lit halo",
+          "To be drawn"
+        ],
+        [
+          "Hierarch of the Host, plain and stronger",
+          "Reference body with the three-ring astrolabe; stronger form with the fourth ring",
+          "To be drawn"
+        ],
+        [
+          "Treasury Chariot, plain and stronger",
+          "Reference body with winged horse, driver and iron-bound treasury chest; stronger form with two horses and the chest open a crack",
+          "To be drawn"
+        ],
+        [
+          "Three giants",
+          "Giant Marble Acolyte, Giant Brazen Eye-Wheel, Giant Dawn Lancer",
+          "To be drawn"
+        ],
+        [
+          "Each boss and giant",
+          "Key-pose sheet: entry, rest, opening, flinch, death, and every attack's tell, strike and recovery poses as listed above",
+          "To be drawn"
+        ],
+        [
+          "Signature poses",
+          "Titan drum stagger, Arbiter sidestep (a sideways walk with the halo grinding) and halo jam, Smoke-Chain Bearer snag, Seraph reaching, Seraph headless travel pose, Hierarch broken square, Chariot tilt, Chariot escape",
+          "To be drawn"
+        ],
+        [
+          "Props and marks",
+          "Dawn Compass floor inlay; loose drum, its neutral roll line, and its break into gold dust; four-gap Quake band; compass bearing glints on the halo; censer chain line and haul-back refill; watch hand line; statue head on the floor, and the new head forming in the Seraph's arms from gold light; guard square posts and shield gap; astrolabe alignment; rail network and junction glint; gilt nail patch; the Arbiter's gold spark patch",
+          "To be drawn"
+        ],
+        [
+          "Arena wall",
+          "The gold floor inlay lifting into a ring of thin light, then breaking into gems",
+          "To be drawn"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Pictures this land still needs"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why it is better for the player"
+      ],
+      "id": "L269",
+      "rows": [
+        [
+          "DT0",
+          "Last land: the shortest rests, never shorter tells",
+          "Map events trigger at the same second marks every time, so they can be anticipated ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "The Chapter 200 boss loops a dash and a single long laser many times in a row in its second half and moves faster, leaving less time to react ([Mturbogamer](https://mturbogamer.com/2026/08/survivor-io-chapter-200-guide/))",
+          "Rest from `boss_rest_by_land_s`, 0.55 s in land 8 (LR64); tells and openings unchanged",
+          "The hardest fights add chains of attacks, not shorter warnings, so the end of the game rewards the reading the game has taught"
+        ],
+        [
+          "DT1",
+          "Titan: Loose Drum, with Four Gaps kept as the Quake's shape",
+          "UNKNOWN",
+          "Raging Bull: once it stops, get close for a few hits ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "`titan.drum_life_s` = 8.0, `titan.drum_roll_speed_L_s` = 3.2, `titan.drum_stagger_open_s` = 1.8",
+          "Four fixed gaps alone were a fixed-angle version of a plain move. Hades has Asterius hurt by a pillar he breaks ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); here the rider himself rolls the broken column back, a new verb at the end of the game"
+        ],
+        [
+          "DT2",
+          "Arbiter: Fixed Angles made into a play (ride the wedges)",
+          "Some enemies only move in a straight line ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Chapter 1 sends purple shooters in a cross formation ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "`arbiter.bearing_tolerance_L` = 0.45, `arbiter.realign_s` = 0.9, `arbiter.jam_open_s` = 2.0",
+          "Hades' Doomstone fires an eight-line radial pattern ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)) that the player only avoids; the Arbiter's eight bearings are on the floor, and standing between them makes the shooter move. The old cross then diagonals was dropped because the Dawn Archon owns a radial cross"
+        ],
+        [
+          "DT3",
+          "Smoke-Chain Bearer: Snag the Chain, with Lattice kept as the Powder Ring's compass shape",
+          "UNKNOWN",
+          "Bouncebloom throws three shots that spread out and bounce back ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "`chainbearer.haul_tell_s` = 0.9, `chainbearer.snag_open_s` = 2.0",
+          "A return trip that is dodged is only more to dodge. Here the return is fully warned and the rider can cancel it by crossing the chain, so courage in a marked lane is paid, and the lane is never live while he crosses"
+        ],
+        [
+          "DT4",
+          "Seraph: Keep the Head, with Clockwise kept as the dive rule",
+          "UNKNOWN",
+          "Rushgnasher throws its own head toward the player ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "`seraph.dive_step_deg` = 45, `seraph.guard_range_L` = 1.2, `seraph.reach_open_s` = 2.0",
+          "Clockwise alone only taught where not to stand. The thing the Seraph drops is something it wants back, so standing by it is the play, and the watch hand lets the rider wait there without guessing the next lane. A fallen block stopping a dive is the Keep's, so the head is never an obstacle to the dive"
+        ],
+        [
+          "DT5",
+          "Hierarch: Break the Square on the astrolabe's clock",
+          "UNKNOWN",
+          "Chapter 1 surrounds the player with enemies in a circular formation ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "`hierarch.square_L` = 3.0, `hierarch.align_every_s` = 5.0, `hierarch.inside_L` = 1.5, `hierarch.broken_open_s` = 2.0",
+          "Hades' Voidstone shields every nearby enemy until it dies ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); our shield is a shape on the floor with a visible door and a visible clock, beaten by riding, not by damage"
+        ],
+        [
+          "DT6",
+          "Chariot: Rails made into herding, and Cart Fishtail replaced by Coffer Flare",
+          "Some enemies only move in a straight line ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Mega Devourer charges from one side to the other ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "`chariot.tilt_open_s` = 2.0; `runner.fishtail.source` = chest light",
+          "Rails that only make it predictable repeat the Keep's Head Off. Here the rider steers the chariot with his position at each junction, and the reviewer's point that a chariot on a rail cannot slew is met by keeping the cone and changing its cause"
+        ],
+        [
+          "DT7",
+          "Geometric Formation carried, as the behaviours file sets it, by the Smoke-Chain Bearer's Acolytes and, under LR74, by the Giant Marble Acolyte (and its called Acolytes) and the Giant Dawn Lancer; the Lancer's Wall Breaker axis lock is an extra on top",
+          "Map events trigger at the same second marks every time ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Chapter 1 sends shooters in a cross formation ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Files of up to three under the land rule's cap and cue, release at `ColumnRelease`; grid-axis Ram for the Giant Dawn Lancer as its regular, with the Wall Breaker axis lock on top",
+          "The land rule adds reading to the busiest fights without changing a tell, and a file that cannot attack until it releases is a fair target for area weapons"
+        ]
+      ],
+      "section": [
+        "Highdawn Terrace (land 8): boss and giant body cards",
+        "Decision records"
+      ]
+    }
+  ]
+}

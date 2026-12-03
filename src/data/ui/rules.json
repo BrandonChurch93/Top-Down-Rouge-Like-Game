@@ -1,0 +1,635 @@
+{
+  "_browser_limit_s": "RULINGS-G2 G2R-2 points 8 and 9: three times the slowest good render under load, not under 120 s; one retry; then exit 2 with the layout's name. MEASURED by the tool builder on Nov 30, 2026, 4:27 PM MT: the slowest of 3511 measures files in out/ took 15.0 s (out/hud/hud_wave_upright_phone); three times that is 45 s, so the limit is 120 s for one layout.",
+  "_fixed_piece_shape_tolerance": "RULINGS-G2 G2R-2 point 3: a fixed piece is laid whole, never stretched; a layout that asks for it at another shape gets a MISS. PROPOSAL (tool builder): 'another shape' is a box whose width over height is more than 2% off the piece's.",
+  "_floating_parts": "RULINGS-G2 P2C-147 (c) (Dec 1, 2026): a piece that floats for a moment over a control (a tooltip and its pointer, a passing notice, a lesson) gives a NOTE, 'floating piece over the word of a control', with the control's name and the share of its word covered, the same for part or whole; the covered letters are left out of the contrast read. PROPOSAL (tool builder): the parts that count as floating are the ones listed here.",
+  "_halo_note": "P2-15, hud 3 (2): the letters of an outlined style (styles.json treatment with \"halo\") are read against their own outline. The outline must stand this share of the type size around the letters: the ground is read out to there and its nearest tenth counts. A working value (PROPOSAL of the compose tool builder, Dec 1, 2026): 0.06 em is 1.4 pt at 24 pt.",
+  "_icon_contrast_min": "RULINGS-G2 P2C-147 (i): a NOTE 'faint icon' where a kit icon stands under 3 to 1 against the ground under it, the figure asked of a dim control's word (\"contrast\": \"disabled\"). PROPOSAL (tool builder) for the measure: the icon's opaque pixels (its own alpha fitted to its drawn box) read in the final picture and in the same page drawn without its kit icons; the WCAG ratio of the two median luminances.",
+  "_ink_stand_in": "P2C-170 (a) and P2C-175 (c), amending P2C-147 (i): the light form of a tool icon (an icon row of parts.json with \"ink\") is the piece itself and gets no STAND-IN note. It is a STAND-IN only where another piece is owed in its place: on a layout whose \"screen_id\" is one of \"screens\" (the Upgrades and its two confirm panels, which show the same rows), until what \"until\" says. PROPOSAL of the tool builder: the tool tells the two uses apart by the layout's screen. compose.py holds the same table (INK_STAND_IN) where this key is not given.",
+  "_label_steps_note": "RULINGS-G2 G2R-13 points 14 and 17: a tab's label is the shape's \"tab_label\" size (18, 18, 26, 38) and steps down by these shares, not under the shape's \"tab_label\" min (15, 15, 18, 26: MISS). The steps are the shares at or over the min; a size between the min and the lowest step counts as the lowest step. One size for a row (MISS) and one size for a set, the tabs of one group, in every row (MISS; corrections of 10:36 PM, point 13). In a grid of rows whose columns line up, a column is as wide as its widest word asks. No test from above: a taller tab's word scales with its plate.",
+  "_line_face_note": "RULINGS-5 L16 (a): the face colour of the first and of the last line of a layered text may differ by this much of 255 in one channel (PROPOSAL; MEASURED 8 at most with each line taking the whole gradient, 56 at least the old way).",
+  "_note": "Sizes in pt (computer: px at 1 px per pt). Sources: LR223 (drawn sizes, touch rectangle, gaps), LR125 (text floor), LR-K3 / LR240 (sizes the plan did not give), LR-K4 / LR241 (design boxes, the computer at 1.40 times, capital height). Every size is tested as 'this size or more'. 'std' is the standard size; a control drawn at another size is a NOTE. RULINGS-G2 G2R-13 Part 1 with G2R-13a (Nov 30, 2026, the table as it stood at 10:40 PM MT): the heights of primary, secondary, small, tab, chip and iconbox are table 13's, per shape, tested as this size or more; \"kinds\" holds the heights of hero, hero_title, second2, dock and tool; display_face_min is no longer tested by compose.py (point 6; dk/shapes.py still reads the key). G2R-13a point 6 and the corrections' line on rows (10:41 PM MT): on the computer nothing is set under 26 px: \"text_min\", \"label_min\" and the tab label's \"min\" are 26 there.",
+  "_pair_last_word_all": "P2C-143 (s), item 100 (Dec 1, 2026): the value \"all\" pairs the last two words of every wrapped paragraph, centred or not; true is the centred paragraph only. the same test as dk.measure.pairs_last, which the lint calls (agreed with the text tools builder, 1:11 PM MT, Dec 1, 2026).",
+  "_pair_last_word_note": "RULINGS-G2 G2R-13 point 41: no last word alone on the last line of a centred paragraph. true: compose.py gives the browser the words of dk/measure.py glue_last (a no-break space in place of the last space where the last two words fit the room together), for a text that may wrap and is centred, with no icon. The measures keep the plain words. dk/measure.py's lint reads the same switch.",
+  "_pin_missing_stops": "P2C-141 (e), the lead's mail of 12:36 PM MT, Dec 1, 2026: a layout with \"over_field\": true and a top-level piece with no \"pin\" (not the backdrop, not a dim layer) is a NOTE `pin missing` until Part B has run, then a stop. false: the NOTE. true: the tool stops (exit 2). Turned by the tool builder on the lead's word.",
+  "_plate_run_note": "RULINGS-5 L16 (b): a plate shorter than its run takes the run's two ends, met at the middle; \"centre\" is the way before it (the middle of the run, which put a hard edge at each cap where the run is not plain to its ends).",
+  "_sentence_even_note": "The lead's mails of 10:39 and 10:50 PM MT, Dec 1, 2026: the text tools' even break inside a sentence that takes two lines after a sentence-end break (dk/measure.py by_sentence). Until release 6 compose.py did not read this key: dk/measure.py read it itself, from the rules.json of the tool folder (or of $DK_COMPOSE). Since release 6 (Dec 2, 2026; P2C-193 (bj) as dk/measure.py broken states it) compose.py hands the value of the rules file it is given (--rules, $DK_RULES) to dk/measure.py broken as \"even\"; the lint of dk/measure.py does the same. A rules file without the key: no even break.",
+  "_sentence_first_note": "The lead's ruling of 9:43 PM MT, Dec 1, 2026 (asked for by the text tools builder, 9:41 PM): every text that names no \"break\" breaks as \"break\": \"sentence\" does: a line ends at a sentence's end where the text keeps its count of lines (dk/measure.py broken); where no sentence end holds, the breaker's lines stand, with the pairing of the last word and the separator dot rule as before. One switch for compose.py (glue_last) and the lint of dk/measure.py. The frozen rules of the proofs (proof/rules_proof.json) do not have it. Take the key out, or set it false, and every text breaks as in release 4.",
+  "_sentence_line_more_note": "The lead's mail of 9:58 PM MT, Dec 1, 2026: a text that carries the \"break\" key \"sentence\" may take one line more at a sentence's end, up to its own \"lines\", where the breaker's lines would part a sentence's first word from the rest (dk/measure.py by_sentence and line_cap). A text that is \"sentence\" by \"sentence_first\" alone keeps its count of lines. One switch for compose.py (glue_last), the lint of dk/measure.py and the library's count of lines. The frozen rules of the proofs do not have it.",
+  "_separator_dot_rule_note": "RULINGS-G2 P2C-61 (g) (4:11 AM MT, Dec 1, 2026): for every string, a line never begins or ends with the separator dot (U+2022 or U+00B7 with a space each side); where the wrap falls at it the dot is not drawn. true: compose.py gives the browser the words of dk/measure.py broken (how None where the layout names no \"break\") for every text that may wrap, whose room is known and that holds the sign; a line feed stands where the dot gave way. The measures keep the whole words; a note `separator dot not drawn` names the element. dk/measure.py's wrap, lines, fit and the lint count the same lines. false or not there: the dot is drawn where the browser leaves it (the proofs' frozen rules).",
+  "_tab_label_inset_note": "RULINGS-G2 G2R-13 point 17 (amends RULINGS-5 L15 (1)): a tab's label keeps at least S.pad_s from its plate's left and right edges (MISS under it): 8 pt; on the computer the shape's own \"tab_label_inset\" (11 px). A tab with no \"pad\" gets this as its room. dk/measure.py reads this key.",
+  "_tab_label_room_note": "RULINGS-3 F2 with G2R-13 point 17: the full side room of a tab's label. The test 'tab widths in one row' asks equal widths only where every label fits with this beside it (on the computer times the shape's scale). PROPOSAL of the tool builder: the test is as it was before G2R-13.",
+  "_text_grow_max_note": "RULINGS-G2 G2R-13 point 11: a text that grows with the Text size gains its own 25% and 50%, but never more pt (computer px) than this, per shape, at each entry of \"text_scales\" after the first: what `body` gains there. Drawn size = size + min(size x (Text size - 1), cap). Read by compose.py (size_at) and by dk/measure.py (grow_cap, size_at): one number for both. The computer's 7.5 and 15 px: corrections, third list, point 17 (b) (11:23 PM MT, Nov 30, 2026): `body` is 30 px there since G2R-13a.",
+  "_window_rule": "The window view (compose.py --window; P2C-141 (b) to (d), P2C-151). own_margin: each touch family's own margins in pt at the reference, as top, bottom, left, right (STATED P2C-141 (b)). reference_insets: the system insets of each family's reference window, as top, bottom, left, right (STATED proof/touch_p2c141.py REF, the mock maker's script: the phones as the researcher's list gives the iPhone 16; the iPad's 32 and 20 taken by the mock maker, the list states none for 1024 by 768). top_inset_more: the 1 pt the upright phone's top inset counts more (P2C-141 (c)). s_max_touch: the most on a touch family (P2C-141 (c)). ipad_from: the iPad family is on offer from this s (P2C-141 (d)).",
+  "browser_limit_s": 120,
+  "contrast": {
+    "disabled": 3,
+    "large": 3,
+    "normal": 4.5
+  },
+  "face_colour": {
+    "_note": "The mean colour of the face of a piece (the solid region of one colour round its centre, inside its rim line), sRGB mean, CIE76. Checked on every screen that uses the piece.",
+    "button.danger": {
+      "dE_max": 2,
+      "hex": "#CC2C16",
+      "ruling": "RULINGS-3 I3"
+    },
+    "button.warn": {
+      "dE_max": 6,
+      "hex": "#5D2B28",
+      "ruling": "kit list, G7"
+    }
+  },
+  "fixed_piece_shape_tolerance": 0.02,
+  "floating_parts": [
+    "tooltip",
+    "tooltip.pointer",
+    "plate.notice",
+    "plate.lesson"
+  ],
+  "halo_min_em": 0.06,
+  "icon_contrast_min": 3,
+  "ink_stand_in": {
+    "icon.reroll.light": {
+      "screens": [
+        "upgrades",
+        "buy_confirm",
+        "refund_confirm"
+      ],
+      "until": "the Upgrades' two rows wear icon.single.card_pair and icon.single.chest (P2C-175 (c))"
+    }
+  },
+  "label_inset_pt": 8,
+  "label_steps": [
+    1,
+    0.85,
+    0.72,
+    0.61
+  ],
+  "line_face_max_step": 30,
+  "pair_last_word": "all",
+  "pin_missing_stops": false,
+  "plate_run_from": "ends",
+  "sentence_even": true,
+  "sentence_first": true,
+  "sentence_line_more": true,
+  "separator_dot_rule": true,
+  "shapes": {
+    "computer": {
+      "_note": "LR-K4 (1): every LR223 and LR-K3 number times 1.40, rounded. No touch test. PROPOSAL (tool builder): cap_min 10.5 px, display_face_min 17 px and large_text 25 px are the same 1.40; the rulings name only 18 px and 21 px.",
+      "cap_min": 10.5,
+      "design_box": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "display_face_min": 17,
+      "gap_min": 11,
+      "kinds": {
+        "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+        "_one_line_note": "RULINGS-G2 P2C-121 (k) (9:18 AM MT, Dec 1, 2026): a row (role row) that names \"kind\": \"one_line\". On the computer its floor is this height, this size or more, where the words under it stand on one line; where they stand on more than one line it is tested at the row's own height (sizes.row.h, LR-K4 (1)). On the other three shapes this is the row's own height and the kind tests what the role tests.",
+        "dock": {
+          "h": 96
+        },
+        "hero": {
+          "h": 140
+        },
+        "hero_title": {
+          "h": 162
+        },
+        "one_line": {
+          "h": 52
+        },
+        "second2": {
+          "h": 118
+        },
+        "tool": {
+          "h": 76
+        }
+      },
+      "label_min": 26,
+      "large_text": 25,
+      "pause_box": [
+        1825,
+        61,
+        76,
+        76
+      ],
+      "pt": [
+        1920,
+        1080
+      ],
+      "px_per_pt": 1,
+      "scale": 1.4,
+      "scrollbar_w": 12,
+      "sizes": {
+        "chip": {
+          "h": 52,
+          "min_w": 78
+        },
+        "field": {
+          "h": 73
+        },
+        "icon": {
+          "h": 56,
+          "w": 56
+        },
+        "iconbox": {
+          "h": 76,
+          "w": 76
+        },
+        "pause": {
+          "h": 76,
+          "w": 76
+        },
+        "primary": {
+          "h": 102,
+          "min_w": 168
+        },
+        "row": {
+          "h": 73
+        },
+        "seal": {
+          "h": 73,
+          "w": 73
+        },
+        "secondary": {
+          "h": 90
+        },
+        "slider": {
+          "groove": 11,
+          "knob": 39,
+          "touch_h": 67
+        },
+        "small": {
+          "h": 72,
+          "min_w": 90
+        },
+        "stepper": {
+          "arrow_touch": 67,
+          "h": 56,
+          "min_w": 210,
+          "std_max_w": 308
+        },
+        "tab": {
+          "h": 75,
+          "min_w": 123
+        },
+        "toggle": {
+          "h": 45,
+          "knob": 39,
+          "row_h": 73,
+          "w": 84
+        }
+      },
+      "tab_label": {
+        "min": 26,
+        "size": 38
+      },
+      "tab_label_inset": 11,
+      "text_min": 26,
+      "touch": false,
+      "touch_min": [
+        67,
+        67
+      ]
+    },
+    "ipad": {
+      "cap_min": 7.5,
+      "design_box": [
+        10,
+        32,
+        1014,
+        743
+      ],
+      "display_face_min": 12,
+      "gap_min": 8,
+      "kinds": {
+        "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+        "_one_line_note": "RULINGS-G2 P2C-121 (k) (9:18 AM MT, Dec 1, 2026): a row (role row) that names \"kind\": \"one_line\". On the computer its floor is this height, this size or more, where the words under it stand on one line; where they stand on more than one line it is tested at the row's own height (sizes.row.h, LR-K4 (1)). On the other three shapes this is the row's own height and the kind tests what the role tests.",
+        "dock": {
+          "h": 80
+        },
+        "hero": {
+          "h": 88
+        },
+        "hero_title": {
+          "h": 100
+        },
+        "one_line": {
+          "h": 52
+        },
+        "second2": {
+          "h": 84
+        },
+        "tool": {
+          "h": 64
+        }
+      },
+      "label_min": 15,
+      "large_text": 18,
+      "pause_box": [
+        950,
+        37,
+        64,
+        64
+      ],
+      "pt": [
+        1024,
+        768
+      ],
+      "px_per_pt": 2,
+      "scale": 1,
+      "scrollbar_w": 8,
+      "sizes": {
+        "chip": {
+          "h": 52,
+          "min_w": 56
+        },
+        "field": {
+          "h": 52
+        },
+        "icon": {
+          "h": 40,
+          "w": 40
+        },
+        "iconbox": {
+          "h": 56,
+          "w": 56
+        },
+        "pause": {
+          "h": 64,
+          "w": 64
+        },
+        "primary": {
+          "h": 80,
+          "min_w": 120
+        },
+        "row": {
+          "h": 52
+        },
+        "seal": {
+          "h": 52,
+          "w": 52
+        },
+        "secondary": {
+          "h": 68
+        },
+        "slider": {
+          "groove": 8,
+          "knob": 28,
+          "touch_h": 48
+        },
+        "small": {
+          "h": 48,
+          "min_w": 64
+        },
+        "stepper": {
+          "arrow_touch": 48,
+          "h": 44,
+          "min_w": 150,
+          "std_max_w": 220
+        },
+        "tab": {
+          "h": 64,
+          "min_w": 88
+        },
+        "toggle": {
+          "h": 34,
+          "knob": 28,
+          "row_h": 52,
+          "w": 64
+        }
+      },
+      "tab_label": {
+        "min": 18,
+        "size": 26
+      },
+      "text_min": 11,
+      "touch": true,
+      "touch_min": [
+        48,
+        48
+      ]
+    },
+    "sideways_phone": {
+      "cap_min": 7.5,
+      "design_box": [
+        59,
+        12,
+        793,
+        369
+      ],
+      "display_face_min": 12,
+      "gap_min": 8,
+      "kinds": {
+        "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+        "_one_line_note": "RULINGS-G2 P2C-121 (k) (9:18 AM MT, Dec 1, 2026): a row (role row) that names \"kind\": \"one_line\". On the computer its floor is this height, this size or more, where the words under it stand on one line; where they stand on more than one line it is tested at the row's own height (sizes.row.h, LR-K4 (1)). On the other three shapes this is the row's own height and the kind tests what the role tests.",
+        "dock": {
+          "h": 52
+        },
+        "hero": {
+          "h": 56
+        },
+        "hero_title": {
+          "h": 64
+        },
+        "one_line": {
+          "h": 52
+        },
+        "second2": {
+          "h": 60
+        },
+        "tool": {
+          "h": 52
+        }
+      },
+      "label_min": 15,
+      "large_text": 18,
+      "pause_box": [
+        745,
+        12,
+        48,
+        48
+      ],
+      "pt": [
+        852,
+        393
+      ],
+      "px_per_pt": 3,
+      "scale": 1,
+      "scrollbar_w": 6,
+      "sizes": {
+        "chip": {
+          "h": 40,
+          "min_w": 56
+        },
+        "field": {
+          "h": 52
+        },
+        "icon": {
+          "h": 40,
+          "w": 40
+        },
+        "iconbox": {
+          "h": 48,
+          "w": 48
+        },
+        "pause": {
+          "h": 48,
+          "w": 48
+        },
+        "primary": {
+          "h": 52,
+          "min_w": 120
+        },
+        "row": {
+          "h": 52
+        },
+        "seal": {
+          "h": 52,
+          "w": 52
+        },
+        "secondary": {
+          "h": 52
+        },
+        "slider": {
+          "groove": 8,
+          "knob": 28,
+          "touch_h": 48
+        },
+        "small": {
+          "h": 40,
+          "min_w": 64
+        },
+        "stepper": {
+          "arrow_touch": 48,
+          "h": 40,
+          "min_w": 150,
+          "std_max_w": 220
+        },
+        "tab": {
+          "h": 52,
+          "min_w": 88
+        },
+        "toggle": {
+          "h": 32,
+          "knob": 28,
+          "row_h": 52,
+          "w": 60
+        }
+      },
+      "tab_label": {
+        "min": 15,
+        "size": 18
+      },
+      "text_min": 11,
+      "touch": true,
+      "touch_min": [
+        48,
+        48
+      ]
+    },
+    "upright_phone": {
+      "cap_min": 7.5,
+      "design_box": [
+        16,
+        60,
+        377,
+        818
+      ],
+      "display_face_min": 12,
+      "gap_min": 8,
+      "kinds": {
+        "_note": "RULINGS-G2 G2R-13 table 13: a button that names its \"kind\" in the layout is tested against this height, this size or more, in place of its role's. hero_title is the Title's own hero.",
+        "_one_line_note": "RULINGS-G2 P2C-121 (k) (9:18 AM MT, Dec 1, 2026): a row (role row) that names \"kind\": \"one_line\". On the computer its floor is this height, this size or more, where the words under it stand on one line; where they stand on more than one line it is tested at the row's own height (sizes.row.h, LR-K4 (1)). On the other three shapes this is the row's own height and the kind tests what the role tests.",
+        "dock": {
+          "h": 56
+        },
+        "hero": {
+          "h": 64
+        },
+        "hero_title": {
+          "h": 86
+        },
+        "one_line": {
+          "h": 52
+        },
+        "second2": {
+          "h": 72
+        },
+        "tool": {
+          "h": 52
+        }
+      },
+      "label_min": 15,
+      "large_text": 18,
+      "pause_box": [
+        329,
+        60,
+        48,
+        48
+      ],
+      "pt": [
+        393,
+        852
+      ],
+      "px_per_pt": 3,
+      "scale": 1,
+      "scrollbar_w": 6,
+      "sizes": {
+        "chip": {
+          "h": 40,
+          "min_w": 56
+        },
+        "field": {
+          "h": 52
+        },
+        "icon": {
+          "h": 40,
+          "w": 40
+        },
+        "iconbox": {
+          "h": 48,
+          "w": 48
+        },
+        "pause": {
+          "h": 48,
+          "w": 48
+        },
+        "primary": {
+          "h": 56,
+          "min_w": 120
+        },
+        "row": {
+          "h": 52
+        },
+        "seal": {
+          "h": 52,
+          "w": 52
+        },
+        "secondary": {
+          "h": 52
+        },
+        "slider": {
+          "groove": 8,
+          "knob": 28,
+          "touch_h": 48
+        },
+        "small": {
+          "h": 40,
+          "min_w": 64
+        },
+        "stepper": {
+          "arrow_touch": 48,
+          "h": 40,
+          "min_w": 150,
+          "std_max_w": 220
+        },
+        "tab": {
+          "h": 52,
+          "min_w": 88
+        },
+        "toggle": {
+          "h": 32,
+          "knob": 28,
+          "row_h": 52,
+          "w": 60
+        }
+      },
+      "tab_label": {
+        "min": 15,
+        "size": 18
+      },
+      "text_min": 11,
+      "touch": true,
+      "touch_min": [
+        48,
+        48
+      ]
+    }
+  },
+  "stand_ins": {
+    "_note": "RULINGS-5 L15 (2): pieces changed by code until the kit cuts them. Each prints STAND-IN in the measures. Take a line out when the cut piece is in parts/ (or give the piece \"rivets\": false in parts.json).",
+    "_tab_selected_note": "RULINGS-G2 P2C-135 (a), Dec 1, 2026: the selected tab keeps its rivets. The stand-in \"tab.selected\" (\"how\": \"no_rivets\", RULINGS-5 L15 (2)) is taken out with the kit switch. The frozen rules of the proofs (proof/rules_proof.json) keep it, for the stand-in parts."
+  },
+  "tab_label_inset_pt": 8,
+  "tab_label_room_pt": 16,
+  "text_grow_max": {
+    "computer": [
+      7.5,
+      15
+    ],
+    "ipad": [
+      5,
+      10
+    ],
+    "sideways_phone": [
+      4,
+      8
+    ],
+    "upright_phone": [
+      4,
+      8
+    ]
+  },
+  "text_scales": [
+    1,
+    1.25,
+    1.5
+  ],
+  "tolerance_px": 1,
+  "window_rule": {
+    "ipad_from": 0.75,
+    "own_margin": {
+      "ipad": [
+        32,
+        25,
+        10,
+        10
+      ],
+      "sideways_phone": [
+        12,
+        24,
+        16,
+        16
+      ],
+      "upright_phone": [
+        16,
+        16,
+        16,
+        16
+      ]
+    },
+    "reference_insets": {
+      "computer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "ipad": [
+        32,
+        20,
+        0,
+        0
+      ],
+      "sideways_phone": [
+        0,
+        20,
+        59,
+        59
+      ],
+      "upright_phone": [
+        59,
+        34,
+        0,
+        0
+      ]
+    },
+    "s_max_touch": 2,
+    "top_inset_more": {
+      "upright_phone": 1
+    }
+  }
+}

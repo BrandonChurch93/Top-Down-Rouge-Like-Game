@@ -1,0 +1,499 @@
+{
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L33",
+      "rows": [
+        [
+          "Pincer Lunge",
+          "B1",
+          "4: pincers snap shut into a pointed stone prow; red eyes narrow beneath the brow; eight legs dig deep furrows kicking up sand; tail locks flat over the tower (held as the lane completes)",
+          "2: travel pose, fast low scuttle with legs cycling and stinger streaming behind; impact pose, stone prow at the leading 1 L as damage starts",
+          "3 (skid): claws gouge dual trenches; pincers brace wide; body settles upright. Wall Stun (3): pincers slam into sand wall with stone crack; tail whips forward over brow; body reels dazed with red eyes dimmed and pincers hanging loose (1.8 s open, `open_bonus_boss`)",
+          "Charge lane (FX6-2, FX6-3), 1.6 L wide, 8 L long or to ring wall",
+          "none"
+        ],
+        [
+          "Stinger Drop",
+          "B2",
+          "3: pincers plant wide to anchor the body; tail uncoils straight up above the watchtower, bulb glowing bright crimson; stinger tip cocks forward over the brow, venom trembling (held as the ring closes)",
+          "1: tail whips violently downward, driving the hooked stinger deep into the centre of the ring as damage starts, sand and stone chips spraying",
+          "3: stinger wedged upright in the sandstone; tail strains backward to pull free; tail wrenches loose and re-arches (open, `open_bonus_boss`; extended by Venom Spray signature when wedge is threaded)",
+          "Landing ring (FX6-7), radius 2 L centred 1.8 L in front of its front edge (2.6 L from its centre, LR218)",
+          "`scorpion.spray_tell_s` = 0.9; `scorpion.spray_open_s` = 2.0 (see Signature)"
+        ],
+        [
+          "Carapace Quake",
+          "B3",
+          "3: body rears high on its back four legs, both giant pincers lifted overhead; stone plates rattle with dust rising around the legs; pincers hang poised at peak height, red eyes glaring down (held)",
+          "1: both pincers hammer flat into the floor simultaneously as the shockwave band starts at 1 L (the travelling band is the FX)",
+          "3: pincers pry off the cracked flagstones; front legs plant steady; tail rises back to guard",
+          "Shockwave ring (FX6-8), 1 L to ring wall with 70-degree safe gap placed by LR29",
+          "none"
+        ],
+        [
+          "Twin Scuttle (stronger form)",
+          "B4",
+          "4 (first run): same as Pincer Lunge. 4 (wheel and second run): front claws jam into the sand to brake; torso pivots hard toward the rider with watchtower showering grit; pincers clap back into a prow; legs crouch coiled (held as the second lane completes)",
+          "2 per run: travel pose, low driving scuttle; impact pose, prow at leading edge (first run wall impact cancels second run into Wall Stun)",
+          "3 (after second run if no wall hit): long sliding claw skid; pincers spread to halt; tail lifts slowly (0.9 s)",
+          "Two sequential Charge lanes as B4, each 1.1 s tell",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Giant Dune Scorpion (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L62",
+      "rows": [
+        [
+          "Sun-Fan Volley",
+          "M1",
+          "3: left paw hooks five fire arrows between the fingers onto the string; shoulders draw the horn greatbow wide to full bend; head drops along the shafts, amber eyes locked and five arrowheads flaring (held as the fan fills)",
+          "1: string snaps forward, bow limbs kicking back as five burning arrows streak out together",
+          "3: bow recoils upward; archer steps back half a stride; lowers bow to hip",
+          "Five Bolt lines (FX6-1) in a 40-degree fan, 0.25 L wide, reaching ring wall",
+          "none"
+        ],
+        [
+          "Reflected Pursuit",
+          "M2",
+          "3 per shot: turns shoulders to new locked bearing; draws one arrow to the cheek; sights motionless with glowing tip (held as each line fills; shot 3 aims at the facing bronze sun-mirror, see Signature)",
+          "3 (one per shot): sharp release kick on shot 1; snap release on shot 2; angled mirror release on shot 3",
+          "3: bow drops low; shoulders untwist; sash settles",
+          "Three single Bolt lines (0.5 s apart, 0.9 s tell each); shot 3 includes connected reflected Bolt line off the facing mirror",
+          "`sunarcher.flank_range_L` = 2.5; `sunarcher.mirror_open_s` = 2.0 (shot 3 reflects off facing sun-mirror; see Signature)"
+        ],
+        [
+          "Bronze Caltrop Vault",
+          "M3",
+          "3: right paw scoops a fistful of bronze caltrops from the belt pouch; flings them low across the four rings; haunches bunch tight to spring (held as the rings finish)",
+          "1: travel pose, high backward somersault leap (3 L travel in 0.4 s, harmless) as the bronze caltrops hit the rings and damage starts",
+          "3: paws absorb the landing in a crouch; bow swings up; rises to stance (0.4 s)",
+          "Four Landing rings (FX6-7) radius 0.7 L starting at its feet, 1.4 L apart toward the rider, becoming striped caltrop patches for 3.0 s",
+          "none"
+        ],
+        [
+          "Horizon Barrage (stronger form)",
+          "M4",
+          "4: braces back paw wide and raises the sun-disc bow upright; hooks a wide fan of ten fire shafts across the doubled horn limbs; draws both strings back until the sun-disc flares gold; holds rigid sighting across the 120-degree arc (held as the ten lines complete)",
+          "1: massive full-body recoil as ten blazing shafts fan out together across the 120-degree arc (two neighbouring slots left empty as the one reachable gap, LR471 (4))",
+          "3: dragged backward a full pace by recoil; drops bow tip to knee; pants heavily with ears flat (0.9 s open, `open_bonus_boss`)",
+          "Ten Bolt lines in a fan from the bow (12 even slots over 120 degrees, two neighbouring slots left empty as the one gap, LR471 (4)), 1.2 s tell",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Jackal Sun-Archer (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L91",
+      "rows": [
+        [
+          "Cinder Clod Fling",
+          "Bo1",
+          "3 per throw: digs hind legs into the cinder sphere; kicks loose a smoking clod; crouches with hind legs cocked (held as that ring starts filling)",
+          "3 (one per lob, 0.4 s apart): sharp hind-leg kick launching clod 1; pivot kick launching clod 2; high kick launching clod 3 (each bursts on landing, 0.15 s, Heavy)",
+          "3: hind legs settle back onto the sphere; mandibles click; body squares to rider (0.6 s)",
+          "Three Landing rings (FX6-6, FX6-7) radius 1.4 L, 1.0 s fill each with growing clod shadow",
+          "none"
+        ],
+        [
+          "Blazing Sphere Bowl",
+          "Bo2",
+          "3: flips round to face the rider behind the cinder sphere; head shovel-crest lowers against the ball, seams glowing hot; hind legs dig deep trenches (held as the lane fills)",
+          "2: travel pose, rolling cinder sphere (3-step roll layer) travelling at Run (Hit along lane); impact pose, Heavy burst in the 2 L end ring as damage starts",
+          "3: beetle rights its forelegs; scoops a fresh cinder ball up from the scorched ground; settles into stance (0.6 s)",
+          "Charge lane 1.0 L wide, 7 L long ending in Landing ring radius 2 L, 1.0 s tell",
+          "none"
+        ],
+        [
+          "Buried Ember Ring",
+          "Bo3",
+          "6 (across 2.0 s tell): crouches low; kicks cinder clod 1 ahead; kicks clod 2 behind; kicks clod 3 left; kicks clod 4 right; tucks head and legs tight under its domed shell (held as the four fuses finish)",
+          "1: curled tight in the safe centre as all four rings erupt simultaneously in black smoke and orange embers (0.15 s, Heavy)",
+          "3 (leads straight into opening): uncurls legs slowly; shakes soot off carapace; settles into breathing opening pose",
+          "Four Landing rings radius 1.5 L in a plus shape centred 2.5 L ahead, behind, left and right of the boss, spinning fuse fills for 2.0 s; the centre is the boss's own, not the rider's way out (LR471 (6) point 3)",
+          "none"
+        ],
+        [
+          "Magma Boulder (stronger form)",
+          "Bo4",
+          "7 (across 2.4 s tell): rears up onto the doubled cracked boulder; shoves it forward into place; slams head crest against its side to light fuse 1; backs two paces as fuse 1 burns; turns tail as fuse 2 burns; scrambles away at Run as fuse 3 burns; hunkers down at the rim (held as fuse 3 finishes)",
+          "1: boulder ruptures in a huge ember blast (0.2 s, Heavy), detonating any other clods inside the ring",
+          "3 (at wherever it ran): shell trembles from the shockwave; legs brace; settles into opening (if caught inside, takes self-blast and Overturned opening)",
+          "One Landing ring radius 3.5 L with three sequential 0.8 s fuse marks on the rim (2.4 s total)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Cinder Dung-Roller (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L120",
+      "rows": [
+        [
+          "Desert Talon Dive",
+          "S1",
+          "4: wings throw straight up for a steep climb; body banks high out of camera view; ground shadow shrinks to a tight dark dot sliding to the lane start; bronze talons flash at the arena rim (held as the lane completes)",
+          "2: travel pose, tucked-wing bullet dive with bronze talons thrust forward (10 L/s travel pace); impact pose, leading 1.8 L talon sweep as damage starts",
+          "3 (Perch, 1.5 s open, `open_bonus_boss`): talons touch down kicking up sand; wings fold half-shut; chest heaves glaring forward",
+          "Stampede lane (FX6-4, FX6-5) 1.8 L wide wall-to-wall through rider's locked spot, 1.2 s tell",
+          "none"
+        ],
+        [
+          "Column Drum Drop",
+          "S2",
+          "3: flies over the rider's locked spot, wings beating heavy hover gusts; hauls the sandstone column drum high against its belly; opens bronze talons wide (held as the ring and attached roll lane finish filling)",
+          "2: release pose dropping the drum straight into the ring (0.15 s, Heavy); rolling drum travel pose along the attached 3.0 L lane over 0.6 s (Hit), halting as a solid 1.0 L obstacle for 6.0 s",
+          "3 (flight to wall, replaces rest, 1.2 s): banks sharply to the ring rim; hooks talons into a fallen ruin drum at the wall; heaves it airborne",
+          "Landing ring radius 1.6 L plus attached Charge lane 1.0 L wide, 3.0 L long in flight direction, both filling 1.0 s",
+          "`greatroc.roll_len_L` = 3.0; `greatroc.roll_width_L` = 1.0; `greatroc.roll_s` = 0.6"
+        ],
+        [
+          "Desert Eyrie Cry",
+          "S3",
+          "3: lands heavy on the sand, rearing upright on both talons; spreads wings to full span; throws head back with hooked beak wide open and crest bristling (held as the ring fills)",
+          "1: piercing scream pose as the 3 L shockwave band starts (0.6 s, Graze) and up to three Desert Roc-Chicks swoop in from edge markers (cap 4)",
+          "3 (wingbeat takeoff, `greatroc.gust_s` = 1.2 s): crouches onto bent talons; beats wings hard blowing a neutral tan sand downdraft forward; lifts smoothly back into flight (replaced by Stall opening if rider charges straight up the downdraft, see Signature)",
+          "Shockwave ring 0 to 3 L, 0.9 s tell, plus helper edge markers; followed by neutral 60-degree, 4.0 L sand downdraft cone",
+          "`greatroc.gust_s` = 1.2; `greatroc.gust_len_L` = 4.0; `greatroc.gust_close_L` = 1.8; `greatroc.stall_open_s` = 2.0 (see Signature)"
+        ],
+        [
+          "Sun-Cross Dive (stronger form)",
+          "S4",
+          "4 (dive 1): same as Desert Talon Dive. 4 (bank and dive 2): flares sharply at the end of lane 1; banks hard out of frame; shadow zips to the start of lane 2; talons lock forward at the rim (held as lane 2 finishes filling)",
+          "2 per dive: travel pose, bullet dive; impact pose, leading 1.8 L sweep (dives never overlap)",
+          "3 (Perch after dive 2, 1.5 s open, `open_bonus_boss`): talons skid onto the sand; wings fold half-shut; chest heaves",
+          "Two Stampede lanes in an X, both outlined from frame 1; lane 1 fills 1.2 s, lane 2 fills 1.2 s after dive 1 ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Great Roc (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L149",
+      "rows": [
+        [
+          "Outrider Summons",
+          "W1",
+          "5 (across 1.6 s paired sand-ripple tell): lifts sun-disc standard high; drives the bronze butt deep into the stone; sweeps khopesh out left then right to trace two flanking lanes; raises khopesh upright as the paired sand ripples reach their entry marks; holds pointing forward (held as the marks complete)",
+          "1: thrusts khopesh forward as two linked Jackal Outriders and up to two regular guards (Sand Skitterer or Sandstone Golem, cap 6) burst out at the V-fork marks (no damage)",
+          "3: lowers khopesh to hip; squares shoulders behind the standard; golden tether ribbons settle taut to the Outriders (0.6 s)",
+          "Paired neutral tan sand-ripple trails (1.6 s, never danger colour) leading to dashed grey entry marks 4.0 L left and right of Khan, at least 2.0 L from rider",
+          "`sandkhan.fork_trail_s` = 1.6; `sandkhan.fork_window_s` = 4.0; `sandkhan.fork_open_s` = 2.0 (see Signature)"
+        ],
+        [
+          "Sun-Disc Flare",
+          "W2",
+          "3: grips the standard shaft with both paws; throws his jackal head back howling as the gold sun-disc ignites bright pale gold; shakes the standard overhead (held as sand stirs at the standard's foot)",
+          "1: holds banner aloft as the gust of sand spreads to the wall (1.0 s, harmless to rider), giving every guard it passes the pale-gold haste rim for 5.0 s",
+          "3: slams standard butt back into the stone; draws khopesh ready; exhales a low growl (0.6 s)",
+          "Neutral gust 0 to 6 L (separated thin pale puffs of sand, no ring line, no band edge, no fill, no glow on the floor, never danger colour), 0.9 s tell",
+          "none"
+        ],
+        [
+          "Khopesh Hook",
+          "W3",
+          "3: drops into a wide desert-duelist crouch; draws the curved bronze khopesh far back across his hip, standard angled behind; bares fangs with amber eyes fixed forward (held as the Cone fills)",
+          "1: rips the hooked khopesh across the full 130-degree, 2.5 L Cone in a bright bronze arc as damage starts (0.2 s, Heavy)",
+          "3: blade finishes low and wide; torso straightens; steps back 1.5 L toward the planted standard (0.8 s)",
+          "Cone (to be drawn), 130 degrees, 2.5 L reach, 0.9 s tell",
+          "none"
+        ],
+        [
+          "Dune Phalanx (stronger form)",
+          "W4",
+          "4: hoists the triple sun-disc standard high with both paws; spins the lit middle disc to face the far wall; swings the standard down sharply along the lane; holds pointing low (held as six drumbeats finish)",
+          "1: keeps standard aimed as six pale spectral Jackal Raiders and Sandstone Golems march abreast across the ring at Run (Hit, with one 2.1 L reachable gap, LR471 (5))",
+          "3: pulls standard upright; lowers khopesh; breathes steady (0.8 s)",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path, LR471 (5)); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Sand-Khan of the Jackals (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L178",
+      "rows": [
+        [
+          "Bronze Burr Spill",
+          "R1",
+          "3 (inside the run): thief leans back over the saddlebags; draws a hooked belt knife to the canvas pouch; slits the seam (held as five bronze caltrop rings fill behind the lizard)",
+          "1: bronze burrs pour from the split pouch into the five rings as patch damage starts (stay as striped patches for 4.0 s, Graze once per second)",
+          "3 (seamless run reset): thief sheaths belt knife; leans forward; spurs Strider along the rim",
+          "Five Landing rings radius 0.6 L in a line behind it, 0.9 s tell",
+          "none"
+        ],
+        [
+          "Back-Saddle Knives",
+          "R2",
+          "3: thief twists backward at the waist; fans three curved desert knives between the fingers; eyes lock over the lizard's tail (held as the three lines finish filling)",
+          "1: sharp backhand flick sending all three knives spinning down their lines (0.25 s, Hit each)",
+          "3: thief whips forward; grabs reins with both hands; crouches low (0.4 s)",
+          "Three Bolt lines in a 30-degree fan backward toward rider, 0.9 s tell",
+          "none"
+        ],
+        [
+          "Strider Snap-Charge",
+          "R3",
+          "3: Strider jams all four clawed feet into the sand; whips its long body 180 degrees round to face the rider, neck frill flaring wide; snout drops low with jaws open (held as the lane completes)",
+          "2: travel pose, explosive snapping lunge down the 5 L lane (0.6 s travel, 8.3 L/s); impact pose, jaws at the leading edge as Heavy damage starts",
+          "3 (goes straight into 1.5 s opening, `open_bonus_boss`): skids sideways to a stop; chest heaving; thief yanking reins to turn back",
+          "Charge lane 1.4 L wide, 5 L long toward rider, 0.9 s tell",
+          "none"
+        ],
+        [
+          "Sledge Tail-Whip (stronger form)",
+          "R4",
+          "3: Strider banks hard toward the inside of the ring; heavy armoured tail and dragging gilded chest-sledge slew wide to the outside; bronze sledge runners shriek across the stone (held as the rear Cone fills)",
+          "1: violent whip of tail and gilded sledge across the full 120-degree, 3 L rear Cone as Heavy damage starts (0.3 s)",
+          "3: sledge thumps back flat spilling one bounded coin spray (counted in `runner.trail_gold_cap`); tail straightens behind; Strider resumes its Run (0.5 s)",
+          "Cone 120 degrees, 3 L reach behind the sledge, 0.9 s tell",
+          "none"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Role Bosses",
+        "Gold-Thief on a Sand Strider (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L268",
+      "rows": [
+        [
+          "Giant Dune Scorpion",
+          "Base reference body",
+          "Drawn: `EN24-3`"
+        ],
+        [
+          "Jackal Sun-Archer",
+          "Base boss portrait and two bronze sun-mirror arena props",
+          "To be drawn"
+        ],
+        [
+          "Cinder Dung-Roller",
+          "Base boss portrait with compacted cinder sphere",
+          "To be drawn"
+        ],
+        [
+          "Great Roc",
+          "Base boss portrait carrying a fluted sandstone column drum",
+          "To be drawn"
+        ],
+        [
+          "Sand-Khan of the Jackals",
+          "Base boss portrait with sun-disc standard and khopesh",
+          "To be drawn"
+        ],
+        [
+          "Gold-Thief on a Sand Strider",
+          "Base boss portrait riding long-legged desert lizard with overflowing saddlebags",
+          "To be drawn"
+        ],
+        [
+          "Dread Giant Dune Scorpion",
+          "Stronger form look (lit brazier on watchtower, molten-gold carapace cracks)",
+          "To be drawn"
+        ],
+        [
+          "Dread Jackal Sun-Archer",
+          "Stronger form look (sun-disc grip and doubled horn bow limbs)",
+          "To be drawn"
+        ],
+        [
+          "Dread Cinder Dung-Roller",
+          "Stronger form look (doubled magma-cracked boulder, white-gold seams)",
+          "To be drawn"
+        ],
+        [
+          "Dread Great Roc",
+          "Stronger form look (blazing sun-fan crest, heat-red bronze talon caps)",
+          "To be drawn"
+        ],
+        [
+          "Dread Sand-Khan of the Jackals",
+          "Stronger form look (triple sun-disc standard with lit middle disc, gilded cheek-guards)",
+          "To be drawn"
+        ],
+        [
+          "Dread Gold-Thief on a Sand Strider",
+          "Stronger form look (towed gilded chest-sledge behind tail, stolen pharaoh's collar)",
+          "To be drawn"
+        ],
+        [
+          "Giant Sand Skitterer",
+          "Dedicated 2.5x boss-size painting (base regular is `EN16-1`)",
+          "To be drawn"
+        ],
+        [
+          "Giant Jackal Raider",
+          "Dedicated 2.5x boss-size painting (base regular is `EN16-2`)",
+          "To be drawn"
+        ],
+        [
+          "Giant Sandstone Golem",
+          "Dedicated 2.5x boss-size painting (base regular is `EN16-3`)",
+          "To be drawn"
+        ],
+        [
+          "Key-pose sheets",
+          "Entry, rest, opening, flinch, death, attack poses and signature poses for all six bosses and three giants",
+          "To be drawn"
+        ],
+        [
+          "LA4 arena wall and shared props",
+          "Whirling sand wall motif, linked Outrider gold pennant and tether-ribbon, ignited Cinder Husk state, neutral burrow-dig swirl, streaming tan sand downdraft cone",
+          "To be drawn"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Pictures This Land Still Needs"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Choice",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight (LA4)",
+        "Why it is better for the player"
+      ],
+      "id": "L292",
+      "rows": [
+        [
+          "LA4-D1",
+          "Giant Dune Scorpion: Venom Spray radial Bolt lines with safe wedges that earn a 2.0 s opening when threaded",
+          "Enemies mostly attack by approaching; no standard radial warning wedges found ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "UNKNOWN for a radial spray that rewards stepping inward for a longer stun",
+          "8 radial Bolt lines (0.9 s tell, Hit) with 2.12 L wedges from 3.1 L out (LR471 (8) point 1); riding into a wedge earns `scorpion.spray_open_s` = 2.0 s (`open_bonus_boss`)",
+          "Follows Halls of Torment's Lord of Pain circular skull pattern where players stay in the gaps between projectiles ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)), and goes further by rewarding brave inward positioning with a clear opening"
+        ],
+        [
+          "LA4-D2",
+          "Jackal Sun-Archer: Sun-Mirror Flank replacing generic Solar Arrow endpoint burst (Weakest Five fix)",
+          "UNKNOWN for environmental reflection props on bosses",
+          "Manager throws phones that bounce off walls and return, leaving a second or two to rush in ([AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning)), with no described telegraph",
+          "Two angled bronze sun-mirrors; M2 shot 3 shows both incident and reflected Bolt lines for 0.9 s; crossing the Archer's shaded side cancels the shot into `sunarcher.mirror_open_s` = 2.0 s (`open_bonus_boss`)",
+          "Turns a bounced shot from a pure dodge tax into a readable positioning puzzle the rider can actively break by flanking the unlit side"
+        ],
+        [
+          "LA4-D3",
+          "Cinder Dung-Roller: Chain Blast gives ignited Skitterers a full 0.9 s tell and overturns the boss for 2.0 s",
+          "Shade Bomb self-destructs on approach ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); no boss self-overturn chain found",
+          "UNKNOWN",
+          "Ignited Skitterer curls for a full 0.9 s Landing ring (1.0 L, Hit, depth cap 1); catching the Dung-Roller flips it into `dungroller.overturn_open_s` = 2.0 s (`open_bonus_boss`)",
+          "Builds on Deep Rock Galactic: Survivor's Exploders, which can be herded to trigger chain reactions that damage other bugs ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)), while enforcing our 0.9 s tell floor so no explosion ever ambushes the rider"
+        ],
+        [
+          "LA4-D4",
+          "Great Roc: Buck the Downdraft lets the rider charge straight up the Roc's S3 takeoff sand-gust to stall its lift for 2.0 s (LR73)",
+          "UNKNOWN for charging upwind into a takeoff gust",
+          "UNKNOWN",
+          "S2 keeps its 3.0 L rolling column drum; after S3's 3 L ring clears, the Roc beats a harmless 60-degree, 4.0 L sand downdraft for `greatroc.gust_s` = 1.2 s; riding straight up the gust to within `greatroc.gust_close_L` = 1.8 L stalls its climb for `greatroc.stall_open_s` = 2.0 s (`open_bonus_boss`)",
+          "Completely distinct from Keep's Stone on Stone (Hades Asterius pillar crash, [Game Design Lab, Hades](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), LA7 Moth/Horse-Thief, and LA8 Smoke-Chain Bearer, turning the Roc's heavy wingbeat takeoff into a bold head-on charge play with zero forced motion on the knight (LR69)"
+        ],
+        [
+          "LA4-D5",
+          "Sand-Khan of the Jackals: Outrider Fork tethered flankers replacing passive Sand Trails (Weakest Five fix)",
+          "Giant Enemy Crab summons Drowner ([Vampire Survivors Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); no tether-break opening found",
+          "UNKNOWN",
+          "Paired 1.6 s V-fork sand ripples deliver two gold-tethered Jackal Outriders; killing either within 4.0 s collapses the opposite flank's buff and opens the Khan for `sandkhan.fork_open_s` = 2.0 s (`open_bonus_boss`)",
+          "Combines the protection-link read of Deep Rock Galactic: Survivor's Wardens ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)) with Hades' paired-ally loss of synergy when Asterius falls before Theseus ([Game Design Lab, Hades](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), giving the Warlord fight a decisive flank play"
+        ],
+        [
+          "LA4-D6",
+          "Gold-Thief on a Sand Strider: Sand-Plunge Collapse turns a burrow into a rush-in collapse play, and R4 uses a towed gilded sledge",
+          "UNKNOWN for fleeing burrowing bosses",
+          "UNKNOWN",
+          "1.0 s neutral 1.5 L digging swirl before a 1.5 s burrow; charging into the swirl collapses the pit for `goldthief.collapse_open_s` = 1.8 s (`open_bonus_boss`) and a bounded coin spill",
+          "Keeps the fleeing loot-carrier chase of Deep Rock Galactic: Survivor's Huuli Hoarder ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)), while staying distinct from Keep's Head Off chord-cut and preventing a 1.5 s burrow from feeling like dead invulnerable time on a 30 s escape clock"
+        ]
+      ],
+      "section": [
+        "Scorched Wastes (land 4): boss and giant body cards",
+        "Decision Records"
+      ]
+    }
+  ]
+}

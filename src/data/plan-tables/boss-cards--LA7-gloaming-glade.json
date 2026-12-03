@@ -1,0 +1,479 @@
+{
+  "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+  "tables": [
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L45",
+      "rows": [
+        [
+          "Breaker Charge",
+          "B1",
+          "4: drops onto both knuckles, stone tucked under the right arm with its point forward; head lowers, ears laid flat back; hind feet dig into the moss, tearing it; body rocks back, coiled, eyes on the rider (held as the lane fills)",
+          "2: travel pose, a bounding gallop on feet and left knuckles with the stone's point levelled ahead; impact pose, the stone's point at the lane's leading 1 L as the damage starts",
+          "3: skids on its knuckles; claws in to stop; turns, ears swinging. A run into the toadstool ring takes the kit's Wall Stun (`breaker.wall_stun_s`), poses: stone bounces back off the wall, toadstools puffing spores; it sits down hard; it shakes its ears clear",
+          "Charge lane FX6-2 and FX6-3 from its front edge along the locked line",
+          "none"
+        ],
+        [
+          "Overhead Smash (plants the stone)",
+          "B2",
+          "3: both hands close on the birch-root grip; the stone swings up over its head, point down, body arched, crown glow brightest; held at the top, ears pinned forward at the ring's centre",
+          "1: the stone driven point down into the moss as the ring's damage starts, standing upright where it lands",
+          "3: it lets go and steps back from the upright stone; flexes its empty hands; knuckles down beside it. Open as the kit's stuck window (`open_bonus_boss`), with the stone left standing",
+          "Landing ring FX6-7 centred ahead of it",
+          "none (if the rider is beyond reach the kit's second Charge runs instead, and the stone is driven upright at that lane's end in the same impact pose)"
+        ],
+        [
+          "Quake Stomp (bare-handed)",
+          "B3",
+          "3: it rears up empty-handed, both fists raised; fists high over its head, ears straight up; held, rising onto its toes, dust lifting round its feet",
+          "1: both fists slam into the moss as the band starts at 1 L",
+          "3: knuckles still in the ground, panting; pulls the fists free; turns toward its stone",
+          "Shockwave ring FX6-8 with the kit's gap (B3 rule), clipped by the planted stone so the strip behind it stays unfilled (signature)",
+          "none"
+        ],
+        [
+          "Twin Charge (stronger form)",
+          "B4",
+          "4 for the first lane: drops to its knuckles, the free flail stone swinging on its chain; chain wound twice round the left forearm; feet dig in; coiled (held). 4 for the second lane: it plants its feet where the first run ended; swings the flail stone round its head once; points its head down the new lane; coiled (held)",
+          "2 per run: travel, the gallop with the flail stone dragging and bouncing behind; impact, the leading 1 L as the damage starts",
+          "3 after the second run: as B1. A lane clipped by its own planted stone stops there with no stun, and the second lane is drawn from that stop",
+          "Two Charge lanes, the second drawn only when the first run ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Briar Boggart (Breaker)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L73",
+      "rows": [
+        [
+          "Fan Volley",
+          "M1",
+          "3: five arrows drawn from the hem and laid across the bow in a fan; the string drawn to the masked cheek; held, the five wisp-flames trembling",
+          "1: the release, bow arm swinging out, gown snapping open",
+          "3: bow lowered; a glide back; a hand smooths the gown",
+          "Five Bolt lines FX6-1 from the bow",
+          "none"
+        ],
+        [
+          "Lure Bolts (Tracking Burst)",
+          "M2",
+          "3 for each line: a single arrow nocked and the bow tilted on its side; the drawing arm curls the string round, bending the arrow's path (the tilt shows which way it will curve); held, sighting along the curve",
+          "1 per arrow: a release with a flick of the wrist",
+          "3: as M1",
+          "Three curved Bolt lines (new FX: the 0.25 L Bolt line drawn as an arc), each passing through the rider's position at its lock and bowing `courtier.lure_bulge_L` = 1.0 L to one side at mid-length, left, right, left; each locked in world space when it appears",
+          "`marksman.burst.line_shape` = arc"
+        ],
+        [
+          "Fall Back (through the vine arch)",
+          "M3",
+          "3: she touches the moss and a vine arch springs up round her; a second arch shows 3 L behind her as a thin neutral silver outline of a standing arch; held, stepping into the first arch, eyes on the rider",
+          "1: travel, she vanishes into the near arch and comes out of the far one 0.4 s later; the thorn patch goes live as she leaves",
+          "3: out of the far arch, gown settling; bow up; a glide sideways",
+          "Four Landing rings FX6-7 starting at her feet, 1.4 L apart toward the rider (kit), then the striped patch, drawn as blackthorn",
+          "`marksman.fallback.travel` = through the arches (unseen, same 3 L in 0.4 s)"
+        ],
+        [
+          "Bolt Wall (stronger form)",
+          "M4",
+          "4: ten arrows drawn and laid across both strings of the bow; the bow raised level; both strings drawn back, the back mask watching behind; held, ten wisps flickering",
+          "1: both strings released together, the gown flung wide by the recoil",
+          "3: she sways back a step; the bow droops; she breathes, gown fluttering. Open (`open_bonus_boss`)",
+          "Ten Bolt lines in the kit's M4 fan from the bow (12 slots over 120 degrees, two neighbouring slots left empty as the one gap, `LR471 (4)`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Lantern Courtier (Marksman)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L101",
+      "rows": [
+        [
+          "Cap Lob (Keg Lob)",
+          "Bo1",
+          "3 per throw: she plucks a cap from her skirt hem; blows across it, gold eyes opening; arm drawn back high (held as that ring starts)",
+          "1 per cap: the cap bursts in its ring in a puff of ochre spores as the damage starts; the throw follow-through shows at the throw",
+          "3: she smooths the skirt where the caps grew; looks at the rings; folds her hands",
+          "Three Landing rings FX6-6 and FX6-7, one per throw. A ring that misses leaves a bud and a neutral dotted growth circle that does not fill (signature)",
+          "none"
+        ],
+        [
+          "Puffball Bowl (Fuse Roll)",
+          "Bo2",
+          "3: she lifts a great puffball out of her skirts with both hands; sets it on the moss and gives it a push with her glove; leans, watching it (held)",
+          "2: travel, the puffball rolling and wobbling; impact, it bursts in the end ring as the damage starts",
+          "3: straightens; dusts her gloves; folds her hands",
+          "Charge lane and end Landing ring",
+          "none"
+        ],
+        [
+          "Curtsey of Spores (Powder Ring)",
+          "Bo3",
+          "6: she sinks into a deep curtsey; four caps drop from her hem, ahead, behind, left and right; they swell to puffballs; her cap halves open wide; she crouches into her skirts; held, skirts drawn tight round her, eyes shut",
+          "1: all four puffballs burst together as the damage starts; she sits safe in the middle",
+          "3: straight into the opening pose: a sneeze, a shake of the cap, the sit",
+          "Four Landing rings in the kit's plus shape",
+          "none"
+        ],
+        [
+          "Great Cap (stronger form)",
+          "Bo4",
+          "7: she lifts her taller second cap off her head with both hands; sets it on the moss; taps its top; the first gold fissure on it lights; she turns to glide away; gliding at Run, skirts bouncing; looks back over her shoulder (held as the last fissure lights)",
+          "1: the great cap bursts as the damage starts",
+          "3: wherever she stands, into the opening pose; if she is in her own blast, the kit's self-blast stun first",
+          "One large Landing ring with three fissure marks lighting in turn",
+          "none"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Spore Duchess (Bombardier)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L129",
+      "rows": [
+        [
+          "Swoop",
+          "S1",
+          "4: it climbs steeply, wings beating hard; it rises out of view, shadow shrinking; the shadow slides to the lane's start at the wall behind it; shadow small and still, a rising drone (held)",
+          "2: travel, the dive with forewings swept fully back into a dart, forelegs reaching; impact pose, the leading 1.8 L (the kit's S1 edge) as the damage starts",
+          "3: the perch 1 L inside the far wall: it lands on the toadstools; wings fold back over the body; antennae droop. Open (the kit's perch, `open_bonus_boss`)",
+          "Stampede lane FX6-4 and FX6-5, with an edge marker if the start is off screen",
+          "none"
+        ],
+        [
+          "Dust Ball (Block Drop)",
+          "S2",
+          "3: it hovers over the rider, beating dust off its wings into a ball held in the forelegs; the ball swells, grey and soft; held, ball raised, eye-spots flashing",
+          "1: release, the ball bursting in its ring as the damage starts",
+          "3, during the loop's rest: it flies to the toadstool ring; hovers in the toadstools' glow, wings shivering; dust gathers on the wings again",
+          "Landing ring FX6-6; afterwards a soft grey dust cloud hangs where the ring was, drawn as drifting haze with a ragged edge, no ring line, not striped and not the danger colour (signature)",
+          "`skylord.block_life_s` = 0 (no block; the cloud replaces it, `deathshead.cloud_life_s` = 3.0, harmless, not solid)"
+        ],
+        [
+          "Rookery Call",
+          "S3",
+          "3: it lands; it raises the forewings straight up, hindwings open, eye-spots blazing; held, the proboscis uncurled",
+          "1: a piercing squeak as the band's damage starts; the knight is not moved (LR69)",
+          "3: the wings fold; it crouches; it takes off in a blur",
+          "Shockwave ring from its body; dashed grey entry marks for the Gorget Moths",
+          "none"
+        ],
+        [
+          "Cross Swoop (stronger form)",
+          "S4",
+          "4 for the first lane, as S1; 4 for the second: it banks out of view at the end of the first lane; its shadow wheels round; the shadow slides to the second start; still (held)",
+          "2 per dive, as S1",
+          "3: the perch after the second dive",
+          "Two Stampede lanes crossing at 90 degrees, both outlined from the first frame, the second filling only after the first dive ends",
+          "none"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Death's-Head Moth (Skylord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L157",
+      "rows": [
+        [
+          "Call to Arms",
+          "W1",
+          "3: it plants its stilts wide and stamps the standard's foot; it lifts the horn to the bone face; held, horn raised, the first blast swelling, stilts wide (the signature gap shows)",
+          "1: the horn's call as the first guard steps in through a fairy ring of tiny toadstools (no damage)",
+          "3: lowers the horn; points the standard at the rider; draws the stilts together",
+          "Entry marks drawn as dashed grey rings of tiny toadstools at four points of the ring",
+          "none"
+        ],
+        [
+          "Rallying Roar",
+          "W2",
+          "3: stilts wide, it throws its head back; the horn rises to the sky; held, the bone face open, silk streaming",
+          "1: the long horn note as the gust starts (it never hurts the knight)",
+          "3: horn lowered; stilts drawn in; bone face turns to the rider",
+          "Neutral gust from the banner: separated thin pale puffs of petals and moth dust, with no ring line, no band edge, no fill, no glow on the floor, never the danger colour; pale gold rim glow on the guards",
+          "none"
+        ],
+        [
+          "Standard Reave (Scimitar Reave)",
+          "W3",
+          "3: it pulls the standard from the ground and swings the pole back across its body; crouches on bent stilts; held, the silk wrapped round the pole",
+          "1: the pole sweeps across the cone as the damage starts, silk lashing",
+          "3: pole low; it straightens on its stilts; it steps back and plants the standard",
+          "Cone in front of it",
+          "none"
+        ],
+        [
+          "Muster Line (stronger form)",
+          "W4",
+          "4: it raises the standard high and the silk spreads into moth wings; it blows the horn; it swings the standard down to point along the lane; held pointing, six horn pulses",
+          "1: the point as the spectral row of glamour guards starts to march",
+          "3: lowers the standard; plants it; draws the stilts together",
+          "The row's whole path, way B (`FX6-5`): the ring's floor from the wall behind it to the far wall, on both sides of one clear aisle 2.1 L wide (the gap's path); the fill sweeps with the march over the 1.2 s tell; edge markers at the start wall (`LR105`, `LR471 (5)`)",
+          "none"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Hollow Herald (Warlord)"
+      ]
+    },
+    {
+      "header": [
+        "Attack",
+        "Kit card",
+        "Tell poses (count: each pose)",
+        "Strike poses (one per damage beat)",
+        "Recovery poses",
+        "Mark",
+        "Overrides"
+      ],
+      "id": "L185",
+      "rows": [
+        [
+          "Burr Spill (Caltrop Spill)",
+          "R1",
+          "3: the Hob reaches into a sack on the horse's flank; pulls out a fistful of blackthorn burrs; holds them over the horse's rump (held as the rings fill)",
+          "1: the burrs scattered as the patch's damage starts",
+          "3: dusts off its hands; faces ahead; slaps the horse's neck",
+          "Five Landing rings behind it, then the striped patch, drawn as burrs",
+          "none"
+        ],
+        [
+          "Pin Flick (Knife Flick)",
+          "R2",
+          "3: the Hob twists round in the saddle; three silver pins fanned between its fingers; arm cocked behind the ear (held)",
+          "1: the throw as the pins fly",
+          "3: turns forward; grabs the weed mane; leans into the run",
+          "Three Bolt lines backward",
+          "none"
+        ],
+        [
+          "Wheel and Rear (Wheel and Gore)",
+          "R3",
+          "3: the horse plants its forefeet in a splash; wheels round 180 degrees; head down, ears back, the Hob clinging to the coffer (held)",
+          "2: travel, the charge, mane streaming; impact pose, the horse's chest and forelegs at the lane's leading edge",
+          "3: into the opening pose",
+          "Charge lane from the horse toward the rider",
+          "none"
+        ],
+        [
+          "Coffer Swing (stronger form)",
+          "R4",
+          "3: the second coffer, hung on a long chain behind the saddle, is let out; the horse swerves hard; the coffer swings out to the edge of its arc (held)",
+          "1: the coffer swings through the cone as the damage starts",
+          "3: the coffer thumps back against the horse's flank; coins spill; the horse runs on",
+          "Cone behind the horse",
+          "none (a cartless body swings what it carries, as the kit says)"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Hob Horse-Thief (Runner)"
+      ]
+    },
+    {
+      "header": [
+        "Name",
+        "What",
+        "Drawn code or to be drawn"
+      ],
+      "id": "L246",
+      "rows": [
+        [
+          "Briar Boggart, plain and stronger",
+          "Reference body; stronger form with the chained two-stone flail and plum crown",
+          "To be drawn"
+        ],
+        [
+          "Lantern Courtier, plain and stronger",
+          "Reference body; stronger form with the back mask and two-string bow",
+          "To be drawn"
+        ],
+        [
+          "Spore Duchess, plain and stronger",
+          "Reference body; stronger form with the taller gold-fissured cap",
+          "To be drawn"
+        ],
+        [
+          "Death's-Head Moth, plain and stronger",
+          "Reference body with the narrow delta wings; stronger form with real eyes in the eye-spots",
+          "To be drawn"
+        ],
+        [
+          "Hollow Herald, plain and stronger",
+          "Reference body on stilts; stronger form with silk wings and thorn ring",
+          "To be drawn"
+        ],
+        [
+          "Hob Horse-Thief, plain and stronger",
+          "Reference body on the water horse; stronger form with second coffer and fork crown",
+          "To be drawn"
+        ],
+        [
+          "Three giants",
+          "Giant Redcap Cutthroat, Giant Gloam Hound (with its glamour copy and its three step keys), Giant Blackthorn Knight",
+          "To be drawn"
+        ],
+        [
+          "Each boss and giant",
+          "Key-pose sheet: entry, rest, opening, flinch, death, and every attack's tell, strike and recovery poses as listed above",
+          "To be drawn"
+        ],
+        [
+          "Signature poses",
+          "Boggart tantrum, Courtier caught, Duchess wilt, Moth lost, Herald topple, Horse-Thief shadow pinned (and the stretched shadow as an effect), Horse-Thief escape",
+          "To be drawn"
+        ],
+        [
+          "Props and marks",
+          "Planted spiral stone and its ivory-edged lee strip (the strip laid 2.1 L wide, LR471 (9) point 1); curved Bolt line (new FX6 variant); vine arch pair with silver thread, and its 0.25 s wilt; the Courtier's exit hoof-mark (a small silver hoof-mark on the moss 1.0 L behind her, its own picture, not the arches' thread); bud with dotted growth circle and crush puff; harmless dust cloud haze; stilt silk arch; burr patch; blackthorn patch; tiny toadstool entry rings",
+          "To be drawn"
+        ],
+        [
+          "Arena wall",
+          "Fairy ring of glowing toadstools and bluebells, rising and breaking into gems",
+          "To be drawn"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Pictures this land still needs"
+      ]
+    },
+    {
+      "header": [
+        "#",
+        "Decision",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why it is better for the player"
+      ],
+      "id": "L262",
+      "rows": [
+        [
+          "GG0",
+          "Hard land, same tells: shorter rests, never shorter tells",
+          "Map events trigger at the same second marks every time, so they can be anticipated ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "The Chapter 200 boss in its second half moves faster, giving less time to react to its red charge line ([Mturbogamer](https://mturbogamer.com/2026/08/survivor-io-chapter-200-guide/)); guides say bosses become manageable once attacks are treated as repeatable patterns ([Tap Guides](https://tap-guides.com/2026/09/04/survivor-io-boss-guide-read-attack-patterns-and-survive-every-phase/))",
+          "Rest from `boss_rest_by_land_s`, 0.586 s in land 7 (LR81) (LR64); tells and openings unchanged",
+          "Pressure comes from less breathing room and more to read, so a loss is always the rider's read, never a warning he could not have seen"
+        ],
+        [
+          "GG1",
+          "Boggart: Standing Stone replaces Glamour Charge",
+          "UNKNOWN",
+          "Raging Bull: once it stops, get close for a few hits ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/)); a shelter you place UNKNOWN",
+          "`boggart.lee_width_L` = 2.1 (LR471 (9) point 1), `boggart.tantrum_open_s` = 1.5",
+          "The working twist was a harmless false charge that only asked the rider to ignore it. Here the Smash he dodged becomes the shelter he chose, and Halls of Torment shows the plain form of a safe place between attacks, staying between skull lines ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc))"
+        ],
+        [
+          "GG2",
+          "Courtier: curved Lure Bolts kept, and Follow Her Through added",
+          "Medusa moves in a wavy pattern ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Queen Papillon fires heat-seeking projectiles ([The Clashify](https://theclashify.com/survivor-io-chapter-guide))",
+          "Arcs locked at their tell, `courtier.lure_bulge_L` = 1.0; arches `courtier.arch_open_s` = 1.5, `courtier.caught_open_s` = 2.0",
+          "Hades' Burn-Flinger throws a curveball with weak tracking ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); ours never tracks, so the curve is a read, not a chase. The arch turns the Marksman's escape into the rider's door, with its price (one Graze) in plain sight"
+        ],
+        [
+          "GG3",
+          "Duchess: Trample the Buds",
+          "The Trickster summons Poltergeist Gems that self-destruct when approached ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "Mawflower spawns little flowers, and the guide says to kill them before they get you ([The Clashify](https://theclashify.com/survivor-io-chapter-guide))",
+          "`duchess.bud_grow_s` = 2.0, `duchess.trample_L` = 0.6, `duchess.wilt_open_s` = 2.0",
+          "The growth is shown on the floor for 2.0 s, so the rider knows exactly what will grow and where, and sweeping the buds is both defence and the way to an opening"
+        ],
+        [
+          "GG4",
+          "Moth: Lost in the Dust replaces Moth Veil",
+          "Eyespin circles the player at a set distance ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies)); hiding from a boss UNKNOWN",
+          "UNKNOWN",
+          "`deathshead.cloud_life_s` = 3.0, `deathshead.lost_open_s` = 2.0",
+          "Moth Veil was a shield of helpers to shoot through, close to Hades' Voidstone shield ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)), and asked nothing of the rider's riding. Going back into the cloud he just escaped is a brave, readable play"
+        ],
+        [
+          "GG5",
+          "Herald: Between the Stilts replaces Paired Rings",
+          "UNKNOWN",
+          "UNKNOWN",
+          "`herald.stilt_gap_L` = 1.2, `herald.topple_open_s` = 2.0",
+          "Paired Rings moved guards about but gave the rider no play and no opening. The stilt gap comes from the body itself, is shown only when it is safe, and rewards the hardest thing a Warlord asks: getting through the guards"
+        ],
+        [
+          "GG6",
+          "Horse-Thief: Pin the Shadow replaces Let It Gloat, Greedy Hands and Three Riders (LR73)",
+          "UNKNOWN",
+          "Raging Bull: once it stops, get close for a few hits ([Pro Game Guides](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/))",
+          "`horsethief.shadow_length_L` = 3.0, `horsethief.shadow_s` = 3.0, `horsethief.pinned_open_s` = 2.0, `horsethief.unreachable_max_s` = 0",
+          "Greedy Hands failed for a rider with bought pickup reach, and Let It Gloat rewarded falling back, which is the Mosquito Queen's play and the wrong lesson in a chasing fight. The old tale of pinning a spirit by its shadow is a fae trick of its own, it rewards riding hard on its tail, and it ties to the land's reading that the body with a shadow is real"
+        ],
+        [
+          "GG7",
+          "Fae Glamour used, as the behaviours file sets it, only by the Horse-Thief's hounds and the Giant Gloam Hound",
+          "Doppelganger mimics the character's appearance ([VS Wiki, Enemies](https://vampire.survivors.wiki/w/Enemies))",
+          "UNKNOWN",
+          "Copies never mark and cast no shadow; a copy is where the strike can come from (LR55), and a hit or a ride through pops it",
+          "Hades' Cloner spawns fake clones up to a cap that all die with the original ([teemo.dev, Hades reference](https://teemo.dev/game-design/hades/systems/enemies-and-bosses-reference/)); ours never carries a mark of its own, and the strike from its place always has the full tell, so ignoring a copy costs the rider without a single unfair hit"
+        ]
+      ],
+      "section": [
+        "Gloaming Glade (land 7): boss and giant body cards",
+        "Decision records"
+      ]
+    }
+  ]
+}

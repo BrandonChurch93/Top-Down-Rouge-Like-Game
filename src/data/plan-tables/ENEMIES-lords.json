@@ -1,0 +1,925 @@
+{
+  "file": "game-plan/ENEMIES-lords.md",
+  "tables": [
+    {
+      "header": [
+        "Game",
+        "Verified example",
+        "Dusk Knight's use"
+      ],
+      "id": "L16",
+      "rows": [
+        [
+          "Survivor.io",
+          "STATED: Chapter 1 ends with Steelgnasher at 15:00; before bosses, the field clears, the battle space closes, and the player gets a warning ([Level Winner chapter table](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/); [PocketGamer.biz design analysis](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)). Chapter 3's Raging Bull rushes and Rushgnasher fires eye beams and throws its head ([AppGamer chapter guide](https://www.appgamer.com/survivorio/chapter-3-basement-parking)).",
+          "The close of a wave and start of a duel feel separate. Each lord has a distinct move set and a punish window for the rider."
+        ],
+        [
+          "Vampire Survivors",
+          "STATED: Cappella Magna clears its enemies before The Ender appears; its hazard patterns and shot pace change as health falls ([The Ender](https://vampire.survivors.wiki/w/The_Ender)). The Directer changes the scenery and the enemies it summons between phases ([The Directer](https://vampire.survivors.wiki/w/The_Directer)).",
+          "Change the ground mood and the attack order at a health gate. Do not copy compulsory death, immunity tied to elapsed minutes, or a stage-end timer that kills the rider."
+        ],
+        [
+          "Halls of Torment",
+          "STATED: The Lord of Pain changes from mounted charges to an on-foot phase with different attacks ([TheGamer Haunted Caverns guide](https://www.thegamer.com/halls-of-torment-haunted-caverns-level-guide/)). Floor circles warn of charges or flame eruptions ([Gamepressure Lord of Pain guide](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)).",
+          "Show the phase change in the body, weapon or stance, not just in the bar. Show the path or landing area before impact."
+        ],
+        [
+          "Death Must Die",
+          "STATED: Dracula, Baron of the Outer Cycle, is listed as a 20-minute boss and uses frequent ranged attacks ([Gamepressure boss guide](https://www.gamepressure.com/newsroom/death-must-die-bosses/z2665a)). Ordinary timed minion spawns pause while a boss lives ([Death Must Die Monster wiki](https://dmd.fandom.com/wiki/Monster)). UNKNOWN: those pages do not confirm a formal health-gated Dracula phase change.",
+          "Let the late act's ranged pressure come from a recognizable lord move. Keep helpers part of the lord's moves, not a second wave clock."
+        ],
+        [
+          "Hades",
+          "STATED: Hades marks the area of his spear spin; the near-defeat pause separates two move sets, and the new beam attack has positional answers ([Hades combat wiki](https://hades.fandom.com/wiki/Hades/Combat)).",
+          "Pair the silhouette and the floor mark. A phase break is unmistakable and safe here, and no player needs a dash, a pillar, or a particular weapon to read the next attack."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "Rules every lord follows",
+        "What we borrow and what we leave"
+      ]
+    },
+    {
+      "header": [
+        "Lord",
+        "Main read and action",
+        "Expected difficulty, with suitable ranks"
+      ],
+      "id": "L752",
+      "rows": [
+        [
+          "Castellan Vane",
+          "Lane edges and a gate in the pikes; cross, turn and punish.",
+          "The gentlest lord, still a step above the Keep's earlier bosses."
+        ],
+        [
+          "The Horned Warden",
+          "Flanking wolves, a root breach, and a late rooted fork; clear a flank or take the open notch.",
+          "More pressure than Vane, less room pressure than the Baron."
+        ],
+        [
+          "The Drowned Baron",
+          "Curved wakes, a two-way surge, and a branching gutter to take the long way around.",
+          "A step up in timing and route choice, slower than the Pharaoh."
+        ],
+        [
+          "Pharaoh of Dust",
+          "Pillar beams, one sand bank, then paired corridors turning at a right angle.",
+          "A step up in precision; fewer tight-space decisions than Frostpeak."
+        ],
+        [
+          "The Winter Sovereign",
+          "A permanently smaller arena, then short turns through ice paths.",
+          "Harder than Pharaoh because position matters sooner, slower than the Monarch."
+        ],
+        [
+          "The Ashen Monarch",
+          "A second attack beat after the first seems spent.",
+          "Fastest rhythm so far; a missed second beat is more costly than on Frostpeak."
+        ],
+        [
+          "The Gloaming Queen",
+          "Real shadow and mark versus false court; choose which threat to trust.",
+          "Later cues come with less down time, but the authentic mark always appears in full."
+        ],
+        [
+          "The Dawn Archon",
+          "Ordered geometry, formation lanes and a safe place for each beat.",
+          "The hardest fight in the game. Hardest decisions, clearest long tells."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "What each lord asks of the rider"
+      ]
+    },
+    {
+      "header": [
+        "Lord",
+        "Average tell, s",
+        "Base rest, s",
+        "Time under threat",
+        "Script clock, s",
+        "Loop seconds I / II / III",
+        "Loop open I / II / III"
+      ],
+      "id": "L769",
+      "rows": [
+        [
+          "1. Castellan Vane",
+          "1.21",
+          "0.650",
+          "41.9%",
+          "132.4",
+          "9.80 / 11.22 / 10.18",
+          "13.9% / 12.1% / 13.8%"
+        ],
+        [
+          "2. The Horned Warden",
+          "1.23",
+          "0.614",
+          "43.9%",
+          "135.6",
+          "9.43 / 11.71 / 10.85",
+          "11.9% / 9.7% / 11.5%"
+        ],
+        [
+          "3. The Drowned Baron",
+          "1.28",
+          "0.579",
+          "54.7%",
+          "132.3",
+          "9.38 / 10.71 / 11.09",
+          "11.8% / 10.5% / 10.5%"
+        ],
+        [
+          "4. Pharaoh of Dust",
+          "1.34",
+          "0.543",
+          "60.4%",
+          "155.3",
+          "9.98 / 12.36 / 14.58",
+          "10.2% / 8.1% / 8.1%"
+        ],
+        [
+          "5. The Winter Sovereign",
+          "1.24",
+          "0.507",
+          "61.7%",
+          "144.2",
+          "9.37 / 10.07 / 13.74",
+          "9.6% / 9.1% / 8.0%"
+        ],
+        [
+          "6. The Ashen Monarch",
+          "1.40",
+          "0.471",
+          "67.0%",
+          "160.6",
+          "9.30 / 13.49 / 15.47",
+          "9.4% / 6.7% / 7.2%"
+        ],
+        [
+          "7. The Gloaming Queen",
+          "1.35",
+          "0.436",
+          "69.0%",
+          "148.7",
+          "8.96 / 10.65 / 14.78",
+          "9.5% / 9.4% / 7.1%"
+        ],
+        [
+          "8. The Dawn Archon",
+          "1.47",
+          "0.400",
+          "70.1%",
+          "179.8",
+          "12.53 / 14.39 / 16.09",
+          "6.7% / 6.9% / 8.7%"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "Fight tempo"
+      ]
+    },
+    {
+      "header": [
+        "Lord / drawing",
+        "Phase looks and changes to show",
+        "Attack moments to show beside the pose panels"
+      ],
+      "id": "L788",
+      "rows": [
+        [
+          "Vane, EN6 passing take 2",
+          "Full helm and plaque; face under cropped crest and low halberd; bare cropped hair, mail and short thrust; haft break.",
+          "V1 fan crossing the knee; V2 narrow thrust; V3 paving seam, pikes up and down with clear gap; V4 endpoint and skid; V5 reverse fill and hook; V6 hollow Rammer entries separate from the pikes."
+        ],
+        [
+          "Warden, EN22",
+          "Upright poleaxe; rooted low mantle; shorn shoulder and buried crown.",
+          "W1 terminal fork notch and brake; W2 outer hook and inner pocket; W3 root breach and harmless flattening; W4 wolf entry; W5 soil split; W6 planted V-fork and buried crown."
+        ],
+        [
+          "Baron, EN23",
+          "Shouldered anchor; half-sunk crown and dragging cape; exposed drained stone and knee.",
+          "B1 flukes in the disk; B2 wedge in closing water; B3 staggered mud jets; B4 bowed wakes from the visible anchor; B5 outward wake and inward drain; B6 dry branches around the T-gutter."
+        ],
+        [
+          "Pharaoh, EN24",
+          "Upright pillars and broad funnel; canted pillars and low funnel; horizontal pillars and crossed light.",
+          "D1 static twin beams; D2 single sand bank; D3 seam and emergence; D4 sand jaw; D5 crossed beams; D6 two grit disks; D7 paired Bolt corridors, 90-degree pivot and both cutoffs."
+        ],
+        [
+          "Sovereign, EN25",
+          "Upright staff and high diamonds; planted staff and low diamonds; split crown at fixed ice rim.",
+          "F1 travelling beam angle; F2 shadows and ice fragments; F3 inward brackets; F4 diverging diamond cuts; F5 right-angle faults; F6 Phase II broken snow arc; F7 shoulders and staff across the ordered ice bands."
+        ],
+        [
+          "Monarch, EN26 passing take 2",
+          "Battlement grille and lance; raised censer and taut chain; lit low grille and open seams.",
+          "A1 stop and rear spark fan; A2 chain and censer swing; A3 inward bands; A4 scored basalt; A5 both ember drops; A6 wrist drop and lance turn; A7 tapered fronts and the dry hub."
+        ],
+        [
+          "Gloaming Queen, to be drawn",
+          "Solid dark shadow against three looks: grounded veil, split veil with train, unveiled glass mask.",
+          "G1 thorn bow; G2 true line and late torso bows; G3 open ring; G4 solid hounds; G5 true shutter and unmarked false hand; G6 Phase II mirror line and torso bow; G7 heel and parallel body offsets; G8 both real bows and cutoffs. Copies never get floor art."
+        ],
+        [
+          "Dawn Archon, to be drawn",
+          "Folded wings and stacked rings; squared wings with dark undersides; low knee and broken halo arcs.",
+          "R1 spear travel; R2 cardinal and diagonal crosses; R3 twin processions; R4 wing-stamped checkerboard slabs; R5 Phase II halo notches and numbered sides; R6 fixed center, looping handover and refuge; R7 marked hinge; R8 spent and lingering sectors with independent cutoff."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "What is to be drawn"
+      ]
+    },
+    {
+      "header": [
+        "LB set",
+        "Rear tile",
+        "Lord",
+        "Phase",
+        "Front tile",
+        "Height screen",
+        "Body reference"
+      ],
+      "id": "L811",
+      "rows": [
+        [
+          "LB1",
+          "LB1-1",
+          "Castellan Vane",
+          "I",
+          "EN6-1 (take 2)",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB1",
+          "LB1-2",
+          "Castellan Vane",
+          "II",
+          "EN6-2 (take 2)",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB1",
+          "LB1-3",
+          "Castellan Vane",
+          "III",
+          "EN6-3 (take 2)",
+          "Outside, sensitive",
+          "Fix: battle-broken short haft"
+        ],
+        [
+          "LB2",
+          "LB2-1",
+          "The Horned Warden",
+          "I",
+          "EN22-4",
+          "Outside",
+          "Pass"
+        ],
+        [
+          "LB2",
+          "LB2-2",
+          "The Horned Warden",
+          "II",
+          "EN59-1",
+          "Outside",
+          "Fix: separate axe head from rooted mantle"
+        ],
+        [
+          "LB2",
+          "LB2-3",
+          "The Horned Warden",
+          "III",
+          "EN59-2",
+          "Outside",
+          "Fix: low crown and resting axe pose"
+        ],
+        [
+          "LB3",
+          "LB3-1",
+          "The Drowned Baron",
+          "I",
+          "EN23-4",
+          "Within, sensitive",
+          "Pass"
+        ],
+        [
+          "LB3",
+          "LB3-2",
+          "The Drowned Baron",
+          "II",
+          "EN60-1",
+          "Outside",
+          "Pass"
+        ],
+        [
+          "LB3",
+          "LB3-3",
+          "The Drowned Baron",
+          "III",
+          "EN60-2",
+          "Within, sensitive",
+          "Pass"
+        ],
+        [
+          "LB4",
+          "LB4-1",
+          "Pharaoh of Dust",
+          "I",
+          "EN24-4",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB4",
+          "LB4-2",
+          "Pharaoh of Dust",
+          "II",
+          "EN61-1",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB4",
+          "LB4-3",
+          "Pharaoh of Dust",
+          "III",
+          "EN61-2",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB5",
+          "LB5-1",
+          "The Winter Sovereign",
+          "I",
+          "EN25-4",
+          "Within, sensitive",
+          "Hold: staff-hand fix only if rear bodies pass play"
+        ],
+        [
+          "LB5",
+          "LB5-2",
+          "The Winter Sovereign",
+          "II",
+          "EN62-1",
+          "Outside",
+          "Hold: staff-hand fix only if rear bodies pass play"
+        ],
+        [
+          "LB5",
+          "LB5-3",
+          "The Winter Sovereign",
+          "III",
+          "EN62-2",
+          "Within, sensitive",
+          "Hold: staff-hand fix only if rear bodies pass play"
+        ],
+        [
+          "LB6",
+          "LB6-1",
+          "The Ashen Monarch",
+          "I",
+          "EN26-4 (take 2)",
+          "Outside, sensitive",
+          "Pass"
+        ],
+        [
+          "LB6",
+          "LB6-2",
+          "The Ashen Monarch",
+          "II",
+          "EN63-1",
+          "Within, sensitive",
+          "Pass"
+        ],
+        [
+          "LB6",
+          "LB6-3",
+          "The Ashen Monarch",
+          "III",
+          "EN63-2",
+          "Within; raw same-size canvas is +10.61%",
+          "Fix: low stance and planted lance"
+        ],
+        [
+          "LB7",
+          "LB7-1",
+          "The Gloaming Queen",
+          "I",
+          "EN35-1",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB7",
+          "LB7-2 take 2",
+          "The Gloaming Queen",
+          "II",
+          "EN35-2",
+          "Within",
+          "Pass: use take 2 only"
+        ],
+        [
+          "LB7",
+          "LB7-3",
+          "The Gloaming Queen",
+          "III",
+          "EN35-3",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB8",
+          "LB8-1",
+          "The Dawn Archon",
+          "I",
+          "EN41-1",
+          "Within",
+          "Fix: clipped halo and rear plate read"
+        ],
+        [
+          "LB8",
+          "LB8-2",
+          "The Dawn Archon",
+          "II",
+          "EN41-2",
+          "Within",
+          "Pass"
+        ],
+        [
+          "LB8",
+          "LB8-3",
+          "The Dawn Archon",
+          "III",
+          "EN41-3",
+          "Within, sensitive",
+          "Pass"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "What is to be drawn",
+        "Back-view size check and crosswalk"
+      ]
+    },
+    {
+      "header": [
+        "Lord",
+        "First gate: Phase I to II",
+        "Second gate: Phase II to III"
+      ],
+      "id": "L854",
+      "rows": [
+        [
+          "Castellan Vane",
+          "Halberd upright with full face guard; unhooks mantle and lifts face guard; shortened crest and open face with low halberd.",
+          "Half helm tips forward; helmet and banner drop while he snaps the haft butt; bare grey hair above mail in a low short-hook stance."
+        ],
+        [
+          "The Horned Warden",
+          "Heavy cloak hangs behind upright axe; knees fold as roots pull the cloak tight; he tears it free into a low stance.",
+          "Rooted coat partly covers the shoulder; axe catches and strips the coat; he lowers the crown over bare plate, resting on the axe."
+        ],
+        [
+          "The Drowned Baron",
+          "Anchor sits on his shoulder; flukes slip and he sinks to his hips; he rises with cape stuck to armor and anchor dragging.",
+          "Crown rises above the higher waterline; flukes break the central seal; water drops to show the nearer knee, wet cloth and stone gutters."
+        ],
+        [
+          "Pharaoh of Dust",
+          "Upright pillars frame the crown; their upper caps touch and tip while the vortex narrows; both pillars cant over the low sand funnel.",
+          "Canted pillars flank the mask; one levels and the other turns across it; both hang horizontal as harmless etched axes catch light."
+        ],
+        [
+          "The Winter Sovereign",
+          "Staff stands high under the crown; he slants the staff as ice diamonds level and banners dim; low staff brace with still-open outer rim, before F3 starts.",
+          "Low diamonds frame the intact crown at the inner rim; a middle crack opens; independent crown blades float above his bowed brow and staff."
+        ],
+        [
+          "The Ashen Monarch",
+          "Lance stands wide and censer hangs low; censer rises on a taut chain; the chain crosses his chest and the cape drops behind him.",
+          "Chain is raised across the chest; lance plants and seams light from boot to grille; cape falls behind the low lance and exposed furnace back."
+        ],
+        [
+          "The Gloaming Queen",
+          "Broad veil above a grounded hem; face cloth splits and the brambles lift her train; two veil planes frame a single true shadow.",
+          "Split veil frames her face; cloth peels off as the train spreads; uncovered dark glass and the solid shadow settle over the rosette."
+        ],
+        [
+          "The Dawn Archon",
+          "Folded wings rest under stacked rings; tips separate as the rings slide sideways; squared wings show their dark undersides under side-by-side rings.",
+          "Straight wings frame the visor; one wing lowers under a bent knee and the upper halo cracks; the Archon takes weight on the wing as three arcs drift free."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "What is to be drawn",
+        "Gate pose keys"
+      ]
+    },
+    {
+      "header": [
+        "ID / choice",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L878",
+      "rows": [
+        [
+          "D01 Final spawn and win condition",
+          "The Reaper arrives at the time limit to end a normal run; The Ender is a special killable closer ([Reaper][reaper]; [Ender][ender]).",
+          "Chapter 1's last boss arrives at 15:00; its boss must die to complete the level ([Level Winner][levels]; [PocketGamer.biz][pocket]).",
+          "Put a distinct lord at 900 s in each level 10 and require victory over it, not survival to the clock. The countdown gives anticipation and the boss earns the land clear."
+        ],
+        [
+          "D02 Entrance, field clear and parked timer",
+          "Ordinary opponents disappear before the Cappella Magna finale and there is a countdown and entrance scene ([Ender][ender]).",
+          "A boss announcement, field clear and enclosure distinguish the fight; a player reports the boss clock stops ([PocketGamer.biz][pocket]; [Survivor.io player report][clock]).",
+          "Keep the familiar wave break: show the harmless lord on cue, apply the shared field clearing (LR33) and park 15:00. Leave the gems and carried coin at the bodies (LR62), without a free pull or a burst of on-kill effects. A 3.0 s entrance lets the rider keep steering and see the lord without a long scripted wait."
+        ],
+        [
+          "D03 Rideable arena and edge behavior",
+          "The Directer uses its own stage area, which opens up in a later phase ([Directer][directer]).",
+          "The boss arena closes, stays still and cannot be escaped ([PocketGamer.biz][pocket]).",
+          "Use a readable solid circle with no damaging rim, no drive-off and no required prop cover. Give each land its own setting without making the background geometry a surprise mechanic. Frostpeak's boundary is a named exception (F3)."
+        ],
+        [
+          "D04 Phase count and health gates",
+          "The Ender uses faster scythe fire and changes patterns as health falls ([Ender][ender]).",
+          "UFO Commander changes pattern at half health; a universal gate rule is UNKNOWN ([Chapter 200][ufo]).",
+          "Two notches at thirds across one continuous bar give every lord room to teach, change and test. See D19 for phase visuals."
+        ],
+        [
+          "D05 Safe phase break, one bar and reset",
+          "The Ender temporarily shields; The Directer changes floor and summons between phases ([Ender][ender]; [Directer][directer]).",
+          "The documented chapter field clear is at encounter entry; a mid-boss equivalent is UNKNOWN in that source ([PocketGamer.biz][pocket]).",
+          "A 2.0 s shielded, damage-free break clears attacks and helpers, not progress or steering. Clamp any excess through a gate so no phase is skipped; never refill the bar. Hades shows a visible pause and new move set, but restores its bar and opens the next phase with a damaging wave ([Hades combat wiki][hades]). Our rider gets a clean start into each new pattern."
+        ],
+        [
+          "D06 Telegraphs, color and sound",
+          "The Directer warns of some explosions with circular yellow zones ([Directer][directer]).",
+          "A late chapter charge uses a red path line ([Mturbogamer Chapter 200][ufo]).",
+          "Put a border, lighter fill, motion and distinct sound on every harmful card. Way A uses indicators to show a direction or ordered path; Way B uses the band or fill itself to show remaining time (LR17). Keep exact edges and beats without reliance on hue or sound. WildStar documents the three visible layers ([WildStar telegraph analysis][wild]); Diablo IV synchronizes moving damage to the effect ([Blizzard update][blizzard]); shape as a second channel follows [Xbox accessibility guidance][xag]."
+        ],
+        [
+          "D07 Tell floors, locked aim and reachable exits",
+          "The Ender varies attack pace as health falls ([Ender][ender]).",
+          "UFO Commander warns with a path line; a wrongly timed move can reportedly kill ([Chapter 200][ufo]).",
+          "A route must fit in the promised warning less the read margin. Move the shape to a legal placement or use the plain fallback, not a shorter tell or unavoidable hit. The Arbiter of Ash's gaps show why travel between beats needs its own check ([Mobalytics][arbiter])."
+        ],
+        [
+          "D08 Ordered loops and punish windows",
+          "The Ender repeats scythes and attack zones with a changing pattern ([Ender][ender]).",
+          "Boucebloom intervals and the repeated UFO pattern are documented ([AppGamer Chapter 1][streets]; [Chapter 200][ufo]).",
+          "Give the rider recurring patterns, normal recoveries and selectively open holds. Asterius visibly stops after a series and Theseus is defenseless after a spear throw ([Gamepressure][asterius]). The damage bonus has its own record in D20."
+        ],
+        [
+          "D09 Three exclusive helper calls",
+          "The Directer changes summoned groups as scenery shifts ([Directer][directer]).",
+          "The normal field clears; Mawflower is reported to summon smaller flowers ([PocketGamer.biz][pocket]; [The Clashify][mawflower]).",
+          "Keep Rammers separate from Vane's pike props, wolves as a choice of which flank to clear, and hounds as solid contrast to the Queen's fake court. Attack only during exclusive post-call time. No experience, gold or chests; keep on-kill triggers (LR1). Give the other five lords a distinctive attack instead."
+        ],
+        [
+          "D10 Hit cap, contact and failure safety",
+          "The normal end Reaper delivers a run-ending hit ([Reaper][reaper]).",
+          "Chapter 200's guide reports single mistakes can kill ([Mturbogamer Chapter 200][ufo]).",
+          "Crushing is the maximum, only one hit per card, with a short grace period against other sources. Body overlap, rim and stage dressing never hurt. Keep pressure on positioning, not hidden collision or a run ending at full health."
+        ],
+        [
+          "D11 Strength, gate shares and progression",
+          "Permanent stat improvements can be bought with gold; The Ender also has health based on player level ([PowerUps][powerups]; [Ender][ender]).",
+          "There is a separate upgrade tree with damage and armor purchases; a late chapter guide describes both damage and evasion as tests ([Level Winner][levels]; [Mturbogamer Chapter 200][ufo]).",
+          "Use class Lord and size 3x consistently. Do not scale the lord to purchases. Without ranks learn and earn; with ranks survive more and need fewer loops. Tune a physical hit and recovery against actual class settings. The upgrade experience matters only if the wall stays in place."
+        ],
+        [
+          "D12 HUD order, phase and shield state",
+          "A player asks for bigger bars with boss names when effects overload the view ([Steam discussion][vsbar]).",
+          "A battle announcement is documented and an event player reports a boss bar; that does not establish all mode layouts ([PocketGamer.biz][pocket]; [Survivor.io player report][siobar]).",
+          "Keep a large named bar, notches, a small phase indicator and shield hatch; keep rider health, run experience level and parked timer. Use the whole available phone strip and center the name above it, following HIS and LR11. Read the attack in the field, not in another bar."
+        ],
+        [
+          "D13 Land death and spectacle",
+          "The Directer shifts to a final visual scene and ends with credits ([Directer][directer]).",
+          "The chapter needs the kill to finish; a general death scene duration is UNKNOWN in the paper ([PocketGamer.biz][pocket]).",
+          "A 3.0 s, six-pose ending with the materials seen in that land makes the win distinct. Clear danger before it plays, never use gore, and do not make the main fight wait on the effect."
+        ],
+        [
+          "D14 Clear, mount and next land",
+          "Bosses may give chests; special closing fights give specific permanent unlocks, such as The Ender's reward; clearing a stage normally earns a separate payout ([Treasure Chest][chest]; [Ender][ender]; [Stages wiki][stages]).",
+          "Boss chests and milestone and chapter rewards are described separately ([Level Winner][levels]; [Survivor.io gold guide][siogold]). The cage breaking into ability energy is sourced in `GAME-PLAN-systems.md`, D28.",
+          "The fight pays its experience once when the ring breaks into gems (LR1). No chest after the last fight, because temporary items cannot be spent. Show clear and first-clear bonuses, one cosmetic mount in the first win, and the next land or completion. Visible progress without tying power to a mount silhouette. See D18 for the individual looks and mounts."
+        ],
+        [
+          "D15 Defeat and revive",
+          "Players report that collected gold remains on death ([Steam discussion][vsdeath]).",
+          "A guide reports gold banked and some rewards even when defeated ([BlueStacks][siodeath]).",
+          "Lose only the agreed share of this run's gold; keep earned survival and defeat pay and show each line. An available revive saves the attempt but not the cancelled attack; a final defeat restarts level 10 and no phase persists. This keeps the risk visible and the next attempt useful."
+        ],
+        [
+          "D16 Art timing, read, frame counts and facing",
+          "The Ender makes its entrance a distinct event with a changed background ([Ender][ender]). Exact painted frame counts are UNKNOWN there.",
+          "The target path is a gameplay warning in Chapter 200 ([Mturbogamer Chapter 200][ufo]); it does not document exact art frame counts.",
+          "Key damage to each impact, and ease separately painted parts between keys. Count pose keys from the base tell only; the first-loop extension holds the final wound-up pose with small motion (LR79). That exact extension is UNKNOWN in both baseline games. Test two mirrored angles on Vane first; fall back to one angle with a turning weapon layer if the hit read suffers. Diablo IV aligns moving hurt shapes with effects ([Blizzard update][blizzard])."
+        ],
+        [
+          "D17 Land lessons and rising difficulty",
+          "The Directer brings in earlier stages' locations and groups in a later phase ([Directer][directer]).",
+          "Chapter 13's Queen Papillon is described as combining earlier Papillon abilities ([The Clashify guide][mawflower]).",
+          "Carry a learned behavior forward with a new choice from the difficulty table, not a stat-only copy. Alternately ask for lanes, enemies, bands, line placement, room, timing, recognition, and order. Give the final lord the greatest set of choices, with longer tells and no additional instant threat."
+        ],
+        [
+          "D18 Identity and reward per fight",
+          "The five reapers form The Ender; winning it unlocks Game Killer and drops the Great Gospel ([Ender][ender]).",
+          "There is a reward for chapter completion, and the opening chapter uses distinct named bosses ([Survivor.io gold guide][siogold]; [Level Winner][levels]).",
+          "Keep Vane, Warden, Baron, Pharaoh, Sovereign and Monarch as their existing sheets portray them, with new phase motion to draw. Give lands 7 and 8 the new silhouettes above. Their rewards in order are Giant Boar, War Wolf, Aurochs, Sabre Cat, ivory War Bear, ember-red Wingless Drake, ivory-white White Hart (MO15-1, the working picture, LR233; working name, LR111), and pale grey Gryphon. Each is a recognizable souvenir, not stronger riding stats. War Wolf distinguishes the mount from the Dire Wolf enemy (LR16)."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "Decision records",
+        "Rules shared by all lords"
+      ]
+    },
+    {
+      "header": [
+        "Card",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and why"
+      ],
+      "id": "L910",
+      "rows": [
+        [
+          "V1",
+          "Health changes The Ender's hazard patterns ([Ender][ender]).",
+          "Devourer pressures up close ([Chapter 1][streets]).",
+          "Teach a single clean range fan before attacking with related shapes. Hades marks the area of a spear swing before it comes through ([Hades][hades])."
+        ],
+        [
+          "V2",
+          "The Ender fires aimed scythes ([Ender][ender]).",
+          "Devourer dashes toward the player ([Chapter 1][streets]).",
+          "Give a short vector with a light enough cost to learn and a clear dropped-shaft rest."
+        ],
+        [
+          "V3",
+          "The Ender creates temporary linear hazard zones ([Ender][ender]).",
+          "The boss boundary is fixed after it closes ([PocketGamer.biz][pocket]).",
+          "Let Vane change the near path with a rising pike row and a definite gap. Diablo Immortal's Blood Rose uses ground thorns in lines ([Icy Veins][rose]); Vane's iron stops damaging when it becomes a wall."
+        ],
+        [
+          "V4",
+          "The Ender increases attack rate as its health falls ([Ender][ender]).",
+          "UFO Commander shows its charge line ([Chapter 200][ufo]).",
+          "The same lane language carries a much heavier thrust from visibly stripped armor. Lengthen the read rather than turning a faster hit into a guess."
+        ],
+        [
+          "V5",
+          "The Ender's attack geometry changes as it takes damage ([Ender][ender]).",
+          "The Raging Bull uses a fast committed approach ([AppGamer Chapter 3][garage]).",
+          "Make the other side of the pole matter; the reversing fill and hand placement distinguish it from V1. Hades changes spear attacks between phases ([Hades][hades])."
+        ],
+        [
+          "V6",
+          "The Directer summons recognizable groups at each stage of its fight ([Directer][directer]).",
+          "Mawflower calls small flowers ([The Clashify][mawflower]).",
+          "Call real Battering Rammers separately from iron pikes so the player sees which rule each event uses."
+        ],
+        [
+          "W1",
+          "The Ender moves toward the player and has a recurring scythe volley ([Ender][ender]).",
+          "Raging Bull rushes ([AppGamer Chapter 3][garage]).",
+          "The straight approach teaches the basic sidestep, but the lifted tips open a marked terminal notch so the last length has a second answer without depending on a wall crash."
+        ],
+        [
+          "W2",
+          "The Ender's scythes give its weapon a repeated visual identity ([Ender][ender]).",
+          "Devourer teaches stepping out of a forward threat ([Chapter 1][streets]).",
+          "Keep the slashing edge outside the haft pocket: a close rider can go inside the hook rather than always back out. A ground fan works like Hades' marked swipe ([Hades][hades])."
+        ],
+        [
+          "W3",
+          "The Ender uses temporary damage zones ([Ender][ender]).",
+          "Toxinator leaves a dangerous trail of poison ([AppGamer Chapter 3][garage]).",
+          "A Landing ring marks the single root breach. The flattened roots are harmless, have no hatching or slow and leave a quick route back to the Warden."
+        ],
+        [
+          "W4",
+          "The Directer calls timed swarms ([Directer][directer]).",
+          "Mawflower calls helpers ([The Clashify][mawflower]).",
+          "Let two wolves use familiar tells during an exclusive window. Kill one or pressure the lord, without two surprise lunges."
+        ],
+        [
+          "W5",
+          "The Ender's straight hazard bands are a ranged positioning test ([Ender][ender]).",
+          "Rushgnasher attacks at range with a beam ([AppGamer Chapter 3][garage]).",
+          "Mark the traveling soil split and keep visible wolves idle until it ends. The axe drives the line, not their bodies."
+        ],
+        [
+          "B1",
+          "The Directer marks some damage with circles ([Directer][directer]).",
+          "Sapper Worm drops soon-to-explode weapons ([AppGamer Chapter 3][garage]).",
+          "Put the ring under the rusted flukes, not under the whole Baron, and make the time to free the anchor a melee opening."
+        ],
+        [
+          "B2",
+          "The Ender lays travel-blocking damage zones in geometric patterns ([Ender][ender]).",
+          "The boss space can be enclosed ([PocketGamer.biz][pocket]).",
+          "Move just a narrow mud crest, keep a whole wedge open and show its inward direction. Hecate's ring returns inward after expanding ([Game Vault][hecate]); the Baron's gap rewards riding rather than a dash."
+        ],
+        [
+          "B3",
+          "The Directer sometimes uses circular explosions ([Directer][directer]).",
+          "Sapper Worm's explosives are distinct hazards across the field ([AppGamer Chapter 3][garage]).",
+          "Bubbles call out the two fixed times from the start. The runner learns to turn away from where they were headed instead of fleeing straight."
+        ],
+        [
+          "B4",
+          "The Directer varies summons to suit the displayed stage ([Directer][directer]).",
+          "Mawflower summons helpers ([The Clashify][mawflower]).",
+          "Use a hittable anchor above a sinking body; let two bowed wakes curl away from the iron, leaving a crescent pocket instead of a straight aisle. No add or vanished target."
+        ],
+        [
+          "B5",
+          "Changes in The Ender's zones raise pressure near defeat ([Ender][ender]).",
+          "Sapper Worm drops explosives that detonate shortly after ([AppGamer Chapter 3][garage]).",
+          "The outward wake and return to the newly exposed seal make a two-beat climax, not another B2. The dry notch is a clear way back to the Baron and the water never moves the knight. A dissipating traveling wave is a separate danger in Hades' skull attack ([Hades][hades])."
+        ],
+        [
+          "D1",
+          "The Ender uses linear damage zones ([Ender][ender]).",
+          "Rushgnasher uses eye beams ([AppGamer Chapter 3][garage]).",
+          "Give each floating stone a real origin and leave a seam between them from the first warning."
+        ],
+        [
+          "D2",
+          "The Ender lays horizontal or vertical hazards, depending on health ([Ender][ender]).",
+          "The fight zone itself confines the rider ([PocketGamer.biz][pocket]).",
+          "One broad sand bank asks for a short turn across its edge, not a second twin-pillar aisle. Clear separation of danger and safety follows the marked hallways of the Arbiter of Ash ([Mobalytics][arbiter]), not its short one-shot window."
+        ],
+        [
+          "D3",
+          "The Directer uses indicated circular blast locations ([Directer][directer]).",
+          "Sapper Worm teaches following a moving body while watching explosive locations ([AppGamer Chapter 3][garage]).",
+          "Use the floor seam to follow the actual painted dust body, and mark just the exit. Hades leaves snow footprints while invisible and reappears preparing another attack ([Hades][hades]); ours keeps the body hittable and marks the actual exit from the start."
+        ],
+        [
+          "D4",
+          "The Directer brings out ordinary enemies from the stage being shown ([Directer][directer]).",
+          "Mawflower uses distinct small summoned enemies ([The Clashify][mawflower]).",
+          "Keep the two stones as the real source. This compact sand jaw asks for a short side-step and contrasts with the hall-wide corridors."
+        ],
+        [
+          "D5",
+          "A late Ender pattern combines several horizontal and vertical hazard types ([Ender][ender]).",
+          "Rushgnasher fires eye lasers, then throws its head, which fires additional lasers ([Pro Game Guides][progame]).",
+          "Show both diagonals and distinguish the timing without requiring a color match. The safe wedge remains."
+        ],
+        [
+          "F1",
+          "The Ender creates beam-like zones ([Ender][ender]).",
+          "Rushgnasher's eye beams are a reason to stay mobile ([AppGamer Chapter 3][garage]).",
+          "The Blood Rose traces a sweeping beam arc ([Icy Veins][rose]); its warning duration is UNKNOWN in that source. Give our sweep a visible direction preview inside its fan so the staff and active ray agree."
+        ],
+        [
+          "F2",
+          "The Directer shows some blast circles before impact ([Directer][directer]).",
+          "Sapper Worm spreads multiple explosive hazards ([AppGamer Chapter 3][garage]).",
+          "Show three shadows over three fixed rings. Turn a single dodge into reading a clean forward or diagonal route."
+        ],
+        [
+          "F3",
+          "The Directer's playable area changes in a new phase; a shrinking ring also appears as a stage mechanic in the design account ([Directer][directer]; [PocketGamer.biz][pocket]).",
+          "The battle zone confines the player when the encounter starts, but the ring stays fixed ([PocketGamer.biz][pocket]).",
+          "Shrink once without dealing damage; open the next phase by teaching the new floor rather than punishing the old place. Keep visible boundary and hurt marks distinct."
+        ],
+        [
+          "F4",
+          "Stage-themed groups arrive during The Directer ([Directer][directer]).",
+          "Mawflower adds recognizable little flowers ([The Clashify][mawflower]).",
+          "The staff launches two visibly diverging low diamonds. Choose the widening opening or an exterior edge. Don't reuse a summon where cold terrain and original ice weapons can teach the read."
+        ],
+        [
+          "F5",
+          "The Ender makes paired directional hazard lines at lower health ([Ender][ender]).",
+          "A known chapter boss projects beams ([AppGamer Chapter 3][garage]).",
+          "Two ridges meet at a right angle. Leave a dry outside route that still reads while F2 begins; do not offer the junction as an exit."
+        ],
+        [
+          "A1",
+          "The Ender moves toward the player ([Ender][ender]).",
+          "Late chapter charge paths are marked ([Chapter 200][ufo]).",
+          "Warn the rear censer fan with the lance lane and light it at the locked stop. Crossing early keeps the knight out of the delayed sparks. The recovery is plain."
+        ],
+        [
+          "A2",
+          "Aimed scythes distinguish one of The Ender's attacks from its zones ([Ender][ender]).",
+          "Devourer differentiates rapid dash pressure from ranged foes ([Chapter 1][streets]).",
+          "Use the depicted second weapon, chain and off hand, to signal cadence. Hades uses the body and marked sweep to show where its weapon will pass ([Hades][hades])."
+        ],
+        [
+          "A3",
+          "Health changes The Ender's arrangement of fire zones ([Ender][ender]).",
+          "Chapter 200's boss repeats in a learnable order ([Chapter 200][ufo]).",
+          "Two marked fronts and a clear belt add a second beat, not a fake end cue. Hecate's returning cast similarly gives a second pass ([Kotaku][hekotaku])."
+        ],
+        [
+          "A4",
+          "The Directer changes the troops it summons between phases ([Directer][directer]).",
+          "Mawflower can summon smaller foes of its own theme ([The Clashify][mawflower]).",
+          "Use a short censer gash and a lateral answer while the ember disk still glows, only when a clear route can be proved."
+        ],
+        [
+          "A5",
+          "The Directer sets off explosive hazards at marked positions ([Directer][directer]).",
+          "Sapper Worm uses burst hazards dotted around the field ([AppGamer Chapter 3][garage]).",
+          "One-stripe and two-stripe rain mark a first and second beat with a diagonal refuge. The Arbiter has sequential rings, but can make mobility gear important ([Mobalytics][arbiter]); this sequence must fit standard riding."
+        ],
+        [
+          "G1",
+          "The Ender uses aimed scythes alongside floor zones ([Ender][ender]).",
+          "Devourer is a distinct close threat amid ranged chapter moves ([Chapter 1][streets]).",
+          "Make a fixed, easily read wand fan before introducing copies. Hades' sweep pairs a body pose and ground area ([Hades][hades])."
+        ],
+        [
+          "G2",
+          "The Directer fights with surrounding masks ([Directer][directer]); copies of a boss are UNKNOWN in this source.",
+          "Rushgnasher can send a second apparent threat by throwing its head ([AppGamer Chapter 3][garage]); glamour copies are UNKNOWN in this source.",
+          "Hecate's two copies can mimic attacks ([Game Vault][hecate]). Ours mimic poses only, without a mark, light trail or damage. The true line is fixed from the first frame and auto-aim ignores decoys."
+        ],
+        [
+          "G3",
+          "The Directer uses indicated zones for explosions ([Directer][directer]).",
+          "Other enemies can be cleared and the boss space enclosed ([PocketGamer.biz][pocket]).",
+          "A ring is a static warning, not a prison. Leave its center and gap safe so the glade asks the rider to read trickery instead of rush to flee every ring."
+        ],
+        [
+          "G4",
+          "The Directer calls different familiar enemies between phases ([Directer][directer]).",
+          "Mawflower brings real extra targets into a boss fight ([The Clashify][mawflower]).",
+          "A queen that can mislead markers earns trust by showing that the pair of true hounds has normal shadows and clear entry rings."
+        ],
+        [
+          "G5",
+          "The Directer uses marked circular hazards amid unusual spectacle ([Directer][directer]).",
+          "The UFO Commander route mark remains a danger cue in a busy fight ([Chapter 200][ufo]).",
+          "Hecate has a hex that can restrict movement ([Game Vault][hecate]). Use a false invitation to test judgment here, not a morph or a stolen controller."
+        ],
+        [
+          "R1",
+          "The Ender uses recurring aimed scythes ([Ender][ender]).",
+          "Rushgnasher has aimed beams ([AppGamer Chapter 3][garage]).",
+          "State the rule with one straight line and a strong near-side opening before the floor gets complex."
+        ],
+        [
+          "R2",
+          "Horizontal and vertical Ender zones combine at lower health ([Ender][ender]).",
+          "Rushgnasher separates beam pressure from other chapter threats ([AppGamer Chapter 3][garage]).",
+          "Teach a four-way safe quadrant, then rotate the exact same grammar clearly later. Hades' second-phase beams teach a distinct positional answer ([Hades][hades])."
+        ],
+        [
+          "R3",
+          "The Ender uses horizontal Reaper Trainee zones ([Ender][ender]).",
+          "A late chapter charge previews a straight path ([Chapter 200][ufo]).",
+          "Two opposing marked processions and a broad aisle express formation. Footfalls and stripes let the rider tell where each front starts."
+        ],
+        [
+          "R4",
+          "The Directer uses groups drawn from earlier stages ([Directer][directer]).",
+          "Survival bosses both clear the field and can have their own adds ([PocketGamer.biz][pocket]; [The Clashify][mawflower]).",
+          "Opposite square pairs rise on the two wing beats; go outside all four or cross through a spent cell if the path fits. This is not another pair of procession lanes. The Archon owns the order, not summoned troops."
+        ],
+        [
+          "R5",
+          "The Ender combines geometric lines and zones ([Ender][ender]).",
+          "The UFO Commander uses recognizable repeated patterns ([Chapter 200][ufo]).",
+          "Three labeled sides let a player count out a geometric sequence by eye and ear. No line extends beyond its points or overlaps the next."
+        ],
+        [
+          "R6",
+          "The Directer shifts hazards and scenery for a longer last encounter ([Directer][directer]).",
+          "Chapter 200 asks the player to learn the boss pattern but can kill on a single mistake ([Chapter 200][ufo]).",
+          "Show both ordered sets; leave one central refuge and a timed outer exchange. The Arbiter's successive safe areas show the challenge, but here the route always fits normal riding and a mistake cannot end a full-health run ([Mobalytics][arbiter])."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: the eight lords",
+        "Decision records",
+        "Attack and land records"
+      ]
+    }
+  ]
+}

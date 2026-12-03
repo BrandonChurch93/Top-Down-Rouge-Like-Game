@@ -1,0 +1,689 @@
+{
+  "file": "game-plan/GAME-PLAN-exact-rules.md",
+  "tables": [
+    {
+      "header": [
+        "Action",
+        "Run gold banked",
+        "Other run progress",
+        "Where it lands"
+      ],
+      "id": "L107",
+      "rows": [
+        [
+          "Clear",
+          "Full collected gold, earned quarters, clear bonus and first-clear bonus if owed",
+          "G4 and G5, next route, first lord mount if owed",
+          "Victory; Next follows F6"
+        ],
+        [
+          "Death or Fall",
+          "Death share of collected gold, earned quarters and `defeat_floor`",
+          "G4, G5 and G7, no clear-only grants",
+          "Defeat; Retry opens same level Loadout"
+        ],
+        [
+          "Rise again",
+          "None yet, lose none",
+          "No terminal record, retain all earned run progress",
+          "Same ride under G2"
+        ],
+        [
+          "Save and leave",
+          "None, and lose none",
+          "Save exact current run; no terminal records or grants",
+          "Main menu; Resume appears there and on Title"
+        ],
+        [
+          "End the run",
+          "Death share only",
+          "G4, G5 and G7 through the pause",
+          "Main menu with terminal receipt"
+        ],
+        [
+          "Restart",
+          "Death share only",
+          "G4, G5 and G7 for the previous run only",
+          "Fresh ride on the same level and selected loadout; show retained amount briefly"
+        ],
+        [
+          "Abandon",
+          "Death share only",
+          "G4, G5 and G7 through the last good checkpoint",
+          "Main menu with receipt, or a fresh ride if explicitly confirmed as Abandon-and-ride"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: exact rules for hands, chests, finishing and returning",
+        "G. Death, revive and voluntary exits"
+      ]
+    },
+    {
+      "header": [
+        "Screen or layer",
+        "Parent or return target",
+        "What Back does"
+      ],
+      "id": "L149",
+      "rows": [
+        [
+          "Title",
+          "None",
+          "Stays on Title; no fake browser Quit. Store build on Android only: Back on Title hands to the system (`STORES.md` section 16, LR513 S18)"
+        ],
+        [
+          "Main menu",
+          "Title",
+          "Returns to Title without touching a save. On iPad and phones Main draws no Back arrow; Escape, controller B and Android Back still return (LR124)"
+        ],
+        [
+          "Settings",
+          "Title, Main or Pause",
+          "Returns to the exact opener; settings changes already applied"
+        ],
+        [
+          "World Map",
+          "Main menu",
+          "Returns to Main"
+        ],
+        [
+          "Land view",
+          "World Map",
+          "Returns to map with same land focused"
+        ],
+        [
+          "Locked tooltip",
+          "The current screen and item",
+          "Closes tooltip and restores focus to that item"
+        ],
+        [
+          "Loadout",
+          "Land view",
+          "Returns to selected land and level, including after Next or Retry"
+        ],
+        [
+          "Outfitter",
+          "Loadout",
+          "Returns with the chosen look applied"
+        ],
+        [
+          "Run HUD",
+          "Live ride",
+          "Opens Pause and saves"
+        ],
+        [
+          "First-run teaching",
+          "The underlying run or reward screen",
+          "Passes Back to that screen; never picks something"
+        ],
+        [
+          "Level-up cards",
+          "Frozen ride",
+          "Does nothing; use explicit pick/tool and Cancel on tool selector. Inside the pick step of Hold or Banish, Back does what the step's `Cancel` does and nothing else; it never closes the hand (LR349 (4))"
+        ],
+        [
+          "Found-weapon banner",
+          "Run HUD banner or card badge",
+          "Nonblocking; uses HUD or card rule"
+        ],
+        [
+          "Boss warning",
+          "Run HUD",
+          "Opens Pause; warning time stops"
+        ],
+        [
+          "Boss bar",
+          "Run HUD",
+          "Opens Pause; fight time stops"
+        ],
+        [
+          "Chest",
+          "Frozen ride",
+          "Does nothing through choice, animation and summary"
+        ],
+        [
+          "Evolution or fusion",
+          "Chest summary after reveal",
+          "Does nothing; use explicit Skip or Continue"
+        ],
+        [
+          "Pause",
+          "Same live ride",
+          "Resumes; clears old input"
+        ],
+        [
+          "Leave",
+          "Pause",
+          "Cancels and returns to Pause; no banking or saved-leave action"
+        ],
+        [
+          "End the run or Restart confirm",
+          "Leave or Pause respectively",
+          "Cancels without banking or restarting"
+        ],
+        [
+          "Revive prompt",
+          "Unresolved lethal state",
+          "Does nothing; neither Rise nor Fall is defaulted by Back"
+        ],
+        [
+          "Victory",
+          "Main menu as a return route",
+          "Goes to Main; keeps an unread mount or ending continuation"
+        ],
+        [
+          "Mount won",
+          "Victory continuation",
+          "Returns to Victory with continuation pending; Continue follows F6"
+        ],
+        [
+          "Defeat",
+          "Main menu as a return route",
+          "Goes to Main; receipt stays paid"
+        ],
+        [
+          "Upgrades",
+          "Main, Victory or Defeat",
+          "Returns to the exact opener with new wallet shown"
+        ],
+        [
+          "Buy or Refund confirm",
+          "Upgrades, Store or Loadout",
+          "Cancels without a wallet or item change"
+        ],
+        [
+          "Store",
+          "Main or calling preview",
+          "Returns to caller with tab and item focus restored when relevant"
+        ],
+        [
+          "Stable",
+          "Main or calling preview",
+          "Returns to caller, keeping equipped mount"
+        ],
+        [
+          "Codex",
+          "Main menu",
+          "Returns to Main from the tab shell; entry Back returns to exact tab and scroll"
+        ],
+        [
+          "Resume run",
+          "Title or Main",
+          "Closes panel and keeps the saved ride"
+        ],
+        [
+          "Abandon or Abandon-and-ride confirm",
+          "Resume panel or requested ride's caller",
+          "Cancels and preserves the saved ride"
+        ],
+        [
+          "Discard run confirm",
+          "Resume panel of a run this build cannot read",
+          "Cancels and keeps the run where it was (LR390)"
+        ],
+        [
+          "Import preview",
+          "Settings",
+          "Cancels without replacing anything"
+        ],
+        [
+          "Import entry view",
+          "Settings",
+          "Returns to Settings without replacing anything (LR404)"
+        ],
+        [
+          "Remap keys",
+          "Settings",
+          "Returns to Settings with the bindings as set; while the key prompt is open Back closes the prompt only (LR400)"
+        ],
+        [
+          "Delete save confirm",
+          "Previous confirm step, then Settings",
+          "Backs out of one confirmation without deleting"
+        ],
+        [
+          "Save cannot be read",
+          "Nothing; it opens before the Title",
+          "Does nothing; `EXPORT CODE`, `PLAY WITHOUT SAVING` and `DELETE SAVE` are the only ways on, and Back defaults to none of them (LR409; PROPOSAL of Project Planner, Nov 30, 2026)"
+        ],
+        [
+          "Progress cannot be saved",
+          "Visible screen behind the banner",
+          "Uses that screen's Back route; never dismisses the warning while storage fails"
+        ],
+        [
+          "Open in another tab",
+          "Read-only Title, menu or Settings",
+          "Uses that screen's read-only Back route; never takes over"
+        ],
+        [
+          "Controller lost",
+          "Previously visible in-run screen",
+          "The first fresh available Back input only clears this interruption; it is not forwarded"
+        ],
+        [
+          "Campaign ending",
+          "Final result route",
+          "Returns to Victory with continuation pending"
+        ],
+        [
+          "Credits",
+          "Campaign ending, otherwise Settings (LR457)",
+          "During the first ending, returns to the ending with continuation pending; the credits' `WORLD MAP` button opens the fully open World Map (LR456). On a later viewing Back returns to the caller"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: exact rules for hands, chests, finishing and returning",
+        "I. First launch, Back and interruptions"
+      ]
+    },
+    {
+      "header": [
+        "Test",
+        "Starting state",
+        "Action",
+        "Exact result"
+      ],
+      "id": "L205",
+      "rows": [
+        [
+          "J1. One legal card",
+          "Both rows full, all at cap or closed except Relic A at rank 4; health missing",
+          "Open a hand",
+          "Relic A rank 4 to 5, Heal, Gold. Choose Heal: restore up to 10% of maximum; Relic A stays rank 4."
+        ],
+        [
+          "J2. No legal card",
+          "Both rows full, all at cap or closed; full health at LA1, no Gold gain",
+          "Open a hand and try Reroll; pick Gold",
+          "Only Heal and Gold. All four tools dim with unchanged counters, and the Gold pick gives 25 current-run gold."
+        ],
+        [
+          "J3. Two legal cards",
+          "Canonical legal choices A and B, neither held",
+          "Open then try Reroll",
+          "A, B and Heal. No different legal set, so Reroll is disabled and no charge is lost."
+        ],
+        [
+          "J4. Shared evolution and fusion",
+          "Base Lance and Iron Bulwark at cap, matching Gilded Spurs held; no other matching relic; chest rolled 3",
+          "Open, choose Unbroken Charge, Collect",
+          "Show Sunderlance, Unbroken Charge and Not now before choosing. Fusion takes reward position one and permanently closes the two parents and the unchosen Sunderlance for this run, empties one slot and raises both parent lines to final stage. Gilded Spurs remains; remaining two positions are provisional ordinary ranks until Collect."
+        ],
+        [
+          "J5. Overflow",
+          "Chest rolled 5, exactly two carried legal ranks left, no recipe; LA1, no Gold gain",
+          "Open and Collect",
+          "Two sequential rank steps end at cap, three overflow grants of 25, plus 250 base gold, for 325. No rank goes beyond cap."
+        ],
+        [
+          "J6. Held card maxed by chest",
+          "Hold Relic A at rank 4, take a different item; no queued hand",
+          "Collect a chest that ranks A; then earn a hand",
+          "Chest sets A to cap. Hold releases immediately and its charge returns. The next draw neither pins nor offers A."
+        ],
+        [
+          "J7. Last kill also crosses a level",
+          "Final boss alive at low health; XP within one fly-in gem of threshold; a coin and ground chest also present",
+          "Kill final boss",
+          "Win priority, no further damage; absorb gems and coins and show resulting run level. Pay ground chest base gold only, no chest/card opens and no held reserve transfers."
+        ],
+        [
+          "J8. Reload at chest summary",
+          "Rolled 3; ready evolution selected, Redraw already spent, Collect not pressed",
+          "Close and Resume",
+          "Same evolution and three-position allocation, Redraw shows 0; zero items and gold from this chest are applied until Collect. That first Collect grants once."
+        ],
+        [
+          "J9. Death with queued hand",
+          "XP thresholds recorded and a level queued in the lethal tick; 100 collected gold, one quarter reached at LA1; no revive",
+          "Take lethal hit",
+          "No card opens. Defeat pays 75 + 25 + 10 = 110, plus only any separately earned achievements. Keep the higher of old and current survival records."
+        ],
+        [
+          "J10. Revive during a tell",
+          "Boss wind-up visible, shots in air, a live pool, a helper and one revive; boss partly hurt",
+          "Take lethal hit and select Rise again",
+          "Clear tell and shots; pool remains harmless during rider safety; heal to 50%, push nearby enemies and spend the charge. Boss keeps its HP and phase, rests 2 s and starts the first attack in that phase's loop; helper stays."
+        ],
+        [
+          "J11. Runner escapes with a chest on the ground",
+          "Runner countdown expires during wind-up, an old elite chest and some Runner coins remain",
+          "Let attack finish and let Runner cross the far gate alive",
+          "No Runner chest, kill or gold pile; half boss XP in gems, Escaped record and waves resume. The elite chest and all loose spilled coins remain in place; none flies to the rider on escape."
+        ],
+        [
+          "J12. First launch without storage",
+          "New visit, storage access throws or writes fail",
+          "Set flashing Off then Ride",
+          "Banner says `Progress cannot be saved`, settings take effect in memory and LA1.1 plays normally. No fake saved indicator; if closed without successful save or export, new progress can be lost."
+        ],
+        [
+          "J13. Two queued level-ups and a Reroll",
+          "Two thresholds crossed; current first hand contains one guaranteed new weapon and other replaceable choices",
+          "Reroll once; choose any legal item",
+          "Same hand index and a guaranteed new weapon; only one Reroll spent. The second hand draws afterward against the new build and still has its own early guarantee. Previous input cannot pick again."
+        ],
+        [
+          "J14. Banish a fusion parent",
+          "Carried Fireball rank 4, carried Spiked Flail at cap, Fireball rank card visible",
+          "Confirm Banish on Fireball",
+          "Fireball stays rank 4 and keeps firing. Its rank slot is refilled, or receives a fallback if no legal replacement. No chest or card can grant Fireball rank 5, so Comet Flail cannot become ready this run."
+        ],
+        [
+          "J15. Loan then Reroll",
+          "Pyre Nova unbought; Ride LA1.5 and see its first hand, with a replaceable choice",
+          "Reroll",
+          "Pyre Nova remains in its slot, still FOUND. One Reroll spent and at least one unprotected option changes. Armoury and sale are already unlocked even if the run is then lost."
+        ],
+        [
+          "J16. Close on results",
+          "Victory receipt already paid and next land unlocked; first lord's mount not yet shown",
+          "Close and reopen",
+          "Show saved Victory or pending reveal, not Resume for this run. Wallet and map remain unchanged by reopening; Next continues the reveal once."
+        ],
+        [
+          "J17. Shared recipe deferred",
+          "Two ready transformations; a chest rolled 1; at least one legal relic rank",
+          "Choose Not now, then Collect",
+          "One relic rank or other legal carried rank, no transformation. Both recipes remain ready unless another later action changes eligibility."
+        ],
+        [
+          "J18. Fall vs ending a ride",
+          "Same LA1 run state has one quarter reached and 100 gold collected",
+          "In one test choose Fall, in the other use Leave, End the run, then Confirm",
+          "Fall banks 110 and opens Defeat; End the run banks 75 and goes Main. Both record the wave time, true kills and earned non-clear deed progress."
+        ],
+        [
+          "J19. Reload a fight",
+          "Mid-boss below half health with a ground chest and a pending hand saved; no revive charge",
+          "Resume and resolve hand",
+          "Exact same hand. On returning live, warning restarts, same boss opens at full health and no old projectile; saved chest remains uncollected and revive remains zero."
+        ],
+        [
+          "J20. Two tabs",
+          "Tab A owns the profile; tab B opened and viewed its saved state",
+          "In B, take over after A checkpoints; then press Collect in A",
+          "B sees the last valid saved state and owns the writer claim. A is paused and its click cannot write, pay or mutate the shared profile."
+        ],
+        [
+          "J21. Early teaching missed",
+          "Player never steers at entry and never kills first elite; reaches first card and then fails",
+          "Return and use Retry",
+          "No forced movement and no phantom chest. First chest help can appear when a later chest is reached, but no later run gets the first-run count override."
+        ],
+        [
+          "J22. First Dawn Archon kill",
+          "Dawn Archon unrecorded, player wins and chooses Next",
+          "Continue through presentation",
+          "Victory has already banked; Gryphon reveal, ending and credits follow, then every land is visible on World Map. Gryphon is selectable on replay; no second mount or bonus on replay."
+        ],
+        [
+          "J23. Save and leave",
+          "A ride has 100 collected gold and a Reroll already spent; storage works",
+          "From Pause choose Leave, then Save and leave",
+          "Main shows Resume; bank receives nothing. Resume brings back the same collected gold, wave clock and spent charge."
+        ],
+        [
+          "J24. Chained chest and hand",
+          "A chest and card were queued with danger close by",
+          "Collect, resolve the hand and resume; then pause and unpause",
+          "No live frame and no new safety between chest and card. One new 0.4 s safety window starts on the first live frame after the hand. Pause itself adds no fresh safety."
+        ],
+        [
+          "J25. Lord progress on a loss",
+          "The last best loss left a lord with 40% health",
+          "Die inside its ring at 22% health; later die at 37%",
+          "First Defeat shows the name and bar at 22% with phase marks, and the map's best becomes 22%. Second Defeat shows 37%, but the map record stays 22%. No new payout for that record."
+        ],
+        [
+          "J26. Refund while a run is saved",
+          "A saved run already used its owned Revive; the wallet has a ranked upgrade and owns the three purchases",
+          "Confirm Refund, Resume; later start a new ride",
+          "Wallet gets the exact original cost of all held ranks and singles. Resumed run's Revive remains spent and other charges unchanged. A new ride has no refunded upgrade effects or additional charges."
+        ],
+        [
+          "J27. Untargetable Runner",
+          "A Runner goes out of reach according to its card for part of its attack",
+          "Run the attack without pausing",
+          "The escape bar holds only while the Runner cannot be hit and then continues; merely moving out of range while it is targetable does not pause the count."
+        ],
+        [
+          "J28. Ridden mount is not the award",
+          "The starter horse is ridden in the first lord win, and the lord awards a boar",
+          "Clear, then replay on the horse, then win a lord level on the boar",
+          "The first receipt records horse used and boar awarded separately. Horse replay adds nothing to the deed. The boar win adds a second distinct ridden mount, even if there is no new award."
+        ],
+        [
+          "J29. Non-canonical save code",
+          "An altered last payload character decodes to the original bytes in a permissive decoder and the old check still matches",
+          "Paste and validate",
+          "Encoding the bytes again produces a different payload from the input. Reject before preview and keep the current profile, wallet and active ride exactly as they were."
+        ],
+        [
+          "J30. Optional arrows off",
+          "A chest, elite, off-screen attack and Runner gate have edge cues",
+          "Turn off optional off-screen arrows",
+          "The chest and elite arrows disappear. The attack-entry chevron, Runner location cue and gate mark stay. The switch does not make a threat or escape direction unreadable."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: exact rules for hands, chests, finishing and returning",
+        "J. Worked examples"
+      ]
+    },
+    {
+      "header": [
+        "Rules",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight and player reason"
+      ],
+      "id": "L242",
+      "rows": [
+        [
+          "A1 to A3, A5: rank and legal items",
+          "STATED: ordinary offers fill the build and no more ordinary item upgrades are offered on a maxed build; Limit Break is a separate rule ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: active and passive slots are separate; most skills have five base levels plus a separate EVO for active items ([Skills](https://survivorio.fandom.com/wiki/Skills), [Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Use separate rows and a cap, with no duplicate owned item or reacquiring a fusion parent. A freed slot visibly changes what can be picked. Chest ranks improve the current build rather than making the player buy a new build at random."
+        ],
+        [
+          "A4, B1, B5: queued offers and input safety",
+          "STATED: the draft pauses action and offers a short safety window afterward; how all queued input is gated is UNKNOWN ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: an older player report describes the level-up screen stopping the clock; precise input timing and how a queue is drawn are UNKNOWN ([timer discussion](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/)).",
+          "Earn levels now, draw later with the latest build, freeze the chain, and require a fresh press. An XP pickup streak gives useful decisions without a stray double pick."
+        ],
+        [
+          "B2, B4: offer guarantees and weight",
+          "STATED: choices have weighting and Luck may make a fourth slot; the published roll order does not establish the same opening guarantees ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: the older guide says three choices and a higher chance of upgrades as slots fill; a specific opening weapon guarantee is UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Three unique offers with protected opening access to weapons and mature access to upgrades when legal. Count what the player sees, not how often a screen was redrawn, and do not leak a failed guarantee into a later hand."
+        ],
+        [
+          "B3, C1: too few item cards",
+          "STATED: when upgrades are gone, the fallback is gold or Floor Chicken outside Limit Break; Reroll and Skip then do not appear ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: the guide describes three choices and finite skill ranks; short-hand fallback and max-build tools are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Fill missing places with Heal then Gold without making up an item. Keep the choice and show unavailable tools honestly. Full health does not force a player to Heal."
+        ],
+        [
+          "B5, C6: visible labels, focus and copy",
+          "STATED: ordinary level-up cards communicate levels and known evolution partners; no equivalent held-card state established ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: the card guide describes synergy text under a pick; exact prompts across every input device are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Label action, type, rank and partner directly; use equipped frames as cosmetics, not a hidden legend. Show all options and explain disabled states before any action spends a use."
+        ],
+        [
+          "C1, C2: Reroll and per-run charges",
+          "STATED: Reroll redraws options and PowerUps grant uses per run; the PowerUp table is a source of uses, not evidence for all ways to get them ([Level Up](https://vampire.survivors.wiki/w/Level_up), [PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
+          "STATED: the older guide says Reroll needs a particular evolution. Exact current price, charge and mode rules are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "A free initial use and permanent extra upgrade give a fair pivot. Preserve promised choices and never spend for an unchanged set."
+        ],
+        [
+          "C3: Hold and release",
+          "UNKNOWN: no comparable ordinary draft Hold established by [Level Up](https://vampire.survivors.wiki/w/Level_up).",
+          "UNKNOWN: no comparable ordinary draft Hold established by [Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/).",
+          "A one-hand reserve gives a way to choose one useful card without losing the next. Refund an invalid reserve, not a delivered one. A separate genre example holds a trait until taken ([Halls of Torment Memorize](https://hot.fandom.com/wiki/Potion)); ours is a narrower, clearer next-hand promise."
+        ],
+        [
+          "A5, C4: carried versus new Banish",
+          "STATED: a carried banished item stays, cannot rank up from ordinary chests, and the draft remains available; the wiki notes exceptions such as Limit Break ([Banish](https://vampire.survivors.wiki/w/Banish), [Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "UNKNOWN: equivalent lasting Banish not established in the ordinary skill guide ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Keep the pick and warn explicitly about freezing carried ranks. Do not remove already paid-for rank, gear or a recipe requirement already met."
+        ],
+        [
+          "C5: Skip",
+          "STATED: Skip passes and keeps some XP; the cited page does not give the amount ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "STATED: the older guide says one cannot skip an ordinary choice ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); current all-mode behaviour UNKNOWN.",
+          "Skip is free but returns just the configured part of this hand's paid XP. No new chance at the guarantee, no second gain multiplier and no hidden reroll by endlessly passing."
+        ],
+        [
+          "D1, D2: where and when chests pay",
+          "STATED: treasure counts and early scripted chests depend on source and early openings ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "STATED: bosses and elite-like minibosses drop ordinary chests with 1, 3 or 5 owned-item rewards ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Reward actual kills. Use stage-specific encounter schedules and a first-run opening gift but don't guarantee the player a kill or imply all scheduled chests will be collected. Waiting to open gives the player recipe control."
+        ],
+        [
+          "D3, D4: readiness, evolution and fusion",
+          "STATED: some qualifying chests can evolve or unite; the usual later gate has exceptions, and unions remove their parents and occupy one slot ([Evolution](https://vampire.survivors.wiki/w/Evolution), [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "STATED: some EVOs may appear on level-up and the full Drone A and B combination frees a skill slot ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [AllClash EVO guide](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)).",
+          "Any chest can offer an already-ready transformation. Show each with its costs, slot change, mutation and closure, or keep the ranks by deferring. Fix readiness before rewards so a preview is a real decision, not a hidden chain."
+        ],
+        [
+          "D5: rank order and overflow",
+          "STATED: Treasure Chests substitute coin bags on a maxed build ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)). Exact comparable partial shortfall at our cap is UNKNOWN.",
+          "STATED: ordinary ranks go to owned skills. Exact partial overflow and repeated allocation rules are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Rank in sequence and pay every impossible position in gold. The reward remains useful on a partly or entirely maxed build without lying about the cap."
+        ],
+        [
+          "D6, D8: preview, redraw and commit",
+          "STATED: standard treasure is rolled and rewarded; a comparable ordinary-chest redraw is UNKNOWN from [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest).",
+          "STATED: the chest gives owned-item ranks and gold; comparable redraw and preview commit are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Permanent upgrade buys one useful rank redraw per ride, not pressure to redraw every chest. Choice, allocation and gold are one explicit Collect, with no free reroll on reload."
+        ],
+        [
+          "D7: animation and Quick Chests",
+          "STATED: early ordinary chest animations cannot be skipped and Quick Treasures is a later unlock that instantly grants prizes ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "STATED: a player reports tapping to skip; first-chest eligibility and an always-quick setting are UNKNOWN ([Survivor.io chest discussion](https://www.reddit.com/r/Survivorio/comments/17a1sx2/does_anyone_just_leave_this_chest_because_it/)).",
+          "First-chest skip and Quick Chests shorten only the presentation. Showing the actual results and required choices protects the player without forcing suspense every time."
+        ],
+        [
+          "D9, F1, F4, F5: final tick and ground rewards",
+          "STATED: Results reports time, kills, gold and damage; a comparable final-loot or same-tick policy is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
+          "STATED: defeating the final boss is required for a clear; exact same-tick and floor-loot settlement are UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)).",
+          "Finish on the winning hit, gather earned floor loot, pay ground-chest gold only and suppress unusable cards. Gold breakdown makes clear why the wallet changed."
+        ],
+        [
+          "E1 to E5: loan and buy",
+          "STATED: many weapons unlock after an achievement such as surviving or destroying light sources; a comparable repeatable loan is UNKNOWN ([Unlocks](https://vampire.survivors.wiki/w/Unlocks)).",
+          "STATED: the equipped weapon supplies a starting skill, with additional active skills drafted. A comparable repeatable loan or exact current unlock sequence is UNKNOWN ([Skills](https://survivorio.fandom.com/wiki/Skills)).",
+          "The named map find is a free, repeated try before purchase, not a reward held hostage by victory. Mark it revealed on display, protect it on Reroll, and clearly sell a future pool option, not starting power."
+        ],
+        [
+          "F2, F3: wave/Runner boundaries",
+          "STATED: Mad Forest lists bosses on the ordinary stage clock; an equivalent Runner and payout on escape are UNKNOWN ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
+          "STATED: the field is cleared and enclosed at a boss, and older players describe a stopped wave timer; a comparable escaping boss is UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/), [Survivor.io timer discussion](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/)).",
+          "The player gets the fight and its reward once, can't farm the warning, and doesn't lose an earned chest when a Runner leaves. Missing a war chest matters without wrecking a viable build."
+        ],
+        [
+          "F6: presentation after the clear",
+          "STATED: defeating The Directer and watching the credits unlock Greatest Jubilee for a later run ([Greatest Jubilee](https://vampire.survivors.wiki/w/Greatest_Jubilee)).",
+          "STATED: killing the boss is required for the clear; comparable finale and replay-presentation behaviour UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)).",
+          "Award first, celebrate next, return to the map and make the mount immediately usable for replays. Deferring or closing the show never loses the thing earned."
+        ],
+        [
+          "G1, G2: revive",
+          "STATED: persistent Revival can restore half health ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)). Precise tell reset is UNKNOWN.",
+          "STATED: a 2023 player describes some revives clearing nearby mobs or boss spam and different payments; current universal rules UNKNOWN ([Survivor.io revive discussion](https://www.reddit.com/r/Survivorio/comments/13680ls/anyone_know_how_the_revive_system_works/)).",
+          "Permanent ownership, optional Rise, preserve progress, clear stale strikes and start a readable attack loop. Have a real second chance without farming a stopped clock or paying a toll."
+        ],
+        [
+          "G3, G6: death and voluntary exit gold",
+          "STATED: player reports say quitting via Pause keeps collected gold; the Results history says quit no longer skips the score page ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/), [Results](https://vampire.survivors.wiki/w/Results)).",
+          "MEASURED: the Korean return-home confirmation warns that the current game will pay no earnings ([Dumb Game Lab quit capture](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp)). Exact other modes and behind-the-scenes records are UNKNOWN.",
+          "Follow the requested loss on defeat without taking previously banked gold. Keep the same share on voluntary exits but no end bonuses: quitting cannot improve the main run payout, and the warning gives the exact amount before the player commits."
+        ],
+        [
+          "G4, G5: progress on all endings",
+          "STATED: Results records time, kills and damage; Bestiary tracks slain counts. Players report keeping achievements and unlocks when quitting, but special deed exceptions exist ([Results](https://vampire.survivors.wiki/w/Results), [Bestiary](https://vampire.survivors.wiki/w/Bestiary), [Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/)).",
+          "MEASURED: the chapter chest view shows Longest Survived. Exact lifetime progress on in-game quit is UNKNOWN ([Chapter Chest capture](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)).",
+          "Record real deeds even on loss or Leave, not merely the win. Separate wave time from combat stops, escape from slain, and real kills from non-player clears."
+        ],
+        [
+          "H1 to H4: active run save, seeds and restore",
+          "STATED: Poncle describes manual save-data cloud sharing; live-fight and same-draft restore are UNKNOWN from it ([Poncle Account](https://poncle.games/accounts)).",
+          "STATED: a guide reports continuing after closing with enemies no longer nearby, and a later player video reports new draft outcomes after reopening. Exact checkpoint guarantees across modes are UNKNOWN ([WhatIfGaming reset guide](https://whatifgaming.com/survivor-io-guide/), [Survivor.io player video](https://www.youtube.com/watch?v=S0t6G2v-jYs)).",
+          "Keep timed local checkpoints and exact pending offers, and disclose a restarted boss. A call or refresh does not erase work, reroll the offer or let a half-resumed strike hit immediately."
+        ],
+        [
+          "H5, H6: bank once and multiple tabs",
+          "STATED: manual cloud upload chooses one save in a conflict, not a merge; duplicate run payout and multiple browser tabs are UNKNOWN ([Poncle Account](https://poncle.games/accounts)).",
+          "UNKNOWN: no published single-settlement or browser ownership rule found in the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "A receipt makes closing on results harmless; one writer avoids duplicated gold and confusing cross-tab runs. Second tab explains the situation and offers a deliberate handoff."
+        ],
+        [
+          "H7 to H9, I7: storage failure, transfer and older versions",
+          "STATED: manual cloud transfer, with a choice of data instead of merging; local browser failure and export codes UNKNOWN ([Poncle Account](https://poncle.games/accounts)).",
+          "UNKNOWN: comparable browser storage, local code transfer and old-code treatment not verified in the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "Still play when blocked; show that progress is temporary. A validated preview, deliberate replacement and migration protect existing progress without forcing an account."
+        ],
+        [
+          "I1 to I3: first ride and useful locked entries",
+          "STATED: Main lists Start and Options, and some options unlock later; exact first-render reduce-motion behaviour UNKNOWN ([Main Menu](https://vampire.survivors.wiki/w/Main_menu)).",
+          "MEASURED: the capture shows several locked tabs and opens with a guided battle; exact OS reduce-motion handling UNKNOWN ([Dumb Game Lab fresh profile](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "Give comfort settings before combat, and start the first ride directly rather than requiring a long setup. Captions teach reached moments, not a specific success route, and locks tell the next goal."
+        ],
+        [
+          "I4 to I6: Back, controller, focus and rotation",
+          "UNKNOWN: a comparable parent-by-parent and device interruption policy is not established by the [Main Menu](https://vampire.survivors.wiki/w/Main_menu) page.",
+          "UNKNOWN: the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/) does not establish it.",
+          "Same safe meaning for Back across inputs; no accidental purchase, forfeiture or Collect. Prevent steering and pick-through on device changes, while letting touch or keyboard recover without the missing controller."
+        ],
+        [
+          "I8: find the purchase where it matters",
+          "STATED: PowerUps are persistent upgrades reached from Main. Exact comparison of the label on every purchase is UNKNOWN ([Main Menu](https://vampire.survivors.wiki/w/Main_menu), [PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
+          "MEASURED: the capture separates the shop and talent menus; exact equivalent cosmetic categories and English BUY copy UNKNOWN ([Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "Plain BUY with coin and price, one confirm, separate categories including Horse Cloth, permanent upgrades clearly owned. Explain when a purchase applies so the player doesn't expect new power on a ride already in progress."
+        ],
+        [
+          "G6: save and leave without forfeiting",
+          "STATED: players report that Quit from Pause keeps collected gold. Comparable explicit save-and-leave is UNKNOWN ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/)).",
+          "MEASURED: returning home warns it will pay no earnings. A guide reports return after closing the app; an explicit save-and-leave choice on that dialog is UNKNOWN ([quit capture](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp), [WhatIfGaming](https://whatifgaming.com/survivor-io-guide/)).",
+          "Name the two different consequences so a rider who wants a break can save without surrendering the ride. Do not promise a save when storage fails."
+        ],
+        [
+          "B5, D8, G1: reading danger on return",
+          "STATED: a short safety window follows a level-up choice; exact comparable ordinary-hit displacement and post-chest window are UNKNOWN ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
+          "UNKNOWN: the precise return safety and ordinary hit displacement are not established by the inspected [fresh run capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "Give a short live safety window only after decisions forced by earned rewards. Ordinary hits never take over steering; recovery still reads in the rider pose, not in a forced step."
+        ],
+        [
+          "G7: compare progress inside a ring",
+          "STATED: the end report shows stage, time and damage; a map record of lowest remaining lord health is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
+          "MEASURED: Longest Survived is shown by chapter. A matching failed-fight health record is UNKNOWN ([Chapter Chest capture](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)).",
+          "Show the actual bar and phases reached. Wave time alone does not tell a rider whether the latest lord attempt went better. The record does not pay a second reward."
+        ],
+        [
+          "I8: refund ranks and single purchases",
+          "STATED: PowerUps can be refunded without a cost. Comparable snapshot behaviour of a saved ride is UNKNOWN ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
+          "UNKNOWN: a free full talent refund and a live skill snapshot after it are not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "Free, full Upgrades refunds make Revive and other purchases reversible experiments. Snapshot the existing ride so it cannot gain fresh uses or have its difficulty changed out from under the player."
+        ],
+        [
+          "D1: off-screen cues",
+          "STATED: chest arrows point to regular and special chests; an equivalent preference that keeps required danger cues is UNKNOWN ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
+          "UNKNOWN: an equivalent always-on split for threat and loot markers is not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "Let players reduce loot clutter without losing cues necessary to dodge an attack or follow the Runner's escape."
+        ],
+        [
+          "G4, G5, H5: which mount counts",
+          "STATED: Results includes the character actually used; an identical mount deed is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
+          "UNKNOWN: a comparable distinct-mount clear tally was not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "Count the mount the player rode into a lord clear, not its reward. The starter can count, and collecting a mount is not the same as winning with it."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: exact rules for hands, chests, finishing and returning",
+        "K. Decision records"
+      ]
+    }
+  ]
+}

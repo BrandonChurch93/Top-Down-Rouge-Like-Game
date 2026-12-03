@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+// Dusk Knight: plan to data ("npm run data"). Plain Node 20, no dependency.
+//   node pipeline/data.mjs            make src/data/ from the plan and pipeline/OVERRIDES.tsv, then test it
+//   node pipeline/data.mjs --check    make it in a temporary folder and fail if the committed src/data/ differs
+// Options: --root <repo root>  --out <folder>  --overrides <file>  --no-git (do not check plan.commit)
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildData } from './lib/build.mjs';
+import { verifyData } from './lib/verify.mjs';
+
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const root = path.resolve(opt('--root') ?? path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
+const config = JSON.parse(fs.readFileSync(path.join(root, 'config/showcase.json'), 'utf8'));
+const dataDir = path.resolve(opt('--out') ?? path.join(root, config.paths.data));
+const overridesFile = path.resolve(opt('--overrides') ?? path.join(root, config.plan.overrides));
+const check = args.includes('--check');
+
+function listFiles(dir, base = dir, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) listFiles(p, base, out);
+    else out.push(path.relative(base, p).split(path.sep).join('/'));
+  }
+  return out.sort();
+}
+
+function writeAll(dir, files) {
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const [name, text] of Object.entries(files)) {
+    const p = path.join(dir, name);
+    fs.mkdirSync(path.dirname(p), { recursive: true });
+    fs.writeFileSync(p, text);
+  }
+}
+
+let built;
+try {
+  built = buildData(root, { overridesFile, git: !args.includes('--no-git') });
+} catch (e) {
+  console.error(`${config.name} data: FAILED: ${e.message}`);
+  process.exit(1);
+}
+
+const target = check ? fs.mkdtempSync(path.join(os.tmpdir(), `${config.slug}-data-`)) : dataDir;
+writeAll(target, built.files);
+const v = verifyData(target, root, overridesFile);
+const c = built.counts;
+const rel = (p) => path.relative(root, p).split(path.sep).join('/') || '.';
+
+console.log(`${config.name} data: the plan at commit ${built.manifest.planCommit}${built.manifest.planCommitFull ? ` (${built.manifest.planCommitFull})` : ' (plan.commit not checked)'}`);
+console.log(`plan files read: ${c.planFilesRead}`);
+console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tables, ${c.settingsFromSentences} from sentences)`);
+console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
+console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
+for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
+console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not parsed: ${c.settingsNotParsed}`);
+console.log(`not parsed, all kinds: ${c.notParsed} (each by name with its file and line in ${rel(path.join(dataDir, 'provenance/not-parsed.json'))})`);
+console.log(`settings that differ between two places of the plan: ${c.differInsideThePlan}`);
+console.log(`strings: ${c.strings} (${c.stringsInTextFile} in the text file, ${c.stringsInOtherFiles} in other plan files); rank cards: ${c.rankCards}; placeholders: ${c.placeholders}`);
+console.log(`sound events: ${c.soundCues}; music: ${c.music}`);
+console.log(`plan tables carried: ${c.planTables} (${c.planTableRows} rows); interface lists: ${c.uiFiles}`);
+console.log(`first run: ${c.firstRun.needs} needs under ${c.firstRun.sections} plan headings, ${c.firstRun.tables} tables, ${c.firstRun.settingsNamed} setting names; the level: ${c.firstRun.levelBodies} bodies, ${c.firstRun.levelFights} fights`);
+console.log(`rosters: ${c.firstRun.rosterLands} lands, ${c.firstRun.rosterBodies} bodies; levels: ${c.levels.lands} lands, ${c.levels.levels} levels, ${c.levels.fights} fights (${c.levels.fightsWithACard} with a card, ${c.levels.lordFights} of a lord); boss cards: ${c.levels.cards}; lords: ${c.levels.lords}`);
+console.log(`catalogue: ${c.catalogue.groups} tables by ID, ${c.catalogue.items} items; weapons: ${c.catalogue.weapons} (${c.catalogue.weaponsWithASection} with their section of the weapons file); fusions: ${c.catalogue.fusions} (${c.catalogue.fusionsWithASection})`);
+console.log(`data set sha256: ${built.manifest.dataSetHash}`);
+for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);
+
+let failed = v.differ.length > 0;
+if (check) {
+  const made = listFiles(target), kept = listFiles(dataDir);
+  const names = [...new Set([...made, ...kept])].sort();
+  const changed = names.filter((n) => !made.includes(n) || !kept.includes(n) || !fs.readFileSync(path.join(target, n)).equals(fs.readFileSync(path.join(dataDir, n))));
+  fs.rmSync(target, { recursive: true, force: true });
+  if (changed.length) {
+    failed = true;
+    console.error(`--check: ${rel(dataDir)}/ is not what the plan and the overrides make. ${changed.length} file(s) differ:`);
+    for (const n of changed) console.error(`  ${n}${!kept.includes(n) ? ' (not committed)' : !made.includes(n) ? ' (not made by the pipeline)' : ''}`);
+  } else {
+    console.log(`--check: ${rel(dataDir)}/ equals a fresh build, ${made.length} files`);
+  }
+}
+if (failed) { console.error(`${config.name} data: FAILED`); process.exit(1); }
+console.log(`${config.name} data: OK`);

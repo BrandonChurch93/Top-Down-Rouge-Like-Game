@@ -1,0 +1,1947 @@
+{
+  "file": "game-plan/BALANCE-feel.md",
+  "tables": [
+    {
+      "header": [
+        "Picture (exact file path on disk)",
+        "Disk size (px, MEASURED)",
+        "Play-art crop `(L, T, R, B)`",
+        "Crop size (px)",
+        "Horse body `1 L` (px, STATED)",
+        "Full sprite W x H (px, STATED)",
+        "Visible view (L)",
+        "Visible area (L^2)"
+      ],
+      "id": "L21",
+      "rows": [
+        [
+          "`UI2-1` Computer 16:9 (`references/drafts/round-3/Rouge lite Game - Round 3 UI2-1 - 1672x1054.jpg`)",
+          "1672 x 1054",
+          "`(0, 113, 1672, 1054)`",
+          "1672 x 941",
+          "190",
+          "325 x 180 (`1.71 x 0.95 L`)",
+          "8.80 x 4.95",
+          "43.6"
+        ],
+        [
+          "`UI18-1` iPad 4:3 (`references/drafts/round-4/Rouge lite Game - Round 4 UI18-1 - 1448x1178.jpg`)",
+          "1448 x 1178",
+          "`(0, 92, 1448, 1178)`",
+          "1448 x 1086",
+          "188",
+          "326 x 184 (`1.73 x 0.98 L`)",
+          "7.70 x 5.78",
+          "44.5"
+        ],
+        [
+          "`UI18-2` Upright phone 9:16 (`references/drafts/round-4/Rouge lite Game - Round 4 UI18-2 - 941x1764.jpg`)",
+          "941 x 1764",
+          "`(0, 92, 941, 1764)`",
+          "941 x 1672",
+          "195",
+          "330 x 194 (`1.69 x 0.99 L`)",
+          "4.83 x 8.57",
+          "41.4"
+        ],
+        [
+          "`KN1 Game Size` 16:9 (`references/drafts/round-3/Rouge lite Game - Round 3 KN1 Game Size - 1280x720.jpg`)",
+          "1280 x 720",
+          "`(0, 0, 1280, 720)`",
+          "1280 x 720",
+          "105",
+          "185 x 125 (`1.76 x 1.19 L`)",
+          "12.19 x 6.86",
+          "83.6"
+        ],
+        [
+          "`Motion Test 04 ACE2` 16:9 (`research/motion-test/results/Rougelite-Game - Motion Test 04 - ACE2 - Still - 1280x720.png`)",
+          "1280 x 720",
+          "`(0, 0, 1280, 720)`",
+          "1280 x 720",
+          "125",
+          "216 x 128 (`1.73 x 1.02 L`)",
+          "10.24 x 5.76",
+          "59.0"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "1. The screen in L",
+        "What the passed pictures actually draw (disk size MEASURED by Pillow; horse span STATED by eye)"
+      ]
+    },
+    {
+      "header": [
+        "Device shape (reference size)",
+        "Aspect",
+        "Visible W x H (L)",
+        "Top HUD share",
+        "Clear H (L)",
+        "Scale (px / L)",
+        "Scale (pt / L)",
+        "Physical size (mm / L)",
+        "Knight full sprite (px)"
+      ],
+      "id": "L55",
+      "rows": [
+        [
+          "Computer 16:9 (`1920x1080` @1x, 24 in)",
+          "1.778",
+          "24.00 x 13.50",
+          "12%",
+          "11.88",
+          "80.0",
+          "80.0",
+          "22.09",
+          "137 x 76"
+        ],
+        [
+          "iPad 4:3 (`2048x1536` @2x, `1024x768` pt)",
+          "1.333",
+          "20.78 x 15.59",
+          "11%",
+          "13.87",
+          "98.5",
+          "49.3",
+          "9.48",
+          "169 x 93"
+        ],
+        [
+          "Upright phone 9:19.5 (`1179x2556` @3x, `393x852` pt)",
+          "0.462",
+          "12.23 x 26.50",
+          "16%",
+          "22.26",
+          "96.4",
+          "32.1",
+          "5.33",
+          "165 x 91"
+        ],
+        [
+          "Sideways phone 19.5:9 (`2556x1179` @3x, `852x393` pt)",
+          "2.168",
+          "26.50 x 12.23",
+          "14%",
+          "10.51",
+          "96.4",
+          "32.1",
+          "5.33",
+          "165 x 91"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "1. The screen in L",
+        "Dusk Knight zoom rule and start values (PROPOSAL, MEASURED in check_feel.py)"
+      ]
+    },
+    {
+      "header": [
+        "View choice (`view_area_L2`)",
+        "Computer `1920x1080` (L, px/L, knight px)",
+        "Upright phone `1179x2556` (L, px/L, knight px)",
+        "Density at `150/220/300` caps (per L^2)",
+        "Centred Sprint / Swoop (upright, sideways)",
+        "6 L boss ring: required -> applied zoom (PC / iPad / upright / sideways)"
+      ],
+      "id": "L76",
+      "rows": [
+        [
+          "Option A: Close (`225 L^2`)",
+          "`20.00 x 11.25 L`, `96.0 px/L`, `164 x 91 px`",
+          "`10.19 x 22.09 L`, `115.7 px/L`, `198 x 110 px`",
+          "`0.67 / 0.98 / 1.33` (+44%)",
+          "`1.16 / 1.71 s`, `1.00 / 1.64 s`",
+          "`1.29->1.25x` / `1.11->1.11x` / `1.26->1.00x` / `1.46->1.25x`"
+        ],
+        [
+          "Option B: Recommended (`324 L^2`)",
+          "`24.00 x 13.50 L`, `80.0 px/L`, `137 x 76 px`",
+          "`12.23 x 26.50 L`, `96.4 px/L`, `165 x 91 px`",
+          "`0.46 / 0.68 / 0.93` (base)",
+          "`1.39 / 1.81 s`, `1.19 / 1.73 s`",
+          "`1.08->1.08x` / `1.00->1.00x` / `1.05->1.00x` / `1.22->1.22x`"
+        ],
+        [
+          "Option C: Wide (`400 L^2`)",
+          "`26.67 x 15.00 L`, `72.0 px/L`, `123 x 68 px`",
+          "`13.58 x 29.45 L`, `86.8 px/L`, `149 x 82 px`",
+          "`0.38 / 0.55 / 0.75` (-19%)",
+          "`1.54 / 1.88 s`, `1.33 / 1.78 s`",
+          "`1.00->1.00x` / `1.00->1.00x` / `1.00->1.00x` / `1.10->1.10x`"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "1. The screen in L",
+        "View choice for Brandon and what changes in the model (`225`, `324`, or `400 L^2`)"
+      ]
+    },
+    {
+      "header": [
+        "Attack / speed class (max travel cap)",
+        "Speed (L/s)",
+        "Tell (s)",
+        "Need from rest (s)",
+        "Computer 16:9 (5.94 L)",
+        "iPad 4:3 (6.94 L)",
+        "Upright phone (6.11 L)",
+        "Sideways phone (5.26 L)",
+        "Cue rule (`LR83`)"
+      ],
+      "id": "L109",
+      "rows": [
+        [
+          "Gait: Slow / Walk / Run / Sprint",
+          "1.8 / 2.4 / 3.2 / 4.4",
+          "0.00",
+          "n/a",
+          "3.30 / 2.48 / 1.86 / 1.35 s",
+          "3.85 / 2.89 / 2.17 / 1.58 s",
+          "3.40 / 2.55 / 1.91 / 1.39 s",
+          "2.92 / 2.19 / 1.64 / 1.19 s",
+          "Ordinary walk-in"
+        ],
+        [
+          "Regular Ram (`3.2 L` cap, on-screen)",
+          "5.82",
+          "0.90",
+          "0.59",
+          "1.45 s (tell PASS)",
+          "1.45 s (tell PASS)",
+          "1.45 s (tell PASS)",
+          "1.45 s (tell PASS)",
+          "On-screen start only"
+        ],
+        [
+          "Giant Ram (`4.8 L` cap, on-screen)",
+          "6.86",
+          "1.00",
+          "0.73",
+          "1.70 s (tell PASS)",
+          "1.70 s (tell PASS)",
+          "1.70 s (tell PASS)",
+          "1.70 s (tell PASS)",
+          "On-screen start only"
+        ],
+        [
+          "Event Stampede (`2.0 L` lane)",
+          "4.40",
+          "1.50",
+          "0.75",
+          "2.85 s (tell PASS)",
+          "3.08 s (tell PASS)",
+          "2.89 s (tell PASS)",
+          "2.69 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Crow Sweep (`1.4 L` lane)",
+          "6.96",
+          "1.50",
+          "0.67",
+          "2.35 s (tell PASS)",
+          "2.50 s (tell PASS)",
+          "2.38 s (tell PASS)",
+          "2.26 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Skirmisher Single Bolt (`5.0 L` cap)",
+          "7.69",
+          "0.75",
+          "0.52",
+          "1.40 s (tell PASS)",
+          "1.40 s (tell PASS)",
+          "1.40 s (tell PASS)",
+          "1.40 s (tell PASS)",
+          "On-screen start only"
+        ],
+        [
+          "Breaker Charge (`1.6 L` lane)",
+          "8.00",
+          "1.10",
+          "0.70",
+          "1.84 s (tell PASS)",
+          "1.97 s (tell PASS)",
+          "1.86 s (tell PASS)",
+          "1.76 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Skylord Swoop (`1.8 L` lane)",
+          "10.00",
+          "1.20",
+          "0.72",
+          "1.79 s (tell PASS)",
+          "1.89 s (tell PASS)",
+          "1.81 s (tell PASS)",
+          "1.73 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Lord Vane Last Gate (`5.0 L` cap)",
+          "10.00",
+          "1.45",
+          "0.68",
+          "1.95 s (tell PASS)",
+          "1.95 s (tell PASS)",
+          "1.95 s (tell PASS)",
+          "1.95 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Marksman Fan Volley (`40 L/s` bolt)",
+          "40.00",
+          "0.90",
+          "0.53",
+          "1.05 s (tell PASS)",
+          "1.07 s (tell PASS)",
+          "1.05 s (tell PASS)",
+          "1.03 s (tell PASS)",
+          "Always-on chevron"
+        ],
+        [
+          "Marksman Bolt Wall (`30 L/s` bolt)",
+          "30.00",
+          "1.20",
+          "0.53",
+          "1.40 s (tell PASS)",
+          "1.43 s (tell PASS)",
+          "1.40 s (tell PASS)",
+          "1.38 s (tell PASS)",
+          "Always-on chevron"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "2. Fairness across shapes",
+        "Centred full-speed warning scenario (NOT worst-case; MEASURED arithmetic in check_feel.py)"
+      ]
+    },
+    {
+      "header": [
+        "Device shape",
+        "Ring",
+        "Outer span (L)",
+        "Zoom applied",
+        "Clear view after zoom (L)",
+        "Full outer fits?",
+        "Scale (px/L)",
+        "Knight sprite (px)",
+        "Edge markers"
+      ],
+      "id": "L139",
+      "rows": [
+        [
+          "Computer 16:9",
+          "Boss 6 L",
+          "12.8",
+          "1.08x",
+          "25.86 x 12.80",
+          "Yes",
+          "74.2",
+          "127 x 70",
+          "No (ring in view)"
+        ],
+        [
+          "Computer 16:9",
+          "Lord 8 L / Runner 9 L",
+          "16.8 / 18.8",
+          "1.25x (cap)",
+          "30.00 x 14.85",
+          "No",
+          "64.0",
+          "110 x 61",
+          "Yes (boss / gates / lanes)"
+        ],
+        [
+          "iPad 4:3",
+          "Boss 6 L",
+          "12.8",
+          "1.00x",
+          "20.78 x 13.87",
+          "Yes",
+          "98.5",
+          "169 x 93",
+          "No"
+        ],
+        [
+          "iPad 4:3",
+          "Lord 8 L",
+          "16.8",
+          "1.21x",
+          "25.17 x 16.80",
+          "Yes",
+          "81.4",
+          "139 x 77",
+          "No"
+        ],
+        [
+          "iPad 4:3",
+          "Runner 9 L",
+          "18.8",
+          "1.25x (cap)",
+          "25.98 x 17.34",
+          "No",
+          "78.8",
+          "135 x 75",
+          "Yes (Runner / gates)"
+        ],
+        [
+          "Upright phone",
+          "Boss 6 L",
+          "12.8",
+          "1.00x",
+          "12.23 x 22.26",
+          "Floor fits (12.0 L)",
+          "96.4",
+          "165 x 91",
+          "Yes (when off-centre)"
+        ],
+        [
+          "Upright phone",
+          "Lord 8 L / Runner 9 L",
+          "16.8 / 18.8",
+          "1.00x",
+          "12.23 x 22.26",
+          "No",
+          "96.4",
+          "165 x 91",
+          "Yes (boss / gates / lanes)"
+        ],
+        [
+          "Sideways phone",
+          "Boss 6 L",
+          "12.8",
+          "1.22x",
+          "32.27 x 12.80",
+          "Yes",
+          "79.2",
+          "136 x 75",
+          "No"
+        ],
+        [
+          "Sideways phone",
+          "Lord 8 L / Runner 9 L",
+          "16.8 / 18.8",
+          "1.25x (cap)",
+          "33.13 x 13.14",
+          "No",
+          "77.2",
+          "132 x 73",
+          "Yes (boss / gates / lanes)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "2. Fairness across shapes",
+        "Boss, Lord, and Runner rings across shapes (PROPOSAL, MEASURED)"
+      ]
+    },
+    {
+      "header": [
+        "Element",
+        "World size",
+        "Upright phone 1.00x (iPhone 15 @3x)",
+        "Android upright 1.00x (1080p @3x)",
+        "Sideways phone 1.25x boss cap",
+        "Computer 16:9 1.00x"
+      ],
+      "id": "L155",
+      "rows": [
+        [
+          "Fodder enemy / regular wind-up pose",
+          "0.55 L",
+          "53.0 px (`17.7 pt`, 2.93 mm)",
+          "48.6 px (`16.2 pt`, 2.92 mm)",
+          "42.4 px (`14.1 pt`, 2.34 mm)",
+          "44.0 px (`44.0 pt`)"
+        ],
+        [
+          "Light regular drawn height (`1x`)",
+          "0.70 L",
+          "67.5 px (`22.5 pt`, 3.73 mm)",
+          "61.8 px (`20.6 pt`, 3.72 mm)",
+          "54.0 px (`18.0 pt`, 2.98 mm)",
+          "56.0 px (`56.0 pt`)"
+        ],
+        [
+          "Knight hurt circle diameter",
+          "0.64 L",
+          "61.7 px (`20.6 pt`, 3.41 mm)",
+          "56.5 px (`18.8 pt`, 3.40 mm)",
+          "49.4 px (`16.5 pt`, 2.73 mm)",
+          "51.2 px (`51.2 pt`)"
+        ],
+        [
+          "Danger mark dark outer border",
+          "0.06 L (min `2.0 pt`)",
+          "6.0 px (`2.0 pt`, 0.33 mm)",
+          "6.0 px (`2.0 pt`, 0.36 mm)",
+          "6.0 px (`2.0 pt`, 0.33 mm)",
+          "4.8 px (`4.8 pt`)"
+        ],
+        [
+          "Overhead enemy status icon",
+          "0.40 L (min `14.0 pt`)",
+          "42.0 px (`14.0 pt`, 2.32 mm)",
+          "42.0 px (`14.0 pt`, 2.53 mm)",
+          "42.0 px (`14.0 pt`, 2.32 mm)",
+          "32.0 px (`32.0 pt`)"
+        ],
+        [
+          "HUD status / buff chip",
+          "Fixed `16.0 pt`",
+          "48.0 px (`16.0 pt`, 2.65 mm)",
+          "48.0 px (`16.0 pt`, 2.89 mm)",
+          "48.0 px (`16.0 pt`, 2.65 mm)",
+          "16.0 px (`16.0 pt`)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "2. Fairness across shapes",
+        "Smallest geometric sizes on upright and sideways phones (legibility UNKNOWN until rendered)"
+      ]
+    },
+    {
+      "header": [
+        "Enemy class",
+        "Size tier",
+        "Drawn length (L)",
+        "Body radius (L)",
+        "Hurt radius (L)",
+        "Notes"
+      ],
+      "id": "L233",
+      "rows": [
+        [
+          "Fodder",
+          "0.8x",
+          "0.55",
+          "0.20",
+          "0.24",
+          "Small swarmers (rats, bats, cultists); yields easily"
+        ],
+        [
+          "Light",
+          "1.0x",
+          "0.70",
+          "0.24",
+          "0.28",
+          "Standard skirmishers and scouts; matches base enemy body radius in `ENEMIES-behaviours.md`"
+        ],
+        [
+          "Medium",
+          "1.0x",
+          "0.78",
+          "0.24",
+          "0.30",
+          "Raiders, spearmen, shield grunts (`UI2-1` Boar Raider `0.66 x 0.76 L`)"
+        ],
+        [
+          "Heavy",
+          "1.4x",
+          "1.05",
+          "0.34",
+          "0.40",
+          "Brutes, armored knights; slows mount on flank push"
+        ],
+        [
+          "Elite",
+          "1.8x",
+          "1.35",
+          "0.43",
+          "0.50",
+          "Chest-bearing champions; resists small-crowd push"
+        ],
+        [
+          "Giant",
+          "2.5x",
+          "1.85",
+          "0.60",
+          "0.80",
+          "Boss-size heavy foes (`ENEMIES-bosses.md` `1.6 L` width)"
+        ],
+        [
+          "Boss",
+          "2.5x",
+          "1.85",
+          "0.60",
+          "0.80",
+          "Lane/cone/line origins and Wall Stun clip use `0.80 L` front edge; feet use `0.60 L`; `boss_leading_edge_L = 1.0 L`"
+        ],
+        [
+          "Lord",
+          "3.0x",
+          "2.20",
+          "0.72",
+          "0.90",
+          "Land 10 lords (`UI2-1` Castellan Vane shoulders `1.05 L`, stance `1.26 L`, height `1.68 L`, full halberd/cape `2.58 L`)"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "4. Bodies",
+        "Enemy body and hurt circles per class (PROPOSAL, agreed with the behaviours designer and the boss designer)"
+      ]
+    },
+    {
+      "header": [
+        "Prop class",
+        "Drawn examples (`PR1` to `PR6`)",
+        "Collision shape",
+        "Start size (L)",
+        "Flyers pass over?"
+      ],
+      "id": "L314",
+      "rows": [
+        [
+          "Small solid",
+          "Pillars, tilted banners, rune stones, obelisks, tree stumps",
+          "Circle",
+          "`prop_small_radius_L = 0.55`",
+          "Yes"
+        ],
+        [
+          "Medium solid",
+          "Broken towers, shrines, gnarled trees, statues, boulders, braziers",
+          "Circle",
+          "`prop_medium_radius_L = 1.00`",
+          "Yes"
+        ],
+        [
+          "Long solid",
+          "Ruined walls, fallen logs, sandstone arches, slate crags, spiked battlements",
+          "Capsule",
+          "`2.60 L` long x `1.00 L` deep",
+          "Yes (all interior props allow flyers over)"
+        ],
+        [
+          "Ground decal",
+          "Cracks, puddles, bog patches, snow drifts, lava fissures (bottom-right tile)",
+          "None",
+          "`0.00` (walkable)",
+          "Yes"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "6. The field",
+        "Props, blocked ground, and pathing (STATED visual inspection of PR1 through PR6 and LA1)"
+      ]
+    },
+    {
+      "header": [
+        "Tile",
+        "Prop or cue",
+        "Footprint / registered size (L)",
+        "Basis and owner"
+      ],
+      "id": "L340",
+      "rows": [
+        [
+          "PR7-1",
+          "Spiral-carved standing stone",
+          "0.85 × 0.53 art for the scenery cut-out",
+          "PROPOSAL body: 0.85 knight long; retain Round 5 README's SC7 nominal length. STATED card: LA7 `Briar Boggart (Breaker)` / Standing Stone sets 1.50 across for the separate PR18-1 boss obstacle, not this scenery cut-out."
+        ],
+        [
+          "PR7-2",
+          "Glowing toadstool cluster",
+          "0.45 × 0.35 art",
+          "PROPOSAL body: 0.45 knight long; retain the Round 5 README's SC7 nominal length; keep below the size of the mobile Sapper."
+        ],
+        [
+          "PR7-3",
+          "Vine arch",
+          "1.00 clear opening; 1.30 × 1.20 art envelope",
+          "STATED card: LA7 `Lantern Courtier (Marksman)` / Follow Her Through gives 0.50 mouth radius; PROPOSAL body/kit silhouette: scenery arch art frames that opening but is not a portal. No collider; the knight enters by coming within 0.50 L of its centre (the card's mouth radius). (LR471 (10) point 10)"
+        ],
+        [
+          "PR7-4",
+          "Lily pool edge",
+          "2.00 × 1.20",
+          "PROPOSAL body: two knight lengths along the edge; LA7 floor reference, not an attack shape."
+        ],
+        [
+          "PR7-5",
+          "Silver-barked root",
+          "2.00 × 0.90",
+          "PROPOSAL body: two knight lengths on the root's long axis; LA7 floor reference."
+        ],
+        [
+          "PR7-6",
+          "Bluebell and moss decals",
+          "0.50 × 0.45 art",
+          "PROPOSAL body: half a knight long; retain the Round 5 README's SC7 nominal decal length."
+        ],
+        [
+          "PR8-1",
+          "Colonnade column",
+          "3.00 × 1.00 art; measure shaft base to capital",
+          "PROPOSAL body: three knight lengths in art on LA8; small-solid collision remains in Footprint Class above."
+        ],
+        [
+          "PR8-2",
+          "Balustrade over cloud",
+          "3.00 × 0.90 artwork for one panel, measured post-base to post-base along the slab and across it, excluding cloud fringe",
+          "PROPOSAL body: three knight lengths for a terrace boundary module; use LA8 arena placement, never this silhouette as the arena-wall hitbox."
+        ],
+        [
+          "PR8-3",
+          "Gold-leaved birch",
+          "2.50 × 2.10 art; planter base 1.00 D visual",
+          "PROPOSAL body: two and a half knight lengths tall in art and one knight length across the planter top; LA8 floor reference."
+        ],
+        [
+          "PR8-4",
+          "Azure pool edge",
+          "4.00 × 1.50, outer stone rim",
+          "PROPOSAL body: four knight lengths for one full pool module; LA8 floor reference, not a playable crossing change."
+        ],
+        [
+          "PR8-5",
+          "Broken marble block",
+          "1.00 × 0.70 for the fallen drum core; no added reach for loose chips",
+          "STATED card: LA8 `Gold-Seam Titan (Breaker)` / Loose Drum; same drum material and scale for scenery, no attack behavior."
+        ],
+        [
+          "PR8-6",
+          "Gold inlay decals",
+          "arc radius 3.50 with 0.05 stroke; 0.25 D star motif; 0.50 × 0.30 constellation",
+          "STATED card: LA8 `The arena floor` opening, Dawn Compass radius; PROPOSAL body: 1/20 knight stroke, 1/4 knight star and half-knight constellation. Split the three samples; scenery gold does not brighten like the Compass."
+        ],
+        [
+          "PR10-2",
+          "Rolling keg, three roll keys",
+          "three keys of one full turn at 0, 120 and 240 degrees about the drum's axle; the first key's pale stave marks 0 degrees; all three registered on the same axle centre",
+          "STATED card: LA1 `Powder-Badger (Bombardier)` / Fuse Roll, the rolling keg's own 3-step roll layer; LR206. Reference spacing only, not a runtime speed or repeat."
+        ],
+        [
+          "PR10-5",
+          "Standard and its target bar",
+          "2.78 × 0.95 art; separate 0.80 × 0.10 bar below the skull",
+          "PROPOSAL body: 1.5 × boss body length for the standard and about half a body for the crossbar and target bar; LA1 `Skull-Banner Warchief (Warlord)` / Strike the Standard. STATED card: 3.00 L is guard share range, not standard size."
+        ],
+        [
+          "PR11-1",
+          "Ogre shuffle dust",
+          "0.92 × 0.42 art per step",
+          "PROPOSAL body: half a 1.85 L body long; LA1 `Siege-Breaker Ogre (Breaker)` / Wrong Foot. The 30-degree shuffle is not a dust size."
+        ],
+        [
+          "PR11-2",
+          "Badger hoof-dust puffs",
+          "1.00 × 0.55 art for the group under the rider",
+          "PROPOSAL body: rider's 1.00 L length, not the Badger's footprint; LA1 `Powder-Badger (Bombardier)` / Hold Still. No area effect."
+        ],
+        [
+          "PR11-3",
+          "Badger sputtering fuse and smoke",
+          "0.30 × 0.10 art for fuse; up to 0.30 L above its tip for smoke",
+          "PROPOSAL body: about one-sixth of 1.85 L for local effects; LA1 `Powder-Badger (Bombardier)` / Hold Still. The fuse sputter is not a blast."
+        ],
+        [
+          "PR11-4",
+          "Quarrelmaster crank-spin glint",
+          "0.28 × 0.28 art",
+          "PROPOSAL body: 15% of 1.85 L; LA1 `Brigand Quarrelmaster (Marksman)` / Crank Wind. Register to crank, not the 2.50 L approach trigger."
+        ],
+        [
+          "PR11-5",
+          "Gargoyle block crack glint",
+          "1.00 D footprint for block; 0.60 × 0.08 art envelope for the crack on near face",
+          "STATED kit: S2 Block Drop block size; PROPOSAL prop-derived: crack outer length = 60% of its host block, width measures glow envelope, not the Landing ring; LA1 `Battlement Gargoyle (Skylord)` / Stone on Stone."
+        ],
+        [
+          "PR13-2",
+          "Split reserve icons",
+          "0.35 × 0.35 art per icon; 0.12 gap on comparison pair (0.82 × 0.35 together)",
+          "PROPOSAL body: one-third of Bramble Pod's Heavy 1.05 L (roster §18 gives 1.4x); LA2 `Pictures still needed`, Black thorn hedge and shared marks. Glyph pair, not child count or an extra rule in Split."
+        ],
+        [
+          "PR15-1",
+          "Two bronze sun-mirrors",
+          "1.00 × 0.30 each, centres 3.50 either side of arena centre; preserve height in art",
+          "STATED card: LA4 `Jackal Sun-Archer (Marksman)` / Sun-Mirror Flank. Width and depth of base/face axes, not whole two-view cut-out."
+        ],
+        [
+          "PR15-2",
+          "Linked Outrider pennant and tether",
+          "tether spans actual standard-to-pennant endpoints (nominal 4.00 straight centre-to-centre at arrival); 0.07 ribbon width; 0.30 × 0.22 pennant art",
+          "STATED card: LA4 `Sand-Khan of the Jackals (Warlord)` / Outrider Fork, entry 4.00 L to each side; PROPOSAL body: pennant and ribbon fractions of Light Jackal Raider 0.70 L (roster §38). Never freeze nominal length after bodies move."
+        ],
+        [
+          "PR15-3",
+          "Ignited Cinder Husk",
+          "0.55 D art for curled Skitterer; 2.00 D for its separate Landing warning",
+          "PROPOSAL body: roughly 80% of the 1x Skitterer's 0.70 L standing envelope (roster §37); STATED card: LA4 `Cinder Dung-Roller (Bombardier)` / Chain Blast, warning radius 1.00 (not a shell size)."
+        ],
+        [
+          "PR15-4",
+          "Neutral burrow-dig swirl",
+          "3.00 D",
+          "STATED card: LA4 `Gold-Thief on a Sand Strider (Runner)` / Sand-Plunge Collapse, 1.50 radius. Form (LR291): a loose spiral of flying sand with no ring edge and no dark eye, its outer arm reaching 1.50 L from the Strider."
+        ],
+        [
+          "PR15-5",
+          "Streaming tan sand downdraft cone",
+          "4.00 radial reach, 60 degrees; end chord 4.00 across",
+          "STATED card: LA4 `Great Roc (Skylord)` / Buck the Downdraft; MEASURED arithmetic: 2 × 4.00 × sin(30°) = 4.00. The preceding 3.00 L Shockwave is separate. Form (LR291): streaming sand streaks, open at both sides, no outline and no point at the Roc."
+        ],
+        [
+          "PR16-1",
+          "Ettin blind-side segments",
+          "1.50 to 3.50 radial, 2.00 radial thickness, 120 degrees; outer endpoint chord 6.06 across",
+          "STATED card: LA5 `Avalanche Ettin (Breaker)` / Two-Head Quarrel; MEASURED arithmetic: 2 × 3.50 × sin(60°) = 6.06."
+        ],
+        [
+          "PR16-2",
+          "Wall-rebound shard Bolt lines",
+          "2.30 × 0.18 per line, registered at wall impact, 35 degrees off incoming line into the ring as the card shows",
+          "STATED card: LA5 `Frostbow Draugr (Marksman)` / Wall-Shatter Ricochet. Measure each arm separately, not the V as one line."
+        ],
+        [
+          "PR16-4",
+          "Mortarman frost lock shards",
+          "1.85 D art around mortar's feet",
+          "PROPOSAL body: one boss body long around the mortar; LA5 `Icebound Mortarman (Bombardier)` / Ice-Spike Box-In. STATED card: 3.00 L radius is the cluster inclusion test, not the flash around its feet."
+        ],
+        [
+          "PR16-5",
+          "Sled-Robber broken trace-release ring",
+          "1.85 D neutral outline at harness; wisp outside is decoration",
+          "PROPOSAL body: one boss body long; LA5 `Draugr Sled-Robber (Runner)` / Cut Loose gives no release-ring radius."
+        ],
+        [
+          "PR17-2",
+          "M2 heat-band wedge and jammed groove",
+          "20-degree wedge from first shot origin to ring wall (centred demo: 6.00 radial reach, 2.08 chord); 0.93 × 0.19 art on the arbalest for groove",
+          "STATED card: LA6 `Ruin Arbalester (Marksman)` / Slag-Fused Groove and kit M2 wall endpoint; MEASURED arithmetic for reference chord: 2 × 6.00 × sin(10°) = 2.08. PROPOSAL body: half body long on gear. Do not use the Slag Fan's 4.50 L burst distance for M2 or tint the wedge danger. Form (LR291): heat shimmer and scorch flecks on the basalt, no orange fill and no bright edge; the jammed groove stays."
+        ],
+        [
+          "PR17-3",
+          "Crossfire pale-gold broken foot rim",
+          "1.85 D for each covered Warden, centred on stance",
+          "PROPOSAL body: one boss body long; LA6 `Twin Forge-Wardens (Bombardier)` / Crossfire. Ignore 4.00 L separation and individual blast radii for this neutral foot cue."
+        ],
+        [
+          "PR17-4",
+          "Cracked molten slab with smoke vent",
+          "1.00 × 1.00 solid slab; 0.30 × 0.30 vent origin; smoke drawn above it is not a footprint",
+          "STATED card: LA6 `Ember Wyrm (Skylord)` / Shatter the Hot Slab, slab across 1.00 L; PROPOSAL: square slab and 0.30 vent core inside it. Keep the shard lines and the 4.00 L hover check separate."
+        ],
+        [
+          "PR17-5",
+          "Marshal banner aura and ember rift",
+          "**Primary plate: 6.00 D aura**. Separate 1.80 D rift detail in the same plate at identical world scale",
+          "STATED card: LA6 `Marshal of Ruin (Warlord)` / Empty the Banner gives 3.00 and 0.90 **radii**. PROPOSAL: choose 3.00 L radius as main asset anchor because the aura is the larger encounter-wide spacing cue. Crop the rift as its own asset rather than scaling the tray or making the aura dangerous. Form (LR291): separated segments with the neutral ally pennant (LR162), never one closed ring, no glow on the floor and no hot core line; warm amber while any guard stands inside, ash grey and flickering when none does; both states are drawn side by side."
+        ],
+        [
+          "PR17-6",
+          "Cooling molten-gold puddles",
+          "1.20 D each puddle/slag state; final coin is the ordinary coin art (0.28 D placeholder on plate only)",
+          "STATED card: LA6 `Ashen Tithe-Rider (Runner)` / Molten Trail and Greed Turn and kit R1 radius 0.60; PROPOSAL body: 15% of boss size as coin placeholder until ordinary coin art has its visual size. For timing, live Graze is the striped mark, cooled slag/coin are neutral; the tray is not five simultaneous damage areas."
+        ],
+        [
+          "PR18-4",
+          "Harmless dust cloud haze",
+          "3.20 D ground coverage; fade outside softly, all marks on top",
+          "STATED card: LA7 `Death's-Head Moth (Skylord)` / Lost in the Dust fills its S2 ring; kit S2 Block Drop radius 1.60 L. No solid block."
+        ],
+        [
+          "PR18-5",
+          "Stilt silk arch",
+          "1.20 span between the feet; 0.55 art rise above baseline",
+          "STATED card: LA7 `Hollow Herald (Warlord)` / Between the Stilts, gap 1.20 L. PROPOSAL body: art rise about 30% of boss length. No danger or collider."
+        ],
+        [
+          "PR19-2",
+          "Burr patch",
+          "1.20 D per ring after Landing; five in play, one on plate",
+          "STATED card: LA7 `Hob Horse-Thief (Runner)` / Burr Spill inherits kit R1 Caltrop Spill radius 0.60 L. Burr art is material inside the shared striped danger mark."
+        ],
+        [
+          "PR19-3",
+          "Blackthorn patch",
+          "1.40 D per ring after Landing; four in play, one on plate",
+          "STATED card: LA7 `Lantern Courtier (Marksman)` / Fall Back inherits kit M3 radius 0.70 L. Blackthorn is material in the shared stripes, not a solid bush or a separate hurtbox."
+        ],
+        [
+          "PR19-4",
+          "Horse-Thief stretched shadow",
+          "3.00 long × 1.00 max across; last 1.00 L is the head",
+          "STATED card: LA7 `Hob Horse-Thief (Runner)` / Pin the Shadow gives 3.00 straight stretch and last 1.00 as disc; 1.00 D derived from disc along that axis. The glints are neutral and the centre is the pin test. Form (LR291): a soft cast shadow, plum-charcoal, no solid black; the last 1.00 L is the shadow of the Hob's own head and ears, a tone darker than the stretch, with three to five separated silver glints on its edge that never join into a rim."
+        ],
+        [
+          "PR20-1",
+          "Dawn Compass floor inlay",
+          "7.00 D on ring centreline; each star centred on that line",
+          "STATED card: LA8 `The arena floor` opening, radius 3.50 L and four compass stars. PROPOSAL: 0.05 line and 0.25 D stars, same visual sizes as PR8-6. Do not use the wider bodied arena wall as the inlay."
+        ],
+        [
+          "PR20-2",
+          "Loose drum and its neutral roll line",
+          "1.00 × 0.70 drum; roll line 4.00 long on the reference picture × 0.08 visual stroke, at a right angle to the axle",
+          "STATED card: LA8 `Gold-Seam Titan (Breaker)` / Loose Drum; LR208. 4.00 is an example, not a cap on travel."
+        ],
+        [
+          "PR20-3",
+          "Four-gap Quake band",
+          "0.60 radial thickness, travelling from 1.00 to 6.00, clipped at the ring wall; four 40-degree gaps centred on the compass points; a gap counts from 3.07 L from its feet (LR471 (9) point 5)",
+          "STATED card: LA8 `Gold-Seam Titan (Breaker)` / Quake Stomp overrides the gaps; kit B3 Quake Stomp gives wave thickness, travel and wall clipping. Tell shows the full swept path; only the travelling band hurts."
+        ],
+        [
+          "PR20-4",
+          "Compass bearing glints on the halo",
+          "1.85 D art-envelope for whole halo; 0.22 × 0.22 art per glint; eight bearings 45 degrees apart",
+          "PROPOSAL body: 1 boss length across halo, 12% for glint; STATED card: LA8 `Arbiter of Rays (Marksman)` / Fixed Angles gives eight bearings. 0.45 L rider tolerance does not size the halo."
+        ],
+        [
+          "PR20-6",
+          "Watch hand line",
+          "12.00 long × 0.08 visual stroke; measure axis between ring contacts, not end glow",
+          "STATED card: LA8 `Seraph of the Long Watch (Skylord)` / Keep the Head, wall-to-wall diameter; STATED kit: `The arena ring` section 1, 6.00 radius. PROPOSAL body: stroke about 4% of boss body. Do not inherit PR9-2's drawn scale. Form (LR291): one inlaid hand through the centre, wall to wall, no orb and no end glow."
+        ],
+        [
+          "PR21-2",
+          "Guard square posts and shield gap",
+          "3.00 × 3.00 on square axes; six 0.25 D visual post glyphs, absent on open side",
+          "STATED card: LA8 `Hierarch of the Host (Warlord)` / Break the Square. PROPOSAL body: glyphs a quarter of a Heavy body; their size does not choose a guard type or size a shield."
+        ],
+        [
+          "PR21-3",
+          "Astrolabe alignment",
+          "3.60 × 0.74 art envelope for the standard, including roughly 0.74 D ring head",
+          "STATED card: LA8 `Hierarch of the Host (Warlord)` / picture and Break the Square, about 3.60 standard height; PROPOSAL body: 40% of boss length for ring head. The head tracks its existing pivot."
+        ],
+        [
+          "PR21-4",
+          "Rail network and junction glint",
+          "13.00 outer D and 6.00 inner D; spokes 3.50 each; single glint runs that branch (3.50 on spoke or 10.21 / 4.71 along the outer / inner quarter-circle); 0.08 visual stroke",
+          "STATED card: LA8 `Treasury Chariot (Runner)` / Rails, radii 6.50 and 3.00; MEASURED arithmetic from the radial difference and quarter-circumferences; PROPOSAL body: stroke about 4% of boss length. Card keeps its existing pillar exceptions."
+        ],
+        [
+          "PR21-5",
+          "Gilt nail patch",
+          "1.20 D per ring after Landing",
+          "STATED card: LA8 `Treasury Chariot (Runner)` / Nail Spill inherits kit R1 Caltrop Spill radius 0.60 L. 2.20 L would imply unsafe floor the attack does not cover. Preserve transparent stripe gaps."
+        ],
+        [
+          "PR21-6",
+          "Arbiter's gold spark patch",
+          "1.40 D per ring after Landing",
+          "STATED card: LA8 `Arbiter of Rays (Marksman)` / Fall Back inherits kit M3 radius 0.70 L. The 1.40 L between centres is separate from the 1.40 L diameter. Preserve transparent stripe gaps."
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "6. The field",
+        "Round 5 prop and cue footprints in L (PR7 to PR21)"
+      ]
+    },
+    {
+      "header": [
+        "Authored timing",
+        "Whole ms (`T_ms`)",
+        "Exact ticks at `60 Hz`",
+        "Effective duration (s)",
+        "Rounding delta (ms)"
+      ],
+      "id": "L417",
+      "rows": [
+        [
+          "`0.05 s` tell step",
+          "50",
+          "3",
+          "0.0500",
+          "+0.00"
+        ],
+        [
+          "`rider_stop_s` (`0.06 s`)",
+          "60",
+          "4",
+          "0.0667",
+          "+6.67"
+        ],
+        [
+          "`rider_accel_s` / weapon chain jump (`0.08 s`)",
+          "80",
+          "5",
+          "0.0833",
+          "+3.33"
+        ],
+        [
+          "`facing_flip_s` (`0.10 s`)",
+          "100",
+          "6",
+          "0.1000",
+          "+0.00"
+        ],
+        [
+          "`rider_hit_recoil_s` (`0.12 s`)",
+          "120",
+          "8",
+          "0.1333",
+          "+13.33"
+        ],
+        [
+          "`camera_shake_decay_s` (`0.22 s`)",
+          "220",
+          "14",
+          "0.2333",
+          "+13.33"
+        ],
+        [
+          "`card_input_delay_s` (`0.35 s`)",
+          "350",
+          "21",
+          "0.3500",
+          "+0.00"
+        ],
+        [
+          "Freeze elite / big (`0.375 s`)",
+          "375",
+          "23",
+          "0.3833",
+          "+8.33"
+        ],
+        [
+          "`arrival_grace_s` (`0.40 s`)",
+          "400",
+          "24",
+          "0.4000",
+          "+0.00"
+        ],
+        [
+          "`LR64` Lord Land 8 rest (`0.586 s`)",
+          "586",
+          "36",
+          "0.6000",
+          "+14.00"
+        ],
+        [
+          "`LR64` Lord Land 7 rest (`0.621 s`)",
+          "621",
+          "38",
+          "0.6333",
+          "+12.33"
+        ],
+        [
+          "`LR64` Lord Land 6 rest (`0.657 s`)",
+          "657",
+          "40",
+          "0.6667",
+          "+9.67"
+        ],
+        [
+          "`LR64` Lord Land 5 rest (`0.693 s`)",
+          "693",
+          "42",
+          "0.7000",
+          "+7.00"
+        ],
+        [
+          "`LR64` Lord Land 4 rest (`0.729 s`)",
+          "729",
+          "44",
+          "0.7333",
+          "+4.33"
+        ],
+        [
+          "`LR64` Lord Land 3 rest (`0.764 s`)",
+          "764",
+          "46",
+          "0.7667",
+          "+2.67"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "7. The clock of the simulation"
+      ]
+    },
+    {
+      "header": [
+        "Setting",
+        "Start value",
+        "Unit",
+        "What it changes",
+        "Differs by shape?"
+      ],
+      "id": "L441",
+      "rows": [
+        [
+          "`view_area_L2`",
+          "324.0",
+          "L^2",
+          "Total visible playfield area on every screen",
+          "No (sets W and H per aspect)"
+        ],
+        [
+          "`view_min_aspect`",
+          "0.42",
+          "ratio",
+          "Narrowest aspect using equal area before width holds",
+          "Rare narrow windows only"
+        ],
+        [
+          "`view_max_aspect`",
+          "2.35",
+          "ratio",
+          "Widest aspect using equal area before height holds",
+          "Ultrawide monitors only"
+        ],
+        [
+          "`boss_camera_fit`",
+          "on",
+          "flag",
+          "Eases camera out on boss warning when ring does not fit",
+          "No (effective zoom differs)"
+        ],
+        [
+          "`boss_camera_ease_s`",
+          "1.5",
+          "s",
+          "Time to ease camera zoom during boss warning",
+          "No"
+        ],
+        [
+          "`boss_camera_max_zoom_out`",
+          "1.25",
+          "mult",
+          "Max boss zoom-out on computer, iPad, sideways phone",
+          "Landscape and iPad only"
+        ],
+        [
+          "`boss_camera_phone_portrait_max_zoom_out`",
+          "1.00",
+          "mult",
+          "Max boss zoom-out on upright phone (keeps figures large)",
+          "Upright phone only"
+        ],
+        [
+          "`danger_border_min_pt`",
+          "2.0",
+          "pt",
+          "Minimum screen-space thickness of danger mark border",
+          "Floors on phones"
+        ],
+        [
+          "`status_icon_min_pt`",
+          "14.0",
+          "pt",
+          "Minimum screen-space size of overhead enemy status icon",
+          "Floors on phones"
+        ],
+        [
+          "`hud_status_chip_pt`",
+          "16.0",
+          "pt",
+          "Fixed screen-space size of HUD status chips",
+          "No (scales by DPR)"
+        ],
+        [
+          "`offscreen_arrows`",
+          "on",
+          "flag",
+          "Hides or shows optional arrows (chests, elites) only; attack-entry chevrons, boss/lord/Runner markers, and Runner gate marks stay always on (`GAME-PLAN-settings.md` owns split, `LR83`)",
+          "Same rule (triggers more on narrow shapes)"
+        ],
+        [
+          "`camera_rest_x`",
+          "0.50",
+          "screen share",
+          "Horizontal resting position of knight on screen",
+          "No"
+        ],
+        [
+          "`camera_rest_y_landscape`",
+          "0.54",
+          "screen share",
+          "Vertical resting position of knight on computer, iPad, sideways phone",
+          "Landscape and iPad"
+        ],
+        [
+          "`camera_rest_y_portrait`",
+          "0.47",
+          "screen share",
+          "Vertical resting position of knight on upright phone (clears HUD and thumb)",
+          "Upright phone only"
+        ],
+        [
+          "`camera_lead_s`",
+          "0.25",
+          "s",
+          "Seconds of velocity lead ahead of the mount (0 under Reduce motion)",
+          "No"
+        ],
+        [
+          "`camera_lead_max_L`",
+          "1.20",
+          "L",
+          "Maximum camera lead distance ahead of the mount",
+          "No"
+        ],
+        [
+          "`camera_catchup_rate`",
+          "5.5",
+          "1/s",
+          "Exponential camera follow catch-up rate",
+          "No"
+        ],
+        [
+          "`camera_wall_overscan_L`",
+          "1.5",
+          "L",
+          "Visual parapet margin shown inside map wall clamp",
+          "No"
+        ],
+        [
+          "`camera_ring_follow_weight`",
+          "0.65",
+          "ratio",
+          "Knight weight vs ring-centre weight when ring exceeds zoom cap",
+          "Active when ring exceeds view"
+        ],
+        [
+          "`screen_shake_pct`",
+          "100",
+          "%",
+          "Player setting scaling screen shake (0 to 100; 0 under Reduce motion)",
+          "No"
+        ],
+        [
+          "`camera_shake_max_L`",
+          "0.28",
+          "L",
+          "Hard cap on linear camera shake offset at 100%",
+          "No"
+        ],
+        [
+          "`camera_shake_max_deg`",
+          "1.2",
+          "deg",
+          "Hard cap on rotational camera shake tilt at 100%",
+          "No"
+        ],
+        [
+          "`camera_shake_decay_s`",
+          "0.22",
+          "s",
+          "Exponential decay time of camera shake",
+          "No"
+        ],
+        [
+          "`flashing`",
+          "on",
+          "enum",
+          "Screen flash comfort (`on`, `reduced`, `off`; `reduced` under Reduce motion)",
+          "No"
+        ],
+        [
+          "`reduce_motion`",
+          "auto",
+          "flag",
+          "Reads OS Reduce Motion on frame 1; disables shake, lead, swoops, squash-flip",
+          "No"
+        ],
+        [
+          "`rider_hurt_radius_L`",
+          "0.32",
+          "L",
+          "Knight damage and enemy-touch circle (`STATED` in behaviours)",
+          "No"
+        ],
+        [
+          "`rider_body_radius_L`",
+          "0.36",
+          "L",
+          "Knight wall, prop, and soft crowd collision circle",
+          "No"
+        ],
+        [
+          "`mark_paint_outset_L`",
+          "0.47",
+          "L",
+          "Derived, `rider_hurt_radius_L` + `ClearancePad`: every floor mark that can hurt the rider is painted as the card's shape grown outward by this (LR333 point 3)",
+          "No"
+        ],
+        [
+          "`shot_flight_height_L`",
+          "0.38",
+          "L",
+          "Height at which a shot in flight is drawn above its ground shadow (LR333 point 7)",
+          "No"
+        ],
+        [
+          "`shot_shadow_w_share`",
+          "1.0",
+          "ratio",
+          "Width of a shot's ground shadow as a share of its collision disk (LR474 (8) point 1)",
+          "No"
+        ],
+        [
+          "`shot_shadow_h_share`",
+          "0.5",
+          "ratio",
+          "Height of a shot's ground shadow as a share of its collision disk (LR474 (8) point 1)",
+          "No"
+        ],
+        [
+          "`shot_shadow_alpha`",
+          "0.45",
+          "ratio",
+          "Strength of a shot's ground shadow, colour `#101112` (LR474 (8) point 1)",
+          "No"
+        ],
+        [
+          "`shot_shadow_feather_L`",
+          "0.02",
+          "L",
+          "Soft edge of a shot's ground shadow (LR474 (8) point 1)",
+          "No"
+        ],
+        [
+          "`shot_rim_dark_L`",
+          "0.031",
+          "L",
+          "Dark rim laid by code round a painted missile, never under 2 px; doubles to 0.062 L with `highlight_enemy_attacks` on (LR474 (8) point 2)",
+          "No"
+        ],
+        [
+          "`shot_rim_bright_L`",
+          "0.021",
+          "L",
+          "Bright line laid by code just inside the dark rim (LR474 (8) point 2)",
+          "No"
+        ],
+        [
+          "`shot_tail_len_L`",
+          "0.45",
+          "L",
+          "Length of the tail behind a missile (LR474 (8) point 3)",
+          "No"
+        ],
+        [
+          "`shot_tail_alpha`",
+          "0.60",
+          "ratio",
+          "Strength of the tail at the missile, falling to nothing (LR474 (8) point 3)",
+          "No"
+        ],
+        [
+          "`shot_fit_tolerance_L`",
+          "0.04",
+          "L",
+          "Every point of the lifted collision disk lies within this of a drawn pixel of the shot (LR474 (8) point 4)",
+          "No"
+        ],
+        [
+          "`shot_body_max_len_L`",
+          "0.50",
+          "L",
+          "Longest painted missile (LR474 (8) point 4)",
+          "No"
+        ],
+        [
+          "`shot_settle_L`",
+          "0.50",
+          "L",
+          "Travel within which a shot's height eases to the flight height (LR474 (8) point 5)",
+          "No"
+        ],
+        [
+          "`shot_clear_radius_L`",
+          "0.45",
+          "L",
+          "Round a drawn missile the listed weapons draw at `effect_in_mark_alpha` (LR474 (8) point 7)",
+          "No"
+        ],
+        [
+          "`pickup_reach_L`",
+          "1.5",
+          "L",
+          "Magnet pull radius for XP and gold (`STATED` in `BALANCE.md`)",
+          "No"
+        ],
+        [
+          "`pickup_collect_radius_L`",
+          "0.40",
+          "L",
+          "Touch/absorb radius for pickups (`BALANCE-build.md` join)",
+          "No"
+        ],
+        [
+          "`pickup_pull_speed_L_s`",
+          "10.0",
+          "L/s",
+          "Initial fly-in speed of magnetized pickups (ramps to 16.0 L/s)",
+          "No"
+        ],
+        [
+          "`enemy_fodder_body_radius_L`",
+          "0.20",
+          "L",
+          "Fodder feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_fodder_hurt_radius_L`",
+          "0.24",
+          "L",
+          "Fodder weapon hit radius",
+          "No"
+        ],
+        [
+          "`enemy_light_body_radius_L`",
+          "0.24",
+          "L",
+          "Light feet/separation/touch radius (`STATED` base in behaviours)",
+          "No"
+        ],
+        [
+          "`enemy_light_hurt_radius_L`",
+          "0.28",
+          "L",
+          "Light weapon hit radius",
+          "No"
+        ],
+        [
+          "`enemy_medium_body_radius_L`",
+          "0.24",
+          "L",
+          "Medium feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_medium_hurt_radius_L`",
+          "0.30",
+          "L",
+          "Medium weapon hit radius",
+          "No"
+        ],
+        [
+          "`enemy_heavy_body_radius_L`",
+          "0.34",
+          "L",
+          "Heavy (1.4x) feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_heavy_hurt_radius_L`",
+          "0.40",
+          "L",
+          "Heavy (1.4x) weapon hit radius",
+          "No"
+        ],
+        [
+          "`enemy_elite_body_radius_L`",
+          "0.43",
+          "L",
+          "Elite (1.8x) feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_elite_hurt_radius_L`",
+          "0.50",
+          "L",
+          "Elite (1.8x) weapon hit radius",
+          "No"
+        ],
+        [
+          "`enemy_giant_body_radius_L`",
+          "0.60",
+          "L",
+          "Giant (2.5x) feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_giant_hurt_radius_L`",
+          "0.80",
+          "L",
+          "Giant (2.5x) weapon hit radius and front-edge attack origin",
+          "No"
+        ],
+        [
+          "`enemy_boss_body_radius_L`",
+          "0.60",
+          "L",
+          "Boss (2.5x) feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_boss_hurt_radius_L`",
+          "0.80",
+          "L",
+          "Boss (2.5x) weapon hit radius, attack origin, and Wall Stun clip",
+          "No"
+        ],
+        [
+          "`enemy_lord_body_radius_L`",
+          "0.72",
+          "L",
+          "Lord (3.0x) feet/separation/touch radius",
+          "No"
+        ],
+        [
+          "`enemy_lord_hurt_radius_L`",
+          "0.90",
+          "L",
+          "Lord (3.0x) weapon hit radius",
+          "No"
+        ],
+        [
+          "`boss_leading_edge_L`",
+          "1.0",
+          "L",
+          "Depth of travelling boss leading-edge hurt band (`STATED` in bosses)",
+          "No"
+        ],
+        [
+          "`lord_moving_head_depth_L`",
+          "0.7",
+          "L",
+          "Depth, front to back, of a lord's moving front or head where its card gives none (`STATED` in lords, Targeting)",
+          "No"
+        ],
+        [
+          "`enemy_sep_factor`",
+          "0.90",
+          "ratio",
+          "Soft enemy-to-enemy minimum spacing as share of `rA + rB`",
+          "No"
+        ],
+        [
+          "`enemy_sep_push_L_s`",
+          "3.0",
+          "L/s",
+          "Max sideways separation speed between overlapping enemies",
+          "No"
+        ],
+        [
+          "`rider_small_crowd_mult`",
+          "0.92",
+          "mult",
+          "Knight speed factor per simultaneous small-enemy overlap",
+          "No"
+        ],
+        [
+          "`rider_small_crowd_floor`",
+          "0.75",
+          "mult",
+          "Lowest speed multiplier when pushing through small enemies",
+          "No"
+        ],
+        [
+          "`rider_heavy_block_mult`",
+          "0.55",
+          "mult",
+          "Knight speed multiplier when sliding past Heavy or Elite flanks",
+          "No"
+        ],
+        [
+          "`rider_hit_push_L`",
+          "0.00",
+          "L",
+          "Forced world displacement on rider hit (zero preserves safe routes)",
+          "No"
+        ],
+        [
+          "`rider_hit_recoil_L`",
+          "0.18",
+          "L",
+          "Visual sprite flinch offset on rider hit",
+          "No"
+        ],
+        [
+          "`rider_hit_recoil_s`",
+          "0.12",
+          "s",
+          "Duration of visual sprite flinch on rider hit",
+          "No"
+        ],
+        [
+          "`steer_min_speed_ratio`",
+          "0.25",
+          "ratio",
+          "Minimum riding speed ratio just past analog dead zone",
+          "Touch and gamepad only"
+        ],
+        [
+          "`steer_full_tilt`",
+          "0.85",
+          "ratio",
+          "Stick deflection share that reaches 100% riding speed",
+          "Touch and gamepad only"
+        ],
+        [
+          "`steer_analog_curve`",
+          "1.2",
+          "exponent",
+          "Response curve exponent for analog precision near centre",
+          "Touch and gamepad only"
+        ],
+        [
+          "`rider_accel_s`",
+          "0.08",
+          "s",
+          "Time to reach full riding speed from rest",
+          "No"
+        ],
+        [
+          "`rider_stop_s`",
+          "0.06",
+          "s",
+          "Time to come to a stop after releasing input",
+          "No"
+        ],
+        [
+          "`rider_turn_instant`",
+          "on",
+          "flag",
+          "Steering vector turns immediately on next fixed tick",
+          "No"
+        ],
+        [
+          "`facing_flip_deadzone`",
+          "0.15",
+          "ratio",
+          "Horizontal input needed to flip 3/4 sprite left or right",
+          "No"
+        ],
+        [
+          "`facing_flip_s`",
+          "0.10",
+          "s",
+          "Visual horizontal squash-flip time (0 under Reduce motion)",
+          "No"
+        ],
+        [
+          "`touch_stick_mode`",
+          "floating",
+          "enum",
+          "Virtual stick placement (`floating` or `fixed`)",
+          "Phone and iPad only"
+        ],
+        [
+          "`touch_stick_size`",
+          "medium",
+          "enum",
+          "Stick radius: `small` 9.6 mm, `medium` 12.0 mm, `large` 14.4 mm",
+          "Phone and iPad only"
+        ],
+        [
+          "`touch_stick_deadzone`",
+          "0.14",
+          "ratio",
+          "Inner dead zone as share of touch stick radius",
+          "Phone and iPad only"
+        ],
+        [
+          "`touch_stick_sensitivity`",
+          "1.0",
+          "mult",
+          "Scales touch drag needed to hit full speed (0.6 to 1.6)",
+          "Phone and iPad only"
+        ],
+        [
+          "`touch_stick_zone_pct`",
+          "40",
+          "%",
+          "Lower screen share where floating touch stick may anchor",
+          "Phone and iPad only"
+        ],
+        [
+          "`keyboard_socd_mode`",
+          "last_input",
+          "enum",
+          "Opposite-key resolution on keyboard (`last_input` wins)",
+          "Computer only"
+        ],
+        [
+          "`key_remap_enabled`",
+          "on",
+          "flag",
+          "Mirrors `GAME-PLAN-settings.md` section 4 (`key_bindings`: 17 remappable keyboard actions; `Esc`, `Enter`, controller `A`/`B` fixed, `LR83`)",
+          "Computer only"
+        ],
+        [
+          "`gamepad_deadzone`",
+          "0.15",
+          "ratio",
+          "Radial dead zone on left and right controller sticks",
+          "Gamepad only"
+        ],
+        [
+          "`right_stick_facing`",
+          "off",
+          "flag",
+          "Optional right-stick aim for Facing weapons (off by default per D4)",
+          "Gamepad only"
+        ],
+        [
+          "`gamepad_vibration`",
+          "on",
+          "flag",
+          "Enables controller rumble on hits, chests, and boss slams",
+          "Gamepad only"
+        ],
+        [
+          "`gamepad_prompts`",
+          "auto",
+          "enum",
+          "Button icon family (`auto`, `xbox`, `playstation`, `nintendo`)",
+          "Gamepad only"
+        ],
+        [
+          "`mouse_control_mode`",
+          "off",
+          "enum",
+          "Optional mouse mode (`off`, `steer`, `face`; one at a time per D4)",
+          "Computer only"
+        ],
+        [
+          "`mouse_steer_deadzone_L`",
+          "0.50",
+          "L",
+          "Cursor distance from mount where mouse steering starts",
+          "Computer only"
+        ],
+        [
+          "`mouse_steer_full_L`",
+          "1.50",
+          "L",
+          "Cursor distance from mount where mouse steering hits 100%",
+          "Computer only"
+        ],
+        [
+          "`mouse_steer_hold_required`",
+          "off",
+          "flag",
+          "Whether mouse steering requires holding left mouse button",
+          "Computer only"
+        ],
+        [
+          "`pause_on_focus_loss`",
+          "on",
+          "flag",
+          "Automatically pauses run on tab switch, app background, or stall",
+          "No"
+        ],
+        [
+          "`card_input_delay_s`",
+          "0.35",
+          "s",
+          "Guard delay before level-up card buttons accept input (owned here under `LR91`; `BALANCE.md` mirrors, `GAME-PLAN-settings.md` points here)",
+          "No"
+        ],
+        [
+          "`courtyard_size_L`",
+          "36.0",
+          "L",
+          "Clear interior width and height of Walled Courtyard levels (3, 6, 9)",
+          "No"
+        ],
+        [
+          "`courtyard_pillar_count`",
+          "8",
+          "count",
+          "Pinned `Small solid` (`0.55 L`) pillar count on Walled Courtyard at `(+-7.5, +-7.5)` and `(+-12.5, +-12.5)` (`LR91`)",
+          "No"
+        ],
+        [
+          "`bridge_width_L`",
+          "22.0",
+          "L",
+          "Clear interior width between walls on Bridge levels (5, 8; fits 9 L ring)",
+          "No"
+        ],
+        [
+          "`escape_gate_width_L`",
+          "2.0",
+          "L",
+          "Width of NPC-only barred perimeter escape gates on Courtyard and Bridge (`LR71`)",
+          "No"
+        ],
+        [
+          "`courtyard_escape_gate_count`",
+          "4",
+          "count",
+          "Authored NPC-only escape gates on Walled Courtyard (one per wall, `G1` to `G4`)",
+          "No"
+        ],
+        [
+          "`bridge_escape_gate_spacing_L`",
+          "24.0",
+          "L",
+          "Spacing between NPC-only side-wall escape gates along Bridge (staggered 12 L top/bottom)",
+          "No"
+        ],
+        [
+          "`prop_small_radius_L`",
+          "0.55",
+          "L",
+          "Solid collision radius for small props (pillars, banners, stumps)",
+          "No"
+        ],
+        [
+          "`prop_medium_radius_L`",
+          "1.00",
+          "L",
+          "Solid collision radius for medium props (trees, boulders, shrines)",
+          "No"
+        ],
+        [
+          "`prop_density_per_100L2`",
+          "0.70",
+          "count",
+          "Target solid props per 100 L^2 on Open Field (0.40 on Bridge)",
+          "No"
+        ],
+        [
+          "`prop_min_gap_L`",
+          "3.5",
+          "L",
+          "Minimum clear riding gap between any two solid props or walls (`LR71`)",
+          "No"
+        ],
+        [
+          "`prop_start_clear_L`",
+          "5.0",
+          "L",
+          "Solid-prop-free radius around player spawn",
+          "No"
+        ],
+        [
+          "`spawn_ring_margin_L`",
+          "0.75",
+          "L",
+          "Min spawn distance past screen edge (owned here under `LR71`)",
+          "No"
+        ],
+        [
+          "`arrival_grace_s`",
+          "0.40",
+          "s",
+          "Minimum on-screen time before a regular enemy may start a telegraphed attack (owned here under `LR91`)",
+          "No"
+        ],
+        [
+          "`despawn_far_margin_L`",
+          "4.00",
+          "L",
+          "Distance past screen edge triggering far removal (owned here under `LR71`)",
+          "No"
+        ],
+        [
+          "`despawn_far_delay_s`",
+          "4.00",
+          "s",
+          "Continuous time beyond `despawn_far_margin_L` before removal (`LR71`)",
+          "No"
+        ],
+        [
+          "`sim_step_hz`",
+          "60",
+          "Hz",
+          "Fixed simulation clock rate (`1/60 s`; `LR86` integer ms rule `ceil(T_ms * 60 / 1000)`)",
+          "No"
+        ],
+        [
+          "`sim_max_frame_dt_s`",
+          "0.10",
+          "s",
+          "Maximum frame delta fed to accumulator (caps at 6 ticks/frame)",
+          "No"
+        ],
+        [
+          "`frame_cap`",
+          "60",
+          "fps",
+          "Player display frame rate cap (`30`, `60`, `120`, `unlimited`; mirrored from `GAME-PLAN-settings.md`)",
+          "No"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "8. Every setting in this file"
+      ]
+    },
+    {
+      "header": [
+        "Topic",
+        "Vampire Survivors",
+        "Survivor.io",
+        "Dusk Knight",
+        "Why"
+      ],
+      "id": "L561",
+      "rows": [
+        [
+          "Screen zoom rule",
+          "Targets `16:10` aspect ratio on PC with pillarboxing ([PCGamingWiki](https://www.pcgamingwiki.com/wiki/Vampire_Survivors)); mobile scales portrait/landscape (`UNKNOWN` exact L count; [Patch 1.10](https://vampire.survivors.wiki/w/Updates/Patch_1.10:_Laborratory))",
+          "Portrait only; close camera for readable crowds (`UNKNOWN` exact L count; [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io))",
+          "Equal visible area `view_area_L2 = 324 L^2` (clamped aspect `0.42` to `2.35`)",
+          "Keeps enemy density identical on all four shapes while giving upright phone `12.23 L` width and big `165x91 px` knight sprites"
+        ],
+        [
+          "Boss ring framing",
+          "No fixed boss-ring camera zoom (bosses fight in open/stage camera; `STATED` at [Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/))",
+          "Bounded boss box fits inside portrait width (`UNKNOWN` exact zoom rule)",
+          "`boss_camera_fit = on` up to `1.25x` on landscape/iPad; `1.00x` with edge markers on upright phone",
+          "Fits `6 L` boss ring completely on computer/iPad/sideways phone while keeping D4 large figures on upright phone"
+        ],
+        [
+          "Camera centering and lead",
+          "Fixed player-centred camera ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/))",
+          "Camera centred near hero in portrait ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io))",
+          "Slight vertical offset (`0.54` landscape, `0.47` upright phone) plus `0.25 s` velocity lead capped at `1.20 L` (disabled in boss fit / Reduce motion)",
+          "Clears the top HUD and upright phone thumb zone and grants `+1.0 L` forward sightline without starving rear warning"
+        ],
+        [
+          "Body and hurt circles",
+          "Fixed circle player collision ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)); exact enemy radii `UNKNOWN`",
+          "`UNKNOWN`",
+          "Tiered body (`0.20` to `0.72 L`) and larger weapon hurt (`0.24` to `0.90 L`) circles; knight `0.32 L` hurt / `0.36 L` body (peer precedent: Brotato tiered circles at [Game Design Lab Brotato](https://teemo.dev/game-design/brotato/systems/world-arena-and-units-reference/))",
+          "Keeps feet/corridor collision tight against `1.16 L` clear routes (LR458) while letting player weapons land generously on painted torsos"
+        ],
+        [
+          "Rider hit knockback",
+          "No player position knockback on hit; brief invulnerability grace only (`UNKNOWN` exact frame count)",
+          "`UNKNOWN`",
+          "`0.00 L` forced world push plus `0.18 L` / `0.12 s` visual flinch; full steering kept",
+          "Prevents dense crowds from shoving the rider into a boss lane or breaking `ENEMIES-behaviours.md` no-knock guarantees"
+        ],
+        [
+          "Steering speed and turn",
+          "Instant fixed speed with no accel curve on PC; virtual stick (`Legacy`/`Default`) on mobile ([Game Design Lab VS Controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/); [VS Wiki Options](https://vampire.survivors.wiki/w/Options))",
+          "One-thumb floating virtual joystick with adjustable sensitivity ([BulletHaven](https://bullethaven.com/mobile-reviews/survivor-io); [Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); analog speed scaling `UNKNOWN`",
+          "Analog speed scaling on touch/gamepad (`0.25` to `1.00` by `85%` tilt), normalized 8-way on keyboard, instant turning, `0.08 s` accel / `0.06 s` stop",
+          "Combines micro-dodge precision inside boss rings with zero drift and instant directional responsiveness"
+        ],
+        [
+          "Map shapes",
+          "Mix of open wrapping maps, horizontal/vertical corridors, and small bounded boss arena ([Game Design Lab VS World](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/))",
+          "Open city stages ([Tyrbo](https://www.tyrbo.ai/make-a-game-like-survivor-io)); exact corridor/square sizes `UNKNOWN`",
+          "Three shapes per `GAME-PLAN-systems.md` section 9: Open Field (endless), Walled Courtyard (`36.0 L` square), Bridge (`22.0 L` wide endless corridor)",
+          "Gives visual and tactical variety across every 10-level land while guaranteeing every boss and `9 L` Runner ring fits cleanly"
+        ],
+        [
+          "Simulation clock",
+          "`60 FPS` and `120+ FPS` listed ([PCGamingWiki](https://www.pcgamingwiki.com/wiki/Vampire_Survivors)); exact fixed tick `UNKNOWN`",
+          "`UNKNOWN`",
+          "Fixed `60 Hz` (`1/60 s`) accumulator clamped at `0.10 s` with `LR86` integer-ms tick rule `ceil(T_ms * 60 / 1000)` and render interpolation ([Andre Leite Fixed Timestep](https://andreleite.com/posts/2025/game-loop/fixed-timestep-game-loop/))",
+          "Never shortens any authored timing, keeps `0.05 s` steps exact (`3` ticks), and sets frame-rate independence plus swept collision as testable build goals"
+        ]
+      ],
+      "section": [
+        "Dusk Knight: Camera, Feel, Bodies and World Numbers",
+        "Decision records"
+      ]
+    }
+  ]
+}

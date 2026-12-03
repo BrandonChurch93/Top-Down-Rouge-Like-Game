@@ -1,0 +1,37 @@
+# pipeline/: the plan read into src/data/
+
+Plain Node 20 scripts (ES modules, no package). Python 3 is used only to run the plan's own check scripts.
+
+| Command | What it does |
+|---|---|
+| `node pipeline/data.mjs` | Reads the plan at `plan.commit` of `config/showcase.json`, lays `pipeline/OVERRIDES.tsv` over it, writes `src/data/`, checks every setting again on its plan line, prints the pass evidence of M3. Exit 0 or 1. |
+| `node pipeline/data.mjs --check` | Builds to a temporary folder and fails if it differs from the committed `src/data/`. |
+| `node --test pipeline/tests/` | M3's first tests (the five check scripts as they stand, the data against what they read), the overrides and their two failures, stable bytes, the made views. Needs Python 3 with Pillow and NumPy (the check scripts import them). |
+| `node pipeline/report.mjs` | Prints the results sheet (files read, not parsed, check scripts, tests, hash on two runs, what is not yet read). |
+
+Other flags of `data.mjs`: `--out <folder>`, `--overrides <file>`, `--root <folder>`, `--no-git` (does not check the plan files against `plan.commit`).
+
+## The files typed by hand here
+
+- `OVERRIDES.tsv`: the changed settings. Columns: `setting`, `plan_file`, `plan_line`, `plan_value`, `new_value`, `reason`, `date`, `who_asked`. A column of a setting with several value columns is named `name#Column` (as `w_greatsword_damage#Rank 3`). The build fails on a line whose setting is gone from the plan, or whose plan value or line has moved.
+- `first-run.where.tsv`: where each need of the first playable run stands in the plan (a file and the start of a heading). It holds no value of the game. The build fails on a heading that is gone.
+
+## src/data/ (made files only)
+
+| File | Holds |
+|---|---|
+| `settings.json` | Every named setting: `raw` (the plan's own text), `value`, `kind`, `unit`, `parsed`. A value that is not parsed keeps its text, has `value: null`, and is on `provenance/not-parsed.json`. |
+| `text.json` | Every string under its key, the rank cards, the placeholders. |
+| `sound.json` | The sound events and the list of music. |
+| `first-run.json` | The needs of the first playable run: the settings named under each plan heading, its tables cell by cell, the level's bodies and fights. |
+| `rosters.json`, `levels.json`, `boss-cards.json`, `weapons.json`, `catalogue.json` | The bodies of every land; which boss stands on which level and when, with its card, and the lord; the cards; each weapon and fusion with its section; the catalogue by ID. |
+| `enemy-cards.json` | The cards of the enemies, the elites and the lords: one field per bullet `- **Label**: text`, the plan's own text, with the measures (number and unit) and the settings it names; and the cards of each behaviour. |
+| `plan-tables/*.json` | Every table of the plan's catalogue files as the plan's cells, not interpreted. |
+| `ui/*.json` | The composed screen lists, rules, styles, icons and the interface kit's list, carried as they stand. |
+| `provenance/*.json` | Key to plan file and line for every file above, the not parsed list, the setting tables read. Not imported by `index.ts`. |
+| `MANIFEST.json` | The plan commit, the sha256 of every plan file read, the counts, the sha256 of every made file, and `dataSetHash`. |
+| `index.ts` | Typed access for the game code (needs `resolveJsonModule`). |
+
+`dataSetHash` covers every made file but `provenance/`, `MANIFEST.json` and `index.ts`. Keys are sorted, no time stamp is written, so the bytes are the same on every run.
+
+A table cell in a made view is `{ raw }`, with `value` (and `kind`, `unit`) only when the whole cell is one value: a number, a number with its unit, a list of numbers, a range, clock times (in seconds).

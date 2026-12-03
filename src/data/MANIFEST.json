@@ -1,0 +1,446 @@
+{
+  "counts": {
+    "catalogue": {
+      "cells": 2350,
+      "cellsWithAValue": 1778,
+      "fusions": 6,
+      "fusionsWithASection": 6,
+      "groups": 19,
+      "items": 386,
+      "rows": 274,
+      "tables": 43,
+      "weapons": 18,
+      "weaponsWithASection": 18
+    },
+    "differInsideThePlan": 0,
+    "enemyCards": {
+      "behaviours": 12,
+      "cards": 166,
+      "fields": 1261,
+      "files": 3,
+      "measures": 1869,
+      "settingsNamed": 139
+    },
+    "firstRun": {
+      "bossCards": 9,
+      "cells": 3895,
+      "cellsWithAValue": 2082,
+      "enemyCards": 12,
+      "levelBodies": 3,
+      "levelFights": 2,
+      "needs": 13,
+      "rosterBodies": 96,
+      "rosterLands": 8,
+      "rows": 579,
+      "sections": 50,
+      "settingsNamed": 519,
+      "tables": 87
+    },
+    "levels": {
+      "bossBodies": 48,
+      "cards": 72,
+      "cells": 1352,
+      "cellsWithAValue": 34,
+      "fights": 224,
+      "fightsWithACard": 216,
+      "lands": 8,
+      "levels": 80,
+      "lordFights": 8,
+      "lords": 8,
+      "rows": 196,
+      "sections": 0,
+      "tables": 50
+    },
+    "music": 24,
+    "notParsed": 39,
+    "overrideRows": 0,
+    "placeholders": 58,
+    "planFilesRead": 56,
+    "planSettingsBeforeOverrides": 1103,
+    "planTableRows": 4690,
+    "planTables": 370,
+    "rankCards": 72,
+    "settingRowsWithNoSetting": 13,
+    "settings": 1103,
+    "settingsByFile": {
+      "game-plan/BALANCE-build.md": 90,
+      "game-plan/BALANCE-feel.md": 113,
+      "game-plan/BALANCE-weapons.md": 378,
+      "game-plan/BALANCE.md": 240,
+      "game-plan/ENEMIES-behaviours.md": 7,
+      "game-plan/ENEMIES-bosses.md": 66,
+      "game-plan/ENEMIES-lords.md": 7,
+      "game-plan/GAME-PLAN-settings.md": 15,
+      "game-plan/LEAD-RULINGS.md": 15,
+      "game-plan/SOUND.md": 2,
+      "game-plan/boss-cards/LA1-borderland-keep.md": 15,
+      "game-plan/boss-cards/LA2-blackwood-weald.md": 23,
+      "game-plan/boss-cards/LA3-blighted-mire.md": 31,
+      "game-plan/boss-cards/LA4-scorched-wastes.md": 27,
+      "game-plan/boss-cards/LA5-frostpeak-pass.md": 16,
+      "game-plan/boss-cards/LA6-ashen-citadel.md": 19,
+      "game-plan/boss-cards/LA7-gloaming-glade.md": 19,
+      "game-plan/boss-cards/LA8-dawnreach-terrace.md": 20
+    },
+    "settingsFromSentences": 338,
+    "settingsFromTables": 765,
+    "settingsNotParsed": 24,
+    "settingsParsed": 1079,
+    "soundCues": 1356,
+    "strings": 799,
+    "stringsInOtherFiles": 7,
+    "stringsInTextFile": 792,
+    "uiFiles": 6
+  },
+  "dataSetHash": "bed812bcb289a6be9f9dd565b6ae4df3bd8d5e1e18845bbda1a7f226cc0a961e",
+  "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
+  "files": {
+    "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
+    "catalogue.json": "012100ca98f590c2006769311ddac383e389f147d0f6cfbb287bae843c44631f",
+    "enemy-cards.json": "9435624445407f67eef250965d57ff0dd3f5a4b8c6ca9d4269d10c9fa39017f8",
+    "first-run.json": "860d8a41de16b882ba4145b2b57fd33bc5eef1cb0fece3a33c52283f9c6ef81f",
+    "levels.json": "8ec881b444bc963435180b041e9b8961964682969f2f18bd0b5ed9d9a6cc9a5b",
+    "plan-tables/BALANCE-build.json": "6d7b5ba149e553e8760b7f3eaf3594458d2408e79738cb5adb0dd80fa4e4c9bd",
+    "plan-tables/BALANCE-feel.json": "6eca4fa7c44ff8803548ecf211d2a5d23e154d4b93b8d7c9dcdb5f2859c5fe9b",
+    "plan-tables/BALANCE-weapons.json": "233a5bd78cd64d55864e84325b7aea97cbbef22259aacffa5a427edbd365bc47",
+    "plan-tables/BALANCE.json": "4e17f998db4fbf8ec2d0892526179daef69de4b33ed00c5481992a20623ec5bb",
+    "plan-tables/ENEMIES-animation.json": "9cba78d0b5c369115dcbeb5b5bf24f8ce1f3d5fbda8934b43414f66ac3aa1eb0",
+    "plan-tables/ENEMIES-behaviours.json": "9b436494f57b785f6aea5f2bbb9031d9216cf10dcd6b3e3419587f536574fa9e",
+    "plan-tables/ENEMIES-bosses.json": "00f4f2d53b680e246be97c94ad45f71f558c743cc4632a4c36d4fd3c3871e71c",
+    "plan-tables/ENEMIES-elites.json": "d10b9e7e4e791ac7edc363146e432a94b5145cf345c1f92ab518c8af5c28e5ce",
+    "plan-tables/ENEMIES-lords.json": "d73ba9235c88c02648c8a1816be5a24646c3a03d88983d6b9696fac3dee4e455",
+    "plan-tables/ENEMIES-rosters.json": "dbc7dd2f50f8df92df8bf17ace40ff5769288bd9818a8aeb4ab0452f0e63d227",
+    "plan-tables/GAME-PLAN-catalogue.json": "3c0b3dd56407fb48519e1d18f26d6a8be783994f456cda248933708c1d2b43e9",
+    "plan-tables/GAME-PLAN-exact-rules.json": "3502392eb402c92c7001781985b7dbc3f9a2aa9731e2d92f13133a29ef9b1ee3",
+    "plan-tables/GAME-PLAN-settings.json": "bf68d67d70aef8a1b9d3704194d729a7a86651633e0a7be043f0813684bbff2b",
+    "plan-tables/GAME-PLAN-systems.json": "f4bdfccde6ebae5c14cb35cd6e2ca7caf5022129948e805a66c8626171d5267b",
+    "plan-tables/PACKS.json": "50b693d4c6461a70b43831c7f277e705c4daec653503944ce91cda54ad1f7f03",
+    "plan-tables/SCREENS-menus.json": "4c0cf59f04b81e84bee79012ba31c1563d8e8f263f3fb6b01a52fe6f3df8720a",
+    "plan-tables/SCREENS-run.json": "6ecb25abf7461fdb27e394cd9983ccc48313b58d43e2aec4c5314d72b60f1b1a",
+    "plan-tables/STORES.json": "ab9dd19ce1b9eff443b48093bdae81429d4048a8bfe38b8bf17ba964e6ff38ae",
+    "plan-tables/boss-cards--LA1-borderland-keep.json": "2d97b47dc37bfdda0858d66fa65f8168fef276a55500711df8337da050aa0f1e",
+    "plan-tables/boss-cards--LA2-blackwood-weald.json": "2daf3b6b505f7c7b4091f7714a4ef20f6d415794f0042c5640b1abe6d7b9bbb0",
+    "plan-tables/boss-cards--LA3-blighted-mire.json": "b9ae8e73ea9f83a63b3654c4379954b3b027f2b0f231d555b63c1d9bfefe1c7d",
+    "plan-tables/boss-cards--LA4-scorched-wastes.json": "f90bc2c537424d22d3700f82dc07ad607367cf858ff7f3addbcef7da40b380b8",
+    "plan-tables/boss-cards--LA5-frostpeak-pass.json": "f95eb6fd5e1a4f16f9dc3c4bce694db5dc559fc94ba0bd70b20f68626822dc39",
+    "plan-tables/boss-cards--LA6-ashen-citadel.json": "1758d5ce8988c6ba7cea3d3bc8dea51aaee8b373bff6246bc2dc508eb2f6b858",
+    "plan-tables/boss-cards--LA7-gloaming-glade.json": "170131e24ccbe10039ffb30646a6f420fb0b3616befc428f72b65370f516cdff",
+    "plan-tables/boss-cards--LA8-dawnreach-terrace.json": "fccc2a6112bce9bd8f959e9eeab43b630c3c63fff3ae6d695afc5a66372f2919",
+    "provenance/boss-cards.json": "87c525fc3f79daba32bca09f45ee8362adf3a5e6f6bc54cdb22f3e9664c47a78",
+    "provenance/catalogue.json": "30bd940edbb338e4921bf944434a66b9d39e7b4b22c799673a9046255189595c",
+    "provenance/differ-inside-the-plan.json": "197532d24dfce225d87f63692123b86f1cf242a510da7e9f2e066ab93e155da2",
+    "provenance/enemy-cards.json": "a1ae39ba5cc99adb1f2bd99d7268a511e57d4221a5a4f1cbc89ead3cc76dfb08",
+    "provenance/first-run.json": "6960eefcf3239c5f65bc66059e58f9337e97fd3adb45c720ebafef8e755933c6",
+    "provenance/levels.json": "7191eb3e0429344dc6374af66546f46e0ce4b3d3e2a32f3b7c3e05469d904e3f",
+    "provenance/not-parsed.json": "a0c6e3642ef88b24e8cba02b9180689e47fe273660b725a88999d5afc56d869a",
+    "provenance/plan-tables.json": "598186821d0bb7af9bf714c0d25869533c36acf844067483af1745496388d1a1",
+    "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
+    "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
+    "provenance/settings.json": "088aea7229f91f2bef99dc8598d1d9e6dcd10dcc331107cfc888a655b7d9ab64",
+    "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
+    "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
+    "provenance/ui.json": "c7d05e91e28e985007bc928faab8ddce28bfcec2cf9e8db27f729fb97c35cc02",
+    "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
+    "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
+    "settings.json": "2e5ee89ff45d07cb5dd8e9ef2a769e79319ebb048aeb318b80b5ef3c0e21c0a7",
+    "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
+    "text.json": "3e31214dc5e3e8f83a008ee1debea1938430a57d716620d5be13e2f7824317e1",
+    "ui/icons.json": "c34878037a261e98b1c4ad11b1c8c33cb00bf6265bbef72e6fdd1db11662e025",
+    "ui/kit_parts.json": "ce558a10ec9fba686c02e7a87cf52b28c2685dc3ace978b71401405a387efea2",
+    "ui/rules.json": "9f2ddab584dd2d21021df1d1bbbe000875c89bd4390a1718e5a63a3fc2caaea6",
+    "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
+    "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
+    "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
+    "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
+  },
+  "indexTsSha256": "b25cac705bc0d8682e490f7fdda3f64a2c837649c88da3c88cc60fc901dcbcc3",
+  "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
+  "notRead": [],
+  "planCommit": "540d55cd",
+  "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
+  "planFilesAreOfPlanCommit": true,
+  "project": "Dusk Knight",
+  "provenanceHash": "3a19f944377d6f58d01657f34ebe628181676f5abcec7ab7abc3544815f3f7de",
+  "sources": {
+    "game-plan/BALANCE-build.md": {
+      "atPlanCommit": true,
+      "bytes": 54737,
+      "sha256": "53342316961701ebdd1e09696ac4a2a13c40bed15c183a395a8b31c8869ec29e"
+    },
+    "game-plan/BALANCE-feel.md": {
+      "atPlanCommit": true,
+      "bytes": 102618,
+      "sha256": "8a60526b6668063deba35bddc48c8537106ec15c1b4dc0f2794fa47db90c50f6"
+    },
+    "game-plan/BALANCE-weapons.md": {
+      "atPlanCommit": true,
+      "bytes": 143067,
+      "sha256": "a4aeb12805675c5bcc84a255c2cb5fc6be9c91c57b5a78ac72fece484dfc89b6"
+    },
+    "game-plan/BALANCE.md": {
+      "atPlanCommit": true,
+      "bytes": 174165,
+      "sha256": "5843526ec1c65bfb4ab18b8c2652e6644cc14b532b99ada8c9dc019dcb35aa69"
+    },
+    "game-plan/BOSS-CARD-FORMAT.md": {
+      "atPlanCommit": true,
+      "bytes": 6968,
+      "sha256": "9dabfd6b304c216e344cda273d844bd478ae617b04393d102216bc9e856ba9ec"
+    },
+    "game-plan/ENEMIES-animation.md": {
+      "atPlanCommit": true,
+      "bytes": 15903,
+      "sha256": "a2530b3ee2f62996da874e716f9002835d10e856611246f26814dc0a24b78fc7"
+    },
+    "game-plan/ENEMIES-behaviours.md": {
+      "atPlanCommit": true,
+      "bytes": 199012,
+      "sha256": "cac66a71de246697400ca23bdaec114da7d5afb765b96c79385f6bc709db391f"
+    },
+    "game-plan/ENEMIES-bosses.md": {
+      "atPlanCommit": true,
+      "bytes": 164469,
+      "sha256": "4446a40c8b3416ec0bd8bbd6ba176c193a47f4e526497a3aefeef73c1acdd041"
+    },
+    "game-plan/ENEMIES-elites.md": {
+      "atPlanCommit": true,
+      "bytes": 166673,
+      "sha256": "e1942d587f4a289ee95a26c71709307aa6a61982c1c7306ab70dd24f9f95e493"
+    },
+    "game-plan/ENEMIES-lords.md": {
+      "atPlanCommit": true,
+      "bytes": 190739,
+      "sha256": "f77727c4b9d74d515b143dd25bb289bf5d824c7e4ed1dc938a3b244a56d8b7fa"
+    },
+    "game-plan/ENEMIES-rosters.md": {
+      "atPlanCommit": true,
+      "bytes": 178338,
+      "sha256": "8bdf9e6d2561d3e53d1366636fae80e0725c7fad170e718fbfdc96c0f9d12f26"
+    },
+    "game-plan/GAME-PLAN-catalogue.md": {
+      "atPlanCommit": true,
+      "bytes": 65389,
+      "sha256": "42c1b579e6d84184692079278a2080ec142ba7f65ec74864d9d9d452d2324c77"
+    },
+    "game-plan/GAME-PLAN-exact-rules.md": {
+      "atPlanCommit": true,
+      "bytes": 84918,
+      "sha256": "8665c43bfe42af0f480e9effc5e19979c59bc0ce966293dd9350a0cead6fc7ab"
+    },
+    "game-plan/GAME-PLAN-settings.md": {
+      "atPlanCommit": true,
+      "bytes": 83361,
+      "sha256": "c8d220744402b98dbbbd66a6b985339be557438a443b4897492c8c1d428545eb"
+    },
+    "game-plan/GAME-PLAN-systems.md": {
+      "atPlanCommit": true,
+      "bytes": 130463,
+      "sha256": "3cddbe10ae2f860c05f64755ff35c824ffd0d50c5765e94fa27b379fadb7bb5e"
+    },
+    "game-plan/GAME-PLAN-text.md": {
+      "atPlanCommit": true,
+      "bytes": 188741,
+      "sha256": "c09d9e111b7249cb5b647007f0e3fd54864a4dcce43e4e17d10c0cca6ce01930"
+    },
+    "game-plan/LEAD-NOTES-ROUND2.md": {
+      "atPlanCommit": true,
+      "bytes": 13659,
+      "sha256": "bada41d279f309dbf6670bc78d0d03bcdfcd567e1556eba9c68a80df12e31861"
+    },
+    "game-plan/LEAD-RULINGS.md": {
+      "atPlanCommit": true,
+      "bytes": 1310006,
+      "sha256": "5af727e34f1920505817d3b2441c5bc7ec347e06796132393e509f34733975e9"
+    },
+    "game-plan/PACKS.md": {
+      "atPlanCommit": true,
+      "bytes": 79678,
+      "sha256": "0b3d4f18dda37e8df3e9da6ab22ebc774ca0fcc19a5ca1dc41f3f470412046a9"
+    },
+    "game-plan/README.md": {
+      "atPlanCommit": true,
+      "bytes": 31548,
+      "sha256": "f53fa41987daab4af90c8c8b3b53459003406c890405f094fb69b0e74bf2ab9c"
+    },
+    "game-plan/SCREENS-menus.md": {
+      "atPlanCommit": true,
+      "bytes": 174687,
+      "sha256": "14fff584ec4c88c2d2dce75fb5b26963a75aa444358444818e3c5628fe1ad305"
+    },
+    "game-plan/SCREENS-run.md": {
+      "atPlanCommit": true,
+      "bytes": 301298,
+      "sha256": "873f0b2b77776a9f1d68b35ddabd964a06e10892e6f89cf8aced1a72e5a9f0e3"
+    },
+    "game-plan/SOUND.md": {
+      "atPlanCommit": true,
+      "bytes": 633066,
+      "sha256": "39f82fd576de679e072e711f2bce14ae8cb1e0dc930fb989045cf3d5d63f2732"
+    },
+    "game-plan/SPINE.md": {
+      "atPlanCommit": true,
+      "bytes": 21855,
+      "sha256": "5155571135f487bcdfe925e5eab9349bc2a1f59859abf3b37298a6ecb0a26e73"
+    },
+    "game-plan/STORES.md": {
+      "atPlanCommit": true,
+      "bytes": 215167,
+      "sha256": "4d7d599e7980478d2f1ff0e8e51a530a759e0ef720cd767e966acc7013fc3e42"
+    },
+    "game-plan/boss-cards/LA1-borderland-keep.md": {
+      "atPlanCommit": true,
+      "bytes": 43886,
+      "sha256": "ca264dff6cf9092ab945bec1b56178a47b805a185d41e602c9bb4d26d6cc5980"
+    },
+    "game-plan/boss-cards/LA2-blackwood-weald.md": {
+      "atPlanCommit": true,
+      "bytes": 49024,
+      "sha256": "bdf019dd4bdb0e72b4677c49496cce7948396e2e25b81820d3a16adb9d51b134"
+    },
+    "game-plan/boss-cards/LA3-blighted-mire.md": {
+      "atPlanCommit": true,
+      "bytes": 50786,
+      "sha256": "801413584d67d7ba3e68a1ded5f04aaca82b2e98d0de7a8eaafcbb93bf54a2af"
+    },
+    "game-plan/boss-cards/LA4-scorched-wastes.md": {
+      "atPlanCommit": true,
+      "bytes": 78686,
+      "sha256": "15d244c94e5aaaba8820d36f181d2dc5f5aa70c179a4869553b6f53aa515113e"
+    },
+    "game-plan/boss-cards/LA5-frostpeak-pass.md": {
+      "atPlanCommit": true,
+      "bytes": 80473,
+      "sha256": "cb4f3568889c9bd24fd7ca1884bc66916c3fefaf9a9f08bf82fcd0796640c23a"
+    },
+    "game-plan/boss-cards/LA6-ashen-citadel.md": {
+      "atPlanCommit": true,
+      "bytes": 90352,
+      "sha256": "c61e23830a262c3e1a8b35c18faf46a67a4a2b8893bee2ac4725156fc8cc171e"
+    },
+    "game-plan/boss-cards/LA7-gloaming-glade.md": {
+      "atPlanCommit": true,
+      "bytes": 66982,
+      "sha256": "796e5373af8a17df0e7c76f8553149ad79c3c95a241164b54b454f18421234ca"
+    },
+    "game-plan/boss-cards/LA8-dawnreach-terrace.md": {
+      "atPlanCommit": true,
+      "bytes": 65846,
+      "sha256": "dbe714a8fd52c6f70b238ed4f924ac022cc89e2ac686d68c2b69ab805951950a"
+    },
+    "game-plan/rulings/LR487.md": {
+      "atPlanCommit": true,
+      "bytes": 79865,
+      "sha256": "82a8c1fdb262509d045daea629f787c931ddf3ae26d97a46e7eb176f5f6a5dd7"
+    },
+    "game-plan/rulings/LR489.md": {
+      "atPlanCommit": true,
+      "bytes": 131045,
+      "sha256": "f3a50930b337e64146824fd2a3baeb02c8c73e5164f1e6b13ed536a53749ebfe"
+    },
+    "game-plan/rulings/LR490.md": {
+      "atPlanCommit": true,
+      "bytes": 31436,
+      "sha256": "7caca2913a7d973daa5bc89f9f8cf52e47682206944ac2ac57eee1ae8bbb5bd4"
+    },
+    "game-plan/rulings/LR491.md": {
+      "atPlanCommit": true,
+      "bytes": 264435,
+      "sha256": "f872a16677f274e6e293f08780b8a1e1dc4869f65b09af02094cc0416e837915"
+    },
+    "game-plan/rulings/LR496.md": {
+      "atPlanCommit": true,
+      "bytes": 15153,
+      "sha256": "987c705670fd6fee51391118c54519cbc119b695a5a9f8a60480cc1e8a7ca7cd"
+    },
+    "game-plan/rulings/LR500.md": {
+      "atPlanCommit": true,
+      "bytes": 27932,
+      "sha256": "f540d05f2dcf72be8e4e60905241d48904a9ad70bd634e33fae15ddcc1ae5ff5"
+    },
+    "game-plan/rulings/LR504.md": {
+      "atPlanCommit": true,
+      "bytes": 19136,
+      "sha256": "2e2cae232d2a85a0ed8e3d3ef28ee7f6c5bf54fe96737e3da6e82094a335a908"
+    },
+    "game-plan/rulings/LR508.md": {
+      "atPlanCommit": true,
+      "bytes": 13213,
+      "sha256": "2ece3489005f31a46f9728dc3cadbe1dfe5e851e61fdea9397570166fe37c1a0"
+    },
+    "game-plan/rulings/LR511.md": {
+      "atPlanCommit": true,
+      "bytes": 606055,
+      "sha256": "20e4b855e08ba50a4a87a7e53ae370327bb8aefdbf1cb0d8e8cdc9643b9f5b9b"
+    },
+    "game-plan/rulings/LR512.md": {
+      "atPlanCommit": true,
+      "bytes": 45006,
+      "sha256": "a7fe13a7c74ca4fc289e341d9f64056a1719411d507691e49374f9d21f019ab6"
+    },
+    "game-plan/rulings/LR513.md": {
+      "atPlanCommit": true,
+      "bytes": 87949,
+      "sha256": "f386c4bbcb2069f46567d843bcd6a637c82bde27e24c6898cb98b30632587318"
+    },
+    "game-plan/rulings/LR514.md": {
+      "atPlanCommit": true,
+      "bytes": 12667,
+      "sha256": "32b13eccfd4baac76a27224ba1b7ca94482c5600be6129889a42f3a398cb4b2c"
+    },
+    "game-plan/rulings/LR515.md": {
+      "atPlanCommit": true,
+      "bytes": 40474,
+      "sha256": "e8e22e89415138d6f619e0ca9e09f02761f778e32aebb96d860be74ee06c43ca"
+    },
+    "game-plan/rulings/LR516.md": {
+      "atPlanCommit": true,
+      "bytes": 34644,
+      "sha256": "32fc597ecef4f01df2a706777a3e697bf132038387f89a010bba890ce1940a0d"
+    },
+    "game-plan/sound/MUSIC-PLAN.md": {
+      "atPlanCommit": true,
+      "bytes": 16697,
+      "sha256": "faf22cb3b3ab24c64c31593a1a66f61b5a1609f1f0877ea20266f955d5ed968d"
+    },
+    "game-plan/sound/cues.tsv": {
+      "atPlanCommit": true,
+      "bytes": 613085,
+      "sha256": "f2ee70f3c9ee3cba7be057dc25dfad45a070c954b58151d09ed506af392cc654"
+    },
+    "game-plan/sound/music.tsv": {
+      "atPlanCommit": true,
+      "bytes": 7108,
+      "sha256": "71d25b7e168c4ac1f8a5b9527d71e2e5779d6e90ef4ba2ace01e7ba1ef628296"
+    },
+    "references/kit/kit_parts.json": {
+      "atPlanCommit": true,
+      "bytes": 144020,
+      "sha256": "5b5624256aa89f664bca30c634319d3e392982f99859668370cf9b70ec602933"
+    },
+    "research/round7/compose/icons.json": {
+      "atPlanCommit": true,
+      "bytes": 4366,
+      "sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
+    },
+    "research/round7/compose/list/screens_menus.json": {
+      "atPlanCommit": true,
+      "bytes": 192205,
+      "sha256": "ad621f3c935d20f89d2b4c64692d4d599b8fb66128b3c974876788c271ed412f"
+    },
+    "research/round7/compose/list/screens_run.json": {
+      "atPlanCommit": true,
+      "bytes": 198386,
+      "sha256": "f707761ef27b38d16d1d3714e0b0965ee6e04bee35e8911af308747e0831ecb6"
+    },
+    "research/round7/compose/rules.json": {
+      "atPlanCommit": true,
+      "bytes": 21312,
+      "sha256": "4efd955b43dc1ef5935bbadc43e7eb77b0277aeb1c3304b8eec4bab589bf61fb"
+    },
+    "research/round7/compose/styles.json": {
+      "atPlanCommit": true,
+      "bytes": 14624,
+      "sha256": "2bbf61356450cb7e4198609d829deead06c0f0fdbe65e9725a0cfe60a61fb851"
+    }
+  }
+}

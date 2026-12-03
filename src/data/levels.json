@@ -1,0 +1,4159 @@
+{
+  "lands": [
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a green-grey ogre in a horned iron helm with a spiked log club"
+          },
+          "Name": {
+            "raw": "Siege-Breaker Ogre"
+          },
+          "Picture": {
+            "raw": "EN4-1"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Wrong Foot: a close pass that makes it turn too fast trips it open; the Wall Stun is the kit's counter (LR51) (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a masked brigand in a ragged green and gold cloak with a five-bolt repeating crossbow"
+          },
+          "Name": {
+            "raw": "Brigand Quarrelmaster (WN)"
+          },
+          "Picture": {
+            "raw": "EN4-2"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Crank Wind: a dash in past the fan as the bolts pass jams the crank (PROPOSAL, card sets it; LR471 (3) point 5)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a broad badger in cap and apron with a frame of three kegs and a lit match cord"
+          },
+          "Name": {
+            "raw": "Powder-Badger (WN)"
+          },
+          "Picture": {
+            "raw": "EN4-3"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Hold Still: stop dead through a Keg Lob tell and it loses the rider and burns its paw; the self-blast is the kit's counter (LR51) (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a winged moss-stone gargoyle with ram's horns carrying a block of masonry"
+          },
+          "Name": {
+            "raw": "Battlement Gargoyle (WN)"
+          },
+          "Picture": {
+            "raw": "EN5-1"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Stone on Stone: a fallen block stops its next dive and drops it open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a boar-headed warchief in white fur with an ox-skull standard and a scimitar"
+          },
+          "Name": {
+            "raw": "Skull-Banner Warchief (WN)"
+          },
+          "Picture": {
+            "raw": "EN5-2"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Strike the Standard: hit the planted banner until it topples and the guards lose their glow (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA1-borderland-keep.md`"
+          },
+          "Look": {
+            "raw": "a fox in a teal hooded cloak on a tusked war boar with a spilling treasure chest"
+          },
+          "Name": {
+            "raw": "Fox Plunder-Rider (WN)"
+          },
+          "Picture": {
+            "raw": "EN5-3"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Head Off: cut onto the path it shows and it must turn, giving up ground (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA1",
+      "levels": [
+        {
+          "columns": {
+            "Elites": {
+              "kind": "clocks",
+              "raw": "1:30, 3:00, 6:15, 7:30, 8:45",
+              "unit": "s",
+              "value": [
+                90,
+                180,
+                375,
+                450,
+                525
+              ]
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Bosses exist and must be killed; leave a lane"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 300,
+              "card": 6,
+              "cardName": "Giant Boar Raider",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 Giant S",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Giant S"
+            },
+            {
+              "at_s": 600,
+              "card": 0,
+              "cardName": "Siege-Breaker Ogre",
+              "raw": "10:00 Breaker",
+              "role": "Breaker",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 1 (two-boss times)"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Lines show before shots"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 300,
+              "card": 7,
+              "cardName": "Giant Gargoyle Hound",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 Giant F",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Giant F"
+            },
+            {
+              "at_s": 600,
+              "card": 1,
+              "cardName": "Brigand Quarrelmaster",
+              "raw": "10:00 Marksman",
+              "role": "Marksman",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "columns": {
+            "Elites": {
+              "kind": "clocks",
+              "raw": "1:30, 2:45, 5:00, 6:15, 8:30",
+              "unit": "s",
+              "value": [
+                90,
+                165,
+                300,
+                375,
+                510
+              ]
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Chase on horseback; leave circles"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 0,
+              "cardName": "Siege-Breaker Ogre",
+              "raw": "3:30 Breaker",
+              "role": "Breaker",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "card": 5,
+              "cardName": "Fox Plunder-Rider",
+              "raw": "7:00 Runner",
+              "role": "Runner",
+              "slot": "Second boss",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "card": 2,
+              "cardName": "Powder-Badger",
+              "raw": "10:00 Bombardier",
+              "role": "Bombardier",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Attacks from above"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 1,
+              "cardName": "Brigand Quarrelmaster",
+              "raw": "3:30 Marksman",
+              "role": "Marksman",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "card": 8,
+              "cardName": "Giant Battering Rammer",
+              "giantOf": [
+                "Charger",
+                "Heavy"
+              ],
+              "raw": "7:00 Giant C",
+              "slot": "Second boss",
+              "strongerForm": false,
+              "who": "Giant C"
+            },
+            {
+              "at_s": 600,
+              "card": 3,
+              "cardName": "Battlement Gargoyle",
+              "raw": "10:00 Skylord",
+              "role": "Skylord",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "The first stronger form"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 2,
+              "cardName": "Powder-Badger",
+              "raw": "3:30 Bombardier",
+              "role": "Bombardier",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "card": 3,
+              "cardName": "Battlement Gargoyle",
+              "raw": "7:00 Skylord",
+              "role": "Skylord",
+              "slot": "Second boss",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "card": 0,
+              "cardName": "Siege-Breaker Ogre",
+              "raw": "10:00 Breaker+",
+              "role": "Breaker",
+              "slot": "Last boss",
+              "strongerForm": true,
+              "who": "Breaker"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Reach a boss through its guards; the tougher regular tier starts"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 5,
+              "cardName": "Fox Plunder-Rider",
+              "raw": "3:30 Runner",
+              "role": "Runner",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 420,
+              "card": 1,
+              "cardName": "Brigand Quarrelmaster",
+              "raw": "7:00 Marksman+",
+              "role": "Marksman",
+              "slot": "Second boss",
+              "strongerForm": true,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 600,
+              "card": 4,
+              "cardName": "Skull-Banner Warchief",
+              "raw": "10:00 Warlord",
+              "role": "Warlord",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "Warlord"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Stronger forms only"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 3,
+              "cardName": "Battlement Gargoyle",
+              "raw": "3:30 Skylord+",
+              "role": "Skylord",
+              "slot": "First boss",
+              "strongerForm": true,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 420,
+              "card": 5,
+              "cardName": "Fox Plunder-Rider",
+              "raw": "7:00 Runner+",
+              "role": "Runner",
+              "slot": "Second boss",
+              "strongerForm": true,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "card": 2,
+              "cardName": "Powder-Badger",
+              "raw": "10:00 Bombardier+",
+              "role": "Bombardier",
+              "slot": "Last boss",
+              "strongerForm": true,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "Mixed pressure"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 4,
+              "cardName": "Skull-Banner Warchief",
+              "raw": "3:30 Warlord",
+              "role": "Warlord",
+              "slot": "First boss",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 420,
+              "card": 0,
+              "cardName": "Siege-Breaker Ogre",
+              "raw": "7:00 Breaker+",
+              "role": "Breaker",
+              "slot": "Second boss",
+              "strongerForm": true,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 600,
+              "card": 1,
+              "cardName": "Brigand Quarrelmaster",
+              "raw": "10:00 Marksman+",
+              "role": "Marksman",
+              "slot": "Last boss",
+              "strongerForm": true,
+              "who": "Marksman"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "columns": {
+            "Elites": {
+              "raw": "as level 3"
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "10 min",
+              "unitInValue": "min",
+              "value": 10
+            },
+            "What it teaches": {
+              "raw": "The last test before the lord"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 210,
+              "card": 2,
+              "cardName": "Powder-Badger",
+              "raw": "3:30 Bombardier+",
+              "role": "Bombardier",
+              "slot": "First boss",
+              "strongerForm": true,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "card": 3,
+              "cardName": "Battlement Gargoyle",
+              "raw": "7:00 Skylord+",
+              "role": "Skylord",
+              "slot": "Second boss",
+              "strongerForm": true,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "card": 4,
+              "cardName": "Skull-Banner Warchief",
+              "raw": "10:00 Warlord+",
+              "role": "Warlord",
+              "slot": "Last boss",
+              "strongerForm": true,
+              "who": "Warlord"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "columns": {
+            "Elites": {
+              "kind": "clocks",
+              "raw": "2:00, 4:00, 7:30, 12:00, 13:30",
+              "unit": "s",
+              "value": [
+                120,
+                240,
+                450,
+                720,
+                810
+              ]
+            },
+            "Length": {
+              "kind": "number",
+              "raw": "15 min",
+              "unitInValue": "min",
+              "value": 15
+            },
+            "What it teaches": {
+              "raw": "The lord"
+            }
+          },
+          "fights": [
+            {
+              "at_s": 300,
+              "card": 4,
+              "cardName": "Skull-Banner Warchief",
+              "raw": "5:00 Warlord+",
+              "role": "Warlord",
+              "slot": "First boss",
+              "strongerForm": true,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "card": 0,
+              "cardName": "Siege-Breaker Ogre",
+              "raw": "10:00 Breaker+",
+              "role": "Breaker",
+              "slot": "Second boss",
+              "strongerForm": true,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 900,
+              "lord": true,
+              "raw": "15:00 the lord",
+              "slot": "Last boss",
+              "strongerForm": false,
+              "who": "the lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "V1",
+            "heading": "Gate Sweep, Castellan Vane"
+          },
+          {
+            "code": "V2",
+            "heading": "Gate Thrust, Castellan Vane"
+          },
+          {
+            "code": "V3",
+            "heading": "Pike Wall, Castellan Vane"
+          },
+          {
+            "code": "V4",
+            "heading": "Last Gate, Castellan Vane"
+          },
+          {
+            "code": "V5",
+            "heading": "Banner Reversal, Castellan Vane"
+          },
+          {
+            "code": "V6",
+            "heading": "To the Gate, Castellan Vane"
+          }
+        ],
+        "name": "Castellan Vane",
+        "settings": [],
+        "tables": []
+      },
+      "name": "Borderland Keep",
+      "number": 1
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "hollow, moss-grown tree giant with an ember heart in its split trunk"
+          },
+          "Name": {
+            "raw": "Hollow Sentinel"
+          },
+          "Picture": {
+            "raw": "EN22-3"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Crossed Graft: after the Quake, cross a hoof seam and back before the tell closes, and the roots braid and hold its heart open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "a tall, gaunt huntress of grey bark and moss, a hood of dead leaves"
+          },
+          "Name": {
+            "raw": "Briar Huntmistress (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Thorn Stakes: two marked stakes form a tether; bait a Tracking Burst across it to jam the bow (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "a hunched, hag-shaped mass of grey shelf fungus and rags, a sack of swollen spore bulbs on her back"
+          },
+          "Name": {
+            "raw": "Rotcap Sporemother (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Backdraft Bloom: bait the rolled puffball across the last spore cloud to collapse her sack (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "a vast moon-pale disc owl with broken-horn ear tufts, bark talon guards and a clutched black deadfall log (`2.40 L` wingspan, `1.60 L` body)"
+          },
+          "Name": {
+            "raw": "Hollowmoon Owl (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Bare-Wing Volley: feather darts at the second perch; hit the stripped wing (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "a hulking wolf-headed hunter chief in bark mail and a cloak of pelts"
+          },
+          "Name": {
+            "raw": "Wolfmother Thane (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Broken Hunt Count: hit her forearm in the first recovery to stop the wolves attacking in turn (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA2-blackwood-weald.md`"
+          },
+          "Look": {
+            "raw": "a gaunt great stag with a tawny fawn hide and a cream belly (`LR115`), long black moss and briar pods on wide antlers, a hinged gold reliquary chest lashed between them"
+          },
+          "Name": {
+            "raw": "Reliquary Hart (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Bramble Cutoff: a solid bramble trail; strike the hinge from alongside (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA2",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Dire Wolf",
+              "card": 7,
+              "cardName": "Giant Dire Wolf",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Dire Wolf | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Briar Huntmistress",
+              "card": 1,
+              "cardName": "Briar Huntmistress",
+              "raw": "10:00 | Briar Huntmistress | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Briar Thrall",
+              "card": 6,
+              "cardName": "Giant Briar Thrall",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 | Giant Briar Thrall | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 600,
+              "body": "Hollow Sentinel",
+              "card": 0,
+              "cardName": "Hollow Sentinel",
+              "raw": "10:00 | Hollow Sentinel | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Reliquary Hart",
+              "card": 5,
+              "cardName": "Reliquary Hart",
+              "raw": "3:30 | Reliquary Hart | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 420,
+              "body": "Wolfmother Thane",
+              "card": 4,
+              "cardName": "Wolfmother Thane",
+              "raw": "7:00 | Wolfmother Thane | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Rotcap Sporemother",
+              "card": 2,
+              "cardName": "Rotcap Sporemother",
+              "raw": "10:00 | Rotcap Sporemother | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Barkskin Treant",
+              "card": 8,
+              "cardName": "Giant Barkskin Treant",
+              "giantOf": [
+                "Heavy"
+              ],
+              "raw": "3:30 | Giant Barkskin Treant | Giant Heavy",
+              "strongerForm": false,
+              "who": "Giant Heavy"
+            },
+            {
+              "at_s": 420,
+              "body": "Hollowmoon Owl",
+              "card": 3,
+              "cardName": "Hollowmoon Owl",
+              "raw": "7:00 | Hollowmoon Owl | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Briar Huntmistress",
+              "card": 1,
+              "cardName": "Briar Huntmistress",
+              "raw": "10:00 | Briar Huntmistress | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Rotcap Sporemother",
+              "card": 2,
+              "cardName": "Rotcap Sporemother",
+              "raw": "3:30 | Rotcap Sporemother | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "body": "Reliquary Hart",
+              "card": 5,
+              "cardName": "Reliquary Hart",
+              "raw": "7:00 | Reliquary Hart | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Hollow Sentinel",
+              "card": 0,
+              "cardName": "Hollow Sentinel",
+              "raw": "10:00 | Dread Hollow Sentinel | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Wolfmother Thane",
+              "card": 4,
+              "cardName": "Wolfmother Thane",
+              "raw": "3:30 | Wolfmother Thane | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 420,
+              "body": "Hollowmoon Owl",
+              "card": 3,
+              "cardName": "Hollowmoon Owl",
+              "raw": "7:00 | Hollowmoon Owl | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Briar Huntmistress",
+              "card": 1,
+              "cardName": "Briar Huntmistress",
+              "raw": "10:00 | Dread Briar Huntmistress | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Hollow Sentinel",
+              "card": 0,
+              "cardName": "Hollow Sentinel",
+              "raw": "3:30 | Hollow Sentinel | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Reliquary Hart",
+              "card": 5,
+              "cardName": "Reliquary Hart",
+              "raw": "7:00 | Dread Reliquary Hart | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Hollowmoon Owl",
+              "card": 3,
+              "cardName": "Hollowmoon Owl",
+              "raw": "10:00 | Dread Hollowmoon Owl | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Briar Huntmistress",
+              "card": 1,
+              "cardName": "Briar Huntmistress",
+              "raw": "3:30 | Dread Briar Huntmistress | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Rotcap Sporemother",
+              "card": 2,
+              "cardName": "Rotcap Sporemother",
+              "raw": "7:00 | Dread Rotcap Sporemother | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Wolfmother Thane",
+              "card": 4,
+              "cardName": "Wolfmother Thane",
+              "raw": "10:00 | Dread Wolfmother Thane | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Hollow Sentinel",
+              "card": 0,
+              "cardName": "Hollow Sentinel",
+              "raw": "3:30 | Dread Hollow Sentinel | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Hollowmoon Owl",
+              "card": 3,
+              "cardName": "Hollowmoon Owl",
+              "raw": "7:00 | Dread Hollowmoon Owl | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Rotcap Sporemother",
+              "card": 2,
+              "cardName": "Rotcap Sporemother",
+              "raw": "10:00 | Dread Rotcap Sporemother | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Wolfmother Thane",
+              "card": 4,
+              "cardName": "Wolfmother Thane",
+              "raw": "5:00 | Dread Wolfmother Thane | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Hollow Sentinel",
+              "card": 0,
+              "cardName": "Hollow Sentinel",
+              "raw": "10:00 | Dread Hollow Sentinel | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "W1",
+            "heading": "Antler Rush, The Horned Warden"
+          },
+          {
+            "code": "W2",
+            "heading": "Crooked Axe, The Horned Warden"
+          },
+          {
+            "code": "W3",
+            "heading": "Root Snare, The Horned Warden"
+          },
+          {
+            "code": "W4",
+            "heading": "Call the Hunt, The Horned Warden"
+          },
+          {
+            "code": "W5",
+            "heading": "Cut Down the Trail, The Horned Warden"
+          },
+          {
+            "code": "W6",
+            "heading": "Crown in the Oak, The Horned Warden"
+          }
+        ],
+        "name": "The Horned Warden",
+        "settings": [
+          "lord_moving_head_depth_L"
+        ],
+        "tables": []
+      },
+      "name": "Blackwood Weald",
+      "number": 2
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a six-headed serpent with orange frills, coiled in bog water"
+          },
+          "Name": {
+            "raw": "Fen Hydra-Spawn"
+          },
+          "Picture": {
+            "raw": "EN23-3"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Acid Backwash: draw the leap's wake across its own marked acid pool (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a sunken, weed-hung statue of an armoured knight, crusted with barnacles"
+          },
+          "Name": {
+            "raw": "Drowned Colossus (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Bellside Sinkhole: catch the bell on the marked lip and the smash recovery turns open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a tall hooded ferryman with a punt-pole and a back-rack of glass jars full of glowing green marsh gas"
+          },
+          "Name": {
+            "raw": "Marsh-Gas Ferryman (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "False Moorings: bait the first of a linked pair of gas pockets so its vent kicks his jar rack open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a brood-crowned queen mosquito (`2.40 L` wingspan, `1.60 L` torso) with tattered pale-grey wings, spiked thorax crest, lance-straight proboscis and swollen plum-black abdomen (zero danger crimson)"
+          },
+          "Name": {
+            "raw": "Bloodfen Mosquito Queen (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Feeding Reach: stay beyond her tasting rim through the needle pulse and she spends her blood and droops open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a drowned soldier captain in a rusted open helm, weed for hair"
+          },
+          "Name": {
+            "raw": "Drowned Bell-Captain (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Empty-Bank Clapper: hit the far clapper to cancel the second move of his guards (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA3-blighted-mire.md`"
+          },
+          "Look": {
+            "raw": "a hunched leech-skinned smuggler riding a huge warty toad, a sodden strongbox strapped on behind"
+          },
+          "Name": {
+            "raw": "Toadback Smuggler (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Committed Landing: take the inside angle of its marked landing to reach the strongbox (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA3",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Bog Drowned",
+              "card": 6,
+              "cardName": "Giant Bog Drowned",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 | Giant Bog Drowned | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 600,
+              "body": "Marsh-Gas Ferryman",
+              "card": 2,
+              "cardName": "Marsh-Gas Ferryman",
+              "raw": "10:00 | Marsh-Gas Ferryman | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Marsh Leech",
+              "card": 7,
+              "cardName": "Giant Marsh Leech",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Marsh Leech | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Bloodfen Mosquito Queen",
+              "card": 3,
+              "cardName": "Bloodfen Mosquito Queen",
+              "raw": "10:00 | Bloodfen Mosquito Queen | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Fen Hydra-Spawn",
+              "card": 1,
+              "cardName": "Fen Hydra-Spawn",
+              "raw": "3:30 | Fen Hydra-Spawn | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Toadback Smuggler",
+              "card": 5,
+              "cardName": "Toadback Smuggler",
+              "raw": "7:00 | Toadback Smuggler | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Drowned Colossus",
+              "card": 0,
+              "cardName": "Drowned Colossus",
+              "raw": "10:00 | Drowned Colossus | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Mire Troll",
+              "card": 8,
+              "cardName": "Giant Mire Troll",
+              "giantOf": [
+                "Heavy"
+              ],
+              "raw": "3:30 | Giant Mire Troll | Giant Heavy",
+              "strongerForm": false,
+              "who": "Giant Heavy"
+            },
+            {
+              "at_s": 420,
+              "body": "Drowned Bell-Captain",
+              "card": 4,
+              "cardName": "Drowned Bell-Captain",
+              "raw": "7:00 | Drowned Bell-Captain | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Marsh-Gas Ferryman",
+              "card": 2,
+              "cardName": "Marsh-Gas Ferryman",
+              "raw": "10:00 | Marsh-Gas Ferryman | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Drowned Colossus",
+              "card": 0,
+              "cardName": "Drowned Colossus",
+              "raw": "3:30 | Drowned Colossus | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "body": "Toadback Smuggler",
+              "card": 5,
+              "cardName": "Toadback Smuggler",
+              "raw": "7:00 | Toadback Smuggler | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Bloodfen Mosquito Queen",
+              "card": 3,
+              "cardName": "Bloodfen Mosquito Queen",
+              "raw": "10:00 | Dread Bloodfen Mosquito Queen | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Fen Hydra-Spawn",
+              "card": 1,
+              "cardName": "Fen Hydra-Spawn",
+              "raw": "3:30 | Fen Hydra-Spawn | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Drowned Bell-Captain",
+              "card": 4,
+              "cardName": "Drowned Bell-Captain",
+              "raw": "7:00 | Drowned Bell-Captain | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Marsh-Gas Ferryman",
+              "card": 2,
+              "cardName": "Marsh-Gas Ferryman",
+              "raw": "10:00 | Dread Marsh-Gas Ferryman | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Bloodfen Mosquito Queen",
+              "card": 3,
+              "cardName": "Bloodfen Mosquito Queen",
+              "raw": "3:30 | Bloodfen Mosquito Queen | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Toadback Smuggler",
+              "card": 5,
+              "cardName": "Toadback Smuggler",
+              "raw": "7:00 | Dread Toadback Smuggler | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Drowned Colossus",
+              "card": 0,
+              "cardName": "Drowned Colossus",
+              "raw": "10:00 | Dread Drowned Colossus | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Drowned Bell-Captain",
+              "card": 4,
+              "cardName": "Drowned Bell-Captain",
+              "raw": "3:30 | Dread Drowned Bell-Captain | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Fen Hydra-Spawn",
+              "card": 1,
+              "cardName": "Fen Hydra-Spawn",
+              "raw": "7:00 | Dread Fen Hydra-Spawn | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Drowned Colossus",
+              "card": 0,
+              "cardName": "Drowned Colossus",
+              "raw": "10:00 | Dread Drowned Colossus | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Marsh-Gas Ferryman",
+              "card": 2,
+              "cardName": "Marsh-Gas Ferryman",
+              "raw": "3:30 | Dread Marsh-Gas Ferryman | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Bloodfen Mosquito Queen",
+              "card": 3,
+              "cardName": "Bloodfen Mosquito Queen",
+              "raw": "7:00 | Dread Bloodfen Mosquito Queen | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Fen Hydra-Spawn",
+              "card": 1,
+              "cardName": "Fen Hydra-Spawn",
+              "raw": "10:00 | Dread Fen Hydra-Spawn | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Drowned Colossus",
+              "card": 0,
+              "cardName": "Drowned Colossus",
+              "raw": "5:00 | Dread Drowned Colossus | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Drowned Bell-Captain",
+              "card": 4,
+              "cardName": "Drowned Bell-Captain",
+              "raw": "10:00 | Dread Drowned Bell-Captain | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "B1",
+            "heading": "Anchor Fall, The Drowned Baron"
+          },
+          {
+            "code": "B2",
+            "heading": "Bog Gates, The Drowned Baron"
+          },
+          {
+            "code": "B3",
+            "heading": "Mire Breath, The Drowned Baron"
+          },
+          {
+            "code": "B4",
+            "heading": "Undertow Mooring, The Drowned Baron"
+          },
+          {
+            "code": "B5",
+            "heading": "The Toll Returns, The Drowned Baron"
+          },
+          {
+            "code": "B6",
+            "heading": "Empty Basin, The Drowned Baron"
+          }
+        ],
+        "name": "The Drowned Baron",
+        "settings": [],
+        "tables": []
+      },
+      "name": "Blighted Mire",
+      "number": 3
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a giant stone-plated scorpion with a small ruined tower on its back and a dripping red stinger"
+          },
+          "Name": {
+            "raw": "Giant Dune Scorpion"
+          },
+          "Picture": {
+            "raw": "EN24-3"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Venom Spray: ride into a wedge between eight venom lines while the stinger is pinned (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a lean jackal-headed archer in gilt scale and a sun-faded blue sash"
+          },
+          "Name": {
+            "raw": "Jackal Sun-Archer (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Sun-Mirror Flank: ride round a lit mirror into the Archer's shaded side to cancel the shot (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a beetle the size of a cart, black carapace with glowing seams"
+          },
+          "Name": {
+            "raw": "Cinder Dung-Roller (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Chain Blast: herd a Sand Skitterer under it so its own blast flips it over (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a vast sand-coloured roc with bronze talon caps, a ragged crest"
+          },
+          "Name": {
+            "raw": "Great Roc (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Buck the Downdraft: after its Eyrie Cry ring, ride straight up the harmless gust of its takeoff to close range, so the downstroke fails and it stalls on the sand, open (PROPOSAL, rewritten under LR73, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a tall jackal-headed chieftain in a lion-skin mantle, a sun-disc standard on a spear, a khopesh"
+          },
+          "Name": {
+            "raw": "Sand-Khan of the Jackals (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Outrider Fork: kill one tethered Outrider in time to snap the fork and open the Khan (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA4-scorched-wastes.md`"
+          },
+          "Look": {
+            "raw": "a wiry masked desert thief riding a long-legged racing lizard, saddlebags bursting with gold"
+          },
+          "Name": {
+            "raw": "Gold-Thief on a Sand Strider (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Sand-Plunge Collapse: ride onto its digging swirl to collapse the pit (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA4",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Jackal Raider",
+              "card": 7,
+              "cardName": "Giant Jackal Raider",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Jackal Raider | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Giant Dune Scorpion",
+              "card": 0,
+              "cardName": "Giant Dune Scorpion",
+              "raw": "10:00 | Giant Dune Scorpion | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Gold-Thief on a Sand Strider",
+              "card": 5,
+              "cardName": "Gold-Thief on a Sand Strider",
+              "raw": "5:00 | Gold-Thief on a Sand Strider | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Giant Sand Skitterer",
+              "card": 6,
+              "cardName": "Giant Sand Skitterer",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "10:00 | Giant Sand Skitterer | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Jackal Sun-Archer",
+              "card": 1,
+              "cardName": "Jackal Sun-Archer",
+              "raw": "3:30 | Jackal Sun-Archer | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Cinder Dung-Roller",
+              "card": 2,
+              "cardName": "Cinder Dung-Roller",
+              "raw": "7:00 | Cinder Dung-Roller | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 600,
+              "body": "Great Roc",
+              "card": 3,
+              "cardName": "Great Roc",
+              "raw": "10:00 | Great Roc | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Sandstone Golem",
+              "card": 8,
+              "cardName": "Giant Sandstone Golem",
+              "giantOf": [
+                "Heavy"
+              ],
+              "raw": "3:30 | Giant Sandstone Golem | Giant Heavy",
+              "strongerForm": false,
+              "who": "Giant Heavy"
+            },
+            {
+              "at_s": 420,
+              "body": "Sand-Khan of the Jackals",
+              "card": 4,
+              "cardName": "Sand-Khan of the Jackals",
+              "raw": "7:00 | Sand-Khan of the Jackals | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Giant Dune Scorpion",
+              "card": 0,
+              "cardName": "Giant Dune Scorpion",
+              "raw": "10:00 | Giant Dune Scorpion | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Gold-Thief on a Sand Strider",
+              "card": 5,
+              "cardName": "Gold-Thief on a Sand Strider",
+              "raw": "3:30 | Gold-Thief on a Sand Strider | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 420,
+              "body": "Jackal Sun-Archer",
+              "card": 1,
+              "cardName": "Jackal Sun-Archer",
+              "raw": "7:00 | Jackal Sun-Archer | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 600,
+              "body": "Great Roc",
+              "card": 3,
+              "cardName": "Great Roc",
+              "raw": "10:00 | Great Roc | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Cinder Dung-Roller",
+              "card": 2,
+              "cardName": "Cinder Dung-Roller",
+              "raw": "3:30 | Cinder Dung-Roller | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "body": "Sand-Khan of the Jackals",
+              "card": 4,
+              "cardName": "Sand-Khan of the Jackals",
+              "raw": "7:00 | Sand-Khan of the Jackals | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Giant Dune Scorpion",
+              "card": 0,
+              "cardName": "Giant Dune Scorpion",
+              "raw": "10:00 | Dread Giant Dune Scorpion | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Great Roc",
+              "card": 3,
+              "cardName": "Great Roc",
+              "raw": "3:30 | Dread Great Roc | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Gold-Thief on a Sand Strider",
+              "card": 5,
+              "cardName": "Gold-Thief on a Sand Strider",
+              "raw": "7:00 | Dread Gold-Thief on a Sand Strider | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Jackal Sun-Archer",
+              "card": 1,
+              "cardName": "Jackal Sun-Archer",
+              "raw": "10:00 | Dread Jackal Sun-Archer | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Giant Dune Scorpion",
+              "card": 0,
+              "cardName": "Giant Dune Scorpion",
+              "raw": "3:30 | Dread Giant Dune Scorpion | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Sand-Khan of the Jackals",
+              "card": 4,
+              "cardName": "Sand-Khan of the Jackals",
+              "raw": "7:00 | Dread Sand-Khan of the Jackals | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Cinder Dung-Roller",
+              "card": 2,
+              "cardName": "Cinder Dung-Roller",
+              "raw": "10:00 | Dread Cinder Dung-Roller | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Great Roc",
+              "card": 3,
+              "cardName": "Great Roc",
+              "raw": "3:30 | Dread Great Roc | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Jackal Sun-Archer",
+              "card": 1,
+              "cardName": "Jackal Sun-Archer",
+              "raw": "7:00 | Dread Jackal Sun-Archer | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Sand-Khan of the Jackals",
+              "card": 4,
+              "cardName": "Sand-Khan of the Jackals",
+              "raw": "10:00 | Dread Sand-Khan of the Jackals | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Cinder Dung-Roller",
+              "card": 2,
+              "cardName": "Cinder Dung-Roller",
+              "raw": "5:00 | Dread Cinder Dung-Roller | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Giant Dune Scorpion",
+              "card": 0,
+              "cardName": "Giant Dune Scorpion",
+              "raw": "10:00 | Dread Giant Dune Scorpion | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "D1",
+            "heading": "Twin Pillar Sight, Pharaoh of Dust"
+          },
+          {
+            "code": "D2",
+            "heading": "Sandstorm Wall, Pharaoh of Dust"
+          },
+          {
+            "code": "D3",
+            "heading": "Beneath the Crown, Pharaoh of Dust"
+          },
+          {
+            "code": "D4",
+            "heading": "Sarcophagus Mouth, Pharaoh of Dust"
+          },
+          {
+            "code": "D5",
+            "heading": "Crossed Horizons, Pharaoh of Dust"
+          },
+          {
+            "code": "D6",
+            "heading": "The Two Sand Glasses, Pharaoh of Dust"
+          },
+          {
+            "code": "D7",
+            "heading": "Pillars of the Last Door, Pharaoh of Dust"
+          }
+        ],
+        "name": "Pharaoh of Dust",
+        "settings": [],
+        "tables": []
+      },
+      "name": "Scorched Wastes",
+      "number": 4
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a woolly war mammoth in iron-studded harness, a wooden war platform on its back with two large blue frost-sigil banners and a small frost-sigil pennant hanging at the left"
+          },
+          "Name": {
+            "raw": "Mammoth Bull"
+          },
+          "Picture": {
+            "raw": "EN25-3"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Platform Crew: strike the flank behind the hind legs to rattle the platform and silence the crew (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a two-headed frost giant in frozen furs, one head bearded and one bald and blind"
+          },
+          "Name": {
+            "raw": "Avalanche Ettin (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Two-Head Quarrel: hold the blind head's marked flank for 1.5 s and the two heads fight over the club, open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a frozen dead jarl in rimed mail, a longbow of black ice, a quiver of blue-white arrows"
+          },
+          "Name": {
+            "raw": "Frostbow Draugr (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Wall-Shatter Ricochet: make its shot hit the ice wall beside it so the shard strikes its bow arm (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a broad frost-giant thrall with a stone mortar strapped to his back"
+          },
+          "Name": {
+            "raw": "Icebound Mortarman (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Ice-Spike Box-In: stay close through the lobs so all three spike clusters hem his mortar in, open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a dark slate-indigo wyvern matriarch (`2.40 L` wingspan, `1.60 L` body) with twin-horn ice crown, glowing pale-blue throat sac, deep bronze-amber inner wing membranes and spiked tail-mace"
+          },
+          "Name": {
+            "raw": "Crag Wyvern Matriarch (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Interruptible Frost Breath: ride behind her folded wings during the inhale to break the breath (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA5-frostpeak-pass.md`"
+          },
+          "Look": {
+            "raw": "a frozen dead raider on a sled heaped with plunder, pulled by two Snow Stalkers in traces"
+          },
+          "Name": {
+            "raw": "Draugr Sled-Robber (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Cut Loose: break half its health before the bar runs low and the sled slows to Walk (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA5",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Frost Draugr",
+              "card": 6,
+              "cardName": "Giant Frost Draugr",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 | Giant Frost Draugr | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 600,
+              "body": "Frostbow Draugr",
+              "card": 1,
+              "cardName": "Frostbow Draugr",
+              "raw": "10:00 | Frostbow Draugr | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Snow Stalker",
+              "card": 7,
+              "cardName": "Giant Snow Stalker",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Snow Stalker | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Mammoth Bull",
+              "card": 4,
+              "cardName": "Mammoth Bull",
+              "raw": "10:00 | Mammoth Bull | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Avalanche Ettin",
+              "card": 0,
+              "cardName": "Avalanche Ettin",
+              "raw": "3:30 | Avalanche Ettin | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "body": "Draugr Sled-Robber",
+              "card": 5,
+              "cardName": "Draugr Sled-Robber",
+              "raw": "7:00 | Draugr Sled-Robber | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Icebound Mortarman",
+              "card": 2,
+              "cardName": "Icebound Mortarman",
+              "raw": "10:00 | Icebound Mortarman | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Glacial Ram",
+              "card": 8,
+              "cardName": "Giant Glacial Ram",
+              "giantOf": [
+                "Charger"
+              ],
+              "raw": "3:30 | Giant Glacial Ram | Giant Charger",
+              "strongerForm": false,
+              "who": "Giant Charger"
+            },
+            {
+              "at_s": 420,
+              "body": "Crag Wyvern Matriarch",
+              "card": 3,
+              "cardName": "Crag Wyvern Matriarch",
+              "raw": "7:00 | Crag Wyvern Matriarch | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Frostbow Draugr",
+              "card": 1,
+              "cardName": "Frostbow Draugr",
+              "raw": "10:00 | Frostbow Draugr | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Mammoth Bull",
+              "card": 4,
+              "cardName": "Mammoth Bull",
+              "raw": "3:30 | Mammoth Bull | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 420,
+              "body": "Draugr Sled-Robber",
+              "card": 5,
+              "cardName": "Draugr Sled-Robber",
+              "raw": "7:00 | Draugr Sled-Robber | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Avalanche Ettin",
+              "card": 0,
+              "cardName": "Avalanche Ettin",
+              "raw": "10:00 | Avalanche Ettin | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Icebound Mortarman",
+              "card": 2,
+              "cardName": "Icebound Mortarman",
+              "raw": "3:30 | Icebound Mortarman | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "body": "Crag Wyvern Matriarch",
+              "card": 3,
+              "cardName": "Crag Wyvern Matriarch",
+              "raw": "7:00 | Crag Wyvern Matriarch | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Avalanche Ettin",
+              "card": 0,
+              "cardName": "Avalanche Ettin",
+              "raw": "10:00 | Dread Avalanche Ettin | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Frostbow Draugr",
+              "card": 1,
+              "cardName": "Frostbow Draugr",
+              "raw": "3:30 | Dread Frostbow Draugr | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Draugr Sled-Robber",
+              "card": 5,
+              "cardName": "Draugr Sled-Robber",
+              "raw": "7:00 | Dread Draugr Sled-Robber | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Mammoth Bull",
+              "card": 4,
+              "cardName": "Mammoth Bull",
+              "raw": "10:00 | Dread Mammoth Bull | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Icebound Mortarman",
+              "card": 2,
+              "cardName": "Icebound Mortarman",
+              "raw": "3:30 | Dread Icebound Mortarman | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Avalanche Ettin",
+              "card": 0,
+              "cardName": "Avalanche Ettin",
+              "raw": "7:00 | Dread Avalanche Ettin | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Crag Wyvern Matriarch",
+              "card": 3,
+              "cardName": "Crag Wyvern Matriarch",
+              "raw": "10:00 | Dread Crag Wyvern Matriarch | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Mammoth Bull",
+              "card": 4,
+              "cardName": "Mammoth Bull",
+              "raw": "3:30 | Dread Mammoth Bull | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Frostbow Draugr",
+              "card": 1,
+              "cardName": "Frostbow Draugr",
+              "raw": "7:00 | Dread Frostbow Draugr | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Icebound Mortarman",
+              "card": 2,
+              "cardName": "Icebound Mortarman",
+              "raw": "10:00 | Dread Icebound Mortarman | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Crag Wyvern Matriarch",
+              "card": 3,
+              "cardName": "Crag Wyvern Matriarch",
+              "raw": "5:00 | Dread Crag Wyvern Matriarch | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Avalanche Ettin",
+              "card": 0,
+              "cardName": "Avalanche Ettin",
+              "raw": "10:00 | Dread Avalanche Ettin | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "F1",
+            "heading": "Boreal Sweep, The Winter Sovereign"
+          },
+          {
+            "code": "F2",
+            "heading": "Needles in the Snow, The Winter Sovereign"
+          },
+          {
+            "code": "F3",
+            "heading": "Glacier Draws In, The Winter Sovereign"
+          },
+          {
+            "code": "F4",
+            "heading": "Low Diamonds, The Winter Sovereign"
+          },
+          {
+            "code": "F5",
+            "heading": "Glass Faults, The Winter Sovereign"
+          },
+          {
+            "code": "F6",
+            "heading": "Avalanche Gate, The Winter Sovereign"
+          },
+          {
+            "code": "F7",
+            "heading": "Crown of Rime, The Winter Sovereign"
+          }
+        ],
+        "name": "The Winter Sovereign",
+        "settings": [],
+        "tables": []
+      },
+      "name": "Frostpeak Pass",
+      "number": 5
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "two hulking iron wardens with furnace grilles in their chests; one with a molten forge hammer"
+          },
+          "Name": {
+            "raw": "Twin Forge-Wardens"
+          },
+          "Picture": {
+            "raw": "EN26-3"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Crossfire: lead one warden into the other's shells to stun it open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "a `1.70x1.85 L` chained golem of calcified ash-pale basalt (`2.10 L` column span) with bright amber-gold molten cracks"
+          },
+          "Name": {
+            "raw": "Basalt Behemoth (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Cracked Step Plates: ride onto a cooled step plate before the smash to break its armour and open it (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "a `1.45x1.75 L` knight in brushed ash-steel plate and bleached cinder surcoat carrying a `2.05 L` iron arbalest with an amber-lit bolt-box"
+          },
+          "Name": {
+            "raw": "Ruin Arbalester (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Slag-Fused Groove: dodge each Cinder Bead bolt with a tight sidestep and stay inside the first shot's bearing, so all three shots go down one bearing and the uncooled groove fuses shut, open (PROPOSAL, rewritten under LR73, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "a `1.60 L` ash-bone and pale-cinder wyrm (`2.40 L` wingspan) with bright amber-lit wing membranes and a pale iron collar"
+          },
+          "Name": {
+            "raw": "Ember Wyrm (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Shatter the Hot Slab: break the glowing slab with three hits to bring the Wyrm down open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "a `1.45x1.75 L` knight-marshal in fluted ash-steel plate with a `2.45 L` burning iron Citadel banner (eight-rayed star with plain rays, no arrowheads) and a `1.95 L` greatsword"
+          },
+          "Name": {
+            "raw": "Marshal of Ruin (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Empty the Banner: lead his guards out of his banner's aura, keeping at least two alive, so the banner sputters out (PROPOSAL, rewritten under LR73, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA6-ashen-citadel.md`"
+          },
+          "Look": {
+            "raw": "a `1.95x1.70 L` collector in pale ash-parchment mantle with bright brass chests and molten-gold cauldron riding an ash-spined Hellhound"
+          },
+          "Name": {
+            "raw": "Ashen Tithe-Rider (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Molten Trail and Greed Turn: scoop the cooled coins in time and he turns greedy and skids open (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA6",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Hellhound",
+              "card": 7,
+              "cardName": "Giant Hellhound",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Hellhound | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Twin Forge-Wardens",
+              "card": 2,
+              "cardName": "Twin Forge-Wardens",
+              "raw": "10:00 | Twin Forge-Wardens | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Ash Thrall",
+              "card": 6,
+              "cardName": "Giant Ash Thrall",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 | Giant Ash Thrall | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 600,
+              "body": "Ruin Arbalester",
+              "card": 1,
+              "cardName": "Ruin Arbalester",
+              "raw": "10:00 | Ruin Arbalester | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Marshal of Ruin",
+              "card": 4,
+              "cardName": "Marshal of Ruin",
+              "raw": "3:30 | Marshal of Ruin | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 420,
+              "body": "Ashen Tithe-Rider",
+              "card": 5,
+              "cardName": "Ashen Tithe-Rider",
+              "raw": "7:00 | Ashen Tithe-Rider | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Basalt Behemoth",
+              "card": 0,
+              "cardName": "Basalt Behemoth",
+              "raw": "10:00 | Basalt Behemoth | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Iron Juggernaut",
+              "card": 8,
+              "cardName": "Giant Iron Juggernaut",
+              "giantOf": [
+                "Charger"
+              ],
+              "raw": "3:30 | Giant Iron Juggernaut | Giant Charger",
+              "strongerForm": false,
+              "who": "Giant Charger"
+            },
+            {
+              "at_s": 420,
+              "body": "Ember Wyrm",
+              "card": 3,
+              "cardName": "Ember Wyrm",
+              "raw": "7:00 | Ember Wyrm | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Twin Forge-Wardens",
+              "card": 2,
+              "cardName": "Twin Forge-Wardens",
+              "raw": "10:00 | Twin Forge-Wardens | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Ruin Arbalester",
+              "card": 1,
+              "cardName": "Ruin Arbalester",
+              "raw": "3:30 | Ruin Arbalester | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Ashen Tithe-Rider",
+              "card": 5,
+              "cardName": "Ashen Tithe-Rider",
+              "raw": "7:00 | Ashen Tithe-Rider | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Marshal of Ruin",
+              "card": 4,
+              "cardName": "Marshal of Ruin",
+              "raw": "10:00 | Marshal of Ruin | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Basalt Behemoth",
+              "card": 0,
+              "cardName": "Basalt Behemoth",
+              "raw": "3:30 | Basalt Behemoth | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "body": "Ember Wyrm",
+              "card": 3,
+              "cardName": "Ember Wyrm",
+              "raw": "7:00 | Ember Wyrm | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Ruin Arbalester",
+              "card": 1,
+              "cardName": "Ruin Arbalester",
+              "raw": "10:00 | Dread Ruin Arbalester | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Twin Forge-Wardens",
+              "card": 2,
+              "cardName": "Twin Forge-Wardens",
+              "raw": "3:30 | Dread Twin Forge-Wardens | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Ashen Tithe-Rider",
+              "card": 5,
+              "cardName": "Ashen Tithe-Rider",
+              "raw": "7:00 | Dread Ashen Tithe-Rider | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Basalt Behemoth",
+              "card": 0,
+              "cardName": "Basalt Behemoth",
+              "raw": "10:00 | Dread Basalt Behemoth | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Ember Wyrm",
+              "card": 3,
+              "cardName": "Ember Wyrm",
+              "raw": "3:30 | Dread Ember Wyrm | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Marshal of Ruin",
+              "card": 4,
+              "cardName": "Marshal of Ruin",
+              "raw": "7:00 | Dread Marshal of Ruin | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Ruin Arbalester",
+              "card": 1,
+              "cardName": "Ruin Arbalester",
+              "raw": "10:00 | Dread Ruin Arbalester | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Basalt Behemoth",
+              "card": 0,
+              "cardName": "Basalt Behemoth",
+              "raw": "3:30 | Dread Basalt Behemoth | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Twin Forge-Wardens",
+              "card": 2,
+              "cardName": "Twin Forge-Wardens",
+              "raw": "7:00 | Dread Twin Forge-Wardens | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Marshal of Ruin",
+              "card": 4,
+              "cardName": "Marshal of Ruin",
+              "raw": "10:00 | Dread Marshal of Ruin | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Ember Wyrm",
+              "card": 3,
+              "cardName": "Ember Wyrm",
+              "raw": "5:00 | Dread Ember Wyrm | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Basalt Behemoth",
+              "card": 0,
+              "cardName": "Basalt Behemoth",
+              "raw": "10:00 | Dread Basalt Behemoth | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "A1",
+            "heading": "Furnace Lance, The Ashen Monarch"
+          },
+          {
+            "code": "A2",
+            "heading": "Iron Thurible, The Ashen Monarch"
+          },
+          {
+            "code": "A3",
+            "heading": "Bellows Close, The Ashen Monarch"
+          },
+          {
+            "code": "A4",
+            "heading": "Rake the Furnace, The Ashen Monarch"
+          },
+          {
+            "code": "A5",
+            "heading": "Ember Litany, The Ashen Monarch"
+          },
+          {
+            "code": "A6",
+            "heading": "Hung Chain, The Ashen Monarch"
+          },
+          {
+            "code": "A7",
+            "heading": "Last Draught, The Ashen Monarch"
+          }
+        ],
+        "name": "The Ashen Monarch",
+        "settings": [
+          "lord_moving_head_depth_L"
+        ],
+        "tables": []
+      },
+      "name": "Ashen Citadel",
+      "number": 6
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a huge hunched fae brute with mossy bark hide and long ears torn ragged"
+          },
+          "Name": {
+            "raw": "Briar Boggart (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Standing Stone: bait the smash so its stone falls between you and the Boggart, then shelter behind it from the Quake (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a tall fae noble in a moth-wing gown and a porcelain half-mask"
+          },
+          "Name": {
+            "raw": "Lantern Courtier (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Follow Her Through: when she slips away through an arch, follow her through it instead of riding round (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a towering dowager whose skirts are mushroom gills, her head crowned by a split ochre toadstool cap"
+          },
+          "Name": {
+            "raw": "Spore Duchess (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Trample the Buds: ride back over the buds in the rings you just left before they grow into Sappers (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a moth with a wingspan wider than a cart, velvety charcoal wings with cream skull markings and pale gold eye-spots"
+          },
+          "Name": {
+            "raw": "Death's-Head Moth (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Lost in the Dust: wait inside the dust cloud while the Moth is at the wall, so it loses you (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a stilt-tall fae herald in a plum-black tabard, a face like carved bone"
+          },
+          "Name": {
+            "raw": "Hollow Herald (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Between the Stilts: reach the Herald when it plants its stilts and ride straight under it (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA7-gloaming-glade.md`"
+          },
+          "Look": {
+            "raw": "a wiry silver-haired fae imp in a tarnished gold waistcoat and iron shoes"
+          },
+          "Name": {
+            "raw": "Hob Horse-Thief (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Pin the Shadow: chase it after Pin Flick and cover the head of its stretched shadow, so the horse stops dead and the Hob tugs at it, open (PROPOSAL, rewritten under LR73, card sets it)"
+          }
+        }
+      ],
+      "code": "LA7",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Redcap Cutthroat",
+              "card": 6,
+              "cardName": "Giant Redcap Cutthroat",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "5:00 | Giant Redcap Cutthroat | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 600,
+              "body": "Death's-Head Moth",
+              "card": 3,
+              "cardName": "Death's-Head Moth",
+              "raw": "10:00 | Death's-Head Moth | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Gloam Hound",
+              "card": 7,
+              "cardName": "Giant Gloam Hound",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Gloam Hound | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Briar Boggart",
+              "card": 0,
+              "cardName": "Briar Boggart",
+              "raw": "10:00 | Briar Boggart | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Spore Duchess",
+              "card": 2,
+              "cardName": "Spore Duchess",
+              "raw": "3:30 | Spore Duchess | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "body": "Hob Horse-Thief",
+              "card": 5,
+              "cardName": "Hob Horse-Thief",
+              "raw": "7:00 | Hob Horse-Thief | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Lantern Courtier",
+              "card": 1,
+              "cardName": "Lantern Courtier",
+              "raw": "10:00 | Lantern Courtier | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Blackthorn Knight",
+              "card": 8,
+              "cardName": "Giant Blackthorn Knight",
+              "giantOf": [
+                "Heavy"
+              ],
+              "raw": "3:30 | Giant Blackthorn Knight | Giant Heavy",
+              "strongerForm": false,
+              "who": "Giant Heavy"
+            },
+            {
+              "at_s": 420,
+              "body": "Hollow Herald",
+              "card": 4,
+              "cardName": "Hollow Herald",
+              "raw": "7:00 | Hollow Herald | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Death's-Head Moth",
+              "card": 3,
+              "cardName": "Death's-Head Moth",
+              "raw": "10:00 | Death's-Head Moth | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Lantern Courtier",
+              "card": 1,
+              "cardName": "Lantern Courtier",
+              "raw": "3:30 | Lantern Courtier | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Hob Horse-Thief",
+              "card": 5,
+              "cardName": "Hob Horse-Thief",
+              "raw": "7:00 | Hob Horse-Thief | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Spore Duchess",
+              "card": 2,
+              "cardName": "Spore Duchess",
+              "raw": "10:00 | Spore Duchess | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Briar Boggart",
+              "card": 0,
+              "cardName": "Briar Boggart",
+              "raw": "3:30 | Briar Boggart | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 420,
+              "body": "Hollow Herald",
+              "card": 4,
+              "cardName": "Hollow Herald",
+              "raw": "7:00 | Hollow Herald | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Lantern Courtier",
+              "card": 1,
+              "cardName": "Lantern Courtier",
+              "raw": "10:00 | Dread Lantern Courtier | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Death's-Head Moth",
+              "card": 3,
+              "cardName": "Death's-Head Moth",
+              "raw": "3:30 | Dread Death's-Head Moth | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Hob Horse-Thief",
+              "card": 5,
+              "cardName": "Hob Horse-Thief",
+              "raw": "7:00 | Dread Hob Horse-Thief | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Briar Boggart",
+              "card": 0,
+              "cardName": "Briar Boggart",
+              "raw": "10:00 | Dread Briar Boggart | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Spore Duchess",
+              "card": 2,
+              "cardName": "Spore Duchess",
+              "raw": "3:30 | Dread Spore Duchess | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Lantern Courtier",
+              "card": 1,
+              "cardName": "Lantern Courtier",
+              "raw": "7:00 | Dread Lantern Courtier | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Hollow Herald",
+              "card": 4,
+              "cardName": "Hollow Herald",
+              "raw": "10:00 | Dread Hollow Herald | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Briar Boggart",
+              "card": 0,
+              "cardName": "Briar Boggart",
+              "raw": "3:30 | Dread Briar Boggart | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Death's-Head Moth",
+              "card": 3,
+              "cardName": "Death's-Head Moth",
+              "raw": "7:00 | Dread Death's-Head Moth | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Spore Duchess",
+              "card": 2,
+              "cardName": "Spore Duchess",
+              "raw": "10:00 | Dread Spore Duchess | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Hollow Herald",
+              "card": 4,
+              "cardName": "Hollow Herald",
+              "raw": "5:00 | Dread Hollow Herald | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Briar Boggart",
+              "card": 0,
+              "cardName": "Briar Boggart",
+              "raw": "10:00 | Dread Briar Boggart | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "G1",
+            "heading": "Thorn Courtesy, The Gloaming Queen"
+          },
+          {
+            "code": "G2",
+            "heading": "Mirror Court, The Gloaming Queen"
+          },
+          {
+            "code": "G3",
+            "heading": "Bad Ground for Dancing, The Gloaming Queen"
+          },
+          {
+            "code": "G4",
+            "heading": "Loose the Pale Hunt, The Gloaming Queen"
+          },
+          {
+            "code": "G5",
+            "heading": "Kindly Lie, The Gloaming Queen"
+          },
+          {
+            "code": "G6",
+            "heading": "Thorn Through Glass, The Gloaming Queen"
+          },
+          {
+            "code": "G7",
+            "heading": "Silver Footfall, The Gloaming Queen"
+          },
+          {
+            "code": "G8",
+            "heading": "Last Court, The Gloaming Queen"
+          }
+        ],
+        "name": "The Gloaming Queen",
+        "settings": [],
+        "tables": []
+      },
+      "name": "Gloaming Glade",
+      "number": 7
+    },
+    {
+      "bosses": [
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a giant marble statue of a faceless warrior, gold seams in its cracks"
+          },
+          "Name": {
+            "raw": "Gold-Seam Titan (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Breaker"
+          },
+          "Signature": {
+            "raw": "Loose Drum: push the fallen drum along its compass line into the Titan to stagger it open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a tall dark-bronze sentinel in navy vestments with a sun-disc halo of notched blades"
+          },
+          "Name": {
+            "raw": "Arbiter of Rays (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Marksman"
+          },
+          "Signature": {
+            "raw": "Fixed Angles: stay between its compass bearings so it must sidestep twice and jams its halo (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a towering hooded prelate in midnight blue swinging a great chained censer of blackened bronze with a blazing core"
+          },
+          "Name": {
+            "raw": "Smoke-Chain Bearer (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Bombardier"
+          },
+          "Signature": {
+            "raw": "Snag the Chain: cross the censer chain while the haul-back fills to yank him to his knees (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a faceless winged construct of dark bronze with six iron-feathered wings and a blindfold halo"
+          },
+          "Name": {
+            "raw": "Seraph of the Long Watch (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Skylord"
+          },
+          "Signature": {
+            "raw": "Keep the Head: stand by its fallen head so it cannot lift it back and hovers open (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a robed figure in navy and gold under a towering sun-standard topped by a three-ring astrolabe"
+          },
+          "Name": {
+            "raw": "Hierarch of the Host (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Warlord"
+          },
+          "Signature": {
+            "raw": "Break the Square: come in through the open side of the guard square to break it and open the Hierarch (PROPOSAL, card sets it)"
+          }
+        },
+        {
+          "Card": {
+            "raw": "`boss-cards/LA8-dawnreach-terrace.md`"
+          },
+          "Look": {
+            "raw": "a gilded chariot drawn by a winged marble horse, a faceless statue driver"
+          },
+          "Name": {
+            "raw": "Treasury Chariot (WN)"
+          },
+          "Picture": {
+            "raw": "to be drawn"
+          },
+          "Role": {
+            "raw": "Runner"
+          },
+          "Signature": {
+            "raw": "Rails: herd it onto the tight inner rail, where it tips up on one wheel, open (PROPOSAL, card sets it)"
+          }
+        }
+      ],
+      "code": "LA8",
+      "levels": [
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Brazen Eye-Wheel",
+              "card": 7,
+              "cardName": "Giant Brazen Eye-Wheel",
+              "giantOf": [
+                "Pack Flanker"
+              ],
+              "raw": "5:00 | Giant Brazen Eye-Wheel | Giant Pack Flanker",
+              "strongerForm": false,
+              "who": "Giant Pack Flanker"
+            },
+            {
+              "at_s": 600,
+              "body": "Hierarch of the Host",
+              "card": 4,
+              "cardName": "Hierarch of the Host",
+              "raw": "10:00 | Hierarch of the Host | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            }
+          ],
+          "level": 1
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Giant Dawn Lancer",
+              "card": 8,
+              "cardName": "Giant Dawn Lancer",
+              "giantOf": [
+                "Charger"
+              ],
+              "raw": "5:00 | Giant Dawn Lancer | Giant Charger",
+              "strongerForm": false,
+              "who": "Giant Charger"
+            },
+            {
+              "at_s": 600,
+              "body": "Arbiter of Rays",
+              "card": 1,
+              "cardName": "Arbiter of Rays",
+              "raw": "10:00 | Arbiter of Rays | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            }
+          ],
+          "level": 2
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Seraph of the Long Watch",
+              "card": 3,
+              "cardName": "Seraph of the Long Watch",
+              "raw": "3:30 | Seraph of the Long Watch | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            },
+            {
+              "at_s": 420,
+              "body": "Treasury Chariot",
+              "card": 5,
+              "cardName": "Treasury Chariot",
+              "raw": "7:00 | Treasury Chariot | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Gold-Seam Titan",
+              "card": 0,
+              "cardName": "Gold-Seam Titan",
+              "raw": "10:00 | Gold-Seam Titan | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            }
+          ],
+          "level": 3
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Giant Marble Acolyte",
+              "card": 6,
+              "cardName": "Giant Marble Acolyte",
+              "giantOf": [
+                "Swarmer"
+              ],
+              "raw": "3:30 | Giant Marble Acolyte | Giant Swarmer",
+              "strongerForm": false,
+              "who": "Giant Swarmer"
+            },
+            {
+              "at_s": 420,
+              "body": "Smoke-Chain Bearer",
+              "card": 2,
+              "cardName": "Smoke-Chain Bearer",
+              "raw": "7:00 | Smoke-Chain Bearer | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 600,
+              "body": "Hierarch of the Host",
+              "card": 4,
+              "cardName": "Hierarch of the Host",
+              "raw": "10:00 | Hierarch of the Host | Warlord",
+              "role": "Warlord",
+              "strongerForm": false,
+              "who": "Warlord"
+            }
+          ],
+          "level": 4
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Arbiter of Rays",
+              "card": 1,
+              "cardName": "Arbiter of Rays",
+              "raw": "3:30 | Arbiter of Rays | Marksman",
+              "role": "Marksman",
+              "strongerForm": false,
+              "who": "Marksman"
+            },
+            {
+              "at_s": 420,
+              "body": "Treasury Chariot",
+              "card": 5,
+              "cardName": "Treasury Chariot",
+              "raw": "7:00 | Treasury Chariot | Runner",
+              "role": "Runner",
+              "strongerForm": false,
+              "who": "Runner"
+            },
+            {
+              "at_s": 600,
+              "body": "Seraph of the Long Watch",
+              "card": 3,
+              "cardName": "Seraph of the Long Watch",
+              "raw": "10:00 | Seraph of the Long Watch | Skylord",
+              "role": "Skylord",
+              "strongerForm": false,
+              "who": "Skylord"
+            }
+          ],
+          "level": 5
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Smoke-Chain Bearer",
+              "card": 2,
+              "cardName": "Smoke-Chain Bearer",
+              "raw": "3:30 | Smoke-Chain Bearer | Bombardier",
+              "role": "Bombardier",
+              "strongerForm": false,
+              "who": "Bombardier"
+            },
+            {
+              "at_s": 420,
+              "body": "Gold-Seam Titan",
+              "card": 0,
+              "cardName": "Gold-Seam Titan",
+              "raw": "7:00 | Gold-Seam Titan | Breaker",
+              "role": "Breaker",
+              "strongerForm": false,
+              "who": "Breaker"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Arbiter of Rays",
+              "card": 1,
+              "cardName": "Arbiter of Rays",
+              "raw": "10:00 | Dread Arbiter of Rays | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 6
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Hierarch of the Host",
+              "card": 4,
+              "cardName": "Hierarch of the Host",
+              "raw": "3:30 | Dread Hierarch of the Host | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Treasury Chariot",
+              "card": 5,
+              "cardName": "Treasury Chariot",
+              "raw": "7:00 | Dread Treasury Chariot | Runner, stronger form",
+              "role": "Runner",
+              "strongerForm": true,
+              "who": "Runner, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Seraph of the Long Watch",
+              "card": 3,
+              "cardName": "Seraph of the Long Watch",
+              "raw": "10:00 | Dread Seraph of the Long Watch | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            }
+          ],
+          "level": 7
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Gold-Seam Titan",
+              "card": 0,
+              "cardName": "Gold-Seam Titan",
+              "raw": "3:30 | Dread Gold-Seam Titan | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Smoke-Chain Bearer",
+              "card": 2,
+              "cardName": "Smoke-Chain Bearer",
+              "raw": "7:00 | Dread Smoke-Chain Bearer | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Arbiter of Rays",
+              "card": 1,
+              "cardName": "Arbiter of Rays",
+              "raw": "10:00 | Dread Arbiter of Rays | Marksman, stronger form",
+              "role": "Marksman",
+              "strongerForm": true,
+              "who": "Marksman, stronger form"
+            }
+          ],
+          "level": 8
+        },
+        {
+          "fights": [
+            {
+              "at_s": 210,
+              "body": "Dread Seraph of the Long Watch",
+              "card": 3,
+              "cardName": "Seraph of the Long Watch",
+              "raw": "3:30 | Dread Seraph of the Long Watch | Skylord, stronger form",
+              "role": "Skylord",
+              "strongerForm": true,
+              "who": "Skylord, stronger form"
+            },
+            {
+              "at_s": 420,
+              "body": "Dread Gold-Seam Titan",
+              "card": 0,
+              "cardName": "Gold-Seam Titan",
+              "raw": "7:00 | Dread Gold-Seam Titan | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Hierarch of the Host",
+              "card": 4,
+              "cardName": "Hierarch of the Host",
+              "raw": "10:00 | Dread Hierarch of the Host | Warlord, stronger form",
+              "role": "Warlord",
+              "strongerForm": true,
+              "who": "Warlord, stronger form"
+            }
+          ],
+          "level": 9
+        },
+        {
+          "fights": [
+            {
+              "at_s": 300,
+              "body": "Dread Smoke-Chain Bearer",
+              "card": 2,
+              "cardName": "Smoke-Chain Bearer",
+              "raw": "5:00 | Dread Smoke-Chain Bearer | Bombardier, stronger form",
+              "role": "Bombardier",
+              "strongerForm": true,
+              "who": "Bombardier, stronger form"
+            },
+            {
+              "at_s": 600,
+              "body": "Dread Gold-Seam Titan",
+              "card": 0,
+              "cardName": "Gold-Seam Titan",
+              "raw": "10:00 | Dread Gold-Seam Titan | Breaker, stronger form",
+              "role": "Breaker",
+              "strongerForm": true,
+              "who": "Breaker, stronger form"
+            },
+            {
+              "at_s": 900,
+              "body": "the land's lord (`ENEMIES-lords.md`)",
+              "lord": true,
+              "raw": "15:00 | the land's lord (`ENEMIES-lords.md`) | Lord",
+              "strongerForm": false,
+              "who": "Lord"
+            }
+          ],
+          "level": 10
+        }
+      ],
+      "lord": {
+        "attacks": [
+          {
+            "code": "R1",
+            "heading": "Justiciar Point, The Dawn Archon"
+          },
+          {
+            "code": "R2",
+            "heading": "Divide the Terrace, The Dawn Archon"
+          },
+          {
+            "code": "R3",
+            "heading": "Procession of Blades, The Dawn Archon"
+          },
+          {
+            "code": "R4",
+            "heading": "Marble Sentence, The Dawn Archon"
+          },
+          {
+            "code": "R5",
+            "heading": "The Three Edicts, The Dawn Archon"
+          },
+          {
+            "code": "R6",
+            "heading": "First Light, The Dawn Archon"
+          },
+          {
+            "code": "R7",
+            "heading": "Hinge Line, The Dawn Archon"
+          },
+          {
+            "code": "R8",
+            "heading": "A Terrace Apart, The Dawn Archon"
+          }
+        ],
+        "name": "The Dawn Archon",
+        "settings": [
+          "lord_moving_head_depth_L",
+          "mark_state"
+        ],
+        "tables": []
+      },
+      "name": "Highdawn Terrace",
+      "number": 8
+    }
+  ]
+}
