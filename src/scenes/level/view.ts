@@ -2,17 +2,22 @@
 // One pass over the list a picture; every part is a pooled Graphics that wears one of the unit shapes
 // (shapes.ts), so no object is made for a body in a picture once the pool has grown to the crowd.
 //
+// The picture seam (src/contracts/world.ts): a thing with a painter of src/world/ is laid by it, and a
+// picture part is a pooled Sprite standing in the same place of the order as a shape would. With nothing
+// registered no Sprite is ever made and the level draws as it did before the seam.
+//
 // STAND-IN: every part here wears stand-in art (table.ts, standins.ts).
-import { Container, Graphics } from 'pixi.js';
-import type { GraphicsContext } from 'pixi.js';
+import { Container, Graphics, Sprite } from 'pixi.js';
+import type { GraphicsContext, Texture } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
-import { rowOf } from './table';
-import type { DynamicShape, PartSink, ShapeName, StaticShape } from './table';
+import { layItem, standInIdsLeft } from './table';
+import type { DynamicShape, PictureSink, ShapeName, StaticShape } from './table';
+import { frame as worldFrame } from '../../world/index';
 import type { DrawItem } from './kinds';
 
 /** The most shapes made for their numbers kept at once; past it all are made anew. A size of the pool, no number of the game. */
@@ -34,16 +39,34 @@ export function flagged(colour: number): number {
   return (r << 16) | (g << 8) | b;
 }
 
+/** Where a frame's texture is found by its name: the register of src/world/, or what a dev page or a test set. */
+let frameOf: (name: string) => Texture | null = worldFrame;
+
+/**
+ * Where every view finds a frame's texture by its name; null gives it back to the register of src/world/. For
+ * a dev page and a test, which make a texture of their own and load no sheet: nothing of the game calls it.
+ */
+export function setFrameSource(find: ((name: string) => Texture | null) | null): void {
+  frameOf = find ?? worldFrame;
+}
+
 /** One picture's parts: a container at the camera's place and scale, and its pool of parts. */
 interface Layer {
   box: Container;
   parts: Graphics[];
+  /**
+   * The picture of a place of the order, where a picture was ever laid there: it stands right after that
+   * place's shape among the box's children, and only one of the two shows. Empty until a painter lays a picture.
+   */
+  pics: (Sprite | undefined)[];
   used: number;
   shown: number;
+  /** How many of the parts shown are pictures. */
+  pictures: number;
 }
 
 function makeLayer(): Layer {
-  return { box: new Container(), parts: [], used: 0, shown: 0 };
+  return { box: new Container(), parts: [], pics: [], used: 0, shown: 0, pictures: 0 };
 }
 
 export class LevelView implements LevelScene {
@@ -63,10 +86,15 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PartSink['add']; pointL: number; numbersPt?: { big: number; plain: number } } = {
+  private readonly sink: { add: PictureSink['add']; picture: PictureSink['picture']; pointL: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
+    picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
     pointL: 0,
+    now: 0,
   };
+  /** True while a painter of src/world/ lays its parts: they are no stand-in and wear no flag. */
+  private painting = false;
+  private readonly onPainter = (on: boolean): void => { this.painting = on; };
 
   constructor() {
     this.root.addChild(this.world.box);
@@ -119,6 +147,16 @@ export class LevelView implements LevelScene {
     return this.sink.numbersPt ? { ...this.sink.numbersPt } : null;
   }
 
+  /**
+   * The word of the player's graphics quality (the setting `graphics_quality`), for the painters of src/world/
+   * (`sink.quality`); null takes it back. The scene has no way to read the option itself: the one who shows
+   * the scene hands it, as with Reduce motion. Not in the contract of the scene yet (asked of the lead).
+   */
+  setQuality(word: string | null): void {
+    if (word === null) delete this.sink.quality;
+    else this.sink.quality = word;
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     this.model.tick(state, events);
   }
@@ -127,6 +165,8 @@ export class LevelView implements LevelScene {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // The shapes made for their numbers are dropped only while no picture before a cut holds them.
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
+    // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
+    this.sink.now = state.clock.tick + alpha;
     this.fade(state, alpha);
     this.lay(this.world, this.model.list(state, alpha));
   }
@@ -170,8 +210,9 @@ export class LevelView implements LevelScene {
     const g = this.ghost;
     g.box.cacheAsTexture(false);
     g.box.visible = false;
-    for (let i = 0; i < g.shown; i++) g.parts[i]!.visible = false;
+    this.hide(g, 0);
     g.shown = 0;
+    g.pictures = 0;
     this.ghostOf = -1;
   }
 
@@ -197,13 +238,20 @@ export class LevelView implements LevelScene {
     }
     this.into = layer;
     layer.used = 0;
-    for (let i = 0; i < list.length; i++) {
-      const it = list[i]!;
-      rowOf(it.kind).parts(it, this.sink);
-    }
-    for (let i = layer.used; i < layer.shown; i++) layer.parts[i]!.visible = false;
+    layer.pictures = 0;
+    for (let i = 0; i < list.length; i++) layItem(list[i]!, this.sink, this.onPainter);
+    this.hide(layer, layer.used);
     layer.shown = layer.used;
     return k;
+  }
+
+  /** Hides every part of a layer from a place of the order on, up to the last one shown. */
+  private hide(layer: Layer, from: number): void {
+    for (let i = from; i < layer.shown; i++) {
+      layer.parts[i]!.visible = false;
+      const pic = layer.pics[i];
+      if (pic) pic.visible = false;
+    }
   }
 
   private part(shape: ShapeName, x: number, y: number, sx: number, sy: number, rot: number, colour: number, alpha: number, p0: number, p1: number): void {
@@ -219,13 +267,58 @@ export class LevelView implements LevelScene {
     } else if (g.context !== ctx) {
       g.context = ctx;
     }
+    const pic = layer.pics[layer.used];
+    if (pic) pic.visible = false;
     layer.used++;
     g.position.set(x, y);
     g.scale.set(sx, sy);
     g.rotation = rot;
-    g.tint = this.diagnostic === 'standins' ? flagged(colour) : colour;
+    // A shape a painter laid (a coded shadow under a painted body) is no stand-in: it wears no flag.
+    g.tint = this.diagnostic === 'standins' && !this.painting ? flagged(colour) : colour;
     g.alpha = alpha;
     g.visible = true;
+  }
+
+  /**
+   * A picture part: a pooled Sprite at this place of the order. The place's shape is made too where there is
+   * none yet (hidden), and the Sprite is put right after it among the box's children, once: so the order of
+   * the children is the order the parts were laid in, whatever was a shape and whatever a picture the picture
+   * before, and nothing is moved among the children from one picture to the next.
+   */
+  private picture(name: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax: number | undefined, ay: number | undefined, add: boolean): void {
+    if (sx === 0 || sy === 0 || alpha <= 0) return;
+    const texture = frameOf(name);
+    // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
+    if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
+    const layer = this.into;
+    const at = layer.used;
+    let g = layer.parts[at];
+    if (!g) {
+      g = new Graphics(this.shapes.disc);
+      layer.parts.push(g);
+      layer.box.addChild(g);
+    }
+    g.visible = false;
+    let pic = layer.pics[at];
+    if (!pic) {
+      pic = new Sprite(texture);
+      layer.pics[at] = pic;
+      layer.box.addChildAt(pic, layer.box.getChildIndex(g) + 1);
+    } else if (pic.texture !== texture) {
+      pic.texture = texture;
+    }
+    layer.used++;
+    layer.pictures++;
+    const anchor = texture.defaultAnchor;
+    pic.anchor.set(ax ?? anchor?.x ?? 0.5, ay ?? anchor?.y ?? 0.5);
+    pic.position.set(x, y);
+    // The whole frame at the width and the height asked, in L, whatever its pixels; a negative one mirrors.
+    pic.scale.set(sx / texture.width, sy / texture.height);
+    pic.rotation = rot;
+    pic.tint = tint;
+    pic.alpha = alpha;
+    pic.blendMode = add ? 'add' : 'normal';
+    pic.visible = true;
   }
 
   private dynamicShape(shape: DynamicShape, p0: number, p1: number): GraphicsContext {
@@ -263,20 +356,27 @@ export class LevelView implements LevelScene {
     this.frame.tint = STAND_IN_FLAG_COLOUR;
   }
 
+  /**
+   * The stand-ins the scene can still lay, true to what is drawn: a row of the draw table whose every look
+   * and form has a painter of src/world/ drops its ids (table.ts, standInIdsLeft). With nothing registered:
+   * all of them.
+   */
   standIns(): readonly SceneStandIn[] {
-    return STAND_INS;
+    const left = standInIdsLeft();
+    return left.size === STAND_INS.length ? STAND_INS : STAND_INS.filter((s) => left.has(s.id));
   }
 
   reset(): void {
     this.model.reset();
-    for (let i = 0; i < this.world.shown; i++) this.world.parts[i]!.visible = false;
+    this.hide(this.world, 0);
     this.world.shown = 0;
+    this.world.pictures = 0;
     if (this.ghostOf >= 0) this.dropGhost();
   }
 
   /** How many parts the last picture laid, and how many the pool holds: for the measure of the dev page. */
-  counts(): { parts: number; pool: number; dynamicShapes: number } {
-    return { parts: this.world.shown, pool: this.world.parts.length, dynamicShapes: this.dynamic.size };
+  counts(): { parts: number; pool: number; dynamicShapes: number; pictures: number } {
+    return { parts: this.world.shown, pool: this.world.parts.length, dynamicShapes: this.dynamic.size, pictures: this.world.pictures };
   }
 
   destroy(): void {

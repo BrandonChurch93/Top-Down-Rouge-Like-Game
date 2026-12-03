@@ -27,9 +27,10 @@ import { createCore } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { fieldNumbersPt } from './field-numbers';
 import { Focus, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
-import { KeySteer, keyIntent } from './inputs/keyboard';
+import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
 import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
@@ -48,12 +49,6 @@ export interface AppGame extends Game {
   handLimitSteps(): number;
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
-  /**
-   * The id of the control the keys' and the controller's focus stands on, on the screen that shows: an id of
-   * controls(), the one a Confirm would land on. Null where no control takes a press, and where the pointer was
-   * the last device (no ring is drawn). Reading it moves nothing: the focus is set at a picture and at a press only.
-   */
-  focus(): string | null;
 }
 
 const MS_PER_S = 1000;
@@ -147,8 +142,10 @@ export const createGame: CreateGame = (options): AppGame => {
     canvas.style.width = `${win.width * k}px`;
     canvas.style.height = `${win.height * k}px`;
     // The window's device pixels of one point go with the size: a floor the plan gives in points holds on every device (the scene's interface).
-    scene.resize(win.width, win.height, win.deviceScale);
     const lay = core.layout();
+    // The field's numbers take their two sizes by the window's family, which the app knows and the scene does not.
+    // The fourth argument of the scene's contract (src/contracts/level-scene.ts): absent, the scene draws by its own two sizes.
+    scene.resize(win.width, win.height, win.deviceScale, fieldNumbersPt(lay));
     const radius = touchStickRadiusPt() * lay.scale;
     stick.setReach(radius * win.deviceScale);
   }
@@ -243,8 +240,8 @@ export const createGame: CreateGame = (options): AppGame => {
     scene.root.visible = state !== null;
     if (state !== null) scene.draw(state, alpha);
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
-    const box = id === null ? null : composed!.controls.find((c) => c.id === id && c.enabled)?.drawn ?? null;
-    painter.show(composed, box, ring);
+    const on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
+    painter.show(composed, on?.drawn ?? null, ring, on?.over);
     stage.renderer.render(root);
   }
 
@@ -269,19 +266,27 @@ export const createGame: CreateGame = (options): AppGame => {
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause');
     if (read.active) { lastDevice = 'pad'; padSteered = true; }
-    if (lastDevice === 'pad') core.steer(riding ? read.steer.x : 0, riding ? read.steer.y : 0);
+    if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     for (const i of read.intents) intent(i);
   }
 
   function steerFromKeys(): void {
     if (lastDevice !== 'keys') return;
-    const s = ground() === 'ride' ? keys.steer() : { x: 0, y: 0 };
+    const s = steerOn(ground(), keys.steer());
+    core.steer(s.x, s.y);
+  }
+
+  /** The finger on the stick: its steer on the ride, none off it, as the keys and the controller. */
+  function steerFromTouch(): void {
+    if (lastDevice !== 'pointer' || stick.pointer === null) return;
+    const s = steerOn(ground(), stick.steer());
     core.steer(s.x, s.y);
   }
 
   function stepOnce(): void {
     pollPad();
     steerFromKeys();
+    steerFromTouch();
     core.step();
   }
 
@@ -289,7 +294,9 @@ export const createGame: CreateGame = (options): AppGame => {
     if (e.repeat) { e.preventDefault(); return; }
     lastDevice = 'keys';
     const g = ground();
-    const steers = g === 'ride' && keys.press(e.code);
+    // A steering key is held on every screen and sent only on the ride (steerFromKeys).
+    const held = keys.press(e.code);
+    const steers = g === 'ride' && held;
     const i = keyIntent(e.code, g, e.shiftKey);
     if (i !== null) intent(i);
     if (steers || i !== null) e.preventDefault();
@@ -334,8 +341,7 @@ export const createGame: CreateGame = (options): AppGame => {
     if (stick.pointer !== e.pointerId) return;
     const p = toCanvas(e);
     stick.move(p.x, p.y);
-    const s = stick.steer();
-    core.steer(s.x, s.y);
+    steerFromTouch();
   };
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
@@ -349,7 +355,13 @@ export const createGame: CreateGame = (options): AppGame => {
     stick.end();
     core.steer(0, 0);
   };
-  const onHide = (): void => { if (document.hidden && core.data.on('pause_on_focus_loss')) core.press({ type: 'background' }); };
+  /** The window lost the keyboard: no keyup will come for a key that is down, so no key is held any more. */
+  const onBlur = (): void => { keys.clear(); steerFromKeys(); };
+  const onHide = (): void => {
+    if (!document.hidden) return;
+    onBlur();
+    if (core.data.on('pause_on_focus_loss')) core.press({ type: 'background' });
+  };
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
   const onPadGone = (): void => { /* seen at the next step by pollPad */ };
 
@@ -362,6 +374,7 @@ export const createGame: CreateGame = (options): AppGame => {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
+      steerFromTouch();
       alpha = core.frame(frameS);
     } else pollPad();
     paint(alpha);
@@ -376,6 +389,7 @@ export const createGame: CreateGame = (options): AppGame => {
     await Promise.all([...pending]);
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('wheel', onWheel, { passive: false });
     window.addEventListener('pointermove', onPointerMove);
@@ -442,6 +456,7 @@ export const createGame: CreateGame = (options): AppGame => {
       cancelAnimationFrame(raf);
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('wheel', onWheel);
       window.removeEventListener('pointermove', onPointerMove);
