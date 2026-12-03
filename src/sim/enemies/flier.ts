@@ -25,6 +25,15 @@ function playOf(e: Enemy): Play {
 
 const headingOf = (e: Enemy): string => (tierOf(e) === 'elite' ? ECHO : DIVE);
 
+/**
+ * True while a Flier stands on the ground: from the tick its feet touch (l.443, the disk goes live) through
+ * its recovery at the mark (l.444, "until takeoff finishes"). Asked of a body this hand plays.
+ */
+export function landed(state: State, e: Enemy): boolean {
+  const k = keysOf(e);
+  return k.st === 'recover' || (k.st === 'strike' && state.clock.tick >= playOf(e).downAt);
+}
+
 /** The radius of a dive's ring: the tougher tier's for a regular (l.447), the second dive's for an elite's second (l.454). */
 export function ringRadius(state: State, ctx: Ctx, e: Enemy, nth: number): number {
   const heading = headingOf(e);

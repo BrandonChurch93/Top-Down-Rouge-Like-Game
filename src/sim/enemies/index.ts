@@ -12,11 +12,13 @@ import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDe
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
+import { burrower, underground } from './burrower';
 import { clipShare } from './clip';
 import type { BodyDef, CardDef } from './bodies';
 import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
+import { flier, landed } from './flier';
 import type { Gait, Hand, Host, SmallChild } from './frame';
 import { strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
@@ -109,6 +111,26 @@ function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
   return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
 }
 
+/**
+ * Contract 3, E7 (c) (ENEMIES-bosses.md l.502; ENEMIES-lords.md l.56): true while a boss or a lord holds the
+ * body back from a new tell (`Enemy.holdAttackUntil`); a card under way goes on.
+ */
+function heldBack(state: State, e: Enemy): boolean {
+  return e.holdAttackUntil !== undefined && state.clock.tick < e.holdAttackUntil;
+}
+
+/**
+ * Contract 3, E3 (ENEMIES-behaviours.md l.436, l.443, l.444, l.462): where the body is, for the scene and
+ * for whoever moves it, written once a tick after every body has thought. 'under' while a Burrower is under
+ * the soil; 'air' for a body that flies, but for a Flier from the tick its feet touch to its recovery's
+ * end; nothing, which reads as the ground, for every other.
+ */
+function setPose(state: State, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  if (hand === burrower && underground(e)) e.pose = 'under';
+  else if (def.flies && !(hand === flier && landed(state, e))) e.pose = 'air';
+  else delete e.pose;
+}
+
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
   return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
 }
@@ -130,6 +152,8 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
       ai.rallyUntil = 0;
       ai.rallyBy = -1;
       ai.rallyHit = 0;
+      // Contract 3, E5: the scene's pennant falls with the link.
+      delete e.rallyUntil;
     }
   }
 }
@@ -575,7 +599,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   }
 
   // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
-  if (grace && onScreen(state, e)) {
+  if (grace && onScreen(state, e) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
@@ -639,7 +663,7 @@ function hostOf(state: State, ctx: Ctx): Host {
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
     mayStart(e: Enemy): boolean {
-      if (!graceOver(state, ctx, e) || !onScreen(state, e)) return false;
+      if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
       if (!isElite(e)) return true;
       // PICK (BALANCE.md l.331, the WarningBudget of a land: "elite attacks in progress at once"): an elite
       // may start a card while fewer elites than the budget have one under way, whatever the cards.
@@ -664,6 +688,8 @@ function hostOf(state: State, ctx: Ctx): Host {
         if (o.owner !== 'enemies' || o.gone) continue;
         const ai = aiOf(o);
         ai.rallyUntil = until;
+        // Contract 3, E5: the same tick on the body itself, for the scene's pennant; the rule reads the bag.
+        o.rallyUntil = until;
         ai.rallyBy = by.id;
         ai.rallyHit = speedOnly ? 0 : 1;
       }
@@ -919,9 +945,11 @@ export const enemies: EnemiesModule = {
     // The crowd's push and the gap's hold never leave a ground body in a solid (BALANCE-feel.md l.326): each
     // is put straight out of any it stands in.
     for (const e of mine) {
-      const solids = solidsFor(state, bodyDef(ctx.data, e.body, e.form));
+      const def = bodyDef(ctx.data, e.body, e.form);
+      const solids = solidsFor(state, def);
       if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
       plainZeros(e);
+      setPose(state, e, def, handOf(e));
     }
   },
 
@@ -1002,7 +1030,9 @@ export const enemies: EnemiesModule = {
     const e = enemyById(state, hit.enemyId);
     if (!e || e.gone || !e.targetable) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
-    let amount = hit.amount;
+    // Contract 3, E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): the share a boss or a lord wrote
+    // on its helper stands before the guard's.
+    let amount = e.takenMult === undefined ? hit.amount : hit.amount * e.takenMult;
     const def = bodyDef(ctx.data, e.body, e.form);
     const ai = aiOf(e);
     // The Captain's guard (ENEMIES-elites.md l.35; ENEMIES-behaviours.md l.163): up while he moves, rallies
