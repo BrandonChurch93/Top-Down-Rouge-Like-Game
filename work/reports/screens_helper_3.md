@@ -2,6 +2,52 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## LINE BREAKS, STEP 2: AFTER THE CALL (Dec 3, 2026, 1:08 PM MT)
+
+WHO CUT THE CALL: the screens agent (G), in his compose.ts, on agent/screens 86bd35c99 (his mail of 12:57 PM MT).
+The seam changed once on the way, his pick (12:48 PM MT), because about 30 test files hold a word's `text` equal
+to the words given: `text` stays the words as given, always; the lines ride beside it as `told?: readonly
+string[]` (the breaker's list, absent where it gives null). The painter (`layingOf` in src/ui/paint.ts) draws
+`told.join('\n')` unwrapped where `told` is there, else wraps `text` as before. A word with a code mark is not told.
+
+MEASURED on 77eebbac5 (code; holds agent/screens 86bd35c99 and origin/main 470a8a74), the same two commands as
+step 1 (`node tests/ui/breaks/page-lines.mjs`, then `tests/ui/breaks/record-lines.py` without `--fixture`):
+- files 3,129; words drawn by the page 56,794; on two lines or more by either 3,758.
+- BREAK OTHERWISE: 3 (before the call: 1,156 on 36 screens). The three are the words beside an icon, which the
+  breaker does not tell (the record's tool does not know that room): resume_panel 2 (upright phone), teach_captions
+  1 (sideways phone, 150%). Each has the same count of lines as the record, broken at another word. UNKNOWN which
+  is right: the record's proof of resume_panel draws no icon there.
+- words drawn with their lines told: 25,852.
+- told and wider than the room on the canvas: 18 (15 by the canvas's width alone). Each is one line, over by less
+  than a pixel of the window before its trailing letter spacing (the most: buy_confirm's title, 969.68 px in 969
+  px, with 0.72 px of spacing); the painter draws such a word smaller by its old rule, here by at most 0.15%.
+  NOT CURED, no tolerance built: a rule for it would be a PICK and is not asked.
+
+SEEN (stills by `node tests/ui/stills/screens3.mjs buy_confirm resume_panel abandon_confirm`, 234 made):
+- abandon_confirm, upright phone, beside the proof research/round7/compose/gallery/abandon_confirm/
+  abandon_upright_phone.webp: "You keep 266 gold. / No survival or clear bonuses.", as the proof.
+- buy_confirm, upright phone: the title "BUY TOURNEY CHAMPION?" on one line; "Bought once. / Charges reset for
+  each new run."; "You can refund this in Upgrades / at any time.": each as the fixture's row.
+Not looked at: the other 33 screens, the iPad and the sideways phone.
+
+THE COST (G's ask of 12:48 PM MT): MEASURED on the fixture's 1,434 rows, each new to the breaker: 572 ms before,
+284 to 335 ms after (about 0.2 ms a word); a row asked again: 2 to 8 microseconds. The cut: a line's measure in
+em is kept by the face (own-words.ts `lineEm`: the same words are measured at every size and room), and the
+answers kept are 16,384 (were 4,096). Same answers: the fixture's test holds every row.
+
+MEASURED on 77eebbac5 (1:04 to 1:07 PM MT): quick list 134 files; 1,504 tests: 1,502 passed, 0 failed, 2
+skipped; tsc 0; build 0 (3,234 files, 82,584,894 bytes); hostcheck PASS. No whole npm test run by me.
+On 62463c9bf (handed to G before the call) the quick list had 2 failed of 1,486, both tests/ui/piece.test.ts
+timed out at 5,000 ms under load, passed alone; G gave those walks 60 s of patience in 86bd35c99.
+
+OPEN:
+- QUESTION, my pick: `src/ui/line-break-rules.json` (the record's 13 little words and its one sentence key) is
+  made from the record by `record-lines.py --fixture`, not typed; it belongs in src/data, made by the data's
+  maker. Until then it stays where it is.
+- LINE_HEIGHT stands in both own-words.ts and compose.ts (G's and mine agree; one should read the other).
+- Letter spacing: drawn by the canvas's `letterSpacing`; not compared pixel for pixel with the proof's CSS.
+- `hl` words' colour is not drawn by the painter.
+
 ## LINE BREAKS, STEP 2: THE PORT (Dec 3, 2026, 12:48 PM MT)
 
 The lead's ruling of 12:14 PM MT, step 2: "YES, yours, in a new file of your own, src/ui/line-break.ts. The

@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -31,7 +31,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -480,6 +480,115 @@ try {
       `devices: a controller that comes back with A held and the stick leaning: held, not fresh, until at rest: ${JSON.stringify({ gone, back, pressed })}`);
     say(faults.length === 0, `devices: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+  }
+  // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
+  // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
+  // are no press when Defeat opens, and a press made in the moment is none; each device's next fresh press is one.
+  // The rider is struck by the check's own hand (his health gone, no revive left), as the tests strike him.
+  if (only === null || only === 'fresh') {
+    const name = windows[0][0];
+    let retryAt = null;
+    /** A driven page on a ride, a step past its first HUD. */
+    const ridingPage = async () => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      await run(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        const limit = g.handLimitSteps();
+        for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
+        g.advance(1);
+        await g.draw();
+      });
+      /** The lethal step; `into` true goes on to the step Defeat opens in, false stops a step into the moment. */
+      const fall = (into) => run(async (into) => {
+        const g = window.game;
+        const s = g.state();
+        s.rider.reviveLeft = 0;
+        s.rider.hp = 0;
+        g.advance(2);
+        const limit = g.handLimitSteps();
+        for (let n = 0; into && g.screen().id !== 'defeat' && n < limit; n++) g.advance(1);
+        await g.draw();
+        return { screen: g.screen().id, route: g.state()?.run.end?.route ?? null };
+      }, into);
+      const looks = (steps) => run(async (steps) => { const g = window.game; if (steps > 0) g.advance(steps); await g.draw(); return g.screen().id; }, steps);
+      /** Retry's middle on Defeat, in the page's own px. */
+      const retry = () => run(() => {
+        const c = document.getElementById('stage');
+        const k = window.game.controls().find((b) => b.id === 'run.result.retry' && b.enabled);
+        if (!k) return null;
+        const r = c.getBoundingClientRect();
+        return { x: r.left + r.width * (k.x + k.width / 2) / c.width, y: r.top + r.height * (k.y + k.height / 2) / c.height };
+      });
+      return { context, page, faults, run, fall, looks, retry };
+    };
+    const padIs = (run, a) => run((a) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: a && i === 0 })) }; }, a);
+
+    // The controller: A held on the ride, through the moment, on Defeat; then let go and pressed.
+    {
+      const p = await ridingPage();
+      await padIs(p.run, true);
+      await p.looks(2);
+      const fell = await p.fall(true);
+      const held = await p.looks(3);
+      retryAt = await p.retry();
+      await padIs(p.run, false);
+      const rest = await p.looks(1);
+      await padIs(p.run, true);
+      const fresh = await p.looks(1);
+      say(fell.route === 'death' && fell.screen === 'defeat' && held === 'defeat' && rest === 'defeat' && fresh !== 'defeat' && retryAt !== null && p.faults.length === 0,
+        `defeat: the controller's A held from the ride through the death moment is no press on Defeat; let go and pressed it is one: ${JSON.stringify({ fell, held, rest, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
+    // The keys: Enter held (the browser repeats it), and Space and a click on Retry's place pressed in the moment.
+    {
+      const p = await ridingPage();
+      await p.page.keyboard.down('Enter');
+      const moment = await p.fall(false);
+      await p.page.keyboard.press('Space');
+      if (retryAt !== null) await p.page.mouse.click(retryAt.x, retryAt.y);
+      const inMoment = await p.looks(0);
+      const opened = await p.run(async () => { const g = window.game; const limit = g.handLimitSteps(); for (let n = 0; g.screen().id !== 'defeat' && n < limit; n++) g.advance(1); await g.draw(); return g.screen().id; });
+      // The key is down still: every further keydown of it is the browser's repeat.
+      for (let n = 0; n < 3; n++) await p.page.keyboard.down('Enter');
+      const repeated = await p.looks(1);
+      await p.page.keyboard.up('Enter');
+      const lifted = await p.looks(1);
+      await p.page.keyboard.down('Enter');
+      await p.page.keyboard.up('Enter');
+      const fresh = await p.looks(1);
+      say(moment.route === 'death' && moment.screen !== 'defeat' && inMoment === moment.screen && opened === 'defeat' && repeated === 'defeat' && lifted === 'defeat' && fresh !== 'defeat' && p.faults.length === 0,
+        `defeat: Enter held from the ride (its repeats), and Space and a click on Retry's place in the moment, are no press; Enter let go and pressed is one: ${JSON.stringify({ moment, inMoment, opened, repeated, lifted, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
+    // The thumb: a finger down on the ride where Retry will stand (the stick's zone), held through the moment, lifted on Defeat; then a tap.
+    {
+      const p = await ridingPage();
+      const at = retryAt ?? { x: 0, y: 0 };
+      const touch = await p.context.newCDPSession(p.page);
+      const finger = (type) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(at.x), y: Math.round(at.y) }] });
+      await finger('touchStart');
+      await p.looks(2);
+      const fell = await p.fall(true);
+      const held = await p.looks(2);
+      await finger('touchEnd');
+      const lifted = await p.looks(2);
+      await finger('touchStart');
+      await finger('touchEnd');
+      const fresh = await p.looks(1);
+      say(retryAt !== null && fell.screen === 'defeat' && held === 'defeat' && lifted === 'defeat' && fresh !== 'defeat' && p.faults.length === 0,
+        `defeat: a thumb held on the ride where Retry will stand, through the moment, and lifted on Defeat is no press; a tap there is one: ${JSON.stringify({ fell, held, lifted, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
   }
 } finally {
   await browser.close();

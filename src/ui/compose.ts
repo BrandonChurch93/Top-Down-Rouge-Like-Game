@@ -103,6 +103,11 @@ export interface ComposeOptions {
    * fill lies in its track. The rect as given where the kit has no picture of the part or the picture has no well.
    */
   well?(piece: Piece, rect: Rect): Rect;
+  /**
+   * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
+   * drawn dead and takes no press, as one its binder turned off.
+   */
+  shut?(id: string): boolean;
 }
 
 const HEX = 16;
@@ -427,6 +432,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
   let cards = 0;
+  /** The controls the app refuses (ComposeOptions.shut): each is drawn and taken as one its binder turned off. */
+  const shutEls = new Set<LayoutElement>();
+  const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
@@ -463,7 +471,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
     // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
     // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
-    const state = el.off === true ? DEAD_STATE : el.state;
+    // A control the app refuses is dead as well. A stepper is pressed by its two arrows: dead where either is refused.
+    if (options.shut !== undefined && el.off !== true && el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
+      const id = controlId(el, cards);
+      if (el.role === 'stepper' ? STEPPER_ENDS.some((end) => options.shut!(`${id}:${end}`)) : options.shut(id)) shutEls.add(el);
+    }
+    const state = isOff(el) ? DEAD_STATE : el.state;
     const labelled = el.as_label === true && above.ink !== null;
     const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
@@ -481,7 +494,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const ink = off ? deadInk(state) : labelled ? above.ink : null;
       // The treatment that ink is the colour of, by its name: the dead label's own, or the one a dead control hands its label.
       const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
-      const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
+      const part = isOff(el) && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
       // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
       // STATES OF THE STYLES; styles.json `states`), so the picture is told whole and is not dimmed twice.
@@ -587,7 +600,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     const foundFrom = found.length;
     const dim = state !== undefined && DIM_STATES.includes(state);
     const dead = dim ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: el.off === true, piece: own });
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -636,7 +649,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
   // Out of sight in a list that moves, a control waits and is live; cut by a box that never moves, it is none.
-  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && !isOff(f.el) && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const reached = found.map((f, i) => live[i]! && !f.cut);
   const hits = hitRects(lay, found.filter((_, i) => reached[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;

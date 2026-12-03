@@ -122,15 +122,15 @@ export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign
 /** How a word's lines are made and its letters spaced. */
 export interface Laying { /** The page breaks the lines itself, at the room's width. */ wrap: boolean; /** The word may stand on more lines than one. */ many: boolean; /** Between the letters, in px of the word's size (0: none). */ spacing: number; /** The string the canvas draws: the word's lines with a line end between them where they are told, else its text. */ drawn: string }
 /**
- * A word whose lines are told (`told`: the record's lines of it, src/ui/line-break.ts, as a list; or true, the
- * line ends in its text being its lines) is not wrapped by the page: the canvas would break it by its own
- * measure, at other places. Its `text` stays the words as given; the lines are drawn. Its letter spacing is its
- * `tracking`, in em of its size (styles.json `tracking_em`, compose.py l.944 `letter-spacing`).
+ * A word whose lines are told (`told`: the record's lines of it, src/ui/line-break.ts, by the composer) is not
+ * wrapped by the page: the canvas would break it by its own measure, at other places. Its `text` stays the words
+ * as given; the lines are drawn, a line end between them. Its letter spacing is its `tracking`, in em of its
+ * size (styles.json `tracking_em`, compose.py l.944 `letter-spacing`).
  */
-export function layingOf(item: { text: string; lines: number; sizePx: number; told?: true | readonly string[]; tracking?: number }): Laying {
+export function layingOf(item: { text: string; lines: number; sizePx: number; told?: readonly string[]; tracking?: number }): Laying {
   const many = item.lines > 1;
   const told = item.told;
-  return { wrap: many && told === undefined, many, spacing: (item.tracking ?? 0) * item.sizePx, drawn: told !== undefined && told !== true ? told.join('\n') : item.text };
+  return { wrap: many && told === undefined, many, spacing: (item.tracking ?? 0) * item.sizePx, drawn: told !== undefined ? told.join('\n') : item.text };
 }
 
 /** A shadow of the styles as the canvas casts one: its lengths times `unit` (the word's size for em, the layout's unit for its px), its reach and the way it falls. */
