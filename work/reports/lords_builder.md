@@ -25,6 +25,9 @@ l.42)". The card is L2's (lands 5 to 8); L2 asked two places of the frame at 3:4
   again; in a break; an older save). Five faults by hand, each caught: the read in lordDamage out (4 fail), the
   read in lordView out (4), the drop at the next tell out (1), the drop at lordRest out (1), `shield` writing
   `targetable` in a break (1).
+- 74798b59, the whole run, MEASURED 3:57 to 4:04 AM MT in a fresh worktree: npm test exit 0, 250 files passed,
+  1 skipped; 3,379 passed, 0 failed, 43 skipped; build exit 0 (702 files, 14,877,482 bytes). Its five changed
+  files laid over trial/t24 2a4755c1 (read only): tests/sim/boss/lords 32 files, 428 passed, 0 failed; tsc 0.
 - e5b3d1f9, the whole run, MEASURED 3:49 to 3:57 AM MT in a fresh worktree: npm test exit 0, 249 files passed,
   1 skipped; 3,371 passed, 0 failed, 43 skipped; build exit 0 (702 files, 14,877,482 bytes).
 
