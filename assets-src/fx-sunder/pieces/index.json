@@ -1,0 +1,37 @@
+{
+  "sheet": "original/t1_sunder.png",
+  "sha256": "e7e84017108e5d76131963755c81ef40888604558721e81c1b0737ec29171bde",
+  "canvas": 1024,
+  "burstBox": [
+    243,
+    249,
+    1005,
+    992
+  ],
+  "heart": [
+    627.1,
+    617.6
+  ],
+  "rimMiddle": [
+    625.0803490573804,
+    615.0671359183337
+  ],
+  "rimPainted": [
+    343.8,
+    334.8
+  ],
+  "rimShareLit": 0.951,
+  "rimPx": 330,
+  "rimOnCanvas": 330,
+  "reachPx": 369,
+  "pieces": {
+    "burst": {
+      "paintBox": [
+        145,
+        151,
+        876,
+        883
+      ]
+    }
+  }
+}

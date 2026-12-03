@@ -10,7 +10,7 @@ import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
-import type { Hand, Host } from './frame';
+import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { cardOf, classOf, marked, num, tierNum, tougher } from './reads';
 
@@ -75,6 +75,7 @@ function layBirth(state: State, ctx: Ctx, p: Vec, r: number, brood: number, body
   return addHazard(state, {
     ownerId: brood, owner: 'enemies', attack: SPLIT.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
     shape: { kind: 'circle', x: p.x, y: p.y, r }, liveAt: end, endAt: end, once: true, raw: 0,
+    effect: 'none',
     own: { hand: BIRTH, stays: true, effect: 'none', brood, body, born: false },
   });
 }
@@ -104,8 +105,7 @@ export function broodPlaces(state: State, ctx: Ctx, corpse: Vec, first: number, 
 }
 
 /** The box of a snap in front of a body (l.321, l.332): PICK (the contract's Shape holds no rectangle before CONTRACT 3's `box`): the capsule that lies in it, from the body's centre along its locked bearing. */
-function boxOf(e: Enemy, heading: string): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
-  const k = keysOf(e);
+function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf(e)): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
   const r = num(heading, 'boxWidth_L') / 2;
   const len = num(heading, 'boxLength_L');
   return { kind: 'capsule', x0: e.pos.x + k.dx * r, y0: e.pos.y + k.dy * r, x1: e.pos.x + k.dx * (len - r), y1: e.pos.y + k.dy * (len - r), r };
@@ -198,8 +198,14 @@ export const splitter: Hand = {
     if (tick < k.cds[0]! || dist(e.pos, state.rider.pos) > num(heading, 'range_L')) return 'free';
     if (inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    if (!takePlace(host, e)) return 'free';
-    lock(e, bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy }));
+    const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+    // Keep a way out (l.39): the box where it would be locked, from the tell's end through the strike.
+    const laid = (): Laid[] => {
+      const from = tick + ctx.ticks(num(heading, 'tell_s'));
+      return [{ shape: boxOf(e, heading, { dx: aim.x, dy: aim.y }), from, to: from + ctx.ticks(num(heading, 'strike_s')) }];
+    };
+    if (!takePlace(host, e, laid)) return 'free';
+    lock(e, aim);
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
     k.hz = -1;
@@ -240,6 +246,7 @@ export const splitter: Hand = {
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: BROOD.split(',')[0]!.trim(), class: classOf(SNAP), phase: 'tell',
       shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: 0 }, liveAt: end, endAt: end, once: true, raw: 0,
+      effect: 'none',
       own: { hand: SEED, stays: true, effect: 'none', brood: e.id, body: e.body, born: false, first, count },
     });
   },

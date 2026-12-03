@@ -1,0 +1,35 @@
+{
+  "part": "fx-horn",
+  "pack": "common",
+  "size": {
+    "px": 440,
+    "setting": "w_horn_length_L_evolved"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "gust-60",
+      "file": "pieces/gust-60.png",
+      "from": "original/t1_horn.png"
+    },
+    {
+      "name": "after-60",
+      "file": "pieces/after-60.png",
+      "from": "original/t1_horn.png"
+    },
+    {
+      "name": "gust-80",
+      "file": "pieces/gust-80.png",
+      "from": "original/t1_horn.png"
+    },
+    {
+      "name": "after-80",
+      "file": "pieces/after-80.png",
+      "from": "original/t1_horn.png"
+    }
+  ]
+}

@@ -115,8 +115,8 @@ try {
         ['leave_prompt', async (g) => { g.pressControl('run.pause.leave'); g.advance(2); }],
         ['end_run_confirm', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
         ['defeat', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
-        // Retry, then the field as it stands a while in (the scene of the level under the HUD).
-        ['field', async (g) => { g.pressControl('run.result.retry'); for (let s = 0; s < 20 && g.screen().id !== 'level_up'; s++) g.advance(60); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(2); } g.advance(600); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(30); } }],
+        // Retry (the same level's Loadout, then RIDE OUT), then the field as it stands a while in (the scene of the level under the HUD).
+        ['field', async (g) => { g.pressControl('run.result.retry'); if (g.screen().id === 'loadout') g.pressControl('menu.loadout.ride_out'); for (let s = 0; s < 20 && g.screen().id !== 'level_up'; s++) g.advance(60); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(2); } g.advance(600); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(30); } }],
         // The same run ridden to its end by this check's plain hand (it picks the first card and does not steer): the results of the route it ends by.
         ['results', async (g) => {
           const ended = () => g.screen().id === 'victory' || g.screen().id === 'defeat';
