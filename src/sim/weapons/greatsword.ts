@@ -4,7 +4,7 @@
 // a third cut, a full circle, a hit of its own. Every cut that lands adds Bleed. Area scales the radius, not
 // the arc; a crit rolls for each cut on each foe.
 import type { Json } from '../contract/index';
-import { DEG, LEFT, TURN, addBleed, animScale, cycle, facingAngle, foes, hit, inSector, inWindow, num, ownList, ownNumber, periodS, row, rowFlag } from './frame';
+import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
@@ -55,6 +55,7 @@ function tick(f: Fire): void {
     const lo = isCircle ? facing : left ? facing - over : facing - arc + over;
     const hi = isCircle ? facing + TURN : left ? facing + arc - over : facing + over;
     const taken = isCircle ? round : side;
+    strikeProps(f, (b) => inSector(b, at.x, at.y, radius, lo, hi));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
       taken.push(e.id);

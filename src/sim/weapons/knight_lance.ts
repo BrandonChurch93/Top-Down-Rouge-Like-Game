@@ -5,7 +5,7 @@
 // in a burst. Area scales the lanes' length and width, not Sunderlance's line.
 import { stepSeconds } from '../contract/index';
 import type { Json } from '../contract/index';
-import { DEG, animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, row, rowFlag, rowHas, wrap } from './frame';
+import { animScale, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps, wrap } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -63,6 +63,7 @@ function tick(f: Fire): void {
   const endX = r.pos.x + r.facing * length;
   const taken = ownList<number>(f.own, 'hitIds');
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
+  strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));
   if (couched) {
     // PICK (WPN l.208): "past 4.5 L" is written in prose; the far part starts at the last rank's couched reach,
     // which is that length (w_lance_couch_length_L).
@@ -77,6 +78,7 @@ function tick(f: Fire): void {
       // thrust's hit span opens, and carries no Smite (the named bonus is on couched hits).
       f.own['burst'] = true;
       const radius = sized(f, row(f, 'burst_radius_L'));
+      strikeProps(f, (b) => inCircle(b, endX, r.pos.y, radius));
       for (const e of foes(f.state)) {
         if (inCircle(e, endX, r.pos.y, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share') });
       }
