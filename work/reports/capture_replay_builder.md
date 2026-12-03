@@ -1,5 +1,46 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED (the judged list: the printed table and the views' setter), written Dec 3, 2026, 2:01 AM MT (sandbox clock, TZ=America/Boise date)
+
+Order: the lead's mail of Dec 3, 1:30 AM MT (BUILD-19, answer 3). Head when written: 59846d0 (merge of main 3da2954); the rev that holds this report is in the mail. Proofs lie in out/work/ (ignored): out/work/view/, out/work/judged-trial/.
+
+### What it holds, a line a thing
+1. THE PRINTED TABLE. `npm run view -- --list` (tools/view.mjs, tools/lib/judged-list.mjs) prints the table of kit/07-QUALITY-BAR.md l.99 on from `units.<id>.views` of config/showcase.json, a row a view: unit, still 1 to 4 or clip, the plain words (`shows`), seed, level, second, window (its plain name, its size, its key), the replay's path; a view with no value reads `not set: waits on <owner>`; a view whose replay the rules outgrew reads `OUTGROWN, to be recorded again`. The table goes to stdout, the count line to stderr, both are kept as out/work/view/judged-list.md and .json. Exit 1 only when a view that has values has a missing, outgrown or uncommitted replay.
+2. WHO A VIEW WAITS ON. Every one of the 70 views of the 14 units now holds `waitsOn` in the config (the owners of work/PHASE-2-MAP.md 3.1); the setter takes the word out when it sets the view. The film's 5 views are null and give no row: named under the table as set by the film addendum.
+3. THE SETTER, `node tools/judged.mjs --set <unit>[,<unit>] [--trial <dir>] [--seed N] [--tries N]` and `--check`. For each window a unit's views name, a rider of bots/ rides the level in THAT window (its camera rectangle and cap row), the ride is played again from its file, and each view's moment is found by a named rule; it writes the replays into `judged/`, a line a replay into `judged/README.md`, and the views into the config, with a `viewsNote` that says when it was set and whether it was recorded again. A ride that lacks a view is not kept: the next seed is ridden and the README names the seed passed over. A replay no view names any longer is taken out of the folder. `--trial` writes nothing of the repo. `--check` finds every set view again in its replay, no ride.
+4. THE RULES OF THE MOMENTS (tools/lib/judged-find.mjs), so that a recording made again gives the same view by the same words: densestCrowd (the most enemies in the view while the world moves), lastBossMarks and firstBossMarks (in that fight, the most of the boss's marks lying as a warning), firstHand, crowdedHand (the hand over the most enemies, at its last picture), chestOpening (the middle of the first chest's reveal), chestSummary, results (the ride's last step), opening (step 0). The first step where several are equal.
+5. THE RIDE IN A WINDOW (tools/lib/judged-ride.mjs): `windowStart` gives the view by `viewOf(aspect, data, hudTopShare(layout, text size of a new save))` and the cap row by the layout's family, as src/app/core.ts does; `recordRide` imports the riders' start, mind and one run from bots/ as they are.
+6. THE PLAN OF THE TWO UNITS (tools/judged.mjs, PLAN): both on the data's first level, rider `none` (a new save), seed = `seed` of the config. sample: still1 densestCrowd, still2 lastBossMarks, still3 crowdedHand, still4 chestOpening, clip from step 0, 20 s. game: still1 the screen the built page opens on (read from the page: a `screen` and `moment` still), still2 firstHand, still3 firstBossMarks, still4 results, clip from step 0, 120 s.
+
+### MEASURED on this machine (4 cores, software drawing)
+- On 59846d0 (merge of main 3da2954): npm test 174 files passed, 2300 tests passed, 0 failed, 33 skipped; tsc --noEmit clean; npm run build 698 files, 13,674,757 bytes, 0 paths not relative, 0 outside addresses. The new test files: tests/capture/judged-list.test.ts 9, judged-find.test.ts 17, judged-set.test.ts 15.
+- `npm run view -- --list` on 59846d0: exit 0, `Judged list: 0 of 70 views set (14 units, 0 whole)`; 70 rows, each `not set: waits on ...`; `film`: 5 views, set by the film addendum. `node tools/check-config.mjs`: valid.
+- A TRIAL of the setter, nothing of the repo written, `node tools/judged.mjs --set sample,game --trial out/work/judged-trial`, 1:44 AM MT on e6dff9f, data c6ca5081…: exit 0, 2 units from 3 rides (seed 20261202, LA1.1, rider none), 2 m 14 s. phoneUpright: death at step 44,225 (737.1 s), 105 checkpoints equal from its file, cap row phone, view 12.225 by 26.503. wide: clear at step 45,832, 110 checkpoints, cap row computer, view 24 by 13.5. ipad: clear at step 46,036, 118 checkpoints, cap row ipad, view 20.785 by 15.588. Run again for `game` alone at 1:51 AM MT: the same three rides to the step, the same seconds.
+- The moments found in that trial: sample still1 second 660.2 (137 enemies in the view); still2 second 707.517 (the last boss, fight 2, 1 mark on the ground, the most of the fight); still3 second 662.183 (hand 14 of 16, over 129 enemies); still4 second 404.383 (the middle of the first chest's reveal); clip second 0. game still1 the screen title/first_ride; still2 second 9.617 (the first hand); still3 second 308.083 (the first boss, 1 mark); still4 second 767.267 (the end, a clear); clip second 0.
+- The stills drawn from the trial, `node tools/views.mjs <unit> --views out/work/judged-trial/<unit>.json --only still1,still2,still3,still4`, 1:46 AM and 1:48 AM MT: sample 4 of 4, game 4 of 4, each "the state equal to the rules played headless to that step"; the page named hud/hud_wave, boss_bar/bar_giant, level_up/hand_standard, chest/chest_lands, title/first_ride, level_up/hand_standard, boss_bar/bar_giant, victory/victory_unopened_chests. Seen by eye, all eight at reduced size: the crowd, the ogre with one long mark and its ring, the hand over the field, TREASURE with Skip, the Title with RIDE, the first hand of three new cards, the first boss, VICTORY with the gold list. The two clips were NOT drawn in this trial.
+- The start of the page's own first Ride against `windowStart`, out/work/capture-p2/scratch/page-start.mjs, 1:49 AM MT, built page of e6dff9f: in wide, ipad and phoneUpright the page's `start.view` (w, h, hudTop) and cap row are equal to mine to the last digit; the page's seed is 20261202 and its level LA1.1. In wide the page's whole start against the rider's: equal in every field but `options`, which the page gives ({reduceMotion:false, quickChests:false}) and the rider's start leaves out.
+- The judged replays are 280,799, 287,328 and 298,269 bytes (866,396 in all for the three windows of one level).
+
+### STATED, not measured
+- Nothing is set in the config: the order sets `sample` and `game` after T21 LANDED's ride. The trial above is on today's data; the real seconds will differ.
+- phoneSideways is ridden by no view of the two units; `tools/judged.mjs` rides whichever windows a unit's views name.
+- The page uses config.hashes.config as the build's name, so a rider's replay meets its checkpoints in the page by the state held against the headless play, not by the file's own hashes (the finding of CAPTURE P2; mended with T21's startRun).
+
+### PICKS (38 in 12 files of mine; 3 new)
+- tools/lib/judged-list.mjs: the owner a view waits on is the view's own `waitsOn` word in the config.
+- tools/lib/judged-find.mjs: each rule is the plainest reading of the table's words, the first such step where several are equal (kit/07 l.99 to l.108; l.97 leaves the second to the Builder).
+- tools/judged.mjs: the plan of item 6: rider none, the first level, the config's seed, a null window takes the window of the unit's first still, clips of 20 s and 120 s.
+
+### NOT DONE
+- 0 of 70 set. The film's row waits for the film addendum.
+- No test rides a level (three rides are about 2 minutes): the setter's ride is proven by the trial above, its parts by the tests.
+- `judged/` is not yet read by M4's proof (`committedReplays` of tools/lib/replay-run.mjs reads replays/ alone): to be widened when the first replays are committed.
+
+### QUESTIONS, each with my pick
+1. src/core/config.mjs l.138 to l.142 holds a view's `level` as a path of the repo. MEASURED on a trial config: `units.sample.views.still1.level names "LA1.1", which does not exist`, so check-config and the build's check fail on the first view of a run that is set. My pick: one line of the file's owner, `level` out of that path check (or held against the data's level ids). Until then I cannot commit a set view without breaking the build.
+2. The folder of the judged replays. My pick: a new top folder `judged/` with `judged/README.md`, both written by my command alone. replays/ is H's: tests/bots/replays.test.ts holds it to "nothing but replays and their README", and H's `--record replays` would ride again in the wide window any file there.
+3. The length of the clips: 20 s (sample), 120 s (game). The game's still 2 and both clips in the upright phone (the window of the unit's first still).
+
 ## CAPTURE P2 (I1: the walk, the three speeds, the views), written Dec 3, 2026, 1:24 AM MT (sandbox clock, TZ=America/Boise date)
 
 Head when written: 79d5b9d (merge of main b9888f8); the rev that holds this report is in the mail. Proofs lie in out/work/ (ignored): out/work/walk/, out/work/capture-p2/.
