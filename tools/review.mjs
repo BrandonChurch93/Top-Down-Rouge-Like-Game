@@ -11,6 +11,9 @@
 //
 //   npm run review                 builds the page and takes its two stills (390x844, 1920x1080)
 //   npm run review -- --no-stills  builds the page only
+//
+// It needs references/kit/parts/ and references/approved/ in the clone (review/README.md). In a
+// clone without them it stops with one line that names the git sparse-checkout line, and writes nothing.
 import { createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -21,8 +24,8 @@ import { imageSize, walk } from './hostcheck.mjs';
 import { section } from './status-lib.mjs';
 import { openScaler } from './status-pictures.mjs';
 import {
-  SECTION_ORDER, fillTemplate, filmsSection, fitBox, fontCss, href, kitRule, markdownTable, navHtml, picturesOfUnit, playSection,
-  reviewStates, reviewsSection, ridersSection, sectionsHtml, sliceOf, slug, standInsSection, statusSection, unitsSection, viewOfFile, withoutAddresses,
+  KIT_MEASURES, KIT_PARTS, SECTION_ORDER, fillTemplate, filmsSection, fitBox, foldersNotHeld, fontCss, href, kitRule, markdownTable, navHtml, neededFolders,
+  picturesOfUnit, playSection, refusal, reviewStates, reviewsSection, ridersSection, sectionsHtml, sliceOf, slug, standInsSection, statusSection, unitsSection, viewOfFile, withoutAddresses,
 } from './review-lib.mjs';
 
 const say = (s) => console.log(`review: ${s}`);
@@ -61,6 +64,14 @@ const FAMILY = { display: 'Vollkorn', text: 'Noto Sans' };
 async function main() {
   const a = args();
   const cfg = config();
+  // Before anything is removed or written: does this clone hold what the page is built from?
+  // The agents' common sparse clone leaves references/ out but for one file.
+  const notHeld = foldersNotHeld(neededFolders(cfg), (f) => existsSync(at(f)));
+  if (notHeld.length) {
+    const git = (key) => spawnSync('git', ['config', '--get', key], { cwd: at('.'), encoding: 'utf8' }).stdout?.trim() === 'true';
+    console.error(`review: ${refusal(notHeld, { sparse: git('core.sparseCheckout'), cone: git('core.sparseCheckoutCone') })}`);
+    process.exit(1);
+  }
   const work = at(cfg.paths.work, 'review');
   const site = join(work, 'site');
   rmSync(site, { recursive: true, force: true });
@@ -87,11 +98,11 @@ async function main() {
 
   // The kit.
   const styles = JSON.parse(readFileSync(at('src/data/ui/styles.json'), 'utf8'));
-  const measured = JSON.parse(readFileSync(at('references/kit/parts/kit_parts_measured.json'), 'utf8')).parts;
+  const measured = JSON.parse(readFileSync(at(KIT_MEASURES), 'utf8')).parts;
   const kitFile = async (part, piece, opaque = false) => {
     const m = measured[part]?.[piece];
     if (!m) throw new Error(`the kit has no measure for ${part}, ${piece}`);
-    const bytes = readFileSync(at('references/kit/parts', m.file));
+    const bytes = readFileSync(at(KIT_PARTS, m.file));
     const size = imageSize(bytes);
     const out = await scaler.scale(bytes, size.type, Math.round(size.width * KIT_COPY), Math.round(size.height * KIT_COPY), 'webp', opaque ? 0.7 : 0.9);
     put(`kit/${m.file}`, out);

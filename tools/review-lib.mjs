@@ -22,6 +22,59 @@ export function slug(s) {
   return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+/** The folder of the kit pieces and the file of their measures. */
+export const KIT_PARTS = 'references/kit/parts';
+export const KIT_MEASURES = `${KIT_PARTS}/kit_parts_measured.json`;
+
+/**
+ * The folders of the repo the page is built from that a sparse clone may leave out, each with the
+ * files the page wants from it: the kit pieces, and the approved pictures and contact sheets that
+ * the config names. (The typefaces are read from git itself, so they need no folder.)
+ * @param {{ keys?: { file?: string }[], paths?: { contactSheet?: string[] } }} cfg
+ * @returns {{ folder: string, files: string[] }[]}
+ */
+export function neededFolders(cfg) {
+  const by = new Map();
+  const add = (file) => {
+    const folder = String(file).split('/').slice(0, -1).join('/');
+    by.set(folder, [...(by.get(folder) ?? []), String(file)]);
+  };
+  add(KIT_MEASURES);
+  for (const k of cfg.keys ?? []) if (k.file) add(k.file);
+  for (const f of cfg.paths?.contactSheet ?? []) add(f);
+  return [...by].map(([folder, files]) => ({ folder, files }));
+}
+
+/**
+ * The needed folders this clone does not hold: those of which not one wanted file is there.
+ * (One file missing from a folder that is held is a note on the page, not a stop.)
+ * @param {{ folder: string, files: string[] }[]} needs @param {(file: string) => boolean} exists
+ */
+export function foldersNotHeld(needs, exists) {
+  return needs.filter((n) => !n.files.some((f) => exists(f))).map((n) => n.folder);
+}
+
+/**
+ * The exact line that adds folders to a sparse checkout: plain folder names in cone mode, else
+ * patterns anchored at the top of the repo.
+ * @param {string[]} folders @param {boolean} cone
+ */
+export function sparseLine(folders, cone) {
+  return `git sparse-checkout add ${folders.map((f) => (cone ? f : `'/${f}/'`)).join(' ')}`;
+}
+
+/**
+ * The one line the command stops with in a clone that does not hold what the page is built from.
+ * @param {string[]} folders @param {{ sparse: boolean, cone: boolean }} checkout
+ */
+export function refusal(folders, checkout) {
+  const named = folders.map((f) => `${f}/`).join(' and ');
+  const mend = checkout.sparse
+    ? `The sparse checkout must hold ${folders.length === 1 ? 'it' : 'them'}: ${sparseLine(folders, checkout.cone)}`
+    : `This clone is not sparse, so ${folders.length === 1 ? 'it is' : 'they are'} missing from the working tree: git checkout -- ${folders.join(' ')}`;
+  return `FAIL. The review page is built from ${named}, and this clone does not hold ${folders.length === 1 ? 'that folder' : 'those folders'}. ${mend} Nothing was written.`;
+}
+
 /**
  * The cut of a kit piece, read from one entry of references/kit/parts/kit_parts_measured.json.
  * A plate has end caps along x; a hollow frame has corners and a band; a fixed piece is drawn whole.

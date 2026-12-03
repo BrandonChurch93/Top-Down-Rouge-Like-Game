@@ -1,10 +1,31 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import * as lib from '../../tools/review-lib.mjs';
-import { findAddresses } from '../../tools/hostcheck.mjs';
+import { findAddresses, imageSize } from '../../tools/hostcheck.mjs';
 
 const cfg = JSON.parse(readFileSync('config/showcase.json', 'utf8'));
-const measured = JSON.parse(readFileSync('references/kit/parts/kit_parts_measured.json', 'utf8')).parts;
+// The agents' common clone holds no references/ (but one file): these tests build what they need
+// themselves, and the one that reads the repo's own kit measures is skipped by name without them.
+const hasKit = existsSync(lib.KIT_MEASURES);
+
+// Made-up measures in the shape of the kit's file: not pieces of the game.
+const madeUp = {
+  plate: { slice_kind: 'plate', stock_caps_or_slices: 'axis=x caps=30/40 plain=[30, 960]', band_depth_px: 'n/a', filed_size: '1000x100' },
+  hollow: { slice_kind: 'hollow', stock_caps_or_slices: 'corners=TL:[21, 20]/TR:[22, 20]/BL:[21, 23]/BR:[22, 23] run=T:[21, 378]', band_depth_px: 'T=20 B=23 L=21 R=22', filed_size: '400x120' },
+  fixed: { slice_kind: 'fixed', stock_caps_or_slices: 'fixed whole', band_depth_px: 'n/a', filed_size: '64x48' },
+};
+
+/** A made-up picture: the head of a GIF, enough to say its own size. */
+function tinyPicture(width: number, height: number): Buffer {
+  const b = Buffer.alloc(13);
+  b.write('GIF89a', 0, 'latin1');
+  b.writeUInt16LE(width, 6);
+  b.writeUInt16LE(height, 8);
+  return b;
+}
+
 const template = readFileSync('review/template.html', 'utf8');
 const css = readFileSync('review/page.css', 'utf8');
 
@@ -15,7 +36,16 @@ describe('npm run review, the pure parts', () => {
     expect(lib.slug('Dusk Knight - Screenshot 01.png')).toBe('dusk-knight-screenshot-01-png');
   });
 
-  it('reads the cut of a plate, of a hollow frame and of a whole piece from the kit measures', () => {
+  it('reads the cut of a plate, of a hollow frame and of a whole piece from made-up measures', () => {
+    expect(lib.sliceOf(madeUp.plate)).toEqual({ kind: 'plate', width: 1000, height: 100, left: 30, right: 40 });
+    expect(lib.sliceOf(madeUp.hollow)).toEqual({ kind: 'hollow', width: 400, height: 120, corner: 23, band: 23 });
+    expect(lib.sliceOf(madeUp.fixed)).toEqual({ kind: 'fixed', width: 64, height: 48 });
+    expect(() => lib.sliceOf({ ...madeUp.plate, filed_size: 'unknown' })).toThrow();
+    expect(() => lib.sliceOf({ ...madeUp.hollow, band_depth_px: 'n/a' })).toThrow();
+  });
+
+  it.skipIf(!hasKit)(`reads the cut of the repo's own kit pieces (needs ${lib.KIT_PARTS}/ in the clone; skipped without it)`, () => {
+    const measured = JSON.parse(readFileSync(lib.KIT_MEASURES, 'utf8')).parts;
     const plate = lib.sliceOf(measured['button.gold'].normal);
     const size = String(measured['button.gold'].normal.filed_size).split('x').map(Number);
     expect(plate.kind).toBe('plate');
@@ -26,6 +56,52 @@ describe('npm run review, the pure parts', () => {
     expect(hollow.kind).toBe('hollow');
     expect(hollow.corner ?? 0).toBeGreaterThanOrEqual(hollow.band ?? Infinity);
     expect(lib.sliceOf(measured.seal.seal).kind).toBe('fixed');
+  });
+
+  it('names the folders the page is built from, out of the config', () => {
+    const needs = lib.neededFolders(cfg);
+    expect(needs[0]).toEqual({ folder: lib.KIT_PARTS, files: [lib.KIT_MEASURES] });
+    const wanted = [...cfg.keys.map((k: { file: string }) => k.file), ...cfg.paths.contactSheet];
+    expect(needs.flatMap((n: { files: string[] }) => n.files).sort()).toEqual([lib.KIT_MEASURES, ...wanted].sort());
+    for (const n of needs) for (const f of n.files) expect(dirname(f)).toBe(n.folder);
+  });
+
+  it('tells in a made-up clone which needed folders are not held, and stops with one line that names the sparse checkout line', () => {
+    const root = mkdtempSync(join(tmpdir(), 'review-test-'));
+    try {
+      // A made-up slice of the config: two pictures of one folder and a sheet of another.
+      const slice = { keys: [{ file: 'made/approved/one.gif' }, { file: 'made/approved/two.gif' }], paths: { contactSheet: ['made/sheets/sheet.gif'] } };
+      const needs = lib.neededFolders(slice);
+      const exists = (f: string) => existsSync(join(root, f));
+      expect(needs.map((n: { folder: string }) => n.folder)).toEqual([lib.KIT_PARTS, 'made/approved', 'made/sheets']);
+      expect(lib.foldersNotHeld(needs, exists)).toEqual([lib.KIT_PARTS, 'made/approved', 'made/sheets']);
+
+      // Two tiny pictures: one of the two approved ones (a folder with one file missing is held), and the kit's file.
+      for (const [file, bytes] of [['made/approved/one.gif', tinyPicture(3, 2)], [lib.KIT_MEASURES, Buffer.from(JSON.stringify({ parts: { made: { up: madeUp.fixed } } }))], ['made/other/sheet.gif', tinyPicture(5, 4)]] as const) {
+        mkdirSync(dirname(join(root, file)), { recursive: true });
+        writeFileSync(join(root, file), bytes);
+      }
+      expect(imageSize(readFileSync(join(root, 'made/approved/one.gif')))).toMatchObject({ width: 3, height: 2 });
+      expect(lib.foldersNotHeld(needs, exists)).toEqual(['made/sheets']);
+      const line = lib.refusal(lib.foldersNotHeld(needs, exists), { sparse: true, cone: false });
+      expect(line).toContain("git sparse-checkout add '/made/sheets/'");
+      expect(line).toContain('Nothing was written.');
+      expect(line.split('\n').length).toBe(1);
+
+      mkdirSync(join(root, 'made/sheets'), { recursive: true });
+      writeFileSync(join(root, 'made/sheets/sheet.gif'), tinyPicture(5, 4));
+      expect(lib.foldersNotHeld(needs, exists)).toEqual([]);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('writes the sparse checkout line for a clone with patterns and for one in cone mode', () => {
+    const folders = [lib.KIT_PARTS, 'references/approved'];
+    expect(lib.sparseLine(folders, false)).toBe(`git sparse-checkout add '/${lib.KIT_PARTS}/' '/references/approved/'`);
+    expect(lib.sparseLine(folders, true)).toBe(`git sparse-checkout add ${lib.KIT_PARTS} references/approved`);
+    expect(lib.refusal(folders, { sparse: true, cone: false })).toContain(`${lib.KIT_PARTS}/ and references/approved/`);
+    expect(lib.refusal([lib.KIT_PARTS], { sparse: false, cone: false })).not.toContain('sparse-checkout add');
   });
 
   it('writes a kit rule whose slices are in the pixels of the copy and whose path is relative', () => {

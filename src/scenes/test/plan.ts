@@ -7,12 +7,15 @@
 // What src/data/ gives no typed access to stays read from plan-values.json: the number of the row rule
 // (not a named setting of the plan), the four reference shapes and the drawn sizes of the enemy classes.
 //
-// PICK, a stand-in (src/data/index.ts l.4 to l.14): the typed access of src/data/index.ts cannot be
-// imported into the game today. It imports every data file at its top, the bundler keeps them all, and
-// enemy-cards.json and first-run.json hold outside addresses, so `npm run build` fails on its address
-// search. Until that is mended, settings.json is imported here by itself, with the types of index.ts
-// (a type-only import, which ships nothing) and the same check as its settingNumber. To undo: import
-// settingNumber from '../../data' and drop the function below.
+// PICK, a stand-in (src/data/index.ts l.4 to l.14): the typed access of src/data/index.ts imports
+// every data file at its top, and the bundler keeps them all. Since main 02b9441 the made data names
+// no outside address, so the build passes either way; what is left is the size. MEASURED on Dec 2,
+// 2026 with `npm run build`, both ways: with settingNumber imported from '../../data' dist/ is
+// 2,399,825 bytes (its main file 2,339,888); with settings.json imported here by itself dist/ is
+// 515,441 bytes (its main file 455,504). The smaller one is kept: settings.json alone, with the types
+// of index.ts (a type-only import, which ships nothing) and the same check as its settingNumber.
+// To undo, once index.ts no longer pulls in every file: import settingNumber from '../../data' and
+// drop the function below and the import of settings.json.
 import values from './plan-values.json';
 import settingsJson from '../../data/settings.json';
 import type { Setting, SettingName } from '../../data';
