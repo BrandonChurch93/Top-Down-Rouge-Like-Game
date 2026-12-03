@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { each, named } from '../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, saidBy, widths, widthsOwed } from '../../src/ui/own-words';
+import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, reachHead, saidBy, widestPiece, widths, widthsOwed } from '../../src/ui/own-words';
 import { sizeAt } from '../../src/ui/text-size';
 import * as armoury from '../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../src/ui/binders/codex_bestiary';
@@ -100,6 +100,71 @@ describe('a pane opens room for longer words and closes it for shorter', () => {
       expect(panesOf(els).map((p) => p.box)).toEqual(panesOf(file.elements).map((p) => p.box));
     }
   });
+});
+
+describe('a head word wider than its head (the manager\'s ruling, BUILD-32 point 1 (g), Dec 3, 2026)', () => {
+  // A head the lists composed: the Bestiary's, on the first file that holds one in a frame the register knows.
+  const SCREEN = 'codex_bestiary';
+  const found = everyFile(SCREEN).flatMap(({ file }) => [...each(file.elements)].flatMap((panel) => (panel.children ?? []).filter((el) => bestiary.isHead(el) && bestiary.frameOf(panel) !== null && panel.box !== undefined).map((el) => ({ file, panel, el }))))[0]!;
+  const X = 0;
+  /** LEAD-RULINGS.md l.640, LR481 (1): "a quarter of `S.pad_s`": the pad is this many of that part. */
+  const PARTS_OF_PAD = 4;
+  const frame = bestiary.frameOf(found.panel)!;
+  const pad = bestiary.padOf(found.file);
+  /** The head in its panel in a pane of its own, the head's box so much narrower than its widest word (`lack`). */
+  const made = (lack: number, top = found.el.box![Y]!): { pane: LayoutElement; panel: LayoutElement; el: LayoutElement } => {
+    const el = structuredClone(found.el);
+    const wide = widestPiece(el, found.file)!;
+    const panel = { ...structuredClone(found.panel), children: [el] } as LayoutElement;
+    el.box = [(panel.box![W]! - (wide - lack)) / 2, top, wide - lack, el.box![H]!];
+    const pane = { name: 'made pane', clip: 'y', box: [...panel.box!], children: [panel] } as unknown as LayoutElement;
+    return { pane, panel, el };
+  };
+  const leftOf = (m: { panel: LayoutElement; el: LayoutElement }): number => Math.min(m.el.box![X]!, m.panel.box![W]! - m.el.box![X]! - m.el.box![W]!);
+
+  it('takes its widest word\'s width about its own middle where the padding left keeps the bound and the corners are clear', () => {
+    const m = made(pad);
+    const middle = m.el.box![X]! + m.el.box![W]! / 2;
+    const got = reachHead([m.pane], found.file, bestiary.isHead, bestiary.frameOf, pad);
+    expect(got.held).toEqual([]);
+    expect(got.reached.map((r) => r.el)).toEqual([m.el]);
+    expect(m.el.box![W]!).toBeGreaterThanOrEqual(widestPiece(m.el, found.file)!);
+    expect(m.el.box![X]! + m.el.box![W]! / 2).toBe(middle);
+    expect(got.reached[0]!.left).toBe(leftOf(m));
+    expect(got.reached[0]!.least).toBe(Math.max(frame.band + pad / PARTS_OF_PAD, pad));
+    expect(got.reached[0]!.left).toBeGreaterThanOrEqual(got.reached[0]!.least);
+    expect(got.reached[0]!.was.box![W]!).toBeLessThan(m.el.box![W]!);
+  });
+
+  it('is held as composed where the padding left would pass the bound: there the panel grows (not built)', () => {
+    const m = made(pad);
+    const was = structuredClone(m.el);
+    // The same word under a bound as wide as the panel: no padding keeps it.
+    const got = reachHead([m.pane], found.file, bestiary.isHead, bestiary.frameOf, m.panel.box![W]!);
+    expect(got.reached).toEqual([]);
+    expect(got.held).toEqual([m.el]);
+    expect(m.el).toEqual(was);
+  });
+
+  it('is held as composed where it would lie in a corner of the frame, where the rivets are, and where its panel is no frame', () => {
+    const corner = made(pad, 0);
+    const was = structuredClone(corner.el);
+    expect(reachHead([corner.pane], found.file, bestiary.isHead, bestiary.frameOf, pad)).toEqual({ reached: [], held: [corner.el] });
+    expect(corner.el).toEqual(was);
+    const plain = made(pad);
+    expect(reachHead([plain.pane], found.file, bestiary.isHead, () => null, pad)).toEqual({ reached: [], held: [plain.el] });
+  });
+
+  it('changes no head whose words fit: every head the lists composed stays as composed', () => {
+    let seen = 0;
+    for (const { file } of everyFile(SCREEN)) {
+      const copy = structuredClone(file.elements);
+      expect(reachHead(copy, file, bestiary.isHead, bestiary.frameOf, bestiary.padOf(file)), `${file.shape} ${file.text_scale}`).toEqual({ reached: [], held: [] });
+      expect(copy).toEqual(file.elements);
+      seen += 1;
+    }
+    expect(seen).toBeGreaterThan(0);
+  }, patience('ownWordsReachComposed'));
 });
 
 describe('every entry of the Codex on the page of its kind', () => {

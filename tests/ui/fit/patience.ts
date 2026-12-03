@@ -94,6 +94,16 @@ export const WALK_TOOK_MS = {
   bestiaryUnmetEveryFile: 15_475,
   /** codex_bestiary_pairs: every land of the page's kind with every body of the pane's kind on each laid file. */
   bestiaryPairsEveryLand: 3_938,
+  /** own-words: no head the lists composed is changed by the reach, on every file of the Bestiary. */
+  ownWordsReachComposed: 331,
+  /** paint-filled: every element of every composed file is read for its stepper and its icon's name. */
+  paintFilledNamed: 985,
+  /** paint-hold-ride: three rides with the controller lost, walked in one window (two busy loops beside it, Dec 3, 2026, 3:14 PM MT). */
+  holdRideLost: 3_224,
+  /** paint-hold-ride: two rides of a page that cannot save, walked in one window (the same run). */
+  holdRideUnsaved: 638,
+  /** paint-fade: every carried file whose window names a fade is laid, one mask a window. PROVISIONAL until measured. */
+  paintFadeEveryFile: 3_232,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;

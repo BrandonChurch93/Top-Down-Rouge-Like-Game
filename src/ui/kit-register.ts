@@ -40,6 +40,8 @@ export interface KitPart {
   floor?: string;
   floor_inset_pt?: number;
   inner_shadow_pt?: number;
+  /** How far a frame's band reaches in from its edge, in pt as drawn at its `slice_pt`: one number, or one a side (the record's key, research/round7/compose/dk/widgets.py l.2568, `ROW_BAND_PT`). No row of the committed register names it yet. */
+  band_pt?: number | number[];
   floor_fill?: string;
   px_per_pt?: number;
   middle?: string;
@@ -561,6 +563,27 @@ export function floorTiles(size: readonly [number, number], tile: number, rect: 
     }
   }
   return tiles;
+}
+
+/**
+ * A frame as a layout draws it, in the layout's units: `corner`, the side of its corner slices (the element's own
+ * `slice_pt`, else the part's), and `band`, how far its band reaches in from its outer edge at that corner: the
+ * row's own `band_pt` where the register names it (the widest where it names one a side), else the floor's
+ * inset. Null: no such part, not a frame, or a frame with neither.
+ * PICK (LEAD-RULINGS.md l.640, LR481: "the frame's band"): the committed register names no band, so the floor's
+ * inset is read for it. MEASURED on kit/panel.frame.webp, Dec 3, 2026, the record's own way (dk/widgets.py
+ * l.2579, `band_pt`: from the middle of each edge inward to where the piece is clear, the widest of the four):
+ * 48, 49, 48 and 47 px of a slice of 124, which at 29 pt is 11.46 pt; the floor's inset is 10.5, so the band
+ * read here is 0.96 pt short of the record's until the register names `band_pt`.
+ */
+export function frameIn(register: KitRegister, part: string, slicePt?: number): { band: number; corner: number } | null {
+  const row = register.parts[part];
+  if (row === undefined || row.kind !== 'frame' || row.slice_pt === undefined) return null;
+  const told = (Array.isArray(row.band_pt) ? row.band_pt : [row.band_pt]).filter(isPlain);
+  const own = told.length > 0 ? Math.max(...told) : row.floor_inset_pt;
+  if (!isPlain(own)) return null;
+  const corner = slicePt ?? row.slice_pt;
+  return { corner, band: own * (corner / row.slice_pt) };
 }
 
 /** The floor behind a frame's element, or null: no frame, a hollow frame, a frame that paints its own middle, a box with no room. */

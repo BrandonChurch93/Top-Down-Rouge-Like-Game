@@ -2,6 +2,88 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## QUARRELMASTER REACHES INTO ITS PANEL'S PADDING; A STEPPER'S TWO ARROWS (Dec 3, 2026, 3:10 PM MT)
+
+Heads: `agent/screens-3` code on fd7c63da8 (this file's commit after it changes nothing else) <- 7488cea94 <-
+367b93120 <- e019d04b8. Holds origin/agent/screens 87234d420 and origin/main 3717e06c0. NOT merged: G's
+9cde7f22 (pushed 3:08 PM MT, not handed: its whole test was running), trial/t33d (not on main).
+
+### 1. QUARRELMASTER (HIS RULING, the manager, BUILD-32 point 1 (g), 2:35 PM MT; not a pick)
+
+- THE RULING: yes to the word box reaching into the panel's padding, where the padding left stays inside LR321's
+  bound (LEAD-RULINGS.md l.408, "spare padding down to the frame's band plus 2 pt, never under 8 pt") and no rivet
+  or stud lies under the word (rulings/LR511.md l.161); where either fails, the panel grows.
+- BUILT (367b93120): `reachHead` in `src/ui/own-words.ts`, called by `src/ui/binders/codex_bestiary.ts` just before
+  `growHead`. A head whose widest word is wider than its box takes that word's width, half the lack a side, each
+  up to the next half unit. It is reached only where the padding left is not under the least (the frame's band
+  plus a quarter of the padding, never under the padding: LR481 (1), l.640) and the word's box stands clear of the
+  frame's corners above and below (where its rivets are). Else the head stays exactly as composed.
+- NOT BUILT: "the panel grows". No place of the composed lists asks it (the three places below all reach), so it
+  would be code no page runs. If a later name fails the bound, the place comes back in `codex_bestiary_owed` and
+  the fit test goes red: it is not hidden.
+- MEASURED (the fit test's own measure, `tests/ui/binders/codex_bestiary.test.ts`, printed line):
+  `enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1 (and 1.25, 1.5): 286 wide as composed, 298
+  now; padding left 14, the least 12.5; the frame's band 10.5, its corner 29`. `codex_bestiary_owed` in
+  `tests/ui/binders/codex_owed.json` is empty now; the three places stand in the new `codex_bestiary_reached`.
+  No head the lists composed that fits is changed (own-words test, every file of the Bestiary).
+- SEEN in a browser (fd7c63da8, `node tests/ui/stills/reach3.mjs`; three stills of the iPad at 2,048 by 1,536, Text
+  size 100%, 125%, 150%, and `out/work/stills/screens-3/reach/quarrelmaster_reached_ipad.png`, sent with the
+  mail): the word stands whole on its own line, drawn at size, inside the frame. MEASURED on the three stills:
+  the panel is laid from x 1,316 to 1,968, the word's box from 1,344 to 1,940 (28 px a side, 14 pt); the word's
+  ink runs from x 1,346 to 1,937 (592 px, 296 pt); the frame's inner gold line stands at x 1,340 and 1,942, so
+  the ink is 6 px (3 pt) inside it on the left and 5 px (2.5 pt) on the right. The rivets are at the frame's four
+  corners, above the word's line; none is under it. The word's size does not change with the Text size (the
+  head's style does not scale), so the three stills hold the same word at the same place.
+- HOW IT WAS SEEN: the app's door reads an account that has met five bodies and this is not one, so no press
+  reaches its page in the built site. `tests/ui/stills/reach3.entry.ts` lays the page by the app's own calls
+  (`bound`, `compose`, `ScreenPainter`; nothing of src/app is imported) with the body met and opened. STATED: it
+  is the binder's and the painter's page, not a ride through the app; the tiles' pictures are bare in it.
+- PICK 1 (LEAD-RULINGS.md l.640, LR481 "the frame's band"; `src/ui/kit-register.ts` `frameIn`): the committed
+  register names no band of a frame, so the floor's inset is read for it (panel.frame: 10.5 pt). MEASURED the
+  record's own way (research/round7/compose/dk/widgets.py l.2579 `band_pt`: from the middle of each edge inward to
+  where the piece is clear, the widest of the four) on kit/panel.frame.webp: 48, 49, 48 and 47 px of a slice of
+  124 px, 11.46 pt at the 29 pt corner. So my least is 0.96 pt under the record's: 12.5 against 13.46. The
+  padding left of 14 holds by both (by 0.54 pt on the record's). `frameIn` reads a row's own `band_pt` (the
+  record's key) before the floor's inset from fd7c63da8, so the pick ends the day the kit's register names it;
+  none of the six frames of the register does (printed by `tests/ui/paint-kit.test.ts`).
+- PICK 2 (the same line, "`S.pad_s`"; `src/ui/binders/codex_bestiary.ts` `padOf`): no file of src/data names
+  `pad_s`; it is read as rules.json `label_inset_pt` times the shape's `scale` (8 pt on the iPad).
+
+### 2. A STEPPER'S TWO ARROWS (G's mail of 2:42 PM MT; 7488cea94)
+
+- `FILLED_ICONS` in `src/ui/icon-strokes.ts` (`icon.step_left`, `icon.step_right`): each is read by name from
+  src/data/ui/icons.json (a closed triangle, `stroke='none'`), laid as large as the icon's box holds and centred,
+  and filled by the painter in the ink the composer tells on the box, else in the stand-in ring's; no line (the
+  record's compose.py l.1320 to l.1329 and its `icon_html` l.924). A picture of the same name in the register
+  comes first. `tests/ui/paint-filled.test.ts`, 7 tests.
+- NOT SEEN on a page: the composer of 87234d420 lays no such box (G's 9cde7f22 does; not merged here). MEASURED
+  by the test: 747 steppers in 209 files of 3 screens.
+
+### 3. PATIENCE (rows added to `tests/ui/fit/patience.ts`)
+
+- `ownWordsReachComposed` 331 ms (MEASURED in the quick list of 367b93120, 140 files running; 323 and 309 ms in
+  the next two). `paintFilledNamed` 985 ms (MEASURED beside one other file; 846 and 853 ms in the quick lists).
+
+### 4. MEASURED (my machine, niced, one at a time; each count on the sha named)
+
+| sha | when (MT) | files | tests | passed | failed | skipped | build | hostcheck |
+|---|---|---|---|---|---|---|---|---|
+| 367b93120 | 2:52 to 2:55 PM | 140 | 1,546 | 1,544 | 0 | 2 | 0 (3,234 files, 82,590,487 bytes) | PASS |
+| 7488cea94 | 2:57 to 3:00 PM | 141 | 1,553 | 1,551 | 0 | 2 | 0 (3,234 files, 82,591,334 bytes) | PASS |
+| fd7c63da8 | 3:06 to 3:08 PM | 141 | 1,557 | 1,555 | 0 | 2 | 0 (3,234 files, 82,591,429 bytes) | PASS |
+
+The list: `npx vitest run tests/ui tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts
+tests/scenes/level/seam-18.test.ts`, then `npm run build`, then `npm run hostcheck -- --no-build`. `npx tsc
+--noEmit` gave no output before each of the three commits. NO whole `npm test` on any of the three.
+
+### 5. NOT DONE
+
+- controller_lost, mount_won and the save notices opened inside a ride (the lead's 2:35 PM list): not begun.
+- G's 9cde7f22: the fade of a row cut on x (`Item.fade`, the painter's mask) and the ring left out for
+  `FILLED_ICONS`: not begun; G's tip is not merged here.
+- KIT 7's merge and the shaped fill on this branch's own build: trial/t33d is not on main.
+- The mask's cost a frame: UNKNOWN.
+
 ## R68'S STILL, THE SHAPED WELL, THE RIDE WALK, PATIENCE BY NAME (Dec 3, 2026, 2:46 PM MT)
 
 Heads: `agent/screens-3` code on ff9a0da25 (this file's commit after it changes nothing else). Holds origin/agent/screens 87234d420 and origin/main
