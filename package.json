@@ -4,8 +4,31 @@
   "private": true,
   "type": "module",
   "description": "Dusk Knight",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "clock": "node tools/clock.mjs",
-    "look": "node tools/look.mjs"
+    "look": "node tools/look.mjs",
+    "plan": "node tools/plan-values.mjs",
+    "check-config": "node tools/check-config.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/plan-values.mjs --check && tsc --noEmit && vitest run",
+    "caps": "node tools/caps.mjs",
+    "budget": "node tools/budget.mjs",
+    "still": "node tools/still.mjs",
+    "determinism": "node tools/determinism.mjs",
+    "gate": "node tools/gate.mjs",
+    "modes": "node tools/modes-check.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "8.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "playwright-core": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }

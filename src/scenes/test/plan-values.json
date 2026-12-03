@@ -1,0 +1,186 @@
+{
+  "note": "Made by tools/plan-values.mjs from game-plan/. Not typed by hand. The lead swaps it for src/data/ when the pipeline lands.",
+  "planCommit": "540d55cd",
+  "values": {
+    "cap_phone": {
+      "value": 150,
+      "file": "game-plan/BALANCE.md",
+      "line": 299
+    },
+    "cap_event_phone": {
+      "value": 220,
+      "file": "game-plan/BALANCE.md",
+      "line": 299
+    },
+    "cap_ipad": {
+      "value": 220,
+      "file": "game-plan/BALANCE.md",
+      "line": 300
+    },
+    "cap_event_ipad": {
+      "value": 300,
+      "file": "game-plan/BALANCE.md",
+      "line": 300
+    },
+    "cap_computer": {
+      "value": 300,
+      "file": "game-plan/BALANCE.md",
+      "line": 301
+    },
+    "cap_event_computer": {
+      "value": 450,
+      "file": "game-plan/BALANCE.md",
+      "line": 301
+    },
+    "cap_row_ipad_min_short_side_pt": {
+      "value": 600,
+      "file": "game-plan/BALANCE.md",
+      "line": 303,
+      "unit": "pt",
+      "note": "Not a named setting of the plan: the number of the row rule (LR515, point (i)). The name is the scaffold's."
+    },
+    "knight_ride_speed_L_s": {
+      "value": 4,
+      "file": "game-plan/BALANCE.md",
+      "line": 930,
+      "unit": "L/s"
+    },
+    "view_area_L2": {
+      "value": 324,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 443,
+      "unit": "L^2"
+    },
+    "view_min_aspect": {
+      "value": 0.42,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 444,
+      "unit": "ratio"
+    },
+    "view_max_aspect": {
+      "value": 2.35,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 445,
+      "unit": "ratio"
+    },
+    "sim_step_hz": {
+      "value": 60,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 553,
+      "unit": "Hz"
+    },
+    "frame_cap": {
+      "value": 60,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 555,
+      "unit": "fps"
+    }
+  },
+  "windows": {
+    "wide": {
+      "shape": "Computer 16:9",
+      "widthPx": 1920,
+      "heightPx": 1080,
+      "deviceScale": 1,
+      "aspect": 1.778,
+      "visibleWidthL": 24,
+      "visibleHeightL": 13.5,
+      "pxPerL": 80,
+      "knightSpritePx": [
+        137,
+        76
+      ],
+      "touch": false,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 57
+    },
+    "ipad": {
+      "shape": "iPad 4:3",
+      "widthPx": 2048,
+      "heightPx": 1536,
+      "deviceScale": 2,
+      "aspect": 1.333,
+      "visibleWidthL": 20.78,
+      "visibleHeightL": 15.59,
+      "pxPerL": 98.5,
+      "knightSpritePx": [
+        169,
+        93
+      ],
+      "touch": true,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 58
+    },
+    "phoneUpright": {
+      "shape": "Upright phone 9:19.5",
+      "widthPx": 1179,
+      "heightPx": 2556,
+      "deviceScale": 3,
+      "aspect": 0.462,
+      "visibleWidthL": 12.23,
+      "visibleHeightL": 26.5,
+      "pxPerL": 96.4,
+      "knightSpritePx": [
+        165,
+        91
+      ],
+      "touch": true,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 59
+    },
+    "phoneSideways": {
+      "shape": "Sideways phone 19.5:9",
+      "widthPx": 2556,
+      "heightPx": 1179,
+      "deviceScale": 3,
+      "aspect": 2.168,
+      "visibleWidthL": 26.5,
+      "visibleHeightL": 12.23,
+      "pxPerL": 96.4,
+      "knightSpritePx": [
+        165,
+        91
+      ],
+      "touch": true,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 60
+    }
+  },
+  "enemyClasses": {
+    "Fodder": {
+      "drawnLengthL": 0.55,
+      "bodyRadiusL": 0.2,
+      "hurtRadiusL": 0.24,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 235
+    },
+    "Light": {
+      "drawnLengthL": 0.7,
+      "bodyRadiusL": 0.24,
+      "hurtRadiusL": 0.28,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 236
+    },
+    "Medium": {
+      "drawnLengthL": 0.78,
+      "bodyRadiusL": 0.24,
+      "hurtRadiusL": 0.3,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 237
+    },
+    "Heavy": {
+      "drawnLengthL": 1.05,
+      "bodyRadiusL": 0.34,
+      "hurtRadiusL": 0.4,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 238
+    },
+    "Elite": {
+      "drawnLengthL": 1.35,
+      "bodyRadiusL": 0.43,
+      "hurtRadiusL": 0.5,
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 239
+    }
+  }
+}
