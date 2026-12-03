@@ -3,13 +3,14 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { proseNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { ANY, lookFor, unregister } from '../../../src/world/index';
-import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
+import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook } from '../../../src/world/marks/numbers';
 import { ENTRY_LOOK, GOING_LOOK, arena, going, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../../../src/world/bodies/plan';
-import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
+import { health, number } from '../../../src/world/marks/field';
 import { count, grid, inPart, item, outside, recorder, type Part } from './raster';
 
 const n = paintNumbers();
@@ -633,12 +634,15 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
+      const caught = painterFaults().length;
       for (const [l, form] of cases) {
         const it0 = item(kind, { ...geometry, look: l, form });
         const rec = recorder(1 / 32);
         expect(() => painter(it0, rec.sink), `${kind} look "${l}" form "${form}"`).not.toThrow();
         expect(rec.parts.length, `${kind} look "${l}" form "${form}" lays something`).toBeGreaterThan(0);
         expect(unknownLooks(), `${kind} look "${l}" has a case`).not.toContain(`${kind} ${l}`);
+        // The row's painter is guarded: a throw caught there would hide here, so none may have been caught.
+        expect(painterFaults().slice(caught), `${kind} look "${l}" form "${form}" threw nothing`).toEqual([]);
         if ((kind === 'hazard' || kind === 'warning') && l !== ENTRY_LOOK) expect(() => cardOf(it0), `cardOf, ${kind} look "${l}"`).not.toThrow();
       }
     });
@@ -730,7 +734,7 @@ describe('the gold cue of an elite going off', () => {
   it('is the painter of the row for both of the elites\' forms, and of no other look of the row', () => {
     try {
       installMarks();
-      for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(going);
+      for (const form of ['elite', 'namedElite']) expect(lookFor('ring', GOING_LOOK, form)).toBe(guarded('ring', going));
       expect(lookFor('ring', 'heal', 'elite')).toBeNull();
     } finally {
       for (const [kind, look] of MARK_ROWS) unregister(kind, look, ANY);
@@ -810,5 +814,72 @@ describe('the gold cue of an elite going off', () => {
       expect(big[i]!.sy).toBe(p.sy);
       expect(big[i]!.sx).toBeGreaterThan(p.sx);
     });
+  });
+});
+
+// A throw in a painter must never stop the picture (the lead's order, Dec 3, 2026, 9:51 AM MT): every row
+// this part registers is guarded (index.ts, `guarded`). Each case below is red without the guard.
+describe('a throw inside a painter of the marks never stops the picture', () => {
+  /** An item every reading of which throws: the worst a painter can be handed. */
+  const poisoned = (): WorldItem => new Proxy({} as WorldItem, { get: () => { throw new Error('a poisoned item'); } });
+
+  it('every row registered, of the marks and of the field, takes an item it cannot read and does not throw', () => {
+    const rows: [string, WorldPainter][] = [];
+    installMarks((kind, look, _form, painter) => { rows.push([`${kind} ${look}`, painter]); });
+    // The field's rows as they are registered, whether the pack's pictures are held or not.
+    rows.push(['number *', guarded('number', number)], ['health *', guarded('health', health)]);
+    expect(rows.length).toBe(MARK_ROWS.length + 2);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      for (const [name, painter] of rows) {
+        const rec = recorder(1 / 32, 100);
+        expect(() => painter(poisoned(), rec.sink), name).not.toThrow();
+        expect(rec.parts, name).toEqual([]);
+      }
+      // The bare painters do throw on it: the guard is what holds the picture.
+      for (const bare of [hazard, warning, arena, ring, going, number, health]) expect(() => bare(poisoned(), recorder(1 / 32).sink)).toThrow();
+    } finally {
+      warn.mockRestore();
+    }
+  });
+
+  it('says a throw once, keeps it, and lays the plainest mark where the player must see the thing', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    try {
+      const before = painterFaults().length;
+      const breaks: WorldPainter = (it0, sink) => {
+        sink.add('disc', it0.x, it0.y, 1, 1, 0, 0x123456, 1);
+        throw new Error('a number of the plan is missing');
+      };
+      const at = { x: 3, y: 4, size: 2, look: 'circle.Heavy', form: 'tell', t: 0.5 };
+      for (const kind of ['hazard', 'warning', 'arena'] as const) {
+        const safe = guarded(kind, (it0, sink) => breaks(it0, sink));
+        expect(guarded(kind, breaks)).toBe(guarded(kind, breaks));
+        const rec = recorder(1 / 32, 100);
+        expect(() => { safe(item(kind, at), rec.sink); safe(item(kind, at), rec.sink); }).not.toThrow();
+        // What was laid before the throw stays; after it one line round the item's place at its size, each time.
+        expect(rec.parts.map((p) => p.shape)).toEqual(['disc', 'edge', 'disc', 'edge']);
+        expect(rec.parts[1]).toMatchObject({ shape: 'edge', x: 3, y: 4, sx: 2, sy: 2, colour: NEUTRAL.outer, alpha: 1 });
+        // No size, no line.
+        const none = recorder(1 / 32, 100);
+        safe(item(kind, { ...at, size: 0 }), none.sink);
+        expect(none.parts.map((p) => p.shape)).toEqual(['disc']);
+      }
+      // A thing the player need not see to be safe lays nothing in its place.
+      for (const kind of ['ring', 'number', 'health'] as const) {
+        const rec = recorder(1 / 32, 100);
+        guarded(kind, (it0, sink) => breaks(it0, sink))(item(kind, at), rec.sink);
+        expect(rec.parts.map((p) => p.shape)).toEqual(['disc']);
+      }
+      // Said once a row and a message, however often it is met.
+      const said = painterFaults().slice(before);
+      expect(said).toEqual(['hazard', 'warning', 'arena', 'ring', 'number', 'health'].map((k) => `${k}: a number of the plan is missing`));
+      expect(warn.mock.calls.length).toBe(said.length);
+      // A sink that throws too: still no throw.
+      const dead = { ...recorder(1 / 32).sink, add: () => { throw new Error('the sink is gone'); } } as WorldSink;
+      expect(() => guarded('hazard', hazard)(item('hazard', at), dead)).not.toThrow();
+    } finally {
+      warn.mockRestore();
+    }
   });
 });

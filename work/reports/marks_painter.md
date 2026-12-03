@@ -1,9 +1,58 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed about 9:40 AM MT (428 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes).
 
-## MARKS 9 (Dec 3, 2026, 9:13 to 9:40 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
+## MARKS 10 (Dec 3, 2026, 9:54 to 10:03 AM MT): no throw inside a painter of the marks stops the picture
+
+Branch `agent/world-marks`, over MARKS 9 e818fa33. The lead's order of 9:51 AM MT ("a throw in a painter
+must never stop the picture"), its second half; the first half was cured already (below).
+
+- THE THROW `The marks have no shape "entry"`, ANSWERED 9:54 AM MT, MEASURED. Who asks it: the scene's model,
+  `wallMarks`, the entry marks of a boss's call (the War Cry: where each of the called comes in, R27), a
+  `warning` item with the look `entry`. On main 7fcf9876 and on the giants' painter's 2a77aebe model.ts
+  l.1155 writes `entry` and the marks there are MARKS 5 (paint.ts l.53 throws): the fault of the lead's order
+  of 7:50 AM MT, cured in MARKS 6 23f425d0. On main d2f4fe5b the scene's stopgap writes the look `circle`
+  (model.ts l.1180) and the marks are still MARKS 5; on trial/t31 8aea6fc6 the stopgap stands (l.1200) and
+  the marks' tree is MARKS 8's (the same tree hash 6900d1eb). One scratch test over three copies of the
+  painter (warning `entry`, warning `spiral`, hazard `spiral.Heavy`): main d2f4fe5b's marks throw all three;
+  trial/t31's and MARKS 9's throw none (`entry`: its neutral cue, 27 parts, no warning; an unknown look: the
+  plain circle of the mark's size, 62 parts, said once). The scratch copies were taken away, not committed.
+- THE GUARD (index.ts `guarded(kind, painter)`, `painterFaults()`): every row this part registers (hazard,
+  warning, arena, ring/riderHit, ring/going, and the field's number and health) is registered as a painter
+  that catches any throw inside it, whatever the cause: said once by console.warn (a row and a message),
+  kept in `painterFaults`, and, for a thing the player must see (hazard, warning, arena), one line round the
+  item's place at its size in the neutral cue's dark is laid in its place. What was laid before the throw
+  stays. A painter cannot give a row back to the scene's stand-in (the seam has no way to), which is the one
+  difference from the lead's words; said in the mail of 9:54. `MARK_ROWS` holds the guarded painters; the
+  same painter gives the same guard, so a second `installMarks()` still changes nothing.
+- TESTS (marks.test.ts, 2 new, red without the guard): every row registered takes an item none of whose
+  fields can be read and does not throw (the bare painters do); a painter that throws is said once, its
+  earlier parts stay, the line is laid for hazard, warning and arena and nothing for ring, number, health;
+  a sink that throws too still gives no throw. The test of every look of the scene now also asks that the
+  guard caught nothing (a guard must hide no fault of a look). field.test.ts: the field's rows are the guarded ones.
+
+MEASURED on this rev (the quick list, NOT the whole `npm test`): `npx tsc --noEmit` exit 0; the five paths:
+7 files, 164 passed, 0 failed, 0 skipped (the marks' own 4 files: 143 passed); `npx vitest run tests/scenes
+tests/world tests/capture`: 70 files, 69 passed, 1 failed; tests 820 passed, 1 failed, 4 skipped. THE ONE:
+tests/world/sheets/held.test.ts l.43 "is named by the packer with its reason ...", "Test timed out in
+5000ms", three times of three alone on this machine at 10:00 AM MT (load 1.6 to 2.1). It is Q1's and reads
+nothing of the marks: the packer's `checkAll` over assets-src (18 parts, 1,015 frames) took 7,598 ms alone in
+node here; the same test passed at 9:30 AM MT and in the whole run that ended 9:51. `npm run build` exit 0,
+2,708 files, 69,386,813 bytes; `mark-floor --check` PASS (2 of 2; LA2 not in the list); `npm run marks` PASS 195.
+
+THE WHOLE `npm test` ON MARKS 9 e818fa33 (niced, ended 9:51 AM MT, 1,148 s): 572 files, 571 passed, 1 failed;
+tests 8,833 passed, 1 failed, 46 skipped, 14 todo. The one: tests/ui/carry.test.ts, "Test timed out in
+120000ms" (it ran 490 s). The lead's mail of 9:54: it is the partial clone's (each layout file of the commit
+is fetched alone); his fetch of the missing layouts once per clone comes before the next whole run.
+
+THE LEAD'S ANSWERS (9:54 AM MT): the painted cue rides, marked painted and not approved, on Brandon's list
+with the three faults; the cue of an elite that comes back is this part's once the scene lists it (asked of F
+at 9:57 AM MT, one line, the look `coming` my pick of the word).
+
+NOT DONE: as MARKS 9.
+
+## MARKS 9 (Dec 3, 2026, 9:13 to 9:52 AM MT): on main d2f4fe5b (T30); the contract's own wash and flashing; the gold cue of an elite going off, painted
 
 Branch `agent/world-marks`, over the merge of origin/main d2f4fe5b (23b59d23, the lead's mail of 9:13 AM MT).
 
