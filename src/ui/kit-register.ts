@@ -63,6 +63,11 @@ export interface KitPart {
    */
   ink?: boolean;
   ink_colour?: string;
+  /**
+   * When the picture is held in memory (KIT 7, the kit's painter's mail of Dec 3, 2026, 12:31 PM MT): "menus"
+   * is a picture no screen of a ride draws, let go while a ride runs; "run", any other word and none stay.
+   */
+  hold?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -488,6 +493,22 @@ export function inkMatrix(ink: string): number[] {
 /** Every address the register's pictures are loaded from, each once: a part's picture and, where it has one, its well's shape. */
 export function addressesOf(register: KitRegister): string[] {
   return [...new Set(Object.values(register.parts).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])))].sort();
+}
+
+/** The two times of the pictures' holding: a ride, and everything outside one. */
+export type Hold = 'run' | 'menus';
+/** The word of a row whose picture is let go while a ride runs. */
+const MENUS_ONLY: Hold = 'menus';
+
+/**
+ * The addresses held at a time, sorted: outside a ride every picture of the register; in a ride every picture
+ * but those that only rows of hold "menus" read (a picture a row of another hold reads too stays: a copy of it).
+ */
+export function heldIn(register: KitRegister, word: Hold): string[] {
+  const all = addressesOf(register);
+  if (word === MENUS_ONLY) return all;
+  const stays = new Set(Object.values(register.parts).filter((row) => row.hold !== MENUS_ONLY).flatMap((row) => (row.well_mask !== undefined ? [addressOf(row.file), addressOf(row.well_mask)] : [addressOf(row.file)])));
+  return all.filter((address) => stays.has(address));
 }
 
 /** A crop of a floor's picture and where it lies: `source` in the picture's pixels, `rect` on the canvas; `flipX`/`flipY` where the tile is the mirror picture. */
