@@ -11,11 +11,11 @@
 // one, the test of its own value runs; on one that does not, the fixture stands another number of the data
 // in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
-import { addHazard, buildData, shapeBox } from '../../../src/sim/contract/index';
-import type { Enemy, Hazard, Shape } from '../../../src/sim/contract/index';
+import { addHazard, buildData, shapeBox, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import type { BossRing, Bounds, Enemy, Hazard, Shape, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
-import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn } from '../../../src/sim/boss/warlord-la8';
+import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn, standardFits, standardPlace, standardStep } from '../../../src/sim/boss/warlord-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
@@ -62,11 +62,17 @@ const hierarch = (strong = false, data = DATA): F => centred(landFixture((frame)
 /** The role with no signature handed in, stood there as well. */
 const plain = (strong = false): F => centred(landFixture(warlord, LAND, 'Warlord', strong, DATA));
 
+/**
+ * The square's middle (addendum 014, rule 8): the standard's place, wherever the Hierarch stands. For the
+ * role with no signature, which keeps no square, the place its body stands on.
+ */
+const middle = (f: F): P => (f.fight.own[BREAK_THE_SQUARE_KEY] === undefined ? f.body.pos : sq(f).place!);
+
 /** A place by a side of the square: so far out of its line (inward below nought), so far along it with the clock. */
 function by(f: F, side: number, out: number, along = 0): P {
   const o = OUT[side]!;
   const t = OUT[next(side)]!;
-  const c = f.body.pos;
+  const c = middle(f);
   return { x: c.x + o.x * (half(f) + out) + t.x * along, y: c.y + o.y * (half(f) + out) + t.y * along };
 }
 
@@ -249,18 +255,15 @@ describe('Break the Square, Sees (LA8 l.170): the square', () => {
     expect(sq(f).posts.map((p) => p.guard)).toEqual([...ids.slice(1), -1, -1, -1, -1, -1, -1].slice(0, 6));
   });
 
-  it('centred on the Hierarch: the square goes with it and does not turn by that', () => {
+  it('addendum 014, rule 8 (it was "centred on the Hierarch: the square goes with it"): the square stays where the standard stands; the Hierarch moved off it, every post stands as it stood', () => {
     const f = formed(hierarch(), W);
     const before = structuredClone(sq(f));
     const by = { x: n(f, 'hierarch.post_offset_L'), y: -n(f, 'hierarch.post_offset_L') };
     f.body.pos = { x: f.body.pos.x + by.x, y: f.body.pos.y + by.y };
     tick(f);
     expect(sq(f).open).toBe(before.open);
-    sq(f).posts.forEach((p, k) => {
-      expect(p.x).toBeCloseTo(before.posts[k]!.x + by.x, 9);
-      expect(p.y).toBeCloseTo(before.posts[k]!.y + by.y, 9);
-      expect(p.face).toBe(before.posts[k]!.face);
-    });
+    expect(sq(f).place).toEqual(before.place);
+    expect(sq(f).posts).toEqual(before.posts);
   });
 
   it('a post within hierarch.post_clear_L of the knight is not clear, and a post beyond it is', () => {
@@ -818,10 +821,14 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     expect(sq(f).open).toBe(SOUTH);
   });
 
-  it('the square, its door and its clock are neutral: until it is broken the fight\'s marks and its open time are the kit\'s own, tick for tick', () => {
+  it('the square, its door and its clock are neutral: until it is broken the fight\'s marks, its open time and the role\'s whole bag are those of the same Warlord on the same place with no square, tick for tick (addendum 014, rules 5 and 7: the kit\'s Warlord hangs back and is its like no more)', () => {
+    // The same signature with its square, its door and its clock left out: it finds the place and hands it to the role, and no more.
+    const sign = breakTheSquare();
+    const noSquare = (strong: boolean): F => centred(landFixture((frame) => warlord(frame, [{ ...sign, seams: { begin: S.begin!, place: S.place! } }]), LAND, 'Warlord', strong, DATA));
     for (const strong of [false, true]) {
       const f = hierarch(strong);
-      const p = plain(strong);
+      const p = noSquare(strong);
+      expect(sq(p).place).toEqual(sq(f).place);
       for (const go = turns(f); go() && own(f).loop < 2; ) {
         const at = outside(f, Math.floor(f.state.clock.tick / ROUND) % 4);
         stand(f, at);
@@ -845,5 +852,439 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     expect(f.state.rider).toEqual(inside);
     expect(Object.keys(inside)).toEqual(Object.keys(rider));
     for (const [k, v] of Object.entries(inside)) if (k !== 'pos' && k !== 'prev') expect(v).toEqual((rider as unknown as Record<string, unknown>)[k]);
+  });
+});
+
+// Addendum 014 (kit/addenda/014-the-hierarchs-standard.md), the rules of the signature's seat: 1 to 4, 8
+// and 10. The fields of these tests are stages of the tests: solids and walls laid by hand about a ring, a
+// length of the data standing in for a prop's size. The rule is proved, never a level's own field.
+
+/** The square's half, the width rule 2 keeps, and a round prop's radius of the test (the knight's own: a stand-in). */
+const clearL = (f: F) => n(f, 'way_out_clear_L');
+const propR = (f: F) => n(f, 'rider_body_radius_L');
+const ringOf = (f: F): BossRing => f.fight.ring!;
+const solidsOfTest = (shapes: SolidShape[]): Solid[] => shapes.map((shape, id) => ({ id, class: 'small', shape }));
+const fits = (f: F, c: P, shapes: SolidShape[] = [], bounds: Bounds | null = null, ring = ringOf(f)) => standardFits(f.ctx, ring, solidsOfTest(shapes), bounds, c);
+const placeOn = (f: F, shapes: SolidShape[] = [], bounds: Bounds | null = null, ring = ringOf(f)) => standardPlace(f.ctx, ring, solidsOfTest(shapes), bounds);
+
+/** The ring locks on a field (a stage of the test): its solids and its walls laid, and the fight begun on them. */
+function lockedOn<T extends F>(f: T, shapes: SolidShape[], bounds: Bounds | null = null): T {
+  f.state.field.solids = solidsOfTest(shapes);
+  if (bounds !== null) f.state.field.bounds = bounds;
+  f.fight.own = {};
+  f.role.begin(f.state, f.ctx, f.fight, f.body);
+  return f;
+}
+
+/** How many places a side of the looking net has: a count of the test, no number of the game. */
+const LOOKS = 60;
+
+/**
+ * Rule 2 by looking, with no line of the signature's file: the square's ground is laid with a net of
+ * places, its outline among them, and the least room is kept: of an outline place inside the ring's wall,
+ * of any place from a solid's edge, of a side from a wall of the map, each less `way_out_clear_L`. Nought
+ * or more passes. The net is coarse, so the least it finds is at most one mesh more than the true one.
+ */
+function roomByLooking(f: F, c: P, shapes: SolidShape[], bounds: Bounds | null, ring: BossRing): { room: number; mesh: number } {
+  const h = half(f);
+  const w = clearL(f);
+  const mesh = (h + h) / LOOKS;
+  let room = Infinity;
+  for (let a = 0; a <= LOOKS; a++) {
+    for (let b = 0; b <= LOOKS; b++) {
+      const p = { x: c.x - h + a * mesh, y: c.y - h + b * mesh };
+      if (a === 0 || b === 0 || a === LOOKS || b === LOOKS) room = Math.min(room, ring.r - far(p, ring) - w);
+      for (const shape of shapes) room = Math.min(room, solidGap(shape, p.x, p.y) - w);
+    }
+  }
+  if (bounds !== null) {
+    if (bounds.x0 !== null) room = Math.min(room, c.x - h - bounds.x0 - w);
+    if (bounds.x1 !== null) room = Math.min(room, bounds.x1 - (c.x + h) - w);
+    if (bounds.y0 !== null) room = Math.min(room, c.y - h - bounds.y0 - w);
+    if (bounds.y1 !== null) room = Math.min(room, bounds.y1 - (c.y + h) - w);
+  }
+  return { room, mesh };
+}
+
+describe('addendum 014, rule 2: the test of a place for the standard', () => {
+  it('a bare ring: its middle passes', () => {
+    const f = hierarch();
+    expect(fits(f, ringOf(f))).toBe(true);
+  });
+
+  it('every point of the outline lies way_out_clear_L or more inside the ring\'s wall: a place whose corners keep that passes, one a hair farther out does not (along an axis and along a diagonal)', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const inner = o.r - clearL(f);
+    // Along an axis the two corners toward the wall are the farthest; along a diagonal the one corner.
+    const axis = Math.sqrt(inner * inner - half(f) * half(f)) - half(f);
+    const diagonal = (inner - half(f) * Math.SQRT2) / Math.SQRT2;
+    for (const out of OUT) {
+      expect(fits(f, { x: o.x + out.x * (axis - NEAR), y: o.y + out.y * (axis - NEAR) })).toBe(true);
+      expect(fits(f, { x: o.x + out.x * (axis + NEAR), y: o.y + out.y * (axis + NEAR) })).toBe(false);
+    }
+    for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      expect(fits(f, { x: o.x + sx * (diagonal - NEAR), y: o.y + sy * (diagonal - NEAR) })).toBe(true);
+      expect(fits(f, { x: o.x + sx * (diagonal + NEAR), y: o.y + sy * (diagonal + NEAR) })).toBe(false);
+    }
+    // The middle of a side alone inside the wall is not enough: here the side's middle keeps the width and its ends do not.
+    const sideOnly = inner - half(f) - NEAR;
+    expect(axis).toBeLessThan(sideOnly);
+    expect(fits(f, { x: o.x + sideOnly, y: o.y })).toBe(false);
+  });
+
+  it('a ring too small for the square has no place at all, and the least ring that holds it has one: its middle', () => {
+    const f = hierarch();
+    const least = half(f) * Math.SQRT2 + clearL(f);
+    expect(placeOn(f, [], null, { ...ringOf(f), r: least - NEAR })).toBeNull();
+    expect(placeOn(f, [], null, { ...ringOf(f), r: least + NEAR })).toEqual({ x: ringOf(f).x, y: ringOf(f).y });
+  });
+
+  it('no solid has any part inside the square: a round prop at its middle, far from every side, fails it; a prop that only dips over a side fails it', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    // Small enough that its edge is way_out_clear_L and more from the whole outline: it fails for being inside alone.
+    const small = half(f) - clearL(f) - NEAR;
+    expect(small).toBeGreaterThan(0);
+    expect(fits(f, o, [solidCircle(o.x, o.y, small)])).toBe(false);
+    expect(fits(f, o, [solidCircle(o.x + half(f) + propR(f) - NEAR, o.y, propR(f))])).toBe(false);
+  });
+
+  it('no solid stands nearer the outline than way_out_clear_L: a round prop by a side\'s middle, by a side\'s end and off a corner, each a hair too near and a hair clear', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const h = half(f);
+    const gap = (hair: number) => clearL(f) + propR(f) + hair;
+    for (const out of OUT) {
+      const along = OUT[(OUT.indexOf(out) + 1) % 4]!;
+      for (const k of [0, h - NEAR, NEAR - h]) {
+        const at = (hair: number) => solidCircle(o.x + out.x * (h + gap(hair)) + along.x * k, o.y + out.y * (h + gap(hair)) + along.y * k, propR(f));
+        expect(fits(f, o, [at(-NEAR)])).toBe(false);
+        expect(fits(f, o, [at(NEAR)])).toBe(true);
+      }
+    }
+    for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]] as const) {
+      // Off a corner the width is measured from the corner itself, round it: nearer along each axis than by a side.
+      const at = (hair: number) => solidCircle(o.x + sx * (h + gap(hair) / Math.SQRT2), o.y + sy * (h + gap(hair) / Math.SQRT2), propR(f));
+      expect(fits(f, o, [at(-NEAR)])).toBe(false);
+      expect(fits(f, o, [at(NEAR)])).toBe(true);
+    }
+  });
+
+  it('a long solid: its spine through the square with both ends far outside fails it; alongside a side, end on to a side, and square to a corner\'s diagonal, each a hair too near and a hair clear', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const h = half(f);
+    const side = n(f, 'hierarch.square_L');
+    const deep = propR(f) + propR(f);
+    const long = side + side + side;
+    const spine = (long - deep) / 2;
+    const gap = (hair: number) => clearL(f) + deep / 2 + hair;
+    // Through the square, either way and aslant: no end of it is near, the spine itself lies in it.
+    for (const angle of [0, Math.PI / 2, Math.PI / 4, Math.PI / 8]) {
+      expect(spine).toBeGreaterThan(h * Math.SQRT2 + clearL(f) + deep);
+      expect(fits(f, o, [solidCapsule(o.x, o.y, long, deep, angle)])).toBe(false);
+      expect(fits(f, o, [solidCapsule(o.x + h - NEAR, o.y - h + NEAR, long, deep, angle)])).toBe(false);
+    }
+    // Alongside the east side: its whole length runs by the side.
+    expect(fits(f, o, [solidCapsule(o.x + h + gap(-NEAR), o.y, long, deep, Math.PI / 2)])).toBe(false);
+    expect(fits(f, o, [solidCapsule(o.x + h + gap(NEAR), o.y, long, deep, Math.PI / 2)])).toBe(true);
+    // End on to the east side's middle: its near end is the nearest of it, and no corner of the square is.
+    expect(fits(f, o, [solidCapsule(o.x + h + gap(-NEAR) + spine, o.y, long, deep, 0)])).toBe(false);
+    expect(fits(f, o, [solidCapsule(o.x + h + gap(NEAR) + spine, o.y, long, deep, 0)])).toBe(true);
+    // Square to the diagonal off the south-east corner: the corner is the nearest of the square, the spine's middle of the solid.
+    const off = (hair: number) => gap(hair) / Math.SQRT2;
+    expect(fits(f, o, [solidCapsule(o.x + h + off(-NEAR), o.y + h + off(-NEAR), long, deep, -Math.PI / 4)])).toBe(false);
+    expect(fits(f, o, [solidCapsule(o.x + h + off(NEAR), o.y + h + off(NEAR), long, deep, -Math.PI / 4)])).toBe(true);
+  });
+
+  it('a wall of the map is a solid: each of the four a hair too near a side fails the place, and a hair clear passes it', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const none: Bounds = { x0: null, y0: null, x1: null, y1: null };
+    const at = (hair: number) => half(f) + clearL(f) + hair;
+    expect(fits(f, o, [], none)).toBe(true);
+    for (const hair of [-NEAR, NEAR]) {
+      expect(fits(f, o, [], { ...none, x0: o.x - at(hair) })).toBe(hair > 0);
+      expect(fits(f, o, [], { ...none, x1: o.x + at(hair) })).toBe(hair > 0);
+      expect(fits(f, o, [], { ...none, y0: o.y - at(hair) })).toBe(hair > 0);
+      expect(fits(f, o, [], { ...none, y1: o.y + at(hair) })).toBe(hair > 0);
+    }
+  });
+
+  it('the guards\' bodies are not counted: a ring locked with a body standing on its middle has its place there', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    expect(far(f.body.pos, o)).toBe(0);
+    lockedOn(f, []);
+    expect(sq(f).place).toEqual({ x: o.x, y: o.y });
+    formed(f, W);
+    expect(guards(f).length).toBeGreaterThan(0);
+    for (const g of guards(f)) g.pos = { x: o.x, y: o.y };
+    expect(fits(f, o, f.state.field.solids!.map((s) => s.shape))).toBe(true);
+  });
+
+  it('the same answer as looking at the ground: round props and long solids at every turn, stood on a net of places about a square off the ring\'s middle, each judged by a net of looks', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const h = half(f);
+    const c = { x: o.x + propR(f), y: o.y - propR(f) / 2 };
+    const deep = propR(f) + propR(f);
+    const long = n(f, 'hierarch.square_L');
+    const seen = { pass: 0, fail: 0, near: 0 };
+    const reach = h + clearL(f) + long;
+    const mesh = reach / 8;
+    const kinds: ((x: number, y: number) => SolidShape)[] = [(x, y) => solidCircle(x, y, propR(f))];
+    for (let turn = 0; turn < 8; turn++) kinds.push((x, y) => solidCapsule(x, y, long, deep, (turn * Math.PI) / 8));
+    for (const kind of kinds) {
+      for (let a = -8; a <= 8; a++) {
+        for (let b = -8; b <= 8; b++) {
+          const shape = kind(c.x + a * mesh + NEAR, c.y + b * mesh - NEAR);
+          const looked = roomByLooking(f, c, [shape], null, o);
+          if (looked.room < 0) {
+            expect(fits(f, c, [shape])).toBe(false);
+            seen.fail += 1;
+          } else if (looked.room > looked.mesh) {
+            expect(fits(f, c, [shape])).toBe(true);
+            seen.pass += 1;
+          } else seen.near += 1;
+        }
+      }
+    }
+    // The sweep judged both ways many times over, and left only the few within a mesh of the limit unjudged.
+    expect(seen.fail).toBeGreaterThan(kinds.length * 8);
+    expect(seen.pass).toBeGreaterThan(kinds.length * 8);
+    expect(seen.near).toBeLessThan((seen.fail + seen.pass) / 8);
+  });
+});
+
+describe('addendum 014, rule 1: the standard\'s one place, found when the ring locks', () => {
+  it('the ring\'s middle where it passes: a bare ring, and a ring whose props all stand clear of the square there', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    expect(sq(f).place).toEqual({ x: o.x, y: o.y });
+    const clear = half(f) + clearL(f) + propR(f) + NEAR;
+    lockedOn(f, OUT.map((out) => solidCircle(o.x + out.x * clear, o.y + out.y * clear, propR(f))));
+    expect(sq(f).place).toEqual({ x: o.x, y: o.y });
+  });
+
+  it('the step of the search is the Hierarch\'s own stride of a tick at Slow, read from the data', () => {
+    const f = hierarch();
+    expect(standardStep(f.ctx)).toBe((n(f, 'speed_slow') * n(f, 'knight_ride_speed_L_s')) / f.ctx.ticks(1));
+    expect(standardStep(f.ctx)).toBeCloseTo(f.kit.walkLs / f.ctx.ticks(1), 12);
+  });
+
+  it('where the middle fails, the place nearest it that passes: a prop on the middle, the place lies the least whole steps off that clear it, and no place of the net nearer passes', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const step = standardStep(f.ctx);
+    const prop = [solidCircle(o.x, o.y, propR(f))];
+    expect(fits(f, o, prop)).toBe(false);
+    lockedOn(f, prop);
+    const place = sq(f).place!;
+    expect(fits(f, place, prop)).toBe(true);
+    // The least way off along an axis that clears it, in whole steps; a place off the axes must go farther.
+    const steps = Math.ceil((half(f) + propR(f) + clearL(f)) / step);
+    expect(far(place, o)).toBeCloseTo(steps * step, 9);
+    // On the net: whole steps off the middle each way.
+    const i = Math.round((place.x - o.x) / step);
+    const j = Math.round((place.y - o.y) / step);
+    expect(place.x).toBeCloseTo(o.x + i * step, 12);
+    expect(place.y).toBeCloseTo(o.y + j * step, 12);
+    for (let a = -steps; a <= steps; a++) {
+      for (let b = -steps; b <= steps; b++) {
+        if (a * a + b * b < i * i + j * j) expect(fits(f, { x: o.x + a * step, y: o.y + b * step }, prop)).toBe(false);
+      }
+    }
+  });
+
+  it('of places as far: the more northern; and with the north and the south shut by the map\'s walls, the more western', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const step = standardStep(f.ctx);
+    const prop = [solidCircle(o.x, o.y, propR(f))];
+    const steps = Math.ceil((half(f) + propR(f) + clearL(f)) / step);
+    // All four ways along the axes pass and are as far.
+    for (const out of OUT) expect(fits(f, { x: o.x + out.x * steps * step, y: o.y + out.y * steps * step }, prop)).toBe(true);
+    const north = placeOn(f, prop)!;
+    expect(north.x).toBe(o.x);
+    expect(north.y).toBeCloseTo(o.y - steps * step, 12);
+    // Walls of the map to the north and the south, a hair clear of the middle's own square: only the row through the middle is left.
+    const walls: Bounds = { x0: null, x1: null, y0: o.y - half(f) - clearL(f) - NEAR, y1: o.y + half(f) + clearL(f) + NEAR };
+    expect(NEAR).toBeLessThan(step);
+    const west = placeOn(f, prop, walls)!;
+    expect(west.y).toBe(o.y);
+    expect(west.x).toBeCloseTo(o.x - steps * step, 12);
+  });
+
+  it('the same ring on the same field gives the same place every time: asked twice, on a second fight, and with the knight and the Hierarch stood elsewhere', () => {
+    const o = ringOf(hierarch());
+    const field = (f: F) => [solidCircle(o.x + propR(f), o.y - propR(f) / 2, propR(f)), solidCapsule(o.x, o.y + o.r - clearL(f), n(f, 'hierarch.square_L'), propR(f), Math.PI / 8)];
+    const f = lockedOn(hierarch(), field(hierarch()));
+    const g = hierarch();
+    stand(g, { x: o.x - half(g), y: o.y + clearL(g) });
+    g.body.pos = { x: o.x + clearL(g), y: o.y - half(g) };
+    lockedOn(g, field(g));
+    expect(sq(f).place).not.toBeNull();
+    expect(sq(f).place).not.toEqual({ x: o.x, y: o.y });
+    expect(sq(g).place).toEqual(sq(f).place);
+    expect(placeOn(f, field(f))).toEqual(sq(f).place);
+    expect(placeOn(f, field(f))).toEqual(placeOn(f, field(f)));
+  });
+
+  it('found once and held to the fight\'s end: a field that changes after the lock moves it nowhere, through two loops and a square formed about it', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const place = structuredClone(sq(f).place);
+    f.state.field.solids = solidsOfTest([solidCircle(o.x, o.y, propR(f))]);
+    stand(f, outside(f, W));
+    let formedOnce = false;
+    for (const go = turns(f); go() && own(f).loop < 2; ) {
+      tick(f);
+      formedOnce ||= sq(f).formed;
+      expect(sq(f).place).toEqual(place);
+    }
+    expect(formedOnce).toBe(true);
+  });
+});
+
+describe('addendum 014, rule 4: no place', () => {
+  /** A field with a round prop in every square of ground: props a square's side apart each way, none on the ring's middle. */
+  function crowded(f: F): SolidShape[] {
+    const o = ringOf(f);
+    const side = n(f, 'hierarch.square_L');
+    const most = Math.ceil(o.r / side);
+    const shapes: SolidShape[] = [];
+    for (let a = -most; a < most; a++) for (let b = -most; b < most; b++) shapes.push(solidCircle(o.x + (a + 1 / 2) * side, o.y + (b + 1 / 2) * side, NEAR));
+    return shapes;
+  }
+
+  it('where no place in the ring passes, the fight has none', () => {
+    const f = hierarch();
+    expect(placeOn(f, crowded(f))).toBeNull();
+    expect(sq(lockedOn(f, crowded(f))).place).toBeNull();
+  });
+
+  it('no square is laid in that fight: its calls bring guards and form nothing, no post is named, nothing is owed, through two loops', () => {
+    const f = lockedOn(hierarch(), crowded(hierarch()));
+    stand(f, { x: ringOf(f).x - half(f) - clearL(f), y: ringOf(f).y });
+    let called = 0;
+    for (const go = turns(f); go() && own(f).loop < 2; ) {
+      tick(f);
+      called = Math.max(called, guards(f).length);
+      expect(sq(f)).toMatchObject({ place: null, formed: false, posts: [], within: false, through: false, owed: false, broke: -1 });
+    }
+    expect(called).toBeGreaterThan(0);
+  });
+
+  it('the Hierarch then moves and fights as the kit\'s Warlord: its body\'s place, the fight\'s marks, its open time and the role\'s whole bag are those of the role with no signature on the same field, tick for tick, through two loops', () => {
+    for (const strong of [false, true]) {
+      const f = lockedOn(hierarch(strong), crowded(hierarch()));
+      const p = lockedOn(plain(strong), crowded(hierarch()));
+      expect(own(f).loop).toBe(0);
+      for (const go = turns(f); go() && own(f).loop < 2; ) {
+        const at = { x: ringOf(f).x + OUT[Math.floor(f.state.clock.tick / ROUND) % 4]!.x * clearL(f), y: ringOf(f).y + OUT[Math.floor(f.state.clock.tick / ROUND) % 4]!.y * clearL(f) };
+        stand(f, at);
+        stand(p, at);
+        tick(f);
+        tick(p);
+        expect(f.body.pos).toEqual(p.body.pos);
+        expect(f.state.hazards).toEqual(p.state.hazards);
+        expect(f.fight.open).toBe(p.fight.open);
+        expect(own(f)).toEqual(own(p));
+      }
+      expect(own(f).loop).toBe(2);
+    }
+  });
+
+  it('the same field with the props taken from about the middle: the place is found and the square forms (the control of the two above)', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const open = crowded(f).filter((s) => far(s, o) > half(f) * Math.SQRT2 + clearL(f) + NEAR + NEAR);
+    expect(open.length).toBeLessThan(crowded(f).length);
+    lockedOn(f, open);
+    expect(sq(f).place).toEqual({ x: o.x, y: o.y });
+    formed(f, W);
+    expect(sq(f).posts.length).toBeGreaterThan(0);
+  });
+});
+
+describe('addendum 014, rule 8: the square is laid about the standard\'s place, not about the body', () => {
+  /** A square called for with the Hierarch stood off its standard's place, east of it, and the knight between the two (a stage of the test). */
+  function calledOff(f: F): { place: P; off: number } {
+    formed(f, W);
+    const place = { ...sq(f).place! };
+    const off = n(f, 'hierarch.square_L') + half(f);
+    Object.assign(sq(f), { formed: false, posts: [], within: false, through: false });
+    f.body.pos = { x: place.x + off, y: place.y };
+    f.body.prev = { ...f.body.pos };
+    // East of the place and west of the Hierarch: the side away from him is the west one about the place, the east one about the body.
+    stand(f, { x: place.x + half(f) + (off - half(f)) / 2, y: place.y });
+    S.called!(f.state, f.ctx, f.fight, f.body, []);
+    return { place, off };
+  }
+
+  it('a call forms it about the place: its posts lie on the square about the place, none about the body, and its open side is the one away from the knight as seen from the place', () => {
+    const f = hierarch();
+    const { place } = calledOff(f);
+    expect(sq(f).formed).toBe(true);
+    expect(sq(f).open).toBe(W);
+    expect(sq(f).posts.length).toBeGreaterThan(0);
+    for (const p of sq(f).posts) {
+      expect(Math.max(Math.abs(p.x - place.x), Math.abs(p.y - place.y))).toBeCloseTo(half(f), 9);
+      expect(Math.max(Math.abs(p.x - f.body.pos.x), Math.abs(p.y - f.body.pos.y))).toBeGreaterThan(half(f) + NEAR);
+    }
+  });
+
+  it('whether the knight is inside is measured about the place: on the place he is inside, on the Hierarch\'s own ground off it he is not', () => {
+    const f = hierarch();
+    const { place } = calledOff(f);
+    stand(f, place);
+    tick(f);
+    expect(sq(f).within).toBe(true);
+    stand(f, { ...f.body.pos });
+    tick(f);
+    expect(sq(f).within).toBe(false);
+  });
+
+  it('a square formed round the knight is formed about the place: inside from its first tick, and not through its open side', () => {
+    const f = hierarch();
+    formed(f, W);
+    const place = { ...sq(f).place! };
+    Object.assign(sq(f), { formed: false, posts: [], within: false, through: false });
+    f.body.pos = { x: place.x + n(f, 'hierarch.square_L') + half(f), y: place.y };
+    stand(f, { x: place.x + NEAR, y: place.y });
+    S.called!(f.state, f.ctx, f.fight, f.body, []);
+    expect(sq(f)).toMatchObject({ formed: true, within: true, through: false });
+  });
+
+  it('the way in is the open side of the square about the place, and hierarch.inside_L is measured from the Hierarch\'s middle, as built: through the door and on the place itself breaks nothing while the Hierarch stands off it; the Hierarch back on its place, it is broken', () => {
+    const f = hierarch();
+    const { place, off } = calledOff(f);
+    comeIn(f, W);
+    expect(sq(f)).toMatchObject({ formed: true, within: true, through: true });
+    stand(f, place);
+    tick(f);
+    expect(far(f.state.rider.pos, f.body.pos)).toBeGreaterThan(n(f, 'hierarch.inside_L'));
+    expect(off).toBeGreaterThan(n(f, 'hierarch.inside_L') + half(f));
+    expect(sq(f)).toMatchObject({ formed: true, through: true, owed: false, broke: -1 });
+    f.body.pos = { ...place };
+    tick(f);
+    expect(sq(f).formed).toBe(false);
+    expect(sq(f).broke).toBe(own(f).loop);
+  });
+
+  it('the chime turns it about the place: the knight ridden round to the north of the place, south of the Hierarch\'s own line, the open side is the south one', () => {
+    const f = hierarch();
+    const { place } = calledOff(f);
+    // North of the place; the Hierarch is put north of him again before the rings stand in line, so that about the body the side away from him would be the north one.
+    stand(f, { x: place.x, y: place.y - n(f, 'hierarch.square_L') });
+    until(f, () => sq(f).align !== null, 'the rings begin to swing');
+    for (const go = turns(f); go() && sq(f).align !== null; ) {
+      f.body.pos = { x: place.x, y: place.y - n(f, 'hierarch.square_L') - half(f) };
+      tick(f);
+    }
+    expect(sq(f).open).toBe(SOUTH);
+    expect(sq(f).turns).toBe(1);
   });
 });

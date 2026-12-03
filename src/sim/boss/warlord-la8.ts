@@ -29,11 +29,23 @@
 //   Record  (DT5, l.276) "our shield is a shape on the floor with a visible door and a visible clock, beaten
 //                    by riding, not by damage".
 //
-// What it gives the role (warlord.ts, WarlordSeams `begin`, `tick`, `called`, `staggers`): the word that the
-// square is broken. The role stands open that long and takes its loop up again; a Mace Reave under way is
-// played out first.
+// RULED (kit/addenda/014-the-hierarchs-standard.md, Dec 3, 2026; rules 1 to 4, 8 and 10 are this file's):
+// built to the letter, "centred on the Hierarch" and the kit's hang-back put the square's open side beyond
+// the ring's wall. A fight of the Hierarch has one place for its standard, found once, when the ring locks
+// (`begin`: standardPlace): the ring's middle where the square about it stands `way_out_clear_L` inside the
+// wall and clear of every solid (standardFits), else the nearest place that does, else none. A square that a
+// call forms is laid about that place, not about the body, and stays there: its posts, its sides, the choice
+// of the open side, whether the knight is inside and his way in are measured about it. `hierarch.inside_L`
+// is measured as built, from the Hierarch's middle. Where no place passes, no square is laid in that fight.
+// The role's part (rules 5, 7, 9: the walk to the place, the standing on it, the banner's place) is
+// warlord.ts's, which asks the place of this file once (`place`).
 //
-// Its state is the square, a shape on the floor that no weapon beats: whether it stands (`formed`), its open
+// What it gives the role (warlord.ts, WarlordSeams `begin`, `place`, `tick`, `called`, `staggers`): the
+// standard's place, and the word that the square is broken. The role stands open that long and takes its
+// loop up again; a Mace Reave under way is played out first.
+//
+// Its state is the standard's place (`place`) and the square about it, a shape on the floor that no weapon
+// beats: whether it stands (`formed`), its open
 // side (`open`: 0 north, then clockwise as the player sees it), the astrolabe's clock (`next`, the tick the
 // rings next begin to swing; `align`, the swing under way; `reform`, the tick the guards' walk to the turned
 // posts is over), the posts with the guard of each, where the knight is by it (`within`, `through`) and the
@@ -53,8 +65,8 @@
 //   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
 //   never swing and the square never turns; with no `post_clear_L` no post waits for the knight to clear it.
 import { cos, hypot } from '../../core/math';
-import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
-import { leftOf, rightOf } from '../contract/index';
+import type { AnyShape, BossFight, BossRing, Bounds, Ctx, Json, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { leftOf, rightOf, solidGap, solidsOf } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -82,6 +94,11 @@ export type Post = {
 };
 
 export type SquareOwn = {
+  /**
+   * The standard's place (addendum 014, rule 1): found once, when the ring locks, and held to the fight's
+   * end. Null where no place in the ring passes rule 2's test: no square is laid in that fight (rule 4).
+   */
+  place: { x: number; y: number } | null;
   /** True from the call that formed the square to its breaking (l.171). */
   formed: boolean;
   /** The open side: 0 north, 1 east, 2 south, 3 west. */
@@ -257,6 +274,141 @@ function crossesSide(c: Vec, half: number, side: number, from: Vec, to: Vec): bo
   return Math.abs(along) <= half;
 }
 
+/** How far a place lies out of the square about `c`: nought inside it and on its outline. */
+function outOfSquare(c: Vec, half: number, x: number, y: number): number {
+  return hypot(Math.max(Math.abs(x - c.x) - half, 0), Math.max(Math.abs(y - c.y) - half, 0));
+}
+
+/** True when the straight line from (ax, ay) to (bx, by) has a point inside the square about `c` or on its outline. */
+function crossesSquare(c: Vec, half: number, ax: number, ay: number, bx: number, by: number): boolean {
+  // The part of the line between the square's two pairs of sides: from `from` to `to` of its length, 0 to 1.
+  let from = 0;
+  let to = 1;
+  for (const [a, d, mid] of [[ax, bx - ax, c.x], [ay, by - ay, c.y]] as const) {
+    if (d === 0) {
+      if (Math.abs(a - mid) > half) return false;
+      continue;
+    }
+    const t0 = (mid - half - a) / d;
+    const t1 = (mid + half - a) / d;
+    from = Math.max(from, Math.min(t0, t1));
+    to = Math.min(to, Math.max(t0, t1));
+    if (from > to) return false;
+  }
+  return true;
+}
+
+/**
+ * The gap from a solid's edge to the square about `c`, the square's inside counted as the square: nought
+ * where they touch, under nought where any part of the solid lies in it (addendum 014, rule 2 "no solid has
+ * any part inside the square or nearer its outline than `way_out_clear_L`").
+ * A solid is a round body about a spine (a circle's spine is its middle; contract/solids.ts). Where the
+ * spine does not cross the square, the two are nearest at an end of the spine or at a corner of the square:
+ * both are tried and the least is kept. A corner's gap is the contract's own measure (solidGap).
+ */
+function gapToSquare(shape: SolidShape, c: Vec, half: number): number {
+  const hx = shape.kind === 'capsule' ? shape.hx : 0;
+  const hy = shape.kind === 'capsule' ? shape.hy : 0;
+  const ax = shape.x - hx;
+  const ay = shape.y - hy;
+  const bx = shape.x + hx;
+  const by = shape.y + hy;
+  if (crossesSquare(c, half, ax, ay, bx, by)) return 0 - shape.r;
+  let gap = Math.min(outOfSquare(c, half, ax, ay), outOfSquare(c, half, bx, by)) - shape.r;
+  for (const sx of [-half, half]) for (const sy of [-half, half]) gap = Math.min(gap, solidGap(shape, c.x + sx, c.y + sy));
+  return gap;
+}
+
+/**
+ * The test of a place for the standard (addendum 014, rule 2): the square of `hierarch.square_L` about it,
+ * its sides on the compass axes, has every point of its outline inside the ring `way_out_clear_L` or more
+ * from the ring's wall, and no solid has any part inside the square or nearer its outline than that. A
+ * solid is what stops a ground body: a solid prop (`solids`) or a wall of the map (`bounds`). The guards'
+ * bodies are no solids and are not asked for.
+ * The outline's points farthest from the ring's middle are the square's corners, so the four of them
+ * answer for the whole outline. A wall of the map is a straight line along an axis, so the square's side
+ * toward it answers for it.
+ */
+export function standardFits(ctx: Ctx, ring: BossRing, solids: readonly Solid[], bounds: Bounds | null, c: Vec): boolean {
+  const half = ctx.data.number('hierarch.square_L') / 2;
+  const clear = ctx.data.number('way_out_clear_L');
+  for (const sx of [-half, half]) for (const sy of [-half, half]) if (hypot(c.x + sx - ring.x, c.y + sy - ring.y) > ring.r - clear) return false;
+  if (bounds !== null) {
+    if (bounds.x0 !== null && c.x - half - bounds.x0 < clear) return false;
+    if (bounds.x1 !== null && bounds.x1 - (c.x + half) < clear) return false;
+    if (bounds.y0 !== null && c.y - half - bounds.y0 < clear) return false;
+    if (bounds.y1 !== null && bounds.y1 - (c.y + half) < clear) return false;
+  }
+  for (const solid of solids) if (gapToSquare(solid.shape, c, half) < clear) return false;
+  return true;
+}
+
+/**
+ * The step of the search for the standard's place, in L: the Hierarch's own stride of one tick at Slow, its
+ * gait (LA8-dawnreach-terrace.md l.154; `speed_slow` of `knight_ride_speed_L_s`, over the rules' ticks a
+ * second). Read from the data; no length is typed.
+ */
+export function standardStep(ctx: Ctx): number {
+  return (ctx.data.number('speed_slow') * ctx.data.number('knight_ride_speed_L_s')) / ctx.data.stepHz;
+}
+
+/**
+ * The standard's place in a ring (addendum 014, rule 1): the ring's middle where it passes rule 2's test
+ * (standardFits), else the place nearest the middle that passes; null where none passes (rule 4).
+ * PICK (rule 1 "How the nearest is sought is the Builder's pick, logged with its step; the same ring on the
+ * same field gives the same place every time"): the places looked at are those of a net laid about the
+ * ring's middle along the compass axes, one step (standardStep) from each to the next. They are taken in
+ * the order of how far each lies from the middle, the nearest first, and the first that passes is the
+ * place. Of two as far, the more northern; of two as far and as far north, the more western. The order is
+ * reckoned in whole steps, so no rounding of a length decides it, and it reads nothing but the ring, the
+ * solids and the data: the same ring on the same field gives the same place.
+ * Why that step: a place nearer than one stride of the body that walks to it could not be told from it on
+ * the ground, and the square of a place the net misses lies less than a step from one it holds.
+ * What it costs: a place that passes only between the net's places (ground narrower than a step) is not
+ * found; such a fight has no square (rule 4). To undo: another length in standardStep.
+ * How far the net reaches: a square whose middle lies `far` from the ring's middle has a corner at least
+ * the root of `far` squared and the square's half-diagonal squared from it, and that corner must lie
+ * `way_out_clear_L` inside the wall; no place farther than that is looked at.
+ */
+export function standardPlace(ctx: Ctx, ring: BossRing, solids: readonly Solid[], bounds: Bounds | null): Vec | null {
+  const middle = { x: ring.x, y: ring.y };
+  if (standardFits(ctx, ring, solids, bounds, middle)) return middle;
+  const half = ctx.data.number('hierarch.square_L') / 2;
+  const inner = ring.r - ctx.data.number('way_out_clear_L');
+  const room = inner * inner - (half * half + half * half);
+  if (!(room > 0)) return null;
+  const step = standardStep(ctx);
+  const most = Math.floor(Math.sqrt(room) / step);
+  // Each place of the net as one whole number: how far (in steps, squared), then how far north, then how
+  // far west. Sorted, they stand in the order the PICK names.
+  const across = most + most + 1;
+  const keys: number[] = [];
+  for (let j = -most; j <= most; j++) {
+    for (let i = -most; i <= most; i++) {
+      const far = i * i + j * j;
+      if (far > 0 && far <= most * most) keys.push((far * across + (j + most)) * across + (i + most));
+    }
+  }
+  keys.sort((a, b) => a - b);
+  for (const key of keys) {
+    const i = (key % across) - most;
+    const j = (Math.floor(key / across) % across) - most;
+    const c = { x: ring.x + i * step, y: ring.y + j * step };
+    if (standardFits(ctx, ring, solids, bounds, c)) return c;
+  }
+  return null;
+}
+
+/**
+ * The solids rule 2 asks of at the ring's lock: every solid that blocks whose edge lies within the ring,
+ * through the field's own reader of a place where the field has one (field.solidsNear; a cleared prop is
+ * left out), else the state's list (solidsOf), as the ring's own spot is found (index.ts, lockSpot). A
+ * solid whose edge lies outside the wall is farther than `way_out_clear_L` from every square that passes.
+ */
+function solidsIn(state: State, ctx: Ctx, ring: BossRing): readonly Solid[] {
+  return ctx.modules.field.solidsNear?.(state, ctx, { x: ring.x, y: ring.y }, ring.r) ?? solidsOf(state);
+}
+
 /** Break the Square, for the Warlord's role: `warlord(frame, [breakTheSquare()])`. */
 export function breakTheSquare(): Signature<WarlordSeams> {
   return {
@@ -271,7 +423,11 @@ export function breakTheSquare(): Signature<WarlordSeams> {
        * each swing's first tick to the next's.
        */
       begin(state, ctx, fight) {
+        // Addendum 014, rule 1: the standard's place, found here once, at the ring's lock, and never again.
+        const ring = fight.ring;
+        const place = ring === null ? null : standardPlace(ctx, ring, solidsIn(state, ctx, ring), state.field.bounds ?? null);
         const own: SquareOwn & Record<string, Json> = {
+          place: place === null ? null : { x: place.x, y: place.y },
           formed: false, open: 0, next: state.clock.tick + ctx.ticks(ctx.data.number('hierarch.align_every_s')),
           align: null, reform: 0, turns: 0, posts: [], within: false, through: false, owed: false, broke: -1,
         };
@@ -279,8 +435,20 @@ export function breakTheSquare(): Signature<WarlordSeams> {
       },
 
       /**
+       * Addendum 014, rule 1, for the role (warlord.ts, WarlordSeams `place`, asked once, right after
+       * `begin`): the one place of this Hierarch's standard for the whole fight, as `begin` found it. Null
+       * where none passes (rule 4): the role then moves and fights as the kit's Warlord.
+       */
+      place(_state, _ctx, fight) {
+        const at = squareOwn(fight).place;
+        return at === null ? null : { x: at.x, y: at.y };
+      },
+
+      /**
        * Sees (l.170): the guards of a Call to Arms have stepped out and the square forms, its open side
        * away from the knight. It lays no ground.
+       * RULED (addendum 014, rules 4 and 8): it forms about the standard's place, and the side away from
+       * the knight is reckoned from that place; in a fight with no place no call forms a square.
        * PICK (l.171 "the square forms again at the next call"): a call forms a square only where none
        * stands; a standing square is not turned by a call (l.173 "never turns between alignments").
        * PICK (l.173 speaks of the re-form only): a square that forms takes the side most away from the
@@ -289,23 +457,28 @@ export function breakTheSquare(): Signature<WarlordSeams> {
        * square. A call that brought no guard forms none, and a square whose last guard is dead stands no
        * longer: it has no door to see, and it forms again at the next call.
        */
-      called(state, ctx, fight, body) {
+      called(state, ctx, fight) {
         const own = squareOwn(fight);
         const guards = standingGuards(state, fight);
-        if (own.formed || guards.length === 0) return null;
+        const place = own.place;
+        if (place === null || own.formed || guards.length === 0) return null;
         const half = ctx.data.number('hierarch.square_L') / 2;
-        const sides = awaySides(body.pos, state.rider.pos, own.open);
-        own.open = sides.find((s) => !inLiveMark(state, body.pos, half, s)) ?? sides[0]!;
+        const sides = awaySides(place, state.rider.pos, own.open);
+        own.open = sides.find((s) => !inLiveMark(state, place, half, s)) ?? sides[0]!;
         own.formed = true;
-        own.within = inSquare(body.pos, half, state.rider.pos);
+        own.within = inSquare(place, half, state.rider.pos);
         own.through = false;
-        own.posts = postsOf(ctx, body.pos, own.open, guards, state.rider.pos);
+        own.posts = postsOf(ctx, place, own.open, guards, state.rider.pos);
         return null;
       },
 
       /**
        * Sees (l.170) and Never (l.173): the astrolabe's clock, the square's turn when the rings stand in
-       * line, the posts about the Hierarch where it stands now, and the knight's way in.
+       * line, the posts about the standard's place, and the knight's way in.
+       * PICK (addendum 014, rule 4, "no square is laid in that fight", names no fate of the astrolabe):
+       * its rings swing on their clock as in every fight of the Hierarch, and turn nothing. The clock is
+       * the body's own ornament and lays nothing; a fight with no place differs from the kit's Warlord in
+       * nothing a rule of the game reads.
        * PICK (l.170 "swing into one line over 1.0 s ... and the square re-forms in 0.6 s"): the open side is
        * chosen on the tick the rings stand in line, against where the knight is then, and it is the open
        * side from that tick; the 0.6 s after it are the guards' walk to the turned posts.
@@ -317,8 +490,9 @@ export function breakTheSquare(): Signature<WarlordSeams> {
        * came in through the side that was open then keeps that when the square turns about him.
        * PICK (l.171 "to within `hierarch.inside_L` ... of the Hierarch"): the knight's middle from the
        * Hierarch's middle, that far or nearer.
-       * PICK (l.170 "centred on the Hierarch"): about its middle where it stands on this tick; the square
-       * goes with it and never turns by that.
+       * RULED (addendum 014, rule 8; it was a PICK here, "about its middle where it stands on this tick;
+       * the square goes with it"): the square lies about the standard's place and stays there, wherever
+       * the Hierarch stands; only `hierarch.inside_L` is measured from the Hierarch's own middle.
        */
       tick(state, ctx, fight, body) {
         const own = squareOwn(fight);
@@ -326,6 +500,7 @@ export function breakTheSquare(): Signature<WarlordSeams> {
         const tick = state.clock.tick;
         const half = ctx.data.number('hierarch.square_L') / 2;
         const rider = state.rider.pos;
+        const place = own.place;
         // The astrolabe (l.170): off while the data names no time of the swing or of the re-form.
         const alignS = namedOrNull(ctx.data, 'hierarch.align_s');
         const reformS = namedOrNull(ctx.data, 'hierarch.reform_s');
@@ -336,8 +511,8 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           }
           if (own.align !== null && tick >= own.align.until) {
             own.align = null;
-            const to = awaySides(body.pos, rider, own.open)[0]!;
-            if (own.formed && to !== own.open && !inLiveMark(state, body.pos, half, to)) {
+            const to = place === null ? own.open : awaySides(place, rider, own.open)[0]!;
+            if (place !== null && own.formed && to !== own.open && !inLiveMark(state, place, half, to)) {
               own.open = to;
               own.turns += 1;
               own.reform = tick + ctx.ticks(reformS);
@@ -352,11 +527,11 @@ export function breakTheSquare(): Signature<WarlordSeams> {
           own.within = false;
           own.through = false;
         }
-        if (!own.formed) return;
-        own.posts = postsOf(ctx, body.pos, own.open, guards, rider);
+        if (!own.formed || place === null) return;
+        own.posts = postsOf(ctx, place, own.open, guards, rider);
         // The knight's stride of this tick.
-        const within = inSquare(body.pos, half, rider);
-        if (within && !own.within) own.through = crossesSide(body.pos, half, own.open, state.rider.prev, rider);
+        const within = inSquare(place, half, rider);
+        if (within && !own.within) own.through = crossesSide(place, half, own.open, state.rider.prev, rider);
         if (!within) own.through = false;
         own.within = within;
         // Happens (l.171): the square is broken, once per loop. The guards' posts are given up.
