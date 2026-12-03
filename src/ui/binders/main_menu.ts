@@ -1,7 +1,8 @@
 // The Main menu: the wallet, the level that is open and the two doors that are earned, from a view of the
 // account; and its reducer (src/ui/road.ts): each door an `open` naming its screen. Where the road holds no
 // view of the screen the file stands as composed. The gear is the app's (it opens the Settings); the Resume
-// card's lines are the Resume panel's to lay (src/ui/binders/resume_panel.ts, the run save's reader); a
+// card tells the ride kept where the view holds it, laid by the Resume panel's own hands
+// (src/ui/binders/resume_panel.ts `show`: the land's picture, its level, its clock, the build strip); a
 // banner's offers are the notices' reducer's (src/ui/binders/save_notices.ts).
 import { levels } from '../../data/index';
 import { count, each, named, setText, setVars } from '../bind';
@@ -10,7 +11,9 @@ import type { LayoutElement } from '../layouts';
 import type { Step } from '../road';
 import { TABS } from './codex_armoury';
 import type { Kept } from './g2/account';
-import { hasRun, openLevel } from './g2/account';
+import { hasRun, openLevel, rideOf } from './g2/account';
+import type { SavedRun } from './fixtures/account';
+import { show as showCard } from './resume_panel';
 import { OPENS } from './g2/deeds';
 import type { Banner } from './g2/trouble';
 import { viewIn } from './g2/view';
@@ -46,6 +49,8 @@ export interface MainView {
   victory?: Pending;
   /** The trouble of the save whose banner lies on Main, given by the app (not of the account). Not named: none. */
   trouble?: Banner;
+  /** The ride kept, where the account hands it whole: the Resume card tells it. Not named: the card stands as its file composes it. */
+  ride?: SavedRun;
 }
 /** One entry of the account's `pending`, as the save keeps it. */
 export type Pending = NonNullable<Kept['pending']>[number];
@@ -93,7 +98,8 @@ export function momentOf(view: MainView): MainMoment {
 
 /**
  * Lay a view over a copy of a file of Main: the wallet, the open level, and each earned door open or locked
- * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has).
+ * (a locked door keeps its place and its word and wears the lock: the state the composed locked door has),
+ * and on the Resume card the ride kept: its land and that land's picture, its level, its clock, what it carries.
  * The lock tip, VIEW VICTORY and the banner are the file's own: `momentOf` names the file that holds them.
  */
 export function show(elements: LayoutElement[], view: MainView): void {
@@ -105,6 +111,8 @@ export function show(elements: LayoutElement[], view: MainView): void {
     if (door === undefined) continue;
     if (view.doors.includes(door)) delete el.state; else el.state = 'locked';
   }
+  // The Resume card, where the file holds one: the ride kept, by the hands that lay it on the Resume panel.
+  if (view.run && view.ride !== undefined) showCard(elements, { wallet: view.gold, open: view.open, run: view.ride });
 }
 
 export const bind: Binder = (elements, ctx) => {
@@ -125,6 +133,7 @@ export function viewOf(account: Kept, was?: MainView): MainView {
   return {
     gold: account.gold, open: openLevel(account), run: hasRun(account) === true, doors, tip: tip !== null && !doors.includes(tip) ? tip : null,
     ...(victory === undefined ? {} : { victory }), ...(was?.trouble === undefined ? {} : { trouble: was.trouble }),
+    ...(rideOf(account) === undefined ? {} : { ride: rideOf(account)! }),
   };
 }
 

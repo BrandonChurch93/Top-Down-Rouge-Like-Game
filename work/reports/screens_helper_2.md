@@ -6,6 +6,21 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MAIN CARD 1 (Dec 3, 2026, 7:45 AM MT): the Resume card on Main tells the ride kept (G's ask of 7:27 AM MT)
+
+- `src/ui/binders/g2/account.ts` `rideOf(account)`: the saved ride whole where `account.run` is a SavedRun of
+  `src/ui/binders/fixtures/account.ts` (land, level, clock in ticks, weapons, relics); else none.
+- `src/ui/binders/main_menu.ts`: `MainView.ride?: SavedRun`, set by `viewOf`; `show` lays the card by the
+  Resume panel's own `show` (the land and its picture, the level, the clock, the build strip) where a ride is
+  saved and told. With no ride told the card stands as its file composes it (as before).
+- MEASURED: with the fixture's ride every file with a card (saved, second_tab,
+  cannot_save_saved_not_approved; 36 files) shows as composed; with another ride the card's land, level,
+  clock, picture and slots are that ride's, no box of the card moves, and nothing off the card changes.
+  tsc clean; vitest tests/ui tests/app tests/tools tests/packs tests/engine-math.test.ts tests/no-clock.test.ts:
+  115 files passed, 0 failed; 1,568 passed, 0 failed, 2 skipped. NOT RUN: build, page-check, the whole npm test.
+- NOT DONE: the app handing `account.run` as a SavedRun (G's); a ride saved at a boss (`atBoss`) shows the
+  clock as any other (the card has no piece for it in the files).
+
 ### SCREEN ROAD 4 (Dec 3, 2026, 7:40 AM MT): the build's six banner moments and two turns bound; main 7fcf9876 (T29 LANDED) held
 
 - Holds: main 7fcf9876; G's carry 0505a22e (the second source `pipeline/compose/layouts`, each file
