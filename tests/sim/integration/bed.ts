@@ -133,7 +133,11 @@ function orderFault(calls: string[], worldTick: boolean, phaseBefore: State['run
   if (!worldTick) return calls.every((c) => GATE.includes(c)) ? null : 'a world step under a closed gate';
   if (phaseBefore === 'settling') {
     const world = calls.filter((c) => !GATE.includes(c));
-    return world.length === 1 && world[0] === 'field.settle' ? null : 'more than the settlement in a settling tick';
+    // The camera's step, where the rider holds one, then the settlement (the loop's settleTick; the lead's
+    // ruling of Dec 2, 2026, 9:11 PM MT).
+    const settle = world.filter((c) => c !== 'rider.settleCamera');
+    const cameraFirst = world.indexOf('rider.settleCamera') <= 0 && world.filter((c) => c === 'rider.settleCamera').length <= 1;
+    return settle.length === 1 && settle[0] === 'field.settle' && cameraFirst ? null : `more than the camera and the settlement in a settling tick: ${world.join(', ')}`;
   }
   const first = calls.findIndex((c) => WORLD.includes(c) && !GATE.includes(c));
   if (first < 0) return 'a world tick that ran no step';

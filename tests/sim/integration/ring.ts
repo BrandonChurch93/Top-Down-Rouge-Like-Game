@@ -153,7 +153,9 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
   if (!worldTick) return;
   // The camera. The ease is over a tick after the fight has stood for its ticks, whichever of the rider and
   // the boss comes first in the tick's order.
-  if (fight === null || ring === null) {
+  // The fight's end is the boss's death: from there the camera goes back to the rider (work/CAMERA.md), and
+  // after the last boss the fly-in moves it (found by the bed's first ride that cleared, Dec 3, 2026).
+  if (fight === null || ring === null || fight.stage === 'dead') {
     watch.fight = null;
     watch.seen = 0;
     return;
