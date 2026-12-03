@@ -2223,6 +2223,8 @@ function stuns(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): boolean {
   if (sign === null || got === null) return false;
   for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === boss.id && h.phase === 'tell') h.phase = 'spent';
   own.hazard = -1;
+  own.pieces = [];
+  own.lee = null;
   openBy(state, ctx, fight, sign, got.openS);
   return true;
 }
@@ -2309,6 +2311,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       if (hazard) hazard.phase = 'spent';
       own.hazard = -1;
       spendPieces(state, own);
+      own.lee = null;
       if ((own.attack === 'charge' || own.attack === 'twin') && own.toWall) {
         // A Charge that ends in the ring wall: Wall Stun instead of the recovery, and in place of the next rest (l.253, l.263).
         // A run of a Twin Charge that ends in it (l.296): after the first, "the second run is cancelled before
@@ -3002,6 +3005,8 @@ export const boss: BossModule = {
     const tick = state.clock.tick;
     for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
     own.hazard = -1;
+    own.pieces = [];
+    own.lee = null;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.phase = 'rest';
     own.from = tick;

@@ -242,7 +242,16 @@ describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.4
     rideTo(f, { x: ring.x - ring.r / 2, y: ring.y });
     untilPhase(f, 'rest', 'charge');
     const from = body.pos.x;
-    until(f, () => solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius) >= 0 || own(f).phase !== 'rest', 'clear of the stone');
+    // It walks out, a step of its walk a tick: the stone it passes does not throw it out.
+    const stride = Math.hypot(body.vel.x, body.vel.y) / f.data.stepHz;
+    expect(stride).toBeGreaterThan(0);
+    expect(stride).toBeLessThan(-solidGap(b.shape, body.pos.x, body.pos.y, body.radius));
+    let last = body.pos.x;
+    until(f, () => {
+      expect(Math.abs(body.pos.x - last)).toBeLessThanOrEqual(stride + NEAR * NEAR);
+      last = body.pos.x;
+      return solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius) >= 0 || own(f).phase !== 'rest';
+    }, 'clear of the stone');
     expect(body.pos.x).toBeLessThan(from);
     expect(solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius)).toBeGreaterThanOrEqual(0);
     tick(f);
@@ -548,6 +557,7 @@ describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
     expect(own(f).pieces).toEqual([]);
     // And the strip is shown no longer.
     expect(s(f).lee).toBeNull();
+    expect(own(f).lee).toBeNull();
   });
 
   it('no stone on the floor: no strip, and the Quake is the kit\'s whole band', () => {
