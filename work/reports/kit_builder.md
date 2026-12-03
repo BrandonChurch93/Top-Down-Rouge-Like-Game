@@ -2,6 +2,82 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+
+## The kit's picture memory: which pictures are held only while their screens stand (a proposal, 11:48 AM MT, Dec 3, 2026)
+
+The lead's asking of 11:45 AM MT: "which of the kit's pictures are held only while their screen stands, and the picture ledger's peak then". Owed with the sheets' painter as one proposal before WORLD 9 is handed. Nothing of the game is changed by this section; the handed rev stays 013fa433.
+
+HOW IT WAS MEASURED: `node assets-src/ui-kit/held_measure.mjs` on the tree of rev 4 after `node pipeline/art/ui_kit.mjs` (it prints, it writes nothing). It reads the register and the pictures under public/assets/ui/, every carried layout under src/ui/layouts/ (47 screens), the half of each screen from src/data/ui/screens_run.json and screens_menus.json, and the ledger's own measure (src/app/doorways/picture-memory.mjs: width times height times four bytes).
+
+MEASURED:
+- The kit is 173 pictures, 116.2 MB once loaded, all of it in the ledger's base. The ledger's measure of this tree: base 130.5 MB (14.3 MB outside the kit), LA1 71.2 MB, peak 201.7 MB of 300 MB.
+- How it is loaded today (READ, src/ui/paint.ts l.38-48, `kitOf`): every picture of the register is loaded once and none is released.
+- Asked by the HUD: 25 pictures, 7.7 MB.
+- Of a run (a screen of the run half asks it, or Settings or Remap keys, which Pause opens, or it is built into a control of those): 95 pictures, 73.3 MB.
+- Of the menus alone: 77 pictures, 42.3 MB. The heaviest: plaque.land 5.25 MB (World map), frame.page.corners.t2 and frame.page.rails.t1 4.80 MB each (Mount won, Campaign ending), panel.gold 4.42 MB, plinth 2.84 MB, panel.parchment.frame 2.08 MB, button.danger.c.t1 1.91 MB (Delete save).
+- Asked by one screen alone: 42 pictures, 17.4 MB (World map 6.2 MB, Delete save 2.5 MB, Evolve or fuse 2.5 MB, Achievements 2.1 MB, Land view 1.2 MB, the rest under 1 MB a screen).
+- Asked by no carried layout and built into nothing: node.open, 0.5 MB.
+- Shipped twice, byte for byte the same picture under two names: box.block.webp and plate.stat.webp (1.90 MB each loaded); icon.boss_skull.png and icon.skull.large.png (0.04 MB each).
+
+THE PROPOSAL (my half; the ledger's half is the sheets' painter's):
+1. Two holds, by the data's own halves. The pictures of a run stay loaded. The pictures of the menus alone are released when a land is loaded and loaded again when the menus stand. The register would carry the hold of each picture (one word a row, worked out from the layouts and the two screen lists as the measure does; no list typed but the two screens Pause opens, marked as a PICK with the data's lines).
+2. The peak then, MEASURED on this tree: in a run 158.9 MB (14.3 MB of base outside the kit, LA1 71.2 MB, the kit's 73.3 MB of a run); in the menus 130.5 MB (no land loaded); the ledger's peak the greater, 158.9 MB against 201.7 MB today. What is added for a menu screen later then costs nothing against a land.
+3. NOT proposed: a hold a screen inside the run (Level up's pictures loaded when Level up opens). MEASURED it would leave 7.7 MB of the kit beside a land; but a picture decoded at the moment a screen opens is a stall in play, and Level up, the chest and Pause open in the middle of a fight. UNKNOWN how long the decode is; nobody measured it.
+4. One file for the two byte-same pairs (the second name a row with `copy_of`, as icon.tick.dark is today): 1.9 MB less, in both holds' sums where they fall. Mine, in the next kit rev, if the lead says yes.
+5. What is not mine: the painter that loads and releases by the hold (src/ui/paint.ts, the screens' agent); the ledger that counts two holds and a land (src/app/doorways/picture-memory.mjs and pipeline/PICTURE-MEMORY.tsv); the moment a land is released after the lord falls (Mount won stands then: if the land is still loaded under it, the 10.5 MB it asks that a run does not hold count in a run, 169.4 MB; MEASURED by the same walk with Mount won added to the run's screens). UNKNOWN to me: the weight of the lands after LA1.
+
+The measure's table, a screen a line (MB it asks counts what stands behind a prompt too, as its layouts carry it):
+
+| screen | half | pictures it asks | MB | it alone asks | MB |
+|---|---|---|---|---|---|
+| abandon_confirm | menus | 37 | 33.6 | 0 | 0.0 |
+| app_icon | menus | 0 | 0.0 | 0 | 0.0 |
+| banish_confirm | run | 35 | 18.7 | 0 | 0.0 |
+| boss_bar | run | 23 | 7.6 | 0 | 0.0 |
+| boss_warning | run | 18 | 3.4 | 0 | 0.0 |
+| buy_confirm | menus | 54 | 41.6 | 0 | 0.0 |
+| campaign_ending | menus | 9 | 19.3 | 0 | 0.0 |
+| chest | run | 33 | 19.7 | 0 | 0.0 |
+| codex_achievements | menus | 32 | 23.7 | 12 | 2.1 |
+| codex_armoury | menus | 25 | 25.7 | 0 | 0.0 |
+| codex_bestiary | menus | 23 | 25.6 | 0 | 0.0 |
+| controller_lost | run | 36 | 20.2 | 1 | 0.2 |
+| credits | menus | 27 | 17.8 | 1 | 0.3 |
+| defeat | run | 21 | 24.8 | 0 | 0.0 |
+| delete_save | menus | 15 | 15.4 | 2 | 2.5 |
+| end_run_confirm | run | 31 | 19.5 | 0 | 0.0 |
+| evolution | run | 27 | 13.3 | 0 | 0.0 |
+| evolve_fuse_choice | run | 24 | 8.9 | 1 | 2.5 |
+| found_banner | run | 18 | 3.7 | 0 | 0.0 |
+| fusion | run | 32 | 16.8 | 0 | 0.0 |
+| hud | run | 25 | 7.7 | 1 | 0.1 |
+| import_save | menus | 18 | 17.0 | 1 | 0.6 |
+| kit_swatch | menus | 21 | 17.5 | 0 | 0.0 |
+| land_rules | run | 20 | 4.5 | 0 | 0.0 |
+| land_view | menus | 21 | 9.9 | 8 | 1.2 |
+| leave_prompt | run | 31 | 19.5 | 0 | 0.0 |
+| level_up | run | 38 | 19.2 | 0 | 0.0 |
+| loadout | menus | 22 | 22.1 | 0 | 0.0 |
+| main_menu | menus | 32 | 20.0 | 0 | 0.0 |
+| mount_won | menus | 12 | 20.5 | 0 | 0.0 |
+| outfitter | menus | 27 | 29.6 | 0 | 0.0 |
+| pause | run | 31 | 19.5 | 0 | 0.0 |
+| post_revive | run | 16 | 3.0 | 0 | 0.0 |
+| refund_confirm | menus | 34 | 24.6 | 0 | 0.0 |
+| remap_keys | menus | 18 | 17.4 | 1 | 0.3 |
+| restart_confirm | run | 31 | 19.5 | 0 | 0.0 |
+| resume_panel | menus | 33 | 24.3 | 0 | 0.0 |
+| revive_prompt | run | 21 | 10.4 | 0 | 0.0 |
+| save_notices | menus | 34 | 36.3 | 0 | 0.0 |
+| settings | menus | 39 | 25.2 | 0 | 0.0 |
+| stable | menus | 35 | 28.7 | 9 | 0.9 |
+| store | menus | 26 | 22.9 | 0 | 0.0 |
+| teach_captions | run | 43 | 28.9 | 0 | 0.0 |
+| title | menus | 27 | 10.7 | 0 | 0.0 |
+| upgrades | menus | 34 | 25.7 | 0 | 0.0 |
+| victory | run | 18 | 17.5 | 1 | 0.6 |
+| world_map | menus | 22 | 22.5 | 4 | 6.2 |
+
 ## KIT 6 rev 4: the wells as pictures, the knob, the gold fill's mark, the sheet's cut
 
 Written Dec 3, 2026, 11:22 AM MT. On main 34a176cf merged into the branch (880e2e4e; the lead's order of 11:02 AM and 11:14 AM MT). The whole of what was done and seen: `assets-src/ui-kit/RECIPE.md`, KIT 6 rev 4. No take, nothing generated.
