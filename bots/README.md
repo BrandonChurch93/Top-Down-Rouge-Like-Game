@@ -25,3 +25,26 @@ node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-w
 | `command.ts`, `run.mjs` | The command; `run.mjs` is the only file that reads or writes a file or the wall clock |
 
 No number of the game is typed here. The rider's own numbers (how many headings he chooses among, how far he looks ahead) are in `OWN` of `policy.ts`, marked PICK.
+
+## The model's readings
+
+The table reads the corrected copy of the model's output, `research/round8/model/balance_model_corrected_output.txt` (`kit/addenda/004-the-model-corrected.md`, rule 1), and the plan's own file, `game-plan/model/balance_model_output.txt`. Where a row differs between the two, the plan's reading is printed beside it, marked as the plan's file. The giant's row is printed with its levers (`giant_hp_share`, then `hp_boss` or `boss_slot_mult`); no setting is changed for a row that reads not met.
+
+## How the rider steers
+
+Twenty times a second he chooses among sixteen headings and standing still. Each is the place he would reach after one look ahead (the length of `safety_after_hit_s`), and its cost is:
+
+- the marks and shots he has seen that lie on the way there;
+- each body in sight, by the nearest it comes to him on the way if it holds its course (one over the gap squared);
+- the locked ring of a boss, outside which he does not ride;
+- less for each gem, coin or pickup the place would draw in (his pickup radius);
+- less for each body that the place would put inside the reach of the weapon he started with, on the side he would face;
+- less the nearer the place lies to his goal: a chest, then the nearest loose thing no body stands over, then round the boss, then the nearest body.
+
+Skill (ruling O10): for each mark or shot that would land, and each body on a course to touch him, one draw on his own stream (`bots.skill`, no stream of the rules) against the model's share decides whether he reacts; an attack he did not react to is not in his steering. In the rows of the model's way he draws nothing and the rules waive the hit by their own draw.
+
+Every one of these is a PICK of this folder, written beside its line in `policy.ts`; the plan settles none of them. The table's section "What the riders lose health to, minute by minute" shows what the rule costs him.
+
+## The sections under the table
+
+Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level and kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6), the events fired (the sound cue table is not on main yet; the events are counted), what takes the riders' health by minute, and how the runs ended. Each median is printed with its 95% interval and the least and the most of its runs.
