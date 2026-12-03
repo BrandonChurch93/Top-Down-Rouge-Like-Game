@@ -227,7 +227,7 @@ describe('Storm', () => {
   });
 });
 
-describe('a mutation\'s marks and controls under the shared clip f (BLD l.170, l.171)', () => {
+describe('a mutation\'s marks and controls under the shared clip f (BLD l.171, l.172)', () => {
   it('Storm: the gallop\'s Shock pays the status bonus times f, and a weapon\'s hit on it takes that much more', () => {
     const [, gallopS, sparkRadius] = tuple('mutation_storm_static_charge');
     const fx = line('storm', 1);
