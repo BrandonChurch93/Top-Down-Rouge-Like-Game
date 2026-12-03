@@ -68,17 +68,31 @@ let made: FieldNumbers | null = null;
  * research/round7/compose/look/hud/RULES.md rule 44, l.96: "big hits in `value` in gold, the other damage
  * numbers in `small`"): the faces of the styles `number_gold` and `small` of src/data/ui/styles.json.
  */
-function face(style: string): number {
+export const NUMBER_STYLES = { big: 'number_gold', plain: 'small' } as const;
+
+/** A style's plain colour, or null where it has none. */
+export function faceOf(style: string): number | null {
   const st = styles as unknown as { styles: Record<string, { treatment?: string }>; treatments: Record<string, { color?: string }> };
   const treatment = st.styles[style]?.treatment;
   const m = /^#([0-9a-fA-F]{6})$/.exec((treatment !== undefined ? st.treatments[treatment]?.color : undefined) ?? '');
-  if (!m) throw new Error(`The style "${style}" of src/data/ui/styles.json has no plain colour for a number of the field`);
-  return parseInt(m[1]!, 16);
+  return m ? parseInt(m[1]!, 16) : null;
+}
+
+/**
+ * A style's face for the painter. A style that has no plain colour never throws the picture away (the lead's
+ * mail of Dec 3, 2026, 7:50 AM MT, cure 3): the digit keeps its own white face, said once on the console. The
+ * test of the two styles (`faceOf`, tests/world/marks/field.test.ts) is where it is red.
+ */
+function face(style: string): number {
+  const colour = faceOf(style);
+  if (colour !== null) return colour;
+  console.warn(`The style "${style}" of src/data/ui/styles.json has no plain colour for a number of the field: its digits keep their white face`);
+  return WHITE;
 }
 
 /** The numbers of the field's painters: read once from src/data. */
 export function fieldNumbers(): FieldNumbers {
-  if (!made) made = { unitL: settingNumber(FIELD_UNIT_SETTING), floorPt: settingNumber(FLOOR_SETTING), big: face('number_gold'), plain: face('small') };
+  if (!made) made = { unitL: settingNumber(FIELD_UNIT_SETTING), floorPt: settingNumber(FLOOR_SETTING), big: face(NUMBER_STYLES.big), plain: face(NUMBER_STYLES.plain) };
   return made;
 }
 
@@ -152,11 +166,18 @@ export function healthTopL(radius: number): number {
   return (track.hL * track.ay * radius) / fieldNumbers().unitL;
 }
 
+// PICK (src/scenes/level/standin-style.ts l.83, `ALPHA.untargetable`: the scene's stand-in draws a body that
+// cannot be aimed at, and its bar, at this strength; no line of the plan sizes it): the painted mark of
+// such a body is as faint as the stand-in's.
+const UNTARGETABLE_STRENGTH = 0.45;
+
 /**
- * The health mark as a painter, for the row the scene is asked for (kit/REQUESTS.md R38): an item of its own with the bar's middle at `x`, `y` (the lift over a painted body is the
- * scene's: kit/REQUESTS.md R12), the body's radius as `size` and the share of health left as `value`.
- * Not registered: the contract has no such kind yet, and until it has the scene lays its stand-in bar.
+ * The row `health` (kit/REQUESTS.md R38): the health mark of one living body that has one, an item
+ * of its own laid over the bodies: the bar's middle at `x`, `y` (the lift over a painted body is the
+ * scene's: R12), the body's radius as `size`, the share of health left as `value`, and of the flags the
+ * body's `untargetable` alone, which lays it faint. It lays nothing turned (the scene measures its top by
+ * that: R39). Registered by `installField` where the pack held has the pictures.
  */
 export const health: WorldPainter = (it, sink) => {
-  paintHealth(sink, it.x, it.y, it.size, it.value);
+  paintHealth(sink, it.x, it.y, it.size, it.value, (it.flags & FLAG.untargetable) !== 0 ? UNTARGETABLE_STRENGTH : 1);
 };

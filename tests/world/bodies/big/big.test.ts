@@ -41,6 +41,13 @@ describe('the giant\'s clips are timed by the rules\' kit', () => {
     expect(clips.flinch.ticks).toBe(times.flinch);
   });
 
+  it('answers to the code the rules write on the fight\'s body (Enemy.act.card), which the scene\'s item says: the Warcry is not drawn with the Hook\'s keys', () => {
+    expect(kit.giant.hook.code).not.toBe(kit.giant.warcry.code);
+    expect(attackOf(clips, kit.giant.hook.code)).toBe(attackOf(clips, 'hook'));
+    expect(attackOf(clips, kit.giant.warcry.code)).toBe(attackOf(clips, 'warcry'));
+    expect(attackOf(clips, kit.giant.warcry.code)).not.toBe(attackOf(clips, 'hook'));
+  });
+
   it('gives each attack the card\'s own tell, strike and recovery', () => {
     const hook = attackOf(clips, 'hook')!, cry = attackOf(clips, 'warcry')!;
     expect(hook.names).toContain(kit.giant.hook.name);
@@ -84,6 +91,19 @@ describe('an attack, from its tell to its recovery', () => {
       last = p.key;
     }
     expect(last).toBe(hook.tell.starts.length - 1);
+  });
+
+  it('reckons the first loop\'s extra tell from the item\'s own ticks (stateSince, until), as the scene says them: the same poses as a caller that says first', () => {
+    const from = 500, whole = T + times.extraTell;
+    for (let k = 0; k <= whole; k++) {
+      const said = bigPoseAt(clips, at({ state: 'tell', until: from + whole, card: 'hook', first: true }), from + k);
+      expect(bigPoseAt(clips, at({ state: 'tell', stateSince: from, until: from + whole, card: 'hook' }), from + k)).toEqual(said);
+    }
+    // a tell of the card's own length carries none
+    for (let k = 0; k <= T; k++) {
+      const plain = bigPoseAt(clips, at({ state: 'tell', until: from + T, card: 'hook' }), from + k);
+      expect(bigPoseAt(clips, at({ state: 'tell', stateSince: from, until: from + T, card: 'hook' }), from + k)).toEqual(plain);
+    }
   });
 
   it('spends the first loop\'s extra tell in the last key: the keys run on the card\'s own tell', () => {

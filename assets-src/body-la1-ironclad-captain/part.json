@@ -99,22 +99,22 @@
     {
       "name": "rally-strike-1",
       "file": "keys/rally-strike-1.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rally-strike-2",
       "file": "keys/rally-strike-2.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rally-strike-3",
       "file": "keys/rally-strike-3.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rally-strike-4",
       "file": "keys/rally-strike-4.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rally-recovery-1",
@@ -309,22 +309,22 @@
     {
       "name": "edge-rally-strike-1",
       "file": "edge/rally-strike-1.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "edge-rally-strike-2",
       "file": "edge/rally-strike-2.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "edge-rally-strike-3",
       "file": "edge/rally-strike-3.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "edge-rally-strike-4",
       "file": "edge/rally-strike-4.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "edge-rally-recovery-1",
@@ -519,22 +519,22 @@
     {
       "name": "flash-rally-strike-1",
       "file": "flash/rally-strike-1.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "flash-rally-strike-2",
       "file": "flash/rally-strike-2.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "flash-rally-strike-3",
       "file": "flash/rally-strike-3.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "flash-rally-strike-4",
       "file": "flash/rally-strike-4.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "flash-rally-recovery-1",
@@ -729,22 +729,22 @@
     {
       "name": "rim-rally-strike-1",
       "file": "rim/rally-strike-1.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rim-rally-strike-2",
       "file": "rim/rally-strike-2.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rim-rally-strike-3",
       "file": "rim/rally-strike-3.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rim-rally-strike-4",
       "file": "rim/rally-strike-4.png",
-      "from": "original/t2_rallystrike.png"
+      "from": "original/t3_rallystrike.png"
     },
     {
       "name": "rim-rally-recovery-1",

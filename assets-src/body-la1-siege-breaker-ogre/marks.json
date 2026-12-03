@@ -41,26 +41,62 @@
    "sha256": "8fb4e575f8ef8183e5f76f2e73f70373318f1a8cad2e648152eaa911c84b6f3e"
   },
   "assets-src/body-la1-siege-breaker-ogre/keys/charge-strike-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
-   "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
   },
   "assets-src/body-la1-siege-breaker-ogre/edge/charge-strike-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
-   "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
   },
   "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
-   "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
   },
   "assets-src/body-la1-siege-breaker-ogre/keys/charge-strike-2.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
-   "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
   },
   "assets-src/body-la1-siege-breaker-ogre/edge/charge-strike-2.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-2.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/keys/charge-strike-3.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/edge/charge-strike-3.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-3.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/keys/charge-strike-4.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/edge/charge-strike-4.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-4.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t4_chargestrike.png",
+   "sha256": "b9e33d6100e47b8c2eda3b5a3c3e0427a8e0889d5c029537d1b83b70687dea12"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/keys/charge-strike-5.png": {
    "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
    "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
   },
-  "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-2.png": {
+  "assets-src/body-la1-siege-breaker-ogre/edge/charge-strike-5.png": {
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
+   "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
+  },
+  "assets-src/body-la1-siege-breaker-ogre/flash/charge-strike-5.png": {
    "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_chargestrike.png",
    "sha256": "982d98aa43f4ff095eab3e89cc35b5501876395c970a899e6a4c794ee8a752e4"
   },
@@ -149,16 +185,16 @@
    "sha256": "d5b3ce0cd4974e8e4a403cf377c40fb398120a7409d894027185af40a0af2657"
   },
   "assets-src/body-la1-siege-breaker-ogre/keys/entry-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_entry.png",
-   "sha256": "9b57fe315a664733b0e8af4ff5d02c548a4cac77aab2f44ed9d466c581f9a4c7"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t2_entry.png",
+   "sha256": "3283e0669ca06d638f2fc6f46702b12b270e63e4b61ea1bebd4aed4ede96ed36"
   },
   "assets-src/body-la1-siege-breaker-ogre/edge/entry-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_entry.png",
-   "sha256": "9b57fe315a664733b0e8af4ff5d02c548a4cac77aab2f44ed9d466c581f9a4c7"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t2_entry.png",
+   "sha256": "3283e0669ca06d638f2fc6f46702b12b270e63e4b61ea1bebd4aed4ede96ed36"
   },
   "assets-src/body-la1-siege-breaker-ogre/flash/entry-1.png": {
-   "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_entry.png",
-   "sha256": "9b57fe315a664733b0e8af4ff5d02c548a4cac77aab2f44ed9d466c581f9a4c7"
+   "original": "assets-src/body-la1-siege-breaker-ogre/original/t2_entry.png",
+   "sha256": "3283e0669ca06d638f2fc6f46702b12b270e63e4b61ea1bebd4aed4ede96ed36"
   },
   "assets-src/body-la1-siege-breaker-ogre/keys/entry-2.png": {
    "original": "assets-src/body-la1-siege-breaker-ogre/original/t1_entry.png",
