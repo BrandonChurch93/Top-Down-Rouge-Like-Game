@@ -1,9 +1,53 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed about 10:33 AM MT (481 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes).
 
-## MARKS 11 (Dec 3, 2026, 10:03 to 10:33 AM MT): land 2's contrast screen; the gold edge cue of an elite coming back, painted
+## MARKS 12 (Dec 3, 2026, 10:31 to 10:38 AM MT): what land 2's pair measures against what, and the test that holds a pair to its floor
+
+The lead's mail of 10:31 AM MT: "say in the report which part of the lane was measured against which part of
+the floor, so that a darker floor take is caught by the same check". Over MARKS 11 28feb914.
+
+WHAT WAS MEASURED (MEASURED by a scratch script on the committed pair, the method of dev/screen.py; not committed):
+- The lane's part: its dark outer edge alone, the whole line round the rectangle, 8,664 px (#240812), in the
+  pair's pixels x 102 to 943, y 102 to 303; the pale line (3,449 px) is read only as the partner of a dark
+  pixel within 12 px. The fill, the front and the wash are not measured by the plan's screen.
+- The floor's part: the one pixel of the bare picture under each of those 8,664 px. The pair is the cut
+  x 312 to 1359, y 267 to 674 of the approved LA2 picture at its own pixels, so the edge lies on x 414 to
+  1255, y 369 to 570 of it: the open middle of the clearing, moss, earth and grey paving, no tree and no
+  ruin. Floor luminance under the edge: 0.004 to 0.958, median 0.073, 10th percentile 0.035, 90th 0.165;
+  median of the whole cut 0.069, of the middle half of the picture 0.071, of the whole picture 0.057.
+- Which of the two lines held the mark: on 80.2% of the edge the pale line is the stronger against the floor
+  (the floor is dark there), on 19.8% the dark edge is. The 10th percentile is 3.39:1, the median 4.59:1, the
+  least 3.11:1. The worst tenth lies on floor of luminance 0.109 to 0.140, the grey paving and the mist, on
+  all four sides (top 309 px, bottom 397, left 84, right 43, corners 34): not on the darkest floor.
+- WHY, and what it means for a darker take: the dark edge's luminance is 0.006 and the pale line's 0.490, so
+  the dark edge gives 3:1 on any floor lighter than 0.118 and the pale line on any floor darker than 0.130;
+  the least a paired pixel can give is 3.11:1, on floor of 0.124. So with this palette a DARKER floor scores
+  higher (the pale line carries it), not lower, and no floor at all brings a paired pixel under 3:1. What a
+  floor can fail on is the pairing (at least 95% of the dark edge with a pale pixel within 12 px) and a
+  mid-dark grey floor near 0.12, which pulls the 10th percentile towards 3.11 and never under it. Land 8 for
+  comparison: floor median 0.371, the dark edge the stronger on all but 1 px, 6.27:1. STATED, not measured:
+  the two other palettes and the highlight's wider edge have other luminances and so another floor.
+- WHAT THE CHECK DID NOT CATCH, AND NOW DOES: `mark-floor --check` reads the two committed stills; a new
+  floor take was invisible to it until somebody made the pair again. screens.json now gives a pair that is no
+  still of the game its `floor` (the picture's path, its blob in git when the pair was made, the cut), and
+  tests/world/marks/screens.test.ts (1 new test) is red when (a) the picture under that path is another blob
+  in the commit the tree stands on (`git ls-tree HEAD`, which a sparse clone answers without the file; where
+  git cannot be asked the line is not held), or (b) the floors' painter answers for that land
+  (src/world/floors/index.ts `LANDS`, read, not edited): the game paints that floor now and the pair is to
+  be made again from a still of the game, as LA1's. A pair with no `floor` must be of a land in `LANDS`.
+  MEASURED red: with one hex of LA2's blob changed the test fails with the words and the `made` command; back, it passes.
+  Not caught still (STATED): a new painted floor of LA1 itself (its pair is a still of a ride on main 7fcf987;
+  it is made again with the whole proof after T31).
+
+MEASURED on this rev (the quick list): `npx tsc --noEmit` exit 0; the five paths and tests/tools/mark-floor.test.ts:
+8 files, 187 passed, 0 failed, 0 skipped; `npm run build` exit 0, 2,708 files, 69,419,188 bytes; `mark-floor
+--check` PASS 3 of 3; `npm run marks` PASS 195. No painter's code changed since MARKS 11; no whole `npm test`.
+
+NOT DONE: as MARKS 11.
+
+## MARKS 11 (Dec 3, 2026, 10:03 to 10:31 AM MT): land 2's contrast screen; the gold edge cue of an elite coming back, painted
 
 Branch `agent/world-marks`, over MARKS 10 1f811377 and the merge of origin/main 261d92f5 (5ded4c63: Addendum
 012 and T30's replays and judged rides; nothing of the marks in it). Two commits: cdecc713 (the screen) and
