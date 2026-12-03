@@ -2,6 +2,34 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 6:28 AM MT: B HITS 5be4f38b (on the merge of main b636686e, 7a32d98b), and a red of B BARRIERS in a lord's ride
+
+### B HITS: two hits on one tick are taken by class (the manager's mail BUILD-26, Dec 3, 2026, 5:55 AM MT, point 5)
+
+The plan (game-plan/ENEMIES-behaviours.md l.27): "At the same instant, apply the highest eligible damage class, then attack before body on a tie, then the older attack or earlier arrival; never stack."
+
+What it holds (`takeHits` of `src/sim/rider/index.ts`):
+- Step 10 first gathers what touches him on the tick: the live hazards in the list's order, then the bodies with `contact` in the list's order. Then it tries them by class, highest first; equals keep their order (a stable sort), so a hazard goes before a body and the older before the younger. The first that lands starts the safety, which turns the rest away.
+- A class is as high as its damage in the data (the four settings `graze`, `hit`, `heavy`, `crushing`): no order of the words is typed. A hazard's own `raw` does not move its class.
+- A hazard's own words are asked at its turn: one whose clock of `again` has not run, or whose cast's hit landed on this tick before it, is passed over and is not counted as met by his timers. The marks of a cast after the lander in the list are spent on the landing tick, as they were when the list was walked once.
+- Tests: `tests/sim/rider/hits.test.ts` (18): the plan's line as quoted; the data's order of the classes; each of the three orders with a Graze laid earlier than a Hit and a Heavy of the same tick; the three laid in every order; every pair of classes as shots and as bodies; the class before "attack before body"; eligible (his safety, the contact interval, a tell, a spent shot, a shot that does not touch, a pool's `again`, two shots of one cast, the shield); never stack over five safeties.
+
+MEASURED:
+- Branch 5be4f38b: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/field tests/sim/rider`: 35 files, 660 passed, 0 failed, 0 skipped. `tests/sim/contract tests/sim/loop tests/sim/integration tests/sim/boss/over-ride.test.ts`: 27 files, 388 passed, 1 failed, 29 skipped (J's over-ride rule 6, which wants J's POSE).
+- Scratch 5be4f38b + J 664d8549: tsc exit 0; `tests/sim/boss tests/sim/chests tests/sim/cards tests/sound`: 116 files, 114 passed; 2030 passed, 3 failed, 58 skipped, 22 todo (6:24 AM MT). The 3: the red under; 2 of `tests/sim/boss/elites-t0.test.ts`, which fail the same (2 failed, 3 passed) on main b636686e + 664d8549 with nothing of mine. over-ride passes there.
+- Bite, each bend fails tests of hits.test.ts, words.test.ts or hurt.test.ts: no sort 14; lowest first 14; a body first on a tie 3; the younger first 5; by `raw` 1; no asking of the words at its turn 6; no asking of the phase 1; no asking of `again` 5; no spending of the cast's later marks 1; the first of the order only 5.
+- No whole `npm test`, no build (the lead's orders of 5:40 and 6:11 AM MT).
+
+PICKS (2, `src/sim/rider/index.ts`, at `takeHits`):
+- "Eligible" (l.27 does not say of what): let through by the two timers and by its own words. A hit the shield blocks or the model's way waives takes no health and starts no safety, as before this rev, and the next in the order is tried. To undo: leave the loop after the first that passed the timers.
+- "The older attack or earlier arrival" (l.27 does not say older by what): the hazard earlier in `state.hazards`, the body earlier in `state.enemies`, as before this rev. To undo: a memory of the tick each body's touch began.
+
+STATED: the model's-way draws of one tick now fall in class order; a run in which two classes touch him on one tick differs from before, so a run's hash may move. UNKNOWN: tests outside the folders above; the trial tells.
+
+### The red: `tests/sim/boss/lords/ride-la1-10.test.ts`, "addendum 009, rule 2"
+
+MEASURED (6:25 AM MT): on my branch from B BARRIERS e53c2fbb on (so on a153a52c, listed for t29) the test "the field is asked to clear at the lock, and on no tick of the fight after it does a part of a solid prop lie inside the ring's outer edge" fails, expected 0, got 4; on main b636686e alone it passes (2 files, 18 passed). With a print in `insideRing` (taken out again): at tick 6919 of LA1.10 the four are two barriers of class `barrier`, ids -1 and -2, capsules, each counted once by the contract's `solidsOf` and once by `field.solidsNear`. They are the lord's own (L1's pikes ask `field.raise`, which the real field has since B BARRIERS). Both readers give live barriers by Contract 3. The test's sentence is of solid props; a barrier is no prop. My pick, mailed at 6:27 AM MT: L1 filters `class !== 'barrier'` in `insideRing` (`tests/sim/boss/lords/ride-suite.ts` l.122); nothing of mine changes. Not run: the test with that filter (the file is not mine).
+
 ## Dec 3, 2026, 5:59 AM MT: B C3 RIDER f6742133 + B C3 RIDER 2 978a82f0, and B C3 FIELD 2 044d3085 (holds main 4d7e88cd)
 
 ### B C3 RIDER: the rider's part of the row (Contract 3, R6, R10, R11, G3, W5, H12)
