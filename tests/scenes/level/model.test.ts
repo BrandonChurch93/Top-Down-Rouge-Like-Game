@@ -13,7 +13,7 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, prop: 1, arena: 2, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
+  ground: 0, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
   trace: 11, spark: 11, burst: 11, ring: 11, number: 12,
 };
 
@@ -251,6 +251,66 @@ describe('the model of a level\'s scene', () => {
     dev = fresh();
     (dev.state.hazards[0]! as { shape: unknown }).shape = { kind: 'no_such_shape' };
     expect(() => model.list(dev.state, 0)).toThrow(/no_such_shape/);
+  });
+
+  it('lists a hazard that deals nothing as the warning of an event, a ring with its gap, and never as a hurt', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const ringOf = dev.state.hazards.find((h) => h.shape.kind === 'ring')!;
+    const lane = dev.state.hazards.find((h) => h.shape.kind === 'capsule' && !h.once)!;
+    if (ringOf.shape.kind !== 'ring') throw new Error('the demo state holds no ring');
+    // The gap as the director writes it: a bearing of the test's own, the width of the plan.
+    const gapDir = Math.PI / 3;
+    for (const h of [ringOf, lane]) {
+      h.phase = 'tell';
+      h.raw = 0;
+    }
+    ringOf.own = { event: 'ring', gapDir, gapL: settingNumber('ev_ring_gap_L') };
+    lane.own = { event: 'stampede' };
+    model.tick(dev.state, []);
+    const list = copy(model.list(dev.state, 0));
+    const ring = list.find((it) => it.id === ringOf.id && it.kind === 'warning')!;
+    expect(ring).toMatchObject({ look: 'ring', angle: gapDir, size: ringOf.shape.rOuter, size2: ringOf.shape.rInner });
+    expect(ring.arc).toBeCloseTo(settingNumber('ev_ring_gap_L') / (ringOf.shape.rInner + ringOf.shape.rOuter));
+    expect(list.find((it) => it.id === lane.id && it.kind === 'warning')).toMatchObject({ look: 'capsule' });
+    expect(list.some((it) => it.kind === 'hazard' && (it.id === ringOf.id || it.id === lane.id))).toBe(false);
+    // A ring of an event with no gap told is a whole ring; a hazard that deals something stays a hurt.
+    ringOf.own = { event: 'ring' };
+    expect(copy(model.list(dev.state, 0)).find((it) => it.id === ringOf.id && it.kind === 'warning')).toMatchObject({ arc: 0 });
+    delete ringOf.raw;
+    const after = copy(model.list(dev.state, 0));
+    expect(after.some((it) => it.id === ringOf.id && it.kind === 'hazard')).toBe(true);
+    expect(after.some((it) => it.id === ringOf.id && it.kind === 'warning')).toBe(false);
+  });
+
+  it('lists the entry marks of a boss\'s call on the ring wall as warnings, from its tell to its strike\'s end', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const model = new SceneModel();
+    const fight = dev.state.boss!;
+    const ring = fight.ring!;
+    const boss = dev.state.enemies.find((e) => e.id === fight.enemyId)!;
+    const tick = dev.state.clock.tick;
+    const call = addHazard(dev.state, {
+      ownerId: boss.id, owner: 'boss', attack: 'a call', class: 'Graze', phase: 'tell',
+      shape: { kind: 'circle', x: boss.pos.x, y: boss.pos.y, r: ring.r / 2 }, liveAt: tick + ticksOf(LIFE_S.number), endAt: tick + ticksOf(LIFE_S.number) + 1, once: false, own: {},
+    });
+    // The marks as the boss module keeps them, evenly round the wall: a count of the test's own.
+    const n = PHASE_1_BODIES.length;
+    const marks = Array.from({ length: n }, (_, k) => ({ x: ring.x + Math.cos((k * 2 * Math.PI) / n) * ring.r, y: ring.y + Math.sin((k * 2 * Math.PI) / n) * ring.r }));
+    fight.own = { attack: 'warcry', hazard: call.id, marks };
+    model.tick(dev.state, []);
+    const wall = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look === 'circle' && it.size === riderRadius());
+    const seen = wall();
+    expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
+    for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
+    // Another attack of the boss, a call that is spent, or a bag of another form: no mark, and nothing thrown.
+    fight.own = { attack: 'hook', hazard: call.id, marks };
+    expect(wall()).toEqual([]);
+    fight.own = { attack: 'warcry', hazard: call.id, marks: 'none' };
+    expect(wall()).toEqual([]);
+    fight.own = { attack: 'warcry', hazard: call.id, marks };
+    call.phase = 'spent';
+    expect(wall()).toEqual([]);
   });
 
   it('reads its sizes from the data and the state', () => {

@@ -1,0 +1,1106 @@
+{
+ "screen": "First-run teaching captions, teach_first_chest_summary",
+ "screen_id": "teach_captions",
+ "shape": "sideways_phone",
+ "ref": "out/teach_captions/ref/6_UI85-3_m2_c_take_3_-_794x1722.webp",
+ "proposals": [
+  "P2C-167 (c): the chest lesson stands on 2 balanced lines, a sentence's end kept at a line's end where the breaker gives one, by the width of the words' box: \"Press Collect / to take it.\"."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      446.0,
+      61.5,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      449.0,
+      61.5,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      550.0,
+      128.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      553.0,
+      128.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "chest, open",
+   "box": [
+    340.0,
+    234.5,
+    172.0,
+    134.5
+   ],
+   "picture": "art/cache/standin_chest_front_open.webp",
+   "fit": "contain",
+   "note": "STAND-IN: standin_chest_front_open, a cut of the Round 5 painting (P2-58), until the kit has a front-view chest"
+  },
+  {
+   "name": "head word",
+   "box": [
+    611.0,
+    13.5,
+    173.0,
+    32.0
+   ],
+   "style": "title",
+   "size": 32.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "run.chest.title"
+  },
+  {
+   "name": "the rewards",
+   "box": [
+    59.0,
+    12.0,
+    532.5,
+    199.0
+   ],
+   "part": "card.frame.dark",
+   "role": "read",
+   "children": [
+    {
+     "name": "Greatsword, line 1",
+     "box": [
+      8.0,
+      8.0,
+      516.5,
+      68.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Greatsword, line 1 picture tile",
+       "box": [
+        0.0,
+        10.0,
+        48.0,
+        48.0
+       ],
+       "fill": "#41291d",
+       "stroke": "#9e6d3d",
+       "stroke_w": 1.0,
+       "cut": 3.0,
+       "note": "STAND-IN: well.art. The picture's field is drawn by code in the colours of the redrawn well.art, as the library's wide tile is, until well.art is painted as a nine-slice (redraw order 1.13 landed as one fixed shape; K)",
+       "children": [
+        {
+         "name": "Greatsword, line 1 art",
+         "box": [
+          5.0,
+          5.0,
+          38.0,
+          38.0
+         ],
+         "picture": "art/cache/greatsword.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Greatsword, line 1 name",
+       "box": [
+        56.0,
+        2.5,
+        339.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "name_id": "greatsword"
+      },
+      {
+       "name": "Greatsword, line 1 rank",
+       "box": [
+        403.5,
+        0.0,
+        113.0,
+        29.0
+       ],
+       "role": "read",
+       "part": "strip.parchment",
+       "children": [
+        {
+         "name": "Greatsword, line 1 rank words",
+         "box": [
+          10.0,
+          0.0,
+          93.0,
+          29.0
+         ],
+         "style": "ink_text",
+         "size": 14,
+         "scales": true,
+         "text_key": "run.chest.rank_change",
+         "vars": {
+          "from": 2,
+          "to": 3
+         }
+        }
+       ]
+      },
+      {
+       "name": "Greatsword, line 1 Damage +17%",
+       "box": [
+        56.0,
+        29.0,
+        128.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.damage",
+       "vars": {
+        "pct": "17"
+       }
+      },
+      {
+       "name": "Greatsword, line 1 tag line",
+       "box": [
+        189.0,
+        34.0,
+        1.0,
+        10.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Greatsword, line 1 Attack speed +5%",
+       "box": [
+        195.0,
+        29.0,
+        165.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.attack_speed_up",
+       "vars": {
+        "pct": "5"
+       }
+      },
+      {
+       "name": "Greatsword, line 1 tag line",
+       "box": [
+        365.0,
+        34.0,
+        1.0,
+        10.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Greatsword, line 1 Arc +10 degrees",
+       "box": [
+        371.0,
+        29.0,
+        141.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.arc",
+       "vars": {
+        "deg": "10"
+       }
+      },
+      {
+       "name": "Greatsword, line 1 Bleed +0.5 s",
+       "box": [
+        56.0,
+        48.5,
+        108.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.bleed",
+       "vars": {
+        "s": "0.5"
+       }
+      }
+     ]
+    },
+    {
+     "name": "hairline 1",
+     "box": [
+      8.0,
+      80.0,
+      516.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "Longbow, line 2",
+     "box": [
+      8.0,
+      85.0,
+      516.5,
+      48.5
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Longbow, line 2 picture tile",
+       "box": [
+        0.0,
+        0.0,
+        48.0,
+        48.0
+       ],
+       "fill": "#41291d",
+       "stroke": "#9e6d3d",
+       "stroke_w": 1.0,
+       "cut": 3.0,
+       "note": "STAND-IN: well.art. The picture's field is drawn by code in the colours of the redrawn well.art, as the library's wide tile is, until well.art is painted as a nine-slice (redraw order 1.13 landed as one fixed shape; K)",
+       "children": [
+        {
+         "name": "Longbow, line 2 art",
+         "box": [
+          5.0,
+          5.0,
+          38.0,
+          38.0
+         ],
+         "picture": "art/cache/longbow.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Longbow, line 2 name",
+       "box": [
+        56.0,
+        2.5,
+        339.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "name_id": "longbow"
+      },
+      {
+       "name": "Longbow, line 2 rank",
+       "box": [
+        403.5,
+        0.0,
+        113.0,
+        29.0
+       ],
+       "role": "read",
+       "part": "strip.parchment",
+       "children": [
+        {
+         "name": "Longbow, line 2 rank words",
+         "box": [
+          10.0,
+          0.0,
+          93.0,
+          29.0
+         ],
+         "style": "ink_text",
+         "size": 14,
+         "scales": true,
+         "text_key": "run.chest.rank_change",
+         "vars": {
+          "from": 2,
+          "to": 3
+         }
+        }
+       ]
+      },
+      {
+       "name": "Longbow, line 2 Damage +33%",
+       "box": [
+        56.0,
+        29.0,
+        128.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.damage",
+       "vars": {
+        "pct": "33"
+       }
+      },
+      {
+       "name": "Longbow, line 2 tag line",
+       "box": [
+        189.0,
+        34.0,
+        1.0,
+        10.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Longbow, line 2 Projectile speed +7%",
+       "box": [
+        195.0,
+        29.0,
+        191.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.proj_speed",
+       "vars": {
+        "pct": "7"
+       }
+      }
+     ]
+    },
+    {
+     "name": "hairline 2",
+     "box": [
+      8.0,
+      137.5,
+      516.5,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "Fireball, line 3",
+     "box": [
+      8.0,
+      142.5,
+      516.5,
+      48.5
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Fireball, line 3 picture tile",
+       "box": [
+        0.0,
+        0.5,
+        48.0,
+        48.0
+       ],
+       "fill": "#41291d",
+       "stroke": "#9e6d3d",
+       "stroke_w": 1.0,
+       "cut": 3.0,
+       "note": "STAND-IN: well.art. The picture's field is drawn by code in the colours of the redrawn well.art, as the library's wide tile is, until well.art is painted as a nine-slice (redraw order 1.13 landed as one fixed shape; K)",
+       "children": [
+        {
+         "name": "Fireball, line 3 art",
+         "box": [
+          5.0,
+          5.0,
+          38.0,
+          38.0
+         ],
+         "picture": "art/cache/fireball.webp",
+         "fit": "contain"
+        }
+       ]
+      },
+      {
+       "name": "Fireball, line 3 name",
+       "box": [
+        56.0,
+        2.5,
+        339.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "align": "left",
+       "name_id": "fireball"
+      },
+      {
+       "name": "Fireball, line 3 rank",
+       "box": [
+        403.5,
+        0.0,
+        113.0,
+        29.0
+       ],
+       "role": "read",
+       "part": "strip.parchment",
+       "children": [
+        {
+         "name": "Fireball, line 3 rank words",
+         "box": [
+          10.0,
+          0.0,
+          93.0,
+          29.0
+         ],
+         "style": "ink_text",
+         "size": 14,
+         "scales": true,
+         "text_key": "run.chest.rank_change",
+         "vars": {
+          "from": 2,
+          "to": 3
+         }
+        }
+       ]
+      },
+      {
+       "name": "Fireball, line 3 Damage +25%",
+       "box": [
+        56.0,
+        29.0,
+        128.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.damage",
+       "vars": {
+        "pct": "25"
+       }
+      },
+      {
+       "name": "Fireball, line 3 tag line",
+       "box": [
+        189.0,
+        34.0,
+        1.0,
+        10.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Fireball, line 3 Hits now Burn",
+       "box": [
+        195.0,
+        29.0,
+        122.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.status_burn"
+      },
+      {
+       "name": "Fireball, line 3 tag line",
+       "box": [
+        322.0,
+        34.0,
+        1.0,
+        10.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "Fireball, line 3 Push +17%",
+       "box": [
+        328.0,
+        29.0,
+        102.0,
+        19.5
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "line_height": 1.1,
+       "text_key": "card.stat.push",
+       "vars": {
+        "pct": "17"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "chest gold",
+   "box": [
+    601.5,
+    51.0,
+    191.5,
+    45.0
+   ],
+   "children": [
+    {
+     "name": "chest gold plate",
+     "box": [
+      0.0,
+      0.0,
+      191.5,
+      45.0
+     ],
+     "role": "read",
+     "part": "pill.dark.riveted",
+     "children": [
+      {
+       "name": "chest gold coin",
+       "box": [
+        27.5,
+        11.0,
+        31.5,
+        22.5
+       ],
+       "icon": "icon.coin",
+       "icon_h": 22.5
+      },
+      {
+       "name": "chest gold line",
+       "box": [
+        67.0,
+        11.0,
+        1.0,
+        23.0
+       ],
+       "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+      },
+      {
+       "name": "chest gold amount",
+       "box": [
+        76.0,
+        0.0,
+        88.0,
+        45.0
+       ],
+       "style": "number_gold",
+       "size": 28,
+       "scales": false,
+       "text_key": "run.chest.gold",
+       "vars": {
+        "amount": "150"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "COLLECT",
+   "box": [
+    601.5,
+    317.0,
+    191.5,
+    52.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 30.0,
+   "scales": false,
+   "text_key": "run.chest.collect"
+  },
+  {
+   "name": "lesson run.teach.first_chest_collect",
+   "box": [
+    613.5,
+    249.0,
+    168.0,
+    60.0
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "lesson run.teach.first_chest_collect stud 1",
+     "box": [
+      6.0,
+      27.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "lesson run.teach.first_chest_collect stud 2",
+     "box": [
+      156.0,
+      27.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "lesson run.teach.first_chest_collect words",
+     "box": [
+      23.0,
+      0.0,
+      122.0,
+      60.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.teach.first_chest_collect"
+    }
+   ]
+  }
+ ]
+}
