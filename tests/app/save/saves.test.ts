@@ -4,10 +4,12 @@
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
 import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
+import { makeFixture } from '../../../src/sim/contract/index';
+import { rider } from '../../../src/sim/rider/index';
 import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
 
@@ -285,6 +287,59 @@ describe('SAVES 2: what the menu screens read of the save (exact-rules E3, F6, H
     expect(() => saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: false }); })).toThrow();
     await saves.changeAccount((draft) => { draft.pending.push({ run_id: runIdOf(0, SEED), mount: '', land: '', ending: true }); });
     expect(saves.account().pending).toHaveLength(1);
+  });
+
+  it('of several Victories owed the oldest stays first, in the page, in the page opened again and in the export code; a newer one before it is refused (F6, l.89)', async () => {
+    const store = lastingStore();
+    const saves = createSaves({ door: store.door(), rules });
+    await saves.open();
+    const land = levels[1]!.code!;
+    // Three rides won one after the other, each with something unseen, each added at the end.
+    const ids: string[] = [];
+    for (let ride = 0; ride < 3; ride += 1) {
+      const seed = SEED + saves.rides();
+      ids.push(runIdOf(saves.rides(), seed));
+      await saves.beginRun(newRide(seed).saved());
+      await saves.settle(settlement(1, (draft, receipt) => { draft.pending.push({ run_id: receipt.run_id, mount: '', land: ride === 0 ? land : '', ending: ride !== 0 }); }));
+    }
+    const owed = [
+      { run_id: ids[0]!, mount: '', land, ending: false },
+      { run_id: ids[1]!, mount: '', land: '', ending: true },
+      { run_id: ids[2]!, mount: '', land: '', ending: true },
+    ];
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(saves.account().pending).toEqual(owed);
+    expect((await openAgain(store.door())).saves.account().pending).toEqual(owed);
+    const other = createSaves({ door: memoryDoor(), rules });
+    await other.open();
+    expect((await other.confirmImport(saves.exportCode())).ok).toBe(true);
+    expect(other.account().pending).toEqual(owed);
+
+    // A newer Victory before an older one is no change the account takes, wherever it is put.
+    const kept = JSON.stringify(saves.account());
+    expect(() => saves.changeAccount((draft) => { draft.pending.reverse(); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.push(draft.pending.shift()!); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.unshift(draft.pending.pop()!); })).toThrow(/oldest first/);
+    expect(() => saves.changeAccount((draft) => { draft.pending.splice(1, 2, draft.pending[2]!, draft.pending[1]!); })).toThrow(/oldest first/);
+    expect(JSON.stringify(saves.account())).toBe(kept);
+    expect((await openAgain(store.door())).saves.account().pending).toEqual(owed);
+
+    // The oldest shown, the next oldest is the first; one from the middle seen, the order of the rest holds.
+    await saves.changeAccount((draft) => { draft.pending.shift(); });
+    expect(saves.account().pending).toEqual(owed.slice(1));
+    expect((await openAgain(store.door())).saves.account().pending[0]).toEqual(owed[1]);
+    const three = createSaves({ door: memoryDoor(), rules });
+    await three.open();
+    expect((await three.confirmImport(other.exportCode())).ok).toBe(true);
+    await three.changeAccount((draft) => { draft.pending.splice(1, 1); });
+    expect(three.account().pending).toEqual([owed[0], owed[2]]);
+  });
+
+  it('a ride\'s id says how many rides the profile had begun before it, and a text that is no id says nothing', () => {
+    for (const ride of [0, 1, 9, 10, 4096]) {
+      for (const seed of [0, SEED, -SEED]) expect(rideOf(runIdOf(ride, seed))).toBe(ride);
+    }
+    for (const text of ['', 'r', 'r-s1', 'r01-s1', 'x1-s1', 'r1', 'r1s1', ' r1-s1', 'r1.5-s1', 'r-1-s1', `r${'9'.repeat(40)}-s1`]) expect(rideOf(text)).toBeNull();
   });
 
   it('the reveal flag of a found weapon is kept apart from what is bought, and both travel in the export code (E3)', async () => {
@@ -746,6 +801,82 @@ describe('M12.12: when the page is hidden the game pauses and saves (game-plan/S
     await saves.beginRun(ride.saved());
     window.tell('pagehide');
     expect(saved).toEqual(['background']);
+  });
+});
+
+describe('M12.17: the run save carries extra_try_used from day one, false when the Ride starts (game-plan/STORES.md l.184)', () => {
+  // The save's half of the line. The other half (the one routine that raises the knight, by its source) is
+  // the rider's: tests/sim/rider/rise.test.ts. The rules' state names it run.extraTryUsed
+  // (src/sim/contract/types.ts); the save writes the state as it stands.
+  const NAME = 'extraTryUsed';
+  const written = (kept: Map<string, string>, value: boolean): number => [...kept.values()].filter((text) => text.includes(`"${NAME}":${value}`)).length;
+
+  it('M12.17: a Ride just started is saved with the flag there and false, and the page opened again reads it false', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(Object.hasOwn(page.sim.saved().run, NAME)).toBe(true);
+    // The record as it lies in the store, before a step is ridden: the key is written, and it is false.
+    expect(written(store.kept, false)).toBe(1);
+    expect(written(store.kept, true)).toBe(0);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    if (again.opened.run.kind !== 'ready') return;
+    expect(Object.hasOwn(again.opened.run.state.run, NAME)).toBe(true);
+    expect(again.opened.run.state.run.extraTryUsed).toBe(false);
+    expect(again.sim!.saved().run.extraTryUsed).toBe(false);
+  });
+
+  it('M12.17: the flag stays false through a ridden stretch, and a try once used is still used after the page ended and opened again', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(STRETCH);
+    expect(page.keptAt).toBeGreaterThan(0);
+    // Every record of the ride in the store (the save keeps the one before beside the newest) says false.
+    expect(written(store.kept, false)).toBeGreaterThanOrEqual(1);
+    expect(written(store.kept, true)).toBe(0);
+    const ridden = await openAgain(store.door());
+    expect(ridden.opened.run.kind === 'ready' && ridden.opened.run.state.run.extraTryUsed).toBe(false);
+    // The try used: the rules' routine sets the flag (the rider's test); here the state it leaves is saved.
+    const used = page.sim.saved();
+    used.run.extraTryUsed = true;
+    expect((await page.saves.checkpoint(used, 'pick')).saved).toBe(true);
+    expect(written(store.kept, true)).toBeGreaterThanOrEqual(1);
+    const again = await openAgain(store.door());
+    expect(again.opened.run.kind).toBe('ready');
+    if (again.opened.run.kind !== 'ready') return;
+    expect(again.opened.run.state.run.extraTryUsed).toBe(true);
+    // Taken up by the rules and saved once more, it is still used.
+    expect(again.sim!.saved().run.extraTryUsed).toBe(true);
+    expect((await again.saves.checkpoint(again.sim!.saved(), 'pick')).saved).toBe(true);
+    const third = await openAgain(store.door());
+    expect(third.opened.run.kind === 'ready' && third.opened.run.state.run.extraTryUsed).toBe(true);
+    // The next Ride of the profile starts with the flag false again.
+    await third.saves.settle(settlement(0));
+    const next = await startPage(store.door());
+    expect(next.sim.saved().run.extraTryUsed).toBe(false);
+    expect(written(store.kept, true)).toBe(0);
+    expect(written(store.kept, false)).toBe(1);
+  });
+
+  it('M12.17: the state the one routine leaves, by each source, is saved and read again as it was left: the extra try\'s with the flag set, the Revive\'s with it false', async () => {
+    const flags: boolean[] = [];
+    for (const source of ['revive', 'extraTry'] as const) {
+      // The rider's own routine (src/sim/rider/index.ts: rider.rise), on the contract's fixture with the Revive bought.
+      const f = makeFixture({ start: { purchases: { extraReroll: false, chestRedraw: false, revive: true } }, modules: { rider } });
+      expect(f.state.run.extraTryUsed).toBe(false);
+      rider.rise(f.state, f.ctx, source);
+      const store = lastingStore();
+      const saves = createSaves({ door: store.door(), rules });
+      await saves.open();
+      expect((await saves.beginRun(f.state)).saved).toBe(true);
+      const again = await openAgain(store.door());
+      expect(again.opened.run.kind).toBe('ready');
+      if (again.opened.run.kind !== 'ready') return;
+      expect(again.opened.run.state.run.extraTryUsed).toBe(f.state.run.extraTryUsed);
+      expect(hashState(again.opened.run.state)).toBe(hashState(f.state));
+      flags.push(again.opened.run.state.run.extraTryUsed);
+    }
+    expect(flags).toEqual([false, true]);
   });
 });
 

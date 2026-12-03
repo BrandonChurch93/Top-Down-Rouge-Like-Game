@@ -102,6 +102,10 @@ export function setPips(pips: LayoutElement[], rank: number): void {
 
 /** What follows a slot's name on the pieces that tell a ready evolution (`weapon slot 2 ready frame`, `... ready star`). */
 const READY = /^ ready /;
+/** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
+const SLOT = /^(weapon|relic) slot \d+$/;
+/** The name of a picture's file, without its folder and its ending: the id of the thing it shows. */
+const PICTURE_STEM = /[^/]+(?=\.[^./]+$)/;
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -117,6 +121,8 @@ export function bindHud(elements: LayoutElement[], state: State): void {
   const need = xp.handQueue.length > 0 ? 1 : xpShare(state);
   const bar = named(elements, 'experience bar fill');
   if (bar) bar.amount = need;
+  // The slots the composed file filled, with their parts as the file holds them (read before any slot is changed).
+  const filled = [...each(elements)].filter((el) => SLOT.test(el.name) && kids(el).length > 0).map((el) => ({ name: el.name, parts: structuredClone(kids(el)) }));
   for (const [word, slots] of [['weapon', build.weapons], ['relic', build.relics]] as const) {
     for (const el of each(elements)) {
       const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
@@ -126,6 +132,15 @@ export function bindHud(elements: LayoutElement[], state: State): void {
       // picture, its rank pips) bear the slot's name too and are left to the slot.
       if (m[2] !== undefined) { if (READY.test(m[2])) el.hidden = true; continue; }
       if (slot === undefined) { delete el.children; continue; }
+      // A held slot the composed file left empty takes the parts of a slot the file filled (its picture and
+      // its rank pips, in the slot's own box: every slot of a file has one size), of its own kind where the
+      // file filled one. No new form: the file's own pieces, under this slot's name.
+      if (kids(el).length === 0) {
+        const form = filled.find((f) => f.name.startsWith(word)) ?? filled[0];
+        if (form !== undefined) el.children = structuredClone(form.parts).map((k) => ({ ...k, name: k.name.replace(form.name, el.name) }));
+      }
+      // The picture is the held thing's own: the file's picture of its sample, by the thing's id.
+      for (const k of kids(el)) if (k.picture !== undefined) k.picture = k.picture.replace(PICTURE_STEM, slot.item);
       setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
     }
   }
