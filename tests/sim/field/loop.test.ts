@@ -2,7 +2,7 @@
 // ended by Clear, a death, the revive prompt and Pause, each equal on replay. No expected number is typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addEnemy, checkReplay, createSim, firstRideStart, stubModules, ticksOf } from '../../../src/sim/index';
+import { STEER_GRID, addEnemy, checkReplay, createSim, firstRideStart, stubModules, ticksOf } from '../../../src/sim/index';
 import type { Modules, RunStart, Sim } from '../../../src/sim/index';
 import { field, receiptOf } from '../../../src/sim/field/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
@@ -44,7 +44,7 @@ describe('the rider and the field in the loop', () => {
     for (let i = 0; i < most && sim.state.run.end === null; i++) {
       if (i % turn === 0) {
         const [x, y] = keys[(i / turn) % keys.length]!;
-        sim.step([{ type: 'steer', x: x * 1000, y: y * 1000 }]);
+        sim.step([{ type: 'steer', x: x * STEER_GRID, y: y * STEER_GRID }]);
       } else sim.step();
     }
     expect(sim.state.run.end?.route).toBe('clear');
