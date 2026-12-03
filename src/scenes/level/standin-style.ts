@@ -91,7 +91,6 @@ export const ALPHA = {
 
 /** How long a mark of the scene's own stays, in seconds of the rules' clock. */
 export const LIFE_S = {
-  flash: 0.07,
   riderFlash: 0.2,
   trace: 0.1,
   spark: 0.15,

@@ -71,6 +71,11 @@ export class LevelView implements LevelScene {
     this.drawFrame();
   }
 
+  /** Reduce motion on or off: the zoom's ease to a ring and back is a cut (model.ts, setReduceMotion). */
+  setReduceMotion(on: boolean): void {
+    this.model.setReduceMotion(on);
+  }
+
   /** One point of the screen in L at the last picture (0 before the first). */
   pointL(): number {
     return this.sink.pointL;
