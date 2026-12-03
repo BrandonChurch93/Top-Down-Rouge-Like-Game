@@ -398,12 +398,12 @@
    "notApproved": true
   },
   "land_page_elite_entry_not_approved_ipad.json": {
-   "sha256": "58b4fcd7dae62f8fed9aff2cea54a409b986920a56c2298986a94d6da9b1d6ca",
+   "sha256": "25206fb4caab5a318c74a7546f2f696db8e49fd4dbf00f561b1cb71bece51eb1",
    "bytes": 31391,
    "notApproved": true
   },
   "land_page_elite_entry_not_approved_ipad_t125.json": {
-   "sha256": "0ccf8ee037ceb766700cf63ec94a57c99eac5b58f58811b62f5d8571d05cb028",
+   "sha256": "8ec1a3d1098c77a70b5dcccf851c1e87d51193d77378238279e36a88dfed6e77",
    "bytes": 31057,
    "notApproved": true
   },
@@ -418,12 +418,12 @@
    "notApproved": true
   },
   "land_page_entry_not_approved_computer_t125.json": {
-   "sha256": "ddd976202d77260adac77740207245ec277c2eaff1b074754ab223d9e755b3e8",
+   "sha256": "ff01964a9e041dc6f90483b6b9aa6d6e9deb5d00d661cc919e59ddc62c50cf97",
    "bytes": 30474,
    "notApproved": true
   },
   "land_page_entry_not_approved_computer_t150.json": {
-   "sha256": "78ed9a9b1eb8645b4b8409a1d3cc5b8de129f92da00de6d355eedbc188de9d5a",
+   "sha256": "c0c8ad7d6f7d720c4053ccc26abdcda9988789bb63fc8ddf62daea8df85bb1f7",
    "bytes": 30145,
    "notApproved": true
   },
@@ -433,12 +433,12 @@
    "notApproved": true
   },
   "land_page_entry_not_approved_ipad_t125.json": {
-   "sha256": "f50ab3f8a0267e8079253eac23a063f372d331cbacfc64436f3891ef434bbde4",
+   "sha256": "6f4a877cf10375e74781ae5f173fb490504cef5963db597384b58285a815eda4",
    "bytes": 29315,
    "notApproved": true
   },
   "land_page_entry_not_approved_ipad_t150.json": {
-   "sha256": "9b56a38d053c45d0c92bb84a67ea24b78224d458db2b3ddc0c4f156b7fef8e80",
+   "sha256": "25a346d352fb145d10df0c529d4a5819d6010ec8c9f4761ddfae263917211d54",
    "bytes": 29391,
    "notApproved": true
   },
@@ -465,8 +465,8 @@
    "notApproved": true
   },
   "land_page_lord_entry_not_approved_computer_t150.json": {
-   "sha256": "d709a0437edab89438a70ba68a73a20525312e4c106f7dcb380b9b99fe1eca7a",
-   "bytes": 34233,
+   "sha256": "3f1cc4e2d93d99601f701a989e37fd1ccad685c27dd5919cd0c4215f47ebd63d",
+   "bytes": 34329,
    "notApproved": true
   },
   "land_page_lord_entry_not_approved_ipad.json": {
