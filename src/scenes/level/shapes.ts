@@ -93,7 +93,10 @@ function tile(ctx: GraphicsContext, n: number): void {
 }
 
 const BUILD: Record<StaticShape, (ctx: GraphicsContext) => void> = {
-  disc: (ctx) => { ctx.poly(round(20)).fill(WHITE); },
+  // A disc for the many small things (a body, a coin): few corners, since each is laid hundreds of times a picture.
+  disc: (ctx) => { ctx.poly(round(24)).fill(WHITE); },
+  // A disc for the few large things (a hit shape's circle): corners enough to read as round at any reach.
+  discBig: (ctx) => { ctx.poly(round(72)).fill(WHITE); },
   // Half a disc, its flat side on the y axis and its round side toward +x: the end of a capsule.
   half: (ctx) => { ctx.poly(band(0, 1, -Math.PI / 2, Math.PI / 2, 20).slice(0, -2)).fill(WHITE); },
   edge: (ctx) => ringOf(ctx, 0.86, 1, 4, 12),

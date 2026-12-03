@@ -120,8 +120,8 @@ export const RATIO = {
   ringTo: 2.2,
   traceWide: 0.12,
   /** A digit's height, and the step from one digit to the next, as shares of the pickup's collect radius. */
-  digit: 0.42,
-  digitCrit: 0.6,
+  digit: 0.5,
+  digitCrit: 0.7,
   digitStep: 0.62,
   numberRise: 2,
 } as const;

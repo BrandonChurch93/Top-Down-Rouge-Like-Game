@@ -152,7 +152,7 @@ describe('the draw table of a level\'s scene', () => {
     }
     // A circle's strike is a disc of the hazard's own radius, at its own place.
     const strike = partsOf(item('hazard', { look: hazardLook('circle', 'Hit'), form: 'live', t: 1, x: 3, y: -2, size: 1.5 }));
-    expect(strike.some((p) => p.shape === 'disc' && p.x === 3 && p.y === -2 && p.sx === 1.5 && p.sy === 1.5)).toBe(true);
+    expect(strike.some((p) => p.shape === 'discBig' && p.x === 3 && p.y === -2 && p.sx === 1.5 && p.sy === 1.5)).toBe(true);
     // A capsule's strike runs from one end to the other at its own width.
     const lane = partsOf(item('hazard', { look: hazardLook('capsule', 'Hit'), form: 'live', t: 1, x: 0, y: 0, x2: 4, y2: 0, size: 0.5 }));
     expect(lane.some((p) => p.shape === 'box' && p.x === 2 && p.sx === 4 && p.sy === 1)).toBe(true);

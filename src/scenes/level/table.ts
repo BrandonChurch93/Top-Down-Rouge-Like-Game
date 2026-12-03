@@ -11,7 +11,7 @@ import { ALPHA, COLOUR, GROUND_TILE_L, RATIO } from './standin-style';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
-  'disc', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'arenaDash', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
+  'disc', 'discBig', 'half', 'edge', 'edgeThin', 'dash', 'arena', 'arenaDash', 'box', 'tri', 'diamond', 'tile0', 'tile1', 'tile2',
   'd0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9',
 ] as const;
 /** The shapes made for their numbers: an annulus by its inner share, a sector by its half angle and inner share. */
@@ -244,8 +244,8 @@ function hazard(it: DrawItem, s: PartSink): void {
   const r = it.size;
   switch (row.shape) {
     case 'circle':
-      s.add('disc', it.x, it.y, r, r, 0, colour, whole);
-      if (tell) s.add('disc', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
+      s.add('discBig', it.x, it.y, r, r, 0, colour, whole);
+      if (tell) s.add('discBig', it.x, it.y, r * it.t, r * it.t, 0, colour, ALPHA.tellGrow);
       s.add('edgeThin', it.x, it.y, r, r, 0, colour, ALPHA.tellEdge);
       break;
     case 'capsule':
