@@ -173,7 +173,7 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     const number = got[1];
     if (pattern.includes('<any>')) others++;
     if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
-    else if (inAWord) { assert.equal(s.value, { ...NUMBER_WORDS, zero: 0 }[number.toLowerCase()], name); assert.equal(s.raw, number, name); inWords++; }
+    else if (inAWord) { assert.equal(s.value, { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one }[number.toLowerCase()], name); assert.equal(s.raw, number, name); inWords++; }
     else assert.equal(s.value, Number(number.replace(/,/g, '')), name);
     if (!colour) assert.equal(s.kind, 'number');
     assert.equal(s.parsed, true);

@@ -8,8 +8,9 @@ import { parseTsv } from './util.mjs';
 import { NUMBER_WORDS } from './views.mjs';
 
 export class ProseSettingError extends Error {}
-// The number words of the views, and nought as the plan writes it ("unreachable time is zero").
-const WORD_NUMBERS = { ...NUMBER_WORDS, zero: 0 };
+// The number words of the views, nought as the plan writes it ("unreachable time is zero"), and the plan's "a" where it
+// counts one of a unit ("at most once a second": one second). A row reads "a" only where it sets <w> in that place.
+const WORD_NUMBERS = { ...NUMBER_WORDS, zero: 0, a: NUMBER_WORDS.one };
 
 const HEADER = ['setting', 'plan_file', 'pattern', 'why_this_name'];
 const NUM = '\\d{1,3}(?:,\\d{3})+|\\d+(?:\\.\\d+)?';

@@ -9,6 +9,8 @@ import path from 'node:path';
 // The numbers of the language from one to twelve, as words (a setting the plan writes as a word). Its own list:
 // this file uses none of the builder's.
 const WORD_NUMBERS = Object.fromEntries(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'].map((w, i) => [w, i]));
+// "a" counts one of a unit where the plan writes "once a second" (one second).
+WORD_NUMBERS.a = WORD_NUMBERS.one;
 
 export function verifyData(dataDir, root, overridesFile) {
   const load = (n) => JSON.parse(fs.readFileSync(path.join(dataDir, n), 'utf8'));
