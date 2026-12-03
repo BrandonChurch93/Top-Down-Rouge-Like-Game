@@ -87,6 +87,34 @@ describe('the painter of the knight on the Destrier', () => {
     expect(rig.gallop).toContain(poseAt(item({ speed: 0.01 }), 3).state);
   });
 
+  it('lets the cape and the tail fall with the speed between gallop and halt: level at the riding speed, step by step lower over rider_stop_s, never past the hanging ones', () => {
+    const ride = settingNumber('knight_ride_speed_L_s');
+    const stop = Math.round(settingNumber('rider_stop_s') * hz);
+    expect(stop).toBeGreaterThan(1);
+    for (const speed of [ride, ride + 1, undefined]) {
+      const p = poseAt(item({ speed }), 3);
+      expect([p.capeRot, p.tailRot]).toEqual([0, 0]);
+    }
+    let last = poseAt(item({ speed: ride }), 3);
+    for (let k = 1; k < stop; k += 1) {
+      // the rules' stop: the speed falls evenly to nothing over its ticks
+      const p = poseAt(item({ speed: ride * (1 - k / stop) }), 3);
+      expect(rig.cape).toContain(p.cape);
+      expect(rig.gallop).toContain(p.state);
+      expect(Math.abs(p.capeRot)).toBeGreaterThan(Math.abs(last.capeRot));
+      expect(Math.abs(p.tailRot)).toBeGreaterThan(Math.abs(last.tailRot));
+      expect(Math.abs(p.capeRot)).toBeLessThan(Math.abs(rig.haltTurn.cape));
+      expect(Math.abs(p.tailRot)).toBeLessThan(Math.abs(rig.haltTurn.tail));
+      expect(Math.sign(p.capeRot)).toBe(Math.sign(rig.haltTurn.cape));
+      last = p;
+    }
+    expect(poseAt(item({ speed: ride / 2 }), 3).capeRot).toBeCloseTo(rig.haltTurn.cape / 2, 9);
+    // and it is laid so: the cape's picture and its outline carry the turn
+    const laid = paint({ speed: ride / 2 }, 3).filter((l) => rig.cape.some((c) => part(l.frame).endsWith(c)));
+    expect(laid.length).toBe(2);
+    for (const l of laid) expect(l.rot).toBeCloseTo(rig.haltTurn.cape / 2, 9);
+  });
+
   it('mirrors the whole rig by the facing, about the rider\'s place', () => {
     const right = paint({}, 11), left = paint({ facing: -1 }, 11);
     right.forEach((r, i) => {

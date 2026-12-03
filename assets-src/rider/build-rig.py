@@ -418,6 +418,8 @@ def main():
         right = xs.max()
         knot = xs > right - cm['collarInset'] * (right - xs.min())
         anchor = [float(right - cm['collarInset'] * (right - xs.min()) / 2), float(ys[knot].mean())]
+        if name == cm['widthKey']:
+            level_way = math.atan2(float(ys.mean()) - anchor[1], float(xs.mean()) - anchor[0])
         save(im, RIDER, 'keys', f'{name}.png')
         save(edge_of(im, knight_px, cape_hide(im, anchor, gallop)), RIDER, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
         save(flash_of(im), RIDER, 'flash', f'{name}.png')
@@ -444,6 +446,12 @@ def main():
         raw, _ = cut(gim, glab, piece, 4)
         im = np.pad(scaled(raw, hang_factor), ((cpad, cpad), (cpad, cpad), (0, 0)))
         anchor, _ = clasp(im)
+        if name == gm['keys'][0]:
+            # how far the level cape turns about its collar to lie as the hanging one does: from the collar to
+            # the cloth's middle on each, clockwise on the screen
+            ys, xs = np.nonzero(im[..., 3] > SOLID)
+            hang_way = math.atan2(float(ys.mean()) - anchor[1], float(xs.mean()) - anchor[0])
+            cape_fall = (hang_way - level_way + math.pi) % (2 * math.pi) - math.pi
         save(im, RIDER, 'keys', f'{name}.png')
         save(edge_of(im, knight_px, cape_hide(im, anchor, halts)), RIDER, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
         save(flash_of(im), RIDER, 'flash', f'{name}.png')
@@ -461,7 +469,7 @@ def main():
         note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
         gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
         states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l,
-        haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing']),
+        haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing'], cape=round(cape_fall, 4)),
     )
     with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
         json.dump(rig, f, indent=1)

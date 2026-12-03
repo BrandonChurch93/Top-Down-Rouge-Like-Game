@@ -213,6 +213,15 @@ def measure(floors, px, keep=None):
     return rows
 
 
+def rig_stamp():
+    """One sha256 of the rig's files: what the measure was made on."""
+    import hashlib
+    paths = sorted(glob.glob(os.path.join(ROOT, 'assets-src', '*', 'keys', '*')) + glob.glob(os.path.join(ROOT, 'assets-src', '*', 'edge', '*')))
+    paths = [p for p in paths if os.path.relpath(p, ROOT).split(os.sep)[1] in ('rider', 'mount-destrier')] + [os.path.join(ROOT, 'src/world/rider/rig.json')]
+    lines = [f"{os.path.relpath(p, ROOT).replace(os.sep, '/')} {hashlib.sha256(open(p, 'rb').read()).hexdigest()}" for p in sorted(paths)]
+    return hashlib.sha256('\n'.join(lines).encode()).hexdigest()
+
+
 def main():
     height_l = rig_height_l()
     pass_px = RIG_PX / height_l
@@ -237,6 +246,7 @@ def main():
         atThePlansHeight=verdict(result['atThePlansHeight']['patches']),
         atThePlansHeightOnThePlansFloor=verdict(result['atThePlansHeightOnThePlansFloor']['patches']),
         atTheWindows={n: verdict(w['patches']) for n, w in result['atTheWindows'].items()})
+    result['madeFrom'] = dict(note='sha256 over the sorted lines `<path> <sha256>` of every file of keys/ and edge/ of both folders and of src/world/rider/rig.json: the rig this was measured on (tests/world/rider/contrast.test.ts holds that it is the rig that stands)', sha256=rig_stamp())
     json.dump(result, open(os.path.join(PROOF, 'contrast.json'), 'w'), indent=1)
 
     # ---- the picture: the nine patches of the build's floor at the plan's height, first gallop key

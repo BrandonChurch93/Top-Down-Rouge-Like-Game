@@ -7,6 +7,7 @@
 //     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
 //     --out assets-src/rider/proof
 //     --scan <step>                             no picture: the steps of his hits and turns up to that step
+//     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
 // recorded ride only where the page finds the replay's data set to be this tree's (level.json, sameData).
 // Written: a PNG a window, an MP4 of the clip (a picture a step of the rules), and level.json with what was
@@ -70,9 +71,21 @@ try {
     if (a.scan !== undefined) {
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
-      console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}`);
+      console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
       await context.close();
       break;
+    }
+    if (key === 'wide' && a.strip !== undefined) {
+      // a picture a step round a halt or a start, for assets-src/rider/halt-proof.py (never committed)
+      const from = Number(a.strip), count = Number(a.ticks ?? 12);
+      const dir = 'out/work/rider/strip';
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      for (let i = 0; i < count; i++) {
+        const url = await page.evaluate((s) => { window.riderLevel.stepTo(s); return window.riderLevel.png(0); }, from + i);
+        writeFileSync(at(`${dir}/${String(from + i).padStart(5, '0')}.png`), pngBytes(url));
+      }
+      console.log(`proof: strip of steps ${from} to ${from + count - 1} in ${dir}`);
     }
     let clip = null;
     if (key === 'wide' && clipStep !== null) {
