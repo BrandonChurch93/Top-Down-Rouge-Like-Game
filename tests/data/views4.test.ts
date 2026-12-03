@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
   armourSetPrice, armourSetPrices, bossCards, bossChestOddsFromLevel, bossHelperCap, bossHelperCaps, catalogue, enemyAttack,
   enemyAttackHas, enemyAttackNumber, enemyCards, kitCard, kitCardNumber, kitCards, proseNumber, settingFlag, settingNumber,
-  settingWord, settings, views,
+  planTable, settingWord, settings, views,
 } from '../../src/data/index';
 import type { BossHelperRole, EnemyAttackCard, EnemyAttackMeasure, KitCardCode, ProseValueName, SettingName } from '../../src/data/index';
 
@@ -196,5 +196,60 @@ describe('the numbers the plan writes only in its prose, by name', () => {
     expect(provenance.mutation_final_stage!.line).toBe(provenance.mutation_ranked_stage!.line);
     expect(proseNumber('w_bell_chain_jump_later_s')).toBe(settingNumber('w_curse_jump_gap_s'));
     expect(numbersOf(provenance.mutation_ranked_stage_rank!.words)).toEqual([proseNumber('mutation_ranked_stage_rank'), proseNumber('mutation_ranked_stage')]);
+  });
+});
+
+describe('the ring and the camera at it, from the plan\'s prose and its two tables of device shapes', () => {
+  it('gives the band of the ring as both plan files write it, and the outer span as the plan\'s own formula', () => {
+    expect(proseNumber('boss_arena_band_L')).toBe(proseNumber('boss_arena_band_wide_L'));
+    expect(proseNumber('boss_arena_outer_plus_L')).toBeCloseTo(proseNumber('boss_arena_outer_radius_times') * proseNumber('boss_arena_band_L'));
+    expect(views.prose.boss_arena_band_L.unit).toBe(views.prose.boss_arena_band_wide_L.unit);
+    expect(proseNumber('boss_arena_wall_rises_s')).toBeGreaterThan(0);
+    expect(proseNumber('boss_arena_band_fades_s')).toBeGreaterThan(0);
+    const share = proseNumber('boss_arena_warning_band_strength_share');
+    expect(share).toBeGreaterThan(0);
+    expect(share).toBeLessThan(1); // a share of the whole strength
+    expect(views.prose.boss_arena_warning_band_strength_share.raw).toMatch(/[a-z]+ of its strength/);
+  });
+  it('gives the border of the edge markers and the pull of the camera toward the ring', () => {
+    expect(proseNumber('edge_marker_inset_below_top_hud_L')).toBeLessThan(proseNumber('edge_marker_inset_sides_bottom_L'));
+    expect(proseNumber('camera_ring_centre_weight') + settingNumber('camera_ring_follow_weight')).toBeCloseTo(1); // the two weights are the whole
+    expect(proseNumber('camera_ring_knight_min_edge_L')).toBeLessThan(settingNumber('boss_arena_radius_L'));
+    for (const n of ['boss_arena_band_L', 'boss_arena_outer_plus_L', 'edge_marker_inset_sides_bottom_L', 'edge_marker_inset_below_top_hud_L', 'camera_ring_knight_min_edge_L'] as const) expect(views.prose[n].unit, n).toBe(settings.boss_arena_radius_L.unitInValue);
+  });
+  it('holds the plan\'s two tables of device shapes as rows a test reads by the shape: the HUD share and clear height, and the zoom at a ring', () => {
+    const tables = planTable('BALANCE-feel').tables;
+    const shapes = tables.find((t) => t.header.includes('Top HUD share') && t.header.includes('Clear H (L)'))!;
+    const rings = tables.find((t) => t.header.includes('Zoom applied') && t.header.includes('Outer span (L)'))!;
+    expect(shapes.rows.length).toBeGreaterThan(0);
+    const col = (t: typeof shapes, name: string) => t.header.indexOf(name);
+    const outerPlus = proseNumber('boss_arena_outer_plus_L'), times = proseNumber('boss_arena_outer_radius_times');
+    for (const row of shapes.rows) {
+      expect(numbersOf(row[col(shapes, 'Top HUD share')]!).length, row[0]).toBe(1);
+      expect(row[col(shapes, 'Top HUD share')]!.endsWith('%'), row[0]).toBe(true);
+      expect(numbersOf(row[col(shapes, 'Clear H (L)')]!).length, row[0]).toBe(1);
+      // every shape of the first table has its rows in the second, by the words before its reference size
+      const shape = rings.rows.filter((r) => row[0]!.startsWith(r[0]!.split(' ')[0]!) && row[0]!.startsWith(r[0]!.replace(/ \d.*$/, '')));
+      expect(shape.length, row[0]).toBeGreaterThan(0);
+      const clear = numbersOf(row[col(shapes, 'Clear H (L)')]!)[0]!;
+      for (const r of shape) {
+        const zoom = numbersOf(r[col(rings, 'Zoom applied')]!);
+        expect(zoom.length, r.join(' | ')).toBe(1);
+        expect(r[col(rings, 'Zoom applied')]!).toMatch(/^\d+\.\d+x/);
+        expect(zoom[0]!).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
+        // the cell of the clear view is the clear height of the shape times the zoom, to the plan's two places
+        const view = numbersOf(r[col(rings, 'Clear view after zoom (L)')]!);
+        expect(view.length).toBe(2); // width x height
+        expect(Math.abs(view[1]! - clear * zoom[0]!), r.join(' | ')).toBeLessThan(clear / 100);
+        // the outer span of each ring named in the row is the plan's formula on the ring's radius
+        const radii = numbersOf(r[col(rings, 'Ring')]!), spans = numbersOf(r[col(rings, 'Outer span (L)')]!);
+        expect(spans.length).toBe(radii.length);
+        radii.forEach((radius, i) => expect(spans[i]!).toBeCloseTo(times * radius + outerPlus));
+      }
+    }
+    const boss = rings.rows.filter((r) => numbersOf(r[col(rings, 'Ring')]!)[0] === settingNumber('boss_arena_radius_L'));
+    expect(boss.length).toBe(shapes.rows.length);
+    const runner = rings.rows.filter((r) => numbersOf(r[col(rings, 'Ring')]!).includes(settingNumber('boss_arena_radius_runner_L')));
+    expect(runner.length).toBe(shapes.rows.length);
   });
 });

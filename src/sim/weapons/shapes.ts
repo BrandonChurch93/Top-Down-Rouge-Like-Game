@@ -9,9 +9,12 @@ export function sized(f: Fire, base: number): number {
 
 /**
  * The outer radius of a rider-centred radial attack: scaled by Area, then held to
- * max(authored radius, area_local_short_side_share x the view's short side).
+ * max(authored radius, area_local_short_side_share x the short side of the window at 1.00x).
+ * The window at 1.00x is `state.view.base`, not the rectangle shown: no weapon grows when the camera eases
+ * out at a ring (work/CAMERA.md, "radial (shapes.ts l.15) reads the window at 1.00x").
  */
 export function radial(f: Fire, base: number): number {
-  const cap = Math.max(base, num('area_local_short_side_share') * Math.min(f.state.view.w, f.state.view.h));
+  const window = f.state.view.base;
+  const cap = Math.max(base, num('area_local_short_side_share') * Math.min(window.w, window.h));
   return Math.min(sized(f, base), cap);
 }

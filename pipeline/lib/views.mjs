@@ -14,7 +14,7 @@ const INT = /^\d+$/;
 const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * S_PER_MIN + Number(m[2]) : null; };
 const NUM = '\\d+(?:\\.\\d+)?';
 /** Numbers the plan writes as words. */
-export const NUMBER_WORDS = { half: 1 / 2, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+export const NUMBER_WORDS = { half: 1 / 2, third: 1 / 3, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const ITEM = `[A-Za-z][A-Za-z ]*? ${NUM}%`;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 

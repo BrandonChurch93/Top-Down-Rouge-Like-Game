@@ -119,6 +119,9 @@ describe('toTick and checkReplay', () => {
     expect(end.end).toEqual(whole.end);
     expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, made: whole.checkpoints.length, matched: whole.checkpoints.length, endEqual: true });
     expect(calls.stateHash()).toBe(whole.checkpoints[whole.checkpoints.length - 1]!.hash);
+    // The state is the Game's own, handed on untouched.
+    expect(calls.gameState()).toBe(game.state());
+    expect(calls.gameState()?.run.end).toEqual(whole.end);
     expect(() => calls.toTick(whole.steps + 1)).toThrow(/beyond/);
   });
 
@@ -164,6 +167,7 @@ describe('toTick and checkReplay', () => {
     expect(() => calls.checkReplay()).toThrow(/No replay/);
     expect(calls.run()).toBeNull();
     expect(calls.stateHash()).toBeNull();
+    expect(calls.gameState()).toBeNull();
     expect(calls.gameReplay()).toBeNull();
     expect(calls.advance(3)).toBeNull();
   });
