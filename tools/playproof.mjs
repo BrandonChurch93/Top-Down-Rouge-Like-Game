@@ -22,6 +22,12 @@
 //                         rider's answers, how many the page took as given, and the page's inputs he never gave
 //                         (`never` is their sum: 0 when the device presses what he says). With --pairs the pairs played are
 //                         laid into the record of the same commit, tree and site (so the windows can run side by side).
+//   --lands [LA1,LA5]     the Phase 2 gate's LANDS: one whole ride in each land of the data (or in those named), on the
+//                         built site; writes out/work/playproof/lands.json { commit, tree, dist, rider, seed, window,
+//                         lands: [{ land, level, end, passed, steps, hash, stateEqual, screen, still, replay }] }. A land
+//                         rides its first level unless --levels LA2.3,LA8.2 names another; --rider, --seed, --window say
+//                         otherwise than the all-upgrades rider, the config's seed and the first window of the proof.
+//                         The lands ridden are laid into the record of the same commit, tree and site.
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
 //   --options a,b         with --live: reduceMotion (on from the first step) and, or quickChests (changed after the
@@ -44,6 +50,9 @@ import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, readReplay, replayFaults } from './lib/replay-run.mjs';
+import { windowsAsked } from './lib/game-page.mjs';
+import { recordRide, windowStart } from './lib/judged-ride.mjs';
+import { headlessHashes, writeWindow } from './views.mjs';
 
 export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
 export const INPUTS = ['keyboard', 'touch', 'controller'];
@@ -58,6 +67,10 @@ export const GATE_PHASES = ['1', '2'];
 export const gateRecord = (phase) => `${OUT}/phase-${phase}.json`;
 /** The names of the pairs, as --pairs takes them and as the record's `pair` holds them: "<window>-<input>". */
 export const gatePairs = () => WINDOWS.flatMap((w) => INPUTS.map((i) => `${w}-${i}`));
+/** The ride a land (--lands): the record the gate's line LANDS reads, the folder of its replays and stills, the data's lands. */
+export const LANDS_RECORD = `${OUT}/lands.json`;
+export const LANDS_OUT = `${OUT}/lands`;
+export const LANDS_FILE = 'src/data/levels.json';
 const git = (...words) => { try { return execFileSync('git', words, { cwd: at('.'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return null; } };
 
 /**
@@ -982,7 +995,143 @@ async function measure(browser, baseUrl, window, tape, hz, everies) {
   }
 }
 
+/**
+ * The ride of each land: its code in the data and the level ridden, the land's first unless `levels` names
+ * another of that land. Throws on a land or a level the data does not hold.
+ * @param {{ lands: { code: string, number: number, levels: { level: number }[] }[] }} levelsFile src/data/levels.json
+ * @param {(ref: { land: number, level: number }) => string} levelId the contract's
+ * @param {string[] | null} [only] land codes; null for every land
+ * @param {string[]} [levels] level ids that stand in for their land's first
+ */
+export function landRides(levelsFile, levelId, only = null, levels = []) {
+  const all = levelsFile.lands.map((land) => ({ land: String(land.code), ids: land.levels.map((l) => levelId({ land: land.number, level: l.level })) }));
+  const unknown = (only ?? []).filter((code) => !all.some((l) => l.land === code));
+  if (unknown.length) throw new Error(`The data holds no land "${unknown.join('", "')}". Its lands are: ${all.map((l) => l.land).join(', ')}.`);
+  const stray = levels.filter((id) => !all.some((l) => l.ids.includes(id)));
+  if (stray.length) throw new Error(`The data holds no level "${stray.join('", "')}".`);
+  return all.filter((l) => only === null || only.includes(l.land)).map((l) => {
+    const level = levels.find((id) => l.ids.includes(id)) ?? l.ids[0];
+    if (level === undefined) throw new Error(`The land ${l.land} holds no level in the data.`);
+    return { land: l.land, level };
+  });
+}
+
+/**
+ * One land's line of the record, from the ride recorded headless and what the page gave when it played the
+ * ride from its file to its last step. Passed: the page stands at the ride's end in the same state (its
+ * checkpoints met, or the rules played headless under the page's build name to the same hash), with a
+ * Results screen up and no fault.
+ * @param {{ land: string, level: string }} ride
+ * @param {object | null} replay the ride's replay file; null when the rules could not ride the level
+ * @param {object | null} played writeWindow's record of the still at the last step
+ * @param {string | null} fault why there is no ride
+ * @param {string[]} [results] the screens that are a run's Results
+ */
+export function landLine(ride, replay, played, fault, results = SEAM.screens.results) {
+  if (replay === null) return { land: ride.land, level: ride.level, end: null, passed: false, fault: fault ?? 'no ride' };
+  const end = replay.end?.route ?? null;
+  const base = { land: ride.land, level: ride.level, end, steps: replay.steps };
+  if (played === null || played.fault) return { ...base, passed: false, fault: played?.fault ?? fault ?? 'the page played nothing' };
+  const faults = [];
+  const pageEnd = played.run?.end?.route ?? null;
+  if (end === null) faults.push('the ride has no end');
+  if (played.run?.step !== replay.steps) faults.push(`the page stands at step ${played.run?.step}, not the ride's last, ${replay.steps}`);
+  if (pageEnd !== end) faults.push(`the page's run ends in ${pageEnd ?? 'nothing'}, the ride in ${end ?? 'nothing'}`);
+  if (!results.includes(played.screen?.id)) faults.push(`the screen ${played.screen?.id ?? 'none'} stands at the end, no Results (${results.join(', ')})`);
+  return {
+    ...base, passed: faults.length === 0, hash: played.run?.hash ?? null, stateEqual: played.stateEqual ?? null, checkpointsMet: played.checkpointsMet ?? null,
+    screen: played.screen ? `${played.screen.id}${played.screen.moment ? `/${played.screen.moment}` : ''}` : null, still: played.file, stillSha256: played.sha256, replay: played.replay, seconds: played.seconds,
+    ...(faults.length ? { fault: faults.join('; ') } : {}),
+  };
+}
+
+/**
+ * --lands: one whole ride in each land of the data on the built site, and the record the gate's LANDS reads.
+ * PICK (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b), "one whole ride a land from the save that opens
+ * everything", names no level, rider, seed or window, and no save reaches a run's start in the app yet,
+ * src/app/core.ts, newSaveStart): the land's first level; the start of the riders' all-upgrades rider
+ * (bots/riders.ts: every permanent rank and the Revive), which stands in for that save and is given to the
+ * page by its startRun, past the menus; the config's seed; the first window of the proof. The ride is the
+ * rider's, recorded headless; the page then plays it from its file, every step by its own rules, to the last,
+ * and must stand there in the same state with a Results screen up. A ride that ends in a death is a whole
+ * ride (the gate's own reading: an end and `passed`).
+ */
+async function lands(a) {
+  const cfg = readJson('config/showcase.json');
+  const only = typeof a.lands === 'string' ? a.lands.split(',').map((x) => x.trim()).filter(Boolean) : null;
+  const rules = await openRules();
+  let server = null;
+  let browser = null;
+  try {
+    const rides = landRides(readJson(LANDS_FILE), rules.sim.levelId, only, typeof a.levels === 'string' ? a.levels.split(',').map((x) => x.trim()).filter(Boolean) : []);
+    const [window] = windowsAsked([typeof a.window === 'string' ? a.window : WINDOWS[0]], cfg);
+    const bots = await rules.load('bots/index.ts');
+    const rider = typeof a.rider === 'string' ? a.rider : bots.RIDER_NAMES[bots.RIDER_NAMES.length - 1];
+    const seed = a.seed === undefined ? cfg.seed : Number(a.seed);
+    if (!Number.isInteger(seed)) throw new Error('--seed takes a whole number.');
+    const start = await windowStart(rules, cfg, window.name);
+    const io = { read: (file) => readFileSync(at(file), 'utf8') };
+    const buildCommit = git('rev-parse', '--short', 'HEAD') ?? '';
+    ensureBuilt();
+    const site = at('dist');
+    const distBefore = distSum(site);
+    const started = Date.now();
+    mkdirSync(at(LANDS_OUT), { recursive: true });
+    console.log(`playproof: LANDS  ${rides.length} land${rides.length === 1 ? '' : 's'} on data ${rules.data.hash.slice(0, 12)}: rider ${rider}, seed ${seed}, window ${window.name} (cap row ${start.capRow})`);
+    // The rides, headless: a level the rules cannot ride yet is a land not passed, with the rules' own words.
+    const ridden = [];
+    for (const ride of rides) {
+      const path = `${LANDS_OUT}/${ride.land}.json`;
+      try {
+        const replay = await recordRide(rules, io, { level: ride.level, rider, seed, start, buildCommit });
+        writeFileSync(at(path), `${JSON.stringify(replay)}\n`);
+        ridden.push({ ride, replay, path, fault: null });
+      } catch (e) {
+        ridden.push({ ride, replay: null, path: null, fault: String(e.message ?? e).split('\n')[0] });
+      }
+    }
+    const jobs = ridden.filter((r) => r.replay !== null).map((r) => ({
+      entry: { name: r.ride.land, kind: 'still', view: { tick: r.replay.steps, clock: 'step', window: window.name } }, replay: { path: r.path, replay: r.replay }, file: `${r.ride.land}.png`,
+    }));
+    let played = [];
+    if (jobs.length) {
+      server = await serveDist(site);
+      const launched = await launch({ gpu: Boolean(a.gpu) });
+      browser = launched.browser;
+      played = await writeWindow(browser, server.url, window, jobs, rules.data.stepHz, rules.data.stepHz, LANDS_OUT, false, headlessHashes(rules));
+    }
+    const moved = !sameDist(distBefore, distSum(site));
+    const lines = ridden.map((r) => {
+      const line = landLine(r.ride, r.replay, played.find((p) => p.name === r.ride.land) ?? null, r.fault);
+      if (moved) { line.passed = false; line.fault = [line.fault, 'dist/ moved while the proof ran'].filter(Boolean).join('; '); }
+      return line;
+    });
+    for (const l of lines) console.log(`playproof: LAND ${l.passed ? 'PASS' : 'FAIL'}  ${l.land} ${l.level}: ${l.end === null ? 'no end' : `ends in ${l.end} at step ${l.steps}`}${l.screen ? `, the screen ${l.screen}` : ''}${l.stateEqual ? `, the page's state equal by ${l.stateEqual}` : ''}${l.fault ? `; ${l.fault}` : ''}`);
+    const head = { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dirty: (git('status', '--porcelain', '--untracked-files=no') ?? '').length > 0, dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } };
+    let old = null;
+    try { old = existsSync(at(LANDS_RECORD)) ? readJson(LANDS_RECORD) : null; } catch { old = null; }
+    const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.lands) && old.rider === rider && old.seed === seed && old.window === window.name;
+    const every = landRides(readJson(LANDS_FILE), rules.sim.levelId).map((r) => r.land);
+    const merged = [...(same ? old.lands.filter((l) => !lines.some((n) => n.land === l.land)) : []), ...lines].sort((x, y) => every.indexOf(x.land) - every.indexOf(y.land));
+    const missing = every.filter((land) => !merged.some((l) => l.land === land));
+    const notPassed = merged.filter((l) => !l.passed).map((l) => l.land);
+    const pass = !moved && missing.length === 0 && notPassed.length === 0;
+    writeJson(LANDS_RECORD, record({
+      ...head, pass, missing, notPassed, distMovedDuringTheProof: moved, made: mt(), rider, seed, window: window.name, dataHash: rules.data.hash,
+      start: `the all-upgrades rider's start on the land's level (bots/riders.ts), given by startRun: a stand-in for the save that opens everything, which reaches no run's start in the app yet`,
+      wallMs: (same ? old.wallMs ?? 0 : 0) + (Date.now() - started), lands: merged,
+    }));
+    console.log(`playproof: LANDS ${pass ? 'PASS' : 'FAIL'}  ${merged.length - notPassed.length} of ${every.length} lands ridden whole${missing.length ? `; not ridden: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; record: ${LANDS_RECORD}`);
+    return pass ? 0 : 1;
+  } finally {
+    if (browser) await browser.close();
+    if (server) await server.close();
+    await rules.close();
+  }
+}
+
 export async function main(a = args()) {
+  if (a.lands !== undefined) return lands(a);
   const fake = Boolean(a.fake);
   const windows = windowSpecs(typeof a.windows === 'string' ? a.windows.split(',') : WINDOWS);
   const inputs = typeof a.inputs === 'string' ? a.inputs.split(',') : INPUTS;

@@ -3,12 +3,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, OUT, SEAM, WINDOWS, answersTaken, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, landLine, landRides, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
 import type { InputEvent, ReplayFile } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
+import { readLands } from '../../tools/lib/gate2.mjs';
+import { levelId } from '../../src/sim/index';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const K = SEAM.keys.steer;
@@ -220,5 +222,62 @@ describe('the rider\'s answers against what the page took', () => {
     for (const kind of ['steer', 'view', 'options', 'pause', 'resume', 'thaw', 'freeze']) expect(ANSWER_KINDS).not.toContain(kind);
     const got = answersTaken([input(at(1), { type: 'pause' }), input(at(2), { type: 'view' })], [], [{ id: ride, step: 0 }]);
     expect(got).toEqual({ given: 0, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0, notTaken: [], notGiven: [] });
+  });
+});
+
+describe('the ride a land (--lands)', () => {
+  const file = JSON.parse(readFileSync(join(ROOT, LANDS_FILE), 'utf8')) as { lands: { code: string; number: number; levels: { level: number }[] }[] };
+  const codes = file.lands.map((l) => l.code);
+  const firstOf = (land: { number: number; levels: { level: number }[] }): string => levelId({ land: land.number, level: land.levels[0]!.level });
+
+  it('rides the first level of every land of the data, in the data\'s order', () => {
+    const rides = landRides(file, levelId);
+    expect(rides.map((r: { land: string }) => r.land)).toEqual(codes);
+    expect(rides.map((r: { level: string }) => r.level)).toEqual(file.lands.map(firstOf));
+    expect(rides[0]!.level).toBe(firstRideStart().level);
+  });
+
+  it('rides only the lands named, another level of a land where one is named, and refuses what the data does not hold', () => {
+    const last = file.lands[file.lands.length - 1]!;
+    const other = levelId({ land: last.number, level: last.levels[last.levels.length - 1]!.level });
+    expect(landRides(file, levelId, [last.code])).toEqual([{ land: last.code, level: firstOf(last) }]);
+    expect(landRides(file, levelId, [last.code], [other])).toEqual([{ land: last.code, level: other }]);
+    expect(landRides(file, levelId, null, [other]).map((r: { level: string }) => r.level)).toEqual([...file.lands.slice(0, -1).map(firstOf), other]);
+    expect(() => landRides(file, levelId, ['no-land'])).toThrow(/holds no land "no-land"/);
+    expect(() => landRides(file, levelId, null, ['no-level'])).toThrow(/holds no level "no-level"/);
+  });
+
+  const ride = landRides(file, levelId)[0]!;
+  // A made-up ride: its count of steps is any whole number (no number of the game); the line reads it from the ride.
+  const steps = codes.length;
+  const replay = { steps, end: { route: 'clear' } };
+  const [results] = SEAM.screens.results as [string];
+  const played = { run: { step: steps, end: { route: 'clear' }, hash: 'h' }, screen: { id: results, moment: null }, stateEqual: 'checkpoints', checkpointsMet: steps, file: 'a.png', sha256: 's', replay: 'a.json', seconds: 1 };
+
+  it('passes a land whose ride the page played to its end, in the same state, with a Results screen up', () => {
+    const line = landLine(ride, replay, played, null);
+    expect(line).toMatchObject({ land: ride.land, level: ride.level, end: 'clear', passed: true, steps, screen: results, stateEqual: 'checkpoints' });
+    expect(Object.hasOwn(line, 'fault')).toBe(false);
+    // A death is a whole ride too: the end is the ride's, whatever it is.
+    expect(landLine(ride, { steps, end: { route: 'death' } }, { ...played, run: { ...played.run, end: { route: 'death' } } }, null)).toMatchObject({ end: 'death', passed: true });
+  });
+
+  it('fails a land with no ride, a page that faulted, another end, another step, and a screen that is no Results', () => {
+    expect(landLine(ride, null, null, 'the rules cannot ride it')).toEqual({ land: ride.land, level: ride.level, end: null, passed: false, fault: 'the rules cannot ride it' });
+    expect(landLine(ride, replay, { fault: 'the page does not meet the checkpoints' }, null)).toMatchObject({ end: 'clear', passed: false, fault: 'the page does not meet the checkpoints' });
+    expect(landLine(ride, replay, null, null).passed).toBe(false);
+    expect(landLine(ride, replay, { ...played, run: { ...played.run, end: null } }, null)).toMatchObject({ passed: false, fault: expect.stringMatching(/ends in nothing/) });
+    expect(landLine(ride, replay, { ...played, run: { ...played.run, step: steps + 1 } }, null)).toMatchObject({ passed: false, fault: expect.stringMatching(/not the ride's last/) });
+    expect(landLine(ride, replay, { ...played, screen: { id: SEAM.screens.hand, moment: null } }, null)).toMatchObject({ passed: false, fault: expect.stringMatching(/no Results/) });
+  });
+
+  it('writes the record the gate\'s line LANDS reads (tools/lib/gate2.mjs, readLands)', () => {
+    const dist = { files: 1, bytes: 1, sha256: 'd' };
+    const lands = landRides(file, levelId).map((r: { land: string; level: string }) => landLine(r, replay, played, null));
+    const ask = { built: true, path: LANDS_RECORD, command: 'node tools/playproof.mjs --lands', lands: codes, fresh: dist };
+    expect(readLands({ ...ask, record: { dist, lands } }).state).toBe('PASS');
+    expect(readLands({ ...ask, record: { dist, lands: lands.slice(1) } }).state).toBe('FAIL');
+    expect(readLands({ ...ask, record: { dist, lands: [landLine(ride, null, null, 'no ride'), ...lands.slice(1)] } }).state).toBe('FAIL');
+    expect(readFileSync(join(ROOT, 'tools', 'GATE-2.md'), 'utf8')).toContain(LANDS_RECORD);
   });
 });
