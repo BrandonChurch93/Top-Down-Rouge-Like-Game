@@ -5,7 +5,9 @@ import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { rosters } from '../../../src/data/index';
 import { isDark } from '../../../src/ui/binders/codex_armoury';
-import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, lacks, landOf, loreOf, teachesRule, bind, bodyIds, entryIn, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
+import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, lacks, landOf, loreOf, teachesRule, bind, bodyIds, entryIn, isHead, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
+import { needOf, widths } from '../../../src/ui/own-words';
+import type { Picked } from '../../../src/ui/own-words';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { each } from '../../../src/ui/bind';
@@ -19,6 +21,9 @@ import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+
+// The table of widths is its own chunk of the game: it is here before anything is measured.
+await widths();
 
 const SCREEN = 'codex_bestiary';
 const files = everyFile(SCREEN);
@@ -155,9 +160,14 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
   const filesOf = (moment: string): LayoutFile[] => files.filter((f) => f.moment === moment).map((f) => f.file);
   // A body is laid on a file once: the test of the page and the list of what is owed read the same lay.
   const lays = new Map<string, LayoutElement[]>();
+  const picks = new Map<LayoutElement[], Picked[]>();
   const layOf = (id: string, file: LayoutFile): LayoutElement[] => {
     const key = [id, bestiaryMoment(id), file.shape, file.text_scale].join(' | ');
-    if (!lays.has(key)) lays.set(key, laid(file.elements, whole(id), file));
+    if (!lays.has(key)) {
+      const copy = structuredClone(file.elements);
+      picks.set(copy, show(copy, whole(id), file));
+      lays.set(key, copy);
+    }
     return lays.get(key)!;
   };
   const kinds = Object.values(PAGES).flatMap((moment) => [...new Set(filesOf(moment).map((file) => file.shape))].map((shape) => [moment, shape] as const));
@@ -230,21 +240,46 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(() => laid(file.elements, { ...a, met: a.met.filter((id) => id !== same), opened: same })).toThrow();
   });
 
-  it('OWED: the bodies whose page the data cannot fill, and the bodies whose words do not fit the composed boxes, by name', () => {
+  it('OWED: the bodies whose page the data cannot fill, and the words that still do not fit, by name. PICKED: the names that took a line more than composed, by name', () => {
     const holes = bodyIds().filter((id) => lacks(id).length > 0 && DETAILS[id] === undefined).map((id) => `${id} | no ${lacks(id).join(', ')} in src/data`);
     const misses = new Set<string>();
+    const picked = new Set<string>();
+    const faults: string[] = [];
+    const [Y, H] = [1, 3] as const;
     for (const id of bodyIds()) {
       for (const file of filesOf(bestiaryMoment(id)!)) {
         const elements = layOf(id, file);
+        const place = (el: LayoutElement): string => `${id} | ${el.name.startsWith('attack ') ? 'attack words' : el.name} | ${file.shape} | ${file.text_scale}`;
         for (const el of pageOf(elements)) {
           if (el.text_key === undefined && el.text === undefined) continue;
-          if (!judge(el, file, said(el)).fits) misses.add(`${id} | ${el.name.startsWith('attack ') ? 'attack words' : el.name} | ${file.shape} | ${file.text_scale}`);
+          if (!judge(el, file, said(el)).fits) misses.add(place(el));
+        }
+        for (const { el, was } of picks.get(elements)!) {
+          expect(isHead(el), place(el)).toBe(true);
+          const by = el.box![H]! - was.box![H]!;
+          // The name took the lines of its word and the height of them; the rule under it and all that stood under the rule moved down by as much, as far apart as composed.
+          expect(el.lines, place(el)).toBe(needOf(el, file)!.lines);
+          expect(el.lines!, place(el)).toBeGreaterThan(was.lines ?? 1);
+          expect(el.box![H], place(el)).toBe(needOf(el, file)!.height);
+          const before = new Map([...each(file.elements)].map((e) => [e.name, e.box]));
+          const panel = [...each(elements)].find((e) => (e.children ?? []).includes(el))!;
+          for (const k of panel.children ?? []) {
+            const stood = k.name === el.name ? was.box : before.get(k.name);
+            if (stood === undefined || k.box === undefined || k === el) continue;
+            const moved = k.box[Y]! - stood[Y]!;
+            const under = stood[Y]! > was.box![Y]! && stood[Y]! + stood[H]! > was.box![Y]! + was.box![H]! - 1e-6;
+            if (under && k.name === 'entry panel head rule' && Math.abs(moved - by) > 1e-6) faults.push(`${place(el)}: the rule moved by ${moved}, the name grew by ${by}`);
+            if (k.name === 'entry panel head rule' && k.box[Y]! - el.box![Y]! - el.box![H]! !== stood[Y]! - was.box![Y]! - was.box![H]!) faults.push(`${place(el)}: the rule is not as far from the name's foot as composed`);
+          }
+          if (!judge(was, file, said(el)).fits) picked.add(place(el));
         }
       }
     }
-    console.log(['bestiary OWED: bodies whose page the data cannot fill: ' + holes.length, ...holes, 'bestiary OWED: bodies shown on the composed page of their kind whose words do not fit its boxes: ' + misses.size, ...[...misses].sort()].join('\n'));
+    console.log(['bestiary OWED: bodies whose page the data cannot fill: ' + holes.length, ...holes, 'bestiary PICKED: names that took a line more than the composed two: ' + picked.size, ...[...picked].sort(), 'bestiary OWED: words that do not fit their page: ' + misses.size, ...[...misses].sort()].join('\n'));
     expect(holes).toEqual(owed.codex_bestiary_holes);
-    expect([...misses].sort()).toEqual([...(owed.codex_bestiary as string[])].sort());
+    expect(faults).toEqual([]);
+    expect([...misses].sort()).toEqual([...(owed.codex_bestiary_owed as string[])].sort());
+    expect([...picked].sort()).toEqual([...(owed.codex_bestiary_picked as string[])].sort());
   });
 });
 

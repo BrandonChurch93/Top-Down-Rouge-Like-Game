@@ -11,8 +11,9 @@
 // widths of the plan's faces made by HarfBuzz: src/ui/face-widths.json, written by tests/ui/fit/face-widths.py
 // alone and never edited by hand (the lead, Dec 3, 2026, 4:42 AM MT; the path named by G, 4:46 AM MT); the fit
 // test reads the same file. The constants are the lint's own, each with its line; none is a number of the game.
-// Only the widths are taken: the table's proof (strings of the text the tool proved itself on) stays out of the built game.
-import { faces as table } from './face-widths.json';
+// The table is its own chunk of the built game (src/ui/face-table.ts), asked for at the first measure: until it
+// has come nothing is measured, a binder lays its page as composed, and `widthsOwed` tells the app to lay the
+// screen again when it has (the lead, Dec 3, 2026, 5:07 AM MT, point 2).
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
@@ -21,7 +22,20 @@ import { nameOf, words } from './words';
 interface StyleRow { font: string; weight: number; tracking_em?: number }
 interface Face { adv: Record<string, number>; pair: Record<string, number> }
 const styleRows = (styles as unknown as { styles: Record<string, StyleRow | undefined> }).styles;
-const faces = table as unknown as Record<string, Record<string, Record<string, Face | undefined> | undefined> | undefined>;
+type Table = Record<string, Record<string, Record<string, Face | undefined> | undefined> | undefined>;
+let faces: Table | null = null;
+let asked: Promise<void> | null = null;
+let owed = false;
+/** Ask for the table of widths (once); the promise ends when it has come. A test awaits it before it measures. */
+export function widths(): Promise<void> {
+  asked ??= import('./face-table').then((made) => { faces = made.faces as unknown as Table; owed = false; });
+  return asked;
+}
+/**
+ * The table's coming, where a measure was asked for before it had come and it still has not: what was laid
+ * then stands as composed, and is laid again when this ends. Null where nothing waits on the table.
+ */
+export const widthsOwed = (): Promise<void> | null => (owed && faces === null ? asked : null);
 
 /** dk/measure.py l.1497: the line height where the element names none. */
 const LINE_HEIGHT = 1.2;
@@ -38,6 +52,7 @@ const [X, Y, W, H] = [0, 1, 2, 3] as const;
 function faceOf(style: string | undefined): { face: Face; tracking: number } | null {
   const row = style === undefined ? undefined : styleRows[style];
   if (row === undefined) return null;
+  if (faces === null) { owed = true; void widths(); return null; }
   const tracking = row.tracking_em ?? 0;
   const face = faces[row.font]?.[String(row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
   return face === undefined ? null : { face, tracking };
@@ -212,6 +227,94 @@ export function growOwnWords(elements: LayoutElement[], file: Pick<LayoutFile, '
         if (Math.abs(by) >= HAIR) out.push({ name: el.name, lines: need.lines, from: el.box![H]!, to: el.box![H]! + by });
       }
       if (Math.abs(by) >= HAIR) open(pane, row.at, by, row.held);
+    }
+  }
+  return out;
+}
+
+// ---------------------------------------------------------------------------------------------------------
+// What the rule above cannot grow, built as PICKED (the lead's mail of Dec 3, 2026, 5:07 AM MT, point 4; with
+// the manager for his word, until which a test holds each place by name, tests/ui/binders/codex_owed.json):
+// a pill of one line takes its word's width and its padding as composed (research/round7/compose/look/
+// codex_armoury/RULES.md l.119: "the words ... and the pill's padding"), and a head word takes the lines of its
+// own word, what stands under it moving down.
+
+/** What a pick changed: the element as it stands now, and as it stood (its own fields, with the box it had). */
+export interface Picked { el: LayoutElement; was: LayoutElement }
+const asWas = (el: LayoutElement): LayoutElement => ({ ...el, box: el.box === undefined ? undefined : [...el.box] } as LayoutElement);
+
+/** The width of an element's words on one line at the file's Text size, in the layout's units; null where it has no size, or a style the table of widths does not hold. */
+export function wordWidth(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string = saidBy(el)): number | null {
+  if (el.size === undefined) return null;
+  const known = faceOf(el.style);
+  return known === null ? null : lineWidth(clean(said), known.face, known.tracking, sizeAt(el, file), false);
+}
+
+/** The point a pill keeps when its width changes: its left edge (a pill at the left of its column), or its middle (a head over a box). */
+export type Hold = 'left' | 'middle';
+/** The padding of each pill as the file stands: its box's width less its word's. Taken before a binder lays another entry's word, and handed to `fitPills` after. */
+export type Pads = Map<LayoutElement, number>;
+export function pillPads(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, pill: (el: LayoutElement) => Hold | null): Pads {
+  const out: Pads = new Map();
+  const walk = (els: LayoutElement[]): void => {
+    for (const el of els) {
+      const wide = el.box === undefined || pill(el) === null ? null : wordWidth(el, file);
+      if (wide !== null) out.set(el, el.box![W]! - wide);
+      walk(el.children ?? []);
+    }
+  };
+  walk(elements);
+  return out;
+}
+
+/**
+ * Give every pill the width of the word it now shows and the padding it was composed with (`pads`), about the
+ * point it holds. A pill that shows the word it was composed with stays as it is. The new width stands on the
+ * layout's halves, and a pill held by its middle moves its sides by halves. Returns what changed.
+ */
+export function fitPills(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, pill: (el: LayoutElement) => Hold | null, pads: Pads): Picked[] {
+  const out: Picked[] = [];
+  const walk = (els: LayoutElement[]): void => {
+    for (const el of els) {
+      walk(el.children ?? []);
+      const [hold, pad] = [pill(el), pads.get(el)];
+      if (hold === null || pad === undefined || el.box === undefined || el.hidden === true) continue;
+      const wide = wordWidth(el, file);
+      if (wide === null) continue;
+      const step = hold === 'middle' ? 1 : 1 / HALF;
+      const by = Math.ceil((wide + pad - el.box[W]!) / step - HAIR) * step;
+      if (Math.abs(by) < HAIR) continue;
+      const was = asWas(el);
+      el.box = el.box.map((n, i) => (i === W ? n + by : i === X && hold === 'middle' ? n - by / HALF : n));
+      out.push({ el, was });
+    }
+  };
+  walk(elements);
+  return out;
+}
+
+/**
+ * Give a head word of a pane (`head`) the lines of its own word where they are more than the file composed:
+ * its box and what holds it grow by the new lines' height, and what stands under it moves down, from the top
+ * of the mark composed under the word (`under`: a rule that begins inside the word's box) where there is one.
+ * A word of fewer lines keeps the room the file gave it. Returns what changed.
+ */
+export function growHead(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, head: (el: LayoutElement) => boolean, under: (el: LayoutElement) => boolean): Picked[] {
+  const out: Picked[] = [];
+  for (const pane of panesOf(elements)) {
+    const all = [...placed(pane.children ?? [], 0, 0)];
+    for (const p of all) {
+      if (p.el.hidden === true || !head(p.el)) continue;
+      const need = needOf(p.el, file);
+      if (need === null || need.lines <= (p.el.lines ?? 1)) continue;
+      const by = need.height - p.el.box![H]!;
+      if (by < HAIR) continue;
+      const foot = p.top + p.el.box![H]!;
+      const marks = all.filter((m) => under(m.el) && m.top > p.top && m.top < foot + HAIR).map((m) => m.top);
+      const was = asWas(p.el);
+      p.el.lines = need.lines;
+      open(pane, Math.min(foot, ...marks), by, [{ left: p.left, right: p.left + p.el.box![W]! }]);
+      out.push({ el: p.el, was });
     }
   }
   return out;
