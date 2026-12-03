@@ -3,6 +3,30 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 21: R48, a circle's second place is the knight's shown place (written Dec 3, 6:02 AM MT)
+
+Branch `agent/scene-21`, on SCENE 20 225fdae8: one commit and this report's own. Outside my folders:
+nothing. `src/data/MANIFEST.json` not moved. Main is not merged in (my tree holds 4d7e88cd; R48's row was
+read from origin/main 69ba195c, `git show origin/main:kit/REQUESTS.md`, l.64).
+
+- R48 (kit/REQUESTS.md; asked by the effects' painter): on an item of kind `shape` that is a circle, `x2`
+  and `y2` are the knight's shown place in the same picture (the rider item's own `x`, `y`: between two
+  ticks as he is). Also on a circle kept on after it left the rules' list: the knight as shown now. A
+  circle's `x`, `y`, `size` are untouched; a capsule, a box, a sector and a ring keep their second place.
+  model.ts, two lines. The stand-in of a circle reads no second place: no pixel of a stand-in moves (STATED).
+- Test: tests/scenes/level/weapon-shapes.test.ts, one new test, three windows, four shares between two ticks.
+
+MEASURED:
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts`: 24 files passed, 0 failed; 165 tests passed, 0
+  failed, 0 skipped. `npx tsc --noEmit`: no line. No whole `npm test`, no build: NOT RUN.
+- Controls, red by the new test and restored (`cmp`): 4. A live circle not given it; a kept circle not
+  given it; every shape but a box given it (3 tests red); the knight's place of the tick and not of the picture.
+
+PICKS: none new (56). NOT DONE: the words of `src/contracts/world.ts` l.178 on (a circle: "`x`, `y`,
+`size` = r") do not name the second place; that file is not lent for this. R48's row in kit/REQUESTS.md
+stays `open` (the kit is not mine).
+
 ## SCENE 20: a winding body's striking part over the rider, in a warning's colour; the sheet and the strip (written Dec 3, 5:59 AM MT)
 
 Branch `agent/scene-20`, on SCENE 19 9dcd3498: three commits (64997156, 008c2f42, cd10e8bc) and this

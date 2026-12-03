@@ -37,6 +37,72 @@ const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] =>
 const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
 
 describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
+  it('gives a circle the knight\'s shown place of the same picture as its second place (R48), between two ticks and on a kept one; every other shape keeps its own', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const state = dev.state;
+      const model = new SceneModel();
+      const rider = state.rider;
+      const r = settingNumber('rider_body_radius_L');
+      const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
+      state.shapes = [];
+      // A ball out on its chain and a fall's landing place: two circles away from the knight, which do not follow him.
+      const ball = laid(state, 1, { kind: 'circle', x: rider.pos.x + r * 5, y: rider.pos.y - r * 2, r });
+      const fall = laid(state, 2, { kind: 'circle', x: rider.pos.x - r * 7, y: rider.pos.y + r * 3, r: r * 2 }, { phase: 'tell' });
+      const others: WeaponShape[] = [
+        laid(state, 3, { kind: 'capsule', x0: rider.pos.x, y0: rider.pos.y, x1: rider.pos.x + r * 3, y1: rider.pos.y - r, r: r / 2 }),
+        laid(state, 4, { kind: 'sector', x: rider.pos.x + r, y: rider.pos.y, rInner: 0, rOuter: r * 2, dir: 0, halfAngle: 1 }),
+        laid(state, 5, { kind: 'ring', x: rider.pos.x - r, y: rider.pos.y, rInner: r, rOuter: r * 2 }),
+        laid(state, 6, shapeBox(rider.pos.x + r, rider.pos.y, r * 2, -r, r / 2)),
+      ];
+      expect([ball, fall, ...others].map((m) => m.shape.kind).sort()).toEqual([...WEAPON_SHAPES, 'circle'].sort());
+      model.tick(state, dev.events);
+      const check = (kept: readonly number[]): void => {
+        for (const alpha of ALPHAS) {
+          const list = copy(model.list(state, alpha));
+          const knight = list.find((it) => it.kind === 'rider')!;
+          expect([knight.x, knight.y]).toEqual([lerp(rider.prev.x, rider.pos.x, alpha), lerp(rider.prev.y, rider.pos.y, alpha)]);
+          const shapes = list.filter((it) => it.kind === 'shape');
+          expect(shapes.map((it) => it.id).sort()).toEqual([ball.id, fall.id, ...others.map((o) => o.id)]);
+          for (const sh of [ball, fall]) {
+            const it = shapes.find((o) => o.id === sh.id)!;
+            const s = sh.shape as { x: number; y: number; r: number };
+            // Its own place and size are the rules'; its second place is the knight as this picture shows him.
+            expect([it.shape, it.x, it.y, it.size]).toEqual(['circle', s.x, s.y, s.r]);
+            expect([it.x2, it.y2]).toEqual([knight.x, knight.y]);
+            expect([it.x2, it.y2]).not.toEqual([it.x, it.y]);
+            expect(it.endAt !== undefined).toBe(kept.includes(sh.id));
+          }
+          // Every other shape keeps the second place the contract names for it, or its own middle.
+          for (const sh of others) {
+            const it = shapes.find((o) => o.id === sh.id)!;
+            const s = sh.shape;
+            if (s.kind === 'capsule') expect([it.x2, it.y2]).toEqual([s.x1, s.y1]);
+            else if (s.kind === 'box') expect([it.x2, it.y2]).toEqual([s.x + s.hx, s.y + s.hy]);
+            else expect([it.x2, it.y2]).toEqual([it.x, it.y]);
+          }
+        }
+      };
+      check([]);
+      // The knight rides on, the shapes stay where the rules laid them: the second place rides with him.
+      for (let n = 0; n < 3; n++) {
+        state.clock.tick++;
+        rider.prev = { ...rider.pos };
+        rider.pos = { x: rider.pos.x - stride, y: rider.pos.y + stride / (n + 2) };
+        model.tick(state, []);
+        check([]);
+      }
+      // The ball leaves the rules' list and is kept on for the scene's short time: its second place is still
+      // the knight as shown now, who has ridden on since.
+      state.shapes = state.shapes.filter((sh) => sh.id !== ball.id);
+      state.clock.tick++;
+      rider.prev = { ...rider.pos };
+      rider.pos = { x: rider.pos.x - stride, y: rider.pos.y };
+      model.tick(state, []);
+      check([ball.id]);
+    }
+  });
+
   it('lists each shape of the rules\' list with its geometry, its weapon and its ticks, over the shots and under the scene\'s own marks', () => {
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));

@@ -1097,6 +1097,9 @@ export class SceneModel {
       } else {
         it.facing = sweepSense(sh, rider.facing);
       }
+      // A circle's second place is the knight's shown place in this picture (kit/REQUESTS.md R48): the far
+      // end of a ball's chain, the start of a fall from him. A circle has no second place of its own.
+      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
       const span = sh.until - sh.from;
       it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
     }
@@ -1110,6 +1113,8 @@ export class SceneModel {
       it.facing = seen.sense;
       it.t = 1;
       it.endAt = seen.tick;
+      // A kept circle too (R48): where the knight is shown now, not where he was when it left the list.
+      if (it.shape === 'circle') { it.x2 = rx; it.y2 = ry; }
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
