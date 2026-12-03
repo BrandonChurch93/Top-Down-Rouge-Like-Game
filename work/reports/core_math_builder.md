@@ -1,5 +1,66 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 5 (the pairing reads the data's view), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main d8ad8b5b (BATCH 1) merged in at ce00c8d (a merge, no rebase, no conflict). Files of mine
+only (`src/sound/`, `tests/sound/`) and this report. src/data/MANIFEST.json not moved by me (it moved on main, with
+DV15). ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 93f97f12 (Dec 3, 2:56 to 3:04 AM MT; the head after it adds only this file)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 223 files passed, 0 failed; 3,036 tests
+  passed, 0 failed, 34 skipped. (The lead's trial of d8ad8b5b: 3,035 passed, 33 skipped. Here: 2 tests more in
+  tests/sound/pairing.test.ts, both passed; and 1 of tests/tools/review.test.ts is skipped in my sparse clone, which
+  holds no kit pieces: its own `it.skipIf(!hasKit)`, l.47.)
+- `npm run build`: exit 0. dist/ holds 702 files, 14,894,357 bytes; 0 paths that are not relative; 0 outside addresses.
+- In that run, tests/sound: 5 files, 51 tests passed (pairing 6, engine 20, count 12, ends 9, session 4);
+  tests/app/core.test.ts 7 passed.
+- Its printed lines: `SOUND pairing: 1356 cues by the data's view; 53 ahead of it`; `SOUND cues 1356; with a trigger
+  of today's rules 353; waiting 1003: only CONTRACT 3 922, only the app 61, only the scene 20, mixed 0`; `loops: 83;
+  with an end of today's events: 82; with an end that waits on CONTRACT 3: 29; ended by the screens: 10; by the
+  scene: 4`. The rides of LA1.1 are in the list below as the run printed them.
+- `SOUND ride the scripted rider, seed 20261202: 2324 events, 29 cues of 353 fired; 4 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 1`
+- `SOUND ride the rider who steers every tick, seed 20261202: 11525 events, 51 cues of 353 fired; 5 loops started and ended, none left sounding: A001 1, E027 1, M010 1, S001 2, S018 2`
+- UNKNOWN: the browser. Nothing of this rev was run in a browser.
+
+### 1. What changed
+
+- `src/sound/pairing.ts` takes its lines from the data's view: `soundTriggers.cues` of src/data/index
+  (src/data/sound-triggers.json, DV15), in the data's cue order. `src/sound/pairing.json` (1,356 lines) is gone.
+- The view was made from SOUND a1c7ecac, before SOUND 2, 3 and 4. Where the sound's maker
+  (`tests/sound/gen/pairing-gen.ts`) gives a cue other lines than the view, the cue is "ahead": its lines stand in
+  `src/sound/pairing-ahead.json` and the pairing lays them over the view. The file is made by the test, never by
+  hand, and holds only the difference: it empties as the data's view takes the rows.
+- MEASURED (the test's printed line): 1,356 cues by the data's view; 53 ahead of it. The 53: the 44 of SOUND 4
+  (its table, below) and 9 of SOUND 2 and 3: S001 to S008 (the land's track comes back when a boss falls and the
+  level goes on: `levelGoesOn.land`) and S027 (the title's music on the main screen too).
+- Triggers the sound names and the view does not (11): levelGoesOn.land, lastGone.body, lastGone.form,
+  weaponLaidDown, bossEscaped, bossWarning.lord, ringLocked.lord, hazardEnded.owner, weaponFired.last, ringFell,
+  scene.propOutOfView. Eight of them only end loops; the view holds no ends (`src/sound/ends.json` stays the
+  sound's, made by its own maker). Triggers of the view the sound no longer names (4): runnerBeat, runnerEscaped,
+  lordWarning, lordRingLocked (SOUND 4 moved them onto the names of the asks).
+- `tests/sound/pairing.test.ts` (6 tests): the file of the cues ahead is what the maker makes; the pairing is the
+  maker's, line for line, and a cue that is not ahead is the view's, line for line; `ANY` and `KEY_JOIN` are the
+  view's `SOUND_KEY_ANY` and `SOUND_KEY_JOIN`.
+- Nothing that calls `cuesOf()`, `CUE_IDS`, `CUES_OF_TODAY` changed: the counts are those of SOUND 4.
+- The scene's test of the 20 cues is laid (F, 2:50 AM MT: tests/scenes/level/prop-sounds.test.ts on agent/scene
+  04e1d05c; STATED by F's mail, not run by me on its branch).
+
+### 2. PICKS
+
+None new (28 in all).
+
+### 3. NOT DONE
+
+- The data's view does not hold the 53 cues' rows nor the 11 triggers: the rows were mailed to the data (2:06 and
+  2:43 AM MT). Until it does, the pairing is the view and the file of the cues ahead.
+- `src/sound/triggers.ts` keeps the sound's own list of triggers (names, sources, the form of the key); it does not
+  read `soundTriggers.triggers` yet, since the view lacks 11 names the ends need.
+- `src/sound/signals.ts` tells none of the CONTRACT 3 triggers: `origin/agent/contract-3` is not on origin
+  (MEASURED: git fetch + branch -r, 2:56 AM MT).
+- The app does not hand the scene's signals to the sound (F asked the lead); nothing of `src/app/` is mine.
+- The browser: UNKNOWN.
+
 ## SOUND 4 (the stand-in names onto the names of the asks, rev 18 and 19), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, on main d3960359. Files of mine only (`src/sound/`, `tests/sound/`) and this report.
