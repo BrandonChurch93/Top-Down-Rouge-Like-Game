@@ -16,15 +16,21 @@
       "first_ride",
       "returning_main",
       "focus_ride",
-      "first_ride_starting"
+      "first_ride_starting",
+      "first_ride_cannot_save"
     ],
     "main_menu": [
       "saved",
-      "early_locked"
+      "early_locked",
+      "locked_row_tooltip",
+      "locked_row_tooltip_codex",
+      "view_victory",
+      "second_tab"
     ],
     "land_view": [
       "level_open",
-      "level_cleared"
+      "level_cleared",
+      "level_locked"
     ],
     "loadout": [
       "save_a",
