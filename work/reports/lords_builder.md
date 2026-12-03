@@ -3,6 +3,167 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 20, LORD LAND FACTOR (O128) and the ring's props by PROP_CLASSES (BUILD-32 1 (d)), branch agent/lords 1ae42f10, Dec 3, 2026, 3:08 PM MT
+
+THE ORDERS: the lead's 1:58 PM MT mail (my line of 2:08 PM, second item: O128) and his 2:39 PM MT mail
+(BUILD-32, 1 (d): a lord's barrier is no prop of addendum 009; the props in a ring are "better counted by
+`PROP_CLASSES` ... than by taking `barrier` away": "say in one line what that costs").
+
+WHAT IT HOLDS (1ae42f10 = LORD 19 dd368a07 + one commit; this section lives on agent/landrule-ridges, as
+Rev 19's does, so that agent/lords merges with Sand Ridges 3 without a conflict in this file):
+- O128, src/sim/boss/lords/numbers.ts: the kit's `hitMult` is `landMult('lord_hit_land_mult', land)`, the
+  data's view of the plan's row by all eight lands (DV17), land 1's own note in it (BALANCE.md l.254 "Lands 1
+  to 3 are 1 in every row", l.263 the row of lands 4 to 8 and "(land 1: 1.08, LR58)"). The STAND-IN is gone
+  (`hitMultOf`: the settings' five columns, and 1 for a land with none). What moves in play: Castellan Vane's
+  strikes are multiplied by land 1's factor; lands 2 to 8 keep the values they had (MEASURED by the first
+  red control below: with the stand-in put back, land 1's tests alone go red).
+- tests/sim/boss/lords/plan-balance.ts (new): the tests' own reading of BALANCE.md for a per-land factor:
+  the row's cell under "Land <n>", else the row's own note "(land <n>: ...)", else the sentence above the
+  table; it throws for a land none of the three names. No number is typed.
+- tests/sim/boss/lords/hit-mult.test.ts (new), 28 tests: the plan's own lines (every land has a factor; a
+  noted land takes the note, not the sentence; a land past the last has none); for each land 1 to 8 the
+  kit's factor is the plan's and the data's view holds the same; the damage of each class on the lord's
+  level is the class times the two steps times the plan's factor; the first mark that harms in each lord's
+  fight carries it; a land with no lord has no kit.
+- `rawOf` of tests/sim/boss/lords/lord-suite.ts and of vane-cards.test.ts reads the factor off the plan
+  (plan-balance.ts), no longer off the settings' columns with 1 for the rest: the cards' tests of all eight
+  lords now measure a strike's damage against the plan's line.
+- BUILD-32 1 (d), tests/sim/boss/lords/ride-suite.ts `insideRing`: the solids counted inside a lord's ring
+  are those of the contract's PROP_CLASSES (addendum 009 l.19), not "every solid but a barrier". WHAT IT
+  COSTS: this one line of mine and nothing in the contract's files (PROP_CLASSES is exported already;
+  tests/sim/integration/fills.ts l.128 reads it). What it gives up: a wall, a pillar or a gate inside a
+  lord's ring is no longer counted by the eight rides; whether any stands inside one on LA1.10 to LA8.10 is
+  UNKNOWN (not measured; the rides were green by both counts). Said to the contract agent, low, after the lead's 2:39 PM MT mail.
+
+MEASURED on 1ae42f10's tree, niced, one at a time:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/boss/lords tests/sim/contract tests/sim/integration tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 73 files passed, 1,109 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts
+  tests/sound`: 68 files passed, 712 passed, 0 failed.
+- `npm run build`: exit 0.
+- THE WHOLE `npm test` on a never-pushed scratch = trial/t33d 50d5c2e4 + agent/lords 1ae42f10 (a merge not
+  committed, clean; the worktree removed): exit 0; plan-values equals the plan; tsc no error; vitest 658
+  files passed of 658; 10,170 passed, 0 failed, 46 skipped, 14 todo, 1 expected fail; 1,131 s.
+- `git merge-tree --write-tree` of 1ae42f10 with origin/main 3717e06c, trial/t33d 50d5c2e4, Sand Ridges 3
+  64aea08d, agent/landrule-ridges 801d647b, origin/agent/lords-2, R74 cd5e18b9, J BEATS 2cbabb62, each
+  alone: clean, seven of seven.
+
+RED CONTROLS, O128 (each a change of numbers.ts alone; hit-mult, vane-cards and pharaoh-cards run, 83 tests;
+the file restored after): 11 red. the stand-in again 6 red (Vane 3, hit-mult 3; the Pharaoh green, as it
+must be); no factor in any land 28; the factor of the land before 25; of the land after 28; land 1's factor
+in every land 28; the bosses' row 28; the lord level's wave row 28; the lord level's crowd row 28; the
+factor twice in a strike 22; left out of a strike 22; added, not multiplied 26.
+ONE CONTROL STAYED GREEN and is not counted: `land > 8 ? 1 : landMult(...)`, a fall back for a land past the
+last. No test of mine holds it: lordKit throws for such a land at another read before the factor matters
+(by reading), and landMult's own throw is the data's. The test's name says only "a land with no lord has no
+kit".
+A FAULT OF MY OWN TEST, found and mended before the rev: the first draft read `.number` of a level (no
+such key) and compared NaN with NaN, which `toBe` takes as equal; tsc named it. The test now asks the level
+to be an integer over 1 and the plain damage to be over 0.
+RED CONTROLS, the ring's count (ride-la1-10.test.ts, 13 tests; each file restored after): 3 red. the lock
+asks the field for nothing (seam.ts) 2 red; the count takes every solid, a barrier too 1 red (V3's pikes
+stand in the ring); the count takes the barriers only 1 red.
+
+NOT MINE, SEEN: BALANCE.md l.263 gives `lord_hit_land_mult` to "the lord level's two middle bosses" too, and
+l.262 `boss_hit_land_mult` to the bosses of lands 4 to 8. MEASURED by `git grep hit_land_mult\|landMult` on
+origin/main 3717e06c, origin/agent/boss and origin/agent/boss-2, src/sim/boss/index.ts, kit.ts and roles:
+one hit each, a comment ("the tuning of lands 4 to 8 (boss_hit_land_mult) is outside Phase 1"). The
+mapper's OWED.md on origin/agent/phase2-map names neither (`rg`, read before the lead's 2:13 PM MT mail). Said to the first boss agent and the mapper, low.
+
+PICKS: 0 new (the factor's place in a strike is the old line of lordRaw). NOT DONE: O126 D3's trail (next,
+started), O445, Sand Ridges 4, O397. QUESTIONS: none.
+
+## Rev 19, LORD HIT MARKS (O653), branch agent/lords dd368a07, Dec 3, 2026, 2:11 PM MT
+
+THE ORDER: the lead's mail of 1:58 PM MT ("one line to me naming what of your part has no rev yet, in your
+order, and start the first"); the row is the mapper's O653 (1:39 PM MT, gate M12): the lords' `enemyHit`
+carried neither `smite` nor `shockSpent` of the weapon's request, while the enemies' and the bosses' do.
+
+WHAT IT HOLDS (one file of code, one new test file):
+- src/sim/boss/lords/frame.ts, `emitHit`: the event copies the request's two marks, `smite` (contract 2)
+  and `shockSpent` (contract 3A2), each a key only when it is true, as contract/modules.ts EnemyHit states
+  them. Nothing else of the event moved: `id, weapon, amount, crit, pos` as before, `amount` the damage
+  dealt after the gate's cap, no event for a hit in a break (measured; other hits that take nothing
+  not asked here).
+- tests/sim/boss/lords/hit-flags.test.ts, 12 tests: the registry holds eight lords; the lord of each land
+  1 to 8 asked five requests through boss.damage (no mark, smite true, smite false, a spent Shock, both),
+  the event's keys read exactly (the stamped `tick` with them); a hit capped at a gate carries its marks
+  and a hit in the break sends no event; the killing hit carries them; a hit in an opening carries them.
+  Lands 5 to 8 are L2's lords on the same frame: asked, not changed.
+- WHERE THIS SECTION LIVES: on agent/landrule-ridges, with the other newest sections, as Rev 18's does. I
+  first copied those sections into agent/lords (b7e7e0e5); `git merge-tree` of that with Sand Ridges 3
+  64aea08d met a conflict in this file (MEASURED), so the next commit on agent/lords takes the copy back
+  and its tip's tree is dd368a07's again (MEASURED, `git diff --stat` empty). The rev is dd368a07.
+
+MEASURED on dd368a07's tree, niced, one at a time:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/boss/lords tests/sim/contract tests/sim/integration tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 72 files passed, 1,081 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts
+  tests/sound`: 68 files passed, 712 passed, 0 failed. (The stored rides and the sound's tests read the
+  events' stream; none moved with the two new keys.)
+- `npm run build`: exit 0.
+- The whole `npm test` was not run on this rev.
+- `git merge-tree --write-tree` of agent/lords' tip (dd368a07's tree) with origin/main 3717e06c, Sand
+  Ridges 3 64aea08d, origin/agent/lords-2, R74 cd5e18b9 and J BEATS 2cbabb62, each alone: clean, six of six
+  (agent/landrule-ridges e03a61cf the sixth).
+
+RED CONTROLS (each a change of emitHit alone, hit-flags.test.ts run, the file restored after): 10 red.
+no mark copied (the code before this rev) 11 of 12 red; smite alone 10; the spent Shock alone 10; smite on
+every hit 9; a spent Shock on every hit 9; smite as given (false and absent too) 9; a spent Shock as given 9;
+the two marks crossed 10; a hit in a break is said 1; the event says the asked amount, not the dealt 3.
+ONE CONTROL STAYED GREEN and is not counted: emitHit's own guard `dealt <= 0` taken away. That guard is
+older than this rev; by reading (not measured) no caller reaches it with nothing dealt, since damageLord
+returns before it. No test of mine holds it.
+
+PICKS: 0 new. NOT DONE: what the 2:08 PM line names after this (O128 the land's multiplier from the data's
+view, O126 D3's trail, O445 the gates' sound rows, Sand Ridges 4, O397). QUESTIONS: none.
+
+## T32 LANDED merged into both branches (no rev, no mail), Dec 3, 2026, 1:05 PM MT
+
+The order: the lead's mail of 12:48 PM MT ("T32 LANDED: origin/main 470a8a74 ... Merge it into your branch
+(never rebase) and build on it"). No line of mine changed in either merge; both merges were clean.
+
+agent/lords e7bf5c7f = LORD 18 c6ee604c + origin/main 470a8a74. GREEN, MEASURED, niced:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/boss/lords tests/sim/contract tests/sim/integration tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 71 files passed, 1,069 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts`:
+  62 files passed, 646 passed, 0 failed.
+- `npm run build`: exit 0.
+
+agent/landrule-ridges f3c71df7 = Sand Ridges 3 64aea08d + origin/main 470a8a74. RED AT tsc AND AT THE BUILD,
+on a file that is not mine, and green in every test I ran. MEASURED, niced:
+- `npx tsc --noEmit -p .`: 2 errors, both in tests/sim/boss/warlord-ride.ts (182,19) and (187,146), TS2345
+  `string | null` to `string`. The cause, read: CONTRACT 3B 3619d19e (in this branch, in t33, not on main)
+  makes the event enemyHit's `weapon` `DataId | null` (src/sim/contract/events.ts l.74); the second boss
+  agent's ride that landed with T32 (c96595ff) keeps the weapons of a hit in a `Set<DataId>`. So 3B on main
+  470a8a74 is red at tsc whoever carries it; agent/integration 442ea9d0 holds the same two lines (read, not
+  run).
+- The mend is the second boss agent's own: J2 RIDE NULL WEAPON 2a21a346 (12:54 PM MT, on agent/boss-2).
+  MEASURED on a scratch merge of f3c71df7 with 2a21a346, not committed, the worktree removed: clean, tsc no
+  error. 2a21a346 is no ancestor of 8d4ff261, 83b421e6, ccc28a11, 15d3bdbe or 01ee6803 of t33's list
+  (`git merge-base --is-ancestor`, each); of the other fifteen UNKNOWN.
+- `npx vitest run tests/sim/enemies tests/sim/boss/lords tests/sim/contract tests/sim/integration
+  tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 184 files passed,
+  2,971 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts`:
+  65 files passed, 673 passed, 0 failed.
+- `npm run build`: exit 1, "build: FAIL at tsc", the same two errors and no other.
+This tip is handed to nobody: Sand Ridges 3 is 64aea08d, as t33 lists it. The tip goes green when 2a21a346
+(or 3B's owner's word on that file) is on main; I merge main again on that LANDED mail and measure then.
+
+CONTRACT R74 ON Sand Ridges 3, ahead of its landing (the lead, 12:29 PM MT: "when it lands, its count on
+your rev is yours to read and mail"). MEASURED 12:30 PM MT on a scratch merge of 64aea08d with R74 cd5e18b9
+(agent/integration), not committed, the worktree removed:
+- a scratch copy of tests/sim/enemies/sand-ridges.test.ts with R74's `solidFaults` called after every
+  `bed.step` of every test: 43 tests passed; hazards of effect solid seen 71, stood live 51, live with no
+  barrier under it 0; 6,044 steps. tests/sim/integration/solid-to-be.test.ts: 9 passed.
+- tsc on that scratch tree: 1 error, not mine: tests/world/marks/footprints.test.ts(13,126) TS2739 (the mark
+  kinds aura, bracket, spark and spot, which that branch's contract adds, are missing in the world's test).
+The count on the landed tree is still owed when R74 lands.
+
 ## LAND RULE Sand Ridges 3 (LA4), branch agent/landrule-ridges, Dec 3, 2026, 12:26 PM MT
 
 THE REV: this file's own commit, on 90ef2dab (the code), which stands on Sand Ridges 2 5c8630ba and holds
