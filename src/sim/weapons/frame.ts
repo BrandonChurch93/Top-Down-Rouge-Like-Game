@@ -683,6 +683,14 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   e.stunUntil = Math.max(e.stunUntil, until);
 }
 
+/**
+ * True while the body is Frozen: the mark `freeze` and `freezeFrom` lay (status.frozenUntil), read here for a
+ * weapon that asks it (the Frostfire Maelstrom's shatter, BALANCE-weapons.md l.1033).
+ */
+export function frozen(f: Clock, e: Enemy): boolean {
+  return (bag(e).frozenUntil ?? 0) > f.now;
+}
+
 /** Chill: stacks with their own timers; at status_chill_stacks_to_freeze they are consumed by a Freeze. */
 export function addChill(f: Fire, e: Enemy, stacks = 1, control?: Control): void {
   if (!alive(e)) return;
