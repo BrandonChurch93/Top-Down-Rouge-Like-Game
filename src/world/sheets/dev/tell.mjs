@@ -9,6 +9,7 @@
 //   --walk move                    the clip a walking body's own frame is of (the bodies' name for it)
 //   --to 240 --stride 6 --skip 0   the rules' clock it gives up at; ticks between two looks; moments passed by
 //   --clear 6                      the teller's least way from the knight, in its own radii (he is drawn over it)
+//   --teller elite                 the one form the teller must be of (default: any watched form), the walker of any
 //   --joined "<words>"             the tree it ran in when that is not a pushed rev (a scratch join), kept in the record
 //   --seed 20261202 --window wide --base /assets/ --out pipeline/art/proof
 // Exit 0 only when the tell was found and the teller's own frame is of another clip than the walker's.
@@ -69,7 +70,7 @@ try {
   if (!door.ready || !door.stood || door.faults.length) throw new Error(`the door did not stand: ${JSON.stringify(door)}`);
   const watch = await page.evaluate(([l, f, g]) => window.sheetsTell.watch(l, f, g), [look, forms, [door.level.split('.')[0], door.pack.toUpperCase()]]);
   if (!watch.forms.length || watch.ground === null) throw new Error(`nothing to watch: ${JSON.stringify(watch)}`);
-  const found = await page.evaluate(([st, w, sh, t, n, k, al, c]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c), [state, walk, share, to, stride, skip, ALPHA, clear]);
+  const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '']);
   if (found === null) throw new Error(`no ${what} said "${state}" beside one walking, both whole in the window, before ${to} s of the rules' clock (the scene of this tree may not say what a body does: kit/REQUESTS.md R7)`);
   const shot = await page.evaluate(([al]) => ({ seen: window.sheetsTell.look(al), counts: window.sheetsLevel.show(al), url: window.sheetsLevel.png(al) }), [ALPHA]);
   const teller = shot.seen.bodies.find((b) => b.id === found.teller.id), walker = shot.seen.bodies.find((b) => b.id === found.walker.id);

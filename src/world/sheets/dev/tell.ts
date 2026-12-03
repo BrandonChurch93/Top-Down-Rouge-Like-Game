@@ -104,7 +104,7 @@ const sheetsTell = {
    * knight; the `skip` first such moments are passed by. Null where the rules' clock passes
    * `toSeconds` first. The margins are in the bodies' own radii: a framing of this page, no number of the game.
    */
-  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number } | null {
+  find(state: string, walk: string, share: number, toSeconds: number, stride: number, skip: number, alpha: number, clearRadii: number, tellerForm = ''): { tick: number; now: number; teller: Seen; walker: Seen; tellers: number; walkers: number } | null {
     const hz = settingNumber('sim_step_hz');
     const { width, height } = window.sheetsLevel;
     const MARGIN = 6, APART = 5, CLEAR = clearRadii;
@@ -117,7 +117,7 @@ const sheetsTell = {
       if (tick / hz > toSeconds) return null;
       if (tick % stride !== 0 && passed < 0) continue;
       const got = sheetsTell.look(alpha);
-      const tellers = got.bodies.filter((b) => b.state === state && inside(b));
+      const tellers = got.bodies.filter((b) => b.state === state && inside(b) && (tellerForm === '' || b.form === tellerForm));
       // The rules write no act while a body moves (src/sim/enemies/index.ts, setAct), so a walker's item says no
       // state; neither does a dying one's. The walker is told from it by the clip its painter laid.
       const walkers = got.bodies.filter((b) => (b.state === null || b.state === 'move') && clipOf(ownFrame(b)) === walk && inside(b));
