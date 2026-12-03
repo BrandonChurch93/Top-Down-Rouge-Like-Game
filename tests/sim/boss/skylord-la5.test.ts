@@ -190,9 +190,6 @@ describe('Interruptible Frost Breath, Never (LA5 l.109)', () => {
       }
     }
   });
-
-  it.todo('"When she lands" (l.106): the bag says she is on the ground through the inhale and the breath; a beat has no word that lands a Skylord (asked of J2)');
-  it.todo('a cone with no way out is never followed by the kit\'s ring (l.106 "no 360 deg Shockwave ring"): the role goes on to its own S3 when a beat fails the way-out check (asked of J2)');
 });
 
 describe('Interruptible Frost Breath, the stronger form (LA5 l.110)', () => {
@@ -252,6 +249,52 @@ describe('Interruptible Frost Breath, through the role', () => {
       expect(ring).toBe(0);
       expect(breathOwn(m.f.fight).cut).toBe(false);
       until(m.f, () => bag(m).attack === 'swoop', 'the next dive');
+    }
+  });
+
+  it('"When she lands" (l.106), "grounded" (l.107): on the ground from the breath\'s first tick to its end, in the air before it and when the loop is taken up', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(GIVEN, strong);
+      let air = 0;
+      until(m.f, () => {
+        if (!inBeat(m) && bag(m).air !== 'ground') air += 1;
+        return inBeat(m);
+      }, 'the breath');
+      expect(air).toBeGreaterThan(0);
+      expect(breathing(GIVEN, strong).laid).toMatchObject({ ground: true, elsePlain: true, instead: true });
+      until(m.f, () => {
+        if (inBeat(m)) expect(bag(m).air).toBe('ground');
+        return !inBeat(m);
+      }, 'the breath ends');
+      expect(bag(m).air).toBe('air');
+    }
+  });
+
+  it('a cone with no way out (LR29) is not laid, and the kit\'s ring is never shown in its place (l.106): the role\'s plain attack is played there, the Block Drop', () => {
+    for (const strong of [false, true]) {
+      const m = matriarch(GIVEN, strong);
+      const loop = bag(m).loop;
+      m.f.answer = (marks) => !marks.some((s) => s.kind === 'sector');
+      const seen: string[] = [];
+      until(m.f, () => {
+        expect(inBeat(m)).toBe(false);
+        expect(standing(m.f).filter((h) => h.attack === m.f.kit.call.name || h.attack === FROST_BREATH)).toHaveLength(0);
+        if (bag(m).attack !== '' && seen[seen.length - 1] !== bag(m).attack) seen.push(bag(m).attack);
+        return bag(m).loop > loop;
+      }, 'the loop ends');
+      expect(seen).not.toContain('call');
+      // The plain attack stands where the call stood: one Block Drop more than the kit's loop has.
+      const plain = roleFixture((frame) => skylord(frame, []), 'Skylord', strong, LAND);
+      plain.answer = () => true;
+      const kits: string[] = [];
+      until(plain, () => {
+        const o = skylordOwn(plain.fight);
+        if (o.attack !== '' && kits[kits.length - 1] !== o.attack) kits.push(o.attack);
+        return o.loop > 0;
+      }, 'the kit\'s loop ends');
+      expect(kits).toContain('call');
+      expect(seen).toEqual(kits.map((a) => (a === 'call' ? 'drop' : a)));
+      expect(m.f.calls.helpers).toHaveLength(0);
     }
   });
 

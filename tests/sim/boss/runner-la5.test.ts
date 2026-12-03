@@ -25,7 +25,10 @@ const LAND = cutLoose().land;
 const DATA = roleFixture((frame) => runner(frame, []), 'Runner', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
 /** The stand-in (see the head). */
-const GIVEN: Required<CutLooseGiven> = { tellS: n('goldthief.plunge_tell_s') };
+const GIVEN: Required<CutLooseGiven> = { tellS: n('goldthief.plunge_tell_s'), graceS: n('goldthief.breach_recovery_s') };
+const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.hypot(a.x - b.x, a.y - b.y);
+/** Where the two Stalkers burst free: on the rim of the sled's body, a quarter turn to each side of the way it heads. */
+const sides = (s: Sled) => [Math.PI / 2, -Math.PI / 2].map((turn) => at(s.f.body.pos, runnerOwn(s.f.fight).head + turn, s.f.body.radius));
 const SHARE = n('sled.cut_loose_share');
 
 /** The Sled-Robber: the Runner's role with the Pass's signature. */
@@ -137,7 +140,55 @@ describe('Cut Loose, Happens (LA5 l.160)', () => {
   it('the Stalkers are the Runner\'s own helpers, its behaviour and its cap, when the role has not let them loose', () => {
     const s = sled();
     s.hurtTo(SHARE);
-    expect(s.hit()!.helpers).toEqual({ behaviour: s.f.kit.helper, count: s.f.kit.helperCap });
+    const ring = s.f.fight.ring!;
+    for (const p of sides(s)) expect(far(p, ring)).toBeLessThan(ring.r);
+    const called = s.hit()!.helpers!;
+    expect(called).toMatchObject({ behaviour: s.f.kit.helper, count: s.f.kit.helperCap, graceS: GIVEN.graceS });
+    expect(called.count).toBe(['left', 'right'].length);
+    // Beside the sled: one at each side.
+    expect(called.at).toHaveLength(called.count);
+    called.at!.forEach((p, k) => expect(far(p, sides(s)[k]!)).toBeLessThan(NEAR));
+  });
+
+  it('a side of the sled beyond the ring wall: that Stalker comes at the wall', () => {
+    const s = sled();
+    const ring = s.f.fight.ring!;
+    const p = at(ring, 0, ring.r - s.f.body.radius / 2);
+    s.f.body.pos.x = p.x;
+    s.f.body.pos.y = p.y;
+    runnerOwn(s.f.fight).head = Math.PI / 2;
+    s.hurtTo(SHARE);
+    const [inner, outer] = [sides(s)[0]!, sides(s)[1]!];
+    expect(far(outer, ring)).toBeGreaterThan(ring.r);
+    const spots = s.hit()!.helpers!.at!;
+    expect(far(spots[0]!, inner)).toBeLessThan(NEAR);
+    expect(far(spots[1]!, at(ring, 0, ring.r))).toBeLessThan(NEAR);
+  });
+
+  it('a blow in the tell or the strike of an attack of the kit answers nothing: the slash is given at the joint after it, made where the sled then stands', () => {
+    for (const phase of ['tell', 'strike'] as const) {
+      const s = sled();
+      s.hurtTo(SHARE);
+      runnerOwn(s.f.fight).phase = phase;
+      expect(s.hit()).toBeNull();
+      expect(cutLooseOwn(s.f.fight).cut).toBe(false);
+      // It rides on, and the joint comes.
+      const ring = s.f.fight.ring!;
+      s.f.body.pos.x = ring.x;
+      s.f.body.pos.y = ring.y;
+      runnerOwn(s.f.fight).phase = 'run';
+      const beat = s.beat()!;
+      expect(beat.marks[0]!.shape).toMatchObject({ x: ring.x, y: ring.y });
+      beat.helpers!.at!.forEach((p, k) => expect(far(p, sides(s)[k]!)).toBeLessThan(NEAR));
+    }
+  });
+
+  it('with no grace handed in the Stalkers come with no grace of the card\'s own', () => {
+    const s = sled({ tellS: GIVEN.tellS });
+    s.hurtTo(SHARE);
+    const called = s.hit()!.helpers!;
+    expect('graceS' in called).toBe(false);
+    expect(called.at).toHaveLength(called.count);
   });
 
   it('"replacing the 15 s helper call if not yet used": after the role\'s own call the slash frees none', () => {
@@ -179,9 +230,6 @@ describe('Cut Loose, Never (LA5 l.162)', () => {
     expect(beat.marks.filter((m) => m.class !== null)).toHaveLength(0);
     expect(beat.strikeS).toBe(0);
   });
-
-  it.todo('never more than 2 Snow Stalkers in the fight: after an early slash the role\'s own call at runner.helpers_at_s still fills the cap (the bag\'s `helped` is the role\'s; asked of J2)');
-  it.todo('the Stalkers burst free beside the sled, with the card\'s 0.60 s arrival grace: a beat\'s helpers come at the role\'s marks with the frame\'s grace (LA5 l.160; asked of J2 and of the data agent)');
 });
 
 describe('Cut Loose, the stronger form (LA5 l.163)', () => {
@@ -307,6 +355,49 @@ describe('Cut Loose, through the role', () => {
     }, 'the stall');
     expect(s.f.calls.helpers).toHaveLength(called);
     expect(s.f.fight.open).toBe(true);
+  });
+
+  it('never more than the cap\'s Stalkers in the fight (l.162): after an early slash the role\'s own call at runner.helpers_at_s comes no more, though the Stalkers fell before it', () => {
+    for (const strong of [false, true]) {
+      const s = atSlash(strong);
+      expect(bag(s).helped).toBe(false);
+      until(s.f, () => cutLooseOwn(s.f.fight).stalled, 'the stall');
+      expect(bag(s).helped).toBe(true);
+      expect(s.f.calls.helpers).toHaveLength(s.f.kit.helperCap);
+      expect(s.f.state.clock.tick).toBeLessThan(s.f.ctx.ticks(s.f.kit.helpersAtS));
+      // Both fall to the rider before the role's own time.
+      for (const e of s.f.state.enemies) {
+        if (e.form !== 'helper') continue;
+        e.hp = 0;
+        e.gone = true;
+      }
+      until(s.f, () => {
+        chase(s);
+        return bag(s).lived > s.f.ctx.ticks(s.f.kit.helpersAtS) || bag(s).leaving;
+      }, 'past the role\'s own call');
+      expect(bag(s).lived).toBeGreaterThan(s.f.ctx.ticks(s.f.kit.helpersAtS));
+      expect(s.f.calls.helpers).toHaveLength(s.f.kit.helperCap);
+    }
+  });
+
+  it('the Stalkers burst free beside the sled, with the handed grace of their own (l.160)', () => {
+    for (const strong of [false, true]) {
+      const s = atSlash(strong);
+      const spots = sides(s);
+      const ring = s.f.fight.ring!;
+      // The ring shows where the sled stands, though the blow fell in an attack it rode on through.
+      expect(bag(s).inter!.neutral).toEqual([{ kind: 'circle', x: s.f.body.pos.x, y: s.f.body.pos.y, r: s.f.body.radius }]);
+      until(s.f, () => cutLooseOwn(s.f.fight).stalled, 'the stall');
+      const loose = s.f.state.clock.tick;
+      expect(s.f.calls.helpers).toHaveLength(spots.length);
+      s.f.calls.helpers.forEach((h, k) => {
+        const want = far(spots[k]!, ring) > ring.r ? at(ring, Math.atan2(spots[k]!.y - ring.y, spots[k]!.x - ring.x), ring.r) : spots[k]!;
+        expect(far(h.mark, want)).toBeLessThan(NEAR);
+      });
+      const came = s.f.state.enemies.filter((e) => e.form === 'helper').map((e) => e.id);
+      expect(came).toHaveLength(spots.length);
+      expect(bag(s).graced).toEqual(came.map((id) => ({ id, until: loose + s.f.ctx.ticks(GIVEN.graceS) })));
+    }
   });
 
   it('in another land the same Runner is not cut loose', () => {

@@ -30,11 +30,6 @@
 //   length, "3.0 L" (l.106), and the breath's time, "0.4 s" (l.107: the kit's own S3 strikes for another
 //   time, so the card's is its own). Until they are named they are handed in (`given.coneDeg`, `given.lenL`,
 //   `given.breathS`); with any missing the signature is off whole and the Matriarch plays the kit's S3.
-// - "When she lands" (l.106), "grounded" (l.107): a beat has no word that lands a Skylord (the kit's S3
-//   writes the bag's `air`; a signature writes its own key only). The stagger's stand lands her (the role's
-//   `arrived`); in the inhale and the breath the bag still says she is in the air (asked of J2).
-// - A cone with no way out (LR29): the role lays no beat that fails its way-out check and goes on to the
-//   kit's S3, the ring the card says is not shown (l.106); the role's (asked of J2).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { atan2, cos, sin } from '../../core/math';
 import type { BossFight, Json, Shape } from '../contract/index';
@@ -128,6 +123,13 @@ export function interruptibleFrostBreath(given: BreathGiven = {}): Signature<Sky
           recoveryS: kit.recoveryS,
           openS: 0,
           instead: true,
+          // "When she lands for Glacial Breath and Call" (l.106), "grounded" (l.107): on the ground from the
+          // beat's first tick, and through the stand a cut ends it in; she takes off when the loop is taken up.
+          ground: true,
+          // PICK (l.106 "no 360 deg Shockwave ring is shown" and ENEMIES-bosses.md l.144, l.145: a cone with
+          // no way out, LR29, is not laid, and the card names nothing in its place): the role's plain attack,
+          // or its rest, never the kit's ring.
+          elsePlain: true,
           by: body.id,
           face,
           helpers: { behaviour: FLIER, count: kit.fliers },

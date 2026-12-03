@@ -32,6 +32,8 @@
 // throw, and the rest of `mammoth.crew_window_s` as the recovery; and the word that a hit from its flank or
 // its rump in that recovery rattles the platform (`hit`: the beat ends, the Mammoth stands open
 // `mammoth.platform_stagger_s`, at most once a loop, and the crew misses its next beat).
+// And the crew's places of the Warlord's cap (`riders`: l.132 "counted in the Warlord's cap of 6 helpers",
+// l.135 "2 on platform plus up to 4 on the ground"): a place a rail, kept out of what the role calls.
 // Its state: the joint it last answered, the two lines' ways (for the scene), the loop of its last stagger,
 // whether the crew is silenced.
 //
@@ -43,9 +45,9 @@
 //   `mammoth.crew_window_s` leaves of the Bolt line's time, and the "120 deg" what the arc leaves of a whole
 //   turn: neither is read. Until the four are named they are handed in (`given`); with any missing the
 //   signature is off whole and the Mammoth plays the Warlord's own loop.
-// - The two Javelineers as helpers "counted in the Warlord's cap of 6" (l.132), "2 on platform plus up to 4
-//   on the ground" (l.135): the cap is the role's and no seam tells it of riders (asked of J2). Until then
-//   the crew is not a body: the lines belong to the Mammoth, and the role's guards fill the whole cap.
+// - The two Javelineers as bodies: the card counts them in the Warlord's cap (l.132, l.135) and gives them
+//   no card of their own, no health and no way to fall but the rattle. Here they are no body among the
+//   enemies: their two places are kept out of the role's cap (`riders`), and the lines belong to the Mammoth.
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { PI, atan2, cos, sin } from '../../core/math';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
@@ -116,6 +118,18 @@ export function platformCrew(given: CrewGiven = {}): Signature<WarlordSeams> {
       begin(_state, _ctx, fight) {
         const own: CrewOwn & Record<string, Json> = { served: '', lines: [], rattled: -1, silenced: false };
         laySignOwn(fight, PLATFORM_CREW_KEY, own);
+      },
+
+      /**
+       * Sees (l.132 "counted in the Warlord's cap of 6 helpers"), Never (l.135 "never exceeds the Warlord's
+       * cap of 6 helpers (2 on platform plus up to 4 on the ground)"): the Javelineers hold a place of the
+       * cap each, a Javelineer a rail, and the role calls no guard into those places.
+       * PICK (l.132, l.135 write of the crew as there; the signature is off whole while its four numbers
+       * have no name, see WAITS): while it is off there is no crew, and the cap is the role's whole cap.
+       */
+      riders() {
+        if (boltTellS === null || boltLenL === null || boltWideL === null || arcDeg === null) return 0;
+        return RAILS.length;
       },
 
       /**

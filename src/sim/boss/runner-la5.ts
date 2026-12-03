@@ -28,16 +28,12 @@
 // WAITS:
 // - The ring's time, "for 0.9 s" (l.159), has no name (asked of the data agent). Until it is named it is
 //   handed in (`given.tellS`); with none handed in the signature is off whole.
-// - "replacing the 15 s helper call if not yet used", "never spawns more than 2 Snow Stalker helpers in the
-//   fight" (l.160, l.162): the role's own call at `runner.helpers_at_s` is the role's (the bag's `helped`, a
-//   signature writes its own key only): after an early slash it still lets loose what the cap has room for,
-//   so Stalkers felled before then are followed by new ones (asked of J2). A slash after the role's call
-//   frees none.
-// - "burst free onto the snow" (l.160): a beat's helpers come at the role's own marks, the ring wall on the
-//   rider's flanks, not beside the sled (asked of J2). "0.60 s arrival grace" (l.160): the frame's own
-//   grace is `arrival_grace_s`; the card's has no name (asked of the data agent) and no seam.
+// - "0.60 s arrival grace" (l.160) has no name (asked of the data agent, DV18's
+//   `sled.cut_loose_arrival_grace_s`). Until it is named it is handed in (`given.graceS`); with none handed
+//   in the Stalkers come with the frame's own grace alone.
 // - "using standard Cut-in without Shatter Shards" (l.160): the helpers' own behaviour and the land rule,
 //   the enemies' module; nothing here.
+import { PI, cos, hypot, sin } from '../../core/math';
 import type { BossFight, Ctx, Enemy, Json } from '../contract/index';
 import { laySignOwn, signOwn } from './role';
 import type { Beat, Signature } from './role';
@@ -67,7 +63,12 @@ export function cutLooseOwn(fight: BossFight): CutLooseOwn {
 export type CutLooseGiven = {
   /** How long the release ring shows before the slash, in seconds (l.159). */
   tellS?: number;
+  /** The Stalkers' arrival grace, in seconds (l.160 "with 0.60 s arrival grace"). */
+  graceS?: number;
 };
+
+/** The two Stalkers in the traces, one at each side of the sled (l.160 "the two Snow Stalkers"). */
+const SIDES = ['left', 'right'] as const;
 
 /** Cut Loose, for the Runner's role: `runner(frame, [cutLoose(given)])`. */
 export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
@@ -79,7 +80,11 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
    * own body, where it stands when the ring shows.
    * PICK (l.160 "replacing the 15 s helper call if not yet used"): the helpers are the Runner's own, its
    * behaviour and its cap, called only if the role has not let them loose; else the slash frees none
-   * (l.162 "never ... more than 2").
+   * (l.162 "never ... more than 2"). The slash's call is the Runner's one call (the role's `helped`): its
+   * own at `runner.helpers_at_s` comes no more.
+   * PICK (l.160 "burst free onto the snow" names no place): one at each side of the sled, on the rim of its
+   * body a quarter turn off the way it heads, brought to the ring wall where that lies beyond it; no more
+   * Stalkers than sides.
    * PICK (the card names no case for a sled that already rides for the gate; LR32): it is not cut loose
    * then: nothing of a signature holds its escape.
    * PICK (the card names no place the loop is taken up at): what the slash broke off begins again after
@@ -93,6 +98,15 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
     if (body.hp > body.maxHp * ctx.data.number('sled.cut_loose_share')) return null;
     own.cut = true;
     const kit = runnerKit(ctx.data, LAND);
+    const ring = fight.ring;
+    const at = SIDES.map((_, side) => {
+      const turn = bag.head + (side === 0 ? PI / 2 : -PI / 2);
+      const p = { x: body.pos.x + cos(turn) * body.radius + 0, y: body.pos.y + sin(turn) * body.radius + 0 };
+      const out = ring ? hypot(p.x - ring.x, p.y - ring.y) : 0;
+      return ring && out > ring.r ? { x: ring.x + ((p.x - ring.x) / out) * ring.r + 0, y: ring.y + ((p.y - ring.y) / out) * ring.r + 0 } : p;
+    });
+    const called: NonNullable<Beat['helpers']> = { behaviour: kit.helper, count: Math.min(kit.helperCap, SIDES.length), at };
+    if (given.graceS !== undefined) called.graceS = given.graceS;
     return {
       name: CUT_LOOSE,
       marks: [{ class: null, shape: { kind: 'circle', x: body.pos.x + 0, y: body.pos.y + 0, r: body.radius } }],
@@ -105,7 +119,7 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
       instead: false,
       by: body.id,
       face: null,
-      helpers: bag.helped ? null : { behaviour: kit.helper, count: kit.helperCap },
+      helpers: bag.helped ? null : called,
     };
   }
 
@@ -120,8 +134,15 @@ export function cutLoose(given: CutLooseGiven = {}): Signature<RunnerSeams> {
         laySignOwn(fight, CUT_LOOSE_KEY, own);
       },
 
-      /** A blow left it at the share or under it: the slash, at once, or when the kit's attack under way ends. */
+      /**
+       * A blow left it at the share or under it: the slash, at once. In the tell or the strike of an attack
+       * of the kit the role would keep the answer until that attack ends, and the sled rides on meanwhile:
+       * there nothing is answered, and the slash is given at the joint after that attack (`beat`), so that
+       * the ring and the Stalkers' places are made where the sled stands when the ring shows.
+       */
       hit(_state, ctx, fight, body, _dealt, _now) {
+        const phase = runnerOwn(fight).phase;
+        if (phase === 'tell' || phase === 'strike') return null;
         return slash(ctx, fight, body);
       },
 

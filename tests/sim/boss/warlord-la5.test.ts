@@ -10,6 +10,7 @@
 // from the data, of no meaning but that they are a time, two lengths and an angle: when the data names the
 // card's own, the hand-in goes.
 import { describe, expect, it } from 'vitest';
+import { bossHelperCap } from '../../../src/data/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -34,6 +35,8 @@ const GIVEN: Required<CrewGiven> = {
   arcDeg: n('queen.meal.cone_deg'),
 };
 const HALF = radians(GIVEN.arcDeg) / 2;
+/** Loops enough for the calls to fill the cap with no guard felled: as many as the cap has places. */
+const LOOPS = bossHelperCap('Warlord');
 const RATTLE = { openS: n('mammoth.platform_stagger_s'), coins: 0, skip: 0, slowTo: null };
 /** The turn from one way to another, the short way round. */
 const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
@@ -51,6 +54,7 @@ function mammoth(given: CrewGiven = GIVEN, strong = false, land = LAND) {
     after: (last: string, nth = 1, loop = 0): Joint => ({ next: 'rest', last, nth, step: 0, loop }),
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
     hit: (now: BeatNow | null) => seams.hit!(f.state, f.ctx, f.fight, f.body, 1, now),
+    riders: () => seams.riders!(f.state, f.ctx, f.fight, f.body),
   };
 }
 type Mammoth = ReturnType<typeof mammoth>;
@@ -169,7 +173,19 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
     expect(m.beat(m.after('call', 2, 1))).not.toBeNull();
   });
 
-  it.todo('the two Javelineers are helpers counted in the Warlord\'s cap (LA5 l.132): the cap is the role\'s and no seam tells it of riders (asked of J2)');
+  it('the two Javelineers are counted in the Warlord\'s cap (LA5 l.132): a place of it a rail', () => {
+    const m = facing(0, 0);
+    expect(m.riders()).toBe(rails(m).length);
+    expect(m.riders()).toBeLessThan(m.f.kit.helperCap);
+  });
+
+  it('with any hand-in missing there is no crew, and no place of the cap is kept for it', () => {
+    for (const missing of ['boltTellS', 'boltLenL', 'boltWideL', 'arcDeg'] as const) {
+      const given: CrewGiven = { ...GIVEN };
+      delete given[missing];
+      expect(mammoth(given).riders(), missing).toBe(0);
+    }
+  });
 });
 
 describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
@@ -237,7 +253,22 @@ describe('Platform Crew, Never (LA5 l.135)', () => {
     expect(beat.marks.every((mark) => mark.class !== null)).toBe(true);
   });
 
-  it.todo('never exceeds the Warlord\'s cap of 6 helpers, 2 on platform plus up to 4 on the ground: the role\'s guards fill its whole cap until its cap counts the riders (LA5 l.135; asked of J2)');
+  it('never exceeds the Warlord\'s cap of helpers, the two on the platform and the rest on the ground: with no guard ever felled the role calls up to the cap less the rails, and no more; with no crew, up to the whole cap', () => {
+    const most = (m: Mammoth) => {
+      let top = 0;
+      until(m.f, () => {
+        top = Math.max(top, m.f.state.enemies.filter((e) => e.form === 'helper' && !e.gone).length);
+        return m.bag.loop > LOOPS;
+      }, 'the loops');
+      return top;
+    };
+    for (const strong of [false, true]) {
+      const crewed = mammoth(GIVEN, strong);
+      const cap = crewed.f.kit.helperCap;
+      expect(most(crewed)).toBe(cap - rails(crewed).length);
+      expect(most(mammoth({}, strong))).toBe(cap);
+    }
+  });
 });
 
 describe('Platform Crew, the stronger form (LA5 l.136)', () => {
@@ -256,14 +287,28 @@ describe('Platform Crew, the stronger form (LA5 l.136)', () => {
 describe('Platform Crew, through the role (LA5 l.137)', () => {
   const crewing = (m: Mammoth) => m.bag.phase === 'beat' && m.bag.attack === PLATFORM_CREW;
   const bolts = (m: Mammoth) => standing(m.f).filter((h) => h.attack === PLATFORM_CREW);
+  /** The rider fells every guard on the ground, so that the cap never shapes the loop (a full cap skips a call). */
+  const fellGuards = (m: Mammoth) => {
+    for (const e of m.f.state.enemies) {
+      if (e.form !== 'helper' || e.gone) continue;
+      e.hp = 0;
+      e.gone = true;
+    }
+  };
   const line = (log: ReturnType<typeof phaseLog>) => log.map((l) => `${l.phase}/${l.attack}/${l.loop}:${l.ticks}`);
 
   it('"so the crew never overlaps a Mammoth tell", "never overrides boss_rest_by_land_s": the loop with the crew is the loop without it, each part as long, with a crew beat after each W1 and each W2', () => {
     for (const strong of [false, true]) {
       const crewed = mammoth(GIVEN, strong);
       const bare = mammoth({}, strong);
-      const withCrew = phaseLog(crewed.f, () => crewed.bag.loop > 1);
-      const without = phaseLog(bare.f, () => bare.bag.loop > 1);
+      // The crew holds two places of the cap (l.132), so a loop with every guard left standing is not the
+      // same loop: here the guards are felled as they come, in both, and only the crew's beats differ.
+      const loopsOf = (m: Mammoth) => phaseLog(m.f, () => {
+        fellGuards(m);
+        return m.bag.loop > 1;
+      });
+      const withCrew = loopsOf(crewed);
+      const without = loopsOf(bare);
       const beats = withCrew.filter((l) => l.phase === 'beat');
       expect(beats.every((l) => l.attack === PLATFORM_CREW)).toBe(true);
       expect(line(withCrew.filter((l) => l.phase !== 'beat'))).toEqual(line(without));
@@ -313,6 +358,8 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     const m = mammoth();
     until(m.f, () => crewing(m), 'the first crew beat');
     until(m.f, () => bolts(m).length === 0, 'the throw is over');
+    // The first call's guards are felled: the loop's second W1 has room under the cap the crew shares.
+    fellGuards(m);
     const home = { ...m.f.state.rider.pos };
     ridesRound(m, Math.PI);
     const loop = m.bag.loop;
