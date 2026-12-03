@@ -2,6 +2,21 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 8 (Dec 3, 2026, 9:38 AM MT): the Blight Curse shows each strike of a curse as a thread
+
+The rev is the commit that adds this section, on WEAPONS 7 2682bfff (main d2f4fe5b, T30). The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 8 (a report cannot hold the measure of its own commit).
+
+Why: F's mail of 9:24 AM MT, by the lead's word of 9:22: the scene's stand-in `level.weapon.trace` leaves only when every look of the kind `shape` has a painter, and `blight_curse` stood in that list with no shape laid. The plan wants the curse seen: game-plan/BALANCE-weapons.md l.102, "Each return is drawn leaving and coming back"; l.924, "The curse jumps from the nearest outward, so the player sees where it goes". F keeps the look (told 9:27 AM MT); F's answer of 9:26: one tick is enough (the scene keeps a shape that left the list for its own SHAPE_KEPT_S), and a capsule of no radius is taken as it is.
+
+What it holds (files: src/sim/weapons/blight_curse.ts, tests/sim/weapons/contract3.test.ts):
+- blight_curse.ts: one shape for each strike of a curse (a cast's first strike, each jump, each return of LR78, each strike of a Pestilence burst), named `thread<n>@<tick>`: a capsule { x0, y0, x1, y1, r } from where the thread leaves (the knight for a cast's first strike; the body last hit, or where it stood; the dead foe for a burst's first) to the body struck; a return's two ends are both on the one body. Phase 'live', from = until = the tick of the strike. No rule of damage changed: the shape is said beside the strike.
+- PICK (new, blight_curse.ts; BALANCE-weapons.md l.888 to l.935 give a curse's thread no width): the capsule's `r` is `NO_WIDTH`, its two ends alone. To undo: a width of the data in `r`.
+- contract3.test.ts, seven new tests, no number typed: at the first rank and the evolved row, a tick shows one thread for each strike it lands, on that tick alone, ending on the body struck; a cast's first thread leaves the knight, each one after leaves the body the one before struck, one jump gap apart, and a cast makes 1 + `w_curse_jumps` of them; on a lone body every return's thread has both ends on the body, with a `jump` said there on its tick; evolved, a burst's first thread leaves the dead foe a jump gap after `burst` is said there, and the burst's chain strikes the next 1 + `w_curse_pest_jumps_evolved` bodies of a line. MEASURED: with blight_curse.ts as it was, the seven fail (7 failed, 235 passed in the file); with it, 242 pass.
+
+PICKS: 96 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`), one new (above).
+
+NOT DONE: shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
 ## WEAPONS 7 (Dec 3, 2026, 9:16 AM MT): main d2f4fe5b (T30) merged; a part of the enemies is no hard body (contract 3A3)
 
 The rev is the commit that adds this section, on main d2f4fe5b (T30; it holds WEAPONS 6 eab1bca8 and CONTRACT 3A3 to 3A5), merged in c92061c6, never rebased. The whole `npm test` and the build are run on this commit itself after it is made; their numbers are in the mail WEAPONS 7 (a report cannot hold the measure of its own commit).
