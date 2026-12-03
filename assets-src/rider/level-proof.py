@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The proof sheets of the rider in the level, made from the stills of src/world/rider/dev/proof.mjs
-(proof/level.json names them and says where the rider stands on each). No words on a sheet.
+(proof/level.json names them and says where the rider stands on each). One line of words under each window's
+sheet says whose ride the still is (the lead's ruling of 3:15 AM MT, Dec 3, 2026); no word on the 100 % and 400 % sheet.
 
   1  a sheet a window: the still at its own pixels, and beside it the approved sheets KN1 and SC1 at their own
      pixels (nothing scaled: a pixel of each is a pixel of the sheet)
@@ -13,7 +14,7 @@ The approved sheets are read from the repo's history, never checked out whole:
 """
 import json, os, sys
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,6 +23,8 @@ import proof as keys  # the approved figure's cut, the ground colour
 PROOF = os.path.join(HERE, 'proof')
 GROUND = keys.GROUND
 GAP = 24
+STRIP = 72  # the line of words under a window's sheet
+FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
 # the box cut round the rider, in L from his place on the ground: he and his lance, cape and shadow, with air
 BOX_L = (-1.5, -1.6, 1.5, 0.5)
 
@@ -33,11 +36,25 @@ def main():
     white = Image.new('RGBA', kn.size, (255, 255, 255, 255))
     white.alpha_composite(kn)
     made = []
+    ride = json.load(open(os.path.join(keys.ROOT, facts['replay'])))
+    for old in os.listdir(PROOF):
+        if old.startswith('Dusk Knight - Rider in the level beside KN1 and SC1'):
+            os.remove(os.path.join(PROOF, old))
     for key, w in facts['windows'].items():
         still = Image.open(os.path.join(keys.ROOT, w['file'])).convert('RGBA')
         col = max(kn.width, sc.width)
-        W, H = still.width + GAP + col, max(still.height, kn.height + GAP + sc.height)
+        W, body = still.width + GAP + col, max(still.height, kn.height + GAP + sc.height)
+        H = body + STRIP
         out = Image.new('RGBA', (W, H), GROUND)
+        words = (f"Own ride, not the committed replay played back: the rider {ride['start']['loadout']['mount']}, seed {ride['seed']}, "
+                 f"the inputs of {facts['replay']} stepped on this tree's rules; step {w['step']}; {w['name']} "
+                 f"{w['width']}x{w['height']}, {w['rider']['pxPerL']:.2f} px a L, field {w['loaded']['field']}. Right: KN1 and SC1, approved.")
+        size = 30
+        font = ImageFont.truetype(FONT, size)
+        while font.getlength(words) > W - 2 * GAP and size > 12:
+            size -= 1
+            font = ImageFont.truetype(FONT, size)
+        ImageDraw.Draw(out).text((GAP, body + STRIP // 2), words, font=font, fill=(16, 18, 14, 255), anchor='lm')
         out.alpha_composite(still, (0, 0))
         out.alpha_composite(white, (still.width + GAP, 0))
         out.alpha_composite(sc, (still.width + GAP, kn.height + GAP))
