@@ -40,13 +40,16 @@ const snake = (name: string): string => name.toLowerCase().replace(/[^a-z0-9]+/g
 /** The moment the composed lists call "the longest name": its mount is the one whose shown name is longest. */
 export const LONGEST = 'longest_name';
 export const longestNamed = (): string | undefined => [...WON].sort((a, b) => nameOf(b).length - nameOf(a).length)[0];
+/** The mark of a moment the build composed itself (pipeline/compose/moments/mount_won.py): not approved, Brandon has not seen it. */
+export const BUILT = '_not_approved';
 /**
  * The moment composed for a mount, among the moments the screen holds: the one named by the mount's shown
- * name, or the longest name's; null where no moment is composed for it (its painting has no place yet).
+ * name, the planning's before the build's own, or the longest name's; null where no moment is composed for
+ * it (its painting has no place yet).
  */
 export function momentOf(view: MountWonView, moments: readonly string[]): string | null {
   const own = snake(nameOf(view.mount));
-  if (moments.includes(own)) return own;
+  for (const moment of [own, `${own}${BUILT}`]) if (moments.includes(moment)) return moment;
   return view.mount === longestNamed() && moments.includes(LONGEST) ? LONGEST : null;
 }
 
