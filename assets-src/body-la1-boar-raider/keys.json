@@ -1,0 +1,59 @@
+{
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-1; it sets the sheet's scale and is not a key.",
+  "reference": {
+    "key": "EN1-1",
+    "heightPx": 426
+  },
+  "canvas": {
+    "width": 768,
+    "height": 640,
+    "footX": 384,
+    "footY": 600
+  },
+  "sheets": {
+    "t2_move.png": [
+      "cal",
+      "move-1",
+      "move-2",
+      "move-3",
+      "move-4"
+    ],
+    "t1_idlehit.png": [
+      "cal",
+      "idle-1",
+      "idle-2",
+      "hit-1",
+      "hit-2"
+    ],
+    "t1_arrival.png": [
+      "cal",
+      "arrival-1",
+      "arrival-2",
+      "arrival-3"
+    ],
+    "t1_windup.png": [
+      "cal",
+      "windup-1",
+      "windup-2",
+      "windup-3"
+    ],
+    "t1_strike.png": [
+      "cal",
+      "strike-1",
+      "strike-2",
+      "strike-3"
+    ],
+    "t1_recovery.png": [
+      "cal",
+      "recovery-1",
+      "recovery-2",
+      "recovery-3"
+    ],
+    "t1_death.png": [
+      "cal",
+      "death-1",
+      "death-2",
+      "death-3"
+    ]
+  }
+}
