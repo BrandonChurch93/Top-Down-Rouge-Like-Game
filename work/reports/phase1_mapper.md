@@ -1,5 +1,34 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 8:49 AM MT. The reports of 8:31 to 8:43 AM MT read to the end (7 moved); a second line mailed to the lead (the data set of DV21 against the six replays); no rev
+
+Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:47 AM MT: main is b370ceda; trial/t30 is 1827c42b; T30 has not landed.
+
+**MY FAULT in the block of 8:40 AM MT, put right.** Its last line said "the four reports whose head moved after 8:30 AM MT are not read yet". I had not counted them. MEASURED by the extract of 8:41 to 8:43 AM MT: six reports moved (J2, D2, Q6, DATA, F, G2), and G's at my fetch of 8:48 AM MT. All seven are read and worked into rows below.
+
+**The store at this minute** (not a rev): 379 open of 495 ids; the lead 148, nothing 111, another owner 76, not owed 23, Brandon 10, CONTRACT 4 8, the data 3, UNKNOWN 0. Against rev 7: 55 closed, 140 new, 80 moved.
+
+**The second line mailed to the lead (8:47 AM MT), a row for t31's list.**
+
+- MEASURED on `src/data/MANIFEST.json`: DV21 (`agent/data-views` abb56015) moves the data set to 9572e632; trial/t30 holds d48a39fe; main holds 941f3be4.
+- MEASURED on the files: H's three replays (`agent/riders` 93dada44) and I's three of `judged/` (`agent/capture-t30` f960b92c, recorded again at 8:39 AM MT) each carry dataHash d48a39fe.
+- STATED by H: `npm run replay` refuses a replay of another data set and exits 1. So a t31 with DV21 and the six lands them refused and M4 reads FAIL again; it stops no trial.
+- My pick, written to the lead: DV21 in t31, H and I record once more on trial/t31's tree; or the six held out of t31. The lead's to choose.
+
+**The first line (8:37 AM MT) stands, and G2's own report now says the same:** HOST ROOT 1 names the 24 files G2's fault; with the 24 mended files copied over the carried copies in its tree (not committed) hostcheck goes from 26 faults to 2 (STATED by G2; the 2 are main's, cured in t30). **Cured by G**, MEASURED by me at 8:48 AM MT: `agent/screens` 83242668 (RESULTS 1, 8:45 AM MT; holds CARRY 3 71062661) holds the 24 carried again, 0 of 24 with the path; G states hostcheck there FAIL by main's own 2 faults alone, and PASS with G3's 2b32fe11 laid over it on a scratch. 595a1b8c alone, G2's 9f683bae and G2's 234433c2 still hold the path.
+
+**Rows laid by from these seven reports**
+
+- G2 BINDER STATES 1: the audit of every state against the composed files; 108 composed files wait on G's carry (24, 48, 36), which holds `tests/ui/carry.test.ts` and `carry-screen.test.ts` red on G2's tree; 180 files not composed (the Store's 132, Buy confirm's 48); the Upgrades cure taken back (it made G's `road-walk.test.ts` red).
+- DATA DV21 abb56015: the two near ends of addendum 010 laid (O434: then J's reader), `views.bossSignatures`; the elites' three sound keys held until SOUND 10 is on main.
+- F SCENE 27 3adc6c36: "one step is one picture" cured (the row I opened for F at 8:40 is reworded: built, waits on the lead's listing); the ride on J's lanes and the built page's still are on a scratch of trial/t30, not on the rev, until T30 lands.
+- J2 STAMPEDE MARK and BARREL RUN c6620c8d (524 files green on its machine, STATED); 3b's measures are a row for Brandon: the Great Barrel catches the Bombardier in 0 of 576, "the rider's job of l.414 cannot be done by riding in what is built".
+- D2 ELITES 9 21d340c9: all sixteen veteran trims are played (533 files green on its machine, STATED); ELITES 10 (each live capsule carries its footprint) is built at 1876212e and waits on its own whole run.
+- G RESULTS 1 83242668: NEXT, RETRY and UPGRADES on the results open what the plan names; a word's `pad` is read; no whole `npm test` by G; RESULTS 2 and the carry of G2's 84 files are not done.
+- I: the three replays of `judged/` recorded again on trial/t30's tree (f960b92c); `npm run replay` there is UNKNOWN to me.
+
+NOT DONE: rev 8 (waits for T30 LANDED: merge, one whole run, the list, the mails to owners of new rows that wait on nothing).
+
 ## Dec 3, 2026, 8:40 AM MT. The reports of 8:06 to 8:32 AM MT read to the end (24 moved in two fetches, oldest first); one line mailed to the lead (hostcheck on three revs for t31); no rev
 
 Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:36 AM MT: main is b370ceda (6774b150 and addendum 011, `kit/addenda/` alone, 8:29 AM MT); trial/t30 is 1827c42b; T30 has not landed.
