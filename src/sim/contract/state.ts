@@ -2,7 +2,7 @@
 import { buildData, parseLevelId } from './data';
 import type { SimData } from './data';
 import { RULE_STREAMS } from './streams';
-import type { CapRow, CapRowName, Enemy, Hazard, LevelId, NextIds, RunStart, State } from './types';
+import type { CapRow, CapRowName, DataId, Departure, Enemy, Hazard, LevelId, NextIds, RunStart, SharedStatus, State } from './types';
 
 /** What makeState may be told beside the start, the seed and the cap row. */
 export interface MakeStateOptions {
@@ -57,6 +57,7 @@ export function makeState(start: RunStart, seed: number, capRow: CapRow, options
     },
     xp: { current: 0, level: 1, handQueue: [], handsShown: 0, held: null },
     enemies: [],
+    departed: [],
     hazards: [],
     field: { gems: [], coins: [], pickups: [], chests: [], props: [], touchedChests: [], own: {} },
     director: { owed: [], alive: 0, onScreen: 0, heldElites: [], eliteSlot: 0, unspawned: 0, own: {} },
@@ -126,6 +127,27 @@ export function enemyById(state: State, id: number): Enemy | undefined {
     else hi = mid - 1;
   }
   return undefined;
+}
+
+/**
+ * Revision 1: the keys of a body's status bag that more than one module reads (a waiting push, a root's end).
+ * The same object as enemy.status: writing through it writes the state.
+ */
+export function sharedStatus(enemy: Enemy): SharedStatus {
+  return enemy.status as SharedStatus;
+}
+
+/**
+ * Revision 1: note that a body left the field (state.departed), on the tick it is marked gone. `credit` as
+ * the event enemyKilled says it: true for a kill the rider earned, false for any other leaving.
+ */
+export function noteDeparture(state: State, enemy: Enemy, credit: boolean, weapon: DataId | null): Departure {
+  const record: Departure = {
+    enemyId: enemy.id, body: enemy.body, form: enemy.form, owner: enemy.owner, tick: state.clock.tick,
+    credit, weapon, pos: { x: enemy.pos.x, y: enemy.pos.y },
+  };
+  state.departed.push(record);
+  return record;
 }
 
 /** True while no world tick runs: a hand, a chest, a prompt, Pause or a freeze is open, or the run is over. */

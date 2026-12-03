@@ -6,10 +6,10 @@ import { addEnemy, addHazard, enemyById } from '../contract/index';
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
 import type { BodyDef, CardDef } from './bodies';
-import { planNumber, planNumbers } from './plan';
+import { hookCap, planNumber, warningBudget } from './plan';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
-export { planNumber, planNumbers } from './plan';
+export { hookCap, planNumber, warningBudget } from './plan';
 
 /** The machine of one body, kept in enemy.ai. Every field is a number or a word: plain data. */
 interface Ai {
@@ -111,7 +111,7 @@ function speedOf(state: State, ctx: Ctx, e: Enemy, def: BodyDef): number {
 
 /** The most attacks of a card in progress at once (ENEMIES-behaviours.md l.80, l.129; BALANCE.md l.331). */
 function capOf(state: State, e: Enemy, card: CardDef): number {
-  if (e.form === 'elite' || e.form === 'namedElite') return planNumbers('warning_budget_by_land')[state.meta.level.land - 1] ?? 1;
+  if (e.form === 'elite' || e.form === 'namedElite') return warningBudget(state.meta.level.land);
   if (card.kind === 'lane') {
     // The first lesson beat of the role: the director keeps its end in its own bag (a stand-in: the contract
     // holds no field for it).
@@ -119,7 +119,7 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
     const inLesson = typeof lesson === 'number' && state.clock.tick < lesson;
     return inLesson ? planNumber('cut_in_active_cap_lesson') : planNumber('cut_in_active_cap');
   }
-  return planNumber('hook_active_cap');
+  return hookCap(state.meta.level.land);
 }
 
 /** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
@@ -549,12 +549,14 @@ export const enemies: EnemiesModule = {
     state.stats.killsByMinute[minute]! += 1;
     // A helper of a fight and a body of the boss pay nothing here (ENEMIES-behaviours.md, Fight helpers): the
     // fight pays once, by the boss module.
-    const credit = e.owner === 'enemies' && e.form !== 'helper';
-    if (credit) {
+    const pays = e.owner === 'enemies' && e.form !== 'helper';
+    if (pays) {
       ctx.modules.field.drop(state, ctx, e, true);
       if (e.form === 'elite' || e.form === 'namedElite') ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
     }
-    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit, pos: { x: e.pos.x, y: e.pos.y } });
+    // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
+    // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
+    ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { x: e.pos.x, y: e.pos.y } });
   },
 
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
