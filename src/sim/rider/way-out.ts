@@ -23,7 +23,7 @@ import { firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeco
 import type { AnyShape, Bounds, Ctx, Solid, State, Tick, Vec } from '../contract/index';
 import { enemyCards } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
-import { shapeAway, shapeTouchesRider } from './geometry';
+import { shapeAway, shapeDepth, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
@@ -248,7 +248,7 @@ function strideAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick): number
   let slow = 1;
   for (const p of g.patches) {
     if (p.share >= slow || p.from > tick || p.to <= tick) continue;
-    if (shapeAway(p.shape, x, y).d === 0) slow = p.share;
+    if (!(shapeAway(p.shape, x, y).d > HAIR)) slow = p.share;
   }
   share *= slow;
   return g.pace * share;
@@ -303,6 +303,32 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
     }
   }
   return true;
+}
+
+/**
+ * The least he rides from a place to have a circle of his, `keep` in radius, clear of a shape, in L: 0 where
+ * it is clear already. A floor: his way may be longer (a solid in it, a body on him), never shorter.
+ */
+function rideClear(s: Laid, x: number, y: number, keep: number): number {
+  const away = shapeAway(s.shape, x, y).d;
+  return away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(s.shape, x, y);
+}
+
+/**
+ * True where a point he comes to at a tick is lost already: it lies in a shape that has not begun to hurt,
+ * deeper than he can ride out of before it does, at his mount's whole speed and with nothing in his way.
+ * Such a point falls when the shape begins and no disk counts at it or at any point he comes to from it
+ * before then: it is followed no more. Nothing of the answer changes by it; the probe is spared the ground
+ * under a shape that he can never leave in time.
+ */
+function lost(g: Ground, x: number, y: number, tick: Tick): boolean {
+  const keep = g.hurt + g.pad - HAIR;
+  for (const s of g.damage) {
+    if (!(s.from > tick) || !(s.to > s.from + 1)) continue;
+    const ride = rideClear(s, x, y, keep);
+    if (ride > 0 && tick + ride / g.pace > s.from) return true;
+  }
+  return false;
 }
 
 /**
@@ -381,12 +407,13 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick, spot: Vec): Vec |
  * the `route_probe_directions` bearings and by stopping, at his actual speed there (strideAt). A travel is
  * free by `rides`; a stop by `stays`. A point that a shape comes to hurt is followed no more.
  * PICK (l.39, "Follow free points reachable from the rider across those steps", gives no rule for two
- * points that come to the same ground by two ways): the ground is read in squares, his own place in the
- * middle of one, and of the free points that fall in one square the first found is followed and the others
- * are that point. A square is as large as keeps the bearings apart: its corner-to-corner is the distance
- * between the ends of two neighbouring bearings of one bare step of his mount, so no two bearings of such a
- * step from one point fall in one square. A square is entered again once its point was hurt. To undo: a
- * smaller square, in the one line that makes `cell`.
+ * points that come to the same ground by two ways): the ground is read in squares one bare step of his
+ * mount to a side (his pace times the step's ticks), his own place in the middle of one. A point is followed
+ * where no point of an earlier travel holds its square; the bearings of one step from one point are all
+ * followed, so each followed point rides all its bearings. A square is entered again once its point was
+ * hurt. The reading errs to one side only: every point followed is a ride he can make, so it finds no way
+ * out that is none; it may find one a step late, or miss one a full tree would thread. It is what holds the
+ * tick (the report has the measures). To undo: a smaller square, in the one line that makes `cell`.
  *
  * The end. The probe runs "through the latest scheduled hit": to the latest end among the laid shapes and
  * the hazards that hurt (the lead's mail of Dec 3, 2026, 7:12 AM MT, point 1), and stops at the first disk
@@ -416,9 +443,18 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
 
   let last = now;
   for (const s of g.damage) if (s.to > last) last = s.to;
+  // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
+  // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.
+  if (!(g.pace > 0)) return null;
+  let soon = now;
+  for (const s of g.damage) {
+    const clear = now + rideClear(s, g.at.x, g.at.y, g.fromDamage - g.fromSolid - HAIR) / g.pace;
+    soon = Math.max(soon, Math.min(s.to, clear));
+  }
+  if (!(soon < last)) return null;
   const stepTicks = Math.max(1, ctx.ticks(probeStepS()));
   const compass = probeBearings();
-  const cell = (g.pace * stepTicks * hypot(compass[1]!.x - compass[0]!.x, compass[1]!.y - compass[0]!.y)) / Math.SQRT2;
+  const cell = g.pace * stepTicks;
   if (!(cell > 0)) return null;
   const leaning = !inWalls(g, g.at.x, g.at.y) || !placeFree(g.solids, g.at.x, g.at.y, g.body, g.pad - HAIR);
 
@@ -441,17 +477,20 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
       const py = ys[i]!;
       const stride = strideAt(ctx, g, px, py, a) * stepTicks;
       if (!(stride > 0)) continue;
+      const mine = xs.length;
       for (const way of compass) {
         const qx = px + way.x * stride;
         const qy = py + way.y * stride;
         const key = Math.round((qx - g.at.x) / cell) * SPAN + Math.round((qy - g.at.y) / cell);
-        if (held.has(key)) continue;
+        const holder = held.get(key);
+        if (holder !== undefined && holder < mine) continue;
         const far = hypot(qx - g.at.x, qy - g.at.y) + g.body + g.pad + g.fromSolid + g.fromSolid;
         if (far > g.known) {
           // The probe has ridden past the solids it asked the field for: ask again, twice as far.
           g.known = far + far;
           g.solids = solidsAbout(state, ctx, g.at, g.known);
         }
+        if (lost(g, qx, qy, b)) continue;
         if (!rides(g, px, py, qx, qy, a, b, leaning && i === 0, k === 0 && i === 0, spot)) continue;
         held.set(key, xs.length);
         xs.push(qx);

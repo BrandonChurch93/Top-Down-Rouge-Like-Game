@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, settingNumber } from '../../../src/data/index';
 import { hashState, makeFixture, placeFree, shapeBox, solidCapsule, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, Fixture, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
-import { shapeAway, shapeTouchesRider } from '../../../src/sim/rider/geometry';
+import { shapeAway, shapeDepth, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
 import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
@@ -166,7 +166,27 @@ describe('the measure between shapes (shapeAway) is the hit test\'s own', () => 
       }
       expect(asked).toBeGreaterThan(N * N);
     });
+
+    it(`a ${shape.kind}: its depth (shapeDepth) is a floor: nothing outside the shape, and a ride of that length along any bearing ends inside it`, () => {
+      for (let i = 0 - N; i <= N; i++) {
+        for (let j = 0 - N; j <= N; j++) {
+          const p = { x: o.x + i * PAD * TWO + HAIR, y: o.y + j * PAD * TWO - HAIR };
+          const deep = shapeDepth(shape, p.x, p.y);
+          expect(deep).toBeGreaterThanOrEqual(0);
+          if (shapeAway(shape, p.x, p.y).d > HAIR) expect(deep, `(${i}, ${j})`).toBe(0);
+          if (!(deep > HAIR)) continue;
+          for (const way of WAYS) expect(shapeAway(shape, p.x + way.x * (deep - HAIR), p.y + way.y * (deep - HAIR)).d, `(${i}, ${j})`).toBeLessThan(HAIR);
+        }
+      }
+    });
   }
+
+  it('a circle, a capsule, a box and a ring have a depth at their thickest; a sector reads none', () => {
+    const deepest = [shapes[0]!, shapes[1]!, shapes[5]!].map((s) => (s.kind === 'circle' ? shapeDepth(s, s.x, s.y) : s.kind === 'capsule' ? shapeDepth(s, s.x0, s.y0) : s.kind === 'box' ? shapeDepth(s, s.x, s.y) : 0));
+    expect(deepest).toEqual([CLEAR, HURT, BODY]);
+    expect(shapeDepth(shapes[2]!, o.x + (CLEAR + GAP) / TWO, o.y)).toBeCloseTo((GAP - CLEAR) / TWO);
+    expect(shapeDepth(shapes[4]!, o.x, o.y - CLEAR)).toBe(0);
+  });
 });
 
 describe('the standstill answer: "counts if it remains safe and has that same open space to move out"', () => {
@@ -522,6 +542,47 @@ describe('the walls', () => {
     };
     expect(ask(true)).toBeNull();
     expect(ask(false)).not.toBeNull();
+  });
+});
+
+describe('a fence that hurts now, with one gate', () => {
+  // A live shape stands all about him but for a gate toward +y: a sector whose hollow holds no clear disk.
+  // `gate` is the room between his pivot's line through the gate and each of the gate's two posts.
+  function fenced(gate: number): { f: Fixture; inner: number; outer: number } {
+    const f = bed();
+    const o = at(f);
+    const inner = FROM_DAMAGE - PAD;
+    const outer = inner + CLEAR;
+    hazard(f, { kind: 'sector', x: o.x, y: o.y, rInner: inner, rOuter: outer, dir: 0 - QUARTER, halfAngle: Math.PI - Math.asin(gate / inner) }, 'Hit');
+    return { f, inner, outer };
+  }
+
+  it('`ClearancePad` on his hurt circle against damage, along the ride: a gate his hurt circle passes with half its pad is no way; one it passes with its pad and half again is', () => {
+    const tight = fenced(HURT + PAD / TWO);
+    // The hit rule would let him through: on the gate's line his hurt circle touches neither post.
+    const post = { x: at(tight.f).x, y: at(tight.f).y + Math.sqrt(tight.inner * tight.inner - (HURT + PAD / TWO) * (HURT + PAD / TWO)) };
+    expect(shapeTouchesRider(tight.f.state.hazards[0]!.shape, post, post, HURT)).toBe(false);
+    expect(shapeTouchesRider(tight.f.state.hazards[0]!.shape, post, post, HURT + PAD)).toBe(true);
+    expect(wayOut(tight.f.state, tight.f.ctx, [])).toBeNull();
+
+    const wide = fenced(HURT + PAD + PAD / TWO);
+    const out = wayOut(wide.f.state, wide.f.ctx, [])!;
+    expect(out.still).toBe(false);
+    // Out through the gate, past its posts.
+    expect(far(out.place, at(wide.f))).toBeGreaterThan(wide.inner);
+    expect(out.place.y).toBeGreaterThan(at(wide.f).y);
+    expect(diskCounts(out.place, [wide.f.state.hazards[0]!.shape], FROM_DAMAGE, [], [], FROM_SOLID)).toBe(true);
+  });
+
+  it('the map\'s wall is ridden through by no travel: with the wall across the gate there is no way out, though clear ground lies inside the walls past the fence', () => {
+    const { f, outer } = fenced(HURT + PAD + PAD / TWO);
+    const o = at(f);
+    f.state.field.bounds = { x0: null, y0: null, x1: null, y1: o.y + BODY + PAD + PAD / TWO };
+    // Clear ground inside the walls, past the fence: a ride over the wall and back would come to it.
+    const past = { x: o.x + outer + FROM_DAMAGE + PAD, y: o.y };
+    expect(diskCounts(past, [f.state.hazards[0]!.shape], FROM_DAMAGE, [], [], FROM_SOLID)).toBe(true);
+    expect(past.y).toBeLessThan(o.y + BODY + PAD + PAD / TWO - FROM_SOLID);
+    expect(wayOut(f.state, f.ctx, [])).toBeNull();
   });
 });
 

@@ -202,6 +202,35 @@ export function shapeAway(shape: AnyShape, px: number, py: number): Away {
   }
 }
 
+/**
+ * How deep a point lies in a shape: no more than its distance to the shape's nearest edge, and 0 outside it.
+ * A floor, never more than the truth (the way-out probe's: a rider this deep rides at least this far to be
+ * out): a sector reads 0, and a ring reads its band alone.
+ */
+export function shapeDepth(shape: AnyShape, px: number, py: number): number {
+  switch (shape.kind) {
+    case 'circle':
+      return Math.max(0, shape.r - hypot(px - shape.x, py - shape.y));
+    case 'capsule':
+      return Math.max(0, shape.r - awayFromSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1, 0).d);
+    case 'box': {
+      const half = hypot(shape.hx, shape.hy);
+      if (half === 0) return 0;
+      const ax = shape.hx / half;
+      const ay = shape.hy / half;
+      const rx = px - shape.x;
+      const ry = py - shape.y;
+      return Math.max(0, Math.min(half - Math.abs(rx * ax + ry * ay), shape.w - Math.abs(ry * ax - rx * ay)));
+    }
+    case 'ring': {
+      const far = hypot(px - shape.x, py - shape.y);
+      return Math.max(0, Math.min(far - shape.rInner, shape.rOuter - far));
+    }
+    case 'sector':
+      return 0;
+  }
+}
+
 /** From a band between two circles about one middle: out past the outer one, or in from the inner one. */
 function awayFromBand(px: number, py: number, x: number, y: number, rInner: number, rOuter: number): Away {
   const dx = px - x;
