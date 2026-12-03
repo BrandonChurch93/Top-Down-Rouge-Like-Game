@@ -18,6 +18,8 @@
 // (5) says, for every still, whether the body stands whole inside its window, and lists the files of proof/ that
 // changed. A body that stands outside a window or under the knight at the best time there is, is said in a line
 // that begins TO SEE and counted in the last line; the command ends with 1 only where a step failed.
+// The out folder grows to about 4.3 GB (the clips' frames and the packs); it is under out/, never committed, and is
+// removed by hand once the pictures are read. The whole run took 21 minutes on four cores (MEASURED, 9:25 AM MT).
 // Nothing here is in dist/. The times of the game are none of this file's: the moments are named, not timed.
 import { spawn, spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
