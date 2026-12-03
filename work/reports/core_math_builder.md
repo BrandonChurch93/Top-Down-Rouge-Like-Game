@@ -1,5 +1,127 @@
 # Report of core_math_builder (newest on top)
 
+## B183 and the middle bosses' beats: a measure for the lead (his mail of 12:37 PM MT), Dec 3, 2026, Mountain Time
+
+No code changed. Measured on 339def73 (main 34a176cf with CONTRACT 3B; origin/main d6a3d888 differs in nothing
+under src/sim/boss or src/sim/enemies, by `git diff --stat`). The scratch test is deleted, never committed.
+
+### The answer
+
+B183 does not sound for the Great Roc today. No middle boss sends `attackBeat` or `bossBeat`, so 490 cues are
+silent: 648 lines of the pairing (attackBeat 514 lines in 370 cues, of all 72 middle bosses; bossBeat 134 lines in
+120 cues, of 56 of them), and not one of the 490 has another line. By tier: 333 must, 154 should, 3 could.
+
+### MEASURED (12:38 to 12:42 PM MT, niced)
+
+- The Great Roc's own fight (LA4.3, fight 2) in the real boss module, in the boss tests' fixture
+  (tests/sim/boss/helpers.ts, bossFixture: the other modules are stubs, the knight stands), entered by its
+  warning, 180 s of ticks, 10,621 of them in the fight. Its Enemy.act went S3/tell 11 times, S3/strike 11 times,
+  S3/recover 11 times (S2 11 tells; S1 22 tells). Events sent: bossWarning 1, fieldCleared 1, ringLocked 1,
+  enemySpawned 1, bossOpen 62. attackBeat 0, bossBeat 0. Cues asked: B180 once (the spawn), B514 31 times (the
+  opening). B183 0 times; B181, B185, B432, B653, B654, B704 (attackBeat) and B179, B182, B184 (bossBeat) 0 times.
+- The same for each of the 72 middle bosses (48 of the six roles, 24 giants; the first fight of each, not the
+  stronger form), 180 s of ticks each or to the Runner's escape (2,009 ticks): every one fought, none threw.
+  All events of the 72 fights: bossWarning 72, fieldCleared 72, ringLocked 72, enemySpawned 73, bossOpen 2,851,
+  bossEscaped 8, ringFell 8. attackBeat 0, bossBeat 0, hazardEnded 0, enemyBeat 0.
+- A whole ride of the first level on the real modules of every kind (tests/sound/ride.ts, the every-tick rider,
+  seed 20261202): the Giant Boar Raider's warning at tick 18,000, its body at 18,180, the knight's death at
+  33,227. 290 attackBeat in the ride, of three bodies (enemy_la1_gargoyle_hound 141, enemy_la1_boar_raider 118,
+  enemy_la1_ironclad_captain 31); none of enemy_la1_giant_boar_raider; bossBeat 0.
+
+### STATED (read, not run)
+
+- `attackBeat` is emitted under src/sim/boss only in lords/beats.ts (l.84, l.100); `bossBeat` only in
+  lords/frame.ts (l.524). The roles and the giants emit bossOpen, ringLocked, enemySpawned, fieldCleared,
+  bossWarning, bossEscaped, ringFell, bossKilled, enemyHit, enemyKilled (role.ts, index.ts).
+- The contract names the boss as a sender of both: src/sim/contract/README.md l.420 ("It stands in place of
+  every module's own tell and strike events | enemies, boss") and l.457 ("J, boss, and the lords | ...
+  `attackBeat`, `bossBeat`").
+- What the pairing asks of the sender: `attackBeat` with `body` the boss's body id, `attack` the kit card's or
+  the signature's name as src/data/attack-cards.json holds it, `beat` tell, strike or recovery (273, 231 and 10
+  of the 514 lines); `bossBeat` with `moment` the cue's own id (`enemy_la4_great_roc|B179`).
+- The 10 lines on a recovery: B023, B031, B063, B064, B117 (two), B183, B210 (two), B306.
+
+### Not ridden, so UNKNOWN by a ride
+
+The other lines of the middle bosses' rows that the 72 fights did not ask for: enemyHit.body 87 and bossKilled 72
+(nobody struck in the fixture; the events are emitted in src/sim/boss/index.ts, STATED), and bossOpen 6 (the six
+Runners of lands 1, 2, 4, 5, 6, 8 show no opening before they escape).
+
+### The list: the cues of each middle boss that ask an event nothing sends
+
+- LA1 Battlement Gargoyle (Skylord): attackBeat B039 B040 B041 B042 B426 B687; bossBeat B043 B045 B543 B544
+- LA1 Brigand Quarrelmaster (Marksman): attackBeat B020 B021 B022 B023 B027 B427 B431 B538 B539; bossBeat B024
+- LA1 Fox Plunder-Rider (Runner): attackBeat B055 B056 B057 B058 B059 B062 B063 B446 B453 B547 B689; bossBeat B428
+- LA1 Giant Battering Rammer (giant): attackBeat B073 B074 B075 B076 B077
+- LA1 Giant Boar Raider (giant): attackBeat B064 B065 B066 B067 B451
+- LA1 Giant Gargoyle Hound (giant): attackBeat B069 B070 B071 B441; bossBeat B429
+- LA1 Powder-Badger (Bombardier): attackBeat B028 B029 B030 B031 B036 B037 B438 B443 B542; bossBeat B033 B034 B437 B540
+- LA1 Siege-Breaker Ogre (Breaker): attackBeat B011 B012 B013 B014 B019 B445 B503 B521 B525; bossBeat B016 B017 B429 B507
+- LA1 Skull-Banner Warchief (Warlord): attackBeat B046 B047 B048 B049 B050 B054 B705; bossBeat B051 B052
+- LA2 Briar Huntmistress (Marksman): attackBeat B085 B086 B088 B427 B634 B635 B700 B701; bossBeat B087 B428
+- LA2 Giant Barkskin Treant (giant): attackBeat B118 B119 B121; bossBeat B120
+- LA2 Giant Briar Thrall (giant): attackBeat B111 B112 B114 B452 B646
+- LA2 Giant Dire Wolf (giant): attackBeat B115 B116 B117 B441 B647
+- LA2 Hollow Sentinel (Breaker): attackBeat B080 B081 B082 B629 B630 B631 B632 B677 B678; bossBeat B083 B633
+- LA2 Hollowmoon Owl (Skylord): attackBeat B095 B096 B097 B098 B432 B641 B704; bossBeat B489 B642
+- LA2 Reliquary Hart (Runner): attackBeat B105 B106 B107 B108 B643 B645 B697 B701; bossBeat B644
+- LA2 Rotcap Sporemother (Bombardier): attackBeat B089 B090 B091 B092 B093 B636 B637 B638 B639; bossBeat B094
+- LA2 Wolfmother Thane (Warlord): attackBeat B100 B101 B102 B103 B104
+- LA3 Bloodfen Mosquito Queen (Skylord): attackBeat B137 B138 B139 B142 B143 B432; bossBeat B140 B141
+- LA3 Drowned Bell-Captain (Warlord): attackBeat B144 B145 B147 B557 B558 B688; bossBeat B146 B148
+- LA3 Drowned Colossus (Breaker): attackBeat B122 B123 B125 B126 B552 B678; bossBeat B553
+- LA3 Fen Hydra-Spawn (Marksman): attackBeat B127 B128 B129 B131 B700 B701; bossBeat B130
+- LA3 Giant Bog Drowned (giant): attackBeat B154 B155 B156 B563
+- LA3 Giant Marsh Leech (giant): attackBeat B157 B159 B564; bossBeat B158
+- LA3 Giant Mire Troll (giant): attackBeat B160 B161 B162 B452
+- LA3 Marsh-Gas Ferryman (Bombardier): attackBeat B133 B134 B135 B554 B555 B682 B683 B684; bossBeat B132 B136 B437 B556
+- LA3 Toadback Smuggler (Runner): attackBeat B149 B151 B446 B560 B561 B691 B697 B701 B703; bossBeat B150 B152 B153 B559
+- LA4 Cinder Dung-Roller (Bombardier): attackBeat B175 B176 B438 B443 B651 B684 B702; bossBeat B177 B652
+- LA4 Giant Dune Scorpion (Breaker): attackBeat B163 B164 B165 B168 B648 B649 B697; bossBeat B166 B454 B650
+- LA4 Giant Jackal Raider (giant): attackBeat B208 B209 B210 B441
+- LA4 Giant Sand Skitterer (giant): attackBeat B204 B205 B661; bossBeat B203
+- LA4 Giant Sandstone Golem (giant): attackBeat B214 B215 B218 B663; bossBeat B213
+- LA4 Gold-Thief on a Sand Strider (Runner): attackBeat B197 B200 B453 B657 B658 B659 B689 B690; bossBeat B196 B198 B199 B201 B428 B656 B660
+- LA4 Great Roc (Skylord): attackBeat B181 B183 B185 B432 B653 B654 B704; bossBeat B179 B182 B184
+- LA4 Jackal Sun-Archer (Marksman): attackBeat B169 B170 B171 B427 B680 B681 B699 B700 B701; bossBeat B172 B428
+- LA4 Sand-Khan of the Jackals (Warlord): attackBeat B189 B191 B192 B193 B451 B705; bossBeat B190
+- LA5 Avalanche Ettin (Breaker): attackBeat B219 B221 B445 B565 B614 B697; bossBeat B566
+- LA5 Crag Wyvern Matriarch (Skylord): attackBeat B230 B432 B570 B571 B686 B704 B706; bossBeat B231 B232
+- LA5 Draugr Sled-Robber (Runner): attackBeat B453 B576 B577 B617 B697 B701 B703; bossBeat B239 B428
+- LA5 Frostbow Draugr (Marksman): attackBeat B222 B223 B427 B699; bossBeat B224 B225
+- LA5 Giant Frost Draugr (giant): attackBeat B242 B451 B578; bossBeat B241
+- LA5 Giant Glacial Ram (giant): attackBeat B246 B248 B249 B250; bossBeat B247
+- LA5 Giant Snow Stalker (giant): attackBeat B245 B441 B442 B580
+- LA5 Icebound Mortarman (Bombardier): attackBeat B226 B227 B443 B567 B568 B615 B682 B702; bossBeat B228 B569
+- LA5 Mammoth Bull (Warlord): attackBeat B572 B573 B574 B575 B616 B688 B705; bossBeat B233 B236 B237
+- LA6 Ashen Tithe-Rider (Runner): attackBeat B266 B596 B597 B598 B697 B703; bossBeat B267 B268
+- LA6 Basalt Behemoth (Breaker): attackBeat B444 B581 B582 B583 B697 B698; bossBeat B251 B252 B440
+- LA6 Ember Wyrm (Skylord): attackBeat B432 B433 B589 B704; bossBeat B260 B261 B429 B590
+- LA6 Giant Ash Thrall (giant): attackBeat B269 B451 B599 B600
+- LA6 Giant Hellhound (giant): attackBeat B272 B273 B442
+- LA6 Giant Iron Juggernaut (giant): attackBeat B275 B276 B277 B278; bossBeat B429
+- LA6 Marshal of Ruin (Warlord): attackBeat B262 B451 B591 B592 B593 B594 B688; bossBeat B263 B264
+- LA6 Ruin Arbalester (Marksman): attackBeat B253 B427 B431 B679 B681 B699; bossBeat B254
+- LA6 Twin Forge-Wardens (Bombardier): attackBeat B256 B257 B258 B584 B585 B586 B587 B588 B702
+- LA7 Briar Boggart (Breaker): attackBeat B279 B280 B281 B282 B283 B284 B288 B601 B602 B697; bossBeat B285
+- LA7 Death's-Head Moth (Skylord): attackBeat B311 B312 B313 B315 B432 B606 B704; bossBeat B314 B316 B317 B319
+- LA7 Giant Blackthorn Knight (giant): attackBeat B349 B350 B693; bossBeat B613
+- LA7 Giant Gloam Hound (giant): attackBeat B344 B345 B346 B441; bossBeat B347 B611
+- LA7 Giant Redcap Cutthroat (giant): attackBeat B339 B341 B342 B451 B610
+- LA7 Hob Horse-Thief (Runner): attackBeat B329 B330 B332 B333 B338 B446 B453 B609 B701 B703; bossBeat B334 B428
+- LA7 Hollow Herald (Warlord): attackBeat B323 B328 B607 B608 B703; bossBeat B320 B321 B324 B325 B326
+- LA7 Lantern Courtier (Marksman): attackBeat B289 B291 B292 B293 B427 B679 B680 B681; bossBeat B294 B295 B296 B298 B428
+- LA7 Spore Duchess (Bombardier): attackBeat B299 B300 B301 B304 B306 B308 B309 B603 B604 B605; bossBeat B302 B303 B305 B437
+- LA8 Arbiter of Rays (Marksman): attackBeat B363 B364 B365 B366 B367 B372 B667 B679 B699; bossBeat B368 B369 B370
+- LA8 Giant Brazen Eye-Wheel (giant): attackBeat B414 B416 B417 B692
+- LA8 Giant Dawn Lancer (giant): attackBeat B420 B421 B422 B423
+- LA8 Giant Marble Acolyte (giant): attackBeat B410 B411 B412 B451 B676
+- LA8 Gold-Seam Titan (Breaker): attackBeat B355 B356 B357 B362 B444 B664 B665 B697 B698; bossBeat B358 B359 B440 B666
+- LA8 Hierarch of the Host (Warlord): attackBeat B392 B396 B400 B451 B673 B674; bossBeat B393 B394 B395 B397
+- LA8 Seraph of the Long Watch (Skylord): attackBeat B385 B387 B426 B432 B672 B685 B687; bossBeat B386 B388 B389 B391 B437
+- LA8 Smoke-Chain Bearer (Bombardier): attackBeat B373 B374 B375 B376 B379 B382 B383 B670 B671 B702; bossBeat B377 B378 B668 B669
+- LA8 Treasury Chariot (Runner): attackBeat B402 B404 B405 B409 B446 B453 B675 B701; bossBeat B406 B428
+
 ## SOUND 12, the whole test the lead asked for (his mail of 11:34 AM MT), Dec 3, 2026, Mountain Time
 
 No code changed: SOUND 12 stays 4c7f6474 (code 8995eccd); this head adds these lines only. The lead's answer: C's
