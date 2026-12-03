@@ -673,12 +673,28 @@
         "file": "game-plan/BALANCE-feel.md",
         "how": "number 2 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 60)",
         "line": 177,
+        "overridden": {
+          "date": "2026-12-02",
+          "new_value": "0",
+          "overridesLine": 3,
+          "plan_value": "0.05",
+          "reason": "a shake that never rests marks no event; measured shaking on 68% to 100% of the ticks from minute 2",
+          "who_asked": "the Rougelite manager, mail of Dec 2, 2026, 10:03 PM MT"
+        },
         "words": "Light weapon hits apply `0.03 to 0.05 L`"
       },
       "camera_shake_light_hit_min_L": {
         "file": "game-plan/BALANCE-feel.md",
         "how": "number 1 of 2 of the plan's words \"Light weapon hits apply `<n> to <n> L`\" (pipeline/views.where.tsv line 60)",
         "line": 177,
+        "overridden": {
+          "date": "2026-12-02",
+          "new_value": "0",
+          "overridesLine": 2,
+          "plan_value": "0.03",
+          "reason": "a shake that never rests marks no event; measured shaking on 68% to 100% of the ticks from minute 2",
+          "who_asked": "the Rougelite manager, mail of Dec 2, 2026, 10:03 PM MT"
+        },
         "words": "Light weapon hits apply `0.03 to 0.05 L`"
       },
       "camera_shake_rider_hit_L": {

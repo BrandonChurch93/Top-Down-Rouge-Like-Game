@@ -908,16 +908,18 @@
       "value": 0.2
     },
     "camera_shake_light_hit_max_L": {
+      "overridden": true,
       "raw": "Light weapon hits apply `0.03 to 0.05 L`",
       "readFromProse": true,
       "unit": "L",
-      "value": 0.05
+      "value": 0
     },
     "camera_shake_light_hit_min_L": {
+      "overridden": true,
       "raw": "Light weapon hits apply `0.03 to 0.05 L`",
       "readFromProse": true,
       "unit": "L",
-      "value": 0.03
+      "value": 0
     },
     "camera_shake_rider_hit_L": {
       "raw": "rider hit applies `0.14 L`",

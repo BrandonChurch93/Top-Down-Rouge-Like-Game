@@ -7,7 +7,7 @@ import type { SettingName } from './settings';
 export interface TimesByLevels { label: string; levels: number[]; times_s: number[]; marked: Record<string, number> }
 export interface TimesByLength { label: string; levelLength_s: number; times_s: number[] }
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
-export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
+export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[]; overridden?: boolean }
 export type ProseValueName =
   | "CaptainRallyTargets"
   | "GuardMultiplier"
