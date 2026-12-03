@@ -3,6 +3,49 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 14, LORD DATA 2 (first part) and the ride's fix, Dec 3, 2026, 6:37 AM MT
+
+THE REV: the head mailed as LORD DATA 2 (this file's own commit follows 1d0b8c44). Since Rev 13 (36d8642b):
+- 39b12ac2, LORD RIDE FIX, by the lead's order of 6:31 AM MT (t29 red at ride-la1-10.test.ts, addendum 009
+  rule 2: expected 0, got 4): made on agent/lords-ride-fix from ced69a7d, merged here as 4a71878b.
+  tests/sim/boss/lords/ride-suite.ts alone: insideRing's `inside` leaves out a solid whose class is 'barrier'.
+  HIS RULING (the lead's mail, 6:31 AM MT): "A lord's barrier is his own wall and no prop". WHY IT WAS RED: with
+  the rider's agent's B BARRIERS the field really raises V3 Pike Wall's two rows; they stand inside the ring
+  and insideRing counted each twice (solidsOf and field.solidsNear). MEASURED in a scratch of 39b12ac2 with
+  origin a153a52c merged: tsc 0; tests/sim/boss/lords 36 files passed, 544 tests passed, 0 failed; with the fix
+  taken out ride-la1-10.test.ts 1 failed ("expected 4 to be +0"), put back.
+- 1d0b8c44, src/sim/boss/lords/numbers.ts: the two shared numbers the lords read off the plan themselves now
+  come from the data's view (DV17, on main since b636686e):
+  - the base rest by land: `lordBaseRest(land)`, the exact evenly stepped rest (ENEMIES-lords.md l.767). It was
+    the table's cell, rounded to a thousandth (a PICK, gone). MEASURED: no rest moves by a tick on any of the
+    eight lands (the lords' folder is green with every tick count it holds).
+  - the health at a gate: `lordGateShare` by the plan's own names of the two gates, in the order of
+    views.lordRules.gateShares (l.38). It was the even shares of lord_phases (a PICK, gone). A fight of another
+    count of phases than the plan's gates throws by name.
+  - tests/sim/boss/lords/numbers.test.ts reads both again off the plan's own sentences (l.767's two numbers
+    and its "seven steps"; l.38's "two thirds" and "one third"), for all eight lands; the table's cell is held
+    as the rest rounded to the places it prints. plan-lords.ts: takeLine (a sentence outside a card).
+  - FAULTS BY HAND, 2, both red: the rest rounded to a thousandth; the two gates' names swapped.
+- THE KEYS (views.lordRules.gateKeys_s, deathKeys_s): the rules read neither. STATED (l.38, l.43): they are
+  the picture's poses inside lord_phase_break_s and lord_death_s; the rules hold the two lengths and say the
+  moments `gateReached`, `breakEnds`, `victoryLocked`, `ringBreaks`, and the pose `break` or `dying`.
+
+MEASURED on 1d0b8c44, 6:33 to 6:36 AM MT: tsc 0; tests/sim/boss, tests/data/modules.test.ts,
+tests/engine-math.test.ts, tests/no-clock.test.ts: 100 files passed, 0 failed; 1,725 tests passed, 0 failed, 10
+skipped, 19 todo; `npm run build` exit 0, dist/ 703 files, 23,543,055 bytes (the same count of bytes as Rev 13:
+UNKNOWN to me whether the bundle holds the lords at all; I did not look). In a scratch of 1d0b8c44 with origin
+a153a52c (B BARRIERS) merged, clean by git, never pushed: tsc 0; tests/sim/boss/lords 40 files passed, 604 tests
+passed, 0 failed. NO WHOLE `npm test` (the lead's order).
+
+RE-MEASURED on main b636686e (CONTRACT 3A on it), the note of Rev 7 that waited: the sums of addendum 009 rule 8
+(props cleared at a lock, 50 locks a level) are 72, 73, 71, 65, 69, 72, 64, 75 for LA1.10 to LA8.10, the same as
+before; no prop inside the outer edge after a lock on any.
+
+WAITS, each for a LANDED mail: the march's `step` (DV18, `lord_march_step_L`, in t29); Vane's RESETS pattern
+(DV19 d0974678, `lordFightOfLand(land).reset`, DATA's mail of 6:31 AM MT, for t30); the gates' sound rows
+keyed by the number (DV19, DATA's mail of 6:34 AM MT: then sound-rows.test.ts asks them like the others, with
+no change of mine: it reads what the line says).
+
 ## Rev 13, LORD SOUND 1 as mailed, Dec 3, 2026, 6:29 AM MT: main b636686e merged; the strike's tick by D018's name; M9 for lands 1 to 4; B6's T in three segments
 
 THE REV: the commit of this section's hash in the mail (this file's own commit follows it). It holds Rev 12
