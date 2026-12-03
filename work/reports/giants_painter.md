@@ -1,12 +1,13 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
-## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main 69ba195c; branch agent/world-giants)
+## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main b636686e; branch agent/world-giants)
 
-Start: 2:32 AM MT. Written at 6:09 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:40 AM MT on main b636686e. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
 
 ### What the rev holds, over OGRE 2 6f1fbdcf
 
-- main 69ba195c merged (no trial branch).
+- main 69ba195c, then main b636686e (T28 LANDED) merged (no trial branch).
+- GIANTS CURE 8e1393a2 (branch `agent/world-giants-cure`, one rev on f7d52ed4, the two lines only) was made at the lead's word of 6:11 AM MT for trial t29; this branch carries the same two lines.
 - My mistake, said to the lead at 5:57 AM MT: the QUESTION of OGRE 2 named the Captain's Cleave tell as the next piece (the falchion "longer where the Cleave is wound"). MEASURED on `assets-src/body-la1-ironclad-captain/original/t1_cleavetell.png`: the blade is within about a twentieth of its length at his side (about 159, 150 and 167 px in its first, fourth and fifth figures). No take was due and none was made; the line is struck in the Captain's recipe.
 - The Ogre's `entry-1`, take 2 of the entry, kept. What take 1 lacked: a first entry key that holds only his body and his gear. Its two stakes were asked for in my own words; painted into the key, they travelled with his body for that key's time and left with it, and they crossed his leg, so no cut took them out. The words changed: the wall is not drawn, no wood but the one club, the pose alone says the push; two figures only, so the key is brought down (0.54) and not enlarged. Judged beside take 1's key at the upright phone's size and at 400 percent (`proof/`, `entry key 1 take 1 beside take 2`). `t1_entry.png` gives `entry-2` to `entry-4` still.
 - Q1's word of 5:59 AM MT (STATED: `b.wrongFoot.openS` is gone from the boss kit in trial/t28, tsc exit 1 there on `src/world/bodies/big/ogre.ts` and its test): both lines read `settingNumber('ogre.wrongfoot_open_s')` now. MEASURED on this main: tsc exit 0, the folder's tests pass. Not measured by me on the trial (no trial branch is merged here).
@@ -14,9 +15,9 @@ Start: 2:32 AM MT. Written at 6:09 AM MT. MEASURED is what I ran or measured on 
 
 ### Proof (`assets-src/body-la1-siege-breaker-ogre/proof/`, names holding `Ogre entry`)
 
-- From my own ride of this tree (rider none, seed 0); the committed replay waits for H's ride. Told by the rules' own state (R19).
-- The four windows at one tick of the entry (step 39549, 7 ticks in), each beside EN4-1 and FX7-1; the wide close look at 100 and 400 percent; the three sayings; the clip (MP4, 5 seconds: the warning's end, the entry from frame 58, the first Charge's tell from 119, its run from 197, its recovery from 257).
-- MEASURED on the stills: he enters at the ring's edge, 5.36 L right of the view's middle. The upright phone shows 3.65 L to each side at that tick, so on the upright phone the entry is off the screen; its still holds no Ogre. The camera is the scene's, not this package's.
+- From my own ride of this tree on main b636686e (rider none, seed 0, data set 63ca7460); the committed replay is refused until RIDE T28. Told by the rules' own state (R19).
+- The four windows at one tick of the entry (step 39322, 7 ticks in), each beside EN4-1 and FX7-1; the wide close look at 100 and 400 percent; the three sayings; the clip (MP4, 5 seconds: the warning's end, the entry from frame 59, the first Charge's tell from 119, its run from 197, the Wall Stun from 256).
+- MEASURED on the stills: he enters at the ring's edge, 5.4 L left of the view's middle (5.36 L right of it on the ride of the main before). The upright phone shows 3.65 L to each side at that tick, so on the upright phone the entry is off the screen; its still holds no Ogre. The camera is the scene's, not this package's.
 - The two strips of every key alone and the kept-keys sheet made again.
 
 ### What a fresh eye would fault in the entry
@@ -29,7 +30,8 @@ Start: 2:32 AM MT. Written at 6:09 AM MT. MEASURED is what I ran or measured on 
 ### NOT DONE
 
 - FALLBACK, open item: whole painted keys with squash and tilt by code; no layers (three tries on the giant, none held).
-- A two-line rev on f7d52ed4 for the trial (Q1's pick to the lead): waits for the lead's word.
+- The Smash's raised club was looked at as the next piece and is no fault: laid beside EN4-1 it is the same club (thin haft, fat banded head); no take made. The line of the Ogre's recipe that calls it longer and thinner stays until it is measured key by key.
+- The whole npm test and the build on this rev wait for the main that T29 lands (the lead's word of 6:20 AM MT).
 - The Charge's faults of OGRE 2 stand (the two long steps read alike; poses not timed to the ground; no smear into and out of the run).
 - Q7's `bigDeathSpray` is not called (not on main). The proof from the committed replay waits for H's ride.
 
