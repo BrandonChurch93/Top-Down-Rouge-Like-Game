@@ -59,9 +59,12 @@ describe('npm run gate, which command it runs', () => {
   });
 
   it('refuses a phase it does not hold, before it runs anything', () => {
-    const r = spawnSync(process.execPath, ['tools/gate.mjs', '--phase', '2'], { encoding: 'utf8' });
+    // The phase after the last one built: a phase the gate holds would run the whole gate from inside npm test.
+    const beyond = String(Number(gate.PHASES[gate.PHASES.length - 1]) + 1);
+    expect(gate.PHASES).not.toContain(beyond);
+    const r = spawnSync(process.execPath, ['tools/gate.mjs', '--phase', beyond], { encoding: 'utf8' });
     expect(r.status).toBe(1);
-    expect(r.stderr).toContain('asked: phase 2');
+    expect(r.stderr).toContain(`asked: phase ${beyond}`);
     expect(r.stdout).toBe('');
   });
 });

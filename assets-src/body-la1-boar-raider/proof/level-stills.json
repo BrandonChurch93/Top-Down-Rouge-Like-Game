@@ -1,0 +1,1559 @@
+{
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "seed": 20261202,
+  "second": 90,
+  "packPxPerL": 98.534446,
+  "stills": [
+    {
+      "file": "out/work/bodies/level-wide-off.png",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 68,
+      "boars": 52,
+      "boarsInView": 52,
+      "standIns": 25,
+      "pxPerL": 80,
+      "painter": "off",
+      "parts": 635,
+      "pictures": 0,
+      "boarsPainted": 0,
+      "sha256": "5cec97e977b324c38ba910cadd26e2c2a89992058af66d28b2a1198761f205ee"
+    },
+    {
+      "file": "out/work/bodies/level-wide-on.png",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 68,
+      "boars": 52,
+      "boarsInView": 52,
+      "standIns": 25,
+      "pxPerL": 80,
+      "painter": "on",
+      "parts": 375,
+      "pictures": 156,
+      "boarsPainted": 52,
+      "sha256": "6f387e7bdddc61b8891757d5c5f54b34c3db263ce40fcf852cf1cba520a47eec"
+    },
+    {
+      "file": "out/work/bodies/level-wide-hook.png",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 68,
+      "boars": 52,
+      "boarsInView": 52,
+      "standIns": 25,
+      "pxPerL": 80,
+      "painter": "hook",
+      "parts": 375,
+      "pictures": 156,
+      "boarsPainted": 52,
+      "sha256": "282a0d8b07e1dd45dc70f05af5772ecacd55fb90f155719fbe0d180c6d42af95"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-hook-1x.png",
+      "window": "wide",
+      "width": 792,
+      "height": 80,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "5cbfb65cdc78a33ef5638a6fbf924aff2a5ca3c769b39060d540d723a055d2a9"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-hook-4x.png",
+      "window": "wide",
+      "width": 3168,
+      "height": 320,
+      "pxPerL": 80,
+      "zoom": 4,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "21ad606a083beb24cfa5a6213fd2856a3380fdd30a82c19044f6bd2fb3afb4e8"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-snap-1x.png",
+      "window": "wide",
+      "width": 352,
+      "height": 80,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "a8e1ae29bdf17f4c6e3c0df8b9a92cc68a6f78fab17d9d28261a5c769e63c1df"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-snap-4x.png",
+      "window": "wide",
+      "width": 1408,
+      "height": 320,
+      "pxPerL": 80,
+      "zoom": 4,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "28171e3f876bb0d7dfcb687f5290b8949218b7b2aeceba7eddaf0631b76e0022"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-walk-1x.png",
+      "window": "wide",
+      "width": 352,
+      "height": 80,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "ed3dc79a8c86f70b36202734c76753513210a5390c4f951b8e492957e88572c5"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-walk-4x.png",
+      "window": "wide",
+      "width": 1408,
+      "height": 320,
+      "pxPerL": 80,
+      "zoom": 4,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "039a757ecc842233fabb8729be8a22d4fec1b030777d3c110862c5b6146042c6"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-rest-1x.png",
+      "window": "wide",
+      "width": 880,
+      "height": 80,
+      "pxPerL": 80,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "7b8186280e97d39fde43b0b7de26d1610a3d59ffad0b3f5eb394d5d28e4f105f"
+    },
+    {
+      "file": "out/work/bodies/strip-wide-rest-4x.png",
+      "window": "wide",
+      "width": 3520,
+      "height": 320,
+      "pxPerL": 80,
+      "zoom": 4,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "f2fbb8622ee0398fb3fc929306cd0788c821ff6e8c07883237b683497e0b36cf"
+    },
+    {
+      "clip": "out/work/bodies/clip",
+      "window": "wide",
+      "width": 1920,
+      "height": 1080,
+      "frames": 300,
+      "perSecond": 60,
+      "fromClockS": 90,
+      "painter": "hook"
+    },
+    {
+      "file": "out/work/bodies/level-ipad-off.png",
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 76,
+      "boars": 60,
+      "boarsInView": 60,
+      "standIns": 25,
+      "pxPerL": 98.53444594169613,
+      "painter": "off",
+      "parts": 694,
+      "pictures": 0,
+      "boarsPainted": 0,
+      "sha256": "72af7cce4543b175e78ccbee8453e5306a7d139da781bd5223aeb692e695293c"
+    },
+    {
+      "file": "out/work/bodies/level-ipad-on.png",
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 76,
+      "boars": 60,
+      "boarsInView": 60,
+      "standIns": 25,
+      "pxPerL": 98.53444594169613,
+      "painter": "on",
+      "parts": 394,
+      "pictures": 180,
+      "boarsPainted": 60,
+      "sha256": "496b22dc4fe98a7640ece8ed85cfd0edd55a28549cefdb217c63b9041a995abe"
+    },
+    {
+      "file": "out/work/bodies/level-ipad-hook.png",
+      "window": "ipad",
+      "width": 2048,
+      "height": 1536,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 76,
+      "boars": 60,
+      "boarsInView": 60,
+      "standIns": 25,
+      "pxPerL": 98.53444594169613,
+      "painter": "hook",
+      "parts": 394,
+      "pictures": 180,
+      "boarsPainted": 60,
+      "sha256": "27e228ddd022a7891b1322dd1563557d43c8ee53fbe3850ff28afae8f1b5c8cb"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-hook-1x.png",
+      "window": "ipad",
+      "width": 976,
+      "height": 99,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "cb1b07ec6cb47c106879d4360f7ffd24b9dc8fd6184d390754153f20fe62a502"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-hook-4x.png",
+      "window": "ipad",
+      "width": 3904,
+      "height": 396,
+      "pxPerL": 98.53444594169613,
+      "zoom": 4,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "cfcd1f0158dda91212f04668c78f3e8b3ed33d468a8475194f464f824e23dc0d"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-snap-1x.png",
+      "window": "ipad",
+      "width": 434,
+      "height": 99,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "7f9524e894a352d0dfb3aead19cdfa26ac2379385cc96ccc51a75bce22d268e7"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-snap-4x.png",
+      "window": "ipad",
+      "width": 1736,
+      "height": 396,
+      "pxPerL": 98.53444594169613,
+      "zoom": 4,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "13451a385bedb20b69dd4085af336efb9a3d986033552c1b0d934819f0ee9dcd"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-walk-1x.png",
+      "window": "ipad",
+      "width": 434,
+      "height": 99,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "ecabc7bcd6b8351221e65b146aaf826ffa6a0cf7b7971771047f8ede3080da09"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-walk-4x.png",
+      "window": "ipad",
+      "width": 1736,
+      "height": 396,
+      "pxPerL": 98.53444594169613,
+      "zoom": 4,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "e841098232a2420e6f7a6545550b9bb07a61a0b24e1df82eea5f234a918445a7"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-rest-1x.png",
+      "window": "ipad",
+      "width": 1084,
+      "height": 99,
+      "pxPerL": 98.53444594169613,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "36140456b1d9da32598b450e69f3c247cf5540f6fb03f966df6eb0d4f5e3612c"
+    },
+    {
+      "file": "out/work/bodies/strip-ipad-rest-4x.png",
+      "window": "ipad",
+      "width": 4336,
+      "height": 396,
+      "pxPerL": 98.53444594169613,
+      "zoom": 4,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "dae38ec2cf4d45c7b580018db9ecfafbfc6fbfd9998feaa9dfd6f9fa7eae66a0"
+    },
+    {
+      "file": "out/work/bodies/level-phoneUpright-off.png",
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 66,
+      "boars": 49,
+      "boarsInView": 49,
+      "standIns": 25,
+      "pxPerL": 96.44169222903548,
+      "painter": "off",
+      "parts": 621,
+      "pictures": 0,
+      "boarsPainted": 0,
+      "sha256": "accb43286ebcb891f1af652e51efb318429afdea8794f3f569c893b7b4c098a3"
+    },
+    {
+      "file": "out/work/bodies/level-phoneUpright-on.png",
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 66,
+      "boars": 49,
+      "boarsInView": 49,
+      "standIns": 25,
+      "pxPerL": 96.44169222903548,
+      "painter": "on",
+      "parts": 376,
+      "pictures": 147,
+      "boarsPainted": 49,
+      "sha256": "e0fcc0edcd76335974c42b78ee44c6a84971e6b1420ed5cb6cb44d865a4c330b"
+    },
+    {
+      "file": "out/work/bodies/level-phoneUpright-hook.png",
+      "window": "phoneUpright",
+      "width": 1179,
+      "height": 2556,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 66,
+      "boars": 49,
+      "boarsInView": 49,
+      "standIns": 25,
+      "pxPerL": 96.44169222903548,
+      "painter": "hook",
+      "parts": 376,
+      "pictures": 147,
+      "boarsPainted": 49,
+      "sha256": "a2fab0f116028693afece9fc729f50566c15c1e2ab1a0e0799da9dfdd8ffd2fe"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-hook-1x.png",
+      "window": "phoneUpright",
+      "width": 955,
+      "height": 97,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "e9873031908e16f1b429c39a49ddfc9f83ea945fb2aa86ede07f1c4a5e84c6b7"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-hook-4x.png",
+      "window": "phoneUpright",
+      "width": 3820,
+      "height": 388,
+      "pxPerL": 96.44169222903548,
+      "zoom": 4,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "bf4ca1f1f1789400e1daeff1d4422e10ca5e9193d473378fd0c936cd87a8b9d6"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-snap-1x.png",
+      "window": "phoneUpright",
+      "width": 425,
+      "height": 97,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "fe610e1d2f0007fbb498956b6c5a9ca96f678ea8c7b4a7affe44f0f1dd3557b9"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-snap-4x.png",
+      "window": "phoneUpright",
+      "width": 1700,
+      "height": 388,
+      "pxPerL": 96.44169222903548,
+      "zoom": 4,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "4e9b5e9f200065d4ca228d6b78a90133db91e74f91134f0151f89f3f9e60b9a3"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-walk-1x.png",
+      "window": "phoneUpright",
+      "width": 425,
+      "height": 97,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "5da93badf7db294d3c6c82f19549956ad34f8355a8d5bb2f17a7bad2b4082c73"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-walk-4x.png",
+      "window": "phoneUpright",
+      "width": 1700,
+      "height": 388,
+      "pxPerL": 96.44169222903548,
+      "zoom": 4,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "4f513bd2376bed26566c9dd795774379b936ca84dc3300912c793c7190e52f89"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-rest-1x.png",
+      "window": "phoneUpright",
+      "width": 1061,
+      "height": 97,
+      "pxPerL": 96.44169222903548,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "59e5f3f26657e8349d58ce373c24d3058cdf31da1bb1ec96fee7d5e7dbdb9e31"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneUpright-rest-4x.png",
+      "window": "phoneUpright",
+      "width": 4244,
+      "height": 388,
+      "pxPerL": 96.44169222903548,
+      "zoom": 4,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "2abe52e0391a2ef425fd0f5852f970f238878c993f6db3ac16a72e693af15783"
+    },
+    {
+      "file": "out/work/bodies/level-phoneSideways-off.png",
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 74,
+      "boars": 58,
+      "boarsInView": 58,
+      "standIns": 25,
+      "pxPerL": 96.44169222903547,
+      "painter": "off",
+      "parts": 678,
+      "pictures": 0,
+      "boarsPainted": 0,
+      "sha256": "39352bc15c2a0647de484b19d8879e5db6157dc88f66942b61451407ac06bdc6"
+    },
+    {
+      "file": "out/work/bodies/level-phoneSideways-on.png",
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 74,
+      "boars": 58,
+      "boarsInView": 58,
+      "standIns": 25,
+      "pxPerL": 96.44169222903547,
+      "painter": "on",
+      "parts": 388,
+      "pictures": 174,
+      "boarsPainted": 58,
+      "sha256": "76929b4d4c9ee705ba57e9d40193b6c16d8579f45dde40037350d2fd0e66fbb6"
+    },
+    {
+      "file": "out/work/bodies/level-phoneSideways-hook.png",
+      "window": "phoneSideways",
+      "width": 2556,
+      "height": 1179,
+      "seed": 20261202,
+      "clockS": 90,
+      "tick": 5400,
+      "bodies": 74,
+      "boars": 58,
+      "boarsInView": 58,
+      "standIns": 25,
+      "pxPerL": 96.44169222903547,
+      "painter": "hook",
+      "parts": 388,
+      "pictures": 174,
+      "boarsPainted": 58,
+      "sha256": "8ab2c82256d63b2943f4da749dad0d9f92964589bb7ef1e4aefe55252afa769e"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-hook-1x.png",
+      "window": "phoneSideways",
+      "width": 955,
+      "height": 97,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "e9873031908e16f1b429c39a49ddfc9f83ea945fb2aa86ede07f1c4a5e84c6b7"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-hook-4x.png",
+      "window": "phoneSideways",
+      "width": 3820,
+      "height": 388,
+      "pxPerL": 96.44169222903547,
+      "zoom": 4,
+      "strip": "hook",
+      "moments": [
+        {
+          "hook": 8.4
+        },
+        {
+          "hook": 25.200000000000003
+        },
+        {
+          "hook": 37.8
+        },
+        {
+          "hook": 43
+        },
+        {
+          "hook": 45
+        },
+        {
+          "hook": 47
+        },
+        {
+          "hook": 51.333333333333336
+        },
+        {
+          "hook": 58
+        },
+        {
+          "hook": 64.66666666666667
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-1",
+        "body-la1-boar-raider/windup-2",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-2",
+        "body-la1-boar-raider/strike-3",
+        "body-la1-boar-raider/recovery-1",
+        "body-la1-boar-raider/recovery-2",
+        "body-la1-boar-raider/recovery-3"
+      ],
+      "sha256": "bf4ca1f1f1789400e1daeff1d4422e10ca5e9193d473378fd0c936cd87a8b9d6"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-snap-1x.png",
+      "window": "phoneSideways",
+      "width": 425,
+      "height": 97,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "fe610e1d2f0007fbb498956b6c5a9ca96f678ea8c7b4a7affe44f0f1dd3557b9"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-snap-4x.png",
+      "window": "phoneSideways",
+      "width": 1700,
+      "height": 388,
+      "pxPerL": 96.44169222903547,
+      "zoom": 4,
+      "strip": "snap",
+      "moments": [
+        {
+          "hook": 40
+        },
+        {
+          "hook": 41
+        },
+        {
+          "hook": 42
+        },
+        {
+          "hook": 43
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/windup-3",
+        "body-la1-boar-raider/strike-1",
+        "body-la1-boar-raider/strike-1"
+      ],
+      "sha256": "4e9b5e9f200065d4ca228d6b78a90133db91e74f91134f0151f89f3f9e60b9a3"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-walk-1x.png",
+      "window": "phoneSideways",
+      "width": 425,
+      "height": 97,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "5da93badf7db294d3c6c82f19549956ad34f8355a8d5bb2f17a7bad2b4082c73"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-walk-4x.png",
+      "window": "phoneSideways",
+      "width": 1700,
+      "height": 388,
+      "pxPerL": 96.44169222903547,
+      "zoom": 4,
+      "strip": "walk",
+      "moments": [
+        {
+          "walk": 3.75
+        },
+        {
+          "walk": 11.25
+        },
+        {
+          "walk": 18.75
+        },
+        {
+          "walk": 26.25
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/move-1",
+        "body-la1-boar-raider/move-2",
+        "body-la1-boar-raider/move-3",
+        "body-la1-boar-raider/move-4"
+      ],
+      "sha256": "4f513bd2376bed26566c9dd795774379b936ca84dc3300912c793c7190e52f89"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-rest-1x.png",
+      "window": "phoneSideways",
+      "width": 1061,
+      "height": 97,
+      "pxPerL": 96.44169222903547,
+      "zoom": 1,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "59e5f3f26657e8349d58ce373c24d3058cdf31da1bb1ec96fee7d5e7dbdb9e31"
+    },
+    {
+      "file": "out/work/bodies/strip-phoneSideways-rest-4x.png",
+      "window": "phoneSideways",
+      "width": 4244,
+      "height": 388,
+      "pxPerL": 96.44169222903547,
+      "zoom": 4,
+      "strip": "rest",
+      "moments": [
+        {
+          "idle": 10
+        },
+        {
+          "idle": 30
+        },
+        {
+          "arrival": 4
+        },
+        {
+          "arrival": 12
+        },
+        {
+          "arrival": 20
+        },
+        {
+          "hit": 0
+        },
+        {
+          "hit": 6
+        },
+        {
+          "death": 3
+        },
+        {
+          "death": 9
+        },
+        {
+          "death": 12.6
+        }
+      ],
+      "frames": [
+        "body-la1-boar-raider/idle-1",
+        "body-la1-boar-raider/idle-2",
+        "body-la1-boar-raider/arrival-1",
+        "body-la1-boar-raider/arrival-2",
+        "body-la1-boar-raider/arrival-3",
+        "body-la1-boar-raider/hit-1",
+        "body-la1-boar-raider/hit-2",
+        "body-la1-boar-raider/death-1",
+        "body-la1-boar-raider/death-2",
+        "body-la1-boar-raider/death-3"
+      ],
+      "sha256": "2abe52e0391a2ef425fd0f5852f970f238878c993f6db3ac16a72e693af15783"
+    }
+  ]
+}

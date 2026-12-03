@@ -1,0 +1,113 @@
+{
+ "note": "MADE BY src/world/bodies/plan-lines.mjs from game-plan/. Never edit by hand.",
+ "values": {
+  "tell_keys_min": {
+   "value": 3,
+   "unit": "keys",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 46
+  },
+  "tell_key_every_s": {
+   "value": 0.35,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 46
+  },
+  "tell_last_key_share": {
+   "value": 0.8,
+   "unit": "share",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 47
+  },
+  "hold_still_max_s": {
+   "value": 0.25,
+   "unit": "s",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 70
+  },
+  "hold_shift_min_px": {
+   "value": 1,
+   "unit": "px",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 70
+  },
+  "edge_dark_rgb": {
+   "value": "#141516",
+   "unit": "rgb",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
+  },
+  "edge_dark_L": {
+   "value": 0.0207,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
+  },
+  "edge_dark_inside_L": {
+   "value": 0.0104,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
+  },
+  "edge_dark_outside_max_L": {
+   "value": 0.0104,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
+  },
+  "edge_contour_alpha_pct": {
+   "value": 50,
+   "unit": "%",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
+  },
+  "edge_ivory_rgb": {
+   "value": "#E7E6E1",
+   "unit": "rgb",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 215
+  },
+  "edge_ivory_L": {
+   "value": 0.0104,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 215
+  },
+  "contact_shadow_rgb": {
+   "value": "#101112",
+   "unit": "rgb",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 216
+  },
+  "contact_shadow_w_L": {
+   "value": 0.75,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 216
+  },
+  "contact_shadow_h_L": {
+   "value": 0.24,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 216
+  },
+  "contact_shadow_alpha_pct": {
+   "value": 35,
+   "unit": "%",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 216
+  },
+  "contact_shadow_feather_L": {
+   "value": 0.052,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 216
+  },
+  "enemy_contact_shadow_w_L": {
+   "value": 0.75,
+   "unit": "L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 222
+  }
+ }
+}
