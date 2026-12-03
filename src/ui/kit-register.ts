@@ -42,6 +42,8 @@ export interface KitPart {
   fixed?: boolean;
   /** A bar track's groove, or an art well's floor: px in from the left, the top, the right and the bottom of the picture (research/round7/compose/SCHEMA.md l.545). */
   well?: [number, number, number, number];
+  /** The state the picture is already painted in (the slicing record's `painted_as`: a dead plate): that state's filter is not laid on it a second time. */
+  painted_as?: string;
   /** THE MARK of the pack (the sheets' pack writes the same): the original the picture was made from, or 'code'. */
   from?: string;
   made?: string;
@@ -112,6 +114,7 @@ function faultOf(row: unknown): string | null {
   }
   if (row.kind === 'plate' && !isPair(row.caps)) return 'is a plate with no caps';
   if (row.states !== undefined && !(isObject(row.states) && Object.values(row.states).every((s) => typeof s === 'string'))) return 'gives states that are no names';
+  if (row.painted_as !== undefined && typeof row.painted_as !== 'string') return 'is painted as a state that is no name';
   return null;
 }
 

@@ -10,10 +10,18 @@
 // BY CODE: a part the slicing record draws by code and the register carries under `by_code` (a bar's fill, the
 // spent tool's dashed plate) is drawn here from the record's own numbers, where the register has no picture of
 // that name; the sums are kit-register.ts `rampBands` and `dashesOf`, the compose tool's own.
-import { Assets, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture } from 'pixi.js';
+// THE STATES OF THE STYLES: a part drawn by its own picture in a state the register names no other picture for
+// takes the state's look from src/data/ui/styles.json (src/ui/state-look.ts): its filter as one colour matrix
+// on the part and its floor, its glow as soft copies of the part's shape under it. A part painted dead takes no
+// filter a second time.
+// BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
+// icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
+import { Assets, BlurFilter, ColorMatrixFilter, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { parsePaint, type Composed, type Item } from './compose';
-import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { PAINTED_DEAD, parsePaint, type Composed, type Item } from './compose';
+import { iconStrokes } from './icon-strokes';
+import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { glowMatrix, stateLook, type Look } from './state-look';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -147,10 +155,14 @@ export class ScreenPainter {
       if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) this.root.addChild(one);
     };
-    for (const item of items) {
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i]!;
       if (item.kind === 'text') { add(item, [this.word(item)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
+      // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
+      const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
+      if (stroked !== null) { add(item, [stroked]); i += 1; continue; }
       if (item.clip !== undefined) {
         const own = new Graphics();
         shape(own, item);
@@ -174,25 +186,70 @@ export class ScreenPainter {
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
-    let part: Container;
-    if (laid.kind === 'slices') {
-      made.push(...this.floor(item, piece));
-      const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
-      slices.width = laid.width;
-      slices.height = laid.height;
-      slices.scale.set(laid.scale);
-      part = slices;
-    } else {
-      const whole = new Sprite(texture);
-      whole.width = laid.width;
-      whole.height = laid.height;
-      part = whole;
+    // The part's picture in its place; a glow is a second one of it.
+    const picture = (): Container => {
+      let part: Container;
+      if (laid.kind === 'slices') {
+        const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
+        slices.width = laid.width;
+        slices.height = laid.height;
+        slices.scale.set(laid.scale);
+        part = slices;
+      } else {
+        const whole = new Sprite(texture);
+        whole.width = laid.width;
+        whole.height = laid.height;
+        part = whole;
+      }
+      part.label = laid.part;
+      part.position.set(laid.x, laid.y);
+      part.alpha = item.alpha;
+      return part;
+    };
+    if (laid.kind === 'slices') made.push(...this.floor(item, piece));
+    made.push(picture());
+    const look = this.look(piece, laid.part);
+    return look === null || piece === undefined ? made : this.inState(look, made, picture, piece);
+  }
+
+  /**
+   * The look the styles give the part's state, or null: no state, a state the register draws by another
+   * picture (`drawn` is then that picture's name), a part painted dead in that state (the register's
+   * `painted_as`, or compose.ts PAINTED_DEAD: the dead plates), a state that changes no picture.
+   */
+  private look(piece: Piece | undefined, drawn: string): Look | null {
+    if (piece === undefined || piece.state === undefined || drawn !== piece.part) return null;
+    if (PAINTED_DEAD.includes(piece.part) || rowOf(this.kit.register, piece)?.row.painted_as === piece.state) return null;
+    return stateLook(piece.state);
+  }
+
+  /**
+   * A part in a state of the styles: the glows first, the widest lowest (each a copy of the part's picture in the
+   * glow's colour, blurred; the styles' px are units of the layout), then the part and its floor in one holder
+   * that carries the state's colour matrix. STATED, not measured against the compose tool's page: CSS lays each
+   * `drop-shadow` on the picture with the shadows before it, and blurs by a Gaussian of half the blur; here each
+   * glow is a copy of the part alone, blurred by the canvas's own blur at the blur's length.
+   */
+  private inState(look: Look, made: Container[], picture: () => Container, piece: Piece): Container[] {
+    const unit = piece.unit ?? piece.pt;
+    const out: Container[] = [];
+    for (const glow of [...look.glows].reverse()) {
+      const under = picture();
+      under.label = `${under.label}:glow`;
+      under.position.set(under.x + glow.dx * unit, under.y + glow.dy * unit);
+      const colour = new ColorMatrixFilter();
+      colour.matrix = glowMatrix(glow) as ColorMatrix;
+      under.filters = glow.blur > 0 ? [colour, new BlurFilter({ strength: glow.blur * unit })] : [colour];
+      out.push(under);
     }
-    part.label = laid.part;
-    part.position.set(laid.x, laid.y);
-    part.alpha = item.alpha;
-    made.push(part);
-    return made;
+    if (look.matrix === null) return [...out, ...made];
+    const holder = new Container();
+    holder.label = `${piece.part}:${piece.state}`;
+    for (const one of made) holder.addChild(one);
+    const colour = new ColorMatrixFilter();
+    colour.matrix = look.matrix as ColorMatrix;
+    holder.filters = [colour];
+    return [...out, holder];
   }
 
   /**
@@ -226,6 +283,28 @@ export class ScreenPainter {
     }
     g.stroke({ color: stroke.color, alpha: item.alpha, width: dashes.line, cap: 'butt' });
     return [g];
+  }
+
+  /**
+   * An icon the record draws by strokes, or null: any other part, an icon with no glyph of strokes, or no
+   * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
+   * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
+   * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
+   */
+  private stroked(item: Item, next: Item | undefined): Graphics | null {
+    const piece = pieceOf(item);
+    if (piece === undefined || next === undefined || next.kind !== 'ring' || next.stroke === null) return null;
+    if (next.rect.x !== item.rect.x || next.rect.y !== item.rect.y || next.rect.width !== item.rect.width || next.rect.height !== item.rect.height) return null;
+    const strokes = iconStrokes(piece.part, item.rect);
+    if (strokes === null) return null;
+    const g = new Graphics();
+    g.label = piece.part;
+    for (const stroke of strokes) {
+      stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
+      // The compose tool's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
+      g.stroke({ color: next.stroke.color, alpha: next.stroke.alpha * next.alpha, width: stroke.width, cap: 'round', join: 'round' });
+    }
+    return g;
   }
 
   /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
