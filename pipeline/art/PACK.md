@@ -22,6 +22,8 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
 | `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/`: on the sheets' own page and in the real level (`--seed`, `--at` seconds) |
 | `node pipeline/art/measure.mjs` | the measure of the texture format, below |
+| `node src/world/sheets/dev/painted.mjs --what "<piece>"` | the pair of a painted piece: one tick of the real level at the wide window, with the stand-ins and with the packs of `public/assets/` entered, and the place where they differ at 400 percent |
+| `node src/world/sheets/dev/mip.mjs` | the measure of mipmaps on a moving body, below |
 
 The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTURE.md l.129 and l.142 give `pack` to the reviewers' pack). The file stays `pipeline/art/pack.mjs`.
 
@@ -183,6 +185,37 @@ RULING (mine, the order of Q1 gives it to the measure):
 
 UNKNOWN: the load time on a phone and on a graphics card (measured here in software only). UNKNOWN: the bytes of a whole land (no painted sheet exists yet).
 
+## PAINTED 1: the Boar Raider through the whole path
+
+MEASURED on the joined rev (bodies' 6432500b merged): `npm run art` packs `assets-src/body-la1-boar-raider/` (69 frames, each with its `from`) into `public/assets/la1/la1-0.webp`, 512x500, 190,858 bytes, 1,024,000 bytes of picture memory, and `assets-src/body-common/` (made by code) into `public/assets/common/common-0.webp`, 128x32, 632 bytes. `la1/pack.json` holds 8 originals by path and sha256. `npm run art -- --check`: 2 parts, 2 packs, 2 sheets, 70 frames, whole, exit 0.
+
+`node src/world/sheets/dev/painted.mjs --what "Boar Raider"` (facts in `proof/boar-raider-pair.json`): the real level at the wide window, seed 20261202, tick 1800 (30.00 s of the rules' clock), 27 bodies, all of the look `enemy_la1_boar_raider`. The page calls the bodies' `installBodies()` once and `enter` for `common` and `la1` from `/assets/`, as the game will.
+
+| Picture | File | Bytes | Parts | Of them pictures |
+| --- | --- | --- | --- | --- |
+| the stand-ins | `proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png` | 99,516 | 294 | 0 |
+| painted | `proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png` | 186,741 | 169 | 75 |
+| both at 400 percent | `proof/Dusk Knight - Boar Raider stand-in and painted at 400 percent - 1928x1080.jpg` | | | |
+
+The numbers are of this rev's rules (main d3960359 merged; the same seed gave 25 bodies before that merge, and the stills were taken again).
+
+My look: every body of the tick is painted, with its shadow under its feet and its light rim; none is cut, none has a box or a seam around it, and each stands on the place its stand-in stood. A body is 44 pixels tall at the wide window (0.55 L), so the face is a few pixels; that is the plan's size for this class, not the pack's. The knight, the coin and the floor are still stand-ins: no painter is named for them.
+
+## The measure of mipmaps
+
+`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the Boar Raider's packs entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; the sheet of 512x500 stood with 1 level and with 10). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
+
+| Zoom of the rules' camera | Pixels of the sheet a screen pixel | Mipmaps | Edge | Flicker |
+| --- | --- | --- | --- | --- |
+| 1 | 1.23 | off | 1,252,076 | 0.168% |
+| 1 | 1.23 | on | 1,017,952 | 0.126% |
+| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 1,045,979 | 0.364% |
+| 1.25 | 1.54 | on | 691,062 | 0.363% |
+
+RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1 and 34% at the widest zoom, and the flicker they take away is 0.04 and 0.001 of a percent, on a swing that is already under 0.4%. My look at the sheet `proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg` (off left, on right): off, the dark rim, the tusks and the shield's ring read; on, the body goes soft at zoom 1 and muddy at the widest zoom, the face is lost. No shimmer shows in either. The loader keeps `mipmaps` as an option of `enter` for this measure alone.
+
+STILL UNKNOWN: the load time on a phone and on a graphics card. No machine here can answer it: the cloud machines draw in software (kit/shared/PERPLEXITY-FACTS.md, as `tools/browser.mjs` says), so the times of the format's measure are software times.
+
 ## PICKS
 
 | Pick | Rests on |
@@ -193,7 +226,7 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 | The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |
 | 4 px of border around a frame, filled with the frame's own edge | research/motion-test/tools/pack_atlas.py l.25, l.76 |
 | Alpha cleaned 12..236 by default | slice.py l.22; MEASURED on my one test take: 241 pixels at 255 of 224,683 not clear |
-| No mipmaps, linear filtering | a frame is never shown under 0.65 of its pixels (80 / 98.53 / 1.25, the wide window at the boss's zoom); mipmaps add a third to picture memory (game-plan/STORES.md l.175). UNKNOWN: shimmer of a moving body at 0.65, not measured; one word in `src/world/sheets/load.ts` turns them on. |
+| No mipmaps, linear filtering | MEASURED, The measure of mipmaps above: with mipmaps a body loses 19% to 34% of its edges and gains nothing that shows; mipmaps also add a third to picture memory (game-plan/STORES.md l.175). |
 | Frames are trimmed, with no `Texture.trim`; the anchor may lie outside 0..1 | the scene builder's ruling 1 on SEAM SHAPE dca88c53 |
 | A pack's painters stand in the register only while its textures stand | the scene builder's rulings 6 and 8 |
 | `npm run art` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
@@ -220,11 +253,11 @@ In the REAL level, through the seam (SEAM 9a597e20: the scene asks `lookFor` for
 
 | Window | Still | Bytes | Bodies in the run | Parts drawn | Of them pictures | Painters asked |
 | --- | --- | --- | --- | --- | --- | --- |
-| wide | `proof/Dusk Knight - test sheet in the level - 1920x1080.png` | 157,301 | 25 | 182 | 126 | 23 |
-| iPad | `proof/Dusk Knight - test sheet in the level - 2048x1536.png` | 413,329 | 28 | 172 | 113 | 26 |
-| upright phone | `proof/Dusk Knight - test sheet in the level - 1179x2556.png` | 413,949 | 24 | 182 | 121 | 24 |
-| sideways phone | `proof/Dusk Knight - test sheet in the level - 2556x1179.png` | 413,590 | 29 | 199 | 133 | 29 |
+| wide | `proof/Dusk Knight - test sheet in the level - 1920x1080.png` | 260,568 | 27 | 219 | 129 | 26 |
+| iPad | `proof/Dusk Knight - test sheet in the level - 2048x1536.png` | 419,375 | 27 | 201 | 113 | 26 |
+| upright phone | `proof/Dusk Knight - test sheet in the level - 1179x2556.png` | 420,284 | 27 | 204 | 123 | 26 |
+| sideways phone | `proof/Dusk Knight - test sheet in the level - 2556x1179.png` | 412,535 | 27 | 217 | 130 | 26 |
 
-MEASURED in each window: before `enter` 0 pictures and no painter asked; after `leave` 0 pictures and no painter asked; no address outside the page's own server was asked for. The run's bodies differ by window because the view differs (the rules place by the view).
+MEASURED in each window: before `enter` 0 pictures and no painter asked; after `leave` 0 pictures and no painter asked; no address outside the page's own server was asked for. Taken again on this rev's rules (main d3960359 merged), as the Boar Raider's pair was.
 
 In each still, from the top: the disc at six classes' radii with the rules' round as a white edge; the manifest's look by the plain painter, eight things a frame apart, the right four mirrored; the same look at the six radii; posts on their feet with the rules' round, every second one mirrored.

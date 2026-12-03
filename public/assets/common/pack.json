@@ -1,0 +1,41 @@
+{
+ "pack": "common",
+ "packer": 1,
+ "format": "webp",
+ "pxPerL": 98.534446,
+ "sheets": [
+  {
+   "file": "common-0.webp",
+   "width": 128,
+   "height": 32,
+   "bytes": 632,
+   "sha256": "17a775bb3d8e0f72da91ee4d795c9a95ccaa61bbc5d9ab1feccfc39985d57e10"
+  }
+ ],
+ "parts": {
+  "body-common": {
+   "sizeL": 0.75,
+   "pxPerL": 98.534446
+  }
+ },
+ "frames": {
+  "body-common/shadow": {
+   "sheet": 0,
+   "x": 4,
+   "y": 4,
+   "w": 74,
+   "h": 24,
+   "wL": 0.75,
+   "hL": 0.240625,
+   "ax": 0.5,
+   "ay": 0.5
+  }
+ },
+ "looks": [],
+ "sources": {
+  "assets-src/body-common/part.json": "837cbec6d23d4569ee8cfe55b23c7228deb676a64157b54d0e7ff9b7ff43bbd3",
+  "assets-src/body-common/shadow.png": "916cef47a2d60f84927cbb8db6451b2adb2b2f31471af75bbac53c69a44c194e"
+ },
+ "originals": {},
+ "memoryBytes": 16384
+}

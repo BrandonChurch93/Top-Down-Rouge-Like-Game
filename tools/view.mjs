@@ -19,6 +19,9 @@
 //   --keep-frames              keep the clip's pictures beside it
 //   --gpu                      draw on the graphics card, not in software
 //   npm run view -- --unit <id> [...]                     the unit's views (units.<id>.views): tools/views.mjs
+//   npm run view -- --list                                the judged list (kit/07-QUALITY-BAR.md l.99 on): a row
+//                              a view of every unit, from units.<id>.views, with what it shows, its seed, level,
+//                              second, window and replay, or who it waits on; kept in <out>/judged-list.md
 //
 // <file> is a path from the repo's root or a name under replays/. The files are named
 // <replay>-s<step>-<window>.png and <replay>-s<step>-<window>-<seconds>s.mp4; the record is <out>/view.json.
@@ -32,11 +35,13 @@
 // judged view to its window): a still of R6 is written in any window with that word; a judged view is not.
 //
 // The exit code is 0 only when every file asked for was written.
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { basename, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { windowNames, windowsAsked } from './lib/game-page.mjs';
-import { isCommitted, CONFIG } from './lib/views-read.mjs';
+import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
+import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
 import { isRefusal, openRules, readReplay } from './lib/replay-run.mjs';
 import { encoderFound, headlessHashes, main as unitViews, writeWindow } from './views.mjs';
 
@@ -95,7 +100,52 @@ const seconds = (n) => `${n.toFixed(2)} s`;
 /** How the page's state was held against the replay, in words. */
 const proofWords = (r) => (r.stateEqual === 'headless' ? `state ${r.stateHash} equal to the rules played headless to that step` : `${r.checkpointsMet} checkpoints met`);
 
+/**
+ * The judged list, printed: the table of tools/lib/judged-list.mjs from the config as it stands, each replay
+ * held against the rules of this tree (a replay of another data set is named as outgrown) and against git (a
+ * view's replay is a committed one). Exit 0 when no view names a replay that is missing, outgrown or not
+ * committed; a view that is not set yet is no fault of the command and is counted.
+ */
+export async function list(a) {
+  const cfg = readJson(CONFIG);
+  const out = typeof a.out === 'string' ? a.out : OUT;
+  let rules = null;
+  const said = new Map();
+  let made;
+  try {
+    // The rules are opened only when a view names a replay: an empty list needs none.
+    const first = judgedRows(cfg, { windows: configWindows(cfg), files: committedReplayFiles() });
+    if (first.rows.some((r) => r.replay !== null)) rules = await openRules();
+    const refused = (found) => {
+      if (!said.has(found.path)) {
+        let why = null;
+        try {
+          rules.sim.refuseReplay(found.replay, rules.data);
+          if (isCommitted(found.path) === false) why = 'the file is not committed as it stands';
+        } catch (e) {
+          why = isRefusal(e) ? `${e.name}: ${e.message}` : e.message;
+        }
+        said.set(found.path, why);
+      }
+      return said.get(found.path);
+    };
+    made = rules === null ? first : judgedRows(cfg, { windows: configWindows(cfg), files: committedReplayFiles(), refused });
+  } finally {
+    if (rules !== null) await rules.close();
+  }
+  const text = judgedText(made, cfg);
+  process.stdout.write(text);
+  mkdirSync(at(out), { recursive: true });
+  writeFileSync(at(out, 'judged-list.md'), text);
+  writeJson(`${out}/judged-list.json`, record({ made: mt(), config: CONFIG, views: made.views, set: made.set, units: made.units, unitsWhole: made.unitsWhole, waiting: made.waiting, rows: made.rows }));
+  const faults = made.rows.filter((r) => !r.set && r.seed !== null);
+  for (const r of faults) console.error(`view: FAIL  ${r.unit} ${r.viewWord}: ${r.state}`);
+  console.error(`view: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${countLine(made)} Kept: ${out}/judged-list.md`);
+  return faults.length === 0 ? 0 : 1;
+}
+
 export async function main(a = args()) {
+  if (a.list !== undefined) return list(a);
   if (a.unit !== undefined) {
     if (typeof a.unit !== 'string') throw new Error('--unit takes a unit\'s id.');
     return unitViews({ ...a, _: [a.unit] });
