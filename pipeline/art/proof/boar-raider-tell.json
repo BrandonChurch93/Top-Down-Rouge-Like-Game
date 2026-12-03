@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "6e04da7184b72484b7df03c76d7ec11c4fdda54a",
-  "head": "6e04da7184b72484b7df03c76d7ec11c4fdda54a",
+  "tree": "19fb0f40aeb795393c2159cbe67599713499567d",
+  "head": "19fb0f40aeb795393c2159cbe67599713499567d",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -90,8 +90,8 @@
     ]
   },
   "file": "pipeline/art/proof/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 156 - 1920x1080.png",
-  "bytes": 5135339,
-  "sha256": "64a30d587245291deed343a8acd2cb5a4f0844ce13cc129e025df2d51659100a",
+  "bytes": 5135317,
+  "sha256": "f7ab3ae51669d7264f6246aeb1751d0dce3219c0905924765b83974488b151e0",
   "outside": 0,
   "errors": []
 }
