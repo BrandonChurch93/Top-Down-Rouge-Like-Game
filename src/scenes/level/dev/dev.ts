@@ -66,7 +66,7 @@ function startRun(row: string, seed: number): { view: { w: number; h: number } }
  * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
  * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
  */
-function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): Record<string, number | string | boolean> {
+function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush', seconds: number): Record<string, number | string | boolean> {
   if (!run) throw new Error('No run is started: call sceneDev.startRun first');
   const sim = run;
   const hz = settingNumber('sim_step_hz');
@@ -76,6 +76,13 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): 
   let helpersAt = -1;
   const until = (state: State): boolean => {
     if (stop === 'clock') return state.clock.tick >= seconds * hz;
+    if (stop === 'eventRing' || stop === 'ambush') {
+      // The ground mark of an event of the director (a hazard that deals nothing, own.event its word), in its
+      // tell, `seconds` before it ends. The dev page reads the director's word for the event.
+      const word = stop === 'eventRing' ? 'ring' : 'ambush';
+      const mark = state.hazards.find((h) => h.raw === 0 && h.phase === 'tell' && h.own['event'] === word);
+      return mark !== undefined && state.clock.tick >= mark.liveAt - seconds * hz;
+    }
     if (stop === 'rally') {
       // The boss's call (the Giant's Warcry Rally): its tell on the ground, `seconds` before it strikes, when
       // the entry marks stand on the ring wall. The dev page reads the boss module's word for its attack.
@@ -96,7 +103,8 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): 
   const st = sim.state;
   return {
     end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, enemies: st.enemies.length, hazards: st.hazards.length,
-    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length, hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
+    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
+    helperRadius: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.radius ?? 0, helperBody: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.body ?? '', hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
     ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
   };
 }

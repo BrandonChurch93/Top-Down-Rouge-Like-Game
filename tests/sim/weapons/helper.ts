@@ -24,6 +24,13 @@ export interface WeaponFixture extends Fixture {
 export function testEnemies(hits: Landed[]): EnemiesModule {
   return {
     ...stubEnemies,
+    // As the real boss module puts its bodies on the field (src/sim/boss/index.ts, spawnBoss): a giant and a
+    // boss are the boss module's own (owner 'boss'), which is how the weapons know a body counted by steps.
+    spawn(state, ctx, request) {
+      const e = stubEnemies.spawn(state, ctx, request);
+      if (request.form === 'giant' || request.form === 'boss') e.owner = 'boss';
+      return e;
+    },
     damage(state, _ctx, hit) {
       hits.push({ ...hit, tick: state.clock.tick });
       const e = state.enemies.find((b) => b.id === hit.enemyId);

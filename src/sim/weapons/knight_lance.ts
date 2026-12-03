@@ -46,7 +46,7 @@ function tick(f: Fire): void {
   }
   const startAt = ownNumber(f.own, 'startAt', -1);
   if (startAt < 0) return;
-  // PICK (WPN l.126): the couched thrust's own times (0.08 s, 0.23 s, 0.40 s) are written only in the prose
+  // PICK (WPN l.125): the couched thrust's own times (0.08 s, 0.23 s, 0.40 s) are written only in the prose
   // of the timing table; both attacks take the three settings of the lance (wind-up, hit span, end).
   const scale = animScale(periodS(f, cooldown), num('w_lance_anim_s'));
   const windup = num('w_lance_windup_s');
@@ -66,7 +66,7 @@ function tick(f: Fire): void {
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));
   if (couched) {
-    // PICK (WPN l.208): "past 4.5 L" is written in prose; the far part starts at the last rank's couched reach,
+    // PICK (WPN l.209): "past 4.5 L" is written in prose; the far part starts at the last rank's couched reach,
     // which is that length (w_lance_couch_length_L).
     const near = nums('w_lance_couch_length_L').at(-1)!;
     for (const e of inLane) {
