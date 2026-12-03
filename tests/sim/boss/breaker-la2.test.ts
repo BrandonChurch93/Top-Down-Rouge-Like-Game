@@ -95,6 +95,9 @@ describe('Crossed Graft: the seam (LA2-blackwood-weald.md l.32)', () => {
     expect(g.until - g.from).toBe(f.ctx.ticks(fillS(f, true)));
     expect(g.from).toBe(f.state.clock.tick);
     expect(own(f).until).toBe(g.until);
+    // What it shows (the contract's B11, E15): the signature's own word for its beat, over the fill.
+    expect(f.state.boss!.pose).toBe('graft');
+    expect(bossBody(f).act).toMatchObject({ state: 'move', since: g.from, until: g.until, card: '' });
   });
 
   it('is no danger and no wall: no mark of the fight is made, the Sentinel stands closed, and with no crossing the loop goes on to its opening as the fill ends', () => {
@@ -193,6 +196,7 @@ describe('Crossed Graft: the crossings (l.33, l.34)', () => {
     until(f, () => own(f).phase === 'earned', 'the hold');
     expect(own(f).sign).toBe(crossedGraft().name);
     expect(f.state.boss!.open).toBe(true);
+    expect(f.state.boss!.pose).toBe('graftSplit');
     expect(f.state.boss!.openUntil).toBe(f.state.clock.tick + f.ctx.ticks(n('sentinel.graft.open_s')));
     expect(hit(f, HIT).dealt).toBeCloseTo(HIT * (1 + n('open_bonus_boss')));
     expect(graftOwn(f.state.boss!).shown).toBe(false);

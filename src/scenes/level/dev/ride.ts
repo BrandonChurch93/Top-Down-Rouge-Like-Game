@@ -4,7 +4,7 @@
 // the ground when the way is clear, picks a card from every hand and opens every chest.
 // Every number here is the dev rider's own way of riding, not a number of the game.
 import { STEER_GRID } from '../../../sim/index';
-import type { InputBody, Sim, SimEvent, State } from '../../../sim/index';
+import type { AnyShape, InputBody, Sim, SimEvent, State } from '../../../sim/index';
 
 /** The rider's round: seconds for one turn of his idle heading. */
 const ROUND_S = 9;
@@ -14,15 +14,11 @@ const TAKE_SHARE = 0.45;
 /** The weights of his three wishes: away from danger, toward a thing to take, along his round. */
 const WEIGHT = { away: 3, take: 0.5, round: 0.35, ring: 2 } as const;
 
-function shapeCentre(shape: State['hazards'][number]['shape']): { x: number; y: number; r: number } {
+function shapeCentre(shape: AnyShape): { x: number; y: number; r: number } {
   if (shape.kind === 'capsule') return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2, r: shape.r };
   if (shape.kind === 'circle') return { x: shape.x, y: shape.y, r: shape.r };
-  if ('rOuter' in shape) return { x: shape.x, y: shape.y, r: shape.rOuter };
-  // A shape the contract's next cut adds (a box: x, y the middle; hx, hy the half length; w the half width):
-  // its middle and its far corner. Read by its words until the cut is on main (the contract agent's mail of
-  // Dec 3, 2026, 3:26 AM MT), so that this file holds before the cut and after it.
-  const box = shape as { x: number; y: number; hx?: number; hy?: number; w?: number };
-  return { x: box.x, y: box.y, r: Math.hypot(Math.hypot(box.hx ?? 0, box.hy ?? 0), box.w ?? 0) };
+  if (shape.kind === 'box') return { x: shape.x, y: shape.y, r: Math.hypot(Math.hypot(shape.hx, shape.hy), shape.w) };
+  return { x: shape.x, y: shape.y, r: shape.rOuter };
 }
 
 /** The inputs of one step. `hz` is the rules' steps a second. */

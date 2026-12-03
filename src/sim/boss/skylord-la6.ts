@@ -33,8 +33,8 @@
 //   in a fallen block (skylord.ts, hit); the frame lays no such body yet, so no weapon reaches the slab.
 // - `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L` (l.106),
 //   `ember_wyrm.slab_break_hits` and `ember_wyrm.slab_vent_range_L` (l.107): numbers the card writes with no
-//   name, asked of the data agent on Dec 3, 2026 (laid for its DV16). While the data holds none of a name:
-//   no shard line is laid, the slab does not break, the smoke drops nobody.
+//   name. They wait no more: the data names them since its DV16 (main 4d7e88cd). A data set that holds none
+//   of a name: no shard line is laid, the slab does not break, the smoke drops nobody.
 import { kitCardDurationS } from '../../data/index';
 import type { BossFight, Json, Shape } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, toRingWall, unitOf } from './role';

@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { decodePng, sha256 } from './lib/png.mjs';
-import { colourOf, hexOf, lawOf, lineOf, paletteOf, screenOf } from './lib/mark-floor.mjs';
+import { colourOf, hexOf, lawOf, lineOf, noteOf, paletteOf, screenOf } from './lib/mark-floor.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -64,8 +64,8 @@ export function pairOf(root, marked, bare, asked = {}) {
  */
 export function checkOf(root, listPath = MARK_FLOOR.list) {
   const law = lawOf(readFileSync(join(root, MARK_FLOOR.plan), 'utf8'));
-  /** @type {{ list: string, plan: string, law: ReturnType<typeof lawOf>, built: boolean, screens: any[], owed: string[], faults: string[] }} */
-  const record = { list: listPath, plan: `${MARK_FLOOR.plan} l.${law.line}`, law, built: existsSync(resolve(root, listPath)), screens: [], owed: [], faults: [] };
+  /** @type {{ list: string, plan: string, law: ReturnType<typeof lawOf>, note: string, built: boolean, screens: any[], owed: string[], faults: string[] }} */
+  const record = { list: listPath, plan: `${MARK_FLOOR.plan} l.${law.line}`, law, note: noteOf(law), built: existsSync(resolve(root, listPath)), screens: [], owed: [], faults: [] };
   if (!record.built) { record.faults.push(`there is no list ${listPath}`); return record; }
   let list;
   try { list = JSON.parse(readFileSync(resolve(root, listPath), 'utf8')); } catch (e) { record.faults.push(`${listPath} cannot be read (${e.message})`); return record; }
@@ -108,6 +108,7 @@ function main(argv) {
     mkdirSync(dirname(join(ROOT, MARK_FLOOR.record)), { recursive: true });
     writeFileSync(join(ROOT, MARK_FLOOR.record), `${JSON.stringify(record, null, 2)}\n`);
     for (const s of record.screens) console.log(`mark-floor: ${s.line ?? `FAIL  ${s.land || 'a pair with no land'}: ${s.fault}`}`);
+    console.log(`mark-floor: ${record.note}`);
     const measured = record.screens.filter((s) => s.there);
     const owed = record.owed.length ? `; of the plan's lands (${record.plan}) not in the list: ${record.owed.join(', ')}` : '';
     console.log(`mark-floor: ${record.faults.length ? 'FAIL' : 'PASS'}  ${record.built ? `${record.screens.length} pairs of ${record.list}, ${measured.length} measured, ${measured.filter((s) => s.passed).length} passed` : record.faults[0]}${owed}; ${record.faults.length} ${record.faults.length === 1 ? 'fault' : 'faults'}; record: ${MARK_FLOOR.record}`);
@@ -119,6 +120,7 @@ function main(argv) {
   }
   const pair = pairOf(ROOT, argv[0], argv[1], { palette, edge });
   console.log(`mark-floor: ${lineOf(basename(argv[0]), pair.how.palette, pair.how.rim, pair.how.law, pair.result)}`);
+  console.log(`mark-floor: ${noteOf(pair.how.law)}`);
   return pair.result.passed ? 0 : 1;
 }
 

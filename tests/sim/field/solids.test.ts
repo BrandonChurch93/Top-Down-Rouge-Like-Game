@@ -88,7 +88,7 @@ function clearAbout(f: Fixture, pos: Vec, radius: number): number {
 }
 
 describe('where the solids stand', () => {
-  it('the map shape is the plan\'s: the first level is an Open Field, and a level that is not holds none', () => {
+  it('the map shape is the plan\'s: the first level is an Open Field; a Bridge has its own solids; a Walled Courtyard holds its pinned pillars and no solid of a cell', () => {
     expect(mapShape(fixture().state)).toBe(OPEN_FIELD);
     const shapes = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'))!;
     let open = 0;
@@ -108,12 +108,16 @@ describe('where the solids stand', () => {
         other += 1;
         expect(all.length).toBeGreaterThan(0);
       } else {
+        // The Walled Courtyard: the plan's pinned pillars, Small solids, and nothing else
+        // (BALANCE-feel.md l.305; ./pillars.test.ts). No solid of a cell stands there.
         other += 1;
-        expect(all).toEqual([]);
-        expect(solidsOf(f.state)).toEqual([]);
-        // No solid moves a place there; the walls alone hold it (./walls.test.ts).
-        const held = heldIn(wallsOf(f.state, f.ctx), SIDE, SIDE, BODY);
-        expect(freePlace(f.state, f.ctx, { x: SIDE, y: SIDE }, BODY)).toEqual({ x: held.x, y: held.y });
+        expect(all.length).toBe(settingNumber('courtyard_pillar_count'));
+        for (const s of all) expect(s).toEqual({ id: s.id, class: 'small', shape: { kind: 'circle', x: s.shape.x, y: s.shape.y, r: SMALL_R } });
+        expect(all.map((s) => s.id)).toEqual(all.map((_, i) => i));
+        // Far from every pillar no solid moves a place; the walls alone hold it (./walls.test.ts).
+        for (const s of all) expect(solidGap(s.shape, SIDE, 0, BODY)).toBeGreaterThan(GAP);
+        const held = heldIn(wallsOf(f.state, f.ctx), SIDE, 0, BODY);
+        expect(freePlace(f.state, f.ctx, { x: SIDE, y: 0 }, BODY)).toEqual({ x: held.x, y: held.y });
       }
     }
     expect(open).toBeGreaterThan(0);

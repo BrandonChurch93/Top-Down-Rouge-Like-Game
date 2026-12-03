@@ -7,9 +7,11 @@
 // hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form.
 import * as world from '../index';
 import type { WorldKind, WorldPainter } from '../../contracts/world';
-import { settingFlag, settingNumber } from '../../data/index';
+import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { greatswordCut } from './greatsword';
 import type { EffectSettings, FrameBook } from './steel';
-import { guardSpark, hitSpark, PART, steelDeath } from './steel';
+import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
+import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 
 /** The pack the effects' frames lie in (assets-src/fx-steel/part.json). */
 export const PACK = 'common';
@@ -23,9 +25,59 @@ export function paintedForL(): number {
   return settingNumber('enemy_fodder_body_radius_L');
 }
 
+/** The largest radius the pack keeps the pieces' pixels for: the setting part.json names as `upTo`. */
+export function packedUpToL(): number {
+  return settingNumber('enemy_elite_body_radius_L');
+}
+
 /** The two settings at their start, as the plan gives them (src/data/settings.json). */
 export function settingsAtStart(): EffectSettings {
   return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT };
+}
+
+/** The radius the Greatsword's pieces were bent for: the setting assets-src/fx-greatsword/part.json names. */
+export function swingPaintedForL(): number {
+  return settingNumber('w_greatsword_radius_L_evolved');
+}
+
+/** The arcs of the Greatsword the data names, each once, rising: the pieces are bent for these (cut.py reads the same two settings). */
+export function arcsOfTheData(): number[] {
+  return [...new Set([...settingNumbers('w_greatsword_arc_deg'), settingNumber('w_greatsword_arc_deg_evolved')])].sort((a, b) => a - b);
+}
+
+/**
+ * The spray at the end of a big body's death (the Giant Boar Raider's), for the big bodies' painter to call
+ * after its last death key: with the body's own item, x and y = where the spray rises, size = the body's
+ * radius, t = the share of the spray's life, facing = the body's. It is no row of the seam (the scene lists a
+ * burst at the tick of the death and for its own short life; a giant's spray comes after the hitstop and the
+ * keys, which only the body's painter knows). Lays nothing until the pack `common` is entered.
+ */
+export function bigDeathSpray(book?: FrameBook): WorldPainter {
+  const pack = book ?? (world as Sheets).frameInfo;
+  return steelBigSpray(pack ?? (() => null), effects, paintedForL(), packedUpToL());
+}
+
+/**
+ * The painters of the other three starters over a frame book (the pack's `frameInfo`), each with the size its
+ * part.json names, read by name. As the Greatsword's cut, they answer no row of the seam yet.
+ */
+export function lancePainter(book: FrameBook): WorldPainter {
+  return lanceThrust(book, effects, settingNumber(LANCE_PART_SETTING));
+}
+export function flailPainter(book: FrameBook): WorldPainter {
+  return flailBall(book, effects, settingNumber(FLAIL_PART_SETTING));
+}
+export function arrowPainter(book: FrameBook): WorldPainter {
+  return arrowFlight(book, settingNumber(ARROW_PART_SETTING));
+}
+
+/**
+ * The painter of a Greatsword's cut over a frame book (the pack's `frameInfo`). It answers no row of the seam
+ * yet: the scene lists no item for a weapon's shape (CONTRACT 3's `state.shapes`) until that is asked and
+ * built, so `installEffects()` does not name it and the dev page lays it itself.
+ */
+export function greatswordPainter(book: FrameBook): WorldPainter {
+  return greatswordCut(book, effects, arcsOfTheData(), swingPaintedForL());
 }
 
 let current: EffectSettings = settingsAtStart();

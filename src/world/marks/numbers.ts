@@ -77,9 +77,8 @@ export interface PaintNumbers {
   /** The brightening of a lane's fill toward its head: how far behind the head it starts, in L, and its strength at the head. */
   readonly glowReachL: number;
   /**
-   * The same on a round front (a Disk's fill, a shockwave's). PICK (kit/00-README.md l.46; FX6-7 and FX6-9
-   * show the head's ring with a soft brightening behind it, and it is not measured off them): the lane's
-   * measured share, taken of the head's own radius, so that a front that grows makes no shape of its own.
+   * The same on a round front (a Disk's fill, a shockwave's, a ring's): how far behind the head it starts,
+   * as a share of the head's own radius, so that a front that grows makes no shape of its own.
    */
   readonly glowShare: number;
   readonly glowMost: number;
@@ -104,7 +103,8 @@ const HIGHLIGHT_WASH = 0.1;
 // an approved picture disagree: the picture wins"). GAME-PLAN-settings.md l.137 writes the fill of a front as
 // "`Core stroke` at 0.82 strength"; the approved FX6-3 moments show the ground through the fill, a fill that
 // brightens to its head, an outer edge of full crimson and a lane with square ends. The painter is built to
-// the picture; what the plan words stays here by its name, not in use, so that the turn back is one line.
+// the picture in its fill and its square ends; the edge was ruled back to the plan's (EDGE_IN_USE, below).
+// What the plan words stays here by its name, not in use, so that the turn back is one line.
 // MEASURED off references/approved/ FX6-3 moments 1 to 3 by src/world/marks/dev/measure.py (its lines are in
 // work/reports/marks_painter.md), on the part of the lane no body stands on:
 //   - the fill at its tail is `Core stroke` at 0.55 against the floor beside the lane, and at 0.32 against the
@@ -117,6 +117,14 @@ const CORE_STRENGTH_PLAN = 0.82;
 //     evenly to 0.5 at the head.
 const GLOW_REACH_SHARE = 0.22;
 const GLOW_REACH_L = GLOW_REACH_SHARE * 3.2;
+//   - on a round front the brightening is far narrower. MEASURED off references/approved/ FX6-7 and FX6-9,
+//     moment 2 against moment 3, by src/world/marks/dev/measure-round.py (its lines are in
+//     work/reports/marks_painter.md): on the Disk (FX6-7) nothing 0.08 of the head's radius behind the head,
+//     0.08 at 0.06, 0.23 at 0.04, 0.46 at 0.02; on the shockwave (FX6-9) nothing 0.06 behind, 0.10 at 0.04,
+//     0.29 at 0.02. PICK (kit/00-README.md l.46; the two measures): 0.07, the middle of the two reaches, of
+//     the head's own radius, rising to the lane's 0.5 at the head (the Disk's measure; the shockwave's is
+//     weaker).
+const GLOW_ROUND_SHARE = 0.07;
 const GLOW_MOST = 0.5;
 const GLOW_PLAN = 0;
 /** How many steps the brightening is laid in. */
@@ -126,13 +134,30 @@ export const GLOW_STEPS = 8;
 //     plan's `Dark outer rim`. (The line inside it measures #FEF4F6 to #FFFFFF; the plan's `Bright interior
 //     motion` is kept: nobody named it.)
 const EDGE_APPROVED: Readonly<Record<string, number>> = { default: 0xce1441 };
+// THE EDGE, RULED AGAIN (the lead's mail of Dec 3, 2026, 4:01 AM MT; the manager's mail BUILD-22, Dec 3, 2026,
+// 3:39 AM MT, point 7: the picture approves one floor and the plan's checks hold on all eight): the approved
+// crimson edge fails the plan's screen (GAME-PLAN-settings.md l.167, at least 3.0:1), MEASURED 1.74:1 on LA1's
+// painted floor and 1.87:1 on land 8's, so the edge in use is the plan's `Dark outer rim` again. The crimson
+// stays above by its name; this one line turns it on ('approved'), and a dev page turns it by `edgeLook`.
+const EDGE_IN_USE: EdgeLook = 'plan';
 //   - a lane's ends are square: the painted rectangle holds the capsule grown by `mark_paint_outset_L`, so
 //     the area that hurts (the card's capsule) lies inside it as before and no number of a card is changed.
 const SQUARE_LANES = true;
 
 /** `approved`: built to the approved picture (in use). `plan`: as the plan words it (the pair's lower half). */
 export type PaintLook = 'approved' | 'plan';
+/** `plan`: the plan's `Dark outer rim` (in use). `approved`: the crimson of the approved picture. */
+export type EdgeLook = 'approved' | 'plan';
 let look: PaintLook = 'approved';
+let edge: EdgeLook = EDGE_IN_USE;
+/** The outer edge in use; given one, sets it (a dev page, a test). The look `plan` wears the plan's rim always. */
+export function edgeLook(next?: EdgeLook): EdgeLook {
+  if (next !== undefined && next !== edge) {
+    edge = next;
+    made = null;
+  }
+  return edge;
+}
 /** The look in use; given a look, sets it (a dev page, a test). */
 export function paintLook(next?: PaintLook): PaintLook {
   if (next !== undefined && next !== look) {
@@ -180,9 +205,9 @@ export function paintNumbers(): PaintNumbers {
     washClimb: WASH_CLIMB,
     coreStrength: approved ? FILL_STRENGTH : CORE_STRENGTH_PLAN,
     glowReachL: GLOW_REACH_L,
-    glowShare: GLOW_REACH_SHARE,
+    glowShare: GLOW_ROUND_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
-    edge: approved ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
+    edge: approved && edge === 'approved' ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
     squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),

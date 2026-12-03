@@ -64,8 +64,11 @@ JOINED = 40
 # (src/scenes/level/standin-style.ts l.158). Between the two, so that a gem of the first tier is a little
 # under a regular body (kit: a regular body is about 32 px across at the wide window) and is still found.
 # The frame, its kind, look and form of the scene (kinds.ts: gemLook, COIN_LOOKS, PICKUP_LOOKS,
-# CHEST_SOURCES), its longest side in L (before the gem's edge), the share of its own height its ground pivot
+# CHEST_SOURCES), its longest side in L (a gem's with its dark edge), the share of its own height its ground pivot
 # lies above its lowest paint, whether it hovers.
+# LOOT's second pass (Dec 3, 2026): the longest side of a gem now counts its edge. Before, the edge came on
+# top, and the first tier stood 0.39 L tall, over the stand-in and 1.6 times SC1's gem; now it stands 0.30 L
+# with its edge, its paint 0.24 L, which is SC1's gem by ruler (the approved picture gives the size).
 # The gems are PA3's (HIS RULING: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, as the lead's mail of
 # 3:45 AM MT gives it: small a slim cyan shard, middle a broad violet diamond, large three emerald peaks on
 # one base, each in PA3's own shape; no red gem). They come from the gems' own sheet, take 2; the three gems
@@ -280,7 +283,8 @@ def build():
             name, kind, look, form, longest_l, foot, hovers = row
             pad = 4
             c = sheet.crop((max(0, x0 - pad), max(0, y0 - pad), min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
-            factor = longest_l * PX_PER_L / max(x1 - x0, y1 - y0)
+            # a gem's longest side counts its dark edge: the edge is laid after the scaling, so the paint is scaled to what is left
+            factor = (longest_l * PX_PER_L - (2 * edge_px if kind == 'gem' else 0)) / max(x1 - x0, y1 - y0)
             out = scaled(c, factor)
             before = danger_pct(np.asarray(out), d)
             out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')

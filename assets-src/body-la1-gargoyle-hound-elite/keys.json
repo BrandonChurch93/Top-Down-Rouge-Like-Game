@@ -1,5 +1,5 @@
 {
- "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-2; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key.",
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of EN1-2; it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. This elite's own sheets (e1_death.png; own.json) hold its own keys of death; every other key is its regular's.",
  "reference": {
   "key": "EN1-2",
   "lengthPx": 549
@@ -49,11 +49,12 @@
    "recovery-2",
    "recovery-3"
   ],
-  "t2_death.png": [
+  "e1_death.png": [
    "cal",
    "death-1",
    "death-2",
-   "death-3"
+   "death-3",
+   "death-4"
   ]
  }
 }

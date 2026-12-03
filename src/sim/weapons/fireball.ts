@@ -6,7 +6,10 @@
 // quiver_extra_hit_share. Flight speed shortens the lob; Area scales the blast and the child offset.
 import { cos, sin } from '../../core/math';
 import type { Json, Vec } from '../contract/index';
-import { addBurn, animScale, cycle, densestSpot, facingAngle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, rowHas, strikeProps, TURN } from './frame';
+import {
+  addBurn, animScale, beat, cycle, densestSpot, facingAngle, foes, hit, inCircle, nameOf, num, ownList, periodS,
+  push, row, rowFlag, rowHas, show, strikeProps, TURN,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -17,23 +20,34 @@ export interface Blast {
   from: number; to: number;
   share: number;
   taken: number[];
+  /** The tick it was cast, and its own number for the scene (frame.ts, nameOf). */
+  cast: number; n: number;
 }
 
 /** The blasts of one ball landing on a spot, live after the cast and the lob. Shared with the Comet Flail. */
 export function blastsAt(f: Fire, spot: Vec, landsAt: number, share: number, children: number, offset: number, firstTurn: number): Blast[] {
   const to = landsAt + f.ctx.ticks(num('w_fireball_hit_s'));
-  const out: Blast[] = [{ x: spot.x, y: spot.y, from: landsAt, to, share, taken: [] }];
+  const out: Blast[] = [{ x: spot.x, y: spot.y, from: landsAt, to, share, taken: [], cast: f.now, n: nameOf(f) }];
   for (let i = 0; i < children; i++) {
     const a = facingAngle(f.state) + firstTurn + (i * TURN) / children;
-    out.push({ x: spot.x + cos(a) * offset, y: spot.y + sin(a) * offset, from: landsAt, to, share, taken: [] });
+    out.push({ x: spot.x + cos(a) * offset, y: spot.y + sin(a) * offset, from: landsAt, to, share, taken: [], cast: f.now, n: nameOf(f) });
   }
   return out;
 }
 
 /** The live blasts of this tick: each foe once a blast, the push from the blast's centre, Burn where the row has it. */
 export function burst(f: Fire, blasts: Blast[], radius: number, damage: number, pushL: number, burn: boolean): Blast[] {
+  let landed = false;
   for (const b of blasts) {
+    // For the scene (contract 3, W1): the blast's circle, a tell while the ball is in the air, live while it hits.
+    show(f, `blast${b.n}`, { kind: 'circle', x: b.x, y: b.y, r: radius }, { from: b.cast, until: b.to - 1, phase: f.now < b.from ? 'tell' : 'live' });
     if (f.now < b.from) continue;
+    // PICK (game-plan/SOUND.md l.287, "The ball lands", l.288, "five blasts land together"): the beat `land`
+    // is sent once on a tick, at the first of the blasts that land on it, however many land together.
+    if (f.now === b.from && !landed) {
+      landed = true;
+      beat(f, 'land', b);
+    }
     strikeProps(f, (p) => inCircle(p, b.x, b.y, radius));
     for (const e of foes(f.state)) {
       if (b.taken.includes(e.id) || !inCircle(e, b.x, b.y, radius)) continue;

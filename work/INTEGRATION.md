@@ -486,3 +486,99 @@ The manager's ruling of 9:16 PM MT: hudTop is the bottom of the boss's block as 
 - Of the tests' setting: tests/bots/files.ts l.19 (bots/plan.ts l.176) reads a file under research/, which rule 1 keeps out of a builder's checkout; `npm test` is red there until the one file is checked out.
 - Of the plan or of src/data: none found by the bed. The plan's table of the zooms (BALANCE-feel.md l.139: 1.08 wide) is no longer what the app's strip gives (1.174); the manager carries it to Play review 1 (the lead's mail of 9:18 PM MT).
 - Of A's own work: two pushes (c5a67b9 at 9:15 PM, 0a58a34 at 9:29 PM) went out before the main of that minute was merged; each was mended by the next push. STATED: three merge commits pushed by others lack the trailer (d5c7fd1, b1bf696, 27aa8e1); the lead ruled they stay.
+
+## Trial t22 on the bed: the ring as drawn, the shove's way round, a boss that walks round a solid (Dec 3, 2026, 2:27 to 2:52 AM MT)
+
+BED 22B is `6c4ab40b` on `agent/integration`; it landed on main as `fa0ae7a1` (the lead's trial t22). It is BED 21B with main `d3960359`, J RINGSPOT `667d43f`, B CAMERA `0f2fb0e`, B SHOVE `788eb66`, J STEER `851aa70`, the bed's ring watch for the drawn ring (`de77ccc8`) and the wall's bound (`cd65b09c`). Every merge was clean.
+
+MEASURED on `6c4ab40b`, one whole run alone on the box (`npm test`; `npm run build`): `npm test` exit 0, 196 files (195 passed, 1 skipped), 2,700 tests passed, 0 failed, 44 skipped; build exit 0, 698 files. The lead's trial on the merged tree: STATED by his mail of 3:15 AM MT (3,124 passed, 0 failed).
+
+The switches as they stand in that tree (read, not flipped by the bed): `RING_SLIDES_OFF_PROPS = true` (`src/sim/boss/index.ts`), on since J RINGSPOT; `SHOVE_GOES_ROUND = true` (`src/sim/rider/index.ts`).
+
+The ring's watch (`tests/sim/integration/ring.ts`) reads the ring as drawn (the fight's shown spot) and counts the locked wall apart. The lead's bound of 2:28 AM MT is asserted in `run-wide.test.ts` and `run-wide-block.test.ts`: the locked wall may be cut only in the ticks the drawn ring stands off it, by no more than the gap left on that tick, and the gap never grows after a lock. MEASURED in the 7 rides that print a ring line: the drawn ring cut in 0 ticks; `wallCutAtRest` 0, `wallCutPastGap` 0, `gapGrewTicks` 0.
+
+Addendum 007 rule 9's fourth measure, MEASURED on `6c4ab40b`: the largest gap between the drawn ring and the locked wall at a lock is 1.3912 L, closed in 11 ticks, with the wall's outer ring out of view by 0.1921 L at the most in those ticks (first at tick 18180); the second ride 0.7098 L, 6 ticks, 0.1556 L; the other five rides 0 L.
+
+UNKNOWN from the bed: whether the Ogre's long stand that J found (seed 20261202, second fight) is gone; no ride was run apart from the bed's tests.
+
+## Contract 3 (`agent/contract-3`, the cut `1285e0e8`, with main as `83b27c6f`; Dec 3, 2026, 3:22 AM MT)
+
+The cut of `work/CONTRACT-3-ASKS.md` (rev 18, with rev 19's beats and rev 21's S5, addendum 009). `src/sim/contract/README.md`, its last section, holds the tables by ask id, what each owner fills and the 14 picks. It is additive and moves no run: every new field is optional, or stands at rest in `makeState` and is left out of the hash (rule 9); every new call is an optional member.
+
+MEASURED on `83b27c6f` (holds main `fa0ae7a1`), one whole run alone on the box: `npm test` exit 0, 232 files (231 passed, 1 skipped), 3,139 tests passed, 0 failed, 43 skipped; build exit 0, 702 files. `tests/sim/contract/contract3.test.ts`: 16 tests.
+
+The stubs laid: `stubRider.rise`; `stubField.raise`, `lower`, `clearSolids`, the barriers' end in `cleanUp`, `beginClear` calls `cards.atClear`; `stubCards.atClear`. No stub `shoveWay`.
+
+Four lines wait for other owners' files (each a red if flipped today); they come as a 3B on the lead's word:
+
+| The line | What holds it | Owner |
+|---|---|---|
+| `Hazard.shape` takes `AnyShape` (H1) | `src/sim/rider/geometry.ts` l.58; `bots/policy.ts` l.247; `src/scenes/level/dev/ride.ts` l.17; `tests/sim/boss/helpers.ts` l.320 | B; H; F; J |
+| `Pickup.kind` takes `PickupKind` (S4) | `src/sim/field/index.ts` l.233; `tests/scenes/level/model.test.ts` l.302 | B; F |
+| `weapon` may be null in `EnemyHit` and in `enemyHit` (H13) | `tests/sim/weapons/burn.test.ts` l.47, `mutation.test.ts` l.98; `src/sound/signals.ts` l.100 | C; the sound |
+| The 19 names of `CONTRACT_3_EVENTS` move into `EVENT_TYPES` | `tests/sound/count.test.ts` l.80; `src/sound/triggers.ts` l.5 | the sound |
+
+Not cut: B11's exported word for the Hollow Herald's stance (with its card); E9, R8, R9 (contract 4).
+
+Landed: CONTRACT 3 is on main `4d7e88cd` (the lead's trial t26; STATED by his mail of 4:49 AM MT). The four lines of the table above still wait: they come as CONTRACT 3B when the owners' lines the lead listed in that mail are on main, and not before.
+
+The gate's riders on LA1.1 with the slide on (the lead's mail of 3:45 AM MT, C.7): NOT DONE and UNKNOWN here. STATED from the tree at `4d7e88cd`: `bots/out/LA1.1.md` is the table of build `5e0d6de6` (data `c6ca5081b437`), made before `RING_SLIDES_OFF_PROPS` was on; no table made on a tree with the slide on is in main. The bed runs no ride of the riders (rides only where an order asks for them); the line is the riders' own (work/OWED.md, O89, RIDE T22) and is added here when its rev is on main.
+
+## Contract 3A (`agent/contract-3a`, `6ac00561` on main `1f6cef35`; Dec 3, 2026, 4:10 AM MT)
+
+The lead's order of 3:59 AM MT. `src/sim/contract/data.ts`: a level's `eliteTimesS` is read by the level's number in its land (it was read by the level's id, so the times were empty on every level but three); its `lengthS` is the boss card's Length where the card gives one, else `lord_level_length_s` where a fight of the level is a lord's, else `level_length_s`. `tests/sim/contract/state.test.ts`: all 80 levels hold the times of their table row.
+
+MEASURED on `6ac00561`, one whole run alone on the box: `npm test` exit 0, 237 files (236 passed, 1 skipped), 3,195 tests passed, 0 failed, 43 skipped; build exit 0, 703 files. MEASURED by a probe of the 80 levels before and after: 77 levels had no elite times before, none after; LA1.1, LA1.3 and LA1.10 are equal field by field, so LA1.1's run does not move; the length and the quarter marks move on LA2.10 to LA8.10 alone (600 s to 900 s). It is listed for the lead's trial t27; its result there is UNKNOWN here.
+
+## The bed with contract 3: a watch for the owners' fills (Dec 3, 2026, 5:00 AM MT)
+
+BED C3 is the commit that holds this section, on `agent/integration`, on main `4d7e88cd` (its rev is in the mail that names it). Contract 3 cut words that each owner fills in a later rev; until then they are at rest. The bed now holds each fill to the line of the contract that words it, at every tick of every whole run, from the tick its owner first writes it (`tests/sim/integration/fills.ts`, called from `bedRun`), and prints which fills a run showed ("contract 3: its events sent ...; its fields written ...").
+
+One fault of the bed itself, mended: `bed.ts` took an event for "an event of no kind of the contract" unless its name stood in `EVENT_TYPES`, and contract 3's 19 new names stand in `CONTRACT_3_EVENTS` (its pick 14); the first owner to send one would have turned every run red. An event of either list is now an event of the contract.
+
+What the watch holds (each from the contract's own comment in `src/sim/contract/types.ts` or `events.ts`):
+
+| The fill | What is held | Owner of the fill |
+|---|---|---|
+| `run.extraTryUsed` (R1) | once true, never false again | B (rider) |
+| `stats.rises` (R4) | whole, never falls; once written, it rises by the count of `revived` events of the tick | B |
+| `stats.firstSteerTick` (G3) | `NO_TICK` or a tick that has run; written once | B |
+| `rider.reviveSafetyUntil` (R5) | a whole tick, 0 when none | B |
+| `state.shapes` (W1) | ids unique; `from`, `until` whole | C (weapons) |
+| `Solid.clearedAt` (addendum 009) | a prop's class alone; a tick that has run; never changed, never taken back | B (field) |
+| `field.barriers` (S1) | class 'barrier'; an id no solid and no other barrier has; gone after step 15 of the first tick at or past `until` | B (field), for J, D and the director |
+| form 'part' (B15) | owner 'boss', no contact | J |
+| a killed 'child' or 'part' (E2, B15) | no pickup and no chest where it fell | D, J |
+| `fight.phase`, `phases` (B1) | whole, the phase no higher than the count, never back (ENEMIES-lords.md l.38, l.870) | J, L1 |
+| `fight.escapeLeft` (B5) | whole, never below 0, never rises | J |
+| `fight.enemyIds` (B10) | in id order; holds `enemyId` once it stands; no helper | J |
+| `fight.figures` (B14) | in id order; none ends before it began | J |
+| `lordPhase` | its phase is the fight's | J, L1 |
+| `attackBeat`, `enemyBeat`, `weaponFired`, `statusLaid` | the beat or the status is a word of its closed list | D, J, C |
+
+Two PICKs of the watch, each marked in `fills.ts`: a rise is read as one `revived` event of the same call (the contract's line on `Stats.rises` names no event); a fight's phase never goes back (ENEMIES-lords.md l.38 and l.870 say no word of a phase entered again).
+
+`tests/sim/integration/contract3-fills.test.ts` (33 tests) holds the watch to itself on a fixture: a state at rest gives no fault and shows no fill; every fill written as the contract words it gives no fault and is named; each of 31 wrong writes gives its fault.
+
+MEASURED on this tree before the commit (`npx tsc --noEmit -p .`; `npx vitest run tests/sim/integration`): tsc clean; 12 files passed, 160 tests passed, 0 failed, 29 skipped. The whole run (`npm test`, `npm run build`) is made on the committed rev and its counts are in the mail of that rev, not here.
+
+What the bed's eight printed runs showed of contract 3 on this tree (MEASURED, the same run): none of its 19 new events was sent; one field was written, `stats.rises`, in the two runs with a revive (B's rider writes it at a rise already, `src/sim/rider/index.ts` l.1282), and it rose with the `revived` event each time; every other fill is at rest. LA1.1 has no lord, so no ring clears a prop in any run of the bed.
+
+Not watched (NOT DONE): the pose and role words of a fight (each owner lists his own); `ringShown` and `ringShownOff` (the ring's watch in `ring.ts` reads the drawn ring already); `hazardEnded`, `bossBeat`, `ringChanged`, `ringFell`, `riderBumped` and the other new events beyond their names and ticks; `build.own`; the gates of a ring; a barrier's `passing`; that a cleared prop blocks nobody in a ride (the contract's own test holds `solidsOf`).
+
+For the contract's next rev (after 3A and 3B; agreed with J, 4:14 AM MT): `BossFight.grounds?: BossGround[]`, `BossGround { id: number; kind: string; shape: AnyShape; since: Tick; until: Tick; state?: string }`, a signature's neutral ground that hurts and blocks nobody and that the scene alone reads (one seam is one entry, a capsule end to end, kind 'graftSeam', state 'crossed' then 'returned'; LA2-blackwood-weald.md l.31 to l.37). And C's ask of 4:23 AM MT: `shockSpent?: true` on the request `EnemyHit`, copied to the event by `enemies.damage` and `boss.damage` as `smite` is.
+
+## Contract 3A2 (`agent/contract-3a2`, `1191800c`, `8f40cd56` and `865bf051` on main `4d7e88cd`; Dec 3, 2026, 5:12 to 5:26 AM MT)
+
+The lead's order of 5:07 AM MT on C's finding of 5:01 AM MT (and J's of 5:15 AM MT, the same): with `weaponFired`, `statusLaid` or `ringFell` sent, the bed's runs failed on "an event of no kind of the contract". It is the fault of the bed named in the section above, cut as a rev of its own from main: `bed.ts` takes a name of `EVENT_TYPES` or of `CONTRACT_3_EVENTS` (the README's pick 15; the names do not move before 3B), and `tests/sim/integration/contract3-events.test.ts` (22 tests) puts one whole event of every one of the 19 names through the bed's check, alone and in a short run of the bed on the real modules in which the enemies send one of each.
+
+MEASURED on `1191800c` (`npx tsc --noEmit -p .`; `npx vitest run tests/sim/integration tests/sim/contract`; no whole test, as ordered): tsc clean; 20 files passed, 283 tests passed, 0 failed, 29 skipped. MEASURED with the bed's line set back to `EVENT_TYPES` alone: 20 of the new file's 22 tests fail.
+
+The README of the contract holds, with this rev: what 3B waits for (the four lines and their owners' lines); the seven readers of a fight's stage that read `stage === 'fight'` alone (G: `boss_bar.ts` l.24, `flow.ts` l.27 and l.74, `edge-marker.ts` l.19 and l.109; F: `scenes/level/model.ts` l.267; B: `field/index.ts` l.597), which L1's switch for 'break' and 'dying' waits for; and a lord's shield as a reader's rule and no field (L1's pick).
+
+Its second commit, `8f40cd56` (the lead's order of 5:17 AM MT, C's ask of 4:23 AM MT): `EnemyHit.shockSpent?: true` on the request (`src/sim/contract/modules.ts`), which the weapons set and `enemies.damage` and `boss.damage` copy to the event as they copy `smite`; one test in `tests/sim/contract/contract3.test.ts`. MEASURED on `8f40cd56`: tsc clean; `npx vitest run tests/sim/contract` 8 files passed, 135 tests passed, 0 failed. The integration folder was not run again on `8f40cd56` itself (the commit adds an optional field of a type, comments and that one test); it was run on the bed's rev that holds it, below.
+
+Its third commit, `865bf051` (C's finding of 5:22 AM MT, MEASURED by C on a merge of `1191800c` with his weapons sending for real: the short run's count of `weaponFired` was over one): the short run is ridden twice, without the table and with it, and each new name is held to one more than the run without the table counted, with the same end hash and the same steps. MEASURED on `865bf051`: tsc clean; the file's 22 tests pass. MEASURED in scratch (never committed), with the real weapons made to send `weaponFired` at every call of `fire`: 472 without the table, 473 with it, the 22 pass.
+
+BED C3 holds 3A2 by three merges (one hunk of `bed.ts` taken from 3A2 by hand at the first: the same line with 3A2's comment).
+

@@ -7,7 +7,10 @@ import { proseNumber } from '../../data/index';
 import { atan2 } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json } from '../contract/index';
-import { animScale, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps, wrap } from './frame';
+import {
+  animScale, beat, byNearThenOld, cycle, DEG, dist, foes, hit, inCapsule, inCircle, inWindow, num, ownList,
+  ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, wrap,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -47,8 +50,16 @@ function tick(f: Fire): void {
   const r = f.state.rider;
   const couch = couchClock(f);
   const cooldown = row(f, 'cooldown_s');
-  if (cycle(f, cooldown)) {
-    const couched = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
+  // The beat `couched` (game-plan/SOUND.md l.278: "The knight has ridden straight long enough: the next
+  // thrust will be a Couched Thrust"): sent on the first tick the couch clock is full.
+  const ready = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
+  if (ready && f.own['couchTold'] !== true) beat(f, 'couched', r.pos);
+  f.own['couchTold'] = ready;
+  // PICK (game-plan/SOUND.md l.277, l.279, "A couched thrust fires"; src/sim/contract/events.ts, WEAPON_BEATS):
+  // an attack that starts couched sends the beat `couchedThrust` in place of `fire`, never both.
+  if (cycle(f, cooldown, true, null)) {
+    const couched = ready;
+    beat(f, couched ? 'couchedThrust' : 'fire', r.pos);
     f.own['couched'] = couched;
     f.own['hitIds'] = [];
     f.own['burst'] = false;
@@ -74,6 +85,10 @@ function tick(f: Fire): void {
     length = Math.max(0, Math.min(row(f, 'couch_length_L'), edge));
   }
   const endX = r.pos.x + r.facing * length;
+  // For the scene (contract 3, W1): the lane of this thrust for its window.
+  show(f, `lane@${startAt}`, { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: endX, y1: r.pos.y, r: half }, {
+    from: startAt + f.ctx.ticks(times.from * scale), until: startAt + f.ctx.ticks(times.to * scale) - 1,
+  });
   const taken = ownList<number>(f.own, 'hitIds');
   const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, endX, r.pos.y, half)).sort(byNearThenOld(r.pos));
   strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, endX, r.pos.y, half));
@@ -92,6 +107,8 @@ function tick(f: Fire): void {
       // thrust's hit span opens, and carries no Smite (the named bonus is on couched hits).
       f.own['burst'] = true;
       const radius = sized(f, row(f, 'burst_radius_L'));
+      beat(f, 'burst', { x: endX, y: r.pos.y });
+      show(f, `burst@${startAt}`, { kind: 'circle', x: endX, y: r.pos.y, r: radius }, { from: f.now, until: f.now });
       strikeProps(f, (b) => inCircle(b, endX, r.pos.y, radius));
       for (const e of foes(f.state)) {
         // PICK (BALANCE-weapons.md l.210, "the light burst"; l.50 gives the Lance the one kind, line): for a

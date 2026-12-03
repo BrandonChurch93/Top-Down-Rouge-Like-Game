@@ -9,19 +9,22 @@ import { planTable, settingNumber } from '../../../src/data/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { drawnHeightL, paintedHealthBarLift, paintedHealthBarTop } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FORMS_WITH_HEALTH, SPARK_GUARD } from '../../../src/scenes/level/kinds';
+import { FLAG, FORMS_WITH_HEALTH, SPARK_GUARD } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { COLOUR, healthBarLift } from '../../../src/scenes/level/standin-style';
+import { COLOUR, healthBarLift, healthBarTop } from '../../../src/scenes/level/standin-style';
 import { layItem } from '../../../src/scenes/level/table';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 import type { Part } from './run';
 
 let painted = false;
+let healthPainted = false;
 afterEach(() => {
   if (painted) unregister('enemy', ANY, ANY);
   painted = false;
+  if (healthPainted) unregister('health', ANY, ANY);
+  healthPainted = false;
 });
 
 /** The plan's table of body classes: the drawn length and the body radius of a class, by its name. */
@@ -62,28 +65,51 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
     expect(drawnHeightL((elite.radius + giant.radius) / 2)).toBe(drawnHeightL(giant.radius));
   });
 
-  it('lays the health mark over a painted body above its drawn height, and where it was over a stand-in (R12)', () => {
+  it('lists the health mark of each living body that has one as an item of its own, over every body and under the rider; over a painted body it lies above the drawn height, over a stand-in where it was (R38, R12)', () => {
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));
       const model = new SceneModel();
       model.tick(dev.state, dev.events);
-      const bodies = copy(model.list(dev.state, 0)).filter((item) => item.kind === 'enemy' && (FORMS_WITH_HEALTH as readonly string[]).includes(item.form));
+      const living = (list: DrawItem[]): DrawItem[] => list.filter((item) => item.kind === 'enemy' && item.deadAt === undefined && (item.flags & FLAG.leaving) === 0 && (FORMS_WITH_HEALTH as readonly string[]).includes(item.form));
+      const marksOf = (list: DrawItem[]): DrawItem[] => list.filter((item) => item.kind === 'health');
+      const list = copy(model.list(dev.state, 0));
+      const bodies = living(list);
+      const marks = marksOf(list);
       expect(new Set(bodies.map((b) => b.form)).size).toBe(FORMS_WITH_HEALTH.length);
-      // Over the stand-in: one dark back, its middle where the stand-in's own measure puts it.
+      // One mark a body, in the bodies' own order; no mark for a body of another form.
+      expect(marks.map((m) => m.id)).toEqual(bodies.map((b) => b.id));
+      // Over every body, under the rider.
+      const kinds = list.map((item) => item.kind);
+      expect(kinds.indexOf('health')).toBeGreaterThan(kinds.lastIndexOf('enemy'));
+      expect(kinds.lastIndexOf('health')).toBeLessThan(kinds.indexOf('rider'));
+      // Over the stand-in: the bar's middle where the stand-in's own measure puts it; the body's radius, its
+      // share left, its look and form, and of its flags the one that thins it.
       const plain = new Map<number, Part>();
-      for (const body of bodies) {
+      bodies.forEach((body, i) => {
+        const mark = marks[i]!;
+        expect(mark).toMatchObject({ x: body.x, y: body.y - healthBarLift(body.form === 'namedElite', body.size), size: body.size, value: body.value, look: body.look, form: body.form, flags: body.flags & FLAG.untargetable });
+        // The body's own row lays no bar; the mark's row lays one dark back with its middle at the item's place.
+        const bodyRec = recorder();
+        expect(layItem(body, bodyRec.sink)).toBe(false);
+        expect(backOf(bodyRec.parts).length + fillOf(bodyRec.parts).length).toBe(0);
         const rec = recorder();
-        expect(layItem(body, rec.sink)).toBe(false);
+        expect(layItem(mark, rec.sink)).toBe(false);
         const back = backOf(rec.parts);
         expect(back.length).toBe(1);
-        expect(back[0]!.y).toBe(body.y - healthBarLift(body.form === 'namedElite', body.size));
+        expect(rec.parts.length).toBe(mark.value > 0 ? 1 + 1 : 1);
+        expect([back[0]!.x, back[0]!.y]).toEqual([mark.x, mark.y]);
         plain.set(body.id, back[0]!);
-      }
+      });
       register('enemy', ANY, ANY, () => {});
       painted = true;
-      for (const body of bodies) {
+      const over = copy(model.list(dev.state, 0));
+      const overMarks = marksOf(over);
+      living(over).forEach((body, i) => {
+        const mark = overMarks[i]!;
+        expect(mark.id).toBe(body.id);
         const rec = recorder();
-        expect(layItem(body, rec.sink)).toBe(true);
+        // No painter of `health` is registered: the stand-in bar is laid, over the painted body.
+        expect(layItem(mark, rec.sink)).toBe(false);
         const back = backOf(rec.parts);
         const fill = fillOf(rec.parts);
         expect(back.length).toBe(1);
@@ -93,7 +119,8 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
         // dark back and all, lies above the body's drawn height, and not on it.
         const lower = back[0]!.y + back[0]!.sy / 2;
         expect(lower).toBeLessThan(body.y - drawn);
-        expect(body.y - back[0]!.y).toBeCloseTo(paintedHealthBarLift(body.size), 12);
+        expect(body.y - mark.y).toBeCloseTo(paintedHealthBarLift(body.size), 12);
+        expect(back[0]!.y).toBe(mark.y);
         // The same mark as over the stand-in, moved up and nowhere else: its size, its colour, its fill inside it.
         const was = plain.get(body.id)!;
         expect([back[0]!.x, back[0]!.sx, back[0]!.sy, back[0]!.alpha]).toEqual([was.x, was.sx, was.sy, was.alpha]);
@@ -102,10 +129,83 @@ describe('the scene\'s marks over a painted body, and the blow\'s way on a spark
         expect(fill[0]!.sy).toBeLessThan(back[0]!.sy);
         // Its top, where a number starts, is the back's upper side.
         expect(body.y - paintedHealthBarTop(body.size)).toBeCloseTo(back[0]!.y - back[0]!.sy / 2, 12);
+      });
+      // A painter of `health`: it lays the mark, and the scene lays no bar of its own with it.
+      const got: DrawItem[] = [];
+      register('health', ANY, ANY, (item) => { got.push({ ...(item as DrawItem) }); });
+      healthPainted = true;
+      for (const mark of overMarks) {
+        const rec = recorder();
+        expect(layItem(mark, rec.sink)).toBe(true);
+        expect(rec.parts).toEqual([]);
       }
+      expect(got.map((g) => [g.id, g.x, g.y, g.size, g.value])).toEqual(overMarks.map((m) => [m.id, m.x, m.y, m.size, m.value]));
       // The next window begins with no painter again.
+      unregister('health', ANY, ANY);
+      healthPainted = false;
       unregister('enemy', ANY, ANY);
       painted = false;
+    }
+  });
+
+  it('lists no health mark for a dead body', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const body = state.enemies.find((e) => !e.gone && e.form === 'elite')!;
+    const model = new SceneModel();
+    model.tick(state, []);
+    const marks = (): number => model.list(state, 0).filter((item) => item.kind === 'health' && item.id === body.id).length;
+    expect(marks()).toBe(1);
+    // A painter answers for the body, so the dead one stays listed (bodies.ts); its health mark does not.
+    register('enemy', ANY, ANY, () => {});
+    painted = true;
+    state.clock.tick++;
+    body.hp = 0;
+    body.gone = true;
+    model.tick(state, [{ type: 'enemyKilled', tick: state.clock.tick, id: body.id, body: body.body, form: body.form, weapon: state.meta.start.loadout.starter, credit: true, pos: { ...body.pos } }]);
+    expect(model.list(state, 0).some((item) => item.kind === 'enemy' && item.id === body.id && item.deadAt !== undefined)).toBe(true);
+    expect(marks()).toBe(0);
+  });
+
+  it('starts a damage number clear of the painted health mark\'s top where a painter of health is registered, measured off what it lays (R39)', () => {
+    // The test painter's own shape, no number of the game: a track as tall as the body's radius, its anchor
+    // three quarters down it, so that three quarters of it stand over the bar's middle.
+    const TRACK = { tall: 1, anchor: 3 / 4 };
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const weapon = state.meta.start.loadout.starter;
+    for (const form of FORMS_WITH_HEALTH) {
+      const body = state.enemies.find((e) => !e.gone && e.form === form)!;
+      const hit = (): SimEvent => ({ type: 'enemyHit', tick: state.clock.tick, id: body.id, weapon, amount: body.maxHp, crit: true, pos: { ...body.pos } });
+      const sizeOf = (): number => {
+        const model = new SceneModel();
+        model.tick(state, [hit()]);
+        return copy(model.list(state, 0)).find((item) => item.kind === 'number')!.size2;
+      };
+      const standIn = sizeOf();
+      const named = form === 'namedElite';
+      expect(standIn).toBe(healthBarTop(named, body.radius));
+      // A painter that lays a picture: the top is the bar's lift and the share of the picture over its anchor.
+      register('health', ANY, ANY, (item, sink) => { sink.picture('test/track', item.x, item.y, item.size, item.size * TRACK.tall, 0, 0xffffff, 1, 1 / 2, TRACK.anchor); });
+      healthPainted = true;
+      expect(sizeOf()).toBeCloseTo(healthBarLift(named, body.radius) + body.radius * TRACK.tall * TRACK.anchor, 12);
+      expect(sizeOf()).not.toBe(standIn);
+      // Over a painted body the lift is the painted body's.
+      register('enemy', ANY, ANY, () => {});
+      painted = true;
+      expect(sizeOf()).toBeCloseTo(paintedHealthBarLift(body.radius) + body.radius * TRACK.tall * TRACK.anchor, 12);
+      unregister('enemy', ANY, ANY);
+      painted = false;
+      // A painter that lays a box: half of it stands over its middle.
+      unregister('health', ANY, ANY);
+      register('health', ANY, ANY, (item, sink) => { sink.add('box', item.x, item.y, item.size, item.size * TRACK.tall, 0, 0xffffff, 1); });
+      expect(sizeOf()).toBeCloseTo(healthBarLift(named, body.radius) + (body.radius * TRACK.tall) / 2, 12);
+      // A painter that lays nothing (its pictures are not loaded): the stand-in's top stands.
+      unregister('health', ANY, ANY);
+      register('health', ANY, ANY, () => {});
+      expect(sizeOf()).toBe(standIn);
+      unregister('health', ANY, ANY);
+      healthPainted = false;
     }
   });
 
