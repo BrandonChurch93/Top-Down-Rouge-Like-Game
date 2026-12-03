@@ -24,6 +24,7 @@ base	assets/ui/kit/frame.ready.webp	352	346	487168
 base	assets/ui/kit/header.plate.png	1390	240	1334400
 base	assets/ui/kit/icon.banish.png	72	72	20736
 base	assets/ui/kit/icon.boss_skull.png	99	109	43164
+base	assets/ui/kit/icon.close.png	75	75	22500
 base	assets/ui/kit/icon.coin.png	58	42	9744
 base	assets/ui/kit/icon.guide_arrow.png	75	75	22500
 base	assets/ui/kit/icon.hold.png	61	75	18300
@@ -57,7 +58,7 @@ base	assets/ui/kit/slot.webp	414	414	685584
 base	assets/ui/kit/strip.parchment.png	771	93	286812
 base	assets/ui/kit/timer.flourish.png	200	99	79200
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	52 files	55.2 MB
+# sum	base	53 files	55.2 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB

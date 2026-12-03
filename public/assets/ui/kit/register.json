@@ -61,6 +61,7 @@
     "assets-src/ui-kit/original/redraw/well.art.normal.png": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
     "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
+    "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
     "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b"
   },
   "fonts": {
@@ -621,6 +622,27 @@
         "hud",
         "level_up",
         "chest"
+      ]
+    },
+    "icon.close": {
+      "file": "kit/icon.close.png",
+      "size": [
+        75,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "kept by the lead",
+      "bound": "The slicing record holds no row of this name; the kit holds no close mark. Take 2 (gpt_image_2_6_flare, UI17-1 and the kit's icon.pause, icon.skip, icon.coin and icon.banish passed in, RECIPE.md, Takes) was shown to the lead beside the kit's icons at the game's size and kept laid smaller by his word of Dec 3, 2026, 6:36 AM MT. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once so that its line is the part of the square that the kit's icon.banish's line is of that icon, laid in the middle of a clear square: at the layout's height the two lines are equally wide and the layout is untouched. The whole words of the take's call are not kept (RECIPE.md, The close icon, takes 2 to 4).",
+      "take": "original/takes/icon_close_t2.png",
+      "from": "assets-src/ui-kit/original/takes/icon_close_t2.png",
+      "asked_by": [
+        "level_up"
       ]
     },
     "icon.coin": {
@@ -1534,14 +1556,5 @@
       "painted_as": "disabled"
     }
   },
-  "lacking": [
-    {
-      "name": "icon.close",
-      "what": "icon",
-      "screens": [
-        "level_up"
-      ],
-      "why": "the slicing record holds no row of this name"
-    }
-  ]
+  "lacking": []
 }
