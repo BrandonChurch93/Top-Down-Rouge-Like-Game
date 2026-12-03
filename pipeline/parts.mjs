@@ -5,6 +5,8 @@
 //   node pipeline/parts.mjs --check    make it in memory and fail if the committed parts/PARTS.json differs
 //   node pipeline/parts.mjs --count    print the count by kind, by row of the kit's table and by unit; write nothing
 //   node pipeline/parts.mjs --state <kind>:<id>=<state> [...]   move the state of parts (the one way a state moves)
+//   node pipeline/parts.mjs --first-run <screen>=<way> [...] --by "<who proves it>"   name the screens a first run
+//                                      meets (parts/FIRST-RUN.json), then make the register again
 // Options: --root <repo root>  --out <file>
 //
 // What a part is (kit/03-METHOD.md, the table "Part or group" and the lines under it): one thing the plan names by
@@ -74,6 +76,17 @@ export const ROWS = [
 ];
 /** The row of the first level: its parts stand in their own rows and carry `sample: true` (PICK: a part has one row and one unit). */
 export const FIRST_LEVEL_ROW = 'first_level';
+
+/**
+ * The screens a first run meets (the table's second row): parts/FIRST-RUN.json, one line a screen with the way a
+ * first run comes to it and who proves it. The data holds no such list; it is written by one command,
+ * `npm run parts -- --first-run <screen>=<way> [...] --by "<who proves it>"`, never by hand.
+ */
+export const FIRST_RUN_FILE = 'parts/FIRST-RUN.json';
+/** The ways: met in every first run; met by chance; met by the player's choice; met after the run; proven not of a first run; proven by nobody. */
+export const FIRST_RUN_WAYS = ['always', 'chance', 'choice', 'after', 'later', 'unknown'];
+/** PICK list: the ways whose screens are marked `sample`. A screen of no line of the file is UNKNOWN and is not marked. */
+export const FIRST_RUN_MARKED = ['always', 'chance', 'choice'];
 
 /** The table of kit/03-METHOD.md as rows `{ row, name, units }`, in the file's order. */
 export function methodRows(text) {
@@ -163,8 +176,8 @@ const weaponForms = (d) => [...Object.keys(d.weapons.weapons), ...Object.values(
 /**
  * The parts the first level meets (`sample: true`), as keys `<kind>:<id>`, read from the data: the first land's
  * floor; the bodies src/data/first-run.json names for level 1 and their attacks; the knight and the mount a new
- * save starts with; the weapons the plan calls starters, with their effects. The screens a first run meets are not
- * here: the data holds no list of them.
+ * save starts with; the weapons the plan calls starters, with their effects; the screens a first run meets, by the
+ * list of FIRST_RUN_FILE (the data holds none), each with its stand-in lines.
  */
 export function firstLevelKeys(d) {
   const keys = new Set();
@@ -191,6 +204,16 @@ export function firstLevelKeys(d) {
     keys.add(`weapon:${id}`);
     keys.add(`weapon_effect:${id}`);
   });
+  // The screens a first run meets, with the stand-in lines of each: by the list of FIRST_RUN_FILE.
+  const screens = new Set([...d.screensRun.screens, ...d.screensMenus.screens].map((x) => x.id));
+  const lines = standInLines(d.standIns);
+  for (const { id, way } of d.firstRunScreens ?? []) {
+    if (!screens.has(id)) throw new Error(`${FIRST_RUN_FILE} names the screen "${id}", which neither list of src/data/ui/ holds`);
+    if (!FIRST_RUN_WAYS.includes(way)) throw new Error(`${FIRST_RUN_FILE}: the screen "${id}" has the way "${way}", which is none of ${FIRST_RUN_WAYS.join(', ')}`);
+    if (!FIRST_RUN_MARKED.includes(way)) continue;
+    keys.add(`screen:${id}`);
+    for (const line of lines) if (line.split(' ')[0] === id) keys.add(`screen_stand_in:${line.replace(' ', '.')}`);
+  }
   return keys;
 }
 
@@ -310,7 +333,12 @@ export function recordText(root, file) {
   return r.stdout;
 }
 
-export function readSources(root) {
+/** The list of FIRST_RUN_FILE: [{ id, way, by }], empty where the file is not there. */
+export function readFirstRun(file) {
+  return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')).screens : [];
+}
+
+export function readSources(root, firstRunFile = path.join(root, FIRST_RUN_FILE)) {
   const config = readJson(root, 'config/showcase.json');
   const data = config.paths.data;
   const levels = readJson(root, `${data}levels.json`);
@@ -327,6 +355,7 @@ export function readSources(root) {
     text: readJson(root, `${data}text.json`),
     sound: readJson(root, `${data}sound.json`),
     firstRun: readJson(root, `${data}first-run.json`),
+    firstRunScreens: readFirstRun(firstRunFile),
     planTables: { 'GAME-PLAN-systems': readJson(root, `${data}plan-tables/GAME-PLAN-systems.json`) },
     screensRun: readJson(root, `${data}ui/screens_run.json`),
     screensMenus: readJson(root, `${data}ui/screens_menus.json`),
@@ -455,8 +484,8 @@ export function serialize(register) {
   return `${top}${parts.map((p) => `    ${JSON.stringify(p)}`).join(',\n')}\n  ]\n}\n`;
 }
 
-export function make(root) {
-  const sources = readSources(root);
+export function make(root, firstRunFile = undefined) {
+  const sources = readSources(root, firstRunFile);
   const p = path.join(root, REGISTER_FILE);
   const previous = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
   const register = buildRegister(sources, previous, readFiles(root), (file) => hashOf(root, file));
@@ -469,7 +498,37 @@ function main() {
   const root = path.resolve(opt('--root') ?? path.join(HERE, '..'));
   const out = path.resolve(opt('--out') ?? path.join(root, REGISTER_FILE));
   const config = readJson(root, 'config/showcase.json');
-  const { register, text } = make(root);
+  const firstRunFile = path.resolve(opt('--first-run-file') ?? path.join(root, FIRST_RUN_FILE));
+  // Every word after an option, up to the next option, is one of its moves.
+  const wordsAfter = (name) => { const w = []; for (let i = args.indexOf(name) + 1; i > 0 && i < args.length && !args[i].startsWith('--'); i += 1) w.push(args[i]); return w; };
+  if (args.includes('--first-run')) {
+    // The one way the list of a first run's screens is written: screen by named screen, with who proves it.
+    const marks = wordsAfter('--first-run');
+    const by = opt('--by');
+    if (!marks.length || !by) { console.error('parts: --first-run needs <screen>=<way> [...] and --by "<who proves it>"'); process.exit(1); }
+    const d = readSources(root, firstRunFile);
+    const order = [...d.screensRun.screens, ...d.screensMenus.screens].map((x) => x.id);
+    const held = new Map(d.firstRunScreens.map((x) => [x.id, x]));
+    for (const mark of marks) {
+      const [id, way] = mark.split('=');
+      if (!order.includes(id)) { console.error(`parts: FAIL: "${id}" is no screen of src/data/ui/screens_run.json or screens_menus.json`); process.exit(1); }
+      if (!FIRST_RUN_WAYS.includes(way)) { console.error(`parts: FAIL: "${way}" is none of ${FIRST_RUN_WAYS.join(', ')}`); process.exit(1); }
+      console.log(`parts: first run: ${id}: ${held.get(id)?.way ?? 'not named'} -> ${way}`);
+      held.set(id, { id, way, by });
+    }
+    const list = {
+      made_by: 'pipeline/parts.mjs (npm run parts -- --first-run <screen>=<way> [...] --by "<who proves it>"); do not edit by hand',
+      what: `the screens a first run meets (${METHOD_FILE}, the table's second row): the way a first run comes to each and who proves it; a screen of no line is UNKNOWN`,
+      ways: FIRST_RUN_WAYS,
+      marked_sample: FIRST_RUN_MARKED,
+      screens: order.filter((id) => held.has(id)).map((id) => held.get(id)),
+    };
+    const { screens, ...head } = list;
+    fs.mkdirSync(path.dirname(firstRunFile), { recursive: true });
+    fs.writeFileSync(firstRunFile, `${JSON.stringify(head, null, 2).replace(/\n\}$/, ',\n  "screens": [\n')}${screens.map((x) => `    ${JSON.stringify(x)}`).join(',\n')}\n  ]\n}\n`);
+    console.log(`parts: wrote ${path.relative(root, firstRunFile)} (${screens.length} screens named of ${order.length})`);
+  }
+  const { register, text, sources } = make(root, firstRunFile);
   const c = register.counts;
   const table = () => {
     console.log(`parts: ${c.parts} parts in ${Object.keys(c.by_kind).length} kinds; by state: ${Object.entries(c.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}; lines kept of parts the sources no longer name: ${c.gone}`);
@@ -477,10 +536,11 @@ function main() {
     console.log(`parts: by row of the table of ${METHOD_FILE} (the first level's are the parts marked sample, which stand in their own rows too):`);
     for (const r of register.rows) console.log(`parts:   ${String(r.parts).padStart(5)}  ${r.name}`);
     console.log(`parts: by unit: ${Object.entries(c.by_unit).map(([u, n]) => `${u} ${n}`).join(', ')}`);
+    const all = [...sources.screensRun.screens, ...sources.screensMenus.screens].map((x) => x.id);
+    const named = new Map(sources.firstRunScreens.map((x) => [x.id, x.way]));
+    console.log(`parts: the screens a first run meets (${FIRST_RUN_FILE}; marked sample: ${FIRST_RUN_MARKED.join(', ')}): ${FIRST_RUN_WAYS.map((w) => `${w} ${all.filter((id) => named.get(id) === w).length}`).join(', ')}, named by nobody (UNKNOWN) ${all.filter((id) => !named.has(id)).length}, of ${all.length}`);
   };
-  // Every word after --state, up to the next option, is one move.
-  const moves = [];
-  for (let i = args.indexOf('--state') + 1; i > 0 && i < args.length && !args[i].startsWith('--'); i += 1) moves.push(args[i]);
+  const moves = wordsAfter('--state');
   if (args.includes('--state')) {
     // The one way a state moves: named part by named part. The register is made again around it.
     if (!moves.length) { console.error('parts: --state needs <kind>:<id>=<state>'); process.exit(1); }
@@ -495,7 +555,7 @@ function main() {
       console.log(`parts: ${key}: ${part.state} -> ${state}`);
       part.state = state;
     }
-    const again = buildRegister(readSources(root), held, readFiles(root), (file) => hashOf(root, file));
+    const again = buildRegister(readSources(root, firstRunFile), held, readFiles(root), (file) => hashOf(root, file));
     fs.writeFileSync(out, serialize(again));
     console.log(`parts: wrote ${path.relative(root, out)}; by state: ${Object.entries(again.counts.by_state).map(([s, n]) => `${s} ${n}`).join(', ')}`);
     return;

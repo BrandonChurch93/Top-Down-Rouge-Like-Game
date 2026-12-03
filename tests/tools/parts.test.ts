@@ -2,7 +2,7 @@
 // through the register's own list; no row of the kit's table (kit/03-METHOD.md) is left without parts; nothing is
 // ever removed; making the register never moves a state; a kind is struck in one line.
 import { spawnSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -10,7 +10,7 @@ import * as script from '../../pipeline/parts.mjs';
 import { everyStandIn } from '../../src/scenes/level/parts';
 
 // The script is plain .mjs: its shapes are read here as they come.
-const { KINDS, STATES, REGISTER_FILE, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
+const { KINDS, STATES, REGISTER_FILE, FIRST_RUN_FILE, FIRST_RUN_WAYS, FIRST_RUN_MARKED, STAND_INS_FILE, KIT_PARTS_FILE, METHOD_FILE, FIRST_LEVEL_ROW, buildRegister, compare, readSources, recordText, rowTable, serialize, standInCountStated, standInLines } = script as any;
 
 const root = join(import.meta.dirname, '..', '..');
 const json = (file: string) => JSON.parse(readFileSync(join(root, file), 'utf8'));
@@ -142,6 +142,51 @@ describe('parts/PARTS.json beside the data', () => {
     for (const p of sample.filter((q) => q.kind === 'body' || q.kind === 'attack')) expect(p.unit).toBe(`land-${first.number}`);
     for (const kind of ['body', 'mount', 'weapon', 'weapon_effect', 'scene_stand_in']) expect(sample.filter((p) => p.kind === kind).length, kind).toBeGreaterThan(0);
     expect(register.counts.sample).toBe(sample.length);
+  });
+
+  it('marks the screens a first run meets by the list of parts/FIRST-RUN.json, each with its stand-in lines, and no screen that nobody proves', () => {
+    // Read here a second time, not through the script: the list, the two lists of screens, the register's marks.
+    const list = json(FIRST_RUN_FILE);
+    const screens: string[] = [...json(`${data}ui/screens_run.json`).screens, ...json(`${data}ui/screens_menus.json`).screens].map((x: any) => x.id);
+    for (const line of list.screens) {
+      expect(screens, line.id).toContain(line.id);
+      expect(FIRST_RUN_WAYS, line.id).toContain(line.way);
+      expect(line.by.length, `${line.id} names who proves it`).toBeGreaterThan(0);
+    }
+    expect(new Set(list.screens.map((x: any) => x.id)).size).toBe(list.screens.length);
+    const met = list.screens.filter((x: any) => FIRST_RUN_MARKED.includes(x.way)).map((x: any) => x.id).sort();
+    expect(met.length).toBeGreaterThan(0);
+    expect(byKind('screen').filter((p) => p.sample).map((p) => p.id).sort()).toEqual(met);
+    // A stand-in line is `<screen>.<line>`; a screen's id has no dot in it.
+    for (const id of screens) expect(id).not.toContain('.');
+    for (const p of byKind('screen_stand_in')) expect(p.sample === true, p.id).toBe(met.includes(p.id.split('.')[0]!));
+    // What nobody proves is not marked: a way that is not of the marked ones, and a screen of no line.
+    const not = screens.filter((id) => !met.includes(id));
+    expect(not.length).toBe(screens.length - met.length);
+    for (const id of not) expect(byKind('screen').find((p) => p.id === id)!.sample, id).toBeUndefined();
+  });
+
+  it('writes the first run\'s list by --first-run alone, and refuses a screen or a way it does not know', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'parts-'));
+    try {
+      const out = join(dir, 'PARTS.json');
+      const file = join(dir, 'FIRST-RUN.json');
+      const run = (...words: string[]) => spawnSync(process.execPath, [join(root, 'pipeline/parts.mjs'), '--out', out, '--first-run-file', file, ...words], { encoding: 'utf8' });
+      const first: string = json(`${data}ui/screens_menus.json`).screens[0].id;
+      expect(run('--first-run', `${first}=always`).status, 'no --by').toBe(1);
+      expect(run('--first-run', 'no_such_screen=always', '--by', 'a test').status).toBe(1);
+      expect(run('--first-run', `${first}=perhaps`, '--by', 'a test').status).toBe(1);
+      expect(existsSync(file)).toBe(false);
+      expect(run('--first-run', `${first}=always`, '--by', 'a test').status).toBe(0);
+      expect(JSON.parse(readFileSync(file, 'utf8')).screens).toEqual([{ id: first, way: 'always', by: 'a test' }]);
+      const made = JSON.parse(readFileSync(out, 'utf8')).parts.filter((p: Part) => p.kind === 'screen' && p.sample);
+      expect(made.map((p: Part) => p.id)).toEqual([first]);
+      // The same screen named again moves its way; `unknown` takes the mark off.
+      expect(run('--first-run', `${first}=unknown`, '--by', 'a test').status).toBe(0);
+      expect(JSON.parse(readFileSync(out, 'utf8')).parts.filter((p: Part) => p.kind === 'screen' && p.sample)).toEqual([]);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('reads the two files of the weapons alike: the catalogue and src/data/weapons.json name the same weapons and fusions', () => {

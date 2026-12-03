@@ -1,5 +1,50 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 3: the screens a first run meets (Dec 3, 2026, 2:00 AM MT)
+
+Ordered by the lead at 1:53 AM MT (point 2): ask I for the list its walk makes and G for the road's order, mark them `sample` from that list by a command, and say UNKNOWN for what neither proves. Branch `agent/parts`, over PARTS 2 `689e69a`. Files: `pipeline/parts.mjs`, `parts/FIRST-RUN.json` (new), `parts/PARTS.json`, `tests/tools/parts.test.ts`, this file.
+
+### What it holds
+
+- The command: `npm run parts -- --first-run <screen>=<way> [...] --by "<who proves it>"`. It writes `parts/FIRST-RUN.json`, one line a screen with its way and the proof, and makes the register again. It refuses a screen that is in neither list of `src/data/ui/`, a way it does not know, and a call without `--by`. The file is never edited by hand.
+- The ways: `always` (every first run), `chance`, `choice` (the player's press), `after` (after the run's results), `later` (proven not of a first run), `unknown` (named by an owner as not proven). The ways marked `sample` are one list of the script, `FIRST_RUN_MARKED`: `always`, `chance`, `choice`. A screen of no line is UNKNOWN and is not marked.
+- A marked screen marks its own stand-in lines too (`screen_stand_in:<screen>.<line>`), since those are what is made anew when the screen is built.
+
+### What the two owners proved
+
+- I (1:57 AM MT), on the walk: UNKNOWN. STATED by I as MEASURED: the walk (`tools/walk.mjs` on `agent/capture`, not on main) reads the folders of `src/ui/layouts/` (20 screens, 57 moments), opens each moment from outside with a fixed state and "says nothing of which a first run meets"; the file it writes is in a folder git ignores. Beside the walk I read six screens on the built page in a ride of a new save (seed 20261202, LA1.1): `title`, `hud`, `level_up`, `chest`, `boss_bar`, `victory`.
+- G (1:56 AM MT), STATED from its code on `agent/screens` `e7b19fda` (no exported list holds the order; it is `runScreen` of `src/ui/flow.ts` l.23 and the switch of `src/app/core.ts` l.340 to l.347). A first start is `title`, then `hud`; always one of `victory` and `defeat`; by chance `level_up`, `chest`, `evolve_fuse_choice`, `controller_lost`; by choice `pause`, `leave_prompt`, `end_run_confirm`, `restart_confirm`, `banish_confirm`, `settings`; after the results `main_menu`; `land_view` and `loadout` are the returning road, not a first start. Not on the road in its code yet, UNKNOWN: `found_banner`, `land_rules`, `fusion`, `revive_prompt`, `post_revive`, `teach_captions`, `campaign_ending`, `world_map`.
+- Neither mail was checked by the mapper against the code of those branches: both are STATED.
+
+### MEASURED (`npm run parts`, then `-- --check`, exit 0)
+
+| Way | Screens | Marked `sample` |
+|---|---|---|
+| always | 4: `title`, `hud`, `victory`, `defeat` | yes |
+| chance | 5: `level_up`, `chest`, `boss_bar`, `evolve_fuse_choice`, `controller_lost` | yes |
+| choice | 6: `pause`, `leave_prompt`, `end_run_confirm`, `restart_confirm`, `banish_confirm`, `settings` | yes |
+| after | 1: `main_menu` | no |
+| later | 2: `land_view`, `loadout` | no |
+| unknown (an owner says not proven) | 8: `teach_captions`, `found_banner`, `land_rules`, `fusion`, `revive_prompt`, `post_revive`, `world_map`, `campaign_ending` | no |
+| named by nobody, UNKNOWN | 21: `boss_warning`, `evolution`, `resume_panel`, `abandon_confirm`, `remap_keys`, `import_save`, `delete_save`, `save_notices`, `outfitter`, `store`, `buy_confirm`, `refund_confirm`, `upgrades`, `stable`, `codex_armoury`, `codex_bestiary`, `codex_achievements`, `mount_won`, `credits`, `kit_swatch`, `app_icon` | no |
+
+47 screens in all. The row "The first level of Borderland Keep" now counts 79 parts (18 before): screen 15 and screen_stand_in 46 more, beside body 5, attack 2, land_ground 1, weapon 4, weapon_effect 4, mount 1, scene_stand_in 1. Every other row, the total (2310 parts, 25 kinds) and the count by unit are as in PARTS 2: a mark moves no part.
+
+Tests: `npx vitest run tests/tools/parts.test.ts tests/scenes/level/parts.test.ts`: 2 files, 21 passed, 0 failed (two new: the marks equal the list, read a second time by the test's own code; the command refuses what it does not know). `npx tsc --noEmit`: exit 0.
+
+### PICKS
+
+1. Marked are the screens a first run is proven to come to, whichever way: always, by chance, by choice (kit/03 l.48, "the screens a first run meets"). One line of the script (`FIRST_RUN_MARKED`) strikes a way.
+2. `boss_bar` is `chance`: I read it in a ride; G names it neither way; the rider must live to the fight.
+3. `main_menu` is `after`, not marked: G's road opens it only after the first run's results.
+4. A marked screen marks its stand-in lines.
+
+### NOT DONE, UNKNOWN
+
+- `boss_warning` and `evolution` are named by neither owner, though a boss fight was read (`boss_bar`) and an evolve choice is on the road: UNKNOWN until G's road or a ride of I's proves them. The eight G names as not on the road yet (among them the lessons' captions and the revive prompt) are UNKNOWN until they are wired after T21 LANDED; then one call of the command moves each.
+- The moments of a screen are not parts, so no moment is marked (I read one moment of each of its six screens).
+- DATA's word of 1:56 AM MT: `src/data/tables.json` (statuses, pickups with the two chests) is on `agent/data-views` DV15 `8eb5b56`, not on main; the register reads the same six statuses and eight pickups from `src/data/plan-tables/` until it lands. DV15 also brings 156 attack cards; the register's `attack` kind (87) reads the catalogue's group and is not changed here.
+
 ## PARTS 2: the register by the table of kit/03 (Dec 3, 2026, 1:52 AM MT)
 
 Ordered by the lead at 1:28 AM MT (the manager's BUILD-19, answer 1). Branch `agent/parts`, over R1 `20bbc10`, with main `3da2954` merged in (two merges, no rebase). Files: `pipeline/parts.mjs`, `parts/PARTS.json`, `tests/tools/parts.test.ts`, this file. `package.json` is not touched again; `src/data/MANIFEST.json` is not moved.
