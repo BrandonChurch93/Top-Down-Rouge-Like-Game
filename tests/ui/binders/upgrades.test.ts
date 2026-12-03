@@ -4,7 +4,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { planTable, pricePerRankWeights, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
-import { BUY, KINDS, MOMENT, NONE_BOUGHT, REFUND, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
+import { BUY, KINDS, MOMENT, REFUND, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowControl, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
 import type { ForgeView, Form } from '../../../src/ui/binders/upgrades';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
@@ -97,33 +97,6 @@ describe('the binder of Upgrades', () => {
         expect(said(endCell(row)), `${name} ${id}`).toBe(price !== null ? count(price) : isKind(id) ? words(`${KEY}rank_count`, { rank: rankCap() }) : words(`${KEY}owned`));
       }
       expect(MOMENT[formOf(view)], name).toBe(MOMENT[formOf(viewOn(layout(name.replace(moment, momentOf(view))).elements))]);
-    }
-  });
-
-  it('a rank the wallet pays with nothing bought: the moment whose dead REFUND says why; with anything bought, or another form, the form\'s own', () => {
-    const isReason = (el: LayoutElement): boolean => el.text_key === `${KEY}refund_none`;
-    const files = filesOf(NONE_BOUGHT);
-    expect(files.length).toBeGreaterThan([].length);
-    expect(files.some((f) => find(f.file.elements, isReason) !== null)).toBe(true);
-    for (const form of Object.keys(MOMENT) as Form[]) for (const { name, file } of filesOf(MOMENT[form])) expect(find(file.elements, isReason), name).toBeNull();
-    for (const { name, file } of files) {
-      const view = viewOn(file.elements);
-      expect(spent(view), name).toBe([].length);
-      expect(formOf(view), name).toBe('buy');
-      expect(momentOf(view), name).toBe(NONE_BOUGHT);
-      const out = shown(file, view);
-      expect(find(out, (el) => el.role === 'secondary')!.state, name).toBeDefined();
-      for (const el of each(out)) if (isReason(el)) expect(el.hidden, name).not.toBe(true);
-      // Anything bought: the reason goes, REFUND lives, and the view asks for its form's own moment.
-      const kind = KINDS[[].length]!.id;
-      const bought: ForgeView = { ...view, ranks: { ...view.ranks, [kind]: [kind].length } };
-      expect(momentOf({ ...bought, selected: kind, gold: priceOf(bought, kind)! })).toBe(MOMENT.buy);
-      const after = shown(file, bought);
-      expect(find(after, (el) => el.role === 'secondary')!.state, name).toBeUndefined();
-      for (const el of each(after)) if (isReason(el)) expect(el.hidden, name).toBe(true);
-      // Nothing bought, and a rank the wallet cannot pay or a single picked: no composed file holds the reason beside it.
-      expect(momentOf({ ...view, gold: [].length })).toBe(MOMENT.short);
-      expect(momentOf({ ...view, selected: SINGLES[[].length]! })).toBe(MOMENT.single);
     }
   });
 

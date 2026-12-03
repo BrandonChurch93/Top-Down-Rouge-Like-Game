@@ -29,7 +29,7 @@ and listed what each state says. MEASURED, by screen:
 | Outfitter | The look worn, picked on armour, dyes, banners or card frames | (was) an empty foot | CURED in the binder (0a49b054): `tab_horse_cloth`, the one moment composed with the Equipped pill |
 | Outfitter | A lord-locked look on the computer, iPad, sideways phone | the lord's line only, not the place line | NOT DONE: `locked_look_lord` is composed for the upright phone only (3 files) |
 | Mount won | war_wolf, aurochs, sabre_cat, war_bear: no reveal | the screen kept the moment it stood on | COMPOSED, not approved (40d38c9c, 48 files), binder ready; waits G's carry |
-| Upgrades | Nothing bought: the dead REFUND gave no reason | BUY alive, REFUND dead, no line | CURED in the binder (234433c2): `refund_none` when nothing is bought and the wallet pays the rank |
+| Upgrades | Nothing bought: the dead REFUND gives no reason | BUY alive, REFUND dead, no line | NOT DONE, taken back: the binder's cure of 234433c2 (`refund_none` when nothing is bought and the wallet pays the rank) made `tests/app/road-walk.test.ts` red in the four windows (MEASURED: `upgrades/forge_save_a: Back gives main_menu/early_locked, not its opener buy_confirm`): after the first buy the forge stands on a moment the walk has not seen, and the walk counts the prompt as its opener. The walk is G's; asked |
 | Upgrades | A single purchase owned and picked | BUY dead with no reason | COMPOSED, not approved (234433c2): `single_owned_not_approved`, the module's own form (no plate, Owned in BUY's place, N11); not carried, not bound |
 | Upgrades | Nothing bought, and a single picked or a rank the wallet cannot pay | no refund reason | COMPOSED, not approved (234433c2): `single_none_bought_not_approved`, `short_none_bought_not_approved`; the reason stands in 16 of their 24 files (the module lays it where the window has room: not the computer at 100%, not the sideways phone, as in the planning's `refund_none`) |
 | Store | On banners, card frames, dyes, horse cloth, weapons: a thing short of gold, owned, or (dyes) locked by a deed | BUY dead with no line; no Owned line; no reason | NOT DONE: 11 pairs of tab and form, 132 files. The forms are composed on the armour tab only, and the item files are laid apart from the tab files, so no line is grafted |
@@ -37,11 +37,16 @@ and listed what each state says. MEASURED, by screen:
 | World map | every state of 1 to all lands open, picked open or locked, lifting | right | nothing found |
 | Refund confirm | every state | right | nothing found |
 
-PICKS in these revs (3): `src/ui/binders/stable.ts` (the stepper stops at its ends: the composed stepper is
+PICKS in these revs (2): `src/ui/binders/stable.ts` (the stepper stops at its ends: the composed stepper is
 marked `at_start` at its first cloth, as Settings' steppers are); `src/ui/binders/outfitter.ts` (the worn look
 on any tab takes the one moment with the pill, so its tab strip is right and its stock is the horse cloth's
-until a file is laid a tab); `src/ui/binders/upgrades.ts` (nothing bought takes `refund_none` only beside a
-rank the wallet pays, because no carried file holds the reason beside the other two forms).
+until a file is laid a tab). The third, of `src/ui/binders/upgrades.ts`, is taken back with its cure.
+
+MEASURED after the fact, my miss: 0a49b054 (in fc1d15885) left `tests/ui/binders/g2-road.test.ts` red (1 failed:
+its Stable test still walked the arrows round the ends); I had run only `stable.test.ts`. Mended in the rev
+after: the test walks each way until the arrow stays. Also MEASURED: while composed files stand that the carry
+has not taken (the 24 mended, mount_won's 48, upgrades' 36), `tests/ui/carry.test.ts` (2) and
+`tests/ui/carry-screen.test.ts` (1) are red; they are G's and go green with his carry.
 
 MEASURED pictures looked at, outside the repo: the three Upgrades moments on the computer and the upright phone
 at 100% (title, rows, detail card, BUY or Owned, REFUND whole; the reason under BUY on the phone); the lint of

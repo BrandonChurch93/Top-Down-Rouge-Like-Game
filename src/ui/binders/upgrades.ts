@@ -95,16 +95,7 @@ export function formOf(view: ForgeView): Form {
 }
 /** The composed moment whose detail card has the view's form (research/round7/compose/list/SCREENS-menus.md, upgrades). */
 export const MOMENT: Readonly<Record<Form, string>> = { buy: 'forge_save_a', short: 'short_gold', maxed: 'maxed_and_owned', single: 'single_selected' };
-/**
- * The moment of a rank the wallet pays while nothing is bought yet: the dead REFUND under its reason,
- * `menu.upgrades.refund_none`, which no moment of MOMENT holds (they are composed with ranks bought). No
- * composed file holds that line beside a rank the wallet cannot pay or a single purchase picked.
- */
-export const NONE_BOUGHT = 'refund_none';
-export function momentOf(view: ForgeView): string {
-  const form = formOf(view);
-  return form === 'buy' && spent(view) === 0 ? NONE_BOUGHT : MOMENT[form];
-}
+export const momentOf = (view: ForgeView): string => MOMENT[formOf(view)];
 
 // The kit's names of a button alive and dead, as every composed file of the screen gives them.
 const LIVE: Readonly<Record<string, string>> = { primary: 'button.gold', secondary: 'button.iron' };
