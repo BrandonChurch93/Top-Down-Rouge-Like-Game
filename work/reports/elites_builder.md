@@ -1,0 +1,595 @@
+# elites_builder: the named elites (D2 of work/PHASE-2-MAP.md)
+
+Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
+
+## ELITES rev 6 (Dec 3, 2026, 3:32 AM MT), branch agent/elites
+
+On top of rev 5 (below). Holds main fa0ae7a1 (T22 LANDED, with addendum 009) and agent/enemies 5e8c2e2. No
+conflict in any of the three merges (enemies 5e8c2e2, main 83c5599, main fa0ae7a1).
+
+### What changed (each with its test)
+
+- THE BANDS, built (rev 5's first NOT DONE). Five elites keep a band between their cards: Houndmaster (l.67),
+  Elder Briar Witch (l.133), Sun-Priestess (l.265), Blizzard Caller (l.331), Armillary Countess (l.465). The
+  enemies' owner ruled at 3:07 AM MT that the hand moves the body ("your pick, your hand"): in `think`, when
+  no card is under way and none began on the tick, `keepBand` (play.ts): beyond the band's far edge it says
+  'free' and the module's pursuit brings the body in; in the band the body stands, faces the rider and the
+  hand says 'busy'; nearer than where he backs off he steps directly away at his own gait by `host.step` at
+  `host.stride`, and the hand says 'busy'. The module's separation and the solids act on the body after.
+- The reads, all by name, none typed: the band is `from_L` and `to_L` of the elite's own section's "Class
+  words" (`enemyCardNumber(section, 'Class words', ...)`; the section is found by the elite's name), the
+  distance the Blizzard Caller backs off at is `inside_L` of the same field ("inside 2.00 L", l.331), and the
+  gait is the roster's word (`rosters[..].bodies[..].fields.Stats.classes.speed.class`: Run for the
+  Houndmaster, Slow for the other four). `eliteBand(name)`, `eliteGait(name)` in reads.ts.
+  STATED by the data agent, 3:28 AM MT: DV16 (d79eb59 on agent/data-views, not on main) names the same five
+  bands in a new view (`views.eliteBodies`, `eliteBodyNumber(elite, 'bandFrom_L' | 'bandTo_L' |
+  'retreatInside_L')`), the twelve box numbers in `views.eliteAttacks`, Sunburst Split-Orb's `strikeClasses`
+  and `tether_L` on Solar Standard. When it is on main: reads.ts asks the view, `NAMED` and the class
+  stand-in come out (both fall away by themselves: the view is asked first), and the tether is built.
+- NEW FILE `tests/sim/enemies/elites/bands.test.ts` (23 tests): the reads; for each of the five in my bed:
+  beyond the band 'free' and no step; in it 'busy', still, facing the rider; nearer, a stride of the roster's
+  gait directly away each tick until he is where he backs off, then he stands; a wall behind him stops the
+  step and a held tick moves nothing; the Blizzard Caller stands between 2.00 L and her band; the
+  Houndmaster's two cases; and each of the five in the REAL module (the enemies' driver), set down at half
+  the distance he backs off at from a rider who stands: a card of his own is laid, and in the second half of
+  the time he is never as near as he was set down.
+- The bed's host answers `stride` (the gait's share of the knight's riding speed, a tick of it, both
+  settings by name) and records the gaits asked and what the hand said on the last tick; `Seen.stood` is
+  where the body stood on the last tick of a card (the Houndmaster's Lash test asked `bed.e.pos`, which the
+  band now moves once the card is over).
+- Drowned Toll's line of what waits no longer names the link (built in rev 4, proved in rev 5).
+
+### PICKS of this rev (2, both at `keepBand` in play.ts; 22 in all: cards.ts 10, play.ts 12)
+
+- l.133, l.265, l.465 "Holds" a band and name no distance he backs off at: the band's near edge, as the
+  Summoner's (ENEMIES-behaviours.md l.362). l.331 names it. To undo: `retreat` of `eliteBand` in reads.ts.
+- l.67 has the Houndmaster keep his band "when both moves are on cooldown" and says nothing of a move that is
+  ready and cannot start (the Lash of a rider nearer than its least range, 1.20 L): nearer than the band he
+  backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
+  ('free'), so that he closes to the Lash's range. To undo: the `idle` line of `keepBand`.
+
+### MEASURED
+
+- At ef46f02 (holds main fa0ae7a1 and agent/enemies 5e8c2e2; the bands), in the foreground in this clone,
+  3:22 to 3:29 AM MT: `npm test` exit 0 (plan-values --check, tsc, vitest): 265 files passed, 0 failed, 1
+  skipped; 3408 tests passed, 0 failed, 42 skipped; `npm run build` exit 0, dist 702 files. My folder: 20
+  files, 102 tests (16 elites' files 35, the machine 18, module 22, reads 4, bands 23).
+- A whole `npm test` before the bands, on the merge of main 83c5599 (f84b750), 3:07 to 3:15 AM MT, ended
+  exit 1: 256 of 257 files passed, 3281 tests passed, and one worker was ended by SIGTERM in
+  tests/sim/integration/run-wide.test.ts (not my file; no test failed). That file alone then passed (15
+  passed, 4 skipped, 137 s), and the whole run at ef46f02 passed it. UNKNOWN why the worker was ended.
+- Rules turned off, bands.test.ts run, the file restored: `keepBand` off, 22 of 23 fail; the `idle` line
+  off, 1 fails (the Houndmaster's).
+- By a throwaway test (not kept) in the real module at ef46f02, a rider who stands, 20 s, the elite set down
+  at 1 L and at 2 L: Houndmaster: Kennel Call 6 marks, Chain-Collar Lash 4, ends at 2.60 L. Elder Briar
+  Witch: Briar Ring Call 6, Crossed Hex-Wands 8, ends at 3.01 L. Sun-Priestess: Sunburst Split-Orb 12, ends
+  at 2.83 L. Armillary Countess: Fairy Ring Snare 8, Armillary Ring-Volley 16, ends at 3.22 L. Blizzard
+  Caller: Drift Summon 6 and NO Crystal Hail Fan, ends at 2.02 L (see FOUND). Before the bands each of the
+  five laid none (rev 5).
+- src/data/MANIFEST.json: moved by the merges of main alone; not by me.
+
+### FOUND
+
+- The Blizzard Caller and a rider who stands at 2.00 to 2.20 L: she backs off "inside 2.00 L" (l.331) and
+  stands from there, and her Crystal Hail Fan asks "2.20 to 5.00 L" (l.338), so from 2.00 L she lays the
+  Drift Summon alone. My pick, NOT built in this rev: "inside 2.00 L" is where the retreat begins and the
+  band's near edge, 3.00 L, is where it ends.
+- Nine of the other eleven still lay no card on a rider who stands with the elite set down at 1 L (MEASURED,
+  the same throwaway): Alpha Dire Wolf, Bile-Belly Troll, Coven Mire-Witch, Obsidian Scarab-Guard, Dread
+  Champion, Brimstone Warlock, Huntsman of the Glade, Judicator of the Gate, Chime Caller. The module's
+  pursuit brings the body to 0.00 L of the rider; the first card of each has a least range (`rangeFrom_L`
+  1.00 to 2.20 L) and the plan names no band and no approach distance for them (their "Class words", l.101,
+  l.167, l.199, l.233, l.365, l.397, l.432, l.500, l.533). My pick, NOT built in this rev: the hand backs
+  such a body off to the least range of a card that is ready, at its own gait.
+
+### NOT DONE
+
+- "while staying near her planted standard" (l.265), the 2.50 L tether of l.275 and l.276: the data on main
+  does not name it (DV16 does).
+- The two picks under FOUND.
+- Unchanged from rev 5: the Level 6 trims (not named in the data); children out of a rally, pools, slow
+  patches and the beats `glyph` and `snag`, the `cadence` beat, the Sand Ridge, the Chime-Staff, the Fae
+  Glamour copy, Ashen Finality (CONTRACT 3); a shot clipped at a boundary wall (LR71: the contract holds no
+  boundary wall); EscapeGap (the way out rule, ENEMIES-behaviours.md l.39, is built in no hand).
+
+## ELITES rev 5 (Dec 3, 2026, 3:06 AM MT), branch agent/elites
+
+On top of rev 4 (below). Holds main d8ad8b5b (BATCH 1 LANDED, with DV15) and agent/enemies 9deb46a (the hands
+wired into the module by the enemies agent). No conflict in any of the three merges (main d3960359, enemies
+9deb46a, main d8ad8b5b).
+
+### What changed (each with its test)
+
+- A linked body that walks out of the Solar Standard's zone is let go, it alone, and its place is filled; back
+  in, it is a body that comes in ("links break if a regular leaves 3.20 L", l.275). It asks the frame's
+  `Host.unlink(by, targets)`, which the enemies agent added at my question. `sun-priestess.test.ts`.
+- Belly Belch hurts on its impact step alone ("on exact impact frame", "No damage after S1 beat", l.188); the
+  body stands out the whole strike as before. A PICK (below). `bile-belly-troll.test.ts`, a second test.
+- NEW FILE `tests/sim/enemies/elites/module.test.ts`: the sixteen in the REAL enemies module (the enemies'
+  own bed, tests/sim/enemies/driver.ts), not my bed. Each elite is set down at the far edge of its longest
+  card's range from a rider who stands, for its two cooldowns together: it plays, none throws, every hazard
+  of the body is the elites' hand's and of its own cards, and each of its cards that is no rally is laid.
+  The five cards with a rally (Shield-Wall Rally, Pack Snarl, Drowned Toll, Solar Standard, Harmonic Cadence),
+  with a regular set by the caster: the cue is laid and the regular is linked by the module's own record
+  (`ai.rallyUntil`). So all 32 cards are laid in the real module; this is the answer to the map's measure on
+  main 7d93ec3 (4 threw, 16 read as a Rally).
+- The bed's `unlink` takes the targets and ends the bed's record of their link, as the module does.
+- The table of reads is OUT of reads.ts (314 lines of reads, 107 of them stand-ins by place or by words on
+  main before DV15): every number is asked by name of `views.enemyAttacks` (the Captain's two cards) or
+  `views.eliteAttacks` (the other 30, DV15). Twelve numbers the view does not hold, the leading box of the six
+  rushes, are read by the measure's own name in the card's field (`enemyCardNumber(heading, 'Strike',
+  'wide_L' / 'deep_L')`; `namedReads()` lists them; mailed to the data agent at 2:00 and 2:58 AM MT). A
+  card's first class is the view's `strikeClass`; a second class is the data's `strikeClasses` (Glacial
+  Cleave). ONE stand-in is left, a class and no number: Sunburst Split-Orb's second class ("Graze once for
+  the pair", l.286), which the data does not name; `standIns()` lists it; mailed to the data agent.
+  NEW FILE `tests/sim/enemies/elites/reads.test.ts` (4 tests).
+
+### MEASURED
+
+- At c288a2a (the merge of main d3960359 alone): `npm test` exit 0, 218 files passed, 0 failed, 2818 tests
+  passed, 0 failed, 34 skipped; tsc clean; `npm run build` exit 0, dist 698 files. Mailed the lead as ON T21.
+- At 9a16848 (holds agent/enemies 9deb46a too), in the foreground in this clone, 2:45 to 2:52 AM MT: `npm
+  test` exit 0, vitest 220 files passed, 0 failed; 2849 tests passed, 0 failed, 34 skipped; tsc clean.
+- 43a762a changes module.test.ts alone (one more expectation). At 43a762a: `npx tsc --noEmit` exit 0; `npx
+  vitest run tests/sim/enemies/elites` 18 files, 75 tests passed (53 of the sixteen files and the machine,
+  22 of module.test.ts); `npm run build` exit 0. The whole `npm test` was NOT run again at 43a762a.
+- At ffd1a40 (holds main d8ad8b5b; the table of reads out), in the foreground in this clone, 2:57 to 3:04 AM
+  MT: `npm test` exit 0, vitest 256 files passed, 0 failed; 3276 tests passed, 0 failed, 33 skipped; tsc
+  clean; `npm run build` exit 0, dist 702 files. My folder: 19 files, 79 tests (16 elites' files 35, the
+  machine 18, module 22, reads 4).
+- By script on d8ad8b5b: each of the 314 reads of the old table against src/data/views.json: 302 are in
+  `views.eliteAttacks` under the same key, 12 are not (the box rows).
+- src/data/MANIFEST.json: moved by the merges of main (t21, batch 1) alone; not by me.
+
+- Rules turned off, the folder run, the file restored: the zone's unlink off, 1 test fails; the let-go body
+  kept in the zone's count, 1 fails; Belly Belch live for the whole strike, 1 fails; the two `host.link`
+  calls of a rally and a zone off, the 5 rally tests of module.test.ts fail.
+- By a throwaway test (not kept) in the real module, a standing rider, 20 s, the elite set down at 1, 2, 3
+  and 5 L: none of the 16 throws at any distance. At 1 L and 2 L these lay NO card in 20 s: Houndmaster,
+  Alpha Dire Wolf, Elder Briar Witch, Bile-Belly Troll, Obsidian Scarab-Guard, Sun-Priestess, Dread Champion,
+  Huntsman of the Glade, Armillary Countess (at 3 L too), Judicator of the Gate, Chime Caller, and at 1 L
+  Coven Mire-Witch, Blizzard Caller, Brimstone Warlock. The cause, MEASURED on the Houndmaster at 2 L: in the
+  arrival's grace the module's pursuit walks the body to the rider (distance 0.00 by tick 41), which is inside
+  the least range of its cards (l.83 "within 1.20 to 3.40 L"), and it stays there. For the rushing elites this
+  is the plan's own range and the body's touch hurts. For five it is a hole of this hand: the plan has them
+  hold a band and my hand does not (next section).
+
+### NOT BUILT, found in this rev: the bands the plan gives five elites to hold
+
+The Class words of the elite, not of a card: Houndmaster "Retreats along `RitualBand` 2.60 to 4.40 L when both
+moves are on cooldown" (l.67); Elder Briar Witch "Holds `RitualBand` 3.00 to 4.80 L" (l.133); Sun-Priestess
+"Holds 2.80 to 4.60 L range while staying near her planted standard" (l.265, and "within 2.50 L of the
+staff", l.275); Blizzard Caller "Holds `RitualBand` 3.00 to 5.00 L; retreats at Slow if rider closes inside
+2.00 L" (l.331); Armillary Countess "Holds `RitualBand` 3.20 to 5.00 L" (l.465). Today each walks at the
+rider as any body does. The data holds these lines (src/data/enemy-cards.json, the elite's section, field
+"Class words") but names none of their numbers. Asked of the enemies agent with my pick: I build them in this
+hand (think moves the body by `host.step` at `host.stride` and says busy, as its Summoner's hand holds its
+band); and of the data agent: the names.
+
+### PICKS (20: cards.ts 10, play.ts 10). Against rev 4's list of 19:
+
+- NEW 20 (cards.ts, Belly Belch). "S1 bursts ... on exact impact frame", "No damage after S1 beat" (l.188);
+  the plan names no length of a beat: the S1 beat is the strike's first step, so the disk hurts on that step
+  and on none after. To undo: `live: ticks(n('strike_s'))` on the card's mark. The same words "on exact
+  impact frame" stand on Heavy Cleave (l.56) and Horn-Toss Fissure (l.254) WITHOUT "No damage after": those
+  two still hurt for the whole strike (the old PICK of play.ts).
+
+### NOT DONE
+
+- The five bands (above).
+- Level 6 veteran trims: the data does not name them (STATED by the data agent, 1:54 AM MT).
+- The twelve box numbers and Sunburst Split-Orb's second class in the data's view (asked of the data agent).
+- CONTRACT 3: children out of a rally and the child form, pools, slow patches (and the beats `glyph`, `snag`
+  that go with them; `cadence` I send once the beat is in the contract), Sand Ridge, the Chime-Staff prop,
+  the Fae Glamour copy, Ashen Finality.
+- The Chime-Staff and the Glamour copy are things a weapon must strike and their cards give no target size
+  (the lead's mail of 2:30 AM MT): not built yet, so nothing is sized; when built, with a body handed in by
+  the test and a mail to the lead.
+- Wall clipping of the shapes (LR71); the `EscapeGap` route check ("safe route" of the When lines).
+
+## ELITES rev 4 (Dec 3, 2026, 2:03 AM MT), branch agent/elites
+
+On top of rev 3 (below). The table of the 32 cards in rev 2's section stands, but for two lines of "Waits":
+Solar Standard now waits for "the links that break as a regular leaves the zone (l.275)" and "her step free
+of the planted staff (l.275)"; Harmonic Cadence for "the staff held (l.551) and the refresh a broken staff
+cancels (l.554)".
+
+### What changed (each with its test)
+
+- Harmonic Cadence's one refresh (l.554): at the card's refresh time after the strike's first tick the bodies
+  the rally linked, that live and are linked still, are linked again to the same end (as the War Banner's
+  hand refreshes its own). A Caller that left sends none; each held tick moves it by one. `chime-caller.test.ts`.
+- Solar Standard's zone (l.275): it stays where she stood on the strike's first tick; once a tick (the hand's
+  `tick`, so held or not) a regular that comes into it is linked to the zone's end while fewer than the
+  card's count are linked; it ends at its time or when she leaves. `sun-priestess.test.ts`.
+- The reads ask the elites' own view by its name (`views.eliteAttacks`, the data agent's DV15) when the data
+  holds it, after `views.enemyAttacks`. It is not on main; on main today the table of reads.ts still serves.
+
+### MEASURED
+
+At 28815f7 (holds main 3da2954 and agent/enemies 48f87e5), in the foreground in this clone, 1:59 to 2:02 AM MT:
+
+- `npm test`: exit 0. vitest 203 files passed, 0 failed; 2574 tests passed, 0 failed, 32 skipped; tsc clean.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 52 tests passed (34 in the elites' files, 18 of the machine).
+- `npm run build`: exit 0.
+- src/data/MANIFEST.json: not moved by me.
+- Each new rule turned off in play.ts, the folder run, the file restored: the refresh off, 1 test fails; the
+  forgetting at leave off, 1 fails; the living-and-linked filter off, 1 fails; the held tick's shift off, 1
+  fails; the zone off, 1 fails; its count off, 1 fails; its end off, 1 fails; "the zone follows her" for
+  "the zone stays", 1 fails. That the zone is tended in `tick` and not in `think` was not checked that way
+  (the held case of the test passes).
+- With the data agent's branch (a local merge of 28815f7 with origin/agent/data-views c334e97, never pushed,
+  deleted after): tsc clean; the folder's 52 tests pass; `standIns()` counts 0 where main counts 107 (all 30
+  cards are read from the view by name).
+- M9, card by card against `pipeline/GROUND-MARKS.tsv` of origin/agent/data-views c334e97 (set `elites`, 32
+  rows) and the table of rev 2: the same 23 cards with a ground mark, the same 9 with a neutral cue only,
+  0 differences; the data's form word agrees with this folder's on all 32.
+
+### PICKS (19: cards.ts 9, play.ts 10). Against rev 3's list of 18:
+
+- NEW 18. The planted zone is the staff's and no clock of the body: it runs on while she is held (l.20 pauses
+  "the elite, all its clocks, and its marks" on a freeze and names no planted zone), as the links the module
+  keeps do.
+
+### NOT DONE (against rev 3's list)
+
+- Done: the rally's refresh; the rally's zone, but for the links that break as a regular leaves it.
+- STATED by the data agent (1:54 AM): the veteran trims are not named yet; so no Level 6 trim is built.
+- Taking the table out of reads.ts waits for DV15 on main.
+- The rest stands: children out of a rally and the child form, pools, slow patches, the Sand Ridge, the
+  Chime-Staff prop, the Fae Glamour copy, Ashen Finality (CONTRACT 3); clipping a lane or a shot at boundary
+  walls (LR71); the EscapeGap; `Hand.died`; Belly Belch's one-beat harm; the wiring (D's, after T21 LANDED).
+
+### Question (to D), with my pick
+
+1. "Links break if a regular leaves 3.20 L" (l.275): the Host's `unlink(by)` ends every link of a body. My
+   pick: an optional second member, `unlink(by, targets?)`, when D next moves the frame (no bed breaks); until
+   then a body that walks out of the zone keeps its link to the zone's end.
+
+## ELITES rev 3 (Dec 3, 2026, 1:47 AM MT), branch agent/elites
+
+On top of rev 2 (below; its table of the 32 cards and their forms stands unchanged).
+
+### What changed (each with its test in `machine.test.ts`)
+
+- "Unlinked" (l.42, l.206, l.272, l.551), by D's ruling of 1:38 AM: a rally reads `linked(state, o)` of
+  `src/sim/enemies/hand.ts`. No rally begins on linked bodies alone, and a linked body is no target.
+- The roles l.42 leaves out of a rally (Banners, Sappers, Plunderers, Fliers, Burrowers) are left out, and
+  a tie of distance is broken by arrival (`spawnTick`), then by id.
+- A rush hurts with the box it leads with (l.111, l.177, l.243, l.375, l.442, l.510): its width and depth
+  are read BY NAME (`Strike.wide_L`, `Strike.deep_L`: the data names them on all six rushes, so no stand-in),
+  swept from where the body was a tick ago, no further than the lane's end and no further than the way is
+  clear (a solid shields what is past it). Before, the hurt was the body's own lane width with no depth ahead.
+- The test bed's `host.link` writes the module's record (`ai.rallyUntil`) so that `linked` reads it.
+
+### MEASURED
+
+At 25dbd67 (holds main c3d63e1 and agent/enemies 40c91c7), in the foreground in this clone, 1:43 to 1:47 AM MT:
+
+- `npm test`: exit 0. vitest 200 files passed, 0 failed; 2532 tests passed, 0 failed, 32 skipped; tsc clean.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 50 tests passed (32 card tests, 18 of the machine).
+- `npm run build`: exit 0.
+- src/data/MANIFEST.json: not moved by me.
+- Each new rule turned off in play.ts, the folder run, the file restored: "unlinked" off, 1 test fails; the
+  roles off, 1 fails; arrival off, 1 fails; the lead off, 1 fails; the clip at the lane's end off, 1 fails;
+  the clip at a solid off, 1 fails. On: 50 pass.
+- The stand-in reads, counted by script (`standIns()` of reads.ts, written to a file by a throwaway test
+  that is not on the branch): 107 in all; 82 by place (`#`), 25 by the card's words (`~`), 2 of those 25
+  through another card's field (the shared LiveAdds). 30 headings in the table of reads (the view names the
+  Ironclad Captain's two).
+
+### PICKS (18: cards.ts 9, play.ts 9). Against rev 2's list of 16:
+
+- 12 is replaced by two:
+  12a. A linked body is not a target of any of the five rallies (ENEMIES-behaviours.md l.414 "One link per
+       ally, no stacking or re-roll during its life"; Pack Snarl's l.119 and l.122 do not say "unlinked").
+  12b. A body's gait and land are not read (the state holds neither), and a Flier or a Burrower is left out
+       wherever it is, as the War Banner's hand leaves it out.
+- NEW 17. The leading box begins at the body's centre and reaches its depth ahead; it is a capsule, as every
+  lane of this folder (l.111 names the box "leading" and its two sizes, not where it begins).
+
+### NOT DONE (against rev 2's list)
+
+- Done: "unlinked"; the leading hurtbox of a rush.
+- D answered both questions of rev 2: `linked` is in hand.ts (no Host change); the module ends a leaver's
+  links at the wiring after T21 LANDED. No question is open.
+- The rest of rev 2's list stands: the Level 6 trims; the rally's zone and refresh; "children" out of a
+  rally and the child form; pools, slow patches, the Sand Ridge, the Chime-Staff prop, the Fae Glamour copy,
+  Ashen Finality (CONTRACT 3); clipping a lane or a shot at boundary walls (LR71); the EscapeGap;
+  `Hand.died`; Belly Belch's "No damage after S1 beat"; the wiring (D's, after T21 LANDED).
+
+## ELITES rev 2 (Dec 3, 2026, about 1:30 AM MT), branch agent/elites
+
+A review of every card against the plan's whole text (rev 1 was written from fields cut short in my notes).
+
+### A fault of rev 1, mended
+
+- The plan lines. MEASURED: rev 1 cited a card's fields by lines that were wrong by one to three (a card's lines
+  are heading, blank, When, Tell, Wind-up, Strike, Recovery, Frames, Rider answer, Changes; I had counted
+  without Wind-up, Frames and Rider answer), and three shared rules by the wrong line (the withdrawal is l.19,
+  not l.16; the LiveAdds clamp is l.21, not l.24; l.20 was right). Every `l.N` in the folder and its tests was
+  checked by a script against game-plan/ENEMIES-elites.md of origin/main: where a comment quotes the plan, the
+  quote stands on the cited line; where it does not, I read the line. Five quotes were not the plan's own
+  words and are now. The 32 heading lines and the 16 elite lines were right. The lines in the section of rev 1
+  below are NOT mended (that section is history); this section's table and list are the checked ones.
+
+### What changed in the play (each with its test in `machine.test.ts` or the elite's file)
+
+- A travelling card asks the host for a clear lane before it locks, and before each linked lunge (l.108
+  "clear straight lane ... abort chain early if any check fails"): `host.way` of the whole travel must be 1.
+- No card begins while a thing its last cast laid is in play (l.144, l.287, l.342).
+- Solar Standard's cooldown counts from the zone's end (l.272 "after zone expires").
+- Heavy Cleave: the Captain's links end as its recovery begins (l.57), by `host.unlink`.
+- A root in a rush (the contract's `sharedStatus(e).rootUntil`) halts the body where it stands, spends the
+  lane and ends the card into its whole recovery, with no linked act after it (l.20).
+
+### MEASURED
+
+At e198dc0 (1ccdbff with origin/main b9888f8 and origin/agent/enemies fa36e80 merged in), all in the
+foreground in this clone, 1:29 to 1:33 AM MT:
+
+- `npm test`: exit 0. plan-values --check passed, tsc --noEmit clean, vitest 194 files passed, 0 failed;
+  2495 tests passed, 0 failed, 31 skipped.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 47 tests passed (32 card tests, 15 of the machine).
+- `npm run build`: exit 0 (dist/ holds 698 files).
+- src/data/MANIFEST.json: not moved by me.
+
+A failing test was pushed and is mended. MEASURED: df8b7eb (pushed 1:25 AM) held the root test in a form that
+failed (the whole `npm test` at df8b7eb: 1 file failed, 1 test failed, 2469 passed, 31 skipped). The fault was
+the test's, not the hand's: it counted the body's hazards before the tick's end drops the spent one. 1ccdbff
+counts the hazards in play. The test was then checked against the rule turned off (it fails, as it must) and
+on (it passes). Nobody had merged df8b7eb (MEASURED: `git branch -r --contains df8b7eb` named my branch only).
+
+The other checks by a rule turned off, MEASURED (the rule off in play.ts, the folder run, the file restored):
+the wait for a card's own shots (1 test fails); the clear lane (2 fail: the solid, the linked lunge); Heavy
+Cleave's unlink (1 fails); Solar Standard's cooldown from the zone's end (1 fails). The last three were run
+at 1:35 AM, after the mails of this rev.
+
+### The 32 cards and their forms (plan lines checked)
+
+| # | Card (ENEMIES-elites.md line) | Form | Class | Ground mark | Waits |
+|---|---|---|---|---|---|
+| 1 | Shield-Wall Rally, Ironclad Captain (l.40) | rally | none | neutral | the link on the bodies it reaches (l.45): host.link, the module keeps it until CONTRACT 3 |
+| 2 | Heavy Cleave, Ironclad Captain (l.51) | cone | Heavy | danger | the Level 6 Backhand (l.60): the data names no veteran trim |
+| 3 | Kennel Call, Houndmaster (l.72) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; Run speed and the Pack Flanker pursuit of the hounds (l.77) |
+| 4 | Chain-Collar Lash, Houndmaster (l.83) | lash (a lane, the feet planted, the head sweeps) | Hit | danger | the lane clipped at solid masonry (l.88); the Level 6 Cross-Snap (l.92) |
+| 5 | Triple Briar Lunge, Alpha Dire Wolf (l.106) | rush x3, linked | Heavy | danger | the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3; the EscapeGap check before each lunge (l.108); the Level 6 fourth lunge (l.115) |
+| 6 | Pack Snarl, Alpha Dire Wolf (l.117) | rally, speed only | none | neutral | the link on the bodies it reaches (l.122): host.link |
+| 7 | Crossed Hex-Wands, Elder Briar Witch (l.138) | shots x2, converging | Hit | danger | the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3; a shot clipped at a boundary wall only (LR71); the Level 6 Double-X (l.147) |
+| 8 | Briar Ring Call, Elder Briar Witch (l.149) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 9 | Acid Stampede, Bile-Belly Troll (l.172) | rush + pool | Heavy | danger | the Troll Bile Pools of the wake (l.177): a pool that stays and lands once an overlap, CONTRACT 3 |
+| 10 | Belly Belch, Bile-Belly Troll (l.183) | disk at the feet | Heavy | danger | the disk clipped at walls (l.188); the Level 6 bile wedge (l.192) |
+| 11 | Drowned Toll, Coven Mire-Witch (l.204) | summon + rally | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; the link on the bodies it reaches (l.209): host.link |
+| 12 | Mire Grasp, Coven Mire-Witch (l.215) | disk x2, remote, staggered | Hit | danger | the rings clamped to clear ground with the EscapeGap (l.218); the Level 6 third ring (l.224) |
+| 13 | Obsidian Lance-Charge, Obsidian Scarab-Guard (l.238) | rush + Sand Ridge | Heavy | danger | the Sand Ridge at the stop (l.243): a solid an enemy raises and that leaves, CONTRACT 3; the Level 6 Turnback Lance (l.247) |
+| 14 | Horn-Toss Fissure, Obsidian Scarab-Guard (l.249) | strip + Sand Ridge | Heavy | danger | the Sand Ridge past the tip (l.254): CONTRACT 3 |
+| 15 | Solar Standard, Sun-Priestess (l.270) | rally, a zone that stays | none | neutral | the zone that stays where the staff stands, with links that break as a regular leaves it (l.275): CONTRACT 3; today the link is laid once, at the strike |
+| 16 | Sunburst Split-Orb, Sun-Priestess (l.281) | shot, then a split pair | Hit, Graze | danger | the orb stopped by a boundary wall or a Sand Ridge, and the split's re-probe of clear floor (l.286); the Level 6 four-way split (l.290) |
+| 17 | Glacial Cleave, Frost Giant Jarl (l.304) | shockwave (a core disk, then a band that grows) + shots x3 | Heavy, Graze | danger | the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.309); the Level 6 wider fan (l.313) |
+| 18 | Frost-Wake Drag, Frost Giant Jarl (l.315) | cone | Heavy | danger | nothing |
+| 19 | Crystal Hail Fan, Blizzard Caller (l.336) | shots x5, a fan | Hit | danger | a shot clipped at a boundary wall only (LR71); the Level 6 twin wave (l.345) |
+| 20 | Drift Summon, Blizzard Caller (l.347) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 21 | Twin-Blade Rush, Dread Champion (l.370) | rush, links into X-Cleave Finish | Heavy | danger | nothing |
+| 22 | X-Cleave Finish, Dread Champion (l.381) | cone x2, one to each side | Heavy | danger | the Level 6 Ashen Finality on death (l.390): a hazard that outlives its body, CONTRACT 3 |
+| 23 | Tri-Orb Barrage, Brimstone Warlock (l.402) | shots x3, one after another | Hit | danger | a shot clipped at walls (l.407); the Level 6 Cinder Burst (l.411) |
+| 24 | Cinder Muster, Brimstone Warlock (l.413) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 25 | Glamour Spear-Vault, Huntsman of the Glade (l.437) | rush + Fae Glamour copy | Heavy | danger | the Fae Glamour copy and step (l.439 to l.441): a copy of a body, CONTRACT 3 |
+| 26 | Chain-Snare Orbit, Huntsman of the Glade (l.448) | donut (a ring, the inside safe) | Hit | danger | the ring clipped at a boundary wall only (LR71); the Level 6 Inward Chain Snap (l.457) |
+| 27 | Fairy Ring Snare, Armillary Countess (l.470) | disk + summon | Graze | danger | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; the Level 6 Closing Rim Echo (l.479) |
+| 28 | Armillary Ring-Volley, Armillary Countess (l.481) | shots x4, two pairs round an open arch | Hit | danger | a shot clipped at a boundary wall only (LR71) |
+| 29 | Cardinal Bastion March, Judicator of the Gate (l.505) | rush on a cardinal axis | Heavy | danger | nothing |
+| 30 | Judgement Halberd-Cross, Judicator of the Gate (l.516) | strip x4, a cardinal cross | Heavy | danger | the arms clipped at a boundary wall only (LR71); the Level 6 diagonal star (l.525) |
+| 31 | Resonant Chime-Staff, Chime Caller (l.538) | arc from a planted prop | Hit | danger | the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery; the arc clipped at a boundary wall only (LR71); the Level 6 echo (l.547) |
+| 32 | Harmonic Cadence, Chime Caller (l.549) | rally | none | neutral | the link on the bodies it reaches (l.554): host.link; the refresh at refresh_s and the staff held (l.551, l.554) |
+
+### PICKS (16, all in `src/sim/enemies/elites/`; plan lines are of game-plan/ENEMIES-elites.md)
+
+cards.ts:
+1. Left and right of a facing (l.74): the plan gives no sign.
+2. A lane, a strip and a shot's path are capsules with round ends, as the module's own lane.
+3. A shot's size is its diameter (l.143, l.286, l.341: one card says diameter, the others disk alone).
+4. A shot in flight is the capsule from where it was to where it is (the contract holds no shot that travels).
+5. Briar Ring Call's three sites (l.151).
+6. Drowned Toll's sites: left, right and behind (l.206).
+7. The splinters leave the axe's strike spot (l.309 "from his buried axe blade"; the spot is the Tell's, l.307).
+8. Cinder Muster's sites: left, right and behind (l.415).
+9. Fairy Ring Snare's inner sites (l.472).
+
+play.ts:
+10. The hand's state is one bag under `enemy.ai.elite` (agreed with D).
+11. The rider's "last facing bearing" (l.218) is the ground's x on his facing side.
+12. An "eligible regular" (l.42, l.119, l.206, l.272, l.551) is a body of form regular the enemies own; its
+    gait, its land and whether it is linked already are not read (question 1 below).
+13. "Next cast" (l.144, l.287, l.342) is the next cast of that card; the body's other card is not held. NEW.
+14. A neutral mark is a hazard that ends on the tick its tell does (the contract holds no mark of no harm).
+15. A mark with no time of its own hurts for the whole strike.
+16. A rush a solid cut stands out the rest of the strike, then recovers (l.111 names the halt only).
+
+### NOT DONE (what changed against rev 1's list)
+
+- Done since rev 1: the clear-lane check, the root on a travelling strike, the link that snaps in Heavy
+  Cleave's Recovery.
+- Still not done: the Level 6 trims; the rally's zone, refresh and "unlinked" (question 1); the child form;
+  pools, slow patches, the Sand Ridge, the Chime-Staff prop and its broken outcome, the Fae Glamour copy,
+  Ashen Finality (CONTRACT 3); clipping at boundary walls (LR71); the EscapeGap; `Hand.died`; the leading
+  hurtbox of a rush (the plan's "wide by deep" box at the body's front: the hand sweeps the body's own lane
+  width, a capsule); Belly Belch's "No damage after S1 beat" (PICK 15 hurts for the strike's 0.16 s).
+- Not wired: `src/sim/enemies/index.ts` is D's and waits for T21 LANDED.
+
+### Questions (to D), each with my pick
+
+1. "Unlinked" (l.42, l.206, l.272, l.551): a rally's When wants a regular that is not linked yet. The link's
+   record is in the module's bag and the frame's Host has no read of it. My pick: `host.linked(e): boolean`
+   on the frame when D next moves it; until then a rally may begin with linked bodies alone in reach (it
+   links them again for a fresh time, no stacking).
+   STATED by the code on agent/enemies fa36e80: the War Banner keeps its own record (`o.ai['rally']`, read
+   by `linkedTo` in banner.ts) beside the module's `rallyUntil`; a hand may not import banner.ts by D's rule,
+   and a body linked by a Captain through `host.link` is not in the Banner's record, nor the other way round.
+2. Does the module end a body's links when it leaves (l.19: a withdrawal "cancels ... rally link")? The
+   frame's `leave` has no host to unlink by. My pick: the module does, in the place it calls `leave`.
+
+## ELITES rev 1 (Dec 3, 2026, about 1:05 AM MT), branch agent/elites
+
+### What it holds
+
+- `src/sim/enemies/elites/` (new folder, four files): `reads.ts` (every number a card plays, one line a read),
+  `cards.ts` (the 32 cards and their forms), `play.ts` (`elites: Hand` of `src/sim/enemies/frame.ts`: plays,
+  think, hold, leave, tick), `index.ts`.
+- `tests/sim/enemies/elites/`: one file an elite (16 files, 2 tests each: one test a card), `machine.test.ts`
+  (12 tests of the machine apart from a card), `bed.ts` (the bed).
+- The branch holds a merge of `origin/agent/enemies` ab67e0c (the frame, on D's word). Nothing of D's is edited.
+- Not wired: `src/sim/enemies/index.ts` is D's and waits for T21 LANDED. Until then the hand runs under the
+  tests' own Host (a stand-in, marked in `bed.ts`) and nowhere in the game.
+
+### MEASURED
+
+- `npm test` at b6b43e1 (the commit before the last changes of this rev): plan-values --check passed, tsc passed,
+  vitest 186 files passed, 0 failed; 2399 tests passed, 0 failed, 31 skipped.
+- `npm run build` at b6b43e1: built, exit 0.
+- The whole `npm test` and `npm run build` on the rev's own head: see the mail of the rev (run after this file
+  was written).
+- The mutation of one test (the hand's `tick` switched off in the bed): the test "a shot already loosed flies
+  on while its caster is held" fails, the other eleven of `machine.test.ts` pass. Restored.
+
+### What a card's test proves (`prove` of `bed.ts`)
+
+1. It reads: the first tell, the recovery and the cooldown of the card equal the data's, by key.
+2. It lays its tell: the count of marks on the tell's first tick, each in its tell, one of them warning for the
+   card's tell time; the module's keys (`st` tell, `hz` the first hazard, a unit facing).
+3. It hurts where it says: places inside the shape are touched by a live hazard at some tick, places beside it
+   never; nothing is live inside the tell; a neutral mark never turns live.
+4. It ends: `st` move, `hz` -1, no hazard left, the cooldown counted from the recovery's end; for a card of one
+   act the ticks spent in tell, strike and recovery equal the card's.
+5. `after`: what is the card's own (three lunges with their own tells, the pivot, the chain into X-Cleave, the
+   births through the host, the link and its length, the guard's pose, the cardinal axis).
+
+Not proved by a test: anything in the column Waits below; the hand under D's real module.
+
+### The 32 cards and their forms
+
+| # | Card (ENEMIES-elites.md line) | Form | Class | Ground mark | Waits |
+|---|---|---|---|---|---|
+| 1 | Shield-Wall Rally, Ironclad Captain (l.40) | rally | none | neutral | the link on the bodies it reaches (l.44): host.link, the module keeps it until CONTRACT 3; the link snaps in Heavy Cleave's Recovery (l.44) |
+| 2 | Heavy Cleave, Ironclad Captain (l.51) | cone | Heavy | danger | the Level 6 Backhand (l.57): the data names no veteran trim |
+| 3 | Kennel Call, Houndmaster (l.72) | summon | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild; Run speed and the Pack Flanker pursuit of the hounds (l.78) |
+| 4 | Chain-Collar Lash, Houndmaster (l.83) | lash (a lane, the feet planted, the head sweeps) | Hit | danger | the lane clipped at solid masonry (l.87); the Level 6 Cross-Snap (l.89) |
+| 5 | Triple Briar Lunge, Alpha Dire Wolf (l.106) | rush x3, linked | Heavy | danger | the Briar Snag at the last stop (l.110): a slow patch on the rider, CONTRACT 3; the EscapeGap and clear-lane checks before each lunge (l.108); the Level 6 fourth lunge (l.112) |
+| 6 | Pack Snarl, Alpha Dire Wolf (l.117) | rally, speed only | none | neutral | the link on the bodies it reaches (l.121): host.link |
+| 7 | Crossed Hex-Wands, Elder Briar Witch (l.138) | shots x2, converging | Hit | danger | the Hex-Cross Root Glyph at the crossing (l.142): a slow patch on the rider, CONTRACT 3; a shot clipped at a boundary wall only (LR71); the Level 6 Double-X (l.144) |
+| 8 | Briar Ring Call, Elder Briar Witch (l.149) | summon | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild |
+| 9 | Acid Stampede, Bile-Belly Troll (l.172) | rush + pool | Heavy | danger | the Troll Bile Pools of the wake (l.176): a pool that stays and lands once an overlap, CONTRACT 3 |
+| 10 | Belly Belch, Bile-Belly Troll (l.183) | disk at the feet | Heavy | danger | the disk clipped at walls (l.187); the Level 6 bile wedge (l.189) |
+| 11 | Drowned Toll, Coven Mire-Witch (l.204) | summon + rally | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild; the link on the bodies it reaches (l.208): host.link |
+| 12 | Mire Grasp, Coven Mire-Witch (l.215) | disk x2, remote, staggered | Hit | danger | the rings clamped to clear ground with the EscapeGap (l.217); the Level 6 third ring (l.221) |
+| 13 | Obsidian Lance-Charge, Obsidian Scarab-Guard (l.238) | rush + Sand Ridge | Heavy | danger | the Sand Ridge at the stop (l.242): a solid an enemy raises and that leaves, CONTRACT 3; the Level 6 Turnback Lance (l.244) |
+| 14 | Horn-Toss Fissure, Obsidian Scarab-Guard (l.249) | strip + Sand Ridge | Heavy | danger | the Sand Ridge past the tip (l.253): CONTRACT 3 |
+| 15 | Solar Standard, Sun-Priestess (l.270) | rally, a zone that stays | none | neutral | the zone that stays where the staff stands, with links that break as a regular leaves it (l.274): CONTRACT 3; today the link is laid once, at the strike |
+| 16 | Sunburst Split-Orb, Sun-Priestess (l.281) | shot, then a split pair | Hit, Graze | danger | the orb stopped by a boundary wall or a Sand Ridge, and the split's re-probe of clear floor (l.285); the Level 6 four-way split (l.287) |
+| 17 | Glacial Cleave, Frost Giant Jarl (l.304) | shockwave (a core disk, then a band that grows) + shots x3 | Heavy, Graze | danger | the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.308); the Level 6 wider fan (l.310) |
+| 18 | Frost-Wake Drag, Frost Giant Jarl (l.315) | cone | Heavy | danger | nothing |
+| 19 | Crystal Hail Fan, Blizzard Caller (l.336) | shots x5, a fan | Hit | danger | a shot clipped at a boundary wall only (LR71); the Level 6 twin wave (l.342) |
+| 20 | Drift Summon, Blizzard Caller (l.347) | summon | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild |
+| 21 | Twin-Blade Rush, Dread Champion (l.370) | rush, links into X-Cleave Finish | Heavy | danger | nothing |
+| 22 | X-Cleave Finish, Dread Champion (l.381) | cone x2, one to each side | Heavy | danger | the Level 6 Ashen Finality on death (l.389): a hazard that outlives its body, CONTRACT 3 |
+| 23 | Tri-Orb Barrage, Brimstone Warlock (l.402) | shots x3, one after another | Hit | danger | a shot clipped at walls (l.406); the Level 6 Cinder Burst (l.410) |
+| 24 | Cinder Muster, Brimstone Warlock (l.413) | summon | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild |
+| 25 | Glamour Spear-Vault, Huntsman of the Glade (l.437) | rush + Fae Glamour copy | Heavy | danger | the Fae Glamour copy and step (l.439 to l.441): a copy of a body, CONTRACT 3 |
+| 26 | Chain-Snare Orbit, Huntsman of the Glade (l.448) | donut (a ring, the inside safe) | Hit | danger | the ring clipped at a boundary wall only (LR71); the Level 6 Inward Chain Snap (l.454) |
+| 27 | Fairy Ring Snare, Armillary Countess (l.470) | disk + summon | Graze | danger | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild; the Level 6 Closing Rim Echo (l.476) |
+| 28 | Armillary Ring-Volley, Armillary Countess (l.481) | shots x4, two pairs round an open arch | Hit | danger | a shot clipped at a boundary wall only (LR71) |
+| 29 | Cardinal Bastion March, Judicator of the Gate (l.505) | rush on a cardinal axis | Heavy | danger | nothing |
+| 30 | Judgement Halberd-Cross, Judicator of the Gate (l.516) | strip x4, a cardinal cross | Heavy | danger | the arms clipped at a boundary wall only (LR71); the Level 6 diagonal star (l.524) |
+| 31 | Resonant Chime-Staff, Chime Caller (l.538) | arc from a planted prop | Hit | danger | the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery; the arc clipped at a boundary wall only (LR71); the Level 6 echo (l.546) |
+| 32 | Harmonic Cadence, Chime Caller (l.549) | rally | none | neutral | the link on the bodies it reaches (l.553): host.link; the refresh at refresh_s and the staff held (l.551, l.553) |
+
+Ground marks: 23 cards lay a danger mark, 9 a neutral mark only (MEASURED from the cards as built).
+
+### PICKS (15, all in `src/sim/enemies/elites/`; plan lines are of game-plan/ENEMIES-elites.md)
+
+cards.ts:
+1. Left and right of a facing (l.74): the plan gives no sign.
+2. A lane, a strip and a shot's path are capsules with round ends, as the module's own lane.
+3. A shot's size is its diameter (l.142, l.285, l.340: one card says diameter, the others disk alone).
+4. A shot in flight is the capsule from where it was to where it is (the contract holds no shot that travels).
+5. Briar Ring Call's three sites (l.151).
+6. Drowned Toll's sites: left, right and behind (l.206).
+7. The splinters leave the axe's strike spot (l.308).
+8. Cinder Muster's sites: left, right and behind (l.415).
+9. Fairy Ring Snare's inner sites (l.472).
+
+play.ts:
+10. The hand's state is one bag under `enemy.ai.elite` (agreed with D).
+11. The rider's "last facing bearing" (l.217) is the ground's x on his facing side.
+12. An "eligible regular" (l.44, l.119, l.206, l.272, l.551) is a body of form regular the enemies own.
+13. A neutral mark is a hazard that ends on the tick its tell does (the contract holds no mark of no harm).
+14. A mark with no time of its own hurts for the whole strike.
+15. A rush a solid cut stands out the rest of the strike, then recovers (l.110 names the halt only).
+
+Also a choice, not marked PICK because D's Skirmisher picked the same and the frame's `leave` says it: a body
+that leaves spends every hazard of its own, a loosed shot too.
+
+### The stand-in reads (107 numbers, 82 by place, 23 by the card's words, 2 by another card's words)
+
+`standIns()` of `reads.ts` gives this list from the code. Each falls when the view `enemyAttacks` names the
+key on the card: the view is asked first, so no line here changes. `Field#unitN`: the N-th measure of that unit
+in the field (from 0). `Field~words`: the first number after those words in the field's text.
+Also a stand-in: the damage class of the 30 cards the view does not hold is the n-th class word of the card's
+Strike (`eliteClass`); the ask is `strikeClass` (and a second class where a card has two: Sunburst Split-Orb,
+Glacial Cleave).
+
+- Kennel Call, Houndmaster (7): rangeFrom_L = `When~between`, range_L = `When#L0`, spot_L = `When#L1`, clear_L = `When#L2`, batch = `When~min(`, liveAdds = `When~LiveAdds``, childGrace_s = `Strike#s1`
+- Triple Briar Lunge, Alpha Dire Wolf (5): again_L = `When~re-check range (within`, tell_s = `Tell#s0`, tell2_s = `Tell~Lunge 2 tell`, tell3_s = `Tell~Lunge 3 tell`, recovery_s = `Recovery#s1`
+- Pack Snarl, Alpha Dire Wolf (2): targets = `Strike~SnarlTargets``, duration_s = `Strike~SnarlDuration``
+- Crossed Hex-Wands, Elder Briar Witch (2): side_L = `Tell#L0`, shot_L = `Strike#L0`
+- Briar Ring Call, Elder Briar Witch (6): spot_L = `When#L1`, spot_deg = `When#degree0`, clear_L = `When#L2`, batch = `When~min(`, liveAdds = `When~LiveAdds``, childGrace_s = `Strike#s1`
+- Acid Stampede, Bile-Belly Troll (1): tell_s = `Tell#s0`
+- Belly Belch, Bile-Belly Troll (1): tell_s = `Tell#s0`
+- Drowned Toll, Coven Mire-Witch (8): spot_L = `When#L2`, clear_L = `When#L3`, batch = `When~min(`, liveAdds = `Kennel Call, Houndmaster|When~LiveAdds``, mark_L = `Tell#L0`, childGrace_s = `Strike#s1`, targets = `Strike~up to`, duration_s = `Strike~TollDuration``
+- Mire Grasp, Coven Mire-Witch (5): ahead_L = `Tell#L1`, ahead2_L = `Tell#L2`, tell_s = `Tell#s0`, tell2_s = `Tell#s1`, strike_s = `Strike#s0`
+- Obsidian Lance-Charge, Obsidian Scarab-Guard (1): tell_s = `Tell#s0`
+- Horn-Toss Fissure, Obsidian Scarab-Guard (1): tell_s = `Tell#s0`
+- Solar Standard, Sun-Priestess (2): duration_s = `Strike~SolarStandardDuration``, targets = `Strike~SolarStandardTargets``
+- Sunburst Split-Orb, Sun-Priestess (9): tell_s = `Tell#s0`, travel_L = `Tell#L0`, shot_L = `Strike#L0`, travel_s = `Strike#s0`, strike_s = `Strike#s1`, pause_s = `Strike#s2`, split_L = `Strike#L4`, splitShot_L = `Strike#L5`, split_s = `Strike#s3`
+- Glacial Cleave, Frost Giant Jarl (10): tell_s = `Tell#s0`, ahead_L = `Tell#L1`, core_L = `Tell#L2`, wave_s = `Strike#s2`, grow_s = `Strike#s4`, splinter_L = `Strike#L5`, splinter_deg = `Strike#degree0`, splinterTell_s = `Strike#s6`, splinterShot_L = `Strike#L6`, splinter_s = `Strike#s7`
+- Frost-Wake Drag, Frost Giant Jarl (1): tell_s = `Tell#s0`
+- Crystal Hail Fan, Blizzard Caller (2): span_deg = `Tell#degree0`, shot_L = `Strike#L0`
+- Drift Summon, Blizzard Caller (5): spot_L = `When#L1`, clear_L = `When#L2`, batch = `When~min(`, liveAdds = `When~LiveAdds``, childGrace_s = `Strike#s1`
+- Twin-Blade Rush, Dread Champion (2): tell_s = `Tell#s0`, recovery_s = `Recovery#s1`
+- X-Cleave Finish, Dread Champion (6): range_L = `When#L1`, tell_s = `Tell#s0`, reach_L = `Tell#L0`, cone_deg = `Tell#degree0`, near_deg = `Tell#degree1`, far_deg = `Tell#degree2`
+- Tri-Orb Barrage, Brimstone Warlock (6): tell_s = `Tell#s0`, tell2_s = `Tell#s1`, gap_s = `Tell#s2`, tell3_s = `Tell~Orb 3 tell`, shot_L = `Strike#L0`, strike_s = `Strike#s2`
+- Cinder Muster, Brimstone Warlock (5): spot_L = `When#L1`, clear_L = `When#L2`, batch = `When~min(`, liveAdds = `When~LiveAdds``, childGrace_s = `Strike#s1`
+- Glamour Spear-Vault, Huntsman of the Glade (1): tell_s = `Tell#s0`
+- Chain-Snare Orbit, Huntsman of the Glade (1): inner_L = `Strike#L0`
+- Fairy Ring Snare, Armillary Countess (6): ahead_L = `When#L3`, clear_L = `When#L4`, batch = `When~min(`, liveAdds = `Kennel Call, Houndmaster|When~LiveAdds``, mark_L = `Tell#L1`, childGrace_s = `Strike#s1`
+- Armillary Ring-Volley, Armillary Countess (4): travel_L = `Tell#L0`, inner_deg = `Tell#degree1`, outer_deg = `Tell#degree2`, shot_L = `Strike#L0`
+- Cardinal Bastion March, Judicator of the Gate (1): tell_s = `Tell#s0`
+- Judgement Halberd-Cross, Judicator of the Gate (1): tell_s = `Tell#s0`
+- Resonant Chime-Staff, Chime Caller (3): plant_L = `When#L1`, notch_deg = `Tell#degree1`, brokenRecovery_s = `Recovery#s1`
+- Harmonic Cadence, Chime Caller (3): duration_s = `Strike~SeraphRallyDuration``, targets = `Strike~SeraphRallyTargets``, refresh_s = `Strike#s2`
+
+### NOT DONE
+
+- The Level 6 veteran trims (16 lines): the data names none; D ruled that tier2_from_level is not the name.
+- A rally beyond one `host.link` call at the strike: the zone that stays (Solar Standard), the refresh
+  (Harmonic Cadence), the link that snaps in Heavy Cleave's Recovery (the module keeps the link).
+- The child form (Fodder, ChildGrace, no drops), the hounds' own pursuit: `host.spawnChild` is all the hand does.
+- Pools (Troll Bile Pool), slow patches (Briar Snag, Hex-Cross Root Glyph), the Sand Ridge, the planted
+  Chime-Staff and its broken outcome, the Fae Glamour copy, Ashen Finality: CONTRACT 3.
+- Clipping at boundary walls (LR71), the EscapeGap and clear-lane checks, the WarningBudget beyond
+  `host.mayStart` at the card's start (marks laid later in a card ask nothing).
+- Root on a travelling strike (l.20: "clears the unreached mark immediately, and ends into Recovery"): a cut
+  `host.step` halts the rush, but the strike's time is stood out (PICK 15).
+- `Hand.died`: not built (Ashen Finality on death, l.389, is a Level 6 trim).
+- Body contact: through a strike the hand sets `contact` false, as the module does for its own cards
+  (src/sim/enemies/index.ts l.480); it never sets it true (question 3).
+
+### Questions (to D), each with my pick
+
+1. `reads.ts`: mine stays in my folder beside D's `src/sim/enemies/reads.ts` (two tables, one rule). My pick:
+   keep both until DATA2 names the measures, when both tables go empty; I do not import D's file (the frame's
+   own line: a hand imports the frame, the contract, the data, the core).
+2. Leaving: a loosed shot goes with a body that leaves (D's PICK for the Bolt). My pick: the same for the
+   elites until CONTRACT 3 lands `own.stays`.
+3. `enemy.contact` while the hand is busy: the module's index.ts l.483 sets `contact = grace` on every tick
+   that is no strike. My pick: the module keeps doing that before it calls `think`, for a body of a hand too;
+   the hand only sets it false through a strike.

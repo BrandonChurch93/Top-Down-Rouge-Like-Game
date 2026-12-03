@@ -1,0 +1,449 @@
+// The Winter Sovereign, the lord of Frostpeak Pass (game-plan/ENEMIES-lords.md l.372 to l.459): his seven
+// cards. He never leaves his stand: every card of his is thrown from where he is planted.
+// F1 Boreal Sweep is a beam swept across a fan, F2 Needles in the Snow three landing rings, F3 Glacier Draws
+// In the one-time entry of Phase II that draws the ring's wall in and hurts nobody, F4 Low Diamonds two
+// diverging cuts with a moving head each, F5 Glass Faults two ridges at a right angle, F6 Avalanche Gate a
+// bank that rolls inward with a gate in it, F7 Crown of Rime two timed bands round a refuge and a clear wedge.
+// His order (I: F1, F2, F4. II: F3 once, then F4, F2, F6. III: F5, F2, F4, F7), his fallback (F2), his
+// signature (F7), his mount and the land he opens are read from his section of the plan (numbers.ts,
+// lordSection). He calls no helpers (l.380 "Helpers: None").
+// No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
+// data, read by its place in the plan's words (THE SEAM OF THE DATA: the data names none of them).
+import { sin } from '../../../core/math';
+import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
+import { classOf } from './cards';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend } from './frame';
+import type { CardCtx, Lord, LordCard } from './frame';
+import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { QUARTER, base, firstLegal, steerOf } from './late';
+import { PLACE, measure } from './numbers';
+import type { LordKit, LordSection } from './numbers';
+
+export const SOVEREIGN_LAND = 5;
+
+/** The fineness of the search for a legal bearing of F7's wedge: a fineness of the search, no number of the game. */
+const WEDGE_STEPS = 32;
+
+/**
+ * F1 Boreal Sweep (l.384 to l.391): "Face the locked rider; lay the beam's start 40 degrees left of that
+ * direction and end 40 degrees right ... A 0.75 L wide fixed-length beam sweeps the marked angle at steady
+ * pace; only the beam hurts."
+ */
+function borealSweep(code: string, heading: string): LordCard {
+  const left = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const right = rad(measure(heading, 'When', 'degree', PLACE.SECOND));
+  const full = rad(measure(heading, 'Tell', 'degree', PLACE.FIRST));
+  const reach = measure(heading, 'Tell', 'L', PLACE.FIRST);
+  const wide = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  if (Math.abs(left + right - full) > rad(1) / 2) throw new Error(`${code}: the beam's two edges do not make the Tell's cone`);
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      // PICK (F1 l.385 "80-degree Cone to 6.5 L" names no point the cone is drawn from; l.391 "Aim the
+      // separate staff head and beam"): his front foot, as V1's fan is (l.66; frame.ts, frontFoot).
+      const at = frontFoot(c, c.own.aim);
+      c.own.mem['x'] = at.x;
+      c.own.mem['y'] = at.y;
+      const of = c.ctx.ticks(strikeS);
+      // PICK (l.384 lays the beam's start and end on the cone's two edges, so half the beam's width lies
+      // outside an 80-degree cone drawn from the foot; l.32 "Every card marks its exact reachable danger"):
+      // the mark is the cone of the beam's whole sweep, its two straight edges half a beam's width outside
+      // the beam's first and last middle lines. That is the same cone drawn from a point behind the foot.
+      const half = full / 2;
+      const back = wide / 2 / sin(half);
+      const mid = c.own.aim + (right - left) / 2;
+      const from = along(at, mid, -back);
+      lay(c, this, { kind: 'sector', x: from.x, y: from.y, rInner: 0, rOuter: reach + back, dir: mid, halfAngle: half }, strikeAt, of);
+      return of;
+    },
+    strike(c, t, of) {
+      const h = laid(c)[0];
+      if (!h) return;
+      h.phase = 'live';
+      // "At 0.00 s: first beam at the sweep edge" (l.389); "staff stops at the far edge" (l.387). Left to
+      // right as he faces the locked rider is with the state's growing angle (the state's y grows down the
+      // screen), as W2's sweep is turned (warden.ts).
+      const share = of > 1 ? t / (of - 1) : 1;
+      const dir = c.own.aim - left + (left + right) * Math.min(1, share);
+      h.shape = lane({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }, dir, reach, wide);
+    },
+  };
+}
+
+/**
+ * F2 Needles in the Snow (l.395 to l.402): "Lock three small impact points: on rider, and 2.2 L to either
+ * side of the locked steer line. If still, use the line from lord to rider. Drop any illegal point ... At
+ * 0.22 s icicles hit all legal rings; the rain ... within the same disks stays active to 0.76 s, still one hit."
+ */
+function needles(code: string, heading: string): LordCard {
+  const r = measure(heading, 'Tell', 'L', PLACE.FIRST);
+  const aside = measure(heading, 'When', 'L', PLACE.FIRST);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const hitS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  const endS = measure(heading, 'Strike', 's', PLACE.THIRD);
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const ring = c.fight.ring!;
+      const rider = c.state.rider.pos;
+      const line = steerOf(c) ?? c.own.aim;
+      const of = c.ctx.ticks(strikeS);
+      // PICK (l.395 "Drop any illegal point" does not say what makes a point illegal; l.403 "use legal fit
+      // instead of packing the rings against the smaller wall"): a point outside the ring's wall. The
+      // rider's own point never is; a ring that lies partly over the wall is cut by it (l.28 "Clip damage at
+      // the actual ring").
+      const disk = (p: Vec): Shape[] => (dist(p, ring) > ring.r ? [] : [{ kind: 'circle', x: p.x, y: p.y, r }]);
+      const own = disk(rider);
+      const sides = [disk(along(rider, line - QUARTER, aside)), disk(along(rider, line + QUARTER, aside))];
+      let rings = [...own, ...sides[0]!, ...sides[1]!];
+      // PICK (F5 l.436 "When followed by F2 ... Place the rings so the broad outside remains reachable" names
+      // no way to place them; l.395 "Drop any illegal point"): while F5's ridges are kept, a side ring that
+      // shuts the way out with them is illegal and is dropped, one side, then the other, then both.
+      if (heldMarks(c).length > 0) {
+        const tries = [rings, [...own, ...sides[0]!], [...own, ...sides[1]!], own];
+        rings = tries[firstLegal(c, strikeAt, tries)]!;
+      }
+      for (const s of rings) lay(c, this, s, strikeAt, of);
+      return of;
+    },
+    strike(c, t) {
+      const from = c.ctx.ticks(hitS);
+      const to = c.ctx.ticks(endS);
+      for (const h of laid(c)) {
+        if (t >= to) spend(c, h);
+        else if (t >= from) h.phase = 'live';
+      }
+    },
+  };
+}
+
+/**
+ * F3 Glacier Draws In (l.406 to l.413): "Once at Phase II entry, after the safe phase break ... A
+ * non-damaging future Arena rim of radius 6.25 L, concentric with the old 8 L rim ... Slabs rise behind the
+ * rider after the warning ... If the rider is still outside, keep the closing sector harmless and passable
+ * inward, not outward. No following tell until the rider stands inside". It lays no danger mark and hurts
+ * nobody; the future rim stands in the bag's props through the tell and the strike (seam.ts).
+ */
+function glacier(code: string, heading: string): LordCard {
+  const rim = measure(heading, 'Tell', 'L', PLACE.FIRST);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  if (classOf(heading) !== null) throw new Error(`${code} hurts nobody: its Strike names a damage class`);
+  const band = (c: CardCtx): Shape => {
+    const ring = c.fight.ring!;
+    return { kind: 'ring', x: ring.x, y: ring.y, rInner: rim, rOuter: Math.max(rim, ring.r) };
+  };
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const of = c.ctx.ticks(strikeS);
+      // "One shrink only" (l.413): a ring already drawn in is left as it is.
+      if (c.fight.ring!.r > rim) c.own.props.push({ card: code, kind: 'rim', shape: band(c), from: c.state.clock.tick, until: strikeAt + of, solid: false });
+      return of;
+    },
+    strike(c) {
+      const ring = c.fight.ring!;
+      const tick = c.state.clock.tick;
+      // PICK (l.411 "passable inward, not outward" gives the wall no pace): from the strike's first tick the
+      // wall stands at the rider's outer edge or at the new rim, whichever is farther out, and only ever
+      // comes in. It follows him inward and never moves him.
+      ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+      // "No following tell until the rider stands inside" (l.411): the strike is held while he is outside.
+      // PICK (l.411 names no end of the wait but "the card falls back to a harmless rim reset", which has no
+      // time): he waits as long as the rider stays out.
+      if (ring.r > rim && tick + 1 >= c.own.until) c.own.until += 1;
+      for (const p of c.own.props) {
+        if (p.card !== code) continue;
+        p.shape = band(c);
+        p.until = c.own.until;
+      }
+    },
+    after(c) {
+      // "Only the new non-damaging rim remains" (l.412).
+      c.fight.ring!.r = Math.min(c.fight.ring!.r, rim);
+      c.own.props = c.own.props.filter((p) => p.card !== code);
+      holdInRing(c.fight, c.body);
+    },
+  };
+}
+
+/**
+ * F4 Low Diamonds (l.417 to l.424): "Lock two 0.75 L ice cuts from separate low diamonds, each up to 5.5 L:
+ * the first follows the rider's locked lateral direction and the second diverges 35 degrees from it,
+ * mirrored if needed. The near points stand 1.8 L apart, centre to centre ... both 0.5 L deep diamond heads
+ * glide at 5.5 L per 0.82 s. Clip each at the first rim stop and cut it off on arrival."
+ */
+function lowDiamonds(code: string, heading: string): LordCard {
+  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
+  const long = measure(heading, 'When', 'L', PLACE.SECOND);
+  const spread = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const apart = measure(heading, 'When', 'L', PLACE.THIRD);
+  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  // "glide at 5.5 L per 0.82 s": the Strike's second length over its third time (its first time is the
+  // longest strike and its second the onset).
+  const pace = measure(heading, 'Strike', 'L', PLACE.SECOND) / measure(heading, 'Strike', 's', PLACE.THIRD);
+  interface Cut { from: Vec; dir: number; travel: number }
+  const cuts = (c: CardCtx, side: number): Cut[] => {
+    const ring = c.fight.ring!;
+    const foot = frontFoot(c, c.own.aim);
+    // PICK (l.417 names neither where the two diamonds hang nor what "the rider's locked lateral direction"
+    // is; the checker's reading of the widths is "first cut straight", research/round7/reports/
+    // gap_recheck_lords/REPORT.md l.58): the diamonds hang to either side of his front foot, square to the
+    // locked aim. The first cut runs straight down the locked aim on the side of it the rider steers to; the
+    // second leaves the other diamond and turns away from the first by the card's angle, so that the space
+    // between them widens.
+    const list = [
+      { from: along(foot, c.own.aim + side * QUARTER, apart / 2), dir: c.own.aim },
+      { from: along(foot, c.own.aim - side * QUARTER, apart / 2), dir: c.own.aim - side * spread },
+    ];
+    // A diamond that would hang outside the wall throws no cut.
+    return list.filter((k) => dist(k.from, ring) < ring.r).map((k) => ({ ...k, travel: Math.min(long, toWall(ring, k.from, k.dir)) }));
+  };
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const steer = steerOf(c);
+      // PICK (a rider who is still, or who steers along the locked aim, has no lateral direction): his own
+      // right as he faces the rider, which is with the state's growing angle.
+      const across = steer === null ? 0 : sin(wrap(steer - c.own.aim));
+      const side = across < 0 ? -1 : 1;
+      // "mirrored if needed" (l.417).
+      const tries = [side, -side].map((s) => cuts(c, s));
+      const picked = tries[firstLegal(c, strikeAt, tries.map((list) => list.map((k) => lane(k.from, k.dir, k.travel, wide))))]!;
+      let of = 1;
+      for (const k of picked) of = Math.max(of, c.ctx.ticks(k.travel / pace));
+      for (const k of picked) {
+        const h = lay(c, this, lane(k.from, k.dir, k.travel, wide), strikeAt, of);
+        h.own['x'] = k.from.x;
+        h.own['y'] = k.from.y;
+        h.own['dir'] = k.dir;
+        h.own['travel'] = k.travel;
+        h.own['of'] = Math.max(1, c.ctx.ticks(k.travel / pace));
+      }
+      return of;
+    },
+    strike(c, t) {
+      for (const h of laid(c)) {
+        const of = h.own['of'] as number;
+        // "cut it off on arrival" (l.420).
+        if (t >= of) {
+          spend(c, h);
+          continue;
+        }
+        const travel = h.own['travel'] as number;
+        h.phase = 'live';
+        h.shape = head({ x: h.own['x'] as number, y: h.own['y'] as number }, h.own['dir'] as number, travel, wide, depth, (travel * (t + 1)) / of);
+      }
+    },
+  };
+}
+
+/**
+ * F5 Glass Faults (l.428 to l.435): "Lock two 0.9 L ice ridges joining at a right angle, each up to 4.0 L
+ * from the shared corner. Place the corner on legal snow near the rider's bearing and angle one arm toward
+ * the gate or its nearest legal quarter-turn ... Both fixed ridges rise and turn live at 0.12 s; they remain
+ * active through the strike".
+ */
+function glassFaults(code: string, heading: string, followUp: string): LordCard {
+  // "When followed by F2, both arms stay live for 1.30 s after strike end" (l.436).
+  const holdS = measure(heading, 'What changes', 's', PLACE.FIRST);
+  const wide = measure(heading, 'When', 'L', PLACE.FIRST);
+  const long = measure(heading, 'When', 'L', PLACE.SECOND);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
+  /** A ridge from the corner: the joint is whole (l.434 "it never becomes a gap"), its far end inside its length. */
+  const arm = (c: CardCtx, corner: Vec, dir: number): Shape => {
+    const r = wide / 2;
+    const reach = Math.min(long, toWall(c.fight.ring!, corner, dir));
+    const end = along(corner, dir, Math.max(0, reach - r));
+    return { kind: 'capsule', x0: corner.x, y0: corner.y, x1: end.x, y1: end.y, r };
+  };
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const ring = c.fight.ring!;
+      // PICK (l.428 "Place the corner on legal snow near the rider's bearing" names no distance): the
+      // rider's locked point, which is on his bearing and is legal snow.
+      const corner = { x: c.state.rider.pos.x, y: c.state.rider.pos.y };
+      const gate = gateAngle();
+      // PICK (l.428 names one arm's direction and not the other's side): the other arm turns to the side of
+      // the first that the ring's middle is on, where it runs its whole length; the other side is tried next.
+      const inward = bearing(corner, ring);
+      const placements: Shape[][] = [];
+      // "toward the gate or its nearest legal quarter-turn": the gate's direction, a quarter-turn to either
+      // side of it, then straight away from it.
+      for (const turn of [0, 1, -1, 2]) {
+        const first = gate + turn * QUARTER;
+        const toMiddle = sin(wrap(inward - first)) < 0 ? -1 : 1;
+        for (const s of [toMiddle, -toMiddle]) placements.push([arm(c, corner, first), arm(c, corner, first + s * QUARTER)]);
+      }
+      const of = c.ctx.ticks(strikeS);
+      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      return of;
+    },
+    strike(c, t, of) {
+      if (t < c.ctx.ticks(liveS)) return;
+      for (const h of laid(c)) h.phase = 'live';
+      // "they remain active through the strike and its named hold" (l.431): on the strike's last tick the
+      // ridges that have hurt nobody are kept, live, for the hold's time after the strike's end.
+      if (t !== of - 1 || followedBy(c) !== followUp) return;
+      const until = c.state.clock.tick + 1 + c.ctx.ticks(holdS);
+      for (const h of laid(c)) hold(c, h, until);
+    },
+  };
+}
+
+/**
+ * F6 Avalanche Gate (l.439 to l.446): "Lock a 120-degree inward arc from radius 6 L to 3.2 L centered near
+ * rider bearing, with a 36-degree opening along a legal exit ... the 0.70 L deep snow front moves from
+ * radius 6 L to 3.2 L at 2.8 L per 1.45 s". The radii are from the ring's middle.
+ */
+function avalancheGate(code: string, heading: string): LordCard {
+  const arc = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const outer = measure(heading, 'When', 'L', PLACE.FIRST);
+  const inner = measure(heading, 'When', 'L', PLACE.SECOND);
+  const gap = rad(measure(heading, 'When', 'degree', PLACE.SECOND));
+  const depth = measure(heading, 'Strike', 'L', PLACE.FIRST);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  /** The two banks to either side of the gate, as [direction, half angle]; a bank of no width is none. */
+  const banks = (mid: number, gate: number): [number, number][] => {
+    const list: [number, number][] = [];
+    const lo = mid - arc / 2;
+    const hi = mid + arc / 2;
+    const a = gate - gap / 2;
+    const b = gate + gap / 2;
+    if (a - lo > 0) list.push([(lo + a) / 2, (a - lo) / 2]);
+    if (hi - b > 0) list.push([(b + hi) / 2, (hi - b) / 2]);
+    return list;
+  };
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const ring = c.fight.ring!;
+      const rider = c.state.rider.pos;
+      const mid = dist(rider, ring) > 0 ? bearing(ring, rider) : c.own.aim + TURN / 2;
+      // PICK (l.439 "a 36-degree opening along a legal exit" names no place in the arc; l.447 "stay clear of
+      // its edges as it narrows": the gate has a bank to either side; l.40 "Place at least one opening each
+      // phase within a 2 L ride from a legal safe route", and F6 is the loop's last slot): the gate lies beside
+      // the rider's bearing on the side the lord's bearing is, its near edge on the rider's bearing at the
+      // most, so that the way through it leads toward the lord. "Rotate the arc if needed": the gate to the
+      // other side next, then on the rider's bearing.
+      const toLord = dist(c.body.pos, ring) > 0 ? wrap(bearing(ring, c.body.pos) - mid) : 0;
+      const turn = Math.max(-gap / 2, Math.min(gap / 2, toLord));
+      const of = c.ctx.ticks(strikeS);
+      const placements = [turn, -turn, 0].map((g) =>
+        banks(mid, mid + g).map(([dir, halfAngle]): Shape => ({ kind: 'sector', x: ring.x, y: ring.y, rInner: inner, rOuter: outer, dir, halfAngle })));
+      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      return of;
+    },
+    strike(c, t, of) {
+      // The front's leading edge goes from the outer radius to the inner one in the strike's time; it comes
+      // out of the outer edge, so no part of it lies beyond that (geometry.ts, head).
+      const lead = outer - ((outer - inner) * (t + 1)) / of;
+      for (const h of laid(c)) {
+        if (h.shape.kind !== 'sector') continue;
+        h.phase = 'live';
+        h.shape = { ...h.shape, rInner: lead, rOuter: Math.min(outer, lead + depth) };
+      }
+    },
+  };
+}
+
+/**
+ * F7 Crown of Rime (l.450 to l.457): "Leave a center refuge radius 1.8 L and a continuous 75-degree clear
+ * wedge on the nearest legal bearing. Mark two bands outside the refuge, split at radius 4.05 L and extending
+ * to the 6.25 L rim ... the outer band goes live through 0.45 s ... At 0.90 s ... the inner band stays live
+ * through 1.50 s ... The wedge and refuge never fill."
+ */
+function crownOfRime(code: string, heading: string): LordCard {
+  const refuge = measure(heading, 'When', 'L', PLACE.FIRST);
+  const wedge = rad(measure(heading, 'When', 'degree', PLACE.FIRST));
+  const split = measure(heading, 'When', 'L', PLACE.SECOND);
+  const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
+  // "Four body keys: outer snap at 0.00 s, hip recoil at 0.45 s, staff plant at 0.90 s, wrist release at 1.50 s".
+  const outerOn = measure(heading, 'Keys', 's', PLACE.FIRST);
+  const outerOff = measure(heading, 'Keys', 's', PLACE.SECOND);
+  const innerOn = measure(heading, 'Keys', 's', PLACE.THIRD);
+  const innerOff = measure(heading, 'Keys', 's', PLACE.FOURTH);
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const ring = c.fight.ring!;
+      // PICK (l.450 "on the nearest legal bearing" does not say nearest to what; the card's own source line,
+      // l.960, "Share one wedge ... and use it to return to the planted staff"): nearest to the lord's own
+      // bearing from the ring's middle, so that the wedge leads to him; toward the gate if he stands on it.
+      const home = dist(c.body.pos, ring) > 0 ? bearing(ring, c.body.pos) : gateAngle();
+      const bands = (dir: number): Shape[] => {
+        const halfAngle = TURN / 2 - wedge / 2;
+        // "extending to the 6.25 L rim": the wall as it stands (l.28 "Clip damage at the actual ring").
+        return [
+          { kind: 'sector', x: ring.x, y: ring.y, rInner: split, rOuter: Math.max(split, ring.r), dir: dir + TURN / 2, halfAngle },
+          { kind: 'sector', x: ring.x, y: ring.y, rInner: refuge, rOuter: split, dir: dir + TURN / 2, halfAngle },
+        ];
+      };
+      const placements: Shape[][] = [bands(home)];
+      for (let i = 1; i <= WEDGE_STEPS / 2; i++) {
+        placements.push(bands(home + (TURN * i) / WEDGE_STEPS));
+        placements.push(bands(home - (TURN * i) / WEDGE_STEPS));
+      }
+      const of = c.ctx.ticks(strikeS);
+      const [outer, inner] = placements[firstLegal(c, strikeAt, placements)]!;
+      lay(c, this, outer!, strikeAt, of).own['part'] = 'outer';
+      lay(c, this, inner!, strikeAt, of).own['part'] = 'inner';
+      return of;
+    },
+    strike(c, t) {
+      const live = (h: Hazard, on: number, off: number): void => {
+        if (t >= c.ctx.ticks(off)) spend(c, h);
+        else if (t >= c.ctx.ticks(on)) h.phase = 'live';
+      };
+      for (const h of laid(c)) {
+        if (h.own['part'] === 'outer') live(h, outerOn, outerOff);
+        else live(h, innerOn, innerOff);
+      }
+    },
+  };
+}
+
+export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
+  const h = section.cardHeading;
+  const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
+  // The phase F3 opens, from 1: the place of his one-time entry card in the plan's order.
+  const rimPhase = section.entry.indexOf('F3') + 1;
+  if (rimPhase < 1) throw new Error(`${section.name}: the Fight order names F3 the entry card of no phase`);
+  return {
+    section,
+    helpers: null,
+    // PICK (l.411 "or the card falls back to a harmless rim reset"; l.43 a Rise again resumes "without
+    // replaying one-time phase entry cards"; l.376 Phase III keeps "the smaller ice rim already made by F3"):
+    // when F3 was cut short before the wall stood (a Rise again in it, or the second gate reached in it), the
+    // wall still comes in, harmless and with no card: from then on it stands at the rider's outer edge or at
+    // the new rim, whichever is farther out, and only ever comes in, as in F3's own strike.
+    tend(c) {
+      const ring = c.fight.ring!;
+      if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
+      // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
+      if (c.own.phase === rimPhase && (c.own.step === 'break' || (c.own.card === 'F3' && (c.own.step === 'tell' || c.own.step === 'strike')))) return;
+      ring.r = Math.max(rim, Math.min(ring.r, dist(c.state.rider.pos, ring) + c.kit.riderBodyR));
+      holdInRing(c.fight, c.body);
+    },
+    cards: {
+      F1: borealSweep('F1', h['F1']!),
+      F2: needles('F2', h['F2']!),
+      F3: glacier('F3', h['F3']!),
+      F4: lowDiamonds('F4', h['F4']!),
+      // "Only the named Hit follow-up can start while a warning-marked area from the previous card remains
+      // live: ... F5 to F2" (l.33).
+      F5: glassFaults('F5', h['F5']!, 'F2'),
+      F6: avalancheGate('F6', h['F6']!),
+      F7: crownOfRime('F7', h['F7']!),
+    },
+  };
+}
