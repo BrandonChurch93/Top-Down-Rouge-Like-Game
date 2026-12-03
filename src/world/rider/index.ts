@@ -35,9 +35,7 @@ const RIG = rigJson as unknown as {
   rear: string[]; fall: string[];
   fallPlay: { horse: [number, string][]; fly: number; land: number[]; arc: number; turn: number[] };
   /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
-  look: { flashCap: number; auraShare: number; auraSheen: number };
-  /** Lengths the kit names and no file of src/data holds yet, read off the kit's own line by build-rig.py. */
-  lines: Record<string, { value: number; file: string; line: number }>;
+  look: { flashCap: number; auraShare: number; auraSheen: number; auraLeast: number; auraWide: number; auraRounds: number };
 };
 
 const WHITE = 0xffffff;
@@ -52,20 +50,6 @@ const RING_LAYS = 12;
 const HALF = 0.5;
 /** A thrown thing's rise over its flight is s(1 - s), a quarter at the middle: times this it is 1 there. Not a number of the game. */
 const ARC_PEAK = 4;
-
-/**
- * A length by its name. PICK, a stopgap (kit/addenda/012-sizes-and-lengths.md l.14 names `death_moment_s`, and
- * no file of src/data holds it on this tree; asked of the lead for kit/REQUESTS.md, Dec 3, 2026): the data's own
- * row where there is one, else the kit's line as build-rig.py read it into rig.json (`lines`). No number is
- * typed here. To undo once the data names it: `settingNumber(name)` alone, and `kitLines` out of rig-marks.json.
- */
-function named(name: string): number {
-  try { return settingNumber(name as Parameters<typeof settingNumber>[0]); } catch { /* not a setting on this tree */ }
-  try { return proseNumber(name as Parameters<typeof proseNumber>[0]); } catch { /* nor a number of the views */ }
-  const line = RIG.lines[name];
-  if (!line) throw new Error(`No file of this tree names ${name}`);
-  return line.value;
-}
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -117,6 +101,8 @@ export interface AuraPlan {
   /** The share of one lay round him, and the share of gold added over his own layers (rig.json, `look`). */
   share: number;
   sheen: number;
+  /** How many rounds of lays lie round him, the outermost at the reach, the others at even shares of it inward. */
+  rounds: number;
 }
 
 let plan: RiderPlan | null = null;
@@ -158,17 +144,18 @@ export function riderPlan(): RiderPlan {
       dark: lineColour('edge_dark_rgb'),
       safetyTicks: settingNumber('safety_after_hit_s') * hz,
     },
-    deathTicks: named('death_moment_s') * hz,
+    deathTicks: settingNumber('death_moment_s') * hz,
     aura: (() => {
       // PICK (game-plan/SCREENS-run.md l.1130, `glowing with a clear golden safety aura`; l.1143, it `wraps the
       // mount itself`; the manager's BUILD-31 (e): golden, on the mount's own picture, nothing of it on the
       // floor as a closed loop or a glow. The plan names no colour and no width of it): the gold is the one gold
-      // the plan's lines name, `elite_rim_gold_rgb`; the aura hugs his contour and reaches at its least as far
-      // as the hurt's outline at its widest (so the outline, laid over it, never hides it), and twice that at
-      // the tick of the rise. To change it for Brandon's eye: these lines and `look` of rig-marks.json.
+      // the plan's lines name, `elite_rim_gold_rgb`; the aura hugs his contour and reaches `look.auraLeast`
+      // times as far as the hurt's outline at its widest (never under once, so the outline, laid over it,
+      // never hides it), and `look.auraWide` times at the tick of the rise. To change it for Brandon's eye:
+      // `look` of rig-marks.json.
       const outline = lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L')
         + lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L') + lineNumber('edge_ivory_L');
-      return { leastL: outline, wideL: outline + outline, gold: lineColour('elite_rim_gold_rgb'), share: RIG.look.auraShare, sheen: RIG.look.auraSheen };
+      return { leastL: outline * RIG.look.auraLeast, wideL: outline * RIG.look.auraWide, gold: lineColour('elite_rim_gold_rgb'), share: RIG.look.auraShare, sheen: RIG.look.auraSheen, rounds: RIG.look.auraRounds };
     })(),
   };
   return plan;
@@ -298,16 +285,20 @@ export function auraReach(item: WorldItem, steady: boolean, now: number, a: Aura
 /**
  * The death moment (kit/addenda/012-sizes-and-lengths.md, rule 4: it lasts `death_moment_s` from the tick of
  * the lethal hit with no revive left, or from the press of Fall; game-plan/SOUND.md M013, M014: the horse
- * rears, the knight falls from the saddle). Read off the item alone: `state` 'down' and `stateSince`, the tick
- * the run ended (the scene's words, agreed Dec 3, 2026). The share of the moment that is spent picks the
- * horse's key and where the knight is: thrown from the saddle of the first rearing key along an arc to the
- * ground behind the horse, then lying there. Where the scene gives no `stateSince`, and when the moment is
- * spent: its last picture. How it plays is the painter's eye (rig-marks.json, `fall.play`), no number of the game.
+ * rears, the knight falls from the saddle). The item says that it is: `state` 'down' (the scene's word, agreed
+ * Dec 3, 2026: only once the run has ended by a death). Its age is `sinceEnd`, the sink's ticks of the gate
+ * since the run's end (the lead's ruling of Dec 3, 2026, R79): the world stands still in the moment
+ * (work/manager/BUILD-31.md, item 3 (a)), so `sink.now` stands too and times nothing here. The share of the
+ * moment that is spent picks the horse's key and where the knight is: thrown from the saddle of the first
+ * rearing key along an arc to the ground behind the horse, then lying there. Where the sink gives no
+ * `sinceEnd`, and when the moment is spent: its last picture (PICK: a rear that never comes down would read
+ * as a stuck picture, kit/FAULTS.md "motion that stutters or floats"). How it plays is the painter's eye
+ * (rig-marks.json, `fall.play`), no number of the game.
  */
-export function fallAt(item: WorldItem, now: number, deathTicks: number): { state: string; key: string; at: number[]; rot: number } | null {
+export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks: number): { state: string; key: string; at: number[]; rot: number } | null {
   if (item.state !== 'down') return null;
   const play = RIG.fallPlay;
-  const t = item.stateSince === undefined || !(deathTicks > 0) ? 1 : Math.min(Math.max((now - item.stateSince) / deathTicks, 0), 1);
+  const t = sinceEnd === undefined || !(deathTicks > 0) ? 1 : Math.min(Math.max(sinceEnd / deathTicks, 0), 1);
   let horse = play.horse[0]![1];
   for (const [from, key] of play.horse) if (t >= from) horse = key;
   const state = horse === 'halt' ? RIG.halt[0]! : horse;
@@ -321,9 +312,9 @@ export function fallAt(item: WorldItem, now: number, deathTicks: number): { stat
   };
 }
 
-export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item)): RiderPose {
+export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
   const down = (item.flags & world.FLAG.down) !== 0;
-  const fall = fallAt(item, now, p.deathTicks);
+  const fall = fallAt(item, sinceEnd, p.deathTicks);
   const halted = down || fall !== null || m.speed === 0;
   const seconds = now / stepHz();
   let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
@@ -444,9 +435,10 @@ export function flashShare(flags: number, cap: number | undefined = (world.FLAG 
 /**
  * A proof page's hand (dev/level.ts); the game gives none. `alter`: the item as the scene will give it (a rise,
  * a fall), before it is painted. `flashing`: the setting, on a tree whose scene sets `flash` under every value:
- * `reduced` lays the capped shape wherever the item carries `flash`, `off` lays none.
+ * `reduced` lays the capped shape wherever the item carries `flash`, `off` lays none. `sinceEnd`: the ticks
+ * since the run's end, where the page's sink carries none.
  */
-export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; flashing?: 'reduced' | 'off' }
+export interface Proof { alter?: (item: WorldItem, now: number) => WorldItem; flashing?: 'reduced' | 'off'; sinceEnd?: (now: number) => number | undefined }
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
@@ -457,7 +449,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
   return (given: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
     const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
-    const pose = poseAt(item, sink.now ?? 0, p);
+    // PICK, a stopgap: `sinceEnd` is read by its name through a cast until WorldSink (src/contracts/world.ts)
+    // holds it (R79, the scene's next rev); on a tree without it the fall shows its last picture. To undo
+    // then: the cast, for `sink.sinceEnd`.
+    const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? (sink as { sinceEnd?: number }).sinceEnd;
+    const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
     // PICK (the plan gives the fallen rider no share of alpha; see `downAlpha`): under the revive prompt he is
@@ -490,13 +486,13 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const here = [0, 0];
     // every layer's own shape (its `flash-` frame, the key in white) laid RING_LAYS times round its place, `far`
     // outside it, in one colour: the stuff of the aura and of the hurt's outline, on his own picture and under it
-    const ring = (far: number, tint: number, share: number): void => {
+    const ring = (far: number, tint: number, share: number, add = false): void => {
       const lay = (name: string, at: readonly number[], rot: number): void => {
         const f = frames(name);
         if (!f) return;
         for (let i = 0; i < RING_LAYS; i++) {
           const a = (i / RING_LAYS) * TURN;
-          sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay);
+          sink.picture(name, x0 + at[0]! * w + Math.cos(a) * far, y0 + at[1]! + Math.sin(a) * far, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add);
         }
       };
       lay(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
@@ -508,9 +504,10 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     if (pose.aura > 0) {
       // the golden aura of a rise, on his own picture and under all of it, nothing of it on the floor as a
       // shape of its own: his layers' shapes in gold, laid at a share round him at the aura's reach and at
-      // half of it. The lays lie over each other, so the gold is densest at his contour and thins outward.
-      ring(pose.aura, p.aura.gold, p.aura.share);
-      ring(pose.aura * HALF, p.aura.gold, p.aura.share);
+      // even shares of it inward, each added to what lies under it (a light, so that it shows on a pale floor
+      // and on a dark one). The lays lie over each other, so the gold is brightest at his contour and thins
+      // outward.
+      for (let k = p.aura.rounds; k >= 1; k--) ring(pose.aura * k / p.aura.rounds, p.aura.gold, p.aura.share, true);
     }
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale

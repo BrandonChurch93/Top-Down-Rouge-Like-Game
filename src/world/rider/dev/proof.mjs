@@ -22,6 +22,15 @@
 //                                               --reduce on in the form of full motion, for a sheet of the two forms side by side
 //     --line edge                               with any of the others: the rig's dark edge kept over the hit's white shape (src/world/rider/index.ts,
 //                                               FlashLine); else the game's own. The third row of the sheet of three ways (`turned`) was made at b56c8a11
+//     --flashing reduced|off                    with any of the others: the setting Flashing, on a tree whose scene raises `flash` under every
+//                                               value (src/world/rider/index.ts, Proof): reduced lays the capped shape, off none
+//     --rise <step>                             with --strip: at that step the rider's item is made to say a rise (level.ts, `moment`)
+//     --fall <step> --ages 0,6,12               no still: THE FALL, the wide window: the ride stepped to <step>, then the item made to say the
+//                                               fall at each of those ticks since the end, the world standing still; a picture an age into
+//                                               out/work/rider/fall/. With --film: a picture a tick over the whole moment and a second after, and their clip into --out
+//     --only                                    with --strip: the strip alone, no still of the four windows
+//     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
+//                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
 //     --pair <step>,<step> --cape edged|bare    no still: the wide window at those steps with that cape (src/world/rider/index.ts, CapeLook),
 //                                               into out/work/rider/pair/<cape>-<step>.png, for assets-src/rider/cape-pair.py
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
@@ -46,12 +55,12 @@ const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
 const stillStep = Number(a.still);
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({
@@ -150,6 +159,54 @@ try {
       await context.close();
       break;
     }
+    if (a.movie !== undefined) {
+      // no still: a clip at the game's own speed (the pictures never kept)
+      if (key !== 'wide') { await context.close(); continue; }
+      const from = Number(a.movie), count = Number(a.ticks ?? 240);
+      const dir = mkdtempSync(join(tmpdir(), 'rider-movie-'));
+      await page.evaluate((s) => window.riderLevel.stepTo(s), from - 1);
+      let last = null;
+      for (let i = 0; i < count; i++) {
+        last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.jpeg(0, 0.95) }; }, from + i);
+        writeFileSync(join(dir, `${String(i).padStart(5, '0')}.jpg`), Buffer.from(last.url.slice(last.url.indexOf(',') + 1), 'base64'));
+      }
+      const mp4 = `${OUT}/Dusk Knight - ${a.words} - ${width}x${height}.mp4`;
+      const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', join(dir, '%05d.jpg'), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+      rmSync(dir, { recursive: true, force: true });
+      if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+      const inside = last.hits.filter((s) => s >= from && s < from + count);
+      console.log(`proof: movie ${mp4}: ${statSync(at(mp4)).size} bytes, ${count} pictures at ${loaded.hz} a second, steps ${from} to ${from + count - 1}; hits at ${inside.join(', ') || 'none'}; data set the replay's: ${loaded.sameData}`);
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the movie: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
+    if (a.fall !== undefined) {
+      // no still: the fall, the world standing still at the named step (the pictures never committed)
+      if (key !== 'wide') { await context.close(); continue; }
+      const dir = 'out/work/rider/fall';
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.fall));
+      const { ticks } = await page.evaluate(() => window.riderLevel.fall(0));
+      const ages = a.film ? Array.from({ length: Math.round(ticks) + loaded.hz + 1 }, (_, i) => i) : String(a.ages ?? '0').split(',').map(Number);
+      let rider = null;
+      for (const age of ages) {
+        const got = await page.evaluate((s) => { window.riderLevel.fall(s); const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; }, age);
+        rider = got.rider;
+        writeFileSync(at(`${dir}/${String(age).padStart(5, '0')}.png`), pngBytes(got.url));
+      }
+      writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, step: stood.step, tick: stood.tick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
+      if (a.film) {
+        const mp4 = `${OUT}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} stood still at step ${stood.step} - ${width}x${height}.mp4`;
+        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.png`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+        if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+        console.log(`proof: fall clip ${mp4}: ${statSync(at(mp4)).size} bytes, ${ages.length} pictures at ${loaded.hz} a second`);
+      }
+      console.log(`proof: fall at step ${stood.step} (tick ${stood.tick}), ${ages.length} ages over ${ticks} ticks in ${dir}`);
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the fall: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
     if (a.pair !== undefined) {
       // no still: the wide window at the named steps with the named cape (never committed)
       if (key !== 'wide') { await context.close(); continue; }
@@ -170,11 +227,13 @@ try {
       const dir = 'out/work/rider/strip';
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
+      if (a.rise !== undefined) { await page.evaluate((s) => { window.riderLevel.stepTo(s); return window.riderLevel.rise(); }, Number(a.rise)); }
       for (let i = 0; i < count; i++) {
         const url = await page.evaluate((s) => { window.riderLevel.stepTo(s); return window.riderLevel.png(0); }, from + i);
         writeFileSync(at(`${dir}/${String(from + i).padStart(5, '0')}.png`), pngBytes(url));
       }
       console.log(`proof: strip of steps ${from} to ${from + count - 1} in ${dir}`);
+      if (a.only) { await context.close(); break; }
     }
     let clip = null;
     if (key === 'wide' && clipStep !== null) {
@@ -207,7 +266,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);

@@ -313,15 +313,10 @@
  },
  "look": {
   "flashCap": 0.45,
-  "auraShare": 0.14,
-  "auraSheen": 0.25
- },
- "lines": {
-  "death_moment_s": {
-   "value": 1.8,
-   "unit": "s",
-   "file": "kit/addenda/012-sizes-and-lengths.md",
-   "line": 14
-  }
+  "auraShare": 0.07,
+  "auraSheen": 0.25,
+  "auraLeast": 2,
+  "auraWide": 3.5,
+  "auraRounds": 3
  }
 }

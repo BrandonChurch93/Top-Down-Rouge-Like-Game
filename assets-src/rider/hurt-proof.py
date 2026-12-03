@@ -95,8 +95,8 @@ TREES = {
                   'while the flash stands (now the plan\'s length) the pale line still reads as a fatter flash.'),
 }
 TREES['reduce'] = ('own ride of la1-1-none-seed-0 with Reduce Motion on',
-                   'Scratch, never pushed: RIDER 11 b56c8a11 with SCENE 29 rev 4b f484d3a5 and WORLD 8 bc9c8a4d. My own ride: the inputs of replay la1-1-none-seed-0 with the option Reduce Motion before them, same data set.',
-                   'the cut from wide to thin is a small step (flicker or pop). The white flash is this tree\'s scene.')
+                   'Scratch, never pushed: RIDER 11 a062a613 with SCENE 29 rev 4b f484d3a5 and WORLD 8 bc9c8a4d. My own ride: the inputs of replay la1-1-none-seed-0 with the option Reduce Motion before them, same data set.',
+                   'the steady line stands at full strength to its last tick and is gone at once; in the flash it reads as a fatter flash.')
 hit = int(sys.argv[2])
 label = sys.argv[3] if len(sys.argv) > 3 else ''
 tree_name, tree_words, fault = TREES[label]
@@ -125,8 +125,7 @@ recoil = round(settings['rider_hit_recoil_s']['value'] * hz)      # how long ful
 early = round(recoil / 2) if two_forms else 1                      # the upper pair of the large pictures
 if two_forms:
     bar(0, f'FULL MOTION (the same ride, the scene not told of the option: this sheet\'s device). The outline widest on the hit and drawn in; he is thrown for {recoil} ticks. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} a second).')
-    tint = round(json.load(open(os.path.join(ROOT, 'src/data/views.json')))['prose']['reduce_motion_rider_hit_tint_s']['value'] * hz)
-    bar(BAR + CH, f'REDUCE MOTION, as the app sets it: wide and steady for {tint} ticks, then thin and steady; not thrown; gone on tick {safety}. A FRESH EYE WOULD FAULT: {fault}')
+    bar(BAR + CH, f'REDUCE MOTION, as the app sets it: one width from first tick to last, he is not thrown; gone on tick {safety}. A FRESH EYE WOULD FAULT: {fault}')
 else:
   bar(0, f'AS IT WAS: the flash alone. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} ticks a second). 100 percent of the wide window.' + (f' {tree_words}' if not label else ''))
   bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end.' + (f' A FRESH EYE WOULD FAULT: {fault}' if fault else ''))

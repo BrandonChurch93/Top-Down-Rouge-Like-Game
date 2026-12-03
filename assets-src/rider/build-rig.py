@@ -22,7 +22,7 @@ The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanc
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
 No number of the game is typed here.
 """
-import hashlib, json, math, os, re
+import hashlib, json, math, os
 import numpy as np
 from PIL import Image
 from scipy import ndimage
@@ -43,15 +43,6 @@ def value(name):
 def rgb(name):
     h = value(name).lstrip('#')
     return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
-
-
-def kit_line(rel, name):
-    """A length the kit names and no file of src/data holds yet: read off the kit's own line, by its name."""
-    for n, text in enumerate(open(os.path.join(ROOT, rel), encoding='utf8'), 1):
-        got = re.match(rf'- `{re.escape(name)}` = ([0-9.]+) s\b', text)
-        if got:
-            return dict(value=float(got.group(1)), unit='s', file=rel, line=n)
-    raise SystemExit(f'{rel}: no line gives `{name}`')
 
 
 def sha(path):
@@ -567,7 +558,6 @@ def main():
         haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing'], cape=round(cape_fall, 4)),
         rear=rear_keys, fall=list(fm['keys']), fallPlay={k: v for k, v in fm['play'].items() if k != 'note'},
         look={k: v for k, v in MARKS['look'].items() if k != 'note'},
-        lines={name: kit_line(rel, name) for name, rel in MARKS['kitLines'].items() if name != 'note'},
     )
     with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
         json.dump(rig, f, indent=1)

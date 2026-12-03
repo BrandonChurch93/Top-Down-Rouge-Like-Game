@@ -16,9 +16,11 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import { stepHz } from '../../../sim/contract/ticks';
-import { install, lookFor, packOf } from '../../index';
+import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
-import { CAPE, FLASH_LINE, installRider } from '../index';
+import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
+import type { Proof } from '../index';
+import { settingNumber } from '../../../data/index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -55,6 +57,28 @@ const reduceAsked = new URLSearchParams(window.location.search).get('reduce');
 const reduce = reduceAsked === 'on' || reduceAsked === 'rules';
 const reduceScene = reduceAsked === 'on';
 scene.setReduceMotion(reduceScene);
+
+/**
+ * A rise and a fall for the proof's pictures, said as the scene will say them (agreed with the scene's builder,
+ * Dec 3, 2026): no replay of this tree rises or falls on a tree whose scene says the words. `rise`: the tick a
+ * revive is taken to have happened; the rider's item then says `state` 'risen' with that `stateSince` and
+ * `until` = that tick and `revive_safety_s`, while the world's tick is before `until`; the world rides on.
+ * `fall`: the gate's ticks since the run's end; while it is a number the item says `state` 'down' with the
+ * flag `down`, and the painter is given these ticks as the sink's `sinceEnd`; the page steps nothing then, as
+ * the game's world stands still in the death moment.
+ * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
+ */
+const moment = { rise: null as number | null, fall: null as number | null };
+const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
+const proof: Proof = {
+  ...(flashingAsked === 'reduced' || flashingAsked === 'off' ? { flashing: flashingAsked } : {}),
+  alter: (item, now) => {
+    if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
+    const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
+    return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
+  },
+  sinceEnd: () => moment.fall ?? undefined,
+};
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
@@ -147,11 +171,21 @@ const riderLevel = {
     // ?hurt=off lays no outline of the hurt: the flash as it was before rule 7 of addendum 012, for the still beside it
     const asked = new URLSearchParams(window.location.search);
     // ?line=edge keeps the rig's dark edge over the hit's white shape (FlashLine); else the game's own
-    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off', asked.get('line') === 'edge' ? 'edge' : FLASH_LINE);
+    const named = installRider(undefined, asked.get('cape') === 'bare' ? 'bare' : CAPE, asked.get('hurt') !== 'off', asked.get('line') === 'edge' ? 'edge' : FLASH_LINE, proof);
     door = install(base);
     const ready = await door.ready;
     const stood = await door.enter(level);
     return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], rider: lookFor('rider', '', '') !== null, named };
+  },
+  /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */
+  rise(): { tick: number; ticks: number } {
+    moment.rise = need().state.clock.tick;
+    return { tick: moment.rise, ticks: settingNumber('revive_safety_s') * stepHz() };
+  },
+  /** The rider's item says the fall, `since` ticks of the gate after the run's end; null: no fall. Answers the death moment's ticks. */
+  fall(since: number | null): { ticks: number } {
+    moment.fall = since;
+    return { ticks: riderPlan().deathTicks };
   },
   /** One picture on the canvas; what the scene's view counted for it, and where the rider stands on it in pixels. */
   show(alpha: number): { parts: number; pictures: number; standIns: string[]; rider: { x: number; y: number; pxPerL: number } } {
