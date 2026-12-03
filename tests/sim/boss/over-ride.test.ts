@@ -294,9 +294,9 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
     }
   });
 
-  it('the steerer and the solid body: with the rider\'s switch SOLID_INSIDE on no lock finds him inside the boss\'s body; with it off locks do, and from each he rides the check\'s way, is on the counted place before the strike and is not hit (rule 6), and steers at the middle again', () => {
+  it('the steerer and the solid body: the rider\'s switch SOLID_INSIDE is on and no lock finds him inside the boss\'s body; a lock that finds his circle over it is ridden by the check\'s way and he is not hit (rule 6)', () => {
     // What a lock over the body does (rule 6) is asked above with the knight put over the body itself, at 160
-    // locks, whatever the rider's switch. Here the steerer's own fights are counted, both arms.
+    // locks, whatever the rider's switch. Here the steerer's own fights are counted.
     let ridden = 0;
     let hits = 0;
     let over = 0;
@@ -311,13 +311,8 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
     console.log(`J OVER: the steerer at the boss's middle, the rider's SOLID_INSIDE ${SOLID_INSIDE ? 'on' : 'off'}: ${over} locks with his circle over the body, ${inside} of them inside it by more than a tick of the shove; ${ridden} locks ridden by the check's way, ${hits} hits`);
     // Every lock that did pass with his circle over the body was ridden by the check's way (atTheMiddle), not hit.
     expect(hits).toBe(0);
-    if (SOLID_INSIDE) {
-      // The ruling's thing: the body is solid inside as at its rim, so steering at its middle never lays him in it.
-      expect(inside).toBe(0);
-    } else {
-      // The rider before the ruling: he lies in the body, locks find him there, and rule 6 is ridden from them.
-      expect(inside).toBeGreaterThan(0);
-      expect(ridden).toBeGreaterThan(0);
-    }
+    // The ruling's thing: the body is solid inside as at its rim, so steering at its middle never lays him in it.
+    expect(SOLID_INSIDE).toBe(true);
+    expect(inside).toBe(0);
   });
 });

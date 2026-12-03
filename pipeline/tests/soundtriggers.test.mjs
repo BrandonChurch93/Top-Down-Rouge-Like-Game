@@ -13,7 +13,7 @@ const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.jso
 const wherePath = prov.where, mapPath = prov.map;
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8'), mapText = recordText(mapPath);
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json') },
+const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules },
   { path: mapPath, text: o.map ?? mapText }, { path: wherePath, text: o.where ?? whereText });
 const whereRows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 
@@ -81,4 +81,38 @@ test('sound triggers: the reader stops by name when the plan or the where file n
   assert.throws(() => run({ map: badMap }), (e) => e instanceof SoundTriggerError && /is no cue of the plan's sound list/.test(e.message));
   // the map lost a column
   assert.throws(() => run({ map: mapText.replace('cue_ids', 'cues') }), (e) => e instanceof SoundTriggerError && /has no column "cue_ids"/.test(e.message));
+});
+
+test('sound triggers: a lord gate is keyed by the phase it opens and a mutation stage by its id, and the reader stops by name when either can no longer be read', () => {
+  const made = run();
+  const views = loadData('views.json'), stages = Object.values(loadData('tables.json').tables.mutations.rows).flatMap((l) => l.stages);
+  const join = made.value.join;
+  // every gate line of a named lord: the lord, and a phase of its fight order that is not the first
+  let gates = 0;
+  for (const [id, lines] of Object.entries(made.value.cues)) for (const l of lines) {
+    if (l.trigger !== 'lordPhase' || l.key.startsWith(made.value.any)) continue;
+    const [lord, phase] = l.key.split(join);
+    const phases = views.lordFights.lords[lord].phases;
+    assert.ok(Number(phase) > 1 && Number(phase) <= phases.length, `${id}: ${l.key}`);
+    gates++;
+  }
+  assert.equal(gates, views.lordFights.order.reduce((n, lord) => n + views.lordFights.lords[lord].phases.length - 1, 0));
+  // every effect of a stage: the id of a stage of the table
+  const fired = Object.entries(made.value.cues).filter(([id]) => sound.cues[id].group === 'X').flatMap(([, lines]) => lines.filter((l) => l.trigger === 'weaponFired'));
+  assert.ok(fired.length > 0);
+  for (const l of fired) assert.ok(stages.some((st) => st.id === l.key.split(join)[0]), l.key);
+  // the table of the mutations is gone
+  assert.throws(() => run({ mutations: undefined }), (e) => e instanceof SoundTriggerError && /table of the mutations is not made/.test(e.message));
+  // a stage of the table bears another name
+  const mutations = clone(loadData('tables.json').tables.mutations);
+  const first = Object.values(mutations.rows)[0].stages[0]; const was = first.name; first.name = `${was} (changed)`;
+  assert.throws(() => run({ mutations }), (e) => e instanceof SoundTriggerError && e.message.includes(was) && /is no stage of the table of the mutations/.test(e.message));
+  // the lords' rules name no gate, or a gate the cue rows do not name
+  const lordRules = clone(views.lordRules); lordRules.gateShares.order = [];
+  assert.throws(() => run({ lordRules }), (e) => e instanceof SoundTriggerError && /name no gate/.test(e.message));
+  const other = clone(views.lordRules); other.gateShares.order = other.gateShares.order.slice(1);
+  assert.throws(() => run({ lordRules: other }), (e) => e instanceof SoundTriggerError && /is no gate of the lords' rules/.test(e.message));
+  // a lord's fight order lost its last phase
+  const lordFights = clone(views.lordFights); const lord = lordFights.order[0]; lordFights.lords[lord].phases.pop();
+  assert.throws(() => run({ lordFights }), (e) => e instanceof SoundTriggerError && e.message.includes(lord) && /holds no phase after its/.test(e.message));
 });

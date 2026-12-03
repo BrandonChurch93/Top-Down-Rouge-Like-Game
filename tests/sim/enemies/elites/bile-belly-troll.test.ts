@@ -2,8 +2,11 @@
 // the plan says, it ends. The bed and the proof are ./bed.ts; every place below is made of the card's own
 // numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { half, makeEliteBed, prove, runOut, start } from './bed';
+import { addHazard } from '../../../../src/sim/contract/index';
+import type { Hazard, Vec } from '../../../../src/sim/contract/index';
+import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
+import type { EliteBed } from './bed';
 
 describe('Bile-Belly Troll (ENEMIES-elites.md l.164)', () => {
   it('Acid Stampede: a lane, then the body travels it', () => {
@@ -46,5 +49,239 @@ describe('Bile-Belly Troll (ENEMIES-elites.md l.164)', () => {
     // The body stands out the whole strike all the same.
     expect(seen.stages['strike']).toBe(bed.ctx.ticks(n('strike_s')));
     expect(seen.stages['strike']).toBeGreaterThan(lit.length);
+  });
+});
+
+// The Troll Bile Pools of Acid Stampede's wake (l.177). Every place and time is the card's own number.
+describe('Bile-Belly Troll: the Troll Bile Pools (ENEMIES-elites.md l.177)', () => {
+  const heading = 'Acid Stampede, Bile-Belly Troll';
+  const n = (key: string): number => eliteNumber(heading, key);
+  const pools = (bed: EliteBed): Hazard[] => bed.hazards().filter((h) => h.own['form'] === 'pool');
+  /** A bed on a level of the land, the rider in the card's range ahead of the Troll. */
+  const bedAt = (level: number, takes = false): EliteBed => {
+    const bed = makeEliteBed('Bile-Belly Troll', takes);
+    bed.state.meta.level = { ...bed.state.meta.level, level };
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    return bed;
+  };
+  /** Play the card once; every pool it left, as first seen, with the tick it was seen on. */
+  const play = (bed: EliteBed, each?: () => void, begun?: () => void): { h: Hazard; at: number; shape: Hazard['shape'] }[] => {
+    const seen: { h: Hazard; at: number; shape: Hazard['shape'] }[] = [];
+    const at = start(bed, heading);
+    begun?.();
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    runOut(bed, at, () => {
+      for (const h of pools(bed)) if (!seen.some((s) => s.h.id === h.id)) seen.push({ h, at: bed.state.clock.tick, shape: { ...h.shape } });
+      each?.();
+    });
+    return seen;
+  };
+  /** The places of the plan's rule, made here from the card's numbers alone: the trail spots, then the stop. */
+  const trail = (): Vec[] => {
+    const out: Vec[] = [];
+    for (let d = n('poolTrailSpot_L'); d < n('reach_L'); d += n('poolTrailSpot_L')) out.push({ x: d, y: 0 });
+    return out;
+  };
+  const stop = (): Vec => ({ x: n('reach_L'), y: 0 });
+  const early = (): number => n('poolCapLaterFromLevel') - 1;
+
+  it('below the level the cap grows at: the pools of the cap, the stop first', () => {
+    const bed = bedAt(early());
+    const seen = play(bed);
+    expect(seen.length).toBe(n('poolCap'));
+    const first = seen[0]!;
+    expect(first.shape.kind).toBe('circle');
+    if (first.shape.kind !== 'circle') return;
+    expect(first.shape.x).toBeCloseTo(stop().x);
+    expect(first.shape.y).toBeCloseTo(stop().y);
+    expect(first.shape.r).toBeCloseTo(half(n('poolDiameter_L')));
+    // Its class is the card's second; it warns for its tell, then is live for its time; it stays, lands more
+    // than once and says how (CONTRACT 3, H3), and names the tick its tell began (H6).
+    expect(first.h.class).toBe(eliteClass(heading, 1));
+    expect(first.h.raw).toBe(bed.host.raw(first.h.class));
+    expect(first.h.liveAt - first.at).toBe(bed.ctx.ticks(n('poolTell_s')));
+    expect(first.h.endAt - first.h.liveAt).toBe(bed.ctx.ticks(n('poolLive_s')));
+    expect(first.h.once).toBe(false);
+    expect(first.h.again).toBe('overlap');
+    expect(first.h.tellAt).toBe(first.at);
+    expect(first.h.own['stays']).toBe(true);
+    expect(first.h.effect).toBeUndefined();
+  });
+
+  it('it is laid as the strike ends, hurts nothing in its tell and whoever stands in it while it is live', () => {
+    const bed = bedAt(early());
+    const lit: number[] = [];
+    const strikeEnd: number[] = [];
+    const seen = play(bed, () => {
+      if (bed.keys().st === 'strike') strikeEnd[0] = bed.state.clock.tick;
+      if (pools(bed).some((h) => h.phase === 'live') && bed.touched(stop())) lit.push(bed.state.clock.tick);
+    });
+    const pool = seen[0]!;
+    expect(pool.at).toBe(strikeEnd[0]! + 1);
+    expect(lit[0]).toBe(pool.h.liveAt);
+    expect(lit.length).toBe(bed.ctx.ticks(n('poolLive_s')));
+    // Outside its ring nothing is touched.
+    const off = { x: stop().x, y: n('poolDiameter_L') + n('poolDiameter_L') };
+    const other = bedAt(early());
+    let touched = false;
+    play(other, () => { if (pools(other).length > 0 && other.touched(off)) touched = true; });
+    expect(touched).toBe(false);
+  });
+
+  it('from that level on: the trail spots in the wake\'s order, then the stop, no two overlapping, under the greater cap', () => {
+    const bed = bedAt(n('poolCapLaterFromLevel'));
+    const seen = play(bed);
+    const want: Vec[] = [];
+    for (const p of [...trail(), stop()]) {
+      if (want.length >= n('poolCapLater')) break;
+      if (want.every((q) => Math.hypot(q.x - p.x, q.y - p.y) >= n('poolDiameter_L'))) want.push(p);
+    }
+    expect(want.length).toBeGreaterThan(n('poolCap'));
+    expect(seen.length).toBe(want.length);
+    seen.forEach((s, i) => {
+      if (s.shape.kind !== 'circle') throw new Error('a pool is a circle');
+      expect(s.shape.x).toBeCloseTo(want[i]!.x);
+      expect(s.shape.y).toBeCloseTo(want[i]!.y);
+    });
+  });
+
+  it('a rush cut at a wall leaves its pools along the way it went', () => {
+    const bed = bedAt(early());
+    // The wall rises once the lane is locked.
+    const wall = half(n('reach_L'));
+    const seen = play(bed, undefined, () => { bed.wall = wall; });
+    expect(seen.length).toBe(n('poolCap'));
+    if (seen[0]!.shape.kind !== 'circle') throw new Error('a pool is a circle');
+    expect(seen[0]!.shape.x).toBeCloseTo(wall);
+    expect(seen[0]!.shape.x).toBeLessThan(stop().x);
+  });
+
+  it('a stop on a solid holds none: the next spot of the wake takes the pool', () => {
+    const bed = bedAt(early());
+    // The field's answer for a place that is not free: another place. The fixture's modules are shared by
+    // every bed of the file, so the answer is taken off again.
+    const field = bed.ctx.modules.field as { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+    const was = field.freePlace;
+    field.freePlace = (_s, _c, p) => (Math.abs(p.x - stop().x) < half(n('poolDiameter_L')) ? { x: p.x, y: p.y + n('poolDiameter_L') } : p);
+    try {
+      const seen = play(bed);
+      const next = trail()[0]!;
+      expect(seen.length).toBe(n('poolCap'));
+      if (seen[0]!.shape.kind !== 'circle') throw new Error('a pool is a circle');
+      expect(seen[0]!.shape.x).toBeCloseTo(next.x);
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  });
+
+  it('a stop on a thing of the land that is pending or live holds none (ENEMIES-behaviours.md l.519)', () => {
+    const bed = bedAt(early());
+    // Another body's thing that stays, as the module's hands mark one (own.stays), warned over the stop.
+    addHazard(bed.state, {
+      ownerId: NEVER, owner: 'enemies', attack: 'another', class: eliteClass(heading, 1)!, phase: 'tell',
+      shape: { kind: 'circle', x: stop().x, y: stop().y, r: half(n('poolDiameter_L')) }, liveAt: NEVER, endAt: NEVER, once: false, own: { stays: true },
+    });
+    const seen = play(bed);
+    expect(seen.length).toBe(n('poolCap'));
+    if (seen[0]!.shape.kind !== 'circle') throw new Error('a pool is a circle');
+    expect(seen[0]!.shape.x).toBeCloseTo(trail()[0]!.x);
+  });
+
+  it('it stays when its Troll leaves, and his freeze does not hold it', () => {
+    const bed = bedAt(early());
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    void at;
+    while (pools(bed).length === 0) bed.step();
+    const pool = pools(bed)[0]!;
+    const liveAt = pool.liveAt;
+    bed.e.stunUntil = bed.state.clock.tick + bed.ctx.ticks(n('poolTell_s'));
+    bed.step(bed.ctx.ticks(n('poolTell_s')));
+    expect(pool.liveAt).toBe(liveAt);
+    expect(pool.phase).toBe('live');
+    elites.leave(bed.state, bed.ctx, bed.e);
+    expect(pool.phase).toBe('live');
+  });
+
+  /**
+   * A second Stampede from the same place whose strike ends `after` ticks after the first pool's end: where
+   * the pools it leaves lie.
+   */
+  const second = (after: number, level: number): Vec[] => {
+    const bed = bedAt(level);
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    while (pools(bed).length === 0) bed.step();
+    const first = pools(bed).map((h) => h.id);
+    const end = Math.max(...pools(bed).map((h) => h.endAt));
+    const begin = end + after - bed.ctx.ticks(n('tell_s')) - bed.ctx.ticks(n('strike_s'));
+    expect(begin).toBeGreaterThan(bed.state.clock.tick);
+    while (bed.state.clock.tick < begin - 1) bed.step();
+    expect(bed.bag().card).toBe(-1);
+    bed.e.pos = { x: 0, y: 0 };
+    bed.bag().cds[at] = 0;
+    const laid = new Map<number, Vec>();
+    bed.step();
+    expect(bed.bag().card).toBe(at);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    runOut(bed, at, () => { for (const h of pools(bed)) if (!first.includes(h.id) && h.shape.kind === 'circle') laid.set(h.id, { x: h.shape.x, y: h.shape.y }); });
+    return [...laid.values()];
+  };
+
+  it('a site rests poolSiteRest_s after its pool ended before it holds another (LandRule.SiteRest)', () => {
+    const rest = makeEliteBed('Bile-Belly Troll').ctx.ticks(n('poolSiteRest_s'));
+    // While the stop rests the pool goes to the first spot of the wake that is free of it; once it has
+    // rested, to the stop again.
+    const free = trail().find((p) => stop().x - p.x >= n('poolDiameter_L'))!;
+    for (const after of [1, rest - 1]) {
+      const laid = second(after, early());
+      expect(laid.length, `${after} ticks after its end`).toBe(n('poolCap'));
+      expect(laid[0]!.x, `${after} ticks after its end`).toBeCloseTo(free.x);
+    }
+    const laid = second(rest, early());
+    expect(laid.length).toBe(n('poolCap'));
+    expect(laid[0]!.x).toBeCloseTo(stop().x);
+  });
+
+  it('the cap counts the pools that are pending or live: a Stampede that ends while one is live elsewhere leaves none', () => {
+    const bed = bedAt(early());
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    while (pools(bed).length === 0) bed.step();
+    const first = pools(bed)[0]!;
+    // The next cast as soon as the first is over, from where he stands, on along the lane: its stop is a
+    // lane's length past the first pool.
+    while (bed.bag().card >= 0) bed.step();
+    const from = bed.e.pos.x;
+    bed.rider(from + half(n('rangeFrom_L') + n('range_L')), 0);
+    bed.bag().cds[at] = 0;
+    bed.step();
+    expect(bed.bag().card).toBe(at);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    let most = 0;
+    let stillLive = false;
+    while (bed.bag().st === 'tell' || bed.bag().st === 'strike') {
+      bed.step();
+      most = Math.max(most, pools(bed).length);
+    }
+    stillLive = first.phase === 'live';
+    expect(stillLive).toBe(true);
+    expect(bed.e.pos.x).toBeGreaterThan(from + n('poolDiameter_L'));
+    expect(most).toBe(n('poolCap'));
+  });
+
+  it('the rider who rides into a live pool takes the card\'s second class', () => {
+    const bed = bedAt(early(), true);
+    const at = start(bed, heading);
+    bed.bag().cds = bed.bag().cds.map(() => NEVER);
+    // He leaves the lane at once, so the rush passes him by.
+    bed.rider(0, -(n('reach_L') + n('reach_L')));
+    runOut(bed, at, () => {
+      const pool = pools(bed)[0];
+      if (pool && pool.phase === 'live' && pool.shape.kind === 'circle') bed.rider(pool.shape.x, pool.shape.y);
+    });
+    expect(bed.hits.length).toBeGreaterThan(0);
+    expect(bed.hits[0]).toMatchObject({ class: eliteClass(heading, 1), attack: heading.slice(0, heading.indexOf(',')) });
   });
 });

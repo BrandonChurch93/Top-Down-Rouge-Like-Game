@@ -32,7 +32,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
 import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { endScreen, keptAlive, recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
+import { endScreen, keptAlive, recordRide, replayName, rideReadings, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -120,7 +120,7 @@ async function ride(units, cfg, rules, ask) {
   const hz = rules.data.stepHz;
   // The first level of the first land, as the data gives a new save's first Ride.
   const level = rules.sim.firstRideStart(rules.data).level;
-  const io = { read: (file) => readFileSync(at(file), 'utf8') };
+  const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   // What each window must show, over the units: [{ unit, view, rule }].
   const wanted = new Map();
   const windows = {};
@@ -152,6 +152,7 @@ async function ride(units, cfg, rules, ask) {
       if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
       const { trace, state } = traceOf(rules, replay);
       const end = await endScreen(rules, io, state);
+      const wayOut = await wayOutOf(rules, io, state);
       const moments = [];
       for (const want of list) {
         try { moments.push({ ...want, ...findMoment(want.rule, trace) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
@@ -162,8 +163,9 @@ async function ride(units, cfg, rules, ask) {
         console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}; LACKS ${lacks}; ${seconds.toFixed(1)} s`);
         break;
       }
-      these.push({ level, rider, seed, window, capRow: start.capRow, replay, moments, end, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints });
+      these.push({ level, rider, seed, window, capRow: start.capRow, replay, moments, end, wayOut, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints });
       console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}, ${again.checkpoints} checkpoints equal from its file, cap row ${start.capRow}, view ${start.view.w.toFixed(3)} by ${start.view.h.toFixed(3)}; ${seconds.toFixed(1)} s`);
+      console.log(`judged:     ${wayOutWords(wayOut).replace(/^\s*- /, '')}`);
     }
     if (lacks !== null) {
       passed.push(`seed ${seed}: ${lacks}`);
@@ -187,6 +189,48 @@ async function ride(units, cfg, rules, ask) {
     }
   }
   return { rides, found, level, hz };
+}
+
+/** The fields of a view that a setting can move, in the order they are said. */
+export const MOVING = ['window', 'seed', 'level', 'second', 'lengthSeconds', 'end', 'screen', 'moment', 'replay'];
+
+/**
+ * The views of a unit that moved between two settings, a line a view: `still1: second 1 to 2`. A view that was
+ * not set before (null, or with neither a replay nor a screen) is a first value and no move.
+ * @param {Record<string, object | null>} before
+ * @param {Record<string, object | null>} after
+ */
+export function viewMoves(before, after) {
+  const say = (v) => (v === undefined || v === null ? 'none' : String(v));
+  const out = [];
+  for (const [name, now] of Object.entries(after)) {
+    const then = before[name];
+    if (!then || !now || (typeof then.replay !== 'string' && typeof then.screen !== 'string')) continue;
+    const parts = MOVING.filter((key) => say(then[key]) !== say(now[key])).map((key) => `${key} ${say(then[key])} to ${say(now[key])}`);
+    if (parts.length) out.push(`${name}: ${parts.join(', ')}`);
+  }
+  return out;
+}
+
+/**
+ * What moved when a unit's views are set again, as its note and the command say it: the data set and the build
+ * of the replays before against this run's, then each view that moved, or that none did.
+ * @param {Record<string, object | null>} before the unit's views before this run
+ * @param {Record<string, object | null>} after the same once set
+ * @param {{ dataHash?: string, buildCommit?: string }[]} earlier the replays the views named before
+ * @param {{ dataHash: string, buildCommit: string }} now this run's data set and build
+ */
+export function movedWords(before, after, earlier, now) {
+  const short = (hash) => String(hash).slice(0, 12);
+  const of = (key, cut) => [...new Set(earlier.map((r) => (typeof r[key] === 'string' && r[key] !== '' ? cut(r[key]) : 'not said')))];
+  const data = of('dataHash', short);
+  const builds = of('buildCommit', String);
+  const dataWords = earlier.length === 0 ? 'the replays before it are gone'
+    : data.length === 1 && data[0] === short(now.dataHash) ? `the data set is the one of the replays before (${data[0]})`
+      : `the data set moved from ${data.join(', ')} to ${short(now.dataHash)}`;
+  const buildWords = earlier.length === 0 ? '' : builds.length === 1 && builds[0] === now.buildCommit ? `, the build too (${now.buildCommit})` : `, the build moved from ${builds.join(', ')} to ${now.buildCommit || 'not said'}`;
+  const moves = viewMoves(before, after);
+  return `${dataWords}${buildWords}; ${moves.length ? `views moved: ${moves.join('; ')}` : 'every view was found again by its rule where it stood'}`;
 }
 
 /** A unit's views as the config holds them once set: the table's words kept, the values found, `waitsOn` gone. */
@@ -239,7 +283,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   for (const r of rides) {
     const views = [];
     for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push(`${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})`);
-    entries.set(r.name, [rideLine(r, hz, views), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : [])]);
+    entries.set(r.name, [rideLine(r, hz, views), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : [])]);
   }
   for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
   lines.push('', `Last recorded: ${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
@@ -272,14 +316,23 @@ async function set(a) {
     console.log(`judged: ${units.join(', ')} on data ${rules.data.hash.slice(0, 12)}, from seed ${seed}${trial === null ? '' : ` (a trial into ${trial}/: nothing of the repo is written)`}`);
     const buildCommit = git('rev-parse', '--short', 'HEAD');
     const made = await ride(units, cfg, rules, { seed, tries, buildCommit });
+    // The replays the views named before this run, read before any is written over: what they were of.
+    const was = new Map();
+    for (const unit of units) {
+      for (const view of Object.values(cfg.units[unit].views)) {
+        if (view && typeof view.replay === 'string' && !was.has(view.replay) && existsSync(at(view.replay))) was.set(view.replay, readJson(view.replay));
+      }
+    }
     mkdirSync(at(folder), { recursive: true });
     for (const r of made.rides) writeFileSync(at(folder, r.name), `${JSON.stringify(r.replay)}\n`);
     for (const unit of units) {
       const views = viewsSet(unit, cfg, made.found[unit], folder);
       const before = cfg.units[unit].views;
-      const again = Object.values(before).some((v) => v && typeof v.replay === 'string');
+      const earlier = Object.values(before).filter((v) => v && typeof v.replay === 'string').map((v) => was.get(v.replay)).filter(Boolean);
+      const moved = Object.values(before).some((v) => v && typeof v.replay === 'string') ? movedWords(before, views, earlier, { dataHash: rules.data.hash, buildCommit }) : '';
       cfg.units[unit].views = views;
-      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${again ? ', recorded again: the replays before it were of an earlier state of the rules or the data, and every second was found again by its rule' : ''}. First values: they may move until the unit's first round, not after.`;
+      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}. First values: they may move until the unit's first round, not after.`;
+      if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
         console.log(`judged:   ${unit} ${name} (${f.window}): ${f.rule === FIRST_SCREEN ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
       }
@@ -313,7 +366,7 @@ async function check() {
   const cfg = readJson(CONFIG);
   const rules = await openRules();
   const hz = rules.data.stepHz;
-  const io = { read: (file) => readFileSync(at(file), 'utf8') };
+  const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
   const traces = new Map();
   const faults = [];
   let held = 0;
@@ -345,6 +398,14 @@ async function check() {
           faults.push(`${unit} ${name}: ${e.message}`);
         }
       }
+    }
+    // The way-out reading of each replay: the README's line against the replay played again (never a second
+    // call of the check: only what the hands told is read).
+    const said = new Map((existsSync(at(README)) ? rideReadings(readFileSync(at(README), 'utf8')) : []).map((r) => [`${FOLDER}/${r.name}`, r.wayOut]));
+    for (const [path, played] of traces) {
+      const now = wayOutWords(await wayOutOf(rules, io, played.state));
+      const then = said.get(path);
+      if (then === undefined || wayOutWords(then) !== now) faults.push(`${path}: ${README} ${then === undefined ? 'holds no way-out reading of it' : `says "${wayOutWords(then).trim()}"`}, and the replay played again gives "${now.trim()}"`);
     }
   } finally {
     await rules.close();
