@@ -565,6 +565,153 @@
   },
   "enemyAttacks": {
     "cards": {
+      "Acid Stampede, Bile-Belly Troll": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Acid Stampede, Bile-Belly Troll",
+        "numbers": {
+          "cooldown_s": 4.2,
+          "laneWidth_L": 0.95,
+          "rangeFrom_L": 1.2,
+          "range_L": 3.4,
+          "reach_L": 3.6,
+          "recovery_s": 0.72,
+          "strike_s": 0.58,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Armillary Ring-Volley, Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Armillary Ring-Volley, Armillary Countess",
+        "numbers": {
+          "cooldown_s": 3.7,
+          "inner_deg": 22,
+          "outer_deg": 34,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "recovery_s": 0.54,
+          "shot_L": 0.22,
+          "strike_s": 0.16,
+          "tell_s": 0.95,
+          "travel_L": 5,
+          "travel_s": 0.65
+        },
+        "strikeClass": "Hit"
+      },
+      "Belly Belch, Bile-Belly Troll": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Belly Belch, Bile-Belly Troll",
+        "numbers": {
+          "cooldown_s": 4.8,
+          "near_L": 1.8,
+          "range_L": 2.1,
+          "reach_L": 2,
+          "recovery_s": 0.85,
+          "strike_s": 0.16,
+          "tell_s": 1.05
+        },
+        "strikeClass": "Heavy"
+      },
+      "Briar Ring Call, Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Briar Ring Call, Elder Briar Witch",
+        "numbers": {
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 6.8,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "range_L": 4.8,
+          "recovery_s": 0.52,
+          "spot_L": 0.95,
+          "spot_deg": 50,
+          "strike_s": 0.2,
+          "tell_s": 1.15
+        },
+        "strikeClass": null
+      },
+      "Cardinal Bastion March, Judicator of the Gate": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Cardinal Bastion March, Judicator of the Gate",
+        "numbers": {
+          "axis_L": 0.85,
+          "cooldown_s": 4.2,
+          "laneWidth_L": 1.15,
+          "rangeFrom_L": 1.2,
+          "range_L": 3.4,
+          "reach_L": 3.4,
+          "recovery_s": 0.65,
+          "strike_s": 0.58,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Chain-Collar Lash, Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Chain-Collar Lash, Houndmaster",
+        "numbers": {
+          "cooldown_s": 3.2,
+          "headDeep_L": 0.65,
+          "laneWidth_L": 0.55,
+          "rangeFrom_L": 1.2,
+          "range_L": 3.4,
+          "reach_L": 3.2,
+          "recovery_s": 0.58,
+          "strike_s": 0.22,
+          "tell_s": 0.85
+        },
+        "strikeClass": "Hit"
+      },
+      "Chain-Snare Orbit, Huntsman of the Glade": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Chain-Snare Orbit, Huntsman of the Glade",
+        "numbers": {
+          "cooldown_s": 4.4,
+          "inner_L": 2.1,
+          "range_L": 3.1,
+          "reach_L": 3.1,
+          "recovery_s": 0.7,
+          "strike_s": 0.24,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Hit"
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Cinder Muster, Brimstone Warlock",
+        "numbers": {
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 6.8,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "range_L": 5.2,
+          "recovery_s": 0.52,
+          "spot_L": 1.1,
+          "strike_s": 0.2,
+          "tell_s": 1.1
+        },
+        "strikeClass": null
+      },
+      "Crossed Hex-Wands, Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Crossed Hex-Wands, Elder Briar Witch",
+        "numbers": {
+          "cooldown_s": 3.5,
+          "rangeFrom_L": 2,
+          "range_L": 4.8,
+          "recovery_s": 0.56,
+          "shot_L": 0.24,
+          "side_L": 0.7,
+          "strike_s": 0.16,
+          "tell_s": 0.9,
+          "travel_L": 5.2,
+          "travel_s": 0.65
+        },
+        "strikeClass": "Hit"
+      },
       "Crossing Pair, elite Pack Flanker": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Crossing Pair, elite Pack Flanker",
@@ -578,6 +725,24 @@
           "recovery_s": 0.45,
           "strike_s": 0.26,
           "tell_s": 0.85
+        },
+        "strikeClass": "Hit"
+      },
+      "Crystal Hail Fan, Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Crystal Hail Fan, Blizzard Caller",
+        "numbers": {
+          "cooldown_s": 3.8,
+          "rangeFrom_L": 2.2,
+          "range_L": 5,
+          "recovery_s": 0.56,
+          "shot_L": 0.18,
+          "span_deg": 180,
+          "step_deg": 45,
+          "strike_s": 0.16,
+          "tell_s": 1.05,
+          "travel_L": 5.2,
+          "travel_s": 0.68
         },
         "strikeClass": "Hit"
       },
@@ -596,6 +761,134 @@
           "tell_s": 0.72
         },
         "strikeClass": "Hit"
+      },
+      "Drift Summon, Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Drift Summon, Blizzard Caller",
+        "numbers": {
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 6.8,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "range_L": 5.2,
+          "recovery_s": 0.52,
+          "spot_L": 1.2,
+          "strike_s": 0.2,
+          "tell_s": 1.15
+        },
+        "strikeClass": null
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Drowned Toll, Coven Mire-Witch",
+        "numbers": {
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 7,
+          "duration_s": 3.5,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "range_L": 5.2,
+          "reach_L": 3,
+          "recovery_s": 0.55,
+          "spot_L": 1.05,
+          "strike_s": 0.22,
+          "targets": 5,
+          "tell_s": 1.2
+        },
+        "strikeClass": null
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Fairy Ring Snare, Armillary Countess",
+        "numbers": {
+          "ahead_L": 1.08,
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 6,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "rangeFrom_L": 3.2,
+          "range_L": 5,
+          "reach_L": 1.4,
+          "recovery_s": 0.52,
+          "strike_s": 0.18,
+          "tell_s": 1.2
+        },
+        "strikeClass": "Graze"
+      },
+      "Frost-Wake Drag, Frost Giant Jarl": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Frost-Wake Drag, Frost Giant Jarl",
+        "numbers": {
+          "cone_deg": 65,
+          "cooldown_s": 3.8,
+          "rangeFrom_L": 0.9,
+          "range_L": 2.4,
+          "reach_L": 2.5,
+          "recovery_s": 0.82,
+          "strike_s": 0.16,
+          "tell_s": 0.9
+        },
+        "strikeClass": "Heavy"
+      },
+      "Glacial Cleave, Frost Giant Jarl": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Glacial Cleave, Frost Giant Jarl",
+        "numbers": {
+          "ahead_L": 0.65,
+          "cooldown_s": 4.6,
+          "core_L": 0.9,
+          "grow_s": 0.45,
+          "range_L": 2.8,
+          "reach_L": 3,
+          "recovery_s": 0.84,
+          "splinterShot_L": 0.18,
+          "splinterTell_s": 0.78,
+          "splinter_L": 2.3,
+          "splinter_deg": 35,
+          "splinter_s": 0.42,
+          "strike_s": 0.55,
+          "tell_s": 1.1,
+          "thick_L": 0.55,
+          "wave_s": 0.1
+        },
+        "strikeClass": "Heavy"
+      },
+      "Glamour Spear-Vault, Huntsman of the Glade": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Glamour Spear-Vault, Huntsman of the Glade",
+        "numbers": {
+          "cooldown_s": 4,
+          "laneWidth_L": 0.6,
+          "rangeFrom_L": 1.5,
+          "range_L": 4.2,
+          "reach_L": 4.2,
+          "recovery_s": 0.66,
+          "strike_s": 0.46,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Harmonic Cadence, Chime Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Harmonic Cadence, Chime Caller",
+        "numbers": {
+          "cooldown_s": 6.2,
+          "duration_s": 4,
+          "range_L": 3.4,
+          "reach_L": 3.4,
+          "recovery_s": 0.55,
+          "refresh_s": 1.5,
+          "strike_s": 0.18,
+          "targets": 6,
+          "tell_s": 0.92
+        },
+        "strikeClass": null
       },
       "Heavy Cleave, Ironclad Captain": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -629,6 +922,101 @@
         },
         "strikeClass": "Graze"
       },
+      "Horn-Toss Fissure, Obsidian Scarab-Guard": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Horn-Toss Fissure, Obsidian Scarab-Guard",
+        "numbers": {
+          "cooldown_s": 3.8,
+          "laneWidth_L": 0.85,
+          "rangeFrom_L": 1,
+          "range_L": 2.5,
+          "reach_L": 2.6,
+          "recovery_s": 0.8,
+          "strike_s": 0.18,
+          "tell_s": 0.9
+        },
+        "strikeClass": "Heavy"
+      },
+      "Judgement Halberd-Cross, Judicator of the Gate": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Judgement Halberd-Cross, Judicator of the Gate",
+        "numbers": {
+          "cooldown_s": 4.4,
+          "laneWidth_L": 0.65,
+          "range_L": 2.6,
+          "reach_L": 2.6,
+          "recovery_s": 0.85,
+          "strike_s": 0.18,
+          "tell_s": 1
+        },
+        "strikeClass": "Heavy"
+      },
+      "Kennel Call, Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Kennel Call, Houndmaster",
+        "numbers": {
+          "batch": 3,
+          "childGrace_s": 0.6,
+          "clear_L": 1.5,
+          "cooldown_s": 6.5,
+          "liveAdds": 6,
+          "mark_L": 0.35,
+          "rangeFrom_L": 2.2,
+          "range_L": 5,
+          "recovery_s": 0.5,
+          "spot_L": 1.1,
+          "strike_s": 0.2,
+          "tell_s": 1.15
+        },
+        "strikeClass": null
+      },
+      "Mire Grasp, Coven Mire-Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Mire Grasp, Coven Mire-Witch",
+        "numbers": {
+          "ahead2_L": 1.6,
+          "ahead_L": 0.4,
+          "cooldown_s": 3.8,
+          "rangeFrom_L": 1.6,
+          "range_L": 5,
+          "reach_L": 1.35,
+          "recovery_s": 0.54,
+          "strike_s": 0.14,
+          "tell2_s": 1.25,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Hit"
+      },
+      "Obsidian Lance-Charge, Obsidian Scarab-Guard": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+        "numbers": {
+          "cooldown_s": 4.2,
+          "laneWidth_L": 0.9,
+          "rangeFrom_L": 1.3,
+          "range_L": 3.6,
+          "reach_L": 3.8,
+          "recovery_s": 0.68,
+          "strike_s": 0.6,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Pack Snarl, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Pack Snarl, Alpha Dire Wolf",
+        "numbers": {
+          "cooldown_s": 6.5,
+          "duration_s": 3,
+          "range_L": 3.2,
+          "reach_L": 3.2,
+          "recovery_s": 0.45,
+          "strike_s": 0.18,
+          "targets": 5,
+          "tell_s": 0.8
+        },
+        "strikeClass": null
+      },
       "Raking Pair, elite Swarmer": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "heading": "Raking Pair, elite Swarmer",
@@ -644,6 +1032,24 @@
           "tell_s": 0.76
         },
         "strikeClass": "Graze"
+      },
+      "Resonant Chime-Staff, Chime Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Resonant Chime-Staff, Chime Caller",
+        "numbers": {
+          "arc_deg": 240,
+          "brokenRecovery_s": 1.1,
+          "cooldown_s": 4.6,
+          "notch_deg": 120,
+          "plant_L": 1.8,
+          "rangeFrom_L": 2.2,
+          "range_L": 4.8,
+          "reach_L": 2.6,
+          "recovery_s": 0.55,
+          "strike_s": 0.18,
+          "tell_s": 1.4
+        },
+        "strikeClass": "Hit"
       },
       "Shield-Wall Rally, Ironclad Captain": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -661,6 +1067,112 @@
           "tell_s": 0.9
         },
         "strikeClass": null
+      },
+      "Solar Standard, Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Solar Standard, Sun-Priestess",
+        "numbers": {
+          "cooldown_s": 7.5,
+          "duration_s": 5,
+          "range_L": 3.2,
+          "reach_L": 3.2,
+          "recovery_s": 0.45,
+          "strike_s": 0.2,
+          "targets": 6,
+          "tell_s": 0.9
+        },
+        "strikeClass": null
+      },
+      "Sunburst Split-Orb, Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Sunburst Split-Orb, Sun-Priestess",
+        "numbers": {
+          "cooldown_s": 3.6,
+          "pause_s": 0.76,
+          "rangeFrom_L": 2,
+          "range_L": 4.8,
+          "recovery_s": 0.52,
+          "shot_L": 0.34,
+          "splitShot_L": 0.2,
+          "split_L": 2.2,
+          "split_s": 0.38,
+          "strike_s": 0.16,
+          "tell_s": 0.9,
+          "travel_L": 3,
+          "travel_s": 0.62
+        },
+        "strikeClass": "Hit"
+      },
+      "Tri-Orb Barrage, Brimstone Warlock": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Tri-Orb Barrage, Brimstone Warlock",
+        "numbers": {
+          "cooldown_s": 4.2,
+          "gap_s": 0.45,
+          "rangeFrom_L": 2.2,
+          "range_L": 5.2,
+          "recovery_s": 0.62,
+          "shot_L": 0.24,
+          "strike_s": 0.14,
+          "tell2_s": 0.8,
+          "tell3_s": 0.8,
+          "tell_s": 0.85,
+          "travel_L": 5.2,
+          "travel_s": 0.62
+        },
+        "strikeClass": "Hit"
+      },
+      "Triple Briar Lunge, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Triple Briar Lunge, Alpha Dire Wolf",
+        "numbers": {
+          "again_L": 3,
+          "cooldown_s": 4.2,
+          "laneWidth_L": 0.65,
+          "pivot_s": 0.3,
+          "rangeFrom_L": 1.1,
+          "range_L": 3,
+          "reach_L": 2.4,
+          "recovery_s": 0.75,
+          "strike_s": 0.28,
+          "tell2_s": 0.82,
+          "tell3_s": 0.82,
+          "tell_s": 0.84
+        },
+        "strikeClass": "Heavy"
+      },
+      "Twin-Blade Rush, Dread Champion": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Twin-Blade Rush, Dread Champion",
+        "numbers": {
+          "cooldown_s": 4,
+          "laneWidth_L": 0.95,
+          "link_L": 2.5,
+          "pivot_s": 0.25,
+          "rangeFrom_L": 1.2,
+          "range_L": 3.5,
+          "reach_L": 3.5,
+          "recovery_s": 0.68,
+          "strike_s": 0.54,
+          "tell_s": 0.9
+        },
+        "strikeClass": "Heavy"
+      },
+      "X-Cleave Finish, Dread Champion": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "X-Cleave Finish, Dread Champion",
+        "numbers": {
+          "cone_deg": 65,
+          "cooldown_s": 3.6,
+          "far_deg": 75,
+          "near_deg": 10,
+          "range_L": 2.2,
+          "reach_L": 2.4,
+          "recovery_s": 0.8,
+          "strike_s": 0.16,
+          "tell_s": 0.9
+        },
+        "strikeClass": "Heavy"
       }
     },
     "classes": [
@@ -672,18 +1184,67 @@
     "names": [
       "CaptainRallyDuration_s",
       "GuardArc_deg",
+      "again_L",
+      "ahead2_L",
+      "ahead_L",
+      "arc_deg",
+      "axis_L",
+      "batch",
+      "brokenRecovery_s",
+      "childGrace_s",
+      "clear_L",
       "cone_deg",
       "cooldown_s",
+      "core_L",
       "cuts",
+      "duration_s",
+      "far_deg",
+      "gap_s",
+      "grow_s",
+      "headDeep_L",
+      "inner_L",
+      "inner_deg",
       "laneWidth_L",
+      "link_L",
+      "liveAdds",
+      "mark_L",
+      "near_L",
+      "near_deg",
+      "notch_deg",
+      "outer_deg",
+      "pause_s",
+      "pivot_s",
+      "plant_L",
       "rangeFrom_L",
       "range_L",
       "reach_L",
       "recoveryPushShare",
       "recovery_s",
+      "refresh_s",
       "secondFanTurn_deg",
+      "shot_L",
+      "side_L",
+      "span_deg",
+      "splinterShot_L",
+      "splinterTell_s",
+      "splinter_L",
+      "splinter_deg",
+      "splinter_s",
+      "splitShot_L",
+      "split_L",
+      "split_s",
+      "spot_L",
+      "spot_deg",
+      "step_deg",
       "strike_s",
-      "tell_s"
+      "targets",
+      "tell2_s",
+      "tell3_s",
+      "tell_s",
+      "thick_L",
+      "travel_L",
+      "travel_s",
+      "wave_s"
     ],
     "order": [
       "Hook, Swarmer",
@@ -691,7 +1252,37 @@
       "Cut-in, Pack Flanker",
       "Crossing Pair, elite Pack Flanker",
       "Shield-Wall Rally, Ironclad Captain",
-      "Heavy Cleave, Ironclad Captain"
+      "Heavy Cleave, Ironclad Captain",
+      "Kennel Call, Houndmaster",
+      "Chain-Collar Lash, Houndmaster",
+      "Triple Briar Lunge, Alpha Dire Wolf",
+      "Pack Snarl, Alpha Dire Wolf",
+      "Crossed Hex-Wands, Elder Briar Witch",
+      "Briar Ring Call, Elder Briar Witch",
+      "Acid Stampede, Bile-Belly Troll",
+      "Belly Belch, Bile-Belly Troll",
+      "Drowned Toll, Coven Mire-Witch",
+      "Mire Grasp, Coven Mire-Witch",
+      "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+      "Horn-Toss Fissure, Obsidian Scarab-Guard",
+      "Solar Standard, Sun-Priestess",
+      "Sunburst Split-Orb, Sun-Priestess",
+      "Glacial Cleave, Frost Giant Jarl",
+      "Frost-Wake Drag, Frost Giant Jarl",
+      "Crystal Hail Fan, Blizzard Caller",
+      "Drift Summon, Blizzard Caller",
+      "Twin-Blade Rush, Dread Champion",
+      "X-Cleave Finish, Dread Champion",
+      "Tri-Orb Barrage, Brimstone Warlock",
+      "Cinder Muster, Brimstone Warlock",
+      "Glamour Spear-Vault, Huntsman of the Glade",
+      "Chain-Snare Orbit, Huntsman of the Glade",
+      "Fairy Ring Snare, Armillary Countess",
+      "Armillary Ring-Volley, Armillary Countess",
+      "Cardinal Bastion March, Judicator of the Gate",
+      "Judgement Halberd-Cross, Judicator of the Gate",
+      "Resonant Chime-Staff, Chime Caller",
+      "Harmonic Cadence, Chime Caller"
     ]
   },
   "fieldNumberSizes": {

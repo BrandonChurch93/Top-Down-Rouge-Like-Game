@@ -120,6 +120,984 @@
   },
   "enemyAttacks": {
     "cards": {
+      "Acid Stampede, Bile-Belly Troll": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 172,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 174,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 67
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 175,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 70
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 174,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 65
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 174,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 66
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 175,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 69
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 178,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 72
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 177,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 71
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 175,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 68
+            }
+          }
+        }
+      },
+      "Armillary Ring-Volley, Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 481,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 483,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 259
+            }
+          },
+          "inner_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 484,
+            "read": "Tell#degree1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 262
+            }
+          },
+          "outer_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit degree in the field",
+            "line": 484,
+            "read": "Tell#degree2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 263
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 483,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 257
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 483,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 258
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 487,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 267
+            }
+          },
+          "shot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 486,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 265
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 486,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 264
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 484,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 260
+            }
+          },
+          "travel_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 484,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 261
+            }
+          },
+          "travel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure over_s",
+            "line": 486,
+            "read": "Strike.over_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 266
+            }
+          }
+        }
+      },
+      "Belly Belch, Bile-Belly Troll": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 183,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 185,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 75
+            }
+          },
+          "near_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 185,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 74
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 185,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 73
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 186,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 77
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 189,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 79
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 188,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 78
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 186,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 76
+            }
+          }
+        }
+      },
+      "Briar Ring Call, Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 149,
+        "names": {
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 151,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 58
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 154,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 63
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 151,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 57
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 151,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 54
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 151,
+            "read": "When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 59
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 152,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 60
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 151,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 53
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 155,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 64
+            }
+          },
+          "spot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 151,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 55
+            }
+          },
+          "spot_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 151,
+            "read": "When#degree0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 56
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 154,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 62
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 152,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 61
+            }
+          }
+        }
+      },
+      "Cardinal Bastion March, Judicator of the Gate": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 505,
+        "names": {
+          "axis_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 507,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 270
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 507,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 271
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 508,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 274
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 507,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 268
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 507,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 269
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 508,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 273
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 511,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 276
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 510,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 275
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 508,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 272
+            }
+          }
+        }
+      },
+      "Chain-Collar Lash, Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 83,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 85,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 16
+            }
+          },
+          "headDeep_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure deep_L",
+            "line": 88,
+            "read": "Strike.deep_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 21
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 86,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 19
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 85,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 14
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 85,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 15
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 86,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 18
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 89,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 22
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 88,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 20
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 86,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 17
+            }
+          }
+        }
+      },
+      "Chain-Snare Orbit, Huntsman of the Glade": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 448,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 450,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 238
+            }
+          },
+          "inner_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 453,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 240
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 450,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 237
+            }
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 453,
+            "read": "Strike.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 241
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 454,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 243
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 453,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 242
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 451,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 239
+            }
+          }
+        }
+      },
+      "Cinder Muster, Brimstone Warlock": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 413,
+        "names": {
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 415,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 222
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 418,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 227
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 415,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 221
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 415,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 219
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 415,
+            "read": "When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 223
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 416,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 224
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 415,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 218
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 419,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 228
+            }
+          },
+          "spot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 415,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 220
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 418,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 226
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 416,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 225
+            }
+          }
+        }
+      },
+      "Crossed Hex-Wands, Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 138,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 140,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 45
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 140,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 43
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 140,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 44
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 144,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 52
+            }
+          },
+          "shot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 143,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 50
+            }
+          },
+          "side_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 141,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 47
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 143,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 49
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 141,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 46
+            }
+          },
+          "travel_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 141,
+            "read": "Tell.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 48
+            }
+          },
+          "travel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure over_s",
+            "line": 143,
+            "read": "Strike.over_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 51
+            }
+          }
+        }
+      },
       "Crossing Pair, elite Pack Flanker": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 139,
@@ -186,6 +1164,133 @@
           }
         }
       },
+      "Crystal Hail Fan, Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 336,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 338,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 167
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 338,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 165
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 338,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 166
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 342,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 175
+            }
+          },
+          "shot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 341,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 173
+            }
+          },
+          "span_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 339,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 169
+            }
+          },
+          "step_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure angle_deg",
+            "line": 339,
+            "read": "Tell.angle_deg",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 170
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 341,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 172
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 339,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 168
+            }
+          },
+          "travel_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 339,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 171
+            }
+          },
+          "travel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure over_s",
+            "line": 341,
+            "read": "Strike.over_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 174
+            }
+          }
+        }
+      },
       "Cut-in, Pack Flanker": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 127,
@@ -249,6 +1354,919 @@
             "file": "game-plan/ENEMIES-behaviours.md",
             "how": "the plan's words \"The wind-up is the warning, <n> s.\"",
             "line": 130
+          }
+        }
+      },
+      "Drift Summon, Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 347,
+        "names": {
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 349,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 180
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 352,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 185
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 349,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 179
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 349,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 177
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 349,
+            "read": "When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 181
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 350,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 182
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 349,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 176
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 353,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 186
+            }
+          },
+          "spot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 349,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 178
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 352,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 184
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 350,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 183
+            }
+          }
+        }
+      },
+      "Drowned Toll, Coven Mire-Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 204,
+        "names": {
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 206,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 85
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 209,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 90
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 206,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 84
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 206,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 82
+            }
+          },
+          "duration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"TollDuration`\"",
+            "line": 209,
+            "read": "Strike~TollDuration`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 92
+            }
+          },
+          "liveAdds": {
+            "card": "Kennel Call, Houndmaster",
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 74,
+            "read": "Kennel Call, Houndmaster|When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 86
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 207,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 87
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 206,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 80
+            }
+          },
+          "reach_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 206,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 81
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 210,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 93
+            }
+          },
+          "spot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 206,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 83
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 209,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 89
+            }
+          },
+          "targets": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"up to\"",
+            "line": 209,
+            "read": "Strike~up to",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 91
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 207,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 88
+            }
+          }
+        }
+      },
+      "Fairy Ring Snare, Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 470,
+        "names": {
+          "ahead_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit L in the field",
+            "line": 472,
+            "read": "When#L3",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 248
+            }
+          },
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 472,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 250
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 475,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 255
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 4 (from nought) of the unit L in the field",
+            "line": 472,
+            "read": "When#L4",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 249
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 472,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 246
+            }
+          },
+          "liveAdds": {
+            "card": "Kennel Call, Houndmaster",
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 74,
+            "read": "Kennel Call, Houndmaster|When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 251
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 473,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 253
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 472,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 244
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 472,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 245
+            }
+          },
+          "reach_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 472,
+            "read": "When.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 247
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 476,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 256
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 475,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 254
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure time_s",
+            "line": 473,
+            "read": "Tell.time_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 252
+            }
+          }
+        }
+      },
+      "Frost-Wake Drag, Frost Giant Jarl": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 315,
+        "names": {
+          "cone_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure angle_deg",
+            "line": 318,
+            "read": "Tell.angle_deg",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 162
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 317,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 159
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 317,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 157
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 317,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 158
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 318,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 161
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 321,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 164
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 320,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 163
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 318,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 160
+            }
+          }
+        }
+      },
+      "Glacial Cleave, Frost Giant Jarl": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 304,
+        "names": {
+          "ahead_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 307,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 145
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 306,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 142
+            }
+          },
+          "core_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 307,
+            "read": "Tell#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 146
+            }
+          },
+          "grow_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 4 (from nought) of the unit s in the field",
+            "line": 309,
+            "read": "Strike#s4",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 150
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 306,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 141
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 307,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 144
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 310,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 156
+            }
+          },
+          "splinterShot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 6 (from nought) of the unit L in the field",
+            "line": 309,
+            "read": "Strike#L6",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 154
+            }
+          },
+          "splinterTell_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 6 (from nought) of the unit s in the field",
+            "line": 309,
+            "read": "Strike#s6",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 153
+            }
+          },
+          "splinter_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 5 (from nought) of the unit L in the field",
+            "line": 309,
+            "read": "Strike#L5",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 151
+            }
+          },
+          "splinter_deg": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 309,
+            "read": "Strike#degree0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 152
+            }
+          },
+          "splinter_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 7 (from nought) of the unit s in the field",
+            "line": 309,
+            "read": "Strike#s7",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 155
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 309,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 147
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 307,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 143
+            }
+          },
+          "thick_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure thick_L",
+            "line": 309,
+            "read": "Strike.thick_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 149
+            }
+          },
+          "wave_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 309,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 148
+            }
+          }
+        }
+      },
+      "Glamour Spear-Vault, Huntsman of the Glade": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 437,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 439,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 231
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 440,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 234
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 439,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 229
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 439,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 230
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 440,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 233
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 443,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 236
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 442,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 235
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 440,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 232
+            }
+          }
+        }
+      },
+      "Harmonic Cadence, Chime Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 549,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 551,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 296
+            }
+          },
+          "duration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SeraphRallyDuration`\"",
+            "line": 554,
+            "read": "Strike~SeraphRallyDuration`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 300
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 551,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 295
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 552,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 297
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 555,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 303
+            }
+          },
+          "refresh_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 554,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 302
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 554,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 299
+            }
+          },
+          "targets": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SeraphRallyTargets`\"",
+            "line": 554,
+            "read": "Strike~SeraphRallyTargets`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 301
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 552,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 298
+            }
           }
         }
       },
@@ -385,6 +2403,625 @@
           }
         }
       },
+      "Horn-Toss Fissure, Obsidian Scarab-Guard": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 249,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 251,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 114
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 252,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 117
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 251,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 112
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 251,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 113
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 252,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 116
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 255,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 119
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 254,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 118
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 252,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 115
+            }
+          }
+        }
+      },
+      "Judgement Halberd-Cross, Judicator of the Gate": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 516,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 518,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 278
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 519,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 281
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 518,
+            "read": "When.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 277
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 519,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 280
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 522,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 283
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 521,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 282
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 519,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 279
+            }
+          }
+        }
+      },
+      "Kennel Call, Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 72,
+        "names": {
+          "batch": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"min(\"",
+            "line": 74,
+            "read": "When~min(",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 7
+            }
+          },
+          "childGrace_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 77,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 12
+            }
+          },
+          "clear_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 74,
+            "read": "When#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 6
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 74,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 4
+            }
+          },
+          "liveAdds": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"LiveAdds`\"",
+            "line": 74,
+            "read": "When~LiveAdds`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 8
+            }
+          },
+          "mark_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 75,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 9
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"between\"",
+            "line": 74,
+            "read": "When~between",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 2
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 74,
+            "read": "When#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 3
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 78,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 13
+            }
+          },
+          "spot_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 74,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 5
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 77,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 11
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 75,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 10
+            }
+          }
+        }
+      },
+      "Mire Grasp, Coven Mire-Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 215,
+        "names": {
+          "ahead2_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit L in the field",
+            "line": 218,
+            "read": "Tell#L2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 99
+            }
+          },
+          "ahead_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 218,
+            "read": "Tell#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 98
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 217,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 96
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 217,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 94
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 217,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 95
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 218,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 97
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 221,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 103
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 220,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 102
+            }
+          },
+          "tell2_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 218,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 101
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 218,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 100
+            }
+          }
+        }
+      },
+      "Obsidian Lance-Charge, Obsidian Scarab-Guard": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 238,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 240,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 106
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 241,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 109
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 240,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 104
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 240,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 105
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 241,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 108
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 244,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 111
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 243,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 110
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 241,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 107
+            }
+          }
+        }
+      },
+      "Pack Snarl, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 117,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 119,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 36
+            }
+          },
+          "duration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SnarlDuration`\"",
+            "line": 122,
+            "read": "Strike~SnarlDuration`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 41
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 119,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 35
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 120,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 37
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 123,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 42
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 122,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 39
+            }
+          },
+          "targets": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SnarlTargets`\"",
+            "line": 122,
+            "read": "Strike~SnarlTargets`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 40
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 120,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 38
+            }
+          }
+        }
+      },
       "Raking Pair, elite Swarmer": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "line": 90,
@@ -448,6 +3085,133 @@
             "file": "game-plan/ENEMIES-behaviours.md",
             "how": "the plan's words \"^<w> fresh <n> s Cones\"",
             "line": 93
+          }
+        }
+      },
+      "Resonant Chime-Staff, Chime Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 538,
+        "names": {
+          "arc_deg": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure angle_deg",
+            "line": 540,
+            "read": "When.angle_deg",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 288
+            }
+          },
+          "brokenRecovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 544,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 294
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 540,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 286
+            }
+          },
+          "notch_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 541,
+            "read": "Tell#degree1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 290
+            }
+          },
+          "plant_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 540,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 287
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 540,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 284
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 540,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 285
+            }
+          },
+          "reach_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 543,
+            "read": "Strike.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 291
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 544,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 293
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure over_s",
+            "line": 543,
+            "read": "Strike.over_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 292
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 541,
+            "read": "Tell.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 289
+            }
           }
         }
       },
@@ -517,7 +3281,758 @@
             "line": 43
           }
         }
+      },
+      "Solar Standard, Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 270,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 272,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 121
+            }
+          },
+          "duration_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SolarStandardDuration`\"",
+            "line": 275,
+            "read": "Strike~SolarStandardDuration`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 125
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure inside_L",
+            "line": 272,
+            "read": "When.inside_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 120
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure radius_L",
+            "line": 273,
+            "read": "Tell.radius_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 122
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 276,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 127
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 275,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 124
+            }
+          },
+          "targets": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"SolarStandardTargets`\"",
+            "line": 275,
+            "read": "Strike~SolarStandardTargets`",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 126
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure for_s",
+            "line": 273,
+            "read": "Tell.for_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 123
+            }
+          }
+        }
+      },
+      "Sunburst Split-Orb, Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 281,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 283,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 130
+            }
+          },
+          "pause_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 286,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 136
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 283,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 128
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 283,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 129
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure in_s",
+            "line": 287,
+            "read": "Recovery.in_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 140
+            }
+          },
+          "shot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 286,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 133
+            }
+          },
+          "splitShot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 5 (from nought) of the unit L in the field",
+            "line": 286,
+            "read": "Strike#L5",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 138
+            }
+          },
+          "split_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 4 (from nought) of the unit L in the field",
+            "line": 286,
+            "read": "Strike#L4",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 137
+            }
+          },
+          "split_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 3 (from nought) of the unit s in the field",
+            "line": 286,
+            "read": "Strike#s3",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 139
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 286,
+            "read": "Strike#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 135
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 284,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 131
+            }
+          },
+          "travel_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 284,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 132
+            }
+          },
+          "travel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 286,
+            "read": "Strike#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 134
+            }
+          }
+        }
+      },
+      "Tri-Orb Barrage, Brimstone Warlock": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 402,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 404,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 208
+            }
+          },
+          "gap_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 405,
+            "read": "Tell#s2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 212
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 404,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 206
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 404,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 207
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 408,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 217
+            }
+          },
+          "shot_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 407,
+            "read": "Strike#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 214
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit s in the field",
+            "line": 407,
+            "read": "Strike#s2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 216
+            }
+          },
+          "tell2_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 405,
+            "read": "Tell#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 211
+            }
+          },
+          "tell3_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Orb 3 tell\"",
+            "line": 405,
+            "read": "Tell~Orb 3 tell",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 213
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 405,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 210
+            }
+          },
+          "travel_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 405,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 209
+            }
+          },
+          "travel_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure over_s",
+            "line": 407,
+            "read": "Strike.over_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 215
+            }
+          }
+        }
+      },
+      "Triple Briar Lunge, Alpha Dire Wolf": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 106,
+        "names": {
+          "again_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"re-check range (within\"",
+            "line": 108,
+            "read": "When~re-check range (within",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 25
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 108,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 26
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 109,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 28
+            }
+          },
+          "pivot_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 112,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 33
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 108,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 23
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 108,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 24
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 109,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 27
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 112,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 34
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 111,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 32
+            }
+          },
+          "tell2_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Lunge 2 tell\"",
+            "line": 109,
+            "read": "Tell~Lunge 2 tell",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 30
+            }
+          },
+          "tell3_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Lunge 3 tell\"",
+            "line": 109,
+            "read": "Tell~Lunge 3 tell",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 31
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 109,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 29
+            }
+          }
+        }
+      },
+      "Twin-Blade Rush, Dread Champion": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 370,
+        "names": {
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 372,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 189
+            }
+          },
+          "laneWidth_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure wide_L",
+            "line": 373,
+            "read": "Tell.wide_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 192
+            }
+          },
+          "link_L": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure within_L",
+            "line": 376,
+            "read": "Recovery.within_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 195
+            }
+          },
+          "pivot_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 376,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 194
+            }
+          },
+          "rangeFrom_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure from_L",
+            "line": 372,
+            "read": "When.from_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 187
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure to_L",
+            "line": 372,
+            "read": "When.to_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 188
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure long_L",
+            "line": 373,
+            "read": "Tell.long_L",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 191
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit s in the field",
+            "line": 376,
+            "read": "Recovery#s1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 196
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 375,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 193
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 373,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 190
+            }
+          }
+        }
+      },
+      "X-Cleave Finish, Dread Champion": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 381,
+        "names": {
+          "cone_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit degree in the field",
+            "line": 384,
+            "read": "Tell#degree0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 201
+            }
+          },
+          "cooldown_s": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure cooldown_s",
+            "line": 383,
+            "read": "When.cooldown_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 198
+            }
+          },
+          "far_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 2 (from nought) of the unit degree in the field",
+            "line": 384,
+            "read": "Tell#degree2",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 203
+            }
+          },
+          "near_deg": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit degree in the field",
+            "line": 384,
+            "read": "Tell#degree1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 202
+            }
+          },
+          "range_L": {
+            "field": "When",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 1 (from nought) of the unit L in the field",
+            "line": 383,
+            "read": "When#L1",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 197
+            }
+          },
+          "reach_L": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit L in the field",
+            "line": 384,
+            "read": "Tell#L0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 200
+            }
+          },
+          "recovery_s": {
+            "field": "Recovery",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 387,
+            "read": "Recovery.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 205
+            }
+          },
+          "strike_s": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the field's named measure duration_s",
+            "line": 386,
+            "read": "Strike.duration_s",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 204
+            }
+          },
+          "tell_s": {
+            "field": "Tell",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "by place: the measure at place 0 (from nought) of the unit s in the field",
+            "line": 384,
+            "read": "Tell#s0",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 199
+            }
+          }
+        }
       }
+    },
+    "eliteNumbers": {
+      "counts": {
+        "byName": 195,
+        "byPlace": 82,
+        "byWords": 25,
+        "cards": 30,
+        "numbers": 302
+      },
+      "how": "the cards of this file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",
+      "where": "pipeline/elite-numbers.where.tsv"
     },
     "file": "pipeline/attacks.where.tsv",
     "how": "each card by the plan's heading; each name by the plan's own words in the card's field; the plan file and line of each stand under cards",
