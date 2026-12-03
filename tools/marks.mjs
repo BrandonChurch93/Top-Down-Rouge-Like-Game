@@ -18,9 +18,19 @@
 //   (2) a kept original with no block and no line that says why, in its RECIPE.md or in its row;
 //   and a file or a block it cannot read, and a file a row names that is not there: what it could not ask it
 //   does not pass.
+//   (3) a file that ships with no row that traces it to its marked original (Partner, Dec 3, 2026, 1:16 AM MT,
+//       by the lead's mail of 1:28 AM, H: "the script that makes a game file writes the original's path and
+//       sha256 into that piece's row, so that each shipped file can be traced to its marked original"). The
+//       row is the packer's public/assets/<pack>/pack.json (`npm run art`; pipeline/art/PACK.md). For every
+//       file under public/assets/: its pack.json names it; every frame on it names the originals it was made
+//       from, or its part's manifest says it is made by code; each original is in the repo, its sha256 is
+//       the one the row holds, it carries its block (or a line says why it has none, as in (2)), and it has
+//       its own row in the table Pictures. No tool carries the block into a shipped file, and none is asked
+//       of one.
 // It never writes a picture: it opens them to read, and writes one record, out/work/marks/marks.json.
 // It checks no signature: a block is read for what it says.
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,7 +45,13 @@ export const MARKS = {
   record: 'out/work/marks/marks.json',
   // Where the tool's files are kept as they came (ASSETS.md, "The tool's file is kept as it comes").
   folders: [/^assets-src\/[^/]+\/original\//, /^references\/working\//],
-  roots: ['assets-src', 'references/working'],
+  roots: ['assets-src', 'references/working', 'public/assets'],
+  // What ships and the row that traces it (pipeline/art/PACK.md, pack.json: `sheets[]`, `frames{}` with `sheet` and `from`, `sources{}`, `originals{}`).
+  shipped: 'public/assets',
+  pack: 'pack.json',
+  manifest: 'part.json',
+  madeByCode: 'code',
+  sounds: 'Sounds',
   picture: /\.(png|jpe?g|webp)$/i,
   recipe: 'RECIPE.md',
   // The line of ASSETS.md that names the refused model, and the words that say why a file has no block.
@@ -165,7 +181,8 @@ export function rowsOf(text) {
     line: r.line,
     files: coded(r.cells[f] ?? '').filter(inFolders),
     model: r.cells[m] ?? '',
-    dropped: r.cells.some((c) => coded(c).includes('dropped')),
+    // A row drops its pictures by the word `dropped` in code marks, or by beginning its first cell with that word.
+    dropped: r.cells.some((c) => coded(c).includes('dropped')) || /^dropped\b/i.test(r.cells[f] ?? ''),
   }));
 }
 
@@ -190,6 +207,17 @@ export function secondOf(when) {
 }
 
 /**
+ * Who says why a file has no block: its row's cell Tool and model, or a line of its recipe that names the file. Null where nobody does.
+ * @param {string} path @param {{ model: string } | null} row @param {{ path: string, text: string } | null} recipe
+ */
+export function saysWhy(path, row, recipe) {
+  const name = path.slice(path.lastIndexOf('/') + 1);
+  if (MARKS.noBlockWords.test(row?.model ?? '')) return 'the row says so';
+  if (recipe !== null && recipe.text.split('\n').some((l) => l.includes(name) && MARKS.noBlockWords.test(l))) return `${recipe.path} says so`;
+  return null;
+}
+
+/**
  * One picture, judged: the words of its line and its faults.
  * PICKS (the lead's order of Dec 3, 2026, 1:15 AM MT, (1) and (2); Partner's ruling of 1:11 AM MT, "A row says
  * that the picture was generated and by which model"): a row names the file's model when a word in code
@@ -203,7 +231,6 @@ export function secondOf(when) {
 export function judge(m) {
   const faults = [];
   const said = [];
-  const name = m.path.slice(m.path.lastIndexOf('/') + 1);
   const kept = m.row !== null && !m.row.dropped;
   const where = m.row === null ? 'no row of ASSETS.md (a take not kept)' : `row at ASSETS.md l.${m.row.line}${m.row.dropped ? ' (dropped)' : ''}`;
   if (m.mark.fault !== null && m.mark.block !== true) {
@@ -213,10 +240,8 @@ export function judge(m) {
   if (m.mark.block === false) {
     said.push(`none (no chunk ${BLOCK_CHUNK})`, where);
     if (kept) {
-      const inRow = MARKS.noBlockWords.test(m.row?.model ?? '');
-      const inRecipe = m.recipe !== null && m.recipe.text.split('\n').some((l) => l.includes(name) && MARKS.noBlockWords.test(l));
-      if (inRow) said.push('the row says so');
-      else if (inRecipe) said.push(`${m.recipe?.path} says so`);
+      const why = saysWhy(m.path, m.row, m.recipe);
+      if (why) said.push(why);
       else faults.push(`${m.path}: a kept original with no block and no line that says why (write \`${MARKS.noBlockSay}\` and the reason in the row's cell Tool and model, or on a line of ${m.recipe?.path ?? `its ${MARKS.recipe}`} that names the file)`);
     }
     return { text: said.join('; '), faults };
@@ -246,6 +271,110 @@ export function judge(m) {
   return { text: said.join('; '), faults };
 }
 
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+
+/**
+ * What ships, traced to its originals (rule 3). Reads the pack.json of every folder under public/assets/.
+ * PICKS (the lead's mail of Dec 3, 2026, 1:28 AM MT, H; pipeline/art/PACK.md, "pack.json", on agent/world-sheets):
+ * the row of a shipped file is its line in `sheets[]` of the pack.json in its own folder, with the frames whose
+ * `sheet` is that line's place and their `from`; pack.json itself is the row and is not asked for one; a frame
+ * with no `from` passes only where the manifest of its part (a `part.json` among the pack's `sources`, whose
+ * `part` is the frame's first word) says `"made": "code"`; a sheet no frame lies on is a fault, since
+ * nothing says what it was made from.
+ * @param {{ paths: string[], read: (path: string) => Uint8Array }} source
+ * @returns {{ files: { file: string, pack: string | null, sheet: number | null, frames: number, code: string[], originals: string[] | null, faults: string[] }[], originals: Map<string, { sha256: string | null, files: string[] }>, faults: string[] }}
+ */
+export function tracesOf(source) {
+  const text = (path) => new TextDecoder('utf-8').decode(source.read(path));
+  const under = `${MARKS.shipped}/`;
+  const all = source.paths.filter((p) => p.startsWith(under)).sort();
+  const packs = new Map();
+  const faults = [];
+  for (const path of all.filter((p) => p.endsWith(`/${MARKS.pack}`))) {
+    const dir = path.slice(0, -MARKS.pack.length);
+    try {
+      const json = JSON.parse(text(path));
+      if (!Array.isArray(json.sheets) || typeof json.frames !== 'object' || json.frames === null) throw new Error('it holds no `sheets` list or no `frames`');
+      // Which parts the pack's manifests say are made by code.
+      const code = new Set();
+      for (const src of Object.keys(json.sources ?? {}).filter((k) => k.endsWith(`/${MARKS.manifest}`))) {
+        if (!source.paths.includes(src)) continue;
+        try { const m = JSON.parse(text(src)); if (m.made === MARKS.madeByCode && typeof m.part === 'string') code.add(m.part); } catch { /* a manifest that cannot be read says nothing */ }
+      }
+      packs.set(dir, { path, json, code });
+    } catch (e) {
+      packs.set(dir, { path, json: null, code: new Set() });
+      faults.push(`${path}: the row of what ships cannot be read (${e.message})`);
+    }
+  }
+  const originals = new Map();
+  const files = [];
+  for (const file of all.filter((p) => !p.endsWith(`/${MARKS.pack}`))) {
+    const dir = [...packs.keys()].filter((d) => file.startsWith(d)).sort((a, b) => b.length - a.length)[0] ?? null;
+    const out = { file, pack: dir === null ? null : packs.get(dir).path, sheet: null, frames: 0, code: [], originals: null, faults: [] };
+    files.push(out);
+    if (dir === null) { out.faults.push(`${file}: a file that ships with no ${MARKS.pack} in its folder: nothing traces it to an original`); continue; }
+    const { path, json, code } = packs.get(dir);
+    if (json === null) { out.faults.push(`${file}: its row (${path}) cannot be read`); continue; }
+    const at = json.sheets.findIndex((s) => s && s.file === file.slice(dir.length));
+    if (at < 0) { out.faults.push(`${file}: ${path} does not name it`); continue; }
+    out.sheet = at;
+    out.originals = [];
+    const frames = Object.entries(json.frames).filter(([, f]) => f && f.sheet === at);
+    out.frames = frames.length;
+    if (frames.length === 0) out.faults.push(`${file}: ${path} names no frame on it, so nothing says what it was made from`);
+    const bare = [];
+    for (const [key, f] of frames) {
+      const from = Array.isArray(f.from) ? f.from : [];
+      const part = key.split('/')[0];
+      if (from.length === 0) { if (code.has(part)) { if (!out.code.includes(part)) out.code.push(part); } else bare.push(key); }
+      for (const o of from) {
+        if (!out.originals.includes(o)) out.originals.push(o);
+        const held = typeof json.originals?.[o] === 'string' ? json.originals[o] : null;
+        const seen = originals.get(o) ?? { sha256: held, files: [] };
+        if (held !== null && seen.sha256 !== null && held !== seen.sha256) out.faults.push(`${file}: ${path} holds another sha256 for ${o} than another pack does`);
+        if (held === null) out.faults.push(`${file}: ${path} names the original ${o} (frame ${key}) with no sha256 under \`originals\``);
+        if (!seen.files.includes(file)) seen.files.push(file);
+        originals.set(o, seen);
+      }
+    }
+    if (bare.length) out.faults.push(`${file}: ${bare.length} frame${bare.length === 1 ? '' : 's'} on it (${bare.slice(0, 3).join(', ')}${bare.length > 3 ? ', ...' : ''}) name no original (\`from\`), and the part's manifest does not say \`"made": "${MARKS.madeByCode}"\``);
+    out.originals.sort();
+  }
+  for (const f of files) faults.push(...f.faults);
+  return { files, originals, faults };
+}
+
+/**
+ * The one reader of the ledger for what ships (the lead's mail of Dec 3, 2026, 1:46 AM MT to the packs' agent:
+ * "one reader of the ledger, not two"; the call is the one tests/doorways/rights.test.ts makes for M12.13).
+ * For each shipped picture: the originals its sheet was packed from, each with the line of its row in the
+ * table Pictures or null; `originals: null` where no pack.json names the file; `code`, the parts on it that
+ * a manifest says are made by code (a sheet of such parts alone has no original and owes none).
+ * For each shipped sound: the line of its row in the table Sounds, or null.
+ * @param {{ pictures?: string[], sounds?: string[] }} files paths from the repo's root
+ * @param {{ paths: string[], read: (path: string) => Uint8Array }} [source] this tree, where none is given
+ */
+export function rightsOf({ pictures = [], sounds = [] } = {}, source = treeSource()) {
+  const ledger = source.paths.includes(MARKS.ledger) ? new TextDecoder('utf-8').decode(source.read(MARKS.ledger)) : '';
+  const rows = rowsOf(ledger) ?? [];
+  const pictureRow = new Map();
+  // The last row that names a file speaks for it; a row that drops it leaves it with none.
+  for (const r of rows) for (const f of r.files) pictureRow.set(f, r.dropped ? null : r.line);
+  const traced = new Map(tracesOf(source).files.map((f) => [f.file, f]));
+  const table = tableOf(ledger, MARKS.sounds);
+  const fileCell = table ? column(table.header, 'file') : -1;
+  const soundRow = new Map();
+  if (table && fileCell >= 0) for (const r of table.rows) for (const f of coded(r.cells[fileCell] ?? '')) soundRow.set(f, r.line);
+  return {
+    pictures: pictures.map((file) => {
+      const t = traced.get(file);
+      return { file, originals: !t || t.originals === null ? null : t.originals.map((path) => ({ path, row: pictureRow.get(path) ?? null })), code: t ? t.code : [] };
+    }),
+    sounds: sounds.map((file) => ({ file, row: soundRow.get(file) ?? null })),
+  };
+}
+
 /**
  * The whole check over a source of files. The rows are the source's own; the rules (the refused model, the
  * models of the terms table) are the source's too, and where its ledger does not yet hold the line of the
@@ -258,10 +387,10 @@ export function check(source, rules = null) {
   const text = (path) => new TextDecoder('utf-8').decode(source.read(path));
   const faults = [];
   const lines = [];
-  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], refused: null, lent: false };
+  if (!source.paths.includes(MARKS.ledger)) return { lines, faults: [`there is no ${MARKS.ledger}`], pictures: [], refused: null, lent: false, shipped: [] };
   const ledger = text(MARKS.ledger);
   const rows = rowsOf(ledger);
-  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], refused: null, lent: false };
+  if (rows === null) return { lines, faults: [`${MARKS.ledger} holds no table ${MARKS.pictures} with the columns File and Tool and model`], pictures: [], refused: null, lent: false, shipped: [] };
   const lent = refusedOf(ledger) === null && rules !== null && refusedOf(rules) !== null;
   const ruled = lent ? /** @type {string} */ (rules) : ledger;
   const refused = refusedOf(ruled);
@@ -287,7 +416,41 @@ export function check(source, rules = null) {
     faults.push(...read.faults);
     pictures.push({ path, there: true, row: row?.line ?? null, block: mark.block, bytes: mark.bytes, fault: mark.fault, made: mark.made, recipe: recipePath, faults: read.faults });
   }
-  return { lines, faults, pictures, refused, lent };
+  // (3) What ships, traced to its marked originals.
+  const traced = tracesOf(source);
+  const state = new Map();
+  for (const [path, held] of [...traced.originals].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    const of = `an original of ${held.files.length === 1 ? held.files[0] : `${held.files.length} shipped files (${held.files[0]} the first)`}`;
+    const own = [];
+    let words;
+    if (!source.paths.includes(path)) { own.push(`${path}: ${of} is not in the repo`); words = 'NOT THERE'; }
+    else {
+      const bytes = source.read(path);
+      const now = sha256(bytes);
+      const mark = markOf(bytes);
+      const row = rowOf.get(path) ?? null;
+      const recipePath = recipeFor(path, source.paths);
+      const why = mark.block === true ? null : saysWhy(path, row, recipePath ? { path: recipePath, text: text(recipePath) } : null);
+      if (held.sha256 !== null && now !== held.sha256) own.push(`${path}: ${of} is not the file the row was written from (sha256 now ${now.slice(0, 12)}, the row's ${held.sha256.slice(0, 12)}): an original is never changed`);
+      if (mark.block !== true && why === null) own.push(`${path}: ${of} carries no block${mark.fault ? ` (${mark.fault})` : ''} and no line says why`);
+      if (row === null || row.dropped) own.push(`${path}: ${of} has no row in the table ${MARKS.pictures} of ${MARKS.ledger}`);
+      words = `sha256 ${held.sha256 === null ? 'not in the row' : now === held.sha256 ? 'as the row holds' : 'NOT the row\'s'}, ${mark.block === true ? 'block' : why ? `no block (${why})` : 'NO block'}, ${row === null || row.dropped ? 'NO row' : `row l.${row.line}`}`;
+    }
+    state.set(path, words);
+    faults.push(...own);
+  }
+  for (const f of traced.files) {
+    const parts = [];
+    if (f.sheet === null) parts.push('no row');
+    else {
+      parts.push(`${f.pack}, sheet ${f.sheet}, ${f.frames} frame${f.frames === 1 ? '' : 's'}`);
+      if (f.code.length) parts.push(`made by code: ${f.code.join(', ')}`);
+      for (const o of f.originals ?? []) parts.push(`from ${o} (${state.get(o)})`);
+    }
+    lines.push(`${f.file}: ships; ${parts.join('; ')}${f.faults.length ? '; FAULT' : ''}`);
+  }
+  faults.push(...traced.faults);
+  return { lines, faults, pictures, refused, lent, shipped: traced.files };
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -332,9 +495,10 @@ function main() {
   const count = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
   const summary = `${count(there.length, 'picture')} read of ${from} (${there.filter((p) => p.row !== null).length} named by a row of ${MARKS.ledger}, ${there.filter((p) => p.row === null).length} with no row); ` +
     `${there.filter((p) => p.block === true).length} with a block, ${there.filter((p) => p.block === false).length} with none, ${there.filter((p) => p.block === null).length} not read; ` +
-    `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ${count(r.faults.length, 'fault')}`;
+    `the refused model: ${r.refused ? `\`${r.refused.model}\` (${r.refused.maker ?? 'maker not in the terms table'})${r.lent ? `, read from this tree's ${MARKS.ledger} since the commit's does not name one yet` : ''}` : 'not named'}; ` +
+    `${count(r.shipped.length, 'file')} under ${MARKS.shipped}/, ${r.shipped.filter((f) => f.faults.length === 0).length} traced to ${r.shipped.some((f) => f.code.length) ? 'marked originals or to code' : 'marked originals'}; ${count(r.faults.length, 'fault')}`;
   mkdirSync(dirname(join(ROOT, MARKS.record)), { recursive: true });
-  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, faults: r.faults }, null, 1)}\n`);
+  writeFileSync(join(ROOT, MARKS.record), `${JSON.stringify({ from, rev, refused: r.refused, rulesFromThisTree: r.lent, pictures: r.pictures, shipped: r.shipped, faults: r.faults }, null, 1)}\n`);
   for (const f of r.faults) console.log(`marks: FAULT ${f}`);
   console.log(`marks: ${r.faults.length ? 'FAIL' : 'PASS'}  ${summary}; record: ${MARKS.record}`);
   process.exit(r.faults.length ? 1 : 0);

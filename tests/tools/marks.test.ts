@@ -3,11 +3,12 @@
 // Every file here is built in the test, byte by byte: a PNG with a content credentials block as the picture
 // tool writes it (one chunk caBX, JUMBF boxes, CBOR inside), with made-up names for the models and makers.
 // No picture of the repo is opened and none is written.
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BLOCK_CHUNK, cborItem, jumbfBoxes, markOf, pngChunks, readBlock } from '../../tools/lib/c2pa.mjs';
-import { cells, check, coded, MARKS, norm, recipeFor, refusedOf, refusedWord, rowsOf, secondOf, tableOf, termsOf } from '../../tools/marks.mjs';
+import { cells, check, coded, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const enc = new TextEncoder();
@@ -170,6 +171,9 @@ describe('the ledger\'s tables and rules', () => {
     expect(rows?.[0].model).toContain('`model_a_1`');
     expect(rows?.map((r) => r.dropped)).toEqual([false, true]);
     expect(rowsOf('# no tables')).toBeNull();
+    // A painter's row that begins with the word, with no code marks, drops its pictures too; the word deeper in a cell does not.
+    const plain = rowsOf(ledgerOf([`| dropped: the sheets whose keys were taken again, \`${ORIGINAL}/a.png\` | as their rows | as their rows | GENERATED | Dec 3, 2026 | as their rows | UNKNOWN | a keeper |`, row(`${ORIGINAL}/b.png`, 'a take that was never dropped')]));
+    expect(plain?.map((r) => [r.files, r.dropped])).toEqual([[[`${ORIGINAL}/a.png`], true], [[`${ORIGINAL}/b.png`], false]]);
   });
 
   it('finds a picture\'s recipe: the part\'s for an original, the one whose name begins the picture\'s for a reference', () => {
@@ -290,5 +294,106 @@ describe('the check of every picture against its row', () => {
     expect(writes[0]).toContain('MARKS.record');
     expect(MARKS.record.startsWith('out/work/')).toBe(true);
     expect(/\b(writeFile|appendFile|rename|copyFile|rm|unlink)/.test(readFileSync(join(ROOT, 'tools/lib/c2pa.mjs'), 'utf8'))).toBe(false);
+  });
+});
+
+// ---- Rule 3 (Partner, Dec 3, 2026, 1:16 AM MT): each shipped file is traced to its marked original by the
+// packer's pack.json (pipeline/art/PACK.md). The packs here are made up, in the shape that file gives.
+describe('what ships, traced to its marked originals', () => {
+  const good = png(blockOf('model-a-1'));
+  const named = '`generate_image`, `model_a_1`';
+  const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+  const PACK = `${MARKS.shipped}/la1`;
+  const sheet = (file: string) => ({ file, width: 4, height: 4, bytes: 1, sha256: 'x' });
+  const frame = (at: number, from?: string[]) => ({ sheet: at, x: 0, y: 0, w: 1, h: 1, ...(from ? { from } : {}) });
+  const A = `${ORIGINAL}/a.png`;
+  const B = `${ORIGINAL}/b.png`;
+  /** A tree with one pack of two sheets: the first from two originals, the second made by code. */
+  const tree = (over: Record<string, Uint8Array | string> = {}, pack: Record<string, unknown> = {}) => sourceOf({
+    'ASSETS.md': ledgerOf([row(A, named), row(B, named)]),
+    [A]: good,
+    [B]: good,
+    'assets-src/part-one/part.json': JSON.stringify({ part: 'part-one', pack: 'la1' }),
+    'assets-src/drawn/part.json': JSON.stringify({ part: 'drawn', pack: 'la1', made: MARKS.madeByCode }),
+    [`${PACK}/la1-0.webp`]: 'sheet',
+    [`${PACK}/la1-1.webp`]: 'sheet',
+    [`${PACK}/${MARKS.pack}`]: JSON.stringify({
+      pack: 'la1', sheets: [sheet('la1-0.webp'), sheet('la1-1.webp')],
+      frames: { 'part-one/idle': frame(0, [A]), 'part-one/walk_0': frame(0, [A, B]), 'drawn/floor': frame(1) },
+      sources: { 'assets-src/part-one/part.json': 'h', 'assets-src/drawn/part.json': 'h' },
+      originals: { [A]: sha(good), [B]: sha(good) },
+      ...pack,
+    }),
+    ...over,
+  });
+
+  it('passes a sheet whose frames name originals that are there, unchanged, with a block and a row, and a sheet made by code', () => {
+    const r = check(tree());
+    expect(r.faults).toEqual([]);
+    expect(r.shipped.map((f) => [f.file, f.sheet, f.frames, f.originals, f.code])).toEqual([[`${PACK}/la1-0.webp`, 0, 2, [A, B], []], [`${PACK}/la1-1.webp`, 1, 1, [], ['drawn']]]);
+    const line = r.lines.find((l) => l.startsWith(`${PACK}/la1-0.webp: ships`));
+    expect(line).toContain(`from ${A} (sha256 as the row holds, block, row l.`);
+    expect(r.lines.find((l) => l.startsWith(`${PACK}/la1-1.webp: ships`))).toContain('made by code: drawn');
+    // The row itself is not asked for a row.
+    expect(r.lines.some((l) => l.startsWith(`${PACK}/${MARKS.pack}`))).toBe(false);
+  });
+
+  it('fails a shipped file no pack.json names, in a pack or beside one', () => {
+    const r = check(tree({ [`${PACK}/stray.png`]: 'x', [`${MARKS.shipped}/loose/icon.png`]: 'x' }));
+    expect(r.faults).toEqual([`${MARKS.shipped}/la1/stray.png: ${PACK}/${MARKS.pack} does not name it`, `${MARKS.shipped}/loose/icon.png: a file that ships with no ${MARKS.pack} in its folder: nothing traces it to an original`]);
+    expect(tracesOf(tree({ [`${PACK}/${MARKS.pack}`]: 'not json' })).faults.length).toBe(3);
+    expect(tracesOf(tree({ [`${PACK}/${MARKS.pack}`]: '{}' })).faults[0]).toContain('holds no `sheets` list');
+  });
+
+  it('fails a frame that names no original where no manifest says made by code, and a sheet no frame lies on', () => {
+    const bare = check(tree({ 'assets-src/drawn/part.json': JSON.stringify({ part: 'drawn', pack: 'la1' }) }));
+    expect(bare.faults).toEqual([expect.stringContaining(`${PACK}/la1-1.webp: 1 frame on it (drawn/floor) name no original`) as unknown as string]);
+    const empty = check(tree({}, { frames: { 'part-one/idle': frame(0, [A]) } }));
+    expect(empty.faults).toEqual([`${PACK}/la1-1.webp: ${PACK}/${MARKS.pack} names no frame on it, so nothing says what it was made from`]);
+  });
+
+  it('fails an original that is gone, changed, without its sha256 in the row, without a block, or without a row of its own', () => {
+    const files = (drop: string) => { const t = tree(); return { paths: t.paths.filter((p) => p !== drop), read: t.read }; };
+    // Gone: the row of ASSETS.md and the pack both name it.
+    expect(check(files(A)).faults.filter((f) => f.includes('is not in the repo'))).toEqual([`${A}: an original of ${PACK}/la1-0.webp is not in the repo`]);
+    // Changed: another file under the same name.
+    const changed = check(tree({ [A]: png(blockOf('model-a-2')) }));
+    expect(changed.faults.some((f) => f.startsWith(`${A}: an original of ${PACK}/la1-0.webp is not the file the row was written from`) && f.endsWith('an original is never changed'))).toBe(true);
+    // No sha256 in the row.
+    expect(check(tree({}, { originals: { [A]: sha(good) } })).faults).toEqual([expect.stringContaining(`names the original ${B} (frame part-one/walk_0) with no sha256`) as unknown as string]);
+    // No block: a kept original fails by rule 2 and by rule 3; with the line that says why, by neither.
+    const none = check(tree({ [B]: png(null) }, { originals: { [A]: sha(good), [B]: sha(png(null)) } }));
+    expect(none.faults.length).toBe(2);
+    expect(none.faults.some((f) => f === `${B}: an original of ${PACK}/la1-0.webp carries no block and no line says why`)).toBe(true);
+    const said = check(tree({ [B]: png(null), 'ASSETS.md': ledgerOf([row(A, named), row(B, `\`model_c\`, ${MARKS.noBlockSay}: this maker writes none`)]) }, { originals: { [A]: sha(good), [B]: sha(png(null)) } }));
+    expect(said.faults).toEqual([]);
+    expect(said.lines.find((l) => l.startsWith(`${PACK}/la1-0.webp`))).toContain('no block (the row says so)');
+    // No row of its own: a take not kept cannot stand behind a shipped file.
+    const unrowed = check(tree({ 'ASSETS.md': ledgerOf([row(A, named)]) }));
+    expect(unrowed.faults).toEqual([`${B}: an original of ${PACK}/la1-0.webp has no row in the table ${MARKS.pictures} of ${MARKS.ledger}`]);
+  });
+
+  it('says who explains a file with no block', () => {
+    expect(saysWhy(A, { model: `x, ${MARKS.noBlockSay}` }, null)).toBe('the row says so');
+    expect(saysWhy(A, { model: 'x' }, { path: 'r.md', text: `a.png: ${MARKS.noBlockSay}, the maker writes none` })).toBe('r.md says so');
+    expect(saysWhy(A, { model: 'x' }, { path: 'r.md', text: `b.png: ${MARKS.noBlockSay}` })).toBeNull();
+    expect(saysWhy(A, null, null)).toBeNull();
+  });
+
+  it('answers the one reader\'s call for what ships: a picture\'s originals with their rows, a sound\'s row', () => {
+    const sounds = ['## Sounds', '', '| File | Tool | Date |', '|---|---|---|', '| `public/sound/hit.ogg` | a tool | Dec 3, 2026 |', ''].join('\n');
+    const ledger = ledgerOf([row(A, named)]).replace('## Sounds\n\nnone\n', sounds);
+    const got = rightsOf({ pictures: [`${PACK}/la1-0.webp`, `${PACK}/la1-1.webp`, 'public/icon.png'], sounds: ['public/sound/hit.ogg', 'public/sound/step.ogg'] }, tree({ 'ASSETS.md': ledger }));
+    expect(got.pictures[0].file).toBe(`${PACK}/la1-0.webp`);
+    expect(got.pictures[0].originals?.map((o: { path: string; row: number | null }) => [o.path, o.row !== null])).toEqual([[A, true], [B, false]]);
+    expect(got.pictures[1]).toEqual({ file: `${PACK}/la1-1.webp`, originals: [], code: ['drawn'] });
+    expect(got.pictures[2]).toEqual({ file: 'public/icon.png', originals: null, code: [] });
+    expect(got.sounds[0].row).toBeGreaterThan(0);
+    expect(got.sounds[1]).toEqual({ file: 'public/sound/step.ogg', row: null });
+    // A row that drops a picture leaves it with none.
+    const dropped = rightsOf({ pictures: [`${PACK}/la1-0.webp`] }, tree({ 'ASSETS.md': ledgerOf([row(A, named), row(B, named), row(B, named, '`dropped`')]) }));
+    expect(dropped.pictures[0].originals?.map((o: { row: number | null }) => o.row !== null)).toEqual([true, false]);
+    // On this tree the call stands and answers for nothing shipped.
+    expect(rightsOf({})).toEqual({ pictures: [], sounds: [] });
   });
 });
