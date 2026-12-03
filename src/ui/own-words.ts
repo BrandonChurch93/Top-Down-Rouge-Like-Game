@@ -11,7 +11,8 @@
 // widths of the plan's faces made by HarfBuzz: src/ui/face-widths.json, written by tests/ui/fit/face-widths.py
 // alone and never edited by hand (the lead, Dec 3, 2026, 4:42 AM MT; the path named by G, 4:46 AM MT); the fit
 // test reads the same file. The constants are the lint's own, each with its line; none is a number of the game.
-import widths from './face-widths.json';
+// Only the widths are taken: the table's proof (strings of the text the tool proved itself on) stays out of the built game.
+import { faces as table } from './face-widths.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';
@@ -20,7 +21,7 @@ import { nameOf, words } from './words';
 interface StyleRow { font: string; weight: number; tracking_em?: number }
 interface Face { adv: Record<string, number>; pair: Record<string, number> }
 const styleRows = (styles as unknown as { styles: Record<string, StyleRow | undefined> }).styles;
-const faces = (widths as unknown as { faces: Record<string, Record<string, Record<string, Face | undefined> | undefined> | undefined> }).faces;
+const faces = table as unknown as Record<string, Record<string, Record<string, Face | undefined> | undefined> | undefined>;
 
 /** dk/measure.py l.1497: the line height where the element names none. */
 const LINE_HEIGHT = 1.2;
