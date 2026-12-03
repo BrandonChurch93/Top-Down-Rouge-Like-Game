@@ -2,7 +2,7 @@
 
 ## SOUND 6 (the sound on CONTRACT 3's events; two rulings built), Dec 3, 2026, Mountain Time
 
-Branch `agent/sound`, holds main 4d7e88cd (T24). Everything is in `src/sound/` and `tests/sound/`.
+Branch `agent/sound`, holds main 4d7e88cd (T26). Everything is in `src/sound/` and `tests/sound/`.
 src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
 
 ### What it holds
