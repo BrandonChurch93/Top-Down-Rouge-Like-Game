@@ -4,9 +4,9 @@ Owner: kit_builder. Branch `agent/world-kit`. Folders: `assets-src/ui-kit/`, `pi
 
 ## What this folder holds
 
-Nothing here was generated in this build. Takes made: 0. Takes kept: 0.
+Two pictures here were generated (Dec 3, 2026, by the lead's word of 3:26 AM MT): one take each of `icon.guide_arrow` and `icon.close`, the two icons the kit lacks. Takes made: 2. Takes kept: 0 until the lead has seen them (they are used nowhere). Everything else is the kit's own file or made by code. See Takes, at the end.
 
-The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files, each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
+The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
 - `original/`: the kit's files, bytes untouched. `original/redraw/` mirrors `references/kit/parts/redraw/`; `original/drafts/` holds the one piece the record takes from `references/drafts/round-7/kit/proofs/` (`slot.hud.final`).
@@ -84,6 +84,29 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 
 ## Takes
 
-| Piece | Takes made | Kept | Why |
-|---|---|---|---|
-| any | 0 | 0 | The parts exist; the first work generates nothing (the lead's package Q8). A part the kit lacks is listed first, with the screen that asks it (`lacking` of the register; `--list`). |
+Count: 2 made, 0 kept, 0 thrown away. The tripwire is 12 a piece; no piece has more than 1.
+
+| Piece | Take | Model (named in the call) | Asked name | The tool's file, unchanged | Size | sha256 | Made | State |
+|---|---|---|---|---|---|---|---|---|
+| `icon.guide_arrow` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_guide_arrow_t1` | `original/takes/icon_guide_arrow_t1.png` | 1254 x 1254 RGBA | `07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.close` | 1 | `gpt_image_2_6_flare`, transparent ground | `assets-src/ui-kit/original/takes/icon_close_t1` | `original/takes/icon_close_t1.png` | 1254 x 1254 RGBA | `2a22320bfe2889cb968f02a118fd821846e3cd8e5800239574966ee0ad780d81` | Dec 3, 2026, 3:29 AM MT | OFFERED to the lead; used nowhere |
+| `icon.boss_skull` | none | none | none | none | | | | NO TAKE: the kit holds a skull (`references/kit/parts/redraw/icon.skull.large.png`, 99 x 109, RI.6 take 1, not judged; `references/kit/parts/README.md` l.155). It is bound by `binds.json` and copied byte for byte like every other piece. My list of KIT 1 called it lacking because the slicing record's row of that name is a placeholder; the kit's own folder was not searched for a skull under another name. |
+
+Pictures passed in, every take: (1) the approved `UI17-1` (`references/approved/`, Interface kit with the crimson wax seal, 1671 x 941), (2) the kit's `icon.pause` (`original/redraw/icon.pause.png`), (3) the kit's `icon.skip` (`original/redraw/icon.skip.png`), (4) the kit's `icon.coin` (`original/redraw/icon.coin_stack.png`); and for `icon.close` also (5) the kit's `icon.banish` (`original/redraw/icon.banish.png`), the line icon of the gold buttons the X stands on (`src/ui/layouts/level_up/hand_pick_banish_computer.json`, node `tool banish`: `button.small.gold`, style `button_on_gold`). No rejected direction was passed in. The call asked a square picture (`aspect_ratio` 1:1) and `background` transparent.
+
+The words of the call, `icon.guide_arrow` take 1:
+
+> A single small game interface icon, alone and centred on a fully transparent background: one direction arrowhead pointing straight to the right. Shape: a broad dart, that is a triangle whose back edge is cut in by a shallow V notch, with very slightly softened corners, symmetric about its horizontal axis, bold and simple enough to read when it is drawn only 20 pixels wide. Paint it exactly like the two pause bars in reference image 2 and the two skip triangles in reference image 3: a flat warm ivory face (cream white) with only a faint soft shading toward its lower edge, inside a crisp dark-brown outline of even weight all the way round. No drop shadow, no glow, no ground, no frame, no plate or badge behind it. It belongs to the medieval iron-and-gold interface kit in reference image 1: take from that image only the palette and the hand-painted finish, and draw none of its panels, buttons, words or numbers. Reference image 4, the stack of coins, shows the warm gold of the same icon family for colour temperature only: the arrowhead's face is ivory, not gold. The icon fills most of a square picture with a small even margin. No letters, no numbers, no red.
+
+The words of the call, `icon.close` take 1:
+
+> A single small game interface icon, alone and centred on a fully transparent background: one plain X, a close mark, made of two equal straight diagonal strokes that cross at the centre at right angles. The strokes have blunt square ends and are thick and simple enough to read when the icon is drawn only 24 pixels high. Paint it exactly like the small cross inside the ring of reference image 5 (the same stroke weight in proportion, the same flat dark-brown ink with a slightly worn hand-painted edge), but with no ring round it: the X stands alone. It is flat dark brown, the brown of the lettering on the gold button in reference image 1, with no outline, no highlight, no gold, no drop shadow, no glow, no plate or badge behind it. It will sit on a gold button of the medieval iron-and-gold interface kit in reference image 1: take from that image only the palette and the hand-painted finish, and draw none of its panels, buttons, words or numbers. Reference images 2, 3 and 4 are other icons of the same family, shown for scale of detail only. The X fills most of a square picture with a small even margin. No letters other than the X mark itself, no numbers, no red.
+
+MEASURED on the tool's files (Pillow): both 1254 x 1254 RGBA; the drawn box of the arrow is x 267 to 979, y 152 to 1085, of the X x 160 to 1094, y 181 to 1108; 78.9% and 78.0% of the pixels have alpha 0; inside the shapes alpha is 250 to 254, not 255 (20.2% and 20.4% of the pixels), so a piece made of one sets its inside whole. No letter, no number, no red seen at 100%.
+
+What a fresh eye would fault at the game's size (the proof sheet `proof/Dusk Knight - kit icons offered, ...`, made by `proof_icons.py`; no number given, there is no comparison set):
+
+- `icon.guide_arrow`: the brown outline is heavier than the line round the kit's skip triangles, and it carries a bevel the pause bars do not; at 19.5 px it reads as one clean arrowhead.
+- `icon.close`: its strokes are about twice as heavy as the cross of the kit's `icon.banish` on the same button, and the tool gave them a wood grain (not seen at 38 px).
+
+Neither is used anywhere. When the lead says yes to one, it becomes a piece of this folder (cut to its drawn box, reduced once to the kit's icon size, its inside alpha set whole), bound in `binds.json` with its take, and it gets its row at the end of the table Pictures of ASSETS.md in that commit.

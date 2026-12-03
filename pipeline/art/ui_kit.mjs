@@ -52,10 +52,13 @@ export const VERSION = 1;
 const STYLES = 'src/data/ui/styles.json';
 /** The row of what ships for `npm run marks` (tools/marks.mjs, rule 3): a pack.json whose packer is a word is another script's than `npm run art` (Q1, efb9453e). */
 export const PACKER = 'ui_kit';
+/** The binds, written by hand (see take()), and the folder of the tool's files under original/. */
+export const BINDS = 'binds.json';
+export const TAKES = 'takes';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
 /** What a row of the register carries over from the record as it stands. */
-const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status'];
+const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status', 'bound', 'take'];
 /** The record's kinds by the register's three: how the painter lays the picture. */
 const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
 /** The record's kinds that have no picture: drawn by code. */
@@ -187,6 +190,30 @@ export function take(root = ROOT, rev = 'origin/main') {
     }
     rows[name] = row;
   }
+  // The binds (assets-src/ui-kit/binds.json, written by hand, each with its why): a name the screens ask whose
+  // row of the record is a placeholder, bound to a piece the kit holds under another name (`source`, taken
+  // from the planning record like every other) or to a piece made here from a kept take (`piece`, a file of
+  // this folder, read as it stands). The row says it is bound and why.
+  const dir0 = join(root, SRC);
+  const binds = existsSync(join(dir0, BINDS)) ? readJson(join(dir0, BINDS)).rows ?? {} : {};
+  for (const [bound, b] of Object.entries(binds)) {
+    if (!asks.has(bound)) throw new Error(`${BINDS}: ${bound} is a name no screen of the order asks`);
+    const row = { kind: 'piece', status: b.status, bound: b.why };
+    let bytes;
+    if (typeof b.source === 'string' && b.source.startsWith(KIT_FILES)) {
+      bytes = recordFile(root, rev, b.source);
+      row.source = b.source;
+      row.original = `original/${b.source.slice(KIT_FILES.length)}`;
+      files.set(row.original, bytes);
+    } else if (typeof b.piece === 'string' && typeof b.take === 'string') {
+      bytes = readFileSync(join(dir0, b.piece));
+      row.original = b.piece;
+      row.take = b.take;
+    } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
+    row.size = sizeOf(bytes, row.original);
+    row.sha256 = sha256(bytes);
+    rows[bound] = row;
+  }
   const face = recordFile(root, rev, FACE.from), licence = recordFile(root, rev, FACE.licence);
   const name = (p) => p.slice(p.lastIndexOf('/') + 1);
   files.set(`fonts/${name(FACE.from)}`, face);
@@ -199,7 +226,8 @@ export function take(root = ROOT, rev = 'origin/main') {
     rows,
   };
   const dir = join(root, SRC);
-  rmSync(join(dir, 'original'), { recursive: true, force: true });
+  // What the take renews is the kit's files; the tool's files of a take (original/takes/) are no part of the record and stay.
+  for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
   return { rows: Object.keys(rows).length, files: files.size };

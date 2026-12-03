@@ -414,14 +414,16 @@
       "by_code": true
     },
     "icon.boss_skull": {
-      "size": [
-        42,
-        49
-      ],
-      "placeholder": true,
       "kind": "piece",
-      "status": "placeholder",
-      "no_kit_file": "icon.boss_skull.webp"
+      "status": "not judged",
+      "bound": "The record's icon.boss_skull is a placeholder the compose tool cut for itself; the kit holds one skull, redraw/icon.skull.large.png (references/kit/parts/README.md l.155, RI.6 take 1, not judged; the Stats class's skull for kills, references/kit/KIT-PARTS.md l.281). PICK: the kills icon and the boss mark show that skull, and none is generated.",
+      "source": "references/kit/parts/redraw/icon.skull.large.png",
+      "original": "original/redraw/icon.skull.large.png",
+      "size": [
+        99,
+        109
+      ],
+      "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
     },
     "icon.coin": {
       "kind": "piece",

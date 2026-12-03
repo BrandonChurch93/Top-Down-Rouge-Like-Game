@@ -1,0 +1,10 @@
+{
+  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT).",
+  "rows": {
+    "icon.boss_skull": {
+      "source": "references/kit/parts/redraw/icon.skull.large.png",
+      "status": "not judged",
+      "why": "The record's icon.boss_skull is a placeholder the compose tool cut for itself; the kit holds one skull, redraw/icon.skull.large.png (references/kit/parts/README.md l.155, RI.6 take 1, not judged; the Stats class's skull for kills, references/kit/KIT-PARTS.md l.281). PICK: the kills icon and the boss mark show that skull, and none is generated."
+    }
+  }
+}
