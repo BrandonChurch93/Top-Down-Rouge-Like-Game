@@ -10,6 +10,8 @@
 //   node src/world/effects/dev/still.mjs --open            the six weapons a run opens on the data's shapes, the same way
 //   node src/world/effects/dev/still.mjs --starters        the Lance's thrust, the Flail's ball and the Longbow's arrow on the
 //                                                          data's shapes on a flat ground, at the wide window's pixels a L
+//   node src/world/effects/dev/still.mjs --rings           the field's small lights (a gem, a pickup, a chest, a heal, a level,
+//                                                          a revive), a row a look, moment by moment, bright and half bright
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
 //   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
@@ -235,6 +237,29 @@ try {
     if (w.outside.length) failed = true;
     await w.context.close();
   }
+  if (a.rings) {
+    // a chest's ring is larger by the scene's own share: read of its stand-in style, typed nowhere here
+    const style = readFileSync(at('src/scenes/level/standin-style.ts'), 'utf8');
+    const ratio = Number(/export const RATIO = \{[\s\S]*?\n  chest: ([0-9.]+),/.exec(style)?.[1]);
+    if (!(ratio > 0)) throw new Error('effects still: RATIO.chest was not found in src/scenes/level/standin-style.ts');
+    const looks = ['gem', 'pickup', 'chest', 'heal', 'level', 'revive'];
+    // one sheet a window asked (--windows; the wide one alone where none is named), at that window's pixels a L
+    for (const name of typeof a.windows === 'string' ? names : ['wide']) {
+      const w = await open(name);
+      const v = await w.page.evaluate(() => window.effectsDev.startRun('computer', 1));
+      const px = Math.max(w.width / v.w, w.height / v.h);
+      for (const b of name === 'wide' ? [100, 50] : [100]) {
+        await w.page.evaluate(([p]) => window.effectsDev.set(true, p), [b]);
+        const s = await w.page.evaluate(([l, m, p, g, r]) => window.effectsDev.rings(l, m, p, g, r), [looks, SHARES, px, GROUND, ratio]);
+        const file = `${OUT}/rings-${name}${b === 100 ? '' : `-b${b}`}.png`;
+        facts.push({ file, rings: looks, window: name, width: s.width, height: s.height, pxPerL: px, shares: SHARES, brightnessPct: b, chestRatio: ratio, sizes: s.sizes, laid: s.laid, sha256: save(file, s.url) });
+        console.log(`effects still: ${file}  ${s.width}x${s.height}  ${px.toFixed(2)} px a L`);
+      }
+      if (w.errors.length) { failed = true; console.error(`effects still: errors of the page at ${name}: ${w.errors.join(' | ')}`); }
+      if (w.outside.length) failed = true;
+      await w.context.close();
+    }
+  }
   if (typeof a.find === 'string') {
     const [from, to] = a.find.split(',').map(Number);
     for (const name of names) {
@@ -242,6 +267,8 @@ try {
       await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
       await w.page.evaluate(() => window.effectsDev.deaths());
       const kills = [];
+      /** The ticks of the field's small lights in the view, by look (--rings' pieces in the real level). */
+      const lights = {};
       let last = { end: 'reached', tick: from, hz: 0 };
       const STEP = 600;
       for (let t = from + STEP; t <= to && last.end === 'reached'; t += STEP) {
@@ -249,6 +276,7 @@ try {
         last = got.g;
         // a place of the window as it was when the list was asked: near enough for a search (the still says what it shows)
         for (const d of got.d) if (d.type === 'kill' && d.inView) kills.push(d.tick);
+        for (const d of got.d) if (d.type !== 'kill' && d.type !== 'hit' && d.inView) (lights[d.type] ??= []).push(d.tick);
       }
       // the tick with the most deaths in the `--young` ticks before it (the search's own window, default 12)
       const young = typeof a.young === 'string' ? Number(a.young) : 12, lifeTicks = young * 2;
@@ -261,6 +289,7 @@ try {
       const said = [];
       for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
       console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
+      for (const [look, ticks] of Object.entries(lights)) console.log(`effects still: ${name}: ${look}: ${ticks.length} in the view; the first: ${ticks.slice(0, 12).join(', ')}${look === 'gem' ? `; the last: ${ticks.slice(-6).join(', ')}` : ''}`);
       await w.context.close();
     }
   }
@@ -296,7 +325,7 @@ try {
     }
   }
   // one FACTS file a tick: a later run of the same tick (another window, blood off) adds to it; a file made again replaces its line
-  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`);
+  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : a.rings ? '-rings' : tick > 0 ? `-t${tick}` : ''}.json`);
   let before = [];
   if (existsSync(factsFile)) {
     const old = JSON.parse(readFileSync(factsFile, 'utf8'));

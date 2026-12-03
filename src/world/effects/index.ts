@@ -1,10 +1,11 @@
 // The effects of the field. `installEffects()` names their painters in the register of src/world/ for the
 // pack that holds their frames (`common`: a hit looks the same in every land), so that a spark or a death is
 // painted only while that pack's textures stand; before, and where the pack is not on disk, the scene lays
-// its stand-ins (`level.weapon.spark`, `level.guard.spark`, `level.burst`).
+// its stand-ins (`level.weapon.spark`, `level.guard.spark`, `level.burst`, `level.ring`).
 //
 // The rows of the seam they answer (src/scenes/level/model.ts, onEvent): kind `spark`, look '' for a weapon's
-// hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form.
+// hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form; kind `ring`,
+// the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
@@ -12,6 +13,8 @@ import { ticksOf } from '../../sim/contract/ticks';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
+import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
+import type { RingLook } from './rings';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, arrowFlight, flailBall, lanceThrust } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 
@@ -108,6 +111,11 @@ export function cursePainter(book: FrameBook): WorldPainter {
   return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));
 }
 
+/** The painter of one of the field's small lights (a gem or a pickup taken, a chest dropped, a heal, a level, a revive) over a frame book. */
+export function ringPainter(look: RingLook, book: FrameBook): WorldPainter {
+  return ringLight(look, book, effects, settingNumber(RINGS_PART_SETTING));
+}
+
 /**
  * The painter of a Greatsword's cut over a frame book (the pack's `frameInfo`). It answers no row of the seam
  * yet: the scene lists no item for a weapon's shape (CONTRACT 3's `state.shapes`) until that is asked and
@@ -165,6 +173,9 @@ interface Sheets {
   ANY?: string;
 }
 
+/** The lines of a death and of the two sparks. */
+export const DEATH_AND_HIT_LINES = 3;
+
 /**
  * Name the painters. Answers how many lines were named: 0 while the register has no `paint`, and nothing is
  * registered then, so no effect is left undrawn.
@@ -176,7 +187,9 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
-  return 3;
+  // The field's small lights. The ring of a hit on the rider (`riderHit`) is the marks' painter's.
+  for (const look of RING_LOOKS) paint(PACK, 'ring', look, any, ringPainter(look, frameInfo));
+  return DEATH_AND_HIT_LINES + RING_LOOKS.length;
 }
 
 export { PART };

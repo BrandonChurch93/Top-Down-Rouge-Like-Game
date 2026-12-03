@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
 import { ANY, lookFor } from '../../../src/world/index';
-import { GUARD, PACK, STONE, deathFacts, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { RING_LOOKS } from '../../../src/world/effects/rings';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
 import part from '../../../assets-src/fx-steel/part.json';
@@ -322,13 +323,15 @@ describe('installEffects', () => {
     const s = settingsAtStart();
     setEffects(s.blood, s.brightness * 100);
   });
-  it('names three lines for the shared pack, twice as once, and none stands while the pack is not entered', () => {
+  it('names its lines for the shared pack, twice as once, and none stands while the pack is not entered', () => {
     const lines: string[] = [];
     const reg = { paint: (pack: string, kind: string, look: string, form: string) => { lines.push([pack, kind, look, form].join('|')); }, frameInfo: every, ANY };
-    expect(installEffects(reg as never)).toBe(3);
-    expect(lines).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`]);
-    expect(installEffects()).toBe(3);
-    expect(installEffects()).toBe(3);
+    const all = DEATH_AND_HIT_LINES + RING_LOOKS.length;
+    expect(installEffects(reg as never)).toBe(all);
+    expect(lines.slice(0, DEATH_AND_HIT_LINES)).toEqual([`${PACK}|burst|${ANY}|${ANY}`, `${PACK}|spark||${ANY}`, `${PACK}|spark|${GUARD}|${ANY}`]);
+    expect(lines.slice(DEATH_AND_HIT_LINES)).toEqual(RING_LOOKS.map((look) => `${PACK}|ring|${look}|${ANY}`));
+    expect(installEffects()).toBe(all);
+    expect(installEffects()).toBe(all);
     // under Node no pack is entered: the scene keeps its stand-ins
     expect(lookFor('burst', 'regular', '')).toBeNull();
     expect(lookFor('spark', '', '')).toBeNull();

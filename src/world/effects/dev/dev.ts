@@ -13,6 +13,7 @@
 //                  painter of greatsword.ts through a sink of the page's own (the scene lists no such item yet).
 //   starters(...)  the Knight's Lance's thrust, the Spiked Flail's ball and the Longbow's arrow on the data's
 //                  shapes on a flat ground, a figure a moment, by the painters of starters.ts, the same way.
+//   rings(...)     the field's small lights (a gem, a pickup, a chest, a heal, a level, a revive), a row a look
 //   open(...)      the six weapons a run opens (Fireball, Frost Horn, Iron Bulwark, Thunder Bell, Censer, Blight
 //                  Curse) on the data's shapes on a flat ground, by the painters of open.ts, the same way.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
@@ -30,8 +31,10 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, lancePainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
+import { RING_LOOKS } from '../rings';
+import type { RingLook } from '../rings';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -119,6 +122,7 @@ const effectsDev = {
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
+    for (const look of RING_LOOKS) unregister('ring', look, ANY);
   },
   set(blood: boolean, brightnessPct: number): { blood: boolean; brightness: number } { setEffects(blood, brightnessPct); return effects(); },
   /**
@@ -168,6 +172,10 @@ const effectsDev = {
       for (const e of report.events) {
         if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
         else if (e.type === 'enemyHit') seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
+        // the field's small lights: where the scene lays each ring (src/scenes/level/model.ts, onEvent)
+        else if (e.type === 'pickupCollected') seen.push({ type: e.kind === 'gem' ? 'gem' : 'pickup', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+        else if (e.type === 'chestDropped') seen.push({ type: 'chest', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+        else if (e.type === 'riderHealed' || e.type === 'levelEarned' || e.type === 'revived') seen.push({ type: e.type === 'riderHealed' ? 'heal' : e.type === 'levelEarned' ? 'level' : 'revive', tick: e.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y, guarded: false });
       }
       scene.tick(sim.state, report.events);
     }
@@ -629,6 +637,60 @@ const effectsDev = {
     });
     app.renderer.render(app.stage);
     return { url: alone.toDataURL('image/png'), width: w, height: h, laid, shapes };
+  },
+  /**
+   * The field's small lights on a ground of one colour at `px` pixels a L: a row a look, a figure a share of
+   * its life. The sizes are the scene's own (the rider's radius, the reach a pickup is taken at, a chest's by
+   * `chestRatio`, which the caller reads of the scene's stand-in style). The dark disc: the rider, where the
+   * ring follows him; the small dark dot: the place of the thing taken.
+   */
+  async rings(looks: RingLook[], shares: number[], px: number, ground: number, chestRatio: number): Promise<{ url: string; width: number; height: number; laid: string[][]; sizes: Record<string, number> }> {
+    const riderR = settingNumber('rider_body_radius_L'), loose = settingNumber('pickup_collect_radius_L');
+    /** The page's own: the room of a figure, in rider's radii. */
+    const CELL = 9 * riderR;
+    const w = Math.ceil(shares.length * CELL * px), h = Math.ceil(looks.length * CELL * px);
+    const alone = document.getElementById('strip') as HTMLCanvasElement;
+    if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: ground, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
+    app.renderer.resize(w, h);
+    app.renderer.background.color = ground;
+    row.removeChildren().forEach((c) => c.destroy());
+    const laid: string[][] = [];
+    const sizes: Record<string, number> = {};
+    looks.forEach((look, j) => {
+      const painter = ringPainter(look, frameInfo);
+      const follows = look === 'heal' || look === 'level' || look === 'revive';
+      const size = follows ? riderR : look === 'chest' ? loose * chestRatio : loose;
+      sizes[look] = size;
+      shares.forEach((t, i) => {
+        const names: string[] = [];
+        const x = (i + 0.5) * CELL, y = (j + 0.5) * CELL;
+        const g = new Graphics();
+        g.circle(x * px, y * px, (follows ? riderR : riderR / 6) * px).fill({ color: 0x2a2a30, alpha: 0.9 });
+        row.addChild(g);
+        const sink: WorldSink = {
+          now: 0,
+          add: () => { /* an effect lays no shape */ },
+          picture: (name, sx0, sy0, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5, add = false) => {
+            const tex = frame(name);
+            if (!tex) return;
+            const sp = new Sprite(tex);
+            sp.anchor.set(ax, ay);
+            sp.position.set(sx0 * px, sy0 * px);
+            sp.scale.set((sx * px) / tex.width, (sy * px) / tex.height);
+            sp.rotation = rot;
+            sp.tint = tint;
+            sp.alpha = alpha;
+            if (add) sp.blendMode = 'add';
+            row.addChild(sp);
+            names.push(name);
+          },
+        };
+        painter({ id: j * 100 + i + 1, kind: 'ring', x, y, x2: x, y2: y, size, size2: 0, angle: 0, arc: 0, facing: 1, look, form: '', t, value: 0, flags: 0 } as WorldItem, sink);
+        laid.push(names);
+      });
+    });
+    app.renderer.render(app.stage);
+    return { url: alone.toDataURL('image/png'), width: w, height: h, laid, sizes };
   },
 };
 declare global { interface Window { effectsDev: typeof effectsDev } }

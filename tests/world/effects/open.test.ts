@@ -81,7 +81,7 @@ describe('the parts name the settings the code reads', () => {
   it('none of them is named for a row of the seam yet', () => {
     const named: string[] = [];
     installEffects({ paint: (_pack, kind) => { named.push(kind); }, frameInfo: book, ANY: '*' });
-    expect(named.sort()).toEqual(['burst', 'spark', 'spark']);
+    expect(named.filter((k) => k !== 'ring').sort()).toEqual(['burst', 'spark', 'spark']);
   });
 });
 
