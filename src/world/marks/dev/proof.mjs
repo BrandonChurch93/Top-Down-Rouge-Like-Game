@@ -62,7 +62,10 @@ const ticks = JSON.parse(readFileSync(at('out/work/marks-paint/ticks.json'), 'ut
 function laying(attack) {
   const row = ticks.attacks.find((r) => r.attack === attack);
   if (!row) throw new Error(`marks proof: the ride lays no "${attack}"`);
-  const reach = (l) => (l.shape.kind === 'capsule' ? Math.hypot(l.shape.x1 - l.shape.x0, l.shape.y1 - l.shape.y0) : 0);
+  // A reader of Hazard.shape takes AnyShape (the lead's mail of Dec 3, 2026, 9:13 AM MT): a box's long side is
+  // twice its half vector; a shape with no long side reaches nothing.
+  const reach = (l) => (l.shape.kind === 'capsule' ? Math.hypot(l.shape.x1 - l.shape.x0, l.shape.y1 - l.shape.y0)
+    : l.shape.kind === 'box' ? Math.hypot(l.shape.hx, l.shape.hy) * 2 : 0);
   const f = row.first.reduce((best, l) => (reach(l) > reach(best) ? l : best), row.first[0]);
   // An event's mark is never seen live: it ends at its strike.
   return { from: f.step, strike: f.liveStep ?? f.lastStep, last: f.lastStep };
