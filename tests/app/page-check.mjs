@@ -79,7 +79,7 @@ try {
     await still(page, `${name}--live--hand`);
 
     // The run's own screens, bound to the run (stills only): the HUD after a pick, Pause on both tabs, the
-    // Leave prompt, End the run, Defeat; then a whole run to its Clear and Victory.
+    // Leave prompt, End the run, Defeat; then Retry, the field a while in, and that run to its results.
     if (stills && (only === null || only === 'live')) {
       const walk = [
         ['hud', async (g) => { g.advance(60); g.pressControl('card:0'); g.advance(2); }],
@@ -88,17 +88,23 @@ try {
         ['leave_prompt', async (g) => { g.pressControl('run.pause.leave'); g.advance(2); }],
         ['end_run_confirm', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
         ['defeat', async (g) => { g.pressControl('run.pause.leave_end_btn'); g.advance(2); }],
-        ['victory', async (g) => {
-          g.pressControl('run.result.retry');
-          const hz = 60; // the stride of this check, as above
-          for (let s = 0; s < 4000 && g.screen().id !== 'victory' && g.screen().id !== 'defeat'; s++) {
-            if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(hz); } else g.advance(hz);
+        // Retry, then the field as it stands a while in (the scene of the level under the HUD).
+        ['field', async (g) => { g.pressControl('run.result.retry'); for (let s = 0; s < 20 && g.screen().id !== 'level_up'; s++) g.advance(60); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(2); } g.advance(600); if (g.screen().id === 'level_up') { g.pressControl('card:0'); g.advance(30); } }],
+        // The same run ridden to its end by this check's plain hand (it picks the first card and does not steer): the results of the route it ends by.
+        ['results', async (g) => {
+          const ended = () => g.screen().id === 'victory' || g.screen().id === 'defeat';
+          for (let s = 0; s < 4000 && !ended(); s++) {
+            const id = g.screen().id;
+            if (id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(60); }
+            else if (id === 'chest') { g.pressControl('run.chest.collect'); g.advance(2); }
+            else if (id === 'evolve_fuse_choice') { g.pressControl('card:0'); g.advance(2); }
+            else g.advance(60);
           }
         }],
       ];
       for (const [label, move] of walk) {
         const at = await page.evaluate(async (src) => { const g = window.game; await (0, eval)(`(${src})`)(g); await g.draw(); return g.screen(); }, move.toString());
-        say(at.id === label || at.moment === label, `${name}: live ${label}: ${JSON.stringify(at)}`);
+        say(at.id === label || at.moment === label || (label === 'field' && ['hud', 'boss_bar', 'boss_warning', 'level_up'].includes(at.id)) || (label === 'results' && (at.id === 'victory' || at.id === 'defeat')), `${name}: live ${label}: ${JSON.stringify(at)}`);
         await still(page, `${name}--live--${label}`);
       }
     }

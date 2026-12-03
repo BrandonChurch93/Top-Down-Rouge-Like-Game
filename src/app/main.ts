@@ -41,10 +41,15 @@ async function startGame(canvas: HTMLCanvasElement, address: Address, ask: GameA
   let drawn = 0;
   const count = (): void => { drawn += 1; if (ask.drive === 'clock') requestAnimationFrame(count); };
   if (ask.drive === 'clock') requestAnimationFrame(count);
-  page.showcase = {
-    ready: game.ready,
-    info: () => ({ mode: address.mode, window: address.window, game: true, drive: ask.drive, screen: game.screen(), layout: game.layout(), drawn, standIns: game.standIns() }),
-  };
+  // The capture's calls beside the page's own two (`ready`, `info()`), on window.showcase (src/capture/game-interface.ts).
+  const { installGameInterface } = await import('../capture/game-interface');
+  installGameInterface(game, {
+    canvas,
+    base: {
+      ready: game.ready,
+      info: () => ({ mode: address.mode, window: address.window, game: true, drive: ask.drive, screen: game.screen(), layout: game.layout(), drawn, standIns: game.standIns() }),
+    },
+  });
   await game.ready;
   if (ask.replay !== null) {
     const answer = await fetch(ask.replay);
