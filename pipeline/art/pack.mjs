@@ -264,6 +264,31 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
   return { packs, faults, warnings, parts, target };
 }
 
+/** The list of the packs on disk, read by the game at build time (src/world/sheets/load.ts): it asks for no file that is not there. */
+export const LIST = 'src/world/sheets/packs.json';
+export function listText(names) {
+  return JSON.stringify({ made: 'npm run art', packs: [...names].sort() }, null, 2) + '\n';
+}
+
+/**
+ * Whether a folder of `out` is a pack of this script: its pack.json names a packer by number (PACKER). A
+ * folder with no pack.json, or with one that names its packer by a word (the interface kit's
+ * public/assets/ui/, `"packer": "ui_kit"`), is another script's: the pack and its check leave it alone.
+ */
+export function mine(dir) {
+  try { return typeof JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8')).packer === 'number'; } catch { return false; }
+}
+
+/** No pack may take the name of another script's folder. */
+export function foreign(out, names) {
+  const faults = [];
+  for (const name of names) {
+    const dir = join(out, name);
+    if (existsSync(dir) && statSync(dir).isDirectory() && !mine(dir) && readdirSync(dir).length) faults.push(`${posix(relative(ROOT, dir))} is another script's folder (no pack.json of this packer): no part may name the pack "${name}"`);
+  }
+  return faults;
+}
+
 /** Write the packs; a pack's folder holds what this run made and nothing else. */
 export function writeAll(out, packs) {
   if (!packs.size && !existsSync(out)) return;
@@ -275,7 +300,7 @@ export function writeAll(out, packs) {
     for (const [file, bytes] of files) writeFileSync(join(dir, file), bytes);
   }
   // a pack no part goes to any more is taken away
-  for (const n of readdirSync(out)) if (!packs.has(n) && existsSync(join(out, n, 'pack.json'))) rmSync(join(out, n), { recursive: true, force: true });
+  for (const n of readdirSync(out)) if (!packs.has(n) && mine(join(out, n))) rmSync(join(out, n), { recursive: true, force: true });
 }
 
 function dimensions(bytes, file) {
@@ -293,8 +318,10 @@ function dimensions(bytes, file) {
  * --check. Every frame a manifest names exists; no sheet over 4096 a side; no file of the file limit of
  * config/showcase.json (repo.maxFileMb) or more; every packed file is the one its JSON names (by sha256) and
  * every source's hash in the JSON is the source's hash now; nothing else lies in the folder.
+ * With `list` (the game's own check): the list of the packs the game reads names the packs on disk.
+ * @param {{ src: string, out: string, root?: string, list?: string | null }} o
  */
-export function checkAll({ src, out, root = ROOT }) {
+export function checkAll({ src, out, root = ROOT, list = null }) {
   const faults = [], notes = [];
   const maxBytes = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).repo.maxFileMb * 1024 * 1024;
   const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
@@ -309,11 +336,17 @@ export function checkAll({ src, out, root = ROOT }) {
   for (const p of parts) { if (!want.has(p.pack)) want.set(p.pack, []); want.get(p.pack).push(p); }
   const have = existsSync(out) ? readdirSync(out).filter((n) => statSync(join(out, n)).isDirectory()).sort() : [];
   const rel = (p) => posix(relative(root, p));
-  for (const name of have) if (!want.has(name)) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
+  for (const name of have) {
+    if (want.has(name)) continue;
+    if (mine(join(out, name))) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run art`);
+    else notes.push(`${rel(join(out, name))}: it holds no pack.json of this packer, so it is another script's and the check leaves it alone`);
+  }
+  faults.push(...foreign(out, want.keys()));
+  if (list !== null && (!existsSync(list) || readFileSync(list, 'utf8') !== listText(want.keys()))) faults.push(`${rel(list)} does not name the packs of ${rel(out)} (${[...want.keys()].sort().join(', ') || 'none'}); run npm run art`);
   let sheets = 0, frames = 0, bytes = 0;
   for (const [name, list] of [...want].sort()) {
     const dir = join(out, name);
-    if (!existsSync(join(dir, 'pack.json'))) { faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
+    if (!mine(dir)) { if (!existsSync(dir) || !readdirSync(dir).length) faults.push(`${rel(dir)}/pack.json is not there; run npm run art`); continue; }
     const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
     if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run art`);
     // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
@@ -368,9 +401,11 @@ function main() {
   const src = resolve(ROOT, opt('src', 'assets-src'));
   const out = resolve(ROOT, opt('out', 'public/assets'));
   const format = opt('format', 'webp');
+  // the list of the packs is the game's: written and held only for the game's own folder
+  const list = out === resolve(ROOT, 'public/assets') && src === resolve(ROOT, 'assets-src') ? resolve(ROOT, LIST) : null;
   if (format !== 'webp' && format !== 'png') { console.error(`pack: --format is webp or png, not ${format}`); process.exit(2); }
   if (argv.includes('--check')) {
-    const r = checkAll({ src, out });
+    const r = checkAll({ src, out, list });
     for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
     for (const f of r.faults) console.error(`pack --check: ${f}`);
     console.log(`pack --check: ${r.parts} parts, ${r.packs} packs, ${r.sheets} sheets, ${r.frames} frames, ${r.bytes} bytes: ${r.faults.length ? `${r.faults.length} faults` : 'whole'}`);
@@ -379,8 +414,10 @@ function main() {
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
   for (const w of r.warnings) console.warn(`pack: ${w}`);
+  r.faults.push(...foreign(out, r.packs.keys()));
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
+  if (list !== null) writeFileSync(list, listText(r.packs.keys()));
   console.log(`pack: 1 L is at most ${r.target.pxPerL.toFixed(2)} px (${r.target.name}); ${r.parts.length} parts from ${posix(relative(ROOT, src))}/`);
   for (const [name, { json }] of r.packs) {
     for (const s of json.sheets) console.log(`pack: ${posix(relative(ROOT, join(out, name, s.file)))}  ${s.width}x${s.height}  ${s.bytes} bytes  ${s.sha256.slice(0, 12)}`);

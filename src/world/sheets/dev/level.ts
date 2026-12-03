@@ -14,7 +14,9 @@ import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, vie
 import type { CapRowName, InputBody, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
-import { ANY, enter, entered, frame, frameInfo, lay, leave, lookFor, paint } from '../../index';
+import { levelId } from '../../../sim/contract/data';
+import { ANY, enter, entered, frame, frameInfo, install, lay, leave, lookFor, packOf, paint } from '../../index';
+import type { WorldDoor } from '../../index';
 import { PAINTED, installBodies } from '../../bodies/index';
 
 const PACK = 'test';
@@ -79,13 +81,32 @@ function need(): Sim {
   return run;
 }
 
-/** The painted bodies' painters are named once (src/world/bodies/index.ts); their lines stand only while their packs stand. */
-const bodiesNamed = installBodies();
+/** The app's door (R8), once this page has asked for it: `install` of src/world/index.ts, as the app calls it at boot. */
+let door: WorldDoor | null = null;
 
 const sheetsLevel = {
   width, height,
   /** Enter a pack: the test pack if none is named. */
   enter: (base: string, pack: string = PACK, mipmaps = false) => enter(pack, base, mipmaps),
+  /** The painted bodies alone, with no door: their painters named (src/world/bodies/index.ts); the packs are then entered by name. */
+  bodiesOnly: (): number => installBodies(),
+  /**
+   * The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. Answers what
+   * the door answered, the level and its pack, the loads that failed, and whether a painter answers for the ground.
+   */
+  async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; ground: boolean }> {
+    const level = levelId(need().state.meta.level);
+    door = install(base);
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null };
+  },
+  /** The door's `leave` of the run's level, as the app calls it at a level's end. */
+  worldLeave(): boolean {
+    const level = levelId(need().state.meta.level);
+    door?.leave(level);
+    return entered(packOf(level));
+  },
   leave: (pack: string = PACK) => leave(pack),
   entered: (pack: string = PACK) => entered(pack),
   /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */
@@ -95,7 +116,7 @@ const sheetsLevel = {
       const l = (looks[e.body] ??= { count: 0, painted: lookFor('enemy', e.body, e.form) !== null });
       l.count++;
     }
-    return { named: bodiesNamed, packs: [...new Set(PAINTED.map((b) => b.pack))], looks };
+    return { named: PAINTED.length, packs: [...new Set(PAINTED.map((b) => b.pack))], looks };
   },
   /** How many times a painter of this page was asked since the last call. */
   asked(): number { const n = asked; asked = 0; return n; },
