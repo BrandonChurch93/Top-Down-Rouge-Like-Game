@@ -55,6 +55,13 @@ export interface RunRecord {
   levelByMinute: number[];
   /** Kills counted by each whole minute from 1:00. */
   killsByMinute: number[];
+  /**
+   * At each whole minute of the wave clock from 0:00: the gems lying on the ground, and the share of the XP the
+   * kills left that the rider had gathered by then (gathered, over gathered and lying). Null for a minute the run
+   * did not reach, and for a share with nothing left yet.
+   */
+  gemsLyingByMinute: (number | null)[];
+  xpGatheredShareByMinute: (number | null)[];
   /** Bodies alive at each of the opening clocks asked for; null when the run ended before it. */
   aliveAt: (number | null)[];
   /** The most bodies alive and the most on screen at any tick. */
@@ -68,6 +75,9 @@ export interface RunRecord {
   endSlot: string;
   replay: ReplayFile;
 }
+
+/** The source word the field gives the cards when a gem is gathered (src/sim/field/index.ts, the calls of cards.gainXp). */
+export const GEM_SOURCE = 'gem';
 
 export interface PlayOptions {
   data: SimData;
@@ -104,6 +114,15 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const wholeMinutes = Math.floor(level.lengthS / S_PER_MIN);
   const levelAt: number[] = [state.xp.level];
   const killsAt: number[] = [state.stats.kills];
+  // The XP of gems gathered, as the gems held it (the rider's gain multiple taken off again), and the ground at each whole minute.
+  let gathered = 0;
+  const lyingXp = (): number => state.field.gems.reduce((a, g) => a + g.xp, 0);
+  const shareNow = (): number | null => {
+    const lying = lyingXp();
+    return gathered + lying > 0 ? gathered / (gathered + lying) : null;
+  };
+  const gemsAt: (number | null)[] = [state.field.gems.length];
+  const shareAt: (number | null)[] = [shareNow()];
   // The first hand, chest and evolution on the wave clock, which holds in a boss fight as the model's clock does.
   const firstWave = { card: -1, chest: -1, evolution: -1 };
 
@@ -113,6 +132,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     steps++;
     for (const event of report.events) {
       events[event.type] = (events[event.type] ?? 0) + 1;
+      if (event.type === 'xpGained' && event.source === GEM_SOURCE) gathered += event.amount / state.build.derived.xpMult;
       if (event.type === 'riderHit' && event.taken > 0) {
         const kind: AttackKind = event.attack === 'contact' ? 'contact' : bossIds.has(event.from) || bossAttacks.has(event.attack) ? 'boss' : 'tell';
         landed[kind]++;
@@ -134,6 +154,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     while (levelAt.length <= wholeMinutes && state.clock.wave >= levelAt.length * minuteTicks) {
       levelAt.push(state.xp.level);
       killsAt.push(st.kills);
+      gemsAt.push(state.field.gems.length);
+      shareAt.push(shareNow());
     }
     let alive = 0;
     let onScreen = 0;
@@ -192,6 +214,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     kills: end.kills,
     levelByMinute,
     killsByMinute,
+    gemsLyingByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => gemsAt[m] ?? null),
+    xpGatheredShareByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => shareAt[m] ?? null),
     aliveAt,
     maxAlive,
     maxOnScreen,

@@ -10,6 +10,7 @@ node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-w
 - Writes each run's replay file under `out/work/bots/<level>/<rider>/seed-<n>.json` (git ignores `out/work/`), and plays the first seed of each rider again from its file with the loop's `checkReplay`.
 - Prints the table of the map's 5.4 and, under it, the gold (ruling O4), the middle boss (ruling O8), the attacks really avoided by kind (ruling O10), the level and the kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6) and the count of every event.
 - `--model-way` adds the rows of the model's way (`RunStart.modelWay`: the rules waive a hit by a draw), under their own heading. The switch is off unless asked and stands in the replay file's start.
+- Two riders whose starts are equal (on a new save the expected rider holds no rank) ride the same runs: each is played once and counted for both, and the table's head says so.
 - `--out FILE` also writes the table to a file. The committed table is `bots/out/<level>.md`.
 - Exit 1 only when a run did not reach an end without error, or a replay played again is not equal. A row that reads `not met` is no failed check.
 
@@ -39,7 +40,10 @@ Twenty times a second he chooses among sixteen headings and standing still. Each
 - the locked ring of a boss, outside which he does not ride;
 - less for each gem, coin or pickup the place would draw in (his pickup radius);
 - less for each body that the place would put inside the reach of the weapon he started with, on the side he would face;
-- less the nearer the place lies to his goal: a chest, then the nearest loose thing no body stands over, then round the boss, then the nearest body.
+- less for every loose thing farther off, by how near the place lies to it (to nothing at eight pickup radii): a pile outweighs one gem;
+- less the nearer the place lies to his goal. The goal, in order: a chest; the nearest loose thing in sight that no body stands over; with nothing loose in sight, the nearest thing he left, however far; an elite in sight, at a standing place inside his first weapon's reach of it; round the crowd that stands over the gems in sight, always the same way; round the boss; the nearest body.
+
+Why he rides back: the ground holds no more than `gem_merge_over` gems, and past it the XP of a kill joins a gem already lying (`src/sim/field/index.ts`, the gem merge). A rider who rides on from 400 gems is given nothing near him any more. The first table (commit c314eb5) was of a rider who did not ride back, did not fight the elite and was pulled by the nearest gem only; `RIDER_NOTE` of `policy.ts` says so in the head of every table.
 
 Skill (ruling O10): for each mark or shot that would land, and each body on a course to touch him, one draw on his own stream (`bots.skill`, no stream of the rules) against the model's share decides whether he reacts; an attack he did not react to is not in his steering. In the rows of the model's way he draws nothing and the rules waive the hit by their own draw.
 
@@ -47,4 +51,12 @@ Every one of these is a PICK of this folder, written beside its line in `policy.
 
 ## The sections under the table
 
-Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level and kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6), the events fired (the sound cue table is not on main yet; the events are counted), what takes the riders' health by minute, and how the runs ended. Each median is printed with its 95% interval and the least and the most of its runs.
+Gold (O4), the middle boss (O8), the attacks really avoided by kind (O10), level and kills by minute, the opening minute, the highest count of bodies alive beside the cap (M6), the events fired (the sound cue table is not on main yet; the events are counted), what takes the riders' health by minute, and how the runs ended. The head names the main the tree holds and the last commit of each module of the rules. Each median is printed with its 95% interval and the least and the most of its runs.
+
+## The committed replays
+
+`replays/` holds only what a proof or a film needs, one line each in `replays/README.md`; `tests/bots/replays.test.ts` checks each name, its size against the lead's 2 MB and that its line says the level, the rider, the seed, the data set hash and the end the file itself holds.
+
+## The ground by minute
+
+Beside the level and the kills by minute the table prints, for each rider, the gems lying at each whole minute and the share of the kills' XP he had gathered by then (the lead's word of 8:05 PM): the model's level rows are of a rider who gathers every gem, and the ground holds no more than `gem_merge_over` gems.

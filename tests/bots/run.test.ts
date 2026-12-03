@@ -113,6 +113,17 @@ describe('one run measured', () => {
     expect(record.levelByMinute.slice(MINUTES + 1).every((l) => l === 0)).toBe(true);
   });
 
+  it('reads the ground at each whole minute the run reached, and nothing after its end', () => {
+    const { sim, record } = play('death');
+    expect(record.gemsLyingByMinute.length).toBe(record.levelByMinute.length);
+    expect(record.xpGatheredShareByMinute.length).toBe(record.levelByMinute.length);
+    // The double leaves no gem: the ground is empty at every minute reached, and there is no share of nothing.
+    expect(sim.state.field.gems.length).toBe(0);
+    expect(record.gemsLyingByMinute.slice(0, MINUTES + 1).every((g) => g === 0)).toBe(true);
+    expect(record.gemsLyingByMinute.slice(MINUTES + 1).every((g) => g === null)).toBe(true);
+    expect(record.xpGatheredShareByMinute.every((x) => x === null)).toBe(true);
+  });
+
   it('counts the bodies alive at the opening clocks, the most alive and the hits that landed by kind', () => {
     const { record } = play('clear', 1, {
       lay(state) {
@@ -263,6 +274,9 @@ describe('the table', () => {
     const levels = section('### Rider level by minute');
     expect(levels.find((l) => l.startsWith('| Model'))).toContain(model.levelByMinute.value.map((v) => show(v)).join(' | '));
     expect(levels.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length);
+    const ground = section('### Gems lying and the share');
+    expect(ground.join('\n')).toContain('`gem_merge_over`');
+    expect(ground.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length * 3);
     const kills = section('### Kills by minute');
     expect(kills.find((l) => l.startsWith('| Model'))).toContain(model.killsByMinute.value.map((v) => show(v)).join(' | '));
     const opening = section('### Bodies alive in the opening minute');

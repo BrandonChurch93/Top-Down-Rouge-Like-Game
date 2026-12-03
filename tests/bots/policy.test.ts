@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
 import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
-import { ATTACK_KINDS, OWN, SKILL_STREAM, bestCard, decide, goalOf, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
+import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, decide, goalOf, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -125,6 +125,66 @@ describe('steering by a plain rule', () => {
     expect(least).toBeGreaterThan(mind.senses.hurtR);
     expect(arrived).toBe(true);
     expect(mind.tally.tell.met).toBe(1);
+  });
+
+  it('rides back to what he left when nothing loose lies in sight, however far it lies', () => {
+    const state = fresh();
+    const mind = mindOf();
+    // Out of sight: farther than the half of the wider side of the view.
+    const far = Math.max(state.view.w, state.view.h);
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: -far, y: 0 } });
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 2, pos: { x: far * 2, y: 0 } });
+    expect(goalOf(state, mind)).toEqual({ x: -far, y: 0 });
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('is pulled by a pile more than by one gem, both out of his reach', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const off = state.build.derived.pickupRadius * (OWN.pileReach / 2);
+    const gem = (id: number, x: number, y: number) => state.field.gems.push({ ...({} as State['field']['gems'][number]), id, pos: { x, y } });
+    // One gem a little nearer on the right; a pile on the left, as many as outweigh the goal's pull.
+    gem(1, off * 0.9, 0);
+    const pile = Math.ceil((OWN.goalPull * state.build.derived.pickupRadius * OWN.pileReach) / OWN.pilePull) * 2;
+    for (let i = 0; i < pile; i++) gem(2 + i, -off, 0);
+    expect(goalOf(state, mind)).toEqual({ x: off * 0.9, y: 0 });
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('gathers what is free first, and fights an elite in sight when nothing free is there: off its body, inside his weapon\'s reach', () => {
+    const state = fresh();
+    state.build.weapons.push({ item: starter, rank: 1, form: 'base', since: 0, own: {} });
+    const mind = mindOf();
+    const first = state.build.weapons[0]!;
+    const strike = mind.strikeOf(first.item)[first.rank - 1]! * state.build.derived.areaMult;
+    const far = state.view.h / 3;
+    const elite = body(state, far, 0, { hpClass: ELITE_CLASS, contact: false });
+    const to = goalOf(state, mind, strike)!;
+    // The standing place lies between him and the elite, within the weapon's reach of its body.
+    expect(to.y).toBe(0);
+    expect(to.x).toBeLessThan(elite.pos.x);
+    expect(elite.pos.x - to.x).toBeLessThan(strike + elite.radius);
+    expect(elite.pos.x - to.x).toBeGreaterThan(elite.radius);
+    expect(steerOf(state, mind).x).toBeGreaterThan(0);
+    // A free gem on the other side comes first.
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: -far, y: 0 } });
+    expect(goalOf(state, mind, strike)).toEqual({ x: -far, y: 0 });
+  });
+
+  it('rides round the crowd that stands over every gem in sight, always the same way', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const far = state.view.h / 3;
+    state.field.gems.push({ ...({} as State['field']['gems'][number]), id: 1, pos: { x: far, y: 0 } });
+    body(state, far, 0);
+    const to = goalOf(state, mind)!;
+    // Not at the gem under the body: a part of a turn on round it, at the distance he is at.
+    expect(to).not.toEqual({ x: far, y: 0 });
+    const d = Math.sqrt((to.x - far) * (to.x - far) + to.y * to.y);
+    expect(d).toBeCloseTo(far);
+    // He is to the left of the crowd; a part of a turn on from there, counted as the angle grows, lies under the line.
+    expect(to.y).toBeLessThan(0);
+    expect(to.x).toBeLessThan(far);
   });
 
   it('rides to the fight when nothing lies loose: at the nearest body in sight', () => {

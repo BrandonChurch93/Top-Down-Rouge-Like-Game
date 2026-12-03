@@ -34,6 +34,8 @@ export interface TableInput {
   /** The text of BALANCE.md, for the levers. */
   balanceText: string;
   runs: RiderRuns[];
+  /** The setting gem_merge_over, when the command read it. */
+  gemCap?: number;
   /** A note under the heading: what the rules under the riders were (the real modules or stand-ins). */
   note?: string;
 }
@@ -247,6 +249,25 @@ function minuteLines(input: TableInput, group: RiderRuns[], what: 'level' | 'kil
   return out;
 }
 
+/** The ground by minute: the gems lying and the share of the kills' XP gathered, each the mean of the runs that reached the clock. */
+function groundLines(input: TableInput, group: RiderRuns[]): string[] {
+  const count = input.model.levelByMinute.value.length;
+  const heads = Array.from({ length: count }, (_, i) => clockText(i * 60));
+  const out = [bar(['Line', ...heads]), bar(['---', ...heads.map(() => '---')])];
+  const meanOf = (values: (number | null)[]): number | null => {
+    const got = values.filter((v): v is number => v !== null);
+    return got.length === 0 ? null : got.reduce((a, b) => a + b, 0) / got.length;
+  };
+  for (const runs of group) {
+    const gems = heads.map((_, i) => runs.records.map((r) => r.gemsLyingByMinute[i] ?? null));
+    const shares = heads.map((_, i) => runs.records.map((r) => r.xpGatheredShareByMinute[i] ?? null));
+    out.push(bar([`Riders, ${runs.rider}: runs that reached the clock`, ...gems.map((v) => show(v.filter((x) => x !== null).length))]));
+    out.push(bar([`Riders, ${runs.rider}: gems lying`, ...gems.map((v) => show(meanOf(v)))]));
+    out.push(bar([`Riders, ${runs.rider}: share of the kills' XP gathered`, ...shares.map((v) => show(meanOf(v.map((x) => (x === null ? null : x * 100))), '%'))]));
+  }
+  return out;
+}
+
 function openingLines(input: TableInput, group: RiderRuns[]): string[] {
   const o = input.model.opening;
   if (!o) return ['The model prints no opening minute for this level.'];
@@ -362,6 +383,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', '### Attacks really avoided, by kind (ruling O10)', '', 'An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed.', '', ...attackLines(input, group));
     out.push('', '### Rider level by minute (median of all runs; an ended run counts as 0)', '', ...minuteLines(input, group, 'level'));
     out.push('', '### Kills by minute (median of clears)', '', ...minuteLines(input, group, 'kills'));
+    out.push('', '### Gems lying and the share of the kills\' XP gathered, by minute (mean of the runs that reached the clock)', '', `The ground holds no more than \`gem_merge_over\` gems (${input.gemCap === undefined ? 'not read here' : show(input.gemCap)}); past it the XP of a kill joins a gem already lying, however far (BALANCE-build.md, the XP cap). The share is the XP gathered from gems over that and the XP lying, as the gems held it; the model's level rows above are of a rider who gathers every gem.`, '', ...groundLines(input, group));
     out.push('', '### Bodies alive in the opening minute', '', ...openingLines(input, group));
     out.push('', '### The highest count of bodies alive beside the cap (M6)', '', ...capLines(input, group));
     out.push('', '### Events fired (the sound cues are mapped from these outside the rules)', '', ...eventLines(group, eventTypes));
