@@ -1,5 +1,23 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J HELD: J POSE and Bellside Sinkhole, built and not on this branch yet (Dec 3, 2026, 4:31 AM MT)
+
+Both are built over CONTRACT 3 (EnemyAct, BossFight.pose and role, Hazard.card, bossEscaped, ringFell,
+field.raise and lower, Barrier), which origin/main does not hold: main is 4db6db71 (1f6cef35 and records). They
+are kept in a scratch tree of mine over origin/trial/t24 (read only, never merged here, never pushed) and come
+onto this branch when the lead's mail says the trial landed. Nothing below is on agent/boss.
+
+- J POSE (the lead's order R19, 4:03 AM MT): fight.role, fight.pose, Enemy.act, fight.ringShown and
+  ringShownOff, Hazard.card, the events bossEscaped and ringFell.
+- Bellside Sinkhole, land 3 (LA3-drowned-fen.md l.31 to l.36): breaker-la3.ts, four new seams of the Breaker
+  (locked, struck, recovering, over), 15 tests.
+- MEASURED in the scratch tree, on the two together: `npx tsc --noEmit -p .` exit 0; `npx vitest run
+  tests/sim/boss`: 72 files, 70 passed, 2 failed; 1,046 passed, 2 failed, 10 skipped, 16 todo. The two red
+  files are not mine and the trial after carries their cures: lords/clear.test.ts (2 tests) and
+  runner-la7.test.ts (a suite with no test in it).
+- NOT MEASURED: the whole `npm test` and `npm run build` on either (the lead's word of 4:17 AM MT: no whole
+  run before the trial lands).
+
 ## J BOSSES P3, code f2f5851a on main 1f6cef35 (Dec 3, 2026, 4:10 AM MT)
 
 Branch agent/boss. It holds origin/main 1f6cef35 (T23; the merge 3c61e181) and origin/agent/boss-2 1ea6a8e2
