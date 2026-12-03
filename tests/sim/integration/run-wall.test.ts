@@ -21,13 +21,16 @@ bedSuite({
       expect(ring.atWall - ring.notJudged).toBeGreaterThan(0);
     });
 
-    it('the body stops on the wall: a tick later none stands past it, and each stands where its line meets it', () => {
+    it('the body stops on the wall: a tick later none stands past it, and each stands where its line meets it, but for its own step', () => {
       const ring = run().facts.ring;
+      // Addendum 005: never past the wall.
       expect(ring.firstPast).toBe('');
       expect(ring.pastWall).toBe(0);
       // The point is the bed's own sum (ring.ts), not the module's: where the push's line leaves the circle
-      // of the ring's radius less the body's.
-      expect(ring.farthestFromMeet).toBeCloseTo(0);
+      // of the ring's radius less the body's. The body takes its own step of the tick after its push is
+      // applied (the lead's word of Dec 2, 2026, 9:11 PM MT: the bound of 0 L was the bed's fault), so the
+      // bound is that step and no more.
+      expect(ring.farthestBeyondStep).toBeCloseTo(0);
     });
   },
 });

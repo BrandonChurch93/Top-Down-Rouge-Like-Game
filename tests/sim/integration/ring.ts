@@ -4,7 +4,7 @@
 // after each call and writes nothing into it. No number of the game is typed here.
 import { hypot } from '../../../src/core/math';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { sharedStatus, ticksOf } from '../../../src/sim/contract/index';
+import { sharedStatus, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { State } from '../../../src/sim/contract/index';
 
 export interface RingFacts {
@@ -35,6 +35,8 @@ export interface RingFacts {
   firstPast: string;
   /** Of those judged: the farthest a body stood, a tick later, from the point where its line meets the wall. */
   farthestFromMeet: number;
+  /** The same, less the body's own step of that tick (its velocity in the state over one tick): what the clip itself left. */
+  farthestBeyondStep: number;
   /** By the form of the body: the pushes that met the wall. */
   atWallBy: Record<string, number>;
 }
@@ -42,7 +44,7 @@ export interface RingFacts {
 export function newRingFacts(): RingFacts {
   return {
     watched: 0, zoomLeast: Infinity, zoomMost: -Infinity, slackLeast: Infinity, slackTick: -1, cutTicks: 0, firstCut: '',
-    asked: 0, inFight: 0, pushes: 0, atWall: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, atWallBy: {},
+    asked: 0, inFight: 0, pushes: 0, atWall: 0, notJudged: 0, pastWall: 0, farthestPast: 0, firstPast: '', farthestFromMeet: 0, farthestBeyondStep: 0, atWallBy: {},
   };
 }
 
@@ -128,6 +130,11 @@ export function watchRing(facts: RingFacts, watch: RingWatch, state: State, worl
     }
     const off = hypot(e.pos.x - was.meet.x, e.pos.y - was.meet.y);
     if (off > facts.farthestFromMeet) facts.farthestFromMeet = off;
+    // The push is applied at the top of the body's move and the body then takes its own step of the tick
+    // (the contract's line of `push`), so it may stand that step from the meeting point: its own velocity
+    // as the state holds it, over one tick.
+    const ownStep = hypot(e.vel.x, e.vel.y) * stepSeconds();
+    if (off - ownStep > facts.farthestBeyondStep) facts.farthestBeyondStep = off - ownStep;
   }
 
   notePushes(facts, watch, state);
@@ -171,5 +178,5 @@ export function ringLine(f: RingFacts): string {
     ? 'no tick of a ring fight after the ease'
     : `${f.watched} ticks after the ease, the zoom from ${f.zoomLeast} to ${f.zoomMost}, the outer ring inside the HUD-clear rectangle by ${f.slackLeast} L at the least (tick ${f.slackTick}), cut in ${f.cutTicks} ticks${f.firstCut === '' ? '' : ` (first: ${f.firstCut})`}`;
   return `  the ring: the camera: ${camera}; pushes that waited ${f.asked}, while a locked ring stood ${f.inFight}, on bodies inside its wall ${f.pushes}, that would end past it ${f.atWall} (${by}), not judged ${f.notJudged}, `
-    + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L`;
+    + `past the wall a tick later ${f.pastWall}${f.firstPast === '' ? '' : ` (first: ${f.firstPast})`}, the farthest from where its line meets the wall ${f.farthestFromMeet} L (${f.farthestBeyondStep} L more than its own step of that tick)`;
 }

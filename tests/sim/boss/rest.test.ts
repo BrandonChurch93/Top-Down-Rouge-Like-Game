@@ -63,8 +63,11 @@ describe('boss.rest, the rest after a Rise again', () => {
     expect(own(f).attack).toBe('charge');
     expect(own(f).until - f.state.clock.tick).toBe(T(f.data.number('breaker.charge.tell_s')));
     // The rider keeps within the Smash's range, so that the second place of the loop is the Smash.
+    // He keeps on the side of the Ogre toward the ring's middle, so that the ring wall shuts no gap of the Quake.
     until(f, () => {
-      rideRound(f, f.data.number('breaker.smash.range_L') / 2, 0);
+      const ring = f.state.boss!.ring!;
+      const b = bossBody(f).pos;
+      rideRound(f, f.data.number('breaker.smash.range_L') / 2, Math.atan2(ring.y - b.y, ring.x - b.x));
       return own(f).phase === 'tell' && own(f).attack === 'smash';
     }, 'the tell of the Smash');
     expect(own(f).until - f.state.clock.tick).toBe(T(f.data.number('breaker.smash.tell_s')));
