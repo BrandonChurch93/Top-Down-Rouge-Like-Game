@@ -1,0 +1,1533 @@
+{
+  "version": 1,
+  "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit's parts for the HUD, the Level up screen and the chest opening: each row is a part by the layout's name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.",
+  "record": {
+    "path": "research/round7/compose/parts/parts.json",
+    "sha256": "c56b58d1d7e8d5a8ff81fb1f4f5ac10c1868e2d87fe0a02133c26a0cf679bd6e"
+  },
+  "screens": [
+    "hud",
+    "level_up",
+    "chest"
+  ],
+  "originals": {
+    "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+    "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
+    "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
+    "assets-src/ui-kit/original/floor.iron.floor.webp": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
+    "assets-src/ui-kit/original/floor.parchment.floor.webp": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f",
+    "assets-src/ui-kit/original/frame.ready.frame.webp": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86",
+    "assets-src/ui-kit/original/key.square.cap.webp": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
+    "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+    "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+    "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
+    "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+    "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+    "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
+    "assets-src/ui-kit/original/redraw/button.disabled.plate.png": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+    "assets-src/ui-kit/original/redraw/button.gold.normal.png": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "assets-src/ui-kit/original/redraw/button.iconbox.pause.png": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
+    "assets-src/ui-kit/original/redraw/button.small.gold.normal.png": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
+    "assets-src/ui-kit/original/redraw/button.small.iron.normal.png": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
+    "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+    "assets-src/ui-kit/original/redraw/card.frame.default.frame.png": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "assets-src/ui-kit/original/redraw/header.plate.plate.png": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "assets-src/ui-kit/original/redraw/icon.banish.png": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+    "assets-src/ui-kit/original/redraw/icon.coin_stack.png": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+    "assets-src/ui-kit/original/redraw/icon.hold.png": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+    "assets-src/ui-kit/original/redraw/icon.horseshoe.png": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034",
+    "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
+    "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+    "assets-src/ui-kit/original/redraw/icon.skip.png": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8",
+    "assets-src/ui-kit/original/redraw/icon.skull.large.png": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8",
+    "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
+    "assets-src/ui-kit/original/redraw/panel.crest.crest.png": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "assets-src/ui-kit/original/redraw/pill.dark.pill.png": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
+    "assets-src/ui-kit/original/redraw/pill.dark.plain.png": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
+    "assets-src/ui-kit/original/redraw/pill.dark.riveted.png": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
+    "assets-src/ui-kit/original/redraw/pill.pale.pill.png": "1b96b0eec8c4dc39269cd8d784d79c67de2ccde4db955d25d2d1b7ca131d7674",
+    "assets-src/ui-kit/original/redraw/pips.diamond.empty.png": "789b46a550160ded95fa0438853987d33d83a545386b5c2748ae4ca1b4e556a0",
+    "assets-src/ui-kit/original/redraw/pips.diamond.filled.png": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
+    "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+    "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
+    "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+    "assets-src/ui-kit/original/redraw/seal.seal.png": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
+    "assets-src/ui-kit/original/redraw/seal.star.pale.png": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
+    "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
+    "assets-src/ui-kit/original/redraw/section.pill.pill.png": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+    "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
+    "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
+    "assets-src/ui-kit/original/redraw/well.art.normal.png": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+    "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
+    "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d"
+  },
+  "fonts": {
+    "display": {
+      "family": "Vollkorn",
+      "file": "fonts/Vollkorn-wght.ttf",
+      "weights": "400 900",
+      "features": "'lnum','tnum'",
+      "licence": "SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007",
+      "licence_file": "fonts/OFL.txt",
+      "licence_in": "the file beside the face, and the face itself (its name table)",
+      "licence_text": "assets-src/ui-kit/fonts/Vollkorn-OFL.txt",
+      "licence_sha256": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
+      "from": "assets-src/ui-kit/fonts/Vollkorn-wght.ttf",
+      "sha256": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d"
+    }
+  },
+  "parts": {
+    "bar.boss.notch": {
+      "file": "kit/bar.boss.notch.webp",
+      "size": [
+        192,
+        1054
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 1054
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/bar.boss.notch.notch.webp",
+      "asked_by": [
+        "hud"
+      ]
+    },
+    "bar.boss.track": {
+      "file": "kit/bar.boss.track.png",
+      "size": [
+        2074,
+        94
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2074,
+        "h": 94
+      },
+      "kind": "plate",
+      "caps": [
+        79,
+        79
+      ],
+      "run": 1916,
+      "way": 3,
+      "well": [
+        41,
+        15,
+        42,
+        17
+      ],
+      "clear_from": [
+        47,
+        47
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/bar.boss.track.track.png",
+      "asked_by": [
+        "hud"
+      ]
+    },
+    "bar.health.track": {
+      "file": "kit/bar.health.track.png",
+      "size": [
+        943,
+        130
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 943,
+        "h": 130
+      },
+      "kind": "plate",
+      "caps": [
+        83,
+        83
+      ],
+      "run": 777,
+      "way": 1,
+      "well": [
+        26,
+        18,
+        27,
+        19
+      ],
+      "clear_from": [
+        36,
+        56
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/bar.health.track.track.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "bar.xp.track": {
+      "file": "kit/bar.xp.track.webp",
+      "size": [
+        2056,
+        52
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2056,
+        "h": 52
+      },
+      "kind": "plate",
+      "caps": [
+        72,
+        72
+      ],
+      "run": 1912,
+      "way": 3,
+      "well": [
+        9,
+        9,
+        29,
+        11
+      ],
+      "clear_from": [
+        31,
+        30
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "button.disabled": {
+      "file": "kit/button.disabled.png",
+      "size": [
+        2083,
+        210
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2083,
+        "h": 210
+      },
+      "kind": "plate",
+      "caps": [
+        44,
+        44
+      ],
+      "run": 1995,
+      "clear_from": [
+        28,
+        28
+      ],
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/redraw/button.disabled.plate.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "button.gold": {
+      "file": "kit/button.gold.png",
+      "size": [
+        842,
+        300
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 842,
+        "h": 300
+      },
+      "kind": "plate",
+      "caps": [
+        90,
+        90
+      ],
+      "run": 662,
+      "clear_from": [
+        84,
+        84
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.gold.normal.png",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "button.iconbox.pause": {
+      "file": "kit/button.iconbox.pause.png",
+      "size": [
+        250,
+        245
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 250,
+        "h": 245
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 53,
+        "top": 53,
+        "right": 53,
+        "bottom": 53
+      },
+      "slice_pt": 17.67,
+      "run": [
+        144,
+        139
+      ],
+      "middle": "own",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.iconbox.pause.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "button.small": {
+      "file": "kit/button.small.iron.png",
+      "size": [
+        1115,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1115,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        96,
+        96
+      ],
+      "run": 923,
+      "clear_from": [
+        17,
+        17
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+      "states": {
+        "gold": "button.small.gold",
+        "iron": "button.small.iron"
+      },
+      "default_state": "iron",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "button.small.gold": {
+      "file": "kit/button.small.gold.png",
+      "size": [
+        1278,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1278,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        110,
+        110
+      ],
+      "run": 1058,
+      "clear_from": [
+        14,
+        13
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.small.gold.normal.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "button.small.iron": {
+      "file": "kit/button.small.iron.png",
+      "size": [
+        1115,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1115,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        96,
+        96
+      ],
+      "run": 923,
+      "clear_from": [
+        17,
+        17
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.small.iron.normal.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "card.frame.dark": {
+      "file": "kit/card.frame.dark.png",
+      "size": [
+        1160,
+        447
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1160,
+        "h": 447
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 30,
+        "top": 30,
+        "right": 31,
+        "bottom": 30
+      },
+      "slice_pt": 5.04,
+      "floor": "floor.iron",
+      "floor_inset_pt": 2.5,
+      "inner_shadow_pt": 4.5,
+      "run": [
+        1099,
+        387
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "card.frame.default": {
+      "file": "kit/card.frame.default.png",
+      "size": [
+        1075,
+        374
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1075,
+        "h": 374
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 43,
+        "top": 30,
+        "right": 39,
+        "bottom": 33
+      },
+      "slice_pt": 11,
+      "floor": "floor.parchment",
+      "floor_inset_pt": 3.3,
+      "inner_shadow_pt": 9.9,
+      "run": [
+        993,
+        311
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/card.frame.default.frame.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "divider": {
+      "file": "kit/divider.webp",
+      "size": [
+        1393,
+        211
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1393,
+        "h": 211
+      },
+      "kind": "piece",
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/divider.divider.webp",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "floor.iron": {
+      "file": "kit/floor.iron.webp",
+      "size": [
+        1536,
+        1024
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 1024
+      },
+      "kind": "piece",
+      "px_per_pt": 2,
+      "status": "passed",
+      "kit_kind": "floor",
+      "from": "assets-src/ui-kit/original/floor.iron.floor.webp"
+    },
+    "floor.parchment": {
+      "file": "kit/floor.parchment.webp",
+      "size": [
+        1530,
+        969
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1530,
+        "h": 969
+      },
+      "kind": "piece",
+      "px_per_pt": 1.992,
+      "status": "passed",
+      "kit_kind": "floor",
+      "from": "assets-src/ui-kit/original/floor.parchment.floor.webp",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "frame.ready": {
+      "file": "kit/frame.ready.webp",
+      "size": [
+        352,
+        346
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 352,
+        "h": 346
+      },
+      "kind": "piece",
+      "fixed": true,
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/frame.ready.frame.webp",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "header.plate": {
+      "file": "kit/header.plate.png",
+      "size": [
+        1390,
+        240
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1390,
+        "h": 240
+      },
+      "kind": "plate",
+      "caps": [
+        120,
+        120
+      ],
+      "run": 1150,
+      "clear_from": [
+        41,
+        41
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/header.plate.plate.png",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "icon.banish": {
+      "file": "kit/icon.banish.png",
+      "size": [
+        72,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 72
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.banish.light": {
+      "file": "kit/icon.banish.png",
+      "size": [
+        72,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 72
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
+      "copy_of": "icon.banish",
+      "ink": true,
+      "ink_colour": "#f4ecd8",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.boss_skull": {
+      "file": "kit/icon.boss_skull.png",
+      "size": [
+        99,
+        109
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 99,
+        "h": 109
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "bound": "The record's icon.boss_skull is a placeholder the compose tool cut for itself; the kit holds one skull, redraw/icon.skull.large.png (references/kit/parts/README.md l.155, RI.6 take 1, not judged; the Stats class's skull for kills, references/kit/KIT-PARTS.md l.281). PICK: the kills icon and the boss mark show that skull, and none is generated.",
+      "from": "assets-src/ui-kit/original/redraw/icon.skull.large.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "icon.coin": {
+      "file": "kit/icon.coin.png",
+      "size": [
+        58,
+        42
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 58,
+        "h": 42
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.coin_stack.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "icon.hold": {
+      "file": "kit/icon.hold.png",
+      "size": [
+        61,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 61,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.hold.light": {
+      "file": "kit/icon.hold.png",
+      "size": [
+        61,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 61,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
+      "copy_of": "icon.hold",
+      "ink": true,
+      "ink_colour": "#f4ecd8",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.horseshoe": {
+      "file": "kit/icon.horseshoe.png",
+      "size": [
+        49,
+        51
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 49,
+        "h": 51
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.horseshoe.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.horseshoe.ink": {
+      "file": "kit/icon.horseshoe.png",
+      "size": [
+        49,
+        51
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 49,
+        "h": 51
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.horseshoe.png",
+      "copy_of": "icon.horseshoe",
+      "ink": true,
+      "ink_colour": "#070100",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.pause": {
+      "file": "kit/icon.pause.png",
+      "size": [
+        75,
+        78
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 78
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.pause.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "icon.reroll": {
+      "file": "kit/icon.reroll.png",
+      "size": [
+        69,
+        65
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 69,
+        "h": 65
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "icon.reroll.light": {
+      "file": "kit/icon.reroll.png",
+      "size": [
+        69,
+        65
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 69,
+        "h": 65
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
+      "copy_of": "icon.reroll",
+      "ink": true,
+      "ink_colour": "#f4ecd8",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "icon.skip": {
+      "file": "kit/icon.skip.png",
+      "size": [
+        75,
+        62
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 75,
+        "h": 62
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.skip.png",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "key.square": {
+      "file": "kit/key.square.webp",
+      "size": [
+        304,
+        298
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 304,
+        "h": 298
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/key.square.cap.webp",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "marker.chest": {
+      "file": "kit/marker.chest.png",
+      "size": [
+        156,
+        90
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 156,
+        "h": 90
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/marker.chest.plate.png",
+      "asked_by": [
+        "hud"
+      ]
+    },
+    "node.badge": {
+      "file": "kit/node.badge.webp",
+      "size": [
+        251,
+        255
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 251,
+        "h": 255
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/node.badge.badge.webp",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "panel.crest": {
+      "file": "kit/panel.crest.png",
+      "size": [
+        407,
+        113
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 407,
+        "h": 113
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/panel.crest.crest.png",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "panel.frame": {
+      "file": "kit/panel.frame.webp",
+      "size": [
+        1439,
+        917
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1439,
+        "h": 917
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 124,
+        "top": 100,
+        "right": 124,
+        "bottom": 96
+      },
+      "slice_pt": 29,
+      "floor": "floor.iron",
+      "floor_inset_pt": 10.5,
+      "inner_shadow_pt": 31.5,
+      "run": [
+        1191,
+        721
+      ],
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/panel.frame.frame.webp",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "pill.dark": {
+      "file": "kit/pill.dark.png",
+      "size": [
+        302,
+        90
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 302,
+        "h": 90
+      },
+      "kind": "plate",
+      "caps": [
+        40,
+        41
+      ],
+      "run": 221,
+      "clear_from": [
+        36,
+        37
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pill.dark.pill.png",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "pill.dark.plain": {
+      "file": "kit/pill.dark.plain.png",
+      "size": [
+        381,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 381,
+        "h": 72
+      },
+      "kind": "plate",
+      "caps": [
+        44,
+        165
+      ],
+      "run": 172,
+      "clear_from": [
+        9,
+        9
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pill.dark.plain.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "pill.dark.riveted": {
+      "file": "kit/pill.dark.riveted.png",
+      "size": [
+        821,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 821,
+        "h": 156
+      },
+      "kind": "plate",
+      "caps": [
+        94,
+        355
+      ],
+      "run": 372,
+      "clear_from": [
+        67,
+        67
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pill.dark.riveted.png",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "pill.pale": {
+      "file": "kit/pill.pale.png",
+      "size": [
+        206,
+        54
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 206,
+        "h": 54
+      },
+      "kind": "plate",
+      "caps": [
+        15,
+        15
+      ],
+      "run": 176,
+      "clear_from": [
+        5,
+        4
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pill.pale.pill.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "pips": {
+      "file": "kit/pips.diamond.filled.png",
+      "size": [
+        60,
+        63
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 60,
+        "h": 63
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pips.diamond.filled.png",
+      "states": {
+        "diamond empty": "pips.diamond.empty",
+        "diamond filled": "pips.diamond.filled",
+        "star filled": "pips.star.filled"
+      },
+      "default_state": "diamond filled",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "pips.diamond.empty": {
+      "file": "kit/pips.diamond.empty.png",
+      "size": [
+        60,
+        63
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 60,
+        "h": 63
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pips.diamond.empty.png"
+    },
+    "pips.diamond.filled": {
+      "file": "kit/pips.diamond.filled.png",
+      "size": [
+        60,
+        63
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 60,
+        "h": 63
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/pips.diamond.filled.png"
+    },
+    "pips.star.filled": {
+      "file": "kit/pips.star.filled.png",
+      "size": [
+        256,
+        241
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 241
+      },
+      "kind": "piece",
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/pips.star_filled.png"
+    },
+    "plate.boss_name": {
+      "file": "kit/plate.boss_name.png",
+      "size": [
+        1809,
+        159
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1809,
+        "h": 159
+      },
+      "kind": "plate",
+      "caps": [
+        75,
+        75
+      ],
+      "run": 1659,
+      "clear_from": [
+        74,
+        74
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
+      "asked_by": [
+        "hud"
+      ]
+    },
+    "plate.level": {
+      "file": "kit/plate.level.png",
+      "size": [
+        407,
+        58
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 407,
+        "h": 58
+      },
+      "kind": "plate",
+      "caps": [
+        35,
+        35
+      ],
+      "run": 337,
+      "clear_from": [
+        7,
+        11
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.level.plate.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "plate.note": {
+      "file": "kit/plate.note.png",
+      "size": [
+        1066,
+        150
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1066,
+        "h": 150
+      },
+      "kind": "plate",
+      "caps": [
+        28,
+        20
+      ],
+      "run": 1018,
+      "clear_from": [
+        6,
+        6
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "seal": {
+      "file": "kit/seal.png",
+      "size": [
+        240,
+        240
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 240,
+        "h": 240
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/seal.seal.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "seal.star.pale": {
+      "file": "kit/seal.star.pale.png",
+      "size": [
+        115,
+        120
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 120
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/seal.star.pale.png",
+      "asked_by": [
+        "hud",
+        "chest"
+      ]
+    },
+    "seal.star.wax": {
+      "file": "kit/seal.star.wax.png",
+      "size": [
+        115,
+        120
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 115,
+        "h": 120
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/seal.star_wax.png",
+      "asked_by": [
+        "level_up",
+        "chest"
+      ]
+    },
+    "section.pill": {
+      "file": "kit/section.pill.png",
+      "size": [
+        800,
+        120
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 800,
+        "h": 120
+      },
+      "kind": "plate",
+      "caps": [
+        52,
+        52
+      ],
+      "run": 696,
+      "clear_from": [
+        47,
+        48
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/section.pill.pill.png",
+      "asked_by": [
+        "hud"
+      ]
+    },
+    "section.strip": {
+      "file": "kit/section.strip.iron.webp",
+      "size": [
+        2078,
+        214
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2078,
+        "h": 214
+      },
+      "kind": "plate",
+      "caps": [
+        165,
+        165
+      ],
+      "run": 1748,
+      "way": 1,
+      "clear_from": [
+        108,
+        107
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp",
+      "states": {
+        "iron": "section.strip.iron"
+      },
+      "default_state": "iron",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "section.strip.iron": {
+      "file": "kit/section.strip.iron.webp",
+      "size": [
+        2078,
+        214
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 2078,
+        "h": 214
+      },
+      "kind": "plate",
+      "caps": [
+        165,
+        165
+      ],
+      "run": 1748,
+      "way": 1,
+      "clear_from": [
+        108,
+        107
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/section.strip.iron.webp"
+    },
+    "slot": {
+      "file": "kit/slot.webp",
+      "size": [
+        414,
+        414
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 414,
+        "h": 414
+      },
+      "kind": "piece",
+      "fixed": true,
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/slot.slot.webp",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "slot.hud": {
+      "file": "kit/slot.hud.png",
+      "size": [
+        220,
+        220
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 220,
+        "h": 220
+      },
+      "kind": "piece",
+      "fixed": true,
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/slot.hud.slot.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "slot.hud.final": {
+      "file": "kit/slot.hud.final.png",
+      "size": [
+        440,
+        440
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 440,
+        "h": 440
+      },
+      "kind": "piece",
+      "fixed": true,
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png",
+      "asked_by": [
+        "level_up"
+      ]
+    },
+    "strip.parchment": {
+      "file": "kit/strip.parchment.png",
+      "size": [
+        771,
+        93
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 771,
+        "h": 93
+      },
+      "kind": "plate",
+      "caps": [
+        210,
+        37
+      ],
+      "run": 524,
+      "clear_from": [
+        6,
+        6
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/strip.parchment.strip.png",
+      "asked_by": [
+        "chest"
+      ]
+    },
+    "timer.flourish": {
+      "file": "kit/timer.flourish.png",
+      "size": [
+        200,
+        99
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 99
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png",
+      "asked_by": [
+        "hud",
+        "level_up",
+        "chest"
+      ]
+    },
+    "well.art": {
+      "file": "kit/well.art.png",
+      "size": [
+        564,
+        540
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 564,
+        "h": 540
+      },
+      "kind": "piece",
+      "well": [
+        8,
+        8,
+        8,
+        12
+      ],
+      "fixed": true,
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
+      "asked_by": [
+        "level_up"
+      ]
+    }
+  },
+  "by_code": {
+    "bar.fill.cyan": {
+      "kind": "ramp",
+      "top": "#06A5EF",
+      "bottom": "#06A5EF",
+      "gloss": "#AAFFFF",
+      "flat": true,
+      "gloss_h": 0.28,
+      "gloss_at": 0.37,
+      "gloss_strength": 1
+    },
+    "bar.fill.red": {
+      "kind": "ramp",
+      "top": "#E00C08",
+      "bottom": "#B00806",
+      "gloss": "#E00C08",
+      "flat": true,
+      "gloss_strength": 0
+    },
+    "button.tool.spent": {
+      "kind": "dashed",
+      "stroke": "#D5D3CE",
+      "face": "#211F1B",
+      "face_alpha": 1,
+      "line_pt": 1,
+      "dash_pt": 5.5,
+      "gap_pt": 4,
+      "radius_pt": 5,
+      "content": "#A09E9A",
+      "painted_as": "disabled"
+    }
+  },
+  "lacking": [
+    {
+      "name": "icon.close",
+      "what": "icon",
+      "screens": [
+        "level_up"
+      ],
+      "why": "the slicing record holds no row of this name"
+    },
+    {
+      "name": "icon.guide_arrow",
+      "what": "icon",
+      "screens": [
+        "hud"
+      ],
+      "why": "the slicing record holds no row of this name"
+    }
+  ]
+}

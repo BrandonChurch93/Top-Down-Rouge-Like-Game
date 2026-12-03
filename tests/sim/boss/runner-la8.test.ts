@@ -6,8 +6,9 @@
 // tests ride the role's own loop: the chariot rolls from the gate it came in at onto the rails and rides
 // them, and the knight is put where a test herds it from. The stub of the rider moves nobody.
 //
-// Three numbers of l.198 have no name in the data yet (asked of the data agent, its DV16): the fixture
-// stands another number of the data in for each (signs-b-helpers.ts), so the rule is proved, not the value.
+// Three numbers of l.198 had no name in the data until its DV16 (main 4d7e88cd). On a data set that names
+// one, the test of its own value runs; on one that does not, the fixture stands another number of the data
+// in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
 import { buildData } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';

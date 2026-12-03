@@ -1,0 +1,1520 @@
+{
+ "screen": "Stable, focus_tile_row_b",
+ "screen_id": "UI76",
+ "shape": "ipad",
+ "proposals": [
+  "Does not hold at this Text size (P2C-65 (h)): the six mutation rows ask 677 pt at 105 pt a row and their window is 338 pt high: they do not all stand whole in view at rest.",
+  "Does not hold at this Text size (P2C-65 (h)): the tiles do not keep their size: the grid is 455 wide (a tile 80.5 high) where it is 467 at 100%: its column gives the width to the preview's rows.",
+  "Does not hold at this Text size (P2C-65 (h)): KNOWN ITEM: in a stall 455 by 180 pt the mount is smaller than his name plate (the least of the nine covers 6327 sq pt, the plate 23296; with the name one step down, at 35 pt, 7400 against 18100). The stall stands as built and the name keeps its size in every state (Project Planner's mail of Dec 2, 4:17 AM MT). The cure in words: the stall keeps the height at which the mount is no smaller than the plate, taken from the tiles under it, which then scroll.",
+  "Does not hold at this Text size (P2C-65 (h)): the stall's name plate does not stand S.pad_s (8 pt) in from the stall's window: it stands 4 pt in, so that the widest name holds on one line on the kit's plate; on two lines the plate would take 48 pt of the mount's height.",
+  "P2C-147 (j), P2C-161 (d): the mutation rows are 105 pt high, not 93, so that 3 whole rows fill the window at rest and nothing shows of the next, of which 28 of 93 pt would show; lowering them is not open (their words ask 93 pt) (P2C-161 (d) (2), (3)).",
+  "P2C-65 (f): the mount stands on the stall's floor with no plinth, between the library's turn arrows at the stall's two lower corners, its feet level with the arrows' foot. The arrows and the name plate stand a short pad (S.pad_s) in from the stall's frame. The floor is the backdrop's (K).",
+  "P2C-161 (b), P2C-170 (b) (2): the stall's backdrop and the stage layers are the library's placeholders, which it marks `bleed` (art that fills its room to the edge); each lies inside the stall, inside the design box, and goes with the page's one block.",
+  "P2C-65 (a2): each tile shows the whole mount picture until the nine mount heads land (KIT-REDRAW-ORDER.md line 337).",
+  "A mutation row is the one control (`stable 4`): a tap steps off, 1, 2, 3, off. A row that is off shows its stage 1 name; a row that is on shows its stage's name, the chosen frame and its gems lit. The legend's first line follows the row tapped last and reads the Fire line on entry.",
+  "The mount keeps one size and place in the stall whatever is switched on: a stage painting is laid so that its Destrier lies on the plain one, and its flame or light is cut at the stall's frame. Layers owed to the painters: one with a clear background for each of the eighteen stages, in the plain mount picture's framing, so that lines stack and fit all nine mounts.",
+  "The name plate and the detail place keep one size for all nine mounts (the widest name, the tallest lock lines). Why: nothing moves when another mount is tapped.",
+  "With keys or a controller the choice follows the focus along the mount tiles: the stall and the detail place show the tile in focus. Why: one press less, and line 545 keeps the focus on the mount whose lock lines are shown."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    24.0,
+    46.0,
+    976.0,
+    96.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    38.0,
+    66.0,
+    56.0,
+    56.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 28.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    786.5,
+    68.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "header seal",
+   "box": [
+    377.5,
+    63.0,
+    62.0,
+    62.0
+   ],
+   "part": "seal",
+   "children": [
+    {
+     "name": "header seal star",
+     "box": [
+      16.5,
+      15.5,
+      29.5,
+      31.0
+     ],
+     "part": "seal.star.wax"
+    }
+   ]
+  },
+  {
+   "name": "screen title",
+   "box": [
+    447.5,
+    63.0,
+    199.0,
+    62.5
+   ],
+   "style": "title",
+   "size": 52.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.stable.title"
+  },
+  {
+   "name": "key legend",
+   "box": [
+    24.0,
+    696.0,
+    648.0,
+    33.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap LT",
+     "box": [
+      0.0,
+      0.0,
+      53.0,
+      33.0
+     ],
+     "part": "cap.trigger.wide",
+     "style": "small_bold",
+     "text": "LT",
+     "free": true,
+     "size": 16,
+     "scales": true
+    },
+    {
+     "name": "legend Turn Knight Left",
+     "box": [
+      57.0,
+      0.0,
+      192.0,
+      33.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.turn_plinth_left"
+    },
+    {
+     "name": "cap RT",
+     "box": [
+      263.0,
+      0.0,
+      53.0,
+      33.0
+     ],
+     "part": "cap.trigger.wide",
+     "style": "small_bold",
+     "text": "RT",
+     "free": true,
+     "size": 16,
+     "scales": true
+    },
+    {
+     "name": "legend Turn Knight Right",
+     "box": [
+      320.0,
+      0.0,
+      210.0,
+      33.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.turn_plinth_right"
+    },
+    {
+     "name": "cap B",
+     "box": [
+      544.0,
+      0.0,
+      33.0,
+      33.0
+     ],
+     "part": "cap.round",
+     "style": "small_bold",
+     "text": "B",
+     "free": true,
+     "size": 16,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      581.0,
+      0.0,
+      67.0,
+      33.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "detail plate",
+   "box": [
+    493.0,
+    592.0,
+    507.0,
+    96.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "Equipped pill",
+   "box": [
+    652.0,
+    619.0,
+    189.0,
+    42.5
+   ],
+   "role": "read",
+   "part": "pill.dark.plain",
+   "style": "number_gold",
+   "size": 22,
+   "scales": true,
+   "text_key": "menu.stable.equipped"
+  },
+  {
+   "name": "mutation preview panel",
+   "box": [
+    493.0,
+    150.0,
+    507.0,
+    434.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "head MUTATION PREVIEW rule 1",
+   "box": [
+    513.0,
+    193.0,
+    40.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "head MUTATION PREVIEW",
+   "box": [
+    561.5,
+    170.0,
+    370.0,
+    47.5
+   ],
+   "style": "item_name",
+   "size": 26,
+   "scales": true,
+   "text_key": "menu.stable.preview",
+   "at_edge": "whole"
+  },
+  {
+   "name": "head MUTATION PREVIEW rule 2",
+   "box": [
+    939.5,
+    193.0,
+    40.5,
+    1.0
+   ],
+   "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+  },
+  {
+   "name": "mutation rows",
+   "clip": "y",
+   "box": [
+    506.0,
+    226.0,
+    474.0,
+    338.0
+   ],
+   "content_h": 903.0,
+   "children": [
+    {
+     "name": "row line fire",
+     "box": [
+      7.0,
+      7.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "line fire icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.fire",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line fire name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.fire"
+      },
+      {
+       "name": "line fire effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_fire_ember_hooves"
+      },
+      {
+       "name": "fire stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "fire rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "row line storm",
+     "box": [
+      7.0,
+      120.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "line storm icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.storm",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line storm name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.storm"
+      },
+      {
+       "name": "line storm effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_storm_static_charge"
+      },
+      {
+       "name": "storm stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "storm rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "row line steel",
+     "box": [
+      7.0,
+      233.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "state": "selected",
+     "focus": true,
+     "children": [
+      {
+       "name": "line steel icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.steel",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line steel name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.steel"
+      },
+      {
+       "name": "line steel effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_steel_forged_plate"
+      },
+      {
+       "name": "steel stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot filled"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "steel rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "row line frost",
+     "box": [
+      7.0,
+      346.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "line frost icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.frost",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line frost name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.frost"
+      },
+      {
+       "name": "line frost effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_frost_frost_breath"
+      },
+      {
+       "name": "frost stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "frost rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "row line holy",
+     "box": [
+      7.0,
+      459.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "line holy icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.holy",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line holy name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.holy"
+      },
+      {
+       "name": "line holy effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_holy_halo"
+      },
+      {
+       "name": "holy stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "holy rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "row line blight",
+     "box": [
+      7.0,
+      572.0,
+      448.0,
+      105.0
+     ],
+     "role": "row",
+     "part": "plate.row",
+     "children": [
+      {
+       "name": "line blight icon",
+       "box": [
+        14.0,
+        21.5,
+        62.0,
+        62.0
+       ],
+       "part": "medallion.element",
+       "icon": "icon.element.blight",
+       "icon_h": 43.5
+      },
+      {
+       "name": "line blight name",
+       "box": [
+        84.0,
+        14.0,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "text_key": "card.element.blight"
+      },
+      {
+       "name": "line blight effect",
+       "box": [
+        84.0,
+        52.5,
+        265.0,
+        38.5
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "name_id": "mutation_blight_blight_veins"
+      },
+      {
+       "name": "blight stages",
+       "box": [
+        357.0,
+        42.0,
+        77.0,
+        21.0
+       ],
+       "children": [
+        {
+         "name": "pip 1",
+         "box": [
+          0.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 2",
+         "box": [
+          28.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        },
+        {
+         "name": "pip 3",
+         "box": [
+          56.0,
+          0.0,
+          21.0,
+          21.0
+         ],
+         "part": "pips",
+         "state": "dot empty"
+        }
+       ]
+      },
+      {
+       "name": "blight rule between medallion and words",
+       "box": [
+        79.5,
+        31.0,
+        1.0,
+        43.5
+       ],
+       "fill": "#b58a2e"
+      }
+     ]
+    },
+    {
+     "name": "stage legend inset",
+     "box": [
+      7.0,
+      685.0,
+      448.0,
+      211.0
+     ],
+     "fill": "rgba(12,9,6,.55)",
+     "stroke": "rgba(181,138,46,.45)",
+     "stroke_w": 1,
+     "radius": 4.0
+    },
+    {
+     "name": "stage legend 1",
+     "box": [
+      21.0,
+      693.0,
+      420.0,
+      32.5
+     ],
+     "style": "small",
+     "size": 18,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text_key": "menu.stable.trigger_1_steel"
+    },
+    {
+     "name": "stage legend 2",
+     "box": [
+      21.0,
+      725.5,
+      420.0,
+      65.0
+     ],
+     "style": "small",
+     "size": 18,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text_key": "menu.stable.trigger_2"
+    },
+    {
+     "name": "stage legend 3",
+     "box": [
+      21.0,
+      790.5,
+      420.0,
+      97.5
+     ],
+     "style": "small",
+     "size": 18,
+     "scales": true,
+     "align": "left",
+     "valign": "top",
+     "lines": 3,
+     "text_key": "menu.stable.trigger_3"
+    }
+   ],
+   "scroll": 15.0
+  },
+  {
+   "name": "stall",
+   "box": [
+    24.0,
+    150.0,
+    455.0,
+    180.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "PLACEHOLDER stall backdrop",
+   "box": [
+    39.0,
+    165.0,
+    425.0,
+    150.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "note": "STAND-IN: the stall's painted backdrop is owed (K); it paints the floor the mount turns on (P2C-65 (f))"
+  },
+  {
+   "name": "stall art",
+   "box": [
+    39.0,
+    165.0,
+    425.0,
+    150.0
+   ],
+   "clip": true,
+   "children": [
+    {
+     "name": "mount art mutation_steel_forged_plate",
+     "box": [
+      136.5,
+      49.5,
+      152.0,
+      114.0
+     ],
+     "picture": "art/cache/mutation_steel_forged_plate.webp",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    47.0,
+    243.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 32.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    392.0,
+    243.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      18.5,
+      16.0,
+      27.0,
+      32.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "stall name plate",
+   "box": [
+    43.0,
+    173.0,
+    416.0,
+    56.0
+   ],
+   "part": "plate.name.mount"
+  },
+  {
+   "name": "stall name",
+   "box": [
+    71.0,
+    173.0,
+    360.0,
+    56.0
+   ],
+   "style": "item_name",
+   "size": 40,
+   "scales": false,
+   "text_key": "menu.stable.mount_name",
+   "vars": {
+    "mount": "DESTRIER"
+   }
+  },
+  {
+   "name": "under the stall",
+   "box": [
+    24.0,
+    338.0,
+    455.0,
+    350.0
+   ],
+   "children": [
+    {
+     "name": "horse cloth",
+     "box": [
+      0.0,
+      0.0,
+      455.0,
+      93.0
+     ],
+     "children": [
+      {
+       "name": "horse cloth 1",
+       "box": [
+        0.0,
+        0.0,
+        455.0,
+        93.0
+       ],
+       "role": "read",
+       "part": "plate.row",
+       "children": [
+        {
+         "name": "horse cloth 1 label",
+         "box": [
+          14.0,
+          8.0,
+          199.5,
+          77.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "text_key": "menu.stable.cloth"
+        },
+        {
+         "name": "horse cloth 1 value",
+         "box": [
+          227.5,
+          8.0,
+          213.5,
+          77.0
+         ],
+         "style": "number",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "name_id": "horse_cloth_crimson_sunbursts"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "tile tile Destrier",
+     "box": [
+      0.0,
+      101.0,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "tile Destrier picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_destrier.webp",
+       "fit": "contain"
+      }
+     ],
+     "note": "STAND-IN: the whole mount picture, until the nine mount heads land (KIT-REDRAW-ORDER.md line 337; P2C-65 (a2))"
+    },
+    {
+     "name": "worn tick badge",
+     "box": [
+      60.5,
+      101.0,
+      24.0,
+      24.0
+     ],
+     "part": "badge",
+     "state": "iron",
+     "icon": "icon.tick",
+     "icon_h": 14.0,
+     "note": "STAND-IN: `badge` (iron face) drawn square with `icon.tick` stands in for a tick badge; the kit has none. OWED by the kit: a square tick badge without rivets"
+    },
+    {
+     "name": "tile tile Giant Boar",
+     "box": [
+      93.0,
+      101.0,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile Giant Boar picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_giant_boar.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile Giant Boar padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile War Wolf",
+     "box": [
+      185.5,
+      101.0,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile War Wolf picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_war_wolf.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile War Wolf padlock",
+       "box": [
+        34.5,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile Aurochs",
+     "box": [
+      278.0,
+      101.0,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile Aurochs picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_aurochs.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile Aurochs padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile Sabre Cat",
+     "box": [
+      371.0,
+      101.0,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile Sabre Cat picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_sabre_cat.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile Sabre Cat padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile War Bear",
+     "box": [
+      0.0,
+      189.5,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile War Bear picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_war_bear.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile War Bear padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile Wingless Drake",
+     "box": [
+      93.0,
+      189.5,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile Wingless Drake picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_wingless_drake.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile Wingless Drake padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile White Hart",
+     "box": [
+      185.5,
+      189.5,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile White Hart picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_ninth.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile White Hart padlock",
+       "box": [
+        34.5,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "tile tile Gryphon",
+     "box": [
+      278.0,
+      189.5,
+      84.0,
+      80.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "tile Gryphon picture",
+       "box": [
+        6.0,
+        6.0,
+        72.0,
+        68.5
+       ],
+       "picture": "art/cache/mount_gryphon.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "tile Gryphon padlock",
+       "box": [
+        35.0,
+        60.0,
+        14.5,
+        14.5
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 14.5
+      }
+     ]
+    },
+    {
+     "name": "promise line",
+     "box": [
+      22.0,
+      278.0,
+      411.0,
+      72.0
+     ],
+     "style": "small",
+     "size": 20,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.stable.no_stats"
+    }
+   ]
+  }
+ ]
+}

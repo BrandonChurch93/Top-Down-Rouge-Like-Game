@@ -139,6 +139,42 @@
    "file": "game-plan/LEAD-RULINGS.md",
    "line": 232
   },
+  "veteran_ring_light_px": {
+   "value": 2,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_light_rgb": {
+   "value": "#F2EBDD",
+   "unit": "rgb",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_dark_px": {
+   "value": 1,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_dark_rgb": {
+   "value": "#1A1410",
+   "unit": "rgb",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_ring_phone_width_px": {
+   "value": 1179,
+   "unit": "px",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 259
+  },
+  "veteran_from_level": {
+   "value": 6,
+   "unit": "level",
+   "file": "game-plan/ENEMIES-animation.md",
+   "line": 32
+  },
   "enemy_contact_shadow_w_L": {
    "value": 0.75,
    "unit": "L",

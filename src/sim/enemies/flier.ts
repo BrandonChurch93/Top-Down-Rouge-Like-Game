@@ -1,34 +1,17 @@
 // The Flier (game-plan/ENEMIES-behaviours.md l.434 to l.458): a body aloft that gives its landing away. Its
 // cards: Dive (the regular) and Echo Dive (the elite, two warned landings).
-// NOT BUILT: the orbit "at a ground-shadow distance of `flier_orbit_L`" (l.436: the data holds no such
-// setting; aloft and free the body is the module's to move); "visibility or route" of the second dive (l.449:
-// the way out rule, l.39, is not built).
+// NOT BUILT: "cannot leave the playable world or cross an arena wall" of the orbit beyond what the module's
+// step stops (l.436: the locked ring's wall; the rules hold no world edge for a body aloft); "visibility or
+// route" of the second dive (l.449: the way out rule, l.39, is not built).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
-import { at, classOf, like, LOW, num, standIns, tierNum, words } from './reads';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Flier';
 const DIVE = 'Dive, Flier';
 const ECHO = 'Echo Dive, elite Flier';
-
-// STAND-INS until DATA2 names them (EB = ENEMIES-behaviours.md).
-standIns({
-  // EB l.440 to l.447.
-  [DIVE]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), lead_s: at('When', 's', 1), leadCap_L: at('When', 'L', 1),
-    tell_s: at('Tell', 's', 0), strike_s: at('Strike', 's', 0), descent_s: at('Strike', 's', 1), ringRadius_L: at('Strike', 'L', 0), recovery_s: at('Recovery', 's', 0),
-    tougher_ringRadius_L: at('Changes', 'L', 0),
-    cap: words('When', '(\\w+) dive through'), capLater: words('When', 'LA\\d, (\\w+) from LA\\d'), capLaterFromLand: words('When', 'LA\\d, \\w+ from LA(\\d)'),
-  },
-  // EB l.451 to l.458.
-  [ECHO]: {
-    rangeFrom_L: words('When', LOW), range_L: at('When', 'L', 0), cooldown_s: at('When', 's', 0), lead_s: like(DIVE, 'lead_s'), leadCap_L: like(DIVE, 'leadCap_L'),
-    tell_s: at('Tell', 's', 0), secondTell_s: at('Tell', 's', 1), strike_s: at('Strike', 's', 0), descent_s: at('Strike', 's', 1),
-    ringRadius_L: at('Strike', 'L', 0), secondRingRadius_L: at('Strike', 'L', 1), recovery_s: at('Recovery', 's', 0),
-  },
-});
 
 /** The word a Landing ring of this hand carries in Hazard.own.hand. */
 const RING = 'flier.ring';
@@ -41,6 +24,15 @@ function playOf(e: Enemy): Play {
 }
 
 const headingOf = (e: Enemy): string => (tierOf(e) === 'elite' ? ECHO : DIVE);
+
+/**
+ * True while a Flier stands on the ground: from the tick its feet touch (l.443, the disk goes live) through
+ * its recovery at the mark (l.444, "until takeoff finishes"). Asked of a body this hand plays.
+ */
+export function landed(state: State, e: Enemy): boolean {
+  const k = keysOf(e);
+  return k.st === 'recover' || (k.st === 'strike' && state.clock.tick >= playOf(e).downAt);
+}
 
 /** The radius of a dive's ring: the tougher tier's for a regular (l.447), the second dive's for an elite's second (l.454). */
 export function ringRadius(state: State, ctx: Ctx, e: Enemy, nth: number): number {
@@ -110,7 +102,32 @@ function toward(e: Enemy, host: Host, most: number): void {
   host.step(e, (play.px - e.pos.x) * share, (play.py - e.pos.y) * share);
 }
 
+/**
+ * The orbit (l.436): "Run around the rider at a ground-shadow distance of `flier_orbit_L` 3.00 L, side
+ * assigned on arrival". A tick's step is one stride of the Run: as much of it straight to the ring of that
+ * distance as the ring is away, and what is left of it along the ring, by the body's side. The body is the
+ * hand's to move while it is aloft and plays no card, so the module's pursuit never takes it.
+ */
+function orbit(state: State, ctx: Ctx, e: Enemy, host: Host): 'busy' {
+  const k = keysOf(e);
+  const out = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
+  const stride = host.stride(e, 'Run');
+  const off = ctx.data.number('flier_orbit_L') - dist(e.pos, state.rider.pos);
+  const radial = Math.max(-stride, Math.min(stride, off));
+  const along = Math.sqrt(stride * stride - radial * radial) * k.side;
+  const dx = out.x * radial - out.y * along;
+  const dy = out.y * radial + out.x * along;
+  const went = host.step(e, dx, dy);
+  const dt = 1 / ctx.data.stepHz;
+  e.vel = { x: dx * went / dt, y: dy * went / dt };
+  faceRider(state, e);
+  return 'busy';
+}
+
 export const flier: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },
@@ -160,11 +177,11 @@ export const flier: Hand = {
       k.cds[0] = tick + ctx.ticks(num(heading, 'cooldown_s'));
       k.st = 'move';
       play.nth = 0;
-      return 'free';
+      return orbit(state, ctx, e, host);
     }
-    if (tick < (k.cds[0] ?? 0) || !inRange(state, e) || inProgress(state, ROLE) >= diveCap(state) || !host.mayStart(e)) return 'free';
+    if (tick < (k.cds[0] ?? 0) || !inRange(state, e) || inProgress(state, ROLE) >= diveCap(state) || !host.mayStart(e)) return orbit(state, ctx, e, host);
     const p = landing(state, ctx, e);
-    if (!p || onARing(state, e, p, ringRadius(state, ctx, e, 0))) return 'free';
+    if (!p || onARing(state, e, p, ringRadius(state, ctx, e, 0))) return orbit(state, ctx, e, host);
     startDive(state, ctx, e, host, p, 0);
     return 'busy';
   },

@@ -26,7 +26,7 @@ import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
-import { installMarks } from './marks/index';
+import { installField, installMarks } from './marks/index';
 import { installRider } from './rider/index';
 import { drop, heldBy, hold, lookPainter } from './sheets/pack';
 
@@ -225,6 +225,9 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
       return false;
     });
   const ready = quiet(SHARED);
+  // the field's painted numbers (the marks' painter, kit/REQUESTS.md R40): named once the shared pack stands,
+  // and only where it holds the kit's digits; else the scene's stand-in digits show
+  void ready.then((stood) => { if (stood) installField(); });
   return {
     ready,
     enter: (level) => Promise.all([entered(SHARED) ? true : quiet(SHARED), quiet(packOf(level))]).then(([, land]) => land),

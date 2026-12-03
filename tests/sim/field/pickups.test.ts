@@ -164,7 +164,7 @@ describe('the pickups of the plan, a test a pickup (GAME-PLAN-systems.md l.120 t
 // What B1 has still to build. Each is skipped by name, with the reason; the body says what will be held.
 
 describe('the pickups on the maps and the ground B1 builds', () => {
-  it.skip('SKIPPED until the Courtyard\'s eight pillars are in the data (asked of the lead on Dec 3, 2026; the walls are held in walls.test.ts): on a Walled Courtyard every breakable is laid inside the walls and free of the eight pillars (BALANCE-feel.md l.303, l.304; BALANCE-build.md l.132 "Breakables exist only while legal on playable floor")', () => {
+  it('on a Walled Courtyard every breakable is laid inside the walls and free of the eight pillars (BALANCE-feel.md l.303, l.304; BALANCE-build.md l.132 "Breakables exist only while legal on playable floor")', () => {
     // A level whose map shape is the Walled Courtyard (GAME-PLAN-systems.md l.441: levels 3, 6, 9).
     const shapes = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'))!;
     const walled = Number(shapes.rows.find((r) => r[1] === 'Walled Courtyard')![0]);
@@ -186,13 +186,11 @@ describe('the pickups on the maps and the ground B1 builds', () => {
     }
   });
 
-  it.skip('SKIPPED until CONTRACT 3 carries a solid laid for a time (my ask 4b: a Sand Ridge, ENEMIES-behaviours.md l.510; the Great Roc\'s drum, boss-cards/LA4-scorched-wastes.md l.128): a gem, a coin and a pickup dropped on one are laid free of it', () => {
+  it('a solid laid for a time (Contract 3, S1: field.raise; a Sand Ridge, ENEMIES-behaviours.md l.510; the Great Roc\'s drum, boss-cards/LA4-scorched-wastes.md l.128): a gem, a coin and a pickup dropped on one are laid free of it', () => {
     const f = fieldFixture();
-    // The barrier's list is the contract's to name; until it is cut this reads the name asked for.
-    const barriers = ((f.state as unknown as { barriers?: unknown[] }).barriers ??= []);
     const r = settingNumber('prop_small_radius_L');
     const at = { x: f.state.view.w, y: 0 };
-    barriers.push({ id: 0, shape: { kind: 'circle', x: at.x, y: at.y, r }, until: Number.MAX_SAFE_INTEGER, owner: 'enemies' });
+    field.raise(f.state, f.ctx, { shape: { kind: 'circle', x: at.x, y: at.y, r }, until: Number.MAX_SAFE_INTEGER, owner: 'enemies' });
     field.place(f.state, f.ctx, { kind: 'gem', pos: { ...at }, xp: settingNumber('xp_fodder') });
     field.place(f.state, f.ctx, { kind: 'coin', pos: { ...at }, gold: settingNumber('coin'), line: LINE.coin });
     field.place(f.state, f.ctx, { kind: 'pickup', pos: { ...at }, pickup: PICKUP.food, amount: settingNumber('food_heal') });

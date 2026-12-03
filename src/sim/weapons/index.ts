@@ -1,7 +1,7 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { freezeFrom, takeKills, tickStatuses } from './frame';
+import { freezeFrom, openBooks, openShapes, openSmites, showStatuses, takeKills, tickStatuses, writeShapes } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
@@ -47,9 +47,21 @@ export const weapons: WeaponsModule = {
   /** Step 7: the statuses' ticks, then every carried weapon in slot order, then the mount's mutations. */
   fire(state, ctx) {
     takeKills();
-    tickStatuses(state, ctx, dotGate(state, ctx));
-    for (const slot of state.build.weapons) weaponOf(slot.item).tick(fireOf(state, ctx, slot));
-    tickMutations(state, ctx, takeKills());
+    // The ledgers of the mount's lines stand open for the whole call: every damage event reads them.
+    openBooks(dotGate(state, ctx));
+    openShapes();
+    openSmites();
+    try {
+      tickStatuses(state, ctx);
+      for (const slot of state.build.weapons) weaponOf(slot.item).tick(fireOf(state, ctx, slot));
+      tickMutations(state, ctx);
+      // Contract 3 (E14, W1): what the scene reads of this tick, written once the weapons and the lines are through.
+      showStatuses(state, ctx);
+      writeShapes(state);
+    } finally {
+      takeKills();
+      openBooks(undefined);
+    }
   },
 
   rebuild,
@@ -59,9 +71,9 @@ export const weapons: WeaponsModule = {
   },
 
   /** The Stillwater Phial's Freeze on one body: the status bag is the weapons' (frame.ts, freezeFrom). */
-  freeze(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, _source) {
+  freeze(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, source) {
     const e = state.enemies.find((b) => b.id === enemyId);
-    if (e) freezeFrom({ now: state.clock.tick, ctx, state }, e, freezeS, hardSlow, hardSlowS);
+    if (e) freezeFrom({ now: state.clock.tick, ctx, state, id: source }, e, freezeS, hardSlow, hardSlowS);
   },
 
   readyRecipes,

@@ -9,7 +9,7 @@
 // `bulwarkBlock` below is this weapon's answer.
 import { proseNumber } from '../../data/index';
 import type { Ctx, Json, JsonObject, Slot, State, Tick } from '../contract/index';
-import { addBleed, animScale, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, strikeProps } from './frame';
+import { addBleed, animScale, beat, cycle, foes, hit, inCircle, num, ownList, periodS, push, row, rowFlag, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
@@ -21,7 +21,11 @@ interface Wave extends JsonObject { at: Tick; hit: number[] }
 
 /** The ticks at which the spent charges are whole again: one entry a spent charge. */
 function recharging(f: Fire): number[] {
-  const list = ownList<number>(f.own, 'recharge').filter((until) => until > f.now);
+  const all = ownList<number>(f.own, 'recharge');
+  const list = all.filter((until) => until > f.now);
+  // The beat `ready` (game-plan/SOUND.md l.301, "The recharge clock ends and a shield charge is back"): sent
+  // once for each charge that comes back, where its clock is seen to have ended.
+  for (let i = list.length; i < all.length; i++) beat(f, 'ready', f.state.rider.pos);
   f.own['recharge'] = list as Json;
   return list;
 }
@@ -58,6 +62,8 @@ function tick(f: Fire): void {
     // over the hit span, reaching it on the span's last tick; a foe is hit on the tick the front reaches it.
     const start = Math.min(proseNumber('w_bulwark_wave_from_L'), radius);
     const front = start + ((radius - start) * (into + 1)) / span;
+    // For the scene (contract 3, W1): the wave's front as it stands on this tick, for the wave's whole growth.
+    show(f, `wave@${w.at}`, { kind: 'circle', x: at.x, y: at.y, r: front }, { from: w.at + from, until: w.at + from + span - 1 });
     strikeProps(f, (b) => inCircle(b, at.x, at.y, front));
     for (const e of foes(f.state)) {
       if (w.hit.includes(e.id) || !inCircle(e, at.x, at.y, front)) continue;
@@ -101,6 +107,10 @@ export function bulwarkBlock(state: State, ctx: Ctx): boolean {
   f.own['charges'] = ready(f);
   f.own['blockAt'] = f.now;
   f.own['blocks'] = (typeof f.own['blocks'] === 'number' ? f.own['blocks'] : 0) + 1;
+  // The beats of a block (game-plan/SOUND.md l.299, l.300): the shield turns the hit (`block`), and "the wave
+  // then fires at once" (`fire`, as a pulse's wave).
+  beat(f, 'block', state.rider.pos);
+  beat(f, 'fire', state.rider.pos);
   startWave(f);
   f.own['nextAt'] = f.now + ctx.ticks(periodS(f, row(f, 'pulse_s')));
   return true;

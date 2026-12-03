@@ -4,11 +4,11 @@
 // the Dawn Archon's fight plays the lord track S020 where no file is supplied; S021 alone sounds at that ring
 // where its file exists; never both.
 //
-// The pairing gives both cues at the Dawn Archon's ring (S020 for a lord's ring, any lord; S021 for his). Of the
-// two, one is fired and counted: this file says which.
-
-/** A track of a place's own, to the track that plays in its place where its file is not supplied. */
-export const OWN_TRACKS: Readonly<Record<string, string>> = { S021: 'S020' };
+// The pairing names both cues at `ringLocked.lord` (S020 at `*`, any lord; S021 at the Dawn Archon). At his
+// ring the pairing fires his own alone (src/sound/pairing.ts, `cuesOf` and `OWN_TRACKS`: the order of 5:17 AM
+// MT). This file says which of the two then sounds and is counted: his own where its file is supplied, the
+// track that gave way to it where it is not. No cue id is typed here: the two are read from the pairing.
+import { OWN_TRACKS } from './pairing';
 
 /**
  * The tracks of their own whose file is supplied. None today: the repo holds no file of sound (kit/08: "silent

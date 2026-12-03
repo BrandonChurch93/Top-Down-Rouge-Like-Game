@@ -19,7 +19,10 @@ describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
     expect(fight.last).toBe(row.last);
     expect(fight.enemyId).toBe(-1);
     expect(fight.warningUntil).toBe(f.state.clock.tick + f.ctx.ticks(f.data.number('boss_warning_s')));
-    expect(events(f, 'bossWarning')).toEqual([{ type: 'bossWarning', fight: 0, card: row.card, tick: f.state.clock.tick }]);
+    // The warning tells the fight's role (the contract's B7): the level's first fight is a giant's.
+    expect(row.row.giantOf).toBeDefined();
+    expect(fight.role).toBe('giant');
+    expect(events(f, 'bossWarning')).toEqual([{ type: 'bossWarning', fight: 0, card: row.card, role: 'giant', tick: f.state.clock.tick }]);
     expect(f.ctx.asks).toEqual(['bossWarning']);
   });
 
@@ -49,7 +52,7 @@ describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
     tick(f);
     expect(f.state.boss!.stage).toBe('fight');
     expect(f.state.boss!.ring).toEqual({ x: lockedAt.x, y: lockedAt.y, r, locked: true });
-    expect(events(f, 'ringLocked')).toEqual([{ type: 'ringLocked', fight: 0, tick: f.state.clock.tick }]);
+    expect(events(f, 'ringLocked')).toEqual([{ type: 'ringLocked', fight: 0, role: 'giant', tick: f.state.clock.tick }]);
     expect(f.state.clock.held).toBe('fight');
     expect(f.state.stats.bossStartTicks).toEqual([f.state.clock.tick]);
     // The ring stays where it locked.

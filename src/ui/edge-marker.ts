@@ -9,6 +9,7 @@ import { cos, sin, TAU } from '../core/math';
 import { proseNumber } from '../data/index';
 import { enemyById } from '../sim/contract/index';
 import type { Hazard, State } from '../sim/contract/index';
+import { bossStands } from './bind';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { TOP_PINS } from './hud-top';
 import { designBox, pinnedRect } from './window-rule';
@@ -16,7 +17,7 @@ import type { Pin, WindowLayout } from './window-rule';
 
 /** The composed files that hold the boss's marker: the warning of the fight that stands. */
 export const markerSource = (state: State): { id: string; moment: string } | null =>
-  state.boss !== null && state.boss.stage === 'fight' ? { id: 'boss_warning', moment: state.boss.last ? 'warning_boss' : 'warning_giant' } : null;
+  state.boss !== null && bossStands(state) ? { id: 'boss_warning', moment: state.boss.last ? 'warning_boss' : 'warning_giant' } : null;
 const FORM = 'boss edge marker';
 export const bossMarkerForm = (file: LayoutFile): LayoutElement | null => file.elements.find((el) => el.name.startsWith(FORM)) ?? null;
 
@@ -106,7 +107,7 @@ function place(form: LayoutElement, name: string, pin: Pinned, pointing: Side, v
  * (the lead's ruling of Dec 2, 8:57 PM MT: "the app's own knowledge; the rules read only the row").
  */
 export function bossMarker(form: LayoutElement, state: State, lay: WindowLayout, barShare?: number): LayoutElement | null {
-  if (state.boss === null || state.boss.stage !== 'fight') return null;
+  if (state.boss === null || !bossStands(state)) return null;
   const body = enemyById(state, state.boss.enemyId);
   if (body === undefined || body.gone) return null;
   const view = state.view;

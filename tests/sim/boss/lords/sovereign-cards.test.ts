@@ -285,6 +285,67 @@ describe('F3 Glacier Draws In', () => {
     expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3' });
   });
 
+  // Contract 3 (src/sim/contract/types.ts, B13: `ring.next`; events.ts: ringChanged, and V3: bossBeat).
+  describe('the warned rim for the scene and its moments (contract 3, B13 and V3)', () => {
+    const moments = (f: LordFixture): string[] => events(f, 'bossBeat').map((e) => e.moment).filter((m) => m === 'rimWarned' || m === 'rimRises');
+
+    it('a rider inside: the rim is warned from the tell with the tick of the strike; on the strike\'s first tick the slabs rise, the wall stands on the new rim and the change is told once; with the card\'s end no rim is warned', () => {
+      const f = sovereign();
+      enter(f);
+      const ring = ringOf(f);
+      rideTo(f, ring);
+      expect(ring.next).toBeUndefined();
+      toPhase(f, 2);
+      expect(own(f)).toMatchObject({ step: 'tell', card: 'F3' });
+      const strikeAt = own(f).until;
+      expect(ring.next).toEqual({ r: rim, from: strikeAt });
+      expect(moments(f)).toEqual(['rimWarned']);
+      expect(events(f, 'bossBeat').find((e) => e.moment === 'rimWarned')).toMatchObject({ id: lordBody(f).id, body: lordBody(f).body });
+      until(f, () => { expect(ring.next).toEqual({ r: rim, from: strikeAt }); return f.state.clock.tick === strikeAt - 1; }, 'the tell\'s last tick');
+      expect(moments(f)).toEqual(['rimWarned']);
+      expect(events(f, 'ringChanged')).toHaveLength(0);
+      tick(f);
+      expect(own(f)).toMatchObject({ step: 'strike', card: 'F3' });
+      expect(f.state.clock.tick).toBe(strikeAt);
+      expect(moments(f)).toEqual(['rimWarned', 'rimRises']);
+      expect(ring.r).toBe(rim);
+      expect(ring.next).toEqual({ r: rim, from: strikeAt, at: strikeAt });
+      expect(events(f, 'ringChanged')).toEqual([{ type: 'ringChanged', tick: f.state.clock.tick, fight: f.state.boss!.fight, r: rim }]);
+      untilStep(f, 'recovery', 'F3');
+      expect(ring.next).toBeUndefined();
+      toTell(f, 'F4', () => rideTo(f, ring));
+      expect(moments(f)).toEqual(['rimWarned', 'rimRises']);
+      expect(events(f, 'ringChanged')).toHaveLength(1);
+    });
+
+    it('a rider outside: the slabs rise at the strike and the tick of the change stays unwritten and untold while he is outside; it is written and told on the tick he stands inside', () => {
+      const f = sovereign();
+      enter(f);
+      const ring = ringOf(f);
+      rideTo(f, on(f, SOUTH, ring.r - 2 * kit(f).riderBodyR));
+      toPhase(f, 2);
+      const strikeAt = own(f).until;
+      untilStep(f, 'strike', 'F3');
+      expect(moments(f)).toEqual(['rimWarned', 'rimRises']);
+      // Twice the strike's own length, outside.
+      for (let t = 0; t < 2 * f.ctx.ticks(strikeS!); t++) {
+        expect(ring.r).toBeGreaterThan(rim!);
+        expect(ring.next).toEqual({ r: rim, from: strikeAt });
+        expect(events(f, 'ringChanged')).toHaveLength(0);
+        tick(f);
+      }
+      rideTo(f, ring);
+      tick(f);
+      const rodeIn = f.state.clock.tick;
+      expect(ring.r).toBe(rim);
+      expect(events(f, 'ringChanged')).toEqual([{ type: 'ringChanged', tick: f.state.clock.tick, fight: f.state.boss!.fight, r: rim }]);
+      // The card ends on that tick and its warned rim goes with it.
+      expect(own(f)).toMatchObject({ step: 'recovery', card: 'F3', from: rodeIn });
+      expect(ring.next).toBeUndefined();
+      expect(moments(f)).toEqual(['rimWarned', 'rimRises']);
+    });
+  });
+
   // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 3): "from the end of F3's strike,
   // for as long as the rider is outside the wall drawn in, the lord is as in a phase break, unhittable and
   // harmless (l.38) ... he tells nothing (l.411); the open sector keeps the sign of a rim that does not hurt
@@ -399,6 +460,31 @@ describe('F3 Glacier Draws In', () => {
       console.log(`F3's wait, a rider outside the wall drawn in for ${span} ticks, a hit of the lord's whole health on every tick: damage the lord took ${hp - body.hp}, steps that were not F3's strike ${told}, marks laid ${marks}; he rode in on tick ${rodeIn} and F3's recovery began on tick ${own(f).from}`);
     });
 
+    it('a Rise again in the wait (contract 3, B13): the wall still comes in with no card; the warned rim stands until it has, the change is told once, on the tick the rider stands inside, and the warned rim is gone a tick later', () => {
+      const { f } = outsideAtStrike();
+      const body = lordBody(f);
+      const ring = ringOf(f);
+      until(f, () => !body.targetable, 'the wait');
+      f.modules.boss.rest!(f.state, f.ctx, f.data.number('revive_boss_rest_s'));
+      tick(f);
+      expect(own(f).step).toBe('rest');
+      expect(ring.r).toBeGreaterThan(rim!);
+      expect(ring.next).toMatchObject({ r: rim });
+      expect(ring.next!.at).toBeUndefined();
+      expect(ring.next!.from).toBeLessThanOrEqual(f.state.clock.tick);
+      expect(events(f, 'ringChanged')).toHaveLength(0);
+      rideTo(f, ring);
+      tick(f);
+      expect(ring.r).toBe(rim);
+      expect(ring.next).toMatchObject({ r: rim, at: f.state.clock.tick });
+      expect(events(f, 'ringChanged')).toEqual([{ type: 'ringChanged', tick: f.state.clock.tick, fight: f.state.boss!.fight, r: rim }]);
+      tick(f);
+      expect(ring.next).toBeUndefined();
+      toTell(f, 'F4', () => rideTo(f, ring));
+      expect(events(f, 'ringChanged')).toHaveLength(1);
+      expect(ring.next).toBeUndefined();
+    });
+
     it('a Rise again in the wait: he is at rest and can be hit again; F3 is not replayed', () => {
       const { f } = outsideAtStrike();
       const body = lordBody(f);
@@ -421,13 +507,23 @@ describe('F3 Glacier Draws In', () => {
     rideTo(f, on(f, SOUTH, ring.r - 1));
     toPhase(f, 2);
     expect(own(f)).toMatchObject({ step: 'tell', card: 'F3' });
+    const rises = () => events(f, 'bossBeat').filter((e) => e.moment === 'rimRises');
+    expect(ring.next!.from).toBeGreaterThan(f.state.clock.tick);
+    expect(rises()).toHaveLength(0);
     rest();
     // The rider is still outside the future rim: the wall is at his edge.
     tick(f);
     expect(ring.r).toBeCloseTo(ring.r > rim! ? oldRim! - 1 + kit(f).riderBodyR : rim!);
+    // Contract 3 (B13, V3): the slabs the cut tell had warned rise on this tick, and it is said.
+    expect(ring.next).toEqual({ r: rim, from: f.state.clock.tick });
+    expect(rises().map((e) => e.tick)).toEqual([f.state.clock.tick]);
+    expect(events(f, 'ringChanged')).toHaveLength(0);
     until(f, () => { rideTo(f, ring); return own(f).step === 'tell'; }, 'the next tell');
     expect(own(f)).toMatchObject({ card: 'F4', phase: 2, slot: 0 });
     expect(ring.r).toBe(rim);
+    expect(rises()).toHaveLength(1);
+    expect(events(f, 'ringChanged')).toHaveLength(1);
+    expect(ring.next).toBeUndefined();
     expect(hazards(f).every((h) => h.attack === 'Low Diamonds')).toBe(true);
     rest();
     until(f, () => own(f).step === 'tell', 'the tell after the second rest');
@@ -443,9 +539,18 @@ describe('F3 Glacier Draws In', () => {
     toPhase(f, 2);
     expect(own(f)).toMatchObject({ step: 'tell', card: 'F3' });
     toGate(f);
+    // Contract 3 (B13, V3): the wall comes in with no card on the next tick, the rider inside: the slabs
+    // rise and the change is told on that one tick, once each.
+    expect(ring.r).toBeGreaterThan(rim!);
+    tick(f);
+    const cameIn = f.state.clock.tick;
+    expect(ring.r).toBe(rim);
     until(f, () => own(f).step !== 'break', 'the break ends');
     expect(own(f)).toMatchObject({ step: 'tell', card: 'F5', phase: 3, slot: 0 });
     expect(ring.r).toBe(rim);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'rimRises').map((e) => e.tick)).toEqual([cameIn]);
+    expect(events(f, 'ringChanged').map((e) => e.tick)).toEqual([cameIn]);
+    expect(ring.next).toBeUndefined();
   });
 });
 
