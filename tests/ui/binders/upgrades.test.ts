@@ -1,0 +1,186 @@
+// The forge's binder: ranks, prices, the wallet, the row picked and its detail card, BUY and REFUND, from the
+// plan's table of Permanent upgrades. Every expectation is read from the data or from the layouts as carried.
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { planTable, pricePerRankWeights, settingNumber } from '../../../src/data/index';
+import type { SettingName } from '../../../src/data/index';
+import { KINDS, MOMENT, SINGLES, bind, endCell, formOf, isKind, isSingle, momentOf, newSaveView, priceOf, rankCap, rankPrice, rowsOf, screens, show, singlePrice, spent, valueOf } from '../../../src/ui/binders/upgrades';
+import type { ForgeView, Form } from '../../../src/ui/binders/upgrades';
+import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
+import { BINDERS, bound } from '../../../src/ui/bound';
+import { freshRunUi } from '../../../src/ui/flow';
+import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
+import { words } from '../../../src/ui/words';
+
+const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
+const TEXT_SIZES = ['', '_t125', '_t150'] as const;
+const FOLDER = new URL('../../../src/ui/layouts/upgrades/', import.meta.url);
+const FILES = readdirSync(FOLDER).filter((f) => f.endsWith('.json'));
+const NAME = new RegExp(`^(.+)_(${FAMILIES.join('|')})(${TEXT_SIZES.filter((s) => s !== '').join('|')})?\\.json$`);
+const MOMENTS = [...new Set(FILES.map((f) => NAME.exec(f)![1]!))];
+const layout = (file: string): LayoutFile => JSON.parse(readFileSync(new URL(file, FOLDER), 'utf8')) as LayoutFile;
+const every = (): { name: string; moment: string; file: LayoutFile }[] => FILES.map((name) => ({ name, moment: NAME.exec(name)![1]!, file: layout(name) }));
+const filesOf = (moment: string): { name: string; file: LayoutFile }[] => every().filter((f) => f.moment === moment);
+const said = (el: LayoutElement | null): string => (el === null ? '' : el.text_key !== undefined ? words(el.text_key, el.vars) : el.text ?? '');
+const plain = (text: string): number => Number(text.replace(/,/g, ''));
+const KEY = 'menu.upgrades.';
+const filled = (row: LayoutElement): number => [...each(kids(row))].filter((p) => p.part === 'pips' && p.state?.includes('filled') === true).length;
+
+/** The account a composed file shows, read off the file itself. */
+function viewOn(elements: LayoutElement[]): ForgeView {
+  const rows = rowsOf(elements);
+  const ranks: Record<string, number> = {};
+  for (const { row, id } of rows) if (isKind(id)) ranks[id] = filled(row);
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    ranks,
+    singles: rows.filter(({ row, id }) => isSingle(id) && endCell(row)?.text_key === `${KEY}owned`).map((r) => r.id),
+    selected: rows.find((r) => r.row.state === 'selected')!.id,
+  };
+}
+const shown = (file: LayoutFile, view: ForgeView): LayoutElement[] => { const elements = structuredClone(file.elements); show(elements, view); return elements; };
+/** A tree without the composer's own measures and the app's ring: what is left is what a binder says. */
+const BOXES = new Set(['box', 'scroll', 'content_h', 'size', 'focus']);
+const sayings = (elements: LayoutElement[]): unknown => JSON.parse(JSON.stringify(elements, (k, v: unknown) => (BOXES.has(k) ? undefined : v)));
+
+describe('the binder of Upgrades', () => {
+  it('is found by its file; the kinds, the singles and the prices are the plan\'s own', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    const table = planTable('BALANCE').tables.find((t) => t.header.includes('Base price'))!;
+    const prices = table.header.findIndex((h) => h.startsWith('Rank 1'));
+    const all = table.header.findIndex((h) => h.startsWith('All'));
+    const weights = pricePerRankWeights();
+    expect(weights.length).toBe(rankCap());
+    expect(KINDS.length).toBeGreaterThan([].length);
+    let whole = 0;
+    for (const kind of KINDS) {
+      const row = table.rows.find((r) => r[0]!.includes(`\`${kind.id}\``))!;
+      expect(settingNumber(kind.id as SettingName)).toBeGreaterThan(0);
+      expect(weights.map((_, i) => rankPrice(kind.id, i + 1))).toEqual(row[prices]!.split('/').map(plain));
+      const full: ForgeView = { gold: null, ranks: { [kind.id]: rankCap() }, singles: [], selected: kind.id };
+      expect(spent(full)).toBe(plain(row[all]!));
+      expect(priceOf(full, kind.id)).toBeNull();
+      whole += spent(full);
+    }
+    // The table's last row is the price of all the ranks of all the kinds.
+    expect(whole).toBe(plain(table.rows.find((r) => !r[0]!.includes('`'))![all]!));
+    expect(SINGLES.length).toBeGreaterThan([].length);
+    for (const id of SINGLES) expect(singlePrice(id)).toBe(settingNumber(id as SettingName));
+    expect(spent({ gold: null, ranks: {}, singles: SINGLES, selected: SINGLES[0]! })).toBe(SINGLES.reduce((sum, id) => sum + singlePrice(id), 0));
+  });
+
+  it('every composed file shows the kinds and the singles in the plan\'s order, each by its own words', () => {
+    for (const { file } of every()) {
+      expect(rowsOf(file.elements).map((r) => r.id)).toEqual([...KINDS.map((k) => k.id), ...SINGLES]);
+    }
+  });
+
+  it('every composed moment is what the binder shows of the account read off its own file', () => {
+    for (const { name, moment, file } of every()) {
+      const view = viewOn(file.elements);
+      const elements = shown(file, view);
+      expect(elements, name).toEqual(file.elements);
+      // The file's own figures are the data's: the price on each row, the detail's values, the price on BUY.
+      for (const { row, id } of rowsOf(elements)) {
+        const price = priceOf(view, id);
+        expect(said(endCell(row)), `${name} ${id}`).toBe(price !== null ? count(price) : isKind(id) ? words(`${KEY}rank_count`, { rank: rankCap() }) : words(`${KEY}owned`));
+      }
+      expect(MOMENT[formOf(view)], name).toBe(MOMENT[formOf(viewOn(layout(name.replace(moment, momentOf(view))).elements))]);
+    }
+  });
+
+  it('the moment of each form of the detail card shows that form: a rank the wallet pays, one it cannot, a maxed kind, a single', () => {
+    for (const form of Object.keys(MOMENT) as Form[]) {
+      for (const { name, file } of filesOf(MOMENT[form])) {
+        const view = viewOn(file.elements);
+        expect(formOf(view), name).toBe(form);
+        expect(momentOf(view)).toBe(MOMENT[form]);
+        const buy = find(file.elements, (el) => el.role === 'primary')!;
+        const price = priceOf(view, view.selected);
+        expect(buy.state === undefined, name).toBe(form === 'buy');
+        const why = named(file.elements, 'why BUY is dead');
+        if (form === 'buy') expect(why).toBeNull();
+        else if (form === 'maxed') expect(said(why)).toBe(words(`${KEY}maxed`));
+        else expect(said(why)).toBe(words(`${KEY}short`, { amount: count(price! - view.gold!) }));
+      }
+    }
+  });
+
+  it('an account shown on another moment\'s file of its form says what that account\'s own moment says', () => {
+    const pairs: [string, string][] = [];
+    for (const a of MOMENTS) for (const b of MOMENTS) if (a !== b) pairs.push([a, b]);
+    let held = 0;
+    for (const [a, b] of pairs) {
+      for (const from of filesOf(a)) {
+        const toName = from.name.replace(a, b);
+        if (!FILES.includes(toName)) continue;
+        const to = layout(toName);
+        const view = viewOn(to.elements);
+        const names = (els: LayoutElement[]): string[] => [...each(els)].map((el) => el.name.replace(/ (price|count|state)$/, ''));
+        // Only where the two files hold the same pieces: the binder says words, it adds no piece.
+        if (JSON.stringify(names(from.file.elements)) !== JSON.stringify(names(to.elements))) continue;
+        expect(sayings(shown(from.file, view)), `${from.name} as ${toName}`).toEqual(sayings(to.elements));
+        held++;
+      }
+    }
+    expect(held).toBeGreaterThan(MOMENTS.length);
+  });
+
+  it('any account on any file: the rows, the wallet and REFUND are the account\'s, whatever the file\'s form', () => {
+    const cap = rankCap();
+    const accounts: ForgeView[] = [
+      newSaveView(),
+      { gold: 0, ranks: {}, singles: [], selected: SINGLES[0]! },
+      { gold: singlePrice(SINGLES[0]!), ranks: Object.fromEntries(KINDS.map((k, i) => [k.id, i % (cap + 1)])), singles: [SINGLES[SINGLES.length - 1]!], selected: SINGLES[0]! },
+      { gold: rankPrice(KINDS[0]!.id, cap) - 1, ranks: Object.fromEntries(KINDS.map((k) => [k.id, cap - 1])), singles: [...SINGLES], selected: KINDS[0]!.id },
+      { gold: 0, ranks: Object.fromEntries(KINDS.map((k) => [k.id, cap])), singles: [...SINGLES], selected: KINDS[KINDS.length - 1]!.id },
+    ];
+    for (const { name, file } of every()) {
+      for (const view of accounts) {
+        const elements = shown(file, view);
+        expect(said(named(elements, 'wallet'))).toBe(view.gold === null ? NO_VALUE : count(view.gold));
+        const rows = rowsOf(elements);
+        for (const { row, id } of rows) {
+          const price = priceOf(view, id);
+          if (isKind(id)) expect(filled(row), `${name} ${id}`).toBe(view.ranks[id] ?? 0);
+          expect(said(endCell(row))).toBe(price !== null ? count(price) : isKind(id) ? words(`${KEY}rank_count`, { rank: cap }) : words(`${KEY}owned`));
+          expect(row.state === 'selected').toBe(id === view.selected);
+        }
+        expect(said(named(elements, 'detail name'))).toBe(words(`${KEY}${view.selected}`));
+        const refund = find(elements, (el) => el.text_key === `${KEY}refund`)!;
+        expect(refund.state === undefined).toBe(spent(view) > 0);
+        const buy = find(elements, (el) => el.role === 'primary')!;
+        const price = priceOf(view, view.selected);
+        expect(buy.state === undefined, name).toBe(price !== null && view.gold !== null && view.gold >= price);
+        // Shown twice, the same.
+        const again = structuredClone(elements);
+        show(again, view);
+        expect(again).toEqual(elements);
+      }
+    }
+  });
+
+  it('the detail of a kind says its rank and what it gives now and next by the kind\'s own words', () => {
+    for (const { name, file } of filesOf(MOMENT.buy)) {
+      for (const kind of KINDS) {
+        for (let rank = 0; rank < rankCap(); rank++) {
+          const price = rankPrice(kind.id, rank + 1);
+          const elements = shown(file, { gold: price, ranks: { [kind.id]: rank }, singles: [], selected: kind.id });
+          const lines = [...each(elements)].map(said);
+          expect(lines, name).toContain(words(`${KEY}rank`, { rank }));
+          for (const r of [rank, rank + 1]) { const v = valueOf(kind.id, r); expect(lines).toContain(words(v.key, v.vars)); }
+          expect(lines).toContain(words('menu.store.price', { price: count(price) }));
+          expect(find(elements, (el) => el.role === 'primary')!.state).toBeUndefined();
+        }
+      }
+    }
+  });
+
+  it('leaves the file untouched, and a screen opened from outside as its file stands', () => {
+    const file = layout(FILES[0]!);
+    const before = JSON.stringify(file);
+    expect(bound('upgrades', file, null, freshRunUi(), true)).not.toBe(file);
+    expect(JSON.stringify(file)).toBe(before);
+    expect(bound('upgrades', file, null, freshRunUi(), false)).toBe(file);
+  });
+});
