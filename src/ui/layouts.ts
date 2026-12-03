@@ -1,0 +1,88 @@
+/// <reference types="vite/client" />
+// The layouts of the screens: the copies under src/ui/layouts/ (carried by src/ui/carry-layouts.mjs from the
+// composed layouts, byte for byte), loaded when a screen first shows. One file per screen moment, family
+// and text size. The page asks for each by a relative path of the build.
+import type { Family } from './window-rule';
+import { textScales } from './window-rule';
+
+export interface LayoutElement {
+  name: string;
+  box?: number[];
+  role?: string;
+  part?: string;
+  state?: string;
+  kind?: string;
+  fill?: string;
+  shape?: string;
+  radius?: number;
+  stroke?: string;
+  stroke_w?: number;
+  picture?: string;
+  dim?: boolean | string;
+  bleed?: boolean;
+  /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */
+  clip?: boolean | string;
+  pin?: string;
+  opacity?: number;
+  text_key?: string;
+  vars?: Record<string, string | number>;
+  text?: string;
+  name_id?: string;
+  style?: string;
+  size?: number;
+  align?: string;
+  valign?: string;
+  lines?: number;
+  line_height?: number;
+  icon?: string;
+  icon_h?: number;
+  amount?: number;
+  children?: LayoutElement[];
+  /** Set by a screen's binder, never by a file: leave the element and its children out. */
+  hidden?: boolean;
+  /** Set by a screen's binder: the control takes no press. */
+  off?: boolean;
+  /** Set by a screen's binder: the control's id, where the binder knows better than the file's name. */
+  control?: string;
+}
+
+export interface LayoutFile {
+  screen: string;
+  screen_id: string;
+  shape: Family;
+  text_scale: number;
+  over_field?: boolean;
+  elements: LayoutElement[];
+}
+
+const files = import.meta.glob<LayoutFile>('./layouts/*/*.json', { import: 'default' });
+const PCT = 100; // per cent: a unit, not a number of the game
+const cache = new Map<string, LayoutFile>();
+
+export function layoutPath(id: string, moment: string, family: Family, textPct: number): string {
+  const base = textScales()[0]! * PCT;
+  return `./layouts/${id}/${moment}_${family}${textPct === base ? '' : `_t${textPct}`}.json`;
+}
+
+export const hasLayout = (id: string, moment: string, family: Family, textPct: number): boolean => layoutPath(id, moment, family, textPct) in files;
+
+/** Every screen moment that has a layout, as "id/moment". */
+export function layoutMoments(family: Family = 'computer'): string[] {
+  const tail = `_${family}.json`;
+  return Object.keys(files).filter((p) => p.endsWith(tail)).map((p) => p.slice('./layouts/'.length, -tail.length)).sort();
+}
+
+export function loadedLayout(id: string, moment: string, family: Family, textPct: number): LayoutFile | null {
+  return cache.get(layoutPath(id, moment, family, textPct)) ?? null;
+}
+
+export async function loadLayout(id: string, moment: string, family: Family, textPct: number): Promise<LayoutFile> {
+  const path = layoutPath(id, moment, family, textPct);
+  const held = cache.get(path);
+  if (held) return held;
+  const load = files[path];
+  if (!load) throw new Error(`There is no layout "${id}/${moment}" for ${family} at text size ${textPct}%. Add it to src/ui/layouts/CARRY.json and run node src/ui/carry-layouts.mjs.`);
+  const file = await load();
+  cache.set(path, file);
+  return file;
+}
