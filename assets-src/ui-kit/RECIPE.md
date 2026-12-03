@@ -10,6 +10,8 @@ Since KIT 3: five pictures were generated in all (`icon.guide_arrow` 1 take, `ic
 
 Since KIT 4: kept 2. Take 2 of `icon.close` is kept, laid smaller, by the lead's word of Dec 3, 2026, 6:36 AM MT; its piece is `pieces/icon.close.png`. The kit lacks no name the three screens ask. No take was made after 6:14 AM MT, and by the lead's word none of the close icon is made more.
 
+Since KIT 5 (Dec 3, 2026, by the lead's mail of 8:09 AM MT): the kit's screens are five, the three of the order and the run's two ends, Victory and Defeat. Nine parts more, seven files more under `original/` (the last seven rows of the table of Where the pictures come from), none lacking, no take made: 5 made and 2 kept as before. Why, and the words measured against the rule: Victory and Defeat (KIT 5), at the end.
+
 The parts are the approved kit's (`UI17-1`, Interface kit with the crimson wax seal) as the planning record cut them: `references/kit/parts/`, 49 files at KIT 1 and 50 since the kit's skull was bound (Takes, below), each copied here byte for byte under `original/` by its own name, so that the script and its tests need nothing that a clone leaves out (`references/drafts/` and `research/` are not checked out).
 
 - `kit.json`: written by `node pipeline/art/ui_kit.mjs --take`, never by hand. For every name the HUD, the Level up screen and the chest opening ask (`src/ui/layouts/hud`, `level_up`, `chest`), the row of that name in the slicing record `research/round7/compose/parts/parts.json` as it stands, the rows it leans on (the states of a row of states, the piece a copy in another ink is made of, the floor of a hollow frame), the file's place in the planning record (`source`), its copy here (`original`) and its sha256. The record's own sha256 is in `record`.
@@ -82,6 +84,13 @@ MEASURED on the 49 files: none carries content credentials. The 38 PNG files hol
 | `well.art` | `original/redraw/well.art.normal.png` | `references/kit/parts/redraw/well.art.normal.png` | `686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d` | 564 x 540 | not judged | well.art.normal.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 | `section.strip.iron` | `original/section.strip.iron.webp` | `references/kit/parts/section.strip.iron.webp` | `fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713` | 2078 x 214 | not judged | section.strip.iron.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
 | `slot` | `original/slot.slot.webp` | `references/kit/parts/slot.slot.webp` | `761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d` | 414 x 414 | passed | slot.slot.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `plate.stat` and `box.block` | `original/plate.stat.plate.webp` | `references/kit/parts/plate.stat.plate.webp` | `86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba` | 2078 x 229 | passed | plate.stat.plate.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `button.iron` | `original/redraw/button.iron.normal.png` | `references/kit/parts/redraw/button.iron.normal.png` | `9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef` | 1500 x 156 | not judged | button.iron.normal.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `icon.stat.hourglass` | `original/redraw/icon.hourglass.png` | `references/kit/parts/redraw/icon.hourglass.png` | `f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3` | 90 x 113 | not judged | icon.hourglass.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `icon.stat.level` | `original/redraw/icon.level_star.png` | `references/kit/parts/redraw/icon.level_star.png` | `11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9` | 87 x 102 | not judged | icon.level_star.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `pennant.victory` | `original/redraw/pennant.victory.pennant.png` | `references/kit/parts/redraw/pennant.victory.pennant.png` | `f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2` | 780 x 197 | not judged | pennant.victory.pennant.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
+| `plate.row` | `original/redraw/plate.row.normal_t3.webp` | `references/kit/parts/redraw/plate.row.normal_t3.webp` | `bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef` | 2040 x 478 | fault: cap join: read by eye, not by dE | plate.row.normal_t3.webp: no content credentials (a WebP in which the bytes `caBX`, `C2PA` or `c2pa` do not stand; a cut of the planning record, not a tool's file of this build) |
+| `section.strip.gold` | `original/redraw/section.strip.gold.strip.png` | `references/kit/parts/redraw/section.strip.gold.strip.png` | `4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207` | 864 x 108 | not judged | section.strip.gold.strip.png: no content credentials (a PNG with no `caBX` chunk; a cut of the planning record, not a tool's file of this build) |
 
 ## The face
 
@@ -194,3 +203,79 @@ What a fresh eye would fault at the game's size (the sheet `proof/Dusk Knight - 
 
 The kit test holds the piece without Python (`tests/world/kit/ui_kit.test.ts`): a square of the kit's icon size, the X in its middle with a clear margin, the run through its crossing the banish's to a pixel, traced in the register and the pack to the take.
 
+### Victory and Defeat (KIT 5)
+
+The lead's mail (Dec 3, 2026, 8:09 AM MT), seen in main 7fcf9876's wide Victory still: "(1) the head plate over the gold's rows: a dark word on a dark plate (I can read OLD at most); (2) NEXT LEVEL: dark gold letters on the gold plate."
+
+(1) was the kit's. MEASURED: the register was cut for `hud`, `level_up` and `chest` alone, so the row `section.strip` held the state `iron` and no other. Victory's node `strip GOLD` (`src/ui/layouts/victory/victory_first_clear_computer.json`) asks `section.strip` in state `gold` with the style `button_on_gold`, whose ink is the dark `cut_in` (`src/data/ui/styles.json`). The painter fell to the row's default picture, the iron strip, and the word stood at 1.12 to 1 (MEASURED on the still through the door on 616775ec: ink #2e1b07, face #2d2620). The cure: `SCREENS` of `pipeline/art/ui_kit.mjs` holds `victory` and `defeat` too. The record holds every name they ask: nine parts more (`box.block`, `button.iron`, `icon.skull.large`, `icon.stat.hourglass`, `icon.stat.level`, `pennant.victory`, `plate.row`, `plate.stat`, `section.strip.gold`), 0 lacking, nothing generated. After: #2e1b07 on the gold strip's face #fc9f01, 7.91 to 1 by the layout and the kit's face; 7.67 to 1 MEASURED on the still (face #fb9b01 there).
+
+(2) is the binder's, not the kit's plate or ink. MEASURED on a ride of my own (`node tools/playproof.mjs --live --gate 1 --pairs wide-keyboard`, step 41303, tree 616775ec): the control is turned off there, and `src/ui/compose.ts` l.343 to 344 halves the alpha of an off control, plate and word alike: ink #5b350c on #8d5a11, 1.84 to 1, under the 3 of `contrast.disabled`. The same button live, through the door on the same tree: #2e1b07 on #f79406, 7.20 to 1.
+
+THE RULE (STATED): `game-plan/LEAD-RULINGS.md` l.394 (LR307), "Label contrast is the label's colour against the fill directly behind it ... On a composed screen these are read from the layout file, not from pixels"; the floors by name from `src/data/ui/rules.json` l.25 to 29 (`contrast`: normal, large, disabled), `large` from the family's `large_text` of the same file, `disabled` for a control in an off state (the compose tool's `research/round7/compose/SCHEMA.md` l.284).
+
+THE MEASURE: `node pipeline/art/ui_kit.contrast.mjs victory defeat` (its head says what is read). Every word of every moment, family and Text size of the two screens (72 layout files), one row a pair of treatment and ground. The ink is the one the binder paints today, a gradient's first solid stop (`src/ui/compose.ts` l.72); the stop nearest the ground is given beside it and judged by nobody. MEASURED, the script's last line: `ui kit contrast: 2008 words in sight (608 more out of sight in a list that scrolls), 2008 measured, 0 under their floor, 0 not measured; floors normal 4.5, large 3, disabled 3 (src/data/ui/rules.json)`.
+
+| Screen | The word's treatment and ink | The ground and its face | Ratio as painted | Least stop of a gradient | Floor | Words in sight |
+|---|---|---|---|---|---|---|
+| defeat | `cut_in` #2e1b07 (styles button_on_gold) | `button.gold` #f38906 | 6.58 to 1, PASS | the same | large 3 | 36 |
+| defeat | `cut_in` #2e1b07 (styles button_on_gold) | `section.strip.gold` #fc9f01 | 7.91 to 1, PASS | the same | large 3 | 34 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `pill.dark` #322a21 | 9.01 to 1, PASS | the same | large 3 | 9 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `box.block` #23201f | 10.34 to 1, PASS | the same | large 3 | 18 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `plate.stat` #23201f | 10.34 to 1, PASS | the same | normal 4.5 | 8 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | large 3 | 69 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 32 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `plate.stat` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 9 |
+| defeat | `dim` #d9d0bd (styles small_dim) | `panel.frame` #241f1c | 10.64 to 1, PASS | the same | normal 4.5 | 9 |
+| defeat | `gold_plain` #f6c95a (styles number_gold) | `pill.dark.riveted` #1c1510 | 11.53 to 1, PASS | the same | large 3 | 12 |
+| defeat | `gold` #ffeb9c (styles title) | `panel.frame` #241f1c | 13.68 to 1, PASS | 2.68 to 1 | large 3 | 36 |
+| defeat | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | large 3 | 72 |
+| defeat | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | large 3 | 162 |
+| defeat | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | large 3 | 168 |
+| defeat | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 61 |
+| defeat | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 27 |
+| defeat | `light` #f4ecd8 (styles small) | `floor.iron` #241f1c | 13.85 to 1, PASS | the same | large 3 | 9 |
+| defeat | `light` #f4ecd8 (styles small) | `floor.iron` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 27 |
+| defeat | `light` #f4ecd8 (styles small, number) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 42 |
+| defeat | `light` #f4ecd8 (styles small) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | large 3 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `box.block` #23201f | 14.71 to 1, PASS | 7.54 to 1 | large 3 | 32 |
+| defeat | `cream` #fbf4de (styles heading) | `plate.stat` #23201f | 14.71 to 1, PASS | 7.54 to 1 | normal 4.5 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `panel.frame` #241f1c | 14.83 to 1, PASS | 7.60 to 1 | large 3 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `panel.frame` #241f1c | 14.83 to 1, PASS | 7.60 to 1 | normal 4.5 | 6 |
+| defeat | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | large 3 | 18 |
+| defeat | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | normal 4.5 | 9 |
+| defeat | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | large 3 | 6 |
+| defeat | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | normal 4.5 | 6 |
+| defeat | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | large 3 | 6 |
+| defeat | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | normal 4.5 | 6 |
+| victory | `cut_in` #2e1b07 (styles button_on_gold) | `button.gold` #f38906 | 6.58 to 1, PASS | the same | large 3 | 36 |
+| victory | `cut_in` #2e1b07 (styles button_on_gold) | `section.strip.gold` #fc9f01 | 7.91 to 1, PASS | the same | large 3 | 36 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `pill.dark` #322a21 | 9.01 to 1, PASS | the same | large 3 | 9 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `box.block` #23201f | 10.34 to 1, PASS | the same | large 3 | 18 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `plate.stat` #23201f | 10.34 to 1, PASS | the same | normal 4.5 | 11 |
+| victory | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | large 3 | 71 |
+| victory | `dim` #d9d0bd (styles small_dim) | `box.block` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 57 |
+| victory | `dim` #d9d0bd (styles small_dim) | `plate.stat` #23201f | 10.56 to 1, PASS | the same | normal 4.5 | 30 |
+| victory | `dim` #d9d0bd (styles small_dim) | `panel.frame` #241f1c | 10.64 to 1, PASS | the same | normal 4.5 | 3 |
+| victory | `gold_plain` #f6c95a (styles number_gold) | `pill.dark.riveted` #1c1510 | 11.53 to 1, PASS | the same | large 3 | 19 |
+| victory | `gold` #ffeb9c (styles title) | `panel.frame` #241f1c | 13.68 to 1, PASS | 2.68 to 1 | large 3 | 36 |
+| victory | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | large 3 | 81 |
+| victory | `cream` #fbf4de (styles button_on_iron) | `button.iron` #282622 | 13.73 to 1, PASS | 7.04 to 1 | normal 4.5 | 27 |
+| victory | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | large 3 | 162 |
+| victory | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | large 3 | 236 |
+| victory | `light` #f4ecd8 (styles small_bold, number) | `plate.stat` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 73 |
+| victory | `light` #f4ecd8 (styles small, number) | `box.block` #23201f | 13.74 to 1, PASS | the same | normal 4.5 | 34 |
+| victory | `light` #f4ecd8 (styles small, number) | `panel.frame` #241f1c | 13.85 to 1, PASS | the same | normal 4.5 | 68 |
+| victory | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | large 3 | 18 |
+| victory | `cream` #fbf4de (styles heading) | `section.pill` #1f1e1d | 15.14 to 1, PASS | 7.75 to 1 | normal 4.5 | 12 |
+| victory | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | large 3 | 6 |
+| victory | `gold` #ffeb9c (styles item_name) | `plate.row` #171311 | 15.48 to 1, PASS | 3.03 to 1 | normal 4.5 | 6 |
+| victory | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | large 3 | 6 |
+| victory | `light` #f4ecd8 (styles small) | `plate.row` #171311 | 15.68 to 1, PASS | the same | normal 4.5 | 6 |
+
+PICK (`game-plan/LEAD-RULINGS.md` l.394 names the label's colour and the fill behind it, and no way to read a face from a picture): a plate's face is the median of its opaque pixels between its caps in the middle half of its height; a frame's is its `floor_fill`, its floor's picture or its own middle; a piece's its middle half both ways. PICK (the same line names no ink for a gradient): the first solid stop, the one painted today.
+
+What the measure does not see, and what a fresh eye faults in the stills (kinds of `kit/FAULTS.md`; no number given): the G of GOLD lies under the strip's left rivet in every window, since the binder does not read the node's `pad` (the binder's; passed to the lead); the damage rows' art wells are empty squares (the binder's stand-ins, no part of the kit); `plate.row` carries the record's own fault (its row of the table above).
+
+The sheets: `proof/Dusk Knight - kit words, Victory in the wide window, before, in the run and after KIT 5 - 5856x1158.png` and `proof/Dusk Knight - kit words, Defeat in the wide window and Victory on the upright phone after KIT 5 - 3171x2634.png`, made by `proof_words.py` from the stills of `tests/world/kit/stills.mjs` and of the ride.
+
+MEASURED on the seven new files: none carries content credentials (five PNG with no `caBX` chunk; in the two WebP the bytes `caBX`, `C2PA` and `c2pa` do not stand). The kit's files under `original/`, the folder `takes/` apart, are 58 now and were 51 (MEASURED, `git ls-files` and `find`).

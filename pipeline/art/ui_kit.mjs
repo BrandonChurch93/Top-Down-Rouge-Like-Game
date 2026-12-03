@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // The interface kit's path from the approved kit (`UI17-1`) to the files the screens load.
 //
-//   node pipeline/art/ui_kit.mjs             the parts the three screens name, out of assets-src/ui-kit/
+//   node pipeline/art/ui_kit.mjs             the parts the kit's screens name, out of assets-src/ui-kit/
 //                                            into public/assets/ui/ with one index, kit/register.json
 //   node pipeline/art/ui_kit.mjs --check     writes nothing; exit 0 only when what lies in public/assets/ui/
 //                                            is whole and was made from the sources as they are now
@@ -10,8 +10,9 @@
 //        [--rev origin/main]                 record: the slicing record and the kit's own files, read from git
 //                                            one file at a time (references/ and research/ are never checked out)
 //
-// WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the three
-// screens under src/ui/layouts/ (hud, level_up, chest: the first run's HUD, Level up and chest opening).
+// WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the kit's
+// screens under src/ui/layouts/ (SCREENS: hud, level_up, chest, the first run's HUD, Level up and chest opening;
+// victory and defeat, the run's two ends, since KIT 5).
 // The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
 // "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
 // colour is worked out or typed here: each is the record's own number, and the size is checked against the
@@ -35,8 +36,13 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The three screens of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening). */
-export const SCREENS = ['hud', 'level_up', 'chest'];
+/**
+ * The kit's screens. The three of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening),
+ * and the run's two ends, Victory and Defeat (the lead's mail of 8:09 AM MT, Dec 3, 2026: Victory's head plate asked
+ * `section.strip` in state `gold`, which a register cut for the three screens did not hold, so its dark word lay on
+ * the iron strip. Defeat asks the same parts and the same state).
+ */
+export const SCREENS = ['hud', 'level_up', 'chest', 'victory', 'defeat'];
 export const LAYOUTS = 'src/ui/layouts';
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
@@ -111,7 +117,7 @@ export function faceOf(bytes) {
 }
 
 /**
- * What the three screens name: every `part` with the states it is asked in, and every `icon`, with the
+ * What the kit's screens name: every `part` with the states it is asked in, and every `icon`, with the
  * screens that ask it. Every family and Text size of every moment is read.
  * @returns {Map<string, { name: string, what: 'part' | 'icon', states: string[], screens: string[] }>}
  */
@@ -377,7 +383,7 @@ export function build(root = ROOT) {
   for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; }
   const register = {
     version: VERSION,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen and the chest opening: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
     record: kit.record,
     screens: kit.screens,
     originals: sorted(originals),
