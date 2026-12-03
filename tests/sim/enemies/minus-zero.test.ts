@@ -44,7 +44,7 @@ describe('no minus zero in the bodies', () => {
     const walker = bodies.find((b) => b.form === 'regular')!;
     for (const [x, y] of WAYS) bed.put(walker.body, 'regular', { x: rider.x + x * FAR, y: rider.y + y * FAR });
     const pull = 0 - settingNumber('control_push_cap_L');
-    enemies.push(bed.state, bed.ctx, { x: rider.x, y: rider.y }, FAR + FAR, pull);
+    enemies.push!(bed.state, bed.ctx, { x: rider.x, y: rider.y }, FAR + FAR, pull);
     expect(bed.state.enemies.every((e) => (e.status as { push?: unknown }).push !== undefined)).toBe(true);
     expect(minusZeros(bed.state.enemies, 'enemies')).toEqual([]);
     bed.step();
