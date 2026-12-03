@@ -12,8 +12,8 @@
       "name": "crate",
       "file": "crate.png",
       "anchor": [
-        262.29,
-        419.83
+        258.1,
+        415.64
       ],
       "from": "original/prop_crate_t1.png"
     },
@@ -21,10 +21,64 @@
       "name": "food_barrel",
       "file": "food_barrel.png",
       "anchor": [
-        262.51,
-        612.38
+        258.17,
+        608.04
       ],
       "from": "original/prop_food_barrel_t1.png"
+    },
+    {
+      "name": "gem_tier0",
+      "file": "gem_tier0.png",
+      "anchor": [
+        54.0,
+        173.0
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "gem_tier1",
+      "file": "gem_tier1.png",
+      "anchor": [
+        108.0,
+        203.0
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "gem_tier2",
+      "file": "gem_tier2.png",
+      "anchor": [
+        121.0,
+        248.0
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "coin",
+      "file": "coin.png",
+      "anchor": [
+        72.5,
+        79.0
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "pouch",
+      "file": "pouch.png",
+      "anchor": [
+        83.5,
+        167.9
+      ],
+      "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "purse",
+      "file": "purse.png",
+      "anchor": [
+        127.0,
+        219.75
+      ],
+      "from": "original/loot_sheet_t1.png"
     }
   ],
   "looks": [
@@ -47,6 +101,66 @@
           "food_barrel"
         ]
       }
+    },
+    {
+      "kind": "gem",
+      "look": "tier0",
+      "form": "*",
+      "sets": {
+        "still": [
+          "gem_tier0"
+        ]
+      }
+    },
+    {
+      "kind": "gem",
+      "look": "tier1",
+      "form": "*",
+      "sets": {
+        "still": [
+          "gem_tier1"
+        ]
+      }
+    },
+    {
+      "kind": "gem",
+      "look": "tier2",
+      "form": "*",
+      "sets": {
+        "still": [
+          "gem_tier2"
+        ]
+      }
+    },
+    {
+      "kind": "coin",
+      "look": "coin",
+      "form": "*",
+      "sets": {
+        "still": [
+          "coin"
+        ]
+      }
+    },
+    {
+      "kind": "coin",
+      "look": "pouch",
+      "form": "*",
+      "sets": {
+        "still": [
+          "pouch"
+        ]
+      }
+    },
+    {
+      "kind": "coin",
+      "look": "purse",
+      "form": "*",
+      "sets": {
+        "still": [
+          "purse"
+        ]
+      }
     }
   ],
   "made_by": "assets-src/props-la1/make.py",
@@ -57,8 +171,8 @@
       "body_px_in_the_original": 733,
       "scaled_by": 0.698499,
       "px": [
-        604,
-        511
+        516,
+        495
       ]
     },
     "food_barrel": {
@@ -67,9 +181,120 @@
       "body_px_in_the_original": 708,
       "scaled_by": 0.723164,
       "px": [
-        586,
-        711
+        516,
+        687
       ]
+    },
+    "gem_tier0": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        209,
+        122,
+        349,
+        400
+      ],
+      "scaled_by": 0.502289,
+      "px": [
+        108,
+        178
+      ],
+      "longest_side_L": 0.3,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0,
+      "edge_px_of_this_file": 14.479
+    },
+    "gem_tier1": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        611,
+        104,
+        931,
+        412
+      ],
+      "scaled_by": 0.552727,
+      "px": [
+        215,
+        209
+      ],
+      "longest_side_L": 0.38,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0,
+      "edge_px_of_this_file": 14.479
+    },
+    "gem_tier2": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        1124,
+        105,
+        1412,
+        409
+      ],
+      "scaled_by": 0.704306,
+      "px": [
+        242,
+        254
+      ],
+      "longest_side_L": 0.46,
+      "danger_window_pct_before": 0.197,
+      "danger_window_pct_after": 0.0,
+      "edge_px_of_this_file": 14.479
+    },
+    "coin": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        144,
+        648,
+        399,
+        850
+      ],
+      "scaled_by": 0.547594,
+      "px": [
+        144,
+        115
+      ],
+      "longest_side_L": 0.3,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "pouch": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        627,
+        580,
+        903,
+        912
+      ],
+      "scaled_by": 0.588828,
+      "px": [
+        167,
+        200
+      ],
+      "longest_side_L": 0.42,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "purse": {
+      "original": "original/loot_sheet_t1.png",
+      "original_sha256": "d9a4725248b96579a5de5eaf28ac1336b025b42d607c3a7f5c4b3478bb4ed87f",
+      "box_in_the_original": [
+        1078,
+        540,
+        1472,
+        945
+      ],
+      "scaled_by": 0.632099,
+      "px": [
+        254,
+        261
+      ],
+      "longest_side_L": 0.55,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
     }
   }
 }

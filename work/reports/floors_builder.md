@@ -2,11 +2,41 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:05 AM MT, Dec 3: LOOT (the gems and the gold of land 1), the props' shadow and size mended; holds main d8ad8b5b
+
+By the lead's orders of 2:38 AM MT (gems and coins first, each to a reference first beside SC1; with that rev the props' shadow and size) and of 2:53 AM MT (merge origin/main d8ad8b5b).
+
+What the rev holds:
+
+- The merge of origin/main d8ad8b5b (batch 1), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Loot LA1 gems and gold - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in SC1, LA1 and the working sheet PA3; take 1 of 1).
+- The sheet: `assets-src/props-la1/original/loot_sheet_t1.png` (generated; `gpt_image_2_6_flare`; passed in the reference and SC1; take 1 of 1), the tool's file untouched. `assets-src/props-la1/make.py` cuts it by its alpha into six frames: `gem_tier0`, `gem_tier1`, `gem_tier2`, `coin`, `pouch`, `purse`; `part.json` gives the scene's kinds `gem` (looks tier0, tier1, tier2) and `coin` (looks coin, pouch, purse) their frames, each with its `from`.
+- By script, each by a line of the plan: the gem's dark edge (`gem_edge_px`, `gem_edge_rgb` by name; game-plan/BALANCE.md l.352); the danger window's remedy by code (game-plan/GAME-PLAN-settings.md l.121, l.123): the red gem 0.197% of its pixels inside the window before, 0.0% after (MEASURED by make.py; 0.176% on the tool's file by research/round6/tools/danger_check.py); the props' painted shadow cut away.
+- The painter of the things, `src/world/floors/things.ts` (named by `paintFloors()`, no new call for Q1): under every prop, gem and kind of gold the plan's contact shadow (game-plan/BALANCE-feel.md l.216: `#101112`, 0.75 by 0.24 L, 35%, feathered by 0.052 L), scaled to the thing, laid as two discs; a gem hangs and sways by the scene's clock (`sink.now`), no wall clock, no random number; the painter reads the state and changes nothing in it (tested).
+- Proofs (JPEG of quality 92) in `assets-src/props-la1/proof/`: the loot sheet (4024 x 1358) and the props' sheet made again (2285 x 1228).
+
+The lead's two points on the props:
+
+- The shadow. Lines read: game-plan/BALANCE-feel.md l.216 (the contact shadow, centred on the body's ground pivot; "for grounding"), kit/03-METHOD.md l.131 ("a coded shadow") and l.152 (one light pass over the field, coded shadows). So no thing of mine carries a painted shadow any more.
+- The size. Lines read: game-plan/BALANCE-feel.md l.305 and l.316 (the small solid: `prop_small_radius_L` = 0.55, diameter 1.10 L): that is the round on the ground, and the painted body's width is made to it. No line of the plan gives a prop's height. MEASURED on the made files: the crate stands 1.06 L tall, the barrel with its food 1.48 L. MEASURED by ruler on SC1 (148 pixels a L by its knight): its chest is 77 pixels wide and 67 tall, 0.52 by 0.45 L. So my crate is about twice as wide as SC1's chest; the plan's round, not the picture, sets that. SC1's chest is a chest (the scene gives a chest the size `pickup_collect_radius_L`), not a breakable prop; SC1 shows no crate and no barrel.
+
+MEASURED on this tree: npm test 225 files, 3,058 passed, 0 failed, 33 skipped; tsc 0; build exit 0 (dist 702 files); `npx vitest run tests/world/floors` 2 files, 23 passed; `python3 assets-src/props-la1/make.py --check` ok (10 files). The marks tool of origin/agent/gate 16a06c64 run on 21663cb0 (this rev less this line of the report): PASS, 29 pictures read, 22 named by a row of ASSETS.md, 29 with a block, 0 with none; my two new files read `gpt-image-2.6-flare`.
+
+Takes (made, kept): loot reference 1, 1; loot sheet 1, 1 (both `gpt_image_2_6_flare`). Standing: floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use; props reference 1, 1; crate 1, 1; barrel 1, 1.
+
+PICKS: 4 kinds, in `assets-src/props-la1/make.py` (`LOOT`: the sizes 0.30, 0.38, 0.46 L of the gems and 0.30, 0.42, 0.55 L of the gold; the ground pivots) and `src/world/floors/look.ts` (`SHADOW_WIDE`, `SHADOW_STEPS`, `HOVER`); the shapes of the tiers (shard, cluster, octahedron) by the working sheet PA3. Each is marked with the line it leans on; the recipe lists them.
+
+What a fresh eye would fault (no number): cleaner, glossier and more like icons than SC1's small worn things; the plan's dark edge is heavy on a gem of 24 to 29 pixels; the coded shadow is two hard-edged steps and faint; the red gem is orange-red; the look `coin` is a stack of four coins; SC1 shows a large purple gem where the plan's third tier is red (game-plan/BALANCE.md l.351).
+
+NOT DONE: the chest (elite, boss, war); the four pickups (food, horn, keg, phial); the three solids; the props' break frames; a soft-edged shadow frame in place of the two discs; the things seen in a real run (waits for Q1's WORLD); the floor's third pass (base tile alone, the wear as paths, the slabs), the frame time at the upright phone's window with one layer and with two, and the outline measure on painted bodies alone: all ordered at 2:37 AM MT, after the chest.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## 2:37 AM MT, Dec 3: SEAM 2 merged (origin/agent/scene 1af14e7a), the sink's own word of quality
 
 - Merged 1af14e7a (holds d3960359), no conflict. `WorldSink.quality` is now a field of the contract (src/contracts/world.ts l.146), so `paintGround` (src/world/floors/index.ts) reads `sink.quality` with no cast, and else the setting's word as before. The line further down, "`sink.quality` is not in the contract yet", is answered by this: the word is the scene's sink's (F), set by G's `setQuality`; no line of ASKS is owed for it (the mapper's pick of 2:41 AM MT, mine too).
 - FLOOR 2 and PROPS were mailed to the lead on d69d1144 at 2:38 and 2:40 AM MT, each with its sheets.
-SEAM2_RUN
+- MEASURED on this tree (the merge 77b4cf1c and the one line of index.ts): npm test 199 files, 2,714 passed, 0 failed, 34 skipped; tsc 0; build exit 0 (dist 698 files).
 
 ## 2:36 AM MT, Dec 3: FLOOR 2 (the second pass, by the lead's fresh eye of 2:08 AM MT) and PROPS
 
