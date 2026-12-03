@@ -335,6 +335,9 @@ describe('contract 3: the things on the field', () => {
     for (const form of ['giant', 'boss', 'part'] as const) {
       const fx = weaponFixture('iron_snares', r.rank, r.form);
       const hard = field(fx, form);
+      // A boss's part (B15): the fixture's stub gives a giant and a boss to the boss module and leaves a
+      // part the enemies'; contract 3A3 made an enemies' part a body of its own kind (the test below).
+      for (const e of hard) e.owner = 'boss';
       const seen = watch(fx, span(fx));
       expect(seen.fired.some((b) => b.beat === 'snap')).toBe(true);
       expect(seen.laid.filter((l) => l.status === 'root')).toEqual([]);
@@ -347,6 +350,39 @@ describe('contract 3: the things on the field', () => {
     const seen = watch(fx, span(fx));
     expect(seen.laid.some((l) => l.status === 'root')).toBe(true);
     expect(seen.shown.some((s) => [...s.values()].some((list) => list.includes('root')))).toBe(true);
+  });
+
+  it('contract 3A3: a part of the enemies is hit like the elite that holds it: the same hits, statuses and pushes as on an elite, a root where a boss\'s part takes the slow', () => {
+    for (const id of ['iron_snares', 'frost_horn', 'thunder_bell'] as const) {
+      const r = checkRows(id)[0]!;
+      const ride = (form: 'elite' | 'part', owner: Enemy['owner']) => {
+        const fx = weaponFixture(id, r.rank, r.form);
+        const bodies = field(fx, form);
+        for (const e of bodies) e.owner = owner;
+        const pushes: unknown[] = [];
+        const seen = watch(fx, span(fx), () => {
+          // The body's owner applies a push and clears it; here it is read and cleared before each tick.
+          for (const e of bodies) if (e.status.push) pushes.push([fx.state.clock.tick, e.id, JSON.stringify(e.status.push)]);
+          for (const e of bodies) delete e.status.push;
+        });
+        return {
+          hits: fx.hits.map((h) => [h.tick, h.enemyId, h.amount, h.kind, h.smite]),
+          laid: seen.laid.map((l) => [l.tick, l.id, l.status]),
+          shown: seen.shown.map((m) => [...m.entries()]),
+          slow: bodies.map((e) => e.slowMult),
+          pushes,
+        };
+      };
+      const elite = ride('elite', 'enemies');
+      const staff = ride('part', 'enemies');
+      const standard = ride('part', 'boss');
+      expect(elite.hits.length).toBeGreaterThan(0);
+      expect(staff).toEqual(elite);
+      if (id === 'iron_snares') {
+        expect(staff.laid.some((l) => l[2] === 'root')).toBe(true);
+        expect(standard.laid.some((l) => l[2] === 'root')).toBe(false);
+      }
+    }
   });
 });
 
