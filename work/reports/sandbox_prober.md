@@ -2,6 +2,95 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 1:57 AM MT: seam 8, the rights test, the other packs' boxes, the previews (not a finished rev: M12.5 is red until DV15 is on main)
+
+Branch `agent/packs`, head a82af0a plus this report, on main c3d63e1 (main is at 3da2954, a PROGRESS commit, not
+merged yet). New files only, in `src/app/doorways/`, `src/packs/`, `tests/`, and the made ledger
+`pipeline/PICTURE-MEMORY.tsv`; `src/data/MANIFEST.json` was not moved.
+
+### MEASURED
+
+- DV15, tried before it lands: head a82af0a merged with agent/data-views c334e97 in a local branch that was
+  never pushed and is deleted. `npx tsc --noEmit` exit 0; `tests/packs` and `tests/doorways`: 8 files, 56
+  tests, 56 passed, among them `M12.5: packs_off_build_holds_no_purchase_code`. On agent/packs itself the same
+  run is 55 passed, 1 failed (M12.5). The whole `npm test` was NOT run again since the entry below; it is run
+  on the real merge.
+- Seam 8 (game-plan/STORES.md l.175): `node src/app/doorways/picture-memory.mjs` writes the ledger
+  `pipeline/PICTURE-MEMORY.tsv` and `--check` proves it current; today 0 picture files ship.
+  `tests/doorways/picture-memory.test.ts`, 6 tests pass, the first titled `M12.8: ...`.
+  `node tests/doorways/picture-memory-check.mjs` on the built page, the four judged windows: PASS; the count
+  of the textures the page made peaks at 0.9 MB (wide), 3.0 MB (iPad), 2.1 MB (upright phone), 2.0 MB
+  (sideways phone) of the plan's 300 MB; the widest texture 2048 px of the plan's 4096; 10 textures made, 0
+  released. Limits: the stand-ins only; headless Chromium with software WebGL 2; the count is of what the page
+  asked of WebGL, not the device's own figure (UNKNOWN on a phone). NOT proved: a land's sheets loaded and
+  released (no sheet ships), the peak on the tools' results screen (offered to the tools agent as
+  `window.__pictureMemory.peakBytes`).
+- M12.13 (STORES.md l.180), `tests/doorways/rights.test.ts`, 5 tests pass. Green today because nothing ships:
+  0 picture, sound or font files under `public/` or `src/`. The join of a packed sheet to its originals' rows
+  is one reader, `rightsOf` of `tools/marks.mjs` (the tools agent owns it; not on main yet); my test calls it
+  when it is there, and adds the sounds (a row a file) and the fonts (a licence file beside each).
+- The other packs, box for box (`tests/packs/bind.test.ts`, 6 tests pass): the owned sample B is the composed
+  `s09_already_owned` and a pack of the eleven things the long page was composed with is the composed
+  `long_pack`, each on the four shapes at the three Text sizes (12 files each).
+- The previews and the keys (`tests/packs/preview.test.ts`, 8 tests pass): Sample Pack A with its armour
+  tapped is the composed `thing_tapped`; with the armour in the keys' focus, `thing_in_focus`; opened with the
+  keys' first focus, `opened_with_controller`; each element for element on the four shapes at the three Text
+  sizes (12 files each). On the two phones a tap on the frame gives `s06_cancelled` back. A pack owned and a
+  pack with no price read keep their action's parts under a preview, moved as the price moved.
+- `packs_owned_is_not_in_the_save` now also searches `src/app/save/` when it is on the branch (the scaffold
+  agent's mail of 1:52 AM MT: 0 hits of "pack" there on agent/saves b8e2ce3, STATED by it; on agent/packs the
+  folder is not there yet, so that half of the test is idle until the saves land).
+
+### Q1, the second half
+
+The long sample of twelve is NOT laid on a composed page of twelve, for none was composed: it stands on the
+long page's own grid, a row longer where the twelfth asks one (`tests/packs/bind.test.ts`, the sixth test).
+UNKNOWN whether the manager wants the composed eleven or the plan's twelve as the picture of record.
+
+### The stores' forms: what they need of the rights ledger (mailed to the lead 1:42 AM MT; taken 1:46 AM MT)
+
+1. STORES.md l.180: a row in the ledger for every picture, sound and font file that ships, and beside each
+   font file its licence file (the plan names Vollkorn and Noto Sans, both under the OFL 1.1). M12.13 catches
+   a file without its row or a font without its licence. None is laid today.
+2. STORES.md l.312: for each sound made on a paid plan, the tool, the account, the plan and the date. By the
+   lead's word (1:46 AM MT, Partner's ruling of 12:54 AM MT) the account and the plan stand in no file of the
+   repo; the forms read them in a private place at stage 2. Nothing is built for it.
+3. STORES.md l.593: Apple's guideline 5.2.1, the employer's answer in writing. Brandon's, through Partner.
+4. STORES.md l.455 and l.328: the copyright line. Brandon's, through Partner.
+
+### PICKS (each marked in its file)
+
+1. `src/app/doorways/picture-memory.mjs`: the plan's two numbers of l.175 are read from the plan's own
+   sentence, for the data holds no setting of them (kit/PROGRESS.md l.609).
+2. The same file: the ledger lies at `pipeline/PICTURE-MEMORY.tsv` (kit/05-ARCHITECTURE.md l.14).
+3. The same file: a picture belongs to a land when a part of its path under `public/` is the land's code,
+   else to the base; the peak is the base plus the heaviest land; a megabyte is the decimal one (l.175).
+4. `src/app/doorways/rights.mjs`: a file ships when it lies under `public/` or `src/` (l.180).
+5. `src/packs/bind.ts`: a pack is laid on the composed page that shows its own things, else on the long page
+   when it gives more things than Pack A's page (PACKS.md l.251).
+6. `src/packs/bind.ts`: a weapon stands in the medallion, every other kind on the plinth (PACKS.md l.129,
+   "where its kind has one"; the Store's own screen is not on main to read the kinds from). Mailed to G.
+7. `src/packs/bind.ts`: while a notice stands, the page is laid as its action's own page, without the preview
+   and without the keys' legend, for no composed page shows the two together (PACKS.md section 5).
+8. `src/packs/bind.ts`: every pack is laid on the boxes of the three composed pages of a preview and of the
+   keys, which show Sample Pack A alone; its tiles go on their grid.
+9. `src/packs/pages.ts`: on a phone the preview leaves when the focus leaves the tiles, and with touch when
+   the frame is tapped (the composed `thing_tapped`); the plinth's turns are counted from the thing's choice.
+
+### The seam, one call more (mailed to G, low)
+
+`PackPages.focus(control | null)` in `src/app/doorways/pack-pages.ts`; two more controls, `packs.turn_left`
+and `packs.turn_right`; `packs.frame` takes a tap on a phone while a preview stands.
+
+### NOT DONE
+
+- M12.5 green: waits for DV15 on main (the trial above says it will be).
+- The keys' legend and a preview under a notice (PICK 7); a long pack or the owned sample under a preview
+  with their own page's boxes (PICK 8); the plinth's turning itself (the count is kept, nothing draws it).
+- Seam 8's two unproved halves; M12.16 (waits for the text file after T21 LANDED, with G); the wiring in
+  files that exist (the door on Main, the Settings row, the run's hooks) after T21 LANDED.
+- `npm test` whole on this head.
+
 ## Dec 3, 2026, 1:41 AM MT: after the lead's mail of 1:30 AM MT (not a finished rev: M12.5 is red until DV15 is on main)
 
 Branch `agent/packs`, on main c3d63e1 (merged, never rebased). New files only; `src/data/MANIFEST.json` was not moved.
