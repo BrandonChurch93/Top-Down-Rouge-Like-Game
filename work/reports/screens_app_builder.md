@@ -2,6 +2,34 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## CHEVRONS 1: a ring's warning carries one chevron a side, none on the side the gap leaves by. Dec 3, 2026, 8:00 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on HUD SLOTS 1 (5786389c) and holds main 7fcf9876.
+
+### Why
+
+The lead's order of 7:50 AM MT: the 43 to 44 chevrons round the whole border at a ring's warning "read as clutter and hide the field's edge"; the count was the build's PICK on the manager's ruling of Dec 2, 8:44 PM MT ("along the bearings the ring comes from", no count). The new PICK, ordered: one chevron at the middle of each side of the border the ring comes over, none on the side the gap's bearing leaves by.
+
+### What the rev holds
+
+- `src/ui/edge-marker.ts`: `ringSides(safe, centre, gapDir, landR)` in place of `ringBearings`: the sides of the HUD-safe border whose line lies nearer the ring's centre than the radius the ring lands at (`own.landR` of the director's mark), less the side the gap's bearing leaves the border by. `entryChevrons` lays one chevron at the middle of each such side, pointing in; a middle that lies in the open lane (gapL wide along the gap's bearing) is still left out. The stampede's one chevron is as it was. No number typed; the form is the same composed marker.
+- `tests/ui/edge-marker.test.ts`: the ring's two tests a window (4 windows): the gap toward each side, straight and leaning both ways, leaves that side bare and the three others with one chevron each, at the middle of the side, its outer side on the border, pointing in, at the composed size; a ring that lands short of a side gives that side none (short of all: none; beyond all: three).
+
+### MEASURED
+
+- `npx tsc --noEmit`: clean. `tests/ui/edge-marker.test.ts`: 28 passed. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 145 files passed, 0 failed; 1,880 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,236,538 bytes; paths not relative 0; outside addresses 0.
+- SEEN, a ride in the built page to the ring's warning (a scratch script, not kept; the knight's health refilled so the plain hand lives): wave tick 14,402 (wide) and 14,405 (upright phone), the ring's mark in its tell, gap bearing 4.14 rad (up and left, so it leaves by the top): three chevrons, left, right and bottom, each at the middle of its side; the top bare. Before this rev the same moment carried 43 to 44. Stills mailed to the lead (`out/` is not kept in the repo).
+
+### PICKS
+
+1, ordered: `src/ui/edge-marker.ts` `ringSides` (the count and the places of a ring's chevrons).
+
+### NOT DONE
+
+- The chevron's glyph is still the ring that stands in for the kit's absent guide arrow.
+- On the upright phone the middle of the left and right sides is the middle of the HUD-safe border, which lies below the knight (the border starts under the HUD's strip).
+
 ## HUD SLOTS 1: a held slot the composed file left empty shows its picture and its rank. Dec 3, 2026, 7:55 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on CARRY 1 (d606223f) and holds main 7fcf9876.
