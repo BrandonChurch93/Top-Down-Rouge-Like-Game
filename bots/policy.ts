@@ -243,6 +243,23 @@ function angleBetween(a: number, b: number): number {
   return d > Math.PI ? 2 * Math.PI - d : d;
 }
 
+/**
+ * How far a point is from a box, in L: under zero inside it. The box is the contract's of CONTRACT 3 (types.ts,
+ * BoxShape: x, y the middle; hx, hy the half length as a vector; w the half width), taken here by its fields so
+ * that this file reads it before and after that contract lands.
+ * PICK (types.ts, BoxShape, names no box of no length): a half length of zero gives the box no direction, so
+ * it is read as its middle alone. To undo: one line.
+ */
+export function boxDistance(box: { x: number; y: number; hx: number; hy: number; w: number }, px: number, py: number): number {
+  const half = hypot(box.hx, box.hy);
+  const dx = px - box.x;
+  const dy = py - box.y;
+  if (half === 0) return hypot(dx, dy);
+  const along = Math.abs(dx * box.hx + dy * box.hy) / half - half;
+  const across = Math.abs(dx * box.hy - dy * box.hx) / half - box.w;
+  return hypot(Math.max(along, 0), Math.max(across, 0)) + Math.min(Math.max(along, across), 0);
+}
+
 /** How far a point is from a shape, in L: under zero inside it. */
 export function shapeDistance(shape: Shape, px: number, py: number): number {
   if (shape.kind === 'circle') return dist(px, py, shape.x, shape.y) - shape.r;
