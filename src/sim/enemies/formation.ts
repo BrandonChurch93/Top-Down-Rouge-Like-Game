@@ -6,7 +6,9 @@
 // BUILT HERE: the Cantor's and the Lancer's axis (gridAim); the Acolytes' file from the tick its bodies
 // stand on the field (its march, its release, its bracket); the rule's count of all three.
 // NOT BUILT HERE: the sending of a file (l.605, "the waves' rostered column budget"): the director's, which
-// writes the file's word in each body's bag at its birth (FILE_KEY below).
+// writes the file's word in each body's bag at its birth (FILE_KEY below; src/sim/director/file.ts). The
+// word is the director's: the rule reads it and never writes it; what the rule knows of a body and its
+// file stands in the rule's own note.
 // The parent attack is the hand's own from its tell to its recovery (l.606 to l.609: its warning, its hit,
 // its times, its push); the rule gives the aim alone. The way out and the land's place stay the host's
 // (Host.place, asked by the hand of the shapes on the axis), and so does StartGap (l.606, "each lane starts
@@ -122,7 +124,8 @@ const stageAt = (word: (typeof FILE_STAGES)[number]): number => FILE_STAGES.inde
 /**
  * The key of a file's word in a body's bag: `{ id, x, y }`, written at the body's birth by the side that
  * sends the file (the director's): `id`, the number the bodies of one file share; `x`, `y`, the file's
- * bearing, a unit vector on a floor axis (GRID_AXES). The rule takes the word away when it lets the body go.
+ * bearing, a unit vector on a floor axis (GRID_AXES). The word stays as the body was born with it: a body
+ * the rule let go is known by the rule's own note (`file`), not by a word taken away.
  */
 export const FILE_KEY = 'file';
 /** The bracket's hazard, by its `own.hand`. */
@@ -289,17 +292,13 @@ export function gridAim(state: State, ctx: Ctx, host: Host, e: Enemy, plain: Vec
 
 /**
  * Let a file go (l.608: "release each member to its usual chase"; l.609: "Column bracket opens then fades as
- * individual motion resumes, with no body pause or bonus damage"): every body of it loses its word and is
- * the module's own again from its next thought, and the bracket goes. `why`, for whoever reads the bracket's
+ * individual motion resumes, with no body pause or bonus damage"): every body of it is noted free, the
+ * module's own again from its next thought and never marched again, and the bracket goes. `why`, for whoever reads the bracket's
  * end: the rider came near, a member was hit, a member's footing was blocked, the file came level with the
  * rider, or the file was never taken.
  */
 function letGo(state: State, id: number, why: 'near' | 'hit' | 'blocked' | 'past' | 'denied'): void {
-  for (const o of state.enemies) {
-    if (fileWord(o)?.id !== id) continue;
-    delete o.ai[FILE_KEY];
-    noteOf(o).file = stageAt('free');
-  }
+  for (const o of state.enemies) if (fileWord(o)?.id === id) noteOf(o).file = stageAt('free');
   const h = bracketOf(state, id);
   if (h) {
     h.own['out'] = why;
@@ -320,7 +319,7 @@ function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
  * no more than the card's count, with one bearing on a floor axis, and a place of the rule's cap is free.
  * PICK ("first a single open file" names no time): while a lesson's beat runs one file marches at a time;
  * after it, as many as the cap holds. To undo: the lesson's line below.
- * A file that is not taken is let go at once and its bodies chase as ever (l.609, "a denied formation may
+ * A file that is not taken is noted free at once and its bodies chase as ever (l.609, "a denied formation may
  * fall back to the ... plain parent move"). A body that joins a marching file later is taken into it while
  * the count holds, else let go alone.
  * A FILE IS LET GO (l.608: "release each member to its usual chase within 2.00 L of rider, when any member
@@ -344,7 +343,7 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
   for (const e of state.enemies) {
     if (e.gone) continue;
     const w = fileWord(e);
-    if (!w) continue;
+    if (!w || noteOf(e).file === stageAt('free')) continue;
     const of = files.get(w.id);
     if (of) of.push(e);
     else files.set(w.id, [e]);
@@ -376,7 +375,6 @@ function tick(state: State, ctx: Ctx, _host: Host): void {
       if (note.file === stageAt('march')) continue;
       const own = fileWord(e)!;
       if (marching.length >= most || gridPart(ctx, e) !== 'file' || own.x !== w.x || own.y !== w.y) {
-        delete e.ai[FILE_KEY];
         note.file = stageAt('free');
         continue;
       }

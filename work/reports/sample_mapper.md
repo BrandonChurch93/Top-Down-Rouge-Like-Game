@@ -6,6 +6,51 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 4, Dec 3, 2026, 11:25 AM MT: the file's word is the director's (never written by the rule); the two sides played together
+
+On rev 3b (f960b374) and a merge of ENEMIES 15 (d154ab8d, at agent/enemies 2776eaeb; merge c5d51ced).
+`src/data/MANIFEST.json` not moved by me. D's files untouched.
+
+WHY: rev 3 and 3b deleted `ai.file` from a body's bag when the rule denied its file or let it go. With
+ENEMIES 15 merged, three of D's tests in `tests/sim/director/file.test.ts` were red (MEASURED in the dev
+copy, 11:17 AM MT: its l.148, l.179, l.238): they read the word after the step. The fault was mine: the
+word is the director's. Rev 3b alone, without ENEMIES 15, is green as measured; 3b with ENEMIES 15 is not.
+
+### What changed (two files of mine)
+
+- `src/sim/enemies/formation.ts`: the rule reads `ai.file` and never writes or deletes it. A body it let
+  go, or refused, is known by the rule's own note (`ai.formation.file`: new, march, free) and is never
+  looked at again; `marchingIn(e)` is -1 for it. A file that was denied stays denied when a place of the
+  cap frees later (its bodies chase by then); a body a marching file refused stays refused whatever
+  becomes of the file. Nothing else of rev 3 changed: the march, the releases, the bracket, the cap.
+- `tests/sim/enemies/formation.test.ts`: 36 tests (34 of rev 3, their looks at the word turned round:
+  the word stays; two new). New: the two sides name one key; and THE TWO SIDES TOGETHER: on the first
+  level of LA8 the real director (ENEMIES 15) sends its first file and the real module marches it from
+  its birth tick, straight down the director's bearing at the gait's stride, the card's gap kept, into
+  view body by body under a neutral bracket that stands until the last body's grace is over, to a
+  release whole and unhurt near the rider or level with him, each word as the director wrote it.
+  Stronger: a denied file stays denied after the cap frees; a refused body is no file of its own; a
+  body let go is never marched again.
+
+### MEASURED (this sandbox, the clone at this rev's tree, niced, 11:22 to 11:25 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 101 files, 1,621 passed, 0 failed, 0 skipped (D's
+  file.test.ts among them). The M9 line: with a ground mark 26 (the list's 26), without 9 (the list's 9).
+- `npm run build`: exit 0 (dist: 2,782 files).
+- Rule-offs, in the dev copy of this tree: 73 of 73 red (rev 1's 23; 50 of the file). 71 were red in
+  the list's one run; two stayed green there ("denied not noted free", "newcomer refused not noted"),
+  two tests were made stronger for them, and both were then red (run alone). Among the 73: the sent key
+  differs from the read key (D's file.ts changed in the dev copy alone), the read key differs from the
+  sent key, and "the rule writes the word away" against formation.test.ts and against D's file.test.ts.
+- A probe of 120 s of waves on LA8.1 and LA8.10 with the real director (dev copy, not kept as a test):
+  every file the rule took was marched from its birth tick, came into view body by body and was let
+  go; no body of a file left the field by the far removal. On LA8.1 the cap was 1, on LA8.10 it was 3.
+- No whole `npm test` of mine beside trial t32: the trial in a fresh clone is the judge.
+
+### PICKS: none new (rev 3's four stand). NOT BUILT: as in rev 3, but for its first line (the sending is built, D's).
+
 ## LAND RULES 7-8 rev 3b, Dec 3, 2026, 11:09 AM MT: rev 3 on main's T31 and ENEMIES 14b (merges alone, no file of mine changed but this one)
 
 By the lead's mail of 11:02 AM MT: rev 3 (2aa2e9ba) merged with origin/main (34a176cf, which holds
