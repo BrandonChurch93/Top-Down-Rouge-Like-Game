@@ -627,6 +627,9 @@ export function progressSection(text, heading) {
  * own field `replay` where it has one (a clip), else the committed replay of its seed and its level; a view
  * is set when its seed is a whole number, its level a level of the data, its second a number of zero or more
  * and its window a window of the config; nothing written and no view set reads NOT BUILT, a part FAIL.
+ * The committed replays are the list the replay tools give (committedReplays of tools/lib/replay-run.mjs):
+ * replays/, and the top folder judged/ of the judged views once that list holds it (the lead's mail of
+ * Dec 3, 2026, 2:08 AM MT, 3: judged/ is allowed, written by tools/judged.mjs alone).
  * @param {{
  *   progress: string, units: Record<string, any>, film: string, windows: string[], levels: string[],
  *   replays: { file: string, seed: number, level: string }[], passes: Map<string, boolean> | null,
@@ -660,7 +663,7 @@ export function readJudged(m) {
       set++;
       const file = typeof v.replay === 'string' && v.replay !== '' ? v.replay : m.replays.find((r) => r.seed === v.seed && r.level === v.level)?.file ?? null;
       if (file === null) noReplay.push(`${id}.${name} (no committed replay of seed ${v.seed} and level ${v.level})`);
-      else if (!committed.has(file)) noReplay.push(`${id}.${name} (${file} is not committed under replays/)`);
+      else if (!committed.has(file)) noReplay.push(`${id}.${name} (${file} is not among the committed replays: replays/ and, for a judged view, judged/)`);
       else if (!m.passes || m.passes.get(file) !== true) noReplay.push(`${id}.${name} (${file} does not pass M4)`);
       else withReplay++;
     }
