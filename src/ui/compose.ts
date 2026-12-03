@@ -6,6 +6,8 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import { STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { linesTold } from './line-break';
+import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
 import type { Piece } from './kit-register';
@@ -47,12 +49,14 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * the layout where the word stands (what its `sizePx` was multiplied by), for a treatment's lengths that the
  * styles give in the layout's px (a `shadow` of "0 1px 1px"; G3's ask of 11:57 AM MT). `tracking` on a word: the
  * room between its letters in em of its size (styles.json `tracking_em`), where one is given. `told` on a word:
- * the line ends in `text` are its lines, by the record's rules (src/ui/line-break.ts, G3's); the painter does not
- * wrap it (G3's seam of Dec 3, 2026, 12:24 PM MT). Set by no line of this file until that module has come.
+ * its lines by the record's rules (src/ui/line-break.ts, G3's port of the record's breaker), as a list; the
+ * painter draws them joined and does not wrap. `text` stays the words as given, always, so that nothing that
+ * reads a word depends on whether the widths' table has come. Absent where the breaker gives none (the file sets
+ * the words on one line, they stand beside an icon, or the table has not come): the painter wraps as before.
  */
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: true };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[] };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -240,11 +244,12 @@ function textPaint(style: string | undefined): { color: Paint; weight: number; t
 /**
  * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
  * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
- * given. This will not change."), typed here as src/ui/own-words.ts types it for the fit (dk/measure.py l.1497):
- * it stands in no file of src/data/. It sets where a word at its room's top or foot stands and the space
- * between two lines (G3's measure of Dec 3, 2026, 11:57 AM MT: at 1 a word at the top stood a tenth of its size high).
+ * given. This will not change."). Its one home is src/ui/own-words.ts (G3's, typed there for the fit, dk/measure.py
+ * l.1497; the lead's ruling of Dec 3, 2026, 12:29 PM MT: it stands typed until the data lays a row). It sets where
+ * a word at its room's top or foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM
+ * MT: at 1 a word at the top stood a tenth of its size high).
  */
-export const LINE_HEIGHT = 1.2;
+export { LINE_HEIGHT };
 
 /** The states that take no press. */
 const OFF_STATES = ['disabled', 'dimmed'];
@@ -545,6 +550,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const color = ink ?? paint.color;
         const wordAlpha = ink === null && off ? a / 2 : a;
         const mark = codeMark(words, room, sizeAt(el, file) * scale, color, wordAlpha);
+        // The record's own line ends (src/ui/line-break.ts, G3's port of the record's breaker; the lead's ruling of
+        // Dec 3, 2026, 12:14 PM MT): null where the file sets the words on one line or the widths' table has not
+        // come, and the painter wraps as before.
+        const told = mark !== null ? null : linesTold(el, file, words);
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
@@ -554,6 +563,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
           lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
+          ...(told !== null ? { told } : {}),
           // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
           // `tracking_em`; the record writes it as letter-spacing, compose.py l.943). Named only where one is given.
           ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),

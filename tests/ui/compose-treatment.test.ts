@@ -13,8 +13,13 @@ import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { sizeAt } from '../../src/ui/text-size';
+import { linesTold } from '../../src/ui/line-break';
+import { widths } from '../../src/ui/own-words';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
+
+/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
+const WALK_MS = 60_000;
 
 const st = styles as unknown as {
   styles: Record<string, { treatment: string; tracking_em?: number }>;
@@ -59,6 +64,44 @@ function sample(): { file: LayoutFile; el: LayoutElement } {
   throw new Error('No carried file holds a plain word among its own elements.');
 }
 
+// The record's line ends (the lead's ruling of Dec 3, 2026, 12:14 PM MT; G3's port src/ui/line-break.ts and its
+// seam, turned at 12:48 PM MT: the lines ride beside `text` as a list; the painter does not wrap). The composer calls
+// the breaker where the text item is made; that the lines are the record's is G3's test (tests/ui/line-break.test.ts).
+describe('a word carries the record\'s line ends', () => {
+  it('a word the breaker breaks is told its lines as a list beside its text, which stays the words as given; a word on one line says nothing', async () => {
+    await widths();
+    let told = 0;
+    let wrapped = 0;
+    let files = 0;
+    let shown: { el: LayoutElement; file: LayoutFile; lines: string[] } | null = null;
+    for (const screen of screenFolders()) for (const { file } of layoutsOf(screen)) {
+      files += 1;
+      for (const word of wordsOf(composed(file))) {
+        if (word.told !== undefined) { told += 1; expect(word.told.length).toBeGreaterThan(0); } else { wrapped += 1; expect('told' in word).toBe(false); }
+        expect(word.text.includes('\n')).toBe(false);
+      }
+      if (shown !== null) continue;
+      // A word of the file, wherever it stands in it, laid alone at its own box: no state of a parent, no window that cuts it.
+      for (const { el } of everyElement(file)) {
+        if (el.text === undefined || el.children !== undefined || el.hidden === true || el.icon !== undefined || el.state !== undefined) continue;
+        const lines = linesTold(el, file, el.text);
+        if (lines !== null && lines.length > 1 && wordsOf(composed({ ...file, elements: [el] })).length === 1) { shown = { el, file, lines }; break; }
+      }
+    }
+    expect(told).toBeGreaterThan(0);
+    expect(shown).not.toBeNull();
+    const { el, file, lines } = shown!;
+    const [word] = wordsOf(composed({ ...file, elements: [el] }));
+    expect(word!.told).toEqual(lines);
+    expect(word!.text.includes('\n')).toBe(false);
+    // The same words set on one line by the file (and at the first Text size): the breaker is not asked, nothing is told.
+    const [flat] = wordsOf(composed({ ...file, text_scale: 1, elements: [{ ...el, lines: 1 }] }));
+    expect('told' in flat!).toBe(false);
+    expect(flat!.text).toBe(word!.text);
+    console.log(`compose-treatment: ${files} files, ${told} words told their lines by the record's breaker, ${wrapped} left to the painter; shown on "${el.name}": ${JSON.stringify(lines)}`);
+  }, WALK_MS);
+});
+
 describe('a word names its treatment', () => {
   it('in every carried file: each word that is drawn names the treatment the file asks of it, and its colour is that row\'s', () => {
     const seen: Record<string, number> = {};
@@ -89,7 +132,7 @@ describe('a word names its treatment', () => {
     expect(drawn).toBeGreaterThan(0);
     // The outline the page did not draw (the HUD's numerals): its words are among the drawn ones and name it.
     expect(halo).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 
   it('every style of styles.json, on a word of a carried file: the word names the style\'s treatment', () => {
     const { file, el } = sample();
@@ -127,10 +170,6 @@ describe('a word names its treatment', () => {
       const [word] = wordsOf(composed({ ...file, elements: [{ ...el, style, tracking_em: own }] }));
       expect(word!.tracking, `style "${style}"`).toBe(own);
     }
-    // No word says its lines are told: the record's breaks are not called yet (src/ui/line-break.ts, G3's).
-    let said = 0;
-    for (const style of names) for (const word of wordsOf(composed({ ...file, elements: [{ ...el, style }] }))) if (word.told !== undefined) said++;
-    expect(said).toBe(0);
     console.log(`compose-treatment: ${spaced.length} of ${names.length} styles give a tracking_em: ${spaced.join(', ')}`);
   });
 
@@ -212,5 +251,5 @@ describe('a word names its treatment', () => {
     };
     const [one, two] = [at(1), at(1 + 1)];
     expect(near(two.unit!, one.unit! + one.unit!), `${one.unit} and ${two.unit}`).toBe(true);
-  });
+  }, WALK_MS);
 });

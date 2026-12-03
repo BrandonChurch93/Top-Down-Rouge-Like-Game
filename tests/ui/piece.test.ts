@@ -11,6 +11,9 @@ import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
+/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
+const WALK_MS = 60_000;
+
 function made(file: LayoutFile, cut?: (part: string) => boolean): Item[] {
   const family = file.shape as Family, ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
@@ -41,7 +44,7 @@ describe('the parts the composer tells the painter', () => {
     console.log(`pieces: ${parts} items name a part; ${bands} elements give their own band, ${floors} their own floor, each told`);
     expect(bands).toBeGreaterThan(0);
     expect(floors).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 
   it('an icon standing alone is one item of its own box that draws nothing; where the kit has it cut, no stand-in face is laid', () => {
     let icons = 0;
@@ -71,5 +74,5 @@ describe('the parts the composer tells the painter', () => {
     }
     console.log(`pieces: ${icons} icons standing alone are told to the painter by their own box`);
     expect(icons).toBeGreaterThan(0);
-  });
+  }, WALK_MS);
 });

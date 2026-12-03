@@ -137,6 +137,7 @@ try {
             if (id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(60); }
             else if (id === 'chest') { g.pressControl(g.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect'); g.advance(2); }
             else if (id === 'evolve_fuse_choice') { g.pressControl('card:0'); g.advance(2); }
+            else if (id === 'evolution' || id === 'fusion') { g.pressControl(String(g.screen().moment).endsWith('_m4') ? 'run.evolve.continue' : 'run.chest.skip'); g.advance(2); }
             else g.advance(60);
           }
         }],
