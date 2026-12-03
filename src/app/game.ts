@@ -11,7 +11,8 @@ import { noInsets } from '../core/window';
 import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
-import { compose } from '../ui/compose';
+import { CODE_MARKS, compose } from '../ui/compose';
+import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
@@ -23,7 +24,7 @@ import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
 import styles from '../data/ui/styles.json';
 import { parsePaint } from '../ui/compose';
-import { createCore } from './core';
+import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
@@ -35,6 +36,9 @@ import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
+import { choicesOf } from './store';
+import { failedPacks, WorldBoot } from './world';
+import type { TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
 export interface AppGame extends Game {
@@ -43,6 +47,13 @@ export interface AppGame extends Game {
   seedNextRun(seed: number): void;
   /** A replay is playing (the autopilot): the devices give the rules nothing until it is turned off. */
   playback(on: boolean): void;
+  /** Open a screen of the menus bound by its binder, as the road shows it (Core.openLive). */
+  openLive(id: string, moment?: string): void;
+  /** What the door to the painted world did (src/app/world.ts): the level entered, whether its pictures stand, the quality told, the faults. */
+  world(): WorldReport;
+  /** The choices of the option Graphics quality, as the plan's settings table names them; and the option set (the scene is told at the next drawing). */
+  graphicsQualities(): string[];
+  setGraphicsQuality(word: string): void;
   /** Every screen moment that has a layout, as "id/moment". */
   moments(): string[];
   /** The most steps after which a hand must have opened on what the registry holds: a minute of the wave clock and the delay of a hand, twice. */
@@ -53,7 +64,7 @@ export interface AppGame extends Game {
 
 const MS_PER_S = 1000;
 const S_PER_MIN = 60;
-const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
+const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
@@ -94,6 +105,11 @@ export const createGame: CreateGame = (options): AppGame => {
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false });
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
+  // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
+  // its scene is shown, and left at its end. The player's graphics quality is told to the scene at boot and at each change.
+  const world = new WorldBoot();
+  const tellQuality = (): void => world.quality(scene as TakesQuality, core.store.graphicsQuality());
+  tellQuality();
   const painter = new ScreenPainter();
   const root = new Container();
   root.addChild(scene.root, painter.root);
@@ -132,7 +148,13 @@ export const createGame: CreateGame = (options): AppGame => {
     calmTold = on;
   };
   core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
-  core.onRun = () => { scene.reset(); calmTold = null; tellCalm(); };
+  core.onRun = () => {
+    scene.reset(); calmTold = null; tellCalm();
+    // The land of the level that begins: asked for now, waited for before the scene shows (paint) and, by the clock, before the rules step (loop).
+    const entered = world.begin(core.state()!.meta.start.level);
+    pending.add(entered);
+    void entered.finally(() => pending.delete(entered));
+  };
 
   function fit(): void {
     const win = core.window();
@@ -182,7 +204,17 @@ export const createGame: CreateGame = (options): AppGame => {
     // until they have come the screen is not laid, as a screen whose own layout has not come.
     const whole = screen.id === 'chest' ? chestFile(file, state, (from, textScale) => borrow(screen.id, from, pctOf(textScale))) : file;
     if (whole === null) { stale = true; return; }
-    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed());
+    // A binder may take from another moment of its own screen (a panel composed in one look a file): asked for when first needed.
+    // Until one asked for has come the screen is not laid, as a screen whose own layout has not come.
+    let owed = false;
+    const sibling = (from: string): LayoutFile | null => {
+      if (!hasLayout(screen.id, from, lay.family, pct)) return null;
+      const held = borrow(screen.id, from, pct);
+      if (held === null) owed = true;
+      return held;
+    };
+    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
+    if (owed) { stale = true; return; }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
@@ -237,8 +269,12 @@ export const createGame: CreateGame = (options): AppGame => {
     if (!stage) return;
     refresh();
     const state = core.state();
-    scene.root.visible = state !== null;
-    if (state !== null) scene.draw(state, alpha);
+    // The run was left: its land's pictures are freed.
+    if (state === null) world.end();
+    tellQuality();
+    const shown = state !== null && !world.entering();
+    scene.root.visible = shown;
+    if (shown) scene.draw(state, alpha);
     const id = lastDevice === 'pointer' || composed === null ? null : focus.on(core.screen(), controlsNow());
     const on = id === null ? undefined : composed!.controls.find((c) => c.id === id && c.enabled);
     painter.show(composed, on?.drawn ?? null, ring, on?.over);
@@ -264,7 +300,7 @@ export const createGame: CreateGame = (options): AppGame => {
       return;
     }
     const riding = ground() === 'ride';
-    const read = pad.read(found, riding, core.screen().id === 'pause');
+    const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
     if (read.active) { lastDevice = 'pad'; padSteered = true; }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     for (const i of read.intents) intent(i);
@@ -307,21 +343,22 @@ export const createGame: CreateGame = (options): AppGame => {
     const r = canvas.getBoundingClientRect();
     return { x: ((e.clientX - r.left) / r.width) * canvas.width, y: ((e.clientY - r.top) / r.height) * canvas.height };
   };
-  function controlAt(p: { x: number; y: number }): string | null {
+  function controlAt(p: { x: number; y: number }): Composed['controls'][number] | null {
     refresh();
     const list = controlsNow();
     // The inner control wins where two lie over each other: the later in the layout.
     for (let i = list.length - 1; i >= 0; i--) {
       const c = list[i]!;
-      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c.id;
+      if (c.enabled && p.x >= c.hit.x && p.y >= c.hit.y && p.x < c.hit.x + c.hit.width && p.y < c.hit.y + c.hit.height) return c;
     }
     return null;
   }
   const onPointerDown = (e: PointerEvent): void => {
     lastDevice = 'pointer';
     const p = toCanvas(e);
-    const id = controlAt(p);
-    if (id !== null) { core.act(id); e.preventDefault(); return; }
+    const hit = controlAt(p);
+    // Where along the control the press landed, none to all: a slider is set there ("tap its groove", GAME-PLAN-settings.md l.297).
+    if (hit !== null) { core.act(hit.id, hit.drawn.width > 0 ? (p.x - hit.drawn.x) / hit.drawn.width : undefined); e.preventDefault(); return; }
     const list = scrollUnder(p);
     if (list !== null) { drag = { pointer: e.pointerId, name: list.name, y: p.y }; e.preventDefault(); return; }
     const win = core.window();
@@ -370,7 +407,7 @@ export const createGame: CreateGame = (options): AppGame => {
     const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
     lastT = t;
     let alpha = 0;
-    if (core.state() !== null) {
+    if (core.state() !== null && !world.entering()) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
@@ -407,6 +444,7 @@ export const createGame: CreateGame = (options): AppGame => {
     ready,
     screen: () => core.screen(),
     openScreen(id, moment) { core.openScreen(id, moment); },
+    openLive(id, moment) { core.openLive(id, moment); },
     controls(): readonly ControlBox[] {
       refresh();
       return controlsNow().map((c) => ({ id: c.id, x: c.hit.x, y: c.hit.y, width: c.hit.width, height: c.hit.height, enabled: c.enabled }));
@@ -432,6 +470,8 @@ export const createGame: CreateGame = (options): AppGame => {
     },
     setWindow(ask) { followsPage = false; core.setWindow(askedWindow(ask)); fit(); },
     setTextSize(pct) { core.setTextSize(pct); },
+    graphicsQualities: () => choicesOf('graphics_quality'),
+    setGraphicsQuality(word) { core.store.setGraphicsQuality(word); },
     state: () => core.state(),
     stateHash: () => core.stateHash(),
     replay: () => core.replay(),
@@ -442,12 +482,15 @@ export const createGame: CreateGame = (options): AppGame => {
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        ...failedPacks(world.report()),
+        { id: 'ui.marks', what: `The two marks of a PlayStation controller's caps (${CODE_MARKS.cross} and ${CODE_MARKS.ring}) are in no face of the plan: each is drawn by code in its cap, a ring and a cross of squares (src/ui/compose.ts, CODE_MARKS).`, endsWhen: 'The kit\'s cut caps bear the marks.' },
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),
     seedNextRun(seed) { core.seedNextRun(seed); },
     playback(on) { core.setPlayback(on); },
-    moments: () => layoutMoments(),
+    world: () => world.report(),
+    moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },

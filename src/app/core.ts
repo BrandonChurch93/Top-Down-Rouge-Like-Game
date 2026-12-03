@@ -8,6 +8,7 @@ import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, viewOf
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { freshRunUi, runScreen } from '../ui/flow';
+import { layoutMoments } from '../ui/layouts';
 import type { RunUi, ScreenNow } from '../ui/flow';
 import { hudTopShare } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
@@ -19,6 +20,10 @@ import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
 import type { Leaving } from '../ui/edge-marker';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
+import { inputOf as reviveInput } from '../ui/binders/revive_prompt';
+import { press as pressSetting, SET, viewOf as settingsViewOf } from '../ui/binders/settings';
+import type { SettingsView } from '../ui/binders/settings';
+import { choiceAt, settingRow } from '../ui/settings-rows';
 import { createStore } from './store';
 import type { MotionWord, Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -44,6 +49,11 @@ export interface Core {
   /** True while the screen shown was opened from outside with the fixed state of its moment (Game.openScreen). */
   fixed(): boolean;
   openScreen(id: string, moment?: string): void;
+  /**
+   * Open a screen of the menus as the road shows it: bound by its binder, its controls live, its way back the
+   * Main menu. For a still of a binder's work and for a check from outside; a run on hand is left.
+   */
+  openLive(id: string, moment?: string): void;
   window(): WindowSpec;
   layout(): WindowLayout;
   capRow(): CapRowName;
@@ -68,7 +78,13 @@ export interface Core {
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
-  act(control: string): Taken;
+  /**
+   * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
+   * press on its groove; game-plan/GAME-PLAN-settings.md l.297).
+   */
+  act(control: string, along?: number): Taken;
+  /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
+  view(): unknown;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
@@ -91,6 +107,16 @@ export interface Core {
 }
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
+/** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
+export const BACK = 'back';
+/** The gear of the Title and of Main, and the screen it opens. */
+export const SETTINGS = 'settings';
+/** A tab of the Settings' rail by its text key, and the moment of its group: `group_<name>`, or `group_<name>_<kind of device>`. */
+export const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
+/** PICK (game-plan/SCREENS-menus.md l.516, "The six groups in a left rail of `tab` parts"; no line names the group the Settings open on): the first tab of the rail, Sound. */
+const SETTINGS_FIRST = 'group_sound';
+/** The setting whose change is the app's own road (the layouts follow it), and the one Reduce Motion sets (the plan's names). */
+const TEXT_SIZE = 'text_size_pct', FLASHING = 'flashing';
 
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
@@ -107,6 +133,8 @@ export function createCore(options: CoreOptions): Core {
   let ui = freshRunUi();
   let menu: ScreenNow = at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
+  /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
+  let trail: ScreenNow[] = [];
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -178,7 +206,46 @@ export function createCore(options: CoreOptions): Core {
     sim = null;
     store.setHasSave(true);
     menu = to;
+    // Main's way back is the Title (game-plan/SCREENS-menus.md l.576).
+    trail = [at('title', titleMoment())];
     fixed = null;
+  }
+
+  /** Open a screen of the menus from the one showing, which becomes its way back. */
+  function open(to: ScreenNow): Taken {
+    trail.push({ ...menu });
+    menu = to;
+    return 'screen';
+  }
+
+  /** The Settings' view: every value the store holds, and what the device asks of motion. */
+  const settingsView = (): SettingsView => settingsViewOf(store.settings(), { values: {}, calm: deviceCalm });
+  /**
+   * Reduce Motion, while active, "defaults `flashing` to `reduced` (if player had `on`; keeps `off` if player chose
+   * `off`)" (game-plan/GAME-PLAN-settings.md l.94).
+   * PICK (the same line; it does not say what Flashing is when Reduce Motion ends, nor whether the player may
+   * set it on again meanwhile): the value itself is set once, when Reduce Motion becomes active, and is the
+   * player's to change after; it is not set back when Reduce Motion ends.
+   */
+  let calmWas = false;
+  function calmFlashing(): void {
+    const calm = optionsNow().reduceMotion, row = settingRow(FLASHING);
+    if (calm && !calmWas && row !== null && row.kind === 'choice' && choiceAt(row, store.setting(FLASHING)) === 0) store.setSetting(FLASHING, row.choices[1]!);
+    calmWas = calm;
+  }
+  calmFlashing();
+  /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
+  function setSetting(name: string, value: string | number): void {
+    if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
+    calmFlashing();
+  }
+
+  /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
+  function settingsMoment(group: string): string | null {
+    const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+    // The Controls group is composed twice, for the keys and for touch: a touch window shows the touch one where the family holds both.
+    const kinds = held.filter((m) => m.startsWith(`${group}_`));
+    return held.find((m) => m === group) ?? kinds.find((m) => m.endsWith(win.touch ? '_touch' : '_computer')) ?? kinds[0] ?? null;
   }
 
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
@@ -230,6 +297,8 @@ export function createCore(options: CoreOptions): Core {
       if (overlay.kind === 'chest' && overlay.stage === 'reveal' && control === 'run.chest.skip') { skipOwed = true; return 'input'; }
       return 'none';
     }
+    // The FALLEN prompt: RISE and FALL are the rules' own input; Back is no control of it (src/ui/binders/revive_prompt.ts).
+    if (overlay.kind === 'revive') { const body = reviveInput(control); return body === null ? 'none' : send(body); }
     if (overlay.kind === 'hand') {
       if (overlay.banishAsk !== null) {
         if (control === 'run.card.banish_confirm') { ui.handMode = 'pick'; return send({ type: 'confirm' }); }
@@ -285,13 +354,35 @@ export function createCore(options: CoreOptions): Core {
     return 'none';
   }
 
-  function actInMenu(control: string): Taken {
+  function actInMenu(control: string, along?: number): Taken {
+    // The way back: the opener, as it was left (game-plan/SCREENS-menus.md l.571; the Title has none, l.575).
+    if (control === BACK) {
+      const to = trail.pop();
+      if (to === undefined) return 'none';
+      menu = to;
+      return 'screen';
+    }
+    if (menu.id === SETTINGS) {
+      const group = SETTINGS_TAB.exec(control)?.[1];
+      const moment = group === undefined ? null : settingsMoment(group);
+      if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
+      // A row of the list: its binder answers the press with the one value to set, and the screen stays.
+      const step = pressSetting(settingsView(), control, along);
+      if (step === null || step.kind !== 'deed' || step.deed.type !== SET) return 'none';
+      setSetting(String(step.deed.setting), step.deed.value as string | number);
+      return 'screen';
+    }
+    // The gear of the Title and of Main opens the Settings (l.575, l.576), on the first group of its rail.
+    if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) {
+      const first = settingsMoment(SETTINGS_FIRST);
+      return first === null ? 'none' : open(at(SETTINGS, first));
+    }
     switch (`${menu.id}/${control}`) {
       // Ruling O2: on the first launch the Title's Ride goes straight into the level.
       case 'title/menu.title.ride': ride(true); return 'screen';
-      case 'title/menu.title.main_menu': menu = at('main_menu', 'saved'); return 'screen';
-      case 'main_menu/level_select': menu = at('land_view', 'level_open'); return 'screen';
-      case 'land_view/menu.land.start': menu = at('loadout', 'save_a'); return 'screen';
+      case 'title/menu.title.main_menu': return open(at('main_menu', 'saved'));
+      case 'main_menu/level_select': return open(at('land_view', 'level_open'));
+      case 'land_view/menu.land.start': return open(at('loadout', 'save_a'));
       case 'loadout/menu.loadout.ride_out': ride(false); return 'screen';
       default: return 'none';
     }
@@ -386,12 +477,19 @@ export function createCore(options: CoreOptions): Core {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
         if (sim !== null) { sim = null; ui = freshRunUi(); }
         menu = at('title', titleMoment());
+        trail = [];
         fixed = null;
         return;
       }
       // A fixed moment is shown from outside with no press and no state: a run on hand is left (the rules stop; nothing steps under the screen).
       if (sim !== null) { sim = null; ui = freshRunUi(); }
       fixed = at(id, moment ?? id);
+    },
+    openLive(id, moment) {
+      if (sim !== null) { sim = null; ui = freshRunUi(); }
+      trail = [at('title', titleMoment()), at('main_menu', 'saved')];
+      menu = at(id, moment ?? id);
+      fixed = null;
     },
     window: () => win,
     layout: () => lay,
@@ -408,19 +506,19 @@ export function createCore(options: CoreOptions): Core {
       if (sim !== null && sim.state.run.end === null) held.push(viewInput());
     },
     options: () => optionsNow(),
-    setReduceMotion(word) { store.setReduceMotionWord(word); },
+    setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
     setQuickChests(on) { store.setQuickChests(on); },
-    setDeviceReduceMotion(on) { deviceCalm = on; },
+    setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
     startRun(start, seed, capRow) { begin(start, seed, capRow); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     steer(x, y) { steering = { x, y }; },
-    act(control) {
+    act(control, along) {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
-      return sim !== null ? actInRun(control, sim.state) : actInMenu(control);
+      return sim !== null ? actInRun(control, sim.state) : actInMenu(control, along);
     },
     setControllerLost(lost) {
       if (sim === null || sim.state.run.end !== null || playback) return;
@@ -438,6 +536,7 @@ export function createCore(options: CoreOptions): Core {
       return carry;
     },
     ui: () => ui,
+    view: () => (fixed === null && sim === null && menu.id === SETTINGS ? settingsView() : undefined),
     state: () => (sim === null ? null : sim.state),
     leaving: () => (sim === null ? [] : cues.standing(sim.state)),
     stateHash: () => (sim === null ? null : sim.hash()),

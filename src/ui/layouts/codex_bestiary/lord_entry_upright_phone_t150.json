@@ -1,0 +1,758 @@
+{
+ "screen": "Codex: Bestiary, lord_entry",
+ "screen_id": "codex_bestiary",
+ "shape": "upright_phone",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    230.0,
+    90.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    103.0,
+    95.0,
+    100.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    88.0,
+    123.5,
+    130.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      57.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      73.0,
+      3.5,
+      57.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      61.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): 2 rows of 2 and 1 tabs, each row filling the width, equal widths (176.5, 361); every label 18 pt on one line; 41.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      184.5,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      0.0,
+      60.0,
+      361.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "entry",
+   "clip": "y",
+   "box": [
+    16.0,
+    272.0,
+    361.0,
+    546.0
+   ],
+   "content_h": 1392.0,
+   "children": [
+    {
+     "name": "entry panel",
+     "box": [
+      0.0,
+      23.0,
+      349.0,
+      512.0
+     ],
+     "part": "panel.frame",
+     "effect": "panel_shadow",
+     "children": [
+      {
+       "name": "entry panel head crest",
+       "box": [
+        66.0,
+        -23.0,
+        216.5,
+        57.0
+       ],
+       "bleed": true,
+       "children": [
+        {
+         "name": "entry panel head crest sprig left",
+         "box": [
+          0.0,
+          32.0,
+          89.5,
+          25.0
+         ],
+         "part": "panel.crest",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest sprig right",
+         "box": [
+          127.0,
+          32.0,
+          89.5,
+          25.0
+         ],
+         "part": "panel.crest",
+         "flip": "h",
+         "bleed": true
+        },
+        {
+         "name": "entry panel head crest seal",
+         "box": [
+          80.0,
+          0.0,
+          57.0,
+          57.0
+         ],
+         "part": "seal",
+         "bleed": true,
+         "children": [
+          {
+           "name": "entry panel head crest seal star",
+           "box": [
+            15.0,
+            14.0,
+            27.5,
+            28.5
+           ],
+           "part": "seal.star.wax",
+           "bleed": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "entry panel head word",
+       "box": [
+        19.0,
+        39.5,
+        311.0,
+        67.0
+       ],
+       "style": "title",
+       "size": 32.0,
+       "scales": false,
+       "line_height": 1.05,
+       "lines": 2,
+       "text_key": "menu.codex.entry_name",
+       "vars": {
+        "item_caps": "CASTELLAN VANE"
+       }
+      },
+      {
+       "name": "entry panel head rule",
+       "box": [
+        74.5,
+        101.0,
+        200.0,
+        8.0
+       ],
+       "children": [
+        {
+         "name": "entry panel head rule left",
+         "box": [
+          0.0,
+          3.5,
+          92.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+        },
+        {
+         "name": "entry panel head rule right",
+         "box": [
+          108.0,
+          3.5,
+          92.0,
+          1.0
+         ],
+         "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+        },
+        {
+         "name": "entry panel head rule diamond",
+         "box": [
+          96.0,
+          0.0,
+          8.0,
+          8.0
+         ],
+         "part": "pips",
+         "state": "diamond filled"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "land",
+     "box": [
+      19.0,
+      140.0,
+      311.0,
+      29.0
+     ],
+     "style": "item_name",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BORDERLAND KEEP"
+     }
+    },
+    {
+     "name": "slain",
+     "box": [
+      19.0,
+      177.0,
+      311.0,
+      25.5
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "text_key": "menu.codex.slain",
+     "vars": {
+      "count": "–"
+     }
+    },
+    {
+     "name": "lore",
+     "box": [
+      19.0,
+      218.5,
+      311.0,
+      173.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 16,
+     "text": "The last castellan still defends a courtyard his banner no longer flies over. He fights like a guard captain, then like a man with nothing left to defend.",
+     "free": true
+    },
+    {
+     "name": "classes",
+     "box": [
+      19.0,
+      415.5,
+      311.0,
+      100.5
+     ],
+     "part": "plate.stat",
+     "role": "read",
+     "children": [
+      {
+       "name": "class 1",
+       "box": [
+        16.0,
+        8.0,
+        279.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.health",
+       "vars": {
+        "class_caps": "LORD"
+       }
+      },
+      {
+       "name": "class 2",
+       "box": [
+        16.0,
+        37.5,
+        279.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.damage",
+       "vars": {
+        "class_caps": "CRUSHING"
+       }
+      },
+      {
+       "name": "class 3",
+       "box": [
+        16.0,
+        67.0,
+        279.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.speed",
+       "vars": {
+        "class_caps": "WALK"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile phase 1",
+     "box": [
+      0.0,
+      551.0,
+      349.0,
+      275.0
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "phase 1 painting",
+       "box": [
+        4.0,
+        4.0,
+        341.0,
+        179.5
+       ],
+       "picture": "art/cache/LA1_1280.webp",
+       "fit": "cover",
+       "crop": [
+        58.4,
+        0.0,
+        1163.2,
+        612.3
+       ]
+      },
+      {
+       "name": "phase 1 picture",
+       "box": [
+        143.5,
+        16.0,
+        62.0,
+        143.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 1 line 1",
+       "box": [
+        8.0,
+        212.5,
+        333.0,
+        25.5
+       ],
+       "style": "small_gold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "1",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 1 line 2",
+       "box": [
+        8.0,
+        238.0,
+        333.0,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Gate Sweep"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile phase 2",
+     "box": [
+      0.0,
+      834.0,
+      349.0,
+      275.0
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "phase 2 painting",
+       "box": [
+        4.0,
+        4.0,
+        341.0,
+        179.5
+       ],
+       "picture": "art/cache/LA1_1280.webp",
+       "fit": "cover",
+       "crop": [
+        58.4,
+        0.0,
+        1163.2,
+        612.3
+       ]
+      },
+      {
+       "name": "phase 2 picture",
+       "box": [
+        104.5,
+        16.0,
+        140.0,
+        143.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.phase2.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 2 line 1",
+       "box": [
+        8.0,
+        212.5,
+        333.0,
+        25.5
+       ],
+       "style": "small_gold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "2",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 2 line 2",
+       "box": [
+        8.0,
+        238.0,
+        333.0,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Pike Wall"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile phase 3",
+     "box": [
+      0.0,
+      1117.0,
+      349.0,
+      275.0
+     ],
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 4.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "phase 3 painting",
+       "box": [
+        4.0,
+        4.0,
+        341.0,
+        179.5
+       ],
+       "picture": "art/cache/LA1_1280.webp",
+       "fit": "cover",
+       "crop": [
+        58.4,
+        0.0,
+        1163.2,
+        612.3
+       ]
+      },
+      {
+       "name": "phase 3 picture",
+       "box": [
+        102.5,
+        16.0,
+        144.0,
+        143.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.phase3.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "phase 3 line 1",
+       "box": [
+        8.0,
+        183.5,
+        333.0,
+        25.5
+       ],
+       "style": "small_gold",
+       "size": 14,
+       "scales": true,
+       "lines": 2,
+       "text_key": "menu.codex.phases",
+       "vars": {
+        "phase": "3",
+        "phases": "3"
+       }
+      },
+      {
+       "name": "phase 3 line 2",
+       "box": [
+        8.0,
+        209.0,
+        333.0,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Banner Reversal"
+       },
+       "own_words": true,
+       "note": "the lead's ruling of 2:57 AM MT, Dec 2 (own words, for P2C-194; P2C-71's mark): a text that shows one entry's own value, in a pane filled anew when the entry changes, takes the lines of its own words"
+      },
+      {
+       "name": "phase 3 line 3",
+       "box": [
+        8.0,
+        238.0,
+        333.0,
+        29.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 3,
+       "text_key": "menu.codex.attack_name",
+       "vars": {
+        "attack": "Last Gate"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

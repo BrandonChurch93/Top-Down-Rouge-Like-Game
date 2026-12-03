@@ -1,18 +1,68 @@
-// The composed items of a screen put on the canvas with PixiJS: faces and lines by Graphics, words by Text.
-// STAND-IN FACE: the words are set in the browser's own serif face (no font file is loaded, so the built
-// site asks for nothing from outside); Vollkorn of styles.json is owed. A word wider than its box in this
-// face is scaled down to fit, so no word leaves its box.
-import { Container, Graphics, Text } from 'pixi.js';
+// The composed items of a screen put on the canvas with PixiJS: faces and lines by Graphics, words by Text,
+// and a part of the interface kit by its picture where the kit's register has one (kit/REQUESTS.md R5;
+// src/ui/kit-register.ts): a frame or a plate as a nine-slice, a piece as a sprite. A part with no picture in
+// the register is the stand-in of compose.ts, as before.
+// THE FACE: the words are set in the display face of the register when its file is committed and has loaded
+// (from the site's own folder, never from an outside address); with no file, or until it has loaded, in the
+// browser's own serif face (the stand-in). A word wider than its box is scaled down to fit, so no word leaves
+// its box.
+import { Assets, Container, Graphics, NineSliceSprite, Sprite, Text, type Texture } from 'pixi.js';
 import type { Composed, Item } from './compose';
+import { addressOf, addressesOf, COMMITTED, lay, type KitRegister, type Piece } from './kit-register';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
 export const STAND_IN_FACE = 'serif';
 
+/**
+ * The kit as the painter sees it: the register, a picture by its address once it has loaded (undefined before,
+ * and the part is then its stand-in), the face of the words, and a count that moves when either has changed.
+ */
+export interface Kit {
+  register: KitRegister;
+  texture(address: string): Texture | undefined;
+  face(): string;
+  stamp(): number;
+}
+
+/** The kit of a register: its pictures and its face are loaded once, in a browser; nothing is asked for a register with nothing. */
+export function kitOf(register: KitRegister): Kit {
+  const textures = new Map<string, Texture>();
+  let face = STAND_IN_FACE;
+  let stamp = 0;
+  if (typeof document !== 'undefined') {
+    for (const address of addressesOf(register)) {
+      void Assets.load<Texture>(address).then((texture) => { textures.set(address, texture); stamp += 1; }, () => undefined);
+    }
+    const display = register.fonts.display;
+    if (display !== undefined && typeof FontFace !== 'undefined') {
+      const font = new FontFace(display.family, `url(${JSON.stringify(addressOf(display.file))})`, { weight: display.weights });
+      void font.load().then((loaded) => {
+        document.fonts.add(loaded);
+        face = `${JSON.stringify(display.family)}, ${STAND_IN_FACE}`;
+        stamp += 1;
+      }, () => undefined);
+    }
+  }
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp };
+}
+
+let committed: Kit | null = null;
+/** The kit committed in the tree, loaded on its first use. */
+export function committedKit(): Kit {
+  committed ??= kitOf(COMMITTED);
+  return committed;
+}
+
+/** The part of a composed item, where compose.ts tells it (an item of a layout's `part`). */
+const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
   private pool = new Map<string, Text[]>();
+
+  constructor(private readonly kit: Kit = committedKit()) {}
 
   /**
    * Draw the composed screen, and a ring round the control in focus (keys and controller). `over` are the
@@ -22,7 +72,7 @@ export class ScreenPainter {
    * is still to draw): the ring passes under the tags, as the card's own edge does.
    */
   show(composed: Composed | null, focus: Rect | null, ring: { color: number; width: number } | null, over: readonly Item[] = []): void {
-    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length]);
+    const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
     for (const child of this.root.removeChildren()) {
@@ -33,28 +83,59 @@ export class ScreenPainter {
       } else child.destroy();
     }
     if (composed === null) { this.drain(); return; }
+    this.lay(composed.items);
+    if (focus !== null && ring !== null) {
+      const f = new Graphics();
+      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
+      this.root.addChild(f);
+      this.lay(over);
+    }
+    this.drain();
+  }
+
+  /** The items in their order: the shapes that follow one another share one Graphics; a word or a painted part stands between. */
+  private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
-    for (const item of composed.items) {
+    for (const item of items) {
       if (item.kind === 'text') {
         g = null;
         this.root.addChild(this.word(item));
         continue;
       }
+      const painted = item.kind === 'rect' ? this.painted(item) : null;
+      if (painted !== null) {
+        g = null;
+        this.root.addChild(painted);
+        continue;
+      }
       if (g === null) { g = new Graphics(); this.root.addChild(g); }
       shape(g, item);
     }
-    if (focus !== null && ring !== null) {
-      const f = new Graphics();
-      f.roundRect(focus.x - ring.width, focus.y - ring.width, focus.width + ring.width * 2, focus.height + ring.width * 2, ring.width * 2).stroke({ color: ring.color, width: ring.width });
-      this.root.addChild(f);
-      let top: Graphics | null = null;
-      for (const item of over) {
-        if (item.kind === 'text') { top = null; this.root.addChild(this.word(item)); continue; }
-        if (top === null) { top = new Graphics(); this.root.addChild(top); }
-        shape(top, item);
-      }
+  }
+
+  /** The picture of an item's part, or null where the register has none or it has not loaded: the stand-in is drawn. */
+  private painted(item: Item): Container | null {
+    const laid = lay(this.kit.register, pieceOf(item), item.rect);
+    if (laid.kind === 'stand_in') return null;
+    const texture = this.kit.texture(laid.address);
+    if (texture === undefined) return null;
+    let made: Container;
+    if (laid.kind === 'slices') {
+      const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
+      slices.width = laid.width;
+      slices.height = laid.height;
+      slices.scale.set(laid.scale);
+      made = slices;
+    } else {
+      const whole = new Sprite(texture);
+      whole.width = laid.width;
+      whole.height = laid.height;
+      made = whole;
     }
-    this.drain();
+    made.label = laid.part;
+    made.position.set(laid.x, laid.y);
+    made.alpha = item.alpha;
+    return made;
   }
 
   private drain(): void {
@@ -64,13 +145,14 @@ export class ScreenPainter {
 
   private word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
-    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight]);
+    const face = this.kit.face();
+    const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
       text = new Text({
         text: item.text,
         style: {
-          fontFamily: STAND_IN_FACE, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
+          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
           align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
         },
       });

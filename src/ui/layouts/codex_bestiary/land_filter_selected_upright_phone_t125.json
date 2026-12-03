@@ -1,0 +1,1377 @@
+{
+ "screen": "Codex: Bestiary, land_filter_selected",
+ "screen_id": "codex_bestiary",
+ "shape": "upright_phone",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    246.5,
+    91.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    111.0,
+    95.0,
+    100.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    88.0,
+    123.5,
+    146.5,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      65.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      81.0,
+      3.5,
+      65.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      69.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): 2 rows of 2 and 1 tabs, each row filling the width, equal widths (176.5, 361); every label 18 pt on one line; 41.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      184.5,
+      0.0,
+      176.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      0.0,
+      60.0,
+      361.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "land chips",
+   "clip": "x",
+   "box": [
+    9.0,
+    272.0,
+    368.0,
+    48.0
+   ],
+   "content_w": 1764.0,
+   "children": [
+    {
+     "name": "chip All lands",
+     "box": [
+      7.0,
+      4.0,
+      121.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "text_key": "menu.codex.filter_all"
+    },
+    {
+     "name": "chip Borderland Keep",
+     "box": [
+      136.0,
+      4.0,
+      207.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "selected",
+     "style": "tab_selected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA1"
+    },
+    {
+     "name": "chip Blackwood Weald",
+     "box": [
+      351.0,
+      4.0,
+      212.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA2"
+    },
+    {
+     "name": "chip Blighted Mire",
+     "box": [
+      571.0,
+      4.0,
+      174.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA3"
+    },
+    {
+     "name": "chip Scorched Wastes",
+     "box": [
+      753.0,
+      4.0,
+      201.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA4"
+    },
+    {
+     "name": "chip Frostpeak Pass",
+     "box": [
+      962.0,
+      4.0,
+      185.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA5"
+    },
+    {
+     "name": "chip Ashen Citadel",
+     "box": [
+      1155.0,
+      4.0,
+      174.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA6"
+    },
+    {
+     "name": "chip Gloaming Glade",
+     "box": [
+      1337.0,
+      4.0,
+      198.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA7"
+    },
+    {
+     "name": "chip Highdawn Terrace",
+     "box": [
+      1543.0,
+      4.0,
+      221.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA8"
+    }
+   ],
+   "bleed": true,
+   "fade": [
+    0.0,
+    24.0
+   ]
+  },
+  {
+   "name": "grid panel",
+   "box": [
+    16.0,
+    342.0,
+    361.0,
+    476.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "bodies",
+   "clip": "y",
+   "box": [
+    35.0,
+    361.0,
+    323.0,
+    438.0
+   ],
+   "content_h": 1754.0,
+   "children": [
+    {
+     "name": "tile Borderland Keep painting",
+     "box": [
+      65.0,
+      7.0,
+      183.0,
+      175.0
+     ],
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Borderland Keep painting picture",
+       "box": [
+        8.0,
+        8.0,
+        167.0,
+        159.0
+       ],
+       "picture": "art/cache/LA1.webp",
+       "fit": "cover"
+      }
+     ]
+    },
+    {
+     "name": "land name word",
+     "box": [
+      7.0,
+      193.5,
+      299.0,
+      28.0
+     ],
+     "style": "title",
+     "size": 28.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.map.land_name",
+     "vars": {
+      "land_caps": "BORDERLAND KEEP"
+     }
+    },
+    {
+     "name": "land lesson",
+     "box": [
+      7.0,
+      227.0,
+      299.0,
+      72.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 6,
+     "text_key": "menu.codex.lesson_la1"
+    },
+    {
+     "name": "tile Boar Raider",
+     "box": [
+      7.0,
+      319.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Boar Raider picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_boar_raider.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Boar Raider name",
+       "box": [
+        55.0,
+        14.0,
+        239.0,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "enemy_la1_boar_raider"
+      }
+     ]
+    },
+    {
+     "name": "tile Gargoyle Hound",
+     "box": [
+      7.0,
+      385.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Gargoyle Hound picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_gargoyle_hound.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gargoyle Hound name",
+       "box": [
+        55.0,
+        14.0,
+        239.0,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "enemy_la1_gargoyle_hound"
+      }
+     ]
+    },
+    {
+     "name": "tile Ogre-Knight",
+     "box": [
+      7.0,
+      450.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Ogre-Knight picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_ogre_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Ogre-Knight name",
+       "box": [
+        55.0,
+        14.0,
+        239.0,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "enemy_la1_ogre_knight"
+      }
+     ]
+    },
+    {
+     "name": "tile Brigand Crossbowman",
+     "box": [
+      7.0,
+      516.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Brigand Crossbowman picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Brigand Crossbowman name",
+       "box": [
+        55.0,
+        14.0,
+        239.0,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "enemy_la1_brigand_crossbowman"
+      }
+     ]
+    },
+    {
+     "name": "tile Siege Sapper",
+     "box": [
+      7.0,
+      581.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Siege Sapper picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_siege_sapper.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Siege Sapper name",
+       "box": [
+        55.0,
+        14.0,
+        239.0,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "enemy_la1_siege_sapper"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_warhorn_herald",
+     "box": [
+      7.0,
+      647.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN for `well.art.locked` on a tile whose rim is drawn by code (the kit's locked tile is painted in one shape): the silhouette is the picture darkened by code, and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "unmet enemy_la1_warhorn_herald picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_warhorn_herald.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_warhorn_herald padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battering_rammer",
+     "box": [
+      7.0,
+      712.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_battering_rammer picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battering_rammer padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_rookery_gargoyle",
+     "box": [
+      7.0,
+      778.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_rookery_gargoyle.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_carrion_crow_swarm",
+     "box": [
+      7.0,
+      843.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_carrion_crow_swarm.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_camp_looter",
+     "box": [
+      7.0,
+      909.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_camp_looter picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_camp_looter.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_camp_looter padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_ironclad_captain",
+     "box": [
+      7.0,
+      974.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_ironclad_captain picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_ironclad_captain padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_houndmaster",
+     "box": [
+      7.0,
+      1040.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_houndmaster picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_houndmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_houndmaster padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_boar_raider",
+     "box": [
+      7.0,
+      1105.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_boar_raider picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_giant_boar_raider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_boar_raider padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_gargoyle_hound",
+     "box": [
+      7.0,
+      1171.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_giant_gargoyle_hound_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_battering_rammer",
+     "box": [
+      7.0,
+      1236.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_giant_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_siege_breaker_ogre",
+     "box": [
+      7.0,
+      1302.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_siege_breaker_ogre_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_brigand_quarrelmaster",
+     "box": [
+      7.0,
+      1367.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_brigand_quarrelmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_powder_badger",
+     "box": [
+      7.0,
+      1433.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_powder_badger picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_powder_badger_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_powder_badger padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battlement_gargoyle",
+     "box": [
+      7.0,
+      1498.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_battlement_gargoyle_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_skull_banner_warchief",
+     "box": [
+      7.0,
+      1564.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_skull_banner_warchief_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_fox_plunder_rider",
+     "box": [
+      7.0,
+      1629.5,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_fox_plunder_rider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_castellan_vane",
+     "box": [
+      7.0,
+      1695.0,
+      299.0,
+      52.0
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "unmet enemy_la1_castellan_vane picture",
+       "box": [
+        1.0,
+        1.0,
+        50.0,
+        50.0
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane_1280.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_castellan_vane padlock",
+       "box": [
+        20.0,
+        39.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "box": [
+    199.0,
+    328.0,
+    159.0,
+    28.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.codex.bestiary_count",
+   "vars": {
+    "met": "5",
+    "met_total": "176"
+   }
+  }
+ ]
+}

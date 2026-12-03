@@ -1,0 +1,586 @@
+# screens_helper_3 (G3): twelve screens and the lessons
+
+Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
+
+## RUN SCREENS 1 (Dec 3, 2026, about 3:30 AM MT): the five run screens, G's cut of 2:23 AM
+
+Holds origin/main fa0ae7a1 (T22; so d8ad8b5b, BATCH 1) and origin/agent/screens 41445866 (WORLD BOOT 2: the
+road's swap and back-first, an item's kit part). src/data/MANIFEST.json: not moved by me (it came with main).
+
+MEASURED on a32b7ba7 (the merge of both), 3:18 to 3:26 AM MT: `npm test` exit 1; 271 files: 269 passed,
+1 failed, 1 skipped; 3,711 tests: 3,668 passed, 1 failed, 42 skipped; tsc --noEmit exit 0 (within npm test);
+`npm run build` exit 0, dist/ 2,523 files.
+THE ONE RED, not mine to mend: tests/capture/walk.test.ts, "sets the composed screens against the plan's two
+lists" (`codex_armoury/focus_tab` is the first it names). It came with main (the walk, 3d91d6e6) and fails on
+every composed moment neither list of the plan names. MEASURED by tools/lib/walk-list.mjs on this tree: ten
+screens hold such moments: mine `codex_armoury` (focus_tab, later_reveal_recipe), `credits`
+(from_settings_paused, from_settings_seen), `resume_panel` (discard_prompt, incompatible, over_title,
+tile_name), `save_notices` (unreadable); and `mount_won`, `outfitter`, `remap_keys`, `settings`, `stable`,
+`upgrades`. The folders are byte copies of the composed lists; the lead's mail of 3:15 AM rules the test (such
+a moment becomes a marked row of the walk). Every other file passes.
+
+### 1. What it holds
+
+- Carried by `node src/ui/carry-screen.mjs <screen>` (commit 0e6fb5a): `land_rules` (7 moments, 84 layouts),
+  `fusion` (4, 48), `revive_prompt` (1, 12), `post_revive` (1, 12). `found_banner` was carried already.
+  MEASURED after the carrying: tests/ui/carry, fit, touch, carry-screen: 4 files, 101 passed, 1 skipped; the fit
+  test says 46 screens, 2,449 layouts, 0 misses. UNKNOWN whether a new character came:
+  `python3 tests/ui/fit/face-widths.py --check` cannot run in my sandbox (no `uharfbuzz`); the fit test passes
+  on the committed widths.
+- `src/ui/run-moments.ts` (new; not a binder, so not in binders/): `RunFacts`, `RunUiFacts = RunUi & RunFacts`,
+  `plainHud(state, ui)`: the run is live with no end, no pause, no overlay and no lost controller.
+- A binder file a screen, each with `screens`, `bind` and `momentOf(state, ui): string | null`:
+
+| File | Shows when (momentOf) | The moment | What `bind` fills | Presses |
+|---|---|---|---|---|
+| `found_banner.ts` | the plain HUD, `meta.start.loan` not null, the run's clock under the setting `found_weapon_banner_s` | `found_banner` | the HUD by `bindHud`; the loaned weapon's name in `run.found.banner` and its picture; hidden with no loan | none |
+| `land_rules.ts` | the plain HUD, the run's land has a rule (`run.hud.land_rule_la<land>` is a key of the text), `ui.landRuleMetAt` set and under `land_rule_caption_s` old, its key not in `ui.lessonsSeen` | `land_rule_la<land>` | the HUD; the notice hidden unless the file's key is the run's land's | none |
+| `fusion.ts` | a chest at its summary whose places hold a fuse, and `ui.reveal` of that chest | `fusion_m1` to `fusion_m4` by `ui.reveal.step` | the two parents (name, picture), the made weapon by `bindChange`, the recipe line, the strip of weapon slots as it stands after the fuse (`weaponsAfter`, exact-rules D4) | `press(reveal, control)`: Skip goes to the rest, Continue at the rest answers null (the reveal is left), anything else leaves it as it is |
+| `revive_prompt.ts` | `run.overlay.kind === 'revive'` | `revive_prompt` | the frozen HUD (`hudKeys` + `bindHud`), the subline's `{pct}` (setting `revive_health`) and `{n}` (`rider.reviveLeft`) | `inputOf(control)`: the two are inputs of the rules |
+| `post_revive.ts` | the plain HUD and the run's clock under `ui.reviveSafetyUntil` | `post_revive_safety` | the HUD | none |
+
+- CONTROL IDS for G to map: `run.revive.rise` → `{ type: 'prompt', prompt: 'revive', rise: true }`,
+  `run.revive.fall` → `{ ..., rise: false }` (`revive_prompt.ts`: `RISE`, `FALL`, `inputOf`); `run.chest.skip`
+  and `run.evolve.continue` are the fusion reveal's (`fusion.ts`: `SKIP`, `CONTINUE`, `press`): no input of the
+  rules (exact-rules D7, "Continue from the reveal is visual only"). Back does nothing on the revive prompt
+  (SCREENS-run.md l.1141) and nothing on the reveal (l.677: `press` leaves the reveal as it is on any control
+  but the two; Skip on moments 1 to 3 lands on the rest, Continue there leaves it, LR495).
+  MEASURED in the four windows: the only enabled controls of `revive_prompt` are the two.
+- `teach_captions.ts`: the ride caption's time is the setting `teach_ride_caption_s` (DV15), no longer the cell
+  of the plan's table; the test holds both equal.
+- The three Codex binders: a tab is the road's `swap` (G's 68e0c1c); the stand-in `open` with
+  `with: { sibling: true }` is gone.
+
+### 2. CONTRACT ASKS (MEASURED on main fa0ae7a1, src/sim/contract/types.ts)
+
+| Asked by G of A | In the contract now | What the binder does |
+|---|---|---|
+| `landRuleMet { land }` | NO: no such event in EVENT_TYPES, no field of the state | `land_rules` shows only with `ui.landRuleMetAt` (a tick, the app's); with none it never shows. The test names the field. |
+| `rider.reviveSafetyUntil` | NO: only `rider.safetyUntil`, one tick for three safeties (the rider module keeps a private `riseTick`) | `post_revive` shows only with `ui.reviveSafetyUntil`; the test names the field. |
+| `revived.source` | NO: the event is `{ type: 'revived' }` | not needed by the screen |
+| a strike of `state.meta.loan` | there is no `meta.loan`; `meta.start.loan: DataId | null` is there | `found_banner` reads `meta.start.loan` |
+| (mine) the fusion reveal's step | NO state of the rules, and rightly (D7: visual only) | the app's `ui.reveal: { chestId, step }` |
+| (mine) a land rule seen once | NO field of the state or the account tells it | `ui.lessonsSeen` (the keys seen); the account's field is owed |
+
+ASKED OF G (flow.ts and RunUi, his): `RunUi` gains (or the app passes) `reviveSafetyUntil`, `landRuleMetAt`,
+`lessonsSeen`, `reveal`; the order of the calls: `revive_prompt`, then `fusion` over the chest's summary, then
+`post_revive`, `found_banner`, `land_rules` over the plain HUD. Until then no one of the five shows in the live
+game but `revive_prompt` and `found_banner`, which need nothing new (STATED: runScreen does not call them yet).
+
+### 3. OWED BY THE DATA (named, none typed)
+
+- The 0.4 s fades of the found banner and the land rule's notice (SCREENS-run.md l.927, l.1026): no setting.
+- The lengths of the fusion reveal's four moments (l.663 to l.683): no setting. `onward(reveal)` steps; the
+  app's clock for it waits on the names.
+- In the data since DV15 and read by name: `found_weapon_banner_s`, `land_rule_caption_s`,
+  `teach_ride_caption_s`, `revive_safety_s`, `revive_health`, `revive_charges`.
+
+### 4. PICKS (each with its plan line; none in work/PICKS.md, the lead's)
+
+1. The frozen HUD of `revive_prompt` and of `post_revive` takes the HUD's own keys (`hudKeys`), since the
+   composed files carry "–" there with no key (SCREENS-run.md l.1129, "the live HUD, frozen").
+2. The land rule's notice is hidden on a run of another land than the file's (l.1026, "once per land").
+3. Quick Chests and the reveal: whether a reveal is opened at all is the app's (`ui.reveal`), not the binder's
+   (exact-rules D7).
+4. `weaponsAfter` mirrors D4 as src/sim/weapons/recipes.ts does it: the fusion stands in the earlier parent's
+   slot, the other is taken out.
+
+### 5. Tests and stills
+
+- `tests/ui/binders/found_banner.test.ts` (5), `revive_prompt.test.ts` (4), `post_revive.test.ts` (5),
+  `land_rules.test.ts` (5), `fusion.test.ts` (6), helper `run_screens_helpers.ts` (a real run by the sim: a
+  fallen rider, a chest with a fuse, a start with a loan). No English and no number of the game is typed.
+- Stills: `node tests/ui/stills/screens3.mjs found_banner land_rules fusion revive_prompt post_revive`:
+  MEASURED 168 made (14 moments, four windows, three Text sizes) in `out/work/stills/screens-3/` (not
+  committed), no page fault said. LOOKED AT: 24 of them over the four windows. They are the files as composed
+  (the lists' own sample), not a bound run.
+
+### 6. FAULTS OF THE COMPOSED FILES, added (for the manager, by the lead)
+
+| Screen | Family | Text size | Element | What is seen |
+|---|---|---|---|---|
+| revive_prompt, post_revive | every family | every size | `level`, `gold`, `kills` | the text is "–" with no text key (the fixture says "values not modelled"); the binder fills them by the HUD's keys (PICK 1) |
+| fusion `fusion_m4` | sideways phone | 150% | `resting card words` (`clip: y`, 58 high) | the mount line, the freed-slot plate and the strip are below the fold (a scroll) |
+| fusion `fusion_m4` | every family | every size | the freed slot's `effect: glow_gold` | compose has no `effect` on an element: the glow is neither typed nor drawn (G's) |
+| revive_prompt | computer, iPad, sideways phone | every size | `local dim` (a radial gradient, closest-side) | drawn as a flat box with hard edges: compose takes a gradient's first colour (G's, not the file's) |
+| fusion `fusion_m1`, `fusion_m2` | every family | every size | the vortex, the flash | a plain box with its name: art owed (the files say so) |
+
+
+## PAINT 1 (Dec 3, 2026, about 2:55 AM MT): R5 of kit/REQUESTS.md, the kit's parts by their pictures and the face from a committed file
+
+Ordered by the lead (2:21 AM MT; his note of 2:42 AM: the bars are G's, keep PAINT to R5). Holds origin/main
+d3960359 (T21) and origin/agent/screens d287bf4 (WORLD BOOT, with G's cut of a bar's fill to its amount).
+src/data/MANIFEST.json: not moved by me.
+
+### 1. What it holds
+
+- `src/ui/kit-register.ts` (new, mine; no Pixi, plain data and sums):
+  - reads `public/assets/ui/kit/register.json` when the site is built (`import.meta.glob`); with no file the
+    register is `NO_KIT` and every part is the stand-in of compose.ts, as before. Nothing is probed at run time
+    (tests/app/page-check.mjs fails a page on any load refused), and every address is relative (`assets/ui/...`).
+  - `readRegister(raw)`: a row that cannot be drawn (no file of the pack, an outside or absolute address, no
+    size, no kind, a frame with no slice or slice_pt, a plate with no caps) is left out and said in `faults`.
+  - `lay(register, piece, rect)`: how a part is put in its box. A `frame` is nine slices with its top slice
+    `slice_pt` thick (the compose tool's own word and rule; the cut itself is LR479's, read from the row and
+    never worked out here); a `plate` is three slices, its height filling the box and its caps keeping their
+    shape; a `piece` is laid whole. `bleed` lies outside the box. A state with a row of its own (`states`) is
+    drawn by that row. A box smaller than its corners draws them smaller.
+- `src/ui/paint.ts` (lent for PAINT): a rect item that tells its part (`piece`) and whose part has a loaded
+  picture is a `NineSliceSprite` or a `Sprite` in the items' own order; every other shape is drawn as before.
+  `kitOf(register)` loads each picture once, and the display face by `FontFace` from the register's file; the
+  words are in the stand-in face until it has loaded (and for ever with no file). `ScreenPainter(kit?)` takes a
+  kit for a test; the app's `new ScreenPainter()` is unchanged and uses the committed register.
+  Lines touched: the head and the imports; `Kit`, `kitOf`, `committedKit`, `pieceOf` (new, before the class);
+  the constructor (new); `show()` (the key holds the kit's stamp; the two loops became `lay(items)`); `lay()`
+  and `painted()` (new); `word()` (the face, in the pool's label and the style). `shape()`, `drain()`,
+  `destroy()` and `STAND_IN_FACE` are as they were.
+- Tests: `tests/ui/paint-kit.test.ts` (32): the register read whole and with faulty rows; a part with a picture
+  and a part with none, in each of the four windows' pt (rules.json `shapes.<family>.scale`); the frame's corner,
+  the plate's caps, the piece, the bleed, the state; the committed register (no fault; no row whose file is not
+  on disk; `NO_KIT` exactly when the tree has no register.json); and the painter itself in node (PixiJS loaded
+  with a stand-in `navigator`): a registered part is a NineSliceSprite or a Sprite, an unregistered one a
+  Graphics, in the items' order; the stand-in until the picture has loaded.
+- `tests/ui/binders/codex_bars.test.ts` (5): a task's bar of the achievements at nothing done, at a share and
+  done whole, in the four windows, on G's cut (the bars this package's binder fills; the HUD's are G's test).
+- The two Codex reducers answer the road's Back (G, 2:23 AM): the Bestiary closes a body's page where it stands
+  alone (`PAGED`: the two phones, held against the carried files; `press(view, control, beside)`), else null;
+  the Armoury is null (no window holds a detail without its list).
+
+### 2. What is not there yet, and whose it is
+
+- compose.ts (G's) tells the painter no part: an item carries no `piece`. ASKED of G (2:29 AM): the rect item
+  of an element with a `part` gains `piece: { part, state, pt }` (pt = the screen px of one pt at the element:
+  `scale * rules.shapes[lay.family].scale`). Until then every screen is the stand-in, as today, whatever the
+  register holds. The one line is in my mail to Q8 and G.
+- The pack: Q8's (`/root/kit_builder`, branch agent/world-kit; `node pipeline/art/ui_kit.mjs` writes the
+  register and the pictures; KIT 1 STATED for 3:30 AM MT). No file of public/assets is in this rev.
+- Next in the painter (agreed with Q8, 2:40 AM): a hollow frame's floor (`floor`, `floor_inset_pt`,
+  `floor_fill`; the floor's `px_per_pt`), cropped under the frame; then the inner shadow. An element's `icon`
+  by a `piece` row (needs compose to tell it). A plate's run is stretched, not mirrored (Q8 names it a fault of
+  kind in its proof). Every picture is loaded at the site's start, not by screen.
+
+### 3. The register's shape and the pack's place, as agreed
+
+Agreed with Q1 (`/root/sheets_builder`, its mail of 2:36 AM) and Q8 (its mail of 2:37 AM, mine of 2:40 AM):
+
+- Place: `public/assets/ui/kit/<part name>.webp|png`, `public/assets/ui/kit/register.json`,
+  `public/assets/ui/fonts/Vollkorn-wght.ttf` with `Vollkorn-OFL.txt`. Written by Q8's script only. Plain names,
+  no hash; lossless WebP for alpha; no side over 4096 (Q1's rules for the folder). The name `ui` is no pack's.
+- Shape: `{ version, originals: { "<path>": "<sha256>" }, fonts: { display: { family, file, weights } },
+  parts: { "<the layout's part name>": { file, size: [w, h], kind: "frame" | "plate" | "piece",
+  slice: { left, top, right, bottom }, slice_pt, caps: [left, right], bleed?, states?: { "<the layout's state>":
+  "<row>" }, from | made } } }`. `file` is relative to `public/assets/ui/`. A row with `states` carries its
+  default state's file, size and kind. A part made by code (the bar fills, `button.tool.spent`) has no row.
+  `originals`, `from`, `made` are Q1's marks, read by `npm run marks`, not by the painter.
+- Keys Q8 writes that the painter does not read yet: `floor`, `floor_inset_pt`, `floor_fill`,
+  `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `ink`, `by_code`.
+- WARNING of Q1: `npm run art -- --check` on main names a folder of public/assets/ with no pack as a fault
+  until WORLD's next rev; Q1 mends it.
+
+### 4. MEASURED
+
+- A trial end to end with a made-up pack (untracked, deleted after: a frame, a plate, the Vollkorn file of
+  research/round7/compose/fonts/, a register of four rows) and the one line in compose.ts (uncommitted):
+  `npm run build` exit 0, the pack in dist/assets/ui/, 0 outside addresses; `node tests/ui/stills/screens3.mjs
+  abandon_confirm` drew the four windows with the frame's corners whole at one size, the plates' caps round
+  and the words in Vollkorn. Seen by me on the stills; the stills are not committed.
+- PixiJS 8.23.0: `NineSliceSprite.width` is its own unscaled width, so the corners keep the kit's scale by
+  `scale` and the box is filled by `width = box / scale` (read in node_modules, and held by the painter's test).
+- On 10b2f8a (the code of the rev; the commit after it adds this section alone), Dec 3, 2026, 2:42 to 2:50 AM MT:
+  - `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0; 220 files passed, 0 failed; 3,087 tests
+    passed, 0 failed, 34 skipped.
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: exit 0; dist holds 2,308 files; 0 paths not relative, 0 outside addresses.
+  - Mine alone: tests/ui/paint-kit.test.ts 32 passed; tests/ui/binders/codex_bars.test.ts 5 passed;
+    codex_armoury and codex_bestiary 32 passed; G's tests/ui/bar-amount.test.ts 16 passed.
+- origin/main had moved to d8ad8b5 (SOUND 3) when the run ended: not in this rev; merged in the next.
+
+### 5. FAULTS OF THE COMPOSED FILES (for the manager, by the lead)
+
+Seen on the stills of REV 3 (section 5 there); none is mended by me, the layouts are as composed.
+
+| Screen | Family | Text size | Element | What is seen |
+|---|---|---|---|---|
+| codex_bestiary `land_rule_entry` | sideways phone | 125% | the land's name (box 212 by 24) | two lines; the second lies on the first line of the lore |
+| delete_save (both steps) | upright phone | 100%, 125% | the title and the head rule | the rule runs through the title's second line |
+| codex_bestiary `entry`, `elite_entry`, `lord_entry` | iPad, upright phone, sideways phone (`lord_entry`) | 125%, 150% | `entry panel head word` (67 high, size 32, `scales: false`) and the head rule | the rule runs through the name's second line (Ironclad Captain, Gargoyle Hound, Castellan Vane) |
+| codex_armoury (every moment) | upright phone, sideways phone | 125%, 150% | the four section chips | Relics and Fusions are out of sight to the right; in `sections_scrolled` the chosen chip is not in view |
+| codex_armoury detail | iPad, sideways phone | 100% and up | the recipe box | cut at the detail's foot (a scroll) |
+| codex_achievements `list_scrolled` | sideways phone | 125%, 150% | `chosen task words` (`clip: y`, content 299 and 308 in 245 and 243) | the reward is below the panel's foot (a scroll) |
+| resume_panel `tile_name` | sideways phone | 125%, 150% | the name plate | lies over the end of the land's name |
+| resume_panel `boss_note` | every family | every size | the note | takes the place of the strip's lower row |
+| import_save preview | iPad, sideways phone | 150% | the land's name and its count | on one row, not on one baseline |
+| save_notices `controller_lost_menu` | every family | every size | the notice plate | none is composed |
+| teach_captions `teach_ride` | every family | 150% | the `trail` flourish | an empty box right of the words (a placeholder) |
+
+## REV 3 (Dec 3, 2026, about 2:20 AM MT): on T21; a reducer a screen; every Codex entry has a page; the stills looked at
+
+Holds origin/main d3960359 (T21, merged with no conflict) and origin/agent/screens e7b19fd. The counts of the
+whole run are in the mail and at the foot of this section. src/data/MANIFEST.json: not moved by me (it came
+with main).
+
+### 1. Q2 (the lead, 1:37 AM MT): an entry with no composed detail is shown, not dead
+
+- Armoury: all 54 entries have a page. A weapon or relic with one evolve recipe is laid on the detail of
+  `early` (greatsword's), one with a reveal notice on `later_reveal`, a fusion or an entry with a fuse recipe on
+  `sections_scrolled` (`SHAPES` in `codex_armoury.ts`; `armouryMoment(entry)` names the file, `retarget` moves the
+  composed names to the entry's own). The three composed details differ in shape (evolve box, reveal notice,
+  fuse box), so each kind is served by its own; none is left to my old pick.
+- Bestiary: all 176 bodies have a page (`PAGES`: body `entry`, elite `elite_entry`, lord `lord_entry`, a land's
+  rule body `land_rule_entry`).
+- OWED, by name, in `tests/ui/binders/codex_owed.json` (the binder tests fail when G's measure
+  `tests/ui/fit/measure.ts judge()` and the list part). MEASURED by that test:
+  - `codex_armoury`: 226 lines (entry | element | family | Text size) over 35 of the 54 entries; by element:
+    evolve head 72, fuse line 2 46, evolve line 2 42, entry words 33, entry material 27, evolve line 1 6; by
+    size: 100% 102, 125% 43, 150% 81.
+  - `codex_bestiary`: 373 lines over 74 bodies; lore 280, land rule name 60, entry panel head word 24, land
+    rule words 9; 100% 68, 125% 133, 150% 172.
+  - `codex_bestiary_holes`: 79 bodies the data gives no words for: 72 giants and bosses with no lore and no
+    classes in src/data, 7 lords with no lore, no classes and no phase attacks. Their pages show the name, the
+    land and the tally; the boxes with nothing to say are hidden. A HOLE OF THE DATA (or of the plan's lists):
+    for the data agent and the manager.
+- PICKS (4): gait shown in the box of speed (game-plan/ENEMIES-rosters.md l.91, SCREENS-menus.md l.504); the
+  material chip hidden on an evolved form, a relic and a fusion (the data names none); a box hidden where the
+  data has nothing for it (rather than the composed sample's words); a recipe's link tile leads to the entry it
+  pictures (SCREENS-menus.md l.503, l.523).
+
+### 2. The reducers (G, 1:39 AM MT): `press(view, control): Step<View> | null` in each binder
+
+Pure; nothing is written. Ten screens, each tested against every control `show` leaves live on every composed
+moment (`liveControls`, `pressFaults` in `tests/ui/binders/screens3_helpers.ts`): a live control is taken by
+`press` or named in the test's DEAD list.
+
+- codex_armoury: a tab (own: stay; another: STAND-IN `open` with `with: { sibling: true }`, since `Step` has no
+  kind for a sibling tab, SCREENS-menus.md l.586); a section chip (stay, `section`); a tile or a recipe link of
+  an entry met (stay, `chosen`). `closed(view)` is the view with no entry open (the phone's Back from a detail).
+  DEAD: `tile_not_met_*` (a silhouette, l.246); a link to an entry not met; `row_next_to_find` (a line to
+  read composed with the role row).
+- codex_bestiary: tabs; `menu.codex.filter_all` and `chip_<land>` (stay, `land`); a tile met (stay, `opened`).
+  DEAD: `tile_unmet_*` (l.246). NOT DONE: `show` does not yet filter the grid or mark the chip by `view.land`.
+- codex_achievements: tabs; `row_<name>` (stay, `chosen`). DEAD: none.
+- campaign_ending: `menu.common.continue` opens `credits` with `{ finale: true, paused: false, endingSeen: false }`.
+- credits: the World Map button: deed `ending_seen`, then `world_map`. DEAD: none.
+- resume_panel: close: back; RESUME: deed `resume`, then the ride; ABANDON: opens `abandon_confirm` with
+  `{ road: 'resume' }`; DISCARD RUN: stay with `discarding`; its CANCEL: stay; its DISCARD: deed `discard_run`,
+  then back; a tile of the strip: stay with `named` (NOT DONE: `show` does not move the name plate to the tile).
+- abandon_confirm: CANCEL: back; ABANDON: deed `abandon`, then the ride (road `ride`) or `main_menu`.
+- import_save: the box: stay; CONTINUE with a code: deed `preview_code`, stay; IMPORT on a preview: deed
+  `confirm_import`, then `title`; CANCEL: back. `typed(view, text)` is the box's change.
+- delete_save: CANCEL: back; CONTINUE: stay at the second step; DELETE SAVE: deed `delete_all`, then `title`.
+- save_notices: by the trouble's offers (`OFFERS`): deeds `retry_save`, `export`, `take_over`, `play_unsaved`
+  (then `title`); DELETE SAVE opens `delete_save` at its first step. DEAD: every control not an offer of the
+  notice (the view under it: its own reducer takes it).
+
+The deeds, each with its fields and the call of src/app/save/ it stands for (the calls are STATED from G's
+mail of 1:39 AM, agent/saves bd9b8ac; I did not read that branch):
+
+| deed | fields | call |
+| --- | --- | --- |
+| `export` | none | exportCode |
+| `preview_code` | `code` | previewCode |
+| `confirm_import` | `code` | confirmImport |
+| `delete_all` | none | deleteAll |
+| `discard_run` | none | discardRun |
+| `retry_save` | none | retry |
+| `resume` | none | UNKNOWN (the app's: start the saved run) |
+| `abandon` | `road` (`ride` or `resume`) | UNKNOWN (the app's: end the saved run, keep its gold) |
+| `take_over` | none | UNKNOWN (the other tab's lock) |
+| `play_unsaved` | none | UNKNOWN (play with no save) |
+| `ending_seen` | none | UNKNOWN (mark the ending seen in the profile) |
+
+Assumed and to be set right by G: the ride's screen id is `hud`; the Title is `title`; the map is `world_map`.
+
+### 3. Ask 4 landed and used: `BindContext.sibling`
+
+`codex_achievements.show(elements, view, other?)`: where the sideways phone's panel is composed in the other
+look (done or locked), the panel's frame and words are a copy of the sibling moment's (`one_done`, `list_save_a`),
+and a file with no sample row of a look takes the sample of the sibling. With no lookup (a test binding by hand)
+the old refusal stands; with a lookup whose file has not come the composed look stays until the screen is laid
+again. One test more (11 in the file).
+
+### 4. The data agent's answer (1:54 AM MT)
+
+`teach_ride_caption_s` is a setting already on agent/data-views (DV14 0cfdf524; STATED by the data agent). It is
+not on main at d3960359 (MEASURED: `rg teach_ride_caption_s src/data/settings.json` finds nothing), so
+`rideCaptionSeconds()` still reads `planTable('SCREENS-run')`. To change to `settingNumber('teach_ride_caption_s')`
+when DV15 8eb5b56 lands. NOT DONE.
+
+### 5. The stills at 100, 125 and 150 percent, looked at
+
+612 stills by `node tests/ui/stills/screens3.mjs` (13 folders, the four windows, three Text sizes; kit_swatch
+and app_icon hold the wide window alone). Looked at as contact sheets, every moment in every window at 150% and
+at 125%; 100% was looked at in REV 2 and here only beside the others where a doubt stood. The sheets are small:
+this is a look for cut, overlapping or missing words and boxes, not a measure. The stills draw the stand-in face
+(`STAND_IN_FACE` of paint.ts) and placeholder art, so a wrap seen here is the stand-in's. All MEASURED = seen.
+
+Nothing cut and nothing overlapping at either size: abandon_confirm, delete_save, campaign_ending, credits (the
+well is empty by LR103), save_notices, teach_captions (the four lessons; the plate wraps to two or three lines
+on the iPad and the phones and holds), kit_swatch, app_icon.
+
+Seen, and none of it mended by me (the layouts are as composed; the lines went to G):
+
+1. codex_bestiary `land_rule_entry`, sideways phone, 125%: the land's name (two words, in capitals) wraps to two
+   lines in its box of 212 by 24 and its second line lies on the first line of the lore. At 100% it is one line;
+   at 150% the land has a row of its own.
+2. Head rule through a title's second line: delete_save upright phone (both steps; clear at 150%, the title
+   wraps the same way at 125%); the
+   Bestiary's entry name where it wraps: iPad 125% and 150% (Ironclad Captain, Gargoyle Hound, Castellan Vane),
+   upright phone, sideways phone `lord_entry` (Castellan Vane). `entry panel head word` is 67 high at size 32,
+   `scales: false`, and the rule stands at its foot.
+3. codex_armoury, the two phones: at 100% the four section chips stand in view (Evolved Forms on two lines); at
+   125% and 150% the row shows Weapons and Evolved Forms, Relics and Fusions are out of sight to the right, and
+   in `sections_scrolled` the chosen chip is not in view (the row does not follow the chosen chip). On the iPad
+   and the sideways phone the recipe box is cut at the detail's foot (a scroll).
+4. codex_achievements, sideways phone `list_scrolled`, 125% and 150%: the chosen task's name takes two or three
+   lines and its reward is below the panel's foot (`chosen task words` is `clip: y`, content 299 and 308 in a
+   room of 245 and 243: a scroll, not a loss).
+5. Every bar is drawn full: `amount` is in the composed files and set by the binders, and nothing of paint.ts
+   reads it (MEASURED: `rg amount src/ui/paint.ts` finds nothing). "3 of 80" looks done.
+6. resume_panel, sideways phone `tile_name`, 125% and 150%: the name plate lies over the end of the land's
+   name. `boss_note`, every window: the note takes the place of the strip's lower row (the strip scrolls).
+7. import_save, sideways phone preview: two or three of the four rows are in view (a scroll); iPad and sideways
+   at 150%: the land's name and its count stand on one row and not on one baseline.
+8. codex_bestiary entries at 125% and 150%: lore and classes run below the fold (`entry words` is `clip: y`, e.g.
+   content 375.5 and 539.5 in a room of 153.5 on the sideways phone): a scroll.
+9. save_notices `controller_lost_menu`: no notice plate in any window (as composed). teach_ride at 150%: an empty box right
+   of the words (the `trail` flourish's placeholder).
+
+### 6. NOT DONE
+
+- The Bestiary's land filter in `show` (the press records `view.land` only).
+- The resume strip's name plate following the `named` tile.
+- `teach_ride_caption_s` by `settingNumber` (not on main).
+- The lessons on a live run and the six `teach_captions` moments not carried: G's (his mail of 1:39 AM).
+
+### 7. MEASURED on this rev's tree
+
+On 5020939 (the code of the rev; the commit after it adds this section alone), Dec 3, 2026, 2:10 to 2:19 AM MT:
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0; 215 files passed, 0 failed; 2,946 tests
+  passed, 0 failed, 34 skipped.
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0; dist holds 2,307 files; 0 paths not relative, 0 outside addresses.
+- My folder's files: the ten reducers' test files 92 tests passed at 645a8dc; codex_achievements 11 passed here.
+
+## REV 2 (Dec 3, 2026, about 1:40 AM MT): the other ten screens bound; the four lessons
+
+The code of the rev is 4ba0c29; the commit after it adds this section alone. Holds origin/agent/screens 8f9e07f (merged).
+
+### What the rev holds
+
+Twelve screens bound (credits and resume_panel are REV 1, below), one binder and one test a screen, and the lessons.
+Every binder follows G's frame: a plain view type, a pure `show(elements, view)`, `bind` calling it with the view
+of the lists' account (a fixture, marked PICK with its line), no import of `src/app`, no word and no number typed.
+
+- `abandon_confirm.ts` (5 tests): `show` binds the prompt (the run's land, level and clock that will be lost);
+  the ground under it stays as composed (G's ruling of 1:02 AM: main_menu and the Loadout parts have no show to call).
+- `delete_save.ts` (5), `import_save.ts` (6): `importMoment(view)` names the moment from the box and the check's
+  answer (`paste_empty`, `invalid`, `rejected_newer`, `rejected_unknown`, `preview_valid`); the preview shows the
+  code's own land, level, wallet and counts.
+- `save_notices.ts` (5): `noticeMoment(view)` names the notice (`cannot_save_banner`, `cannot_save_first_launch`,
+  `incompatible`, `unreadable`, `other_tab`, `other_tab_read_only`, `controller_lost_menu`), null where the lists
+  composed none.
+- `campaign_ending.ts` (4), `kit_swatch.ts` (4), `app_icon.ts` (5): no value of an account; the binders prove the
+  words are keys and leave the files as carried. kit_swatch and app_icon hold the computer family alone (the
+  lists composed no other): in the three other windows there is nothing to draw.
+- `codex_achievements.ts` (8): `achievementsMoment(view)`, the nine tasks from the catalogue, each row's count
+  and target (`targetOf`: the setting named in the catalogue's cell, else its number), its reward, the done mark,
+  the header's count, the sideways phone's chosen-task panel.
+- `codex_armoury.ts` (8): `armouryMoment(chosen)`, the tiles open or dark by what the account has found, made
+  and bought, the evolve recipe of the chosen entry, the `revealed` notice, the row "next to find" (the land and
+  level the next weapon is found at, read from the Store's row of the weapon).
+- `codex_bestiary.ts` (7): `bestiaryMoment(opened)`, the tiles by what was met (176 bodies of the catalogue),
+  the header's `met of total`, the opened body's slain tally (the mark of no value where none is known).
+- `teach_captions.ts` (26 tests): the lessons, below.
+- `fixtures/accounts.json`, `account.ts`: Save A, Save B, Save B's code, a new account's lessons; each value
+  with the line it is from.
+
+### The four lessons (`src/ui/binders/teach_captions.ts`)
+
+- `lessonNow(state, facts) -> { moment, keys } | null`: the pure rule of which lesson stands on a state.
+  `facts` is what the rules do not hold: `seen` (the save's keys of lessons seen), `device` (touch, keys,
+  controller, mouse_hold, mouse_point: the app's), `paletteDefault` (the setting of the marks' palette),
+  `firstHandHoldsTools` (the file's: `holdsLesson(elements, CARD_TOOLS)`), `steered` (optional, see PICK).
+  - Ride: no overlay, no warning, not steered, the run's clock under `teach_ride_caption_s` -> `teach_ride`
+    (touch, keys), `teach_ride_controller`, `teach_ride_mouse_hold`, `teach_ride_mouse_point` (`run.teach.ride_point`).
+  - First hand: `handNo` is the first -> `teach_first_hand` with the first card's lesson, and the tools' beside
+    it where the file holds both; else the tools' alone on the next hand (`teach_second_hand`), until seen.
+  - First chest: the first chest of the run (`stats.chests` is one while it is open): stage `reveal` ->
+    `teach_first_chest_reveal`, stage `summary` -> `teach_first_chest_summary`; a choice has none.
+  - First boss: the warning of the run's first boss (`stats.bossStartTicks` empty) -> `teach_first_boss`, or
+    `teach_first_boss_alt` where the palette is not the default. Either wording seen is the lesson seen.
+  - Never under Pause or on an ended run.
+- `lessonsOver(before, now, held)`: the keys to mark seen in the save: those that stood a step ago on a plate the
+  file held and stand no longer (SCREENS-run.md l.907, LR497: a lesson with no plate was not shown, is not marked).
+- `show(elements, due)`: shows the words due on their plates and hides every other lesson of the file (the
+  sideways phone at 125% holds both of the first hand's lessons on one plate: each line is shown by itself).
+- `bind`: over a run, the HUD's readings (and the warning's own words, by `boss_warning`'s bind, while a warning
+  stands) and `show(lessonNow(state, shownFacts))`. With no run the file stands as composed.
+- A test a lesson (ride 5, first hand 5, first chest 3, first boss 4), the words and the time 2, the binder 7.
+
+### MEASURED (on the head of the rev, my sandbox)
+
+- `npm test` on 4ba0c29 (the code of the rev; the commit after it adds this file alone): 182 files passed, 2439 tests passed, 0 failed, 31 skipped; `tsc --noEmit` 0 errors (inside npm test); `npm run build` exit 0.
+- My thirteen test files: 98 tests passed (credits 6, resume_panel 9, abandon_confirm 5, delete_save 5,
+  import_save 6, save_notices 5, campaign_ending 4, kit_swatch 4, app_icon 5, codex_achievements 8,
+  codex_armoury 8, codex_bestiary 7, teach_captions 26).
+- G's M7 (fit) and M8 (touch) on my thirteen folders: 0 keys not in the text file, 0 ids the build cannot name,
+  0 keys that do not fit as composed, 0 touch misses. M7's second count (every blank at its longest value) prints
+  for codex_achievements "6 keys do not fit (45 of 417 places)": G's count, not a failure of the test; not looked into.
+- Stills: `node tests/ui/stills/screens3.mjs` made 204 stills (out/work/stills/screens-3/, not committed): every
+  moment of the thirteen folders in the four windows at Text size 100%, less kit_swatch and app_icon outside the
+  wide window (no file). LOOKED AT (five sheets of four windows): codex_armoury `early`, codex_bestiary `grid`,
+  codex_achievements `list_save_a`, teach_captions `teach_first_hand` and `teach_ride`; in REV 1 credits and
+  resume_panel. The other moments' stills were made and not looked at.
+- UNKNOWN: what the screens look like at 125% and 150%. The stills script draws the 100% file alone; the binder
+  tests bind every `_t125` and `_t150` file and compose them, no still was drawn (G's fault of compose.ts at
+  those sizes stands until its mend).
+
+### Controls (ids pressed and what each should do; the road is G's)
+
+- abandon_confirm: `menu.common.cancel` -> back, the run kept. `menu.abandon.action` -> from Resume: Main Menu
+  with the receipt `menu.abandon.receipt`; from Ride: the saved run dropped, the ride starts.
+- delete_save: `menu.common.cancel` -> the step before, or Settings. `menu.common.continue` (step 1) -> step 2.
+  `menu.save.delete_btn` (step 2) -> the profile deleted, to Title.
+- import_save: `menu.common.cancel` -> Settings. `menu.common.continue` -> check the code (the moment follows
+  `importMoment`). `menu.save.import_btn` -> the profile replaced, to Title.
+- save_notices: `menu.save.export_code`, `menu.save.play_unsaved`, `menu.save.delete_btn`.
+- campaign_ending: `menu.common.continue` -> credits `first_viewing`.
+- Codex (three screens): `menu.codex.tab_armoury`, `menu.codex.tab_bestiary`, `menu.codex.tab_achievements`
+  (siblings); Back -> Main Menu. Armoury and Bestiary tiles are role `row`: press -> that entry's detail
+  (`armouryMoment(id)`, `bestiaryMoment(id)`; null where no detail was composed).
+- kit_swatch: its sample controls press nothing. teach_captions: no control of its own (Pause is the HUD's).
+
+### DEAD controls
+
+G's mend 8f9e07f (merged here) reads the roles that take a press from the plan's sizes (src/ui/compose.ts l.182:
+chip, field, icon, iconbox, small, slider, stepper are in). STATED from that line: the list of REV 1 and of my
+notes (Back, Close, the tiles of resume_panel's sideways phone, import_save's `paste box`, save_notices' `retry`,
+`export_btn`, `take_over`, the Codex chips) should now be live. NOT MEASURED by a test of mine by name: M8 prints
+"controls of the plan with no touch thing 0" for each of my folders.
+
+### PICKS (12, each marked in code with its line)
+
+1. credits `shownView`: no name is written (LR103; SCREENS-menus.md l.41).
+2. resume_panel `shownView` and Save A (list SCREENS-menus.md l.69; plan l.497, l.492).
+3. abandon_confirm `shownView` (list l.72; plan l.483).
+4. import_save: a typed code not yet checked keeps `paste_empty` with CONTINUE lit (plan l.547).
+5. import_save `shownView`: Save B's code (list l.101; plan l.547).
+6. save_notices `shownView` (list l.111).
+7. codex_achievements `shownView` (list l.200; plan l.492).
+8. codex_armoury `shownView` (plan l.476; list l.187).
+9. codex_bestiary `shownView` (list l.193; plan l.484).
+10. teach_captions `hasSteered`: until the contract holds the tick of the first steer, a rider that steers or
+    moves has steered; the app may say it outright (SCREENS-run.md l.907).
+11. teach_captions `shownFacts`: a new account, the touch device, the default palette (SCREENS-run.md l.889, l.898).
+12. teach_captions `rideCaptionSeconds`: OWED BY THE DATA. `teach_ride_caption_s` is in no setting and no view
+    of src/data (SCREENS-run.md l.69 sets it in prose). It is read by its name from the plan's own table that
+    states it (`planTable('SCREENS-run')`, the row of l.1264) and throws if the name leaves that row.
+
+### NOT WHOLE and faults (for G unless named)
+
+1. teach_captions: the lists hold ten moments, G's CARRY.json carries four (`teach_ride`, `teach_first_hand`,
+   `teach_first_chest_summary`, `teach_first_boss`). Not carried: `teach_first_boss_alt`, `teach_first_chest_reveal`,
+   `teach_second_hand` (12 files each), `teach_ride_controller` (6), `teach_ride_mouse_hold` (3),
+   `teach_ride_mouse_point` (3). `lessonNow` names all ten; six have no file to draw. teach_captions is G's folder.
+2. The lessons on a live run: a hand is the screen `level_up` and a chest is `chest`; the lesson's plate has to
+   be laid over them by the app (as the edge marker's form is borrowed). `lessonNow`, `platesOf`, `show` and
+   `lessonsOver` are what it needs; the laying and the marking in the save are not wired (src/app is not mine).
+   The hand and the chest inside the teach_captions files stay as composed (their sample cards).
+3. The ride's lesson draws the device by the file: the computer's file holds the W A S D caps, the three touch
+   families the touch ring. A keyboard on an iPad or a touch on the computer has no composed plate.
+4. CONTRACT 3 (mailed to the mapper 12:31 AM, no answer seen): `Stats.firstSteerTick` (PICK 10 goes then) and the
+   lessons seen at the run's start. Neither is needed by `lessonNow` as built: `facts` carries both.
+5. A binder cannot reach a sibling moment's file of its family and size. codex_achievements' sideways panel has
+   one composed look a file: a chosen task that is not done on a file whose sample is done hides the badge (no
+   padlock to copy); a chosen done task on a locked file throws. Pick: BindContext gives a sibling lookup.
+6. Codex details are composed for three Armoury entries (greatsword, pyre_nova, unbroken_charge) and four
+   Bestiary bodies (gargoyle hound, ironclad captain, Castellan Vane, briar thrall). `show` throws for a chosen
+   entry the account has not met; a pressed entry of another kind has no layout (the moment functions return null).
+7. `nameOf` does not know the land codes (`name_id: LA1` on the Bestiary's land chips and the import preview).
+8. Bestiary: the lore of a body is literal text in the layouts (no text key for a roster body or the lord);
+   several files compose the header's count as the dash; the phones' entry pages hold no grid.
+9. Grounds left as composed under my prompts: main_menu, settings, the Loadout parts under abandon and ride.
+   The storage banner on Main and the other-tab notice on Title have no composed moment.
+10. `menu.codex.hint_evolve` is used by no layout.
+
+## REV 1 (Dec 3, 2026, about 1:00 AM MT): credits and resume_panel bound; all twelve screens carried
+
+### What the rev holds
+
+- `src/ui/layouts/<screen>/` for the twelve screens: byte copies of `research/round7/compose/layouts/<screen>/`,
+  written by `node src/ui/carry-screen.mjs` (564 layouts), and the twelve lists `src/ui/carry/<screen>.json`.
+  Ten of the twelve have no binder yet: they show their file's own sample words (allowed by G's note, item 3).
+- `src/ui/binders/credits.ts`: the screen `credits`.
+  - `creditsMoment({ finale, paused, endingSeen })` names the moment: `first_viewing` (after the ending, the one
+    time), `from_settings_paused` (from Settings while a run is paused), `from_settings_seen` (from Settings,
+    the ending seen), `from_settings`.
+  - `show(elements, view)`: the view is `{ names }`. No name is written in the plan, so none is shown and the
+    well `credit names` stays as composed. A view with a name throws: the lists compose no row for one.
+  - With a run under it (state not null) the HUD under the panel is bound by `bindHud`.
+- `src/ui/binders/resume_panel.ts`: the screen `resume_panel`.
+  - `resumeMoment(view, discarding)` names the moment: `incompatible` (the run cannot be read), `discard_prompt`,
+    `boss_note` (the run was saved at the boss), `panel`.
+  - `show(elements, view)`: the land's name, the level, the saved clock, the wallet, and the build: a tile and a
+    name for each weapon and relic carried with its rank pips, an empty slot for each one not carried; the
+    strip of the upright phone; the name's tooltip of the sideways phone.
+- `src/ui/binders/fixtures/accounts.json` and `account.ts`: Save A of the lists, each number with its source
+  line. It stands in for the save until `src/app/save/` exists.
+- `tests/ui/binders/credits.test.ts` (6 tests), `tests/ui/binders/resume_panel.test.ts` (9 tests),
+  `tests/ui/binders/screens3_helpers.ts` (shared by my tests), `tests/ui/stills/screens3.mjs` (the stills).
+
+### MEASURED
+
+- `npx vitest run tests/ui/binders/credits.test.ts tests/ui/binders/resume_panel.test.ts`: 2 files, 15 passed.
+- On 9f7e580 (holds origin/agent/screens 574e4f5c): whole `npm test` 166 files, 2252 passed, 0 failed,
+  31 skipped; `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+- The carry frame took every moment as four families by three text sizes; five of my screens hold a moment in
+  fewer (`resume_panel` over_title and tile_name, `codex_armoury` focus_tab, `codex_achievements` list_scrolled,
+  `kit_swatch` swatch, `app_icon` icon). G mended the frame twice on my mails (6b372530: the list's files are
+  the truth; 574e4f5c: one `git cat-file --batch`, the test's own patience). Both are merged; nothing is red.
+- Stills: `node tests/ui/stills/screens3.mjs credits resume_panel` wrote 38 PNGs to
+  `out/work/stills/screens-3/<screen>/<moment>_<window>.png` (credits 16, resume_panel 22; `out/work` is not
+  committed). A still is the file as carried, at Text size 100%. For both screens the test proves the bound
+  Save A view equals the file as carried (resume_panel but for `boss_note`, whose file is a run at the boss).
+  I looked at six of the 38: credits first_viewing wide and from_settings_paused upright phone; resume_panel
+  panel in the four windows. They draw whole. UNKNOWN: the other 32, and every still at 125% and 150% (not made:
+  G's note names a fault of compose.ts at those sizes, G's to mend).
+
+### Controls (ids are the text keys; G wires the presses)
+
+credits:
+- `menu.credits.to_map`: to the World Map. Composed in `first_viewing` only.
+- `Back` (role `iconbox`, no text key): `first_viewing` back to the ending; otherwise back to the caller
+  (Settings, or Settings over the paused run).
+
+resume_panel:
+- `menu.resume.resume`: resume the saved run.
+- `menu.resume.abandon`: opens `abandon_confirm`.
+- `Close` (role `icon`, no text key): back to the Title or the Main Menu, the run kept.
+- `menu.resume.discard` (moment `incompatible`): opens `discard_prompt`.
+- `menu.resume.discard_btn` (moment `discard_prompt`): discards the run; its cancel goes back to `incompatible`.
+
+FAULT, G's file: `compose.ts` `CONTROL_ROLES` holds primary, secondary, row, pause, tab, seal. `iconbox` and
+`icon` are not in it, so `Back` and `Close` are not controls today. Mailed to G.
+
+### PICKS (3)
+
+1. `src/ui/binders/credits.ts` `shownView`: no name is shown (game-plan/LEAD-RULINGS.md LR103;
+   game-plan/SCREENS-menus.md l.41).
+2. `src/ui/binders/resume_panel.ts` `shownView`: the view of Save A until the save exists
+   (research/round7/compose/list/SCREENS-menus.md l.69; game-plan/SCREENS-menus.md l.497, l.492).
+3. `src/ui/binders/fixtures/accounts.json`: Save A as the lists write it
+   (research/round7/compose/list/SCREENS-menus.md l.69: the land, the level, the saved time, the six weapons
+   and four relics with their ranks; its wallet and open level from the same file's moments).
+
+### CONTRACT 3
+
+Mailed to /root/phase1_mapper at 12:31 AM MT. Ask 6, the lessons' part: CHANGE. Strike "the lesson's window as a
+named field of the state"; ask `RunStart.lessonsSeen: string[]` and `Stats.firstSteerTick`. Until then: seen is
+read from a fixture, and "has steered" is the rider off its start.
+
+### NOT DONE
+
+- Binders and tests of the other ten screens; the four lessons; their stills.
+- Unread of READ FIRST: kit/PROGRESS.md, kit/addenda/, kit/05-ARCHITECTURE.md, kit/08-BUILD-ORDER.md (skimmed
+  as a thing needs them).

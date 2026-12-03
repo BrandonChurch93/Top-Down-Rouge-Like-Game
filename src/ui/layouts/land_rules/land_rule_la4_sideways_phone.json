@@ -1,0 +1,4238 @@
+{
+ "screen": "Land-rule lessons, land_rule_la4",
+ "screen_id": "land_rules",
+ "shape": "sideways_phone",
+ "proposals": [
+  "P2-57: the rule of Land 4 breaks at its sentence end by the tool's key: \"Ride around the sand ridge. / Use it to block bolts.\".",
+  "STAND-IN that names no kit part (none exists; art owed, P2C-143 (c), item 52: the art list): the floor is the land painting (LR230: no floor is painted) and the seven ground marks are drawn by code; they wait on the painters (the orders in the notes). The crowd is a fixture (LR102).",
+  "The neutral marks (amber, olive, tan, ivory) use stand-in colours chosen here; danger marks use the default set of GAME-PLAN-settings.md. Why: the plan names the colours of the neutral marks in words only.",
+  "The field holds a stand-in crowd of 105 of the land's own regulars (the count SCREENS-run.md gives for a run at this time), set by a fixed seed, and one staged example of the land's rule beside the knight. Why: a caption is judged true only over a field as busy as the game's; the places are not modelled."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "floor of Land 4 (stand-in: the land painting LA4; no floor is painted, LR230)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "picture": "art/cache/LA4_2560.webp",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    652.0,
+    160.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    645.5,
+    139.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    585.5,
+    160.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    579.0,
+    140.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    347.0,
+    161.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    344.0,
+    141.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    561.0,
+    162.0,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    556.0,
+    132.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    61.0,
+    162.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    56.0,
+    133.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    746.0,
+    165.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    741.0,
+    136.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    89.0,
+    171.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    82.5,
+    151.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    681.5,
+    171.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    675.0,
+    151.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    226.0,
+    171.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    219.5,
+    151.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    642.0,
+    176.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    639.0,
+    155.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    353.5,
+    181.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    347.0,
+    160.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    4.0,
+    188.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    0.5,
+    168.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    35.5,
+    188.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    29.0,
+    168.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    110.5,
+    189.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    104.0,
+    168.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    186.5,
+    189.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    180.0,
+    169.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    293.5,
+    191.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    289.0,
+    170.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    475.5,
+    192.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    469.0,
+    172.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    713.5,
+    193.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    707.0,
+    173.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    625.5,
+    196.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    622.5,
+    175.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    557.0,
+    199.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    550.5,
+    178.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    515.0,
+    200.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    509.0,
+    180.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    66.0,
+    202.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    59.5,
+    181.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    580.5,
+    206.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    574.0,
+    185.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    142.5,
+    206.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    136.5,
+    186.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    781.0,
+    209.0,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    776.0,
+    179.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    679.0,
+    213.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    674.0,
+    193.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    255.5,
+    220.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    252.0,
+    200.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    -8.0,
+    222.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    -14.5,
+    201.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    162.0,
+    223.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    155.5,
+    203.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    756.5,
+    224.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    750.0,
+    203.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    76.5,
+    224.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    70.0,
+    204.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    471.5,
+    227.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    465.0,
+    207.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    205.5,
+    231.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    201.0,
+    202.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    497.5,
+    233.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    491.5,
+    213.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    706.5,
+    233.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    702.0,
+    213.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    789.5,
+    234.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    783.0,
+    214.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    29.0,
+    235.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    22.5,
+    215.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    643.5,
+    237.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    640.0,
+    216.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    250.5,
+    244.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    244.0,
+    224.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    -3.5,
+    248.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    -10.0,
+    228.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    233.0,
+    249.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    229.5,
+    228.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    454.0,
+    249.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    450.5,
+    229.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    127.0,
+    258.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    121.0,
+    237.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    560.0,
+    261.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    555.0,
+    240.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    678.5,
+    264.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    674.0,
+    243.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    104.5,
+    266.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    101.5,
+    245.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    313.5,
+    268.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    307.5,
+    247.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    396.0,
+    268.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    390.0,
+    247.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    61.0,
+    270.0,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    56.0,
+    241.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    224.5,
+    270.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    219.5,
+    241.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    428.0,
+    272.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    424.5,
+    251.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    811.5,
+    275.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    805.0,
+    254.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    783.0,
+    275.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    776.5,
+    255.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    364.5,
+    276.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    358.0,
+    256.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    513.0,
+    277.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    508.5,
+    256.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    258.0,
+    277.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    251.5,
+    257.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    152.5,
+    278.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    149.0,
+    257.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    186.5,
+    279.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    180.0,
+    258.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    286.5,
+    283.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    280.0,
+    263.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    41.5,
+    289.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    36.5,
+    269.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    318.5,
+    293.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    314.0,
+    272.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    -5.0,
+    295.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    -10.0,
+    274.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    716.0,
+    295.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    709.5,
+    274.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    174.5,
+    295.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    168.0,
+    275.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    603.0,
+    296.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    596.5,
+    275.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    588.5,
+    298.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    585.5,
+    278.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    677.5,
+    299.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    671.5,
+    278.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    102.5,
+    300.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    97.5,
+    271.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    427.0,
+    305.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    422.0,
+    285.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    626.5,
+    305.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    621.5,
+    276.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    788.5,
+    309.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    785.5,
+    289.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    401.5,
+    310.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    398.0,
+    289.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    270.5,
+    311.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    264.0,
+    290.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    159.0,
+    315.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    153.0,
+    295.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    598.0,
+    314.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    593.0,
+    285.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    745.5,
+    315.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    739.0,
+    295.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    708.5,
+    319.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    705.5,
+    298.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    60.5,
+    333.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    55.5,
+    304.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    496.5,
+    335.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    492.0,
+    315.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    205.0,
+    338.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    201.5,
+    318.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    620.0,
+    340.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    613.5,
+    319.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer ground shadow",
+   "box": [
+    552.5,
+    347.5,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sun-Cult Archer",
+   "box": [
+    549.5,
+    327.0,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    666.5,
+    348.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    662.0,
+    328.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    453.0,
+    349.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    446.5,
+    329.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    424.0,
+    362.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    419.5,
+    342.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    376.0,
+    362.0,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    371.0,
+    332.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    314.5,
+    363.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    308.0,
+    342.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    23.0,
+    362.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    18.0,
+    333.5,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    287.5,
+    363.0,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    282.5,
+    334.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    795.0,
+    364.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    789.0,
+    343.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    689.0,
+    367.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    682.5,
+    346.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    39.5,
+    367.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    33.0,
+    346.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    743.0,
+    367.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    736.5,
+    346.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    831.5,
+    371.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    827.0,
+    350.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    491.5,
+    371.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    486.5,
+    350.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    642.5,
+    376.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    637.5,
+    356.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    225.0,
+    377.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    218.5,
+    356.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    151.0,
+    378.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    145.0,
+    357.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    382.5,
+    380.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    376.0,
+    359.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem ground shadow",
+   "box": [
+    179.0,
+    380.5,
+    25.5,
+    6.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sandstone Golem",
+   "box": [
+    174.0,
+    351.0,
+    35.0,
+    32.0
+   ],
+   "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    504.0,
+    460.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    588.5,
+    381.5,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    584.0,
+    361.0,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    412.0,
+    383.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    405.5,
+    363.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    360.5,
+    383.5,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    354.5,
+    363.0,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider ground shadow",
+   "box": [
+    306.5,
+    385.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Jackal Raider",
+   "box": [
+    301.5,
+    364.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer ground shadow",
+   "box": [
+    92.0,
+    387.0,
+    32.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "crowd: Sand Skitterer",
+   "box": [
+    85.5,
+    366.5,
+    45.5,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    437.0,
+    216.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "ridge footprint (stand-in)",
+   "box": [
+    355.5,
+    204.0,
+    14.5,
+    48.0
+   ],
+   "fill": "rgba(216,188,134,.16)",
+   "rotate": -22,
+   "bleed": true
+  },
+  {
+   "name": "ridge bracket dark edge side 1",
+   "shape": "line",
+   "points": [
+    365.0,
+    253.0,
+    378.5,
+    247.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "ridge bracket dark edge side 2",
+   "shape": "line",
+   "points": [
+    378.5,
+    247.5,
+    360.5,
+    203.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "ridge bracket dark edge side 3",
+   "shape": "line",
+   "points": [
+    360.5,
+    203.0,
+    347.0,
+    208.5
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "ridge bracket dark edge side 4",
+   "shape": "line",
+   "points": [
+    347.0,
+    208.5,
+    365.0,
+    253.0
+   ],
+   "stroke": "rgba(20,14,8,.70)",
+   "stroke_w": 4.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "broken tan bracket side 1",
+   "shape": "line",
+   "points": [
+    365.0,
+    253.0,
+    378.5,
+    247.5
+   ],
+   "stroke": "#D8BC86",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "broken tan bracket side 2",
+   "shape": "line",
+   "points": [
+    378.5,
+    247.5,
+    360.5,
+    203.0
+   ],
+   "stroke": "#D8BC86",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "broken tan bracket side 3",
+   "shape": "line",
+   "points": [
+    360.5,
+    203.0,
+    347.0,
+    208.5
+   ],
+   "stroke": "#D8BC86",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "broken tan bracket side 4",
+   "shape": "line",
+   "points": [
+    347.0,
+    208.5,
+    365.0,
+    253.0
+   ],
+   "stroke": "#D8BC86",
+   "stroke_w": 2.0,
+   "bleed": true,
+   "cap": "butt",
+   "dash": [
+    5.136,
+    3.2100000000000004
+   ]
+  },
+  {
+   "name": "enemy_la4_jackal_raider ground shadow",
+   "box": [
+    335.0,
+    232.0,
+    24.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Jackal Raider",
+   "box": [
+    330.5,
+    211.5,
+    34.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_jackal_raider.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    518.0,
+    341.0
+   ],
+   "bleed": true
+  },
+  {
+   "name": "enemy_la4_sun_cult_archer ground shadow",
+   "box": [
+    504.5,
+    160.0,
+    16.5,
+    4.0
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "Sun-Cult Archer",
+   "box": [
+    501.0,
+    139.5,
+    23.0,
+    22.5
+   ],
+   "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+   "fit": "contain",
+   "crop": [
+    0.0,
+    0.0,
+    455.0,
+    441.0
+   ],
+   "flip": "h",
+   "bleed": true
+  },
+  {
+   "name": "rider shadow",
+   "box": [
+    404.5,
+    205.0,
+    42.5,
+    13.5
+   ],
+   "shape": "ellipse",
+   "fill": "rgba(0,0,0,.38)",
+   "bleed": true
+  },
+  {
+   "name": "the knight on the Destrier",
+   "box": [
+    398.0,
+    169.5,
+    56.0,
+    43.5
+   ],
+   "picture": "art/cache/mount_destrier.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "mount health bar track",
+   "box": [
+    409.0,
+    216.0,
+    33.5,
+    5.0
+   ],
+   "fill": "rgba(12,9,6,.85)",
+   "radius": 1,
+   "bleed": true
+  },
+  {
+   "name": "mount health bar fill",
+   "box": [
+    410.0,
+    217.0,
+    25.0,
+    3.0
+   ],
+   "fill": "#c8262a",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    59.0,
+    12.0,
+    678.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    134.5,
+    26.0,
+    125.5,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      125.5,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142307692307691
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    160.5,
+    26.0,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    73.5,
+    26.0,
+    78.5,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    59.0,
+    22.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    90.0,
+    26.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    66.5,
+    29.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    394.0,
+    21.5,
+    64.0,
+    30.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 24,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "07:42"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    362.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    466.0,
+    30.5,
+    24.0,
+    12.0
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    566.0,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    574.5,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    596.0,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    655.5,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    664.0,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    685.5,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    59.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    89.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    88.0,
+    56.0,
+    32.0,
+    31.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    111.0,
+    55.0,
+    10.0,
+    10.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    119.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    149.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    179.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    209.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    59.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    89.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    119.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    149.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    179.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    209.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    745.0,
+    12.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "land rule notice, land 4",
+   "box": [
+    245.0,
+    59.0,
+    249.0,
+    50.5
+   ],
+   "part": "plate.notice",
+   "role": "read",
+   "children": [
+    {
+     "name": "land rule notice, land 4 stud 1",
+     "box": [
+      5.5,
+      24.0,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 4 stud 2",
+     "box": [
+      240.5,
+      24.0,
+      3.0,
+      3.0
+     ],
+     "part": "plate.notice.stud"
+    },
+    {
+     "name": "land rule notice, land 4 words",
+     "box": [
+      20.5,
+      0.0,
+      208.0,
+      50.5
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.hud.land_rule_la4"
+    }
+   ],
+   "pin": "top_left"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Layout fixture: values not modelled (LR102, R10): HUD values are the Borderland Keep sample's at 07:42.",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the notice plate hangs from the anchor of the real safe box that the slots it is placed from hang from (`top_left`); the HUD's pieces carry the HUD's own pins. The floor, the crowd, the marks, the knight and the mount bar are the field's: ground, marked `bleed` (P2C-161 (b) and (f), P2C-170 (b) (2)); they take the ground's transform and carry no pin.",
+  "The notice stays 4.5 s in all, once, fades over its last 0.4 s (P2C-143 (l); land_rule_caption_s), and is replaced at once by a boss warning (rule PN).",
+  "Orders to the painters: the floor of lands 2 to 8 as a run sees it (seven floors; the land paintings are tilted views, LR230); the seven land-rule ground marks (drawn flat by code here); a fallen pose for the Cinder Fall carrier (the standing Hellhound is drawn faint)."
+ ]
+}

@@ -1,19 +1,25 @@
 // What a key, a button of a controller or a tap means, before it becomes an input of the rules: one small
 // set of intents, the same for the three devices, and how each is taken on the screen that shows.
 // The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map; key_bindings = defaults).
+import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
+import { settingControl } from '../../ui/binders/settings';
+import { STEPPER_ENDS } from '../../ui/compose';
+import { settingRows } from '../../ui/settings-rows';
+import { BACK, SETTINGS, SETTINGS_TAB } from '../core';
 import type { Core, Taken } from '../core';
 
 export type Intent =
   | { kind: 'confirm' }
   | { kind: 'back' }
   | { kind: 'pause' }
-  | { kind: 'focus'; step: 1 | -1 }
+  /** `across`: the press was Left or Right (a slider in focus takes it, game-plan/GAME-PLAN-settings.md l.297). */
+  | { kind: 'focus'; step: 1 | -1; across?: boolean }
   | { kind: 'quick'; position: number }
   | { kind: 'reroll' | 'banish' | 'hold' | 'skip' }
   | { kind: 'tab'; step: 1 | -1 };
 
-export interface ControlLike { id: string; enabled: boolean }
+export interface ControlLike { id: string; enabled: boolean; aside?: boolean }
 
 /** The focus of the keys and the controller: the id of a control of the screen showing. */
 export class Focus {
@@ -26,7 +32,10 @@ export class Focus {
   peek(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
     const live = controls.filter((c) => c.enabled && c.id !== 'pause');
     const kept = `${screen.id}/${screen.moment}` === this.screen && this.id !== null && live.some((c) => c.id === this.id);
-    return kept ? this.id : live[0]?.id ?? null;
+    // PICK (game-plan/SCREENS-menus.md l.578, "`MAIN MENU` on the Title and `LEVEL SELECT` on Main lead and hold the
+    // focus"; no line names where the focus first lands on the other screens): on a new screen the focus lands on
+    // its first control that is not of the header (Back, the gear, a panel's X), so Confirm never leaves by Back.
+    return kept ? this.id : (live.find((c) => c.aside !== true) ?? live[0])?.id ?? null;
   }
   /** The control in focus: kept while the screen stands; on a new screen, the first control that takes a press. */
   on(screen: ScreenNow, controls: readonly ControlLike[]): string | null {
@@ -44,9 +53,12 @@ export class Focus {
   }
 }
 
+/** The controls of the Settings' sliders: the rows of the plan's table that are ranges. */
+const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range').map((r) => settingControl(r.setting));
+
 const HAND = ['level_up', 'banish_confirm'];
 const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
-const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
+const LIVE = LIVE_SCREENS;
 
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {
@@ -57,7 +69,12 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       const id = focus.on(screen, controls);
       return id === null ? 'none' : core.act(id);
     }
-    case 'focus': return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+    case 'focus': {
+      // GAME-PLAN-settings.md l.297: "`Left`/`Right` adjust sliders in single-press steps"; the D-pad's too.
+      const on = intent.across === true ? focus.peek(screen, controls) : null;
+      if (on !== null && sliderIds().includes(on)) return core.act(`${on}:${STEPPER_ENDS[intent.step > 0 ? 1 : 0]}`);
+      return focus.move(screen, controls, intent.step) ? 'screen' : 'none';
+    }
     case 'quick': return HAND.includes(screen.id) ? core.act(`card:${intent.position}`) : 'none';
     case 'reroll':
       if (screen.id === 'chest') return core.act('run.chest.redraw');
@@ -68,6 +85,13 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       if (screen.id === 'chest') return core.act('run.chest.skip');
       return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
     case 'tab':
+      // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.
+      if (screen.id === SETTINGS) {
+        const tabs = controls.filter((c) => SETTINGS_TAB.test(c.id));
+        const now = tabs.findIndex((c) => { const group = SETTINGS_TAB.exec(c.id)![1]!; return screen.moment === group || screen.moment?.startsWith(`${group}_`) === true; });
+        const to = now < 0 ? undefined : tabs[now + intent.step];
+        return to === undefined || !to.enabled ? 'none' : core.act(to.id);
+      }
       if (screen.id !== 'pause') return 'none';
       return core.act(intent.step > 0 ? 'run.pause.tab_stats' : 'run.pause.tab_build');
     case 'pause':
@@ -76,7 +100,8 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
       if (LIVE.includes(screen.id)) return intent.kind === 'pause' && has('pause') ? core.act('pause') : 'none';
       if (screen.id === 'pause') return core.act('run.pause.resume');
       if (PROMPTS.includes(screen.id)) return core.act('run.pause.leave_cancel');
-      return 'none';
+      // On a screen of the menus the key, the button and the Back arrow take one route (game-plan/SCREENS-menus.md l.571).
+      return core.act(BACK);
     default: return 'none';
   }
 }

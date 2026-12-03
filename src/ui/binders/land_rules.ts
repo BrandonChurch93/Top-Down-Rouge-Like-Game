@@ -1,0 +1,63 @@
+// The binder of the land's rule, told once (game-plan/SCREENS-run.md, Screen 19, l.1004 to l.1027): the notice
+// with the words of the rule of the land the run is on, over the run's own HUD. See src/ui/bind.ts for a
+// binder's shape. Which land has a rule is the data's: a land has one when the text holds its line
+// (GAME-PLAN-text.md, run.hud.land_rule_la<land>) and the screen its moment (land_rule_la<land>).
+// CONTRACT ASK: the notice is shown "once on the player's first meeting with that land's rule" (l.1026), and
+// no field and no event of the contract says the meeting (landRuleMet { land }, asked of A): the tick of it is
+// taken from the app (RunFacts.landRuleMetAt), and with none the notice does not show.
+import { settingNumber } from '../../data/index';
+import type { State } from '../../sim/contract/index';
+import { ticksOf } from '../../sim/contract/ticks';
+import { bindHud, each, kids } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { plainHud } from '../run-moments';
+import type { RunUiFacts } from '../run-moments';
+import { hasWords } from '../words';
+
+export const screens = ['land_rules'] as const;
+
+/** The setting of the seconds the notice stands, its fade within them (l.1026, LR497). */
+export const STAYS = 'land_rule_caption_s';
+const KEYS = 'run.hud.land_rule_la';
+const MOMENTS = 'land_rule_la';
+
+/** The text key of a land's rule: the lesson's name in the save, as the keys of teach_captions are. */
+export const ruleKey = (land: number): string => `${KEYS}${land}`;
+/** The moment of a land's rule in the screen's own list. */
+export const ruleMoment = (land: number): string => `${MOMENTS}${land}`;
+/** Whether a land has a rule to tell: the text holds its line. */
+export const hasRule = (land: number): boolean => hasWords(ruleKey(land));
+
+/**
+ * The moment that shows now, or null. The notice stands over the plain HUD from the first meeting with the
+ * rule for land_rule_caption_s of world ticks, once: never on a save that has seen it (RunFacts.lessonsSeen),
+ * never with no meeting known (RunFacts.landRuleMetAt), never on a land with no rule.
+ */
+export function momentOf(state: State, ui: RunUiFacts): string | null {
+  const { land } = state.meta.level;
+  if (!plainHud(state, ui) || !hasRule(land)) return null;
+  const met = ui.landRuleMetAt ?? null;
+  if (met === null || (ui.lessonsSeen ?? []).includes(ruleKey(land))) return null;
+  const { tick } = state.clock;
+  return tick >= met && tick < met + ticksOf(settingNumber(STAYS)) ? ruleMoment(land) : null;
+}
+
+/** The notices of a file: each plate that holds the words of a land's rule. */
+function notices(elements: LayoutElement[]): { plate: LayoutElement; words: LayoutElement }[] {
+  const out: { plate: LayoutElement; words: LayoutElement }[] = [];
+  for (const plate of each(elements)) {
+    const words = kids(plate).find((k) => k.text_key?.startsWith(KEYS) === true);
+    if (words !== undefined) out.push({ plate, words });
+  }
+  return out;
+}
+
+export const bind: Binder = (elements, { state }) => {
+  if (state === null) return;
+  bindHud(elements, state);
+  // A file holds the notice of one land, composed for that land's words: it is shown on that land's runs and
+  // taken off on any other (the moment of the run's land is the file to open, ruleMoment).
+  const own = ruleKey(state.meta.level.land);
+  for (const { plate, words } of notices(elements)) if (words.text_key !== own) plate.hidden = true;
+};

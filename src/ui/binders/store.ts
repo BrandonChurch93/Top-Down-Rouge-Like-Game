@@ -1,0 +1,402 @@
+// The binder of the Store: six tabs of stock, the thing picked on its plinth, and BUY with the wallet's gold.
+// A menu: no run is on hand (state is null); the screen shows a plain view of the account, and until the save
+// holds one, the view of a new save. Every thing, its price and what opens it are the catalogue's rows; every
+// state a tile takes is the look of a tile of that state in the same file. See src/ui/bind.ts for a binder's shape.
+import { catalogue, levels, settingNumber, settings } from '../../data/index';
+import type { SettingName } from '../../data/index';
+import type { LandLevels } from '../../data/levels';
+import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement, LayoutFile } from '../layouts';
+import { nameOf, words } from '../words';
+import { setLive } from './upgrades';
+import type { Step } from '../road';
+import { TURNED, showTurn, turnOf, turnView } from './g2/turn';
+import { viewIn } from './g2/view';
+import { clearedOf } from './g2/account';
+import type { Kept } from './g2/account';
+import { OPENS } from './g2/deeds';
+
+export const screens = ['store'] as const;
+
+/** What the Store shows of an account. */
+export interface StoreView {
+  /** The degrees the figure on the plinth stands turned to the right of its front (./g2/turn); absent: at its front. */
+  turn?: number;
+  /** The wallet's gold; null while no wallet is kept (the layouts' mark of no value). */
+  gold: number | null;
+  /** The tab open, by its id (weapons, armour ...: the end of its text key menu.store.tab_<id>). */
+  tab: string;
+  /** The thing picked, by its id; null or a thing not in the tab's stock picks the tab's first. */
+  picked: string | null;
+  /** The things bought, by id (what is owned from the start need not be named). */
+  owned: readonly string[];
+  /** The levels cleared in a land, by the land's number (as the World Map's view): a land's set opens when its lord falls. */
+  cleared: Readonly<Record<number, number>>;
+  /** The found weapons revealed, by id. */
+  revealed: readonly string[];
+  /** The count done of an achievement, by its id; one not named has none. */
+  deeds: Readonly<Record<string, number>>;
+  /** The things not yet seen, by id: they carry the NEW badge. */
+  fresh: readonly string[];
+}
+
+const GROUP = 'Store and Outfitter / ';
+const KEY = 'menu.store.';
+const PRICE = `${KEY}price`;
+const OWNED = `${KEY}owned`;
+const ACHIEVEMENT = `${KEY}achievement`;
+/** The control of BUY: its word's text key (the button itself holds two words, BUY and the price). */
+export const BUY = `${KEY}buy`;
+/** The control of a tab is its own text key (src/ui/compose.ts, controlId). */
+export const tabControl = (tab: string): string => `${KEY}tab_${tab}`;
+/** The control of a tile of the stock: the thing it shows. */
+export const tileControl = (id: string): string => `${KEY}item.${id}`;
+
+/** What keeps a thing from sale: nothing, its being owned from the start, a lord to beat, an achievement, a reveal in a level. */
+export type Lock =
+  | { kind: 'none' | 'start' | 'reveal' }
+  | { kind: 'lord'; land: LandLevels }
+  | { kind: 'deed'; deed: string };
+export interface Item { id: string; tab: string; price: number | null; lock: Lock }
+
+/**
+ * A row's "Opened by" cell, read. PICK and stand-in (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked
+ * entries show what opens them"; the cell's forms are the catalogue's own, game-plan/GAME-PLAN-catalogue.md,
+ * Store and Outfitter): the data agent's DATA1 gives the lock parsed (its DV15); until that is on main the
+ * cell is read here by its form: an achievement's id, "Owned from start", "First clear <land code> level n",
+ * "Reveal in ...", and any other is for sale from the start.
+ */
+function lockOf(raw: string): Lock {
+  if (catalogue['Achievements']?.items[raw] !== undefined) return { kind: 'deed', deed: raw };
+  if (/^Owned from start/.test(raw)) return { kind: 'start' };
+  if (/^Reveal in /.test(raw)) return { kind: 'reveal' };
+  const land = levels.find((l) => l.code !== undefined && new RegExp(`^First clear ${l.code} `).test(raw));
+  return land === undefined ? { kind: 'none' } : { kind: 'lord', land };
+}
+const tabId = (group: string): string => group.slice(GROUP.length).toLowerCase().replace(/[^a-z0-9]+/g, '_');
+/** Every thing of the Store, in the catalogue's order within its tab. */
+export const ITEMS: readonly Item[] = Object.entries(catalogue)
+  .filter(([group]) => group.startsWith(GROUP))
+  .flatMap(([group, table]) => table.order.map((id) => {
+    const cell = table.items[id]?.['Price (gold)'];
+    return { id, tab: tabId(group), price: cell !== undefined && typeof cell.value === 'number' ? cell.value : null, lock: lockOf(table.items[id]?.['Opened by']?.raw ?? '') };
+  }));
+/** The tabs, in no order of the plan (the order shown is the files'; the data agent's table gives the plan's). */
+export const TABS: readonly string[] = [...new Set(ITEMS.map((i) => i.tab))];
+export const itemOf = (id: string): Item | undefined => ITEMS.find((i) => i.id === id);
+/** The tab of the found weapons, and the tab of the lands' sets: the two the composed moments tell apart. */
+const tabWith = (kind: Lock['kind']): string | undefined => ITEMS.find((i) => i.lock.kind === kind)?.tab;
+export const FOUND_TAB = tabWith('reveal');
+export const LORD_TAB = tabWith('lord');
+
+/**
+ * The count an achievement asks for: the catalogue's "Target and unit". Stand-in until the data agent gives
+ * the count typed (DATA1): a cell the data did not read as a number names its setting, or begins with its count.
+ */
+export function deedTarget(deed: string): number | null {
+  const cell = catalogue['Achievements']?.items[deed]?.['Target and unit'];
+  if (cell === undefined) return null;
+  if (typeof cell.value === 'number') return cell.value;
+  const setting = /`(\w+)`/.exec(cell.raw ?? '')?.[1];
+  if (setting !== undefined && setting in settings) return settingNumber(setting as SettingName);
+  const lead = /^[\d,]+/.exec(cell.raw ?? '')?.[0];
+  return lead === undefined ? null : Number(lead.replace(/,/g, ''));
+}
+const deedDone = (view: StoreView, deed: string): number => Math.max(0, Math.min(view.deeds[deed] ?? 0, deedTarget(deed) ?? 0));
+const lordFell = (view: StoreView, land: LandLevels): boolean => (view.cleared[land.number] ?? 0) >= land.levels.length;
+
+/** What a tile says of its thing: Owned, a padlock under a lord, a padlock and ACHIEVEMENT, or its price. */
+export type TileState = 'owned' | 'lord' | 'deed' | 'priced';
+export function stateOf(view: StoreView, item: Item): TileState {
+  const { lock } = item;
+  if (lock.kind === 'start' || view.owned.includes(item.id)) return 'owned';
+  if (lock.kind === 'deed') { const need = deedTarget(lock.deed); return need !== null && deedDone(view, lock.deed) >= need ? 'owned' : 'deed'; }
+  if (lock.kind === 'lord' && !lordFell(view, lock.land)) return 'lord';
+  return 'priced';
+}
+/** The stock of the view's tab: every thing of the tab, a found weapon only once it is revealed. */
+export const stockOf = (view: StoreView): Item[] => ITEMS.filter((i) => i.tab === view.tab && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id)));
+/** The thing picked: the view's, or the first of the stock. */
+export function pickedOf(view: StoreView): Item | undefined {
+  const stock = stockOf(view);
+  return stock.find((i) => i.id === view.picked) ?? stock[0];
+}
+/** What the preview's foot shows of the thing picked: BUY, BUY dead for want of gold, or why there is none. */
+export type Form = 'buy' | 'short' | 'owned' | 'lord' | 'deed';
+export function formOf(view: StoreView): Form {
+  const item = pickedOf(view);
+  if (item === undefined) return 'owned';
+  const state = stateOf(view, item);
+  if (state !== 'priced') return state;
+  return item.price !== null && view.gold !== null && view.gold >= item.price ? 'buy' : 'short';
+}
+
+/** The composed moments of the forms the lands' tab is composed in (research/round7/compose/list/SCREENS-menus.md, store). */
+const ITEM_MOMENT: Readonly<Record<Exclude<Form, 'buy'>, string>> = { short: 'item_short_gold', owned: 'item_owned', lord: 'item_lord_locked', deed: 'item_achievement_locked' };
+/**
+ * The moment whose file shows a view: the tab's own; on the tab of the lands' sets the moment of the picked
+ * thing's form (only that tab is composed in the forms without BUY); on the tab of the found weapons the
+ * moment with none revealed, or with the NEW badge. A binder says words and states: the foot's lines a file
+ * does not hold it cannot add.
+ */
+export function momentOf(view: StoreView): string {
+  const form = formOf(view);
+  if (view.tab === LORD_TAB && form !== 'buy') return ITEM_MOMENT[form];
+  if (view.tab === FOUND_TAB) {
+    const stock = stockOf(view);
+    if (!stock.some((i) => i.lock.kind === 'reveal')) return 'weapons_found_none';
+    if (stock.some((i) => view.fresh.includes(i.id))) return 'new_badge';
+  }
+  return `tab_${view.tab}`;
+}
+
+// ---- the tiles of the stock, by the names the layouts give them -------------------------------------------------
+
+type Loose = LayoutElement & Record<string, unknown>;
+const TILE = 'tile ';
+const RIM = 'gold rim';
+const TAG = 'tag';
+const tail = (k: LayoutElement, word: string): boolean => k.name.endsWith(` ${word}`);
+const isTile = (el: LayoutElement): boolean => el.name.startsWith(TILE);
+const nameCell = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
+/** The thing a tile shows: the id its name is read by. */
+export const idOn = (tile: LayoutElement): string | undefined => nameCell(tile)?.name_id;
+export const tilesOf = (elements: LayoutElement[]): LayoutElement[] => [...each(elements)].filter(isTile);
+/** The state a tile shows, as composed or as bound. */
+export function stateOn(tile: LayoutElement): TileState {
+  const ks = kids(tile);
+  if (ks.some((k) => k.text_key === OWNED)) return 'owned';
+  if (ks.some((k) => k.text_key === PRICE)) return 'priced';
+  return ks.some((k) => k.text_key === ACHIEVEMENT) ? 'deed' : 'lord';
+}
+export const isPicked = (tile: LayoutElement): boolean => kids(tile).some((k) => tail(k, RIM));
+
+/** A copy of a sample's children under another tile's name, without the marks of being picked or new. */
+function childrenAs(sample: LayoutElement, shown: string): LayoutElement[] {
+  const was = sample.name.slice(TILE.length);
+  return kids(structuredClone(sample)).filter((k) => !tail(k, RIM) && !tail(k, TAG)).map((k) => {
+    for (const el of each([k])) if (el.name.startsWith(was)) el.name = `${shown}${el.name.slice(was.length)}`;
+    return k;
+  });
+}
+/** Make a tile show a thing in a state, in the look of a sample tile of that state. */
+function dress(tile: LayoutElement, sample: LayoutElement, id: string): void {
+  const shown = tile.name.slice(TILE.length);
+  const own = kids(tile).find((k) => k.picture !== undefined);
+  const sampleId = idOn(sample) ?? '';
+  tile.children = childrenAs(sample, shown).map((k) => {
+    if (k.picture !== undefined) k.picture = own?.picture ?? k.picture.replace(sampleId, id);
+    if (k.name_id !== undefined) k.name_id = id;
+    return k;
+  });
+}
+
+/** Lay the found weapons revealed on the tiles of the found weapons, in the grid the file's own tiles keep. */
+function layFound(elements: LayoutElement[], view: StoreView): void {
+  const stock = named(elements, 'stock') as Loose | null;
+  if (stock === null) return;
+  const tiles = kids(stock).filter(isTile);
+  const found = tiles.filter((t) => itemOf(idOn(t) ?? '')?.lock.kind === 'reveal');
+  const first = found[0];
+  if (first === undefined || first.box === undefined) return;
+  const want = stockOf(view).filter((i) => i.lock.kind === 'reveal');
+  const model = structuredClone(first), modelId = idOn(first) ?? '';
+  const columns = [...new Set(tiles.map((t) => t.box?.[0] ?? 0))].sort((a, b) => a - b);
+  const rows = [...new Set(tiles.filter((t) => !found.includes(t)).map((t) => t.box?.[1] ?? 0))].sort((a, b) => a - b);
+  const pitch = rows.length > 1 ? rows[1]! - rows[0]! : (first.box[3] ?? 0);
+  const [, top, width, height] = first.box;
+  const rowsOfTiles = (n: number): number => Math.ceil(n / columns.length);
+  for (const t of found) stock.children = kids(stock).filter((k) => k !== t);
+  want.forEach((item, i) => {
+    const shown = nameOf(item.id);
+    const tile = structuredClone(model);
+    tile.name = `${TILE}${shown}`;
+    tile.box = [columns[i % columns.length]!, top! + Math.floor(i / columns.length) * pitch, width!, height!];
+    tile.children = childrenAs(model, shown).map((k) => {
+      if (k.picture !== undefined) k.picture = k.picture.replace(modelId, item.id);
+      if (k.name_id !== undefined) k.name_id = item.id;
+      return k;
+    });
+    delete (tile as Loose).effect;
+    stock.children = [...kids(stock), tile];
+  });
+  const grown = (rowsOfTiles(want.length) - rowsOfTiles(found.length)) * pitch;
+  if (typeof stock.content_h === 'number' && want.length > 0) stock.content_h += grown;
+}
+const say = (el: LayoutElement, key: string, vars?: Record<string, string | number>): void => {
+  delete el.text; delete el.name_id;
+  el.text_key = key;
+  if (vars === undefined) delete el.vars; else el.vars = vars;
+};
+const hide = (el: LayoutElement | null, hidden: boolean): void => { if (el !== null) { if (hidden) el.hidden = true; else delete el.hidden; } };
+const priceText = (item: Item | undefined): string => (item === undefined || item.price === null ? NO_VALUE : count(item.price));
+
+/** Show a view on a file's elements, in place. */
+export function show(elements: LayoutElement[], view: StoreView, sibling: (moment: string) => LayoutFile | null = () => null): void {
+  const gold = view.gold === null ? NO_VALUE : count(view.gold);
+  for (const el of elements) if (el.name === 'wallet') setText(el, gold);
+
+  // The tabs: the view's is the one picked, in the look the file gives the two.
+  const tabs = [...each(elements)].filter((el) => el.role === 'tab');
+  const look = (t: LayoutElement | undefined): { state?: string; style?: string } | undefined => (t === undefined ? undefined : { state: t.state, style: t.style });
+  const [on, off] = [look(tabs.find((t) => t.state === 'selected')), look(tabs.find((t) => t.state !== 'selected'))];
+  for (const t of tabs) {
+    const model = t.text_key === tabControl(view.tab) ? on : off;
+    if (model !== undefined) { if (model.state === undefined) delete t.state; else t.state = model.state; if (model.style !== undefined) t.style = model.style; }
+  }
+  // The NEW badge of a tab stands while a thing of that tab is not yet seen.
+  for (const t of tabs) {
+    const tab = t.text_key?.slice(tabControl('').length);
+    hide(named(elements, `${t.name} NEW`), !ITEMS.some((i) => i.tab === tab && view.fresh.includes(i.id) && (i.lock.kind !== 'reveal' || view.revealed.includes(i.id))));
+  }
+
+  // The stock: the found weapons revealed, then every tile in the state of its thing. The looks are the
+  // file's own: a tile of each state, the picked tile's rim, glow and name, the NEW tag.
+  const composed = tilesOf(elements);
+  const samples = new Map<TileState, LayoutElement>();
+  for (const t of composed) if (!samples.has(stateOn(t))) samples.set(stateOn(t), structuredClone(t));
+  const wasPicked = composed.find(isPicked), wasPlain = composed.find((t) => !isPicked(t));
+  const rim = wasPicked === undefined ? undefined : structuredClone(kids(wasPicked).find((k) => tail(k, RIM)));
+  const glow = (wasPicked as Loose | undefined)?.effect;
+  const [pickedStyle, plainStyle] = [wasPicked, wasPlain].map((t) => (t === undefined ? undefined : nameCell(t)?.style));
+  const tag = structuredClone(composed.flatMap(kids).find((k) => tail(k, TAG)));
+  const padlock = composed.flatMap(kids).find((k) => tail(k, 'padlock'))?.icon;
+  if (view.tab === FOUND_TAB) layFound(elements, view);
+  const tiles = tilesOf(elements);
+  const picked = pickedOf(view);
+  for (const tile of tiles) {
+    const id = idOn(tile), item = id === undefined ? undefined : itemOf(id);
+    if (id === undefined || item === undefined) continue;
+    const want = stateOf(view, item), sample = samples.get(want);
+    tile.children = kids(tile).filter((k) => !tail(k, RIM) && !tail(k, TAG));
+    if (sample !== undefined && stateOn(tile) !== want) dress(tile, sample, id);
+    const shown = tile.name.slice(TILE.length);
+    for (const k of kids(tile)) if (k.text_key === PRICE) k.vars = { ...k.vars, price: priceText(item) };
+    const isOn = item.id === picked?.id, cell = nameCell(tile);
+    if (isOn && rim !== undefined) {
+      const at = kids(tile).findIndex((k) => k.picture !== undefined);
+      tile.children = [...kids(tile).slice(0, at + 1), { ...structuredClone(rim), name: `${shown} ${RIM}` }, ...kids(tile).slice(at + 1)];
+    }
+    if (isOn && glow !== undefined) (tile as Loose).effect = glow; else delete (tile as Loose).effect;
+    const style = isOn ? pickedStyle : plainStyle;
+    if (cell !== undefined && style !== undefined) cell.style = style;
+    if (tag !== undefined && view.fresh.includes(item.id)) tile.children = [...kids(tile), { ...structuredClone(tag), name: `${shown} ${TAG}` }];
+    tile.control = tileControl(item.id);
+  }
+
+  // The preview: the thing picked, its picture, and for a weapon its words.
+  const thing = named(elements, 'selected thing');
+  const art = elements.find((el) => el.name.startsWith('preview art '));
+  const was = thing?.name_id;
+  if (picked !== undefined) {
+    if (thing !== null && thing !== undefined) thing.name_id = picked.id;
+    if (art !== undefined && was !== undefined && art.picture !== undefined) { art.picture = art.picture.replace(was, picked.id); art.name = art.name.replace(was, picked.id); }
+    const desc = named(elements, 'preview words 1');
+    if (desc !== null && desc.text_key !== undefined && was !== undefined) desc.text_key = desc.text_key.replace(was, picked.id);
+    for (const el of each(elements)) if (el.text_key === `${KEY}found_note`) hide(el, picked.lock.kind !== 'reveal');
+  }
+
+  // The turn: a figure turned from its front shows the composed stand-in of `preview_turned`; at the front, the picture of the thing picked.
+  const back = showTurn(elements, turnOf(view), sibling, momentOf(view));
+  if (back !== null && picked !== undefined && back.picture !== undefined) { const of = back.name.slice(TURNED.art.length); back.picture = back.picture.replace(of, picked.id); back.name = `${TURNED.art}${picked.id}`; }
+
+  // The foot: BUY alive or dead with its reason, or why the thing is not for sale.
+  const form = formOf(view);
+  const buy = elements.find((el) => el.role === 'primary') ?? null;
+  const sells = form === 'buy' || form === 'short';
+  if (buy !== null) {
+    buy.control = BUY;
+    setLive(buy, form === 'buy');
+    hide(buy, !sells);
+    for (const k of kids(buy)) if (k.text_key === PRICE) k.vars = { ...k.vars, price: priceText(picked) };
+  }
+  hide(named(elements, 'pane rule'), !sells);
+  const short = find(elements, (el) => el.text_key === `${KEY}short`);
+  if (short !== null) {
+    hide(short, form !== 'short');
+    if (form === 'short' && picked !== undefined) short.vars = { amount: view.gold === null || picked.price === null ? NO_VALUE : count(picked.price - view.gold) };
+  }
+  const [why, more] = [named(elements, 'why no action 1') as Loose | null, named(elements, 'why no action 2')];
+  hide(why, sells);
+  hide(more, sells || form === 'owned');
+  if (why !== null && picked !== undefined && !sells) {
+    const lock = picked.lock;
+    if (form === 'owned') { say(why, OWNED); delete why.icon; }
+    else if (padlock !== undefined) why.icon = padlock;
+    if (form === 'lord' && lock.kind === 'lord') {
+      say(why, `${KEY}lock_lord`, { lord: lock.land.lord?.name ?? NO_VALUE });
+      if (more !== null) say(more, 'menu.map.lock_place', { land: lock.land.name });
+    }
+    if (form === 'deed' && lock.kind === 'deed') {
+      delete why.text_key; delete why.vars; delete why.text;
+      why.name_id = lock.deed;
+      const need = deedTarget(lock.deed);
+      const amount = need === null ? NO_VALUE : count(need);
+      if (more !== null) say(more, `${KEY}achievement_task`, { goal: words(`achievement.${lock.deed}.task`, { count: amount }), done: count(deedDone(view, lock.deed)), count: amount });
+    }
+  }
+}
+
+/**
+ * The view of a new save. PICK (game-plan/GAME-PLAN-exact-rules.md l.119, H1: a new profile; l.199, I8: the
+ * Store's tabs in the plan's order; no save is on hand until T21): nothing bought, nothing cleared, no weapon
+ * revealed, no achievement begun, nothing unseen, the tab named open on its first thing, no wallet kept (the
+ * mark of no value, as src/ui/binders/loadout.ts shows it).
+ */
+export function newSaveView(tab: string): StoreView {
+  return { gold: null, tab, picked: null, owned: [], cleared: {}, revealed: [], deeds: {}, fresh: [] };
+}
+
+/** The tab a file is composed on: its picked tab. */
+export function tabOn(elements: LayoutElement[]): string | undefined {
+  const on = find(elements, (el) => el.role === 'tab' && el.state === 'selected');
+  return on?.text_key?.slice(tabControl('').length);
+}
+
+// A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
+export const bind: Binder = (elements, ctx) => {
+  const given = viewIn<StoreView>(ctx), tab = tabOn(elements);
+  const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
+  if (given !== undefined) show(elements, given, sibling); else if (tab !== undefined) show(elements, newSaveView(tab), sibling);
+};
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/** The kind of a tab as the account names it: the catalogue heading's last words (src/app/save/account.ts, `look`). */
+export const kindOf = (tab: string): string | undefined => Object.keys(catalogue).find((group) => group.startsWith(GROUP) && tabId(group) === tab)?.slice(GROUP.length);
+
+/**
+ * The view of an account: its wallet, what it bought, its clears and its achievements. The tab and the thing
+ * picked are the screen's own, kept from the view before; the first tab is the weapons'
+ * (GAME-PLAN-exact-rules.md l.199, I8). The found weapons revealed and the things not yet seen are holes of
+ * the account (./g2/account, Kept): the app's where it gives them, else the view's before, else none.
+ */
+export function viewOf(account: Kept, was?: StoreView): StoreView {
+  return {
+    gold: account.gold,
+    tab: was?.tab ?? FOUND_TAB ?? TABS[0] ?? '',
+    picked: was?.picked ?? null,
+    owned: [...account.unlocks.weapons, ...account.unlocks.cosmetics],
+    cleared: clearedOf(account),
+    revealed: account.revealed ?? was?.revealed ?? [],
+    deeds: { ...account.records.achievements },
+    fresh: account.fresh ?? was?.fresh ?? [],
+    ...(was?.turn === undefined ? {} : { turn: was.turn }),
+  };
+}
+
+/**
+ * A press. A tab opens its stock on its first thing; a tile picks its thing; BUY opens the purchase prompt
+ * over the Store (`with` the prompt's view) and takes no press unless the thing picked is for sale and the
+ * wallet pays it.
+ */
+export function press(view: StoreView, control: string): Step<StoreView> | null {
+  if (control === BUY) return formOf(view) === 'buy' ? { kind: 'open', view, screen: OPENS.buy, with: { over: 'store', store: view } } : null;
+  const turnedTo = turnView(view, control);
+  if (turnedTo !== null) return { kind: 'stay', view: turnedTo };
+  const tab = TABS.find((t) => tabControl(t) === control);
+  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
+  const item = stockOf(view).find((i) => tileControl(i.id) === control);
+  return item === undefined ? null : { kind: 'stay', view: { ...view, picked: item.id } };
+}
