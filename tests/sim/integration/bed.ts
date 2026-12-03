@@ -9,10 +9,10 @@ import { TAU, cos, hypot, sin } from '../../../src/core/math';
 import { Stream } from '../../../src/core/rng';
 import { kitCard } from '../../../src/data';
 import {
-  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstRideStart, hashState, killKind, resumeSim, stubModules,
-  ticksOf,
+  EVENT_TYPES, MODULE_NAMES, STEER_GRID, STEPS, buildData, buildModules, createSim, firstHit, firstRideStart, hashState, killKind, moveRound,
+  resumeSim, solidGap, solidsOf, stubModules, ticksOf,
 } from '../../../src/sim/index';
-import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, State, StepReport } from '../../../src/sim/index';
+import type { InputBody, Modules, ReplayFile, RunStart, Sim, SimEvent, Solid, State, StepReport, Vec } from '../../../src/sim/index';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
 
@@ -599,6 +599,73 @@ class Answers {
   }
 }
 
+/** The steers a rider who looks for a way weighs: sixteen, even round the compass. */
+export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
+
+/** The knight's body, as the solids and a ring's wall stop it. */
+const BODY_L = data.number('rider_body_radius_L');
+
+/** The ring that holds the knight now: the locked ring of a fight that is on; null when none does. */
+function wallOf(state: State): { x: number; y: number; r: number } | null {
+  const fight = state.boss;
+  return fight !== null && fight.ring !== null && fight.ring.locked && fight.stage !== 'dead' ? fight.ring : null;
+}
+
+/** The solids of the state's list any part of which the knight's body could reach within `look` L of where he stands. */
+function solidsAbout(state: State, look: number): Solid[] {
+  return solidsOf(state).filter((s) => solidGap(s.shape, state.rider.pos.x, state.rider.pos.y, BODY_L) < look);
+}
+
+/**
+ * Where the knight would stand after he held the steer (cx, cy) for `look` L: the way taken in parts of his
+ * body's radius, each part's end put out of every solid it lies in (the contract's moveRound, the sum the
+ * rules slide a body by) and brought back inside the wall of a ring that holds him. A rider's reckoning and
+ * no rule: it reads the state and writes nothing.
+ */
+function rideOn(state: State, about: readonly Solid[], cx: number, cy: number, look: number): Vec {
+  const wall = wallOf(state);
+  const most = wall === null ? 0 : Math.max(0, wall.r - BODY_L);
+  let at: Vec = { x: state.rider.pos.x, y: state.rider.pos.y };
+  const parts = Math.ceil(look / BODY_L);
+  for (let k = 0; k < parts; k++) {
+    at = moveRound(about, at.x, at.y, BODY_L, (cx * look) / parts, (cy * look) / parts);
+    if (wall === null) continue;
+    const out = hypot(at.x - wall.x, at.y - wall.y);
+    if (out > most) at = { x: wall.x + ((at.x - wall.x) * most) / out, y: wall.y + ((at.y - wall.y) * most) / out };
+  }
+  return at;
+}
+
+/**
+ * The way round: null when no solid stands within a look of the knight, or when the steer (x, y) leads a
+ * look ahead past every solid and inside the wall, so that a ride that meets no solid is steered as it was
+ * before the bed knew of them. Else the steer of the wanted one and the sixteen of the compass that does
+ * best by this sum: how far the look's ride carries him along the wanted way, less what of the look he
+ * loses standing against a solid or a wall. So a free ride across the wanted way beats a ride into a corner,
+ * and he goes round a solid by the side that keeps most of his way.
+ */
+function clearSteer(state: State, x: number, y: number): readonly [number, number] | null {
+  // A look: a quarter of the view's width, as far as the kiter sees the bodies he turns from.
+  const look = state.view.w / 4;
+  const about = solidsAbout(state, look);
+  if (about.length === 0) return null;
+  const p = state.rider.pos;
+  const wall = wallOf(state);
+  const end = { x: p.x + x * look, y: p.y + y * look };
+  const inside = wall === null || hypot(end.x - wall.x, end.y - wall.y) <= Math.max(0, wall.r - BODY_L);
+  if (inside && firstHit(about, p.x, p.y, end.x, end.y, BODY_L) === null) return null;
+  let best: readonly [number, number] = [x, y];
+  let bestScore = Number.NEGATIVE_INFINITY;
+  for (const [cx, cy] of [[x, y] as const, ...COMPASS]) {
+    const at = rideOn(state, about, cx, cy, look);
+    const dx = at.x - p.x;
+    const dy = at.y - p.y;
+    const score = dx * x + dy * y - (look - hypot(dx, dy));
+    if (score > bestScore) { bestScore = score; best = [cx, cy]; }
+  }
+  return best;
+}
+
 /** The legs of the scripted steering: the eight ways of the compass, each ridden for LEG_S seconds, then the next. */
 const DIAGONAL = Math.round(STEER_GRID * Math.SQRT1_2);
 const LEGS: readonly (readonly [number, number])[] = [
@@ -627,7 +694,8 @@ export class ScriptedRider implements BedRider {
 
 /**
  * The riders' kind of input: a new steering every tick. The rider wanders by a draw of his own stream and
- * turns away from the bodies that come near, as a player who reads the screen would.
+ * turns away from the bodies that come near, as a player who reads the screen would. A solid in his way
+ * he rides round, and he does not ride on into a corner of a solid and a ring's wall (clearSteer).
  */
 export class EveryTickRider implements BedRider {
   private readonly answers = new Answers();
@@ -667,6 +735,12 @@ export class EveryTickRider implements BedRider {
       y /= n;
       tilt = 1;
     }
+    // Round a solid that stands in the way, and out of a pocket between a solid and a ring's wall.
+    const clear = clearSteer(state, x, y);
+    if (clear !== null) {
+      [x, y] = clear;
+      tilt = 1;
+    }
     // `+ 0` so that no minus zero goes into an input: a replay file written as text would hold a zero there.
     return [{ type: 'steer', x: Math.round(x * tilt * STEER_GRID) + 0, y: Math.round(y * tilt * STEER_GRID) + 0 }];
   }
@@ -674,9 +748,6 @@ export class EveryTickRider implements BedRider {
 
 // ---------------------------------------------------------------------------------------------------
 // A run of the bed
-
-/** The steers a rider who keeps away weighs: sixteen, even round the compass. */
-export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
 
 /**
  * The riders of addendum 005: each rides as the kiter does until a boss stands in its ring. From then on
@@ -703,6 +774,9 @@ export class AwayRider implements BedRider {
     y /= d;
     const ring = fight.ring;
     if (this.way === 'far' && ring !== null) {
+      // With a solid within the look he reckons where the ride really leaves him (slid along the solid, held
+      // by the wall); with none he reckons as he did before the bed knew of solids.
+      const about = solidsAbout(state, ring.r / 4);
       let best = -1;
       for (const [cx, cy] of COMPASS) {
         // Where a quarter of the ring's radius along this steer leads, brought back inside the wall.
@@ -710,6 +784,11 @@ export class AwayRider implements BedRider {
         let py = state.rider.pos.y + (cy * ring.r) / 4 - ring.y;
         const out = hypot(px, py);
         if (out > ring.r) { px *= ring.r / out; py *= ring.r / out; }
+        if (about.length > 0) {
+          const at = rideOn(state, about, cx, cy, ring.r / 4);
+          px = at.x - ring.x;
+          py = at.y - ring.y;
+        }
         const far = hypot(px + ring.x - body.pos.x, py + ring.y - body.pos.y);
         if (far > best) { best = far; x = cx; y = cy; }
       }
