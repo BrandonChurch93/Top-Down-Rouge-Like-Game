@@ -41,8 +41,8 @@ const countOf = (code: KitCardCode, field: string, before: string, after: string
 const slow = (f: F) => n(f, 'speed_slow') * n(f, 'knight_ride_speed_L_s');
 const run = (f: F) => n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s');
 const restTicks = (f: F) => f.ctx.ticks(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
-/** The guards of the Keep in the plan's order (l.477), by the roster's word for the behaviour of each. */
-const GUARDS = ['Heavy Shieldbearer', 'Swarmer', 'Pack Flanker'];
+/** The guards in the order of the helpers' rule (ENEMIES-bosses.md l.105), by the roster's word for the behaviour of each. */
+const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
 
 /** The rider rides to a place near the Warlord, in front of it: nearer than the Reave's range. */
 function rideNear(f: F): Vec {

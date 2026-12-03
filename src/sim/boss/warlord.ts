@@ -41,12 +41,14 @@ export const WARLORD_KEY = 'warlord';
 
 /**
  * The guards, by the roster's word for the behaviour of each (l.477 "Keep: two Ogre-Knights, two Boar
- * Raiders, two Gargoyle Hounds": the Keep's Heavy Shieldbearer, Swarmer and Pack Flanker), in the plan's
- * order. As many of each as the cap shared evenly among them gives.
- * PICK (l.495 "later lands use their own guards" names them on no line the data holds): every land's guards
- * are its own bodies of these three behaviours. WAITS for the data agent to name each land's guards.
+ * Raiders, two Gargoyle Hounds": the Keep's Heavy Shieldbearer, Swarmer and Pack Flanker), in the order of
+ * the helpers' rule: "Warlord, two each of its Swarmer, Pack Flanker and Heavy. When fewer than the cap are
+ * called, one of each kind comes before a second of any, in the order Swarmer, Pack Flanker, Heavy" (l.105).
+ * As many of each as the cap shared evenly among them gives. Every land's guards are its own regulars of
+ * these three behaviours "where a land card does not name a boss's helpers" (l.105): WAITS for the data to
+ * name a land card's own helpers, where one does.
  */
-const GUARDS = ['Heavy Shieldbearer', 'Swarmer', 'Pack Flanker'];
+const GUARDS = ['Swarmer', 'Pack Flanker', 'Heavy Shieldbearer'];
 
 export type WarlordAttack = 'call' | 'roar' | 'reave' | 'muster';
 
@@ -309,9 +311,9 @@ export function warlord(frame: Frame): Role<WarlordKit> {
   /**
    * Up to the card's count of guards step in at the marks, no more than the cap leaves room for (l.492,
    * l.107).
-   * PICK (l.477 "two Ogre-Knights, two Boar Raiders, two Gargoyle Hounds" beside l.492 "up to four guards"
-   * names no order): each mark in turn takes the guard this Warlord has the fewest of, the first of the
-   * plan's order among equals, and none of a kind beyond its share of the cap.
+   * "One of each kind comes before a second of any, in the order Swarmer, Pack Flanker, Heavy" (l.105): each
+   * mark in turn takes the guard this Warlord has the fewest of, the first of that order among equals, and
+   * none of a kind beyond its share of the cap.
    */
   function callGuards(state: State, ctx: Ctx, fight: BossFight): void {
     const kit = kitFor(state, ctx);
