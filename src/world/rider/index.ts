@@ -213,8 +213,9 @@ export function riderPainter(frames: FrameBook): WorldPainter {
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
     layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
-    // the cape casts no outline (game-plan/BALANCE-feel.md l.212)
-    layer(KNIGHT, pose.cape, collar, pose.capeRot, false);
+    // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is measured
+    // on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md l.212)
+    layer(KNIGHT, pose.cape, collar, pose.capeRot, true);
     layer(KNIGHT, 'knight', seat, join.lean, true);
     if (flash) {
       one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);

@@ -36,7 +36,7 @@ describe('the painter of the knight on the Destrier', () => {
     expect(installRider({})).toBe(0);
   });
 
-  it('lays the shadow, the tail, the horse, the mane, the cape and the knight in that order, each layer but the cape with its outline pair', () => {
+  it('lays the shadow, the tail, the horse, the mane, the cape and the knight in that order, each layer with its outline pair', () => {
     const laid = paint({}, 0).map((l) => l.frame);
     const s = rig.gallop[0]!;
     expect(laid).toEqual([
@@ -44,7 +44,7 @@ describe('the painter of the knight on the Destrier', () => {
       `${MOUNT}/${rig.tail[1]}`, `${MOUNT}/edge-${rig.tail[1]}`,
       `${MOUNT}/horse-${s}`, `${MOUNT}/edge-horse-${s}`,
       `${MOUNT}/${rig.mane[0]}`, `${MOUNT}/edge-${rig.mane[0]}`,
-      `${KNIGHT}/${rig.cape[0]}`,
+      `${KNIGHT}/${rig.cape[0]}`, `${KNIGHT}/edge-${rig.cape[0]}`,
       `${KNIGHT}/knight`, `${KNIGHT}/edge-knight`,
     ]);
   });

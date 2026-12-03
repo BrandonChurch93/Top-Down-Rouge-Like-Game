@@ -62,5 +62,5 @@ def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, c
     c, s = math.cos(st['lean']), math.sin(st['lean'])
     cx, cy = RIG['collar']
     collar = (seat[0] + cx * c - cy * s, seat[1] + cx * s + cy * c)
-    both(f'rider/{RIG["capeHang" if hang else "cape"][cape]}', collar, cape_rot, with_edge=False)
+    both(f'rider/{RIG["capeHang" if hang else "cape"][cape]}', collar, cape_rot)
     both('rider/knight', seat, st['lean'])
