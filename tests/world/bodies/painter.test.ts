@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
-import { installBodies, PAINTED } from '../../../src/world/bodies/index';
+import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
 import { codeMotionOfRegular, drawnLengthL, edgeAndShadow } from '../../../src/world/bodies/plan';
 import { regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../src/world/bodies/regular';
@@ -80,8 +80,13 @@ describe('the painter of a regular painted body', () => {
 
   it('names its painter for the pack that holds its frames, and nothing while no pack can stand', () => {
     const named: string[] = [];
-    expect(installBodies({ paint: (pack, kind, look, form) => { named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(PAINTED.length);
-    expect(named).toEqual(['la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_gargoyle_hound regular']);
+    expect(installBodies({ paint: (pack, kind, look, form) => { named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every })).toBe(bodyLines().length);
+    // each body in each form it comes in at the regular's size (work/SAMPLE-MAP.md l.41, l.43); then the big bodies' own lines
+    expect(named.slice(0, 5)).toEqual([
+      'la1 enemy enemy_la1_boar_raider regular', 'la1 enemy enemy_la1_boar_raider event', 'la1 enemy enemy_la1_boar_raider helper',
+      'la1 enemy enemy_la1_gargoyle_hound regular', 'la1 enemy enemy_la1_gargoyle_hound event',
+    ]);
+    expect(named).toEqual(bodyLines().map((l) => `${l.pack} enemy ${l.look} ${l.form}`));
     expect(installBodies({})).toBe(0);
     // every other body stays a stand-in
     expect(lookFor('enemy', 'enemy_la1_camp_looter', 'regular')).toBeNull();

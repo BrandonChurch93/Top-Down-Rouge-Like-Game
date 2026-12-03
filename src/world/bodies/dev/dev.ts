@@ -70,8 +70,10 @@ const counted = (id: string, p: WorldPainter): WorldPainter => (it, s) => { aske
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's. */
 function paint(mode: 'off' | 'on' | 'hook'): void {
   for (const b of BODIES) {
-    if (mode === 'off') unregister('enemy', b.id, 'regular');
-    else register('enemy', b.id, 'regular', counted(b.id, mode === 'hook' ? b.hooking : b.real));
+    for (const form of b.forms) {
+      if (mode === 'off') unregister('enemy', b.id, form);
+      else register('enemy', b.id, form, counted(b.id, mode === 'hook' ? b.hooking : b.real));
+    }
   }
 }
 
