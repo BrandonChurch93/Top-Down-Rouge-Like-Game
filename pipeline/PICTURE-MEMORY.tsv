@@ -109,6 +109,8 @@ base	assets/ui/kit/icon.stat.level.png	87	102	35496
 base	assets/ui/kit/icon.stat.mount_speed.png	36	36	5184
 base	assets/ui/kit/icon.stat.pickup.png	35	36	5040
 base	assets/ui/kit/icon.stat.xp.png	36	36	5184
+base	assets/ui/kit/icon.step_left.png	55	72	15840
+base	assets/ui/kit/icon.step_right.png	55	72	15840
 base	assets/ui/kit/icon.tick.png	73	66	19272
 base	assets/ui/kit/icon.turn_left.png	76	90	27360
 base	assets/ui/kit/icon.warning.png	99	86	34056
@@ -167,6 +169,7 @@ base	assets/ui/kit/section.strip.iron.webp	2078	214	1778768
 base	assets/ui/kit/slot.hud.final.png	440	440	774400
 base	assets/ui/kit/slot.hud.png	220	220	193600
 base	assets/ui/kit/slot.webp	414	414	685584
+base	assets/ui/kit/stepper.plate.webp	2080	236	1963520
 base	assets/ui/kit/strip.parchment.png	771	93	286812
 base	assets/ui/kit/tab.selected.png	677	192	519936
 base	assets/ui/kit/tab.unselected.png	671	192	515328
@@ -177,7 +180,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304
 base	assets/ui/kit/well.art.chosen.png	564	540	1218240
 base	assets/ui/kit/well.art.locked.png	564	540	1218240
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	172 files	128.5 MB
+# sum	base	175 files	130.5 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -186,4 +189,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	199.7 MB	of 300 MB
+# peak	the base and LA1	201.7 MB	of 300 MB
