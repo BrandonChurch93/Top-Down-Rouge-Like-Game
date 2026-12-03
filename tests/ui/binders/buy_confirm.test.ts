@@ -1,17 +1,17 @@
 // The binder of Buy confirm: the prompt over the Store, the Loadout and the forge. Every expectation is read
 // from the data or from the layouts as carried.
 import { describe, expect, it } from 'vitest';
-import { CANCEL, CONFIRM, bind, capsOf, momentOf, newSaveView, overOn, priceOf, screens, show, showPrompt, split, thingOf } from '../../../src/ui/binders/buy_confirm';
+import { BUILT, CANCEL, CONFIRM, bind, capsOf, momentOf, newSaveView, overOn, ownOf, priceOf, screens, show, showPrompt, split, thingOf } from '../../../src/ui/binders/buy_confirm';
 import type { BuyView } from '../../../src/ui/binders/buy_confirm';
 import { shownOn, tilesOf as loadoutTiles } from '../../../src/ui/binders/loadout';
-import { ITEMS, itemOf, show as showStore } from '../../../src/ui/binders/store';
+import { ITEMS, TABS, idOn, itemOf, show as showStore, stockOf, tilesOf } from '../../../src/ui/binders/store';
 import { KINDS, SINGLES, priceOf as forgePrice, rankCap, show as showForge, valueOf } from '../../../src/ui/binders/upgrades';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, forgeOn, plain, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, forgeOn, laid, plain, said, sayings, storeOn, uncontrolled } from './g2-kit';
 import * as road from '../../../src/ui/binders/buy_confirm';
 import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/binders/store';
 import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
@@ -19,7 +19,10 @@ import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
 import { pressable, unanswered } from './g2-kit';
 
-const FILES = carried('buy_confirm');
+/** The planning's files: the build's own moments (BUILT in the name) are read apart, from where they are laid. */
+const FILES = carried('buy_confirm').filter((f) => !f.moment.endsWith(BUILT));
+const LAID = laid('buy_confirm');
+const HELD = [...new Set(LAID.map((f) => f.moment))];
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
 const UP = 'menu.upgrades.';
 const idOfName = (shownName: string): string => ITEMS.find((i) => nameOf(i.id) === shownName)?.id ?? shownName;
@@ -102,6 +105,60 @@ describe('the binder of Buy confirm', () => {
         }
       }
     }
+  });
+
+  it('a look of another tab takes the build\'s moment over that tab (not approved) where the screen holds it: that tab\'s own stock under the dim', () => {
+    expect(HELD.length).toBeGreaterThan([].length);
+    for (const moment of HELD) {
+      expect(moment.endsWith(BUILT), moment).toBe(true);
+      expect(MOMENTS, moment).not.toContain(moment);
+      for (const family of FAMILIES) for (const size of TEXT_SIZES) expect(LAID.some((f) => f.moment === moment && f.family === family && f.size === size), `${moment} ${family} ${size}`).toBe(true);
+    }
+    // Each laid file is the binder's showing of the purchase read off it, and that purchase asks for it.
+    for (const { name, moment, file } of LAID) {
+      const view = viewOn(file.elements);
+      expect(view.over, name).toBe('store');
+      expect(ownOf(view), name).toBe(moment);
+      expect(momentOf(view, HELD), name).toBe(moment);
+      expect(momentOf(view), name).toBe('look');
+      const out = shown(file, view);
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      expect(out.map((el) => el.box), name).toEqual(file.elements.map((el) => el.box));
+      const { under, over } = split(out);
+      const alone = structuredClone(split(file.elements).under);
+      if (view.over === 'store') showStore(alone, view.store);
+      expect(under, name).toEqual(alone);
+      expect(over.filter((el) => el.name.startsWith('wallet')).map((el) => el.text), name).toEqual([named(under, 'wallet')!.text]);
+      const controls = pressable(file, out);
+      expect([...controls].sort(), name).toEqual([CANCEL, CONFIRM].sort());
+      expect(unanswered(controls, (id) => road.press(view, id), {}), name).toEqual([]);
+    }
+    // Every look for sale on a tab but the lands' and the found weapons' has its moment, with its own tab's stock under the dim.
+    const asked = new Set<string>();
+    for (const tab of TABS.filter((t) => t !== LORD_TAB && t !== FOUND_TAB)) {
+      for (const thing of ITEMS.filter((i) => i.tab === tab && i.lock.kind === 'none' && i.price !== null)) {
+        const view: BuyView = { over: 'store', store: { ...newStore(tab), gold: thing.price!, picked: thing.id } };
+        const own = ownOf(view)!;
+        asked.add(own);
+        expect(HELD, thing.id).toContain(own);
+        expect(momentOf(view, HELD), thing.id).toBe(own);
+        // Where the screen does not hold it (the carry not made): the planning's moment, as before.
+        expect(momentOf(view, HELD.filter((m) => m !== own)), thing.id).toBe(momentOf(view));
+        for (const { name, file } of LAID.filter((f) => f.moment === own)) {
+          const { under, over } = split(shown(file, view));
+          expect(tilesOf(under).map(idOn), name).toEqual(view.over === 'store' ? stockOf(view.store).map((i) => i.id) : []);
+          const texts = live(over).map(said);
+          expect(texts, name).toContain(words(`${UP}buy_title`, { item_caps: nameOf(thing.id).toUpperCase() }));
+          expect(texts, name).toContain(words('menu.store.price', { price: count(thing.price!) }));
+          expect(texts, name).toContain(words(`${UP}buy_final`));
+          expect(texts, name).not.toContain(words('menu.store.found_note'));
+          expect(stem(find(over, (el) => el.picture !== undefined)!.picture!), name).toBe(thing.id);
+        }
+      }
+    }
+    expect([...asked].sort()).toEqual([...HELD].sort());
+    // Every purchase the planning composed keeps its moment whatever the screen holds.
+    for (const { name, file } of FILES) { const view = viewOn(file.elements); expect(ownOf(view), name).toBeNull(); expect(momentOf(view, HELD), name).toBe(momentOf(view)); }
   });
 
   it('a rank or a single of the forge: its price, what it gives now and next, that it can be refunded', () => {

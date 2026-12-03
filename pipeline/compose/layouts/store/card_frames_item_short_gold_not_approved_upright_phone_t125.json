@@ -1,0 +1,937 @@
+{
+ "screen": "Store, layout B, card_frames_item_short_gold_not_approved",
+ "screen_id": "store",
+ "shape": "upright_phone",
+ "proposals": [
+  "CURE, upright_phone at Text size 1.25: the stock of all six tabs takes one step of its give-way order, counted in the least window any case leaves it (157 pt).",
+  "CURE, upright_phone at Text size 1.25: the stock is wide tiles (the name at the picture's right) in 1 column (the stock's give-way order).",
+  "The pane of the selected thing is one size for every thing of a tab that can be bought: it keeps the room of the tallest name of that tab, the line's room and the plate. Why: nothing in the pane moves from card to card. A locked thing whose reason needs more height than that (a locked achievement at a larger Text size) takes it from the preview or the stock.",
+  "A locked or owned thing: its one line (or its lock lines) stands centred in the room the line and the plate take, with no coin and no price (store 3). Why: one place for the action and for the reason there is none.",
+  "Larger Text size, where two columns of tiles with the name under the picture do not hold a name or leave the picture under half of the tile: the stock keeps two columns as wide tiles (picture left, words right), and at the largest size one column of them. Why: the words keep their size, and more than one whole row stays in view (M55).",
+  "Phones at a larger Text size: the stock takes ONE step of its give-way order for all six tabs, the first at which every tab's cards hold their words and one row of them stands whole in the least window any case of that shape, Text size and device leaves (a NEW badge over the tabs, the key legend, the highest pane); where none does, the last step, the lowest card. Why: a card that never stands whole cannot be read in one look (P2C-70 (b)), and the stock does not change its form from tab to tab. At Text size 100% the cards stand as ruled (110 and 149).",
+  "A thing that cannot be bought, where its reason leaves the figure less than the least picture (the sideways phone at the largest Text size): the figure is not drawn, and the thing's name stands over its reason. Why: the reason is what the player needs there, and the thing's picture stands on its card beside the frame, in focus. It is the last step and changes the frame for that one thing.",
+  "Sideways phone: the preview's frame is 293 pt wide (P2C-102 (a), which amends line 542's 269) for all six tabs, on touch and with a controller; the Weapons preview takes the first step of its give-way order there (the medallion beside its words). At a larger Text size it may widen to half the page. Why: the frame does not jump from tab to tab; larger text takes room from the preview or the stock, never from a touch target (line 541).",
+  "The preview gives way in this order where its room is short: the show beside the name and the words; then the pool note leaves the preview and stands under the Found weapons heading. Why: the words keep their size and the action its place.",
+  "iPad and sideways phone: the two turns are named in the key legend, not under the arrows (P2C-70 (e)). Where the legend's second row leaves the preview no room (a controller, the largest Text size), the legend keeps the tabs' keys and Back and does not name the turns.",
+  "Computer and upright phone: the key legend carries the tabs' keys and Back; the plinth's turns are not said twice, their caps stand under the turn arrows. Why: the figure keeps its size with them (P2C-70 (e)); on the upright phone the legend with the two turns takes three rows (88 pt against 32) and leaves the stock 148 pt with a controller, under one card of 149.",
+  "Where the selected card is not in view from the top of the list, the stock is drawn scrolled so its row stands whole at the top of the window and the cut row is under it. Why: a cut row at the foot says there is more below (LR304); a cut row at the top shows names or prices without their pictures.",
+  "A thing gold can buy with gold enough: the rule with its diamond stands under the name, in the line's room, as painted; short of gold the line `Need N more gold.` takes that room. Why: the room is kept in every state (N11) and is never a hole. The sideways phone has no rule and keeps no room for it (P2C-74 (b)): the name stands straight over the button, and a thing short of gold takes the line's room from the figure, as a locked thing's lines do.",
+  "Sideways phone with keys or a controller: the two turn arrows are not drawn; the legend names the turns (P2C-74 (c)).",
+  "The low card is 110 pt on the upright phone (`store 1`, P2C-44) and 149 on the sideways phone, on all six tabs (P2C-70 (b)). On the iPad and the computer the tile is as high as lets two rows stand whole in the stock's window, one height in every state of a shape, and on every tab but one whose names take two lines (the computer's Dyes) (the paintings show two whole rows: about 245 by 250 pt and 495 by 388). Why: a second row cut through its pictures reads as broken.",
+  "NEW on a stock tile stands at the tile's upper right corner: on the picture's corner of a tile with its name under the picture, and on a wide row on the row's corner, never on the thing's picture nor on its name; where the name would meet it, the name yields (the lead, 8:21 PM MT Dec 1, point 3; a PROPOSAL of Project Planner). Why: the corner is where the tab carries its own (M53).",
+  "On the sideways phone, the iPad and the computer the stock stands in a frame of its own, as painted (UI75-4, UI75-2, UI75-1); on the upright phone it has none, as painted (UI75-3)."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    16.0,
+    72.0,
+    361.0,
+    72.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "header crest",
+   "box": [
+    139.5,
+    60.0,
+    114.0,
+    30.0
+   ],
+   "children": [
+    {
+     "name": "header crest sprig left",
+     "box": [
+      0.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "header crest sprig right",
+     "box": [
+      67.0,
+      17.0,
+      47.0,
+      13.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "header crest seal",
+     "box": [
+      42.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "header crest seal star",
+       "box": [
+        7.5,
+        7.5,
+        14.5,
+        15.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Back",
+   "box": [
+    28.0,
+    84.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    288.5,
+    91.0,
+    76.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "0",
+   "free": true
+  },
+  {
+   "name": "screen title",
+   "box": [
+    149.0,
+    95.0,
+    95.0,
+    34.0
+   ],
+   "style": "title",
+   "size": 28.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.store.title"
+  },
+  {
+   "name": "header rule",
+   "box": [
+    102.0,
+    123.5,
+    188.5,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "header rule left",
+     "box": [
+      0.0,
+      3.5,
+      86.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "header rule right",
+     "box": [
+      102.0,
+      3.5,
+      86.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "header rule diamond",
+     "box": [
+      90.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    16.0,
+    152.0,
+    361.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab WEAPONS",
+     "box": [
+      0.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_weapons",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (d): 2 rows of 3 tabs, each row filling the width, equal widths (115); every label 15 pt on up to two lines (LR244 (2)); 19.0 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      123.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_armour"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      246.0,
+      0.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      0.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      123.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      246.0,
+      60.0,
+      115.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    16.0,
+    272.0,
+    361.0,
+    172.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    118.5,
+    398.5,
+    156.0,
+    37.5
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art card_frame_riveted_iron",
+   "box": [
+    148.5,
+    280.0,
+    96.5,
+    130.0
+   ],
+   "picture": "art/cache/card_frame_riveted_iron.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    24.0,
+    384.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    317.0,
+    384.0,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "card selected thing",
+   "box": [
+    16.0,
+    688.0,
+    361.0,
+    130.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "stock",
+   "clip": "y",
+   "box": [
+    16.0,
+    452.0,
+    361.0,
+    228.0
+   ],
+   "content_h": 429.5,
+   "children": [
+    {
+     "name": "tile Standard Frame",
+     "box": [
+      7.0,
+      7.0,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "note": "STAND-IN: the rim and the ground of a wide tile are drawn by code in the colours of well.art, until well.art is painted as a nine-slice (fourth corrections, point 21 (a); redraw order 1.13; K)",
+     "children": [
+      {
+       "name": "Standard Frame name",
+       "box": [
+        55.5,
+        4.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_default"
+      },
+      {
+       "name": "Standard Frame line 1",
+       "box": [
+        55.5,
+        28.0,
+        276.5,
+        21.0
+       ],
+       "style": "small",
+       "size": 14,
+       "scales": true,
+       "text_key": "menu.store.owned"
+      }
+     ]
+    },
+    {
+     "name": "PLACEHOLDER ART",
+     "box": [
+      8.0,
+      8.0,
+      50.5,
+      50.5
+     ],
+     "fill": "rgba(120,40,160,.35)",
+     "stroke": "rgba(200,120,255,.9)",
+     "stroke_w": 1,
+     "bleed": true,
+     "children": [
+      {
+       "name": "placeholder words ART",
+       "box": [
+        8,
+        0,
+        34.5,
+        50.5
+       ],
+       "text": "ART",
+       "free": true,
+       "style": "small",
+       "size": 12,
+       "scales": false
+      }
+     ]
+    },
+    {
+     "name": "tile Riveted Iron",
+     "box": [
+      7.0,
+      67.5,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "effect": "glow_gold_soft",
+     "children": [
+      {
+       "name": "Riveted Iron picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_riveted_iron.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Riveted Iron gold rim",
+       "box": [
+        0.0,
+        0.0,
+        337.0,
+        52.5
+       ],
+       "stroke": "#ffcf4f",
+       "stroke_w": 2.0,
+       "cut": 3.0,
+       "note": "STAND-IN: a gold line drawn by code over the iron rim, with the tool's glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code: the kit's chosen tile is painted in one shape (G2R-13 point 29; K)"
+      },
+      {
+       "name": "Riveted Iron name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "item_name",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_riveted_iron"
+      },
+      {
+       "name": "Riveted Iron line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Carved Oak",
+     "box": [
+      7.0,
+      128.0,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Carved Oak picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_carved_oak.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Carved Oak name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_carved_oak"
+      },
+      {
+       "name": "Carved Oak line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Gold Filigree",
+     "box": [
+      7.0,
+      188.5,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Gold Filigree picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_gold_filigree.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Gold Filigree name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_gold_filigree"
+      },
+      {
+       "name": "Gold Filigree line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Castle Stone",
+     "box": [
+      7.0,
+      249.0,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Castle Stone picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_castle_stone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Castle Stone name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_castle_stone"
+      },
+      {
+       "name": "Castle Stone line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Stitched Leather",
+     "box": [
+      7.0,
+      309.5,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Stitched Leather picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_stitched_leather.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Stitched Leather name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_stitched_leather"
+      },
+      {
+       "name": "Stitched Leather line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    },
+    {
+     "name": "tile Antler Bone",
+     "box": [
+      7.0,
+      370.0,
+      337.0,
+      52.5
+     ],
+     "role": "row",
+     "fill": "#41291d",
+     "stroke": "#9e6d3d",
+     "stroke_w": 1.0,
+     "cut": 3.0,
+     "children": [
+      {
+       "name": "Antler Bone picture",
+       "box": [
+        1.0,
+        1.0,
+        50.5,
+        50.5
+       ],
+       "picture": "art/cache/card_frame_antler_bone.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "Antler Bone name",
+       "box": [
+        55.5,
+        1.0,
+        276.5,
+        24.0
+       ],
+       "style": "heading",
+       "size": 16,
+       "scales": true,
+       "lines": 2,
+       "name_id": "card_frame_antler_bone"
+      },
+      {
+       "name": "Antler Bone line 1",
+       "box": [
+        55.5,
+        25.0,
+        276.5,
+        26.5
+       ],
+       "style": "number",
+       "size": 18,
+       "scales": true,
+       "lines": 2,
+       "icon": "icon.coin",
+       "icon_h": 21.0,
+       "gap": 4.0,
+       "text_key": "menu.store.price",
+       "vars": {
+        "price": "400"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "selected thing",
+   "box": [
+    24.0,
+    696.0,
+    345.0,
+    29.0
+   ],
+   "style": "item_name",
+   "size": 24,
+   "scales": false,
+   "lines": 2,
+   "name_id": "card_frame_riveted_iron"
+  },
+  {
+   "name": "buy",
+   "box": [
+    24.0,
+    754.0,
+    345.0,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "children": [
+    {
+     "name": "buy word",
+     "box": [
+      82.0,
+      0,
+      68,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "as_label": true,
+     "text_key": "menu.store.buy"
+    },
+    {
+     "name": "buy price",
+     "box": [
+      158.0,
+      0,
+      153,
+      56.0
+     ],
+     "style": "button_on_gold",
+     "size": 32.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "align": "left",
+     "pad": 0,
+     "as_label": true,
+     "text_key": "menu.store.price",
+     "vars": {
+      "price": "400"
+     },
+     "icon_h": 30.5,
+     "gap": 6.5
+    }
+   ]
+  },
+  {
+   "name": "short of gold",
+   "box": [
+    24.0,
+    729.0,
+    345.0,
+    21.0
+   ],
+   "style": "small",
+   "size": 14,
+   "scales": true,
+   "text_key": "menu.store.short",
+   "vars": {
+    "amount": "400"
+   }
+  }
+ ]
+}

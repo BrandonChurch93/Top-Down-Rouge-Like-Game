@@ -13,6 +13,7 @@ import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
 import { viewIn } from './g2/view';
+import rules from '../../data/ui/rules.json';
 
 export const screens = ['codex_bestiary'] as const;
 
@@ -407,7 +408,9 @@ function dress(tile: LayoutElement, id: string, met: boolean, sample: LayoutElem
 // share of the tile. STATED: the kit's own numbers are in no file of src/data, so the shape, the rim and the
 // padlock of a tile of another width are true to the half unit, not to the hair (tests/ui/binders/
 // codex_bestiary_plan.test.ts says how many stand on the lists' own boxes).
-// NOT BUILT: the lists' next step, wide tiles with the name at the picture's right (two columns, then one).
+// The lists' next step, wide tiles with the name at the picture's right, is `layWide` below: in one column;
+// NOT BUILT in two (a name these tiles do not hold has a word wider than the tile, and a wide tile of two
+// columns gives a name less width than they do: tests/ui/binders/codex_bestiary_lands.test.ts).
 
 /** The lists' least columns of tiles with the name under the picture (codex_bestiary.py `page_plan`, `range(first, 1, -1)`). */
 const LEAST_COLUMNS = 2;
@@ -557,6 +560,114 @@ export function planTiles(elements: LayoutElement[], room: Room): number | null 
   return null;
 }
 
+// ---------------------------------------------------------------------------------------------------------
+// THE LISTS' WIDE TILE on a land's page whose names no count of columns holds (dk/tiles.py l.45 to l.57, the
+// fourth corrections list, point 21; l.67 to l.70, ruling 25 (c2), (f): "the grid takes the wide tile in two
+// columns, and in one where two do not hold"). THE BUILD'S OWN LAYOUT, NOT APPROVED (HIS RULING, the lead's
+// mail of Dec 3, 2026, 9:31 AM MT, QUESTION 1): the lists composed no land's rule page in wide tiles, so the
+// page is laid here from the wide tile they did compose, the lesson page's of the same window and Text size
+// (`LAND_PAGES.lesson`, the upright phone at the two larger sizes): one column, the picture a square inside the
+// rim at the leading edge, the name at its right, centred, on the lines it needs; a body not met its darkened
+// picture with the padlock at its foot. Every measure is read off that tile (its rim, the air on either side
+// of the name, the gap between rows, its colours, its cut corner) and the floor of its height off the rules by
+// the tile's own role (src/data/ui/rules.json `sizes`: "never under S.row_min where it is tapped", l.56).
+
+/**
+ * The moment of the sample of such a page the build keeps as a file (pipeline/compose/layouts/, carried not
+ * approved; laid by tests/ui/binders/codex_bestiary_lands.test.ts): a page to look at, shown from outside. The
+ * app opens no moment of this name: it lays the wide tiles on the land's own page (`show`).
+ */
+export const WIDE_SAMPLE = `${LAND_PAGES.rule}_wide_${NOT_APPROVED}`;
+
+/** The wide tile of a file that holds one: a met body's, a body's not met, and the gap between two rows. */
+export interface WideTile { met: LayoutElement; unmet: LayoutElement; gap: number }
+
+const sizes = (rules.shapes as unknown as Record<string, { sizes: Record<string, { h?: number }> }>);
+/** The least height of a tile the rules size by its role, in the window's units; nothing where they name none. */
+const floorOf = (tile: LayoutElement, room: Room): number => (tile.role === undefined ? 0 : sizes[room.shape]?.sizes[tile.role]?.h ?? 0);
+/** A wide tile: its name stands at its picture's right, or it is dark and its picture is a square inside the rim at the leading edge. */
+function isWide(tile: LayoutElement): boolean {
+  const [name, picture] = [nameIn(tile), pictureIn(tile)];
+  if (picture?.box === undefined || tile.box === undefined) return false;
+  if (name?.box !== undefined) return name.box[X]! >= picture.box[X]! + picture.box[W]!;
+  return isDark(tile) && picture.box[W] === picture.box[H] && picture.box[X] === picture.box[Y] && picture.box[H]! + picture.box[Y]! * HALVES === tile.box[H];
+}
+
+/** The wide tile of a land's page laid in wide tiles in one column (the lists' lesson page on the upright phone at a larger Text size); null where the file holds none. */
+export function wideIn(elements: LayoutElement[]): WideTile | null {
+  const tiles = tilesOf(elements).map((t) => t.tile);
+  const [first, second] = tiles;
+  if (first?.box === undefined || second?.box === undefined || !tiles.every(isWide)) return null;
+  if (!tiles.every((t) => t.box![X] === first.box![X] && t.box![W] === first.box![W] && t.box![H] === first.box![H])) return null;
+  const met = tiles.find((t) => !isDark(t));
+  const unmet = tiles.find((t) => isDark(t) && lockIn(t) !== undefined);
+  if (met === undefined || unmet === undefined) return null;
+  return { met, unmet, gap: second.box[Y]! - first.box[Y]! - first.box[H]! };
+}
+
+/**
+ * Lay a land's page in the lists' wide tiles, one column (see above), where its tiles are a grid with the name
+ * under the picture. Each tile keeps its body, its order and its control, and takes everything else off the
+ * wide tile: `met` for a body met, `unmet` for a body not met. One height for the page: what its tallest name
+ * asks inside the rim, and the rules' floor for a tile of that role. False where the page stays as it was.
+ */
+export function layWide(elements: LayoutElement[], wide: WideTile, room: Room): boolean {
+  const held = tilesOf(elements);
+  const tiles = held.map((t) => t.tile);
+  const grid = gridOf(tiles);
+  const [sampleName, samplePicture, sampleLock] = [nameIn(wide.met), pictureIn(wide.met), lockIn(wide.unmet)];
+  if (grid === null || sampleName?.box === undefined || samplePicture?.box === undefined || sampleLock?.box === undefined || pictureIn(wide.unmet) === undefined) return false;
+  const names = tiles.map(nameIn).filter((n): n is LayoutElement => n !== undefined);
+  if (names.length === 0 || !tiles.every((t) => kids(t).every((k) => k === nameIn(t) || k === pictureIn(t) || k === lockIn(t)))) return false;
+  const rim = samplePicture.box[X]!;
+  const lead = sampleName.box[X]! - (samplePicture.box[X]! + samplePicture.box[W]!);
+  const trail = wide.met.box![W]! - (sampleName.box[X]! + sampleName.box[W]!);
+  const lock = sampleLock.box[W]!;
+  const floor = floorOf(wide.met, room);
+  // The height asks the words and the words' width asks the height (the picture is a square as high as the room inside the rim): raised until both hold.
+  let high = Math.max(floor, rim * HALVES + lock);
+  let [textW, tall, lines] = [0, 0, 1];
+  for (;;) {
+    textW = grid.width - rim - (high - rim * HALVES) - lead - trail;
+    if (textW <= 0) return false;
+    const needs = names.map((name) => needOf({ ...sampleName, name_id: name.name_id, box: [0, 0, textW, 0] } as LayoutElement, room, saidBy(name)));
+    if (needs.some((need) => need === null)) return false;
+    tall = Math.max(...needs.map((need) => need!.height));
+    lines = Math.max(...needs.map((need) => need!.lines));
+    const asked = upToHalf(Math.max(floor, tall + rim * HALVES));
+    if (asked <= high) break;
+    high = asked;
+  }
+  const side = high - rim * HALVES;
+  const noted = new Set<LayoutElement>();
+  held.forEach(({ tile, id }, i) => {
+    const from = isDark(tile) ? wide.unmet : wide.met;
+    const [head, was] = [tile.name.slice(TILE.length), from.name.slice(TILE.length)];
+    const own = pictureIn(tile)!.picture!;
+    const loose = tile as LayoutElement & Record<string, unknown>;
+    // The tile keeps its name and what a binder gave it (its control, a press it does not take); the rest is the wide tile's.
+    for (const key of Object.keys(loose)) if (!KEPT.includes(key)) delete loose[key];
+    for (const [key, value] of Object.entries(structuredClone(from))) if (!KEPT.includes(key)) loose[key] = value;
+    // The lists' note stands on the first tile of its kind, as they write it.
+    if (noted.has(from)) delete loose['note']; else noted.add(from);
+    tile.box = [grid.left, grid.top + i * (high + wide.gap), grid.width, high];
+    for (const k of kids(tile)) {
+      k.name = `${head}${k.name.slice(was.length)}`;
+      if (k.picture !== undefined) { k.picture = own; k.box = [rim, rim, side, side]; }
+      else if (k.name_id !== undefined) { k.name_id = id; k.box = [rim + side + lead, rim + toHalf((side - tall) / HALVES), textW, tall]; if (lines > (k.lines ?? 1)) k.lines = lines; }
+      else k.box = [rim + toHalf((side - lock) / HALVES), rim + side - lock, lock, lock];
+    }
+  });
+  return true;
+}
+/** What a tile keeps when it takes another tile's form: its name, and what a binder set on it. */
+const KEPT: readonly string[] = ['name', 'control', 'off', 'hidden'];
+/** A land's page that the plan of columns could have laid and did not: a grid of tiles with a name under a picture. */
+const owesWide = (elements: LayoutElement[]): boolean => {
+  const tiles = tilesOf(elements).map((t) => t.tile);
+  return gridOf(tiles) !== null && tiles.some((t) => nameIn(t) !== undefined);
+};
+
 /**
  * The names under the pictures of a land's page take the lines the longest of them needs, on every tile alike,
  * as the lists lay them (the composed pages: the tiles of the page with a name of two lines against those of
@@ -671,9 +782,11 @@ export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
  * Lay a view over a copy of a file of the tab. With the file's `room`, a body shown on the page composed for
  * another of its kind has boxes of the height its own words need, and the pane scrolls (src/ui/own-words.ts;
  * the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 4), and its name the lines it needs (`isHead`);
- * without it the boxes stay as composed. Returns the head words that changed, for the test that holds them by name.
+ * without it the boxes stay as composed. `wide` gives the elements of the window's page laid in wide tiles (the
+ * lesson's, `LAND_PAGES.lesson`), or null: asked only where a land's page holds a name in no count of columns
+ * (`layWide`). Returns the head words that changed, for the test that holds them by name.
  */
-export function show(elements: LayoutElement[], view: BestiaryView, room?: Room): Picked[] {
+export function show(elements: LayoutElement[], view: BestiaryView, room?: Room, wide?: () => LayoutElement[] | null): Picked[] {
   let picked: Picked[] = [];
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
   // A pane of a body's page scrolls to the foot of what it holds: where that foot goes (words that grow or
@@ -715,7 +828,14 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
     if (worn === null) throw new Error(`The Bestiary's land page holds no sample tile ${met ? 'of a body met' : 'of a body not met'} to show "${id}" by.`);
     dress(tile, id, met, worn, tile === from && entry !== sample);
   }
-  if (was !== null && room !== undefined) { planTiles(elements, room); settleNames(elements, room); }
+  if (was !== null && room !== undefined) {
+    // No count of columns holds a name: the lists' wide tile, where the window has one composed (asked for only then).
+    if (planTiles(elements, room) === null && wide !== undefined && owesWide(elements)) {
+      const tile = wideIn(wide() ?? []);
+      if (tile !== null) layWide(elements, tile, room);
+    }
+    settleNames(elements, room);
+  }
   for (const { tile, id } of was !== null ? [] : tiles) {
     const met = view.met.includes(id);
     if (met !== isDark(tile)) continue;
@@ -803,9 +923,11 @@ export const bind: Binder = (elements, ctx) => {
   const entry = entryIn(elements);
   const given = viewIn<BestiaryView>(ctx);
   const opened = given?.opened ?? entry;
-  if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file); return; }
+  // The window's page in wide tiles, another moment's file of the screen: asked for when a land's page needs it, and the screen is laid again when it has come.
+  const wide = (): LayoutElement[] | null => ctx.sibling?.(LAND_PAGES.lesson)?.elements ?? null;
+  if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file, wide); return; }
   const view = shownView();
-  if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file);
+  if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file, wide);
 };
 
 const CHIP = 'chip ';
