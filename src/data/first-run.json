@@ -53,6 +53,7 @@
       "marksman.burst.gap_s",
       "marksman.burst.tell_s",
       "marksman.fallback.tell_s",
+      "marksman.fan.angle_deg",
       "marksman.fan.tell_s",
       "marksman.keep_L",
       "marksman.wall.fan_deg",

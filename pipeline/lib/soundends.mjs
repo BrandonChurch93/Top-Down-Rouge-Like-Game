@@ -13,7 +13,7 @@ import { parseTsv } from './util.mjs';
 export class SoundEndError extends Error {}
 
 const HEADER = ['kind', 'cue', 'name', 'value', 'plan_line'];
-const KINDS = ['takenBy', 'lasting', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
+const KINDS = ['takenBy', 'lasting', 'whileLordLives', 'cutAtLock', 'weaponEnd', 'weaponLast', 'riderStops'];
 const WORDS = ['end', 'lock', 'surface', 'under', 'stopped', 'loopWord'];
 const ROW = /^\| ([A-Z]\d+) \|/;
 
@@ -68,13 +68,20 @@ export function readSoundEnds(cues, triggers, plan, where) {
       case 'scene.propInView': return ['while the rider is near the drawn prop', [pair('scene.propOutOfView', start.key), RUN_ENDS]];
       case 'ringLocked':
       case 'ringLocked.land': return ['from ring lock to the boss\'s death, or the ring\'s fall without one', [pair('bossKilled', ANY), pair('ringFell'), RUN_ENDS]];
+      case 'ringLocked.lord':
       case 'lordRingLocked': return ['from ring lock to the last hit on the lord', [pair('lordKilled', start.key), RUN_ENDS]];
       case 'app.goldCount': return ['while a gold figure is counting', [pair('app.goldCount', W.end)]];
       case 'enemySpawned.body': { const t = hand('takenBy', cue); return [t ? 'the last body of the kind is gone, or the loop that takes its place starts' : 'the last body of the kind is gone', [pair('lastGone.body', first), ...(t ? [pair('bossBeat', first, t.value)] : []), RUN_ENDS]]; }
       case 'enemySpawned.form': return ['the last body of the form is gone', [pair('lastGone.form', first), RUN_ENDS]];
-      case 'bossBeat': { const l = hand('lasting', cue); return [l ? 'the boss\'s moment ends before the body does' : 'the body of the moment is gone', [...(l ? [pair('bossBeatEnded', start.key)] : []), pair('lastGone.body', first), RUN_ENDS]]; }
+      case 'bossBeat': {
+        // A boss's lasting thing ends at its hazard's end, named by its owner; a lord's lasting thing with the lord.
+        const l = hand('lasting', cue), w = hand('whileLordLives', cue);
+        return [l ? 'the boss\'s lasting thing ends at its hazard\'s end, before the body does' : w ? 'for as long as the lord lives' : 'the body of the moment is gone', [...(l ? [pair('hazardEnded.owner', start.key)] : []), ...(w ? [pair('lordKilled', ANY)] : []), pair('lastGone.body', first), RUN_ENDS]];
+      }
       case 'attackBeat': { const c = hand('cutAtLock', cue); return [c ? 'the cut at the lock of the attack\'s tell' : 'the attack\'s own end', [pair('attackBeat', first, parts[1], c ? W.lock : W.end), pair('lastGone.body', first), RUN_ENDS]]; }
-      case 'enemyBeat': return parts[1] === W.under ? ['the body under the ground comes up', [pair('enemyBeat', first, W.surface), pair('lastGone.body', first), RUN_ENDS]] : ['for as long as the lord lives', [pair('lordKilled', ANY), pair('lastGone.body', first), RUN_ENDS]];
+      case 'enemyBeat':
+        if (parts[1] !== W.under) break;
+        return ['the body under the ground comes up', [pair('enemyBeat', first, W.surface), pair('lastGone.body', first), RUN_ENDS]];
       case 'riderMoved.mount': return ['it stops when input stops', [pair('riderMoved', W.stopped), RUN_ENDS]];
       case 'weaponCarried': return ['all the time the weapon is carried', [pair('weaponLaidDown', first), RUN_ENDS]];
       case 'weaponFired': {

@@ -8,7 +8,7 @@
 import type { Ctx, Shape, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { boltCard, callCard, classOf, fanCard, nameOf, stampCard, timesOf } from './cards';
-import { frontFoot, helperBodies, holdInRing, laid, lay, paceHelper, spend } from './frame';
+import { frontFoot, helperBodies, holdInRing, laid, lay, moment, paceHelper, spend } from './frame';
 import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
 import { TURN, along, bearing, dist, head, rad, toWall, unitOf } from './geometry';
 import { PLACE, countWord, measure, measureCount, named, words } from './numbers';
@@ -279,6 +279,11 @@ export function warden(ctx: Ctx, section: LordSection, kit: LordKit): Lord {
           // The rider's locked point along the trail, for the wolves' flanks.
           c.own.mem['flankAt'] = dist(c.body.pos, c.state.rider.pos);
           return trailTell(c, strikeAt);
+        },
+        // "Living wolves pace to opposite flanks harmlessly": the card's moment (contract 3, V3), said when
+        // the tell stands and a wolf of his lives.
+        told(c) {
+          if (helperBodies(c).length > 0) moment(c.ctx, c.body, 'helpersMoved');
         },
         tend: toFlanks,
       },
