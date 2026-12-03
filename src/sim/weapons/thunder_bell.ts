@@ -58,7 +58,9 @@ function jump(f: Fire, b: Bolt): void {
   const next = nearest(foes(f.state), from, row(f, 'chain_range_L'), b.taken);
   if (next) {
     b.taken.push(next.id);
-    hit(f, next, row(f, 'damage'), { local: b.share * row(f, 'chain_share') });
+    // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT names a bolt from the sky; a jump is not from the
+    // sky): for a guard the jump is a direct hit from the place it leaves, the body last struck.
+    hit(f, next, row(f, 'damage'), { local: b.share * row(f, 'chain_share'), from });
     // PICK (BALANCE-weapons.md l.671, l.103): a jump is a hit of its bolt and lays the row's Shock; only a
     // return adds no status.
     if (rowFlag(f, 'shock')) addShock(f, next);
@@ -97,7 +99,9 @@ function tick(f: Fire): void {
           quiver.push([b.peal, e.id]);
         }
         b.taken.push(e.id);
-        const result = hit(f, e, damage, { local: b.share });
+        // For a guard: a bolt from the sky, a direct hit with no place on the ground: it passes (the lead's
+        // pick of Dec 2, 2026, 10:47 PM MT).
+        const result = hit(f, e, damage, { local: b.share, from: null });
         if (e.id === b.target) b.first = result.amount;
         if (shocks) addShock(f, e);
       }
