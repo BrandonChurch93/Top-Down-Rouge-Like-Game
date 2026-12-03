@@ -391,3 +391,13 @@ What the runs gave (every hash differs from 1ca8df9, since the view's centre is 
 | scripted + purchases | death 19226 in the fight | death 17442 before the fight, 6 hands; ba6bd1bfa0bc0a4a (42) |
 
 Rule 7 of addendum 005 holds in every run that has it (the suite is green). Which of B's camera and J's mend moved which figure is not split on this tree.
+
+## Main 9d31dba and B FIELD 2 85a7fec through the bed (9:17 to 9:20 PM MT)
+
+Heads in: main 9d31dba (trial t12), B `agent/rider-field` 85a7fec (B FIELD 2: a breakable laid off screen by the spawn band's rule; the food mark given at spawn), and the heads of the section before.
+
+MEASURED, 9:17 to 9:20 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 143 files, 1880 passed, 28 skipped (178 s); `npm run build` exit 0, dist/ 683 files, 12,860,258 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the seven bed runs.
+
+MEASURED, the split of J's way-out mend (d502f22) from B's field camera, 9:16 PM, by `npx vitest run tests/sim/integration/run-every-tick.test.ts` in a worktree at 231859a (B d78f899 in, d502f22 not): the kiter's run of seed 20261202 is the same with and without the mend, to the end hash dac18e67901556df. Every change of his figures against 1ca8df9 is the camera's.
+
+The runs after B FIELD 2: the kiter's and the wide kiter's printed facts as in the section before (death 49054 and 31938; hashes bfd6c8e983c87249 (93) and 244d0d49c0373f5a (57)); `far` death 21435, 6 openings with 6 helpers at each, no hand, no push in the ring, cb6dd1c428d0ef40 (37); `far` with the revive death 22958, 8 openings, 6 pushes waited in the locked ring, 1 would have ended past the wall and stands on it a tick later (0 L more than its own step), 2b069b926eb011d2 (41); `straight` death 19984, 10 Giant Hooks, 8853797109f0eacf (35); scripted death 16902, 766a0cf8bc9f4fa8 (38); scripted + purchases death 17442, d5eac5bdcb973f82 (40).
