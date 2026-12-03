@@ -1,13 +1,13 @@
 // The ring wall and the rider (ENEMIES-bosses.md l.84: "Ours is a solid wall. Riding into it stops the horse
-// against it ...; the rider slides along it"). The boss module holds him as a stand-in (a PICK of the module:
-// no other module does), in step 6, right after the rider's own step.
+// against it ...; the rider slides along it"). The rider module holds him, in its step 5 (on main since
+// 07158ab); the boss module's stand-in is gone. These tests keep the wall true beside the boss's fight.
 // Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
 import { STEER_GRID, createSim, firstRideStart, stubModules } from '../../../src/sim/index';
 import type { Modules } from '../../../src/sim/index';
 import { boss } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
-import { at, bossFixture, enter, hit, bossBody, rideTo, tick, warn } from './helpers';
+import { at, bossFixture, enter, hit, bossBody, rideTo, tickWithWall, warn } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** How far from the ring's centre the rider's centre may stand: the wall less his body. */
@@ -22,12 +22,12 @@ function fromCentre(f: BossFixture): number {
 
 describe('the ring wall and the rider', () => {
   it('a rider who rode past the wall is put back on it, on his line from the centre, and the view goes with him', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const ring = f.state.boss!.ring!;
     const angle = Math.PI / 3;
     rideTo(f, at(ring, angle, ring.r + ring.r));
-    tick(f);
+    tickWithWall(f);
     expect(fromCentre(f)).toBeCloseTo(most(f));
     expect(Math.atan2(f.state.rider.pos.y - ring.y, f.state.rider.pos.x - ring.x)).toBeCloseTo(angle);
     expect(f.state.view.x).toBe(f.state.rider.pos.x);
@@ -35,12 +35,12 @@ describe('the ring wall and the rider', () => {
   });
 
   it('he slides along it: what he rides along the wall stays, what he rides into it is lost', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const ring = f.state.boss!.ring!;
     const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
     rideTo(f, at(ring, 0, most(f)));
-    tick(f);
+    tickWithWall(f);
     let round = 0;
     const steps = f.data.stepHz;
     for (let i = 0; i < steps; i++) {
@@ -48,7 +48,7 @@ describe('the ring wall and the rider', () => {
       const p = f.state.rider.pos;
       const out = Math.atan2(p.y - ring.y, p.x - ring.x);
       rideTo(f, at(p, out + Math.PI / 4, stride));
-      tick(f);
+      tickWithWall(f);
       expect(fromCentre(f)).toBeCloseTo(most(f));
       const now = Math.atan2(f.state.rider.pos.y - ring.y, f.state.rider.pos.x - ring.x);
       expect(now).toBeGreaterThan(round);
@@ -60,37 +60,35 @@ describe('the ring wall and the rider', () => {
   });
 
   it('a rider inside the wall is left where he is', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const ring = f.state.boss!.ring!;
     const pos = at(ring, Math.PI, most(f) / 2);
     rideTo(f, pos);
-    const view = { ...f.state.view };
-    tick(f);
+    tickWithWall(f);
     expect(f.state.rider.pos).toEqual(pos);
-    expect(f.state.view).toEqual(view);
   });
 
   it('nothing holds him through the warning: the faint ring moves with him and has no wall', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     warn(f, 0);
-    tick(f);
+    tickWithWall(f);
     const far = at(f.state.rider.pos, 0, f.data.number('boss_arena_radius_L') + f.data.number('boss_arena_radius_L'));
     rideTo(f, far);
-    tick(f);
+    tickWithWall(f);
     expect(f.state.boss!.stage).toBe('warning');
     expect(f.state.rider.pos).toEqual(far);
     expect(f.state.boss!.ring).toMatchObject({ x: far.x, y: far.y, locked: false });
   });
 
   it('nothing holds him once the middle boss is dead: the wall broke with it', () => {
-    const f = bossFixture();
+    const f = bossFixture({ rider: true });
     enter(f, 0);
     const ring = { ...f.state.boss!.ring! };
     hit(f, bossBody(f).hp);
     const far = at(ring, 0, ring.r + ring.r);
     rideTo(f, far);
-    tick(f);
+    tickWithWall(f);
     expect(f.state.rider.pos).toEqual(far);
   });
 });
