@@ -3,6 +3,100 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agent's (work/reports/lords_builder.md).
 
+## LORD 8 rev 1, Dec 3, 2026: the Dawn Archon (land 8, Highdawn Terrace)
+
+### MANAGER
+
+- Addendum 008, rule 7 (one line): the Archon's body is read as l.28 writes it and, where l.28 is silent, as addendum 008 rules 1 to 4: R1 alone moves his body (up to its named step, inside its own lane), and I stop it at the ring's wall and where his body would meet the locked rider's, so the step never sets him on the knight; I build no shove and no wayOut of my own.
+- Addendum 007, rule 8, and addendum 009 (one line): his ring is built as l.27 writes it (locked on the rider at the entrance by the frame) and nothing of his moves it; his cards read the frame's lock and the frame's reader of solids, so a prop the lock clears (009 rule 2) is not there for any card of his once the first agent's LORD 009 is merged.
+
+### What the rev holds
+
+- `src/sim/boss/lords/archon.ts` (new): his eight cards and his `tend`; `index.ts`: one import and
+  `registerLord(ARCHON_LAND, archon)`. No helpers (l.658 "Helpers: None"); no land behind his death (l.660
+  "No ninth land": the frame's `lordKilled` carries his mount and `opensLand: null`).
+  - The four fixed arena axes (l.719: the gate line, the line across it, the two diagonals) are one list,
+    counted from the gate line clockwise; R3, R6, R7 and R8 read it. "Nearest the bearing from the arena's
+    centre to the rider; a tie goes to the gate line, then clockwise; a rider on the centre is a tie between
+    all four" (l.719) is one function.
+  - R1 Justiciar Point: a lane from his front foot through the rider; the moving head alone hurts
+    (`lord_moving_head_depth_L`); he steps his named step along the lane through the strike. Heavy.
+  - R2 Divide the Terrace: four rays from the arena's middle to the wall, along and across the gate line,
+    the whole cross turned by its named angle in the phase the plan names; live from the strike's second
+    named time to its end. A blank quadrant counts as the way out only from its named distance outward (the
+    card's own `refuge` word to the frame). Heavy.
+  - R3 Procession of Blades: two strips on rim-to-rim chords beside a fixed axis, their fronts running
+    opposite ways, the fronts alone hurting; a cardinal axis in Phase I, a diagonal in the phase the plan
+    names ("In II use the diagonal"), the other kind only if neither of the first leaves room. Heavy. Open
+    in the last slot of Phase I.
+  - R4 Marble Sentence: four slabs in a checkerboard about the rider's point, drawn in along his bearing
+    until the board's four outer corners stand inside the wall; gate-aligned first, then the diagonal layout;
+    the first opposite pair live through its beat, nothing between the beats, the other pair through the
+    second. Heavy once.
+  - R5 The Three Edicts: the three sides of a triangle about the arena's middle, a vertex on the rider's
+    bearing (the gate's when he stands on the middle), numbered clockwise; each side lights in its own named
+    beat and ends at its vertices. Heavy. Open in the last slot of Phase II.
+  - R6 First Light: the first opposite pair of sectors on the axis nearest the rider's bearing that leaves
+    room, round the refuge; the later pair is a prop of kind `preview` (shown, no mark, never solid: l.719
+    "`mark_state` = `preview`") until the first pair has struck, then it is laid as marks under warning
+    through the handover; the fronts sweep out from the refuge; the handover is the longer of its named time
+    and the longest side-step plus the read margin (in his ring the named time: the loop's seconds equal the
+    table's). After a landed hit the later pair is never laid. Crushing once. The signature: open.
+  - R7 Hinge Line: from the hinge nearest the rider along the cardinal nearest the way to him that leaves
+    room; a front runs it at its named pace; clipped at the rim (in his own ring no line from a hinge is
+    long enough to meet the wall: MEASURED by the test for all eight hinges and four ways). Hit. The plain
+    fallback.
+  - R8 A Terrace Apart: two opposed sectors from the inlay's circle to their named reach, on the axis chosen
+    as R6's; the dotted one on the rider's side, or by the gate rule when he stands inside the hollow; both
+    live through the strike; when R7 follows, the dotted one is kept live for its named time by the frame's
+    `hold`, under the same one hit. Heavy once.
+- Tests (mine): `archon-cards.test.ts` (29), `archon-fight.test.ts` (6: the suite every lord is put to; the
+  three loops last what the table prints), `ride-la8-10.test.ts` (8: LA8.10's last ride from the lord's
+  warning to victory, the mount, and no land opened).
+- MEASURED by a probe, with no test of its own: a rider who stays inside R8's dotted sector while it lingers
+  leaves R7 no line with room to answer, and the frame waits (its harmless step) until the sector's cutoff
+  and then lays R7 as the fallback. A rider who takes the connector, as the card's answer says, gets R7 in
+  its slot while the dotted sector still stands (the test).
+
+### MEASURED
+
+- Before the two merges, the whole `npm test` on the tree of the Archon's commit 396b341 (LORD 7 rev 1, main 83c5599a, the Archon's files), from 3:06 to 3:14 AM MT by this sandbox's clock (466 s): 252 files passed, 3,400 tests passed, 0 failed, 34 skipped, exit 0 (`tsc --noEmit` is its second step; alone before it: exit 0); `npm run build` exit 0 after it. In that run the ride's file of LA8.10 took 9.6 s (8 tests). src/data/MANIFEST.json is main's; I did not move it.
+- THE REV'S OWN RUN: the whole `npm test` on this rev's tree, which holds main fa0ae7a1 (t22, with addendum 009) and the first agent's 37c62aa, from 3:16 to 3:23 AM MT by this sandbox's clock (416 s): 259 files passed, 1 skipped, 0 failed; 3,498 tests passed, 0 failed, 43 skipped; exit 0 (`tsc --noEmit` is its second step; alone before it: exit 0); `npm run build` exit 0 after it. In that run the rides' files took 7.5 s (LA5.10), 10.2 s (LA6.10), 7.6 s (LA7.10) and 9.8 s (LA8.10).
+- Merged after the Archon's commit: the first agent's FRAME MOVED 37c62aa (a place that touches its distance counts; a card's own `places`; the class from the data's attack card) and main fa0ae7a1 (t22). No card of lands 5 to 8 and no test of mine needed a change for either: the lords' folder alone on the merged tree, 29 files passed, 374 tests passed, 0 failed, 1 skipped (the skipped one is the first agent's).
+- One change of mine in a lord already mailed: `queen.ts`, G2's tell is read from the data's attack card (`attackCard('lords', heading).tell_s`, DV15) in place of the Tell's first time by its place, as the first agent's mail of 3:12 AM MT says; the value is the same and G2's tests pass unchanged.
+- A ride's own seconds, one test, in a run of the lords' folder alone in my working copy before the merges (366 tests, 365 passed, 0 failed, 1 skipped): LA8.10 5.16 s and 4.34 s (over vitest's own 5 s: the raised limit, pick 10, is what lets it pass); LA5.10 4.03 and 3.59; LA6.10 4.37 and 3.88; LA7.10 4.30 and 3.71.
+
+### PICKS (10: 9 in `src/sim/boss/lords/archon.ts`, each with its plan line in the code; 1 in `tests/sim/boss/lords/ride-la8-10.test.ts`)
+
+1. R1 (l.664): the step is taken through the strike at an even pace; what stops it is the ring's wall and the place where his body would meet the locked rider's.
+2. R3 (l.686): of the two strips the one on the side of the state's growing angle runs with the axis, the other against it.
+3. R3 (l.686, l.693): "the nearer" is nearer the rider's bearing from the arena's middle, as R6 names it; the phase's own kind of axis is tried first, both of it, then the other kind.
+4. R4 (l.697): the board's middle is the rider's own point, drawn in along his bearing only as far as the rim asks.
+5. R4 (l.697; CONTRACT 3 ask H1): a slab is the circle that stands inside its square, because the contract has no rectangle; the mark reaches no farther than the card says and falls short at the square's corners.
+6. R4 (l.697): the first pair is the one that holds the first slab met from the gate line going clockwise.
+7. R6 (l.722): the floor a front has swept stays live behind it until the front goes out at the wall.
+8. R6 (l.722): the longest legal side-step is from the centre line of a later sector at the wall, square to its nearer edge, to half the safe gap past it.
+9. R7 (l.730): the hinges are the eight points where the four fixed axes cross the inlay's circle, the radius R8 names as the inlay's (l.741).
+10. The limit of one ride on the machine's clock is raised from vitest's 5 s to 120 s in `ride-la8-10.test.ts`, as in the three before it (no line of the plan; the lead's word of 2:37 AM MT). A number of the test, none of the game.
+
+### NOT DONE
+
+- R6's "0.94 L grown footprint" of the preview's dashes (l.720) is UNKNOWN by the plan's own word until it is drawn, and is not built: the preview stands at the later pair's own footprint.
+- R6's preview is a prop until the contract has a preview state for a mark; a slab is round (H1); his moments wait for V3; a lane's ends are round (H1).
+- R4's diagonal layout and R3's fall to the other kind of axis have no test of their own: no fixture of mine leaves the first choice without room and the second with it. STATED from the code, not MEASURED.
+- DV15 (the lead's word of 2:53 AM MT): of my four lords' reads only the class (the first agent's `classOf`) and G2's tell come from the data's attack cards; the tells and recoveries come by name from the measures' file and every other measure by its place in the plan's words (`measure(heading, field, unit, place)`), because DV15 holds no view of them (the first agent's report, rev 7, says the same of its four). The cards' tests read the plan's own lines a second way and would fail on a place read wrong.
+- "Game completion" (l.660) has no word of its own in the seam: the frame's `lordKilled` of land 8 carries `opensLand: null` (question 5).
+- Addendum 009: the test on LA5.10 to LA8.10 that no part of a solid prop lies inside the outer edge after the lock waits for the first agent's rev LORD 009 (the frame's call at the lock) and B's `clearSolids`; this rev holds main 83c5599a (the addendum) and nothing of its build.
+- The soft shove of his body (l.28; addendum 008): built by others with t22.
+
+### QUESTIONS (each with my pick, built)
+
+1. R7, where the inlay's hinges are: pick 9.
+2. R4, the board's point and which pair is first: picks 4 and 6.
+3. R3, nearer to what, and which strip runs which way: picks 2 and 3.
+4. R6, what of a swept sector hurts behind its front: pick 7.
+5. l.660 "game completion": my pick is that the frame's `lordKilled` of land 8 with `opensLand: null` is the word for it and no new event is asked; whoever shows the ending reads that.
+
 ## LORD 7 rev 1, Dec 3, 2026: the Gloaming Queen (land 7, Gloaming Glade)
 
 ### MANAGER
