@@ -115,11 +115,19 @@ function median(img, x0, y0, x1, y1) {
   return ch.map((v) => { v.sort((a, b) => a - b); return v[v.length >> 1]; });
 }
 
+/** The faces read of a build, held by the build's own object (facesOf). */
+const READ = new WeakMap();
+
 /**
  * The faces of the register's parts: name to { colour, why } or { colour: null, why }.
  * @param {{ register: { parts: Record<string, any> }, files: Map<string, Uint8Array> }} made what build() gives
  */
 export function facesOf(made) {
+  // One build, one reading: the faces are a function of what build() gave alone, and reading them decodes every
+  // picture of the register. They are held by that object, so a second asking of the same build reads nothing
+  // again (the kit's contrast test asks three times; Q1's measure of Dec 3, 2026, 9:53 AM MT: 5.6 s a reading).
+  const held = READ.get(made);
+  if (held) return held;
   const parts = made.register.parts;
   const read = new Map();
   const picture = (row) => {
@@ -151,6 +159,7 @@ export function facesOf(made) {
     return out;
   };
   for (const name of Object.keys(parts)) face(name);
+  READ.set(made, faces);
   return faces;
 }
 

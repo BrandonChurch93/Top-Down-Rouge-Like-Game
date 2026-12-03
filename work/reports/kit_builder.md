@@ -2,6 +2,14 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 2a: the contrast test holds its time
+
+Written Dec 3, 2026, 9:57 AM MT. Q1's finding, MEASURED by it on its joined tree (WORLD 7's tree with main d2f4fe5b and rev 2 24855793): `tests/world/kit/ui_kit.contrast.test.ts`, two tests red, each "Test timed out in 5000ms" ("the head plate of the gold's rows ..." and "reckons a control turned off ..."), the file alone on an idle machine 5,632 and 5,629 ms; on rev 1 the file alone passes. My own quick lists of rev 2 ran with `--testTimeout=60000` (the machine was loaded), so they did not show it: MY FAULT, a quick list is run at the test's own time from now.
+
+- THE CAUSE: `facesOf` of `pipeline/art/ui_kit.contrast.mjs` decodes every picture of the register, and rev 2 holds 138 pictures where rev 1 held 67. The test's file asks it three times of the same build: once as it loads, and once inside each of the two tests.
+- THE CURE: the faces of a build are held by the build's own object (a WeakMap), so the same build is read once. No time of a test is lengthened and no test is changed.
+- MEASURED after: see the mail's counts in the section above this one when it is written; the file's two tests, alone, at the test's own time.
+
 ## KIT 6 rev 2: Pause bound, every icon of every screen, the twenty parts the most elements name
 
 Written Dec 3, 2026, 9:30 AM MT. HELD LOCAL until Q1 or the lead says WORLD 7 is cut (the lead's ruling of 8:56 AM MT). No take, nothing generated.
