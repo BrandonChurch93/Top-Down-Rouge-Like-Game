@@ -65,6 +65,26 @@ describe('the binder of the Abandon prompt', () => {
     }
   });
 
+  it('lays the view the road hands it, on every file, and the fixture where the road hands none', () => {
+    for (const { file } of files) {
+      const road = roadOf(file.elements);
+      const a = shownView(road);
+      const land = levels.find((l) => l.code !== a.run.land)!;
+      const view = { ...a, wallet: a.wallet + a.run.kept, open: { land: land.code!, level: a.open.level + 1 }, run: { ...a.run, land: land.code!, kept: a.run.kept + a.wallet } };
+      const elements = structuredClone(file.elements);
+      bind(elements, { screen: SCREEN, state: null, ui: freshRunUi(), file, view });
+      const laid = structuredClone(file.elements);
+      show(laid, view);
+      expect(elements).toEqual(laid);
+      expect(said(byKey(elements, BODY)[0]!)).toBe(words(BODY, { amount: count(view.run.kept) }));
+      expect(said(named(elements, 'wallet')!)).toBe(count(view.wallet));
+      const fixture = structuredClone(file.elements);
+      show(fixture, a);
+      expect(boundBy(bind, SCREEN, file)).toEqual(fixture);
+      expect(elements).not.toEqual(fixture);
+    }
+  });
+
   it('every word is a text key the data holds; it composes in the four windows with CANCEL and ABANDON as its controls', () => {
     for (const { file } of files) expect(wordFaults(boundBy(bind, SCREEN, file))).toEqual([]);
     for (const window of WINDOWS) {
