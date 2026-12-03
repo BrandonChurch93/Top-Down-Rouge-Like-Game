@@ -2,14 +2,15 @@
 // plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
 // (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, ZOOM_NONE, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
-import { RING_BAND_L, rider } from '../../../src/sim/rider/index';
+import { rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
 
 const RING_R = settingNumber('boss_arena_radius_L');
-const OUTER = RING_R + RING_BAND_L;
+/** The floor's radius and the band outside it (BALANCE-feel.md l.132). */
+const OUTER = RING_R + proseNumber('boss_arena_band_L');
 const WARNING = ticksOf(settingNumber('boss_warning_s'));
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 const PER_CENT = 100;

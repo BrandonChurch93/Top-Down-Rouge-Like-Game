@@ -60,6 +60,19 @@ export interface ViewSize {
 }
 
 /**
+ * The player's options that reach the rules (game-plan/GAME-PLAN-settings.md l.18: "Every setting takes effect
+ * immediately without restarting a run"; the manager's word of Dec 2, 2026, 8:40 and 8:44 PM MT: as logged
+ * input, at the start and at a change inside a run, so that a replay holds them). A key that is absent means
+ * the data's default: see `optionOn` of state.ts.
+ * - `reduceMotion`: Reduce motion (game-plan/BALANCE-feel.md l.178: the camera's lead is 0 under it).
+ * - `quickChests`: Quick Chests (exact-rules D7: a chest opens at its decision, with no reveal).
+ */
+export interface PlayerOptions {
+  reduceMotion?: boolean;
+  quickChests?: boolean;
+}
+
+/**
  * The start of a run (map 3.3, ruling O7): all of the save that the rules read. With the seed, the cap row and
  * the logged inputs it is the whole run.
  */
@@ -91,6 +104,11 @@ export interface RunStart {
    * never on in a run started from a screen; a run that uses it says so here and so in its replay file.
    */
   modelWay: boolean;
+  /**
+   * The player's options as they stand when the run starts. Absent, or a key absent: the data's default. A
+   * later change arrives as the input `options`.
+   */
+  options?: PlayerOptions;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -728,6 +746,12 @@ export interface State {
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    */
   view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number } };
+  /**
+   * The player's options as the player gave them: from RunStart.options, then from each input `options`.
+   * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of
+   * state.ts answers with the data's default where the player gave nothing. Written by the loop alone.
+   */
+  options: PlayerOptions;
   rider: Rider;
   build: Build;
   charges: Charges;

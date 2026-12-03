@@ -306,3 +306,54 @@ The clear's gold is 70.8 once on both seeds (chest_gold_at_end = gold.chestGoldA
 What this changes in the list "Not done" above: item 1, the giant is now killed by the kiter (the boss's death checkpoint is reached once) but no run kills the last boss, so the Clear, the boss's chest and the gold pile are still not ridden; item 6, WEAPONS 4 has gone through the bed.
 
 UNKNOWN: which of the merged heads moved the `straight` run's hash while its printed facts stayed the same (not looked into). Not through the bed yet: B CAMERA (not pushed at 8:30 PM), C's heads after 09a156d.
+
+## The camera and the wall in whole runs (the lead's job of 8:36 PM MT; A's limit moved to 9:15 PM)
+
+Heads in: main 4793ceb, B `agent/rider-field` 9d89f6e (B CAMERA), C `agent/weapons` 3d5a028 (Weapons 5: the radial cap on `state.view.base`, the contract's own `pushShare`; Weapons 6: the prose numbers by the data's views), D `agent/enemies` 23a0a1b (D CLIP; the stand-in type `PushShareCall` out), E e1eda4f, J 4b332a1. Greens on the way: a91fb37 (main 4793ceb + C a3ccb2d: 121 files, 1613 passed, 20 skipped), 549a944 (+ B CAMERA: 122 files, 1643 passed, 20 skipped).
+
+MEASURED, 8:46 to 8:49 PM, on the tree of the commit that holds this section: `npm test` exit 0, 125 files, 1679 passed, 28 skipped (173 s); `npm run build` exit 0, dist/ 647 files, 12,260,472 bytes, 0 outside addresses, 0 paths that are not relative. The owed list of the engine-math ban is empty.
+
+New in the bed:
+
+- `tests/sim/integration/ring.ts`: a watch of every ring fight of every run, printed as the line "the ring:". The camera: from a tick after the ease's ticks (`boss_camera_ease_s`) while a fight stands with its ring, the zoom and how far the whole outer ring (the ring's radius and the band, the rider module's `RING_BAND_L` until the data's view `boss_arena_band_L` is on main) lies inside the HUD-clear rectangle. The wall: every push that waits on a body (`SharedStatus.push`), read at the end of each call and, through the bed's spy, as soon as `enemies.push` gives back (the Rise again's push is asked and applied inside one call); for a push on a body inside a locked wall whose whole length would end past it, where the body stands after its owner's next move, against the point where the push's line meets the wall (the bed's own sum).
+- `tests/sim/integration/run-wide.test.ts`: the kiter, seed 20261202, on the first window of the plan's table (BALANCE-feel.md l.55: Computer 16:9, the top HUD share 12%) built by `viewOf(aspect, data, share)`. PICK: "the wide window" is read as that row; the sideways phone is not ridden in a whole run.
+- `tests/sim/integration/run-wall.test.ts`: the rider `far`, seed 20261203, with the revive bought.
+
+What the runs gave (MEASURED in that `npm test`):
+
+| run | end | the ring | end hash (checkpoints) |
+| --- | --- | --- | --- |
+| the kiter on Computer 16:9 with its strip, 20261202 | death at tick 25882, in the first fight (from tick 18180): 14 openings, 13 loops of 8.6 to 9.75 s; one hand | 7793 ticks after the ease: the zoom 1.0774410774410774 at every one (the table's 1.08x), the outer ring inside the HUD-clear rectangle at every one, by 0 L at the least; cut in 0 ticks | 1e517dc723f61cc8 (46) |
+| `far` with the revive, 20261203 | death at tick 23469 after one Rise again in the fight; 9 openings | 1 push waited while the ring was locked (the Rise again's, on a helper inside the wall); its whole length would have ended past the wall; a tick later the helper stood 0 L from the point where its line meets the wall, not past it | 7523e48f2eaab9ac (42) |
+| the five runs of before | as at 549a944 | on the fixture's square window the zoom stays 1 and the outer ring is inside by 2.6 L at the least; no push waited in a locked ring | the kiter 040b159fb4afbd43 (89), `far` abb5e45e0559e392 (38), `straight` f7463936f5fb9be6 (35), scripted eab148c08c3a09da (37), scripted + purchases e87273d611665749 (44): the same as at 549a944, so Weapons 6 and D's 23a0a1b moved no run |
+
+Read with care:
+
+1. The wall is met by one push in one run, and it is the Rise again's. No weapon's push waited on any body while a ring was locked, in any run: the kiter's pushes waited 1178 times in the field and 0 times in his two fights (10806 ticks, 94 helpers killed there), the scripted + purchases run's 175 times and 0. UNKNOWN why (the helpers may die of the hit that would push them; not looked into). So a weapon's push at the wall is tested by D's own tests only.
+2. On the wide window the kiter gets one hand of cards and dies in the first fight; on the square window he gets five and kills the giant. His seventh opening there began with no helper standing (5 6 6 6 6 5 0 6 5 6 5 5 6 6). `run-wide` does not hold rule 7 of addendum 005 to that run; whether the helpers were killed before the opening or not called is UNKNOWN.
+3. "From the ease's end" is read as from one tick after `ticksOf(boss_camera_ease_s)` ticks of the fight in the state, so that the reading does not hang on which of the rider and the boss comes first in the tick.
+
+## The player's options in the contract (the lead's order 1 of 8:51 PM MT: CONTRACT OPTIONS)
+
+Heads in: main 1e563f6, B `agent/rider-field` cb6ef72 (the ring's band is now the data's view `boss_arena_band_L`; the bed's `ring.ts` reads it by `proseNumber`, the module's export `RING_BAND_L` is gone), and the heads of the section before.
+
+MEASURED, 8:56 to 8:59 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 130 files, 1727 passed, 28 skipped (174.5 s); `npm run build` exit 0, 0 outside addresses, 0 paths that are not relative.
+
+The names (src/sim/contract/):
+
+- `PlayerOptions { reduceMotion?: boolean; quickChests?: boolean }` (types.ts).
+- `RunStart.options?: PlayerOptions`: the options as they stand at the start. Absent, or a key absent: the data's default.
+- The input `{ type: 'options'; reduceMotion?: boolean; quickChests?: boolean }` (inputs.ts): the keys that changed. The loop takes it at the gate of the call it comes in, under any overlay and in Pause (as `view` is taken), runs no world step for it, makes no checkpoint; it is logged with the gate's tick like every input.
+- `State.options: PlayerOptions`: only the keys the player gave. Written by the loop alone (`setOptions(state, given)` of state.ts).
+- `optionOn(state, data, name: 'reduceMotion' | 'quickChests'): boolean` (state.ts): what the player gave, else the data's default (`reduce_motion`, `quick_chests`: on when the word is `on`). The one reader: no module reads `state.options` bare. `OPTION_NAMES`, `OptionName`, `optionsGiven` beside it.
+- hash.ts rule 7: `options` with no key is hashed as if it were not there; an option given, on or off, is hashed.
+
+MEASURED, that the hash of a run that gives none does not move: the seven bed runs end on the same hashes as at db06c81 (the kiter c7e959359ccf8529 (89), `far` e7f56a68e7fef06b (38), `straight` 5e132701a4fc8b6f (35), scripted a701c4346f378ff5 (37), scripted + purchases a91422b56cac3063 (44), `far` with the revive 3fe5feaa05172be4 (42), the kiter on the wide window 1f68b1c1f2188beb (46)); B's cb6ef72 moved none either. New tests: tests/sim/contract/state.test.ts (3), tests/sim/loop/gate.test.ts (2).
+
+PICKs:
+
+1. The shape is the lead's offer of 8:51 PM MT, as it stands.
+2. The input is taken at the gate, not in step 1 of a world tick: Settings opens from Pause (GAME-PLAN-settings.md l.18), where no world tick runs.
+3. `reduce_motion = auto` (BALANCE-feel.md l.467, "Reads OS Reduce Motion on frame 1"): the rules read no machine, so `auto` is not on in the rules; the app reads the device and gives what it found by `RunStart.options` or by the input.
+
+Owed by the readers, not built here: B's camera reads `optionOn(state, ctx.data, 'reduceMotion')` (the lead is 0: BALANCE-feel.md l.173, l.178); E's chests read `optionOn(state, ctx.data, 'quickChests')` in place of `settingFlag('quick_chests')` (src/sim/chests/index.ts l.245); G's app fills `RunStart.options` and sends the input; I's capture and replay carry both. No real module reads an option at this commit, so no run of the bed can differ by one yet.

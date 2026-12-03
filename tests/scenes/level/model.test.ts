@@ -1,13 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { settingNumber, settingNumbers } from '../../../src/data/index';
+import { proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
 import { addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
 import { FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, pickupSize, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { LIFE_S } from '../../../src/scenes/level/standin-style';
-import { PHASE_1_WINDOWS, aspectOf, copy, madeRun } from './run';
+import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
+import { rowOf } from '../../../src/scenes/level/table';
+import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
 
@@ -311,6 +312,97 @@ describe('the model of a level\'s scene', () => {
     fight.own = { attack: 'warcry', hazard: call.id, marks };
     call.phase = 'spent';
     expect(wall()).toEqual([]);
+  });
+
+  it('gives one body one figure: a later hit is added to the figure that still shows, which starts over', () => {
+    if (damageNumbersWord() === 'off') return;
+    const dev = demoScene(aspectOf('wide'));
+    const weapon = dev.state.meta.start.loadout.starter;
+    const boss = dev.state.enemies.find((e) => e.form === 'boss')!;
+    const other = dev.state.enemies.find((e) => e.form === 'giant' || e.form === 'elite')!;
+    const amount = settingNumber('hp_fodder');
+    const life = ticksOf(LIFE_S.number);
+    const model = new SceneModel();
+    const hit = (id: number, crit: boolean): void => {
+      const body = dev.state.enemies.find((e) => e.id === id)!;
+      model.tick(dev.state, [{ type: 'enemyHit', tick: dev.state.clock.tick, id, weapon, amount, crit, pos: { ...body.pos } }]);
+    };
+    const numbers = (): DrawItem[] => copy(model.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    hit(boss.id, false);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount)]);
+    // A second hit before the figure is gone: still one figure, the sum, started over; a crit keeps it a crit's.
+    dev.state.clock.tick += life - 1;
+    expect(numbers()[0]!.t).toBeGreaterThan(0);
+    hit(boss.id, true);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount) * 2]);
+    expect(numbers()[0]!.t).toBe(0);
+    expect(numbers()[0]!.flags & FLAG.crit).toBe(FLAG.crit);
+    // It starts clear of the health bar's top; another body has its own figure.
+    expect(numbers()[0]!.size2).toBe(healthBarTop(false, boss.radius));
+    hit(other.id, true);
+    expect(numbers().length).toBe(2);
+    // A hit after the figure is gone starts a new figure.
+    dev.state.clock.tick += life;
+    model.tick(dev.state, []);
+    expect(numbers().length).toBe(0);
+    hit(boss.id, true);
+    expect(numbers().map((n) => n.value)).toEqual([Math.round(amount)]);
+    // The figure of a body with a bar stands over the bar: no part of it reaches down to the bar's top.
+    const rec = recorder();
+    const n = numbers()[0]!;
+    rowOf('number').parts(n, rec.sink);
+    for (const p of rec.parts) expect(p.y + p.sy / 2).toBeLessThanOrEqual(n.y - n.size2);
+  });
+
+  it('raises the wall of a boss\'s ring from the tick the warning ended, and fades the band when the boss dies', () => {
+    const dev = demoScene(aspectOf('wide'));
+    const fight = dev.state.boss!;
+    const ring = fight.ring!;
+    const rises = ticksOf(proseNumber('boss_arena_wall_rises_s'));
+    const fades = ticksOf(proseNumber('boss_arena_band_fades_s'));
+    expect(rises).toBeGreaterThan(1);
+    expect(fades).toBeGreaterThan(1);
+    const model = new SceneModel();
+    const arena = (): DrawItem | undefined => copy(model.list(dev.state, 0)).find((it) => it.kind === 'arena');
+    // The warning: no wall, the ring where the rules hold it.
+    fight.stage = 'warning';
+    ring.locked = false;
+    fight.warningUntil = dev.state.clock.tick + 1;
+    model.tick(dev.state, []);
+    expect(arena()).toMatchObject({ form: 'warning', flags: 0, t: 0 });
+    // Locked: the wall's rise runs from the warning's last tick over the plan's time.
+    dev.state.clock.tick = fight.warningUntil;
+    fight.stage = 'fight';
+    ring.locked = true;
+    model.tick(dev.state, []);
+    expect(arena()).toMatchObject({ form: 'fight', t: 0 });
+    expect(arena()!.flags & FLAG.set).toBe(FLAG.set);
+    dev.state.clock.tick += rises / 2;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBeCloseTo(0.5, 12);
+    dev.state.clock.tick += rises;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBe(1);
+    // The boss dies and the rules let the fight go: the band stays where the ring was, fading over the plan's time.
+    const at = { x: ring.x, y: ring.y, r: ring.r };
+    dev.state.clock.tick++;
+    dev.state.boss = null;
+    model.tick(dev.state, [{ type: 'bossKilled', tick: dev.state.clock.tick, fight: fight.fight, card: fight.card, last: false }]);
+    expect(arena()).toMatchObject({ form: 'dead', x: at.x, y: at.y, size: at.r, t: 0 });
+    dev.state.clock.tick += fades / 2;
+    model.tick(dev.state, []);
+    expect(arena()!.t).toBeCloseTo(0.5, 12);
+    dev.state.clock.tick += fades;
+    model.tick(dev.state, []);
+    expect(arena()).toBeUndefined();
+    // reset() forgets a ring that is fading.
+    dev.state.boss = fight;
+    model.tick(dev.state, []);
+    dev.state.boss = null;
+    model.tick(dev.state, [{ type: 'bossKilled', tick: dev.state.clock.tick, fight: fight.fight, card: fight.card, last: false }]);
+    expect(arena()).toBeDefined();
+    model.reset();
+    expect(arena()).toBeUndefined();
   });
 
   it('reads its sizes from the data and the state', () => {
