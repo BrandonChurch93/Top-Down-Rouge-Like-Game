@@ -3,7 +3,7 @@
 //
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
-import { enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
+import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
@@ -153,11 +153,25 @@ export function hookMeasure(field: string, unit: string): number {
   return found[0]!.value;
 }
 
-/** The regular body of a land of a behaviour (the helpers of the Giant Swarmer are the land's Swarmers). */
-export function bodyOfBehaviour(land: number, behaviour: string): string {
+/** The id of a body of a land in the plan's catalogue, by the name the plan shows for it. */
+export function catalogueId(land: number, name: string): DataId {
+  const code = rosters.find((l) => l.number === land)!.code;
+  const found: DataId[] = [];
+  for (const group of Object.values(catalogue)) {
+    for (const id of group.order) {
+      const item = group.items[id]!;
+      if (item['Land']?.raw === code && item['Shown name']?.raw === name) found.push(id);
+    }
+  }
+  if (found.length !== 1) throw new Error(`the catalogue holds ${found.length} bodies named ${name} in land ${land}`);
+  return found[0]!;
+}
+
+/** The regular body of a land of a behaviour, by its id in the data (the helpers of the Giant Swarmer are the land's Swarmers). */
+export function bodyOfBehaviour(land: number, behaviour: string): DataId {
   const body = rosters.find((l) => l.number === land)!.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
   if (!body) throw new Error(`land ${land} has no ${behaviour}`);
-  return body.name;
+  return catalogueId(land, body.name);
 }
 
 /** Degrees of the plan in radians. */

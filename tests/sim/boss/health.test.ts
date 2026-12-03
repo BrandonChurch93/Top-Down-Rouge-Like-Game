@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { bossHealth } from '../../../src/sim/boss/kit';
-import { bossFixture, enter } from './helpers';
+import { bossTimesS } from '../../../src/data/index';
+import { bossFixture, catalogueId, enter } from './helpers';
 import { ROOT } from './plan-kit';
 
 describe('the health of the two bosses of LA1.1', () => {
@@ -28,6 +29,29 @@ describe('the health of the two bosses of LA1.1', () => {
     expect(b.maxHp).toBeLessThan(n('hp_boss') * f.data.numbers('boss_slot_mult')[0]!);
     expect(b.form).toBe('giant');
     expect(bossHealth(f.data, f.state.meta.start.level, 0)).toBe(b.maxHp);
+  });
+
+  // kit/addenda/004-the-model-corrected.md, rule 3: "The game's giant is the plan's: the Boss class at its
+  // place times giant_hp_share", and land 1's giant fights begin with 5:00 of level 1.
+  it('the Giant Boar Raider at 5:00 of LA1.1 has the Boss class of its place times giant_hp_share (addendum 004, rule 3)', () => {
+    const f = bossFixture();
+    const n = f.data.number;
+    const level = f.data.level(f.state.meta.start.level);
+    const row = level.fights[0]!;
+    // The fight is the plan's giant row of this level: the giant of the Swarmer, by the name of its card.
+    expect(row.row.giantOf).toEqual(['Swarmer']);
+    expect(row.card.startsWith('Giant ')).toBe(true);
+    expect(row.atS).toBe(bossTimesS(level.level)[0]);
+    const b = enter(f, 0);
+    expect(b.body).toBe(catalogueId(level.land, row.card));
+    expect(b.form).toBe('giant');
+    expect(b.hpClass).toBe('Boss');
+    // The Boss class at its place: the class's health, the level's and the land's growth, the place's slot.
+    const bossClassAtItsPlace = n('hp_boss') * scaling(f) * f.data.numbers('boss_slot_mult')[0]!;
+    expect(b.maxHp).toBeCloseTo(bossClassAtItsPlace * n('giant_hp_share'));
+    // The share is a cut: the giant is weaker than a boss of the same place, and the last boss takes no share.
+    expect(n('giant_hp_share')).toBeLessThan(1);
+    expect(bossHealth(f.data, f.state.meta.start.level, 1)).toBeCloseTo(n('hp_boss') * scaling(f) * f.data.numbers('boss_slot_mult')[1]! * n('last_boss_hp_mult_l12'));
   });
 
   it('the 10:00 boss is the last of a two-boss level: hp_boss, its slot, times last_boss_hp_mult_l12, and no giant share', () => {

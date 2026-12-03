@@ -3,7 +3,7 @@
 // Every expected number is read from the data or from the plan's own line (plan-kit.ts).
 import { describe, expect, it } from 'vitest';
 import { boss } from '../../../src/sim/boss/index';
-import { body, bossBody, bossFixture, events, planNumber, rideTo, tick, ticks, until, warn } from './helpers';
+import { body, bossBody, bossFixture, catalogueId, events, planNumber, rideTo, tick, ticks, until, warn } from './helpers';
 
 describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
   it('step 14 clears due.bossWarning, parks the clock and starts the count of boss_warning_s', () => {
@@ -68,7 +68,10 @@ describe('the warning (ENEMIES-bosses.md l.53 to l.61)', () => {
       const giant = fight === 0;
       expect(b.owner).toBe('boss');
       expect(b.form).toBe(giant ? 'giant' : 'boss');
-      expect(b.body).toBe(f.data.level(f.state.meta.start.level).fights[fight]!.card);
+      // Its `body` is the id of its row in the plan's catalogue, found by the name the level's row shows.
+      const shown = f.data.level(f.state.meta.start.level).fights[fight]!.card;
+      expect(b.body).toBe(catalogueId(f.state.meta.level.land, shown));
+      expect(b.body).not.toBe(shown);
       expect(b.radius).toBe(f.data.number(giant ? 'enemy_giant_body_radius_L' : 'enemy_boss_body_radius_L'));
       expect(b.hurtRadius).toBe(f.data.number(giant ? 'enemy_giant_hurt_radius_L' : 'enemy_boss_hurt_radius_L'));
       expect(b.targetable).toBe(true);

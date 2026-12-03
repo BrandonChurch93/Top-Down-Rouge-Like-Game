@@ -8,7 +8,7 @@
 // Every number is read in kit.ts; this file holds none.
 import { addEnemy, addHazard, enemyById } from '../contract/index';
 import type { BossFight, BossModule, Ctx, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, State, Tick, Vec } from '../contract/index';
-import { bossHealth, kindOf, kitOf } from './kit';
+import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 
 /** The attacks of the two loops, by a code name. */
@@ -159,7 +159,8 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   // moment, so it is the ring's radius less its body from him: farther than boss_entry_min_L.
   const pos = { x: ring.x + own.side * (ring.r - size.bodyR), y: ring.y };
   const body = addEnemy(state, {
-    body: fight.card,
+    // The body's id in the data (the catalogue's), found by the name the level's row shows for it.
+    body: bodyIdOf(ctx.data, ctx.data.level(levelId).land, fight.card),
     role: own.kind === 'giant' ? row.row.giantOf![0]! : row.row.role!,
     hpClass: 'Boss',
     form: own.kind === 'giant' ? 'giant' : 'boss',
@@ -393,6 +394,8 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   // The giant calls its own regular kind: the land's body of the behaviour it is the giant of.
   const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === row.giantOf?.[0]);
   if (!body) return;
+  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
+  const helper = bodyIdOf(ctx.data, level.land, body.name);
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
@@ -406,7 +409,7 @@ function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
     // PICK (l.106 "Helpers enter at least 2 L from the rider"): a mark nearer than that when the strike comes
     // is not used; its helper is not called.
     if (dist(mark, state.rider.pos) < kit.helperClearanceL) continue;
-    ctx.modules.enemies.spawn(state, ctx, { body: body.name, form: 'helper', pos: { ...mark }, hpMult, hp: null, slot: -1 });
+    ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos: { ...mark }, hpMult, hp: null, slot: -1 });
     room -= 1;
   }
 }

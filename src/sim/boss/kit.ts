@@ -13,7 +13,7 @@
 //   test). Every read of it goes through `plan()` below: when the data holds them, swap that one function.
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import type { DamageClass, SimData } from '../contract/index';
+import type { DamageClass, DataId, SimData } from '../contract/index';
 import kitFromPlan from './kit-from-plan.json';
 
 /** One turn in degrees: a unit of angle, not a number of the game. */
@@ -227,6 +227,22 @@ export function bossHealth(data: SimData, levelId: `LA${number}.${number}`, figh
   // Ruling O8: a giant is the Boss class times giant_hp_share.
   if (row.row.giantOf && row.row.giantOf.length > 0) hp *= n('giant_hp_share');
   return hp;
+}
+
+/**
+ * The data id of a body of a land by the name the plan shows for it: the id of its row in the plan's catalogue
+ * (the rows of one land hold each shown name once). A body's `body` and a SpawnRequest's are this id, not the
+ * shown name. Throws when the catalogue holds no such row: a body without its id cannot be drawn or looked up.
+ */
+export function bodyIdOf(data: SimData, land: number, name: string): DataId {
+  const code = data.tables.rosters.find((l) => l.number === land)?.code;
+  for (const group of Object.values(data.tables.catalogue)) {
+    for (const id of group.order) {
+      const item = group.items[id]!;
+      if (item['Land']?.raw === code && item['Shown name']?.raw === name) return id;
+    }
+  }
+  throw new Error(`The catalogue holds no body "${name}" of land ${land}`);
 }
 
 /** Which loop a fight of the level's list plays; null when Phase 1 does not hold it. */

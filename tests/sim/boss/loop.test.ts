@@ -6,8 +6,12 @@
 // Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
 import { checkReplay, createSim, enemyById, firstRideStart, stubModules } from '../../../src/sim/index';
-import type { Modules, Sim, SimEvent } from '../../../src/sim/index';
-import { boss } from '../../../src/sim/boss/index';
+import type { InputBody, Modules, Sim, SimEvent } from '../../../src/sim/index';
+import { boss, bossOwn } from '../../../src/sim/boss/index';
+import { cards } from '../../../src/sim/cards/index';
+import { chests } from '../../../src/sim/chests/index';
+import { field } from '../../../src/sim/field/index';
+import { rider } from '../../../src/sim/rider/index';
 import { TEST_WEAPON } from './helpers';
 
 /** A seed of the test: not a number of the game. */
@@ -95,6 +99,95 @@ describe('the boss in the loop of the rules', () => {
     expect(sim.state.clock.wave).toBe(wave + more);
 
     const check = checkReplay(sim.replay(), registry(true));
+    expect(check.equal).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// With the real rider, field, cards and chests
+
+/**
+ * The real rider, field, cards and chests (named here, not taken from the registry of src/sim/index.ts, which
+ * changes as each module lands) with the boss, and the stubs of the weapons, the enemies and the director: no
+ * wave comes, so the rider who never steers meets the boss alone. The stand-in of the weapons waits until the
+ * boss has played one whole loop, so that the real rider meets its strikes, and then hits it as above.
+ */
+function realRegistry(): Modules {
+  const modules = stubModules();
+  modules.rider = rider;
+  modules.field = field;
+  modules.cards = cards;
+  modules.chests = chests;
+  modules.boss = boss;
+  modules.weapons = {
+    ...modules.weapons,
+    fire(state, ctx) {
+      const fight = state.boss;
+      if (!fight || fight.stage !== 'fight' || bossOwn(fight).loop === 0) return;
+      const body = enemyById(state, fight.enemyId);
+      if (!body || body.gone) return;
+      const amount = body.maxHp * ctx.data.number('boss_kill_proc_every_share');
+      ctx.modules.enemies.damage(state, ctx, { enemyId: body.id, amount, weapon: TEST_WEAPON, crit: false });
+    },
+  };
+  // The stub of the enemies takes no hit: as the real one does, it passes a body of the boss's on to boss.damage.
+  modules.enemies = {
+    ...modules.enemies,
+    damage(state, ctx, hit) {
+      const body = enemyById(state, hit.enemyId);
+      if (!body || body.gone || !body.targetable || body.owner !== 'boss') return { dealt: 0, killed: false };
+      return ctx.modules.boss.damage(state, ctx, body, hit);
+    },
+  };
+  return modules;
+}
+
+/** What a player who never steers answers: the first card of a hand, a chest collected, Rise again. */
+function answers(sim: Sim): InputBody[] {
+  const overlay = sim.state.run.overlay;
+  if (overlay === null) return [];
+  if (overlay.kind === 'hand') return [{ type: 'pick', position: 0 }];
+  if (overlay.kind === 'chest') return [{ type: 'prompt', prompt: 'chestCollect' }];
+  return [{ type: 'prompt', prompt: 'revive', rise: true }];
+}
+
+describe('the boss in the loop, with the real rider, field, cards and chests', () => {
+  it('a whole run: both fights, the payouts, Clear, and the same run again from its file', () => {
+    const sim = createSim(firstRideStart(), SEED, 'computer', realRegistry());
+    const fights = sim.data.level(sim.state.meta.start.level).fights;
+    const seen: SimEvent[] = [];
+    // The wave clock's length, the two warnings, and room for the fights and the overlays: twice the level.
+    const bound = sim.ctx.ticks(fights.at(-1)!.atS) * fights.length;
+    let calls = 0;
+    while (sim.state.run.end === null && calls < bound) {
+      seen.push(...sim.step(answers(sim)).events);
+      calls += 1;
+    }
+    const of = <T extends SimEvent['type']>(type: T) => seen.filter((e): e is Extract<SimEvent, { type: T }> => e.type === type);
+
+    // The run ends by Clear, after both fights.
+    expect(sim.state.run.end?.route).toBe('clear');
+    expect(of('bossWarning').map((e) => e.fight)).toEqual(fights.map((_, i) => i));
+    expect(of('ringLocked').length).toBe(fights.length);
+    expect(of('bossKilled').map((e) => e.last)).toEqual(fights.map((f) => f.last));
+    expect(sim.state.fightsDone).toEqual(fights.map((_, i) => i));
+    // The real rider met the strikes of both loops: every hit names an attack of the boss that stood then.
+    const hits = of('riderHit');
+    expect(hits.length).toBeGreaterThan(0);
+    expect(new Set(hits.map((e) => e.from)).size).toBe(fights.length);
+    // Each fight paid once, through the real cards; the middle boss alone left a chest; both piles were banked.
+    expect(of('xpGained').filter((e) => e.source === 'boss').length).toBe(fights.length);
+    expect(of('chestDropped').map((e) => e.source)).toEqual(['boss']);
+    expect(of('pickupCollected').filter((e) => e.kind === 'boss_gold_pile').length).toBe(fights.length);
+    // No hand opens at or after the last kill (exact-rules F1, J7): the hand of the middle payout came before.
+    const lastKill = of('bossKilled').at(-1)!.tick;
+    expect(of('handOpened').length).toBeGreaterThan(0);
+    for (const hand of of('handOpened')) expect(hand.tick).toBeLessThan(lastKill);
+    // The kill of each boss is told with the rider's credit.
+    for (const kill of of('enemyKilled')) expect(kill.credit).toBe(true);
+
+    // The same inputs give the same run: every checkpoint's hash again.
+    const check = checkReplay(sim.replay(), realRegistry());
     expect(check.equal).toBe(true);
   });
 });
