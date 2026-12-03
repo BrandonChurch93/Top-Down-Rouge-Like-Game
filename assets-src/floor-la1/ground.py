@@ -13,6 +13,13 @@ wear    the broad worn paths. The tool's picture of worn ground is one even fiel
         path's sides, broken into bays and islands by three noises (broad, middle, fine). The noise is
         numpy's RandomState seeded with the game's seed and the path's number: the same bytes every
         time. No colour is changed.
+cast    the base's colour moved toward LA1's grass (floor pass 4). One curve a channel, the same for
+        every pixel: the tile's own value at each of a few shares of its pixels (its 1st, 5th, 10th ...
+        99th hundredth) goes to LA1's value at the same share, straight lines between and beyond. A
+        curve that only rises: no pixel changes place with a neighbour, so the join stays where it is.
+stone   a cut-out of paving moved toward LA1's slabs: its stone made lighter by one gain a channel, its
+        grass moved to the base's grass. What is stone and what is grass is read from green minus blue
+        (stone is the greyer), softly, so no line shows between the two.
 No clock; no random number that is not seeded.
 """
 import math
@@ -84,7 +91,7 @@ def wear_alpha(k, w, h, bend, waves, px_per_l, look):
     half = h * 0.5 * (1 - bend) * (0.8 + 0.2 * np.sin(u * math.pi * 1.7 + 2 * k)) * taper
     g = 1 - np.abs(y - middle) / np.maximum(half, 1e-3)
     for amount, size_l in look['noises']: g = g + amount * _noise(rs, h, w, size_l * px_per_l)
-    t = np.clip(g / look['soft'], 0, 1)
+    t = np.clip((g + look.get('lift', 0.0)) / look['soft'], 0, 1)
     a = t * t * (3 - 2 * t)
     rim = np.minimum(np.minimum(x, w - 1 - x), np.minimum(y, h - 1 - y)) / (look['rim_l'] * px_per_l)
     return a * np.clip(rim, 0, 1)
@@ -96,3 +103,37 @@ def wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, look):
     x0 = round((tex.shape[1] - w) * at[0]); y0 = round((tex.shape[0] - h) * at[1])
     a = wear_alpha(k, w, h, bend, waves, px_per_l, look)
     return np.dstack([tex[y0:y0 + h, x0:x0 + w, :3], np.round(a * 255).astype(np.uint8)])
+
+def cast(rgb, shares, to):
+    """`rgb` (uint8) with each channel sent through its curve: the channel's own value at each of `shares`
+    (hundredths of its pixels) goes to `to[channel][i]`."""
+    a = np.asarray(rgb, dtype=np.float32)
+    out = np.empty_like(a)
+    for c in range(3):
+        x = np.percentile(a[..., c], shares).astype(np.float64)
+        x = np.maximum.accumulate(x + np.arange(len(x)) * 1e-6)  # strictly rising
+        y = np.asarray(to[c], dtype=np.float64)
+        v = a[..., c].astype(np.float64)
+        o = np.interp(v, x, y)
+        lo, hi = v < x[0], v > x[-1]
+        o[lo] = y[0] + (v[lo] - x[0]) * (y[1] - y[0]) / (x[1] - x[0])
+        o[hi] = y[-1] + (v[hi] - x[-1]) * (y[-1] - y[-2]) / (x[-1] - x[-2])
+        out[..., c] = o
+    return np.clip(out + 0.5, 0, 255).astype(np.uint8)
+
+def stone(rgba, look, grass_mean):
+    """`rgba` (uint8, a cut-out of paving) with its stone lighter and its grass at the base's colour.
+    `look`: `grey` (green minus blue at and under which a pixel is stone), `green` (at and over which it is
+    grass), `gain` (the stone's gain a channel), `grass` (how far, 0 to 1, the grass moves to `grass_mean`)."""
+    a = np.asarray(rgba, dtype=np.float32)
+    rgb = a[..., :3]
+    solid = a[..., 3] > 0
+    gb = rgb[..., 1] - rgb[..., 2]
+    g = np.clip((gb - look['grey']) / (look['green'] - look['grey']), 0.0, 1.0)[..., None]  # 0 stone, 1 grass
+    lit = rgb * np.asarray(look['gain'], dtype=np.float32)
+    own = rgb[solid & (g[..., 0] >= 1.0)]
+    shift = (np.asarray(grass_mean, dtype=np.float32) - own.mean(0)) * look['grass'] if len(own) else 0.0
+    out = lit * (1.0 - g) + (rgb + shift) * g
+    res = a.copy(); res[..., :3] = np.clip(out + 0.5, 0, 255)
+    res[~solid] = 0
+    return res.astype(np.uint8)

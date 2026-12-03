@@ -3,10 +3,10 @@
 // from the pictures and from src/data by name), the player's word from `graphics_quality` of src/data.
 //
 // Every value below is a PICK of the floors' builder, by eye against the approved land painting
-// references/approved/ LA1 (its meadow holds about 5 groups of paving, 8 worn patches and 4 clumps of
-// flowers in 29 L2) and thinner than it, since the field must stay calm under a crowd
-// (kit/03-ART-PIPELINE.md, the floors' block; LR330 point 1). No row of src/data holds them; they are asked
-// of the lead as rows (work/reports/floors_builder.md, QUESTIONS).
+// references/approved/ LA1 laid beside the floor at one size (the wide window's pixels a L). Since floor
+// pass 4 (the lead's order of Dec 3, 2026, 5:07 AM MT: "the slabs toward LA1's flat tan squares in loose
+// grids ... the wear's cover toward LA1's 0.34 at its cost") the field is laid toward LA1's own thickness and
+// no longer thinner than it; `graphics_quality` thins it (KEEP below). No row of src/data holds these values.
 
 /** One kind of decal: the frames it draws from and how it lies. */
 export interface DecalKind {
@@ -44,12 +44,13 @@ const WEAR_ALPHA = 0.72;
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
  * paving (each group over a patch of wear of its own, so that the wear joins the paving as in LA1), then
  * loose stones, then flowers. PICK (see the head of the file). The paving is not turned: its slabs are
- * painted thick, seen from the front corner and steeply from above as LA1's, and a turn would stand them
- * on their side faces. A kind's cells are its own (a salt of the hash), so the kinds do not line up.
+ * seen from the front corner and steeply from above as LA1's, with a thin side face on their two lower
+ * edges, and a turn would put that face on an upper edge. A kind's cells are its own (a salt of the hash),
+ * so the kinds do not line up.
  */
 export const DECALS: readonly DecalKind[] = [
   { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.9, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 5.2, share: 0.42, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_d'], underShare: 0.8, underAlpha: WEAR_ALPHA },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.7, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_e'], underShare: 0.8, underAlpha: WEAR_ALPHA },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
