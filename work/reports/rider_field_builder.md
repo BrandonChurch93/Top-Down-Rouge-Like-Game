@@ -2,7 +2,43 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 5:31 AM MT: B BARRIERS e53c2fbb and B C3 HAZARD 4485be55 (on B PILLARS 70cd7940, holds main 4d7e88cd)
+## Dec 3, 2026, 5:43 AM MT: B C3 FIELD f7248d2a (on B C3 HAZARD 4485be55, holds main 4d7e88cd), and the wall wedge's measure
+
+### B C3 FIELD f7248d2a: the field's part of the row (Contract 3, S3, C1, R7, R8)
+
+What it holds:
+- `state.field.bounds` (S3): the field writes it at init on a walled map from its walls (`boundsOf` in `src/sim/field/maps.ts`): the Courtyard's square, the Bridge open along x (`x0`, `x1` null); absent on an Open Field.
+- The rider reads the walls from `state.field.bounds`, by each side (`wallSpan`, `holdInWalls`, `freeAt`, the camera's `heldAtEdge`), in place of the field's own call `walls`. Bounds that are not about the start hold him as well. One reading of the field's object is left, `field.bounds(state, ctx)`, in the rider's init alone: the rider's init runs before the field's (`MODULE_NAMES`), and the view is held at the map's edge from tick 0 (BALANCE-feel.md l.175).
+- `cards.atClear?.(state, ctx)` (C1): once in `beginClear`, right after `run.phase = 'settling'`, before a gem is settled.
+- `propBroken { pos }` (R7): in `breakProp`, before what the prop held falls. `itemDropped { kind, pos }`: in `placePickup`, for every pickup the field lays, with the place it came to lie; a pickup refused (food over its cap) tells nothing.
+- `freezeEnded` (R7): the Phial's touch writes the tick `phial_freeze_s` later in the field's own part (`thawAt`, there only while a freeze runs); step 9 sends the event on the first tick at or past it, with or without `weapons.freeze` in the build.
+- `pickupCollected.size` (R8): a gem's `tier`, in live play and at the Clear; absent on a coin and a pickup.
+- Tests: `tests/sim/field/contract3.test.ts` (15), `tests/sim/rider/bounds.test.ts` (4).
+
+MEASURED (focused, as ordered at 5:40 AM MT; no whole run: the one begun at 5:39 AM MT was stopped at the lead's mail):
+- On the branch: `npx tsc --noEmit` clean; `npx vitest run tests/sim/field tests/sim/rider`: 33 files, 611 passed, 0 failed, 0 skipped.
+- Over trial/t28 001e0d06 with f7248d2a merged in a scratch: tsc exit 0; `tests/sim/field tests/sim/rider tests/sim/contract tests/sim/boss/over-ride.test.ts`: 42 files, 41 passed, 1 failed; 749 passed, 1 failed (J's over-ride.test.ts, rule 6); with J's ae17e97c merged too over-ride.test.ts passes (4 of 4). `tests/sim/loop tests/sim/integration/contract3-events.test.ts tests/sim/integration/settle-camera.test.ts tests/sound`: 14 files, 187 passed, 0 failed.
+- Bite: each of these taken out fails 1 to 4 of the 15 field tests: the writing of the bounds, the call of atClear, each of the three events, the freeze's tick moved by one, the phase check of the freeze, the size at the Clear. With the rider's init reading taken out `tests/sim/rider/camera-walls.test.ts` fails 1 ("Upright phone 9:19.5: held across the Bridge").
+
+PICKS (2, both `src/sim/field/index.ts`):
+- A second Phial touched within the first one's freeze (events.ts l.196 does not say): the freeze ends once, `phial_freeze_s` after the later touch; one event.
+- A freeze that outlives the run (events.ts l.196 does not say; l.198 says of the aura "not when the run ended first"): told while the level is live or settling; a run that ended first drops the time and tells nothing.
+
+STATED: `state.field.bounds` is hashed where it stands, so the state hash of a walled level (3, 6 and 9 of a land, and the Bridge levels) differs from main's. No test of the folders run above pins such a hash. UNKNOWN: whether a test outside them does; the trial is the judge.
+
+NOT DONE of the row:
+- The solids' new classes `wall` and `gate` as solids of `state.field.solids`: the scene's `SOLID_ROW` throws on a class it does not know (as on `pillar`); they wait for F's SCENE 19 as the pillar's word does.
+- The rider's part (B C3 RIDER, next): `reviveSafetyUntil` and `auraEnded`, `firstSteerTick`, `rearHoof`, `keptAlive`, `lord_hit_grace_s`, `riderMoved`, `riderTurned`, `riderBumped`.
+
+### The wall wedge's measure in `tests/sim/rider/inside.test.ts` (the lead's mail of 5:40 AM MT)
+
+The set scene (l.472 to l.640, "BUILD-23: at a straight wall no steer keeps him over a solid body"): a giant (form `giant`, `enemy_giant_body_radius_L`, no contact) with its middle two of the knight's body radii from a straight wall of the Walled Courtyard, the knight on the wall under it at seven starts (dead in line, a hair, a hand and three hands to each side), steering so on every tick for three of the longest ways round (117 ticks; one way round is 39 ticks).
+
+MEASURED (5:40 AM MT, on f7248d2a, a print added to `rideSo` and taken out again; `npx vitest run tests/sim/rider/inside.test.ts -t BUILD-23`, 6 passed both ways):
+- Switch on (`SOLID_INSIDE = true`): on every ride of the six tests he is over the body on 0 to 17 ticks, all of them the first ticks of the ride (the last tick over is the count), and never again; steering at its middle: 5, 10 or 13 ticks by the start.
+- Switch off: steering at its middle he is over it on 117 of 117 ticks at all seven starts; steering along the wall toward it, 116 or 117 of 117 on 21 rides; the plain steers leave within 7 to 14 ticks as with the switch on.
+
+## Dec 3, 2026, 5:30 AM MT: B BARRIERS e53c2fbb and B C3 HAZARD 4485be55 (on B PILLARS 70cd7940, holds main 4d7e88cd)
 
 ### B BARRIERS e53c2fbb: the field's raise and lower (Contract 3, S1)
 
