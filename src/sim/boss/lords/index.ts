@@ -9,8 +9,10 @@ import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
 import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
 import { VANE_LAND, vane } from './vane';
+import { WARDEN_LAND, warden } from './warden';
 
 registerLord(VANE_LAND, vane);
+registerLord(WARDEN_LAND, warden);
 
 export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
 export type { Lord, LordCard, LordOwn, LordStep } from './frame';

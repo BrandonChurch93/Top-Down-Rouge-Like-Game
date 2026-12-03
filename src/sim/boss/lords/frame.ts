@@ -126,6 +126,8 @@ export interface LordCard {
   tell(c: CardCtx, strikeAt: Tick): number;
   /** A tick of the strike: `t` from 0, of `of` ticks. The card makes its marks live and moves them. */
   strike(c: CardCtx, t: number, of: number): void;
+  /** Every tick of the tell and of the strike, after the strike's own: what the card does beside its marks (W5's wolves). */
+  tend?(c: CardCtx): void;
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -271,6 +273,31 @@ export function callHelpers(c: CardCtx, places: Vec[]): void {
 function holdHelper(c: CardCtx, e: Enemy): void {
   const born = c.own.helpers.find((h) => h.id === e.id)?.born ?? c.state.clock.tick;
   e.stunUntil = Math.max(e.stunUntil, born + c.ctx.ticks(c.kit.helperLifeS));
+}
+
+/** His living helpers' bodies, first-born first. */
+export function helperBodies(c: CardCtx): Enemy[] {
+  const out: Enemy[] = [];
+  for (const h of c.own.helpers) {
+    const e = enemyById(c.state, h.id);
+    if (e && !e.gone) out.push(e);
+  }
+  return out;
+}
+
+/**
+ * A card paces a helper toward a place, harmless (W5 l.170 "Living wolves pace to opposite flanks harmlessly").
+ * THE SEAM (seam.ts, ask 1e): a held helper does not pace by its own gait today, so the frame steps its body.
+ * PICK (the card names no pace, and the regular's gait is the enemies' module's to read): at the lord's own
+ * Walk (l.34 "Walk or Slow between marks unless listed"), held inside the ring.
+ */
+export function paceHelper(c: CardCtx, e: Enemy, to: Vec): void {
+  const away = dist(e.pos, to);
+  if (away <= 0) return;
+  const stride = Math.min(away, (c.kit.walkLs * e.slowMult) / c.ctx.data.stepHz);
+  e.pos.x += ((to.x - e.pos.x) / away) * stride;
+  e.pos.y += ((to.y - e.pos.y) / away) * stride;
+  holdInRing(c.fight, e);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -931,9 +958,13 @@ export function lordMove(state: State, ctx: Ctx): void {
       else walk(c);
       break;
     }
+    case 'tell':
+      cardNow(c)?.tend?.(c);
+      break;
     case 'strike': {
       const card = cardNow(c)!;
       card.strike(c, tick - own.from, own.strikeTicks);
+      card.tend?.(c);
       break;
     }
     case 'break': {

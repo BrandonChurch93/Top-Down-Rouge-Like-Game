@@ -1,9 +1,9 @@
 // The kinds of card the lords share, each made from a card of the plan by its heading: a swept fan, a thrust
-// down a lane, a run of the lord's own body down a lane, a call of helpers. A lord's file (vane.ts ...) names
+// down a lane, a run of the lord's own body down a lane, a line with a moving front, a stamp, a call of helpers. A lord's file (vane.ts ...) names
 // which of his cards is which kind and writes what is his alone. No number of the game is typed here: every
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
-import type { DamageClass, Vec } from '../../contract/index';
-import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay } from './frame';
+import type { DamageClass, Shape, Vec } from '../../contract/index';
+import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
 import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall, unitOf } from './geometry';
 import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
@@ -59,15 +59,23 @@ function kept(c: CardCtx): Vec {
   return { x: c.own.mem['x'] as number, y: c.own.mem['y'] as number };
 }
 
+/** The measures of a swept fan: its range, its full angle, its near and far edge, the strike's time. */
+export interface FanMeasures {
+  within: number;
+  full: number;
+  inner: number;
+  reach: number;
+  strikeS: number;
+}
+
 /**
- * A swept fan (V1, V5): "A swept cone advances its leading edge across the arc" (ENEMIES-lords.md l.28).
- * `turn` is the way the blade crosses: +1 with the state's growing angle, -1 against it.
+ * A swept fan: "A swept cone advances its leading edge across the arc" (ENEMIES-lords.md l.28). `turn` is the
+ * way the blade crosses: +1 with the state's growing angle, -1 against it. A fan with a near edge (W2) leaves
+ * the pocket inside it unmarked and harmless.
  */
-export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard {
-  const within = named(heading, 'When', 'within_L');
-  const full = rad(named(heading, 'Strike', 'angle_deg'));
-  const reach = named(heading, 'Strike', 'to_L');
-  const strikeS = named(heading, 'Strike', 'duration_s');
+export function fanCard(code: string, heading: string, turn: 1 | -1, m: FanMeasures): LordCard {
+  const { within, full, inner, reach, strikeS } = m;
+  const arc = (at: Vec, dir: number, half: number): Shape => ({ ...fan(at, dir, half, reach), rInner: inner });
   return {
     ...base(code, heading),
     // PICK (V1 l.63 "Rider within 2.6 L"; the card names no point to measure from): from the middle of his
@@ -77,7 +85,7 @@ export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard
       const at = frontFoot(c, c.own.aim);
       keep(c, at);
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, fan(at, c.own.aim, full / 2, reach), strikeAt, of);
+      lay(c, this, arc(at, c.own.aim, full / 2), strikeAt, of);
       return of;
     },
     strike(c, t, of) {
@@ -89,7 +97,71 @@ export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard
       // "Marks that outlast the wind-up remain as an active outline until the last damaging frame").
       const swept = (full * (t + 1)) / of;
       const dir = c.own.aim + turn * (swept / 2 - full / 2);
-      h.shape = fan(kept(c), dir, swept / 2, reach);
+      h.shape = arc(kept(c), dir, swept / 2);
+    },
+  };
+}
+
+/** A swept fan from the front foot out (V1, V5), its measures the names the data gives Vane's two. */
+export function sweepCard(code: string, heading: string, turn: 1 | -1): LordCard {
+  return fanCard(code, heading, turn, {
+    within: named(heading, 'When', 'within_L'),
+    full: rad(named(heading, 'Strike', 'angle_deg')),
+    inner: 0,
+    reach: named(heading, 'Strike', 'to_L'),
+    strikeS: named(heading, 'Strike', 'duration_s'),
+  });
+}
+
+/**
+ * A line whose moving front alone hurts, from the front foot down the locked aim (W5): "shorten duration
+ * proportionally if the rim cuts the line. Only its moving front hits" (l.28: "A travelling lane uses its
+ * stated distance divided by strike time or the card's explicit travel pace"). The lord stays planted.
+ */
+export function boltCard(code: string, heading: string, m: { long: number; wide: number; pace: number; depth: number }): LordCard {
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const at = frontFoot(c, c.own.aim);
+      keep(c, at);
+      const travel = Math.min(m.long, toWall(c.fight.ring!, at, c.own.aim));
+      c.own.mem['travel'] = travel;
+      const of = Math.max(1, c.ctx.ticks(travel / m.pace));
+      lay(c, this, lane(at, c.own.aim, travel, m.wide), strikeAt, of);
+      return of;
+    },
+    strike(c, t, of) {
+      const h = laid(c)[0];
+      if (!h) return;
+      const travel = c.own.mem['travel'] as number;
+      h.phase = 'live';
+      h.shape = head(kept(c), c.own.aim, travel, m.wide, m.depth, (travel * (t + 1)) / of);
+    },
+  };
+}
+
+/**
+ * A stamp (W3): marks that hurt at one named instant of the strike and at no other. "For fixed stamps ...
+ * keep the floor warning fully visible until the named contact key" (l.46). `shapes` gives the marks at the
+ * lock; `stampS` is the instant, from the strike's start.
+ */
+export function stampCard(code: string, heading: string, stampS: number, strikeS: number, shapes: (c: CardCtx) => Shape[]): LordCard {
+  return {
+    ...base(code, heading),
+    ready: () => true,
+    tell(c, strikeAt) {
+      const of = c.ctx.ticks(strikeS);
+      for (const s of shapes(c)) lay(c, this, s, strikeAt, of);
+      return of;
+    },
+    strike(c, t) {
+      const stamp = c.ctx.ticks(stampS);
+      if (t < stamp) return;
+      for (const h of laid(c)) {
+        if (t === stamp) h.phase = 'live';
+        else spend(c, h);
+      }
     },
   };
 }
@@ -184,10 +256,10 @@ export function legalEntry(c: CardCtx, ref: Vec, r: number, taken: Vec[]): Vec |
 }
 
 /**
- * A call of helpers at marks to the left and the right of the gate (V6): neutral entry marks through the
- * tell, the helpers stepping out in the strike, no damage. `acrossL` is how far to each side of the gate.
+ * A call of helpers (V6, W4): neutral entry marks through the tell, the helpers stepping out in the strike, no
+ * damage. `refs` gives the card's entry points in their order, at the lock.
  */
-export function gateCallCard(code: string, heading: string, acrossL: number): LordCard {
+export function callCard(code: string, heading: string, refs: (c: CardCtx, r: number) => Vec[]): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
   const strikeS = named(heading, 'Strike', 'duration_s');
   if (hasField(heading, 'Strike') && classOf(heading) !== null) throw new Error(`${code} is no call: its Strike names a damage class`);
@@ -196,25 +268,15 @@ export function gateCallCard(code: string, heading: string, acrossL: number): Lo
     call: true,
     ready: () => true,
     tell(c, strikeAt) {
-      const ring = c.fight.ring!;
       const of = c.ctx.ticks(strikeS);
       const helpers = c.lord.helpers;
       if (!helpers) return of;
       // "At cap, summon none; if one place remains, use the first named entry" (l.41). "Failed summons still
       // show their pose and recover": the card runs its times with no mark.
       const room = Math.max(0, helpers.cap - helpersAlive(c));
-      const gate = gateAngle();
-      // PICK (V6 l.118 "the two arena points 3 L left and right of the gate-side entry point"; the entry
-      // point is on the rim, so a point straight across from it is outside the ring): each point is 3 L
-      // across from the gate line and as far toward the gate as its whole mark stays inside the wall. Left
-      // is the screen's left, which is first.
-      const inside = ring.r - r;
-      const up = Math.sqrt(Math.max(0, inside * inside - acrossL * acrossL));
       const taken: Vec[] = [];
-      for (const side of [-1, 1]) {
+      for (const ref of refs(c, r)) {
         if (taken.length >= room) break;
-        // The screen's left of the gate line is a quarter turn back from the gate's direction.
-        const ref = along(along(ring, gate, up), gate + (side * TURN) / 4, acrossL);
         const at = legalEntry(c, ref, r, taken);
         if (!at) continue;
         taken.push(at);
@@ -233,4 +295,20 @@ export function gateCallCard(code: string, heading: string, acrossL: number): Lo
       c.own.marks = c.own.marks.filter((m) => m.card !== code);
     },
   };
+}
+
+/** A call at marks to the left and the right of the gate (V6). `acrossL` is how far to each side of the gate. */
+export function gateCallCard(code: string, heading: string, acrossL: number): LordCard {
+  return callCard(code, heading, (c, r) => {
+    const ring = c.fight.ring!;
+    const gate = gateAngle();
+    // PICK (V6 l.118 "the two arena points 3 L left and right of the gate-side entry point"; the entry
+    // point is on the rim, so a point straight across from it is outside the ring): each point is 3 L
+    // across from the gate line and as far toward the gate as its whole mark stays inside the wall. Left
+    // is the screen's left, which is first.
+    const inside = ring.r - r;
+    const up = Math.sqrt(Math.max(0, inside * inside - acrossL * acrossL));
+    // The screen's left of the gate line is a quarter turn back from the gate's direction.
+    return [-1, 1].map((side) => along(along(ring, gate, up), gate + (side * TURN) / 4, acrossL));
+  });
 }

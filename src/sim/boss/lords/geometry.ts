@@ -85,18 +85,20 @@ export function lane(from: Vec, aim: number, length: number, wide: number): Shap
  * front edge `front` along the lane from the lane's start.
  * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule along the lane,
  * inside its own depth; a head wider than it is deep is a capsule across the lane, its round ends inside the
- * lane's width. Either way its front edge is at `front` and it reaches no farther than the lane's end; only
- * its corners are rounded off.
+ * lane's width. Either way its front edge is at `front`, it reaches no farther than the lane's end and no
+ * farther back than its start; only its corners are rounded off.
  */
 export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape & { kind: 'capsule' } {
   const f = Math.min(length, Math.max(0, front));
-  if (depth >= wide) {
+  // The head comes out of the lane's start: no part of it lies behind that point.
+  const deep = Math.min(depth, f);
+  if (deep >= wide) {
     const r = wide / 2;
-    const a = along(from, aim, f - depth + r);
+    const a = along(from, aim, f - deep + r);
     const b = along(from, aim, f - r);
     return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
   }
-  const r = depth / 2;
+  const r = deep / 2;
   const mid = along(from, aim, f - r);
   const half = wide / 2 - r;
   const a = along(mid, aim + TURN / 4, -half);

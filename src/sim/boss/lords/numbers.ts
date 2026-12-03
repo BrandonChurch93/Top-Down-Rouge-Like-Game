@@ -73,7 +73,9 @@ export function named(heading: string, field: string, name: string): number {
 const FIRST = 0;
 const SECOND = 1;
 const THIRD = 2;
-export const PLACE = { FIRST, SECOND, THIRD } as const;
+const FOURTH = 3;
+const FIFTH = 4;
+export const PLACE = { FIRST, SECOND, THIRD, FOURTH, FIFTH } as const;
 
 /** What every lord shares (ENEMIES-lords.md l.24 to l.46), for a land. */
 export interface LordKit {

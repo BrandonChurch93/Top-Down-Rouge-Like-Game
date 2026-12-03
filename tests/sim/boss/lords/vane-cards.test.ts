@@ -177,8 +177,11 @@ describe('V2 Gate Thrust', () => {
       expect(inside(head.shape, at(foot, aim, front - NEAR))).toBe(true);
       expect(inside(head.shape, at(foot, aim, front + NEAR))).toBe(false);
       if (front - depth > NEAR) expect(inside(head.shape, at(foot, aim, front - depth - NEAR))).toBe(false);
-      expect(inside(head.shape, at(at(foot, aim, front - depth / 2), side, wide! / 2 - NEAR))).toBe(true);
-      expect(inside(head.shape, at(at(foot, aim, front - depth / 2), side, wide! / 2 + NEAR))).toBe(false);
+      // The head comes out of the lane's start: until it is out whole, no part of it lies behind his front foot.
+      const deep = Math.min(depth, front);
+      expect(inside(head.shape, at(foot, aim, -NEAR))).toBe(false);
+      expect(inside(head.shape, at(at(foot, aim, front - deep / 2), side, wide! / 2 - NEAR))).toBe(true);
+      expect(inside(head.shape, at(at(foot, aim, front - deep / 2), side, wide! / 2 + NEAR))).toBe(false);
       tick(f);
     }
     expect(own(f).step).toBe('recovery');
