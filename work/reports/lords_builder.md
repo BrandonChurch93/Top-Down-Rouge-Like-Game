@@ -3,6 +3,59 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 2, Dec 3, 2026: the Warden of the Oaks (land 2), the shared kinds, the suites
+
+### What the rev holds
+
+- `warden.ts` (new): W1 to W6 and his helpers (two Dire Wolves, read from his Helpers line; the post-call
+  rest is the line's last seconds measure). `index.ts` registers him for land 2.
+  - W1 Antler Rush: the strip, then the two tips; his body runs the strip; the wall cuts the run.
+  - W2 Crooked Axe: the shared fan, turned the other way, with the pocket at his front foot left safe.
+  - W3 Root Snare: the shared stamp, a circle at the locked rider.
+  - W4 Call the Pack: the shared call; two marks 5 L from the ring's middle, turned clockwise off the rider.
+  - W5 Cut Down the Trail: the shared bolt, and the wolves paced to the trail's flanks while it is told.
+  - W6 Crown in the Oak: the knot at his front foot, live on the strike's first tick only, and two branches
+    45 degrees apart, each spent where it arrives or where the wall cuts it.
+- `cards.ts`: four kinds any lord may call: `fanCard`, `boltCard`, `stampCard`, `callCard` (Vane's sweep and
+  gate call now call the first and the last; his tests are unchanged and green).
+- `frame.ts`: `LordCard.tend?` (a card's own work every tick of its tell and strike), `helperBodies`,
+  `paceHelper`.
+- `geometry.ts`: a moving head never lies behind its lane's start (a flaw of rev 1: V2's head on its first
+  tick reached back past the front foot; MEASURED by the Warden's W5 test, fixed, V2's test changed with it).
+- Tests: `lord-suite.ts` (`lordSuite({land, section, name})`: the loop of each phase against the tempo table,
+  his health and notches, his death with the mount and the land, the warning to the death unhurt),
+  `ride-suite.ts` (`rideSuite(land)`: level 10 ridden from the lord's warning to the run's end; LA1.10 and
+  LA2.10 call it), `warden-fight.test.ts` (8), `warden-cards.test.ts` (17), `ride-la2-10.test.ts` (9).
+
+MEASURED, `npx vitest run tests/sim/boss/lords/`: 9 files, 95 passed, 1 skipped, 0 failed. LA2.10 rides with
+the real Dire Wolves (the enemies read them today); LA1.10's Rammers still wait for D1.
+
+### How a second lords' agent builds a lord (lands 5 to 8)
+
+1. One file `src/sim/boss/lords/<lord>.ts` exporting a `LordDef` (see `warden.ts`): `cards` by code, each a
+   `LordCard` made by a shared kind of `cards.ts` or written by hand with `tell`, `strike`, `tend`.
+2. `registerLord(<land>, <lord>)` in `index.ts` (the one shared line; say so in the mail to J).
+3. Numbers: `card(c, code)` of `numbers.ts` reads a measure by name, or by place (`PLACE.FIRST` ...) where the
+   data names none. Never a typed number.
+4. Tests: `lordSuite` and `rideSuite` with the land, plus one test a card (copy `warden-cards.test.ts`).
+5. The seam stays `seam.ts`; do not grow it without a line here.
+
+### PICKS added (5, all in `warden.ts`, each with its plan line in the code)
+
+1. W6: the fork opens on the locked rider's bearing (l.191, l.196).
+2. W5: the wolves' flank places are `lord_helper_clearance_L` either side of the trail, abreast of the locked
+   rider (the card names the flanks and no place).
+3. W2: the side the sweep begins on (l.151 names the motion, not the side to stand on).
+4. W2: the fan is drawn from his front foot, as V1's is (l.66).
+5. W4: the two marks are square to the line from the lord to the rider, his left first (l.161).
+And one in `frame.ts`: a paced helper moves at the lord's own Walk, held inside the ring.
+
+### NOT DONE (new with this rev)
+
+- The wolves' own bite is the enemies' regular card; inside the post-call window the frame gives the
+  reservation, the enemies' module strikes.
+- W4's "nearest visible fit" is a turn clockwise in fixed steps until both marks are clear; no mirror.
+
 ## Rev 1, Dec 3, 2026: Castellan Vane whole, and the frame of the eight
 
 ### What the rev holds
