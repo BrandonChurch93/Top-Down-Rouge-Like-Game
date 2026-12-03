@@ -271,7 +271,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -285,7 +285,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
+    } else if (el.well === true && el.box === undefined && within !== null) {
+      // A fill in its track's well has no box of its own (SCHEMA.md l.544). STAND-IN (ui.kit): the track is a plain
+      // face with no picture to read a well from, so the well is the track's whole box.
+      rect = { ...within };
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
+    // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
+    if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
     // A control a binder turned off shows dim (half, as the kit's own disabled states are drawn here).
     const a = alpha * (el.opacity ?? 1) / (el.off === true ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
@@ -316,7 +322,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
-      } else if (fill !== null || stroke !== null) {
+      } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
         items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
@@ -359,7 +365,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     }
     const from = items.length;
     const foundFrom = found.length;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect);
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
