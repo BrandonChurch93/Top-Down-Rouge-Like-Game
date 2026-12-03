@@ -78,6 +78,9 @@ class ToTheBoss implements BedRider {
 interface Thread { taken: number[]; nextAt: number; pest: boolean }
 interface Mark { id: number }
 
+/** What the replay's check told: whether it plays again equal, the first difference, the checkpoints of the file. */
+export interface Replayed { equal: boolean; difference: unknown; checkpoints: number }
+
 export interface Ride {
   threw: string | null;
   /** The world tick the first fight began at (-1: never), and the tick the ride stopped at. */
@@ -97,7 +100,12 @@ export interface Ride {
   perSecond: number; perActiveSecond: number;
   /** The check's rows of the weapon at the start and at the end of the ride. */
   startRow: CheckRow; endRow: CheckRow;
-  replay: { equal: boolean; difference: unknown; checkpoints: number } | null;
+  replay: Replayed | null;
+  /**
+   * The replay's check where it is still owed: a ride asked for apart from its replay (`split`) gives it here,
+   * for a test of its own to run; null once it is run, where the ride threw, and in a ride that is not split.
+   */
+  again: (() => Replayed) | null;
   /** The Blight Curse's own facts (zero for the others). */
   curse: {
     /** Pestilence bursts born, those born of a body the events told killed, of a boss, and of neither. */
@@ -109,8 +117,12 @@ export interface Ride {
   };
 }
 
-/** Ride the first level with `item` owned from the start, to the first fight and a checkpoint's time into it. */
-export function ride(item: string, rank: number, form: Form): Ride {
+/**
+ * Ride the first level with `item` owned from the start, to the first fight and a checkpoint's time into it.
+ * The replay is checked at once, or, in a `split` ride, when the test calls the ride's `again` (a ride among a
+ * crowd and its replay each take the machine about as long: apart, each stands within a test's own limit).
+ */
+export function ride(item: string, rank: number, form: Form, split = false): Ride {
   const modules: Modules = { ...buildModules(), weapons: carrying(item, rank, form) };
   const sim = createSim(start, SEED, 'computer', modules);
   const rider = new ToTheBoss(SEED);
@@ -125,7 +137,7 @@ export function ride(item: string, rank: number, form: Form): Ride {
 
   const out: Ride = {
     threw: null, fightAt: -1, endTick: 0, route: null, slots: 0, rank, dealt: 0, dealtInFight: 0, toBoss: 0, hp: 0, told: 0, activeSeconds: 0,
-    perSecond: 0, perActiveSecond: 0, startRow: rowOf(rank, form), endRow: rowOf(rank, form), replay: null,
+    perSecond: 0, perActiveSecond: 0, startRow: rowOf(rank, form), endRow: rowOf(rank, form), replay: null, again: null,
     curse: { bursts: 0, ofKilled: 0, ofBoss: 0, ofNeither: 0, clearedCursed: 0, removedCursed: 0, clearings: 0, cleared: 0 },
   };
   const killed = new Set<number>();
@@ -196,14 +208,23 @@ export function ride(item: string, rank: number, form: Form): Ride {
   out.activeSeconds = active.size;
   out.perSecond = out.dealt / (out.endTick / data.stepHz);
   out.perActiveSecond = active.size > 0 ? out.dealt / active.size : 0;
-  if (out.threw === null) {
+  // The facts of the ride, kept for a report when a file is named for them: told once, after the replay.
+  const facts = process.env['RIDE_FACTS'];
+  const tell = (): void => {
+    if (facts) appendFileSync(facts, `${line(item, form, out)}\n`);
+  };
+  const again = (): Replayed => {
     const file = sim.replay();
     const check = checkReplay(file, modules);
-    out.replay = { equal: check.equal, difference: check.difference, checkpoints: file.checkpoints.length };
-  }
-  // The facts of the ride, kept for a report when a file is named for them.
-  const facts = process.env['RIDE_FACTS'];
-  if (facts) appendFileSync(facts, `${line(item, form, out)}\n`);
+    const told: Replayed = { equal: check.equal, difference: check.difference, checkpoints: file.checkpoints.length };
+    out.replay = told;
+    out.again = null;
+    tell();
+    return told;
+  };
+  if (out.threw !== null) tell();
+  else if (split) out.again = again;
+  else again();
   return out;
 }
 
