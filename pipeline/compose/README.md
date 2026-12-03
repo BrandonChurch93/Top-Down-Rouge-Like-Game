@@ -124,3 +124,4 @@ The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 
 | title | `returning_other_tab_not_approved`, `returning_cannot_save_not_approved`, `first_ride_other_tab_not_approved` | 36 | O88: the other-tab notice, the storage notice; the other tab's banner on a first launch, RIDE disabled (H6) |
 | stable | `stall_turned_not_approved` | 12 | O76: the placeholder `TURNED` in the mount's own box |
 | outfitter | `look_turned_not_approved` | 12 | O76: the library's `on_plinth(owed='TURNED')`, the form of the Store's `preview_turned` |
+| mount_won | `war_wolf_not_approved`, `aurochs_not_approved`, `sabre_cat_not_approved`, `war_bear_not_approved` | 48 | The four mounts the planning's list composes no reveal for (it lays the Giant Boar, the Gryphon, the White Hart and the Wingless Drake as `longest_name`): the module's own build with each mount's id, nothing wrapped. Both pictures are the module's stand-ins; the reveal paintings are owed |
