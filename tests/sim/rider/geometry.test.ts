@@ -3,11 +3,12 @@
 // of Dec 2, 2026, 6:34 PM MT). The sizes are the test's, made of rider_hurt_radius_L; none is a number of the game.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import type { Shape } from '../../../src/sim/contract/index';
-import { capsuleTouchesRider, distSqPointSegment, shapeTouchesRider } from '../../../src/sim/rider/geometry';
+import { shapeBox } from '../../../src/sim/contract/index';
+import type { AnyShape, Shape } from '../../../src/sim/contract/index';
+import { boxTouchesRider, capsuleTouchesRider, distSqPointSegment, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 
 const R = settingNumber('rider_hurt_radius_L');
-const touches = (shape: Shape, x: number, y: number) => shapeTouchesRider(shape, { x, y }, { x, y }, R);
+const touches = (shape: AnyShape, x: number, y: number) => shapeTouchesRider(shape, { x, y }, { x, y }, R);
 const HALF = Math.PI / 2;
 const EIGHTH = Math.PI / 4;
 
@@ -62,6 +63,79 @@ describe('a sector, in radians', () => {
     const wide: Shape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: far, dir: 0, halfAngle: HALF };
     expect(touches(wide, far / 2, far / 2)).toBe(true);
     expect(touches(wide, -far / 2, 0)).toBe(false);
+  });
+});
+
+describe('a box (Contract 3, H1): an oriented rectangle with square ends', () => {
+  // The sizes are the test's, made of his hurt radius: a lane of half length LONG and half width WIDE.
+  const LONG = 10 * R;
+  const WIDE = 2 * R;
+  /** A hair of the test's own, wide beside the rounding of a turned box and small beside his radius. */
+  const HAIR = R * Math.sqrt(Number.EPSILON);
+  const lane = shapeBox(-LONG, 0, LONG, 0, WIDE);
+
+  it('shapeBox lays the middle, the half-length vector and the half width', () => {
+    expect(lane).toEqual({ kind: 'box', x: 0, y: 0, hx: LONG, hy: 0, w: WIDE });
+  });
+  it('hurts inside it, and at its long side up to his radius and not past it', () => {
+    expect(touches(lane, 0, 0)).toBe(true);
+    expect(touches(lane, LONG / 2, WIDE / 2)).toBe(true);
+    for (const side of [-1, 1]) {
+      expect(touches(lane, LONG / 2, side * (WIDE + R - HAIR))).toBe(true);
+      expect(touches(lane, LONG / 2, side * (WIDE + R + HAIR))).toBe(false);
+    }
+  });
+  it('hurts at its end up to his radius and not past it: the end is where the half length ends', () => {
+    for (const end of [-1, 1]) {
+      expect(touches(lane, end * (LONG + R - HAIR), 0)).toBe(true);
+      expect(touches(lane, end * (LONG + R + HAIR), 0)).toBe(false);
+    }
+  });
+  it('its ends are square: no round end past the half length, and at a corner he is touched within his radius of the corner\'s point', () => {
+    // Past the end on the middle line by more than his radius: a round end of the same half width, drawn
+    // about the end of the middle line, still reaches him there; the square end does not.
+    const round: Shape = { kind: 'capsule', x0: -LONG, y0: 0, x1: LONG, y1: 0, r: WIDE };
+    for (const end of [-1, 1]) {
+      expect(touches(round, end * (LONG + R + HAIR), 0)).toBe(true);
+      expect(touches(lane, end * (LONG + R + HAIR), 0)).toBe(false);
+    }
+    // The corner's own point is in the box.
+    expect(touches(lane, LONG, WIDE)).toBe(true);
+    // Past the corner on the diagonal: his radius from the corner's point is the edge.
+    const off = R / Math.sqrt(2);
+    expect(touches(lane, LONG + off - HAIR, WIDE + off - HAIR)).toBe(true);
+    expect(touches(lane, LONG + off + HAIR, WIDE + off + HAIR)).toBe(false);
+    // Past both by his radius each: a square around the box would hold it, the box does not.
+    expect(touches(lane, LONG + R - HAIR, WIDE + R - HAIR)).toBe(false);
+  });
+  it('a box that is turned asks the same of the same places turned with it, and a box that is moved of the places moved with it', () => {
+    const places: [number, number][] = [];
+    for (const x of [0, LONG / 2, LONG + R - HAIR, LONG + R + HAIR, -(LONG + R / 2)]) {
+      for (const y of [0, WIDE, WIDE + R - HAIR, WIDE + R + HAIR, -(WIDE + R / 2)]) places.push([x, y]);
+    }
+    const asked = places.map(([x, y]) => touches(lane, x, y));
+    expect(asked).toContain(true);
+    expect(asked).toContain(false);
+    // A quarter turn and a turn of three, four, five (a turn with whole parts, so no angle is worked).
+    const turns: [number, number][] = [[0, 1], [3 / 5, 4 / 5], [-4 / 5, 3 / 5], [-1, 0]];
+    const at = { x: 7 * R, y: -3 * R };
+    for (const [c, s] of turns) {
+      const turned = shapeBox(at.x - LONG * c, at.y - LONG * s, at.x + LONG * c, at.y + LONG * s, WIDE);
+      expect(places.map(([x, y]) => touches(turned, at.x + x * c - y * s, at.y + x * s + y * c))).toEqual(asked);
+    }
+  });
+  it('a box stands: where he was does not count, only where he is', () => {
+    const inside = { x: 0, y: 0 };
+    const outside = { x: 0, y: WIDE + R + R };
+    expect(shapeTouchesRider(lane, outside, inside, R)).toBe(true);
+    expect(shapeTouchesRider(lane, inside, outside, R)).toBe(false);
+    // Across it in one tick, from one side to the other: no touch, as for a circle, a ring and a sector.
+    expect(shapeTouchesRider(lane, { x: 0, y: -(WIDE + R + R) }, outside, R)).toBe(false);
+  });
+  it('a box with no length is its middle point alone', () => {
+    expect(boxTouchesRider(0, 0, 0, 0, WIDE, { x: R - HAIR, y: 0 }, R)).toBe(true);
+    expect(boxTouchesRider(0, 0, 0, 0, WIDE, { x: R + HAIR, y: 0 }, R)).toBe(false);
+    expect(boxTouchesRider(0, 0, 0, 0, WIDE, { x: 0, y: -(R + HAIR) }, R)).toBe(false);
   });
 });
 

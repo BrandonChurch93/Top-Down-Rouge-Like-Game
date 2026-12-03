@@ -839,8 +839,10 @@ export function readMarks(m) {
  * picture comes from and this reads what a mark looks like on the ground; no list reads NOT BUILT; a pair whose
  * stills are not there (git ignores them: they are made in a browser) reads NOT GREEN with the words that make
  * them; a pair measured under the plan's numbers, a land twice or a pair that cannot be read reads FAIL; the
- * lands the plan asks the screen on that the list does not hold yet are named and fail nothing, as the lands
- * come.
+ * lands the plan asks the screen on that the list does not hold yet fail nothing, as the lands come, and the
+ * line then reads NOT BUILT for those lands by name, never PASS (the lead's answer of Dec 3, 2026, 4:49 AM
+ * MT: "named only, until that land's painted floor is on main; the line then says NOT BUILT for the land by
+ * name, never PASS").
  * @param {{ built: boolean, list: string, code: number | null, path: string, record: any, command: string }} m
  */
 export function readMarkFloor(m) {
@@ -864,7 +866,9 @@ export function readMarkFloor(m) {
   if (faults.length === 0 && m.code !== 0) own.push(`${m.command} exit code ${m.code ?? 'none'} with no fault in its record`);
   if (faults.length === 0 && screens.length === 0) own.push('the record holds no pair');
   const all = [...own, ...faults];
-  if (all.length === 0) return { state: 'PASS', text };
+  const lands = Array.isArray(m.record.owed) ? m.record.owed.map(String) : [];
+  // Every pair of the list passes and a land of the plan's has none: not built for that land by name, never PASS.
+  if (all.length === 0) return lands.length ? { state: 'NOT BUILT', text: `not built for ${list(lands)}: the plan asks the screen on ${lands.length === 1 ? 'it' : 'them'} and the list holds no pair of ${lands.length === 1 ? 'its' : 'theirs'} (a land comes into the list when its painted floor is on main); ${text}. Owner: the marks' painter (Q6)` } : { state: 'PASS', text };
   const tail = `; ${plural(all.length, 'fault')}: ${list(all.map((f) => (f.length > 260 ? `${f.slice(0, 260)}...` : f)), 4)}`;
   // Only stills that are not there, and nothing measured failed: the proof was not made on this tree.
   if (own.length === 0 && absent.length === faults.length) return { state: 'NOT GREEN', text: `${text}${tail}. Owner of the stills: the marks' painter (Q6). ${run}` };

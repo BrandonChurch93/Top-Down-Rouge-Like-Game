@@ -1,0 +1,6634 @@
+{
+ "screen": "Codex: Bestiary, focus_cell",
+ "screen_id": "codex_bestiary",
+ "shape": "sideways_phone",
+ "proposals": [
+  "The land row stands under the tabs across the whole width on every shape, outside the grid's panel; it is one row that scrolls sideways (G19), the chosen chip brought into view and a chip cut at the row's end to show there are more.",
+  "Sideways phone: the grid takes the fewest columns that keep 15 slots whole in view (SCREENS-menus.md 484), five at the least. The painted five by three does not hold: the kit's tile is near square, so five columns show one row and a half.",
+  "All lands is one grid of the 176 bodies in the catalogue's order with no land headings; a land chosen in the row shows that land's page in the grid's place: its painting, its name, its rule, then its 22 bodies, each met body named under its picture inside the rim.",
+  "The entry's picture tile takes 0.4 of the entry's height on the upright phone, the iPad and the computer, and the entry scrolls as a whole where its words ask more; on the sideways phone the picture is as high as the room and the text panel's words scroll.",
+  "SLAIN shows a dash: no checked save holds a tally (rule FX).",
+  "A named elite's attacks stand under the ATTACKS head on two iron row plates that are read, not pressed: side by side where the longest attack's name holds in half the room on two lines at most, else one under the other; one answer for a shape and a Text size.",
+  "A lord has no portrait tile: his name panel, then his three phases as picture tiles, each with its own picture, Phase n of 3 and the attacks it brings; the class plate stands inside the name panel. Upright phone: a phase is a wide scene with its words under it; the scene itself (the painting's box) is 190 high for 360 wide as painted (UI43-3 m5), so the tile is higher by its words; the entry scrolls. In every scene the lord stands at 0.8 of its height or 0.92 of its width, the land's painting scaled with him, his feet on its ground (P2C-97 (f)). Sideways phone: three tall tiles on 0.6 of the width (painted 0.61), as high as their room, the three phase heads at one height."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "header plate",
+   "box": [
+    59.0,
+    12.0,
+    147.0,
+    52.0
+   ],
+   "part": "header.bar"
+  },
+  {
+   "name": "Back",
+   "box": [
+    65.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "screen title",
+   "box": [
+    123.0,
+    26.0,
+    72.0,
+    24.0
+   ],
+   "style": "title",
+   "size": 20.0,
+   "scales": false,
+   "align": "center",
+   "lines": 1,
+   "text_key": "menu.codex.title"
+  },
+  {
+   "name": "tabs",
+   "box": [
+    216.0,
+    12.0,
+    432.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOURY",
+     "box": [
+      0.0,
+      0.0,
+      125.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_armoury",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 3, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 23.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab BESTIARY",
+     "box": [
+      133.0,
+      0.0,
+      121.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_bestiary"
+    },
+    {
+     "name": "tab ACHIEVEMENTS",
+     "box": [
+      262.5,
+      0.0,
+      169.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.codex.tab_achievements"
+    }
+   ]
+  },
+  {
+   "name": "wallet",
+   "box": [
+    658.0,
+    20.0,
+    135.0,
+    35.5
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 26.0,
+   "gap": 4.0,
+   "pad": [
+    15.0,
+    15.0
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "land chips",
+   "clip": "x",
+   "box": [
+    52.0,
+    72.0,
+    741.0,
+    48.0
+   ],
+   "content_w": 1997.0,
+   "children": [
+    {
+     "name": "chip All lands",
+     "box": [
+      7.0,
+      4.0,
+      134.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "selected",
+     "style": "tab_selected",
+     "size": 18,
+     "scales": true,
+     "text_key": "menu.codex.filter_all"
+    },
+    {
+     "name": "chip Borderland Keep",
+     "box": [
+      149.0,
+      4.0,
+      236.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA1"
+    },
+    {
+     "name": "chip Blackwood Weald",
+     "box": [
+      393.0,
+      4.0,
+      242.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA2"
+    },
+    {
+     "name": "chip Blighted Mire",
+     "box": [
+      643.0,
+      4.0,
+      198.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA3"
+    },
+    {
+     "name": "chip Scorched Wastes",
+     "box": [
+      849.0,
+      4.0,
+      229.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA4"
+    },
+    {
+     "name": "chip Frostpeak Pass",
+     "box": [
+      1086.0,
+      4.0,
+      210.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA5"
+    },
+    {
+     "name": "chip Ashen Citadel",
+     "box": [
+      1304.0,
+      4.0,
+      198.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA6"
+    },
+    {
+     "name": "chip Gloaming Glade",
+     "box": [
+      1510.0,
+      4.0,
+      226.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA7"
+    },
+    {
+     "name": "chip Highdawn Terrace",
+     "box": [
+      1744.0,
+      4.0,
+      253.0,
+      40.0
+     ],
+     "role": "chip",
+     "part": "chip",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "size": 18,
+     "scales": true,
+     "name_id": "LA8"
+    }
+   ],
+   "bleed": true,
+   "fade": [
+    0.0,
+    24.0
+   ]
+  },
+  {
+   "name": "grid panel",
+   "box": [
+    59.0,
+    144.5,
+    734.0,
+    224.5
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow"
+  },
+  {
+   "name": "bodies",
+   "clip": "y",
+   "box": [
+    78.0,
+    163.5,
+    696.0,
+    194.5
+   ],
+   "content_h": 1799.0,
+   "children": [
+    {
+     "name": "tile Boar Raider",
+     "box": [
+      7.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Boar Raider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_boar_raider.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Gargoyle Hound",
+     "box": [
+      92.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Gargoyle Hound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_gargoyle_hound.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Ogre-Knight",
+     "box": [
+      177.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Ogre-Knight picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_ogre_knight.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Brigand Crossbowman",
+     "box": [
+      262.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Brigand Crossbowman picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile Siege Sapper",
+     "box": [
+      347.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "Siege Sapper picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_siege_sapper.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_warhorn_herald",
+     "box": [
+      432.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_warhorn_herald picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_warhorn_herald.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_warhorn_herald padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battering_rammer",
+     "box": [
+      517.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_battering_rammer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battering_rammer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_rookery_gargoyle",
+     "box": [
+      602.0,
+      7.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "focus": true,
+     "children": [
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_rookery_gargoyle.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_rookery_gargoyle padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_carrion_crow_swarm",
+     "box": [
+      7.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_carrion_crow_swarm.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_carrion_crow_swarm padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_camp_looter",
+     "box": [
+      92.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_camp_looter picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_camp_looter.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_camp_looter padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_ironclad_captain",
+     "box": [
+      177.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_ironclad_captain picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_ironclad_captain padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_houndmaster",
+     "box": [
+      262.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_houndmaster picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_houndmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_houndmaster padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_boar_raider",
+     "box": [
+      347.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_boar_raider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_boar_raider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_boar_raider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_gargoyle_hound",
+     "box": [
+      432.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_gargoyle_hound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_gargoyle_hound padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_giant_battering_rammer",
+     "box": [
+      517.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_giant_battering_rammer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_giant_battering_rammer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_siege_breaker_ogre",
+     "box": [
+      602.0,
+      88.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_siege_breaker_ogre.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_siege_breaker_ogre padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_brigand_quarrelmaster",
+     "box": [
+      7.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_brigand_quarrelmaster.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_brigand_quarrelmaster padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_powder_badger",
+     "box": [
+      92.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_powder_badger picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_powder_badger.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_powder_badger padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_battlement_gargoyle",
+     "box": [
+      177.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_battlement_gargoyle.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_battlement_gargoyle padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_skull_banner_warchief",
+     "box": [
+      262.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_skull_banner_warchief.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_skull_banner_warchief padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_fox_plunder_rider",
+     "box": [
+      347.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_fox_plunder_rider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_fox_plunder_rider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la1_castellan_vane",
+     "box": [
+      432.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la1_castellan_vane picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la1_castellan_vane.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la1_castellan_vane padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_briar_thrall",
+     "box": [
+      517.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_briar_thrall picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_briar_thrall.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_briar_thrall padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_dire_wolf",
+     "box": [
+      602.0,
+      170.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_dire_wolf picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_dire_wolf padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_barkskin_treant",
+     "box": [
+      7.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_barkskin_treant picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_barkskin_treant.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_barkskin_treant padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_thorn_archer",
+     "box": [
+      92.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_thorn_archer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_thorn_archer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_thorn_archer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_spore_puff",
+     "box": [
+      177.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_spore_puff picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_spore_puff.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_spore_puff padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_bramble_pod",
+     "box": [
+      262.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_bramble_pod picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_bramble_pod.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_bramble_pod padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_coven_hexer",
+     "box": [
+      347.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_coven_hexer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_coven_hexer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_coven_hexer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_night_owlkin",
+     "box": [
+      432.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_night_owlkin picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_night_owlkin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_night_owlkin padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_root_creeper",
+     "box": [
+      517.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_root_creeper picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_root_creeper.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_root_creeper padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_relic_stag",
+     "box": [
+      602.0,
+      251.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_relic_stag picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_relic_stag.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_relic_stag padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_alpha_dire_wolf",
+     "box": [
+      7.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_alpha_dire_wolf picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_alpha_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_alpha_dire_wolf padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_elder_briar_witch",
+     "box": [
+      92.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_elder_briar_witch picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_elder_briar_witch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_elder_briar_witch padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_briar_thrall",
+     "box": [
+      177.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_briar_thrall picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_giant_briar_thrall.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_briar_thrall padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_dire_wolf",
+     "box": [
+      262.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_dire_wolf picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_giant_dire_wolf.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_dire_wolf padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_giant_barkskin_treant",
+     "box": [
+      347.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_giant_barkskin_treant picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_giant_barkskin_treant.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_giant_barkskin_treant padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_hollow_sentinel",
+     "box": [
+      432.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_hollow_sentinel picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_hollow_sentinel.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_hollow_sentinel padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_briar_huntmistress",
+     "box": [
+      517.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_briar_huntmistress picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_briar_huntmistress.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_briar_huntmistress padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_rotcap_sporemother",
+     "box": [
+      602.0,
+      333.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_rotcap_sporemother picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_rotcap_sporemother.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_rotcap_sporemother padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_hollowmoon_owl",
+     "box": [
+      7.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_hollowmoon_owl picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_hollowmoon_owl.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_hollowmoon_owl padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_wolfmother_thane",
+     "box": [
+      92.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_wolfmother_thane picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_wolfmother_thane.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_wolfmother_thane padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_reliquary_hart",
+     "box": [
+      177.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_reliquary_hart picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_reliquary_hart.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_reliquary_hart padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la2_the_horned_warden",
+     "box": [
+      262.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la2_the_horned_warden picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la2_the_horned_warden.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la2_the_horned_warden padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_bog_drowned",
+     "box": [
+      347.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_bog_drowned picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_bog_drowned.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_bog_drowned padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_marsh_leech",
+     "box": [
+      432.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_marsh_leech picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_marsh_leech.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_marsh_leech padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_mire_troll",
+     "box": [
+      517.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_mire_troll picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_mire_troll.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_mire_troll padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_venom_toad",
+     "box": [
+      602.0,
+      414.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_venom_toad picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_venom_toad.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_venom_toad padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_bloat_corpse",
+     "box": [
+      7.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_bloat_corpse picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_bloat_corpse.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_bloat_corpse padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_leech_broodmother",
+     "box": [
+      92.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_leech_broodmother picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_leech_broodmother.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_leech_broodmother padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_swamp_hag",
+     "box": [
+      177.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_swamp_hag picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_swamp_hag.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_swamp_hag padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_plague_mosquito",
+     "box": [
+      262.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_plague_mosquito picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_plague_mosquito.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_plague_mosquito padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_mud_lurker",
+     "box": [
+      347.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_mud_lurker picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_mud_lurker.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_mud_lurker padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_sunken_peddler",
+     "box": [
+      432.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_sunken_peddler picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_sunken_peddler.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_sunken_peddler padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_bile_belly_troll",
+     "box": [
+      517.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_bile_belly_troll picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_bile_belly_troll.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_bile_belly_troll padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_coven_mire_witch",
+     "box": [
+      602.0,
+      496.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_coven_mire_witch picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_coven_mire_witch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_coven_mire_witch padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_giant_bog_drowned",
+     "box": [
+      7.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_giant_bog_drowned picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_giant_bog_drowned.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_giant_bog_drowned padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_giant_marsh_leech",
+     "box": [
+      92.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_giant_marsh_leech picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_giant_marsh_leech.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_giant_marsh_leech padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_giant_mire_troll",
+     "box": [
+      177.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_giant_mire_troll picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_giant_mire_troll.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_giant_mire_troll padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_drowned_colossus",
+     "box": [
+      262.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_drowned_colossus picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_drowned_colossus.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_drowned_colossus padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_fen_hydra_spawn",
+     "box": [
+      347.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_fen_hydra_spawn picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_fen_hydra_spawn.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_fen_hydra_spawn padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_marsh_gas_ferryman",
+     "box": [
+      432.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_marsh_gas_ferryman picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_marsh_gas_ferryman.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_marsh_gas_ferryman padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_bloodfen_mosquito_queen",
+     "box": [
+      517.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_bloodfen_mosquito_queen picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_bloodfen_mosquito_queen.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_bloodfen_mosquito_queen padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_drowned_bell_captain",
+     "box": [
+      602.0,
+      577.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_drowned_bell_captain picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_drowned_bell_captain.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_drowned_bell_captain padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_toadback_smuggler",
+     "box": [
+      7.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_toadback_smuggler picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_toadback_smuggler.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_toadback_smuggler padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la3_the_drowned_baron",
+     "box": [
+      92.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la3_the_drowned_baron picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la3_the_drowned_baron.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la3_the_drowned_baron padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sand_skitterer",
+     "box": [
+      177.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sand_skitterer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sand_skitterer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sand_skitterer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_jackal_raider",
+     "box": [
+      262.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_jackal_raider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_jackal_raider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_jackal_raider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sandstone_golem",
+     "box": [
+      347.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sandstone_golem picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sandstone_golem.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sandstone_golem padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sun_cult_archer",
+     "box": [
+      432.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sun_cult_archer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sun_cult_archer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sun_cult_archer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_cinder_scarab",
+     "box": [
+      517.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_cinder_scarab picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_cinder_scarab.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_cinder_scarab padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_dune_scorpion",
+     "box": [
+      602.0,
+      659.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_dune_scorpion picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_dune_scorpion.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_dune_scorpion padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sand_wraith",
+     "box": [
+      7.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sand_wraith picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sand_wraith.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sand_wraith padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_mirage_priest",
+     "box": [
+      92.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_mirage_priest picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_mirage_priest.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_mirage_priest padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_desert_roc_chick",
+     "box": [
+      177.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_desert_roc_chick picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_desert_roc_chick.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_desert_roc_chick padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_dune_wyrmling",
+     "box": [
+      262.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_dune_wyrmling picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_dune_wyrmling.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_dune_wyrmling padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_obsidian_scarab_guard",
+     "box": [
+      347.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_obsidian_scarab_guard picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_obsidian_scarab_guard.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_obsidian_scarab_guard padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sun_priestess",
+     "box": [
+      432.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sun_priestess picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sun_priestess.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sun_priestess padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_giant_sand_skitterer",
+     "box": [
+      517.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_giant_sand_skitterer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_giant_sand_skitterer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_giant_sand_skitterer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_giant_jackal_raider",
+     "box": [
+      602.0,
+      740.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_giant_jackal_raider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_giant_jackal_raider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_giant_jackal_raider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_giant_sandstone_golem",
+     "box": [
+      7.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_giant_sandstone_golem picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_giant_sandstone_golem.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_giant_sandstone_golem padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_giant_dune_scorpion",
+     "box": [
+      92.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_giant_dune_scorpion picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_giant_dune_scorpion.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_giant_dune_scorpion padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_jackal_sun_archer",
+     "box": [
+      177.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_jackal_sun_archer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_jackal_sun_archer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_jackal_sun_archer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_cinder_dung_roller",
+     "box": [
+      262.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_cinder_dung_roller picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_cinder_dung_roller.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_cinder_dung_roller padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_great_roc",
+     "box": [
+      347.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_great_roc picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_great_roc.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_great_roc padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_sand_khan_of_the_jackals",
+     "box": [
+      432.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_sand_khan_of_the_jackals picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_sand_khan_of_the_jackals.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_sand_khan_of_the_jackals padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_gold_thief_on_a_sand_strider",
+     "box": [
+      517.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_gold_thief_on_a_sand_strider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_gold_thief_on_a_sand_strider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_gold_thief_on_a_sand_strider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la4_pharaoh_of_dust",
+     "box": [
+      602.0,
+      822.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la4_pharaoh_of_dust picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la4_pharaoh_of_dust.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la4_pharaoh_of_dust padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_frost_draugr",
+     "box": [
+      7.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_frost_draugr picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_frost_draugr.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_frost_draugr padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_snow_stalker",
+     "box": [
+      92.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_snow_stalker picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_snow_stalker.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_snow_stalker padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_icebound_huskarl",
+     "box": [
+      177.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_icebound_huskarl picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_icebound_huskarl.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_icebound_huskarl padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_rime_javelineer",
+     "box": [
+      262.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_rime_javelineer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_rime_javelineer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_rime_javelineer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_shatter_wisp",
+     "box": [
+      347.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_shatter_wisp picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_shatter_wisp.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_shatter_wisp padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_glacial_ram",
+     "box": [
+      432.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_glacial_ram picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_glacial_ram.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_glacial_ram padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_frost_revenant",
+     "box": [
+      517.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_frost_revenant picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_frost_revenant.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_frost_revenant padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_runecarver",
+     "box": [
+      602.0,
+      903.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_runecarver picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_runecarver.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_runecarver padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_crag_wyvern",
+     "box": [
+      7.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_crag_wyvern picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_crag_wyvern.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_crag_wyvern padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_ice_burrower",
+     "box": [
+      92.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_ice_burrower picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_ice_burrower.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_ice_burrower padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_frost_giant_jarl",
+     "box": [
+      177.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_frost_giant_jarl picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_frost_giant_jarl.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_frost_giant_jarl padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_blizzard_caller",
+     "box": [
+      262.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_blizzard_caller picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_blizzard_caller.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_blizzard_caller padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_giant_frost_draugr",
+     "box": [
+      347.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_giant_frost_draugr picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_giant_frost_draugr.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_giant_frost_draugr padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_giant_snow_stalker",
+     "box": [
+      432.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_giant_snow_stalker picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_giant_snow_stalker.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_giant_snow_stalker padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_giant_glacial_ram",
+     "box": [
+      517.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_giant_glacial_ram picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_giant_glacial_ram.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_giant_glacial_ram padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_avalanche_ettin",
+     "box": [
+      602.0,
+      985.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_avalanche_ettin picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_avalanche_ettin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_avalanche_ettin padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_frostbow_draugr",
+     "box": [
+      7.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_frostbow_draugr picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_frostbow_draugr.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_frostbow_draugr padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_icebound_mortarman",
+     "box": [
+      92.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_icebound_mortarman picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_icebound_mortarman.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_icebound_mortarman padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_crag_wyvern_matriarch",
+     "box": [
+      177.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_crag_wyvern_matriarch picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_crag_wyvern_matriarch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_crag_wyvern_matriarch padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_mammoth_bull",
+     "box": [
+      262.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_mammoth_bull picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_mammoth_bull.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_mammoth_bull padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_draugr_sled_robber",
+     "box": [
+      347.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_draugr_sled_robber picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_draugr_sled_robber.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_draugr_sled_robber padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la5_the_winter_sovereign",
+     "box": [
+      432.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la5_the_winter_sovereign picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la5_the_winter_sovereign.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la5_the_winter_sovereign padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ash_thrall",
+     "box": [
+      517.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ash_thrall picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ash_thrall.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ash_thrall padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_hellhound",
+     "box": [
+      602.0,
+      1066.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_hellhound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_hellhound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_hellhound padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_obsidian_knight",
+     "box": [
+      7.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_obsidian_knight picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_obsidian_knight.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_obsidian_knight padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_cinder_acolyte",
+     "box": [
+      92.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_cinder_acolyte picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_cinder_acolyte.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_cinder_acolyte padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_magma_imp",
+     "box": [
+      177.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_magma_imp picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_magma_imp.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_magma_imp padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_iron_juggernaut",
+     "box": [
+      262.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_iron_juggernaut picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_iron_juggernaut.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_iron_juggernaut padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ember_husk",
+     "box": [
+      347.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ember_husk picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ember_husk.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ember_husk padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_dread_herald",
+     "box": [
+      432.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_dread_herald picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_dread_herald.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_dread_herald padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_banner_of_ruin",
+     "box": [
+      517.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_banner_of_ruin picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_banner_of_ruin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_banner_of_ruin padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ash_drake",
+     "box": [
+      602.0,
+      1148.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ash_drake picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ash_drake.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ash_drake padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_dread_champion",
+     "box": [
+      7.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_dread_champion picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_dread_champion.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_dread_champion padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_brimstone_warlock",
+     "box": [
+      92.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_brimstone_warlock picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_brimstone_warlock.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_brimstone_warlock padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_giant_ash_thrall",
+     "box": [
+      177.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_giant_ash_thrall picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_giant_ash_thrall.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_giant_ash_thrall padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_giant_hellhound",
+     "box": [
+      262.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_giant_hellhound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_giant_hellhound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_giant_hellhound padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_giant_iron_juggernaut",
+     "box": [
+      347.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_giant_iron_juggernaut picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_giant_iron_juggernaut.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_giant_iron_juggernaut padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_basalt_behemoth",
+     "box": [
+      432.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_basalt_behemoth picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_basalt_behemoth.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_basalt_behemoth padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ruin_arbalester",
+     "box": [
+      517.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ruin_arbalester picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ruin_arbalester.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ruin_arbalester padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_twin_forge_wardens",
+     "box": [
+      602.0,
+      1229.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_twin_forge_wardens picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_twin_forge_wardens.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_twin_forge_wardens padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ember_wyrm",
+     "box": [
+      7.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ember_wyrm picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ember_wyrm.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ember_wyrm padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_marshal_of_ruin",
+     "box": [
+      92.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_marshal_of_ruin picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_marshal_of_ruin.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_marshal_of_ruin padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_ashen_tithe_rider",
+     "box": [
+      177.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_ashen_tithe_rider picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_ashen_tithe_rider.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_ashen_tithe_rider padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la6_the_ashen_monarch",
+     "box": [
+      262.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la6_the_ashen_monarch picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la6_the_ashen_monarch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la6_the_ashen_monarch padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_redcap_cutthroat",
+     "box": [
+      347.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_redcap_cutthroat picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_redcap_cutthroat.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_redcap_cutthroat padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_gloam_hound",
+     "box": [
+      432.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_gloam_hound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_gloam_hound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_gloam_hound padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_blackthorn_knight",
+     "box": [
+      517.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_blackthorn_knight picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_blackthorn_knight.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_blackthorn_knight padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_will_o_wisp",
+     "box": [
+      602.0,
+      1311.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_will_o_wisp picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_will_o_wisp.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_will_o_wisp padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_cap_blight_toadstool",
+     "box": [
+      7.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_cap_blight_toadstool picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_cap_blight_toadstool.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_cap_blight_toadstool padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_glamour_changeling",
+     "box": [
+      92.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_glamour_changeling picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_glamour_changeling.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_glamour_changeling padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_ring_weaver",
+     "box": [
+      177.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_ring_weaver picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_ring_weaver.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_ring_weaver padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_gloom_piper",
+     "box": [
+      262.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_gloom_piper picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_gloom_piper.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_gloom_piper padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_gorget_moth",
+     "box": [
+      347.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_gorget_moth picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_gorget_moth.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_gorget_moth padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_gilded_hob",
+     "box": [
+      432.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_gilded_hob picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_gilded_hob.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_gilded_hob padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_huntsman_of_the_glade",
+     "box": [
+      517.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_huntsman_of_the_glade picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_huntsman_of_the_glade.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_huntsman_of_the_glade padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_armillary_countess",
+     "box": [
+      602.0,
+      1392.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_armillary_countess picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_armillary_countess.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_armillary_countess padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_giant_redcap_cutthroat",
+     "box": [
+      7.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_giant_redcap_cutthroat picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_giant_redcap_cutthroat.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_giant_redcap_cutthroat padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_giant_gloam_hound",
+     "box": [
+      92.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_giant_gloam_hound picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_giant_gloam_hound.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_giant_gloam_hound padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_giant_blackthorn_knight",
+     "box": [
+      177.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_giant_blackthorn_knight picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_giant_blackthorn_knight.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_giant_blackthorn_knight padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_briar_boggart",
+     "box": [
+      262.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_briar_boggart picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_briar_boggart.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_briar_boggart padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_lantern_courtier",
+     "box": [
+      347.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_lantern_courtier picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_lantern_courtier.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_lantern_courtier padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_spore_duchess",
+     "box": [
+      432.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_spore_duchess picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_spore_duchess.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_spore_duchess padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_deaths_head_moth",
+     "box": [
+      517.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_deaths_head_moth picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_deaths_head_moth.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_deaths_head_moth padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_hollow_herald",
+     "box": [
+      602.0,
+      1474.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_hollow_herald picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_hollow_herald.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_hollow_herald padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_hob_horse_thief",
+     "box": [
+      7.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_hob_horse_thief picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_hob_horse_thief.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_hob_horse_thief padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la7_the_gloaming_queen",
+     "box": [
+      92.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la7_the_gloaming_queen picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la7_the_gloaming_queen.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la7_the_gloaming_queen padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_marble_acolyte",
+     "box": [
+      177.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_marble_acolyte picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_marble_acolyte.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_marble_acolyte padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_brazen_eye_wheel",
+     "box": [
+      262.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_brazen_eye_wheel picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_brazen_eye_wheel.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_brazen_eye_wheel padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_marble_praetor",
+     "box": [
+      347.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_marble_praetor picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_marble_praetor.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_marble_praetor padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_choir_cantor",
+     "box": [
+      432.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_choir_cantor picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_choir_cantor.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_choir_cantor padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_votive_censer",
+     "box": [
+      517.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_votive_censer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_votive_censer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_votive_censer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_dawn_lancer",
+     "box": [
+      602.0,
+      1555.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_dawn_lancer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_dawn_lancer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_dawn_lancer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_shattered_idol",
+     "box": [
+      7.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_shattered_idol picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_shattered_idol.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_shattered_idol padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_gate_prelate",
+     "box": [
+      92.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_gate_prelate picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_gate_prelate.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_gate_prelate padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_standard_of_dawn",
+     "box": [
+      177.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_standard_of_dawn picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_standard_of_dawn.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_standard_of_dawn padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_winged_sentinel",
+     "box": [
+      262.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_winged_sentinel picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_winged_sentinel.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_winged_sentinel padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_judicator_of_the_gate",
+     "box": [
+      347.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_judicator_of_the_gate picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_judicator_of_the_gate.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_judicator_of_the_gate padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_chime_caller",
+     "box": [
+      432.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_chime_caller picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_chime_caller.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_chime_caller padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_giant_marble_acolyte",
+     "box": [
+      517.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_giant_marble_acolyte picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_giant_marble_acolyte.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_giant_marble_acolyte padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_giant_brazen_eye_wheel",
+     "box": [
+      602.0,
+      1637.0,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_giant_brazen_eye_wheel picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_giant_brazen_eye_wheel.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_giant_brazen_eye_wheel padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_giant_dawn_lancer",
+     "box": [
+      7.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_giant_dawn_lancer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_giant_dawn_lancer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_giant_dawn_lancer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_gold_seam_titan",
+     "box": [
+      92.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_gold_seam_titan picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_gold_seam_titan.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_gold_seam_titan padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_arbiter_of_rays",
+     "box": [
+      177.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_arbiter_of_rays picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_arbiter_of_rays.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_arbiter_of_rays padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_smoke_chain_bearer",
+     "box": [
+      262.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_smoke_chain_bearer picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_smoke_chain_bearer.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_smoke_chain_bearer padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_seraph_of_the_long_watch",
+     "box": [
+      347.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_seraph_of_the_long_watch picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_seraph_of_the_long_watch.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_seraph_of_the_long_watch padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_hierarch_of_the_host",
+     "box": [
+      432.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_hierarch_of_the_host picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_hierarch_of_the_host.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_hierarch_of_the_host padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_treasury_chariot",
+     "box": [
+      517.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_treasury_chariot picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_treasury_chariot.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_treasury_chariot padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    },
+    {
+     "name": "tile unmet enemy_la8_the_dawn_archon",
+     "box": [
+      602.0,
+      1718.5,
+      77.0,
+      73.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "unmet enemy_la8_the_dawn_archon picture",
+       "box": [
+        6.0,
+        6.0,
+        65.0,
+        61.5
+       ],
+       "picture": "art/cache/enemy_la8_the_dawn_archon.webp",
+       "fit": "contain",
+       "darken": 0.9
+      },
+      {
+       "name": "unmet enemy_la8_the_dawn_archon padlock",
+       "box": [
+        32.0,
+        54.5,
+        13.0,
+        13.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 13.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "count",
+   "box": [
+    593.0,
+    128.0,
+    181.0,
+    33.0
+   ],
+   "role": "read",
+   "part": "pill.dark",
+   "style": "number",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.codex.bestiary_count",
+   "vars": {
+    "met": "5",
+    "met_total": "176"
+   }
+  }
+ ]
+}

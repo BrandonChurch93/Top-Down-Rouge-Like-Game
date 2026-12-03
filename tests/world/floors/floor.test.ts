@@ -1,5 +1,5 @@
 // The field of LA1 (work/SAMPLE-MAP.md 3.2, P3; LR330 point 1): laid behind the scene's row `ground`,
-// mirrored and repeated, never stretched; the decals fixed to the ground and thinned first by
+// one tile that repeats by itself, laid plainly in one layer, never stretched; the decals fixed to the ground and thinned first by
 // `graphics_quality`. The readings in pixels (no seam, no repeat at game size in the four windows) are made
 // by floor_pixels.py from layouts.json; this file holds the two to the code and the pictures as they are now.
 import { createHash } from 'node:crypto';
@@ -13,7 +13,7 @@ import { lookFor } from '../../../src/world/index';
 import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
 import { LAYERS, PACK, PART, TILE_L, UNDER, decals, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
-import { DECALS, KEEP, SECOND_LAYER } from '../../../src/world/floors/look';
+import { DECALS, KEEP } from '../../../src/world/floors/look';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const HERE = import.meta.dirname;
@@ -36,7 +36,7 @@ function layouts(): unknown {
     for (const p of PLACES) {
       for (const quality of p.tag === 'corner' && v.name === 'wide' ? ['high', 'medium', 'low'] : ['high']) {
         out[`${v.name}-${p.tag}-${quality}`] = {
-          window: v.name, width: v.width, height: v.height, pxPerL: round(v.pxPerL), cx: round(p.cx), cy: round(p.cy), tileL: TILE_L, quality, layers: LAYERS.map((l) => ({ ox: round(l.ox), oy: round(l.oy), alpha: l.alpha })),
+          window: v.name, width: v.width, height: v.height, pxPerL: round(v.pxPerL), cx: round(p.cx), cy: round(p.cy), tileL: TILE_L, mirrored: false, quality, layers: LAYERS.map((l) => ({ ox: round(l.ox), oy: round(l.oy), alpha: l.alpha })),
           parts: floor(p.cx, p.cy, v.widthL, v.heightL, quality).map((q) => ({ frame: q.frame, x: round(q.x), y: round(q.y), sx: round(q.sx), sy: round(q.sy), rot: round(q.rot), alpha: q.alpha })),
         };
       }
@@ -81,56 +81,55 @@ describe('the floor of LA1: the pictures and what the code knows of them', () =>
   });
 });
 
-describe('the base: mirrored and repeated, never stretched', () => {
-  it('covers the view in every window with each layer, each tile at its own size, each neighbour its mirror image', () => {
+describe('the base: one tile that repeats by itself, laid plainly in one layer, never stretched', () => {
+  it('covers the view in every window, each tile at its own size, none mirrored, none turned', () => {
     for (const v of views) {
       for (const p of PLACES) {
         const all = tiles(p.cx, p.cy, v.widthL, v.heightL);
-        let seen = 0;
-        for (const layer of LAYERS) {
-          const mine = all.filter((t) => t.alpha === layer.alpha);
-          seen += mine.length;
-          const ix = (t: FloorPart): number => Math.round((t.x - layer.ox) / TILE_L - 0.5);
-          const iy = (t: FloorPart): number => Math.round((t.y - layer.oy) / TILE_L - 0.5);
-          const at = new Map(mine.map((t) => [`${ix(t)},${iy(t)}`, t]));
-          expect(at.size).toBe(mine.length);
-          for (const t of mine) {
-            expect(Math.abs(t.sx)).toBe(TILE_L);
-            expect(Math.abs(t.sy)).toBe(TILE_L);
-            expect(t.rot).toBe(0);
-            const right = at.get(`${ix(t) + 1},${iy(t)}`);
-            const below = at.get(`${ix(t)},${iy(t) + 1}`);
-            if (right) expect(Math.sign(right.sx)).toBe(-Math.sign(t.sx));
-            if (right) expect(Math.sign(right.sy)).toBe(Math.sign(t.sy));
-            if (below) expect(Math.sign(below.sy)).toBe(-Math.sign(t.sy));
-            if (below) expect(Math.sign(below.sx)).toBe(Math.sign(t.sx));
-          }
-          // The four corners of the view lie in a tile of this layer.
-          for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
-            const x = p.cx + (dx * v.widthL) / 2 - layer.ox;
-            const y = p.cy + (dy * v.heightL) / 2 - layer.oy;
-            expect(at.has(`${Math.floor(x / TILE_L)},${Math.floor(y / TILE_L)}`), `${v.name} ${p.tag}`).toBe(true);
-          }
+        const ix = (t: FloorPart): number => Math.round(t.x / TILE_L - 0.5);
+        const iy = (t: FloorPart): number => Math.round(t.y / TILE_L - 0.5);
+        const at = new Map(all.map((t) => [`${ix(t)},${iy(t)}`, t]));
+        // One tile to a cell: no pixel of the view is filled twice by the base.
+        expect(at.size).toBe(all.length);
+        for (const t of all) {
+          expect(t.sx).toBe(TILE_L);
+          expect(t.sy).toBe(TILE_L);
+          expect(t.rot).toBe(0);
+          expect(t.alpha).toBe(1);
+          expect(t.x).toBeCloseTo((ix(t) + 0.5) * TILE_L, 9);
+          expect(t.y).toBeCloseTo((iy(t) + 0.5) * TILE_L, 9);
         }
-        expect(seen).toBe(all.length);
+        // The four corners of the view lie in a tile.
+        for (const [dx, dy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]] as const) {
+          const x = p.cx + (dx * v.widthL) / 2;
+          const y = p.cy + (dy * v.heightL) / 2;
+          expect(at.has(`${Math.floor(x / TILE_L)},${Math.floor(y / TILE_L)}`), `${v.name} ${p.tag}`).toBe(true);
+        }
       }
     }
   });
 
-  it('lies in two layers whose edges never meet: the first whole, the second moved and part clear', () => {
-    expect(LAYERS.length).toBe(2);
-    expect(LAYERS[0]).toEqual({ ox: 0, oy: 0, alpha: 1 });
-    expect(LAYERS[1]!.alpha).toBe(SECOND_LAYER.alpha);
-    expect(LAYERS[1]!.alpha).toBeGreaterThan(0);
-    expect(LAYERS[1]!.alpha).toBeLessThan(1);
-    for (const o of [LAYERS[1]!.ox, LAYERS[1]!.oy]) {
-      const share = o / TILE_L;
-      // An edge of the second layer is no edge and no middle of the first.
-      expect(Math.abs(share - Math.round(share * 2) / 2)).toBeGreaterThan(0.1);
+  it('lies in one whole layer on the ground\'s own grid', () => {
+    expect(LAYERS).toEqual([{ ox: 0, oy: 0, alpha: 1 }]);
+  });
+
+  it('is the tool\'s take joined to itself, smaller by the overlap, with both joins on record', () => {
+    const join = (meta as unknown as { base_join: { overlap_px: number; cols: number[]; rows: number[] } }).base_join;
+    const [w, h] = (meta.frames as Record<string, { px: number[] }>).base!.px as [number, number];
+    expect(w).toBe(h);
+    expect(join.cols.length).toBe(h);
+    expect(join.rows.length).toBe(w);
+    for (const line of [join.cols, join.rows]) {
+      for (let i = 0; i < line.length; i++) {
+        expect(line[i]!).toBeGreaterThan(0);
+        expect(line[i]!).toBeLessThan(join.overlap_px);
+        // The join moves at most one pixel aside from one row to the next.
+        if (i > 0) expect(Math.abs(line[i]! - line[i - 1]!)).toBeLessThanOrEqual(1);
+      }
     }
-    expect(Math.abs(LAYERS[1]!.ox - LAYERS[1]!.oy)).toBeGreaterThan(0.1 * TILE_L);
-    // The first tile laid is whole: nothing shows through the base but where two tiles meet between two pixels.
-    expect(tiles(0, 0, 10, 10)[0]!.alpha).toBe(1);
+    // The second join ends where it began, so the tile's own edge does not cut it.
+    expect(Math.abs(join.rows[0]! - join.rows[join.rows.length - 1]!)).toBeLessThanOrEqual(1);
+    expect(TILE_L).toBeCloseTo(w / meta.pxPerL, 5);
   });
 });
 
@@ -153,11 +152,11 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
       expect(d.rot).toBeLessThan(2 * Math.PI);
     }
     // A patch with no side to it lies at many angles, so the patches do not line up with the screen.
-    const loose = all.filter((d) => d.frame.includes('earth'));
+    const loose = all.filter((d) => d.frame.includes('wear'));
     expect(new Set(loose.map((d) => d.rot)).size).toBeGreaterThan(100);
     for (const kind of DECALS) for (const f of kind.frames) expect(sizes[f], f).toBeDefined();
-    // What was painted with a side to it (a stone's lit top, a flower's stem) is mirrored only, never turned.
-    const upright = all.filter((d) => d.frame.includes('flowers') || d.frame.includes('stones'));
+    // What was painted with a side to it (a slab's side face, a stone's lit top, a flower's stem) is mirrored only, never turned.
+    const upright = all.filter((d) => d.frame.includes('flowers') || d.frame.includes('stones') || d.frame.includes('paving'));
     expect(upright.length).toBeGreaterThan(0);
     for (const d of upright) expect(d.rot).toBe(0);
   });
@@ -189,7 +188,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
   });
 
   it('repeats no decal with the tile: the decals of one frame do not stand one period apart', () => {
-    const period = 2 * TILE_L;
+    const period = TILE_L;
     const seen = new Set(all.map((d) => `${d.frame}@${(d.x / period).toFixed(3)},${(d.y / period).toFixed(3)}`));
     let twins = 0;
     for (const d of all) {
@@ -222,12 +221,14 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
   it('holds each kind near the share picked for it', () => {
     for (const [k, kind] of DECALS.entries()) {
       const cells = (BIG / kind.cellL) ** 2;
-      // What lies under another kind's decals is counted with that kind, not with its own frames' kind.
-      let under = 0;
-      for (const over of DECALS) {
-        if (!over.under?.some((f) => kind.frames.includes(f))) continue;
-        under += (BIG / over.cellL) ** 2 * over.share * (over.underShare ?? 1);
+      // What lies under another kind's decals is counted with that kind, not with its own frames' kind: it lies at
+      // that decal's own place.
+      const over = new Set<string>();
+      for (const top of DECALS) {
+        if (!top.under?.some((f) => kind.frames.includes(f))) continue;
+        for (const d of all) if (top.frames.includes(d.frame.slice(PART.length + 1))) over.add(`${d.x},${d.y}`);
       }
+      const under = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1)) && over.has(`${d.x},${d.y}`)).length;
       const mine = all.filter((d) => kind.frames.includes(d.frame.slice(PART.length + 1))).length - under;
       expect(mine / cells, kind.name).toBeGreaterThan(kind.share - 0.05);
       expect(mine / cells, kind.name).toBeLessThan(kind.share + 0.05);
@@ -308,7 +309,8 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
   it('the readings were made from these layouts and these pictures, and they pass', () => {
     const r = JSON.parse(readFileSync(join(HERE, 'readings.json'), 'utf8')) as {
       pass: boolean; layouts_sha256: string; frames_sha256: Record<string, string>;
-      floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; seam_with_decals: { pass: boolean; lines: number }; repeat: { pass: boolean; lines: number } }>;
+      floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; seam_with_decals: { pass: boolean; lines: number } }>;
+      tile: { join: { pass: boolean; lines: unknown[] }; repeat: { pass: boolean; largest: number } };
       dummies: Record<string, { found?: boolean }>;
     };
     expect(r.layouts_sha256).toBe(sha(file));
@@ -320,12 +322,16 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     for (const v of Object.values(r.floor)) {
       expect(v.seam_base_alone.pass).toBe(true);
       expect(v.seam_with_decals.pass).toBe(true);
-      expect(v.repeat.pass).toBe(true);
       lines += v.seam_base_alone.lines;
     }
     expect(lines).toBeGreaterThan(8);
-    // A test that cannot fail proves nothing: both dummies were found.
-    const found = Object.values(r.dummies).map((d) => d.found).filter((f) => f !== undefined);
-    expect(found).toEqual([true, true, true, true]);
+    // The tile's own two joins and its largest landmark.
+    expect(r.tile.join.pass).toBe(true);
+    expect(r.tile.join.lines.length).toBe(2);
+    expect(r.tile.repeat.pass).toBe(true);
+    // A test that cannot fail proves nothing: every dummy was found.
+    const found = Object.values(r.dummies).map((d) => d.found);
+    expect(found.length).toBeGreaterThanOrEqual(6);
+    expect(found.every((f) => f === true)).toBe(true);
   });
 });

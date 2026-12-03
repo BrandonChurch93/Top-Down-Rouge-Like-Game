@@ -13,14 +13,16 @@
 // lordSection).
 // No number of the game is typed here: every time, reach, width and angle is the card's own measure in the
 // data, read by its name there or by its place in the plan's words (THE SEAM OF THE DATA).
+import { cos } from '../../../core/math';
 import { attackCard } from '../../../data/index';
-import type { Ctx, Shape, Vec } from '../../contract/index';
+import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { callCard, classOf, nameOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend, wayOut } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
+import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall } from './geometry';
-import { QUARTER, base, tellSeconds } from './late';
+import { QUARTER, base, say, tellSeconds } from './late';
 import { PLACE, countWord, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -41,15 +43,65 @@ function legalFloor(c: CardCtx, at: Vec): boolean {
   const ring = c.fight.ring!;
   return dist(at, ring) <= ring.r - c.body.radius;
 }
+/** A copy among the bag's props carries its number among the fight's figures (contract 3, B14: "the ids are the fight's own, from 1"). */
+type Copy = LordProp & { id: number };
+/**
+ * The fight's last figure number, kept in the lord's bag beside the frame's own fields: the bag's `mem` is
+ * the card's and is emptied at every tell, and a number must not come twice in a fight.
+ */
+type Counted = { figureSeq?: number };
 function copyAt(c: CardCtx, code: string, at: Vec, until: number): boolean {
   if (!legalFloor(c, at)) return false;
   const shape: Shape = { kind: 'circle', x: at.x, y: at.y, r: c.body.radius };
-  c.own.props.push({ card: code, kind: COPY, shape, from: c.state.clock.tick, until, solid: false });
+  const bag = c.own as typeof c.own & Counted;
+  const id = (bag.figureSeq ?? 0) + 1;
+  bag.figureSeq = id;
+  const copy: Copy = { card: code, kind: COPY, shape, from: c.state.clock.tick, until, solid: false, id };
+  c.own.props.push(copy);
   return true;
+}
+/**
+ * The moments of her copies (contract 3, V3: bossBeat). The two of a leaving are a copy's own word of its
+ * end (seam.ts, `LordProp.sinks`): the frame says it on the tick the copy is taken off, by her card's end, a
+ * gate, a Rise again and her death alike.
+ * PICK (V3 names three moments and no line says which leaving is which): the copy that goes because her
+ * health fell is 'figureVanishes' (G6, l.626 "vanishes on the Queen's first hit"); every other leaving is
+ * 'figuresFold' (l.579 "the two copies fold").
+ */
+const APPEAR = 'figuresAppear';
+const FOLD = 'figuresFold';
+const VANISH = 'figureVanishes';
+/**
+ * The copies standing now, written for the scene as the contract's figures (contract 3, B14). The bag's
+ * props stay what the cards move; this is their picture, written wherever a copy of hers comes, goes or moves.
+ * PICK (B14 gives a figure a `facing` and no line says which way a copy looks): the way she looks herself.
+ */
+function showFigures(c: CardCtx): void {
+  const facing = cos(c.own.face) < 0 ? -1 : 1;
+  const now: BossFigure[] = (c.own.props.filter((p) => p.kind === COPY) as Copy[])
+    .map((p) => ({ id: p.id, kind: COPY, body: c.body.body, x: (p.shape as { x: number }).x, y: (p.shape as { y: number }).y, facing, since: p.from, until: p.until }) satisfies BossFigure)
+    .sort((a, b) => a.id - b.id);
+  if (now.length > 0) c.fight.figures = now;
+  else delete c.fight.figures;
+}
+/**
+ * The tell of a card with copies stands (frame.ts, the card's `told`: the way-out check let it through): its
+ * copies are shown and said. A placement the frame gave to the fallback is never shown, said or folded.
+ */
+function copiesTold(c: CardCtx): void {
+  const mine = c.own.props.filter((p) => p.kind === COPY && p.card === c.own.card);
+  if (mine.length === 0) return;
+  for (const p of mine) p.sinks = FOLD;
+  say(c, APPEAR);
+  showFigures(c);
+}
+/** The copies for which `goes` says so are taken off, with the word each carries, and the picture follows. */
+function foldCopies(c: CardCtx, goes: (p: LordProp) => boolean): void {
+  if (sinkProps(c, (p) => p.kind === COPY && goes(p)) > 0) showFigures(c);
 }
 /** The copies of a card fold. */
 function fold(c: CardCtx, code: string): void {
-  c.own.props = c.own.props.filter((p) => !(p.card === code && p.kind === COPY));
+  foldCopies(c, (p) => p.card === code);
 }
 /**
  * The tick a card's plain recovery ends when its strike has so many ticks: "the two copies fold" in it (l.579).
@@ -166,6 +218,7 @@ function mirrorCourt(code: string, heading: string): LordCard {
       // The strike's last tick: the line is kept, live, under the card's one hit (the frame's hold).
       if (t === of - 1) hold(c, h, c.state.clock.tick + 1 + c.ctx.ticks(lingerS));
     },
+    told: copiesTold,
     done(c) {
       fold(c, code);
     },
@@ -194,7 +247,7 @@ function badGround(code: string, heading: string): LordCard {
       // legal floor; a part of the band beyond the wall is no floor and reaches nobody.
       const p = c.state.rider.pos;
       // The plain fallback takes the slot of a card that found no way out: that card's copies are gone.
-      c.own.props = c.own.props.filter((prop) => prop.kind !== COPY);
+      foldCopies(c, () => true);
       const open = dist(p, ring) > 0 ? bearing(p, ring) : gateAngle();
       const of = c.ctx.ticks(strikeS);
       // The band is all of the ring but the gap: a part of a ring about the point, its middle opposite the gap.
@@ -248,6 +301,7 @@ function kindlyLie(code: string, heading: string): LordCard {
         else if (t >= c.ctx.ticks(onS)) h.phase = 'live';
       }
     },
+    told: copiesTold,
     done(c) {
       fold(c, code);
     },
@@ -287,6 +341,7 @@ function thornThroughGlass(code: string, heading: string): LordCard {
     strike(c) {
       for (const h of laid(c)) h.phase = 'live';
     },
+    told: copiesTold,
     done(c) {
       fold(c, code);
     },
@@ -320,15 +375,20 @@ function silverFootfall(code: string, heading: string): LordCard {
   // C.7): "G7: eased, not an even pace (ENEMIES-lords.md l.632), and the disk is locked at the actual endpoint
   // before moving (l.630)". Her step is one ease in and out from the earlier key to the later one over the
   // distance marked: she starts from rest, is fastest midway and comes to rest on the disk's middle.
-  // STAND-IN, two things the rules cannot read by name today (src/data holds neither; asked of the lead):
-  // the keys' times and the curve. game-plan/ENEMIES-animation.md l.47 to l.48 put the last key at a share of
-  // the tell and the others evenly before it, and l.49 names the picture's curve between keys. Until the data
-  // names them the keys stand evenly through the whole tell, the first on its first tick and the last at the
-  // strike, and the curve is the plain cubic that starts and ends at rest (arithmetic alone, no number of the
-  // game). LORD 7 rev 1 said "no line names a key's time"; that was wrong, l.47 to l.48 do.
+  // The keys' times are the plan's (game-plan/ENEMIES-animation.md l.46 to l.48, by name from the data since
+  // DV16): the tell holds the card's own count of keys or the count its length asks, whichever is more; the
+  // last key stands at its named share of the tell and the others evenly before it, the first at the tell's
+  // start. LORD 7 rev 1 said "no line names a key's time"; that was wrong, these lines do.
+  // STAND-IN, one thing the rules cannot read by name on this main: the curve between keys (l.49; the data
+  // names it from DV17 on, row R23). Until it lands the curve is the plain cubic that starts and ends at rest
+  // (arithmetic alone, no number of the game).
   const ease = (s: number): number => s * s * (3 - 2 * s);
-  const stepFrom = (ordinal(between[1]!) - 1) / (keyCount - 1);
-  const stepTo = (ordinal(between[2]!) - 1) / (keyCount - 1);
+  /** The share of the tell at which a key of the wind-up stands, the keys counted from one. */
+  const keyAt = (c: CardCtx, key: number, tellS: number): number => {
+    const number = c.ctx.data.number;
+    const count = Math.max(keyCount, number('tell_keys_min'), Math.ceil(tellS / number('tell_key_every_s')));
+    return (number('tell_last_key_share') * (key - 1)) / (count - 1);
+  };
   /** Her copies' places beside a point of her path. */
   const flanks = (at: Vec, path: number): Vec[] => [-1, 1].map((side) => along(at, path + side * QUARTER, aside));
   return {
@@ -350,6 +410,9 @@ function silverFootfall(code: string, heading: string): LordCard {
       c.own.mem['travel'] = travel;
       c.own.mem['from'] = c.state.clock.tick;
       c.own.mem['strikeAt'] = strikeAt;
+      const tellS = tellSeconds(c, strikeAt);
+      c.own.mem['stepFrom'] = keyAt(c, ordinal(between[1]!), tellS);
+      c.own.mem['stepTo'] = keyAt(c, ordinal(between[2]!), tellS);
       // "If stationary use the gate line": the copies stand to either side of that line.
       const path = travel > 0 ? c.own.aim : gateAngle();
       c.own.mem['path'] = path;
@@ -358,7 +421,7 @@ function silverFootfall(code: string, heading: string): LordCard {
       const to = flanks(stop, path);
       // A straight path whose two ends are legal floor is legal floor between them (the ring is round).
       from.forEach((p, i) => {
-        if (legalFloor(c, to[i]!) && copyAt(c, code, p, until)) c.own.mem[`copy${i}`] = c.own.props.length - 1;
+        if (legalFloor(c, to[i]!) && copyAt(c, code, p, until)) c.own.mem[`copy${i}`] = (c.own.props[c.own.props.length - 1] as Copy).id;
       });
       return of;
     },
@@ -373,17 +436,26 @@ function silverFootfall(code: string, heading: string): LordCard {
       const from = c.own.mem['from'] as number;
       const strikeAt = c.own.mem['strikeAt'] as number;
       const travel = c.own.mem['travel'] as number;
+      const stepFrom = c.own.mem['stepFrom'] as number;
+      const stepTo = c.own.mem['stepTo'] as number;
       const told = (c.state.clock.tick - from + 1) / Math.max(1, strikeAt - from);
       const share = ease(Math.max(0, Math.min(1, (told - stepFrom) / (stepTo - stepFrom))));
       const at = along({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number }, c.own.aim, travel * share);
+      // Her own step begins (contract 3, V3); none where she has no way to go (l.632 "At zero distance").
+      if (travel * share > 0 && c.own.mem['stepped'] !== true) {
+        c.own.mem['stepped'] = true;
+        say(c, 'lordSteps');
+      }
       c.body.pos.x = at.x;
       c.body.pos.y = at.y;
       holdInRing(c.fight, c.body);
       // "Two harmless copies track parallel".
       flanks(at, c.own.mem['path'] as number).forEach((p, i) => {
-        const prop = c.own.props[c.own.mem[`copy${i}`] as number];
-        if (prop && prop.card === code && prop.kind === COPY) prop.shape = { kind: 'circle', x: p.x, y: p.y, r: c.body.radius };
+        const id = c.own.mem[`copy${i}`];
+        const prop = c.own.props.find((q) => q.card === code && q.kind === COPY && (q as Copy).id === id);
+        if (prop) prop.shape = { kind: 'circle', x: p.x, y: p.y, r: c.body.radius };
       });
+      showFigures(c);
     },
     strike(c, t, of) {
       for (const h of laid(c)) {
@@ -391,6 +463,7 @@ function silverFootfall(code: string, heading: string): LordCard {
         if (t === of - 1 && followedBy(c) === followUp) hold(c, h, c.state.clock.tick + 1 + c.ctx.ticks(holdS));
       }
     },
+    told: copiesTold,
     done(c) {
       fold(c, code);
     },
@@ -496,6 +569,7 @@ function lastCourt(code: string, heading: string): LordCard {
       run('first', 0, c.ctx.ticks(firstOff));
       run('second', c.ctx.ticks(secondOn), of);
     },
+    told: copiesTold,
     done(c) {
       fold(c, code);
     },
@@ -558,12 +632,18 @@ export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
       // recovery's end, the open one's when the recovery is open; a copy of a card that is not under way (a
       // placement the frame found no way out of and gave to the fallback) is gone.
       const under = c.own.step === 'tell' || c.own.step === 'strike' || c.own.step === 'recovery';
-      c.own.props = c.own.props.filter((p) => p.kind !== COPY || (under && p.card === c.own.card));
+      foldCopies(c, (p) => !(under && p.card === c.own.card));
       if (c.own.step === 'recovery') {
         for (const p of c.own.props) if (p.kind === COPY) p.until = c.own.until;
       }
       // "It vanishes on the Queen's first hit" (G6, l.626): her health fell since the card locked.
-      if (c.own.card === 'G6' && typeof c.own.mem['hp'] === 'number' && c.body.hp < c.own.mem['hp']) fold(c, 'G6');
+      if (c.own.card === 'G6' && typeof c.own.mem['hp'] === 'number' && c.body.hp < c.own.mem['hp']) {
+        for (const p of c.own.props) if (p.kind === COPY && p.card === 'G6' && p.sinks !== undefined) p.sinks = VANISH;
+        fold(c, 'G6');
+      }
+      // The picture of the copies as they stand at this tick's start: a gate, a Rise again or her death took
+      // them off the bag in the frame's own step (frame.ts, cancel), which said their fold.
+      showFigures(c);
     },
   };
 }

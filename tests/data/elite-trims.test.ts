@@ -1,7 +1,7 @@
 // The named elites' veteran trims (views.eliteTrims): the made module against the made data.
 // No value of the game is typed here.
 import { describe, expect, it } from 'vitest';
-import { eliteTrim, eliteTrimOfCard, settingNumber, views } from '../../src/data';
+import { attackCards, eliteTrim, eliteTrimClasses, eliteTrimOfCard, settingNumber, views } from '../../src/data';
 
 const view = views.eliteTrims;
 
@@ -27,5 +27,21 @@ describe('the named elites\' veteran trims', () => {
     expect(bare.length + view.order.length).toBe(Object.keys(view.cards).length);
     for (const h of bare) expect(eliteTrimOfCard(h)).toBeNull();
     expect(() => eliteTrimOfCard('No Such Card')).toThrow(/No Such Card/);
+  });
+});
+
+describe('the classes a veteran trim writes', () => {
+  it('gives every named elite a list of damage classes of the plan, and throws for another name', () => {
+    const classes = attackCards.classes as readonly string[];
+    let some = 0;
+    for (const name of view.order) {
+      const got = eliteTrimClasses(name);
+      expect(Array.isArray(got), name).toBe(true);
+      for (const w of got) expect(classes, `${name}: ${w}`).toContain(w);
+      expect(new Set(got).size, name).toBe(got.length);
+      some += got.length;
+    }
+    expect(some).toBeGreaterThan(0);
+    expect(() => eliteTrimClasses('no elite')).toThrow();
   });
 });

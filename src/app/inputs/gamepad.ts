@@ -22,6 +22,7 @@ export class PadReader {
   private stickWas = 0;
   /** The controller went and the next read is its coming back: what is held then is held, not fresh. */
   private back = false;
+  /** `onPause`: the screen has tabs the shoulders switch (Pause; the Settings, GAME-PLAN-settings.md l.297). */
   read(pad: PadLike, ride: boolean, onPause: boolean): PadRead {
     const dead = settingNumber('gamepad_deadzone');
     const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
@@ -57,8 +58,10 @@ export class PadReader {
       // The focus: the D-pad's fresh press, or the stick past the dead zone after it was at rest.
       const lean = Math.abs(x) >= Math.abs(y) ? Math.sign(x) : Math.sign(y);
       const pressed = fresh(PAD.right) || fresh(PAD.down) ? 1 : fresh(PAD.left) || fresh(PAD.up) ? -1 : 0;
-      if (pressed !== 0) intents.push({ kind: 'focus', step: pressed });
-      else if (len > 0 && this.stickWas === 0 && lean !== 0) intents.push({ kind: 'focus', step: lean > 0 ? 1 : -1 });
+      // Left and Right are told apart from Up and Down: a slider in focus takes them (GAME-PLAN-settings.md l.297).
+      const sideways = fresh(PAD.right) || fresh(PAD.left);
+      if (pressed !== 0) intents.push(sideways ? { kind: 'focus', step: pressed, across: true } : { kind: 'focus', step: pressed });
+      else if (len > 0 && this.stickWas === 0 && lean !== 0) intents.push(Math.abs(x) >= Math.abs(y) ? { kind: 'focus', step: lean > 0 ? 1 : -1, across: true } : { kind: 'focus', step: lean > 0 ? 1 : -1 });
     }
     // The stick's rest is kept through the ride too (game-plan/GAME-PLAN-settings.md l.281: "D-pad or Left Stick
     // (neutral-reset)"): a stick that was leaning when a screen opened moves no focus until it has been at rest.

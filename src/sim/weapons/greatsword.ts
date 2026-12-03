@@ -5,7 +5,7 @@
 // the arc; a crit rolls for each cut on each foe.
 import { proseNumber } from '../../data/index';
 import type { Json } from '../contract/index';
-import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, strikeProps, TURN } from './frame';
+import { addBleed, animScale, cycle, DEG, facingAngle, foes, hit, inSector, inWindow, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, show, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial } from './shapes';
 
@@ -64,6 +64,10 @@ function tick(f: Fire): void {
     const lo = isCircle ? facing : grows ? facing - over : facing - arc + over;
     const hi = isCircle ? facing + TURN : grows ? facing + arc - over : facing + over;
     const taken = isCircle ? round : side;
+    // For the scene (contract 3, W1): the cut's whole arc for its whole window, one sector a cut.
+    show(f, `cut${i}@${startAt}`, { kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: radius, dir: (lo + hi) / 2, halfAngle: (hi - lo) / 2 }, {
+      from: startAt + f.ctx.ticks(from * scale), until: startAt + f.ctx.ticks(to * scale) - 1,
+    });
     strikeProps(f, (b) => inSector(b, at.x, at.y, radius, lo, hi));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inSector(e, at.x, at.y, radius, lo, hi)) continue;
