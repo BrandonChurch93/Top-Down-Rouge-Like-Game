@@ -425,3 +425,64 @@ Heads in: main 616a045 (DV8 the shake's amounts as data views, SCENE 5 and `setR
 MEASURED, 9:30 to 9:33 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 144 files, 1938 passed, 32 skipped (187 s); `npm run build` exit 0, dist/ 683 files, 12,863,150 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the eight bed runs.
 
 Every run's printed facts are as at 0a58a34 (the death ticks 21435, 19984, 49054, 16902, 17442, 31938, 26775, 22958; the same openings and helpers) and every end hash differs. STATED why: the state holds the hash of the data set the run started on (`state.run.dataHash`, src/sim/contract/types.ts l.713), and DV8 changed the data set. The hashes now: `far` b89947d7a52d83c7 (37), `straight` 7926e00c28db4458 (35), the kiter d9c1d441de43fd0a (93), scripted ebcfa41bbe6ea05e (38), scripted + purchases fed0c788f105b3a2 (40), the wide window at the plan's 12% 04f8d14823f2189f (57), the wide window at the composed block 2ee07d0980b85c63 (47), `far` with the revive d917875e6c89a9b7 (41).
+
+## The bed as it stands: A's report after trial t14 (9:46 PM MT, Dec 2, 2026)
+
+This section is the update of the report of 8:13 PM MT ("At A's limit" above). Each claim is MEASURED (the command and the number are given), STATED (read, not run) or UNKNOWN.
+
+MEASURED, 9:41 to 9:45 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 145 files, 1943 passed, 32 skipped (187 s); `npm run build` exit 0, dist/ 683 files, 12,865,310 bytes, 0 outside addresses, 0 paths that are not relative. Of them the bed (`tests/sim/integration/`): 9 files, 143 tests, 29 of them skipped (28: the other order of construction and the resume from a save are ridden by the scripted run only; 1: rule 7 is not asked of the `straight` run, which meets no Rally). The contract's and the loop's own (`npx vitest run tests/sim/contract tests/sim/loop`): 10 files, 174 passed. The owed list of the engine-math ban is empty. A checkout that leaves research/ out needs `git sparse-checkout add /research/round8/model/balance_model_corrected_output.txt` for `npm test` (tests/bots/files.ts l.19).
+
+Heads in: main ede2c5f (trial t14: the bed's bd8650e, B CAMERA 4, DV9); B `agent/rider-field` 4212148; C `agent/weapons` 73183b5; D `agent/enemies` 0721505; E `agent/cards-chests` dbd6bcd; J `agent/boss` 2e8c95c.
+
+### The eight runs (all on the real modules; 0 faults in each; each equal on checkReplay; the hashes are those of this tree, whose data set is DV9's)
+
+| run | window | end | the fight | the ring's camera | end hash (checkpoints) |
+| --- | --- | --- | --- | --- | --- |
+| the kiter (a new steer every tick), 20261202 | square, no strip | death at tick 49054 (wave clock 600 s), in the last fight; 1436 kills, 108 helpers among them; 13 hits; 5 hands | the giant's fight 18180 to 28044, the giant killed: 18 openings, 17 loops of 8.6 to 10.05 s (mean 8.85), helpers at the openings 5 5 6 5 5 5 5 5 5 5 5 5 5 5 5 5 4 5, never more than 6; the last fight from 46224, 9 openings, no helper | 12875 ticks after the ease, zoom 1, inside by 2.6 L; 1143 pushes waited in the field, 0 in a locked ring | 96e44c423b17a698 (93) |
+| the kiter on Computer 16:9 at the plan's 12% strip, 20261202 | 24 x 13.5 L, hudTop 1.62 L | death at tick 31938 in the giant's fight; 161 kills, 145 helpers; 19 hits; 1 hand | 26 openings, 25 loops of 8.6 to 10.02 s (mean 8.77), 5 or 6 helpers at every opening | 13849 ticks, zoom 1.0774410774410774 at each, slack 0 L, cut in 0 ticks | 479904b398dc849c (57) |
+| the kiter on the wide window at the composed block, 20261202 | 24 x 13.5 L, hudTop 2.59375 L | death at tick 26775 in the giant's fight; 108 kills, 92 helpers; 16 hits; 1 hand | 16 openings, 15 loops of 8.6 to 9.9 s (mean 8.75), helpers 6 5 6 6 5 6 6 6 5 6 6 5 4 5 6 6 | 8686 ticks, zoom 1.1736389684813755 at each, slack -2.8e-14 L (under the rounding), cut in 0 ticks | e3e172aa0e4c2c17 (47) |
+| `far` (as far from the boss as the ring lets him), 20261203 | square | death at tick 21435 in the giant's fight; 32 kills, 20 helpers; 20 hits; no hand | 6 openings, 5 loops of 8.6 s, 6 helpers at each | 3346 ticks, zoom 1, inside by 2.6 L; no push | fdc568abe5a1081a (37) |
+| `far` with the revive bought (the wall run), 20261203 | square | death at tick 22958 after one Rise again; 40 kills, 28 helpers; 30 hits | 8 openings, 7 loops of 8.6 to 12.3 s (mean 9.13), helpers 6 6 6 6 6 6 5 6 | 4869 ticks, zoom 1; 6 pushes waited in the locked ring, 1 (a helper) would have ended past the wall: a tick later it is not past it and stands 0.04 L from the meeting point, 0 L more than its own step | d4f60beb1b3e56ba (41) |
+| `straight` (straight away from the boss), 20261203 | square | death at tick 19984; 12 kills; 10 hits, all Giant Hooks | 3 openings, 2 loops of 8.1 s, no Rally, no helper | 1895 ticks, zoom 1, inside by 2.6 L | 8677235187f0fada (35) |
+| scripted steer, 20261202 (also the other order of construction and the resume from a save) | square | death at tick 16902, before the fight; 326 kills; 20 hits; 5 hands | none | no ring; 80 pushes waited in the field | 5109c295b833b860 (38) |
+| scripted steer with the single purchases, 20261203 | square | death at tick 17442 after one Rise again, before the fight; 304 kills; 30 hits; 5 hands | none | no ring; 174 pushes waited in the field | d85b97d5119aaf65 (40) |
+
+The settling (`settle-camera.test.ts`, both seeds, brought to a Clear at tick 1 by the enemies' move alone): `ticksOf(victory_settle_s)` = 72 ticks of `rider.settleCamera` then `field.settle`, Victory at tick 73, the knight and every body where they stood, the replay equal. The clear's gold (`clear-gold.test.ts`): credited once on both seeds.
+
+### The strip's line
+
+The manager's ruling of 9:16 PM MT: hudTop is the bottom of the boss's block as composed, the same value always. The bed rides both: the plan's table's 12% strip on Computer 16:9 (`run-wide`: the zoom is the table's 1.08 to two places, 1.0774410774410774 at every watched tick) and the composed block on the wide window of config/showcase.json (`run-wide-block`: 19.2% = 2.59375 L of 13.5 L, the zoom 1.1736389684813755 at every watched tick, under the cap 1.25). In both the whole outer ring lies inside the HUD-clear rectangle at every tick from the ease's end to the run's end (it touches it: the slack is 0 L and -2.8e-14 L, under the rounding). On the square fixture window no strip stands, the zoom stays 1 and the ring is inside by 2.6 L.
+
+### What is still off the bed
+
+1. No run reaches a Clear by riding. The kiter kills the giant and dies in the last fight; the boss's chest (2 chests dropped, 0 opened in his run), the gold pile at a Clear and the camera's way back from the LAST ring in the settling are not ridden. `settle-camera` shows the call and its order with no ring standing.
+2. A weapon's push at the ring's wall is not in a run of this tip: the wall run's pushes are the Rise again's (6 waited in the locked ring, 1 would have ended past the wall and stands on it). MEASURED at c5a67b9 only: 17 weapons' pushes in the `far` run's locked ring, 2 of them at the wall, 0 past it.
+3. The sideways phone, the iPad and the upright phone are not ridden whole (B's own tests hold l.176's branch for the sideways phone; STATED).
+4. No run gives a player's option: `RunStart.options` and the input `options` are tested in tests/sim/contract and tests/sim/loop and by E's and B's own tests, not in a whole run.
+5. Elites are never killed and nothing heals in any run. The pinned rider's Rally is printed, not tested (the lead's ruling: nothing changes, the plan's l.144).
+6. From revision 1, still open: a setting for the stall's length; "Pause clears old input" (exact-rules l.167); no headless replay command of `npm`; the later-revision list above is not in the contract.
+7. The app and the scene were not opened in a page by A.
+
+### UNKNOWN
+
+- Why the kiter on a wide window leaves the gems lying and takes more hits than on the square one (MEASURED at 3a13836: at tick 25882 he had taken 8 gems of 83 where the square had 29 of 65, 18 hits against 8; the strip is not the cause, the run without it is the same run). It is the bed's rider, whose look ahead is a quarter of the view's width; H's table on the real windows is the better witness.
+- Which head moved the scripted run's hash at 1ca8df9 with the same printed facts (D 0721505, E 4290f36, C e2f6ee5 or main 7f5051d).
+- The six runs other than the kiter's are not split between B's camera and J's way-out mend (the kiter's is: the mend moves nothing in it, MEASURED at 231859a).
+
+### PICKs (all of A's; each marked `PICK` in a comment with its plan file and line)
+
+- The loop's ten: the section "The picks of the loop" above.
+- Revision 1's: the optional calls and fields, the credit, `pushShare` (optional, with ctx, the stub holds none): the sections "For the one contract revision", "Revision 1, the credit", "After revision 1" above.
+- The camera's lines: `viewOf` with a share of 0 gives no hudTop; the hash's rule 6; the loop keeps writing `view.w` and `view.h` (the section "The camera at a ring").
+- The options: the shape is the lead's offer; the input is taken at the gate, not in step 1 (Settings opens from Pause, GAME-PLAN-settings.md l.18); `reduce_motion = auto` (BALANCE-feel.md l.467) is not on in the rules, the app says what the device says.
+- `settleCamera`: called before `field.settle` (exact-rules F4 names no place).
+- The bed's: "the wide window" of the 8:36 PM job is the first row of the plan's table (Computer 16:9); "from the ease's end" is from one tick after `ticksOf(boss_camera_ease_s)` ticks of the fight in the state; a body pushed to the wall may stand its own step of that tick from the meeting point; the composed-block run takes the first Text size of the window rule.
+- The bed's own numbers that are no numbers of the game: the two seeds, the scripted rider's compass leg, the sixteen steers, the quarter-view look ahead, the time limits of the tests, the count of terms in a rounding bound, the tick (1) at which `clear-gold` and `settle-camera` bring a Clear about.
+
+### Faults
+
+- Of the modules, found by the bed: four, all CLOSED (the section "Faults" above).
+- Of the bed itself: the wall run's bound of 0 L (mended at c5a67b9).
+- Of the tests' setting: tests/bots/files.ts l.19 (bots/plan.ts l.176) reads a file under research/, which rule 1 keeps out of a builder's checkout; `npm test` is red there until the one file is checked out.
+- Of the plan or of src/data: none found by the bed. The plan's table of the zooms (BALANCE-feel.md l.139: 1.08 wide) is no longer what the app's strip gives (1.174); the manager carries it to Play review 1 (the lead's mail of 9:18 PM MT).
+- Of A's own work: two pushes (c5a67b9 at 9:15 PM, 0a58a34 at 9:29 PM) went out before the main of that minute was merged; each was mended by the next push. STATED: three merge commits pushed by others lack the trailer (d5c7fd1, b1bf696, 27aa8e1); the lead ruled they stay.
