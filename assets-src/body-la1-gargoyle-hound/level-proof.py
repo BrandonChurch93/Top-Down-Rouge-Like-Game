@@ -165,8 +165,10 @@ def main():
         save(pair, 'Gargoyle Hound stand-in and painted at the same tick in the level wide')
 
     clip = os.path.join(OUT, 'clip')
-    if os.path.isdir(clip) and os.listdir(clip):
-        c = [f for f in facts['stills'] if 'clip' in f][0]
+    clips = [f for f in facts['stills'] if 'clip' in f]
+    # a run without `--clip` leaves an older run's frames in place: the film is made only of this run's own
+    if clips and os.path.isdir(clip) and os.listdir(clip):
+        c = clips[0]
         what = f'Gargoyle Hound and Boar Raider in the level wide with their attacks {round(c["frames"] / c["perSecond"])} seconds'
         for old in os.listdir(PROOF):
             if old.startswith(f'Dusk Knight - {what} - '):

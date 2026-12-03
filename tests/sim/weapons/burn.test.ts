@@ -23,7 +23,7 @@ const tickS = settingNumber('status_dot_tick_s');
 const share = settingNumber('status_burn_dps_share');
 
 interface Laid { at: number; basis: number; weapon: DataId }
-interface Paid { tick: number; amount: number; weapon: DataId }
+interface Paid { tick: number; amount: number; weapon: DataId | null }
 
 /** A field with one still body and no weapon firing: only the statuses tick. */
 function field(): { fx: WeaponFixture; foe: Enemy; every: number; life: number } {

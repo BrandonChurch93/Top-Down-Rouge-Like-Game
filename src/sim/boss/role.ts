@@ -75,6 +75,77 @@ export interface Role<K extends RoleKit = RoleKit> {
   died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
 }
 
+/**
+ * The contract's words on the hazards of a boss that carry none yet (CONTRACT 3, H6 and H8): `tellAt`, the
+ * tick its tell began, which is the tick it was laid; and `card`, the code of the kit card it plays, where
+ * its `attack` is the name of one of the role's cards (a land's signature is no kit card and says none).
+ */
+export function stampHazards(state: State, codes: readonly KitCardCode[]): void {
+  const tick = state.clock.tick;
+  for (const h of state.hazards) {
+    if (h.owner !== 'boss' || (h.tellAt !== undefined && h.card !== undefined)) continue;
+    if (h.tellAt === undefined) h.tellAt = tick;
+    if (h.card !== undefined) continue;
+    const code = codes.find((c) => kitCard(c).name === h.attack);
+    if (code !== undefined) h.card = code;
+  }
+}
+
+/**
+ * The card of the attack under way, in the bag (`LoopOwn.card`; the frame writes it into Enemy.act, R19):
+ * the code of the kit card the bag's attack plays while a tell, a strike or a recovery of it runs, '' in
+ * every other phase and where the attack is no card of the kit (a signature's beat).
+ */
+export function sayCard(fight: BossFight, key: string, cards: Readonly<Record<string, KitCardCode>>): void {
+  const own = fight.own[key] as unknown as LoopOwn | undefined;
+  if (!own) return;
+  const playing = own.phase === 'tell' || own.phase === 'strike' || own.phase === 'recovery';
+  own.card = (playing && Object.hasOwn(cards, own.attack) ? cards[own.attack] : undefined) ?? '';
+}
+
+/**
+ * A role whose every call ends with the contract's words on what it laid and plays: the hazards stamped
+ * (`stampHazards`) and the bag's card said (`sayCard`). `cards` gives the kit card of each attack word of
+ * the role's bag.
+ */
+export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>): Role<K> {
+  const { begin, move, rest, hit, died } = role;
+  const codes = Object.values(cards);
+  const key = role.key;
+  const say = (state: State, fight: BossFight): void => {
+    stampHazards(state, codes);
+    sayCard(fight, key, cards);
+  };
+  const out: Role<K> = {
+    ...role,
+    begin(state, ctx, fight, body) {
+      begin.call(role, state, ctx, fight, body);
+      say(state, fight);
+    },
+    move(state, ctx, fight, body) {
+      move.call(role, state, ctx, fight, body);
+      say(state, fight);
+    },
+    rest(state, ctx, fight, body, seconds) {
+      rest.call(role, state, ctx, fight, body, seconds);
+      say(state, fight);
+    },
+  };
+  if (hit) {
+    out.hit = (state, ctx, fight, body, dealt) => {
+      hit.call(role, state, ctx, fight, body, dealt);
+      say(state, fight);
+    };
+  }
+  if (died) {
+    out.died = (state, ctx, fight, body) => {
+      died.call(role, state, ctx, fight, body);
+      say(state, fight);
+    };
+  }
+  return out;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // A land's signature
 
@@ -132,6 +203,8 @@ export type LoopOwn = {
   until: Tick;
   /** The locked aim of the attack, in radians (atan2(y, x)). */
   aim: number;
+  /** The code of the kit card the attack plays, while its tell, strike or recovery runs; '' else (`sayCard`). */
+  card?: string;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.146). */
   rose: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */

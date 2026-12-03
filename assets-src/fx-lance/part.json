@@ -1,0 +1,30 @@
+{
+  "part": "fx-lance",
+  "pack": "common",
+  "size": {
+    "px": 87,
+    "setting": "w_lance_lane_width_L"
+  },
+  "anchor": [
+    512,
+    512
+  ],
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "thrust-tip",
+      "file": "pieces/thrust-tip.png",
+      "from": "original/t1_lance.png"
+    },
+    {
+      "name": "thrust-body",
+      "file": "pieces/thrust-body.png",
+      "from": "original/t1_lance.png"
+    },
+    {
+      "name": "after",
+      "file": "pieces/after.png",
+      "from": "original/t1_lance.png"
+    }
+  ]
+}

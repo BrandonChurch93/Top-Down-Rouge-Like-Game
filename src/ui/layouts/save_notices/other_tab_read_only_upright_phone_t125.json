@@ -1,0 +1,380 @@
+{
+ "screen": "Storage and tab notices, other_tab_read_only",
+ "screen_id": "save_notices",
+ "shape": "upright_phone",
+ "proposals": [
+  "The moment is the parent view built whole with the banner of rule BN on it, and nothing drawn over it. Why: the banner moves the view down by its height, so only the parent can lay it truly."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 1179 x 2556 px",
+     "box": [
+      16.0,
+      186.0,
+      174.5,
+      48.0
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    16.0,
+    242.0,
+    361.0,
+    53.5
+   ],
+   "style": "title",
+   "size": 44.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    202.5,
+    193.0,
+    118.5,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 22.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    329.0,
+    186.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 24.0
+  },
+  {
+   "name": "Resume card, disabled",
+   "box": [
+    25.0,
+    390.5,
+    343.0,
+    207.5
+   ],
+   "children": [
+    {
+     "name": "Resume card",
+     "box": [
+      0.0,
+      0.0,
+      343.0,
+      207.5
+     ],
+     "role": "row",
+     "part": "panel.gold",
+     "state": "disabled",
+     "children": [
+      {
+       "name": "tile Resume card picture, LA1",
+       "box": [
+        37.0,
+        55.5,
+        101.5,
+        97.0
+       ],
+       "part": "well.art",
+       "children": [
+        {
+         "name": "Resume card picture, LA1 picture",
+         "box": [
+          6.5,
+          6.5,
+          88.5,
+          84.0
+         ],
+         "picture": "art/cache/LA1.webp",
+         "fit": "cover"
+        }
+       ]
+      }
+     ],
+     "note": "P2C-153 (b): the column does not hold at this Text size on this shape, so the card stands without its two rows of build slots; its lines stay. The build is whole in the Resume panel."
+    },
+    {
+     "name": "Resume card line 1",
+     "box": [
+      158.5,
+      12.0,
+      156.0,
+      38.5
+     ],
+     "style": "ink_name",
+     "size": 32,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume",
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 2",
+     "box": [
+      158.5,
+      50.5,
+      156.0,
+      58.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "own_words": true,
+     "note": "P2C-194, own words (Project Planner, 2:57 AM MT, Dec 2, 2026; P2C-71's mark): the Resume card shows one saved run and is filled anew when the run changes, so its land's name takes the lines of its own words and no empty line stands under RESUME. The land with the longest name is counted on each shape and Text size by the writer.",
+     "text_key": "menu.resume.land",
+     "vars": {
+      "land": "Borderland Keep"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 3",
+     "box": [
+      158.5,
+      108.5,
+      156.0,
+      29.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.resume.level",
+     "vars": {
+      "level": 4
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    },
+    {
+     "name": "Resume card line 4",
+     "box": [
+      158.5,
+      137.5,
+      156.0,
+      58.0
+     ],
+     "style": "ink_name",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "text_key": "menu.resume.clock",
+     "vars": {
+      "clock": "04:30"
+     },
+     "color": "#b9b1a1",
+     "state": "disabled"
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    25.0,
+    606.0,
+    343.0,
+    72.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      10.0,
+      343.0,
+      34.0
+     ],
+     "style": "button_on_iron",
+     "size": 28.0,
+     "scales": false,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      10.5,
+      44.0,
+      321.5,
+      18.0
+     ],
+     "style": "small",
+     "size": 12,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ]
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    25.0,
+    686.0,
+    343.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 28.0,
+   "scales": false,
+   "text_key": "menu.main.upgrades"
+  },
+  {
+   "name": "door STORE",
+   "box": [
+    25.0,
+    746.0,
+    106.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.coin",
+   "icon_h": 20.0,
+   "kind": "dock",
+   "text_key": "menu.main.store"
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    139.0,
+    746.0,
+    113.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 26.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    260.0,
+    746.0,
+    108.0,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 15,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 17.0,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "banner other_tab",
+   "box": [
+    16.0,
+    60.0,
+    361.0,
+    118.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner other_tab words",
+     "box": [
+      12.0,
+      8.0,
+      337.0,
+      58.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 23.0,
+     "gap": 4.0,
+     "text_key": "menu.save.other_tab"
+    },
+    {
+     "name": "Take over",
+     "box": [
+      12.0,
+      70.0,
+      337.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "gold",
+     "style": "button_on_gold",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.take_over"
+    }
+   ]
+  }
+ ]
+}

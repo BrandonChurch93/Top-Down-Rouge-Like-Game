@@ -1,0 +1,858 @@
+{
+  "part": "body-la1-siege-breaker-ogre",
+  "pack": "la1",
+  "size": {
+    "px": 512,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.241: Boss, drawn length 1.85 L, and no setting holds it; 512 px is the height this part gives the Siege-Breaker Ogre as he stands on the approved sheet EN4 (EN4-1, the club on the shoulder), to which cut-keys.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    700,
+    900
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-4",
+      "file": "keys/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t2_open.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "charge-tell-1",
+      "file": "keys/charge-tell-1.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "charge-tell-2",
+      "file": "keys/charge-tell-2.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "charge-tell-3",
+      "file": "keys/charge-tell-3.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "charge-tell-4",
+      "file": "keys/charge-tell-4.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "charge-strike-1",
+      "file": "keys/charge-strike-1.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "charge-strike-2",
+      "file": "keys/charge-strike-2.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "charge-recovery-1",
+      "file": "keys/charge-recovery-1.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "charge-recovery-2",
+      "file": "keys/charge-recovery-2.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "charge-recovery-3",
+      "file": "keys/charge-recovery-3.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "smash-tell-1",
+      "file": "keys/smash-tell-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "smash-tell-2",
+      "file": "keys/smash-tell-2.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "smash-tell-3",
+      "file": "keys/smash-tell-3.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "smash-strike-1",
+      "file": "keys/smash-strike-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "smash-recovery-1",
+      "file": "keys/smash-recovery-1.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "smash-recovery-2",
+      "file": "keys/smash-recovery-2.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "smash-recovery-3",
+      "file": "keys/smash-recovery-3.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "quake-tell-1",
+      "file": "keys/quake-tell-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "quake-tell-2",
+      "file": "keys/quake-tell-2.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "quake-tell-3",
+      "file": "keys/quake-tell-3.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "quake-strike-1",
+      "file": "keys/quake-strike-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "quake-recovery-1",
+      "file": "keys/quake-recovery-1.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "quake-recovery-2",
+      "file": "keys/quake-recovery-2.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "quake-recovery-3",
+      "file": "keys/quake-recovery-3.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "wrongfoot-1",
+      "file": "keys/wrongfoot-1.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "wrongfoot-2",
+      "file": "keys/wrongfoot-2.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "wrongfoot-3",
+      "file": "keys/wrongfoot-3.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "wrongfoot-4",
+      "file": "keys/wrongfoot-4.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "wrongfoot-5",
+      "file": "keys/wrongfoot-5.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "wallstun-1",
+      "file": "keys/wallstun-1.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "wallstun-2",
+      "file": "keys/wallstun-2.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "wallstun-4",
+      "file": "keys/wallstun-4.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "wallstun-3",
+      "file": "keys/wallstun-3.png",
+      "from": "original/t3_wallstun.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-4",
+      "file": "edge/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t2_open.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "edge-charge-tell-1",
+      "file": "edge/charge-tell-1.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "edge-charge-tell-2",
+      "file": "edge/charge-tell-2.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "edge-charge-tell-3",
+      "file": "edge/charge-tell-3.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "edge-charge-tell-4",
+      "file": "edge/charge-tell-4.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "edge-charge-strike-1",
+      "file": "edge/charge-strike-1.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "edge-charge-strike-2",
+      "file": "edge/charge-strike-2.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "edge-charge-recovery-1",
+      "file": "edge/charge-recovery-1.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "edge-charge-recovery-2",
+      "file": "edge/charge-recovery-2.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "edge-charge-recovery-3",
+      "file": "edge/charge-recovery-3.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "edge-smash-tell-1",
+      "file": "edge/smash-tell-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "edge-smash-tell-2",
+      "file": "edge/smash-tell-2.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "edge-smash-tell-3",
+      "file": "edge/smash-tell-3.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "edge-smash-strike-1",
+      "file": "edge/smash-strike-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "edge-smash-recovery-1",
+      "file": "edge/smash-recovery-1.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "edge-smash-recovery-2",
+      "file": "edge/smash-recovery-2.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "edge-smash-recovery-3",
+      "file": "edge/smash-recovery-3.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "edge-quake-tell-1",
+      "file": "edge/quake-tell-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "edge-quake-tell-2",
+      "file": "edge/quake-tell-2.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "edge-quake-tell-3",
+      "file": "edge/quake-tell-3.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "edge-quake-strike-1",
+      "file": "edge/quake-strike-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "edge-quake-recovery-1",
+      "file": "edge/quake-recovery-1.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "edge-quake-recovery-2",
+      "file": "edge/quake-recovery-2.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "edge-quake-recovery-3",
+      "file": "edge/quake-recovery-3.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "edge-wrongfoot-1",
+      "file": "edge/wrongfoot-1.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "edge-wrongfoot-2",
+      "file": "edge/wrongfoot-2.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "edge-wrongfoot-3",
+      "file": "edge/wrongfoot-3.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "edge-wrongfoot-4",
+      "file": "edge/wrongfoot-4.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "edge-wrongfoot-5",
+      "file": "edge/wrongfoot-5.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "edge-wallstun-1",
+      "file": "edge/wallstun-1.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "edge-wallstun-2",
+      "file": "edge/wallstun-2.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "edge-wallstun-4",
+      "file": "edge/wallstun-4.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "edge-wallstun-3",
+      "file": "edge/wallstun-3.png",
+      "from": "original/t3_wallstun.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-move-1",
+      "file": "flash/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-2",
+      "file": "flash/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-3",
+      "file": "flash/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-4",
+      "file": "flash/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-entry-1",
+      "file": "flash/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-2",
+      "file": "flash/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-3",
+      "file": "flash/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-4",
+      "file": "flash/entry-4.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-rest-1",
+      "file": "flash/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-2",
+      "file": "flash/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-3",
+      "file": "flash/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-open-1",
+      "file": "flash/open-1.png",
+      "from": "original/t2_open.png"
+    },
+    {
+      "name": "flash-flinch-1",
+      "file": "flash/flinch-1.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "flash-flinch-2",
+      "file": "flash/flinch-2.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "flash-flinch-3",
+      "file": "flash/flinch-3.png",
+      "from": "original/t1_openflinch.png"
+    },
+    {
+      "name": "flash-charge-tell-1",
+      "file": "flash/charge-tell-1.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "flash-charge-tell-2",
+      "file": "flash/charge-tell-2.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "flash-charge-tell-3",
+      "file": "flash/charge-tell-3.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "flash-charge-tell-4",
+      "file": "flash/charge-tell-4.png",
+      "from": "original/t1_chargetell.png"
+    },
+    {
+      "name": "flash-charge-strike-1",
+      "file": "flash/charge-strike-1.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "flash-charge-strike-2",
+      "file": "flash/charge-strike-2.png",
+      "from": "original/t1_chargestrike.png"
+    },
+    {
+      "name": "flash-charge-recovery-1",
+      "file": "flash/charge-recovery-1.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "flash-charge-recovery-2",
+      "file": "flash/charge-recovery-2.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "flash-charge-recovery-3",
+      "file": "flash/charge-recovery-3.png",
+      "from": "original/t2_chargerecovery.png"
+    },
+    {
+      "name": "flash-smash-tell-1",
+      "file": "flash/smash-tell-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "flash-smash-tell-2",
+      "file": "flash/smash-tell-2.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "flash-smash-tell-3",
+      "file": "flash/smash-tell-3.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "flash-smash-strike-1",
+      "file": "flash/smash-strike-1.png",
+      "from": "original/t1_smash.png"
+    },
+    {
+      "name": "flash-smash-recovery-1",
+      "file": "flash/smash-recovery-1.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "flash-smash-recovery-2",
+      "file": "flash/smash-recovery-2.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "flash-smash-recovery-3",
+      "file": "flash/smash-recovery-3.png",
+      "from": "original/t1_smashrecovery.png"
+    },
+    {
+      "name": "flash-quake-tell-1",
+      "file": "flash/quake-tell-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "flash-quake-tell-2",
+      "file": "flash/quake-tell-2.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "flash-quake-tell-3",
+      "file": "flash/quake-tell-3.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "flash-quake-strike-1",
+      "file": "flash/quake-strike-1.png",
+      "from": "original/t1_quake.png"
+    },
+    {
+      "name": "flash-quake-recovery-1",
+      "file": "flash/quake-recovery-1.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "flash-quake-recovery-2",
+      "file": "flash/quake-recovery-2.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "flash-quake-recovery-3",
+      "file": "flash/quake-recovery-3.png",
+      "from": "original/t1_quakerecovery.png"
+    },
+    {
+      "name": "flash-wrongfoot-1",
+      "file": "flash/wrongfoot-1.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "flash-wrongfoot-2",
+      "file": "flash/wrongfoot-2.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "flash-wrongfoot-3",
+      "file": "flash/wrongfoot-3.png",
+      "from": "original/t1_wrongfoot.png"
+    },
+    {
+      "name": "flash-wrongfoot-4",
+      "file": "flash/wrongfoot-4.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "flash-wrongfoot-5",
+      "file": "flash/wrongfoot-5.png",
+      "from": "original/t1_wrongfootdown.png"
+    },
+    {
+      "name": "flash-wallstun-1",
+      "file": "flash/wallstun-1.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "flash-wallstun-2",
+      "file": "flash/wallstun-2.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "flash-wallstun-4",
+      "file": "flash/wallstun-4.png",
+      "from": "original/t2_wallstun.png"
+    },
+    {
+      "name": "flash-wallstun-3",
+      "file": "flash/wallstun-3.png",
+      "from": "original/t3_wallstun.png"
+    },
+    {
+      "name": "flash-death-1",
+      "file": "flash/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-2",
+      "file": "flash/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-3",
+      "file": "flash/death-3.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_siege_breaker_ogre",
+      "form": "boss",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3",
+          "entry-4"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "open": [
+          "open-1"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "charge-tell": [
+          "charge-tell-1",
+          "charge-tell-2",
+          "charge-tell-3",
+          "charge-tell-4"
+        ],
+        "charge-strike": [
+          "charge-strike-1",
+          "charge-strike-2"
+        ],
+        "charge-recovery": [
+          "charge-recovery-1",
+          "charge-recovery-2",
+          "charge-recovery-3"
+        ],
+        "smash-tell": [
+          "smash-tell-1",
+          "smash-tell-2",
+          "smash-tell-3"
+        ],
+        "smash-strike": [
+          "smash-strike-1"
+        ],
+        "smash-recovery": [
+          "smash-recovery-1",
+          "smash-recovery-2",
+          "smash-recovery-3"
+        ],
+        "quake-tell": [
+          "quake-tell-1",
+          "quake-tell-2",
+          "quake-tell-3"
+        ],
+        "quake-strike": [
+          "quake-strike-1"
+        ],
+        "quake-recovery": [
+          "quake-recovery-1",
+          "quake-recovery-2",
+          "quake-recovery-3"
+        ],
+        "wrongfoot": [
+          "wrongfoot-1",
+          "wrongfoot-2",
+          "wrongfoot-3",
+          "wrongfoot-4",
+          "wrongfoot-5"
+        ],
+        "wallstun": [
+          "wallstun-1",
+          "wallstun-2",
+          "wallstun-3",
+          "wallstun-4"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}

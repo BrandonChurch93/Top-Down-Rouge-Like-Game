@@ -1,0 +1,232 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "after_reset",
+  "capture",
+  "capture_pad",
+  "controller_caps",
+  "controller_caps_nintendo",
+  "controller_caps_playstation",
+  "key_caps",
+  "list",
+  "swap"
+ ],
+ "files": {
+  "after_reset_computer.json": {
+   "sha256": "2060454e17c33304791e5a6b45f89cd5b6dedb5ab9567f7254b58c129626fa17",
+   "bytes": 36086
+  },
+  "after_reset_computer_t125.json": {
+   "sha256": "278baffd52ccf5b630fa1bbeb6ead9b57d28d38d0d23b9fe4c82968b5e47e221",
+   "bytes": 36124
+  },
+  "after_reset_computer_t150.json": {
+   "sha256": "6e89bf0baae348e0973db6a2db4eeca7a05d343b9929e10535bdfe1f5d038973",
+   "bytes": 35828
+  },
+  "after_reset_ipad.json": {
+   "sha256": "566536238ddeadf059faa252754de7c91160d4ce7e89547756f99bd42caa0d86",
+   "bytes": 34891
+  },
+  "after_reset_ipad_t125.json": {
+   "sha256": "921ca13bbc4b7133474710aa0c9c81642563e39f16a993fc75d3235f472a4ae3",
+   "bytes": 34887
+  },
+  "after_reset_ipad_t150.json": {
+   "sha256": "48a9cb2b635e9a738e73a26bd08513d6540504f6535065b04504bc96317b49e5",
+   "bytes": 34891
+  },
+  "capture_computer.json": {
+   "sha256": "1b0a768e5426307b277c4090a2192c2415a56698f58817a83382356f505ab9cb",
+   "bytes": 39666
+  },
+  "capture_computer_t125.json": {
+   "sha256": "b5134e6f547e373ce7a2e1aa0e54a4c4683730fc12b73e82ec0c6021a744d1e4",
+   "bytes": 39734
+  },
+  "capture_computer_t150.json": {
+   "sha256": "9e0e461c6971b19bb40a2587a78de8cd1ac73aa21d49b41550c6f9e31e559a1b",
+   "bytes": 39653
+  },
+  "capture_ipad.json": {
+   "sha256": "12e30acf03e20092bdd5c9a47a8bfa298651f2b773d03cb83057875dcc4d1825",
+   "bytes": 38485
+  },
+  "capture_ipad_t125.json": {
+   "sha256": "20ce0c233adcc8522db481e385c1b3bebda198dfd6647ecf056ce2abaf7f3c1a",
+   "bytes": 38497
+  },
+  "capture_ipad_t150.json": {
+   "sha256": "00ac0631ef2a217e3606ae5b79bc24a16b985cd45bf7be1debdb8aa7786bbfb8",
+   "bytes": 38485
+  },
+  "capture_pad_computer.json": {
+   "sha256": "5b9850f732f09d494169239b97676c9fb3262c2cbb1bdb27a3364603bdecc976",
+   "bytes": 27664
+  },
+  "capture_pad_computer_t125.json": {
+   "sha256": "da2dfec31bcd6e1d40d08bb85594f73f850172b082e8772ba606b0da9f9b3c4b",
+   "bytes": 27667
+  },
+  "capture_pad_computer_t150.json": {
+   "sha256": "b77e70d54b0bc7ae52402f43d14bbb3a560b78f5d7f2479d7b53a1758284db3f",
+   "bytes": 27934
+  },
+  "capture_pad_ipad.json": {
+   "sha256": "7a38fe5c647df9f13764be5be87e26817fa1c6f106cae6c85ec04ff4495e6df1",
+   "bytes": 27573
+  },
+  "capture_pad_ipad_t125.json": {
+   "sha256": "76d534218c16e2691f17c571d438cd4d9c23c7409f73dab510419c0a002c0c5f",
+   "bytes": 27567
+  },
+  "capture_pad_ipad_t150.json": {
+   "sha256": "979cbfc27ebad196e934b6153fadb7f59d17a48191d6ee0f2a00c5f0824b1f71",
+   "bytes": 27552
+  },
+  "controller_caps_computer.json": {
+   "sha256": "029355ab2f2a4f7c0f55edc27833a63902fbae4696bab6895db042d91d0fa8ce",
+   "bytes": 24341
+  },
+  "controller_caps_computer_t125.json": {
+   "sha256": "653549b950320bd86ff5558cb93df0cd2f2e35112c74837898659671cf681b5f",
+   "bytes": 24344
+  },
+  "controller_caps_computer_t150.json": {
+   "sha256": "9035a2c8a5aa2d796a971795c67faea368d6d2518fbc0855163b03591b5cd3af",
+   "bytes": 24586
+  },
+  "controller_caps_ipad.json": {
+   "sha256": "a63ccaf0e4be877947a44929cbf58fb04c6328275b1b1fa0501b21f6faeaf0aa",
+   "bytes": 24254
+  },
+  "controller_caps_ipad_t125.json": {
+   "sha256": "e9797b91f40a28b7fe5f65b1a7566bae886e300ca774fc030ebe2755de0fa926",
+   "bytes": 24248
+  },
+  "controller_caps_ipad_t150.json": {
+   "sha256": "392c8c7b6bee35f891191c1c0f2b21fd0df17f853acaf5fbf2e5bd7decba06c5",
+   "bytes": 24233
+  },
+  "controller_caps_nintendo_computer.json": {
+   "sha256": "43fc8bcd8af834b7db7ce5d009773b32e9aef214f5eb65c0c5e8f387fb7ce120",
+   "bytes": 24333
+  },
+  "controller_caps_nintendo_computer_t125.json": {
+   "sha256": "7e1fba4ca51b3155cfd3d4f0f9847563787f8d3e3a86343e75ee14baf8bfb92a",
+   "bytes": 24334
+  },
+  "controller_caps_nintendo_computer_t150.json": {
+   "sha256": "b7a848208e8be2b49da44cc037695320812908b815ea23a059b67405d9e2d469",
+   "bytes": 24575
+  },
+  "controller_caps_nintendo_ipad.json": {
+   "sha256": "38c2dfe7f221952ba613d496ee64c87d01a08b4f5e29c97c6a2e1193d1105c4d",
+   "bytes": 24246
+  },
+  "controller_caps_nintendo_ipad_t125.json": {
+   "sha256": "179e945cbbc8a53ea243ac3a31711936362f9171f39347f998c33c88407db50d",
+   "bytes": 24240
+  },
+  "controller_caps_nintendo_ipad_t150.json": {
+   "sha256": "f5c2704f0c872a2c32fec3b2227b55e5440c8960729af62f4398a2becdb98fe4",
+   "bytes": 24225
+  },
+  "controller_caps_playstation_computer.json": {
+   "sha256": "01d2c6eadf98008a9275de9c02a175a358805d51d6a66aa3e23bd4dc3dc966b2",
+   "bytes": 24391
+  },
+  "controller_caps_playstation_computer_t125.json": {
+   "sha256": "442fc18bf79b6d466e5d192a290bcf6f3beb07d116d4c924d65f24741ede8c26",
+   "bytes": 24392
+  },
+  "controller_caps_playstation_computer_t150.json": {
+   "sha256": "e0495b8e499f41e542c9dc317309c5067a2529b318d7b260481f96afc6941543",
+   "bytes": 24633
+  },
+  "controller_caps_playstation_ipad.json": {
+   "sha256": "c5fc26caee24d9012ef7b59d784e3daaaf4250c66bfa56f9bca0e78bb3e53e4c",
+   "bytes": 24302
+  },
+  "controller_caps_playstation_ipad_t125.json": {
+   "sha256": "4f57b1164b4a6090fcbb5bbae57c21a06edd0fa4f099328a1bf1c2c4b9714dc0",
+   "bytes": 24298
+  },
+  "controller_caps_playstation_ipad_t150.json": {
+   "sha256": "a609fdd472883f576fb32d5b6f7cb2288d0d774582c2142fdfae1479de8d08dc",
+   "bytes": 24283
+  },
+  "key_caps_computer.json": {
+   "sha256": "a32f1314f254ae8adce2aa84febcae623a2b700d52556b510491d39978eb7990",
+   "bytes": 36107
+  },
+  "key_caps_computer_t125.json": {
+   "sha256": "88138788f3976084cbbcce2be80a0f14f96cd6551cb02c2e4ed6b0df6a3286de",
+   "bytes": 36147
+  },
+  "key_caps_computer_t150.json": {
+   "sha256": "c3b9f0a43197e067082caa0cce2604ee78d9fbde593cc3f6c2753e7a8a1c8b66",
+   "bytes": 35861
+  },
+  "key_caps_ipad.json": {
+   "sha256": "3fdb8275b7941184453297b9841fafafc89d7f275d923add23329fcc942be797",
+   "bytes": 35995
+  },
+  "key_caps_ipad_t125.json": {
+   "sha256": "f990a6a9209002795dc711bdcf5c9b67daebe4fcc30a78a2ce0f27024f2442cf",
+   "bytes": 35993
+  },
+  "key_caps_ipad_t150.json": {
+   "sha256": "9868a516189be938feb60bd5702d437c19ee0ff12073d764f0b92b925906b2b7",
+   "bytes": 35682
+  },
+  "list_computer.json": {
+   "sha256": "37d978a644a4943602aaea9e1c616bb00d2c858e057723fc5bf4c33445e49502",
+   "bytes": 36083
+  },
+  "list_computer_t125.json": {
+   "sha256": "e648f5b8adbce9dd9c030ba38f33ed6aaed5f02836adfb1435fe411d86ab4fb6",
+   "bytes": 36121
+  },
+  "list_computer_t150.json": {
+   "sha256": "62c852323499d072344b23e46f81ff3420f46828e9f2c221775ccd0329c970d6",
+   "bytes": 35825
+  },
+  "list_ipad.json": {
+   "sha256": "955c13e09a634e874f4e1d8fe6d5c7b636a4ccfb9d5c7818fca97c9f7fd2195e",
+   "bytes": 34884
+  },
+  "list_ipad_t125.json": {
+   "sha256": "a129325e97034b7eda8b65fc144f97d1661483f0abed5de41a7395815f009fa3",
+   "bytes": 34880
+  },
+  "list_ipad_t150.json": {
+   "sha256": "0ee6ed9df30e54494577e81b1e6b26c8a1bda5a6704f5a58d22f1040f9c8622b",
+   "bytes": 34884
+  },
+  "swap_computer.json": {
+   "sha256": "6eb48af9cc2777e65a4bc460971d37faa8f53296824bbd2b73becb4694a17905",
+   "bytes": 36786
+  },
+  "swap_computer_t125.json": {
+   "sha256": "bd46e12948ba5409e454edcd8465f3277a8a31465a98e5f428a9d94a57189c2b",
+   "bytes": 36824
+  },
+  "swap_computer_t150.json": {
+   "sha256": "6aac79f3ca11cd9d4280abf5d3ee712f5e39e02c91da6fd1cd4ef0cc11bed297",
+   "bytes": 36544
+  },
+  "swap_ipad.json": {
+   "sha256": "88de2103949ce58b92e4d6112e486dd710a04d0435e5cc697e0ac5e457c917e5",
+   "bytes": 35397
+  },
+  "swap_ipad_t125.json": {
+   "sha256": "afedee1ae878fd7ecba1c4e7110d04856c5f8a60a5420633f02ff840e8181afc",
+   "bytes": 35391
+  },
+  "swap_ipad_t150.json": {
+   "sha256": "35e8272e67df322f4bd466b213e9f3635d2d4c329b0ce2b5dd7287210d953158",
+   "bytes": 35395
+  }
+ }
+}
