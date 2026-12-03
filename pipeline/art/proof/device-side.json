@@ -15,8 +15,8 @@
   },
   "heldTo": 2048,
   "noDoor": {
-    "parts": 295,
-    "pool": 295,
+    "parts": 297,
+    "pool": 297,
     "dynamicShapes": 1,
     "pictures": 0,
     "standIns": 25,
@@ -63,7 +63,7 @@
       "pool": 395,
       "dynamicShapes": 1,
       "pictures": 133,
-      "standIns": 16,
+      "standIns": 15,
       "standInIds": [
         "level.ground",
         "level.enemy",
@@ -79,8 +79,7 @@
         "level.solid.medium",
         "level.solid.long",
         "level.prop",
-        "level.weapon.trace",
-        "level.ring"
+        "level.weapon.trace"
       ]
     },
     "bodies": {
@@ -115,15 +114,14 @@
       "pool": 395,
       "dynamicShapes": 1,
       "pictures": 359,
-      "standIns": 7,
+      "standIns": 6,
       "standInIds": [
         "level.enemy",
         "level.enemy.form",
         "level.enemy.flash",
         "level.elite.going",
         "level.shot",
-        "level.weapon.trace",
-        "level.ring"
+        "level.weapon.trace"
       ]
     },
     "bodies": {
