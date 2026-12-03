@@ -17,15 +17,16 @@ The Builder's memory. Read it at the start of every task and after every compact
 - Working copy for his play: none (`AGENTS.md`, The live address; this line says only whether one is up, since when, and when it was taken down, and never its address)
 - Repo is private: no. The repo is public (MEASURED by Project Planner, Dec 2, 2026, and again by the Builder, Dec 2, 2026, 5:10 PM MT: `gh repo view` gives visibility PUBLIC and no homepage)
 - Addenda: `001-the-manager.md`, applied (Addenda applied, below)
-- Last status: the first status, Dec 2, 2026, 5:15 PM MT
+- Last status: the first status, Dec 2, 2026, 5:19 PM MT
 
 ## Latest pictures
 
-The first status, Dec 2, 2026, 5:15 PM MT. Ten files, gathered in `out/work/status/` on the build machine (copies of pictures the repo already holds, so they are not committed again):
+The first status, Dec 2, 2026, 5:19 PM MT. Eleven files, gathered in `out/work/status/` on the build machine (copies of pictures the repo already holds, so they are not committed again):
 
 - `Dusk Knight - Approved Pictures Contact Sheet 1 of 6 - 1800x1482.jpg`, `2 of 6 - 1800x2300.jpg`, `3 of 6 - 1800x1400.jpg`, `4 of 6 - 1800x2408.jpg`, `5 of 6 - 1800x1804.jpg`, `6 of 6 - 1800x2148.jpg` (from `references/approved/contact-sheet-1.jpg` to `-6.jpg`)
 - `Dusk Knight - Ground View Pair Flat and Tilted - 2502x3766.jpg`, `Dusk Knight - Ground View Flat - 1179x2556.png`, `Dusk Knight - Ground View Tilted - 1179x2556.png` (from `references/drafts/round-6/extra/ground/pair/`)
 - `Dusk Knight - Preview 01 - Ground View Flat Then Tilted - 590x1278.mp4` (8.8 s, made with `ffmpeg` from the two pictures at half size, each labelled; it proves that a status carries video)
+- `Dusk Knight - Sound Test First Batch - 28 Sounds.md` (made by script from `game-plan/sound/ORDER.tsv` and `game-plan/sound/cues.tsv`: the 28 calls of the first batch, each with its description, its seconds and its credits. MEASURED, computed: 54.2 seconds of sound, 64 billed seconds, 2,560 credits; 23 `must` and 5 `should`)
 
 The test scene's still: not made yet. The scene is being built by the scaffold agent; its still follows in the next status.
 
@@ -34,7 +35,7 @@ The test scene's still: not made yet. The scene is being built by the scaffold a
 Last tick of `npm run clock`.
 
 ```text
-Clock tick, Dec 2, 2026, 5:15 PM MT
+Clock tick, Dec 2, 2026, 5:19 PM MT
 Quality hours, game: 0.00 used, 18.00 left of 18
 Quality hours, film: 0.00 used, 18.00 left of 18
 Quality hours, both: 0.00 used of 36
@@ -43,9 +44,9 @@ Project score: not scored: no comparison sets
 Lowest unit: none named: no unit has a score
 Quality check: not reached
 Build team done: no
-Build phase: 0; build time by phase (measurement only): phase 0 0.28 h
-This tick added: 0.01 h of build time
-Last status: Dec 2, 2026, 5:15 PM MT (0 min ago; due between 20 and 90 min)
+Build phase: 0; build time by phase (measurement only): phase 0 0.35 h
+This tick added: 0.07 h of build time
+Last status: Dec 2, 2026, 5:19 PM MT (0 min ago; due between 20 and 90 min)
 ```
 
 ## Phases
@@ -251,7 +252,7 @@ Open when the kit was written. None holds the build.
 Asked in the first status (Dec 2, 2026), each once, none holding the build:
 
 - The number of the ElevenLabs test (proposed: 3,000 credits, for the first batch of 28 calls and 2,560 credits), and which ElevenLabs account makes the sound.
-- His music files: all 18 places have none.
+- His music files: none of the 13 places of the Music Plan has a file, and none of the six extras (`game-plan/SOUND.md`, section 7; MEASURED: `sound.musicFiles` in the config is empty and there is no `audio/` folder).
 - The ground view, flat or tilted: the pair was attached and the ground is built flat meanwhile (LR230). It is not asked a second time.
 - His Vercel access token, in the secure form of the chat, with the steps (HOUSE-RULES 22). Partner had its line at about 5:09 PM MT and ruled within minutes (Open items).
 
@@ -296,7 +297,8 @@ none
 - 0241c71a, Dec 2, 2026, 5:03 PM MT: pushed (the clock and the look log).
 - 2de6e728, Dec 2, 2026, 5:05 PM MT: pushed (`.gitignore`).
 - 992dbcb5 (the manager's addendum 001): fetched and merged, Dec 2, 2026, 5:11 PM MT.
-- The commit that holds this log: the records of the first status, pushed with it.
+- 8c633e70, Dec 2, 2026, 5:15 PM MT: pushed (the records of the first status, addendum 001 applied, Partner's ruling on the host).
+- The commit after it, Dec 2, 2026, 5:19 PM MT: the last tick before the first status and the list of the 28 test sounds named under Latest pictures.
 
 ## Session log
 
