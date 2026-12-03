@@ -5,26 +5,31 @@
 // again after the app's boot with a painter that hands every mark of the look `neutral` on with the asked
 // word on it, so a rally of a ride is painted as the family will be: the look is the proof, the hazard is
 // not that hazard.
-// The asking is the page's own address of this file (still.mjs writes it; no size of the game is typed here):
-//   ?word=<spark|aura|spot|bracket>   the word written on the item's `mark`
-//   &size=<L>                         the footprint's radius in its place (a spot's, a spark's own size)
-//   &box=<long>x<thick>&turn=<deg>    the footprint as a box of that size at the item's place, turned so
-//   &as=solid                         the look `solid` in the place of `neutral` (the tan)
-//   &t=<share>                        the share of the tell, in the place of the item's own
+// The asking is written on the page by still.mjs before this file is named (`window.marksWord`, a record of
+// words; no size of the game is typed here):
+//   word: <spark|aura|spot|bracket>   the word written on the item's `mark`
+//   size: <L>                         the footprint's radius in its place (a spot's, a spark's own size)
+//   box: <long>x<thick>, turn: <deg>  the footprint as a box of that size at the item's place, turned so
+//   as: solid                         the look `solid` in the place of `neutral` (the tan)
+//   t: <share>                        the share of the tell, in the place of the item's own
+//   shift: <dx>x<dy>                  the mark that far (L) from the item's place: off the body that hides it
 import type { WorldItem, WorldPainter } from '../../../contracts/world';
 import { ANY, register } from '../../index';
 import { NEUTRAL_LOOK, SOLID_LOOK, warning } from '../paint';
 import { afterBoot } from './after-boot';
 
-const asked = new URL(import.meta.url).searchParams;
-const word = asked.get('word') ?? '';
-const size = asked.has('size') ? Number(asked.get('size')) : null;
-const box = asked.has('box') ? (asked.get('box') ?? '').split('x').map(Number) : null;
-const turn = (Number(asked.get('turn') ?? 0) * Math.PI) / 180;
-const solid = asked.get('as') === 'solid';
-const share = asked.has('t') ? Number(asked.get('t')) : null;
+const asked: Record<string, string> = (window as unknown as { marksWord?: Record<string, string> }).marksWord ?? {};
+const word = asked['word'] ?? '';
+const size = asked['size'] !== undefined ? Number(asked['size']) : null;
+const box = asked['box'] !== undefined ? asked['box'].split('x').map(Number) : null;
+const turn = (Number(asked['turn'] ?? 0) * Math.PI) / 180;
+const solid = asked['as'] === 'solid';
+const share = asked['t'] !== undefined ? Number(asked['t']) : null;
+const shift = asked['shift'] !== undefined ? asked['shift'].split('x').map(Number) : null;
 
-function worded(it: WorldItem): WorldItem {
+function worded(from: WorldItem): WorldItem {
+  const [dx, dy] = (shift ?? [0, 0]) as [number, number];
+  const it = { ...from, x: from.x + dx, y: from.y + dy, x2: from.x2 + dx, y2: from.y2 + dy } as WorldItem;
   let to: WorldItem = { ...it, mark: word, look: solid ? SOLID_LOOK : it.look } as WorldItem;
   if (share !== null) to = { ...to, t: share } as WorldItem;
   if (size !== null) to = { ...to, size } as WorldItem;

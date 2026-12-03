@@ -15,7 +15,8 @@
 //   --swept        install-swept.ts: the game's own page, every lane painted as the footprint `boltLine`.
 //   --word <w>     install-word.ts: the game's own page, every mark of the look `neutral` painted as the
 //                  neutral family <w> (spark, aura, spot, bracket), with [--size <L>] its radius, [--box
-//                  <long>x<thick>] [--turn <deg>] a box in its place, [--as solid] the tan, [--t <share>].
+//                  <long>x<thick>] [--turn <deg>] a box in its place, [--as solid] the tan, [--t <share>],
+//                  [--shift <dx>x<dy>] the mark that far (L) from its place.
 // A pack is held back by answering its pack.json with no JSON: the loader of src/world/sheets/load.ts takes
 // that as "no pack lies there", the door answers false and the scene draws its stand-ins; no file is asked
 // for that is not there, so the page logs nothing. The packs are the list of src/world/sheets/packs.json.
@@ -49,15 +50,15 @@ const planLook = a['plan-look'] !== undefined;
 const crimson = a['crimson-edge'] !== undefined;
 const swept = a.swept !== undefined;
 const word = typeof a.word === 'string' ? a.word : null;
-/** What --word asks of install-word.ts, as that file's own address says it. */
-const wordAsk = word === null ? '' : ['word', 'size', 'box', 'turn', 'as', 't'].filter((k) => typeof a[k] === 'string' || typeof a[k] === 'number').map((k) => `${k}=${encodeURIComponent(String(a[k]))}`).join('&');
+/** What --word asks of install-word.ts: the words of the command line, written on the page before that file. */
+const wordAsk = word === null ? {} : Object.fromEntries(['word', 'size', 'box', 'turn', 'as', 't', 'shift'].filter((k) => typeof a[k] === 'string').map((k) => [k, String(a[k])]));
 const DEV = '/src/world/marks/dev';
 /** The module put before the app's, or none. */
-const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : word !== null ? `${DEV}/install-word.ts?${wordAsk}` : null;
+const put = standIns ? `${DEV}/install-standins.ts` : bare ? `${DEV}/install-bare.ts` : planLook ? `${DEV}/install-plan.ts` : crimson ? `${DEV}/install-crimson.ts` : swept ? `${DEV}/install-swept.ts` : word !== null ? `${DEV}/install-word.ts` : null;
 /** The packs are held back where the ground is to be the stand-in: no word, and --stand-ins. */
 const held = !(painted || bare || planLook || crimson || swept || word !== null);
 const PACKS = JSON.parse(readFileSync(at('src/world/sheets/packs.json'), 'utf8')).packs;
-const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : word !== null ? `-${wordAsk.replace(/[^a-z0-9.]+/gi, '-')}` : painted ? '-painted' : '';
+const look = standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : crimson ? '-crimson' : swept ? '-swept' : word !== null ? `-${Object.entries(wordAsk).map(([k, v]) => `${k}-${v}`).join('-')}` : painted ? '-painted' : '';
 
 const rules = await openRules();
 let code = 1;
@@ -90,7 +91,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => (put === null ? html : html.replace('<script type="module" src="/src/app/main.ts">',
-          `<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
+          `${word === null ? '' : `<script>window.marksWord = ${JSON.stringify(wordAsk)};</script>\n    `}<script type="module" src="${put}"></script>\n    <script type="module" src="/src/app/main.ts">`)),
       },
     }],
   });
