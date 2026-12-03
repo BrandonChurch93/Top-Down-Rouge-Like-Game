@@ -7,7 +7,7 @@
 //
 // A signature keeps its state under its own key of fight.own, plain data, and reads its numbers by name.
 // No number of the game is typed here.
-import type { BossFight, Ctx, Enemy, Hazard, State } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Hazard, State } from '../contract/index';
 import type { Signature } from './role';
 
 /** What the frame tells a signature of the moment it asks at. */
@@ -16,6 +16,8 @@ export interface BreakerNow {
   attack: string;
   /** The seconds every tell of this loop is longer by: the first loop's extension (l.146), or nothing. */
   extraTellS: number;
+  /** The damage of a class at this level before armour, as a hazard carries it (the contract's Hazard.raw). */
+  raw(cls: DamageClass): number;
 }
 
 /** The moments at which the frame asks a Breaker's signature. */
@@ -27,10 +29,15 @@ export interface BreakerSeams {
   /** The mark of a kit attack is laid: its tell begins on this tick (for a Twin Charge: each run's own). */
   locked?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, mark: Hazard): void;
   /**
-   * The strike of a kit attack is over and its recovery begins on this tick (not where a Wall Stun takes
-   * the recovery's place, and not between the two runs of a Twin Charge).
+   * The strike of a kit attack is over on this tick, and what follows it begins: its recovery, or the Wall
+   * Stun that takes the recovery's place (not between the two runs of a Twin Charge).
    */
-  struck?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow): void;
+  struck?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, now: BreakerNow, into: 'recovery' | 'wallStun'): void;
+  /**
+   * Every tick of the fight from the end of the entry on, before the frame moves the body, a Freeze or
+   * none: what a signature laid on the floor keeps its own time.
+   */
+  tick?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /**
    * Asked on every tick of an attack's recovery, open or not, before anything else of that tick. An answer
    * makes that recovery so many seconds long in all, counted from its first tick, and an open one stays

@@ -1568,7 +1568,11 @@ function openBy(state: State, ctx: Ctx, fight: BossFight, sign: BreakerSignature
 
 /** What the frame tells a signature of the moment it asks at (breaker.ts, BreakerNow). */
 function nowOf(state: State, ctx: Ctx, own: BossOwn): BreakerNow {
-  return { attack: own.attack, extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0 };
+  return {
+    attack: own.attack,
+    extraTellS: own.loop === 0 && !own.rose ? kitFor(state, ctx).firstLoopExtraTellS : 0,
+    raw: (cls) => rawOf(state, ctx, cls),
+  };
 }
 
 /**
@@ -1633,6 +1637,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
         own.phase = 'wallStun';
         own.until = tick + ctx.ticks(kit.breaker.wallStunS);
         setOpen(state, ctx, fight, true, own.until);
+        if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'wallStun');
         return;
       }
       // The first run of a Twin Charge stopped short of the wall: the second lane appears at once (l.292).
@@ -1641,7 +1646,7 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       own.phase = 'recovery';
       own.until = tick + ctx.ticks(card.recoveryS);
       if (card.openRecovery) setOpen(state, ctx, fight, true, own.until);
-      if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own));
+      if (own.kind === 'breaker') signOf(state)?.seams.struck?.(state, ctx, fight, boss, nowOf(state, ctx, own), 'recovery');
       return;
     }
     case 'recovery':
@@ -1714,6 +1719,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   }
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
+  if (own.kind === 'breaker' && own.phase !== 'entry') signOf(state)?.seams.tick?.(state, ctx, fight, boss);
 
   // A Freeze holds a walk, a rest or a recovery (LR67): nothing of the boss moves on this tick.
   if (frozen(state, fight, boss)) {
