@@ -14,7 +14,11 @@ export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
 
-export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean }
+/**
+ * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
+ * above its top): the ring of the focus passes under them, so no word stands on the ring.
+ */
+export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean; over: Item[] }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
 export interface Scroll { name: string; rect: Rect; over: number; at: number }
@@ -225,9 +229,16 @@ export function clearLines(el: LayoutElement, siblings: readonly LayoutElement[]
   return clear;
 }
 
+/** A part reaches a pixel or more out of the box it belongs to, and lies on it. */
+function crosses(part: Rect, box: Rect): boolean {
+  const out = part.x <= box.x - 1 || part.y <= box.y - 1 || part.x + part.width >= box.x + box.width + 1 || part.y + part.height >= box.y + box.height + 1;
+  const on = part.x < box.x + box.width && part.x + part.width > box.x && part.y < box.y + box.height && part.y + part.height > box.y;
+  return out && on;
+}
+
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; over: Item[] }[] = [];
   const scrolls: Scroll[] = [];
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
@@ -253,6 +264,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
     // A control a binder turned off shows dim (half, as the kit's own disabled states are drawn here).
     const a = alpha * (el.opacity ?? 1) / (el.off === true ? 2 : 1);
+    let mine: (typeof found)[number] | null = null;
 
     if (el.dim !== undefined && el.dim !== false) {
       const key = el.dim === true ? 'dim_layer' : `dim_layer_${el.dim}`;
@@ -311,12 +323,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
         if (el.name.startsWith('card ')) cards += 1;
-        found.push({ el, id, drawn: rect, covered: false });
+        found.push({ el, id, drawn: rect, covered: false, over: [] });
+        mine = found[found.length - 1]!;
       }
     }
     const from = items.length;
     const foundFrom = found.length;
     for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+    // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
+    if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
       let bottom = rect.y + rect.height;
       for (let i = from; i < items.length; i++) bottom = Math.max(bottom, items[i]!.rect.y + items[i]!.rect.height);
@@ -337,6 +352,6 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
-  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]! }));
+  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over }));
   return { items, controls, scrolls };
 }

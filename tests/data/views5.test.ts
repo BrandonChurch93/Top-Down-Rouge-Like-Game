@@ -118,3 +118,23 @@ describe('the two sizes of a number in the field', () => {
     expect(() => fieldNumberUnit('a_wider_window' as FieldNumberFamily)).toThrow();
   });
 });
+
+describe('the guard of the Heavy Shieldbearer', () => {
+  const arcs = (Object.keys(views.prose) as ProseValueName[]).filter((n) => n.endsWith('_GuardArc_deg'));
+  it('gives each arc as one number of degrees, the number of its words, beside the plan\'s name in code marks', () => {
+    expect(arcs.length).toBeGreaterThan(1);
+    for (const n of arcs) {
+      expect(views.prose[n].unit, n).toBe('degree');
+      expect(views.prose[n].raw).toContain('`GuardArc`');
+      expect((views.prose[n].raw.match(/\d+(?:\.\d+)?/g) ?? []).map(Number), n).toEqual([proseNumber(n)]);
+      expect(proseNumber(n)).toBeGreaterThan(0);
+      expect(proseNumber(n)).toBeLessThan(360);
+    }
+  });
+  it('gives the multiplier under the plan\'s own name, a share under one, from the line of the body\'s arc', () => {
+    const prov = (viewsProvenance as unknown as { prose: { values: Record<string, { file: string; line: number }> } }).prose.values;
+    expect(proseNumber('GuardMultiplier')).toBeGreaterThan(0);
+    expect(proseNumber('GuardMultiplier')).toBeLessThan(1);
+    expect(arcs.filter((n) => prov[n]!.file === prov.GuardMultiplier!.file && prov[n]!.line === prov.GuardMultiplier!.line).length).toBe(1);
+  });
+});

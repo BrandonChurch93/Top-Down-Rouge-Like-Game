@@ -24,7 +24,7 @@ function commit() {
   }
 }
 
-/** Which main this tree holds and the last commit of each module of the rules, read from git: '' when git does not say. */
+/** PICK (no line of the plan): the table's head line is read from git. Which main this tree holds and the last commit of each module of the rules: '' when git does not say. */
 function rulesOf(names) {
   const git = (...words) => execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
   try {
@@ -68,7 +68,7 @@ try {
   const words = process.argv.slice(2);
   const record = words[0] === '--record' && words.length === 2 ? words[1] : null;
   const args = record === null ? bots.parseArgs(words) : null;
-  // The folder of this level's rides is emptied first: the gate plays again every replay it finds there (M5),
+  // PICK (the gate's ruling does not say): the folder of this level's rides is emptied first: the gate plays again every replay it finds there (M5),
   // and a file of an earlier run, of other rules, would be read as one of this run.
   if (record === null) fs.rmSync(path.join(ROOT, bots.REPLAY_FOLDER, args.level), { recursive: true, force: true });
   const began = process.hrtime.bigint();
@@ -119,7 +119,7 @@ try {
       } else if (diff) {
         pass = false;
         said += `; the table differs from ${table} at line ${diff.line}, commits apart: made "${diff.made.slice(0, 200)}" against committed "${diff.committed.slice(0, 200)}"`;
-      } else said += `; the table equals ${table}, commits apart`;
+      } else said += `; the table equals ${table}, commits apart${bots.elitesApart(result.text, committed) ? ' and the section of the elites apart, which the committed table was made before' : ''}`;
     } else said += `; the table was not compared (no --check)`;
     last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; record: ${recordFile}\n`;
     if (!pass) code = 1;
