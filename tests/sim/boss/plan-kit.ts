@@ -1,8 +1,9 @@
-// The stand-in for a value that src/data/ does not hold: the two entry times of LR108 (a boss's and a
-// giant's), granted as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is
-// matched on its own line of game-plan/, the way tools/plan-values.mjs does, and written to
-// src/sim/boss/kit-from-plan.json with its file and line. The kit cards' own numbers, which this file read
-// at first, come from the data's views now (kitCardNumber, kitCardDurationS, proseNumber).
+// The stand-in for a value that src/data/ does not hold: the step by which the Quake's gap turns (card B3's
+// Tell) and the helper cap of card G1, with the check outputs of the Quake's line that the tests read. Granted
+// as a stand-in by the lead Dec 2, 2026, 6:28 PM MT. Nothing is typed here: each value is matched on its own
+// line of game-plan/, the way tools/plan-values.mjs does, and written to src/sim/boss/kit-from-plan.json with
+// its file and line. The kit cards' other numbers and the entry times of LR108, which this file read at
+// first, come from the data's views now (kitCardNumber, kitCardDurationS, proseNumber).
 //
 // tests/sim/boss/kit-from-plan.test.ts fails when the committed file differs from the plan.
 // To make the file again:  BOSS_KIT_WRITE=1 npx vitest run tests/sim/boss/kit-from-plan.test.ts
@@ -62,16 +63,27 @@ export function readKitFromPlan(): KitFromPlan {
     });
   };
 
-  // LR108: the length of the entry of a boss and of a giant.
-  const rulings = 'game-plan/LEAD-RULINGS.md';
-  const r = fileLines(rulings);
-  take(whole(rulings, r), `^\\| LR108 \\|.* so a boss's four keys take ${NUM} s and a giant's three take ${NUM} s`, [
-    ['boss.entry_s', 's'],
-    ['giant.entry_s', 's'],
+  // Card B3, the Tell: the step by which the Quake's gap turns toward the rider (LR29).
+  const bosses = 'game-plan/ENEMIES-bosses.md';
+  take(whole(bosses, fileLines(bosses)), `the gap turns toward the rider in ${NUM} degree steps until it is in reach`, [
+    ['breaker.quake.gap_turn_step_deg', 'deg'],
+  ]);
+  // Card G1, the When: the cap of the helpers a Giant Swarmer calls (the manager's ruling of Dec 2, 7:29 PM MT).
+  take(whole(bosses, fileLines(bosses)), `^- When: any range; once per loop\\. Helpers: calls up to ${NUM} of its own regular kind \\(cap ${NUM}\\)`, [
+    ['giant.warcry.helper_calls', 'bodies'],
+    ['giant.warcry.helper_cap', 'bodies'],
+  ]);
+  // The same line's own check outputs, read by the tests only: where the gap counts from, and the reach.
+  take(whole(bosses, fileLines(bosses)), `The gap counts as the way out from ${NUM} L from the Ogre's centre`, [
+    ['breaker.quake.gap_from_L', 'L'],
+  ]);
+  take(whole(bosses, fileLines(bosses)), `out of reach \\(${NUM} L in ${NUM} s for this`, [
+    ['breaker.quake.reach_L', 'L'],
+    ['breaker.quake.reach_s', 's'],
   ]);
 
   return {
-    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.',
+    note: 'Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ names the turn step of the Quake gap and the helper cap of card G1.',
     values,
   };
 }

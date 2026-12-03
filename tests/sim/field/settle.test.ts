@@ -2,13 +2,15 @@
 // the run banks 75), and a full clear banks every quarter, the clear bonus and the first-clear bonus on top
 // of the collected gold. Every expected number is read from the plan's kept cases
 // (src/data/plan-tables/GAME-PLAN-exact-rules.json) and from the settings; none is typed.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { ticksOf } from '../../../src/sim/contract/index';
+import { stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, InputEvent } from '../../../src/sim/contract/index';
-import { LINE, field, receiptOf } from '../../../src/sim/field/index';
+import { LINE, field, landGoldFactor, receiptOf } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
-import { body, exactCase, hazard } from '../rider/helpers';
+import { ROOT, body, exactCase, hazard } from '../rider/helpers';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
 
@@ -198,27 +200,31 @@ describe('a full clear', () => {
     f.state.field.chests.push({ id: 0, pos: { x: f.state.view.w, y: 0 }, source: 'elite', baseGold: base, opened: false, touched: false });
     f.state.field.chests.push({ id: 1, pos: { x: 0, y: f.state.view.w }, source: 'elite', baseGold: base, opened: true, touched: true });
     f.state.clock.tick = 1;
+    const paid = base * landGoldFactor(f.state, f.ctx) * f.state.build.derived.goldMult;
     field.beginClear(f.state, f.ctx);
-    expect(f.state.gold.chestGoldAtEnd).toBe(base);
-    expect(f.state.gold.collected).toBe(base);
-    expect(f.state.gold.lines[LINE.chestAtEnd]).toBe(base);
+    expect(f.state.gold.chestGoldAtEnd).toBe(paid);
+    expect(f.state.gold.collected).toBe(paid);
+    expect(f.state.gold.lines[LINE.chestAtEnd]).toBe(paid);
     field.beginClear(f.state, f.ctx);
-    expect(f.state.gold.collected).toBe(base);
+    expect(f.state.gold.collected).toBe(paid);
   });
 
-  it('a chests module that credits the gold itself is not paid a second time', () => {
-    const base = settingNumber('pouch');
-    const f = fieldFixture({}, {
-      chests: {
-        init() {}, open() {}, overlayInput() {},
-        drop: () => { throw new Error('not used'); },
-        payUnopened(state, ctx) { ctx.modules.field.addGold(state, ctx, base, 'chest_gold'); return base; },
-      },
-    });
+  it('the unopened chests\' sum is raw: the field credits it through the land and Gold gain multipliers, once (revision 1, 16)', () => {
+    // The plan's gold fixture names a land and a rank of the gold upgrade and the credit they give.
+    const line = readFileSync(join(ROOT, 'game-plan', 'model', 'check_build_output.txt'), 'utf8').split('\n').find((l) => l.includes('Gold fixture'))!;
+    const m = /land (\d+) with rank (\d+) gold upgrade gives ([\d.]+)x credit/.exec(line)!;
+    const [land, rank, times] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    const raw = settingNumber('pouch');
+    // A chests module of the revision: it gives the raw sum and credits nothing itself.
+    const f = fieldFixture({}, { chests: { ...stubModules().chests, payUnopened: () => raw } });
+    f.state.meta.level = { land, level: f.state.meta.level.level };
+    f.state.build.derived.goldMult = 1 + rank * settingNumber('up_gold');
     f.state.clock.tick = 1;
     field.beginClear(f.state, f.ctx);
-    expect(f.state.gold.collected).toBe(base);
-    expect(f.state.gold.chestGoldAtEnd).toBe(base);
+    expect(f.state.gold.collected).toBeCloseTo(raw * times, 9);
+    expect(f.state.gold.collected).toBe(raw * landGoldFactor(f.state, f.ctx) * f.state.build.derived.goldMult);
+    expect(f.state.gold.chestGoldAtEnd).toBe(f.state.gold.collected);
+    expect(f.state.gold.lines).toEqual({ [LINE.chestAtEnd]: f.state.gold.collected });
   });
 });
 
