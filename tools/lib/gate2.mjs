@@ -228,6 +228,12 @@ export function partsOf(register) {
  * are counted and shown and fail nothing, but for a state the check's record lists as none of the kit's
  * (`badState`); a list `allowed`, where one is given, is held as before; no register and no check command
  * reads NOT BUILT.
+ * The register's own rules are read as it keeps them (pipeline/parts.mjs, the three rules at its head, STATED):
+ * a part is its kind and its id, so an id that stands in two kinds stands once in each; and a line marked
+ * `gone: true` is the line of a part the sources no longer name, kept because nothing is removed from the
+ * register (kit/05-ARCHITECTURE.md l.106): it is counted apart, is no part of the count beside the data's, and
+ * fails nothing. The first whole gate on main (Dec 3, 2026, 2:57 AM MT) read both wrongly, and its M2 was red
+ * on the gate's reading alone.
  * @param {{ built: boolean, command: { shown: string, code: number | null } | null, path: string, register: any, recordPath: string, record: any, allowed?: string[] | null }} m
  */
 export function readM2(m) {
@@ -241,8 +247,9 @@ export function readM2(m) {
   const allowed = Array.isArray(m.allowed) ? m.allowed : null;
   const byKind = new Map();
   const byState = new Map();
-  const ids = new Set();
+  const keys = new Set();
   let twice = 0;
+  let gone = 0;
   const lacking = [];
   const otherState = [];
   for (const p of parts) {
@@ -251,15 +258,20 @@ export function readM2(m) {
     const names = typeof p?.file === 'string' && p.file !== '';
     if (!p || !('hash' in p) || (names ? typeof p.hash !== 'string' || p.hash === '' : p.hash !== null && typeof p.hash !== 'string')) lacks.push('hash');
     if (lacks.length) { lacking.push(`${p?.id ?? 'a part with no id'} (${lacks.join(', ')})`); continue; }
-    if (ids.has(p.id)) twice++;
-    ids.add(p.id);
+    // A part is its kind and its id: the weapon `greatsword` and the weapon effect `greatsword` are two parts.
+    const key = `${p.kind}:${p.id}`;
+    if (keys.has(key)) twice++;
+    keys.add(key);
+    // A line marked gone is kept by the register's rule and is no part of today: counted apart.
+    if (p.gone === true) { gone++; continue; }
     byKind.set(p.kind, (byKind.get(p.kind) ?? 0) + 1);
     byState.set(p.state, (byState.get(p.state) ?? 0) + 1);
     if (allowed && !allowed.includes(p.state)) otherState.push(`${p.id} (${p.state})`);
   }
   if (parts.length === 0) faults.push('the register holds no part');
   if (lacking.length) faults.push(`${plural(lacking.length, 'part')} without one of id, kind, unit, state, hash: ${list(lacking, 4)}`);
-  if (twice) faults.push(`${plural(twice, 'id')} stand twice`);
+  const live = parts.length - gone - lacking.length;
+  if (twice) faults.push(`${plural(twice, 'part')} stand twice (a part is its kind and its id)`);
   if (allowed && otherState.length) faults.push(`${plural(otherState.length, 'part')} not ${allowed.join(' or ')}: ${list(otherState, 4)}`);
   const data = m.record?.data;
   let beside = 'the data\'s count is not said';
@@ -270,15 +282,18 @@ export function readM2(m) {
     const kinds = [...new Set([...byKind.keys(), ...Object.keys(data.byKind)])].sort();
     const differ = kinds.filter((k) => (byKind.get(k) ?? 0) !== (data.byKind[k] ?? 0));
     beside = `the data's ${data.total} (by kind, register beside data: ${kinds.map((k) => `${k} ${byKind.get(k) ?? 0}/${data.byKind[k] ?? 0}`).join(', ')})`;
-    if (data.total !== parts.length) faults.push(`the register's count ${parts.length} is not the data's ${data.total}`);
+    if (data.total !== live) faults.push(`the register's count ${live} is not the data's ${data.total}`);
     if (differ.length) faults.push(`the counts differ in ${plural(differ.length, 'kind')}: ${list(differ)}`);
-    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', gone: 'removed from the register (nothing is removed from it: kit/05-ARCHITECTURE.md l.106)', badState: 'with a state that is none of the three' };
+    const lists = { missing: 'named by the data and missing in the register', extra: 'in the register and not named by the data', badState: 'with a state that is none of the three' };
     for (const key of Object.keys(lists)) {
       const v = m.record[key];
       if (Array.isArray(v) && v.length) faults.push(`${v.length} ${lists[key]}: ${list(v.map(String), 4)}`);
     }
+    // The check's record lists the lines marked gone: the two counts are one count.
+    if (Array.isArray(m.record.gone) && m.record.gone.length !== gone) faults.push(`the record lists ${plural(m.record.gone.length, 'line')} marked gone and the register marks ${gone}`);
   }
-  const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(parts.length, 'part')} beside ${beside}` +
+  const kept = gone ? `, and ${plural(gone, 'line')} kept of parts the data no longer names (marked gone, counted apart)` : '';
+  const text = `${m.command ? `${m.command.shown} exit code ${m.command.code ?? 'none'}; ` : ''}${m.path}: ${plural(live, 'part')}${kept} beside ${beside}` +
     `; states: ${[...byState].sort().map(([k, n]) => `${k} ${n}`).join(', ') || 'none'}${allowed ? (otherState.length ? ` (${otherState.length} not ${allowed.join(' or ')})` : ` (every part ${allowed.join(' or ')})`) : ''}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${list(faults, 8)}` : '; equal'}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };

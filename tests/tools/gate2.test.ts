@@ -84,10 +84,27 @@ describe('M2, the parts register against the data', () => {
     expect(builtOne.state).toBe('PASS');
     expect(builtOne.text).toContain('states: built 1, stand-in 2; equal');
     expect(g.readM2({ ...base, allowed: null, record: { ...record, badState: ['c'] } }).state).toBe('FAIL');
-    expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('a', 'enemy'), part('c', 'weapon')] } }).text).toContain('1 id stand twice');
+    expect(g.readM2({ ...base, register: { parts: [part('a', 'enemy'), part('a', 'enemy'), part('c', 'weapon')] } }).text).toContain('1 part stand twice');
     expect(g.readM2({ ...base, command: { shown: 'x', code: 1 } }).state).toBe('FAIL');
     expect(g.readM2({ ...base, record: null }).text).toContain('there is no record');
     expect(g.readM2({ ...base, register: null }).state).toBe('FAIL');
+  });
+  it('reads a part as its kind and its id, and a line marked gone as kept and counted apart', () => {
+    // The register's own rules (pipeline/parts.mjs): one id may stand in two kinds; nothing is removed, a line is marked gone.
+    const two = { parts: [part('a', 'enemy'), part('a', 'weapon'), part('b', 'enemy')] };
+    expect(g.readM2({ ...base, register: two }).state).toBe('PASS');
+    const kept = { parts: [...register.parts, { ...part('S001', 'music_line'), gone: true }, { ...part('S002', 'music_line'), gone: true }] };
+    const said = { ...record, gone: ['music_line:S001', 'music_line:S002'] };
+    const r = g.readM2({ ...base, register: kept, record: said });
+    expect(r.state).toBe('PASS');
+    expect(r.text).toContain('3 parts, and 2 lines kept of parts the data no longer names');
+    expect(r.text).not.toContain('music_line');
+    // A gone line hides nothing: a part the data names and the live register lacks still fails, and so does a count that is not the record's.
+    const hidden = { parts: [part('a', 'enemy'), { ...part('b', 'enemy'), gone: true }, part('c', 'weapon')] };
+    expect(g.readM2({ ...base, register: hidden, record: { ...record, gone: ['enemy:b'], missing: ['enemy:b'] } }).text).toMatch(/count 2 is not the data's 3.*differ in 1 kind: enemy.*1 named by the data and missing/);
+    expect(g.readM2({ ...base, register: kept, record }).text).toContain('the record lists 0 lines marked gone and the register marks 2');
+    // A gone line that stands beside a live line of its kind and id is the part twice.
+    expect(g.readM2({ ...base, register: { parts: [...register.parts, { ...part('a', 'enemy'), gone: true }] }, record: { ...record, gone: ['enemy:a'] } }).text).toContain('1 part stand twice');
   });
   it('asks a hash of a part that names a file, and the field of every part', () => {
     const named = { ...part('a', 'enemy'), file: 'art/a.webp' };
