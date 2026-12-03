@@ -49,11 +49,13 @@
 //   a newer holder's.
 // - At the hiding (rule 1; `leave`) the ride's record is written in the task that asked, ahead of this
 //   file's queue, on the token alone: the ride alone, never the account's record and never a removal.
-// - NOT STOPPED (told to the lead Dec 3, 2026, 12:5x PM MT, for the manager): the token's own write at a
+// - NOT STOPPED (told to the lead Dec 3, 2026, 12:55 PM MT, for the manager): the token's own write at a
 //   taking can wait and stands under the guard of `holds`, and under that guard's one hole: a page that
 //   falls silent in the middle of its own taking, after the browser's answer and before that one write,
 //   while another page takes the claim, wakes and writes its token over the newer holder's. The store then
 //   names the page that woke. The account's record keeps its one name under the same guard (rule 10).
+//   Both are shown by test, each in a test named NOT STOPPED (tests/app/save/hiding.test.ts), the account's
+//   with its measure: what a launch shows after none, one, or more account writes of the newer page.
 import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, previewOf, readAccount } from './account';
 import type { TabLine, WriterClaim } from './claim';
