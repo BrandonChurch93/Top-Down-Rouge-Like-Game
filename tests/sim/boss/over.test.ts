@@ -183,10 +183,25 @@ describe('the way-out check with the knight over the boss\'s body (addendum 008,
     expect(restsWhileHeld(f, p)).toBeGreaterThanOrEqual(2);
   });
 
-  it('with a rider\'s module that has no shoveWay (the contract before CONTRACT 3) the check runs from his own place, the body a block: no attack is told and the boss rests (addendum 007, rule 1, to the letter)', () => {
+  it('with a rider\'s module that has no shoveWay (the contract before CONTRACT 3) no way out of the body is known: at the wall and on open ground alike no attack is told and the boss rests; the check never runs from a place over the body, where its slide would count him clear in one step (rule 3; the lords\' finding of Dec 3, 2026)', () => {
+    // At the wall, the body between him and the ring.
     const f = bossFixture();
     const p = pin(f, 0);
     shoveWayIs(f, undefined);
     expect(restsWhileHeld(f, p)).toBeGreaterThanOrEqual(2);
+    // On open ground: the Ogre at the ring's middle, he half the two bodies' reach from it, each way round.
+    for (let k = 0; k < 8; k++) {
+      const g = bossFixture();
+      const q = pin(g, k);
+      const far = (q.b.radius + q.body) / 2;
+      const open: Pin = { ...q, ogre: { x: q.ring.x, y: q.ring.y }, pinned: { x: q.ring.x + Math.cos(q.a) * far, y: q.ring.y + Math.sin(q.a) * far } };
+      shoveWayIs(g, undefined);
+      expect(restsWhileHeld(g, open), `place ${k}`).toBeGreaterThanOrEqual(2);
+      // The same place with the rider's own way out of the body: an attack is told.
+      const h = bossFixture();
+      held(h, { ...open, b: pin(h, k).b });
+      expect(own(h).phase, `place ${k}`).toBe('tell');
+      expect(own(h).way!.clear!.ticks, `place ${k}`).toBe(Math.ceil((q.b.radius + q.body - far) / q.stride));
+    }
   });
 });
