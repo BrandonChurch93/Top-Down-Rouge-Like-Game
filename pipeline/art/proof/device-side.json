@@ -15,9 +15,9 @@
   },
   "heldTo": 2048,
   "noDoor": {
-    "parts": 292,
-    "pool": 292,
-    "dynamicShapes": 0,
+    "parts": 295,
+    "pool": 295,
+    "dynamicShapes": 1,
     "pictures": 0,
     "standIns": 32,
     "standInIds": [
@@ -62,20 +62,19 @@
     "ready": true,
     "stood": false,
     "faults": [
-      "la1: The pack la1 was not loaded: its sheet la1-0.webp is 4096 by 4036 px, and this device draws no picture over 2048 px a side (WebGL MAX_TEXTURE_SIZE)."
+      "la1: The pack la1 was not loaded: its sheet la1-0.webp is 4096 by 4064 px, and this device draws no picture over 2048 px a side (WebGL MAX_TEXTURE_SIZE)."
     ],
     "ground": false,
     "counts": {
-      "parts": 271,
-      "pool": 292,
-      "dynamicShapes": 0,
+      "parts": 274,
+      "pool": 295,
+      "dynamicShapes": 1,
       "pictures": 11,
-      "standIns": 26,
+      "standIns": 25,
       "standInIds": [
         "level.ground",
         "level.enemy",
         "level.enemy.form",
-        "level.enemy.health",
         "level.enemy.flash",
         "level.elite.going",
         "level.shot",
@@ -128,15 +127,14 @@
     "faults": [],
     "ground": true,
     "counts": {
-      "parts": 184,
-      "pool": 292,
-      "dynamicShapes": 0,
-      "pictures": 171,
-      "standIns": 17,
+      "parts": 239,
+      "pool": 295,
+      "dynamicShapes": 1,
+      "pictures": 237,
+      "standIns": 16,
       "standInIds": [
         "level.enemy",
         "level.enemy.form",
-        "level.enemy.health",
         "level.enemy.flash",
         "level.elite.going",
         "level.shot",
@@ -173,8 +171,8 @@
   },
   "file": {
     "file": "pipeline/art/proof/Dusk Knight - the level through the door on a device held to 2048 px, la1 refused, seed 20261202 tick 1800 - 1920x1080.png",
-    "bytes": 126448,
-    "sha256": "f1ca0c0be93f2d90567c5bf82df88bc719e960d4d6b327d29c1d100df678fd36"
+    "bytes": 127386,
+    "sha256": "23cfaaa38bd4a4df957a3bde3c6fa17cf25a45dcbdc928d5659173030bfb1080"
   },
   "outside": 0,
   "errors": []

@@ -117,9 +117,10 @@ const sheetsLevel = {
     return entered(packOf(level));
   },
   /** The shared pack let go too (the door keeps it for the page's life): after it nothing painted is left. */
-  // the door never lets the shared pack go; this page does, for the proof, and takes with it the one row that
-  // was named on the pack's frames without hanging on the pack (the field's numbers, `installField`)
-  leaveShared(): boolean { leave(SHARED); unregister('number', ANY, ANY); return entered(SHARED); },
+  // the door never lets the shared pack go; this page does, for the proof, and takes with it the two rows that
+  // were named on the pack's frames without hanging on the pack (the field's numbers and, since MARKS 5, the
+  // health mark: `installField` of src/world/marks/index.ts)
+  leaveShared(): boolean { leave(SHARED); unregister('number', ANY, ANY); unregister('health', ANY, ANY); return entered(SHARED); },
   leave: (pack: string = PACK) => leave(pack),
   entered: (pack: string = PACK) => entered(pack),
   /** The painted bodies named, and how many bodies of the run each look has now, with whether a painter answers for it. */

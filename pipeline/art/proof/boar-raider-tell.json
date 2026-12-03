@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "a scratch, never pushed: WORLD 4 89758ca9 + trial/t28 001e0d06 + ENEMIES ACT 300ef162 + SCENE 18 15d20b30 + the giants' cure 8e1393a2 (its two lines)",
-  "head": "efcb15bb627acb07da86101cc16861e35d28923e",
+  "tree": "53294ac8e68b057bafd6b95723a244bc24bc4cd8",
+  "head": "53294ac8e68b057bafd6b95723a244bc24bc4cd8",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -28,18 +28,20 @@
     "ground": "LA1"
   },
   "counts": {
-    "parts": 171,
-    "pool": 179,
-    "dynamicShapes": 0,
-    "pictures": 111,
-    "standIns": 17,
+    "parts": 228,
+    "pool": 228,
+    "dynamicShapes": 2,
+    "pictures": 173,
+    "standIns": 19,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
-      "level.enemy.health",
       "level.enemy.flash",
       "level.elite.going",
       "level.shot",
+      "level.solid.small",
+      "level.solid.medium",
+      "level.solid.long",
       "level.weapon.trace",
       "level.weapon.spark",
       "level.guard.spark",
@@ -100,8 +102,8 @@
     ]
   },
   "file": "pipeline/art/proof/Dusk Knight - Boar Raider in a tell beside one walking through the door, seed 20261202 tick 156 - 1920x1080.png",
-  "bytes": 5052808,
-  "sha256": "abe49249efbfcd8ab74f88772e965629afcbb2f3432550ab0e357b66782b936e",
+  "bytes": 5132604,
+  "sha256": "5532764edfbad60080c1c564da7b98d677f075307ced4c46ecdc9016cc9a366c",
   "outside": 0,
   "errors": []
 }
