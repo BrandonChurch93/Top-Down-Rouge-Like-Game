@@ -2,6 +2,108 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 2 (Dec 3, 2026, 4:58 AM MT), branch agent/elites
+
+On top of rev 7 and the STATE note (both below). Holds main 4d7e88cd (T26: CONTRACT 3, DV16) and no newer rev of the enemies' owner than 5e8c2e2 (its head 1076f827 is not mailed to me and is not merged). The two
+things the lead ordered at 3:32 AM MT (item 4), the reads by DV16's views and the tether; what the STATE
+note below names (the soak test, the Lash's clip, the line of sight), now under a whole `npm test`; and
+three fields of CONTRACT 3 on this hand's marks.
+
+### What changed (each with its test)
+
+- The reads ask DV16's views and nothing else (src/sim/enemies/elites/reads.ts). Gone: the by-name reads of
+  the six rushes' boxes (now `boxWide_L`, `boxDeep_L` of views.eliteAttacks), the one stand-in for a second
+  class (now `attackCard('elites', card).strikeClasses`: Sunburst Split-Orb `Hit, Graze`, l.286; Glacial
+  Cleave as it was), the bands read from the "Class words" measures (now `views.eliteBodies` through
+  `eliteBodyHas` and `eliteBodyNumber`: `bandFrom_L`, `bandTo_L`, `retreatInside_L`), and with them
+  `namedReads()` and `standIns()`, which listed what was read by name and what stood in: both lists are
+  empty and the two functions are out of the folder's exports. tests/sim/enemies/elites/reads.test.ts (5):
+  every card is held by a view; a second class is the data's or null; a band is the view's by the elite's
+  name; the file holds no word of a read by place (`enemyCards`, `enemyCardNumber`, `enemyCardMeasures`,
+  `.raw`, `.measures`, `matchAll`); a key no card names throws by the card's name.
+- The Sun-Priestess's tether (src/sim/enemies/elites/play.ts, at `keepBand`; `tether_L` of Solar Standard in
+  views.eliteAttacks): "Holds 2.80 to 4.60 L range while staying near her planted standard" (l.265), "steps
+  free within 2.50 L of the staff" (l.275), "glides sideways inside her 2.50 L tether" (l.276). While the
+  zone she planted stands she is never moved by this hand farther from its place than `tether_L`. The zone
+  holds its tether (`Zone.tether`), read on the strike's first tick.
+  PICK 26 (the three lines name the distance and not what she does at its end): a step of the band that
+  would end beyond the tether is not taken and she stands; where the module's pursuit would take her beyond
+  it she stands ('busy'); found beyond it she steps straight back toward the staff at her own gait. The
+  tether is over with the zone. To undo: `leash` in `keepBand`, set null.
+  Tests: tests/sim/enemies/elites/bands.test.ts, "the tether of the planted standard" (5): the card names
+  the tether, shorter than her band's near edge and than the zone's reach; a rider at the staff: she backs
+  off to the tether's end, stands there while the zone stands, then goes on to her band; a rider beyond her
+  band: at the tether she stands, inside it she is the module's; found beyond it she steps back; no zone, no
+  tether. tests/sim/enemies/elites/module.test.ts (1 more): in the real module, a rider who rides far off,
+  she is never farther from the staff than the tether while the zone stands, and goes on after it.
+  MEASURED, each rule off in turn: the step back off, 1 test fails; the stand before the pursuit off, 1; the
+  stand in the back-off off, 1; no tether read, 3 of the bed and 1 of the real module (4).
+- CONTRACT 3 on every mark this hand lays (src/sim/enemies/elites/play.ts, `lay`): H6 `tellAt`, the tick
+  its tell began; H4 `effect: 'none'` on a mark that never hurts (a rally's aura, a summon's site), absent
+  on one that hurts; H2 `group`, one number for the marks of one cast that share one hit (the two bolts of
+  Crossed Hex-Wands, the split rays, a fan of shards, the Cleave's wave), "a hazard id of the cast": the id
+  of the first of them laid, carried by the ones laid later; a mark of no group carries none; no
+  `groupUntil` (this hand still keeps its own count of what landed, `bag.landed`, and spends the rest of a
+  group itself, so nothing changes for a rider who does not read `group` yet). A neutral mark still ends
+  on the tick its tell does, so no rider of today lands it. Test: tests/sim/enemies/elites/soak.test.ts,
+  on every hazard of the sixteen rides in the real module, and 1 more test that the rides do lay grouped
+  marks. MEASURED, each off in turn, soak.test.ts: no `tellAt`, 33 of 33 fail; no `effect`, 21; every mark
+  its own group, 15.
+- The list: card 4, Chain-Collar Lash, waits for the Level 6 Cross-Snap alone (the clip and the sight are
+  built: the STATE note below). Card 15, Solar Standard, waits for nothing now (its two lines, the links that break as a regular
+  leaves the zone and her step free of the staff, are built; the first since rev 4).
+
+### What I found and did not mend (not mine)
+
+- MEASURED in the real module (a throwaway trace, not kept): a regular set down BEHIND her on the line to a
+  rider who rides off walks into her, and the module's separation carries her past the tether: 4.24 L from
+  the staff at the zone's end against the tether's 2.50 L, while her own step each tick was back toward the
+  staff. With the regular set down beside that line she stands at 2.49 L. The tether binds the steps this
+  hand takes; the push of a crowd is the module's (the enemies' owner said at 3:07 AM MT that the
+  separation and the solids act on the body after the hand's step). STATED to the enemies' owner with this
+  rev. UNKNOWN: whether the plan's "inside her 2.50 L tether" means a crowd may not move her either.
+- "Glides sideways" (l.276) is a pose of the Recovery: not built; within the tether she moves as the band
+  has her move.
+
+### MEASURED on b43e9106, the code of this rev (the commit on top of it adds this file alone) (4:48 to 4:57 AM MT)
+
+- `npm test`: exit 0. plan-values --check passed, tsc --noEmit clean, vitest 347 files passed, 0 failed;
+  4,719 tests passed, 0 failed, 91 skipped, 11 todo (536 s). No SIGTERM this run.
+- `npm run build`: exit 0; dist/ holds 703 files, 18,557,774 bytes.
+- My folder alone: tests/sim/enemies/elites, 21 files, 180 tests passed; tests/sim/enemies, 43 files, 485.
+- src/data/MANIFEST.json: not moved by me (it is main's).
+
+### PICKS: 26 (cards.ts 10, play.ts 16)
+
+23 as rev 7; 24, the lane is clear as far as the caster's own body could go along it (l.88); 25, the sight
+is the body's own way straight to the rider (l.85, l.283); 26, what she does at the tether's end (l.265,
+l.275, l.276).
+
+### NOT DONE (what waits, and on whom)
+
+Built on local trees that read what main does not hold yet, and so not in this rev (ELITES 3, once DV17
+is on main): the Troll Bile Pools (l.177) and the Sand Ridge of both the Scarab-Guard's cards (l.243,
+l.254), each with its tests and each rule proved by taking it off.
+
+- On the rider and field owner (STATED by it at 4:41 AM MT: no rev of its reads `effect`, `again` or
+  `group` yet and none holds `raise`; its revs B BARRIERS, then B HAZARDS, come after T26): the Briar Snag
+  (l.111) and the Hex-Cross Root Glyph (l.143), slow patches, are not laid until the rider reads
+  `effect: 'slow'` (MEASURED by reading src/sim/rider/index.ts takeHits: it lands every live hazard, so a
+  live patch would land a hit of no damage); "once per rider overlap" of the pools; the ridge's solid.
+- On the data agent: the class of Ashen Finality's hit (l.390; asked at 4:38 AM MT, my pick
+  `strikeClasses ['Heavy', 'Hit']`); the numbers of the sixteen Level 6 trims (rows drafted, sent after
+  this rev); the caps of one on Levels 1 to 3 of the Sand Ridge and the Briar Snag (l.243, l.111).
+- On the enemies' owner (questions with this rev): who sends `attackBeat` for this hand's cards; a call of
+  the frame that plants a thing that is no roster body (the Chime-Staff, l.540 to l.544); the form `child`
+  on a summon's bodies; the WarningBudget's place of a card laid in `died` (Ashen Finality).
+- On the lead (the 2:30 AM MT rule): the size of the Chime-Staff as a target. Its card gives none ("Light
+  health", targetable, not solid: l.540 to l.544); its painted width in L is UNKNOWN (no file of the tree
+  is named for it). Built with a body handed in by its test once the frame can plant it.
+- CONTRACT 4: the Fae Glamour copy (l.479), a second body that is hit in the Huntsman's place.
+- No module holds a reader of routes: every "EscapeGap" and "safe route" line of the cards (l.108, l.177,
+  l.218, l.309, l.383, l.390) waits on one.
+- The rest as the list of rev 7 below names it, card by card (`waits` of each card in cards.ts).
+
 ## STATE (Dec 3, 2026, 4:20 AM MT), between rev 7 and ELITES 2; no rev, nothing mailed
 
 - On this branch since rev 7: one test file, tests/sim/enemies/elites/soak.test.ts (32 tests), and no line
