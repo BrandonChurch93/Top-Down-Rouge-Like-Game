@@ -1,4 +1,4 @@
-// The Telegraphed Charger's hand (ENEMIES-behaviours.md l.199 to l.224): Ram and Turnback Ram. Every expected
+// The Telegraphed Charger's hand (ENEMIES-behaviours.md l.199 to l.223): Ram and Turnback Ram. Every expected
 // number is the card's own measure by its name or a setting of the data.
 import { describe, expect, it } from 'vitest';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';

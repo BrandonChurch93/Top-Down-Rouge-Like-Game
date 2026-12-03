@@ -27,7 +27,7 @@ export interface HiddenWatch {
    * state and the checkpoint's reason; null when no ride is under way.
    */
   pause(): { state: State; why: string } | null;
-  /** Keep it: the save's checkpoint. */
+  /** Keep it: the save's `leave`, which writes in the task that asks (a page that ends runs no later task). */
   save(state: State, why: string): Promise<Saved>;
 }
 

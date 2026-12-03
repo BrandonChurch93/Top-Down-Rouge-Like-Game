@@ -87,6 +87,8 @@ export interface Senses {
   /** The rider's body and hurt radii in L. */
   bodyR: number;
   hurtR: number;
+  /** The touch at which a food, a horn, a keg or a phial is taken: pickup_collect_radius_L. */
+  touchR: number;
   /** The look ahead in seconds. */
   lookS: number;
   /** How long an unseen touch stays unseen: contact_damage_interval_s, in ticks. */
@@ -102,6 +104,7 @@ export function sensesOf(data: SimData): Senses {
     hz: data.stepHz,
     bodyR: data.number('rider_body_radius_L'),
     hurtR: data.number('rider_hurt_radius_L'),
+    touchR: data.number('pickup_collect_radius_L'),
     lookS: data.number('safety_after_hit_s') * OWN.lookAheadOfSafety,
     contactTicks: Math.ceil(data.number('contact_damage_interval_s') * data.stepHz),
     shares: { contact: data.number('dodge_contact'), tell: data.number('dodge_tell'), boss: data.number('dodge_boss'), lord: data.number('dodge_lord') },
@@ -334,6 +337,16 @@ export function see(state: State, mind: Mind): Seen {
   const live = new Set<number>();
   for (const h of state.hazards) {
     if (h.phase === 'spent') continue;
+    // A hazard that carries an effect never hurts (src/sim/contract/types.ts, Hazard.effect: "step 10 skips
+    // it, and it is no danger mark"): a mark on the ground, a patch that slows, and with contract 3B a wall
+    // that stands (game-plan/ENEMIES-behaviours.md l.562, l.564: nothing in its tell, terrain while it stands).
+    // It is no attack met and nothing he flees. PICK (game-plan/ENEMIES-behaviours.md l.542 gives the patch
+    // that slows no word for the riders): he rides through it as through open ground. To undo: a cost of its
+    // own in steerOf. PICK (game-plan/ENEMIES-behaviours.md l.564 says the wall is solid and not how a rider
+    // reads it): he reads a wall as he reads every solid, from solidsOf(state) (bots/solids.ts), and from
+    // nothing else; a wall the rules keep out of that list he meets as the rules stop him. To undo: add the
+    // hazard's shape to the solids he steers round, here.
+    if (h.effect !== undefined) continue;
     live.add(h.id);
     const shape = threatShape(h, senses);
     let reacted = mind.marks.get(h.id);
@@ -423,9 +436,15 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
     return { x: elite.pos.x + ux * stand, y: elite.pos.y + uy * stand };
   };
   const reach = state.build.derived.pickupRadius;
-  const lying = [...state.field.pickups, ...state.field.gems, ...state.field.coins]
-    .map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y) }))
-    .filter((t) => t.d > reach && reachable(t.pos))
+  // A gem and gold fly to him from his pickup radius; a food, a horn, a keg and a phial are taken only at the
+  // touch (game-plan/BALANCE-build.md l.118, "Non-gold, non-gem items use the 0.40 L `pickup_collect_radius_L`
+  // ... rather than Lodestone pickup radius"): each is his goal until he is that near it.
+  const touch = mind.senses.touchR;
+  const lying = [
+    ...state.field.pickups.map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
+    ...[...state.field.gems, ...state.field.coins].map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: reach })),
+  ]
+    .filter((t) => t.d > t.at && reachable(t.pos))
     .sort((a, b) => a.d - b.d);
   const loose = lying.filter((t) => t.d < sight);
   // PICK (no order of goals in the plan): nothing in sight, and things lie where he left them: he rides back to the nearest. (The ground holds no
@@ -541,10 +560,13 @@ export function steerOf(state: State, mind: Mind): Vec {
   const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
   // What lies loose near enough to matter to a place he can reach in the look ahead.
   const draw = state.build.derived.pickupRadius;
-  const loose: Vec[] = [];
-  for (const list of [state.field.gems, state.field.coins, state.field.pickups] as { pos: Vec }[][]) {
-    for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw) loose.push(t.pos);
+  // Each with the reach the rules take it at: a gem and gold at his pickup radius, a pickup at the touch
+  // (game-plan/BALANCE-build.md l.118).
+  const loose: { x: number; y: number; at: number }[] = [];
+  for (const list of [state.field.gems, state.field.coins] as { pos: Vec }[][]) {
+    for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw) loose.push({ x: t.pos.x, y: t.pos.y, at: draw });
   }
+  for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + senses.touchR) loose.push({ x: t.pos.x, y: t.pos.y, at: senses.touchR });
   // What lies farther off, as far as a pile pulls.
   const pile = draw * OWN.pileReach;
   const far: Vec[] = [];
@@ -564,7 +586,7 @@ export function steerOf(state: State, mind: Mind): Vec {
       y = at.y;
     }
     let cost = placeCost(x, y, seen, state, senses);
-    for (const t of loose) if (dist(x, y, t.x, t.y) < draw) cost -= OWN.gatherPull;
+    for (const t of loose) if (dist(x, y, t.x, t.y) < t.at) cost -= OWN.gatherPull;
     for (const t of far) {
       const d = dist(x, y, t.x, t.y);
       if (d < pile) cost -= OWN.pilePull * (1 - d / pile);

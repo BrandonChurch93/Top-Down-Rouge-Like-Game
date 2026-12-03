@@ -7,7 +7,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { installEffects, mutationLines, sunderLifeTicks, trailBandL, trailPainter, trailStampTicks } from '../../../src/world/effects/index';
-import { FLASH, MUTATION_FIRE, MUTATION_FROST, MUTATION_STEEL, TRAIL, TRAIL_PART, breathOf, mutationShapeLines, pulseOf, trailFire } from '../../../src/world/effects/mutations';
+import { FLASH, MUTATION_BLIGHT, MUTATION_FIRE, MUTATION_FROST, MUTATION_HOLY, MUTATION_STEEL, MUTATION_STORM, TRAIL, TRAIL_PART, breathOf, mutationShapeLines, pulseOf, trailFire } from '../../../src/world/effects/mutations';
 import { BULWARK_PART, BULWARK_PART_SETTING, HORN_PART, HORN_PART_SETTING } from '../../../src/world/effects/open';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import trailPart from '../../../assets-src/fx-trail/part.json';
@@ -349,9 +349,10 @@ describe('the breath and the pulse, shapes of one tick', () => {
 });
 
 describe('the lines of the mutations', () => {
-  it('are three, each named by a mutation id of the rules, and stand in the register beside the weapons', () => {
-    const looks = mutationShapeLines({ trail: () => () => undefined, gust: () => () => undefined, wave: () => () => undefined }, bright, { flashLifeTicks: 1 }).map((l) => l.look);
-    expect(looks).toEqual([MUTATION_FIRE, MUTATION_FROST, MUTATION_STEEL]);
+  it('are six, each named by a mutation id of the rules, and stand in the register beside the weapons', () => {
+    const none = () => () => undefined;
+    const looks = mutationShapeLines({ trail: none, gust: none, wave: none, sparks: none, wing: none, puff: none }, bright, { flashLifeTicks: 1 }).map((l) => l.look);
+    expect(looks).toEqual([MUTATION_FIRE, MUTATION_FROST, MUTATION_STEEL, MUTATION_STORM, MUTATION_HOLY, MUTATION_BLIGHT]);
     const named: string[] = [];
     installEffects({ paint: (_pack, kind, look) => { if (kind === 'shape') named.push(look); }, frameInfo: book, ANY: '*' });
     for (const l of looks) expect(named.filter((n) => n === l).length).toBe(1);

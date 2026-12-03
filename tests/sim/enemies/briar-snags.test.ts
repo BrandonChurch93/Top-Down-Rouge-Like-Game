@@ -1,4 +1,4 @@
-// Briar Snags, the land rule of LA2 (game-plan/ENEMIES-behaviours.md l.537 to l.544; the caps of l.522 to
+// Briar Snags, the land rule of LA2 (game-plan/ENEMIES-behaviours.md l.537 to l.546; the caps of l.521 to
 // l.533; the shared placement of l.519). Every number is read from the data: the card's measures, the
 // settings, the views.
 import { afterEach, describe, expect, it } from 'vitest';
@@ -344,7 +344,7 @@ describe('Briar Snags: the Thorn Archer\'s bolt and the Bramble Pod\'s Shell Sna
   });
 });
 
-describe('Briar Snags: the cap, the site and the land\'s place (the shared placement, l.519; the caps, l.524)', () => {
+describe('Briar Snags: the cap, the site and the land\'s place (the shared placement, l.519; the caps, l.523)', () => {
   it('levels before the later cap hold one snag across the land; from that level the rule\'s own setting', () => {
     const bed = makeBed();
     const e = idle(bed);

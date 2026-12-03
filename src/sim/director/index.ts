@@ -7,11 +7,13 @@ import { addHazard, enemyById, solidsReach } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, hpGrowth, inClearWindow, minutePlan, owedCounts, owedSlot, taughtBodies } from './plan-of-level';
 import type { MinutePlan, WaveBody } from './plan-of-level';
+import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 
 export * from './plan-of-level';
+export * from './file';
 export { eliteSlotBodies, lessonBeatS, stampedeLaneWidthL } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
@@ -119,6 +121,8 @@ interface Own {
   sweeps?: SweepBook;
   /** A sweep that is due and waits for a safe start: its size and the edge its flock tries first, drawn once. */
   sweepDue?: { size: number; edge: number };
+  /** The files sent on this level so far (./file.ts): the next file's number is one more. */
+  files?: number;
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -605,6 +609,37 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   }
 }
 
+/**
+ * A file of the waves (./file.ts; ENEMIES-behaviours.md l.605): up to `most` bodies of one slot, born on this
+ * tick in one line, the first nearest the screen and each next the card's gap behind it, each with the
+ * file's word in its bag before its first think (`ai.file = { id, x, y }`: a number no other file of the
+ * level has, and the bearing, a unit vector on a floor axis). The count born, one at the least.
+ * The first body's place is asked as every arrival's (spawnPlace: the same two numbers of `spawn.place`),
+ * set on a line that crosses the screen (fileHead) and sent out past a solid along that line; a body
+ * whose place behind it a solid blocks is not born, nor any after it ("up to three bodies"): a file is
+ * never bent.
+ */
+function sendFile(state: State, ctx: Ctx, slot: MinutePlan['slots'][number], at: number, most: number): number {
+  const data = ctx.data;
+  const own = ownOf(state);
+  const r = bodyRadius(data, slot.hpClass, 'regular');
+  const from = spawnPlace(state, ctx, r);
+  const bearing = fileBearing(state.view, from);
+  const head = freeOutward(state, ctx, fileHead(state.view, from, bearing, r), r, -bearing.x, -bearing.y);
+  const gap = fileGapL(data);
+  const id = (own.files ?? 0) + 1;
+  own.files = id;
+  let born = 0;
+  while (born < most) {
+    const place = filePlace(head, bearing, gap, born);
+    if (born > 0 && !freeAt(state, ctx, place, r)) break;
+    const e = request(state, ctx, slot.body, 'regular', place, at);
+    e.ai[FILE_KEY] = { id, x: bearing.x, y: bearing.y };
+    born += 1;
+  }
+  return born;
+}
+
 /** The ordinary arrivals of this tick. */
 function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): void {
   const own = ownOf(state);
@@ -626,6 +661,7 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
   const growth = hpGrowth(data, level, now);
   let stopped = 0;
   let count = bodies(state).length;
+  const file = fileBody(data, level);
   while (own.acc >= 1) {
     own.acc -= 1;
     const at = owedSlot(shares, own.arrivals);
@@ -634,6 +670,22 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan): v
       // The cap stops the director: the budget it could not spawn becomes health (cap_toughness_convert).
       state.director.unspawned += 1;
       stopped += baseHp(data, slot.hpClass, 'regular') * growth;
+      continue;
+    }
+    if (file && slot.body === file.id) {
+      // PICK (ENEMIES-behaviours.md l.605, "Marble Acolyte may use the waves' rostered column budget", a
+      // budget no setting names; the lead's word of Dec 3, 2026, 10:31 AM MT: no number, the pick stands):
+      // the budget is the arrivals the waves owe that body's slot. Each arrival of the slot is a file, as
+      // long as the card lets and the cap has room for; the bodies past the first are taken from the slot's
+      // arrivals to come (the count of arrivals not yet spent goes under nought, and the waves send nothing
+      // until it is paid), so a file adds no body to the level (l.517, "These rules add no spawns by
+      // themselves"; l.523, "do not increase the wave population"). Whether a file marches is the enemies'
+      // (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this branch.
+      const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), ordinaryCap(state) - count));
+      own.acc -= born - 1;
+      own.arrivals[at] = (own.arrivals[at] ?? 0) + born;
+      state.director.alive += born;
+      count += born;
       continue;
     }
     request(state, ctx, slot.body, 'regular', spawnPlace(state, ctx, bodyRadius(data, slot.hpClass, 'regular')), at);
