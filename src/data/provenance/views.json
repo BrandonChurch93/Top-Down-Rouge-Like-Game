@@ -14230,6 +14230,45 @@
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
     "line": 1040
   },
+  "landRuleTargets": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "headingLine": 521,
+    "how": "the table under the heading \"Land rule caps and frequency (D36)\": a rule by its row; cap, the setting the cell names in code marks, its number held against the setting's; shares, every \"<a> to <b>% of <words>\" of the cell \"Target share in normal crowds\", in percent as written; starts, every \"<a> to <b>\" of the cell \"Visible starts per active crowd minute\", with the words of what is counted where the cell gives them; levels, the sentence \"The table gives starting settings for levels <n> to <n>.\" held against the table's second column; lowLevels, the sentence \"Levels <n> to <n> use a cap of <word> across the land\"; review, three sentences of the paragraph under the table that opens \"These are play-review targets\". No number is derived",
+    "levelsLine": 523,
+    "line": 525,
+    "lowLevelsLine": 523,
+    "reviewLine": 535,
+    "rules": {
+      "Briar Snags": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 527
+      },
+      "Cinder Fall": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 531
+      },
+      "Fae Glamour": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 532
+      },
+      "Geometric Formation": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 533
+      },
+      "Lingering Bile": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 528
+      },
+      "Sand Ridges": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 529
+      },
+      "Shatter Shards": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "line": 530
+      }
+    }
+  },
   "lordFights": {
     "counts": {
       "entryCards": 2,

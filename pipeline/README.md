@@ -175,6 +175,29 @@ The view `rosterChildren` names the child a body of the rosters leaves when it d
 
 It stops the build by name when an attack line says "children" twice or without a name in capitals, when another line of a body says "children" and the body names no child or the line does not hold the child's name, when the Land twist gives another count or another name, when a body with a child stands in two lands, and when no body names a child at all. The roster body's entry in `rosters.json` is not changed: the child is a view of its own.
 
+## The end of a boss's moment that lasts
+
+A loop that starts at a boss's moment (`bossBeat`) ends with its body and with the run; three such loops end sooner, each by a row of `pipeline/sound-ends.where.tsv` (reader `pipeline/lib/soundends.mjs`, made file `src/data/sound-ends.json`), as the sound's owner reads them (agent/sound, `tests/sound/gen/ends-gen.ts`; asked Dec 3, 2026, 1:49 PM MT). The kind `lasting` of before, which gave `hazardEnded.owner` with the cue's id (a key no sender says), is no kind any more.
+
+- `lastsAs`, value the code of a card of the boss kit: the code must stand, in round marks, in the loop's own row of `game-plan/SOUND.md` (l.951, B368, "ground effect that stays (M3)"). The end is `hazardEnded.owner <body>|<the card's name>`, the name read from the kit cards (`src/data/kit-cards.json`), never typed.
+- `endedBy`, value another cue of the list, on that cue's own row of `game-plan/SOUND.md`, and of the same body (the words before the colon of the two names): the end is `bossBeat <body>|<that cue>`. A loop may have several (B358, the Loose Drum's roll, l.941: B359 on l.942 and B666 on l.1239).
+- `endedByMoment`, value a short name of a moment that is no cue: the end is `bossBeat <body>|<name>`. The one row is `cloudGone` for B314 (l.897; the cloud's life and the fan are `game-plan/boss-cards/LA7-gloaming-glade.md` l.137 and l.138). The name is the sound owner's pick and no word of the plan, ruled yes by the lead (Dec 3, 2026, 1:58 PM MT); it stands in the where file and in no setting.
+
+The build stops by name when the card is none of the kit or the plan's row no longer names it, when the cue that ends is none of the list, stands on another line or is of another body, when a moment's name is a cue's id or more than one word, and when a row is given twice.
+
+## The targets of the land rules
+
+`views.landRuleTargets` (reader `pipeline/lib/landruletargets.mjs`, accessor `landRuleTarget(rule)`; asked by the lead on Dec 3, 2026, 2:23 PM MT, on the manager's BUILD-34 point 1 (b)) carries what the table under the heading "Land rule caps and frequency (D36)" of `game-plan/ENEMIES-behaviours.md` gives beside each rule's cap, for all seven rows:
+
+- `cap`: the name of the setting the cell gives in code marks (`LandRule.GeometricFormationCap`); the cell's number is held against the setting's and is not copied.
+- `shares`: every "<a> to <b>% of <words>" of the cell "Target share in normal crowds", as `{ min, max, of, raw }`. A share stays in percent as written (65, not 0.65).
+- `starts`: every "<a> to <b>" of the cell "Visible starts per active crowd minute", with the words of what is counted where the cell gives them (`of`, else null).
+- `levels` (`from`, `to`): the sentence "The table gives starting settings for levels 4 to 10.", held against the table's second column. The row is not by level: the table has one span.
+- `lowLevels` (`from`, `to`, `cap`): the sentence "Levels 1 to 3 use a cap of one across the land".
+- `review`: three sentences of the paragraph under the table: `acolyteFirstHookShare` ("starting target 25 to 45%"), `droughtS` ("repeated droughts over 30 s while carriers are present"), `sampleLevels` ("full portrait runs on levels 4, 7 and 10").
+
+No number is derived and no setting is added: these are the plan's targets of the play review ("not measured frequencies or per-source RNG"), read by name. The build stops by name when the heading, a column, a cell or one of the sentences no longer reads so, and when a cell's cap differs from its setting.
+
 ## The settings of the kit's addenda
 
 Where the plan asks for a size or a length and gives no number, the manager lays the line in an addendum of the kit (the first: `kit/addenda/012-sizes-and-lengths.md`). `pipeline/lib/addenda.mjs` is the one place that takes them. A row of `pipeline/addenda.where.tsv` names the addendum's file and the heading its settings stand under; under that heading every line of a list that opens with a code mark is one setting, `- \`name\` = value`. The name is the addendum's own and the value is read from that line. The setting goes into `settings.json` beside the plan's and is read by the same accessors (`settingNumber`, `ctx.data.number`); `provenance/settings.json` names the addendum's file and line with the source `addendum`, and the addendum is a source of `MANIFEST.json` with its hash, so a mend of the addendum fails `npm run data:check` until the data is made again. The reader stops by name when the file is not there, the heading does not stand once, a line of the list does not read as `name` = value, the value does not read, the list is empty, or the name is a setting of the plan already (an addendum changes no value of the plan; `pipeline/OVERRIDES.tsv` does) or stands twice. A new addendum with settings takes one new row; no code changes.
