@@ -1,0 +1,11 @@
+A sprite sheet of three game objects, cut-outs on a fully transparent background: the standing courtyard pillar of picture 1 painted three times, the same stone, the same colours, the same view from the front and steeply from above, in one row with wide clear empty space between them, none touching another, all three the same width at the foot and the same height.
+
+Each is shorter and stouter than in picture 1: a square pillar of pale weathered stone blocks whose shaft is only three courses of blocks high, standing on its low square plinth of one step, so that the whole pillar is about one and a half times as tall as its plinth is wide. The plinth is the widest part of each pillar; no stone lies apart from it.
+
+Left to right: the whole pillar with its plain flat square capstone, a little moss on the capstone and the plinth; the same pillar with ivy climbing its right side to half its height and one corner of its capstone chipped away; the same pillar with its capstone gone and its top course broken unevenly, moss on the broken top.
+
+Each pillar keeps only a thin fringe of grass and leaves that hugs the foot of its plinth, with one or two small yellow or violet flowers, thinner than in picture 1, and nothing more of the ground: no floor, no earth patch, no loose stones, no shadow under or beside it; the game lays the ground and the shadows itself. Each has a crisp dark outline all round it, as in picture 1.
+
+Style and finish: the hand-painted game art of picture 2 (the meadow and its ruins): chunky pale stone blocks with warm ochre and cool grey faces, a little darker and more weathered than picture 1, dark gaps between the blocks, rich painterly colour, hand-brushed rather than clean, so that each still reads when it is drawn only 90 pixels wide. Light from the upper left.
+
+No letters, no numbers, no runes, no symbols, no emblems, no banner, no torch, no red, no crimson, no orange-red, no magenta, no pink, no flame, no glow, no light rays, no shadow, no people, no animals, no frame, no border, no background colour, no text.

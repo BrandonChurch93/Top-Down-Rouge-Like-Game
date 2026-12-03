@@ -12,8 +12,8 @@
       "stood": false,
       "ready": false,
       "pictures": 0,
-      "parts": 292,
-      "standIns": 22,
+      "parts": 295,
+      "standIns": 29,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
@@ -28,13 +28,13 @@
     "ground": true,
     "left": {
       "entered": false,
-      "pictures": 11,
-      "parts": 271
+      "pictures": 13,
+      "parts": 275
     },
     "bare": {
       "entered": false,
       "pictures": 0,
-      "parts": 292
+      "parts": 295
     }
   },
   "clockS": 30,
@@ -46,11 +46,11 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 292,
-    "pool": 292,
-    "dynamicShapes": 0,
+    "parts": 295,
+    "pool": 295,
+    "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 25,
+    "standIns": 32,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -76,7 +76,14 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number"
+      "level.number",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -86,22 +93,28 @@
     }
   },
   "after": {
-    "parts": 184,
-    "pool": 292,
-    "dynamicShapes": 0,
-    "pictures": 171,
-    "standIns": 10,
+    "parts": 240,
+    "pool": 295,
+    "dynamicShapes": 1,
+    "pictures": 239,
+    "standIns": 16,
     "standInIds": [
       "level.enemy",
       "level.enemy.form",
-      "level.enemy.health",
       "level.enemy.flash",
       "level.elite.going",
       "level.shot",
       "level.weapon.trace",
       "level.weapon.spark",
       "level.guard.spark",
-      "level.ring"
+      "level.ring",
+      "level.ground.LA2",
+      "level.ground.LA3",
+      "level.ground.LA4",
+      "level.ground.LA5",
+      "level.ground.LA6",
+      "level.ground.LA7",
+      "level.ground.LA8"
     ],
     "looks": {
       "enemy_la1_boar_raider": {
@@ -113,13 +126,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 99103,
-      "sha256": "a6eefd35cb5c7dde5bfb2be19a9d664ad8dd40890e039a3f68464bcfea645ac1"
+      "bytes": 100427,
+      "sha256": "028d510d263feb1c455ac961c1f242c58411b255438c139a6746546a4c488423"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 5085753,
-      "sha256": "c65f720d005ffc09814cc4acf003f7a5c8f4afa2dbf77a7b346d04fd74e74bad"
+      "bytes": 5162390,
+      "sha256": "63ba56fdb8fde5663552815e9efec6e1dc8762708600e2fe1e47b459b6e5e152"
     }
   },
   "outside": 0,

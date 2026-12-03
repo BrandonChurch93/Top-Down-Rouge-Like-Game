@@ -1,0 +1,7 @@
+# Rows 61 and 67 | Count recommendation
+
+Keep both rows **left**. The resulting count stays **23 done, 44 left, 15 not counted** across 82 rows. This is a recommendation for root’s next pick, not a count move, a placement instruction or an approval.
+
+**MEASURED by root:** Row 61’s admitted file is the same inode and bytes as the picture shown at row 59; row 67’s admitted file matches the picture shown at row 66 in the same way. In each case the digest is also the admission digest (`r6/state/picks533/BIND-CF-2.txt:10–14`; `r6/marks/out/root_answers/ADMIT-13-ROOT-ANSWERS.md:20–21`). The page plan counts 59 and 66 as shown, while 61 and 67 have no slot, exact comparison or linked display use of their own (`r6/marks/out/pcd87/PAGE-PLAN-25.tsv:60,62,67–68`). Pick 534 leaves their admissions record only, without an order to place them or permission to borrow the neighbor’s review (`r6/kit/ROOT-PICKS-376-ON.md:210`).
+
+**Why row 82 is different:** Its treatment is expressly a linked use of the stand-in from row 40 and a slot alias of row 66, with no second count (`r6/marks/out/pcd85/PAGE-PLAN-24.md:18–20`; `r6/marks/out/pcd87/PAGE-PLAN-25.tsv:83`; pick 533 at `r6/kit/ROOT-PICKS-376-ON.md:209`). A shared inode proves file identity, not that a second row is used on the page. The filed rule treats a missing slot as left, not as evidence about unseen pixels (`r6/marks/out/pcd85/PAGE-PLAN-24.md:11,15–16`). No distinct placement or explicit alias designation for either hold row is recorded in these picks; neither should be inferred.

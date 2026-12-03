@@ -1,0 +1,134 @@
+// The buttons of the results: Next, Retry and Upgrades open what the plan names, and Back returns as its table says.
+import { beforeAll, describe, expect, it } from 'vitest';
+import type { Core } from '../../src/app/core';
+import { firstRideStart } from '../../src/sim/index';
+import { LANDS_KEPT, levelName } from '../../src/ui/binders/g2/account';
+import type { LandView } from '../../src/ui/binders/land_view';
+import type { LoadoutView } from '../../src/ui/binders/loadout';
+import { RIDE_OUT } from '../../src/ui/binders/loadout';
+import { NEXT } from '../../src/ui/binders/results';
+import { landCode } from '../../src/app/save/index';
+import showcase from '../../config/showcase.json';
+import { WINDOW_NAMES, composed, makeCore, quietField } from './helpers';
+
+const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
+
+const END = ['pause', 'run.pause.leave', 'run.pause.leave_end_btn', 'run.pause.leave_end_btn'];
+/** A ride of the first level ended by End the run: the Defeat. */
+function defeated(window?: string): Core {
+  const core = makeCore(window);
+  core.act('menu.title.ride');
+  core.step();
+  for (const id of END) { core.act(id); core.step(); }
+  return core;
+}
+/** The level ridden, by the land's code and the level's number. */
+function levelOf(core: Core): { land: string; level: number; next: number } {
+  const at = core.state()!.meta.level, land = landCode(at.land)!;
+  const all = LANDS_KEPT.find((l) => l.code === land)!.levels.map((l) => l.level);
+  return { land, level: at.level, next: all[all.indexOf(at.level) + 1]! };
+}
+const live = (core: Core, id: string): boolean => composed(core).controls.some((c) => c.id === id && c.enabled);
+/** The way back from a Loadout: the Land view on the level, the World Map, Main (game-plan/GAME-PLAN-exact-rules.md l.157, l.155, l.154). */
+function backFromLoadout(core: Core, land: string, level: number): void {
+  expect(core.act('back')).toBe('screen');
+  expect(core.screen().id).toBe('land_view');
+  expect(core.view() as LandView).toMatchObject({ land, level });
+  expect(core.act('back')).toBe('screen');
+  expect(core.screen().id).toBe('world_map');
+  expect(core.act('back')).toBe('screen');
+  expect(core.screen().id).toBe('main_menu');
+}
+
+describe('the Victory of an ordinary level', () => {
+  let core: Core;
+  beforeAll(() => {
+    core = makeCore('wide', undefined, quietField);
+    core.act('menu.title.ride');
+    const level = core.data.level(firstRideStart().level);
+    const limit = level.lengthS * core.data.stepHz * 2;
+    for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
+  }, 120_000);
+  it('shows NEXT LEVEL, UPGRADES, RETRY and MAIN MENU live (game-plan/SCREENS-run.md l.823)', () => {
+    expect(core.state()!.run.end?.route).toBe('clear');
+    expect(core.screen().id).toBe('victory');
+    for (const id of [NEXT, 'run.result.upgrades', 'run.result.retry', 'run.result.main_menu']) expect(live(core, id), id).toBe(true);
+  });
+  it('Upgrades returns to the exact opener: the Victory, its run as it ended (game-plan/GAME-PLAN-exact-rules.md l.174)', () => {
+    const end = core.state()!.run.end;
+    expect(core.act('run.result.upgrades')).toBe('screen');
+    expect(core.screen().id).toBe('upgrades');
+    expect(core.act('back')).toBe('screen');
+    expect(core.screen().id).toBe('victory');
+    expect(core.state()!.run.end).toBe(end);
+  });
+  it('Next opens the next level\'s Loadout, whose way back is the Land view on that level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.157)', () => {
+    const { land, next } = levelOf(core);
+    expect(core.act(NEXT)).toBe('screen');
+    expect(core.screen().id).toBe('loadout');
+    expect(core.state()).toBeNull();
+    expect((core.view() as LoadoutView).level).toBe(levelName(land, next));
+    expect(live(core, RIDE_OUT)).toBe(true);
+    backFromLoadout(core, land, next);
+  });
+});
+
+describe('Retry', () => {
+  it('on the Victory opens the Loadout on the same level (game-plan/GAME-PLAN-exact-rules.md l.89, F6: "Victory Retry opens Loadout on the same level")', () => {
+    const core = makeCore('wide', undefined, quietField);
+    core.act('menu.title.ride');
+    const level = core.data.level(firstRideStart().level);
+    const limit = level.lengthS * core.data.stepHz * 2;
+    for (let n = 0; core.state()!.run.end === null && n < limit; n += 1) if (!core.step()) break;
+    expect(core.screen().id).toBe('victory');
+    const { land, level: same } = levelOf(core);
+    expect(core.act('run.result.retry')).toBe('screen');
+    expect(core.screen().id).toBe('loadout');
+    expect((core.view() as LoadoutView).level).toBe(levelName(land, same));
+    expect(core.act(RIDE_OUT)).toBe('screen');
+    expect(String(core.state()!.meta.start.level)).toBe(levelName(land, same));
+  }, 120_000);
+  it('on the Defeat opens the Loadout on the same level (game-plan/GAME-PLAN-exact-rules.md l.110: "Defeat; Retry opens same level Loadout"; GAME-PLAN-systems.md l.566)', () => {
+    for (const window of WINDOWS) {
+      const core = defeated(window);
+      expect(core.screen().id, window).toBe('defeat');
+      const { land, level } = levelOf(core);
+      expect(live(core, 'run.result.retry'), window).toBe(true);
+      expect(core.act('run.result.retry'), window).toBe('screen');
+      expect(core.screen().id, window).toBe('loadout');
+      expect((core.view() as LoadoutView).level, window).toBe(levelName(land, level));
+      expect(core.act(RIDE_OUT), window).toBe('screen');
+      expect(core.screen().id, window).toBe('hud');
+      expect(String(core.state()!.meta.start.level), window).toBe(levelName(land, level));
+    }
+  });
+  it('leaves a Loadout whose way back is the Land view on the level, the World Map, Main (game-plan/GAME-PLAN-exact-rules.md l.157: "including after Next or Retry")', () => {
+    const core = defeated();
+    const { land, level } = levelOf(core);
+    core.act('run.result.retry');
+    backFromLoadout(core, land, level);
+  });
+});
+
+describe('the Defeat', () => {
+  it('shows UPGRADES live (game-plan/SCREENS-run.md l.1358), and Back from the Upgrades returns to the Defeat (game-plan/GAME-PLAN-exact-rules.md l.174)', () => {
+    for (const window of WINDOWS) {
+      const core = defeated(window);
+      const end = core.state()!.run.end;
+      expect(live(core, 'run.result.upgrades'), window).toBe(true);
+      expect(core.act('run.result.upgrades'), window).toBe('screen');
+      expect(core.screen().id, window).toBe('upgrades');
+      expect(core.state()!.run.end, window).toBe(end);
+      expect(core.act('back'), window).toBe('screen');
+      expect(core.screen().id, window).toBe('defeat');
+      // The run under it is as it ended, and Main Menu still leaves it.
+      expect(core.act('run.result.main_menu'), window).toBe('screen');
+      expect(core.screen().id, window).toBe('main_menu');
+    }
+  });
+  it('has no Next (game-plan/GAME-PLAN-exact-rules.md l.110)', () => {
+    const core = defeated();
+    expect(core.act(NEXT)).toBe('none');
+    expect(core.screen().id).toBe('defeat');
+  });
+});

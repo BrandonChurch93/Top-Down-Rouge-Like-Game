@@ -38,6 +38,150 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## STAMPEDE MARK: every dive's lane of the Skylord carries the printed footprint, whole through its strike (Dec 3, 2026, 8:20 AM MT)
+
+Asked by the lead at 8:14 AM MT for the scene (SCENE 27, R53's half), answered to the lead and F at 8:16,
+ruled by the lead at 8:16 ("Your pick, yes: no new word"), F's reading received at 8:18.
+
+THE PLAN. ENEMIES-animation.md l.113 (section 11, point 6): "A travelling body keeps its speed within 5% from
+strike frame 1 to the end of travel; the lane behind it is cleared." ENEMIES-bosses.md l.155: "a travelling
+body hurts only with its leading edge ... Its body is harmless behind that"; card S1 l.434: "The body hurts
+(the lane's leading 1.8 L)"; card S4 l.465 (the second lane a preview), l.467 ("two dives at S1's pace").
+
+WHAT WAS SO (MEASURED by printing the state a tick in the role's fixture, before this rev). Through the tell
+Hazard.shape is the whole lane. On every tick of the strike, the first too, the role rewrites it to the
+leading part that hurts (`act`, role.ts `leadingBand`): with the data's numbers (leading 1.8 = wide 1.8) a
+capsule of no length, a disc of r 0.9 whose middle is 0.9 L behind the front. The way of the flight is not
+in that shape. Only the Cross Swoop's second lane carried `Hazard.mark`; the Swoop's lane and the cross's
+first lane were, once the strike began, only in my bag.
+
+WHAT IS BUILT (`src/sim/boss/skylord.ts`). `laneMark(lane, from)`: the footprint of a dive's lane, kind
+`stampede`, its own copy of the whole lane (start x0,y0 to far end x1,y1, r half the width; cut where a
+land's block stops the dive), from the tick the tell began. Written on the Swoop's hazard and on the Cross
+Swoop's first lane; the second lane's is made by the same function with `preview` true, as before. It is
+never rewritten: through the strike it stands whole while Hazard.shape travels. No word of the contract is
+new (H7). No reader in src/sim reads Hazard.mark of a boss (grep of `.mark` outside the roles): nothing of
+the game's rules moves; the state of a fight with a Skylord holds two marks more.
+
+THE ONE LINE THE SCENE READS: the lane and its way = hazard.mark.shape; what hurts = hazard.shape; the
+herd's back = that shape's middle along the way less its r. F (8:18 AM MT): while the hazard is `live` and
+mark.preview is not true the scene keeps the ground from the back to the mark's far end; a capsule of no
+length is read as it is. tellAt: the Swoop's and the first lane's tells begin on the tick they are made
+(the test `first.tellAt` holds it), so nothing more is written.
+
+THE TESTS (`tests/sim/boss/skylord.test.ts`, 25, was 24). New: the Swoop's footprint is the whole lane from
+the tick its tell began, its own object, whole on every tick of the dive; the back read as the scene reads
+it is the front less the card's leading part, moves on with every tick, nothing hurts behind it, and it
+ends the leading part short of the far end. Moved: the cross's first lane carries the mark (the test said
+it carried none) and keeps it whole through the first dive; the second lane's stands whole through its own
+dive. MUTATIONS, each run and undone (MEASURED): no mark on the Swoop, 1 red; none on the cross's first
+lane, 3 red; the mark shares the lane's object, 2 red; the mark follows what hurts in the strike, 2 red.
+NOT TESTED by me: the scene's drawing (F's tests/scenes/level/stampede.test.ts on agent/scene-27, STATED by
+F: 2 tests pass on the second lane, and the first lanes are taken by the same rule once they carry a mark).
+
+## BARREL RUN: the Great Barrel's run by the manager's ruling (BUILD-28, 3a), and 3b's measures (Dec 3, 2026, 8:35 AM MT)
+
+Over main 7fcf9876 (T29 LANDED). Main 717d0290 (addendum 010, kit only) is NOT merged: the lead's word of
+8:01 AM MT, "merge main only after I broadcast T30 LANDED".
+
+THE RULING (the manager, BUILD-28, 7:47 AM MT, 3a): "It runs straight from the spot where the barrel is set,
+at Run, by the way that stays open longest." The card: ENEMIES-bosses.md l.410 "sets it down and slaps the
+lid; then it runs away at Run"; l.412 "If it is still inside the ring when it bursts, it takes its own
+blast"; l.414 "leave the ring, and if possible keep the Bombardier inside it".
+
+WHAT IS BUILT (`src/sim/boss/bombardier.ts` alone).
+
+- `barrelWay(footing, ring, body, spot, away)`: the way, chosen once, on the first tick of the run (after the
+  wind-up), kept in the bag (`way`, null until then, JSON-safe) to the run's end.
+- `straightRun(footing, ring, body, from, way)`: how far its body goes straight along a way before the
+  ring's wall, a map's wall or a solid prop stops it (role.ts `toRingWall`, `toSolid`).
+- `act`: on each tick of the run a stride of Run (its slow counted, as before) straight along the way, no
+  farther than `straightRun` lets it; there it stands. It rounds nothing and turns for nothing.
+- Nothing is built for a rider in its way (addendum 008; the lead's word of 1:36 AM MT): the role reads
+  nothing of the rider after the barrel is set.
+- The run built before (away from where the rider stood, by the fleeing stride, along the wall) is gone
+  from the barrel; the fleeing stride still serves its rests (l.362). Pick 15 of the list in BOMBARDIER 2
+  below is replaced by the three picks here.
+
+PICKS (3 new, each at `barrelWay` with the ruling and its lines):
+1. The measure of "open": as far as its body goes straight from the spot before the ring's wall, a map's
+   wall or a solid prop stops it. The rider is no part of the measure.
+2. The moment the way is chosen: the first tick of its run, by the props that stand then.
+3. Ways equally long: on bare ground the way across the ring's middle (the longest there is); from the
+   middle itself, away from where the rider stood when the barrel was set (l.410 "runs away"); where a prop
+   or a map's wall cuts the way across, 64 ways round the spot (the code's own fineness, no number of the
+   game) are tried from the way away from the rider outward, and a way wins only when it is longer.
+
+A FAULT OF MINE MENDED IN THE SAME REV: every cite of card Bo4 in bombardier.ts and bombardier.test.ts was 4
+lines low (I had the card at l.404; it is l.406 to l.415: Wind-up l.410, Strike l.411, Recovery l.412, the
+rider's line l.414). 22 cites moved, no code. The cites of Bo1 to Bo3 and of l.362 were read again and stand.
+
+THE TESTS. `tests/sim/boss/bombardier.test.ts`: 40 (was 35). The card's test of the run now expects the way
+across the ring's middle, the rider ridden into its way, the strides the same. Five new: from the ring's
+middle (away from the rider, to the wall, clear); from a spot by the wall on four sides of the rider (across
+the middle, clear); a prop on the way across (a longer way, over the prop on no tick); a prop where its
+straight way ends (it stops there and is caught: blasted 1); a walled map (inside the walls on every tick).
+MUTATIONS, each run on the file and undone (MEASURED): the old run back, 6 red; the way across taken
+whatever cuts it, 2 red; always away from the rider, 3 red; no stop at a solid, 1 red.
+
+3b, THE MEASURES (`tests/sim/boss/bombardier-run.test.ts`, new; a printed line a rider; MEASURED on this rev).
+
+The role alone, the stronger Bombardier with the data's kit, 12 Great Barrels a rider, the riders of the
+table in BOMBARDIER 2 (put where the measure says on each tick):
+
+| Rider | Caught on the run before | Caught on the new run |
+| --- | --- | --- |
+| (a) stands still, in the ring's middle | 12 of 12 | 0 of 12 |
+| (b) circles the Bombardier in the middle of its band, at the ride speed | 1 of 12 | 0 of 12 |
+| (b') circles the ring's middle at that length, at the ride speed | 8 of 12 | 0 of 12 |
+| (c) at the ring's wall, across from where it starts | 0 of 12 | 0 of 12 |
+| (c') at the ring's wall, a quarter round from where it starts | 0 of 12 | 0 of 12 |
+
+In every one its hurt circle stood 0.82 L clear of the barrel's ring at the nearest burst. That is its run
+(the tell less the wind-up, at Run) less the ring's radius and its hurt radius: on bare ground the wall
+never cuts the way it takes, so the clock alone ends its run.
+
+The real loop, every real module, the 16 fights of a stronger Bombardier in the data, 3 seeds a fight, 12
+Great Barrels a fight, so 576 a rider (`BOMBARDIER_RUN=all`; without the switch the first such fight of
+each land, 1 seed: 96 a rider, the same answers). The rider's and the Bombardier's health are filled on
+every tick by the measure.
+
+| Rider | Caught | His body met its body | Its way turned | A stride of its run cut | It stood past him at the burst | The Great Barrel hit him |
+| --- | --- | --- | --- | --- | --- | --- |
+| stands in the ring's middle (its way across the middle is over his place) | 0 of 576 | 576 runs | 0 | 0 | 0 | 0 |
+| rides into its way and stands against its front | 0 of 576 | 576 runs | 0 | 0 | 0 | 0 |
+| rides into its way and stands there, half his body off its line | 0 of 576 | 576 runs | 0 | 0 | 576 | 576 |
+
+THE ANSWER TO "does it pass him, turn or stop": it does not turn and it does not stop, in 1,728 runs of
+1,728. What happens to him is the rider's module's shove (addendum 008, B's), no rule of the role: a rider
+square in its front who gives no steering is carried ahead of its body for the whole run (5.75 L at the
+most, out of the barrel's ring: the barrel hit him in 0 of 576); a rider half his body off its line is
+pushed aside and it passes him (576 of 576; he stood in the ring and the barrel hit him each time, his own
+doing). So the rider's job of l.414 cannot be done by riding in what is built.
+
+What does catch it in what is built (MEASURED in the role alone):
+- a slow (Enemy.slowMult, the weapons'), held for the whole fight by the measure's hand: caught by one
+  barrel at least of 12 at 84.0% of its speed and under (11 of 12 there), by every one at 74.6% and under
+  (the first loop's tell is longer by `boss_first_loop_extra_tell_s`, so its first run is). Whether any
+  weapon of the game slows a boss so far, for so long, during a tell is UNKNOWN to me (ENEMIES-bosses.md
+  l.164 gives a boss's Freeze, push and root to BALANCE-build.md; not read for this);
+- a solid prop or a map's wall where its straight way ends (the role's test, blasted 1). In a fight no prop
+  stands in the ring (addendum 007: every ring locks clear of solid props), so this is no rider's doing.
+
+MEASURED (Dec 3, 2026, on my machine; the trial in a fresh clone stays the judge):
+- On 9213fbaa (the barrel alone): tsc --noEmit exit 0; tests/sim/boss/bombardier.test.ts 40 passed; with
+  bombardier-run.test.ts 2 files, 43 passed. The four mutations above, each run and undone.
+- A whole `npm test` begun on 9f227ad0 at 8:07 AM MT was STOPPED by me at 8:19 unfinished (279 file lines
+  in, none red) to make room for the one below; it proves nothing and is named only so that no one counts it.
+- On c6620c8d (the barrel, its cites and the STAMPEDE MARK above; the head of the code), in a clean worktree,
+  8:19 to 8:34 AM MT: the whole `npm test` (plan-values --check, tsc --noEmit, vitest) EXIT 0: 524 files
+  passed, 0 failed; 8,075 tests passed, 0 failed, 45 skipped, 19 todo; 877.90 s. My M9 line reads 58 with a
+  mark, 2 without, 60 cards played. `npm run build` exit 0 on the same sha (dist/ 2,536 files).
+- The commit after it holds this file alone.
+
+NOT DONE: the Warchief's two sizes (owed when a fight of its own level plays; the data names neither size).
+Nothing is built for l.414's job: by 3b that is Brandon's.
+
 ## CALTROP CLOCK and the 3B line: lingering ground's one shared clock; my files ready for a Hazard.shape that is an AnyShape (Dec 3, 2026, 7:52 AM MT)
 
 Over main 7fcf9876 (T29 LANDED, merged into the branch: it holds DV18's `lingering_ground_every_s`).

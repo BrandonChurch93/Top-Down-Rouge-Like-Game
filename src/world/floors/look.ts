@@ -3,10 +3,10 @@
 // from the pictures and from src/data by name), the player's word from `graphics_quality` of src/data.
 //
 // Every value below is a PICK of the floors' builder, by eye against the approved land painting
-// references/approved/ LA1 (its meadow holds about 5 groups of paving, 8 worn patches and 4 clumps of
-// flowers in 29 L2) and thinner than it, since the field must stay calm under a crowd
-// (kit/03-ART-PIPELINE.md, the floors' block; LR330 point 1). No row of src/data holds them; they are asked
-// of the lead as rows (work/reports/floors_builder.md, QUESTIONS).
+// references/approved/ LA1 laid beside the floor at one size (the wide window's pixels a L). Since floor
+// pass 4 (the lead's order of Dec 3, 2026, 5:07 AM MT: "the slabs toward LA1's flat tan squares in loose
+// grids ... the wear's cover toward LA1's 0.34 at its cost") the field is laid toward LA1's own thickness and
+// no longer thinner than it; `graphics_quality` thins it (KEEP below). No row of src/data holds these values.
 
 /** One kind of decal: the frames it draws from and how it lies. */
 export interface DecalKind {
@@ -30,26 +30,38 @@ export interface DecalKind {
   readonly underShare?: number;
   /** How solid the one under it is drawn; the kind's own `alpha` where none is given. */
   readonly underAlpha?: number;
+  /**
+   * The side, in L, of the larger squares in which this kind lies thick or thin (LA1's paving lies in
+   * stretches, several groups together, with open grass between). None given: the same share everywhere.
+   */
+  readonly stretchL?: number;
+  /** The share of those squares in which it lies thick, at `share`. */
+  readonly stretchShare?: number;
+  /** What `share` is multiplied by in the other squares. */
+  readonly thin?: number;
 }
 
 /**
- * How solid the wear lies on the grass at its middle. PICK of the floors' builder, MEASURED on the approved
- * LA1: its worn stretches are about (185, 141, 75) where its grass is about (146, 130, 52); the tool's worn
- * ground (floor_earth_t7) is (205, 151, 78) and the base (140, 136, 46), so at 0.72 the wear over the base
- * comes to LA1's worn colour, and the grass still shows through it as it does in LA1.
+ * How solid the wear lies on the grass at its middle. PICK of the floors' builder, by eye beside the approved
+ * LA1 at one size and MEASURED on it (assets-src/floor-la1/RECIPE.md, FLOOR 4, the wear): a third of LA1's
+ * ground is worn by the pixel, but thinly: grass shows through nearly all of it. The tool's worn ground
+ * (floor_earth_t7) is (205, 151, 78) and the base's grass about (133, 125, 42); at 0.52 the base's own blades
+ * show through the whole of a path, and the worn pixels of the floor come to (171, 139, 65) where LA1's are
+ * (177, 141, 69). Before pass 4: 0.72, which read as bare earth once the wear covered a third of the field.
  */
-const WEAR_ALPHA = 0.72;
+const WEAR_ALPHA = 0.52;
 
 /**
  * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
  * paving (each group over a patch of wear of its own, so that the wear joins the paving as in LA1), then
  * loose stones, then flowers. PICK (see the head of the file). The paving is not turned: its slabs are
- * painted thick, seen from the front corner and steeply from above as LA1's, and a turn would stand them
- * on their side faces. A kind's cells are its own (a salt of the hash), so the kinds do not line up.
+ * seen from the front corner and steeply from above as LA1's, with a thin side face on their two lower
+ * edges, and a turn would put that face on an upper edge. A kind's cells are its own (a salt of the hash),
+ * so the kinds do not line up.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.9, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 5.2, share: 0.42, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_d'], underShare: 0.8, underAlpha: WEAR_ALPHA },
+  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.5, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 2.3, share: 0.95, turns: 'none', alpha: 1, under: ['wear_e'], underShare: 0.7, underAlpha: WEAR_ALPHA, stretchL: 6.9, stretchShare: 0.5, thin: 0.3 },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
@@ -75,8 +87,10 @@ export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, lo
 export const SHADOW_WIDE: Readonly<Record<string, number>> = { prop: 1.3, coin: 1.25, gem: 0.7, chest: 1.2, pickup: 1.2 };
 
 /**
- * The shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the
+ * Where the shared pack with the bodies' soft shadow frame does not stand (no pack on disk, a test), the
+ * shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the
  * least that is not a hard edge; a field can hold `gem_merge_over` gems and each step is one more shape.
+ * Where it stands, the shadow is that one frame (things.ts, shadowOf).
  */
 export const SHADOW_STEPS = 2;
 
