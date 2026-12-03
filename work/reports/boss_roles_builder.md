@@ -31,6 +31,10 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 ## RUNNER RING: the Runner's ring at its lock, measured (addendum 007, rule 8; Dec 3, 2026, 5:46 AM MT)
 
+THE WHOLE RUN on b2737098 (Dec 3, 2026, 5:55 AM MT), MEASURED: `npm test` exit 0 (plan-values --check, tsc
+--noEmit, vitest: 352 files passed; 4,867 tests: 4,766 passed, 0 failed, 91 skipped, 10 todo); `npm run
+build` exit 0 (dist/ holds 703 files). The commit after it changes this file alone.
+
 The lead's word of 5:33 AM MT (the mapper's O107). One new file, `tests/sim/boss/runner-ring.test.ts`; no
 file of the rules is touched. The tree: agent/boss-2 with main 5228ca74 merged (859fada6). The ring's law is
 J's (`lockSpot`, `ringSpot` of src/sim/boss/index.ts), called at the Runner's radius by the frame as for every
@@ -107,9 +111,9 @@ WHAT THE NUMBERS SAY, each a reading of the table and no more:
   not measured). It is my next rev.
 - One width. way_out_clear_L (1.16 L) is the least gap rule 2 leaves between the wall and a prop inside. The
   Runner's body is 1.20 L across. A Runner that runs "curving along the inside of the ring wall" (l.541)
-  cannot pass such a slot without 0.04 L of overlap. STATED as arithmetic of the two named numbers; the
-  first rides of this measure agree with it (16 fights with props about: its body over a prop for 22 to 30
-  ticks in 11 of them, 0.04 L deep in 10 and 0.30 L in one).
+  cannot pass such a slot without 0.04 L of overlap. STATED as arithmetic of the two named numbers. (An
+  earlier draft of this line cited a first small ride of the measure; no log of that ride was kept, so it
+  is struck: UNKNOWN.)
 - The walled maps, as built today. `lockSpot` slides a ring off props only (J's OWED: addendum 007 rule 5
   waits for the contract's walls; `state.field.bounds` is absent on LA1.3 and LA2.5 on this tree, MEASURED).
   So the Runner's ring passes a map wall at three locks in four, a gate lies beyond the wall at half of the
