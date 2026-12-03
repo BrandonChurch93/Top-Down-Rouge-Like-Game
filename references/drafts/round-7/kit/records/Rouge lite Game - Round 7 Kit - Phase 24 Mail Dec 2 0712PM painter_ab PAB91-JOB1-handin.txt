@@ -1,0 +1,33 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:12 PM MST" (the reminder that came with it); saved by root, clock read 7:13:04 PM MT, Wed Dec 2 2026]
+PAB91 JOB 1 (room): done. Plan files are in r6/marks/out/pab91/. Clock: started 7:08:56 PM MT, ended 7:12:23 PM MT, Wed Dec 2.
+
+All counts below are MEASURED:
+- ATT-TWIN-PLAN-9 and XZ-OFFER-9 are already carried out. All 195 copies share their attachment's inode, and all 106 originals are gone, with their .xz files in place.
+- New twin plan, ATT-TWIN-PLAN-10.tsv: 2 rows, 2,511 B, freeing 8,192 B of blocks.
+- New cold-file offer, XZ-OFFER-10.txt: 1 path, r6/marks/inbox/x_kba_P24_5_row23/KBA-P24-5 AT97-1_m1_c_t1.tsv (172,775 B, packs to 10,764 B), freeing 163,840 B of blocks.
+- Total offered: 172,032 B of blocks. That is far short of the 161 MB pack, so the real room is in JOB 2.
+- Held by the XZ-OFFER-9 rules (OFFER-10.tsv): 137 files, 45,555,712 B. Of these, 79 are named by a tool or page (36.3 MB, e.g. rr6-deploy/data6.js), 20 are in r6/state (7.5 MB, e.g. landed.json), and 38 would free under 64 KiB each.
+- Left out: 470 files written after 5:00 PM MT, 35,402 with link count over 1 (landed or already linked), and 1,602 barred paths (never opened). I never entered game/ and left r6/build15-prep out.
+- I ran both DRYRUN lines; they write nothing. att_twin_link1: "2 filed copies, 2,511 B, 8,192 B of blocks; every one byte-equal to its attachment, both with link count 1". xz_cold10: "1 files, 172,775 B, 176,128 B of blocks".
+
+Commands for root, run from /home/user/workspace: DRYRUN=1 first, then the same without it.
+- PLAN=r6/marks/out/pab91/ATT-TWIN-PLAN-10.tsv DRYRUN=1 python3 -B r6/tools/att_twin_link1.py
+- xargs -d '\n' -a r6/marks/out/pab91/XZ-OFFER-10.txt env DRYRUN=1 python3 -B r6/tools/xz_cold10.py
+
+Correction: my first survey script had the 5:00 PM cut in the wrong year. It was never run, and I kept it as survey91_NOT-PROVED-wrong-cut-year.py.
+
+Files (bytes, SHA-256):
+- PLAN-10.md: 1,965, 6f841b438c0fe6cb20d7f2d7f243eeaf51c929eaa0be56238724efbd78673688
+- ATT-TWIN-PLAN-10.tsv: 355, aa936ade535dfdeded59666882fb01f3b8e72879db3a15291596a306afed2922
+- XZ-OFFER-10.txt: 62, fea0f41efa700fc2b0ad481067c52cc9a51c9cf99ad9f50662977eafdaf9b834
+- OFFER-10.tsv: 21,472, e9fc9364ce21a70b3137a6c7900f120466ec70f26fe2a3822ebab439075ef025
+- survey91.py: 7,177, 8984430dee062c9c70b3c6638451ca85d220d32d7057c46a5152dc4690907c1d
+- survey91_NOT-PROVED-wrong-cut-year.py: 7,177, 4be64766fd34c02d0a0a1c32542bbfdfff92cc223b59fc9d2ab058feaf41b1ec
+- .s91.json: 361, f7d04016f1e3232c9e67d27ea17be4a06988e7f7cfe9de00555bf3e62363cf1d
+- .readers91.txt: 192,532, 8898939276fa282d95e7d5bfb7c7f1628ab6cb838d9b7a4de3eaddf345c122c9
+- SHA256SUMS-J1: 664, fa0c515085963499ce40dde00c6cb5b94844957ae078c59136238b0a3b9cdb64
+
+Free bytes: at the start, / 1,279,037,440 B and /dev/shm 124,973,056 B; at the end, / 1,278,750,720 B and /dev/shm 124,973,056 B.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

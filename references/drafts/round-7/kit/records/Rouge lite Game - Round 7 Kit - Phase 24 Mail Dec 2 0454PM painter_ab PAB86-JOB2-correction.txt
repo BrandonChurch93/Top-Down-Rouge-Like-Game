@@ -1,0 +1,5 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:54 PM MST" (the reminder that came with it; it reached root in the same wake as the JOB 2 hand-in, after it); saved by root, clock read 4:55:10 PM MT, Wed Dec 2 2026]
+PAB86 JOB 2, correction to doubt 4: the rg command is not in any file; my "rg line in mk9's header comment" was wrong. Here it is, run from /home/user/workspace, with TOPS = every top-level entry except game and .git:
+rg -F -o -f r6/marks/out/pab86/.names86.txt --with-filename --no-line-number --no-ignore --hidden --no-messages --glob-case-insensitive -g '!.git' -g '!*seat*' -g '!*score*' -g '!*root_only*' -g '!*root_view*' -g '!ROOT-ONLY*' -g '!*QUAL-*' -g '!r6/marks/out/pab86/**' -g '!r6/build15-prep/**' $TOPS | sort | uniq -c
+.names86.txt is the set of basenames of the xz candidates in .s86.json.
+[no attachments]

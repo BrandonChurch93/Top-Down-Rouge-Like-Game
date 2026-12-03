@@ -1,0 +1,28 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:13 PM MST" (the reminder that came with it); saved by root, clock read 5:14:29 PM MT, Wed Dec 2 2026]
+PAB87 JOB 2: plan R27B checked at the head, plan unchanged. Mailed 5:13:30 PM MT, Wed Dec 2. The check ran 5:13:12 to 5:13:16 PM.
+
+MEASURED at head 52649d18:
+- The plan's records section has 643 rows, all names unique.
+- The records folder is tree 93fb4e37056b5ff2671212d3b88120a948f03749, the same tree sha as the 21caaf2b read. It has 1,130 entries, all blobs, and was not truncated. So the folder is exactly as my check read it. (My earlier note of "1,128 blobs" was a slip; the tree sha being the same proves the folder is identical.)
+- Planned destinations on main: 0 by exact name and 0 by case only.
+- Incoming delta paths (31,609, from MAIN-DELTA-1) under the records folder, or under a case-folded form of its folder chain: 0.
+- Incoming delta paths equal to a planned destination by case: 0.
+- Failures: 0.
+
+NEW, MEASURED: main moved during my check. At 5:13 PM its head was 992dbcb5dc5d01e45d01d670a230e4dc806012f4, 3 commits past 52649d18. By the compare listing (10 files, under the cap) those commits are:
+- 0241c71a: the build clock and look log
+- 2de6e728: .gitignore now ignores out/work/ and references/cache/
+- 992dbcb5: Kit addendum 001, the manager
+
+Their 10 files are .gitignore, kit/CLOCK.json, kit/LOOKS.tsv, kit/addenda/001-the-manager.md, kit/addenda/README.md, package.json, research/round7/lead/mail/p196/HIS-DEC2-EVENING.txt, and tools/clock.mjs, lib.mjs and look.mjs. None is under your four landing folders or the records folder. MAIN-DELTA-1 stays at 52649d18 and does not include these 10 files.
+
+UNKNOWN: commits after 992dbcb5, and the working copy, since game/ was not entered.
+
+Files in r6/marks/out/pab87/ (bytes, SHA-256):
+- CHECK-R27B-AT-HEAD.txt: 1,027 B, ace2adcd825354c84765f87d831e52904f13a54479cfaa7c683b79a6764cf6f0
+- check87.py (new): 3,542 B, 27cb25192097c112a90f4382b4e98341155289d9b945c856b27f20e59582d2d9
+
+Free bytes at the end: / 1,347,055,616 B and /dev/shm 159,744,000 B.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

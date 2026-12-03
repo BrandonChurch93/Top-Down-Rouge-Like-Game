@@ -1,0 +1,38 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 7:13 PM MST" (the reminder that came with it); saved by root, clock read 7:13:44 PM MT, Wed Dec 2 2026]
+PAB91 JOB 3 (plan R28B): done and DRYRUN only. Files are in r6/marks/out/pab91/land_r28b/. R28 stays on disk as it is. Clock: started 7:12:49 PM MT, ended 7:13:07 PM MT, Wed Dec 2.
+
+Plan (MEASURED): 115 rows and 1,232,554 B, all under references/drafts/round-7/kit/records/. Links: 86 for root to make, under r6/kit/out/pab91/land_r28b/src/ (LINKS-R28B.tsv). The other 29 rows use originals under r6/kit. I made no links.
+- Rows by kind: a 2, b 2, s 2, m 29, o 13, p 31, q 36, k 0, j 0.
+- Main was read fresh at e8571363 (records folder 756168d5, 1,768 paths) for both the build and the check.
+- R28-LEAVE-OUT.txt as read at the build: 2,998 B, sha256 4b2d35f3f22a95caa72d70f7d4c91382e78c94b89afa5e8cb81d2be2b281a5fa, 51 lines. It was the same at the check.
+
+Against R28, by landed name:
+- Dropped: PAB87 MAIN-DELTA-1.tsv and delta87.json.
+- New (7 files written since my R28 build): Mail Dec 2 0630PM painter_ab PAB90-JOB2-handin, Mail 0708PM painter_ab PAB91-received, Mail 0710PM look_developer_a LDA-P24-24-handin, Order LDA-P24-24, Order PAB91, Root Mail 51 To Project Planner, and Project Planner Mail Dec 2 1857 PM.
+
+Left out, each never opened:
+- Matched a line of R28-LEAVE-OUT.txt: 48.
+- Under a folder named root_only: 18.
+- Under a folder named qual: 2.
+- The four DISK-PLAN-8_NOT-PROVED inventories: 4.
+- The old name bars: a 55, s 15, m 43, o 17, p 2, q 6.
+
+R27C rows with the same name and bytes are not staged again (638). Drift since R27B: 0. Drift between my two reads: 0. Destinations on main: 0. Appended files are barred by name as in R27B, and no row is one. The commit message's base line is left open, and the trailer appears once at the end. check28b.py: 0 failures, exit 0. stage8 DRYRUN was not run because the links don't exist yet.
+
+The maker and checker are mkplan28b.py and check28b.py, copies of mkplan28.py and check28.py with only the output names and folders changed.
+
+Files (bytes, SHA-256):
+- STAGE-PLAN-R28B.md: 69,084, 65ffa459c1e6be5a1783d6fd13eb712a9982dfc3065d19f9fa06cb416865fac6
+- LINKS-R28B.tsv: 17,684, 12346359eff7e9b2939c90521de4d39fefebeb00c759c9c41f6b369e88383b1f
+- CHECK-R28B.txt: 1,257, 57dee9eb6f43ceb6ad6f1f598e95c324f906bb325bc94bf938f554118d8f20e2
+- COMMIT-MSG-R28B.txt: 1,154, 8aa94d322798b529c79fbb5ec0ae96daee14e5400a05c48338e2a68093ab4f46
+- mkplan28b.py: 19,228, 77310d9801d36eee23beb8f7570aef3e0a727e02cb838176ad39205adf06414f
+- check28b.py: 7,768, c316447af6132e3f1781de67e88c6f46dbd4e5c3d15d3ac78a5788c7c2fd8e95
+- .r28b-state.json: 76,399, 36f6a80e7f157824009939bade80587dbcd26fdc6b4dd6026b112362c5d20754
+- FETCH-LEDGER-R28B.tsv: 928, e46d7efdceea11921dd5349da39b52153da19d9988dc40a7f424fd42e1431568
+- SHA256SUMS: 661, 22bb04aa1d43bb48fb5680c39d6c927509746729460a72a7152c64d778ce5a79
+
+Free bytes: at the start, / 1,278,750,720 B and /dev/shm 124,973,056 B; at the end, / 1,278,472,192 B and /dev/shm 124,973,056 B.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]
