@@ -342,9 +342,11 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     for (const w of FOUR) expect(names.some((n) => n.startsWith(`${w}-`)), w).toBe(true);
     let lines = 0;
     for (const v of Object.values(r.floor)) {
-      // The base alone is the test; with the decals on the same is a reading (floor_pixels.py, SEAM).
+      // The base alone is the test (floor_pixels.py, SEAM). With the decals on the same must pass too; but since
+      // floor pass 4 its dummy (the unjoined take 9 with the decals on) is not found by the meter, so this line
+      // is a weak check and no proof: it can tell a floor that fails, and nothing shows it would (the todo below).
       expect(v.seam_base_alone.pass).toBe(true);
-      expect(typeof v.seam_with_decals.pass).toBe('boolean');
+      expect(v.seam_with_decals.pass).toBe(true);
       lines += v.seam_base_alone.lines;
     }
     expect(lines).toBeGreaterThan(8);
@@ -352,9 +354,16 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     expect(r.tile.join.pass).toBe(true);
     expect(r.tile.join.lines.length).toBe(2);
     expect(r.tile.repeat.pass).toBe(true);
-    // A test that cannot fail proves nothing: every dummy was found.
+    // A test that cannot fail proves nothing: every dummy was found. Five stand; the sixth of floor pass 3 (the
+    // tool's take 9 laid without its join, with the decals on) is owed by name in the todo below, not gone.
     const found = Object.values(r.dummies).map((d) => d.found);
     expect(found.length).toBeGreaterThanOrEqual(5);
     expect(found.every((f) => f === true)).toBe(true);
   });
+
+  // OWED (the lead's order of Dec 3, 2026, 8:25 AM MT): since floor pass 4 (7e4a9726) the seam's meter no longer
+  // finds the unjoined take 9 once the decals lie on it (found false: its fine rank 0.98 lies under its bound,
+  // the lead's reading on WORLD 5 a126f7e6), so that dummy was taken out of floor_pixels.py and the line
+  // `seam_with_decals.pass` above has no dummy of its own.
+  it.todo('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found');
 });
