@@ -111,6 +111,22 @@ const riderLevel = {
     stop = { at, again, last };
     return { at, again, steer: last && last.type === 'steer' ? { x: last.x, y: last.y } : null };
   },
+  /**
+   * Step on until the rider is next hit, next turns or the run ends, `limit` steps at most: for the proof of his
+   * states in a window whose ride is its own (another field, another ride: the steps of a hit differ a window).
+   */
+  until(what: 'hit' | 'turn' | 'end', limit: number): { step: number; found: boolean; end: string | null; hp: number; maxHp: number } {
+    const sim = need();
+    const list = what === 'hit' ? seen.hits : seen.turns;
+    const had = list.length;
+    const stopAt = Math.min(played + limit, steps);
+    let found = false;
+    while (!found && played < stopAt && sim.state.run.end === null) {
+      riderLevel.stepTo(played + 1);
+      found = what === 'end' ? sim.state.run.end !== null : list.length > had;
+    }
+    return { step: played, found, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), hp: sim.state.rider.hp, maxHp: sim.state.rider.maxHp };
+  },
   /** The app's way in: the rider's painter named, then `install(base)` and the door's `enter` of the run's level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {
     const level = levelId(need().state.meta.level);

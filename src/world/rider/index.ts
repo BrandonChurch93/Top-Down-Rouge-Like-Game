@@ -37,7 +37,7 @@ const WHITE = 0xffffff;
 const PER_CENT = 100;
 /** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
 const TURN = Math.PI * 2;
-/** The middle of a tick, as a share of it: where the turn's width is read, so that no tick lays a width of nothing. */
+/** The middle of a tick, as a share of it: where the turn's width is read, so that no picture lays a width of nothing. */
 const MID_TICK = 0.5;
 
 /** What the rider's painter reads of the plan, each by its name. */
@@ -161,8 +161,11 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
     }
   }
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
-  // It is read at the middle of the tick, so the steps stand evenly either side of nothing and no tick lays a
-  // rider of no width (a blank tick in the middle of the turn is a flicker).
+  // It steps by the whole tick of the rules and is read at the middle of that tick, so the steps stand evenly
+  // either side of nothing and no picture lays a rider of no width: the least is one part in `flipTicks` of his
+  // width. The scene draws between ticks too (the draw's alpha: `sink.now` is then no whole number), and a
+  // width that ran on between the ticks passed through nothing there (MEASURED by Q1, seed 20261202, tick 151
+  // and a half: every layer but the shadow at width 0); so the flip does not run between ticks.
   // A turn begun while the turn before it was not done starts where that one stood, and runs back at the same
   // pace: no jump of width on the tick of the second turn.
   let width: number = item.facing;
@@ -172,7 +175,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
       const done = (m.since - m.before) / p.flipTicks;
       if (done >= 0 && done < 1) from = item.facing * (1 - 2 * done);
     }
-    const t = (now - m.since + MID_TICK) / p.flipTicks;
+    const t = (Math.floor(now - m.since) + MID_TICK) / p.flipTicks;
     const w = from + item.facing * 2 * t;
     if (t >= 0 && w * item.facing < 1) width = w;
   }

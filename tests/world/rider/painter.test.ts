@@ -175,6 +175,27 @@ describe('the painter of the knight on the Destrier', () => {
     }
   });
 
+  it('never lays a rider of no width between two ticks either (the scene draws at any share of a tick): at every quarter of every tick of a turn, and of a turn inside a turn, each layer is at least one part in the flip\'s ticks of its width, and as wide as on the whole tick', () => {
+    const flip = Math.round(settingNumber('facing_flip_s') * hz);
+    const least = 1 / flip;
+    const turns: Partial<WorldItem>[] = [{ facing: -1, since: 149 }, { facing: 1, since: 149 }];
+    for (let k = 1; k < flip; k++) turns.push({ facing: -1, since: 149, sinceBefore: 149 - k } as Partial<WorldItem>);
+    for (const over of turns) {
+      for (let n = 0; n < flip + 2; n++) {
+        const whole = paint(over, 149 + n).slice(1).map((l) => l.sx);
+        for (const share of [0, 0.25, 0.5, 0.75, 0.999]) {
+          const laid = paint(over, 149 + n + share).slice(1);
+          expect(laid.length).toBeGreaterThan(0);
+          for (const l of laid) expect(Math.abs(l.sx)).toBeGreaterThanOrEqual(least - 1e-9);
+          expect(laid.map((l) => l.sx)).toEqual(whole);
+        }
+      }
+    }
+    // Q1's measure: seed 20261202, the knight 2 ticks into a turn begun at tick 149, the picture drawn half way to the next tick
+    const q1 = paint({ facing: -1, since: 149 }, 151.5).slice(1);
+    for (const l of q1) expect(l.sx).not.toBe(0);
+  });
+
   it('takes a turn begun inside an unfinished turn up where that one stood, where the scene names the turn before (sinceBefore): no jump of width, and none of no width', () => {
     const ticks = settingNumber('facing_flip_s') * hz;
     const back = Math.floor(ticks / 2);

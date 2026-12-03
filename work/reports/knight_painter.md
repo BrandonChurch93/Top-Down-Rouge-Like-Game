@@ -1,5 +1,49 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 6 (the lead's order of 5:40 AM MT: what of the rider's unit of LA1.1 is still a stand-in or unproved in the four windows, in my order, and the first built that needs no new picture; Q1's finding of 6:15 AM MT; branch agent/world-rider, main b636686e merged)
+
+Start: 2:32 AM MT (the lead's mail). Written at 6:19 AM MT, 227 minutes since the start (of which about 50, from 5:23 to 6:12, I stood still: the 5:40 mail was of low priority and did not wake me). Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### The list: the rider's unit of LA1.1, state by state, in my order
+
+What the scene gives the painter of him (MEASURED, `src/scenes/level/model.ts` l.852 to l.866): his place, his facing, his health as a share, `speed`, `hitAt` with `angle`, `since`, and two flags, `flash` and `down`. Nothing else.
+
+1. BUILT IN THIS REV, no picture. The flip between ticks. MEASURED by Q1 (6:15 AM MT; seed 20261202, tick 151 and a half, two ticks into a turn): every layer but the shadow at width 0, the knight gone from that picture, because the scene draws between ticks and my flip ran on between them. Now the flip steps by the whole tick of the rules; the least width of any picture is one part in the flip's ticks. A test holds it at every quarter of every tick, for a turn and for a turn inside a turn.
+2. BUILT IN THIS REV, no picture. His states proved in the four windows. Before: the gallop stood in four windows, the halt, the turn and the hit in the wide one only, and him down in none. Now `proof/Dusk Knight - Rider states in the four windows at 100 percent, ... - 1576x852.png` (a row a window; gallop, halt, turn, hit, down) and the wide window's five at 400 %. My own ride in each window.
+3. WAITS ON SCENE 18 (in trial t29), no picture. A turn begun inside an unfinished turn: the painter takes it up where the first stood (tested on an item built by hand); the scene's `sinceBefore` is not on main b636686e (MEASURED: no such word in `src/contracts/world.ts` or `src/scenes/level/`). When it lands: the cast in `momentOf` goes and the test runs on the scene's own list.
+4. NEEDS A NUMBER OF THE PLAN, no picture. Hurt. Painted: the white shape of every layer while `flash` is set (left whole until Brandon has seen the clip) and the throw of `rider_hit_recoil_L` over `rider_hit_recoil_s`. NOT BUILT: the "outline pulse" that `game-plan/BALANCE-feel.md` l.252 names beside the camera punch; the plan gives it no size, strength or time. The ring round him at a hit (`level.ring`) is a stand-in of the effects', not of this unit.
+5. NEEDS A TICK, A TIME AND PICTURES. Death. STATED, `game-plan/GAME-PLAN-systems.md` l.115 (and the sounds M013, M014 of `SOUND.md`): "a short death moment (the knight falls, the mount rears), then the defeat screen". Today he is laid still and faint on his last key (the 400 % sheet, right): the stand-in's own treatment carried over, no fall, no rear. It needs (a) the tick he went down on his item and the level held on screen for the moment (MEASURED: `src/sim/rider/index.ts` l.1358 ends the run on the tick his health is gone; no rule and no file of `src/app/` names a death moment); (b) its length (the plan says "short"); (c) a rearing key of the Destrier and a falling knight: two takes (mount take 6 of 12, rider take 4 of 12), which wait on Brandon's answer by the lead's word of 5:40. A rear turned by code out of the standing key keeps its four straight legs and reads as a toy tipped over; I do not build that.
+6. NOTHING NAMED. The safety after a hit (`safety_after_hit_s`) and after a rise (`revive_safety_s`): the plan names what they do (l.251: he passes through bodies) and no look of the knight for either; his item carries no word of them. Not built.
+7. NOT OF THIS UNIT. Guard. MEASURED: the only guard of the rules is an enemy's (`model.ts` l.351 to l.359, a hit a guard halved shows `level.guard.spark` in place of the body's flash); the knight has none. The mount's turn is the flip of 1 and 3: STATED, `BALANCE-feel.md` l.263, one gallop facing mirrored, the heading changes at once, so no turning key.
+
+Stand-ins of his own still laid: none (`level.rider` is not laid once the pack stands; MEASURED in every proof run). Still his in part: the white shape (4), the faint still figure (5).
+
+### What else this rev holds
+
+- main b636686e merged (T28; no conflict). `src/world/rider/dev/level.ts`: `until(what, limit)` steps to his next hit, turn or the ride's end. `proof.mjs --states`. `assets-src/rider/states-proof.py`, `proof/states.json`.
+
+### MEASURED
+
+- The whole `npm test`: NOT RUN (the lead's word of 5:17 AM MT: no whole test of mine, the trial judges). Run on this rev: `npx vitest run tests/world/rider` 4 files, 31 tests, all pass (1 new, the flip between ticks); with `tests/no-clock.test.ts`, `tests/packs`, `tests/world/sheets`: all pass; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0, `dist/` holds 703 files, 23,543,055 bytes.
+- `npm run art -- --out out/work/rider/assets` exit 0; `node src/world/rider/dev/proof.mjs --states 90 --after 100 --limit 8000` exit 0 on the data set `63ca7460` (DV17; the replay's is `c6ca5081`, so these are own rides). By window (`proof/states.json`): halt at step 90 and the turn's third tick at step 150 in all four; the hit's picture at step 349 (wide), 485 (iPad), 389 (upright phone), 354 (sideways phone); the stick let go 40 steps later; death at step 8,284, 7,289, 8,200 and 8,049.
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`), on the states' sheets
+
+- Turn: on the third tick he is a sliver a sixth of his width, lance and all (one thing reads as another, for two ticks). It is the squash the plan names; the sliver is what a squash of 0.10 s looks like on a still.
+- Hit: the white shape is one flat white mass larger than any other thing on the screen for that tick (flat or plastic material); Brandon's to judge from the clip.
+- Down: a pale ghost of a galloping or standing knight under the stand-in rings (does not match: the plan asks a fall and a rear; empty or unfinished).
+- Halt in the four windows: the tail's tip under the cape, as in RIDER 4.
+
+### NOT DONE
+
+- 3, 4, 5 and 6 of the list, for the reasons there. Stills on a committed replay (they wait on RIDE T28).
+
+### QUESTIONS, each with my pick
+
+- The outline pulse of l.252: size, strength, time? My pick: not built until the plan gives them; the white shape already marks the hit, and a second mark on the same tick would be mine to invent.
+- The death moment: who holds the level on screen and for how long? My pick: one line for `kit/REQUESTS.md` when Brandon has answered on takes: the rider's item carries `downAt` (the tick his health went), and the app shows the level for the moment's length before the defeat screen; the length is the manager's to give.
+- A sign of the safety after a hit on the knight himself. My pick: none; the plan names none.
+
 ## Dec 3, 2026, RIDER 5 (a stop in a picture, for the question of the cape's fall that waits on Brandon's eye; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 5:23 AM MT, 171 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. No take was made in this rev and nothing of the game changed: the dev page, two scripts and the proofs only. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
