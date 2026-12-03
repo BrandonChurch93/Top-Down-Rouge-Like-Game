@@ -24,22 +24,23 @@ const PARTS = 4;
 /** The parts of a float a product may lose: a tool's tolerance. */
 const EPS = 1e-6;
 
-function composed(elements: unknown[], family: Family, textScale: number = scales[0]!) {
+function composed(elements: unknown[], family: Family, textScale: number = scales[0]!, scroll?: Record<string, number>) {
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
   const lay = layoutWindow(win);
   const file = { screen: 'made up', screen_id: 'made_up', shape: family, text_scale: textScale, elements } as unknown as LayoutFile;
-  return { lay, file, made: compose(file, lay, { overScene: false, words, nameOf, deviceScale: win.deviceScale }) };
+  return { lay, file, made: compose(file, lay, { overScene: false, words, nameOf, deviceScale: win.deviceScale, ...(scroll === undefined ? {} : { scroll }) }) };
 }
 
 describe('a control of a list that scrolls', () => {
   for (const family of TOUCH_FAMILIES) {
-    it(`${family}: cut by a quarter it is the part in sight; cut by three quarters it takes no press`, () => {
+    it(`${family}: cut by a quarter it is the part in sight; cut by three quarters it is live and out of sight, and the list moved to its reach shows it whole`, () => {
       const min = touchMin(family);
       const box = designBox(family);
       const h = min.height * PARTS;
       const part = h / PARTS;
-      const row = (name: string, y: number) => ({ name, role: 'row', box: [0, y, min.width * PARTS, h] });
+      // A row with a face of the kit (a part), as a list's rows are: what is drawn under the window is what makes the list move.
+      const row = (name: string, y: number) => ({ name, role: 'row', part: 'row', box: [0, y, min.width * PARTS, h] });
       // The list's window is two rows and a half high: a row a quarter above it, a whole row, a row three quarters below it.
       const list = { name: 'list', clip: 'y', box: [box.x, box.y, min.width * PARTS, h + h + part + part], children: [row('above', -part), row('whole', h - part), row('below', h + h - part + part + part)] };
       const { made, lay } = composed([list], family);
@@ -49,9 +50,47 @@ describe('a control of a list that scrolls', () => {
       expect(by['above']!.enabled).toBe(true);
       expect(by['above']!.drawn.height).toBeCloseTo((h - part) * lay.pxPerUnit);
       expect(by['above']!.drawn.y).toBeCloseTo(by['whole']!.drawn.y - (h - part) * lay.pxPerUnit);
-      expect(by['below']!.enabled).toBe(false);
-      // The hit rectangles are made of what is live alone: none reaches above the list's window.
-      for (const c of made.controls.filter((x) => x.enabled)) expect(c.hit.y).toBeGreaterThanOrEqual(by['above']!.drawn.y - EPS);
+      for (const name of ['whole', 'above']) expect(by[name]!.unseen, name).toBe(false);
+      // More than half out of the window: live (the keys come to it), reached by no pointer, with no hit box of its own.
+      const below = by['below']!;
+      expect(below.enabled).toBe(true);
+      expect(below.unseen).toBe(true);
+      expect(below.hit).toEqual(below.drawn);
+      expect(below.list).toBe(list.name);
+      const [moves] = made.scrolls;
+      expect(moves!.name).toBe(list.name);
+      // The row ends three quarters of itself under the window: so far the list must move, and it can.
+      expect(below.reach).toBeCloseTo((h - part) * lay.pxPerUnit);
+      expect(below.reach!).toBeLessThanOrEqual(moves!.over + EPS);
+      expect(by['whole']!.reach, 'a row whole in the window asks no move').toBeUndefined();
+      // The hit rectangles are made of what is in sight alone: none reaches above the list's window, none under it.
+      for (const c of made.controls.filter((x) => x.enabled && !x.unseen)) {
+        expect(c.hit.y).toBeGreaterThanOrEqual(by['above']!.drawn.y - EPS);
+        expect(c.hit.y + c.hit.height).toBeLessThanOrEqual(moves!.rect.y + moves!.rect.height + EPS);
+      }
+      // The list moved so far: the row stands whole in the window and takes the pointer.
+      const moved = composed([list], family, scales[0]!, { [list.name]: below.reach! }).made.controls.find((c) => c.name === 'below')!;
+      expect(moved.enabled).toBe(true);
+      expect(moved.unseen).toBe(false);
+      expect(moved.reach).toBeUndefined();
+      expect(moved.drawn.height).toBeCloseTo(h * lay.pxPerUnit);
+      expect(moved.drawn.y + moved.drawn.height).toBeCloseTo(moves!.rect.y + moves!.rect.height);
+    });
+    it(`${family}: cut by three quarters by a box that never moves, a control is none`, () => {
+      const min = touchMin(family);
+      const box = designBox(family);
+      const w = min.width * PARTS;
+      const part = w / PARTS;
+      const cell = (name: string, x: number) => ({ name, role: 'row', box: [x, 0, w, min.height] });
+      // A strip cut at its sides: a whole cell, and a cell three quarters past the strip's right edge.
+      const strip = { name: 'strip', clip: 'x', box: [box.x, box.y, w + part, min.height], children: [cell('whole', 0), cell('past', w)] };
+      const { made } = composed([strip], family);
+      const by = Object.fromEntries(made.controls.map((c) => [c.name, c]));
+      expect(made.scrolls).toEqual([]);
+      expect(by['whole']!.enabled).toBe(true);
+      expect(by['past']!.enabled).toBe(false);
+      expect(by['past']!.unseen).toBe(true);
+      expect(by['past']!.list).toBeUndefined();
     });
   }
 });
