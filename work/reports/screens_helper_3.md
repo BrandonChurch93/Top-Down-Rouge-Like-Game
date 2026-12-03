@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## THE KEPT BYTES OF THE KIT'S LOADER (O732); THE PANEL GROWS; THE BAND AS DRAWN; G'S fe2f4d80 MERGED (Dec 3, 2026, 4:21 PM MT)
+## THE KEPT BYTES OF THE KIT'S LOADER (O732); THE PANEL GROWS; THE BAND AS DRAWN; G'S fe2f4d80 MERGED (Dec 3, 2026, 4:20 PM MT)
 
 Heads: `agent/screens-3` code on 72a60d68e (the look tool) <- 74d5133fe (merge of origin/agent/screens fe2f4d80,
 no conflict) <- 92ae85d98 (the panel grows) <- b55964870 (the kept bytes) <- d4901926e. It holds origin/main
