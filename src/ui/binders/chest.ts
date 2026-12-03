@@ -102,7 +102,7 @@ function bindRow(row: LayoutElement, reward: Reward, state: State): void {
   const name = kids(row).find((k) => k.name_id !== undefined)!;
   const words = find(kids(row), (k) => k.text_key === KEY_RANK)!;
   const art = find(kids(row), (k) => k.picture !== undefined);
-  // STAND-IN (ui.card-lines, as the hand's binder): what a rank changes is not told by the rules' state, so the
+  // STAND-IN (ui.chest-lines): the lines of a rank (src/ui/card-lines.ts) are not yet put on a chest's row, so the
   // sample's stat lines, and the marks between them, are taken off rather than shown as this chest's.
   for (const el of each(kids(row))) {
     if (el !== words && el.text_key !== undefined) el.hidden = true;
