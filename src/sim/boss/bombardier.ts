@@ -349,10 +349,10 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
   }
 
   /** "Helpers: up to 3 of the land's Swarmers ..., called at the start of each loop" (l.362): as many as the cap leaves room for. */
-  function callHelpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number): void {
+  function callHelpers(state: State, ctx: Ctx, fight: BossFight, body: Enemy, behaviour: string, count: number, at: Vec[] | null = null): void {
     const kit = kitFor(state, ctx);
     let room = Math.min(count, kit.helperCap - liveHelpers(state));
-    for (const mark of entryMarks(state, fight, body, kit)) {
+    for (const mark of at ?? entryMarks(state, fight, body, kit)) {
       if (room <= 0) break;
       if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;
     }
@@ -746,8 +746,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     },
     // To a stand's place it walks: its own gait where it does not flee (l.362).
     stride: (state, ctx, fight, body) => ((bombardierOwn(fight).pace ?? kitFor(state, ctx).walkLs) * body.slowMult) / ctx.data.stepHz,
-    helpers(state, ctx, fight, body, behaviour, count) {
-      callHelpers(state, ctx, fight, body, behaviour, count);
+    plain(state, ctx, fight, _body, next) {
+      if (next === 'rest' || next === 'opening') return false;
+      plainInstead(state, ctx, fight);
+      return true;
+    },
+    helpers(state, ctx, fight, body, behaviour, count, at) {
+      callHelpers(state, ctx, fight, body, behaviour, count, at);
     },
   });
 

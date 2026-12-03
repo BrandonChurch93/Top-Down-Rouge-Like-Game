@@ -11,10 +11,14 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | --- | --- | --- |
 | `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
-| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers`, `called` |
-| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips` |
+| `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders` |
+| `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
+
+Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, graceS? }`, `guardsTo`
+(the Warlord's guards), `under { toward }` (the body under through the tell), `ground` (the Skylord lands),
+`elsePlain` (no way out: the role's plain attack, l.144).
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
@@ -22,6 +26,76 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## SEAMS r2: the asks of SIGNS A (LA3, LA4, LA5), SIGNS B (land 8) and J (Dec 3, 2026, 4:19 AM MT)
+
+Revs: cd68579d, a0503367, 66288fa0 and this section's commit. They hold main 1f6cef35 (T23). Files:
+`src/sim/boss/beat.ts`, `role.ts`, `runner.ts`, `warlord.ts`, `skylord.ts`, `marksman.ts`, `bombardier.ts`,
+`tests/sim/boss/beat.test.ts`, `runner.test.ts`.
+
+### What it holds, a line a seam (the asker, the card's line)
+
+- Runner `landing`, `laid` (SIGNS A; LA3-blighted-mire.md l.169 to l.171): asked at R3's lock after the
+  lane's own way-out passed; the ring is a hazard told from the lock, live at the charge's arrival for
+  `lifeS`, spent by its first hit. Bag `landing`.
+- Caltrop rings across the ring's wall (SIGNS A; HIS RULING, the manager's mail BUILD-22, Dec 3, 2026,
+  3:39 AM MT, C.6): a ring is laid while any of it lies inside the wall; danger rings and `spill` rings alike.
+- Warlord `Beat.guardsTo` (SIGNS A; LA3 l.141, l.145): the place in the bag, the guards' hold tick for tick.
+- Warlord `clapper`, `rung` (SIGNS A; LA3 l.141, l.142): a part named `CLAPPER`, the body handed in by the
+  seam (`radiusL`), as the lead's word of 2:30 AM MT has it until the manager names its size.
+- Runner `tips` asked before seek (SIGNS B; LA8 l.199, l.200): while it tips, no attack begins.
+- `Beat.under` (SIGNS A; LA4-scorched-wastes.md l.187): through the beat's tell the body is no target and
+  its touch deals nothing; at the tell's end it stands at the place, inside the wall. On every role.
+- Warlord `marksOf` (SIGNS A; LA4 l.157, l.160): the land's entry marks at the lock of W1, neutral trails in
+  the bag (`trails`); a mark beyond the wall is brought to it, one too near the rider is left out.
+- Warlord `Stagger { noGlow, hold, noHaste }` (SIGNS A; LA4 l.158): bag `noGlow`, `paused`, `noHaste`.
+- `Beat.ground` (SIGNS A; LA5-frostpeak-pass.md l.106, l.107): the Skylord is on the ground through the
+  beat and a stand it ends in, and takes off when the loop is taken up.
+- `Beat.elsePlain` (SIGNS A; LA5 l.106 "with no 360 deg Shockwave ring"; ENEMIES-bosses.md l.144, l.145): a
+  beat in an attack's place with no way out is answered by the role's plain attack. Without the word the
+  kit's attack is played, as before. On every role (`BeatHost.plain`).
+- `Beat.helpers.at`, `.graceS` (SIGNS A; LA5 l.160): the helpers come at the places given; the grace of
+  those that came stands in the bag (`graced`).
+- A beat's helpers are the Runner's one call (SIGNS A; LA5 l.160, l.162): the bag's `helped` is set.
+- Warlord `riders` (SIGNS A; LA5 l.132, l.135): taken off the cap of its guards.
+- `RoleName` holds `'Breaker'` (J, 4:09 AM MT).
+
+### PICKS (each marked in the code with its line)
+
+1. `runner.ts`: on a ringed charge the lane is spent by its first hit too, and a lane spent before the
+   arrival spends the ring (LA3 l.170 names one hit of the leap and its landing).
+2. `runner.ts`: a ring whose charge arrives after the escape began is spent (LA3 l.171).
+3. `warlord.ts`: the clapper's bar is the Warlord's `maxHp`, filled again after each hit (LA3 l.142 names
+   no health of the clapper; a hit rings it).
+4. `warlord.ts`: the call's tell lasts the longer of its own time and the trails' (LA4 l.157, l.159).
+5. `warlord.ts`: the glow a stagger took stays down while the stagger's stand lasts (LA4 l.158 names no time).
+6. `runner.ts`: a beat's helper call is the Runner's one call (ENEMIES-bosses.md l.546; LA5 l.160, l.162).
+
+### WAITS (each a todo in the tests and a line in the file's head)
+
+- Nothing is written on a guard or a helper: the hold of `guardsTo`, the pause of `Stagger.hold` and the
+  grace of `Beat.helpers.graceS` wait for `Enemy.holdAttackUntil`, the fallen glow for `Enemy.takenMult`
+  (both CONTRACT 3, in trial t26, not on main).
+- The guards' walk to a place, harmless on the way (LA3 l.141), and a guard that stands still (LA4 l.158):
+  no word of the contract; asked of the mapper for CONTRACT 4 at 4:13 AM MT.
+
+### Addendum 007 and 008
+
+No rest and no attack of these seams pins the knight; no shove is built. `Beat.under` brings the body up
+at a place the signature names: where that place is the knight's own, the shared shove of B and J is what
+parts them, and no test of mine asserts a rest for a knight under the body.
+
+### MEASURED
+
+On this section's commit (Dec 3, 2026, 4:19 AM MT): `npx vitest run tests/sim/boss`: 29 files, 29 passed;
+480 tests, 454 passed, 10 skipped, 16 todo, 0 failed. `npx tsc --noEmit` exit 0. `npm run mathcheck`: the
+same bits. With the boss files of SIGNS A (agent/signs-a 6b4b1d17) copied in and taken out again: tsc exit
+0; their 12 test files: 238 passed, 20 todo, 1 failed (runner-la3 "until the role asks at R3's lock nothing
+is marked": it asserts that the seam does not exist; theirs to change). With those of SIGNS B copied in and
+taken out again: tsc exit 0; their 9 test files: 255 passed, 18 todo, 0 failed.
+
+NOT RUN on these revs: the whole `npm test` and `npm run build` (the lead's word of 4:17 AM MT: no whole
+run while trial t26 holds the build machine). They run on the merge of the main that T26 LANDED names.
 
 ## BOMBARDIER r1: the Bombardier, Bo1 to Bo4 (Dec 3, 2026, 3:55 AM MT)
 

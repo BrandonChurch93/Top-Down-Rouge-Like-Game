@@ -125,6 +125,13 @@ export interface WarlordSeams extends BeatSeams {
    */
   marksOf?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { marks: Vec[]; neutral: Shape[]; trailS: number } | null;
   /**
+   * Asked whenever the role counts its guards against its cap: how many places of the cap the land's
+   * signature keeps for helpers that are no body among the enemies (LA5-frostpeak-pass.md l.132 "Two Rime
+   * Javelineers ride inside ... (counted in the Warlord's cap of 6 helpers)", l.135 "2 on platform plus up
+   * to 4 on the ground"). The role calls no guard into those places. No seam: none.
+   */
+  riders?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number;
+  /**
    * The tick the guards of a Call to Arms step out at its entry marks: ground the role lays beside its loop,
    * a tell and then live, if there is a way out of it.
    */
@@ -441,7 +448,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   function startCall(state: State, ctx: Ctx, fight: BossFight, body: Enemy, skipped: () => void): void {
     const kit = kitFor(state, ctx);
     const own = warlordOwn(fight);
-    if (liveHelpers(state) >= kit.helperCap) return skipped();
+    if (liveHelpers(state) >= capFor(state, ctx, fight, body)) return skipped();
     const rider = state.rider.pos;
     const c = kit.call;
     own.aim = angleTo(body.pos, rider, own.aim);
@@ -470,6 +477,15 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       own.trails = { shapes: land.neutral, from, until: from + ctx.ticks(land.trailS) };
     }
     tell(state, ctx, own, 'call', tellS);
+  }
+
+  /**
+   * The cap of its guards: the role's cap of helpers (l.107), less those of the cap that the land's
+   * signature keeps for itself and that are no body among the enemies (WarlordSeams.riders).
+   */
+  function capFor(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number {
+    const riders = seamsFor(state)?.riders?.(state, ctx, fight, body) ?? 0;
+    return Math.max(0, kitFor(state, ctx).helperCap - Math.max(0, riders));
   }
 
   /** The entry marks of a Call to Arms, as its pick lays them. */
@@ -556,12 +572,17 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
     },
     // To a stand's place it runs, as it runs to its standard.
     stride: (state, ctx, _fight, body) => (kitFor(state, ctx).runLs * body.slowMult) / ctx.data.stepHz,
-    helpers(state, ctx, fight, _body, behaviour, count) {
+    plain(state, ctx, fight, body, next) {
+      if (next === 'rest' || next === 'opening') return false;
+      plainInstead(state, ctx, fight, body);
+      return true;
+    },
+    helpers(state, ctx, fight, body, behaviour, count, at) {
       const kit = kitFor(state, ctx);
       const own = warlordOwn(fight);
-      let room = Math.min(count, kit.helperCap - liveHelpers(state));
+      let room = Math.min(count, capFor(state, ctx, fight, body) - liveHelpers(state));
       // The role's own marks: those of its last Call to Arms, or, before the first, as that card lays them.
-      const marks = own.marks.length > 0 ? own.marks : entryMarks(state, fight, kit, own.aim);
+      const marks = at ?? (own.marks.length > 0 ? own.marks : entryMarks(state, fight, kit, own.aim));
       for (const mark of marks) {
         if (room <= 0) break;
         const guard = frame.helper(state, ctx, fight, behaviour, mark);
@@ -584,10 +605,10 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * mark in turn takes the guard this Warlord has the fewest of, the first of that order among equals, and
    * none of a kind beyond its share of the cap.
    */
-  function callGuards(state: State, ctx: Ctx, fight: BossFight): void {
+  function callGuards(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
     const own = warlordOwn(fight);
-    let room = Math.min(kit.call.guards, kit.helperCap - liveHelpers(state));
+    let room = Math.min(kit.call.guards, capFor(state, ctx, fight, body) - liveHelpers(state));
     const none = new Set<string>();
     for (const mark of own.marks) {
       while (room > 0) {
@@ -793,7 +814,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         switch (own.attack) {
           case 'call':
             // The strike has no time of its own (l.492): the guards step in and the recovery starts.
-            callGuards(state, ctx, fight);
+            callGuards(state, ctx, fight, body);
             {
               // The land's signature may lay ground at the entry marks as the guards step out.
               const ground = seamsFor(state)?.called?.(state, ctx, fight, body, own.marks) ?? null;

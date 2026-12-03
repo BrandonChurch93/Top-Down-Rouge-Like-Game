@@ -618,10 +618,19 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       return own.phase === 'start' || own.phase === 'tell' || own.phase === 'strike' || own.phase === 'gate' || own.phase === 'gone';
     },
     stride: (state, ctx, _fight, body) => (kitFor(state, ctx).runLs * body.slowMult) / ctx.data.stepHz,
-    helpers(state, ctx, fight, body, behaviour, count) {
+    plain(state, ctx, fight, body, next) {
+      if (next === 'rest' || next === 'opening') return false;
+      plainInstead(state, ctx, fight, body);
+      return true;
+    },
+    helpers(state, ctx, fight, body, behaviour, count, at) {
+      // PICK (l.546 "let loose at 15 s" names one call of the kit and no call of a land's signature;
+      // LA5-frostpeak-pass.md l.160 "replacing the 15 s helper call if not yet used", l.162 "never spawns more
+      // than 2 Snow Stalker helpers in the fight"): a beat's call is the Runner's one call.
+      runnerOwn(fight).helped = true;
       let room = Math.min(count, kitFor(state, ctx).helperCap - liveHelpers(state));
       // The role's own marks: where its helpers are let loose, on the rider's two flanks.
-      for (const mark of flanks(state, fight, body)) {
+      for (const mark of at ?? flanks(state, fight, body)) {
         if (room <= 0) break;
         if (frame.helper(state, ctx, fight, behaviour, mark)) room -= 1;
       }
