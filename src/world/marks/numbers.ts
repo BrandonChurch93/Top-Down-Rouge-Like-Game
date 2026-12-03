@@ -104,7 +104,8 @@ const HIGHLIGHT_WASH = 0.1;
 // an approved picture disagree: the picture wins"). GAME-PLAN-settings.md l.137 writes the fill of a front as
 // "`Core stroke` at 0.82 strength"; the approved FX6-3 moments show the ground through the fill, a fill that
 // brightens to its head, an outer edge of full crimson and a lane with square ends. The painter is built to
-// the picture; what the plan words stays here by its name, not in use, so that the turn back is one line.
+// the picture in its fill and its square ends; the edge was ruled back to the plan's (EDGE_IN_USE, below).
+// What the plan words stays here by its name, not in use, so that the turn back is one line.
 // MEASURED off references/approved/ FX6-3 moments 1 to 3 by src/world/marks/dev/measure.py (its lines are in
 // work/reports/marks_painter.md), on the part of the lane no body stands on:
 //   - the fill at its tail is `Core stroke` at 0.55 against the floor beside the lane, and at 0.32 against the
@@ -126,13 +127,30 @@ export const GLOW_STEPS = 8;
 //     plan's `Dark outer rim`. (The line inside it measures #FEF4F6 to #FFFFFF; the plan's `Bright interior
 //     motion` is kept: nobody named it.)
 const EDGE_APPROVED: Readonly<Record<string, number>> = { default: 0xce1441 };
+// THE EDGE, RULED AGAIN (the lead's mail of Dec 3, 2026, 4:01 AM MT; the manager's mail BUILD-22, Dec 3, 2026,
+// 3:39 AM MT, point 7: the picture approves one floor and the plan's checks hold on all eight): the approved
+// crimson edge fails the plan's screen (GAME-PLAN-settings.md l.167, at least 3.0:1), MEASURED 1.74:1 on LA1's
+// painted floor and 1.87:1 on land 8's, so the edge in use is the plan's `Dark outer rim` again. The crimson
+// stays above by its name; this one line turns it on ('approved'), and a dev page turns it by `edgeLook`.
+const EDGE_IN_USE: EdgeLook = 'plan';
 //   - a lane's ends are square: the painted rectangle holds the capsule grown by `mark_paint_outset_L`, so
 //     the area that hurts (the card's capsule) lies inside it as before and no number of a card is changed.
 const SQUARE_LANES = true;
 
 /** `approved`: built to the approved picture (in use). `plan`: as the plan words it (the pair's lower half). */
 export type PaintLook = 'approved' | 'plan';
+/** `plan`: the plan's `Dark outer rim` (in use). `approved`: the crimson of the approved picture. */
+export type EdgeLook = 'approved' | 'plan';
 let look: PaintLook = 'approved';
+let edge: EdgeLook = EDGE_IN_USE;
+/** The outer edge in use; given one, sets it (a dev page, a test). The look `plan` wears the plan's rim always. */
+export function edgeLook(next?: EdgeLook): EdgeLook {
+  if (next !== undefined && next !== edge) {
+    edge = next;
+    made = null;
+  }
+  return edge;
+}
 /** The look in use; given a look, sets it (a dev page, a test). */
 export function paintLook(next?: PaintLook): PaintLook {
   if (next !== undefined && next !== look) {
@@ -182,7 +200,7 @@ export function paintNumbers(): PaintNumbers {
     glowReachL: GLOW_REACH_L,
     glowShare: GLOW_REACH_SHARE,
     glowMost: approved ? GLOW_MOST : GLOW_PLAN,
-    edge: approved ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
+    edge: approved && edge === 'approved' ? EDGE_APPROVED[name] ?? palette.rim : palette.rim,
     squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),
