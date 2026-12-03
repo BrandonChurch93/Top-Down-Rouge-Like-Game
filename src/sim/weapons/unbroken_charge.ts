@@ -1,0 +1,94 @@
+// The fusion Unbroken Charge, Knight's Lance + Iron Bulwark (game-plan/BALANCE-weapons.md l.1097 to l.1102).
+// It keeps the Lance's jab and couched thrust on the facing (couched after f_unbroken_couch_s straight,
+// Smite on couched hits, pierce all, f_unbroken_far_share past the Lance's reach) and the Bulwark's wave and
+// block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
+// one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
+import type { Json } from '../contract/index';
+import { animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, push, row } from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { couchClock } from './knight_lance';
+import { radial, sized } from './shapes';
+
+/**
+ * The tick straight riding began, or -1: the couch clock of the Lance, not started again by a thrust.
+ * PICK (WPN l.1100, "while couched"): the knight is couched for the shield while he has ridden straight for
+ * the couch time, thrust or no thrust; a turn past the Lance's couch angle or a slow ends it.
+ */
+function rideClock(f: Fire, couchFrom: number): number {
+  let ride = ownNumber(f.own, 'rideFrom', -1);
+  if (couchFrom < 0) ride = -1;
+  else if (ride < 0 || couchFrom === f.now) ride = f.now;
+  f.own['rideFrom'] = ride;
+  return ride;
+}
+
+function tick(f: Fire): void {
+  const r = f.state.rider;
+  const couch = couchClock(f);
+  rideClock(f, couch.from);
+  const cooldown = row(f, 'cooldown_s');
+  if (cycle(f, cooldown)) {
+    const couched = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
+    f.own['couched'] = couched;
+    f.own['hitIds'] = [];
+    f.own['waved'] = false;
+    if (couched) {
+      f.own['couchFrom'] = f.now;
+      f.own['couchHeading'] = couch.heading;
+    }
+  }
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  if (startAt < 0) return;
+  // PICK (WPN l.1099, "keeps from the Lance"): what the fusion's row does not set is the Lance's: its three
+  // timing settings, its lane width, its jab pierce, and the last rank's jab length and couched reach.
+  const scale = animScale(periodS(f, cooldown), num('w_lance_anim_s'));
+  const windup = num('w_lance_windup_s');
+  if (inWindow(f, startAt, windup * scale, (windup + num('w_lance_hit_s')) * scale)) {
+    const couched = f.own['couched'] === true;
+    const half = sized(f, num('w_lance_lane_width_L')) / 2;
+    const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
+    const near = sized(f, nums('w_lance_couch_length_L').at(-1)!);
+    const taken = ownList<number>(f.own, 'hitIds');
+    const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
+    const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
+    for (const e of inLane) {
+      if (taken.length >= most) break;
+      taken.push(e.id);
+      if (couched) hit(f, e, row(f, 'couch_damage'), { local: dist(e.pos, r.pos) > near ? row(f, 'far_share') : 1, smite: true });
+      else hit(f, e, row(f, 'jab_damage'));
+    }
+    f.own['hitIds'] = taken as Json;
+    if (taken.length > 0 && f.own['waved'] !== true) {
+      // One wave an attack that hits. PICK (WPN l.1100): the wave takes the Bulwark's wind-up and hit span.
+      f.own['waved'] = true;
+      f.own['waveAt'] = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
+      f.own['waveIds'] = [];
+    }
+  }
+  const waveAt = ownNumber(f.own, 'waveAt', -1);
+  if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
+    const radius = radial(f, row(f, 'wave_radius_L'));
+    const taken = ownList<number>(f.own, 'waveIds');
+    for (const e of foes(f.state)) {
+      if (taken.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
+      taken.push(e.id);
+      hit(f, e, row(f, 'wave_damage'));
+      push(f, e, r.pos, row(f, 'wave_push_L'));
+    }
+    f.own['waveIds'] = taken as Json;
+  }
+}
+
+/**
+ * The shield: while couched, one enemy hit every f_unbroken_block_every_s; not couched, none.
+ * PICK (WPN l.1100): the block's clock is not shortened by Attack speed (the row names no stat for it).
+ */
+function block(f: Fire): boolean {
+  const ride = ownNumber(f.own, 'rideFrom', -1);
+  if (ride < 0 || f.now - ride < f.ctx.ticks(row(f, 'couch_s'))) return false;
+  if (f.now < ownNumber(f.own, 'blockAt', f.now)) return false;
+  f.own['blockAt'] = f.now + f.ctx.ticks(row(f, 'block_every_s'));
+  return true;
+}
+
+export const unbrokenCharge: WeaponDef = { id: 'unbroken_charge', key: 'unbroken', prefix: 'f', tick, block };
