@@ -225,7 +225,7 @@ describe('the Achievements\' reducer', () => {
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = reducer.press(viewOfA, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: viewOfA });
-      else expect(step).toEqual({ kind: 'open', view: viewOfA, screen, with: { sibling: true } });
+      else expect(step).toEqual({ kind: 'swap', view: viewOfA, screen });
     }
     for (const id of achievementIds()) expect(reducer.press(viewOfA, controlOf(`row ${nameOf(id)}`)), id).toEqual({ kind: 'stay', view: { ...viewOfA, chosen: id } });
     expect(reducer.press(viewOfA, SCREEN)).toBeNull();
