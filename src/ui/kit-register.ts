@@ -570,11 +570,15 @@ export function floorTiles(size: readonly [number, number], tile: number, rect: 
  * `slice_pt`, else the part's), and `band`, how far its band reaches in from its outer edge at that corner: the
  * row's own `band_pt` where the register names it (the widest where it names one a side), else the floor's
  * inset. Null: no such part, not a frame, or a frame with neither.
- * PICK (LEAD-RULINGS.md l.640, LR481: "the frame's band"): the committed register names no band, so the floor's
- * inset is read for it. MEASURED on kit/panel.frame.webp, Dec 3, 2026, the record's own way (dk/widgets.py
- * l.2579, `band_pt`: from the middle of each edge inward to where the piece is clear, the widest of the four):
- * 48, 49, 48 and 47 px of a slice of 124, which at 29 pt is 11.46 pt; the floor's inset is 10.5, so the band
- * read here is 0.96 pt short of the record's until the register names `band_pt`.
+ * RULED (the lead, Dec 3, 2026, 3:44 PM MT, point (a)): the band is AS DRAWN; a row's `band_pt` is a list of four
+ * in the order left, top, right, bottom, each the reach of the band in px on the cut picture times `slice_pt`
+ * over the top slice (the scale the frame is drawn at, `lay`), and the bound takes the widest of the four.
+ * PICK, until the register on main names `band_pt` (the kit's painter's, asked): the floor's inset is read for
+ * the band. WRONG BY 3.71 pt on panel.frame: MEASURED on kit/panel.frame.webp, Dec 3, 2026, the record's own
+ * way of reading (dk/widgets.py l.2579, `band_pt`: from the middle of each edge inward to where the piece is
+ * clear): 48, 48, 49 and 47 px left, top, right and bottom, which at 29 pt over a top slice of 100 px are 13.92,
+ * 13.92, 14.21 and 13.63 pt; the floor's inset is 10.5. (This note said 11.46 pt until b12a0a11d: wrong, a
+ * division by the corner's width in place of the scale.)
  */
 export function frameIn(register: KitRegister, part: string, slicePt?: number): { band: number; corner: number } | null {
   const row = register.parts[part];

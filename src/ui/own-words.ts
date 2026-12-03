@@ -299,6 +299,10 @@ export function widestPiece(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 
 export interface FrameIn { band: number; corner: number }
 /** A head word that took its width: the word, as it was, the padding left on its nearer side and the least the rule leaves. */
 export interface Reached extends Picked { left: number; least: number }
+/** How far a panel may grow, and toward which side (the other edge stays). */
+export interface Way { room: number; toward: 'left' | 'right' }
+/** A head word whose panel grew for it: as `Reached` (the padding left is the panel's as grown), with what the panel grew by. */
+export interface Widened extends Reached { by: number; panel: LayoutElement }
 /** LEAD-RULINGS.md l.640, LR481 (1): "the frame's band plus a quarter of `S.pad_s`", the 2 pt of point (3) on every shape whose unit is the pt. */
 const QUARTER = 1 / 4;
 
@@ -308,36 +312,49 @@ const QUARTER = 1 / 4;
  * own middle, on two conditions. The padding left stays inside LR321's bound (LEAD-RULINGS.md l.408: "spare
  * padding down to the frame's band plus 2 pt, never under 8 pt"; `pad` is `S.pad_s` in the file's units). And no
  * rivet or stud lies under the word (rulings/LR511.md l.161): the word's box stands clear of the frame's corners,
- * above and below. `frameOf` gives the panel's frame as drawn, or null where the panel is no frame. Where either
- * fails the word is `held` as composed: there the panel grows, which is NOT BUILT (no place asks it today).
+ * above and below. `frameOf` gives the panel's frame as drawn, or null where the panel is no frame.
+ * "Where either fails, the panel grows" (the same ruling). BUILT for the first (the lead's ruling of Dec 3,
+ * 2026, 3:44 PM MT, point (b)): a panel that stands in a pane of its own grows by what the padding lacks on
+ * both sides, toward the side `grow` names and no further than the room it gives; its pane grows with it, and
+ * all that the panel and the pane hold stays about the panel's middle. The word then reaches as above, with the
+ * least padding left or more. Where the panel cannot grow (no `grow`, no room, a panel in no pane of its own, a
+ * word in a corner, a panel that is no frame) the word is `held` as composed: NOT BUILT, and no place asks it.
  */
-export function reachHead(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, head: (el: LayoutElement) => boolean, frameOf: (panel: LayoutElement) => FrameIn | null, pad: number): { reached: Reached[]; held: LayoutElement[] } {
-  const out: { reached: Reached[]; held: LayoutElement[] } = { reached: [], held: [] };
-  const walk = (panel: LayoutElement): void => {
+export function reachHead(elements: LayoutElement[], file: Pick<LayoutFile, 'shape' | 'text_scale'>, head: (el: LayoutElement) => boolean, frameOf: (panel: LayoutElement) => FrameIn | null, pad: number, grow?: (panel: LayoutElement, pane: LayoutElement) => Way | null): { reached: Reached[]; held: LayoutElement[]; grown: Widened[] } {
+  const out: { reached: Reached[]; held: LayoutElement[]; grown: Widened[] } = { reached: [], held: [], grown: [] };
+  const walk = (panel: LayoutElement, holder: LayoutElement | null): void => {
     for (const el of panel.children ?? []) {
       if (el.hidden !== true && head(el) && el.box !== undefined && panel.box !== undefined) {
         const wide = widestPiece(el, file);
         if (wide !== null && over(wide, el.box[W]!)) {
           // Each side takes half of what lacks, up to the next half unit: the word keeps its middle.
           const side = Math.ceil(((wide - el.box[W]!) / 2) * HALF - HAIR) / HALF;
-          const x = el.box[X]! - side;
           const to = el.box[W]! + side + side;
-          const left = Math.min(x, panel.box[W]! - x - to);
+          const left = Math.min(el.box[X]! - side, panel.box[W]! - (el.box[X]! - side) - to);
           const frame = frameOf(panel);
           const least = frame === null ? null : Math.max(frame.band + pad * QUARTER, pad);
           const clear = frame !== null && el.box[Y]! > frame.corner - HAIR && el.box[Y]! + el.box[H]! < panel.box[H]! - frame.corner + HAIR;
-          if (least !== null && clear && left > least - HAIR) {
-            const was = asWas(el);
-            el.box[X] = x;
-            el.box[W] = to;
-            out.reached.push({ el, was, left, least });
-          } else out.held.push(el);
+          // What a side lacks, up to the next half unit: the panel grows by twice that, its things moving by it once.
+          const lacks = least === null || left > least - HAIR ? 0 : Math.ceil((least - left) * HALF - HAIR) / HALF;
+          const way = lacks > 0 && clear && holder !== null && holder.box !== undefined && isPane(holder) ? grow?.(panel, holder) ?? null : null;
+          if (least === null || !clear || (lacks > 0 && (way === null || lacks + lacks > way.room + HAIR))) { out.held.push(el); continue; }
+          const was = asWas(el);
+          if (lacks > 0) {
+            if (way!.toward === 'left') holder!.box![X]! -= lacks + lacks;
+            holder!.box![W]! += lacks + lacks;
+            panel.box[W]! += lacks + lacks;
+            for (const kid of [...(panel.children ?? []), ...(holder!.children ?? []).filter((k) => k !== panel)]) if (kid.box !== undefined) kid.box[X]! += lacks;
+          }
+          el.box[X]! -= side;
+          el.box[W] = to;
+          if (lacks > 0) out.grown.push({ el, was, left: left + lacks, least, by: lacks + lacks, panel });
+          else out.reached.push({ el, was, left, least });
         }
       }
-      if (!isPane(el)) walk(el);
+      if (!isPane(el)) walk(el, panel);
     }
   };
-  for (const pane of panesOf(elements)) walk(pane);
+  for (const pane of panesOf(elements)) walk(pane, null);
   return out;
 }
 

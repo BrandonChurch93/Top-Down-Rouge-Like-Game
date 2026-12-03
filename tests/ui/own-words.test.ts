@@ -3,7 +3,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { each, named } from '../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
-import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, reachHead, saidBy, widestPiece, widths, widthsOwed } from '../../src/ui/own-words';
+import { growOwnWords, lineCount, needOf, ownNeeds, panesOf, reachHead, saidBy, widestPiece, widths, widthsOwed, type FrameIn, type Way } from '../../src/ui/own-words';
 import { sizeAt } from '../../src/ui/text-size';
 import * as armoury from '../../src/ui/binders/codex_armoury';
 import * as bestiary from '../../src/ui/binders/codex_bestiary';
@@ -120,6 +120,8 @@ describe('a head word wider than its head (the manager\'s ruling, BUILD-32 point
     const pane = { name: 'made pane', clip: 'y', box: [...panel.box!], children: [panel] } as unknown as LayoutElement;
     return { pane, panel, el };
   };
+  /** The layout's boxes stand on halves of its unit. */
+  const HALVES = 2;
   const leftOf = (m: { panel: LayoutElement; el: LayoutElement }): number => Math.min(m.el.box![X]!, m.panel.box![W]! - m.el.box![X]! - m.el.box![W]!);
 
   it('takes its widest word\'s width about its own middle where the padding left keeps the bound and the corners are clear', () => {
@@ -136,30 +138,95 @@ describe('a head word wider than its head (the manager\'s ruling, BUILD-32 point
     expect(got.reached[0]!.was.box![W]!).toBeLessThan(m.el.box![W]!);
   });
 
-  it('is held as composed where the padding left would pass the bound: there the panel grows (not built)', () => {
+  it('is held as composed where the padding left would pass the bound and the panel is given no way to grow', () => {
     const m = made(pad);
     const was = structuredClone(m.el);
     // The same word under a bound as wide as the panel: no padding keeps it.
     const got = reachHead([m.pane], found.file, bestiary.isHead, bestiary.frameOf, m.panel.box![W]!);
     expect(got.reached).toEqual([]);
+    expect(got.grown).toEqual([]);
     expect(got.held).toEqual([m.el]);
     expect(m.el).toEqual(was);
+    // A way with less room than both sides lack, and a panel that stands in no pane of its own: held as well.
+    for (const way of [() => null, () => ({ toward: 'left' as const, room: 0 })]) {
+      expect(reachHead([m.pane], found.file, bestiary.isHead, bestiary.frameOf, m.panel.box![W]!, way).held).toEqual([m.el]);
+      expect(m.el).toEqual(was);
+    }
+    const deep = made(pad);
+    const holder = { name: 'made holder', box: [...deep.panel.box!], children: [deep.panel] } as unknown as LayoutElement;
+    deep.pane.children = [holder];
+    const roomy = (): Way => ({ toward: 'left', room: deep.panel.box![W]! * HALVES });
+    expect(reachHead([deep.pane], found.file, bestiary.isHead, bestiary.frameOf, deep.panel.box![W]!, roomy).held).toEqual([deep.el]);
+    // RED CONTROL: the same panel in the pane itself grows.
+    deep.pane.children = [deep.panel];
+    expect(reachHead([deep.pane], found.file, bestiary.isHead, bestiary.frameOf, deep.panel.box![W]!, roomy).grown.map((g) => g.el)).toEqual([deep.el]);
+  });
+
+  it('where the padding left would pass the bound the panel grows by what lacks on both sides, toward the side it is given, and all it and its pane hold stays about its middle', () => {
+    /** A frame whose band asks `lack` more than the padding the reach leaves. */
+    const bandFor = (m: { panel: LayoutElement; el: LayoutElement }, lack: number): FrameIn => {
+      const side = Math.ceil((widestPiece(m.el, found.file)! - m.el.box![W]!) / 2 * HALVES) / HALVES;
+      return { corner: frame.corner, band: leftOf(m) - side - pad / PARTS_OF_PAD + lack };
+    };
+    const lacks = [1 / HALVES / HALVES, 1 / HALVES, 1, 1 + 1 / HALVES / HALVES, pad / PARTS_OF_PAD + 1 / HALVES / HALVES];
+    for (const toward of ['left', 'right'] as const) {
+      for (const lack of lacks) {
+        const m = made(pad);
+        // The pane holds the panel and a thing beside it; the panel holds the head and a thing under it.
+        const under = { name: 'made under', box: [m.el.box![X]!, m.el.box![Y]! + m.el.box![H]!, m.el.box![W]!, 1] } as unknown as LayoutElement;
+        const beside = { name: 'made beside', box: [m.el.box![X]!, 0, m.el.box![W]!, 1] } as unknown as LayoutElement;
+        m.panel.children!.push(under);
+        m.pane.children!.push(beside);
+        const before = structuredClone({ pane: m.pane.box!, panel: m.panel.box!, under: under.box!, beside: beside.box!, el: m.el.box! });
+        const band = bandFor(m, lack);
+        const least = Math.max(band.band + pad / PARTS_OF_PAD, pad);
+        const side = Math.ceil(lack * HALVES) / HALVES;
+        const got = reachHead([m.pane], found.file, bestiary.isHead, () => band, pad, () => ({ toward, room: side + side }));
+        const at = `${toward} ${lack}`;
+        expect(got.held, at).toEqual([]);
+        expect(got.reached, at).toEqual([]);
+        expect(got.grown.map((g) => [g.el, g.panel, g.by, g.least]), at).toEqual([[m.el, m.panel, side + side, least]]);
+        // The panel and its pane are wider by twice what a side lacks, up to the next half; the far edge stays.
+        expect(m.panel.box![W]! - before.panel[W]!, at).toBe(side + side);
+        expect(m.pane.box![W]! - before.pane[W]!, at).toBe(side + side);
+        expect(m.pane.box![X]! - before.pane[X]!, at).toBe(toward === 'left' ? -(side + side) : 0);
+        expect(m.panel.box![X], at).toBe(before.panel[X]);
+        // All that the panel and the pane hold moved by what one side lacks: about the panel's middle as before.
+        expect(under.box![X]! - before.under[X]!, at).toBe(side);
+        expect(beside.box![X]! - before.beside[X]!, at).toBe(side);
+        expect(m.el.box![X]! + m.el.box![W]! / 2, at).toBe(before.el[X]! + before.el[W]! / 2 + side);
+        expect(m.el.box![X]! + m.el.box![W]! / 2, at).toBe(m.panel.box![W]! / 2);
+        // The word holds its widest piece, and the padding left is the least or more, and under a half unit more.
+        expect(m.el.box![W]!, at).toBeGreaterThanOrEqual(widestPiece(m.el, found.file)!);
+        expect(got.grown[0]!.left, at).toBe(leftOf(m));
+        expect(leftOf(m), at).toBeGreaterThanOrEqual(least);
+        expect(leftOf(m) - least, at).toBeLessThan(1 / HALVES);
+        // RED CONTROL: a half unit less of room, and the word is held, nothing moved.
+        const tight = made(pad);
+        const stood = structuredClone(tight.pane);
+        expect(reachHead([tight.pane], found.file, bestiary.isHead, () => band, pad, () => ({ toward, room: side + side - 1 / HALVES })).held, at).toEqual([tight.el]);
+        expect(tight.pane, at).toEqual(stood);
+      }
+    }
   });
 
   it('is held as composed where it would lie in a corner of the frame, where the rivets are, and where its panel is no frame', () => {
     const corner = made(pad, 0);
     const was = structuredClone(corner.el);
-    expect(reachHead([corner.pane], found.file, bestiary.isHead, bestiary.frameOf, pad)).toEqual({ reached: [], held: [corner.el] });
+    expect(reachHead([corner.pane], found.file, bestiary.isHead, bestiary.frameOf, pad)).toEqual({ reached: [], held: [corner.el], grown: [] });
     expect(corner.el).toEqual(was);
     const plain = made(pad);
-    expect(reachHead([plain.pane], found.file, bestiary.isHead, () => null, pad)).toEqual({ reached: [], held: [plain.el] });
+    expect(reachHead([plain.pane], found.file, bestiary.isHead, () => null, pad)).toEqual({ reached: [], held: [plain.el], grown: [] });
+    // A word in a corner is held though its panel could grow: the rivets do not move.
+    const cornered = made(pad, 0);
+    expect(reachHead([cornered.pane], found.file, bestiary.isHead, () => ({ ...frame, band: frame.band + pad }), pad, () => ({ toward: 'left', room: cornered.panel.box![W]! })).held).toEqual([cornered.el]);
   });
 
   it('changes no head whose words fit: every head the lists composed stays as composed', () => {
     let seen = 0;
     for (const { file } of everyFile(SCREEN)) {
       const copy = structuredClone(file.elements);
-      expect(reachHead(copy, file, bestiary.isHead, bestiary.frameOf, bestiary.padOf(file)), `${file.shape} ${file.text_scale}`).toEqual({ reached: [], held: [] });
+      expect(reachHead(copy, file, bestiary.isHead, bestiary.frameOf, bestiary.padOf(file), bestiary.towardGrid(copy, bestiary.padOf(file))), `${file.shape} ${file.text_scale}`).toEqual({ reached: [], held: [], grown: [] });
       expect(copy).toEqual(file.elements);
       seen += 1;
     }

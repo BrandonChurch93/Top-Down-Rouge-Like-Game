@@ -104,6 +104,8 @@ export const WALK_TOOK_MS = {
   holdRideUnsaved: 638,
   /** paint-fade: every carried file whose window names a fade is laid, one mask a window (two busy loops beside it, Dec 3, 2026, 3:28 PM MT). */
   paintFadeEveryFile: 2_579,
+  /** codex_bestiary: the panel that grows, run alone so that it lays every body on every file of its page itself (two busy loops beside it, Dec 3, 2026, 3:54 PM MT). */
+  bestiaryPanelGrows: 4_135,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
