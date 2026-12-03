@@ -1,5 +1,60 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## MARKS LICENCE (R49) (Dec 3, 2026, 6:27 AM MT): `npm run marks` knows a licence's text beside a font
+
+The order (the lead, 6:11 AM MT): "one new row, R49: `npm run marks` knows a licence text beside a font
+(public/assets/ui/fonts/OFL.txt) as a text original by its sha256 (the kit's painter's ask, yes by the lead)."
+
+What it holds (tools/marks.mjs, tests/tools/marks.test.ts; nothing else):
+
+- An original named by a pack.json whose every shipped file is a licence beside a font, by the build's own rule
+  (tools/lib/outside.mjs `licencesBesideFonts`: the name passes rights.mjs `LICENCE_NAME` and a font stands in
+  the same folder), is a text original. No block, no row of ASSETS.md and no why-line are asked of it.
+- Held of it: its sha256 as pack.json's `originals` holds it; it is a text by its bytes (`isPlainText`: some
+  bytes, whole UTF-8, no zero byte, no picture's and no typeface's); every shipped file is its copy byte for
+  byte.
+- The run prints it on the shipped file's line and in the last line ("1 licence text beside a font held by
+  sha256"); the record out/work/marks/marks.json holds `texts`.
+- Nothing is loosened: a picture under a licence's name fails by name; the same text shipped as notes.txt, or
+  as OFL.txt with no font beside it, is an original like any other (a block or a why-line, and a row).
+
+MEASURED, in a second worktree at 3c65545a with these two files (the gate ran in the clone):
+
+- `node node_modules/vitest/vitest.mjs run tests/tools tests/doorways`: 19 files, 330 passed, 0 failed, 0
+  skipped (tests/tools/marks.test.ts: 55, 5 of them new). `tsc --noEmit` exit 0.
+- `node tools/marks.mjs` on the tree as main holds it: exit 0, PASS, 102 pictures read, 3 shipped files traced,
+  0 faults (no licence ships on main yet, so the last line has no licence clause).
+- With the kit of origin/agent/world-kit 6a27cc69 laid over (assets-src/ui-kit, pipeline/art, tests/world/kit,
+  its ASSETS.md merged by `git merge-file`; `node pipeline/art/ui_kit.mjs` exit 0: 54 files, 8,721,844 bytes)
+  and taken away again after, never committed. The overlay is no whole merge of the kit's branch, so 49 faults
+  of other rows stand in every one of the four runs; what is measured is the difference:
+  - as the kit writes it today (the licence's frame names no original): 49 faults; the line says "made by
+    code: register".
+  - the frame given `from: [assets-src/ui-kit/fonts/Vollkorn-OFL.txt]` and `originals` its sha256 (by hand, in
+    the written pack.json): 49 faults, so 0 of the licence; the line says "sha256 as the row holds, a licence's
+    text beside a font: no block and no row are asked of it, the shipped file its copy byte for byte"; the
+    last line "1 licence text beside a font held by sha256".
+  - one byte added to public/assets/ui/fonts/OFL.txt: 50 faults, the one more "a licence that ships beside a
+    font is not its original ... byte for byte".
+  - the same text shipped as fonts/notes.txt: 51 faults, the two more "carries no block ... and no line says
+    why" and "has no row in the table Pictures".
+
+STATED: before R49 the same `from` gave 2 faults (the kit's painter's report); the fourth run above shows the
+same two. R49 is not yet a row of kit/REQUESTS.md on main b636686e (read: `rg R49 kit/REQUESTS.md` finds
+nothing); the comment names it by the lead's mail.
+
+PICKS (1, tools/marks.mjs): a licence's text is told by what ships from it (a licence beside a font by the
+build's rule), never by its own name; the shipped copy must be whole.
+
+NOT DONE: the kit's pack.json does not yet name the text as an original (the kit's painter's to write: told
+at 6:28 AM MT); until it does, marks reads the shipped licence as made by code and holds nothing of its text.
+
+From the scaffold's builder (6:21 AM MT, STATED, not on main): at 393ea730 tests titled `M12.7:` are in
+tests/core/context.test.ts; a forced loss in a real run is two commands outside npm test
+(tests/doorways/lost-context-check.mjs, tests/core/context-page-check.mjs). The gate's M12.7 reads the titled
+tests today; the two commands are not run by the gate (my pick until they are on main).
+
+
 ## GATE T26 (Dec 3, 2026, 5:45 AM MT): the whole gate on 29a78c95, which holds origin/main 4d7e88cd
 
 The order (the lead, 4:49 AM MT): "one whole gate on 4d7e88cd, niced, now; mail GATE T26 with its lines by
