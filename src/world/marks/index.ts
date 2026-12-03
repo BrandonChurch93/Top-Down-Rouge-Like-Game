@@ -10,7 +10,7 @@ import { ANY, register as world } from '../index';
 import { fieldPictures, health, number } from './field';
 import { COMING_LOOK, GOING_LOOK, arena, coming, going, hazard, warning } from './paint';
 
-export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, GOING_LOOK, COMING_LOOK } from './paint';
+export { paintDanger, cardOf, strikesNow, unknownLooks, widths, WARNING_CASES, ENTRY_LOOK, SOLID_LOOK, NEUTRAL_LOOK, NEUTRAL_WORDS, GOING_LOOK, COMING_LOOK } from './paint';
 export { fill, stroke, arcLine, wedgeBuild, type Card, type Lay } from './shapes';
 export { paintNumbers, dangerPalette } from './numbers';
 import { NEUTRAL } from './numbers';
