@@ -6,6 +6,9 @@
 // the contract, the data and the core's rng and math, and nothing else of this folder.
 import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
 
+/** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
+export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
+
 /** What a hand answers for one body on one tick. */
 export type HandSays = 'busy' | 'free';
 
@@ -37,8 +40,13 @@ export type GuardPose = 'up' | 'down';
 
 /** What the module lends a hand. Every call is the module's own rule, so that each is kept in one place. */
 export interface Host {
-  /** The arrival grace is over, the body is on screen and the cap of attacks in progress has a place. */
+  /**
+   * The arrival grace is over, the body is on screen and, for an elite, the land's WarningBudget has a place.
+   * A regular's own cap ("at most two ...") is its card's and its hand's to count.
+   */
   mayStart(e: Enemy): boolean;
+  /** How far the body goes on this tick at a gait, in L: the gait's speed times what slows the body. */
+  stride(e: Enemy, gait: Gait): number;
   /** The damage of a class on this level, before armour: what every hazard carries in `raw`. */
   raw(cls: DamageClass): number;
   /**
@@ -67,4 +75,14 @@ export interface Hand {
   hold(state: State, ctx: Ctx, e: Enemy): void;
   /** The body is killed, removed or withdrawn: spend its hazards and links, keep what is left of each cooldown. */
   leave(state: State, ctx: Ctx, e: Enemy): void;
+  /**
+   * Once a tick, before any body thinks: what lives apart from a body (a shot in flight, a pool, a brood
+   * that rises where its parent fell). A hand that keeps no such thing has none.
+   */
+  tick?(state: State, ctx: Ctx, host: Host): void;
+  /**
+   * The body was killed (a kill, never a removal), called before `leave`: the cards a death plays (a Split,
+   * a Dead Fuse). `weapon` is the kill's, null when no weapon of the rider dealt it.
+   */
+  died?(state: State, ctx: Ctx, e: Enemy, host: Host, weapon: DataId | null): void;
 }
