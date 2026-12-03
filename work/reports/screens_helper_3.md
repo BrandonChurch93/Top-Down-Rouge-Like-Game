@@ -2,6 +2,171 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE KEPT BYTES OF THE KIT'S LOADER (O732); THE PANEL GROWS; THE BAND AS DRAWN; G'S fe2f4d80 MERGED (Dec 3, 2026, 4:21 PM MT)
+
+Heads: `agent/screens-3` code on 72a60d68e (the look tool) <- 74d5133fe (merge of origin/agent/screens fe2f4d80,
+no conflict) <- 92ae85d98 (the panel grows) <- b55964870 (the kept bytes) <- d4901926e. It holds origin/main
+f7c9f80aa. trial/t34 is not merged into the branch (the lead, 3:40 PM); the whole run stands on a scratch.
+
+### 1. The kept bytes (the lead's ruling of 3:40 PM MT on the prober's O732; `src/ui/paint.ts`, b55964870)
+
+O732, MEASURED by the prober: after a ride `Kit.hold('menus')` fetched the menus' 54 files (7,060,924 bytes)
+again, 34.6 s at 1.6 Mbit/s. The canvas's own `Assets.unload` drops a file's bytes with its picture.
+
+- BUILT: `keptIo(keep, bytes)`, a `KitIo` (`KeptIo`: with `fetched()` and `kept()`). A file is fetched once. The
+  packed bytes (the Blob) of a file `keep` names stay when its picture is let go; the picture is destroyed and
+  its ImageBitmap closed (the unpacked picture leaves memory); it is made again of the bytes by
+  `createImageBitmap`, as pixi's own loader makes one (`loadTextures.mjs`: the bitmap as it is, alpha multiplied
+  when it is sent to the card). A file `keep` does not name is fetched and its bytes dropped.
+- `kitOf`'s own loader in a browser is now `browserIo(register)`: the kept loader, keeping the files a hold can
+  release (every address not in `heldIn(register, 'run')`), where the register lets anything go and the browser
+  has `createImageBitmap`; else `Assets` as before. `Kit.hold`'s promise is unchanged (the screens' agent's
+  `holds()` waits for it).
+- TESTS (`tests/ui/paint-hold.test.ts`, 3 more, 12 in the file; a fake `KitBytes`, made-up register): a second
+  hold of the menus fetches 0 times through two rides (each file fetched once in all; the pictures let go are
+  made again of the very Blob the first was made of; the first pictures destroyed, their bitmaps closed; the
+  run's pictures the same objects throughout); a file that did not come keeps nothing and is fetched again when
+  the menus come back; a file no ride lets go is fetched once and not kept; the committed register's count is
+  printed.
+- MEASURED, the committed register (the test's print): 54 of 171 pictures are let go in a ride; kept bytes
+  7,060,924. The prober's ledger (agent/packs d947c05c, its mail of 3:46 PM) counts the same number; told to it
+  at 3:56 PM (the lead: "say the number to the packs' agent").
+- MEASURED in a browser, this machine (`node tests/ui/stills/kept3.mjs`: the committed kit, the browser's cache
+  off, boot and three rides): the menus' 54 pictures came back in 44 to 58 ms (nine readings over three runs: 50,
+  46, 44; 48, 46, 46; 49, 49, 58); letting go 2 to 4 ms; files asked of the server in a ride: 0,
+  counted by the page's own resource list and by the tool's request count (183 asked in the boot and three
+  rides, 0 of them twice); faults 0. Beside the canvas's own loader, pixel for pixel on a WebGL canvas
+  (`extract.pixels` of a sprite of each): 54 of 54 the same, 6,782,838 px compared.
+- NOT MEASURED: the upload to the card at the first frame that draws the pictures (the prober measures to
+  `world().holding === false` in the four windows); memory held by the 54 Blobs beyond their byte count
+  (UNKNOWN); a browser without `createImageBitmap` (falls back to `Assets`: its menus are fetched again, not
+  run here).
+- `tests/ui/stills/hold-check.mjs` run again after the change: rows 114, let go 49, deleted in the ride 49,
+  sprites back 114, faults 0, as before.
+
+### 2. The band as drawn (my correction of 3:42 PM; the lead's ruling of 3:44 PM MT, point (a))
+
+- WRONG, mine, until b12a0a11d: the note in `frameIn` said panel.frame's band was 11.46 pt. It divided the reach
+  by the corner's width. Corrected in the note and in my mails (lead, kit's painter, screens' agent).
+- RULED (the lead, 3:44 PM): AS DRAWN. A row's `band_pt` is a list of four, left, top, right, bottom, each the
+  reach in px times `slice_pt` over the top slice; the bound takes the widest. `frameIn` already reads a number
+  or a list and takes the widest.
+- MEASURED in a browser (`BAND=drawn node tests/ui/stills/reach3.mjs`: the record's walk, widgets.py l.2594 to
+  l.2599, alpha 40, 6 px clear, middle row and column), px left top right bottom (pt): card.frame.dark 15 14 15
+  13 (2.52 2.35 2.52 2.18); card.frame.default 17 x4 (6.23); card.frame.evolved 74 80 74 81 (14.28 15.44 14.28
+  15.64); card.frame.gold 22 21 21 21 (5.21 4.97 4.97 4.97); panel.frame 48 48 49 47 (13.92 13.92 14.21 13.63);
+  panel.parchment.frame 30 29 29 30 (6.98 6.74 6.74 6.98); tooltip 45 45 45 46 (9 9 9 9.2). The kit's painter's
+  row (its mail of 3:53 PM, agent/world-kit a8450493) names the same seven, number for number.
+- PICK STILL STANDING, WRONG BY 3.71 pt on panel.frame: while the register on main names no `band_pt`,
+  `frameIn` reads the floor's inset (10.5 pt) for the band. Told to the keeper of work/OWED.md at 3:59 PM, to be
+  closed by the sha that brings the row to main.
+
+### 3. The panel grows (BUILD-32 1 (g): "Where either fails, the panel grows"; the lead, 3:44 PM, point (b); 92ae85d98)
+
+- `src/ui/own-words.ts` `reachHead(..., grow?)`: where the padding left would pass LR321's bound and the word is
+  clear of the corners, the word's panel, standing in a pane of its own, grows by twice what a side lacks (up to
+  the next half unit), toward the side `grow` names and no further than the room it gives; the pane grows with
+  it, the far edge stays, and every thing the panel and the pane hold moves by what one side lacks (about the
+  panel's middle). Returned as `grown` (`Widened`). Held as composed where it cannot: no way, no room, a panel in
+  no pane of its own, a word in a corner (the rivets do not move), a panel that is no frame. NOT BUILT: growth
+  for the second condition (a rivet under the word), and a panel that is not its pane's child; no place asks.
+- `src/ui/binders/codex_bestiary.ts` `towardGrid`: toward the grid's panel where it stands beside the pane.
+  PICK (LEAD-RULINGS.md l.408, LR321, "never under 8 pt", read for the gap left between the two panels):
+  `S.pad_s` stays between them. `show(..., frame = frameOf)` takes the frame's reader, for the test.
+- TESTS. `tests/ui/own-words.test.ts` (47): made panes, five lacks from a quarter unit to over a quarter of the
+  pad, both ways: panel and pane wider by twice the side, far edge stays, things moved by the side, the word in
+  the panel's middle, the padding left the least or more and under a half unit more; RED CONTROL half a unit
+  less of room holds the word and moves nothing; no way, no room, a holder that is no pane, a corner: held.
+  `tests/ui/binders/codex_bestiary.test.ts` "THE PANEL GROWS" (33 in the file): on a register whose panel.frame
+  names the band as measured (`tests/ui/binders/codex_band.json`: the four px reaches, held until the register
+  names them; the test then holds the register's row against it), of 2,112 places 3 have a head whose widest
+  word is wider than its composed box, and the 3 grow: BRIGAND QUARRELMASTER, iPad, Text 1, 1.25, 1.5. PRINTED,
+  each: band 13.92, 13.92, 14.21, 13.63 (widest 14.21), least padding 16.21; padding left on the composed panel
+  14; panel 326 wide as composed, 331 now; padding left 16.5; the word's ink 2.35 clear of the band; gap to the
+  grid's panel 14 as composed, 9 now. Undone by its shift the page equals the committed lay, box for box.
+- ON THE COMMITTED REGISTER NOTHING MOVES (band read 10.5, least 12.5, padding 14: reached, as handed before).
+  The tests hold in both states: the day `band_pt` is on main the three places grow in the app and the same
+  tests stand (the kept list `codex_bestiary_reached` names the same three). NOT RUN on the kit's painter's
+  register itself (it is not on main; its file is not mine to lay over mine).
+- SEEN: `out/work/stills/screens-3/reach/quarrelmaster_ipad_as_composed_over_grown.png` (the iPad's judged
+  window, Text 1; above as composed, below on the band as drawn): the panel's left edge stands 10 px further
+  left, the name clear of the band on both sides, the scroll bar where it was. The three `_band` stills beside it.
+- Patience: `bestiaryPanelGrows` 4,135 ms (run alone with two busy loops, 3:54 PM; 218 ms inside its file).
+
+### 4. Mails
+
+K1 3:56 PM (kept bytes: which files, the number, the browser's measure, the badge: my painter asks a state's own
+row only); the keeper of OWED.md 3:59 PM (the 10.5 pick); G 3:59 PM (my tip, the whole run is mine). From G,
+3:47 PM: mount_won's opener is its next rev (Victory's CONTINUE on a first lord win).
+
+### 5. MEASURED
+
+- Quick list on 74d5133fe, 3:55 to 3:58 PM MT, niced: 145 files, 1,631 tests: 1,628 passed, 0 failed, 2 skipped,
+  1 todo; build 0 (3,338 files, 93,751,169 bytes); hostcheck PASS. (72a60d68e changes two files of the look tool
+  over it, read by tsc and by no test.)
+- WHOLE `npm test` (the lead, 3:40 PM MT: on trial/t34 + my rev, a scratch never pushed, niced, alone): scratch
+  3430e3aeb, parents trial/t34 5e001e6fa40f7b25ac30f0025ec0ab9b6559fdb1 and my 72a60d68e3e025fd93cb389c82e9c9ebc0fda5f0
+  (merged with no conflict). 3:58:51 to 4:17:57 PM MT, `nice -n 15`, no other test or build running: exit 0. plan-values
+  --check: equal. tsc --noEmit: no output. vitest: 713 files passed, 0 failed; 10,963 tests: 10,902 passed, 0 failed,
+  1 expected fail, 46 skipped, 14 todo; 1,140.69 s.
+- Build and hostcheck on 72a60d68e itself, 4:18 PM MT, niced: build 0 (3,338 files, 93,751,169 bytes); hostcheck
+  PASS.
+- Every commit after 72a60d68e on this branch is this report and a merge of the screens agent's report (no code:
+  `git diff --stat 72a60d68e..HEAD` names files of work/reports/ only).
+- NOT RUN: a preview over the kit's real `band_pt` row. MEASURED: public/assets/ui/kit/register.json on
+  origin/agent/world-kit a057d358e holds no `band_pt` row yet (the cut is in assets-src/ui-kit/bands/bands.json
+  and pipeline/art/ui_kit.mjs, fbb9a2c87; the register is cut again by the sheets' painter). The tests hold both
+  states by the fixture tests/ui/binders/codex_band.json, whose four numbers equal the kit's row.
+
+### 6. NOT DONE, carried
+
+As the section below, less the three it closes (kept bytes, the panel grows, the 11.46). Still open: the fade's
+ramp not measured pixel for pixel; a mask's cost a frame UNKNOWN; mount_won's opener (G's next rev); the row
+`band_pt` on main (the kit's painter's); the card's upload time at a ride's end (the prober's).
+
+### 7. BUILD-32B's LINES (the lead, 4:05 PM MT; mailed in one mail). Nothing built for them.
+
+D.7, THE FIVE PAIRS (MEASURED, tests/ui/binders/codex_bestiary_pairs.test.ts on 74d5133fe; `pairs()` of
+src/ui/binders/codex_bestiary.ts). A land's page is `land_filter_selected` (the land with a lesson, LA1) or
+`land_page` (a land with a rule, LA2 to LA8); a body's page is `entry`, `elite_entry`, `lord_entry` or
+`land_rule_entry`. Of the eight pairs the lists composed two (`land_filter_selected` + `entry`, `land_page` +
+`land_rule_entry`); the build's own, not approved, are five:
+  - `land_filter_selected` + `elite_entry` (2 bodies), `land_filter_selected` + `lord_entry` (1 body),
+  - `land_page` + `entry` (112 bodies), `land_page` + `elite_entry` (14), `land_page` + `lord_entry` (7).
+The one with no body in the data: `land_filter_selected` + `land_rule_entry` (no body of the lesson's land has a
+rule's page); no file is made for it. Files: `<land page>_<body page>_not_approved_<computer|ipad>[_t125|_t150]`,
+30 files, in pipeline/compose/layouts/codex_bestiary/ and carried to src/ui/layouts/codex_bestiary/.
+
+E, THE NINE NAMES.
+- WHICH FILES (STATED from the list at cfc597a8e, 8:19 AM MT, measured then): the PLANNING'S OWN composed land
+  files, shown by the binder with every body of a land met (the lists' fixture has met fewer): 35 names of nine
+  bodies. `land_page`: computer 1.25 (3 names), computer 1.5 (8), iPad 1.25 (4), sideways phone 1.25 (5), sideways
+  phone 1.5 (4), upright phone 1.25 (2), upright phone 1.5 (8); `land_filter_selected`: sideways phone at 1 (1,
+  Brigand Quarrelmaster). The nine: Brigand Quarrelmaster, Briar Huntmistress, Leech Broodmother, Rotcap
+  Sporemother, Hollowmoon Owl, Wolfmother Thane, Icebound Mortarman, Runecarver, Glamour Changeling. None on a
+  file of the build's own.
+- TODAY (MEASURED, 74d5133fe, codex_bestiary_lands.test.ts and codex_bestiary_plan.test.ts): after the page plan
+  10 names of 8 bodies are left that no count of columns holds, all on `land_page` of the upright phone: at 1.25
+  Briar Huntmistress, Leech Broodmother; at 1.5 those two and Rotcap Sporemother, Hollowmoon Owl, Wolfmother Thane,
+  Runecarver, Icebound Mortarman, Glamour Changeling. Those pages stand in the wide tile.
+- WHICH TILE THE FEWER COLUMNS USE (MEASURED): the file's own TALL tile, the name under the picture, made wider
+  (`planTiles`, `tileAt(grid, cols)`; the lists' `page_plan` and dk/box.py `across`), down to the lists' two
+  columns. Of 96 pages (a land file, a land of its kind, every body met) 45 take fewer columns: computer 4, iPad 4,
+  sideways phone 5 at Text 1; computer 5, iPad 6, sideways phone 8 at 1.25; computer 7, sideways phone 6 at 1.5.
+  A name may take the lists' lines there (two at 1, three at 1.25 and 1.5: dk/tiles.py `name_cap`), not two at
+  every size. Of the pairs, 1 file of 30 lies in fewer columns than its land's file
+  (`land_page_lord_entry_not_approved_computer_t150`).
+- THE WIDE TILE (MEASURED): laid only where no count of columns holds, in ONE column, on 11 pages with every body
+  met (upright phone 1.25: LA2, LA3, LA4, LA7; 1.5: LA2 to LA8). The wide tile in TWO columns is NOT BUILT.
+- AGAINST THE MANAGER'S READING: THE BUILD DIFFERS. The reading: never fewer tall tiles; the wide tile in two
+  columns, then in one. Built: fewer tall tiles first (45 pages), the wide tile in one column last (11 pages).
+- A FACT FOR THE READING (MEASURED on the carried files, a look run at 4:18 PM MT): the planning's own composed
+  land files lie in fewer TALL columns at a larger Text size, and no composed file holds a wide tile in two
+  columns. Columns at Text 1, 1.25, 1.5: `land_filter_selected` computer 3, 2, 2; iPad 3, 2, 2; sideways phone 5,
+  4, 3; upright phone 2, then the wide tile in one column at 1.25 and 1.5. `land_page`: computer 3, 3, 3; iPad 3,
+  3, 2; sideways phone 5, 5, 4; upright phone 2, 2, 2. So the reading, built, would move composed files too:
+  UNKNOWN how many until it is laid.
+
 ## THE THREE NOT REACHED OF THE RIDE WALK; THE FADE; MAIN f7c9f80aa (KIT 7) AND G'S 6a2f7ebe4 MERGED (Dec 3, 2026, 3:39 PM MT)
 
 Heads: `agent/screens-3` code on 62eb7eb2e (merge of origin/agent/screens 6a2f7ebe4; this file's commit after it
