@@ -40,7 +40,7 @@ const gate = (f: LordFixture): number => view(f).gate;
 /** A point of the ring by its bearing and its radius from the ring's middle. */
 const on = (f: LordFixture, angle: number, r: number): Vec => at(ringOf(f), angle, r);
 /** True when a point is in any standing mark of his. */
-const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => inside(h.shape, p));
+const marked = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => h.mark?.preview !== true && inside(h.shape, p));
 /** True when a point is in a mark of his that hurts now. */
 const hurts = (f: LordFixture, p: Vec): boolean => hazards(f).some((h) => h.phase === 'live' && inside(h.shape, p));
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
@@ -54,8 +54,10 @@ const tellTicks = (f: LordFixture, tellS: number): number =>
 const hitsOf = (f: LordFixture, attack: string) => events(f, 'riderHit').filter((e) => e.attack === attack);
 /** The marks of one card that stand. */
 const marksOf = (f: LordFixture, attack: string): Hazard[] => hazards(f).filter((h) => h.attack === attack);
-/** The later pair of R6 while it is shown and no mark. */
-const previews = (f: LordFixture) => view(f).props.filter((p) => p.kind === 'preview');
+/** The later pair of R6 while it is shown and no mark: his hazards with the contract's preview key (contract 3, H7). */
+const previews = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.mark?.preview === true);
+/** His marks that are no preview. */
+const filled = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.mark?.preview !== true);
 /** How far it is from a point to the ring's wall along a direction. */
 function toRim(f: LordFixture, p: Vec, dir: number): number {
   const ring = ringOf(f);
@@ -782,9 +784,10 @@ describe('R6 First Light', () => {
   /** The middle bearings of the preview's two sectors. */
   const shown = (f: LordFixture): number[] => previews(f).map((p) => {
     const s = p.shape as Shape & { kind: 'sector' };
-    expect(p.solid).toBe(false);
     expect(s).toMatchObject({ kind: 'sector', rInner: refugeR, rOuter: ringOf(f).r });
     expect(s.halfAngle).toBeCloseTo(half);
+    // The outline the scene draws is the footprint itself.
+    expect(p.mark!.shape).toEqual(s);
     return s.dir;
   });
   const points = (f: LordFixture, axis: number, r: number): Vec[] => [on(f, axis, r), on(f, axis + HALF, r)];
@@ -799,10 +802,31 @@ describe('R6 First Light', () => {
     expect(own(f)).toMatchObject({ phase: 3, slot: 3, fallback: false });
     const ring = ringOf(f);
     const stood = { ...body.pos };
-    const marks = hazards(f);
+    const marks = filled(f);
     expect(marks).toHaveLength(2);
     for (const h of marks) expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'First Light', ownerId: body.id, once: true });
     expect(marks[0]!.raw).toBeCloseTo(rawOf(f, 'Crushing'));
+    // "The later pair is a preview (`mark_state` = `preview`) until the first pair has struck": the contract's
+    // preview (types.ts, HazardMark.preview) from the tell's first tick, its fill to start when the first
+    // pair has struck and its blow at the handover's end; a mark of the card's list, which the frame's
+    // way-out check leaves out and its beats call 'preview'.
+    const told = own(f).from;
+    const strikeAt = own(f).until;
+    const later = previews(f);
+    expect(later).toHaveLength(2);
+    for (const h of later) {
+      expect(h).toMatchObject({ phase: 'tell', class: 'Crushing', attack: 'First Light', ownerId: body.id, owner: 'boss', once: true });
+      expect(h.mark).toMatchObject({ kind: 'cone', from: told, preview: true });
+      expect(h.tellAt).toBe(strikeAt + f.ctx.ticks(firstOff!));
+      expect(h.liveAt).toBe(strikeAt + f.ctx.ticks(firstOff!) + handover(f));
+      expect(h.raw).toBeCloseTo(rawOf(f, 'Crushing'));
+      expect(own(f).hazards).toContain(h.id);
+    }
+    const laterIds = later.map((h) => h.id);
+    // contract 3, V1: 'preview' "when such an outline is first shown", once a mark, on the tell's first tick.
+    const said = (beat: string) => events(f, 'attackBeat').filter((e) => e.beat === beat && laterIds.includes(e.hazard));
+    expect(said('preview').map((e) => [e.hazard, e.tick])).toEqual(laterIds.map((id) => [id, told]));
+    expect(said('tell')).toHaveLength(0);
     const firstPair = points(f, axis, ring.r / 2);
     const laterPair = points(f, axis + QUARTER, ring.r / 2);
     for (const way of [axis, axis + HALF]) {
@@ -841,15 +865,28 @@ describe('R6 First Light', () => {
           expect(hurts(f, on(f, way, refugeR! + NEAR))).toBe(true);
         }
         for (const p of laterPair) expect(marked(f, p)).toBe(false);
-        expect(previews(f)).toHaveLength(2);
+        for (const p of laterPair) expect(hurts(f, p)).toBe(false);
+        expect(previews(f).map((h) => h.id)).toEqual(laterIds);
+        for (const h of previews(f)) expect(h.phase).toBe('tell');
       } else if (t < one + hand) {
-        // "The 2.00 s handover is fully harmless ... the later quarters are already under warning".
-        expect(hazards(f)).toHaveLength(2);
-        for (const h of hazards(f)) expect(h.phase).toBe('tell');
+        // "The 2.00 s handover is fully harmless ... the later quarters are already under warning": the
+        // same two hazards, their preview key cleared ("its owner clears the key when the fill starts"),
+        // and their 'tell' said on that tick ("'tell' for such a mark when its fill starts").
+        expect(hazards(f).map((h) => h.id)).toEqual(laterIds);
+        for (const h of hazards(f)) {
+          expect(h.phase).toBe('tell');
+          expect(h.mark).toMatchObject({ kind: 'cone', from: told });
+          expect(h.mark).not.toHaveProperty('preview');
+          expect(own(f).hazards).toContain(h.id);
+        }
+        if (t === one) expect(f.state.clock.tick).toBe(later[0]!.tellAt);
+        expect(said('tell').map((e) => [e.hazard, e.tick])).toEqual(laterIds.map((id) => [id, later[0]!.tellAt]));
+        expect(said('preview')).toHaveLength(2);
         for (const p of firstPair) expect(marked(f, p)).toBe(false);
         for (const p of laterPair) expect(marked(f, p)).toBe(true);
         expect(previews(f)).toHaveLength(0);
       } else {
+        if (t === one + hand) expect(f.state.clock.tick).toBe(later[0]!.liveAt);
         const front = refugeR! + ((ring.r - refugeR!) * (t - one - hand + 1)) / two;
         for (const way of [axis + QUARTER, axis - QUARTER]) {
           expect(hurts(f, on(f, way, front - NEAR))).toBe(true);
@@ -917,15 +954,41 @@ describe('R6 First Light', () => {
     phaseWith(f, 3, spot);
     tellWith(f, 'R6', spot);
     let later = 0;
+    /** The ticks of the first beat on which the preview was looked for after the hit had been read. */
+    let early = 0;
     struckBy(f, 'R6', () => {
+      const hit = hitsOf(f, 'First Light')[0];
+      // The frame reads a landing on the tick after it (the rider's step runs after the lord's).
+      if (hit && f.state.clock.tick > hit.tick + 1) {
+        expect(previews(f)).toHaveLength(0);
+        if (own(f).step === 'strike' && into(f) < f.ctx.ticks(firstOff!)) early += 1;
+      }
       if (own(f).step !== 'strike' || into(f) <= f.ctx.ticks(firstOff!)) return spot();
-      later = Math.max(later, hazards(f).length + previews(f).length);
+      later = Math.max(later, hazards(f).length);
       return on(f, axis + QUARTER, ringOf(f).r / 2);
     });
     const hits = hitsOf(f, 'First Light');
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ class: 'Crushing', from: body.id });
     expect(later).toBe(0);
+    // The preview ended with the first pair's fellows, before the first beat was over.
+    expect(early).toBeGreaterThan(0);
+  });
+
+  it('the preview ends with every mark of his at his death, and says its end', () => {
+    const f = archon();
+    const body = enter(f);
+    const spot = (): Vec => on(f, gate(f) + QUARTER + OFF_AXIS, ringOf(f).r / 2);
+    phaseWith(f, 3, spot);
+    tellWith(f, 'R6', spot);
+    expect(previews(f)).toHaveLength(2);
+    const before = events(f, 'hazardEnded').length;
+    // "clear all enemy hazards" (l.43): his last health goes in the tell.
+    toGate(f);
+    tick(f);
+    expect(hazards(f)).toHaveLength(0);
+    const ended = events(f, 'hazardEnded').slice(before);
+    expect(ended.filter((e) => e.attack === 'First Light' && e.id === body.id && !e.hit)).toHaveLength(4);
   });
 
   it('the rider who steps into a first gap and crosses back over a spent edge in the handover, and the rider in the refuge, are not hurt', () => {
