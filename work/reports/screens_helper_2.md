@@ -6,6 +6,46 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 1 on 0e4e2545 (Dec 3, 2026, 6:01 AM MT): the stand-in for art/ proven on two screens; four moments laid for O88, NOT APPROVED
+
+- The gate the lead set (5:40 AM MT: a stand-in index for a screen only if every composed file of it rebuilds
+  byte-equal to main). MEASURED, the tool as on main, `--no-render`, `cmp` against origin/main 5228ca74:
+  - title: 84 of 84 (28 files at each of 100%, 125%, 150%).
+  - main_menu: 207 of 219 with `parts/parts.json` as committed; 219 of 219 with one row changed. The 12 that
+    differ are the `view_victory_*` files, one line each, the seal's `icon` path: main's files say
+    `references/kit/parts/redraw/seal.seal.png`, main's `parts.json` row `seal` says the same path under
+    `/home/user/workspace/tdr_r6/`, and `screens/_title_parts.py` `kit_file` writes the row as it stands. With
+    the row written from the repo root the 12 are byte-equal too. UNKNOWN: the form the row had when the 12
+    were composed. No new file draws the seal. So by the letter the gate is met on title and NOT on
+    main_menu as committed: the lead's call (question 1 of the mail).
+- The stand-in (`research/round7/compose/art_standin_not_approved/`: artlib.py, standin_index.json, README.md,
+  prove.sh, render_new.sh): it knows no picture. For each id it holds the width to the height, FITTED from
+  main's composed files: the knight in [1.45845, 1.45885] and Tourney Champion in [1.459225, 1.4598] (291
+  builds of main_menu and title, 0 bad at the two ends and the middle, run again at 6:00 AM MT); the five
+  LA1 foes of the Title's starting ride from 9,280 `foe N` boxes of 1,160 composed files of main (each
+  interval not empty; every cache path of them on main is the 640 px one).
+- New composed files, 48, each with `not_approved` in its name, none over a file of main:
+  - `layouts/main_menu/cannot_save_not_approved_*` (12): O88, the storage banner over the early menu.
+  - `layouts/main_menu/cannot_save_saved_not_approved_*` (12): the same over Main with a ride saved.
+  - `layouts/title/returning_other_tab_not_approved_*` (12): O88, the other tab's notice on a returning Title.
+  - `layouts/title/returning_cannot_save_not_approved_*` (12): the storage banner on a returning Title.
+  Laid by four entries added to `moments()` of `research/round7/compose/screens/main_menu.py` and `title.py`
+  (a view or an action and rule BN's banner: states the modules already lay; no other line of them moved).
+- MEASURED for the 48: the tool's lint PASS; `make.py` with render at the three sizes on the four shapes says
+  PASS with 0 MISS lines for each of the four moments (12 runs); each file is the same at the two ends and
+  the middle of the knight's interval (48 builds, 0 move); the render run's files equal the `--no-render`
+  ones (16 compared at 150%, 0 differ); no path of this machine in them. I looked at six of the 48 pictures
+  (both phones, the computer; 100% and 150%): the banner at the top, nothing over anything.
+- NOT DONE: the pictures are not in the repo. The stand-in draws no rider, so a picture of it is not the
+  screen Brandon would see; a render with the real `art/` is owed before he is asked. The other tab's
+  notice on a Title that holds a Resume card, and on a fresh Title: the Title's module has no read-only
+  state (H6 shuts starting and resuming there), so each is a change of the module, not a moment: not laid.
+- No screen's code is changed to fit them (the lead's bound 2): `momentOf` of Main and of the Title still
+  falls to the plain moment under these banners, and no file of them is in CARRY.json.
+- A thing of this clone only: with `layouts/` checked out in part, `tests/ui/carry.test.ts` fails (it
+  compares where the folder is there). The 48 are in the commit and not in my worktree.
+- Still held: the 6 faults (O76 1, O79 5); to compose: O76 3 turns, O83 2, O86 Codex details.
+
 ### SCREEN ROAD 3 on cbeb891b (Dec 3, 2026, 5:49 AM MT): the six carried moments bound
 
 - Holds G's origin/agent/screens-carry6 c0f50cb1 (a fast-forward on aa3522af: CARRY.json, MANIFEST.json and
