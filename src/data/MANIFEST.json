@@ -13,10 +13,19 @@
       "weaponsWithASection": 18
     },
     "differInsideThePlan": 0,
+    "enemyCards": {
+      "behaviours": 12,
+      "cards": 166,
+      "fields": 1261,
+      "files": 3,
+      "measures": 1869,
+      "settingsNamed": 139
+    },
     "firstRun": {
       "bossCards": 9,
       "cells": 3895,
       "cellsWithAValue": 2082,
+      "enemyCards": 12,
       "levelBodies": 3,
       "levelFights": 2,
       "needs": 13,
@@ -43,7 +52,7 @@
       "tables": 50
     },
     "music": 24,
-    "notParsed": 38,
+    "notParsed": 39,
     "overrideRows": 0,
     "placeholders": 58,
     "planFilesRead": 56,
@@ -83,12 +92,13 @@
     "stringsInTextFile": 792,
     "uiFiles": 6
   },
-  "dataSetHash": "d89b9e5a98e3aa6d5f171b17b6884b5a882ea4c2bd79fddba394a89e1493f7f9",
+  "dataSetHash": "bed812bcb289a6be9f9dd565b6ae4df3bd8d5e1e18845bbda1a7f226cc0a961e",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "boss-cards.json": "f6a88248e975dfa8ed5938d57cf3759464da12174281c941f97148343b355e03",
     "catalogue.json": "012100ca98f590c2006769311ddac383e389f147d0f6cfbb287bae843c44631f",
-    "first-run.json": "2d6405c9635aa4e6d67449c9b8f842ab148d0f091acd5c37deea44e41a8a5f82",
+    "enemy-cards.json": "9435624445407f67eef250965d57ff0dd3f5a4b8c6ca9d4269d10c9fa39017f8",
+    "first-run.json": "860d8a41de16b882ba4145b2b57fd33bc5eef1cb0fece3a33c52283f9c6ef81f",
     "levels.json": "8ec881b444bc963435180b041e9b8961964682969f2f18bd0b5ed9d9a6cc9a5b",
     "plan-tables/BALANCE-build.json": "6d7b5ba149e553e8760b7f3eaf3594458d2408e79738cb5adb0dd80fa4e4c9bd",
     "plan-tables/BALANCE-feel.json": "6eca4fa7c44ff8803548ecf211d2a5d23e154d4b93b8d7c9dcdb5f2859c5fe9b",
@@ -119,9 +129,10 @@
     "provenance/boss-cards.json": "87c525fc3f79daba32bca09f45ee8362adf3a5e6f6bc54cdb22f3e9664c47a78",
     "provenance/catalogue.json": "30bd940edbb338e4921bf944434a66b9d39e7b4b22c799673a9046255189595c",
     "provenance/differ-inside-the-plan.json": "197532d24dfce225d87f63692123b86f1cf242a510da7e9f2e066ab93e155da2",
+    "provenance/enemy-cards.json": "a1ae39ba5cc99adb1f2bd99d7268a511e57d4221a5a4f1cbc89ead3cc76dfb08",
     "provenance/first-run.json": "6960eefcf3239c5f65bc66059e58f9337e97fd3adb45c720ebafef8e755933c6",
     "provenance/levels.json": "7191eb3e0429344dc6374af66546f46e0ce4b3d3e2a32f3b7c3e05469d904e3f",
-    "provenance/not-parsed.json": "fd4d0a3d78f3b731cc181299218bcf5e9c6173e43d62e3569f116da5d06b0658",
+    "provenance/not-parsed.json": "a0c6e3642ef88b24e8cba02b9180689e47fe273660b725a88999d5afc56d869a",
     "provenance/plan-tables.json": "598186821d0bb7af9bf714c0d25869533c36acf844067483af1745496388d1a1",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
@@ -142,14 +153,14 @@
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
-  "indexTsSha256": "8881e1a6921bbea224664f486cb4a03ef54a57aaf430fcce0bac123558ec9f54",
+  "indexTsSha256": "b25cac705bc0d8682e490f7fdda3f64a2c837649c88da3c88cc60fc901dcbcc3",
   "madeBy": "pipeline/data.mjs (never edit a file of this folder by hand)",
   "notRead": [],
   "planCommit": "540d55cd",
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "88e4f4f146b889a7674a66664ac11c00d07db81f8e763a579c27ef237678efc7",
+  "provenanceHash": "3a19f944377d6f58d01657f34ebe628181676f5abcec7ab7abc3544815f3f7de",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,

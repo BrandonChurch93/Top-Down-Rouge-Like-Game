@@ -1,0 +1,2261 @@
+{
+  "cards": [
+    {
+      "fields": {
+        "Survivor.io": 17,
+        "Touch in Vampire Survivors": 16,
+        "Vampire Survivors": 15,
+        "Where the two do not give a close baseline": 18
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 13
+    },
+    {
+      "fields": {
+        "Arrival": 29,
+        "Push and hit": 28,
+        "Separation": 26,
+        "Steering": 25,
+        "Touch": 27,
+        "Units": 24
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 20
+    },
+    {
+      "fields": {
+        "Attack budget": 38,
+        "How to read the cards": 40,
+        "Keep a way out": 39,
+        "Lock and resolve": 37,
+        "Pictures": 35,
+        "Show the area first": 36
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 31
+    },
+    {
+      "fields": {
+        "Changes": 88,
+        "Frames to draw": 86,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 82,
+        "Recovery": 85,
+        "Rider answer": 87,
+        "Strike": 84,
+        "Tell": 81,
+        "When": 80,
+        "Wind-up": 83
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 78
+    },
+    {
+      "fields": {
+        "Changes": 99,
+        "Frames to draw": 97,
+        "Recovery": 96,
+        "Rider answer": 98,
+        "Strike": 95,
+        "Tell": 93,
+        "When": 92,
+        "Wind-up": 94
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 90
+    },
+    {
+      "fields": {
+        "Changes": 110,
+        "Frames to draw": 108,
+        "Recovery": 107,
+        "Rider answer": 109,
+        "Strike": 106,
+        "Tell": 104,
+        "When": 103,
+        "Wind-up": 105
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 101
+    },
+    {
+      "fields": {
+        "Changes": 121,
+        "Frames to draw": 119,
+        "Recovery": 118,
+        "Rider answer": 120,
+        "Strike": 117,
+        "Tell": 115,
+        "When": 114,
+        "Wind-up": 116
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 112
+    },
+    {
+      "fields": {
+        "Changes": 137,
+        "Frames to draw": 135,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 131,
+        "Recovery": 134,
+        "Rider answer": 136,
+        "Strike": 133,
+        "Tell": 130,
+        "When": 129,
+        "Wind-up": 132
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 127
+    },
+    {
+      "fields": {
+        "Changes": 148,
+        "Frames to draw": 146,
+        "Recovery": 145,
+        "Rider answer": 147,
+        "Strike": 144,
+        "Tell": 142,
+        "When": 141,
+        "Wind-up": 143
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 139
+    },
+    {
+      "fields": {
+        "Changes": 159,
+        "Frames to draw": 157,
+        "Recovery": 156,
+        "Rider answer": 158,
+        "Strike": 155,
+        "Tell": 153,
+        "When": 152,
+        "Wind-up": 154
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 150
+    },
+    {
+      "fields": {
+        "Changes": 175,
+        "Frames to draw": 173,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 169,
+        "Recovery": 172,
+        "Rider answer": 174,
+        "Strike": 171,
+        "Tell": 168,
+        "When": 167,
+        "Wind-up": 170
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 165
+    },
+    {
+      "fields": {
+        "Changes": 186,
+        "Frames to draw": 184,
+        "Recovery": 183,
+        "Rider answer": 185,
+        "Strike": 182,
+        "Tell": 180,
+        "When": 179,
+        "Wind-up": 181
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 177
+    },
+    {
+      "fields": {
+        "Changes": 197,
+        "Frames to draw": 195,
+        "Recovery": 194,
+        "Rider answer": 196,
+        "Strike": 193,
+        "Tell": 191,
+        "When": 190,
+        "Wind-up": 192
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 188
+    },
+    {
+      "fields": {
+        "Changes": 212,
+        "Frames to draw": 210,
+        "Recovery": 209,
+        "Rider answer": 211,
+        "Strike": 208,
+        "Tell": 206,
+        "When": 205,
+        "Wind-up": 207
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 203
+    },
+    {
+      "fields": {
+        "Changes": 223,
+        "Frames to draw": 221,
+        "Recovery": 220,
+        "Rider answer": 222,
+        "Strike": 219,
+        "Tell": 217,
+        "When": 216,
+        "Wind-up": 218
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 214
+    },
+    {
+      "fields": {
+        "Changes": 234,
+        "Frames to draw": 232,
+        "Recovery": 231,
+        "Rider answer": 233,
+        "Strike": 230,
+        "Tell": 228,
+        "When": 227,
+        "Wind-up": 229
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 225
+    },
+    {
+      "fields": {
+        "Changes": 250,
+        "Frames to draw": 248,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 244,
+        "Recovery": 247,
+        "Rider answer": 249,
+        "Strike": 246,
+        "Tell": 243,
+        "When": 242,
+        "Wind-up": 245
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 240
+    },
+    {
+      "fields": {
+        "Changes": 261,
+        "Frames to draw": 259,
+        "Recovery": 258,
+        "Rider answer": 260,
+        "Strike": 257,
+        "Tell": 255,
+        "When": 254,
+        "Wind-up": 256
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 252
+    },
+    {
+      "fields": {
+        "Changes": 272,
+        "Frames to draw": 270,
+        "Recovery": 269,
+        "Rider answer": 271,
+        "Strike": 268,
+        "Tell": 266,
+        "When": 265,
+        "Wind-up": 267
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 263
+    },
+    {
+      "fields": {
+        "Changes": 287,
+        "Frames to draw": 285,
+        "Recovery": 284,
+        "Rider answer": 286,
+        "Strike": 283,
+        "Tell": 281,
+        "When": 280,
+        "Wind-up": 282
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 278
+    },
+    {
+      "fields": {
+        "Changes": 298,
+        "Frames to draw": 296,
+        "Recovery": 295,
+        "Rider answer": 297,
+        "Strike": 294,
+        "Tell": 292,
+        "When": 291,
+        "Wind-up": 293
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 289
+    },
+    {
+      "fields": {
+        "Changes": 309,
+        "Frames to draw": 307,
+        "Recovery": 306,
+        "Rider answer": 308,
+        "Strike": 305,
+        "Tell": 303,
+        "When": 302,
+        "Wind-up": 304
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 300
+    },
+    {
+      "fields": {
+        "Changes": 325,
+        "Frames to draw": 323,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 319,
+        "Recovery": 322,
+        "Rider answer": 324,
+        "Strike": 321,
+        "Tell": 318,
+        "When": 317,
+        "Wind-up": 320
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 315
+    },
+    {
+      "fields": {
+        "Changes": 336,
+        "Frames to draw": 334,
+        "Recovery": 333,
+        "Rider answer": 335,
+        "Strike": 332,
+        "Tell": 330,
+        "When": 329,
+        "Wind-up": 331
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 327
+    },
+    {
+      "fields": {
+        "Changes": 347,
+        "Frames to draw": 345,
+        "Recovery": 344,
+        "Rider answer": 346,
+        "Strike": 343,
+        "Tell": 341,
+        "When": 340,
+        "Wind-up": 342
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 338
+    },
+    {
+      "fields": {
+        "Changes": 358,
+        "Frames to draw": 356,
+        "Recovery": 355,
+        "Rider answer": 357,
+        "Strike": 354,
+        "Tell": 352,
+        "When": 351,
+        "Wind-up": 353
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 349
+    },
+    {
+      "fields": {
+        "Changes": 373,
+        "Frames to draw": 371,
+        "Recovery": 370,
+        "Rider answer": 372,
+        "Strike": 369,
+        "Tell": 367,
+        "When": 366,
+        "Wind-up": 368
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 364
+    },
+    {
+      "fields": {
+        "Changes": 384,
+        "Frames to draw": 382,
+        "Recovery": 381,
+        "Rider answer": 383,
+        "Strike": 380,
+        "Tell": 378,
+        "When": 377,
+        "Wind-up": 379
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 375
+    },
+    {
+      "fields": {
+        "Changes": 395,
+        "Frames to draw": 393,
+        "Recovery": 392,
+        "Rider answer": 394,
+        "Strike": 391,
+        "Tell": 389,
+        "When": 388,
+        "Wind-up": 390
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 386
+    },
+    {
+      "fields": {
+        "Changes": 406,
+        "Frames to draw": 404,
+        "Recovery": 403,
+        "Rider answer": 405,
+        "Strike": 402,
+        "Tell": 400,
+        "When": 399,
+        "Wind-up": 401
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 397
+    },
+    {
+      "fields": {
+        "Changes": 421,
+        "Frames to draw": 419,
+        "Recovery": 418,
+        "Rider answer": 420,
+        "Strike": 417,
+        "Tell": 415,
+        "When": 414,
+        "Wind-up": 416
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 412
+    },
+    {
+      "fields": {
+        "Changes": 432,
+        "Frames to draw": 430,
+        "Recovery": 429,
+        "Rider answer": 431,
+        "Strike": 428,
+        "Tell": 426,
+        "When": 425,
+        "Wind-up": 427
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 423
+    },
+    {
+      "fields": {
+        "Changes": 447,
+        "Frames to draw": 445,
+        "Recovery": 444,
+        "Rider answer": 446,
+        "Strike": 443,
+        "Tell": 441,
+        "When": 440,
+        "Wind-up": 442
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 438
+    },
+    {
+      "fields": {
+        "Changes": 458,
+        "Frames to draw": 456,
+        "Recovery": 455,
+        "Rider answer": 457,
+        "Strike": 454,
+        "Tell": 452,
+        "When": 451,
+        "Wind-up": 453
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 449
+    },
+    {
+      "fields": {
+        "Changes": 473,
+        "Frames to draw": 471,
+        "Recovery": 470,
+        "Rider answer": 472,
+        "Strike": 469,
+        "Tell": 467,
+        "When": 466,
+        "Wind-up": 468
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 464
+    },
+    {
+      "fields": {
+        "Changes": 484,
+        "Frames to draw": 482,
+        "Recovery": 481,
+        "Rider answer": 483,
+        "Strike": 480,
+        "Tell": 478,
+        "When": 477,
+        "Wind-up": 479
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 475
+    },
+    {
+      "fields": {
+        "Changes": 500,
+        "Frames to draw": 498,
+        "Mark when an elite, a giant, a boss or a lord uses this move": 494,
+        "Recovery": 497,
+        "Rider answer": 499,
+        "Strike": 496,
+        "Tell": 493,
+        "When": 492,
+        "Wind-up": 495
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 490
+    },
+    {
+      "fields": {
+        "Changes": 546,
+        "Frames to draw": 544,
+        "Recovery": 543,
+        "Rider answer": 545,
+        "Strike": 542,
+        "Tell": 540,
+        "When": 539,
+        "Wind-up": 541
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 537
+    },
+    {
+      "fields": {
+        "Changes": 557,
+        "Frames to draw": 555,
+        "Recovery": 554,
+        "Rider answer": 556,
+        "Strike": 553,
+        "Tell": 551,
+        "When": 550,
+        "Wind-up": 552
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 548
+    },
+    {
+      "fields": {
+        "Changes": 568,
+        "Frames to draw": 566,
+        "Recovery": 565,
+        "Rider answer": 567,
+        "Strike": 564,
+        "Tell": 562,
+        "When": 561,
+        "Wind-up": 563
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 559
+    },
+    {
+      "fields": {
+        "Changes": 579,
+        "Frames to draw": 577,
+        "Recovery": 576,
+        "Rider answer": 578,
+        "Strike": 575,
+        "Tell": 573,
+        "When": 572,
+        "Wind-up": 574
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 570
+    },
+    {
+      "fields": {
+        "Changes": 590,
+        "Frames to draw": 588,
+        "Recovery": 587,
+        "Rider answer": 589,
+        "Strike": 586,
+        "Tell": 584,
+        "When": 583,
+        "Wind-up": 585
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 581
+    },
+    {
+      "fields": {
+        "Changes": 601,
+        "Frames to draw": 599,
+        "Recovery": 598,
+        "Rider answer": 600,
+        "Strike": 597,
+        "Tell": 595,
+        "When": 594,
+        "Wind-up": 596
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 592
+    },
+    {
+      "fields": {
+        "Changes": 612,
+        "Frames to draw": 610,
+        "Recovery": 609,
+        "Rider answer": 611,
+        "Strike": 608,
+        "Tell": 606,
+        "When": 605,
+        "Wind-up": 607
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 603
+    },
+    {
+      "fields": {
+        "Survivor.io": 639,
+        "Vampire Survivors": 638
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 636
+    },
+    {
+      "fields": {
+        "Escalation": 649,
+        "Event-only lessons": 648,
+        "Lesson slots": 646,
+        "Share accounting": 647,
+        "Slot order and eligibility": 645
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 641
+    },
+    {
+      "fields": {
+        "Level 6": 717,
+        "Levels 1 to 3": 716,
+        "Levels 7 and 8": 718,
+        "Levels 9 and 10": 719
+      },
+      "file": "game-plan/ENEMIES-behaviours.md",
+      "line": 701
+    },
+    {
+      "fields": {
+        "Brotato": 10,
+        "Halls of Torment": 11
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 8
+    },
+    {
+      "fields": {
+        "Animation and key poses (LR39)": 22,
+        "Arrival and far-behind recovery": 18,
+        "Body, stats, push, root, Freeze and field obstacles (LR43, LR67, LR69, LR70, LR71, LR80, LR91)": 20,
+        "Boss withdrawal (LR4)": 19,
+        "Cadence and overlap (LR4)": 17,
+        "Chest, summons and `LiveAdds` clamp": 21,
+        "Constant tells across all lands (LR50)": 23,
+        "Land rules vs elite-only effects (LR42, LR52, LR55)": 26,
+        "Level 6 veteran trim (PROPOSAL, E2, LR54)": 24,
+        "Named rally settings": 25
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 13
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 37,
+        "Built on": 34,
+        "Class words": 35,
+        "Veteran trim from Level 6 (PROPOSAL)": 38,
+        "What the rider learns": 36
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 32
+    },
+    {
+      "fields": {
+        "Changes": 49,
+        "Frames to draw": 47,
+        "Recovery": 46,
+        "Rider answer": 48,
+        "Strike": 45,
+        "Tell": 43,
+        "When": 42,
+        "Wind-up": 44
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 40
+    },
+    {
+      "fields": {
+        "Changes": 60,
+        "Frames to draw": 58,
+        "Recovery": 57,
+        "Rider answer": 59,
+        "Strike": 56,
+        "Tell": 54,
+        "When": 53,
+        "Wind-up": 55
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 51
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 69,
+        "Built on": 66,
+        "Class words": 67,
+        "Veteran trim from Level 6 (PROPOSAL)": 70,
+        "What the rider learns": 68
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 64
+    },
+    {
+      "fields": {
+        "Changes": 81,
+        "Frames to draw": 79,
+        "Recovery": 78,
+        "Rider answer": 80,
+        "Strike": 77,
+        "Tell": 75,
+        "When": 74,
+        "Wind-up": 76
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 72
+    },
+    {
+      "fields": {
+        "Changes": 92,
+        "Frames to draw": 90,
+        "Recovery": 89,
+        "Rider answer": 91,
+        "Strike": 88,
+        "Tell": 86,
+        "When": 85,
+        "Wind-up": 87
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 83
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 103,
+        "Built on": 100,
+        "Class words": 101,
+        "Veteran trim from Level 6 (PROPOSAL)": 104,
+        "What the rider learns": 102
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 98
+    },
+    {
+      "fields": {
+        "Changes": 115,
+        "Frames to draw": 113,
+        "Recovery": 112,
+        "Rider answer": 114,
+        "Strike": 111,
+        "Tell": 109,
+        "When": 108,
+        "Wind-up": 110
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 106
+    },
+    {
+      "fields": {
+        "Changes": 126,
+        "Frames to draw": 124,
+        "Recovery": 123,
+        "Rider answer": 125,
+        "Strike": 122,
+        "Tell": 120,
+        "When": 119,
+        "Wind-up": 121
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 117
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 135,
+        "Built on": 132,
+        "Class words": 133,
+        "Veteran trim from Level 6 (PROPOSAL)": 136,
+        "What the rider learns": 134
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 130
+    },
+    {
+      "fields": {
+        "Changes": 147,
+        "Frames to draw": 145,
+        "Recovery": 144,
+        "Rider answer": 146,
+        "Strike": 143,
+        "Tell": 141,
+        "When": 140,
+        "Wind-up": 142
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 138
+    },
+    {
+      "fields": {
+        "Changes": 158,
+        "Frames to draw": 156,
+        "Recovery": 155,
+        "Rider answer": 157,
+        "Strike": 154,
+        "Tell": 152,
+        "When": 151,
+        "Wind-up": 153
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 149
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 169,
+        "Built on": 166,
+        "Class words": 167,
+        "Veteran trim from Level 6 (PROPOSAL)": 170,
+        "What the rider learns": 168
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 164
+    },
+    {
+      "fields": {
+        "Changes": 181,
+        "Frames to draw": 179,
+        "Recovery": 178,
+        "Rider answer": 180,
+        "Strike": 177,
+        "Tell": 175,
+        "When": 174,
+        "Wind-up": 176
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 172
+    },
+    {
+      "fields": {
+        "Changes": 192,
+        "Frames to draw": 190,
+        "Recovery": 189,
+        "Rider answer": 191,
+        "Strike": 188,
+        "Tell": 186,
+        "When": 185,
+        "Wind-up": 187
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 183
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 201,
+        "Built on": 198,
+        "Class words": 199,
+        "Veteran trim from Level 6 (PROPOSAL)": 202,
+        "What the rider learns": 200
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 196
+    },
+    {
+      "fields": {
+        "Changes": 213,
+        "Frames to draw": 211,
+        "Recovery": 210,
+        "Rider answer": 212,
+        "Strike": 209,
+        "Tell": 207,
+        "When": 206,
+        "Wind-up": 208
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 204
+    },
+    {
+      "fields": {
+        "Changes": 224,
+        "Frames to draw": 222,
+        "Recovery": 221,
+        "Rider answer": 223,
+        "Strike": 220,
+        "Tell": 218,
+        "When": 217,
+        "Wind-up": 219
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 215
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 235,
+        "Built on": 232,
+        "Class words": 233,
+        "Veteran trim from Level 6 (PROPOSAL)": 236,
+        "What the rider learns": 234
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 230
+    },
+    {
+      "fields": {
+        "Changes": 247,
+        "Frames to draw": 245,
+        "Recovery": 244,
+        "Rider answer": 246,
+        "Strike": 243,
+        "Tell": 241,
+        "When": 240,
+        "Wind-up": 242
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 238
+    },
+    {
+      "fields": {
+        "Changes": 258,
+        "Frames to draw": 256,
+        "Recovery": 255,
+        "Rider answer": 257,
+        "Strike": 254,
+        "Tell": 252,
+        "When": 251,
+        "Wind-up": 253
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 249
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 267,
+        "Built on": 264,
+        "Class words": 265,
+        "Veteran trim from Level 6 (PROPOSAL)": 268,
+        "What the rider learns": 266
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 262
+    },
+    {
+      "fields": {
+        "Changes": 279,
+        "Frames to draw": 277,
+        "Recovery": 276,
+        "Rider answer": 278,
+        "Strike": 275,
+        "Tell": 273,
+        "When": 272,
+        "Wind-up": 274
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 270
+    },
+    {
+      "fields": {
+        "Changes": 290,
+        "Frames to draw": 288,
+        "Recovery": 287,
+        "Rider answer": 289,
+        "Strike": 286,
+        "Tell": 284,
+        "When": 283,
+        "Wind-up": 285
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 281
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 301,
+        "Built on": 298,
+        "Class words": 299,
+        "Veteran trim from Level 6 (PROPOSAL)": 302,
+        "What the rider learns": 300
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 296
+    },
+    {
+      "fields": {
+        "Changes": 313,
+        "Frames to draw": 311,
+        "Recovery": 310,
+        "Rider answer": 312,
+        "Strike": 309,
+        "Tell": 307,
+        "When": 306,
+        "Wind-up": 308
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 304
+    },
+    {
+      "fields": {
+        "Changes": 324,
+        "Frames to draw": 322,
+        "Recovery": 321,
+        "Rider answer": 323,
+        "Strike": 320,
+        "Tell": 318,
+        "When": 317,
+        "Wind-up": 319
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 315
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 333,
+        "Built on": 330,
+        "Class words": 331,
+        "Veteran trim from Level 6 (PROPOSAL)": 334,
+        "What the rider learns": 332
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 328
+    },
+    {
+      "fields": {
+        "Changes": 345,
+        "Frames to draw": 343,
+        "Recovery": 342,
+        "Rider answer": 344,
+        "Strike": 341,
+        "Tell": 339,
+        "When": 338,
+        "Wind-up": 340
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 336
+    },
+    {
+      "fields": {
+        "Changes": 356,
+        "Frames to draw": 354,
+        "Recovery": 353,
+        "Rider answer": 355,
+        "Strike": 352,
+        "Tell": 350,
+        "When": 349,
+        "Wind-up": 351
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 347
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 367,
+        "Built on": 364,
+        "Class words": 365,
+        "Veteran trim from Level 6 (PROPOSAL)": 368,
+        "What the rider learns": 366
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 362
+    },
+    {
+      "fields": {
+        "Changes": 379,
+        "Frames to draw": 377,
+        "Recovery": 376,
+        "Rider answer": 378,
+        "Strike": 375,
+        "Tell": 373,
+        "When": 372,
+        "Wind-up": 374
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 370
+    },
+    {
+      "fields": {
+        "Changes": 390,
+        "Frames to draw": 388,
+        "Recovery": 387,
+        "Rider answer": 389,
+        "Strike": 386,
+        "Tell": 384,
+        "When": 383,
+        "Wind-up": 385
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 381
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 399,
+        "Built on": 396,
+        "Class words": 397,
+        "Veteran trim from Level 6 (PROPOSAL)": 400,
+        "What the rider learns": 398
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 394
+    },
+    {
+      "fields": {
+        "Changes": 411,
+        "Frames to draw": 409,
+        "Recovery": 408,
+        "Rider answer": 410,
+        "Strike": 407,
+        "Tell": 405,
+        "When": 404,
+        "Wind-up": 406
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 402
+    },
+    {
+      "fields": {
+        "Changes": 422,
+        "Frames to draw": 420,
+        "Recovery": 419,
+        "Rider answer": 421,
+        "Strike": 418,
+        "Tell": 416,
+        "When": 415,
+        "Wind-up": 417
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 413
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 434,
+        "Built on": 430,
+        "Class words": 432,
+        "Painter brief for reference chat (LA7, 1.8x)": 431,
+        "Veteran trim from Level 6 (PROPOSAL)": 435,
+        "What the rider learns": 433
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 428
+    },
+    {
+      "fields": {
+        "Changes": 446,
+        "Frames to draw": 444,
+        "Recovery": 443,
+        "Rider answer": 445,
+        "Strike": 442,
+        "Tell": 440,
+        "When": 439,
+        "Wind-up": 441
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 437
+    },
+    {
+      "fields": {
+        "Changes": 457,
+        "Frames to draw": 455,
+        "Recovery": 454,
+        "Rider answer": 456,
+        "Strike": 453,
+        "Tell": 451,
+        "When": 450,
+        "Wind-up": 452
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 448
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 467,
+        "Built on": 463,
+        "Class words": 465,
+        "Painter brief for reference chat (LA7, 1.8x)": 464,
+        "Veteran trim from Level 6 (PROPOSAL)": 468,
+        "What the rider learns": 466
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 461
+    },
+    {
+      "fields": {
+        "Changes": 479,
+        "Frames to draw": 477,
+        "Recovery": 476,
+        "Rider answer": 478,
+        "Strike": 475,
+        "Tell": 473,
+        "When": 472,
+        "Wind-up": 474
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 470
+    },
+    {
+      "fields": {
+        "Changes": 490,
+        "Frames to draw": 488,
+        "Recovery": 487,
+        "Rider answer": 489,
+        "Strike": 486,
+        "Tell": 484,
+        "When": 483,
+        "Wind-up": 485
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 481
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 502,
+        "Built on": 498,
+        "Class words": 500,
+        "Painter brief for reference chat (LA8, 1.8x)": 499,
+        "Veteran trim from Level 6 (PROPOSAL)": 503,
+        "What the rider learns": 501
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 496
+    },
+    {
+      "fields": {
+        "Changes": 514,
+        "Frames to draw": 512,
+        "Recovery": 511,
+        "Rider answer": 513,
+        "Strike": 510,
+        "Tell": 508,
+        "When": 507,
+        "Wind-up": 509
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 505
+    },
+    {
+      "fields": {
+        "Changes": 525,
+        "Frames to draw": 523,
+        "Recovery": 522,
+        "Rider answer": 524,
+        "Strike": 521,
+        "Tell": 519,
+        "When": 518,
+        "Wind-up": 520
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 516
+    },
+    {
+      "fields": {
+        "Arrival, withdrawal and chest": 535,
+        "Built on": 531,
+        "Class words": 533,
+        "Painter brief for reference chat (LA8, 1.8x)": 532,
+        "Veteran trim from Level 6 (PROPOSAL)": 536,
+        "What the rider learns": 534
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 529
+    },
+    {
+      "fields": {
+        "Changes": 547,
+        "Frames to draw": 545,
+        "Recovery": 544,
+        "Rider answer": 546,
+        "Strike": 543,
+        "Tell": 541,
+        "When": 540,
+        "Wind-up": 542
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 538
+    },
+    {
+      "fields": {
+        "Changes": 558,
+        "Frames to draw": 556,
+        "Recovery": 555,
+        "Rider answer": 557,
+        "Strike": 554,
+        "Tell": 552,
+        "When": 551,
+        "Wind-up": 553
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 549
+    },
+    {
+      "fields": {
+        "1. Ironclad Captain": 591,
+        "10. Blizzard Caller": 600,
+        "11. Dread Champion": 601,
+        "12. Brimstone Warlock": 602,
+        "13. Huntsman of the Glade": 603,
+        "14. Armillary Countess": 604,
+        "15. Judicator of the Gate": 605,
+        "16. Chime Caller": 606,
+        "2. Houndmaster": 592,
+        "3. Alpha Dire Wolf": 593,
+        "4. Elder Briar Witch": 594,
+        "5. Bile-Belly Troll": 595,
+        "6. Coven Mire-Witch": 596,
+        "7. Obsidian Scarab-Guard": 597,
+        "8. Sun-Priestess": 598,
+        "9. Frost Giant Jarl": 599,
+        "Elder Briar Witch vs Blizzard Caller and Armillary Countess": 610,
+        "Huntsman of the Glade vs Alpha Dire Wolf": 613,
+        "Ironclad Captain's unmarked Rally": 614,
+        "Judicator of the Gate vs Chime Caller (LR53)": 615,
+        "Obsidian Scarab-Guard vs Judicator of the Gate": 612,
+        "Sun-Priestess vs bolt-fan casters": 611
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 587
+    },
+    {
+      "fields": {
+        "Exact elite knockback-resistance values and wave-end persistence in Brotato": 621,
+        "Final play-review tuning of Level 6 veteran-trim follow-up timings, breakable Chime-Staff durability and LA7/LA8 phone-width contrast": 623,
+        "How near the rider must ride to break the planted Chime-Staff": 624,
+        "Non-Agony elite telegraph timings and frame budgets in Halls of Torment": 622
+      },
+      "file": "game-plan/ENEMIES-elites.md",
+      "line": 619
+    },
+    {
+      "fields": {
+        "Arena": 27,
+        "Arrival": 26,
+        "Damage and resets": 34,
+        "Danger marks": 31,
+        "FX6 assignments (LR17)": 32,
+        "Rider behind at a tell (PROPOSAL, until Castellan Vane is playable)": 29,
+        "Room to answer": 30,
+        "Targeting": 28,
+        "Tell floors": 33
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 24
+    },
+    {
+      "fields": {
+        "Card settings and key poses": 45,
+        "End states": 43,
+        "Exact contact": 46,
+        "HUD": 42,
+        "Helpers": 41,
+        "Loops": 40,
+        "Phase outlines": 39,
+        "Phases": 38,
+        "The wall": 44
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 36
+    },
+    {
+      "fields": {
+        "Arena": 53,
+        "Death and reward": 59,
+        "Fight order": 54,
+        "Helpers": 57,
+        "Look and phases": 52,
+        "March keys (AT87)": 56,
+        "Phase pictures and layers": 55,
+        "Test and first read": 58
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 48
+    },
+    {
+      "fields": {
+        "Keys": 68,
+        "Recovery": 67,
+        "Rider answer": 69,
+        "Strike": 66,
+        "Tell": 64,
+        "What changes": 70,
+        "When": 63,
+        "Wind-up": 65
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 61
+    },
+    {
+      "fields": {
+        "Keys": 79,
+        "Recovery": 78,
+        "Rider answer": 80,
+        "Strike": 77,
+        "Tell": 75,
+        "What changes": 81,
+        "When": 74,
+        "Wind-up": 76
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 72
+    },
+    {
+      "fields": {
+        "Keys": 90,
+        "Recovery": 89,
+        "Rider answer": 91,
+        "Strike": 88,
+        "Tell": 86,
+        "What changes": 92,
+        "When": 85,
+        "Wind-up": 87
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 83
+    },
+    {
+      "fields": {
+        "Keys": 101,
+        "Recovery": 100,
+        "Rider answer": 102,
+        "Strike": 99,
+        "Tell": 97,
+        "What changes": 103,
+        "When": 96,
+        "Wind-up": 98
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 94
+    },
+    {
+      "fields": {
+        "Keys": 112,
+        "Recovery": 111,
+        "Rider answer": 113,
+        "Strike": 110,
+        "Tell": 108,
+        "What changes": 114,
+        "When": 107,
+        "Wind-up": 109
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 105
+    },
+    {
+      "fields": {
+        "Keys": 123,
+        "Recovery": 122,
+        "Rider answer": 124,
+        "Strike": 121,
+        "Tell": 119,
+        "What changes": 125,
+        "When": 118,
+        "Wind-up": 120
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 116
+    },
+    {
+      "fields": {
+        "Arena": 132,
+        "Death and reward": 137,
+        "Fight order": 133,
+        "Helpers": 135,
+        "Look and phases": 131,
+        "Phase pictures and layers": 134,
+        "Test and first read": 136
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 127
+    },
+    {
+      "fields": {
+        "Keys": 146,
+        "Recovery": 145,
+        "Rider answer": 147,
+        "Strike": 144,
+        "Tell": 142,
+        "What changes": 148,
+        "When": 141,
+        "Wind-up": 143
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 139
+    },
+    {
+      "fields": {
+        "Keys": 157,
+        "Recovery": 156,
+        "Rider answer": 158,
+        "Strike": 155,
+        "Tell": 153,
+        "What changes": 159,
+        "When": 152,
+        "Wind-up": 154
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 150
+    },
+    {
+      "fields": {
+        "Keys": 168,
+        "Recovery": 167,
+        "Rider answer": 169,
+        "Strike": 166,
+        "Tell": 164,
+        "What changes": 170,
+        "When": 163,
+        "Wind-up": 165
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 161
+    },
+    {
+      "fields": {
+        "Keys": 179,
+        "Recovery": 178,
+        "Rider answer": 180,
+        "Strike": 177,
+        "Tell": 175,
+        "What changes": 181,
+        "When": 174,
+        "Wind-up": 176
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 172
+    },
+    {
+      "fields": {
+        "Keys": 190,
+        "Recovery": 189,
+        "Rider answer": 191,
+        "Strike": 188,
+        "Tell": 186,
+        "What changes": 192,
+        "When": 185,
+        "Wind-up": 187
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 183
+    },
+    {
+      "fields": {
+        "Keys": 201,
+        "Recovery": 200,
+        "Rider answer": 202,
+        "Strike": 199,
+        "Tell": 197,
+        "What changes": 203,
+        "When": 196,
+        "Wind-up": 198
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 194
+    },
+    {
+      "fields": {
+        "Arena": 210,
+        "Death and reward": 215,
+        "Fight order": 211,
+        "Helpers": 213,
+        "Look and phases": 209,
+        "Phase pictures and layers": 212,
+        "Test and first read": 214
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 205
+    },
+    {
+      "fields": {
+        "Keys": 224,
+        "Recovery": 223,
+        "Rider answer": 225,
+        "Strike": 222,
+        "Tell": 220,
+        "What changes": 226,
+        "When": 219,
+        "Wind-up": 221
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 217
+    },
+    {
+      "fields": {
+        "Keys": 235,
+        "Recovery": 234,
+        "Rider answer": 236,
+        "Strike": 233,
+        "Tell": 231,
+        "What changes": 237,
+        "When": 230,
+        "Wind-up": 232
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 228
+    },
+    {
+      "fields": {
+        "Keys": 246,
+        "Recovery": 245,
+        "Rider answer": 247,
+        "Strike": 244,
+        "Tell": 242,
+        "What changes": 248,
+        "When": 241,
+        "Wind-up": 243
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 239
+    },
+    {
+      "fields": {
+        "Keys": 257,
+        "Recovery": 256,
+        "Rider answer": 258,
+        "Strike": 255,
+        "Tell": 253,
+        "What changes": 259,
+        "When": 252,
+        "Wind-up": 254
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 250
+    },
+    {
+      "fields": {
+        "Keys": 268,
+        "Recovery": 267,
+        "Rider answer": 269,
+        "Strike": 266,
+        "Tell": 264,
+        "What changes": 270,
+        "When": 263,
+        "Wind-up": 265
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 261
+    },
+    {
+      "fields": {
+        "Keys": 279,
+        "Recovery": 278,
+        "Rider answer": 280,
+        "Strike": 277,
+        "Tell": 275,
+        "What changes": 281,
+        "When": 274,
+        "Wind-up": 276
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 272
+    },
+    {
+      "fields": {
+        "Arena": 288,
+        "Death and reward": 293,
+        "Fight order": 289,
+        "Helpers": 291,
+        "Look and phases": 287,
+        "Phase pictures and layers": 290,
+        "Test and first read": 292
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 283
+    },
+    {
+      "fields": {
+        "Keys": 302,
+        "Recovery": 301,
+        "Rider answer": 303,
+        "Strike": 300,
+        "Tell": 298,
+        "What changes": 304,
+        "When": 297,
+        "Wind-up": 299
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 295
+    },
+    {
+      "fields": {
+        "Keys": 313,
+        "Recovery": 312,
+        "Rider answer": 314,
+        "Strike": 311,
+        "Tell": 309,
+        "What changes": 315,
+        "When": 308,
+        "Wind-up": 310
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 306
+    },
+    {
+      "fields": {
+        "Keys": 324,
+        "Recovery": 323,
+        "Rider answer": 325,
+        "Strike": 322,
+        "Tell": 320,
+        "What changes": 326,
+        "When": 319,
+        "Wind-up": 321
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 317
+    },
+    {
+      "fields": {
+        "Keys": 335,
+        "Recovery": 334,
+        "Rider answer": 336,
+        "Strike": 333,
+        "Tell": 331,
+        "What changes": 337,
+        "When": 330,
+        "Wind-up": 332
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 328
+    },
+    {
+      "fields": {
+        "Keys": 346,
+        "Recovery": 345,
+        "Rider answer": 347,
+        "Strike": 344,
+        "Tell": 342,
+        "What changes": 348,
+        "When": 341,
+        "Wind-up": 343
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 339
+    },
+    {
+      "fields": {
+        "Keys": 357,
+        "Recovery": 356,
+        "Rider answer": 358,
+        "Strike": 355,
+        "Tell": 353,
+        "What changes": 359,
+        "When": 352,
+        "Wind-up": 354
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 350
+    },
+    {
+      "fields": {
+        "Keys": 368,
+        "Recovery": 367,
+        "Rider answer": 369,
+        "Strike": 366,
+        "Tell": 364,
+        "What changes": 370,
+        "When": 363,
+        "Wind-up": 365
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 361
+    },
+    {
+      "fields": {
+        "Arena": 377,
+        "Death and reward": 382,
+        "Fight order": 378,
+        "Helpers": 380,
+        "Look and phases": 376,
+        "Phase pictures and layers": 379,
+        "Test and first read": 381
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 372
+    },
+    {
+      "fields": {
+        "Keys": 391,
+        "Recovery": 390,
+        "Rider answer": 392,
+        "Strike": 389,
+        "Tell": 387,
+        "What changes": 393,
+        "When": 386,
+        "Wind-up": 388
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 384
+    },
+    {
+      "fields": {
+        "Keys": 402,
+        "Recovery": 401,
+        "Rider answer": 403,
+        "Strike": 400,
+        "Tell": 398,
+        "What changes": 404,
+        "When": 397,
+        "Wind-up": 399
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 395
+    },
+    {
+      "fields": {
+        "Keys": 413,
+        "Recovery": 412,
+        "Rider answer": 414,
+        "Strike": 411,
+        "Tell": 409,
+        "What changes": 415,
+        "When": 408,
+        "Wind-up": 410
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 406
+    },
+    {
+      "fields": {
+        "Keys": 424,
+        "Recovery": 423,
+        "Rider answer": 425,
+        "Strike": 422,
+        "Tell": 420,
+        "What changes": 426,
+        "When": 419,
+        "Wind-up": 421
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 417
+    },
+    {
+      "fields": {
+        "Keys": 435,
+        "Recovery": 434,
+        "Rider answer": 436,
+        "Strike": 433,
+        "Tell": 431,
+        "What changes": 437,
+        "When": 430,
+        "Wind-up": 432
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 428
+    },
+    {
+      "fields": {
+        "Keys": 446,
+        "Recovery": 445,
+        "Rider answer": 447,
+        "Strike": 444,
+        "Tell": 442,
+        "What changes": 448,
+        "When": 441,
+        "Wind-up": 443
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 439
+    },
+    {
+      "fields": {
+        "Keys": 457,
+        "Recovery": 456,
+        "Rider answer": 458,
+        "Strike": 455,
+        "Tell": 453,
+        "What changes": 459,
+        "When": 452,
+        "Wind-up": 454
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 450
+    },
+    {
+      "fields": {
+        "Arena": 466,
+        "Death and reward": 471,
+        "Fight order": 467,
+        "Helpers": 469,
+        "Look and phases": 465,
+        "Phase pictures and layers": 468,
+        "Test and first read": 470
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 461
+    },
+    {
+      "fields": {
+        "Keys": 480,
+        "Recovery": 479,
+        "Rider answer": 481,
+        "Strike": 478,
+        "Tell": 476,
+        "What changes": 482,
+        "When": 475,
+        "Wind-up": 477
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 473
+    },
+    {
+      "fields": {
+        "Keys": 491,
+        "Recovery": 490,
+        "Rider answer": 492,
+        "Strike": 489,
+        "Tell": 487,
+        "What changes": 493,
+        "When": 486,
+        "Wind-up": 488
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 484
+    },
+    {
+      "fields": {
+        "Keys": 502,
+        "Recovery": 501,
+        "Rider answer": 503,
+        "Strike": 500,
+        "Tell": 498,
+        "What changes": 504,
+        "When": 497,
+        "Wind-up": 499
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 495
+    },
+    {
+      "fields": {
+        "Keys": 513,
+        "Recovery": 512,
+        "Rider answer": 514,
+        "Strike": 511,
+        "Tell": 509,
+        "What changes": 515,
+        "When": 508,
+        "Wind-up": 510
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 506
+    },
+    {
+      "fields": {
+        "Keys": 524,
+        "Recovery": 523,
+        "Rider answer": 525,
+        "Strike": 522,
+        "Tell": 520,
+        "What changes": 526,
+        "When": 519,
+        "Wind-up": 521
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 517
+    },
+    {
+      "fields": {
+        "Keys": 535,
+        "Recovery": 534,
+        "Rider answer": 536,
+        "Strike": 533,
+        "Tell": 531,
+        "What changes": 537,
+        "When": 530,
+        "Wind-up": 532
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 528
+    },
+    {
+      "fields": {
+        "Keys": 546,
+        "Recovery": 545,
+        "Rider answer": 547,
+        "Strike": 544,
+        "Tell": 542,
+        "What changes": 548,
+        "When": 541,
+        "Wind-up": 543
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 539
+    },
+    {
+      "fields": {
+        "Arena": 555,
+        "Death and reward": 560,
+        "Fight order": 556,
+        "Helpers": 558,
+        "Look and phases": 554,
+        "Phase pictures and layers": 557,
+        "Test and first read": 559
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 550
+    },
+    {
+      "fields": {
+        "Keys": 569,
+        "Recovery": 568,
+        "Rider answer": 570,
+        "Strike": 567,
+        "Tell": 565,
+        "What changes": 571,
+        "When": 564,
+        "Wind-up": 566
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 562
+    },
+    {
+      "fields": {
+        "Keys": 580,
+        "Recovery": 579,
+        "Rider answer": 581,
+        "Strike": 578,
+        "Tell": 576,
+        "What changes": 582,
+        "When": 575,
+        "Wind-up": 577
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 573
+    },
+    {
+      "fields": {
+        "Keys": 591,
+        "Recovery": 590,
+        "Rider answer": 592,
+        "Strike": 589,
+        "Tell": 587,
+        "What changes": 593,
+        "When": 586,
+        "Wind-up": 588
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 584
+    },
+    {
+      "fields": {
+        "Keys": 602,
+        "Recovery": 601,
+        "Rider answer": 603,
+        "Strike": 600,
+        "Tell": 598,
+        "What changes": 604,
+        "When": 597,
+        "Wind-up": 599
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 595
+    },
+    {
+      "fields": {
+        "Keys": 613,
+        "Recovery": 612,
+        "Rider answer": 614,
+        "Strike": 611,
+        "Tell": 609,
+        "What changes": 615,
+        "When": 608,
+        "Wind-up": 610
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 606
+    },
+    {
+      "fields": {
+        "Keys": 624,
+        "Recovery": 623,
+        "Rider answer": 625,
+        "Strike": 622,
+        "Tell": 620,
+        "What changes": 626,
+        "When": 619,
+        "Wind-up": 621
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 617
+    },
+    {
+      "fields": {
+        "Keys": 635,
+        "Recovery": 634,
+        "Rider answer": 636,
+        "Strike": 633,
+        "Tell": 631,
+        "What changes": 637,
+        "When": 630,
+        "Wind-up": 632
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 628
+    },
+    {
+      "fields": {
+        "Keys": 646,
+        "Recovery": 645,
+        "Rider answer": 647,
+        "Strike": 644,
+        "Tell": 642,
+        "What changes": 648,
+        "When": 641,
+        "Wind-up": 643
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 639
+    },
+    {
+      "fields": {
+        "Arena": 655,
+        "Death and reward": 660,
+        "Fight order": 656,
+        "Helpers": 658,
+        "Look and phases, to be drawn": 654,
+        "Phase pictures and layers": 657,
+        "Test and first read": 659
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 650
+    },
+    {
+      "fields": {
+        "Keys": 669,
+        "Recovery": 668,
+        "Rider answer": 670,
+        "Strike": 667,
+        "Tell": 665,
+        "What changes": 671,
+        "When": 664,
+        "Wind-up": 666
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 662
+    },
+    {
+      "fields": {
+        "Keys": 680,
+        "Recovery": 679,
+        "Rider answer": 681,
+        "Strike": 678,
+        "Tell": 676,
+        "What changes": 682,
+        "When": 675,
+        "Wind-up": 677
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 673
+    },
+    {
+      "fields": {
+        "Keys": 691,
+        "Recovery": 690,
+        "Rider answer": 692,
+        "Strike": 689,
+        "Tell": 687,
+        "What changes": 693,
+        "When": 686,
+        "Wind-up": 688
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 684
+    },
+    {
+      "fields": {
+        "Keys": 702,
+        "Recovery": 701,
+        "Rider answer": 703,
+        "Strike": 700,
+        "Tell": 698,
+        "What changes": 704,
+        "When": 697,
+        "Wind-up": 699
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 695
+    },
+    {
+      "fields": {
+        "Keys": 713,
+        "Recovery": 712,
+        "Rider answer": 714,
+        "Strike": 711,
+        "Tell": 709,
+        "What changes": 715,
+        "When": 708,
+        "Wind-up": 710
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 706
+    },
+    {
+      "fields": {
+        "Keys": 724,
+        "Recovery": 723,
+        "Rider answer": 725,
+        "Strike": 722,
+        "Tell": 720,
+        "What changes": 726,
+        "When": 719,
+        "Wind-up": 721
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 717
+    },
+    {
+      "fields": {
+        "Keys": 735,
+        "Recovery": 734,
+        "Rider answer": 736,
+        "Strike": 733,
+        "Tell": 731,
+        "What changes": 737,
+        "When": 730,
+        "Wind-up": 732
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 728
+    },
+    {
+      "fields": {
+        "Keys": 746,
+        "Recovery": 745,
+        "Rider answer": 747,
+        "Strike": 744,
+        "Tell": 742,
+        "What changes": 748,
+        "When": 741,
+        "Wind-up": 743
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 739
+    },
+    {
+      "fields": {
+        "Level clear": 847,
+        "Phase break": 846,
+        "Reduce Motion": 848
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 842
+    },
+    {
+      "fields": {
+        "First read": 867,
+        "Progress": 870,
+        "Timing": 868,
+        "Timing review": 869
+      },
+      "file": "game-plan/ENEMIES-lords.md",
+      "line": 865
+    }
+  ]
+}

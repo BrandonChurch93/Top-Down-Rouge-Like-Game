@@ -41,6 +41,7 @@ say(`plan tables carried as the plan's cells: ${c.planTables} (${c.planTableRows
 say(`first run: ${JSON.stringify(c.firstRun)}`);
 say(`levels: ${JSON.stringify(c.levels)}`);
 say(`catalogue: ${JSON.stringify(c.catalogue)}`);
+say(`enemy cards (labelled bullets of the enemies, elites and lords files): ${JSON.stringify(c.enemyCards)}`);
 
 head('2. The data set\'s hash on two runs');
 say(`run 1: ${a.manifest.dataSetHash}`);
@@ -81,8 +82,8 @@ say('What the tests printed beside their results:');
 for (const l of t.stdout.split('\n')) if (/^# /.test(l) && !/^# (Subtest|tests|pass|fail|cancelled|skipped|todo|suites|duration_ms)/.test(l)) say(`  ${l.slice(2)}`);
 
 head('7. What of the plan is not yet read into data, by file and section');
-say('A section is counted as read when a setting of the data stands in it, or one of its tables is carried, or a made view (first run, rosters, levels, boss cards, weapons, catalogue, text, sound) is read from it.');
-say('The prose and the bullet lines of a section are not data anywhere but in the rosters (the field line and the labelled lines of each body) and the headings of the cards.');
+say('A section is counted as read when a setting of the data stands in it, or one of its tables is carried, or a made view (first run, rosters, levels, boss cards, enemy cards, weapons, catalogue, text, sound) is read from it.');
+say('The prose and the bullet lines of a section are not data anywhere but in the rosters (the field line and the labelled lines of each body), the enemy cards (every bullet "- **Label**: text" of the enemies, elites and lords files) and the headings of the boss cards.');
 const settingsProv = J('provenance/settings.json'), tablesProv = J('provenance/plan-tables.json');
 const ranges = [];
 const add = (file, line, endLine, view) => ranges.push({ file, line, endLine, view });
@@ -93,6 +94,7 @@ for (const l of J('provenance/rosters.json').lands) for (const bd of l.bodies) a
 const lv = J('provenance/levels.json');
 for (const l of lv.lands) { for (const x of l.levels) for (const n of x.lines) add(l.file, n, n, 'levels'); for (const n of l.roles?.rowLines ?? []) add(l.file, n, n, 'levels'); if (l.lord) add(l.lord.file, l.lord.line, l.lord.endLine, 'levels (lord)'); }
 for (const list of Object.values(J('provenance/boss-cards.json'))) for (const x of list) add(x.file, x.line, x.endLine, 'boss cards');
+for (const x of J('provenance/enemy-cards.json').cards) add(x.file, x.line, Math.max(x.line, ...Object.values(x.fields)), 'enemy cards');
 const wp = J('provenance/weapons.json');
 for (const k of ['weapons', 'fusions']) for (const v of Object.values(wp[k])) for (const s of v.sections ?? []) add(v.file, s.line, s.endLine, 'weapons');
 for (const g of Object.values(J('provenance/catalogue.json'))) add(g.file, g.headerLine, Math.max(g.headerLine, ...Object.values(g.lines)), 'catalogue');

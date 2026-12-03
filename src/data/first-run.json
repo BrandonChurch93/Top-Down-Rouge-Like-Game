@@ -4535,6 +4535,1149 @@
         "number": 11
       }
     ],
+    "cardsOfBehaviour": {
+      "Heavy Shieldbearer": [
+        {
+          "fields": {
+            "Changes": {
+              "measures": [
+                {
+                  "unit": "degree",
+                  "value": 120
+                }
+              ],
+              "raw": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`; tell/strike angle unchanged. Braced Shove and Giant Shield Shove use their own cards.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "3 / 3 / 3; elite 4 / 4 / 3. Shield or shell tip is the far art anchor, not a second invisible hit.",
+              "settings": []
+            },
+            "Mark when an elite, a giant, a boss or a lord uses this move": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.85
+                }
+              ],
+              "raw": "Cone, 0.85 s. A pale fan seam pushes out from the shield face to the rim (LR467 (5); LR473).",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.55
+                }
+              ],
+              "raw": "0.55 s, guard down and class-table push. R1 shield hangs outward, R2 leans on it briefly with the back exposed, R3 draws it to the ribs. Player damage is not multiplied; the window is worth using because guard is gone.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Ride around the broad shoulder and hit its uncovered side. If heading straight in, turn away when it rocks back behind the angled shield, before the shove lands (LR467 (8)).",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.14
+                },
+                {
+                  "unit": "L",
+                  "value": 0.9
+                },
+                {
+                  "unit": "degree",
+                  "value": 70
+                }
+              ],
+              "raw": "0.14 s, 0.90 L Cone at 70 degrees, Hit. S1 stamps forward within its stance, without moving the feet anchor. S2 punches the whole shield face out, cloth trailing; S3's shoulders are fully over the front knee. Elite S4 shows the lower corner drop past centre. No forced rider movement.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.85
+                }
+              ],
+              "raw": "No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.85 s. Sound: plate rasp, low grunt.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1
+                },
+                {
+                  "unit": "s",
+                  "value": 3.1
+                }
+              ],
+              "raw": "Rider in front within 1.00 L and facing within the planned Cone. `cooldown_s` 3.10 s; one active, with a second allowed from LA6 onward only on a different rider approach angle.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "W1 heels wide, shield drops enough to see the eyes or visor. W2 angles the upper edge forward and rocks onto the back heel. W3 holds the chin low behind the shield, weapon arm hanging. Elite W4 braces the elbow under the shield and shows a bright scuff on the lower rim.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Shield Shove, Heavy Shieldbearer",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Heavy Shieldbearer"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No additional tier variant. An inherited giant uses Giant Shield Shove instead.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "4 / 4 / 3, reinforce the lower rim silhouette.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.72
+                }
+              ],
+              "raw": "0.72 s unguarded, class-table push, no extra damage. Shield hangs, back shows, shield returns to ribs over R1 to R3.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Cut around its wide shoulder, then strike during the visible dropped shield.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.14
+                },
+                {
+                  "unit": "L",
+                  "value": 1.25
+                },
+                {
+                  "unit": "degree",
+                  "value": 90
+                }
+              ],
+              "raw": "0.14 s, 1.25 L reach and 90-degree stationary Cone, Hit once. Stamp in place, punch the shield forward, lean through, lower corner on S4. No knock on the rider or unmarked lunge.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 1
+                },
+                {
+                  "unit": "degree",
+                  "value": 90
+                }
+              ],
+              "raw": "1.00 s Cone with the full 90-degree fan shown from onset and a pale seam pushing to the outer edge. Sound: deeper version of the plate rasp and low grunt.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.3
+                },
+                {
+                  "unit": "s",
+                  "value": 3.1
+                }
+              ],
+              "raw": "Clear feet, rider in front within 1.30 L and the planned fan. Same cap as Shield Shove; 3.10 s cooldown after recovery.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Shield Shove's wide heels, angled edge and braced chin, then W4 elbow wedges beneath it and the rim glints.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Braced Shove, elite Heavy Shieldbearer",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Heavy Shieldbearer"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No elite extension. Carry its regular's applicable land rule. Bulwark Slam is separately authored in the boss plan.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [
+                {
+                  "unit": "x",
+                  "value": 2.5
+                }
+              ],
+              "raw": "3 / 3 / 3, repainted at 2.5x.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.7
+                }
+              ],
+              "raw": "0.70 s. R1 hangs the shield, R2 briefly exposes the back, R3 collects it. Guard off; no push or root, and damage is not multiplied.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Turn around the near edge of the broad fan and punish the exposed side after it commits.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.16
+                },
+                {
+                  "unit": "L",
+                  "value": 2.25
+                },
+                {
+                  "unit": "degree",
+                  "value": 70
+                }
+              ],
+              "raw": "0.16 s, 2.25 L long, 70-degree stationary Cone at the body's feet, Hit once. Stamp, punch and lean without moving outside the pivot or shoving the rider.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.9
+                }
+              ],
+              "raw": "0.90 s Cone, fixed fan with a pale seam advancing from giant shield to rim. Sound: heavy plate or bark rasp and low grunt.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.5
+                }
+              ],
+              "raw": "Only on a rostered Giant Heavy. One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3, rider within 2.50 L in front and a safe route. Boss loop sets rest, not a regular cooldown.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Shield Shove W1 to W3 at giant size. Ground both heels, tip the shield or bark face, lower the chin.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Giant Shield Shove, inherited giant Heavy Shieldbearer move",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Heavy Shieldbearer"
+          ]
+        }
+      ],
+      "Pack Flanker": [
+        {
+          "fields": {
+            "Changes": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.52
+                }
+              ],
+              "raw": "Tougher tier Light to Medium, lead time 0.52 s with the same cap. Crossing Pair and Giant Cut-in use their own cards.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "3 / 3 / 3; elite 4 / 4 / 3. Keep the pose near ground level with a short streak behind, not a midair shadow.",
+              "settings": []
+            },
+            "Mark when an elite, a giant, a boss or a lord uses this move": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.72
+                }
+              ],
+              "raw": "Charge lane FX6-2, 0.72 s; two chevrons slide down the line and stop at the far rim (LR467 (5); LR473).",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.45
+                }
+              ],
+              "raw": "0.45 s, full knockback. R1 front feet skid apart, R2 haunches swing back under, R3 head turns toward its next goal. No extra damage.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Turn when it crouches, across the line its head points along, then use the skid to ride away or counterattack (LR467 (8)). A long straight ride is easier for the pack to cut off.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.26
+                },
+                {
+                  "unit": "L",
+                  "value": 1.5
+                },
+                {
+                  "unit": "L",
+                  "value": 0.52
+                },
+                {
+                  "unit": "L",
+                  "value": 0.52
+                }
+              ],
+              "raw": "0.26 s, 1.50 L long by 0.52 L wide, Hit. S1 drives off the rear limbs; S2 spreads forelimbs and stretches the torso; S3 tucks into its landing. Elite S4 folds its tail or trailing coat into the landing. Move the front of a 0.52 L deep hurtbox along the lane, using the full width and clipping its feet-side edge at the locked origin. A solid obstacle ends travel and starts Recovery, without a second impact.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.72
+                }
+              ],
+              "raw": "No ground mark for a regular (LR467 (1); LR467 (4)). The wind-up is the warning, 0.72 s. Sound: claws rasp, clipped bark.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.6
+                },
+                {
+                  "unit": "s",
+                  "value": 2.6
+                }
+              ],
+              "raw": "From 0.70 to 1.60 L, after approaching the assigned half of the rider's facing line. If a wall blocks that half, keep chasing without a tell until the lane opens. Lock toward the predicted intercept, clipped to the lane length, when the tell starts (LR467 (2)). If the intercept would cross a blocked surface, wait and use the next sampled location. `cooldown_s` 2.60 s; two active Cut-ins, one if this is the first lesson beat.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "W1 forelegs plant and head turns into the lane. W2 hips drop and hind limbs gather. W3 holds the body low, muzzle flat and shoulders coiled; hound wings hang back. Elite W4 bares the teeth with the tail pulled straight. Humanoids ground a hand or short blade and coil the rear leg instead.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Cut-in, Pack Flanker",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Pack Flanker"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No tougher or giant conversion of the pair. Each cut keeps its own listed tell and recovery.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "4 / 4 / 3 per cut, reused on the new bearing.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.45
+                }
+              ],
+              "raw": "0.45 s after each cut, skid, tuck and turn as Cut-in. Class-table push only; no extra incoming damage. The second tell cannot start before the first recovery finishes.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Ride across each lane, then keep changing angle instead of holding a static line after the first skid.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.5
+                },
+                {
+                  "unit": "s",
+                  "value": 0.26
+                },
+                {
+                  "unit": "L",
+                  "value": 0.52
+                }
+              ],
+              "raw": "Each cut advances 1.50 L over 0.26 s with a 0.52 L wide and deep leading body, Hit once per cut. Use S1 drive, S2 long, S3 land, S4 settle; stop at walls as in Cut-in.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.85
+                }
+              ],
+              "raw": "Two 0.85 s Charge lanes, FX6-2 chevrons, claws rasp and clipped bark each time. The first uses the predicted intercept. The second starts at the landed feet and aims at the rider's position when the new tell starts.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.6
+                },
+                {
+                  "unit": "s",
+                  "value": 2.6
+                }
+              ],
+              "raw": "Cut-in's 0.70 to 1.60 L range, assigned half and cap. One place for both cuts, 2.60 s cooldown after the last recovery. At the first landing position recheck range, terrain and safe route; skip the follow-up if any fail.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Cut-in W1 plant, W2 gather, W3 coil, W4 teeth and tightened tail on each new bearing; no travel in the wind-up.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Crossing Pair, elite Pack Flanker",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Pack Flanker"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No elite follow-up. If this body carries a land rule, apply it to this attack as on its regular (LR74), including Fae Glamour for the Giant Gloam Hound (LR55). Pounce Chain is a separate shared Giant card in `ENEMIES-bosses.md`.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [
+                {
+                  "unit": "x",
+                  "value": 2.5
+                }
+              ],
+              "raw": "3 / 3 / 3, repainted at 2.5x.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.6
+                }
+              ],
+              "raw": "0.60 s in three landed Cut-in silhouettes. No push, root or damage bonus; additional rest is as listed in the giant loop.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Cross the short edge rather than ride straight away, then attack toward the skidding flank.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.25
+                },
+                {
+                  "unit": "L",
+                  "value": 1.3
+                },
+                {
+                  "unit": "s",
+                  "value": 0.3
+                },
+                {
+                  "unit": "L",
+                  "value": 1.3
+                }
+              ],
+              "raw": "2.25 L long by 1.30 L wide, straight for 0.30 s. Leading body 1.30 L deep, clipped inside lane, Hit once on overlap during travel. S1 drives at launch, S2 extends in travel, S3 lands at the endpoint or earlier blocked stop. Stop on solid terrain; no separate endpoint hit.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.9
+                }
+              ],
+              "raw": "0.90 s Charge lane, FX6-2 chevrons. Low rasp and one short bark or hound snarl.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.4
+                }
+              ],
+              "raw": "One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3. Try from 1.05 to 2.40 L on a clear flank with a safe route; aim at the capped predicted intercept as Cut-in. Boss loop sets rest, not a regular cooldown.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Cut-in W1 to W3 at giant size. Long front plant, haunches gather, shoulders lock visibly along the lane.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Giant Cut-in, inherited giant Pack Flanker move",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Pack Flanker"
+          ]
+        }
+      ],
+      "Swarmer": [
+        {
+          "fields": {
+            "Changes": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 1.85
+                }
+              ],
+              "raw": "Tougher tier Fodder to Light, with a 1.85 s recovery-to-next-tell cooldown, geometry unchanged. Raking Pair and Giant Hook use their own cards.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "3 / 3 / 3; elite 4 / 4 / 3. Leave empty space around the cutting limb, so the pose reads above the feet.",
+              "settings": []
+            },
+            "Mark when an elite, a giant, a boss or a lord uses this move": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.7
+                }
+              ],
+              "raw": "Cone, 0.70 s; a bright inner crescent drags from the weapon side to the far edge (LR467 (5); LR473).",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.32
+                }
+              ],
+              "raw": "0.32 s. R1 hunched and overbalanced, R2 brings the limb under the ribs, R3 resets the lead foot. Ordinary knockback and no extra damage.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Move away from its front when it halts and loads the swing, or ride past the flank before it lands (LR467 (8)). In a crowd, clear a riding lane rather than entering a second body.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.1
+                },
+                {
+                  "unit": "L",
+                  "value": 0.75
+                },
+                {
+                  "unit": "degree",
+                  "value": 55
+                }
+              ],
+              "raw": "0.10 s, 0.75 L reach, 55-degree full Cone, Graze. S1 snaps weapon or claws across the front, heel planted; S2 draws through the centre; S3 crosses beyond the near shoulder. Elite S4 extends the cape or arm before it falls. Feet do not lunge. One thin crescent at the edge follows the swing; it does not hit beyond the Cone.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.7
+                }
+              ],
+              "raw": "No ground mark for a regular (LR467 (1)). The wind-up is the warning, 0.70 s. Sound: short breath, metal rasp.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 0.85
+                },
+                {
+                  "unit": "s",
+                  "value": 2.1
+                }
+              ],
+              "raw": "At most 0.85 L and facing the rider with clear footing. `cooldown_s` 2.10 s. At most two Swarmer Hooks in progress; at most three from LA6 onward, subject to `WarningBudget`.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "W1 halts lead foot and lowers the shoulders. W2 twists away from the cone the swing will cross and tucks the shield or off arm. W3 holds jaw, arm and back loaded like a drawn bow. Elite W4 shows the knuckles or axe head glint as the off foot digs in.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Hook, Swarmer",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Swarmer"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No further tier conversion or widened land variant. Keep each tell at its listed duration and above the elite floor.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "4 / 4 / 3 per cut; reuse Hook's elite pose sequence with the new locked facing.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.32
+                }
+              ],
+              "raw": "0.32 s after each cut, Hook's three return poses with normal elite push and no damage bonus. Resolve the second-tell check after the first recovery.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Leave the first fan and keep taking space instead of turning back into the second.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 0.75
+                },
+                {
+                  "unit": "degree",
+                  "value": 55
+                },
+                {
+                  "unit": "s",
+                  "value": 0.1
+                }
+              ],
+              "raw": "Each cut is a stationary 0.75 L, 55-degree Cone for 0.10 s, Graze once. Snap through Hook's S1 to S4, then switch to the next recovery, not a continuous double hit.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.76
+                },
+                {
+                  "unit": "degree",
+                  "value": 35
+                }
+              ],
+              "raw": "Two fresh 0.76 s Cones, same Hook crescent and breath/rasp each time. Turn the second fan 35 degrees from the first bearing toward the side on which the first swing finished; never track after lock.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 0.85
+                },
+                {
+                  "unit": "s",
+                  "value": 2.1
+                },
+                {
+                  "unit": "L",
+                  "value": 0.85
+                }
+              ],
+              "raw": "Hook's front-facing range at most 0.85 L, clear feet and same cap. One reserved place for both cuts, 2.10 s cooldown after the last recovery. Start the second only if within 0.85 L again and the new fan passes the safe-route check.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Hook's halt, twist and jaw load, then W4 knuckle/edge glint. The second pose sequence recoils into the load from the side where the first finished.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Raking Pair, elite Swarmer",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Swarmer"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "Geometry and damage stay fixed across its land skins. Carry its regular's applicable land rule. Warcry Rally is a shared Giant move in the boss plan, not a signature.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [
+                {
+                  "unit": "x",
+                  "value": 2.5
+                }
+              ],
+              "raw": "3 / 3 / 3, repaint the regular pose set at 2.5x rather than scaling the pixels.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.5
+                }
+              ],
+              "raw": "0.50 s for Hook's three reset silhouettes. Giant cannot be pushed or rooted; no added damage multiplier here. Follow with the boss-loop rest or opening as listed there.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Leave the marked fan by its nearest side; stay close on the unmarked flank if there is room.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.1
+                },
+                {
+                  "unit": "L",
+                  "value": 1.9
+                },
+                {
+                  "unit": "degree",
+                  "value": 55
+                }
+              ],
+              "raw": "0.10 s in a stationary 1.90 L, 55-degree Cone, Hit once. S1 snaps the limb across the fan at damage onset, S2 follows through past the far shoulder, S3 overshoots then starts to settle. No lunge or second impact.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.9
+                }
+              ],
+              "raw": "0.90 s Cone; crescent sweeps outward, short breath and deep cleaver rasp or matching skin sound.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.13
+                }
+              ],
+              "raw": "One of two inherited slots per giant loop in `ENEMIES-bosses.md` §3. Try if rider is within 2.13 L in front, feet clear and route safe; otherwise continue regular giant approach. Boss loop sets the rest; no regular cooldown.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "Hook W1 to W3 at giant size, shoulder lowering visibly and off arm braced. Feet and fan stay fixed.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Giant Hook, inherited giant Swarmer move",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Swarmer"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "Tougher flock uses the stage's tougher recolour but same strike. No elite or giant crow sweep.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "5 / 3 / 3 flock key poses, not a separate cycle per bird; mirror the flock as one shape with independently eased wings.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.4
+                }
+              ],
+              "raw": "0.40 s after crossing, harmless and outside the screen. R1 flock opens, R2 banks up, R3 disperses. No vulnerability change; no knockback during crossing, ordinary push if hit before launch.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Cross the nearest side edge of the lane before it reaches the rider, not the far end. Never pair the sweep with another formation requiring a crossing in the opposite direction.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.4
+                },
+                {
+                  "unit": "L",
+                  "value": 8
+                },
+                {
+                  "unit": "s",
+                  "value": 1.15
+                },
+                {
+                  "unit": "L",
+                  "value": 0.45
+                }
+              ],
+              "raw": "1.40 L wide, straight from entry edge to the opposite camera boundary sampled at lock. `crow_sweep_travel_rate` is 8.00 L per 1.15 s regardless of viewport; crossing time is the locked distance divided by that speed. Front band depth 0.45 L; it slides inside the printed lane and deals Graze. S1 wingbeats burst out; S2 flat wing silhouette stretched along travel; S3 upsweep; loop S1 to S3 across the crossing at `crow_sweep_pose_rate_per_s` 11 painted frames/s.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [],
+              "raw": "Stampede lane for `ev_stampede_warn_s` in `BALANCE.md`; moving chevrons cover the crossing, with an edge marker showing a silhouette and entry direction throughout. Sound: layered caws rising from that edge.",
+              "settings": [
+                "ev_stampede_warn_s"
+              ]
+            },
+            "When": {
+              "measures": [],
+              "raw": "In Borderland Keep once the event is unlocked, when its wave calls for a sweep and a safe crossing is available. One sweep per wave block (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the middle of a crowd. No Hook, no independent crow contacts.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [],
+              "raw": "W1 birds separate at the edge, wings up. W2 tightens into staggered ranks as wings sheet outward. W3 lowers the lead heads, W4 settles rank wings into swept-down shapes, W5 braces with feather and wing-tip motion until release.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-behaviours.md",
+          "heading": "Crow Sweep, Carrion Crow-Swarm event only",
+          "section": [
+            "Dusk Knight: enemy movement, attacks and progression",
+            "The twelve behaviours and their attack cards",
+            "Swarmer"
+          ]
+        }
+      ]
+    },
+    "cardsOfBody": {
+      "Ironclad Captain": [
+        {
+          "fields": {
+            "Changes": {
+              "measures": [],
+              "raw": "No second veteran behaviour on this card; any Level 6 numeric scaling (rally target count, duration or cooldown) is owned by `BALANCE.md` per LR54, and links still snap immediately when he enters Heavy Cleave Recovery.",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "4 / 4 / 3, plus reusable broken bone-gold aura ring and ally pennant overlay.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.45
+                },
+                {
+                  "unit": "x",
+                  "value": 0.25
+                }
+              ],
+              "raw": "0.45 s, frontal `GuardArc` remains active, 0.25x guarded push per `BALANCE-build.md` (LR67). R1 falchion drops to hip, R2 shield tilts slightly forward, R3 shoulders breathe and resume Walk toward rider.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [],
+              "raw": "Never dodge the bone-gold circle as damage. Bait Heavy Cleave to force his shield open, or flank past his kite shield to kill him and instantly snap all 6 rally links.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.2
+                },
+                {
+                  "unit": "L",
+                  "value": 3
+                },
+                {
+                  "unit": "x",
+                  "value": 0.5
+                },
+                {
+                  "unit": "x",
+                  "value": 0.5
+                },
+                {
+                  "unit": "s",
+                  "value": 4
+                }
+              ],
+              "raw": "0.20 s, zero direct damage. S1 slams falchion flat onto kite shield with a bright bone-gold pulse (never crimson); S2 bone-gold links snap to up to 6 targets inside 3.00 L; S3 linked regulars rise taller with a ragged bone-gold pennant above their shoulders; S4 Captain settles shield back into guard. Effect by named settings: `rally_speed_classes_up` (1 speed class up), `rally_strike_class` (next Graze strike becomes Hit; contact unchanged), and `CaptainBraceKnockback` (0.50x push cap on linked regulars while linked, taking the smaller of 0.50x and `BALANCE-build.md`'s table per LR67). Duration: `CaptainRallyDuration` 4.00 s. Ends early immediately if Captain dies or enters Heavy Cleave Recovery (dropping shield snaps every link).",
+              "settings": [
+                "rally_speed_classes_up",
+                "rally_strike_class"
+              ]
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 3
+                },
+                {
+                  "unit": "s",
+                  "value": 0.9
+                }
+              ],
+              "raw": "No red danger mark. Broken warm bone-gold circle, radius 3.00 L, expands with notched shield-rim ticks under all danger marks for 0.90 s. Sound: rhythmic iron flat-blade rap against kite shield (two sharp knocks), deep sergeant's bark.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 3
+                },
+                {
+                  "unit": "s",
+                  "value": 6
+                }
+              ],
+              "raw": "At least one eligible unlinked walking regular is inside 3.00 L. `Cooldown` 6.00 s after Recovery. Counts against active support casts (`WarningBudget`); does not start if Heavy Cleave is in progress. Selects up to `CaptainRallyTargets` 6 nearest walking regulars (ties by arrival; excludes bosses, lords, elites, Banners, Sappers, Plunderers, Fliers, Burrowers underground, children).",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 3
+                }
+              ],
+              "raw": "W1 plants wide iron greaves and anchors kite shield vertical. W2 draws curved falchion flat across chest. W3 lifts visor chin and strikes shield boss once as broken bone-gold aura ring locks at 3.00 L. W4 holds shield braced high while cloak ripples outward. Separate layers: shield arm, falchion arm, plumed helm, crimson cloak.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-elites.md",
+          "heading": "Shield-Wall Rally, Ironclad Captain",
+          "section": [
+            "Dusk Knight: attack cards for the 16 named elites",
+            "Land 1: Borderland Keep (LA1)",
+            "1. Ironclad Captain (LA1 Named Elite 1)"
+          ]
+        },
+        {
+          "fields": {
+            "Changes": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 1.9
+                },
+                {
+                  "unit": "s",
+                  "value": 0.8
+                },
+                {
+                  "unit": "L",
+                  "value": 1.9
+                },
+                {
+                  "unit": "degree",
+                  "value": 70
+                },
+                {
+                  "unit": "s",
+                  "value": 0.14
+                },
+                {
+                  "unit": "s",
+                  "value": 0.9
+                }
+              ],
+              "raw": "Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and a safe route holds, Captain skips straight to a fresh 0.80 s tell (4 Wind-up keys pulling blade back from low left), then sweeps a narrower 1.90 L, 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery (3 keys).",
+              "settings": []
+            },
+            "Frames to draw": {
+              "measures": [],
+              "raw": "4 / 4 / 3; paint falchion arm, shield arm, cloak and plume on separate eased layers.",
+              "settings": []
+            },
+            "Recovery": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.78
+                },
+                {
+                  "unit": "x",
+                  "value": 0.5
+                }
+              ],
+              "raw": "0.78 s, frontal `GuardArc` drops completely, active Shield-Wall Rally links snap immediately, elite recovery push (0.50x per `BALANCE-build.md`) applies. R1 blade drags low with kite shield swung open and flank exposed, R2 torso leans heavy over front knee breathing hard, R3 hoists falchion and pulls kite shield back across chest.",
+              "settings": []
+            },
+            "Rider answer": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.5
+                }
+              ],
+              "raw": "Ride past his shield flank or back outside 2.50 L as the crescent sweeps, then unload into his exposed unguarded side while his blade drags low.",
+              "settings": []
+            },
+            "Strike": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.16
+                },
+                {
+                  "unit": "L",
+                  "value": 2.5
+                },
+                {
+                  "unit": "degree",
+                  "value": 110
+                }
+              ],
+              "raw": "0.16 s, fixed 2.50 L, 110-degree Cone, Heavy damage once. S1 drives falchion horizontally across front on exact impact frame; S2 blade arcs full width with a thin crimson edge trail clipped to the Cone; S3 blade buries low past left knee, pulling shield wide open; S4 cloak snaps forward in overshoot. Feet stay planted; no forced rider push.",
+              "settings": []
+            },
+            "Tell": {
+              "measures": [
+                {
+                  "unit": "s",
+                  "value": 0.95
+                },
+                {
+                  "unit": "s",
+                  "value": 0.8
+                },
+                {
+                  "unit": "L",
+                  "value": 2.5
+                },
+                {
+                  "unit": "degree",
+                  "value": 110
+                }
+              ],
+              "raw": "Cone, 0.95 s (`HeavyTellFloor` 0.80 s respected), 2.50 L radius, 110-degree full angle; bright crescent sweeps outward from right falchion side to far left edge. Sound: heavy steel rasp rising, guttural heave.",
+              "settings": []
+            },
+            "When": {
+              "measures": [
+                {
+                  "unit": "L",
+                  "value": 2.3
+                },
+                {
+                  "unit": "s",
+                  "value": 3.4
+                }
+              ],
+              "raw": "Rider in front within 2.30 L with clear footing and safe route. `Cooldown` 3.40 s after Recovery. Reserves one elite warning place; frontal `GuardArc` stays active through Wind-up.",
+              "settings": []
+            },
+            "Wind-up": {
+              "measures": [
+                {
+                  "unit": "%",
+                  "value": 80
+                }
+              ],
+              "raw": "W1 plants left boot forward and locks kite shield edge along left flank. W2 pulls falchion arm back behind plumed helm. W3 twists torso back with blade edge gleaming above shoulder. W4 digs rear heel in as crimson crescent reaches 80% sweep; plume and cloak billow.",
+              "settings": []
+            }
+          },
+          "file": "game-plan/ENEMIES-elites.md",
+          "heading": "Heavy Cleave, Ironclad Captain",
+          "section": [
+            "Dusk Knight: attack cards for the 16 named elites",
+            "Land 1: Borderland Keep (LA1)",
+            "1. Ironclad Captain (LA1 Named Elite 1)"
+          ]
+        }
+      ]
+    },
     "land": {
       "code": "LA1",
       "name": "Borderland Keep",

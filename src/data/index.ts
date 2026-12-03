@@ -10,6 +10,7 @@ import levelsJson from './levels.json';
 import catalogueJson from './catalogue.json';
 import weaponsJson from './weapons.json';
 import bossCardsJson from './boss-cards.json';
+import enemyCardsJson from './enemy-cards.json';
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =
@@ -3471,6 +3472,13 @@ export interface LandLevels { number: number; name: string; code?: string; bosse
 export const levels = (levelsJson as unknown as { lands: LandLevels[] }).lands;
 /** The boss and giant cards of every land, by the land's code. */
 export const bossCards = bossCardsJson as unknown as Record<string, BossCard[]>;
+
+export interface CardField { raw: string; measures: { value: number; unit: string }[]; settings: SettingName[] }
+export interface EnemyCard { file: string; heading: string; section: string[]; fields: Record<string, CardField> }
+/** The cards of the enemies, the elites and the lords: one field per labelled bullet, in the plan's own words. */
+export const enemyCards = (enemyCardsJson as unknown as { cards: EnemyCard[] }).cards;
+/** The cards of a behaviour (a body of the rosters names its behaviour): indexes into enemyCards. */
+export const enemyCardsByBehaviour = (enemyCardsJson as unknown as { byBehaviour: Record<string, number[]> }).byBehaviour;
 
 export interface CatalogueGroup { idColumn: string; header: string[]; order: string[]; items: Record<string, Record<string, PlanCell>> }
 /** The catalogue by ID: every table of the catalogue file whose first column is an ID, by its heading. */

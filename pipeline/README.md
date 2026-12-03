@@ -25,6 +25,7 @@ Other flags of `data.mjs`: `--out <folder>`, `--overrides <file>`, `--root <fold
 | `sound.json` | The sound events and the list of music. |
 | `first-run.json` | The needs of the first playable run: the settings named under each plan heading, its tables cell by cell, the level's bodies and fights. |
 | `rosters.json`, `levels.json`, `boss-cards.json`, `weapons.json`, `catalogue.json` | The bodies of every land; which boss stands on which level and when, with its card, and the lord; the cards; each weapon and fusion with its section; the catalogue by ID. |
+| `enemy-cards.json` | The cards of the enemies, the elites and the lords: one field per bullet `- **Label**: text`, the plan's own text, with the measures (number and unit) and the settings it names; and the cards of each behaviour. |
 | `plan-tables/*.json` | Every table of the plan's catalogue files as the plan's cells, not interpreted. |
 | `ui/*.json` | The composed screen lists, rules, styles, icons and the interface kit's list, carried as they stand. |
 | `provenance/*.json` | Key to plan file and line for every file above, the not parsed list, the setting tables read. Not imported by `index.ts`. |

@@ -12,6 +12,7 @@ import { readPlanTables } from './tables.mjs';
 import { readFirstRun } from './firstrun.mjs';
 import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
+import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp } from './util.mjs';
 
@@ -107,6 +108,28 @@ export function buildData(root, opt = {}) {
   for (const n of levels.notParsed) notParsed.push(n);
   const catalogue = readCatalogue(firstRun.byPath, planDir, settings);
   for (const n of catalogue.notParsed) notParsed.push(n);
+  // The cards of the enemies, the elites and the lords (bullets with a label), and for the first run's bodies
+  // the cards of their behaviours and, for a named elite, the cards under its own heading of the elites file.
+  const enemyCards = readEnemyCards(firstRun.byPath, planDir, ['ENEMIES-behaviours.md', 'ENEMIES-elites.md', 'ENEMIES-lords.md'], settings, firstRun.rosterLands);
+  for (const n of enemyCards.notParsed) notParsed.push(n);
+  {
+    const le = firstRun.values.levelEnemies, lp = firstRun.provenance.levelEnemies;
+    const all = enemyCards.values.cards, elitesFile = `${planDir}/ENEMIES-elites.md`;
+    le.cardsOfBehaviour = {}; le.cardsOfBody = {};
+    let joined = 0;
+    le.bodies.forEach((b, i) => {
+      const raw = b.fields.Behaviour?.raw;
+      for (const beh of behavioursOf(raw)) {
+        const list = enemyCards.values.byBehaviour[beh];
+        if (!list) { notParsed.push({ what: 'first run', name: `${b.name}: cards of the behaviour "${beh}"`, file: lp.land.file, line: lp.bodies[i].fields, raw, why: `no third-level heading "${beh}" of ${enemyCards.values.byBehaviourFile} holds cards` }); continue; }
+        le.cardsOfBehaviour[beh] = list.map((n) => all[n]);
+        joined += list.length;
+      }
+      const own = all.filter((c) => c.file === elitesFile && c.section.some((x) => x.replace(/^\d+\. /, '').startsWith(`${b.name} (`)));
+      if (own.length) { le.cardsOfBody[b.name] = own; joined += own.length; }
+    });
+    firstRun.counts.enemyCards = joined;
+  }
 
   // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
   const ui = {};
@@ -158,6 +181,8 @@ export function buildData(root, opt = {}) {
   put('provenance/catalogue.json', catalogue.provenance);
   put('weapons.json', catalogue.weapons.values);
   put('provenance/weapons.json', catalogue.weapons.provenance);
+  put('enemy-cards.json', enemyCards.values);
+  put('provenance/enemy-cards.json', enemyCards.provenance);
   put('levels.json', levels.values);
   put('provenance/levels.json', levels.provenance);
   put('boss-cards.json', levels.cards.values);
@@ -197,6 +222,7 @@ export function buildData(root, opt = {}) {
     firstRun: firstRun.counts,
     levels: levels.counts,
     catalogue: catalogue.counts,
+    enemyCards: enemyCards.counts,
     uiFiles: Object.keys(ui).length,
   };
 
