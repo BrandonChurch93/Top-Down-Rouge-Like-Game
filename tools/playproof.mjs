@@ -568,8 +568,12 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     const near = (e, t) => t !== undefined && Math.abs(t.x - e.x) <= STEER_NEAR && Math.abs(t.y - e.y) <= STEER_NEAR;
     steers = { asked: asked.length, asGiven: asked.filter((e) => near(e, took.get(e.step)) || near(e, took.get(e.step + 1))).length };
   }
+  // The view the run carries (work/CAMERA.md): the start's, and the inputs of type view the page recorded. The
+  // proof writes neither: both go to the headless replay as the page recorded them.
+  const viewInputs = file.inputs.filter((i) => i.type === 'view');
+  const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length };
   return {
-    route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash,
+    route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view,
     picked, collected, steers, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
@@ -896,7 +900,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
