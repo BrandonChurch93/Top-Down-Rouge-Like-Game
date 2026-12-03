@@ -8,7 +8,8 @@
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import type { EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
@@ -22,6 +23,8 @@ import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath 
 import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
+import { hookSwing } from './swing';
+import type { HookLook, SwingFacts } from './swing';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -281,6 +284,30 @@ export function statusFacts(): StatusFacts {
 /** The painter of one of the three marks of a body (the scene's kind `status`, kit/REQUESTS.md R62). */
 export function statusPainter(look: StatusLook, book: FrameBook): WorldPainter {
   return statusMark(look, book, statusFacts());
+}
+
+/** The card whose strike `hookSwing` draws: the heading the rules write in a body's act (src/data/views.ts, EnemyAttackCard). */
+export const HOOK_CARD: EnemyAttackCard = 'Hook, Swarmer';
+/** Half a turn in degrees: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
+
+/**
+ * The numbers of the data a regular's swing needs (swing.ts): the Hook's reach and its cone by the card's
+ * own measures (game-plan/ENEMIES-behaviours.md l.84: "0.75 L reach, 55-degree full Cone"; `reach_L` and
+ * `cone_deg` of the view enemyAttacks, read by name), the arc and the radius the Greatsword's piece was bent
+ * for, and the share a body the rider cannot hit now is drawn at.
+ */
+export function swingFacts(): SwingFacts {
+  const hook = { reachL: enemyAttackNumber(HOOK_CARD, 'reach_L'), halfAngle: (enemyAttackNumber(HOOK_CARD, 'cone_deg') * Math.PI) / HALF_TURN_DEG / 2 };
+  return { card: (heading) => (heading === HOOK_CARD ? hook : null), pieceArcDeg: wingArcDeg(), pieceRadiusL: swingPaintedForL(), untargetableShare: statusFacts().untargetableShare };
+}
+/**
+ * The painter of a regular's Hook over a frame book (kit/REQUESTS.md R72). `installEffects()` does not name
+ * it: the scene lists no `swing` yet, and nothing of it lands before the lead has ruled on its sheet. The dev
+ * page lays it after the body's own painter, with the facts the seam will carry.
+ */
+export function hookSwingPainter(book: FrameBook, look?: HookLook): WorldPainter {
+  return look ? hookSwing(book, swingFacts(), look) : hookSwing(book, swingFacts());
 }
 
 /** The painter of the scene's `trace`: nothing (see `installEffects`). */
