@@ -95,6 +95,8 @@ export interface LevelFacts {
   /** How many fights the level has, and whether its last is a lord. */
   fights: number;
   lord: boolean;
+  /** Whether the level's first fight, when it has more than one, is a giant (a role that begins with Giant). */
+  giantMiddle: boolean;
 }
 
 /** The count words the plan writes in "two-boss level". Words of English, not numbers of the game. */
@@ -165,7 +167,13 @@ export interface TargetRow {
 }
 
 export const BALANCE_FILE = 'game-plan/BALANCE.md';
+/** The plan's own model output. */
 export const MODEL_OUTPUT_FILE = 'game-plan/model/balance_model_output.txt';
+/**
+ * The corrected copy's output: the model's reading for the riders (kit/addenda/004-the-model-corrected.md,
+ * rule 1). Its layout is the plan's line for line up to `Settings used:`, so one reader reads both.
+ */
+export const CORRECTED_OUTPUT_FILE = 'research/round8/model/balance_model_corrected_output.txt';
 export const MODEL_FILE = 'game-plan/model/balance_model.py';
 
 /** The targets table of BALANCE.md, section 1, read for a level. */

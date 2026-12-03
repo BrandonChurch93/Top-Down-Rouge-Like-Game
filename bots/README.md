@@ -17,7 +17,7 @@ node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-w
 |---|---|
 | `stats.ts` | The median, the 95% interval of a rate (Wilson) and of a median (order statistics), the three words of LR93 |
 | `plan.ts` | The readers of the plan, each value with its line: the bands, the model's output, the levers of "Targets met or not", the model's card score, the recipes |
-| `manager.ts` | The manager's corrected readings of rulings O4 and O8, quoted with their date; not settings |
+| `manager.ts` | The manager's addendum 004 (the model corrected): its name and date, and the levers of a giant's time; not settings |
 | `policy.ts` | The rider: steering by a plain rule, the hand by the model's score, the chest, the skill draws on his own stream |
 | `riders.ts` | The three `RunStart`s |
 | `play.ts` | One run played to its end and measured from the state's own counts and the events |

@@ -13,6 +13,7 @@
 import { Stream } from '../src/core/rng';
 import { STEER_GRID } from '../src/sim/contract/index';
 import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Shape, SimData, State, Vec } from '../src/sim/contract/index';
+import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
@@ -33,7 +34,7 @@ export const OWN = {
   /** The look ahead as a multiple of safety_after_hit_s: he judges the place he would be in after it. */
   lookAheadOfSafety: 1,
   /** How strongly a goal pulls, against one body one length away. */
-  goalPull: 0.6,
+  goalPull: 1.5,
   /** The cost of a place inside a seen mark, against which no goal and no crowd weighs. */
   markCost: 1000,
   /** How many places along the way to the look-ahead place a mark is judged at. */
@@ -42,6 +43,12 @@ export const OWN = {
   leastGap: 0.05,
   /** A small liking for the heading he already holds, so that he does not shake between two equal ones. */
   keepHeading: 0.02,
+  /** How much he likes one body inside his first weapon's reach on the side he faces, against one body one length away. */
+  fightPull: 1,
+  /** How much he likes one gem, coin or pickup that the place would draw in, on the same scale. */
+  gatherPull: 3,
+  /** How many times a second he chooses a heading anew; between them he holds the one he chose. */
+  thinksPerS: 20,
 } as const;
 
 /** The lengths and times the rider reads from the data once. */
@@ -56,6 +63,8 @@ export interface Senses {
   contactTicks: number;
   shares: Record<AttackKind | 'lord', number>;
   rankCap: number;
+  /** The sideways share of steering past which the knight turns to face that side (facing_flip_deadzone). */
+  flip: number;
 }
 
 export function sensesOf(data: SimData): Senses {
@@ -67,6 +76,7 @@ export function sensesOf(data: SimData): Senses {
     contactTicks: Math.ceil(data.number('contact_damage_interval_s') * data.stepHz),
     shares: { contact: data.number('dodge_contact'), tell: data.number('dodge_tell'), boss: data.number('dodge_boss'), lord: data.number('dodge_lord') },
     rankCap: data.number('rank_cap'),
+    flip: data.number('facing_flip_deadzone'),
   };
 }
 
@@ -94,6 +104,8 @@ export interface Mind {
   tally: Record<AttackKind, AttackTally>;
   /** The steering last given, on the grid. */
   steer: Vec;
+  /** The reach in L of a weapon by rank (the plan's w_<weapon>_radius_L); an empty list for a weapon with no such row. */
+  strikeOf: (weapon: string) => readonly number[];
 }
 
 export interface MindOptions {
@@ -118,6 +130,24 @@ export function makeMind(options: MindOptions): Mind {
     bodies: new Map(),
     tally: { contact: { met: 0, reacted: 0 }, tell: { met: 0, reacted: 0 }, boss: { met: 0, reacted: 0 } },
     steer: { x: 0, y: 0 },
+    strikeOf: strikes(options.data),
+  };
+}
+
+/** The reach of each weapon by rank, read once from the data: the setting w_<weapon>_radius_L where the plan has one. */
+function strikes(data: SimData): (weapon: string) => readonly number[] {
+  const known = new Map<string, readonly number[]>();
+  return (weapon) => {
+    let list = known.get(weapon);
+    if (!list) {
+      try {
+        list = data.numbers(`w_${weapon}_radius_L` as SettingName);
+      } catch {
+        list = [];
+      }
+      known.set(weapon, list);
+    }
+    return list;
   };
 }
 
@@ -225,22 +255,20 @@ function gapTo(e: Enemy, px: number, py: number, senses: Senses): number {
 }
 
 /** How fast a body moves, in L a second, read from its last two places. */
-function speedOf(e: Enemy, senses: Senses): number {
-  return dist(e.pos.x, e.pos.y, e.prev.x, e.prev.y) * senses.hz;
-}
-
 interface Seen {
   /** The marks and shots he steers by, as the shapes they threaten. */
   shapes: Shape[];
-  /** The bodies he steers by, with where each will be after the look ahead. */
-  bodies: { x: number; y: number; r: number }[];
+  /** The bodies he steers by: where each is, and how far it moves in a second. */
+  bodies: { x: number; y: number; vx: number; vy: number; r: number }[];
+  /** Every body in sight that can be struck, where it will be after the look ahead: what he rides to fight. */
+  foes: { x: number; y: number; r: number }[];
 }
 
 /** Meet this tick's attacks: draw once for each new one, and gather what the rider steers by. */
 export function see(state: State, mind: Mind): Seen {
   const senses = mind.senses;
   const rider = state.rider.pos;
-  const speed = state.build.derived.mountSpeed;
+  const mine = { x: (rider.x - state.rider.prev.x) * senses.hz, y: (rider.y - state.rider.prev.y) * senses.hz };
   const tick = state.clock.tick;
   const shapes: Shape[] = [];
   const margin = senses.hurtR + senses.bodyR;
@@ -261,15 +289,27 @@ export function see(state: State, mind: Mind): Seen {
   for (const id of mind.marks.keys()) if (!live.has(id)) mind.marks.delete(id);
 
   const bodies: Seen['bodies'] = [];
+  const foes: Seen['foes'] = [];
   const sight = Math.min(state.view.w, state.view.h) / 2;
   const alive = new Set<number>();
   for (const e of state.enemies) {
-    if (e.gone || !e.contact) continue;
+    if (e.gone) continue;
     const gap = gapTo(e, rider.x, rider.y, senses);
     if (gap > sight) continue;
+    const ahead = { x: e.pos.x + (e.pos.x - e.prev.x) * senses.hz * senses.lookS, y: e.pos.y + (e.pos.y - e.prev.y) * senses.hz * senses.lookS, r: e.radius };
+    foes.push(ahead);
+    if (!e.contact) continue;
     alive.add(e.id);
-    // It would touch within the look ahead, each riding straight at the other.
-    const touching = gap < (speed + speedOf(e, senses)) * senses.lookS;
+    const vx = (e.pos.x - e.prev.x) * senses.hz;
+    const vy = (e.pos.y - e.prev.y) * senses.hz;
+    // It would touch within the look ahead, each holding the course it rides now: the nearest the two come.
+    const rx = e.pos.x - rider.x;
+    const ry = e.pos.y - rider.y;
+    const wx = vx - mine.x;
+    const wy = vy - mine.y;
+    const w2 = wx * wx + wy * wy;
+    const at = w2 > 0 ? Math.min(senses.lookS, Math.max(0, -(rx * wx + ry * wy) / w2)) : 0;
+    const touching = Math.hypot(rx + wx * at, ry + wy * at) < e.radius + senses.hurtR;
     let memory = mind.bodies.get(e.id);
     if (memory && !touching) {
       mind.bodies.delete(e.id);
@@ -280,16 +320,16 @@ export function see(state: State, mind: Mind): Seen {
       mind.bodies.set(e.id, memory);
     }
     if (memory && !memory.reacted) continue;
-    bodies.push({ x: e.pos.x + (e.pos.x - e.prev.x) * senses.hz * senses.lookS, y: e.pos.y + (e.pos.y - e.prev.y) * senses.hz * senses.lookS, r: e.radius });
+    bodies.push({ x: e.pos.x, y: e.pos.y, vx, vy, r: e.radius });
   }
   for (const id of mind.bodies.keys()) if (!alive.has(id)) mind.bodies.delete(id);
-  return { shapes, bodies };
+  return { shapes, bodies, foes };
 }
 
 // ---------------------------------------------------------------------------------------------------
 // Steering
 
-/** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss. Null: nowhere. */
+/** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
 export function goalOf(state: State, mind: Mind): Vec | null {
   const p = state.rider.pos;
   const nearest = <T extends { pos: Vec }>(things: readonly T[]): T | null => {
@@ -324,7 +364,10 @@ export function goalOf(state: State, mind: Mind): Vec | null {
     const on = away + Math.PI / 4;
     return { x: boss.pos.x + Math.cos(on) * stand, y: boss.pos.y + Math.sin(on) * stand };
   }
-  return null;
+  // Nothing to gather: he rides to the fight, at the nearest body in sight.
+  const near = Math.min(state.view.w, state.view.h) / 2;
+  const foe = nearest(state.enemies.filter((e) => !e.gone && dist(p.x, p.y, e.pos.x, e.pos.y) < near && reachable(e.pos)));
+  return foe ? foe.pos : null;
 }
 
 /**
@@ -342,9 +385,17 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
       if (d < margin) cost += (OWN.markCost * (1 + (margin - d))) / OWN.pathSamples;
     }
   }
+  // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest counts.
   for (const b of seen.bodies) {
-    const gap = Math.max(OWN.leastGap, dist(x, y, b.x, b.y) - b.r - senses.bodyR);
-    cost += 1 / (gap * gap);
+    let least = Infinity;
+    for (let i = 1; i <= OWN.pathSamples; i++) {
+      const t = i / OWN.pathSamples;
+      const s = t * senses.lookS;
+      const gap = dist(p.x + (x - p.x) * t, p.y + (y - p.y) * t, b.x + b.vx * s, b.y + b.vy * s) - b.r - senses.bodyR;
+      if (gap < least) least = gap;
+    }
+    least = Math.max(OWN.leastGap, least);
+    cost += 1 / (least * least);
   }
   const ring = state.boss?.ring;
   if (ring && ring.locked) {
@@ -362,12 +413,26 @@ export function steerOf(state: State, mind: Mind): Vec {
   const reach = state.build.derived.mountSpeed * senses.lookS;
   const goal = goalOf(state, mind);
   const goalD = goal ? dist(p.x, p.y, goal.x, goal.y) : 0;
+  // The reach of the weapon he started with, at its rank: he fights where bodies are inside it on the side he faces.
+  const first = state.build.weapons[0];
+  const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
+  // What lies loose near enough to matter to a place he can reach in the look ahead.
+  const draw = state.build.derived.pickupRadius;
+  const loose: Vec[] = [];
+  for (const list of [state.field.gems, state.field.coins, state.field.pickups] as { pos: Vec }[][]) {
+    for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw) loose.push(t.pos);
+  }
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;
   const judge = (sx: number, sy: number) => {
     const x = p.x + (sx / STEER_GRID) * reach;
     const y = p.y + (sy / STEER_GRID) * reach;
     let cost = placeCost(x, y, seen, state, senses);
+    for (const t of loose) if (dist(x, y, t.x, t.y) < draw) cost -= OWN.gatherPull;
+    if (strike > 0) {
+      const facing = Math.abs(sx) > senses.flip * STEER_GRID ? Math.sign(sx) : state.rider.facing;
+      for (const f of seen.foes) if ((f.x - x) * facing > 0 && dist(x, y, f.x, f.y) < strike + f.r) cost -= OWN.fightPull;
+    }
     if (goal) cost -= OWN.goalPull * (goalD - dist(x, y, goal.x, goal.y));
     if (sx === mind.steer.x && sy === mind.steer.y) cost -= OWN.keepHeading;
     if (cost < bestCost) {
@@ -378,7 +443,8 @@ export function steerOf(state: State, mind: Mind): Vec {
   judge(0, 0);
   for (let i = 0; i < OWN.headings; i++) {
     const a = (2 * Math.PI * i) / OWN.headings;
-    judge(Math.round(Math.cos(a) * STEER_GRID), Math.round(Math.sin(a) * STEER_GRID));
+    // "+ 0": a rounded -0 is given as 0, as the replay file writes it.
+    judge(Math.round(Math.cos(a) * STEER_GRID) + 0, Math.round(Math.sin(a) * STEER_GRID) + 0);
   }
   return best;
 }
@@ -402,6 +468,8 @@ export function decide(state: State, mind: Mind): InputBody[] {
     if (overlay.kind === 'chest') return [answerChest(overlay)];
     return [{ type: 'prompt', prompt: 'revive', rise: true }];
   }
+  // He chooses a heading some times a second and holds it between.
+  if (state.clock.tick % Math.max(1, Math.round(mind.senses.hz / OWN.thinksPerS)) !== 0) return [];
   const steer = steerOf(state, mind);
   if (steer.x === mind.steer.x && steer.y === mind.steer.y) return [];
   mind.steer = steer;

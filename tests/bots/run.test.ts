@@ -5,7 +5,7 @@ import * as simIndex from '../../src/sim/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
 import { CAP_ROW, REPLAY_FOLDER, parseArgs, replayPath, runCommand } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
-import { MANAGER_GOLD_ON_CLEAR, MANAGER_LEVEL, MANAGER_MIDDLE_BOSS_LEVERS, MANAGER_MIDDLE_BOSS_S } from '../../bots/manager';
+import { GIANT_LEVERS } from '../../bots/manager';
 import { BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
 import { STEP_GUARD, playRun } from '../../bots/play';
 import { makeMind } from '../../bots/policy';
@@ -16,11 +16,13 @@ import type { TableInput } from '../../bots/table';
 import { weaponIdsByName } from '../../bots/command';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
-import { LEVEL_ID, balanceText, buildText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+import { LEVEL_ID, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, read, systemsText } from './files';
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
-const model = readModelOutput(modelOutputText, level);
+// The model's reading for the riders is the corrected copy's; the plan's own file is printed beside a row that differs.
+const model = readModelOutput(correctedOutputText, level);
+const plan = readModelOutput(modelOutputText, level);
 const targets = readTargets(balanceText, level);
 const view = simIndex.viewOf(2, data);
 const hz = data.stepHz;
@@ -135,7 +137,7 @@ describe('one run measured', () => {
 describe('the table', () => {
   const records = (route: 'clear' | 'death', n: number) => Array.from({ length: n }, (_, i) => play(route, i).record);
   const input = (): TableInput => ({
-    levelId: LEVEL_ID, level, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, balanceText,
+    levelId: LEVEL_ID, level, seedFrom: 0, seeds: 3, dataHash: data.hash, buildCommit: 'abc', capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText,
     runs: [
       ...RIDER_NAMES.map((rider) => ({ rider, modelWay: false, records: records(rider === 'all' ? 'clear' : 'death', 3) })),
       { rider: 'none' as const, modelWay: true, records: records('clear', 3) },
@@ -200,38 +202,49 @@ describe('the table', () => {
     expect(readingOf('clearRate', defeats, level).value).toBe(0);
   });
 
-  it('prints the gold beside the model\'s printed gold and the manager\'s corrected reading (ruling O4)', () => {
-    expect(LEVEL_ID).toBe(MANAGER_LEVEL);
+  it('prints the gold beside the corrected copy\'s gold and the plan\'s printed gold (ruling O4, addendum 004)', () => {
     const at = lines.findIndex((l) => l.startsWith('### Gold banked'));
     const rows = lines.slice(at, at + 9);
     for (const rider of RIDER_NAMES) {
       const g = modelGold(model, rider);
+      const p = modelGold(plan, rider);
       const line = rows.find((l) => l.startsWith(`| ${rider} |`))!;
-      expect(line).toContain(`${show(g.clear)} (${g.seeds} seeds, l.${g.line})`);
-      expect(line).toContain(`| ${show(MANAGER_GOLD_ON_CLEAR[rider])} |`);
-      // The corrected reading leaves out a purse the model counts: it reads under the printed one.
-      expect(MANAGER_GOLD_ON_CLEAR[rider]).toBeLessThan(g.clear!);
+      expect(line).toContain(`| ${show(g.clear)} (${g.seeds} seeds, l.${g.line}) | ${show(p.clear)} (${p.seeds} seeds, l.${p.line}) |`);
+      // The corrected copy pays no gold runner's purse on this level: it reads under the plan's printed gold.
+      expect(g.clear!).toBeLessThan(p.clear!);
     }
     expect(rows[0]).toContain('ruling O4');
-    expect(rows.join('\n')).toContain('not settings');
+    expect(rows.join('\n')).toContain('004-the-model-corrected.md');
   });
 
-  it('prints the middle boss beside both readings and the levers in the manager\'s order (ruling O8)', () => {
+  it('prints the giant beside the corrected copy\'s time and the plan\'s printed time, with the levers in the manager\'s order (ruling O8)', () => {
+    expect(level.giantMiddle).toBe(true);
     const at = lines.findIndex((l) => l.startsWith('### The middle boss'));
     const rows = lines.slice(at, at + 9);
     const band = targets.find((x) => x.measure === 'bossMiddleS')!.bands;
     for (const rider of RIDER_NAMES) {
       const line = rows.find((l) => l.startsWith(`| ${rider} |`))!;
       const m = modelReading(model, 'bossMiddleS', rider, level);
-      expect(line).toContain(`${m.text} (${m.seeds} seeds, l.${m.line})`);
-      expect(line).toContain(`| ${MANAGER_MIDDLE_BOSS_S[rider]} s |`);
-      expect(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[0])).toBeGreaterThan(0);
-      expect(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[0])).toBeLessThan(line.indexOf(MANAGER_MIDDLE_BOSS_LEVERS[1]));
-      // The manager's reading: the printed time is long, and the corrected one reads not met where there is a band.
-      expect(MANAGER_MIDDLE_BOSS_S[rider]).toBeLessThan(m.value!);
-      if (band[rider].kind === 'range') expect(inside(MANAGER_MIDDLE_BOSS_S[rider], band[rider])).toBe(false);
+      const p = modelReading(plan, 'bossMiddleS', rider, level);
+      expect(line).toContain(`| ${m.text} (${m.seeds} seeds, l.${m.line}) |`);
+      expect(line).toContain(`| ${p.text} (${p.seeds} seeds, l.${p.line}) |`);
+      expect(line.indexOf(GIANT_LEVERS[0])).toBeGreaterThan(0);
+      expect(line.indexOf(GIANT_LEVERS[0])).toBeLessThan(line.indexOf(GIANT_LEVERS[1]));
+      // The addendum's fact: a giant at giant_hp_share falls sooner than the plan's file prints, and under its band where there is one.
+      expect(m.value!).toBeLessThan(p.value!);
+      if (band[rider].kind === 'range') expect(inside(m.value!, band[rider])).toBe(false);
     }
-    for (const lever of MANAGER_MIDDLE_BOSS_LEVERS) expect(data.tables.settings[lever], lever).toBeDefined();
+    for (const lever of GIANT_LEVERS) expect(data.tables.settings[lever], lever).toBeDefined();
+  });
+
+  it('prints the plan\'s reading beside a target row where the two files differ, marked as the plan\'s file', () => {
+    const m = modelReading(model, 'bossMiddleS', 'expected', level);
+    const p = modelReading(plan, 'bossMiddleS', 'expected', level);
+    const row = lines.find((l) => l.startsWith('| Boss kill time, middle boss') && l.includes('| expected |'))!;
+    expect(row).toContain(`${m.text} (${m.seeds} seeds, l.${m.line}); the plan's file: ${p.text} (l.${p.line})`);
+    // A row the two files agree on names the plan's file nowhere.
+    const same = RIDER_NAMES.find((r) => modelReading(model, 'cards', r, level).text === modelReading(plan, 'cards', r, level).text)!;
+    expect(lines.find((l) => l.startsWith('| Cards per') && l.includes(`| ${same} |`))!).not.toContain("the plan's file");
   });
 
   it('prints the attacks avoided by kind beside the model\'s share, the lines by minute, the opening minute, the cap and the events', () => {

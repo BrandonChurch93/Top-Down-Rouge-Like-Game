@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
 import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
-import { ATTACK_KINDS, SKILL_STREAM, bestCard, decide, goalOf, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
+import { ATTACK_KINDS, OWN, SKILL_STREAM, bestCard, decide, goalOf, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -125,6 +125,88 @@ describe('steering by a plain rule', () => {
     expect(least).toBeGreaterThan(mind.senses.hurtR);
     expect(arrived).toBe(true);
     expect(mind.tally.tell.met).toBe(1);
+  });
+
+  it('rides to the fight when nothing lies loose: at the nearest body in sight', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const far = state.view.h / 4;
+    const foe = body(state, -far, 0, { contact: false });
+    body(state, far * 1.5, 0, { contact: false });
+    expect(goalOf(state, mind)).toEqual(foe.pos);
+    expect(steerOf(state, mind).x).toBeLessThan(0);
+  });
+
+  it('turns to face a body inside his first weapon\'s reach, and holds off a body that would touch him', () => {
+    const armed = (): State => {
+      const st = fresh();
+      st.build.weapons.push({ item: starter, rank: 1, form: 'base', since: 0, own: {} });
+      return st;
+    };
+    const state = armed();
+    const mind = mindOf();
+    const first = state.build.weapons[0]!;
+    const strike = mind.strikeOf(first.item)[first.rank - 1]!;
+    expect(strike).toBe(data.numbers(`w_${first.item}_radius_L` as Parameters<typeof data.numbers>[0])[first.rank - 1]);
+    // He faces right (the fixture's start); a body that cannot touch stands behind him, out of the reach.
+    expect(state.rider.facing).toBe(1);
+    const foe = body(state, -(strike + reachOf(state, mind) / 2), 0, { contact: false });
+    const steer = steerOf(state, mind);
+    // He turns to it (the sideways share of his steering passes the deadzone to that side) and brings it inside the reach, before him.
+    expect(steer.x).toBeLessThan(-mind.senses.flip * STEER_GRID);
+    const to = after(state, mind, steer);
+    expect(foe.pos.x).toBeLessThan(to.x);
+    expect(Math.hypot(to.x - foe.pos.x, to.y - foe.pos.y)).toBeLessThan(strike + foe.radius);
+    // A body that touches is kept off: the place he chooses is clear of it by more than the two bodies.
+    const other = armed();
+    const b = body(other, strike / 2, 0);
+    const place = after(other, mindOf(), steerOf(other, mindOf()));
+    expect(Math.hypot(place.x - b.pos.x, place.y - b.pos.y)).toBeGreaterThan(b.radius + mind.senses.bodyR);
+  });
+
+  it('likes a place that draws in what lies loose', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const reach = reachOf(state, mind);
+    const draw = state.build.derived.pickupRadius;
+    // Two gems out of his reach now, both inside it from the place one look ahead up; one gem as far the other way.
+    const gem = (id: number, x: number, y: number) => state.field.gems.push({ ...({} as State['field']['gems'][number]), id, pos: { x, y } });
+    gem(1, draw / 4, -reach - draw / 2);
+    gem(2, -draw / 4, -reach - draw / 2);
+    gem(3, 0, reach + draw / 2 + draw / 8);
+    expect(steerOf(state, mind)).toEqual({ x: 0, y: -STEER_GRID });
+  });
+
+  it('chooses a heading some times a second and holds it between', () => {
+    const state = fresh();
+    const mind = mindOf();
+    const every = Math.round(data.stepHz / OWN.thinksPerS);
+    expect(every).toBeGreaterThan(1);
+    state.field.chests.push({ id: 1, pos: { x: state.view.w / 4, y: 0 }, source: 'elite', baseGold: 0, opened: false, touched: false });
+    state.clock.tick = 1;
+    expect(decide(state, mind)).toEqual([]);
+    state.clock.tick = every;
+    expect(decide(state, mind)).toEqual([{ type: 'steer', x: STEER_GRID, y: 0 }]);
+  });
+
+  it('meets as an attack only a body on a course to touch him within the look ahead', () => {
+    const state = fresh();
+    const mind = mindOf(1, false);
+    const hz = data.stepHz;
+    const gap = reachOf(state, mind) / 2;
+    // A body that stands still beside him touches nothing: no attack is met.
+    body(state, gap, 0);
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(0);
+    // A body riding at him at his own speed from the same gap would touch within the look ahead: one attack met.
+    const step = state.build.derived.mountSpeed / hz;
+    body(state, 0, gap, { prev: { x: 0, y: gap + step } });
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(1);
+    // A body riding away from him from the same gap is none.
+    body(state, 0, -gap, { prev: { x: 0, y: -gap + step } });
+    see(state, mind);
+    expect(mind.tally.contact.met).toBe(1);
   });
 
   it('stays inside a locked ring and goes round the boss', () => {

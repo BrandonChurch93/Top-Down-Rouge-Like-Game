@@ -1,6 +1,6 @@
 // The three riders' starts (game-plan/BALANCE.md, section 1; work/PHASE-1-MAP.md, 5.1): no upgrades, the
 // expected upgrades, all upgrades. All three ride with the same skill; only their permanent ranks differ.
-import { settings } from '../src/data/index';
+import { pricePerRankWeights, settings } from '../src/data/index';
 import { firstRideStart } from '../src/sim/contract/index';
 import type { LevelId, RunStart, SimData, ViewSize } from '../src/sim/contract/index';
 import type { RiderName } from './plan';
@@ -11,18 +11,11 @@ export function upgradeKinds(): string[] {
 }
 
 /**
- * How many ranks a kind has. PICK (game-plan/BALANCE.md l.96: "Ten kinds with five ranks each"; the count is
- * in no setting of its own): the count of rank prices the plan writes for a kind, read from the unparsed
- * setting price_per_rank (its weights, one a rank; its last number is their sum and is left out).
+ * How many ranks a kind has (game-plan/BALANCE.md l.96: "Ten kinds with five ranks each"): the count of the
+ * rank weights of price_per_rank, from the data's view of that row.
  */
 export function upgradeRanks(): number {
-  const row = settings.price_per_rank as unknown as { numbers?: number[] };
-  const numbers = row.numbers ?? [];
-  if (numbers.length < 2) throw new Error('The setting price_per_rank holds no list of rank weights');
-  const weights = numbers.slice(0, -1);
-  const sum = weights.reduce((a, b) => a + b, 0);
-  if (Math.abs(sum - numbers[numbers.length - 1]!) > 1e-9) throw new Error('The weights of price_per_rank do not add up to the sum the row names');
-  return weights.length;
+  return pricePerRankWeights().length;
 }
 
 /**

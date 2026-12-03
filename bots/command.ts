@@ -4,7 +4,7 @@
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
 import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State } from '../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readRecipes, readTargets } from './plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readRecipes, readTargets } from './plan';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
@@ -94,7 +94,11 @@ export interface SimApi {
 export function levelFactsOf(levelId: LevelId, data: SimData): LevelFacts {
   const level = data.level(levelId);
   const last = level.fights[level.fights.length - 1];
-  return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true };
+  const first = level.fights.length > 1 ? level.fights[0] : undefined;
+  // kit/addenda/004-the-model-corrected.md, rule 3: the giant fights are the rows whose role begins with Giant
+  // (the data keeps such a row with the role it is a giant of, `giantOf`, and its words `who`).
+  const giantMiddle = first !== undefined && (first.row.giantOf !== undefined || first.row.who.startsWith('Giant'));
+  return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true, giantMiddle };
 }
 
 /** The weapons' data ids by their shown names, from the catalogue. */
@@ -130,7 +134,9 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const balanceText = io.read(BALANCE_FILE);
   const modelText = io.read(MODEL_FILE);
   const targets = readTargets(balanceText, level);
-  const model = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
+  // The model's reading for the riders is the corrected copy's output; the plan's own is printed beside a row that differs.
+  const model = readModelOutput(io.read(CORRECTED_OUTPUT_FILE), level);
+  const plan = readModelOutput(io.read(MODEL_OUTPUT_FILE), level);
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
@@ -179,7 +185,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`;
   const input: TableInput = {
     levelId: args.level, level, seedFrom: modelSeeds.from, seeds, dataHash: data.hash, buildCommit,
-    capRow: data.capRow(CAP_ROW), targets, model, balanceText, runs, note,
+    capRow: data.capRow(CAP_ROW), targets, model, plan, balanceText, runs, note,
   };
   let text = printTable(input, sim.EVENT_TYPES);
   if (replays.length > 0) text += `\n## Replays played again from their files (the first seed of each rider)\n\n${replays.map((r) => `- ${r}`).join('\n')}\n`;

@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildData, levelId } from '../../src/sim/contract/index';
-import { BALANCE_FILE, BUILD_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE } from '../../bots/plan';
+import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, SYSTEMS_FILE } from '../../bots/plan';
 import { levelFactsOf } from '../../bots/command';
 
 export const ROOT = join(__dirname, '..', '..');
@@ -15,6 +15,8 @@ export const level = levelFactsOf(LEVEL_ID, data);
 
 export const balanceText = read(BALANCE_FILE);
 export const modelOutputText = read(MODEL_OUTPUT_FILE);
+/** The corrected copy's output (kit/addenda/004-the-model-corrected.md, rule 1): the model's reading for the riders. */
+export const correctedOutputText = read(CORRECTED_OUTPUT_FILE);
 export const modelText = read(MODEL_FILE);
 export const systemsText = read(SYSTEMS_FILE);
 export const buildText = read(BUILD_FILE);
