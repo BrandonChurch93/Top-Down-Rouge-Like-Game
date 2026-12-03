@@ -23,7 +23,10 @@ import { readLordFights, LordFightError } from './lordfights.mjs';
 import { readLordRules, LordRuleError } from './lordrules.mjs';
 import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
 import { readEliteTrims, EliteTrimError } from './elitetrims.mjs';
+import { readEliteTrimNumbers, EliteTrimNumberError } from './elitetrimnumbers.mjs';
 import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
+import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
+import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -326,6 +329,37 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The three class words of every Bestiary entry in capitals, by the one rule of the text file's row
+  // `{class_caps}` (views.bestiaryClasses).
+  const bestiaryClasses = (() => {
+    const one = (name) => { const f = [...firstRun.byPath.keys()].filter((k) => k.endsWith('/' + name)); if (f.length !== 1) throw new BuildError(`view bestiaryClasses: ${f.length} files of the plan are named ${name}`); return { file: f[0], lines: firstRun.byPath.get(f[0]).lines }; };
+    const linesOf = (file) => { const md = firstRun.byPath.get(file); if (!md) throw new BuildError(`view bestiaryClasses: the plan holds no file ${file}`); return md.lines; };
+    let r;
+    try {
+      r = readBestiaryClasses(views.values.bestiaryWords, views.provenance.bestiaryWords, firstRun.rosters.values, firstRun.rosters.provenance, kitCards.values, kitCards.provenance,
+        levels.cards.values, levels.cards.provenance, linesOf, one('ENEMIES-bosses.md'), one('BALANCE.md'));
+    } catch (e) { if (e instanceof BestiaryClassError) throw new BuildError(e.message); throw e; }
+    views.values.bestiaryClasses = r.value;
+    views.provenance.bestiaryClasses = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // What the Runner of each land spills and how long it can be out of reach, by the plan's own pattern
+  // `<runner>.<name>` (views.runnerLands).
+  const runnerLands = (() => {
+    const f = [...firstRun.byPath.keys()].filter((k) => k.endsWith('/ENEMIES-bosses.md'));
+    if (f.length !== 1) throw new BuildError(`view runnerLands: ${f.length} files of the plan are named ENEMIES-bosses.md`);
+    let r;
+    try {
+      r = readRunnerLands(levels.cards.values, levels.cards.provenance, settings, settingsProv, { file: f[0], lines: firstRun.byPath.get(f[0]).lines });
+    } catch (e) { if (e instanceof RunnerLandError) throw new BuildError(e.message); throw e; }
+    views.values.runnerLands = r.value;
+    views.provenance.runnerLands = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -362,13 +396,27 @@ export function buildData(root, opt = {}) {
   // and the name of what it adds (views.eliteTrims). The setting of the level must say what the rule says.
   const eliteTrims = (() => {
     let r;
-    try { r = readEliteTrims(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`); }
+    try { r = readEliteTrims(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, attackCards.value.classes); }
     catch (e) { if (e instanceof EliteTrimError) throw new BuildError(e.message); throw e; }
     const level = settings.elite_veteran_from_level;
     if (!level || level.value !== r.value.fromLevel) throw new BuildError(`the elites' veteran trims: the setting elite_veteran_from_level (${level?.value}) is not the level of the rule (${r.value.fromLevel})`);
     views.values.eliteTrims = r.value;
     views.counts.views++;
     views.provenance.eliteTrims = r.provenance;
+    return r;
+  })();
+  // The numbers of the veteran trims and the class each deals: a view of their own (views.eliteTrimNumbers), by
+  // the elite's name, from the Changes of the card that bears the trim.
+  const eliteTrimsWhere = 'pipeline/elite-trims.where.tsv';
+  const eliteTrimNumbers = (() => {
+    let r;
+    try {
+      r = readEliteTrimNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-elites.md`, eliteTrims.value, attackCards.value.classes,
+        { path: eliteTrimsWhere, text: fs.readFileSync(path.join(root, eliteTrimsWhere), 'utf8') });
+    } catch (e) { if (e instanceof EliteTrimNumberError) throw new BuildError(e.message); throw e; }
+    views.values.eliteTrimNumbers = r.value;
+    views.counts.views++;
+    views.provenance.eliteTrimNumbers = r.provenance;
     return r;
   })();
   // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
@@ -580,6 +628,9 @@ export function buildData(root, opt = {}) {
   counts.lordFights = lordFights.counts;
   counts.eliteBodies = eliteBodies.counts;
   counts.eliteTrims = eliteTrims.counts;
+  counts.eliteTrimNumbers = eliteTrimNumbers.counts;
   counts.bestiaryWords = bestiaryWords.counts;
+  counts.bestiaryClasses = bestiaryClasses.counts;
+  counts.runnerLands = runnerLands.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

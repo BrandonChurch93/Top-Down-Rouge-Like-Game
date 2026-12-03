@@ -1,0 +1,881 @@
+{
+ "screen": "Settings, save_from_pause",
+ "screen_id": "settings",
+ "shape": "sideways_phone",
+ "proposals": [
+  "Opened from Pause on the sideways phone nothing of the HUD is drawn, as under Pause there (P2C-52 (b)); the other shapes lay the whole HUD under the dim (P2C-62 (e)). Why: the panel takes the design box whole, so only slivers of the HUD would show at its edge, and Pause, which opened it, shows none.",
+  "On the sideways phone the air between the Save status block and the first pair of buttons is half the small padding (4 pt), not the common gap (8). Why: with the common gap the group is 182 pt in a window of 178 at Text size 100% and the list scrolls 4 pt; the two pairs keep the common gap between them.",
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      446.0,
+      61.5,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      449.0,
+      61.5,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      550.0,
+      128.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      553.0,
+      128.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    59.0,
+    29.0,
+    734.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      23.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      287.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      287.5,
+      31.5,
+      159.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    78.0,
+    108.5,
+    696.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 22.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      99.0,
+      0.0,
+      100.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      207.5,
+      0.0,
+      149.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      365.0,
+      0.0,
+      108.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      481.5,
+      0.0,
+      118.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      608.0,
+      0.0,
+      88.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "save well",
+   "box": [
+    78.0,
+    168.5,
+    696.0,
+    181.5
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 4.0
+  },
+  {
+   "name": "save rows",
+   "clip": "y",
+   "box": [
+    82.0,
+    172.5,
+    688.0,
+    168.0
+   ],
+   "content_h": 242.0,
+   "children": [
+    {
+     "name": "Save status block",
+     "box": [
+      0.0,
+      0.0,
+      676.0,
+      100.0
+     ],
+     "children": [
+      {
+       "name": "Save status",
+       "box": [
+        0.0,
+        0.0,
+        676.0,
+        45.0
+       ],
+       "children": [
+        {
+         "name": "Save status 1",
+         "box": [
+          0.0,
+          0.0,
+          676.0,
+          45.0
+         ],
+         "role": "read",
+         "part": "plate.row",
+         "children": [
+          {
+           "name": "Save status 1 label",
+           "box": [
+            10.0,
+            8.0,
+            126.0,
+            29.0
+           ],
+           "style": "small",
+           "size": 16,
+           "scales": true,
+           "align": "left",
+           "lines": 2,
+           "text_key": "menu.settings.save_status"
+          },
+          {
+           "name": "Save status 1 line",
+           "box": [
+            144.0,
+            8.0,
+            1.0,
+            29.0
+           ],
+           "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+          },
+          {
+           "name": "Save status 1 value",
+           "box": [
+            153.0,
+            8.0,
+            513.0,
+            29.0
+           ],
+           "style": "number",
+           "size": 16,
+           "scales": true,
+           "lines": 2,
+           "text_key": "menu.settings.save_ok"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Save status line 1",
+       "box": [
+        0.0,
+        49.0,
+        676.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.save_version",
+       "vars": {
+        "version": 1
+       }
+      },
+      {
+       "name": "Save status line 2",
+       "box": [
+        0.0,
+        74.5,
+        676.0,
+        25.5
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.save_scope"
+      }
+     ]
+    },
+    {
+     "name": "EXPORT SAVE CODE",
+     "box": [
+      10.0,
+      108.0,
+      324.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.export"
+    },
+    {
+     "name": "IMPORT SAVE CODE",
+     "box": [
+      342.0,
+      108.0,
+      324.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.disabled",
+     "state": "disabled",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.import"
+    },
+    {
+     "name": "DELETE SAVE",
+     "box": [
+      10.0,
+      168.0,
+      324.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.disabled",
+     "state": "disabled",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.delete"
+    },
+    {
+     "name": "CREDITS",
+     "box": [
+      342.0,
+      168.0,
+      324.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.credits"
+    }
+   ]
+  }
+ ]
+}

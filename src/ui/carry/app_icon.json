@@ -1,0 +1,20 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "icon"
+ ],
+ "files": {
+  "icon_computer.json": {
+   "sha256": "8376ed6714cf8ff9a78defb567e539642de293a154a294a53412989db996e23e",
+   "bytes": 12453
+  },
+  "icon_computer_t125.json": {
+   "sha256": "9a382bd2feeb5497230078948e4530f632ab3fa4deba3e6e47cbe7548bd97357",
+   "bytes": 12454
+  },
+  "icon_computer_t150.json": {
+   "sha256": "be39beb96c6af09148bca0e9c5240b76af5dc41aff4e45deb75d1f56ad6f1c37",
+   "bytes": 12453
+  }
+ }
+}
