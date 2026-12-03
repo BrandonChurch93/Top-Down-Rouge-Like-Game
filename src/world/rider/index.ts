@@ -71,6 +71,8 @@ export interface RiderPlan {
   downAlpha: number;
   /** `death_moment_s` in ticks: the length of the fall (kit/addenda/012-sizes-and-lengths.md, rule 4). */
   deathTicks: number;
+  /** The hit's flash in the rules' ticks: `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96), for the fall alone. */
+  flashTicks: number;
   /** The golden aura after a rise; see `riderPlan`. */
   aura: AuraPlan;
   /** The hurt's outline (kit/addenda/012-sizes-and-lengths.md, rule 7); see `riderPlan`. */
@@ -145,6 +147,7 @@ export function riderPlan(): RiderPlan {
       safetyTicks: settingNumber('safety_after_hit_s') * hz,
     },
     deathTicks: settingNumber('death_moment_s') * hz,
+    flashTicks: proseNumber('flash_hit_pulse_s') * hz,
     aura: (() => {
       // PICK (game-plan/SCREENS-run.md l.1130, `glowing with a clear golden safety aura`; l.1143, it `wraps the
       // mount itself`; the manager's BUILD-31 (e): golden, on the mount's own picture, nothing of it on the
@@ -459,7 +462,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     // PICK (the plan gives the fallen rider no share of alpha; see `downAlpha`): under the revive prompt he is
     // drawn at that share; in the death moment (`state` 'down') whole, so that the fall is seen.
     const alpha = (item.flags & world.FLAG.down) !== 0 && !pose.fall ? p.downAlpha : 1;
-    const said = flashShare(item.flags);
+    // In the death moment the world's tick stands still, so the scene's bit of the hit that felled him never
+    // ends by it (seen on a death by the rules with the scene's rev 05e31912: a flat white figure through the
+    // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
+    // `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96) and not a tick more; where the sink says no such ticks,
+    // not at all. PICK (BUILD-31 3 (c) and the lead's ruling of `sinceEnd` name no flash in the fall).
+    const said = pose.fall && !(sinceEnd !== undefined && sinceEnd < p.flashTicks) ? 0 : flashShare(item.flags);
     const lit = proof.flashing === 'off' ? 0 : proof.flashing === 'reduced' && said > 0 ? RIG.look.flashCap : said;
     const w = pose.width;
     const side = w < 0 ? -1 : 1;

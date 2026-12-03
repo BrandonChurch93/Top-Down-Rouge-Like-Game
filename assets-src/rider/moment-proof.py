@@ -10,7 +10,8 @@ level's own pixels, made by src/world/rider/dev/proof.mjs; the words on a sheet 
       node src/world/rider/dev/proof.mjs --strip <step-1> --rise <step> --ticks 124 --only
       python3 assets-src/rider/hurt-proof.py keep rise <step> aura
   fall <step> "<words of the tree>"
-      node src/world/rider/dev/proof.mjs --fall <step> --ages 0,8,16,24,32,40,70,108
+      node src/world/rider/dev/proof.mjs --death <step> --ages 0,8,16,24,32,40,70,108     (a death by the rules; the scene says `down` and `sinceEnd`)
+      or, on a tree whose scene says neither: --fall <step> --ages ...                    (the world stood still by the page's hand)
 
 No number of the game is typed here: the lengths are read by name from src/data, the cap from src/world/rider/rig.json.
 """
@@ -103,6 +104,7 @@ elif mode == 'fall':
     for i, age in enumerate(large):
         sheet.paste(cut(age, BW, BH).resize((BW * BIG, BH * BIG), Image.LANCZOS), (gap + i * (BW * BIG + gap), y + BAR))
     bar(d, W, H - BAR, tree_words)
-    save(sheet, f'Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 stood still at step {at}')
+    how = f"ended by death at step {fact['step']}" if fact.get('endRoute') == 'death' else f'stood still at step {at}'
+    save(sheet, f'Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 {how}')
 else:
     sys.exit('moment-proof.py flashing|aura|fall <step> "<words of the tree>"')

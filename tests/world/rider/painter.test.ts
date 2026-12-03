@@ -692,6 +692,31 @@ describe('the painter of the knight on the Destrier', () => {
     for (const l of paint({ flags: FLAG.down }, 300).slice(1)) expect(l.alpha).toBe(plan.downAlpha);
   });
 
+  it('lays the white shape of the hit that felled him for the flash\'s own ticks since the end and not a tick more: the world\'s tick stands in the death moment, so the item\'s flash bit never ends by it (seen on a death by the rules, the scene\'s rev 05e31912)', () => {
+    const flashTicks = proseNumber('flash_hit_pulse_s') * stepHz();
+    const whites = (laid: Laid[]): string[] => laid.map((l) => part(l.frame)).filter((n) => n.startsWith('flash-'));
+    expect(flashTicks).toBeGreaterThan(0);
+    expect(flashTicks).toBeLessThan(death);
+    // the capped bit is tried where the tree's FLAG names it (WORLD 8 on); on a tree without it no item is capped
+    const named = (FLAG as { hitTint?: number }).hitTint;
+    for (const bit of named === undefined ? [FLAG.flash] : [FLAG.flash, named]) {
+      const over = fallen({ hitAt: 300, endAt: 400 });
+      const felled = { ...over, flags: (over.flags ?? 0) | bit };
+      for (const since of [0, flashTicks - 1]) {
+        const laid = paint(felled, 300, every, since);
+        expect(whites(laid).length).toBe(4);
+        for (const l of laid.filter((x) => part(x.frame).startsWith('flash-'))) expect(l.alpha).toBe(bit === FLAG.flash ? 1 : rig.look.flashCap);
+      }
+      for (const since of [flashTicks, flashTicks + 1, death / 2, death, death * 2]) expect(whites(paint(felled, 300, every, since))).toEqual([]);
+      // a tree whose sink says no ticks since the end: the last picture of the fall, and no white shape on it
+      expect(whites(paint(felled, 300, every))).toEqual([]);
+      // and he falls the same with the bit as without it
+      expect(paint(felled, 300, every, death / 2)).toEqual(paint(over, 300, every, death / 2));
+    }
+    // a living rider's flash is the scene's bit alone, whatever the sink says of an end
+    expect(whites(paint({ flags: FLAG.flash }, 300, every, death)).length).toBe(5);
+  });
+
   it('draws the rider at no health still and faint', () => {
     const a = paint({ flags: FLAG.down }, 10), b = paint({ flags: FLAG.down }, 400);
     expect(a).toEqual(b);

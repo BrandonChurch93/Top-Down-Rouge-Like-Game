@@ -200,15 +200,17 @@ try {
       const ages = a.film ? Array.from({ length: Math.round(ticks) + loaded.hz + 1 }, (_, i) => i) : String(a.ages ?? '0').split(',').map(Number);
       let rider = null, past = 0, stood = null;
       for (const age of ages) {
-        const got = await page.evaluate((n) => { const stood = window.riderLevel.after(n); const counts = window.riderLevel.show(0); return { stood, rider: counts.rider, url: window.riderLevel.png(0) }; }, age - past);
+        // the film's pictures are JPEG and never kept (a picture of the window as PNG is about 3 MB); the sheet's are PNG
+        const got = await page.evaluate(([n, film]) => { const stood = window.riderLevel.after(n); const counts = window.riderLevel.show(0); return { stood, rider: counts.rider, url: film ? window.riderLevel.jpeg(0, 0.95) : window.riderLevel.png(0) }; }, [age - past, Boolean(a.film)]);
         past = age; rider = got.rider; stood = got.stood;
-        writeFileSync(at(`${dir}/${String(age).padStart(5, '0')}.png`), pngBytes(got.url));
+        writeFileSync(at(`${dir}/${String(age).padStart(5, '0')}.${a.film ? 'jpg' : 'png'}`), a.film ? Buffer.from(got.url.slice(got.url.indexOf(',') + 1), 'base64') : pngBytes(got.url));
       }
       writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, ownRide: `the replay's inputs, the stick let go for good at step ${from}`, step: end.step, endRoute: end.end, hpAtEnd: end.hp, worldTickAtLast: stood.tick, gateTickAtLast: stood.gateTick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
       if (a.film) {
         const mp4 = `${OUT}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} ended by death at step ${end.step} - ${width}x${height}.mp4`;
-        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.png`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+        const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.jpg`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
         if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+        rmSync(at(dir), { recursive: true, force: true });
         console.log(`proof: fall clip ${mp4}: ${statSync(at(mp4)).size} bytes, ${ages.length} pictures at ${loaded.hz} a second`);
       }
       console.log(`proof: death at step ${end.step} (route ${end.end}, health ${end.hp}); ${ages.length} pictures after it over ${ticks} ticks in ${dir}; the world's tick at the last ${stood.tick}, the gate's ${stood.gateTick}`);
