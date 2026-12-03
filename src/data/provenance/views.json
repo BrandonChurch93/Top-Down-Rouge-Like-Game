@@ -7000,6 +7000,206 @@
     "how": "the list \"<Role> <n>; ...\" of the one line of the plan that names the setting in brackets and code marks; the row of the decision record its section names says the same numbers in the same order; the roles are those of the boss cards",
     "line": 107
   },
+  "bossSignatures": {
+    "bosses": {
+      "enemy_la1_battlement_gargoyle": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 695
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 693
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 697
+      },
+      "enemy_la1_powder_badger": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 694
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 692
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 696
+      },
+      "enemy_la2_briar_huntmistress": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 708
+      },
+      "enemy_la2_hollow_sentinel": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 707
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 710
+      },
+      "enemy_la2_reliquary_hart": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 712
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 709
+      },
+      "enemy_la2_wolfmother_thane": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 711
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 727
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 728
+      },
+      "enemy_la3_drowned_colossus": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 725
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 724
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 726
+      },
+      "enemy_la3_toadback_smuggler": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 729
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 743
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 741
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 746
+      },
+      "enemy_la4_great_roc": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 744
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 742
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 745
+      },
+      "enemy_la5_avalanche_ettin": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 759
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 762
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 763
+      },
+      "enemy_la5_frostbow_draugr": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 760
+      },
+      "enemy_la5_icebound_mortarman": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 761
+      },
+      "enemy_la5_mammoth_bull": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 758
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 780
+      },
+      "enemy_la6_basalt_behemoth": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 776
+      },
+      "enemy_la6_ember_wyrm": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 778
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 779
+      },
+      "enemy_la6_ruin_arbalester": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 777
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 775
+      },
+      "enemy_la7_briar_boggart": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 794
+      },
+      "enemy_la7_deaths_head_moth": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 797
+      },
+      "enemy_la7_hob_horse_thief": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 799
+      },
+      "enemy_la7_hollow_herald": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 798
+      },
+      "enemy_la7_lantern_courtier": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 795
+      },
+      "enemy_la7_spore_duchess": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 796
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 814
+      },
+      "enemy_la8_gold_seam_titan": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 813
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 817
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 816
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 815
+      },
+      "enemy_la8_treasury_chariot": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "line": 818
+      }
+    },
+    "file": "game-plan/ENEMIES-bosses.md",
+    "how": "the cell \"Signature\" of each row of a land's table of bosses, parted at its first colon into the signature's name and the words after it; the boss by the cell \"Name\" (a mark in capitals between brackets after it set apart) as a body of its land's Bestiary; the header words by the rows of pipeline/boss-signatures.where.tsv",
+    "line": 692,
+    "where": "pipeline/boss-signatures.where.tsv"
+  },
   "bossTimes": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text, each list held against the row of the table that gives the same times as clocks; the levels are that row's",

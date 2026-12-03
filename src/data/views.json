@@ -3696,6 +3696,444 @@
     "record": "D8",
     "strongerFormKeepsCap": true
   },
+  "bossSignatures": {
+    "bosses": {
+      "enemy_la1_battlement_gargoyle": {
+        "land": "LA1",
+        "mark": "WN",
+        "name": "Stone on Stone",
+        "role": "Skylord",
+        "shown": "Battlement Gargoyle",
+        "words": "a fallen block stops its next dive and drops it open (PROPOSAL, card sets it)"
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "land": "LA1",
+        "mark": "WN",
+        "name": "Crank Wind",
+        "role": "Marksman",
+        "shown": "Brigand Quarrelmaster",
+        "words": "a dash in past the fan as the bolts pass jams the crank (PROPOSAL, card sets it; LR471 (3) point 5)"
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "land": "LA1",
+        "mark": "WN",
+        "name": "Head Off",
+        "role": "Runner",
+        "shown": "Fox Plunder-Rider",
+        "words": "cut onto the path it shows and it must turn, giving up ground (PROPOSAL, card sets it)"
+      },
+      "enemy_la1_powder_badger": {
+        "land": "LA1",
+        "mark": "WN",
+        "name": "Hold Still",
+        "role": "Bombardier",
+        "shown": "Powder-Badger",
+        "words": "stop dead through a Keg Lob tell and it loses the rider and burns its paw; the self-blast is the kit's counter (LR51) (PROPOSAL, card sets it)"
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "land": "LA1",
+        "mark": null,
+        "name": "Wrong Foot",
+        "role": "Breaker",
+        "shown": "Siege-Breaker Ogre",
+        "words": "a close pass that makes it turn too fast trips it open; the Wall Stun is the kit's counter (LR51) (PROPOSAL, card sets it)"
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "land": "LA1",
+        "mark": "WN",
+        "name": "Strike the Standard",
+        "role": "Warlord",
+        "shown": "Skull-Banner Warchief",
+        "words": "hit the planted banner until it topples and the guards lose their glow (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_briar_huntmistress": {
+        "land": "LA2",
+        "mark": "WN",
+        "name": "Thorn Stakes",
+        "role": "Marksman",
+        "shown": "Briar Huntmistress",
+        "words": "two marked stakes form a tether; bait a Tracking Burst across it to jam the bow (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_hollow_sentinel": {
+        "land": "LA2",
+        "mark": null,
+        "name": "Crossed Graft",
+        "role": "Breaker",
+        "shown": "Hollow Sentinel",
+        "words": "after the Quake, cross a hoof seam and back before the tell closes, and the roots braid and hold its heart open (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "land": "LA2",
+        "mark": "WN",
+        "name": "Bare-Wing Volley",
+        "role": "Skylord",
+        "shown": "Hollowmoon Owl",
+        "words": "feather darts at the second perch; hit the stripped wing (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_reliquary_hart": {
+        "land": "LA2",
+        "mark": "WN",
+        "name": "Bramble Cutoff",
+        "role": "Runner",
+        "shown": "Reliquary Hart",
+        "words": "a solid bramble trail; strike the hinge from alongside (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "land": "LA2",
+        "mark": "WN",
+        "name": "Backdraft Bloom",
+        "role": "Bombardier",
+        "shown": "Rotcap Sporemother",
+        "words": "bait the rolled puffball across the last spore cloud to collapse her sack (PROPOSAL, card sets it)"
+      },
+      "enemy_la2_wolfmother_thane": {
+        "land": "LA2",
+        "mark": "WN",
+        "name": "Broken Hunt Count",
+        "role": "Warlord",
+        "shown": "Wolfmother Thane",
+        "words": "hit her forearm in the first recovery to stop the wolves attacking in turn (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "land": "LA3",
+        "mark": "WN",
+        "name": "Feeding Reach",
+        "role": "Skylord",
+        "shown": "Bloodfen Mosquito Queen",
+        "words": "stay beyond her tasting rim through the needle pulse and she spends her blood and droops open (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "land": "LA3",
+        "mark": "WN",
+        "name": "Empty-Bank Clapper",
+        "role": "Warlord",
+        "shown": "Drowned Bell-Captain",
+        "words": "hit the far clapper to cancel the second move of his guards (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_drowned_colossus": {
+        "land": "LA3",
+        "mark": "WN",
+        "name": "Bellside Sinkhole",
+        "role": "Breaker",
+        "shown": "Drowned Colossus",
+        "words": "catch the bell on the marked lip and the smash recovery turns open (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "land": "LA3",
+        "mark": null,
+        "name": "Acid Backwash",
+        "role": "Marksman",
+        "shown": "Fen Hydra-Spawn",
+        "words": "draw the leap's wake across its own marked acid pool (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "land": "LA3",
+        "mark": "WN",
+        "name": "False Moorings",
+        "role": "Bombardier",
+        "shown": "Marsh-Gas Ferryman",
+        "words": "bait the first of a linked pair of gas pockets so its vent kicks his jar rack open (PROPOSAL, card sets it)"
+      },
+      "enemy_la3_toadback_smuggler": {
+        "land": "LA3",
+        "mark": "WN",
+        "name": "Committed Landing",
+        "role": "Runner",
+        "shown": "Toadback Smuggler",
+        "words": "take the inside angle of its marked landing to reach the strongbox (PROPOSAL, card sets it)"
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "land": "LA4",
+        "mark": "WN",
+        "name": "Chain Blast",
+        "role": "Bombardier",
+        "shown": "Cinder Dung-Roller",
+        "words": "herd a Sand Skitterer under it so its own blast flips it over (PROPOSAL, card sets it)"
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "land": "LA4",
+        "mark": null,
+        "name": "Venom Spray",
+        "role": "Breaker",
+        "shown": "Giant Dune Scorpion",
+        "words": "ride into a wedge between eight venom lines while the stinger is pinned (PROPOSAL, card sets it)"
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "land": "LA4",
+        "mark": "WN",
+        "name": "Sand-Plunge Collapse",
+        "role": "Runner",
+        "shown": "Gold-Thief on a Sand Strider",
+        "words": "ride onto its digging swirl to collapse the pit (PROPOSAL, card sets it)"
+      },
+      "enemy_la4_great_roc": {
+        "land": "LA4",
+        "mark": "WN",
+        "name": "Buck the Downdraft",
+        "role": "Skylord",
+        "shown": "Great Roc",
+        "words": "after its Eyrie Cry ring, ride straight up the harmless gust of its takeoff to close range, so the downstroke fails and it stalls on the sand, open (PROPOSAL, rewritten under LR73, card sets it)"
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "land": "LA4",
+        "mark": "WN",
+        "name": "Sun-Mirror Flank",
+        "role": "Marksman",
+        "shown": "Jackal Sun-Archer",
+        "words": "ride round a lit mirror into the Archer's shaded side to cancel the shot (PROPOSAL, card sets it)"
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "land": "LA4",
+        "mark": "WN",
+        "name": "Outrider Fork",
+        "role": "Warlord",
+        "shown": "Sand-Khan of the Jackals",
+        "words": "kill one tethered Outrider in time to snap the fork and open the Khan (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_avalanche_ettin": {
+        "land": "LA5",
+        "mark": "WN",
+        "name": "Two-Head Quarrel",
+        "role": "Breaker",
+        "shown": "Avalanche Ettin",
+        "words": "hold the blind head's marked flank for 1.5 s and the two heads fight over the club, open (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "land": "LA5",
+        "mark": "WN",
+        "name": "Interruptible Frost Breath",
+        "role": "Skylord",
+        "shown": "Crag Wyvern Matriarch",
+        "words": "ride behind her folded wings during the inhale to break the breath (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "land": "LA5",
+        "mark": "WN",
+        "name": "Cut Loose",
+        "role": "Runner",
+        "shown": "Draugr Sled-Robber",
+        "words": "break half its health before the bar runs low and the sled slows to Walk (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_frostbow_draugr": {
+        "land": "LA5",
+        "mark": "WN",
+        "name": "Wall-Shatter Ricochet",
+        "role": "Marksman",
+        "shown": "Frostbow Draugr",
+        "words": "make its shot hit the ice wall beside it so the shard strikes its bow arm (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_icebound_mortarman": {
+        "land": "LA5",
+        "mark": "WN",
+        "name": "Ice-Spike Box-In",
+        "role": "Bombardier",
+        "shown": "Icebound Mortarman",
+        "words": "stay close through the lobs so all three spike clusters hem his mortar in, open (PROPOSAL, card sets it)"
+      },
+      "enemy_la5_mammoth_bull": {
+        "land": "LA5",
+        "mark": null,
+        "name": "Platform Crew",
+        "role": "Warlord",
+        "shown": "Mammoth Bull",
+        "words": "strike the flank behind the hind legs to rattle the platform and silence the crew (PROPOSAL, card sets it)"
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "land": "LA6",
+        "mark": "WN",
+        "name": "Molten Trail and Greed Turn",
+        "role": "Runner",
+        "shown": "Ashen Tithe-Rider",
+        "words": "scoop the cooled coins in time and he turns greedy and skids open (PROPOSAL, card sets it)"
+      },
+      "enemy_la6_basalt_behemoth": {
+        "land": "LA6",
+        "mark": "WN",
+        "name": "Cracked Step Plates",
+        "role": "Breaker",
+        "shown": "Basalt Behemoth",
+        "words": "ride onto a cooled step plate before the smash to break its armour and open it (PROPOSAL, card sets it)"
+      },
+      "enemy_la6_ember_wyrm": {
+        "land": "LA6",
+        "mark": "WN",
+        "name": "Shatter the Hot Slab",
+        "role": "Skylord",
+        "shown": "Ember Wyrm",
+        "words": "break the glowing slab with three hits to bring the Wyrm down open (PROPOSAL, card sets it)"
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "land": "LA6",
+        "mark": "WN",
+        "name": "Empty the Banner",
+        "role": "Warlord",
+        "shown": "Marshal of Ruin",
+        "words": "lead his guards out of his banner's aura, keeping at least two alive, so the banner sputters out (PROPOSAL, rewritten under LR73, card sets it)"
+      },
+      "enemy_la6_ruin_arbalester": {
+        "land": "LA6",
+        "mark": "WN",
+        "name": "Slag-Fused Groove",
+        "role": "Marksman",
+        "shown": "Ruin Arbalester",
+        "words": "dodge each Cinder Bead bolt with a tight sidestep and stay inside the first shot's bearing, so all three shots go down one bearing and the uncooled groove fuses shut, open (PROPOSAL, rewritten under LR73, card sets it)"
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "land": "LA6",
+        "mark": null,
+        "name": "Crossfire",
+        "role": "Bombardier",
+        "shown": "Twin Forge-Wardens",
+        "words": "lead one warden into the other's shells to stun it open (PROPOSAL, card sets it)"
+      },
+      "enemy_la7_briar_boggart": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Standing Stone",
+        "role": "Breaker",
+        "shown": "Briar Boggart",
+        "words": "bait the smash so its stone falls between you and the Boggart, then shelter behind it from the Quake (PROPOSAL, card sets it)"
+      },
+      "enemy_la7_deaths_head_moth": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Lost in the Dust",
+        "role": "Skylord",
+        "shown": "Death's-Head Moth",
+        "words": "wait inside the dust cloud while the Moth is at the wall, so it loses you (PROPOSAL, card sets it)"
+      },
+      "enemy_la7_hob_horse_thief": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Pin the Shadow",
+        "role": "Runner",
+        "shown": "Hob Horse-Thief",
+        "words": "chase it after Pin Flick and cover the head of its stretched shadow, so the horse stops dead and the Hob tugs at it, open (PROPOSAL, rewritten under LR73, card sets it)"
+      },
+      "enemy_la7_hollow_herald": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Between the Stilts",
+        "role": "Warlord",
+        "shown": "Hollow Herald",
+        "words": "reach the Herald when it plants its stilts and ride straight under it (PROPOSAL, card sets it)"
+      },
+      "enemy_la7_lantern_courtier": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Follow Her Through",
+        "role": "Marksman",
+        "shown": "Lantern Courtier",
+        "words": "when she slips away through an arch, follow her through it instead of riding round (PROPOSAL, card sets it)"
+      },
+      "enemy_la7_spore_duchess": {
+        "land": "LA7",
+        "mark": "WN",
+        "name": "Trample the Buds",
+        "role": "Bombardier",
+        "shown": "Spore Duchess",
+        "words": "ride back over the buds in the rings you just left before they grow into Sappers (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Fixed Angles",
+        "role": "Marksman",
+        "shown": "Arbiter of Rays",
+        "words": "stay between its compass bearings so it must sidestep twice and jams its halo (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_gold_seam_titan": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Loose Drum",
+        "role": "Breaker",
+        "shown": "Gold-Seam Titan",
+        "words": "push the fallen drum along its compass line into the Titan to stagger it open (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Break the Square",
+        "role": "Warlord",
+        "shown": "Hierarch of the Host",
+        "words": "come in through the open side of the guard square to break it and open the Hierarch (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Keep the Head",
+        "role": "Skylord",
+        "shown": "Seraph of the Long Watch",
+        "words": "stand by its fallen head so it cannot lift it back and hovers open (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Snag the Chain",
+        "role": "Bombardier",
+        "shown": "Smoke-Chain Bearer",
+        "words": "cross the censer chain while the haul-back fills to yank him to his knees (PROPOSAL, card sets it)"
+      },
+      "enemy_la8_treasury_chariot": {
+        "land": "LA8",
+        "mark": "WN",
+        "name": "Rails",
+        "role": "Runner",
+        "shown": "Treasury Chariot",
+        "words": "herd it onto the tight inner rail, where it tips up on one wheel, open (PROPOSAL, card sets it)"
+      }
+    },
+    "order": [
+      "enemy_la1_siege_breaker_ogre",
+      "enemy_la1_brigand_quarrelmaster",
+      "enemy_la1_powder_badger",
+      "enemy_la1_battlement_gargoyle",
+      "enemy_la1_skull_banner_warchief",
+      "enemy_la1_fox_plunder_rider",
+      "enemy_la2_hollow_sentinel",
+      "enemy_la2_briar_huntmistress",
+      "enemy_la2_rotcap_sporemother",
+      "enemy_la2_hollowmoon_owl",
+      "enemy_la2_wolfmother_thane",
+      "enemy_la2_reliquary_hart",
+      "enemy_la3_fen_hydra_spawn",
+      "enemy_la3_drowned_colossus",
+      "enemy_la3_marsh_gas_ferryman",
+      "enemy_la3_bloodfen_mosquito_queen",
+      "enemy_la3_drowned_bell_captain",
+      "enemy_la3_toadback_smuggler",
+      "enemy_la4_giant_dune_scorpion",
+      "enemy_la4_jackal_sun_archer",
+      "enemy_la4_cinder_dung_roller",
+      "enemy_la4_great_roc",
+      "enemy_la4_sand_khan_of_the_jackals",
+      "enemy_la4_gold_thief_on_a_sand_strider",
+      "enemy_la5_mammoth_bull",
+      "enemy_la5_avalanche_ettin",
+      "enemy_la5_frostbow_draugr",
+      "enemy_la5_icebound_mortarman",
+      "enemy_la5_crag_wyvern_matriarch",
+      "enemy_la5_draugr_sled_robber",
+      "enemy_la6_twin_forge_wardens",
+      "enemy_la6_basalt_behemoth",
+      "enemy_la6_ruin_arbalester",
+      "enemy_la6_ember_wyrm",
+      "enemy_la6_marshal_of_ruin",
+      "enemy_la6_ashen_tithe_rider",
+      "enemy_la7_briar_boggart",
+      "enemy_la7_lantern_courtier",
+      "enemy_la7_spore_duchess",
+      "enemy_la7_deaths_head_moth",
+      "enemy_la7_hollow_herald",
+      "enemy_la7_hob_horse_thief",
+      "enemy_la8_gold_seam_titan",
+      "enemy_la8_arbiter_of_rays",
+      "enemy_la8_smoke_chain_bearer",
+      "enemy_la8_seraph_of_the_long_watch",
+      "enemy_la8_hierarch_of_the_host",
+      "enemy_la8_treasury_chariot"
+    ]
+  },
   "bossTimes": {
     "rows": [
       {

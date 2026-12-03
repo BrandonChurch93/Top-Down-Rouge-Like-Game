@@ -521,6 +521,8 @@ export interface BestiaryEntryClasses { health: string; damage: string; speed: s
 export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
 /** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
 export interface PickValue { value: string; source: string }
+/** A boss's signature as its land's table of bosses names it: the land's code, the boss's role and shown name (a mark in capitals the plan sets after the name, or null), the signature's name and the words after it. */
+export interface BossSignature { land: string; role: string; shown: string; mark: string | null; name: string; words: string }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
@@ -658,6 +660,7 @@ export interface Views {
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
   picks: { order: string[]; values: Record<string, PickValue> };
+  bossSignatures: { order: string[]; bosses: Record<string, BossSignature> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
@@ -759,6 +762,12 @@ export function bestiaryHealthCaps(id: string): string {
 export function bestiaryClasses(id: string): BestiaryEntryClasses {
   const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e;
+}
+/** A boss's signature by the boss's id of the Bestiary (enemy_la2_briar_huntmistress): its name and the words the plan sets after it. Throws for an id that is no boss of a land's table. */
+export function bossSignature(id: string): BossSignature {
+  const e = (views.bossSignatures.bosses as Record<string, BossSignature | undefined>)[id];
+  if (e === undefined) throw new Error('no land names a boss ' + id);
   return e;
 }
 /** The word of a value no line of the plan gives, laid by an order, by its name (elite_boar_raider_weapon_hand). Throws for a name the picks do not hold. */
