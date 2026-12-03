@@ -3761,6 +3761,19 @@
     },
     "words": "at 90, 180 and 270 degrees round the Ettin"
   },
+  "ettin.chunk.class": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 28,
+    "nameIsAPick": "PICK: the plan gives the damage class of an ice-chunk's Landing ring no name (game-plan/boss-cards/LA5-frostpeak-pass.md l.28); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "namedValue": "hit",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 113
+    },
+    "words": "Landing rings of radius 1.2 L (1.0 s tell, Hit)"
+  },
   "ettin.chunk.dist_L": {
     "also": [
       {
@@ -10908,6 +10921,19 @@
     "line": 151,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "scorpion.spray_class": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 42,
+    "nameIsAPick": "PICK: the plan gives the damage class of a Bolt line of the Venom Spray no name (game-plan/boss-cards/LA4-scorched-wastes.md l.42); the name is this file's, in the manner of the card's own names (asked by the bosses' owner, mail of Dec 3, 2026, 4:37 AM MT)",
+    "namedValue": "hit",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 112
+    },
+    "words": "fire together for 0.25 s (Hit each"
   },
   "scorpion.spray_clear_from_L": {
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",

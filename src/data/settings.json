@@ -1803,6 +1803,12 @@
     "raw": "270",
     "value": 270
   },
+  "ettin.chunk.class": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "Hit",
+    "value": "Hit"
+  },
   "ettin.chunk.dist_L": {
     "kind": "number",
     "parsed": true,
@@ -5384,6 +5390,12 @@
     "parsed": true,
     "raw": "4.0",
     "value": 4
+  },
+  "scorpion.spray_class": {
+    "kind": "word",
+    "parsed": true,
+    "raw": "Hit",
+    "value": "Hit"
   },
   "scorpion.spray_clear_from_L": {
     "kind": "number",
