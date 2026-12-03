@@ -2,6 +2,141 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE CURE MERGED, AND THE STILLS OF THE FIVE PAIRS (Dec 3, 2026, 8:51 AM MT)
+
+Merge 27342707 of origin/agent/screens 83242668 (G's RESULTS 1: the seal's 24 files carried again from G2's
+mended source). MANIFEST.json moved by the merge only (G's). No file of mine changed by it.
+
+- MEASURED (8:46-8:48 AM MT, this machine, on 27342707; STATED to the lead's log): quick list 108 files
+  passed, 0 failed; 1,322 tests: 1,320 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build`
+  exit 0, dist 2,810 files, 70,178,926 bytes. hostcheck PASS.
+- STILLS (MEASURED 8:48-8:50 AM MT): `CLIP_OUT=out/work/stills/screens-3/pairs node tests/ui/stills/clip3.mjs
+  codex_bestiary/<moment> ...` for the five moments: 10 made (computer 1920x1080, iPad 2048x1536), 10 "not
+  opened" on the two phones (no file there, as meant). out/work/ is not committed. For a fresh eye's
+  comparison the lists' own land_page, land_filter_selected, entry and elite_entry were drawn the same way
+  (out/work/stills/screens-3/pairs_own/, 16 stills).
+- LOOKED AT by me: land_page_entry_not_approved at the computer (Blackwood Weald, Dire Wolf beside) and
+  land_filter_selected_elite_entry_not_approved at the iPad (Borderland Keep, Ironclad Captain beside). The
+  pair holds together: the land's chip lit, the land's head and rule on the left, the body's page on the
+  right, the count telling the page's met. The faults a fresh eye would name, each ALSO on the lists' own
+  page of that kind drawn beside (none is the pair's own):
+  1. Every well is empty: the land's painting, the body's picture, the tiles (no art file in this build).
+  2. The row of tiles cut by the panel's foot: a met tile is drawn small and whole inside the cut strip, not
+     cut. src/ui/compose.ts `cut` shrinks the rect of a face to the part in sight, and a kit piece scaled
+     whole is then drawn into that strip (G's file; one line mailed: keep the rect, hand `clip`; paint.ts's
+     `Cut` already masks a piece that carries one).
+  3. The chosen tile (well.art.chosen) is a dark plate like a locked one, with no gold rim. Cause UNKNOWN,
+     not looked into.
+  4. The last chip of the lands' row is an empty plate at the window's edge (the row's reveal: carried).
+  5. iPad: the second line of IRONCLAD CAPTAIN sits on the rule with the diamond. Computer: DIRE WOLF, one
+     line, leaves a line's room empty over that rule.
+  6. The body's lore is cut in the middle of a line at the pane's foot (computer).
+  7. "SLAIN -": no number (the file as composed, opened with no save).
+
+## BESTIARY: A LAND'S PAGE WITH ANY BODY OF IT BESIDE (five pairs, not approved) (Dec 3, 2026, 8:43 AM MT)
+
+The lead's ruling of 8:22 and 8:30 AM MT (HIS RULING, not a pick): for a land's page and a kind of body's page
+that the lists composed no file for, the land's pane from the land's file is laid onto the body's own file; a
+layout of the build's own, not approved; the folder pipeline/compose/layouts/codex_bestiary/ lent, files added
+only. CORRECTION of the section below: the pairs are FIVE, not six (the sixth, the lesson's page with a land
+rule's entry, has no body: a land with a lesson teaches no rule). MANIFEST.json and CARRY.json are not moved.
+
+- The five moments (30 files: computer and iPad, where a page stands beside the grid, at the three Text sizes):
+  - land_filter_selected_elite_entry_not_approved (2 bodies need it)
+  - land_filter_selected_lord_entry_not_approved (1)
+  - land_page_entry_not_approved (112)
+  - land_page_elite_entry_not_approved (14)
+  - land_page_lord_entry_not_approved (7)
+- Built (src/ui/binders/codex_bestiary.ts):
+  - `pairs()`: the pairs some body of the catalogue needs and the lists did not compose, read from the data.
+  - `besidePage(landFile, bodyFile)`: the laid page. Outside the two panes it is the land's file element by
+    element (the row with the land's chip lit); the right pane is the body file's `entry` shown for the land's
+    first body of that kind; the grid is the land's, the chosen look moved to that body's tile; the count tells
+    the bodies the page shows met.
+  - `besideMoment`, `viewMoment(view, beside, moments)`, `press(view, control, beside, moments)`: with the
+    road's moments holding a pair, a body of the land opens beside its land's page and the land's chip opens
+    the page with a met body of any kind; without them, as before (cfc597a8).
+- Laid and carried: tests/ui/binders/codex_bestiary_pairs.test.ts writes the 30 files with
+  `LAY_PAIRS=pipeline/compose/layouts/codex_bestiary npx vitest run tests/ui/binders/codex_bestiary_pairs.test.ts`
+  and, on every run, compares the lent folder with what the binder lays. CARRIED BY ME, NOT BY G, and here is
+  why: the Bestiary is one of my twelve screens carried by its folder (`node src/ui/carry-screen.mjs
+  codex_bestiary`, the list src/ui/carry/codex_bestiary.json, mine since c93904050), not by CARRY.json; with
+  the 30 files in the lent folder and not carried, tests/ui/carry-screen.test.ts and tests/ui/carry.test.ts
+  go red (MEASURED 8:38 AM MT: 2 failed), so a rev with the files laid and no carry cannot pass. The carry
+  wrote the list (`build.moments`, the five; 30 files `notApproved: true`) and 30 copies, byte for byte, in
+  src/ui/layouts/codex_bestiary/. G has no line of CARRY.json to add.
+- MEASURED (tests/ui/binders/codex_bestiary_pairs.test.ts, 6 passed, 0 failed): 5 pairs; 30 files, none with a
+  path from a host's root; 816 pages of a land and a body shown on them without a throw, the binder's as
+  `show`'s; the carry names 5 moments and holds 30 files, 30 marked not approved; with Save A beside the grid
+  only LA1's chip opens a land's page (Save A met bodies of LA1 only).
+- Tests of mine changed so the pairs do not turn them red: codex_bestiary.test.ts (a moment a family holds no
+  file of composes nothing there), codex_bestiary_lands.test.ts (a pair's file names its land),
+  screens3_helpers.ts (`familyOf`).
+- MEASURED (8:40-8:42 AM MT, this machine; STATED to the lead's log): quick list 105 files passed, 0 failed;
+  1,309 tests: 1,307 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build` exit 0, dist 2,810
+  files, 70,178,570 bytes. hostcheck FAIL, 24 faults, the same 24 as below (G2's six moments of Main,
+  src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_*: not mine, not cured on
+  origin/agent/screens 595a1b8c at 8:42 AM MT); none in a file of the Bestiary.
+- THIS HEAD HOLDS 595a1b8c (the merge 520f71e2) and the mask 2a9cff32: it is no rev for a trial until the 24
+  are cured. 3ad73c59 (listed for t31) holds none of them.
+- NOT DONE:
+  - The road's row (src/app/roads.ts l.92, G's) still asks `bestiaryMoment` and hands no moments: until G
+    takes the line mailed, the pairs and the land pages are held by files and tests, not reached in the app.
+  - No still of the five pairs (computer and iPad).
+  - A land with no body met: its chip does nothing beside the grid (the land's page there always has a body's
+    page beside it). UNKNOWN whether the plan wants the land's page with an empty pane; no file shows one.
+  - The 35 names of nine bodies (below) stand; the page_plan port is next.
+
+## PAINT: THE PART IN SIGHT (Item.clip), AND THE NINE BODIES (Dec 3, 2026, 8:29 AM MT)
+
+Commits 520f71e2 (merge of origin/agent/screens 595a1b8c, G's DOORWAYS 1; main not merged) and 2a9cff32 (the
+mask). NOT MAILED AS A REV: hostcheck fails on this tree by 24 files that are not mine (below). MANIFEST.json
+moved by the merge only (G's). Files of mine: src/ui/paint.ts (lent for PAINT), tests/ui/paint-clip.test.ts
+(new), tests/ui/stills/clip3.mjs (new).
+
+- Built (G's mail of 8:11 AM MT: compose.ts hands `Item.clip`, the mask is the painter's):
+  - `Cut` (src/ui/paint.ts): the holder of an item that carries a `clip`; the item is drawn whole inside it
+    and a rectangle of the clip, in window pixels, is the holder's mask. A word, an ellipse, a ring, and a
+    painted part if one ever carries a clip.
+  - `lay`: an item with a clip stands alone in its holder, in the items' order; shapes with no clip share one
+    Graphics as before.
+  - `show`: when the screen changes a holder's word goes back to the pool as any other word; the holder and
+    its window are destroyed. `word` is now `protected` (a test in node has no canvas to measure a word on).
+- MEASURED (tests/ui/paint-clip.test.ts, 3 passed, 0 failed): over the carried files, 352 hold an item with a
+  clip and 584 items are drawn under a mask of exactly their clip (text 458, ring 54, ellipse 72); G's
+  compose-clip.test.ts counts the same 584.
+- MEASURED in a browser (tests/ui/stills/clip3.mjs, 20 stills: 5 composed pages in the four windows, drawn once
+  with HEAD's painter and once with the mask, compared pixel by pixel): 2 of 20 differ, both on the upright
+  phone: stable/horse_cloth_stepper (421 pixels: the word under the stepper no longer shows past its list's
+  foot) and codex_bestiary/lord_entry (134 pixels in the 2 rows under the pane's foot). The other 18 are the
+  same to the pixel: there the clip cuts the word's box, not its ink. Stills: out/work/stills/screens-3/clip/
+  and clip_before/ (not committed).
+- MEASURED (8:25-8:27 AM MT, this machine; STATED to the lead's log): quick list 104 files passed, 0 failed;
+  1,303 tests: 1,301 passed, 0 failed, 2 skipped. `tsc --noEmit` clean. `npm run build` exit 0, dist 2,780
+  files, 69,630,700 bytes. `npm run hostcheck -- --no-build`: FAIL, 24 faults.
+- THE 24 FAULTS (not mine; on origin/agent/screens 595a1b8c): the 24 files
+  src/ui/layouts/main_menu/{cannot_save,other_tab}_view_victory_not_approved_<family>[_t125|_t150].json (G's
+  2602db37c, from G2's f17594e7) each hold `"icon": "/home/user/workspace/tdr_r6/references/kit/parts/redraw/
+  seal.seal.png"`: hostcheck's "js path from the root". Mailed to G (high) and G2 (low). CORRECTION: those two
+  mails are stamped 8:30 AM MT; by `TZ=America/Boise date` they left between 8:27 and 8:28.
+- THE NINE BODIES whose name does not fit its tile on a land's page (35 names; the widest word of each, measured
+  in the tile's own style where it is worst; units of the file):
+  - Brigand Quarrelmaster: Quarrelmaster, 1 file; sideways phone 100%: 114.5 in 114.0
+  - Briar Huntmistress: Huntmistress, 7 files; computer 150%: 375.8 in 313.5
+  - Leech Broodmother: Broodmother, 7; computer 150%: 372.2 in 313.5
+  - Rotcap Sporemother: Sporemother, 6; computer 150%: 363.3 in 313.5
+  - Hollowmoon Owl: Hollowmoon, 5; computer 150%: 354.4 in 313.5
+  - Wolfmother Thane: Wolfmother, 3; computer 150%: 332.8 in 313.5
+  - Icebound Mortarman: Mortarman, 2; computer 150%: 322.0 in 313.5
+  - Runecarver: Runecarver, 2; computer 150%: 318.1 in 313.5
+  - Glamour Changeling: Changeling, 2; computer 150%: 317.0 in 313.5
+- THE LEAD'S RULING of 8:22 AM MT (the six pairs are built as layouts of the build's own, not approved): the
+  carry's form (src/ui/carry-layouts.mjs) copies a `build` moment from pipeline/compose/layouts/ at every
+  family and every Text size, 12 files a moment; that folder is not mine to write. Asked of G: the line he
+  wants. MEASURED on the computer's files: outside `bodies` and `entry` the land's file and a body's file hold
+  the same boxes, so a pair is the land's file with the body file's `entry` pane.
+- NOT DONE: the six pairs; the lists' `page_plan` port (the cure of the 35 names).
+
 ## BESTIARY: A LAND CHOSEN IN THE ROW SHOWS THAT LAND'S PAGE (Dec 3, 2026, 8:19 AM MT)
 
 Rev cfc597a8, one commit on f414b97e. Third of the NOT DONE of the d8477104 mail (the land filter). MANIFEST.json

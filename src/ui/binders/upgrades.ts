@@ -95,7 +95,27 @@ export function formOf(view: ForgeView): Form {
 }
 /** The composed moment whose detail card has the view's form (research/round7/compose/list/SCREENS-menus.md, upgrades). */
 export const MOMENT: Readonly<Record<Form, string>> = { buy: 'forge_save_a', short: 'short_gold', maxed: 'maxed_and_owned', single: 'single_selected' };
-export const momentOf = (view: ForgeView): string => MOMENT[formOf(view)];
+/** The moment of a rank the wallet pays while nothing is bought: the dead REFUND under its reason (`refund_none`). */
+export const NONE_BOUGHT = 'refund_none';
+/** The end of the name of a moment the build composed (pipeline/compose/moments/upgrades.py): none of the planning's. */
+export const BUILT = '_not_approved';
+/** The build's moments: a single owned and picked; nothing bought beside a single picked, or beside a rank the wallet cannot pay. */
+export const OWN = { owned: `single_owned${BUILT}`, single: `single_none_bought${BUILT}`, short: `short_none_bought${BUILT}` } as const;
+/** The state of the account the build composed a moment for, or null. */
+export function ownOf(view: ForgeView): string | null {
+  const form = formOf(view), none = spent(view) === 0;
+  if (form === 'single') return priceOf(view, view.selected) === null ? OWN.owned : none ? OWN.single : null;
+  return form === 'short' && none ? OWN.short : null;
+}
+/**
+ * The composed moment of a view. `moments` are the moments the screen holds in this window: a moment of the
+ * build is named only where it is held (the carry is not this file's), else the planning's moment of the form.
+ */
+export function momentOf(view: ForgeView, moments: readonly string[] = []): string {
+  const own = ownOf(view), form = formOf(view);
+  if (own !== null && moments.includes(own)) return own;
+  return form === 'buy' && spent(view) === 0 ? NONE_BOUGHT : MOMENT[form];
+}
 
 // The kit's names of a button alive and dead, as every composed file of the screen gives them.
 const LIVE: Readonly<Record<string, string>> = { primary: 'button.gold', secondary: 'button.iron' };

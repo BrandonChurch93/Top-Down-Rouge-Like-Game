@@ -76,22 +76,26 @@ export function formOf(view: OutfitView): LookState {
   return item === undefined ? 'worn' : stateOf(view, item);
 }
 
-const BARE_FOOT = 'tab_horse_cloth';
+/** The one moment composed with the worn look picked: the Equipped pill at the foot bar's end, and no line (the horse cloth's tab). */
+const WORN = 'tab_horse_cloth';
 /**
  * The composed moments that can show a view, the best first (research/round7/compose/list/SCREENS-menus.md,
  * outfitter). EQUIP is composed on the armour tab only, the achievement's task on the dyes' only, the lord's
- * lock for the upright phone only, and the horse cloth's tab only with its worn look picked: on a file of
- * another tab the binder lays the view's tab on the file's grid, and where a family has no file of the first
- * moment the next one says as much as it has room for.
+ * lock for the upright phone only, and the worn look picked, under its Equipped pill, on the horse cloth's tab
+ * only (research/round7/compose/screens/outfitter.py, foot_bar: "P2C-45 (e): the Equipped pill at the bar's
+ * trailing end", for the worn look of any tab): on a file of another tab the binder lays the view's tab on
+ * the file's grid, and where a family has no file of the first moment the next one says as much as it has
+ * room for.
  */
 export function momentsOf(view: OutfitView): string[] {
   const form = formOf(view);
   const tab = view.tab === LORD_TAB ? 'locked_look' : `tab_${view.tab}`;
+  if (form === 'worn') return [WORN];
   if (form === 'owned') return ['owned_equip'];
   if (form === 'deed') return ['grid_scrolled'];
   if (form === 'lord') return ['locked_look_lord', 'locked_look'];
-  // The file of the tab whose own look worn is the one picked has no line to say where a look is sold.
-  return form === 'store' && tab === BARE_FOOT ? ['locked_look'] : [tab];
+  // The worn look's file has no line to say where a look is sold.
+  return tab === WORN ? ['locked_look'] : [tab];
 }
 export const momentOf = (view: OutfitView): string => momentsOf(view)[0]!;
 
