@@ -2,6 +2,67 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## ROAD 1: the app walks the screens' road; Level Select opens the World Map; CONTRACT 3's lines of the app. Dec 3, 2026, 5:36 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`; the whole run was MEASURED on 2394b3b6, which holds main 4d7e88cd (T26 LANDED) and WORLD BOOT 3 (0946ed4d). On top of it stand two commits that no code reads: 0791dcb7, the merge of origin/main 5228ca74 (the eleventh status: `kit/CLOCK.json`, `kit/PROGRESS.md`, `kit/REQUESTS.md`, `work/PICKS.md`, four files, MEASURED by `git diff --stat 2394b3b6 0791dcb7`), and this section. STATED, not a whole run on the top commit: the lead's whole run of trial t28 stood beside (the mail of 5:33 AM MT); what was run on the top tree is under MEASURED below.
+
+It also holds, whole, two branches that are not on main: G3's `agent/screens-3` at 468fd424 (bbdca671, the table of widths made anew 678cbe65, own-words 533c18ec) and G2's `agent/screens-2` at 78f31232 (SCREEN ROAD 0b93eedc on T26's main). So the revs that must stand before it: WORLD BOOT 3 0946ed4d, G3's rev, G2's SCREEN ROAD 2. In the same trial: capture's CAPTURE C3 126293f0 (`tools/playproof.mjs` SEAM.lead `world_map: 'menu.map.enter'`), without which the play proof's lead finds no way from the World Map to a ride.
+
+### What the rev holds
+
+- The road (`src/app/roads.ts`, new; `src/app/core.ts`). A row a screen: the view of the account, what a press asks (the screen's own reducer: G2's eight menus, G3's three Codex tabs, Delete save, Import save, Credits, Remap keys, Mount won, the two confirms), and the composed moment that shows a view. The core walks a reducer's step (`src/ui/road.ts`): `stay`, `open` (the screen showing becomes the way back, left with its view), `swap` (a sibling takes its place and its way back), `back`, `deed` (then stay, back, or a named screen). A screen with no row is not on the road and a step that names it is refused, nothing changed. A view is handed to the binder as `BindContext.view`.
+- Level Select opens the World Map (SCREENS-menus.md l.576): Main's Level Select is an `open` of `world_map`; the map's ENTER opens the Land view with its land, the Land view's START the Loadout with its level, the Loadout's Ride is the deed `ride {level, starter, mount}`, which starts the run. Back from each returns to the screen it was opened from, as it was left; the Title has no way back (l.575).
+- The Settings: from the Title's and Main's gear and from Pause (l.577, l.588). Opened from Pause the run waits under them (no step of the rules), the rows that are no run's (Delete, Import) take no press, Back returns to Pause. The rows that open a screen: Key bindings (Remap keys), Delete save (its two steps), Import save, Credits (the later viewing). `src/ui/binders/pause.ts` no longer dims `run.pause.settings`.
+- The account the screens read is kept in the core's memory (STAND-IN: `src/app/save/` is not wired). The deeds change it by the screens' own `change`; Delete all makes it a fresh profile's; Reset keys drops the device's bindings.
+- CONTRACT 3, row "G, app" (src/sim/contract/README.md l.458):
+  - `startRun(start, seed, capRow, buildCommit?)` (P2): the run's state carries the commit given, else the app's own. `src/app/main.ts` hands a replay file's own commit. Tested: given the file's commit the page's hash is the recorder's; given none it is another (`tests/app/options.test.ts`).
+  - `Game.setDiagnostic(name)` (P1): handed to the level scene as it is. Held by tsc to the contract; not tested in a page.
+  - `stats.lordKilled`: Victory's main button reads CONTINUE (`run.victory.continue`) in place of NEXT LEVEL on a lord's level (exact-rules F6, LR374). Dim still, a STAND-IN: what it opens asks whether the win is the first, which is the account's.
+  - `stats.rises`: read by nothing of mine. No line of the composed Results shows it; the save's receipt is to read it, and the save is not wired. NOT DONE.
+- A boss stands through a lord's break and his death (the lead's mail of 5:07 AM MT; contract 3, B2, `BossStage`). `src/ui/bind.ts`: `STANDING_STAGES` (`fight`, `break`, `dying`) and `bossStands(state)`, the one answer read by the bar's fill (`boss_bar.ts` l.24), the screen (`flow.ts`: the ring heading of a defeat, and the bar's screen), and the edge marker (`edge-marker.ts`: its source and the marker). Tested stage by stage, with `warning` and `dead` on the other side.
+- The composer tells the painter more of a part (G3's asks of PAINT 2, `src/ui/compose.ts`, `src/ui/layouts.ts`): the layout's unit, the element's own `slice_pt` and floor; an icon standing alone is one item of its own box. The page's `ready` waits for the kit's load; a kit file that fails is a line of the stand-ins list (`src/app/game.ts`). `tests/ui/piece.test.ts`.
+- `src/ui/compose.ts` l.216: the comment names the widths' table where it lies now (`src/ui/face-widths.json`).
+
+### The widths' table (owed by the lead's mail of 5:07 AM MT)
+
+MEASURED on 2394b3b6: `python3 tests/ui/fit/face-widths.py --check` (uharfbuzz installed by pip in this clone): "the file on hand equals what the fonts give", exit 0; over 735 strings the sum differs from HarfBuzz's whole line by 0.000003 em at most. The table on this tree is G3's 678cbe65, made anew by the script on main 4d7e88cd; nothing of the script needed a mend. Why it differed: the table is written by hand where HarfBuzz is installed, and `src/data/text.json` moved after its last writing (76 characters the newer strings hold, each alone, had no entry). npm test has no HarfBuzz and cannot run `--check`; what npm test does hold is `tests/ui/fit.test.ts` l.132, which fails by name on a character the table holds no width for. NOT DONE: no step of npm test says the table's proof strings are older than text.json.
+
+### Tests
+
+- `tests/app/road.test.ts`: the road through the World Map and back, screen by screen, in each window; the focus of a new screen lands on no Back arrow and no gear; the Settings from the Title and from Main, each tab of the rail, Back to the opener; the Settings from Pause (the run's hash beside a twin core that only waited: the same); the Codex.
+- `tests/app/road-walk.test.ts` (new, 8 tests): from the Title, every live control of every screen reached is pressed, in each of the four windows, once with nothing earned and once with gold and the earned doors; each press leads to a screen that composes and Back returns to the opener. Screens reached: with nothing earned 14 on the computer (wide) and 13 on the three touch windows (Remap keys is the computer's row); with gold and the earned doors 18 on the computer and 17 on the touch windows. Printed by the test: wide 36 places, 542 presses, and 47 places, 1,120 presses; ipad 35 and 508, 46 and 1,080; phoneUpright 36 and 525, 47 and 915; phoneSideways 35 and 496, 46 and 898; 2 presses lead into a run in each.
+- `tests/app/flow.test.ts`: restated for the road (Level Select now opens the World Map); a fall in a lord's break is a fall inside his ring; Victory's button on a lord's level.
+- `tests/ui/binders/boss_bar.test.ts`, `tests/ui/edge-marker.test.ts`: the standing stages.
+
+### MEASURED (Dec 3, 2026)
+
+- On 2394b3b6 (holds main 4d7e88cd), one whole run, niced, ended 5:33 AM MT: `npm test` exit 0; 398 files: 398 passed, 0 failed, 0 skipped; 5,481 tests: 5,379 passed, 0 failed, 91 skipped, 11 todo. `M7: 47 screens, 2452 layouts, 61877 words measured; keys drawn 489; keys not in the text file 0; keys that do not fit 0; ids the build cannot name 0`. `M8: touch things tested ipad 4814, sideways_phone 3991, upright_phone 3904 (12709 in all); miss 0`.
+- `npx tsc --noEmit`: clean (inside npm test, and alone before it).
+- `npm run build`: exit 0; dist/ holds 2,481 files, 48,736,025 bytes; paths in dist/index.html that are not relative: 0; outside addresses that could be loaded: 0.
+- `node tests/app/page-check.mjs stills`: 72 PASS, 0 FAIL, exit 0.
+- On 0791dcb7 (the merge of main 5228ca74): `node tools/plan-values.mjs --check` passes; `npx vitest run` over the 13 test files that name one of the four files main moved or the tools that read them (tests/tools gate, status, review, keep; five of tests/scenes/level; tests/app/world-boot; tests/world/sheets pack and door; tests/ui/paint-kit): 13 files passed, 192 tests passed, 1 skipped.
+- Over the trial's tree, as the cure of WORLD BOOT 2's fault asks: a scratch (never pushed) of trial/t28 001e0d06 with WORLD BOOT 3 0946ed4d, G2's SCREEN ROAD 2 431fda14, G3's e10079eb, CAPTURE C3 126293f0 and 2394b3b6 merged in that order: every merge clean; `npx tsc --noEmit` exit 0; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 129 files, 129 passed; 1,675 tests: 1,673 passed, 2 skipped.
+- `python3 tests/ui/fit/face-widths.py --check` on 2394b3b6: exit 0 (above).
+
+### PICKS of this rev: 2 new
+
+- `src/app/roads.ts`, the Armoury's row: with no entry chosen the Armoury stands on its first composed moment (SCREENS-menus.md l.586 names no entry it opens on).
+- `src/ui/flow.ts`: through a lord's death the fight's bar stays, empty with his health, until the stage is `dead` (ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys).
+
+STAND-INS, named in the code: the account in memory (`core.ts`); `LOADOUT_MOMENT`, `REMAP_MOMENT` (`roads.ts`); Victory's CONTINUE dim (`results.ts`). G2's and G3's picks are in their own reports.
+
+### NOT DONE
+
+- The save is not wired: the account lives in memory, no deed reaches `src/app/save/`, and a door is never earned by play (G2's HOLE `account.doors`).
+- Remap keys hears no key; Import save takes no typing and no paste.
+- `abandon_confirm` and `resume_panel` are not on the road: with a run saved, Ride starts the run.
+- The mount's reveal after a lord's Victory, the map's fog, the ending: not on the road (no first win is kept).
+- The road is walked in the core by its tests, not in the built page: page-check has no step that walks it.
+- The packs' restore row of the Settings by K1's `settingsLayout`: not laid.
+- `Game.setDiagnostic` in a page; `stats.rises`.
+- The lead's two of 5:33 AM MT, which came as the whole run ended: the six composed moments not carried (`src/ui/layouts/CARRY.json`: Main's two lock tips, `view_victory`, `second_tab`, the Land view's `level_locked`, the Title's `first_ride_cannot_save`) and the line of `src/app/game.ts` for G3's e10079eb (`widthsOwed`). Both in ROAD 2, with G2's 431fda14 and G3's e10079eb merged, measured whole when the trial's whole run is over.
+- Carried: every line of WORLD BOOT 3's and WORLD BOOT 2's NOT DONE below.
+
 ## WORLD BOOT 3: the door's reds of trial t25 mended (two of mine, two of G3's), on the main T26 LANDED left. Dec 3, 2026, 5:06 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`; the tree measured is 1ebca67a (this commit changes this file only). It holds origin/main 4d7e88cd (T26 LANDED: the fifteen revs from CONTRACT 3 83b27c6f to SCENE 16 6c866943, and the ledger made anew). It holds WORLD BOOT 2 (63c54853), my two mends and G3's two, and nothing more (the lead's ruling of 4:25 AM MT).
