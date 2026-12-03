@@ -53,7 +53,11 @@ export interface EliteBag {
   rallied: number[];
   rallyUntil: number;
   refreshAt: number;
+  /** The zone a rally planted (Solar Standard, l.275): its place, its reach, its end, its count; null when none stands. */
+  zone: Zone | null;
 }
+
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -95,7 +99,7 @@ export function bagOf(e: Enemy, cards: number): EliteBag {
     bag = {
       cds: Array.from({ length: cards }, () => 0), card: -1, act: 0, st: 'idle', until: 0, start: 0, lock: null, first: -1,
       cast: 0, halt: 0, hz: [], landed: [], later: [], spots: [], adds: [], guard: 'up', left: [],
-      rallied: [], rallyUntil: 0, refreshAt: -1,
+      rallied: [], rallyUntil: 0, refreshAt: -1, zone: null,
     };
     e.ai['elite'] = bag as unknown as JsonObject;
   }
@@ -126,6 +130,14 @@ function lockOn(state: State, e: Enemy): Lock {
 /** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers, Burrowers"): the plan's role words. */
 const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower'];
 
+/** The bodies a rally may link inside `r` L of a place: the nearest first, ties by arrival (the rules are at `regulars` below). */
+function eligibleNear(state: State, at: Vec, r: number): Enemy[] {
+  return state.enemies
+    .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
+      && hypot(o.pos.x - at.x, o.pos.y - at.y) <= r)
+    .sort((a, b) => hypot(a.pos.x - at.x, a.pos.y - at.y) - hypot(b.pos.x - at.x, b.pos.y - at.y) || a.spawnTick - b.spawnTick || a.id - b.id);
+}
+
 function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
   const tick = state.clock.tick;
   const d = hypot(state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y);
@@ -142,10 +154,7 @@ function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
     // PICK (the state holds no gait, no land and no word for "underground"): a body's gait and land are not
     // read, and a Flier or a Burrower is left out wherever it is, as the War Banner's hand leaves it out.
     // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
-    regulars: (r) => state.enemies
-      .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
-        && hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) <= r)
-      .sort((a, b) => hypot(a.pos.x - e.pos.x, a.pos.y - e.pos.y) - hypot(b.pos.x - e.pos.x, b.pos.y - e.pos.y) || a.spawnTick - b.spawnTick || a.id - b.id),
+    regulars: (r) => eligibleNear(state, e.pos, r),
     adds: bag.adds.length,
     lock: () => lockOn(state, e),
   };
@@ -331,13 +340,39 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
   }
   if (card.rally) {
     const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach).slice(0, card.rally.targets);
-    if (targets.length > 0) {
-      host.link(e, targets, tick + card.rally.ticks, card.rally.speedOnly);
-      bag.rallied = targets.map((o) => o.id);
-      bag.rallyUntil = tick + card.rally.ticks;
-      bag.refreshAt = card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
-    }
+    const until = tick + card.rally.ticks;
+    if (targets.length > 0) host.link(e, targets, until, card.rally.speedOnly);
+    bag.rallied = targets.map((o) => o.id);
+    bag.rallyUntil = until;
+    bag.refreshAt = targets.length > 0 && card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
+    // "drives banner-staff upright into the sand, anchoring a fixed ground aura zone" (l.275): where she stands
+    // on the strike's first tick, for the card's duration.
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly } : null;
   }
+}
+
+/**
+ * A planted zone, once a tick: "While the zone is live, up to `SolarStandardTargets` 6 walking desert regulars
+ * inside it gain `rally_speed_classes_up` and `rally_strike_class`" (l.275). A regular that comes into the zone
+ * while fewer than the count are linked is linked to the zone's end.
+ * PICK (l.20 pauses "the elite, all its clocks, and its marks" on a freeze and names no planted zone): the zone
+ * is the staff's, not a clock of the body; it runs on while she is held, as the links the module keeps do.
+ * WAITS: "links break if a regular leaves 3.20 L" (l.275): the Host ends every link of a body or none.
+ */
+function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
+  const z = bag.zone;
+  if (!z) return;
+  if (state.clock.tick >= z.until) {
+    bag.zone = null;
+    return;
+  }
+  bag.rallied = bag.rallied.filter((id) => { const o = enemyById(state, id); return o !== undefined && !o.gone && linked(state, o); });
+  const room = z.targets - bag.rallied.length;
+  if (room <= 0) return;
+  const come = eligibleNear(state, z, z.r).slice(0, room);
+  if (come.length === 0) return;
+  host.link(e, come, z.until, z.speedOnly);
+  for (const o of come) bag.rallied.push(o.id);
 }
 
 /**
@@ -357,6 +392,7 @@ function refresh(state: State, e: Enemy, host: Host, bag: EliteBag): void {
 function forget(bag: EliteBag): void {
   bag.rallied = [];
   bag.refreshAt = -1;
+  bag.zone = null;
 }
 
 /**
@@ -539,7 +575,12 @@ export const elites: Hand = {
    * it is, whether its caster thinks on this tick or is held. A group of shots lands one hit between them
    * (l.143 "capped at one Hit total", l.341 "Hit once maximum", l.486 "capped at one Hit maximum"): when one of a flock is gone before its end, the rest go.
    */
-  tick(state: State): void {
+  tick(state: State, _ctx: Ctx, host: Host): void {
+    // The planted zones, whether their bodies think on this tick or are held.
+    for (const e of state.enemies) {
+      const bag = e.ai['elite'] as unknown as EliteBag | undefined;
+      if (bag && bag.zone && !e.gone) tendZone(state, e, host, bag);
+    }
     const flying = new Map<string, number>();
     const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
     for (const h of state.hazards) if (loosed(h)) flying.set(key(h), (flying.get(key(h)) ?? 0) + 1);
@@ -575,7 +616,8 @@ export const elites: Hand = {
     bag.later = [];
     bag.landed = [];
     bag.spots = [];
-    // "Killing Chime Caller ... snaps all links immediately and cancels the 1.50 s refresh" (l.554).
+    // "Killing Chime Caller ... snaps all links immediately and cancels the 1.50 s refresh" (l.554); the zone
+    // ends "immediately when Sun-Priestess dies" (l.275). The links themselves are the module's to end.
     forget(bag);
     bag.card = -1;
     bag.first = -1;
