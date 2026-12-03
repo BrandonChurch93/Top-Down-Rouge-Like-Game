@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, CONFIG, loadData, numbersIn } from './helpers.mjs';
+import { ROOT, CONFIG, loadData, numbersIn, recordText } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
 import { readViews, readBossHelperCaps, ViewError, NUMBER_WORDS } from '../lib/views.mjs';
 import { readEnemyAttacks } from '../lib/attacks.mjs';
@@ -15,11 +15,20 @@ const prov = loadData('provenance/views.json');
 const settings = loadData('settings.json');
 const settingsProv = loadData('provenance/settings.json');
 const levels = loadData('levels.json');
-const planLine = (file, n) => fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[n - 1];
+// These tests hold the views against the plan. A number of the prose that a line of pipeline/OVERRIDES.tsv changed
+// is put back here to the plan's value, which its record keeps; the lines themselves are tested in data.test.mjs.
+for (const [name, p] of Object.entries(prov.prose.values)) {
+  if (!p.overridden) continue;
+  assert.equal(views.prose[name].overridden, true, name);
+  views.prose[name].value = Number(p.overridden.plan_value);
+  delete views.prose[name].overridden;
+}
+const planLine = (file, n) => recordText(file).split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
-// The views readViews makes: every view but the one made over the enemy cards (lib/attacks.mjs).
-const { enemyAttacks: attacks, bossHelperCaps: helperCaps, ...viewsOfThePlan } = views;
+// The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
+// the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs).
+const { enemyAttacks: attacks, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());

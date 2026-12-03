@@ -7,11 +7,11 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, ticksOf } from '../../sim/contract/index';
+import { enemyById, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS,
-  pickupLook, pickupSize, propLook, riderRadius, shakeNumbers, slamShakeL, warningLook,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, hitWords, isBigHit,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { CUT, EFFECT_CAP, LIFE_S, RATIO, SHAKE, healthBarTop } from './standin-style';
@@ -75,6 +75,12 @@ export interface Shake {
 /** A number from -1 to 1 that is a pure function of a tick and a stream: the shake's noise. */
 const noise = (tick: number, stream: number): number => hashUnit(tick, stream) * 2 - 1;
 
+/** Where a living elite stood at the last tick: what the scene keeps of him for his going. */
+interface ElitePlace { tick: number; x: number; y: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
+
+/** An elite going off at a boss's warning: from where he stood, straight to the edge that was nearest. */
+interface Going { id: number; born: number; x: number; y: number; dx: number; dy: number; far: number; speedLs: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
+
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
 
@@ -131,6 +137,11 @@ export class SceneModel {
   private readonly wallRises = ticksOf(arenaWallRisesS());
   private readonly bandFades = ticksOf(arenaBandFadesS());
 
+  /** Each living elite's place at the last tick, by his id; and the elites going off (eliteGoing). */
+  private readonly elitePlace = new Map<number, ElitePlace>();
+  private goings: Going[] = [];
+  private readonly goingBy = eliteGoing();
+  private readonly goingLasts = ticksOf(this.goingBy.lastS);
   private readonly pool: DrawItem[] = [];
   private used = 0;
   private readonly out: DrawItem[] = [];
@@ -165,6 +176,8 @@ export class SceneModel {
     this.traumaBefore = 0;
     this.ringSeen = null;
     this.ringDiedAt = -1;
+    this.elitePlace.clear();
+    this.goings = [];
   }
 
   // -------------------------------------------------------------------------------------------------
@@ -190,6 +203,9 @@ export class SceneModel {
     // A cut: the rules' zoom steps after a tick it stood at (under Reduce motion the rules step it at the
     // first tick of a ring's warning, at the tick the ease back would end, and at a window changed in a
     // fight). The scene draws it as a cross-fade from the rules' rectangle of the tick before (cutFade).
+    // PICK (game-plan/GAME-PLAN-settings.md l.101, "Replaces zoom swoop with a 0.20 s opacity cross-fade (or
+    // single step cut)", says not what the scene takes for a cut): a change of the rules' zoom after a tick it stood at, under the scene's own
+    // Reduce motion; so a zoom that eases makes one cross-fade at its first tick, never one a tick.
     const from = this.viewBefore;
     const stepped = from !== null && Math.abs(v.zoom - from.zoom) > CUT.sameZoom;
     if (this.reduceMotion && stepped && this.zoomStood && from !== null) {
@@ -215,6 +231,29 @@ export class SceneModel {
       this.ringSeen = null;
       this.ringDiedAt = -1;
     }
+
+    // The elites going off: one is done at the end of the warning's length. Then each living elite's place
+    // at this tick, kept for the tick he is taken off at (the event says his id and not where he stood).
+    let going = 0;
+    for (const g of this.goings) if (now - g.born < this.goingLasts) this.goings[going++] = g;
+    this.goings.length = going;
+    for (const e of state.enemies) {
+      if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
+      let place = this.elitePlace.get(e.id);
+      if (!place) {
+        place = { tick: now, x: 0, y: 0, radius: 0, body: e.body, form: e.form, facing: 1 };
+        this.elitePlace.set(e.id, place);
+      }
+      place.tick = now;
+      place.x = e.pos.x;
+      place.y = e.pos.y;
+      place.radius = e.radius;
+      place.body = e.body;
+      place.form = e.form;
+      const toward = e.vel.x !== 0 ? e.vel.x : state.rider.pos.x - e.pos.x;
+      place.facing = toward < 0 ? -1 : 1;
+    }
+    for (const [id, place] of this.elitePlace) if (place.tick !== now) this.elitePlace.delete(id);
 
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
@@ -249,17 +288,23 @@ export class SceneModel {
   private onEvent(state: State, e: SimEvent): void {
     const r = state.rider.pos;
     switch (e.type) {
+      case 'eliteWithdrawn':
+        this.startGoing(state, e.id, e.tick);
+        break;
       case 'enemyHit': {
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
         // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
-        if (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery) this.flashAt.set(e.id, e.tick);
+        // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
+        // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
+        const words = hitWords(e);
+        if (!words.guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        this.add('spark', words.guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, slot, e.crit);
+        const big = this.bigHit(state, e.id, slot, e.crit, words.smite);
         if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
@@ -273,7 +318,8 @@ export class SceneModel {
       }
       case 'riderHit':
         this.riderFlashUntil = e.tick + this.life.riderFlash;
-        this.jolt(this.shakeBy.riderHitL);
+        // By the hit's class, whoever deals it (kinds.ts, riderHitShakeL; game-plan/SOUND.md l.259).
+        this.jolt(riderHitShakeL(this.shakeBy, e.class));
         this.ring('riderHit', e.tick, r.x, r.y, this.riderR, true);
         break;
       case 'riderHealed':
@@ -296,17 +342,50 @@ export class SceneModel {
     }
   }
 
+  /** Whether a hit is a big hit, by the one rule of kinds.ts (isBigHit): what the state says of the weapon and of the body. */
   /**
-   * Whether a hit is a big hit (GAME-PLAN-settings.md l.38, `big_hits`: "crits, Smite hits, evolved hits and
-   * boss hits"): a crit, a hit of a weapon past its base form, a hit on a boss's or a giant's body. PICK (the
-   * same line names "Smite hits" too; the event enemyHit does not say a hit was a Smite, and gets its flag
-   * with the contract's next revision): until then a Smite hit is big only when it is one of the other three.
+   * An elite taken off at a boss's warning starts his going: from where he stood at the tick before, straight
+   * to the edge of the rules' view that is nearest as the view stands at this tick; the edge is kept and does
+   * not follow the camera after. One the scene never saw (taken off at the tick he came) has no going.
+   * PICK (game-plan/ENEMIES-elites.md l.19, "off the nearest edge", says not how far off): his middle ends a
+   * body's width past the edge, so the whole of him is out with half a body to spare.
+   * PICK (ENEMIES-elites.md l.19 gives no speed): where the Run class would not bring him off by the end of
+   * the warning, he goes as fast as brings him off at that end, and never slower than Run.
    */
-  private bigHit(state: State, enemyId: number, slot: number, crit: boolean): boolean {
-    if (crit) return true;
-    if (slot >= 0 && state.build.weapons[slot]!.form !== 'base') return true;
+  private startGoing(state: State, id: number, tick: number): void {
+    const place = this.elitePlace.get(id);
+    if (!place) return;
+    this.elitePlace.delete(id);
+    const v = state.view;
+    const left = place.x - (v.x - v.w / 2);
+    const right = v.x + v.w / 2 - place.x;
+    const up = place.y - (v.y - v.h / 2);
+    const down = v.y + v.h / 2 - place.y;
+    // The least of the four; of two equal the first in this order stands: left, right, up, down.
+    let least = left;
+    let dx = -1;
+    let dy = 0;
+    if (right < least) { least = right; dx = 1; dy = 0; }
+    if (up < least) { least = up; dx = 0; dy = -1; }
+    if (down < least) { least = down; dx = 0; dy = 1; }
+    const far = Math.max(0, least + 2 * place.radius);
+    const by = this.goingBy;
+    const speedLs = Math.max(by.speedLs, far / (by.lastS - by.haltS));
+    this.goings.push({
+      id, born: tick, x: place.x, y: place.y, dx, dy, far, speedLs, radius: place.radius, body: place.body, form: place.form,
+      facing: dx < 0 ? -1 : dx > 0 ? 1 : place.facing,
+    });
+  }
+
+  private bigHit(state: State, enemyId: number, slot: number, crit: boolean, smite: boolean): boolean {
     const body = enemyById(state, enemyId);
-    return body !== undefined && (body.form === 'boss' || body.form === 'giant');
+    return isBigHit({
+      crit,
+      smite,
+      weaponForm: slot >= 0 ? state.build.weapons[slot]!.form : null,
+      bodyForm: body ? body.form : null,
+      fightsBody: state.boss !== null && state.boss.enemyId === enemyId,
+    });
   }
 
   /** Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` the big ones. */
@@ -407,7 +486,7 @@ export class SceneModel {
 
   /**
    * How much of the picture before a cut still shows, from 1 at the cut to 0 when the cross-fade has run
-   * (GAME-PLAN-settings.md l.96, the Reduce Motion column: "Instant camera cut or 0.20 s cross-fade"; the
+   * (game-plan/GAME-PLAN-settings.md l.101: "a 0.20 s opacity cross-fade (or single step cut)"; the
    * lead's pick of Dec 2, 2026, 9:45 PM MT: the cross-fade, at both steps). By the tick and the picture's
    * `alpha`, never a clock. 0 where no cut is in flight.
    */
@@ -507,6 +586,21 @@ export class SceneModel {
       const it = this.item('chest', c.id, c.pos.x, c.pos.y, this.loose);
       it.form = c.source;
       if (c.touched) it.flags |= FLAG.set;
+    }
+
+    // The elites going off, under the living bodies: each stands for the halt, then goes straight to his edge.
+    for (const g of this.goings) {
+      const moved = Math.min(g.far, Math.max(0, ((now - g.born + a) * stepSeconds() - this.goingBy.haltS) * g.speedLs));
+      if (moved >= g.far) continue;
+      const x = g.x + g.dx * moved;
+      const y = g.y + g.dy * moved;
+      if (!seen(x, y, g.radius)) continue;
+      const it = this.item('enemy', g.id, x, y, g.radius);
+      it.look = bodyLook(g.body).id;
+      it.form = g.form;
+      it.facing = g.facing;
+      it.angle = Math.atan2(g.dy, g.dx);
+      it.flags = FLAG.leaving;
     }
 
     // Bodies by their y, the farther first; two at one y in id order.

@@ -12,7 +12,8 @@ import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
-import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, markerSource } from '../ui/edge-marker';
+import { chestFile, pctOf } from '../ui/chest-extras';
+import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
@@ -47,6 +48,12 @@ export interface AppGame extends Game {
   handLimitSteps(): number;
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
+  /**
+   * The id of the control the keys' and the controller's focus stands on, on the screen that shows: an id of
+   * controls(), the one a Confirm would land on. Null where no control takes a press, and where the pointer was
+   * the last device (no ring is drawn). Reading it moves nothing: the focus is set at a picture and at a press only.
+   */
+  focus(): string | null;
 }
 
 const MS_PER_S = 1000;
@@ -164,40 +171,51 @@ export const createGame: CreateGame = (options): AppGame => {
     }
     stale = false;
     const state = core.fixed() ? null : core.state();
-    let laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+    // A composed file another takes from: asked for when it is first needed, used when it has come.
+    const borrow = (id: string, from: string, textPct: number): LayoutFile | null => {
+      const held = loadedLayout(id, from, lay.family, textPct);
+      if (held === null) {
+        const load = loadLayout(id, from, lay.family, textPct);
+        pending.add(load);
+        void load.finally(() => pending.delete(load));
+      }
+      return held;
+    };
+    // The chest's summary takes Redraw and the overflow's note from the files that hold them (src/ui/chest-extras.ts);
+    // until they have come the screen is not laid, as a screen whose own layout has not come.
+    const whole = screen.id === 'chest' ? chestFile(file, state, (from, textScale) => borrow(screen.id, from, pctOf(textScale))) : file;
+    if (whole === null) { stale = true; return; }
+    let laid = bound(screen.id, whole, state, core.ui(), !core.fixed());
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
-      // A composed file a marker's form is taken from: asked for when it is first needed, used when it has come.
-      const formFile = (source: { id: string; moment: string }): LayoutFile | null => {
-        const from = loadedLayout(source.id, source.moment, lay.family, pct);
-        if (from === null) {
-          const load = loadLayout(source.id, source.moment, lay.family, pct);
-          pending.add(load);
-          void load.finally(() => pending.delete(load));
-        }
-        return from;
-      };
+      const formFile = (source: { id: string; moment: string }): LayoutFile | null => borrow(source.id, source.moment, pct);
       // The guide arrows to chests and elites show only while the setting is on; the danger marks always.
       const arrows = core.store.guideArrows();
       const elites = arrows && elitesToFind(state).length > 0;
       const chests = arrows && chestsToFind(state).length > 0;
-      const source = markerSource(state) ?? (eventMarks(state) || elites ? CHEVRON_SOURCE : null);
+      // The elites that withdrew at the warning that stands: their cue goes with the arrows' setting (src/ui/edge-marker.ts).
+      const leaving = arrows ? core.leaving() : [];
+      const source = markerSource(state) ?? (eventMarks(state) || elites || leaving.length > 0 ? CHEVRON_SOURCE : null);
       const from = source === null ? null : formFile(source);
       const form = from === null ? null : bossMarkerForm(from);
       const chestFile = chests ? formFile(CHEST_SOURCE) : null;
-      const more: LayoutElement[] = [];
+      const danger: LayoutElement[] = [];
+      const gold: LayoutElement[] = [];
       // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
       // field no boss's block stands on the screen, and the border is laid from the row alone.
       const barShown = screen.id === 'boss_bar';
       const row = hudRowShare(lay, pct);
       if (form !== null) {
         const marker = barShown ? bossMarker(form, state, lay) : null;
-        more.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
+        danger.push(...entryChevrons(form, state, lay, barShown ? undefined : row), ...(marker === null ? [] : [marker]));
       }
       // The arrows' border is the row's on every live screen: beside the boss's block they stand at the row's
       // border, and one that would lie over the block goes under it (clearOfHud).
-      if (arrows) more.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
+      if (arrows) gold.push(...guideMarkers({ chest: chestFile === null ? null : chestMarkerForm(chestFile), elite: elites ? form : null }, state, lay, row));
+      if (form !== null && leaving.length > 0) gold.push(...withdrawCues(form, state, lay, leaving, row));
+      // A danger mark lies on top of a gold one where they meet (inDrawOrder).
+      const more = inDrawOrder(danger, gold);
       if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...clearOfHud(more, laid.elements, lay, state.view)] };
     }
     const stands = `${screen.id}/${moment}`;
@@ -418,6 +436,7 @@ export const createGame: CreateGame = (options): AppGame => {
     moments: () => layoutMoments(),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
     pressControl(id) { refresh(); return core.act(id) !== 'none'; },
+    focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;
       cancelAnimationFrame(raf);

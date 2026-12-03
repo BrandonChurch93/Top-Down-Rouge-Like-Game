@@ -5,14 +5,14 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
-import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
+import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { FLAG, blankItem, cutFadeS, hazardLook, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, blankItem, cutFadeS, eliteGoing, hazardLook, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
@@ -54,6 +54,39 @@ function load(which: string, row: string, after: number): { enemies: number; haz
   shown = dev.state;
   run = null;
   return { enemies: dev.state.enemies.length, hazards: dev.state.hazards.length, tick: dev.state.clock.tick };
+}
+
+/**
+ * The demo state with its elites taken off as the rules take them at a boss's warning (the event
+ * eliteWithdrawn, each out of the list of bodies), then `after` ticks more: for the stills of their going.
+ * Before it they are put at three places of the view, so that each has another edge nearest; where they
+ * stand is the page's choice and no number of the game.
+ */
+function loadGoing(row: string, after: number): { going: number; tick: number; haltTicks: number; lastTicks: number } {
+  const dev = demoScene(width / height, capRow(row));
+  const state = dev.state;
+  const v = state.view;
+  const elites = state.enemies.filter((e) => ELITE_FORMS.includes(e.form));
+  const places = [{ x: -0.3, y: 0.05 }, { x: 0.32, y: -0.1 }, { x: 0.08, y: 0.3 }];
+  elites.forEach((e, i) => {
+    const at = places[i % places.length]!;
+    e.pos = { x: v.x + v.w * at.x, y: v.y + v.h * at.y };
+    e.prev = { ...e.pos };
+  });
+  scene.reset();
+  scene.tick(state, []);
+  state.clock.tick++;
+  const tick = state.clock.tick;
+  state.enemies = state.enemies.filter((e) => !elites.includes(e));
+  scene.tick(state, elites.map((e) => ({ type: 'eliteWithdrawn', tick, id: e.id, body: e.body, hp: e.hp })));
+  for (let i = 0; i < after; i++) {
+    state.clock.tick++;
+    scene.tick(state, []);
+  }
+  shown = state;
+  run = null;
+  const by = eliteGoing();
+  return { going: elites.length, tick: state.clock.tick, haltTicks: ticksOf(by.haltS), lastTicks: ticksOf(by.lastS) };
 }
 
 function need(): State {
@@ -208,6 +241,7 @@ function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
 
 const sceneDev = {
   width, height,
+  loadGoing,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */

@@ -6,7 +6,7 @@ import showcase from '../../../config/showcase.json';
 import { relics, settingNumber } from '../../../src/data/index';
 import type { ChestOverlay, ChestSource, State } from '../../../src/sim/contract/index';
 import { count } from '../../../src/ui/bind';
-import { credited, mostPlaces, summaryForm } from '../../../src/ui/binders/chest';
+import { credited, mostPlaces, REDRAW_DIM_USED, summaryForm } from '../../../src/ui/binders/chest';
 import { words } from '../../../src/ui/words';
 import { composed, makeCore } from '../../app/helpers';
 import type { Core } from '../../../src/app/core';
@@ -63,7 +63,7 @@ describe('the chest of five places', () => {
       expect(times(shown, words('run.chest.rank_change', { from: 0, to: STEP }))).toBe(five.length - STEP);
     });
 
-    it(`${window}: five places of which one has no rank to give are four rows, and the gold paid stands in the fifth's place`, () => {
+    it(`${window}: five places of which one has no rank to give are four rows, and the gold paid is told once on the note, in no row`, () => {
       const paid = settingNumber('chest_overflow_gold');
       const four = RELICS.slice(0, mostPlaces() - STEP);
       const { core, state } = withChest(window, 'elite', [...four.map(rank), { kind: 'gold' as const, item: null, rank: 0, gold: paid }], mostPlaces());
@@ -81,6 +81,44 @@ describe('the chest of five places', () => {
       expect(texts(core)).toContain(words('run.chest.war_gold', { amount: count(credited(state, settingNumber('war_chest_gold'))) }));
     });
 
+    it(`${window}: a chest of five with Redraw owned shows Redraw on the file of five, a control of the screen; spent, it is dim with its reason and takes no press`, () => {
+      const five = RELICS.slice(0, mostPlaces());
+      const { core, state } = withChest(window, 'war', five.map(rank), mostPlaces());
+      const live = (): string[] => composed(core).controls.filter((c) => c.enabled).map((c) => c.id);
+      // Not owned (a new save): no Redraw on the file of five, as before.
+      expect(state.meta.start.purchases.chestRedraw).toBe(false);
+      expect(live()).not.toContain('run.chest.redraw');
+      expect(texts(core)).not.toContain(words('run.chest.redraw', { n: state.charges.redraw }));
+      // Owned: the file of five stays, with Redraw on it.
+      state.meta.start.purchases.chestRedraw = true;
+      state.charges.redraw = settingNumber('chest_redraw_charges');
+      expect(core.screen()).toEqual({ id: 'chest', moment: 'chest_war_chest' });
+      expect(times(texts(core), words('run.chest.redraw', { n: state.charges.redraw }))).toBe(STEP);
+      expect(composed(core).controls.map((c) => c.id)).toContain('run.chest.redraw');
+      expect(live()).toContain('run.chest.collect');
+      // Every row and the war chest's pill stand as without it.
+      for (const item of five) expect(times(texts(core), relicName(item))).toBe(STEP);
+      expect(times(texts(core), words('run.chest.war_gold', { amount: count(credited(state, settingNumber('war_chest_gold'))) }))).toBe(STEP);
+      // Spent: dim, with the line that says why, and the press does nothing.
+      state.charges.redraw = 0;
+      expect(core.screen()).toEqual({ id: 'chest', moment: 'chest_war_chest' });
+      expect(times(texts(core), words('run.chest.redraw', { n: 0 }))).toBe(STEP);
+      expect(times(texts(core), words(REDRAW_DIM_USED))).toBe(STEP);
+      expect(live()).not.toContain('run.chest.redraw');
+      expect(core.act('run.chest.redraw')).toBe('none');
+      expect(live()).toContain('run.chest.collect');
+    });
+    it(`${window}: a chest where no position gives a rank shows no row and the note once, with Collect`, () => {
+      const paid = settingNumber('chest_overflow_gold');
+      const gold = { kind: 'gold' as const, item: null, rank: 0, gold: paid };
+      for (const places of [[gold], RELICS.slice(0, mostPlaces()).map(() => gold)]) {
+        const { core, state } = withChest(window, 'elite', places, places.length);
+        const shown = texts(core);
+        expect(times(shown, words('run.chest.overflow', { amount: count(credited(state, paid * places.length)) }))).toBe(STEP);
+        expect(shown.filter((t) => RELICS.map(relicName).includes(t))).toEqual([]);
+        expect(composed(core).controls.filter((c) => c.enabled).map((c) => c.id)).toContain('run.chest.collect');
+      }
+    });
     it(`${window}: a smaller chest that pays gold for a rank it cannot give shows the cards and the note under them`, () => {
       const paid = settingNumber('chest_overflow_gold');
       const places = [rank(RELICS[0]!), { kind: 'gold' as const, item: null, rank: 0, gold: paid }];
