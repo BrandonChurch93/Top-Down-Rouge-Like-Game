@@ -39,7 +39,7 @@ Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2b 145
 
 ### QUESTION
 
-- `view_victory`'s 12 planning files name `references/kit/parts/redraw/seal.seal.png` for the icon. My pick: the carry keeps the planning's files as they are and the composer reads that one path as the row `seal` is not built; instead G2 lays 12 not-approved copies naming the row, as it did for the other 24, and CARRY.json takes them under `build`. Easiest to undo: one line back when the planning mends its files.
+- `view_victory`'s 12 planning files name `references/kit/parts/redraw/seal.seal.png` for the icon. My pick: the carry keeps the planning's 12 files byte for byte, and no reading of a file path as a row is built into the composer; G2 lays 12 not-approved copies that name the row under `pipeline/compose/`, as it did for the other 24, and CARRY.json takes them under `build`. Easiest to undo: one line back the day the planning mends its files. Until then those 12 show the seal's stand-in.
 
 ## RESULTS 2 with main and the Bestiary's unmet body: the second sha for t32. Dec 3, 2026, 10:04 AM MT
 
