@@ -1,5 +1,77 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 10:30 AM MT. ENEMIES 14: Lingering Bile's two other carriers (LA3), and the Toad's pool under the rule's shared cap and placement
+
+The lead's word of 9:26 and 9:30 AM MT ("You keep the frame and Lingering Bile"; "each rule its own rev with
+its M9 row played in the real module and its rule-offs red"). On ENEMIES 13 3e8108ab. MANIFEST not moved.
+
+**What it holds**
+
+- src/sim/enemies/landrule.ts (game-plan/ENEMIES-behaviours.md l.548 to l.557):
+  - `claimBile(state, ctx, e)`: a Marsh Leech or a Bloat Corpse (regular or elite; `BILE_CARRIERS`) claims
+    its deposit as its own attack starts ("others claim on starting their authored parent attack"), once a
+    sequence, and none with the cap full ("without the place, use the plain parent effect"). The claim is a
+    neutral hazard of no size that never goes live (`own.hand` `landrule.bile.claim`, `own.rule`,
+    `own.claim: true`), as the Toad's reservation is: the rule's count (ruleInPlay) holds it from that tick
+    (l.524, "including pending reservations"). It carries no `own.stays`: it goes with a body that falls in
+    its attack ("interrupted attacks never deposit"; a Sapper killed before its live blast, l.557).
+  - `leaveBile(state, ctx, host, e, at, after, blocked)`: the claim becomes the ring through layRule (the
+    cap, the site, the land's place passed on from the body, the way out, the rest of the site): a Landing
+    ring of the card's width, `tellAt` = now + `after` ("0.60 s separate inward fill after parent damage
+    ends"), live for the card's window, `once: true` Graze of the level's raw, `own.stays: true` ("an
+    already warned patch persists through source death"). No claim, a blocked rush, or a no of layRule:
+    nothing laid, the claim let go.
+  - siteFree: a claim (`own.claim`) has no footprint. restSite takes a body's number alone (`Pick<Enemy,
+    'id'>`; every caller of today still fits).
+- src/sim/enemies/index.ts: the claim in `startTell` of a lane card (a Leech's Cut-in; of a pair the first
+  tell claims, the second finds the claim held); the deposit in `cardEnded` at the stopped feet (of a pair
+  the last completed landing: after the second, or after the first at its recovery's end when no second
+  follows).
+- src/sim/enemies/sapper.ts: the claim in `arm` (the fuse is lit); the deposit at the live blast's centre
+  before the body leaves, its tell from the blast's last tick (`after` = the fuse card's strike). A Dead
+  Fuse never calls it.
+- src/sim/enemies/skirmisher.ts (the Venom Toad, l.263 to l.272): its reservation and its pool now carry
+  `own.rule` (was `own.deposit`, a key no other file read), so the three carriers are one count; the cap is
+  ruleCap (one across the land through the early levels, l.524; the Toad read the setting alone before:
+  a CHANGE of the game at levels 1 to 3 of LA3: two Toads' pools at once are now one). The pool is laid
+  only on a free site (siteFree) and rests its site after (restSite), as l.519 and l.524 say of every rule.
+- tests/sim/enemies/lingering-bile.test.ts (new, 18 tests, the real module); toad.test.ts (11 to 14 tests:
+  the cap test at an early and at a later level, the site's rest, no pool over another rule's footprint);
+  m9.test.ts: the row 'Lingering Bile' (a regular Marsh Leech, rides 'Cut-in', the real module).
+
+**MEASURED** (on this tree)
+
+- `npx tsc --noEmit`: exit 0.
+- Focused set (tests/sim/enemies, tests/sim/director, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  80 files, 1,172 passed, 0 failed, 0 skipped.
+- Riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound): 42 files, 580 passed, 0 failed, 29 skipped.
+- The M9 line: "M9: enemies' hands: with a ground mark 25 (the list's 25; 19 laid it before the hit, 6 are a
+  regular's card that lays none as its line says, its mark being an elite's, a giant's, a boss's or a
+  lord's), without 8 (the list's 8); 33 cards played (9 of them the module's own, in the real module), 0 not
+  built".
+- Rule-offs (each a change of the source, lingering-bile.test.ts and toad.test.ts run against it): 40 red of
+  40. The first whole pass left one green ('a body claims twice'); the test 'a pair claims once where the
+  cap has room for more' was added and that rule-off is red with it (run again alone after the focused set).
+- NOT RUN: the whole `npm test`, `npm run build` (the lead's rule beside a trial: the trial is the judge).
+
+**PICKS** (96 lines with the word in 18 files of mine, was 94; two new, both in landrule.ts at leaveBile)
+
+- "interrupted attacks never deposit" (l.550) names no interruption: a rush that a solid or a root stopped
+  short (`blocked`; l.28, "If Root interrupts a travelling strike") leaves none. To undo: one test.
+- "clipped by solids" (l.551): the disk is laid whole, as Cinder Fall's and the Toad's pool are (the
+  contract holds no clipped shape).
+
+**NOT DONE**
+
+- "No contact double-count with the leech" (l.553) beyond the rider's own gate of hits.
+- The Toad's pool takes no place of the land through Host.follow: its own card keeps "the original
+  Skirmisher and warning place" (l.268), as before this rev.
+- A Split child of a Marsh Leech brood (the LA3 Splitter's children) carries no bile: `carries` reads
+  regular and elite forms alone (l.517).
+- The older owed list of ENEMIES 13 stands.
+
 ## Dec 3, 2026, 10:05 AM MT. ENEMIES 13: the four calls L2 asked for, and the cast's place within one tick
 
 L2's needs of 9:34, 9:52 and 9:58 AM MT (Fae Glamour, Geometric Formation), and the lead's word of 9:51 AM MT
