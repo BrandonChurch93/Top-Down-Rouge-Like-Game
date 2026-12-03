@@ -13,9 +13,26 @@
     "running": false,
     "buildTeamDone": false,
     "buildTeamDoneWhen": "True when the freeze of Phase 5 is logged, and at no other time.",
-    "check": "not reached"
+    "check": "not reached",
+    "runningFor": null
   },
-  "lastTickAt": null,
+  "lastTickAt": "2026-12-02T23:58:28.648Z",
   "lastStatusAt": null,
-  "log": []
+  "log": [
+    {
+      "at": "2026-12-02T23:58:28.374Z",
+      "atMT": "Dec 2, 2026, 4:58 PM MT",
+      "what": "task start: no time added"
+    },
+    {
+      "at": "2026-12-02T23:58:28.648Z",
+      "atMT": "Dec 2, 2026, 4:58 PM MT",
+      "what": "build phase is 0"
+    }
+  ],
+  "build": {
+    "phase": 0,
+    "phaseHours": {},
+    "note": "Build time per phase, a measurement only: build work has no hour cap (HOUSE-RULES 3)."
+  }
 }

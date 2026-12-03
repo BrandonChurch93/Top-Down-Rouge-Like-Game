@@ -1,0 +1,11 @@
+{
+  "name": "dusk-knight",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dusk Knight",
+  "scripts": {
+    "clock": "node tools/clock.mjs",
+    "look": "node tools/look.mjs"
+  }
+}
