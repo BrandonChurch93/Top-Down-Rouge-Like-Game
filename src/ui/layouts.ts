@@ -33,6 +33,8 @@ export interface LayoutElement {
   align?: string;
   valign?: string;
   lines?: number;
+  /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
+  scales?: boolean;
   line_height?: number;
   icon?: string;
   icon_h?: number;

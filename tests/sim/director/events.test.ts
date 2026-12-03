@@ -37,6 +37,9 @@ describe('the events on the ground', () => {
   let inGap = -Infinity;
   let nearest = Infinity;
   let ringTicks = 0;
+  /** The farthest a ring's mark ever reached past the nearest side of the rectangle shown; the ticks it lay. */
+  let ringMarkOut = -Infinity;
+  let ringMarkTicks = 0;
 
   beforeAll(() => {
     bed = makeBed({ modules: { boss: bossDouble() } });
@@ -56,6 +59,11 @@ describe('the events on the ground', () => {
       for (const h of marksOf(bed)) {
         if (h.phase === 'live') markLive = true;
         if (tick > h.endAt) markLate = true;
+        if (h.shape.kind !== 'ring') continue;
+        const v = state.view;
+        const { x, y, rOuter } = h.shape;
+        ringMarkOut = Math.max(ringMarkOut, x + rOuter - (v.x + v.w / 2), v.x - v.w / 2 - (x - rOuter), y + rOuter - (v.y + v.h / 2), v.y - v.h / 2 - (y - rOuter));
+        ringMarkTicks += 1;
       }
       for (const s of seen) {
         const mark = s.marks[0]!;
@@ -125,21 +133,32 @@ describe('the events on the ground', () => {
     expect(outOfLane).toBeLessThanOrEqual(Number.EPSILON * bed.state.view.w);
   });
 
-  it('the ring: its mark goes round the rider off the screen, and its gap of ev_ring_gap_L stays open as it closes', () => {
+  it('the ring: its mark goes round the rider in view for its whole warning, and its gap of ev_ring_gap_L stays open as it closes', () => {
     const s = firstOf('ring');
     expect(s.marks.length).toBe(1);
     const mark = s.marks[0]!;
     if (mark.shape.kind !== 'ring') throw new Error('the ring mark is no ring');
     expect(mark.shape.x).toBeCloseTo(s.rider.x);
     expect(mark.shape.y).toBeCloseTo(s.rider.y);
-    expect(mark.shape.rInner).toBeGreaterThan(Math.sqrt(bed.state.view.w * bed.state.view.w + bed.state.view.h * bed.state.view.h) / 2);
+    // The whole mark lay inside the rectangle shown on every tick of its warning (to the last bit of a float),
+    // its outer edge on the nearest side: a mark where the bodies land, past the view's corner, is never seen.
+    const view = bed.state.view;
+    const corner = Math.sqrt(view.w * view.w + view.h * view.h) / 2;
+    expect(ringMarkTicks).toBeGreaterThanOrEqual(warnOf(bed, 'ring'));
+    expect(ringMarkOut).toBeLessThanOrEqual(Number.EPSILON * view.w);
+    expect(ringMarkOut).toBeGreaterThanOrEqual(-Number.EPSILON * view.w);
+    expect(mark.shape.rOuter).toBeLessThanOrEqual(Math.min(view.w, view.h) / 2);
+    expect(mark.shape.rInner).toBeGreaterThan(0);
     expect(mark.own['gapL']).toBe(settingNumber('ev_ring_gap_L'));
-    // The bodies land on the mark.
+    // The bodies land off the screen, a body's thickness about the ring the mark names (landR), round the
+    // rider where he then is; the mark is as thick as one of them.
+    const landR = mark.own['landR'] as number;
+    expect(landR).toBeGreaterThan(corner);
     expect(s.bodies.length).toBeGreaterThan(0);
+    expect(mark.shape.rOuter - mark.shape.rInner).toBeCloseTo(2 * (landR - corner - settingNumber('spawn_ring_margin_L')));
     for (const b of s.bodies) {
       const d = Math.sqrt((b.pos.x - s.rider.x) * (b.pos.x - s.rider.x) + (b.pos.y - s.rider.y) * (b.pos.y - s.rider.y));
-      expect(d).toBeGreaterThanOrEqual(mark.shape.rInner);
-      expect(d).toBeLessThanOrEqual(mark.shape.rOuter);
+      expect(d).toBeCloseTo(landR);
     }
     // The ring closed on the rider: a body came within reach of its card; and all the while no body in
     // pursuit stood in the gap's lane (its whole body clear of it, to the last bit of a float).

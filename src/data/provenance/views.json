@@ -565,6 +565,49 @@
         "line": 102,
         "words": "0.08 s for the Bell chain and Stormward bolts"
       },
+      "boss_arena_band_L": {
+        "agreesWith": "boss_arena_band_wide_L",
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "the plan's words \"plus a `<n> L` outer stake/wall band on each side\" (pipeline/views.where.tsv line 53)",
+        "line": 132,
+        "words": "plus a `0.40 L` outer stake/wall band on each side"
+      },
+      "boss_arena_band_fades_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"and the band fades in <n> s.\" (pipeline/views.where.tsv line 58)",
+        "line": 86,
+        "words": "and the band fades in 0.8 s."
+      },
+      "boss_arena_band_wide_L": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"a band <n> L wide with the dark border on both edges\" (pipeline/views.where.tsv line 52)",
+        "line": 83,
+        "words": "a band 0.4 L wide with the dark border on both edges"
+      },
+      "boss_arena_outer_plus_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 54)",
+        "line": 132,
+        "words": "(`outer = 2 * radius + 0.80 L`)"
+      },
+      "boss_arena_outer_radius_times": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 2 of the plan's words \"(`outer = <n> * radius + <n> L`)\" (pipeline/views.where.tsv line 54)",
+        "line": 132,
+        "words": "(`outer = 2 * radius + 0.80 L`)"
+      },
+      "boss_arena_wall_rises_s": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"a low wall of the land's own material rises in <n> s at the end of the warning\" (pipeline/views.where.tsv line 57)",
+        "line": 83,
+        "words": "a low wall of the land's own material rises in 0.5 s at the end of the warning"
+      },
+      "boss_arena_warning_band_strength_share": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "how": "the plan's words \"the band at a <w> of its strength\" (pipeline/views.where.tsv line 59)",
+        "line": 78,
+        "words": "the band at a third of its strength"
+      },
       "boss_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"so a boss's <w> keys take\" (pipeline/views.where.tsv line 28)",
@@ -589,6 +632,18 @@
         "line": 280,
         "words": "the gap turns toward the rider in 15 degree steps until it is in reach"
       },
+      "camera_ring_centre_weight": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 56)",
+        "line": 176,
+        "words": "knight position, `0.35` ring centre, never letting the knight get closer than `3.0 L` to the edge"
+      },
+      "camera_ring_knight_min_edge_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 2 of the plan's words \"knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge\" (pipeline/views.where.tsv line 56)",
+        "line": 176,
+        "words": "knight position, `0.35` ring centre, never letting the knight get closer than `3.0 L` to the edge"
+      },
       "cut_in_range_L": {
         "file": "game-plan/ENEMIES-behaviours.md",
         "how": "the plan's words \"- **When**: From <n> to <n> L, after approaching the assigned half\" (pipeline/views.where.tsv line 9)",
@@ -600,6 +655,18 @@
         "how": "the plan's words \"<w> active Cut-ins, <w> if this is the first lesson beat\" (pipeline/views.where.tsv line 10)",
         "line": 129,
         "words": "two active Cut-ins, one if this is the first lesson beat"
+      },
+      "edge_marker_inset_below_top_hud_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 2 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 55)",
+        "line": 405,
+        "words": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip"
+      },
+      "edge_marker_inset_sides_bottom_L": {
+        "file": "game-plan/BALANCE-feel.md",
+        "how": "number 1 of 2 of the plan's words \"an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip\" (pipeline/views.where.tsv line 55)",
+        "line": 405,
+        "words": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip"
       },
       "f_unbroken_couched_lane_L": {
         "file": "game-plan/BALANCE-weapons.md",
