@@ -2,6 +2,76 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 6 rev 4: the wells as pictures, the knob, the gold fill's mark, the sheet's cut
+
+Written Dec 3, 2026, 11:22 AM MT. On main 34a176cf merged into the branch (880e2e4e; the lead's order of 11:02 AM and 11:14 AM MT). The whole of what was done and seen: `assets-src/ui-kit/RECIPE.md`, KIT 6 rev 4. No take, nothing generated.
+
+What it holds:
+- `well_mask` on the five tracks with a well (`bar.xp.track`, `bar.health.track`, `bar.boss.track`, `bar.groove.track`, `scroll.track`): `kit/<name>.well.png`, the track picture's own size, white and whole in the well, clear elsewhere; made by `assets-src/ui-kit/wells/make.py`, which runs the record's own method (`research/round7/compose/compose.py` `well`, read from git by its blob) and types none of its numbers. PICK: only the piece of the well that holds the middle is kept.
+- `well` of `bar.xp.track` is now [28, 9, 29, 11], the mask's own bounds; the record's [9, 9, 29, 11] stays beside it as `well_record` (G3's finding of 11:14 AM MT: the record's flood leaks along a hairline under the left stud; MEASURED, 34 px of islands). The four others are the record's, number for number. `kit.json` is the record's, untouched.
+- `knob.round`: a row (piece, 111 x 111, the record's file byte for byte), in the new list `BUILT`; `built_into` Slider and Toggle, read from `src/data/ui/kit_parts.json`.
+- `bar.fill.gold` (and `bar.fill.cyan`) by code carry `proposal`, the record's own words, and the record's `status` `not judged` (the lead's pick of 11:14 AM MT). No colour typed.
+- The sheet cutter keeps no ground round a cut (`proof_cuts.py`, `MARGIN = 0`); `tests/world/kit/ui_kit.proof.test.ts` goes red if it does (MEASURED with the margin set back to 6: 2 failed).
+- A turned row's mapping is MEASURED (compose.py `image`, `Image.ROTATE_90`): `caps[0]` the file's top, `caps[1]` its bottom; `well` [left, top, right, bottom] = [the file's top, right, bottom, left].
+
+MEASURED on the working tree before the commit: `node pipeline/art/ui_kit.mjs --check`: 182 parts on 173 pictures, 6 by code, 1 lacking, 177 files, 23,043,253 bytes, whole. `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`: 7 files, 60 passed, 0 failed, 0 skipped. `npx tsc --noEmit`: 0. `npm run marks`: PASS, 342 pictures, 0 faults. `python3 assets-src/ui-kit/wells/make.py --check`: 5 masks, whole. The whole run of the rev: the next lines.
+
+MEASURED, the whole run of afe09790 (the code of rev 4) in a thrown-away worktree after `npm run art` (exit 0) and `npm run kit`, at the tests' own times, niced, alone, 11:23 AM to 11:41 AM MT (978 s): `npm test`: plan-values passed; tsc 0; vitest 598 files, 597 passed, 1 failed; 9,156 tests passed, 1 failed, 46 skipped, 15 todo. The one red: `tests/doorways/picture-memory.test.ts` M12.8, "pipeline/PICTURE-MEMORY.tsv is current": the committed ledger does not hold the kit's pictures of this rev; it is Q1's until it packs (the same one red as on rev 3). The kit's five files: 44 passed (wells 10, proof 2, the kit 20, the field 6, contrast 6). `npm run build`: exit 0, 0 outside addresses that could be loaded.
+For Q1's ledger: the five masks and the knob add 2,252,228 bytes of picture memory once loaded (four bytes a px: 2074 x 94, 515 x 30, 943 x 130, 2056 x 52, 206 x 538, 111 x 111).
+
+NOT DONE:
+- No still shows a fill inside a mask: no painter of this branch reads `well_mask` (it is read on `agent/screens-3`, G3's). The proof is the sheet of the five tracks' ends, made from the pictures.
+- The licence frame's `from` (R49): `tools/marks.mjs` of main 34a176cf does not yet take a licence's text (MEASURED: `grep -c "licence text beside a font"` gives 0).
+- The seal's row (`references/kit/parts/redraw/seal.seal.png`) is still the one lacking; it is G's layout that names a path for a part.
+
+Findings that are not the kit's to mend:
+- The record's measure of `bar.xp.track` (`research/round7/compose/parts/parts.json`, `well` [9, 9, 29, 11]) holds the leak; the record is the planning side's.
+- `original/panel.frame.frame.webp`, the record's file: 126 whole px of dark magenta along the inner edge of its gold line (of 171,276 whole px). UNKNOWN whether the record's fault list names them.
+- On the upright phone, Delete save step 2, the lower right corner of `button.danger`'s box reaches the panel's inner gold line by one px of the still (the layout's).
+
+## The lead's three faults of 11:02 AM MT and the gold fill: answered 11:08 AM MT
+
+Written Dec 3, 2026, 11:22 AM MT (the answers were mailed at about 11:08 AM MT; the lead READ each cited line on main and found it as said, his mail of 11:14 AM MT).
+
+- The yellow tick outside `button.danger` on the upright phone: the kit's SHEET, not the part. `proof_cuts.py` kept 6 px of the page round a cut and caught the gold inner line of `panel.frame` (still `delete_save/step2_phoneUpright.png`, x 1068 to 1080, y 1656 to 1666). Mended in rev 4.
+- `79 / 100` running to the chevron's dot on the upright phone: G's layout. `src/ui/layouts/hud/hud_wave_upright_phone.json` l.429, box [116.5, 82.0, 57.5, 21.0]: its right edge at 174.0 pt is past the track's `clear_from` (172.95 pt); 3 pt of air where the library asks 8 (`research/round7/compose/SCHEMA.md` l.542).
+- The Pause button nearly black on Level up: G's layout. `src/ui/layouts/level_up/hand_standard_computer.json` l.459 (upright l.384): `state: dimmed` on a part placed before the `dim layer`, so it is dimmed twice.
+- A gold fill from a painted file of the references: NONE. `references/kit/CHANGES.md` l.102 removed the painted fills; the record's row is a PROPOSAL (top #F6AD35, bottom #D18019, gloss #FFDE78, "the gloss is a guess"). UNKNOWN whether another approved picture shows a gold fill. The lead's pick of 11:14 AM MT: the register takes the record's row as it stands, marked as the record's proposal.
+- To G3 (10:44 AM and 11:00 AM MT): all 14 icon names it listed are rows of rev 3 (`icon.tick.dark` is `copy_of` `icon.tick` with `ink`); the seal's path is the row `seal`; `bar.fill.gold` and `bar.groove.track` are held; `knob.round` and `well_mask` promised for rev 4 and made above.
+
+## The experience bar is cyan: the approved pictures
+
+Written Dec 3, 2026, 10:33 AM MT. The lead's word of 10:31 AM MT (R68 is his row; which colour is right is the approved picture's). Mailed to the lead and to G3 (`/root/screens_helper_3`).
+
+- MEASURED: `references/approved/Dusk Knight - Approved - UI17-1 - Interface kit with the crimson wax seal - 1671x941.png` (sha256 d3bcec1e..., equal to its row of `references/approved/APPROVED.tsv`; his words W3 of `references/approved/README.md` l.66) shows the experience bar as a bright cyan-blue fill with a pale gloss line in a thin iron channel that ends in the `Level 12` plate.
+- MEASURED: `references/approved/Dusk Knight - Approved - UI18-1 - HUD in a run on an iPad - 1448x1086.png` (sha256 f7ba7844..., equal to its row) shows the same full-width cyan-blue bar; the median of its blue pixels in the top 80 rows is #05a2ed, against the register's #06A5EF.
+- STATED by the plan and the kit's record: `game-plan/SCREENS-run.md` l.106, l.167, l.222 (\"cyan-blue\"); `references/kit/KIT-PARTS.md` l.225 (\"cyan (experience)\", the colours read from `UI17-1`).
+- So the register's row `bar.fill.cyan` is right. The gold on the page is the stand-in's face: `faceOf` of `src/ui/compose.ts` l.147 gives FACE.gold to a `bar.` part with `fill`. Nothing changes in the kit.
+
+## The HUD through the door on WORLD 7 c53cf967
+
+Written Dec 3, 2026, 10:28 AM MT. The lead's order of 10:25 AM MT: look at the hud stills and say what is seen, a line each. The four first made went with the thrown-away worktree before they were looked at (my fault); they were made again the same way on the same tree (`hud/hud_wave`; build exit 0, the kit's 68 files answered in each window) and are kept under `assets-src/ui-kit/proof/` as `Dusk Knight - HUD through the door on WORLD 7 c53cf967, <window> - <W>x<H>.png`.
+
+- WIDE 1920x1080: every part of the kit the HUD asks is drawn from its picture, no plate of a missing piece: the experience track with its end cap, the seal and its pale star, the level plate, the health track with its end chevron, the timer's two flourishes, the coin and skull plates with their icons, the Pause button, twelve slots with their rank pips, the ready frame and its star on the second weapon slot.
+- IPAD 2048x1536: the same parts in the same places, larger; nothing of the kit lacking or misplaced.
+- UPRIGHT PHONE 1179x2556: the same parts; the two plates are stacked, the timer has no flourishes and Pause is about twice a plate's height (the layout's); \"79 / 100\" ends at the chevron's stud, as on Level up.
+- SIDEWAYS PHONE 2556x1179: the same parts, the HUD set in from the left by the safe area; nothing of the kit lacking or misplaced.
+- FOUND, in all four, not the kit's files: a bar's fill is still the stand-in. MEASURED on the wide still: the health fill is flat #cc2c16 from y 54 to 104, the whole height of the track's box, over the track's rails (at x 470, past the fill, the rails lie at y 60 to 68 and 89 to 97); the experience fill is flat #f6c95a from y 13 to 38, over its rails (y 13 to 16 and 33 to 37 at x 1500). The register holds the room for both (`well` of `bar.health.track` [26, 18, 27, 19], of `bar.xp.track` [9, 9, 29, 11]) and the fills' colours under `by_code` (`bar.fill.red` a ramp #E00C08 to #B00806; `bar.fill.cyan` #06A5EF with a gloss #AAFFFF). MEASURED by grep: `wellOf` of `src/ui/kit-register.ts` has no caller in `src/ui/compose.ts` or `src/ui/paint.ts`, and neither file reads `by_code` or `ramp`, on c53cf967, on main 261d92f5 and on agent/screens 3007e3ae (`src/ui/compose.ts` l.343 to 349 on c53cf967: \"the well is the track's whole box\"). So the experience bar is drawn gold where the kit's row says cyan, and both fills hide their tracks' rims. `button.tool.spent` (a `dashed` row of by_code) is in the same case; it is not on this moment.
+- SEEN, not the kit's: the slots' art wells are empty (the layout asks `art/cache/greatsword.webp` and its like; the items' package); the field is its stand-in tiles, whose rounded corners leave black four-pointed gaps where four meet; the foes and the rider are stand-in squares; the two damage numbers stand on dark shades.
+
+## The page frame of Mount won over agent/screens 3007e3ae
+
+Written Dec 3, 2026, 10:24 AM MT. G's ask of 10:05 AM MT (measure again over 145d421c; a line to G only if the frame is still little boxes). MEASURED: a thrown-away worktree of `agent/screens` 3007e3ae (it holds 145d421c), this tree's `public/assets/ui/` (rev 3's output of the script), `pipeline/art/ui_kit.mjs` and `tests/world/kit/stills.mjs` copied into it, `node tests/world/kit/stills.mjs mount_won/gryphon`: build exit 0, the kit's 168 files answered in each of the four windows, 4 stills. SEEN on the wide still: the page frame is whole, four rails and four corners round the page, no little boxes. No line sent to G. The still is not kept (it is of G's tree, not of a rev of this branch); rev 3's own sheet still shows the little boxes, as this branch's tree draws them until main holds G's cure.
+
+## The kit through the door on WORLD 7 c53cf967
+
+Written Dec 3, 2026, 10:22 AM MT. The lead's standing order: when Q1 mails its WORLD rev, one still wide and one upright phone at the game's size on its tree. No take, nothing generated.
+
+- HOW: a thrown-away worktree of `agent/world-sheets` c53cf967 with Q1's committed `public/assets/ui/` (MEASURED: its register holds 74 parts and 1 font; 68 files under `public/assets/ui/kit/`), this branch's `tests/world/kit/stills.mjs` copied over it for `<screen>/<moment>`, `node tests/world/kit/stills.mjs level_up/hand_standard hud/hud_wave`. MEASURED: build exit 0; the kit's 68 files answered in each of the four windows; 8 stills.
+- THE TWO KEPT: `assets-src/ui-kit/proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967 - 1920x1080.png`, `assets-src/ui-kit/proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967, upright phone - 1179x2556.png` (Level up, `hand_standard`).
+- SEEN, the kit's: every part the screen asks is drawn from its picture, no plate of a missing piece in either window: the banner with its seal and laurel, the count's pill, the slot rail and its pips, the three cards with their tags and element chips, the four buttons and their key caps, the HUD's level plate, health bar, coin and skull plates, the timer's stars, the Pause button under the dim.
+- SEEN, not the kit's: the item wells of the cards and the evolve chips are empty brown squares (no item picture is asked of the kit; the items' package); wide, two of the world's damage numbers (\"164\", \"96\") show dim through the screen's shade above and under the slot rail; upright phone, the health bar's \"79 / 100\" runs to the plate's end chevron, and the last row of the second card (\"Evolves with Gilded Spurs\") sits on the card's lower border. These are of the layouts and the painter (G, G3), named here, not touched.
+
 ## KIT 6 rev 3: the thirty parts left of the sixty
 
 Written Dec 3, 2026, 10:01 AM MT. No take, nothing generated. One sha for the thirty, where the lead's yes of 9:15 AM MT was to batches: MY PICK, since a whole run of this hour takes more than half an hour beside the others' runs and one fits before the list of t32 closes, two do not. Two sheets, one for the twenty and one for the ten.
