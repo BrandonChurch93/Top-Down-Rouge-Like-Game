@@ -1,5 +1,147 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:20 AM MT. ENEMIES BUDGET: one count of places across every card (on 7adb2899, with main b636686e merged: rev 2e20c78f and this report's commit)
+
+The lead's order of 5:32 AM MT, on the manager's BUILD-25. Before this rev nothing under src/sim/enemies
+kept the land's WarningBudget for a regular: each behaviour had its own cap, and the elites alone were
+counted against the budget, by words found in no plan file.
+
+**What it holds**
+
+- One count of places for every card of the module and of every hand (ENEMIES-behaviours.md l.38;
+  BALANCE.md l.331; ENEMIES-elites.md l.17). The ceiling is `warningBudget(land)`, read from the data's
+  view. `takePlace`, `freePlace`, `settlePlace` in src/sim/enemies/index.ts; the place is two keys of the
+  body's own bag (`place`, the tick it was taken; `began`, for StartGap), so it leaves with the body.
+- From the first tell to the last possible damage: the place is taken on the tick the card begins, the
+  tell's first (for an unmarked strike that is the first tick `Enemy.act` says tell). It is kept through
+  the tell of any card; through the strike of a card that hurts; while a hazard of the body that can hurt
+  is in its tell or live (a shot in flight; the Toad's pool, l.268); through the recovery a linked attack
+  may follow (the module's pairs; `Hand.keeps` for the Turnback Ram, the Echo Dive, the Double Break and
+  the Burrower's dig). A Rally holds it for its tell alone ("Non-damaging buffs count while announced").
+  A mark that hurts nothing, a stampede's body, an event's marks and the Split's births hold none.
+- The order of a free place: a refusal notes the body's claim, which lives while the body asks again each
+  tick. An elite's claim is before an ordinary body's; then the one refused first; ties by arrival (the
+  lower id). No path takes a place from a body that holds one. Each behaviour's cap stays beside it,
+  asked before the place.
+- The seam, agreed with D2 by mail: `Host.place?(e): boolean`, the last question before a card begins,
+  and `Host.free?(e): void` (optional in the type alone, for a bed that builds its own host). `mayStart`
+  is grace, screen and the hold of a boss or lord, no count. `Hand.places?: true` says a hand gives its
+  places back itself; `Hand.keeps?` says a card keeps its place across a link. My ten hands ask `place`
+  last and leave the giving back to the module's rule.
+- The second hand before it says `places` (as it is on main and in ELITES 4 1da69ebc, which calls
+  `place` by a cast): its body counts one place while a card of its is under way, and `mayStart` gives
+  it a start only while a place is free. So the count is whole on this rev alone. When D2 sets
+  `places: true`, that stage rule falls away by itself.
+- StartGap: no start within the gap of another body's start in the same behaviour (`Enemy.role`), "even
+  when two places exist". `startGapS()` in plan.ts; the data's views name no StartGap, so a stand-in
+  reads the one measure in seconds of the field `Attack budget` of the shared rules' card (a PICK, by the
+  lead's yes of 5:40 AM MT; asked of the data agent).
+- THE SWITCH: `SWITCHES.unmarkedStrikeTakesPlace` in src/sim/enemies/plan.ts, true by default (the plan's
+  l.38). False is the other state (l.745): an unmarked strike of a regular then holds a place outside the
+  count; its behaviour's cap and StartGap stand.
+- Words mended: `warningBudget` in plan.ts, `Host.mayStart` in frame.ts, `capOf` and the old count in
+  `mayStart` in index.ts no longer word the budget as the elites' alone.
+- The count is kept beside the bags for the length of a tick's thought (`Book`), so that a crowd of ready
+  bodies costs no pass over the field for each ask. It holds nothing the state does not.
+
+**THE MEASURE (for Brandon's list)**
+
+One ride of LA1.1, seed 20261202, the bots' rider `none` (a new save's first Ride; bots/play.ts `playRun`
+and `makeMind` over `buildModules()`, the wide window, cap row Computer). A probe test, not committed.
+
+| | before (7adb2899) | after (fe3cedb9) | before, on main's data (7adb2899 with b636686e merged, a scratch) | after, on main's data (2e20c78f) |
+|---|---|---|---|---|
+| the ride's end, world ticks | clear, 44,677 | clear, 44,817 | clear, 44,796 | clear, 44,769 |
+| the most attacks under way at once | 5 | 2 | 5 | 2 |
+| ticks above 2 (WarningBudget of LA1) | 1,276, 2.86% | 0, 0% | 1,227, 2.74% | 0, 0% |
+| ticks with 0, 1, 2, 3, 4, 5 under way | 22,201; 13,598; 7,602; 1,109; 160; 7 | 22,817; 14,002; 7,998; 0; 0; 0 | 22,525; 13,479; 7,565; 1,108; 90; 29 | 22,769; 14,002; 7,998; 0; 0; 0 |
+
+How an attack under way is counted, from the state alone on every world tick: one for each body of the
+enemies module on the field, not a stampede's, whose card stands in its tell or its strike, or that owns
+a hazard that can still hurt (phase tell or live, no `effect`, no neutral mark). A body counts once; a
+recovery is not counted; a boss's bodies are not counted. Hazards that belong to no body are not counted:
+in this ride they were the events' own marks (Stampede lane, Ring, Landing ring), which have their place
+outside the budget; none was a gone body's.
+
+**MEASURED**
+
+- On fe3cedb9, in a scratch worktree: `npx vitest run tests/sim/enemies tests/sim/director
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 58 files, 716 tests passed, 0 failed, 0 skipped.
+  `npx vitest run tests/sim/integration tests/sim/loop tests/bots`: 27 files, 350 passed, 29 skipped.
+- On 2e20c78f (fe3cedb9, a comment's words in plan.ts, and main b636686e merged, DV17 in it): tsc exit 0;
+  `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`:
+  59 files, 758 tests passed, 0 failed, 0 skipped. `npx vitest run tests/sim/integration tests/sim/loop
+  tests/bots`: 28 files, 372 passed, 29 skipped, 0 failed.
+- NOT run: the whole `npm test`, `npm run build` (by the order: the trial is the judge).
+- The proofs are tests/sim/enemies/budget.test.ts, 20 tests. Each rule taken out by hand, the tests of
+  that file that went red (of 20):
+  - a place is given though none is free: 7.
+  - the module's own cards ask for no place: 10. A hand's card asks for none: 11.
+  - the tell keeps no place: 10.
+  - neither the strike nor a hazard keeps the place: 7 (module's cards), 6 (hands' cards).
+  - a hazard that can still hurt keeps no place: 2 (the Bolt in flight, the Toad's pool).
+  - the recovery between the two cuts of a pair keeps none: 1. `Hand.keeps` is not asked: 3.
+  - a Rally keeps its place through its strike: 1.
+  - an elite's claim is no better than an ordinary body's: 1. The earlier refusal is no better claim: 2.
+    No claim waits at all: 3.
+  - StartGap is not kept: 3.
+  - THE SWITCH is not read: 1. It stands off by default: 5.
+  - the behaviour's own cap is not kept: 1.
+  - the second hand's body starts a card with no place free: 1. Its body under way is not counted: 1.
+  - a marked card of a regular is taken for unmarked: 1.
+- Two lines whose removal alone turns NO test red, said plainly:
+  - the strike clause alone (a card that hurts lays a hazard for its whole strike, and the hazard clause
+    keeps the place); with the hazard clause out as well it is red, as above.
+  - the tie by the lower id: bodies think in the order of their ids, so the earlier arrival asks first
+    whether the clause is read or not. A test holds the outcome (of two refused on the same tick the
+    earlier arrival has it); the clause keeps it true if the order of thought ever changes.
+- "Never steals" has no line to take out: no path of the code takes a place from a body. The tests hold
+  that the first bodies keep theirs while an elite waits.
+
+**PICKS** (73 lines in 17 files; 3 new, 1 gone with the elites' own count)
+
+- src/sim/enemies/index.ts, `settlePlace`: a place is the body's and leaves with it; a dead shooter's
+  shot or pool holds none. ENEMIES-elites.md l.390 (Ashen Finality's death mark "using an elite
+  `WarningBudget` place", not built) reads the other way for that one mark: D2 lays it and asks nothing
+  until told otherwise. To undo: count the owners of such hazards that are gone.
+- src/sim/enemies/burrower.ts: the Burrower takes its place as the dig begins. To undo: ask where the
+  emergence ring is laid.
+- src/sim/enemies/plan.ts, `SWITCHES`: an unmarked strike is every card of a regular whose tell lays no
+  ground mark (seven cards; the Single Bolt and the Acid Glob among them), though l.745 says "swings".
+- src/sim/enemies/plan.ts, `startGapS`: the stand-in above.
+
+**NOT DONE**
+
+- "Give the first clear lesson tell its reserved place" (ENEMIES-behaviours.md l.38): not in the order,
+  not built. The lesson's own cap of Cut-ins stands as before.
+- An elite of the second hand notes no claim until D2 asks `place` with `places: true`: until then an
+  ordinary body that thinks first can take a free place the elite was also ready for.
+- The time of a ride's tick: two director tests of a crowd round a standing rider ran about a sixth
+  longer than before (2.5 s against 2.1 s, 2.2 s against 1.9 s, MEASURED once each); more bodies walk
+  while they wait where they stood in a recovery before. UNKNOWN: the frame time in the browser.
+- ENEMIES BEATS (attackBeat, Hazard.tellAt, Enemy.facing, enemyBeat) is stashed, half built, no tests.
+
+**OWED, the manager's BUILD-26 (5:55 AM MT), by the lead's order of 6:11 AM MT; none built in this rev**
+
+| point | what | owner | rev |
+|---|---|---|---|
+| 1 | a recycled chest elite gets a fresh arrival grace (`onScreenTick` set back) | D | ENEMIES 3 |
+| 2a | a lane of the module's own reaches no farther than its card (the Cut-in, the Crossing Pair) | D | ENEMIES 3 |
+| 2c | a solid ends the Cut-in's travel and starts Recovery, no second impact | D | ENEMIES 3 |
+| 2b | the Cut-in's When: the assigned half of the facing line; no intercept across a blocked surface | D | ENEMIES 4 |
+| 2d | a Root stops a travelling strike of a regular, clears the unreached mark, Recovery where it stops | D | ENEMIES 4 |
+| 3 | a regular is planted in its tell; push ignored in authored strike travel | D | ENEMIES 4 |
+| 4 | CaptainBraceKnockback on linked regulars (the read of the link agreed with D2) | D, D2 | ENEMIES 4 |
+| 5 | two hits of one tick taken by class | the rider's agent | not mine |
+| 6 | Run stays Run: a top on the class up | D | ENEMIES 4 |
+| 7 | the Raking Pair's second fan turns to the far side from the weapon hand | D, after the data agent names the hand (DV19 or DV20) | waits |
+| 8 | the way-out rule (O34, O50) | known | not asked again |
+
+Also owed after BUDGET: ENEMIES BEATS (stashed); M9, the 41 rows of the set behaviours where my line plays
+30 (the tools agent's mail of 6:19 AM MT); CONTRACT 3A3's part of owner 'enemies' (A's mail of 6:19 AM MT:
+damage on a part goes to its holder, the part has no contact, pays nothing, stands in no cap).
+
+
 ## Dec 3, 2026, 5:28 AM MT. ENEMIES POS: eliteWithdrawn says where the elite stood (on ENEMIES ACT 300ef162)
 
 By the lead's answer of 5:17 AM MT and J's mail of 5:23 AM MT: one list for this rev and J's.
