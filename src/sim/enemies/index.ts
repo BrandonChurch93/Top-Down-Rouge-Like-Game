@@ -627,6 +627,8 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
  * body other than itself is still linked to it on this tick. A link that ran out is none; a removal is no
  * fall and comes not this way. The second hand says the snap of a link that ends while its caster lives
  * (agreed with its agent by mail, Dec 3, 2026, 1:15 PM MT).
+ * PICK (SOUND.md l.474 names the links "from the bearer to its pack" and not the bearer's own): a body
+ * that linked itself alone and no other snaps nothing; drop `o.id !== e.id` below to count its own.
  */
 function dies(state: State, ctx: Ctx, e: Enemy, weapon: DataId | null): void {
   const tick = state.clock.tick;
