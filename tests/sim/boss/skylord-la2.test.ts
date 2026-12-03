@@ -2,16 +2,17 @@
 // l.117): one describe a line of its card, Sees, Happens, Can do, Never, and the stronger form's line. Every
 // expected number is read from the data by its name, never from the role's kit or the signature's file.
 //
-// The role does not ask at the beat seams yet (asked of its owner Dec 3, 2026): these tests ask the
-// signature's seams as the role will, on the role's own fixture, and prove what it answers.
+// Two ways: the signature's seams asked as the role asks them, on the role's own fixture of the Weald, to
+// prove each answer; and the Owl's whole loop run through the role (the last describes), to prove the
+// answers are played.
 import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { kitCardNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, bareWingVolley, volleyOwn } from '../../../src/sim/boss/skylord-la2';
-import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/skylord-la2';
-import { at, inside, phaseLog, roleFixture } from './role-helpers';
+import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
+import { at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -22,12 +23,14 @@ type P = { x: number; y: number };
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
 const QUARTER = TAU / 4;
+/** The Weald. */
+const LAND = bareWingVolley().land;
 
 /** The Owl: the Skylord's role with the Weald's signature, its state laid as the role's begin will lay it. */
 function owl(strong = false) {
   const sign = bareWingVolley();
-  const f: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', strong);
-  sign.seams.begin!(f.state, f.ctx, f.fight, f.body);
+  const f: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', strong, LAND);
+  f.answer = () => true;
   const seams = sign.seams;
   return {
     f,
@@ -279,6 +282,17 @@ describe('Bare-Wing Volley, Never (LA2 l.116)', () => {
     expect(o.hit(now(o, 'recovery'))).toBeNull();
   });
 
+  it('no volley of fewer quills: where a quill has no way to fly, standing on the ring wall itself, the perch is plain', () => {
+    const o = owl();
+    const ring = o.f.fight.ring!;
+    const p = at(ring, 0, ring.r);
+    o.f.body.pos.x = p.x;
+    o.f.body.pos.y = p.y;
+    expect(o.beat(perchOf(2))).toBeNull();
+    perchAt(o, 0);
+    expect(o.beat(perchOf(2))).not.toBeNull();
+  });
+
   it('S4 has no darts: the perch after a Cross Swoop gives no volley', () => {
     const o = owl(true);
     perchAt(o, 0);
@@ -302,14 +316,108 @@ describe('Bare-Wing Volley, the stronger form (LA2 l.117)', () => {
   });
 });
 
-describe('the role with no signature handed in is unchanged', () => {
-  it('until the role asks at the beat seams, the Skylord with the volley handed in plays its plain kit, phase for phase', () => {
+describe('Bare-Wing Volley, through the role', () => {
+  const bag = (o: Owl) => skylordOwn(o.f.fight);
+  const inBeat = (o: Owl) => bag(o).phase === 'beat' && bag(o).attack === BARE_WING_VOLLEY;
+  const quills = (o: Owl) => standing(o.f).filter((h) => h.attack === BARE_WING_VOLLEY);
+  /** The Owl's loop run to the volley's first tick. */
+  function atVolley(strong = false): Owl {
+    const o = owl(strong);
+    until(o.f, () => inBeat(o), 'the volley');
+    return o;
+  }
+
+  it('the second Swoop\'s perch is the volley: the first Swoop perches plain, the second shows owl.feather.count Hit lines of the Owl\'s own for the rattle and the first loop\'s extension, then they fly for owl.feather.travel_s', () => {
+    const o = owl();
+    const log = phaseLog(o.f, () => inBeat(o));
+    const swoops = log.filter((l) => l.attack === 'swoop' && l.phase === 'strike');
+    expect(swoops).toHaveLength(2);
+    expect(log.filter((l) => l.phase === 'perch')).toHaveLength(1);
+    const lines = quills(o);
+    expect(lines).toHaveLength(n(o.f, 'owl.feather.count'));
+    for (const h of lines) {
+      expect(h.class).toBe('Hit');
+      expect(h.ownerId).toBe(o.f.body.id);
+      expect(h.phase).toBe('tell');
+    }
+    const began = o.f.state.clock.tick;
+    const tellS = n(o.f, 'owl.feather.tell_s') + n(o.f, 'boss_first_loop_extra_tell_s');
+    until(o.f, () => quills(o).some((h) => h.phase === 'live'), 'the quills fly');
+    expect(o.f.state.clock.tick - began).toBe(o.f.ctx.ticks(tellS));
+    const flew = o.f.state.clock.tick;
+    until(o.f, () => quills(o).length === 0, 'the quills finish');
+    expect(o.f.state.clock.tick - flew).toBe(o.f.ctx.ticks(n(o.f, 'owl.feather.travel_s')));
+    // The wing stays stripped for owl.feather.counter_s after them, and then the loop goes on.
+    const done = o.f.state.clock.tick;
+    until(o.f, () => !inBeat(o), 'the volley ends');
+    expect(o.f.state.clock.tick - done).toBe(o.f.ctx.ticks(n(o.f, 'owl.feather.counter_s')));
+  });
+
+  it('it stands at its perch through the volley, facing the ring\'s centre', () => {
+    const o = atVolley();
+    const ring = o.f.fight.ring!;
+    const stood = { ...o.f.body.pos };
+    expect(far(stood, ring)).toBeCloseTo(ring.r - o.f.kit.insideL, 9);
+    const face = volleyOwn(o.f.fight).face;
+    expect(far(at(stood, face, far(stood, ring)), ring)).toBeCloseTo(0, 9);
+    until(o.f, () => {
+      if (inBeat(o)) expect(o.f.body.pos).toEqual(stood);
+      return !inBeat(o);
+    }, 'the volley ends');
+  });
+
+  it('a hit on the stripped side in the window drops it open for owl.feather.open_s from that hit; the same hit from the other side does not', () => {
+    for (const [side, opens] of [[1, true], [-1, false]] as const) {
+      const o = atVolley();
+      const away = o.f.fight.ring!.r / 4;
+      rideTo(o.f, seen(o, QUARTER / 2, away));
+      until(o.f, () => quills(o).some((h) => h.phase === 'live'), 'the quills fly');
+      until(o.f, () => quills(o).length === 0, 'the quills finish');
+      expect(volleyOwn(o.f.fight).stripped).toBe(1);
+      // Past the perch's own opening, still in the window.
+      until(o.f, () => !o.f.fight.open, 'the perch\'s opening is over');
+      expect(inBeat(o)).toBe(true);
+      rideTo(o.f, seen(o, side * (QUARTER / 2), away));
+      o.f.role.hit!(o.f.state, o.f.ctx, o.f.fight, o.f.body, o.f.body.maxHp / o.f.body.maxHp);
+      tick(o.f);
+      expect(o.f.fight.open, `a hit from side ${side}`).toBe(opens);
+      if (!opens) continue;
+      const from = o.f.state.clock.tick;
+      until(o.f, () => !o.f.fight.open, 'the opening ends');
+      expect(o.f.state.clock.tick - from + 1).toBe(o.f.ctx.ticks(n(o.f, 'owl.feather.open_s')));
+    }
+  });
+
+  it('the stronger form plays it too, before its Cross Swoop', () => {
+    const o = owl(true);
+    const log = phaseLog(o.f, () => bag(o).attack === 'cross');
+    const names = log.map((l) => l.attack);
+    expect(names).toContain(BARE_WING_VOLLEY);
+    expect(names.indexOf(BARE_WING_VOLLEY)).toBe(names.length - 1);
+  });
+
+  it('in another land the same Skylord plays its plain perch', () => {
     const sign = bareWingVolley();
-    const withIt: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord');
-    const plain: F = roleFixture(skylord, 'Skylord');
-    const a = phaseLog(withIt, () => skylordOwn(withIt.fight).loop >= 1);
-    const b = phaseLog(plain, () => skylordOwn(plain.fight).loop >= 1);
-    expect(a.length).toBeGreaterThan(0);
-    expect(a).toEqual(b);
+    const f: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord');
+    expect(f.state.meta.level.land).not.toBe(LAND);
+    const log = phaseLog(f, () => skylordOwn(f.fight).loop >= 1);
+    expect(log.some((l) => l.attack === BARE_WING_VOLLEY)).toBe(false);
+  });
+});
+
+describe('the role with no signature handed in is unchanged', () => {
+  it('the Weald\'s Skylord with no signature plays its plain kit: no volley, two plain perches', () => {
+    const plain: F = roleFixture(skylord, 'Skylord', false, LAND);
+    plain.answer = () => true;
+    const log = phaseLog(plain, () => skylordOwn(plain.fight).loop >= 1);
+    expect(log.some((l) => l.attack === BARE_WING_VOLLEY)).toBe(false);
+    expect(log.filter((l) => l.phase === 'perch')).toHaveLength(2);
+    // And with the volley handed in, the loop is the same but for the second perch.
+    const o = owl();
+    const withIt = phaseLog(o.f, () => skylordOwn(o.f.fight).loop >= 1);
+    const key = (l: { attack: string; phase: string }) => `${l.attack}:${l.phase}`;
+    const second = log.map(key).lastIndexOf(':perch');
+    expect(withIt.map(key).filter((_, k) => k !== second)).toEqual(log.map(key).filter((_, k) => k !== second));
+    expect(key(withIt[second]!)).toBe(`${BARE_WING_VOLLEY}:beat`);
   });
 });

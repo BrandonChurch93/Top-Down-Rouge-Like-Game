@@ -2,23 +2,26 @@
 // to l.144): one describe a line of its card, Sees, Happens, Can do, Never, and the stronger form's line.
 // Every expected number is read from the data by its name, never from the signature's file.
 //
-// The role does not ask at the beat seams yet (asked of its owner Dec 3, 2026): these tests ask the
-// signature's seams as the role will, on the role's own fixture and its own called guards.
+// Two ways: the signature's seams asked as the role asks them, on the role's own fixture of the Weald and
+// its own called guards, to prove each answer; and the Thane's whole loop run through the role (the last
+// describes), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
 import { TAU } from '../../../src/core/math';
 import { enemyCardNumber } from '../../../src/data/index';
 import type { Enemy } from '../../../src/sim/contract/index';
-import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/skylord-la2';
+import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BROKEN_HUNT_COUNT, BROKEN_HUNT_COUNT_KEY, brokenHuntCount, huntOwn } from '../../../src/sim/boss/warlord-la2';
-import { at, phaseLog, rideTo, roleFixture, untilPhase } from './role-helpers';
+import { at, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<WarlordKit>;
 type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
 const CUT_IN = 'Cut-in, Pack Flanker';
 const WOLF = 'Pack Flanker';
+/** The Weald. */
+const LAND = brokenHuntCount().land;
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 
 /**
@@ -27,8 +30,8 @@ const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name
  */
 function thane(wolves: number, strong = false) {
   const sign = brokenHuntCount();
-  const f: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord', strong);
-  sign.seams.begin!(f.state, f.ctx, f.fight, f.body);
+  const f: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord', strong, LAND);
+  f.answer = () => true;
   untilPhase(f, 'recovery', 'roar');
   const bag = warlordOwn(f.fight);
   expect(bag.guards.length).toBeGreaterThanOrEqual(wolves);
@@ -46,8 +49,8 @@ function thane(wolves: number, strong = false) {
   });
   rideTo(f, { x: ring.x, y: ring.y });
   const seams = sign.seams;
-  const afterRoar = (next = 'reave'): Joint => ({ next, last: 'roar', nth: 1, step: 1, loop: bag.loop });
-  const afterWolf = (next = 'reave'): Joint => ({ next, last: BROKEN_HUNT_COUNT, nth: 1, step: 1, loop: bag.loop });
+  const afterRoar = (next = 'rest'): Joint => ({ next, last: 'roar', nth: 1, step: 1, loop: bag.loop });
+  const afterWolf = (next = 'rest'): Joint => ({ next, last: BROKEN_HUNT_COUNT, nth: 1, step: 1, loop: bag.loop });
   return {
     f,
     sign,
@@ -87,6 +90,8 @@ describe('Broken Hunt Count, Sees (LA2 l.140)', () => {
   it('only after W2: no other joint of her loop starts the count', () => {
     const t = thane(2);
     for (const last of ['call', 'reave', 'muster', 'rest', '']) expect(t.beat({ ...t.afterRoar(), last }), last).toBeNull();
+    // The count is played at the rest after W2, not at the attack after that rest.
+    for (const next of ['call', 'reave', 'muster', 'opening']) expect(t.beat(t.afterRoar(next)), next).toBeNull();
     // And a joint after a wolf's beat with no count started gives nothing.
     expect(t.beat(t.afterWolf())).toBeNull();
     expect(huntOwn(t.f.fight).counted).toEqual([]);
@@ -269,20 +274,121 @@ describe('Broken Hunt Count, the stronger form (LA2 l.144)', () => {
   it('"W4 above follows W2 and any legal signature continuation": before W4 the count runs the same, wolf after wolf', () => {
     const t = thane(2, true);
     expect(warlordOwn(t.f.fight).strong).toBe(true);
-    expect(t.beat(t.afterRoar('muster'))!.by).toBe(t.pack[0]!.id);
-    expect(t.beat(t.afterWolf('muster'))!.by).toBe(t.pack[1]!.id);
-    expect(t.beat(t.afterWolf('muster'))).toBeNull();
+    expect(t.beat(t.afterRoar())!.by).toBe(t.pack[0]!.id);
+    expect(t.beat(t.afterWolf())!.by).toBe(t.pack[1]!.id);
+    expect(t.beat(t.afterWolf())).toBeNull();
+  });
+});
+
+describe('Broken Hunt Count, through the role', () => {
+  const bag = (f: F) => warlordOwn(f.fight);
+  const inCount = (f: F) => bag(f).phase === 'beat' && bag(f).attack === BROKEN_HUNT_COUNT;
+  const lanes = (f: F) => standing(f).filter((h) => h.attack === BROKEN_HUNT_COUNT);
+  function weald(strong = false): F {
+    const f: F = roleFixture((frame) => warlord(frame, [brokenHuntCount()]), 'Warlord', strong, LAND);
+    f.answer = () => true;
+    return f;
+  }
+
+  it('after her Rallying Roar the first living wolf shows its lane for wolfmother.hunt.tell_s and the first loop\'s extension, lunges for the Cut-in\'s travel, and she holds for its ordinary recovery', () => {
+    const f = weald();
+    const log = phaseLog(f, () => inCount(f));
+    expect(log[log.length - 1]).toMatchObject({ attack: 'roar', phase: 'recovery' });
+    const wolf = bag(f).guards.find((g) => g.kind === WOLF)!;
+    const shown = lanes(f);
+    expect(shown).toHaveLength(1);
+    expect(shown[0]!.ownerId).toBe(wolf.id);
+    expect(shown[0]!.class).toBe('Hit');
+    expect(shown[0]!.phase).toBe('tell');
+    // She is not open for it.
+    expect(f.fight.open).toBe(false);
+    const began = f.state.clock.tick;
+    until(f, () => lanes(f).some((h) => h.phase === 'live'), 'the wolf lunges');
+    expect(f.state.clock.tick - began).toBe(f.ctx.ticks(n(f, 'wolfmother.hunt.tell_s') + n(f, 'boss_first_loop_extra_tell_s')));
+    const lunged = f.state.clock.tick;
+    until(f, () => lanes(f).length === 0, 'the lane is clear');
+    expect(f.state.clock.tick - lunged).toBe(f.ctx.ticks(enemyCardNumber(CUT_IN, 'Strike', 'time_s')));
+    const clear = f.state.clock.tick;
+    until(f, () => !inCount(f) || lanes(f).length > 0, 'the count goes on');
+    expect(f.state.clock.tick - clear).toBe(f.ctx.ticks(enemyCardNumber(CUT_IN, 'Recovery', 'time_s')));
+  });
+
+  it('with two living wolves the second lane shows only after the first wolf\'s whole recovery, by the next wolf of her order; then the count ends', () => {
+    const f = weald();
+    // Her second loop: the guards of two calls live.
+    until(f, () => bag(f).loop >= 1 && inCount(f), 'the second loop\'s count');
+    const wolves = bag(f).guards.filter((g) => g.kind === WOLF).map((g) => g.id);
+    expect(wolves.length).toBeGreaterThanOrEqual(n(f, 'wolfmother.hunt.max_wolves'));
+    const by: number[] = [];
+    let most = 0;
+    until(f, () => {
+      const shown = lanes(f);
+      most = Math.max(most, shown.length);
+      for (const h of shown) if (!by.includes(h.ownerId)) by.push(h.ownerId);
+      return !inCount(f);
+    }, 'the count ends');
+    expect(by).toEqual(wolves.slice(0, n(f, 'wolfmother.hunt.max_wolves')));
+    // No overlap: never two lanes at once.
+    expect(most).toBe(1);
+  });
+
+  it('struck in the first wolf\'s recovery she blanks the count: open for wolfmother.hunt.open_s from the hit, and no second lane', () => {
+    const f = weald();
+    until(f, () => bag(f).loop >= 1 && inCount(f), 'the second loop\'s count');
+    until(f, () => lanes(f).some((h) => h.phase === 'live'), 'the wolf lunges');
+    until(f, () => lanes(f).length === 0, 'the lane is clear');
+    expect(inCount(f)).toBe(true);
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp / f.body.maxHp);
+    tick(f);
+    expect(f.fight.open).toBe(true);
+    const from = f.state.clock.tick;
+    let lanesAfter = 0;
+    until(f, () => {
+      lanesAfter += lanes(f).length;
+      return !f.fight.open;
+    }, 'the opening ends');
+    expect(f.state.clock.tick - from + 1).toBe(f.ctx.ticks(n(f, 'wolfmother.hunt.open_s')));
+    expect(huntOwn(f.fight).counted).toHaveLength(1);
+    expect(lanesAfter).toBe(0);
+  });
+
+  it('a hit on her in the lane\'s tell opens nothing and the count goes on', () => {
+    const f = weald();
+    until(f, () => inCount(f), 'the count');
+    f.role.hit!(f.state, f.ctx, f.fight, f.body, f.body.maxHp / f.body.maxHp);
+    tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(inCount(f)).toBe(true);
+    expect(lanes(f)).toHaveLength(1);
+  });
+
+  it('the stronger form: the count runs after W2 and before W4', () => {
+    const f = weald(true);
+    const log = phaseLog(f, () => bag(f).attack === 'muster');
+    const names = log.map((l) => l.attack).filter((a) => a !== '');
+    expect(names[names.length - 1]).toBe(BROKEN_HUNT_COUNT);
+    expect(names[names.length - 2]).toBe('roar');
+  });
+
+  it('in another land the same Warlord plays no count', () => {
+    const f: F = roleFixture((frame) => warlord(frame, [brokenHuntCount()]), 'Warlord');
+    expect(f.state.meta.level.land).not.toBe(LAND);
+    const log = phaseLog(f, () => bag(f).loop >= 1);
+    expect(log.some((l) => l.attack === BROKEN_HUNT_COUNT)).toBe(false);
   });
 });
 
 describe('the role with no signature handed in is unchanged', () => {
-  it('until the role asks at the beat seams, the Warlord with the count handed in plays its plain kit, phase for phase', () => {
-    const sign = brokenHuntCount();
-    const withIt: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord');
-    const plain: F = roleFixture(warlord, 'Warlord');
-    const a = phaseLog(withIt, () => warlordOwn(withIt.fight).loop >= 1);
-    const b = phaseLog(plain, () => warlordOwn(plain.fight).loop >= 1);
-    expect(a.length).toBeGreaterThan(0);
-    expect(a).toEqual(b);
+  it('the Weald\'s Warlord with no signature plays its plain kit; with the count handed in the loop is the same but for the count after W2', () => {
+    const plain: F = roleFixture(warlord, 'Warlord', false, LAND);
+    plain.answer = () => true;
+    const withIt: F = roleFixture((frame) => warlord(frame, [brokenHuntCount()]), 'Warlord', false, LAND);
+    withIt.answer = () => true;
+    const key = (l: { attack: string; phase: string }) => `${l.attack}:${l.phase}`;
+    const a = phaseLog(plain, () => warlordOwn(plain.fight).loop >= 1).map(key);
+    const b = phaseLog(withIt, () => warlordOwn(withIt.fight).loop >= 1).map(key);
+    expect(a).not.toContain(`${BROKEN_HUNT_COUNT}:beat`);
+    expect(b.filter((k) => k !== `${BROKEN_HUNT_COUNT}:beat`)).toEqual(a);
+    expect(b[b.indexOf(`${BROKEN_HUNT_COUNT}:beat`) - 1]).toBe('roar:recovery');
   });
 });

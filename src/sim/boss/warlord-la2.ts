@@ -19,7 +19,7 @@
 //   The stronger form (l.144): "W4 above follows W2 and any legal signature continuation".
 //   The kit's table (l.134, W2's recovery): "Use the signature continuation only if its full lane can show".
 //
-// What it gives the role (BeatSeams): after the Rallying Roar, a beat for each counted wolf, one after the
+// What it gives the role (the beat seams of beat.ts): after the Rallying Roar, a beat for each counted wolf, one after the
 // other: the wolf's whole Cut-in lane as the beat's one mark, by the wolf (its `by`), with the count's tell,
 // the Cut-in's own travel and the Cut-in's own recovery; and the word that a hit on her in the first wolf's
 // recovery blanks the rest of the count and opens her.
@@ -28,10 +28,6 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - THE BEAT SEAMS (asked of the roles' owner Dec 3, 2026, 1:56 AM MT; this hand's copy stands in
-//   skylord-la2.ts and goes when role.ts holds them). The role asks `beat` at each joint of its loop, and at
-//   the joint after a beat a signature gave (`joint.last` is then that beat's name). Until then the Thane
-//   plays the plain kit.
 // - The wolf's body down its lane, and "Other guards hold off" (l.141): the role's, with `Beat.by` and
 //   `Enemy.holdAttackUntil` (warlord.ts, WAITS FOR CONTRACT 3). A beat's time is not her own tell: the role's
 //   hold of the guards in her tells (l.143 "No guard bite while her own tell runs") is the role's as it is.
@@ -40,7 +36,6 @@ import { enemyCardNumber } from '../../data/index';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
 import { angleTo, dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
-import type { BeatSeams } from './skylord-la2';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
 
@@ -68,7 +63,7 @@ export function huntOwn(fight: BossFight): HuntOwn {
 }
 
 /** Broken Hunt Count, for the Warlord's role: `warlord(frame, [brokenHuntCount()])`. */
-export function brokenHuntCount(): Signature<WarlordSeams & BeatSeams> {
+export function brokenHuntCount(): Signature<WarlordSeams> {
   return {
     land: 2,
     role: 'Warlord',
@@ -97,14 +92,15 @@ export function brokenHuntCount(): Signature<WarlordSeams & BeatSeams> {
       beat(state, ctx, fight, body, joint) {
         const own = huntOwn(fight);
         const bag = warlordOwn(fight);
+        // The joint of the rest after W2, and the same joint asked again after each wolf's beat.
+        if (joint.next !== 'rest') return null;
         if (joint.last === 'roar') {
           own.loop = bag.loop;
           own.counted = [];
           own.blank = false;
         } else if (joint.last !== BROKEN_HUNT_COUNT || own.loop !== bag.loop) return null;
         if (own.blank || own.counted.length >= ctx.data.number('wolfmother.hunt.max_wolves')) return null;
-        const ring = fight.ring;
-        if (!ring) return null;
+        const ring = fight.ring!;
         const long = enemyCardNumber(CUT_IN, 'Strike', 'long_L');
         const half = enemyCardNumber(CUT_IN, 'Strike', 'wide_L') / 2;
         const rider: Vec = state.rider.pos;
