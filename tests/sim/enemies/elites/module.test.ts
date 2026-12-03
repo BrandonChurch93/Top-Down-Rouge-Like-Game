@@ -62,4 +62,45 @@ describe('the named elites in the real module', () => {
     expect(laid, 'the rally\'s cue is laid').toBe(true);
     expect(linked, 'the regular is linked').toBe(true);
   });
+
+  // l.265 "while staying near her planted standard", l.275 "steps free within 2.50 L of the staff": in the real
+  // module, with its pursuit, its separation and its solids, a rider who rides far off does not draw her from
+  // the standard while its zone stands; once it is over she is the module's again.
+  it('the Sun-Priestess stays within the tether of her planted standard while its zone stands, a rider far off', () => {
+    const NAME = 'Sun-Priestess';
+    const heading = 'Solar Standard, Sun-Priestess';
+    const card = all.find((c) => c.heading === heading)!;
+    const tether = eliteNumber(heading, 'tether_L');
+    const far = Math.max(...all.filter((c) => c.elite === NAME && eliteHas(c.heading, 'range_L')).map((c) => eliteNumber(c.heading, 'range_L')));
+    const bed = makeBed();
+    const rider = bed.state.rider.pos;
+    const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + far, y: rider.y });
+    const regular = bodiesOf(bed).find((b) => b.form === 'regular')!;
+    // The regular stands beside her, off the line to the rider, so that its own way to the rider does not lead
+    // through her: the module's separation moves a body another walks into, tether or none (MEASURED: a
+    // linked regular set behind her on that line carried her past the tether; that push is the module's).
+    bed.put(regular.body, 'regular', { x: e.pos.x, y: e.pos.y + card.rally!.reach / 2 });
+    type Zone = { x: number; y: number; until: number };
+    const zone = (): Zone | null => ((e.ai['elite'] as { zone: Zone | null } | undefined)?.zone ?? null);
+    let guard = all.filter((c) => c.elite === NAME).reduce((sum, c) => sum + c.cooldown, 0);
+    while (zone() === null && guard-- > 0) bed.step();
+    const staff = zone();
+    expect(staff, 'she plants the standard').not.toBeNull();
+    // The rider rides straight off, away from her and from the staff, far beyond every range of hers.
+    bed.state.rider.pos = { x: staff!.x - far - far - far, y: staff!.y };
+    let farthest = 0;
+    let last = 0;
+    while (zone() !== null && bed.state.clock.tick <= staff!.until) {
+      bed.step();
+      if (zone() === null) break;
+      last = Math.hypot(e.pos.x - staff!.x, e.pos.y - staff!.y);
+      farthest = Math.max(farthest, last);
+    }
+    expect(farthest, 'never beyond the tether').toBeLessThanOrEqual(tether);
+    // She did go to the tether's end after the rider (the pursuit is the module's; the tether is where it stops).
+    expect(last, 'she came to its end').toBeGreaterThan(tether / 2);
+    // The zone over, the module's pursuit takes her on, beyond it.
+    bed.step(card.rally!.ticks);
+    expect(Math.hypot(e.pos.x - staff!.x, e.pos.y - staff!.y)).toBeGreaterThan(tether);
+  });
 });

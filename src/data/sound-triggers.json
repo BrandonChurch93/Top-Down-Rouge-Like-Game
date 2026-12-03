@@ -34,15 +34,17 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 620,
+      "attackBeat": 618,
       "auraEnded": 1,
-      "bossBeat": 121,
+      "bossBeat": 136,
+      "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
       "bossOpen": 62,
       "bossWarning": 1,
       "bossWarning.dread": 1,
       "bossWarning.land": 8,
+      "bossWarning.lord": 8,
       "chestCollected": 1,
       "chestDropped": 2,
       "chestOpened": 1,
@@ -51,7 +53,7 @@
       "eliteArrived.veteran": 1,
       "eliteReturned": 1,
       "eliteWithdrawn": 1,
-      "enemyBeat": 21,
+      "enemyBeat": 13,
       "enemyHit.body": 39,
       "enemyHit.crit": 1,
       "enemyHit.form": 1,
@@ -76,8 +78,6 @@
       "levelGoesOn.land": 8,
       "lordKilled": 11,
       "lordPhase": 17,
-      "lordRingLocked": 2,
-      "lordWarning": 8,
       "mutationStage": 6,
       "pickupCollected": 9,
       "pickupCollected.size": 1,
@@ -93,12 +93,11 @@
       "riderTurned": 1,
       "ringLocked": 14,
       "ringLocked.land": 10,
+      "ringLocked.lord": 2,
       "runBegins": 1,
       "runBegins.land": 17,
       "runEnded": 5,
       "runEnded.mount": 9,
-      "runnerBeat": 5,
-      "runnerEscaped": 4,
       "scene.propInView": 20,
       "statusLaid": 6,
       "toolUsed": 3,
@@ -107,7 +106,7 @@
     },
     "cues": 1356,
     "lines": 2183,
-    "loose": 129,
+    "loose": 124,
     "mapMemberRows": 2650,
     "mapRows": 4248,
     "mapRowsWithoutCue": 153,
@@ -887,14 +886,14 @@
     ],
     "B007": [
       {
-        "key": "lastSeconds",
-        "trigger": "runnerBeat"
+        "key": "*|lastSeconds",
+        "trigger": "bossBeat"
       }
     ],
     "B008": [
       {
-        "key": "sprint",
-        "trigger": "runnerBeat"
+        "key": "*|sprint",
+        "trigger": "bossBeat"
       }
     ],
     "B009": [
@@ -1206,7 +1205,7 @@
     "B060": [
       {
         "key": "Fox Plunder-Rider",
-        "trigger": "runnerEscaped"
+        "trigger": "bossEscaped"
       }
     ],
     "B061": [
@@ -2886,7 +2885,7 @@
     "B336": [
       {
         "key": "Hob Horse-Thief",
-        "trigger": "runnerEscaped"
+        "trigger": "bossEscaped"
       }
     ],
     "B337": [
@@ -3312,7 +3311,7 @@
     "B407": [
       {
         "key": "Treasury Chariot",
-        "trigger": "runnerEscaped"
+        "trigger": "bossEscaped"
       }
     ],
     "B408": [
@@ -3513,8 +3512,8 @@
     ],
     "B430": [
       {
-        "key": "coins",
-        "trigger": "runnerBeat"
+        "key": "*|coins",
+        "trigger": "bossBeat"
       }
     ],
     "B431": [
@@ -3767,8 +3766,8 @@
     ],
     "B439": [
       {
-        "key": "gate",
-        "trigger": "runnerBeat"
+        "key": "*|gate",
+        "trigger": "bossBeat"
       }
     ],
     "B440": [
@@ -6006,13 +6005,13 @@
     "D008": [
       {
         "key": "Castellan Vane",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D009": [
       {
         "key": "enemy_la1_castellan_vane|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D010": [
@@ -6108,13 +6107,13 @@
     "D025": [
       {
         "key": "The Horned Warden",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D026": [
       {
         "key": "enemy_la2_the_horned_warden|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D027": [
@@ -6210,13 +6209,13 @@
     "D042": [
       {
         "key": "The Drowned Baron",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D043": [
       {
         "key": "enemy_la3_the_drowned_baron|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D044": [
@@ -6318,13 +6317,13 @@
     "D060": [
       {
         "key": "Pharaoh of Dust",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D061": [
       {
         "key": "enemy_la4_pharaoh_of_dust|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D062": [
@@ -6425,8 +6424,8 @@
     ],
     "D078": [
       {
-        "key": "enemy_la4_pharaoh_of_dust|Pillars of the Last Door|other",
-        "trigger": "attackBeat"
+        "key": "enemy_la4_pharaoh_of_dust|pivot",
+        "trigger": "bossBeat"
       }
     ],
     "D079": [
@@ -6438,13 +6437,13 @@
     "D080": [
       {
         "key": "The Winter Sovereign",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D081": [
       {
         "key": "enemy_la5_the_winter_sovereign|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D082": [
@@ -6497,8 +6496,8 @@
     ],
     "D090": [
       {
-        "key": "enemy_la5_the_winter_sovereign|Glacier Draws In|other",
-        "trigger": "attackBeat"
+        "key": "enemy_la5_the_winter_sovereign|rimRises",
+        "trigger": "bossBeat"
       }
     ],
     "D091": [
@@ -6564,13 +6563,13 @@
     "D101": [
       {
         "key": "The Ashen Monarch",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D102": [
       {
         "key": "enemy_la6_the_ashen_monarch|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D103": [
@@ -6684,13 +6683,13 @@
     "D121": [
       {
         "key": "The Gloaming Queen",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D122": [
       {
         "key": "enemy_la7_the_gloaming_queen|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D123": [
@@ -6810,13 +6809,13 @@
     "D142": [
       {
         "key": "The Dawn Archon",
-        "trigger": "lordWarning"
+        "trigger": "bossWarning.lord"
       }
     ],
     "D143": [
       {
         "key": "enemy_la8_the_dawn_archon|step",
-        "trigger": "enemyBeat"
+        "trigger": "bossBeat"
       }
     ],
     "D144": [
@@ -9201,7 +9200,7 @@
     ],
     "E096": [
       {
-        "key": "enemy_la8_marble_acolyte|Geometric Formation|other",
+        "key": "enemy_la8_marble_acolyte|Geometric Formation|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -9717,13 +9716,13 @@
     ],
     "L075": [
       {
-        "key": "enemy_la2_elder_briar_witch|hexcrossrootglyph",
+        "key": "enemy_la2_elder_briar_witch|glyph",
         "trigger": "enemyBeat"
       }
     ],
     "L076": [
       {
-        "key": "enemy_la2_alpha_dire_wolf|briarsnagcatches",
+        "key": "enemy_la2_alpha_dire_wolf|snag",
         "trigger": "enemyBeat"
       }
     ],
@@ -9735,19 +9734,19 @@
     ],
     "L078": [
       {
-        "key": "enemy_la7_huntsman_of_the_glade|glamourcopysteps",
+        "key": "enemy_la7_huntsman_of_the_glade|copyStep",
         "trigger": "enemyBeat"
       }
     ],
     "L079": [
       {
-        "key": "enemy_la8_chime_caller|plantedchimestaffisbroken",
+        "key": "enemy_la8_chime_caller|staffBroken",
         "trigger": "enemyBeat"
       }
     ],
     "L080": [
       {
-        "key": "enemy_la8_chime_caller|harmoniccadencerefreshpulse",
+        "key": "enemy_la8_chime_caller|cadence",
         "trigger": "enemyBeat"
       }
     ],
@@ -10438,13 +10437,13 @@
     "S020": [
       {
         "key": "*",
-        "trigger": "lordRingLocked"
+        "trigger": "ringLocked.lord"
       }
     ],
     "S021": [
       {
         "key": "The Dawn Archon",
-        "trigger": "lordRingLocked"
+        "trigger": "ringLocked.lord"
       }
     ],
     "S022": [
@@ -10543,14 +10542,14 @@
     ],
     "U004": [
       {
-        "key": "escaping",
-        "trigger": "runnerBeat"
+        "key": "*|gate",
+        "trigger": "bossBeat"
       }
     ],
     "U005": [
       {
         "key": "*",
-        "trigger": "runnerEscaped"
+        "trigger": "bossEscaped"
       }
     ],
     "U006": [
@@ -10897,11 +10896,11 @@
     ],
     "W022": [
       {
-        "key": "rime_glaive|loop",
+        "key": "rime_glaive|fire",
         "trigger": "weaponFired"
       },
       {
-        "key": "evolved_winters_crescent|loop",
+        "key": "evolved_winters_crescent|fire",
         "trigger": "weaponFired"
       }
     ],
@@ -11171,11 +11170,11 @@
     ],
     "W051": [
       {
-        "key": "saints_ray|loop",
+        "key": "saints_ray|fire",
         "trigger": "weaponFired"
       },
       {
-        "key": "evolved_eye_of_dawn|loop",
+        "key": "evolved_eye_of_dawn|fire",
         "trigger": "weaponFired"
       }
     ],
@@ -11229,11 +11228,11 @@
     ],
     "W058": [
       {
-        "key": "plague_mire|loop",
+        "key": "plague_mire|fire",
         "trigger": "weaponFired"
       },
       {
-        "key": "evolved_drowned_fen|loop",
+        "key": "evolved_drowned_fen|fire",
         "trigger": "weaponFired"
       }
     ],
@@ -11327,31 +11326,31 @@
     ],
     "W065": [
       {
-        "key": "Bleed",
+        "key": "bleed",
         "trigger": "statusLaid"
       }
     ],
     "W066": [
       {
-        "key": "Burn",
+        "key": "burn",
         "trigger": "statusLaid"
       }
     ],
     "W067": [
       {
-        "key": "Chill",
+        "key": "chill",
         "trigger": "statusLaid"
       }
     ],
     "W068": [
       {
-        "key": "Freeze",
+        "key": "freeze",
         "trigger": "statusLaid"
       }
     ],
     "W069": [
       {
-        "key": "Shock",
+        "key": "shock",
         "trigger": "statusLaid"
       }
     ],
@@ -11363,7 +11362,7 @@
     ],
     "W071": [
       {
-        "key": "Rot",
+        "key": "rot",
         "trigger": "statusLaid"
       }
     ],
@@ -11562,11 +11561,8 @@
   },
   "join": "|",
   "loose": [
-    "E096",
     "L075",
     "L076",
-    "L078",
-    "L079",
     "L080",
     "B010",
     "B016",
@@ -11688,9 +11684,7 @@
     "B660",
     "B666",
     "B668",
-    "B669",
-    "D078",
-    "D090"
+    "B669"
   ],
   "triggers": [
     {
@@ -12110,6 +12104,26 @@
     {
       "key": "",
       "name": "ringFell",
+      "source": "contract3"
+    },
+    {
+      "key": "card",
+      "name": "bossEscaped",
+      "source": "contract3"
+    },
+    {
+      "key": "card",
+      "name": "bossWarning.lord",
+      "source": "contract3"
+    },
+    {
+      "key": "card",
+      "name": "ringLocked.lord",
+      "source": "contract3"
+    },
+    {
+      "key": "body|attack",
+      "name": "hazardEnded.owner",
       "source": "contract3"
     },
     {
