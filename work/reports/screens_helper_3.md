@@ -2,6 +2,46 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## OWED of 4:42 AM MT (Dec 3, 2026, about 4:50 AM MT): the widths' table moved under src/ui; what the built site's 1,829 files are
+
+### 2. dist/ holds 2,532 files where main's holds 703
+
+MEASURED on my dist of cc1863d4 (4:41 AM MT): 2,532 files, 48,859,957 bytes = 2,503 layout chunks (39,222,641
+bytes), 20 other chunks of code (5,402,653 bytes), 9 other files (index.html, replays 3, assets/la1 3,
+assets/common 2; 4,234,663 bytes).
+MEASURED by `git ls-tree`: main 1f6cef35 holds 684 layout files under src/ui/layouts, this branch 2,503: 1,819
+more. Each is a chunk of its own in the built site (src/ui/layouts.ts l.72 takes every file of every folder by a
+glob that is not eager): 1,819 chunks, 30,058,054 bytes (their source 55,441,286 bytes). One is fetched when a
+screen opens in a window at a Text size; none loads with the first screen.
+Whose: the layouts carried from the composed lists onto G's branch agent/screens, a folder a screen. Mine, 17
+screens (the twelve and the five run screens): 828 files, 15,610,574 bytes. The other ten folders (settings 302,
+store 182, upgrades 108, stable 108, outfitter 99, buy_confirm 84, world_map 78, refund_confirm 24, kit_swatch 3,
+app_icon 3): 991 files, 14,447,480 bytes. Not the door, not the packs (no pack is in my tree).
+UNKNOWN: the other 10 of the 1,829 (main's dist was not built here; by count, main holds 19 files that are no
+layout and this branch 29).
+
+### 1. The widths' table: moved (7f017a64)
+
+`src/ui/face-widths.json` (the path named by G, 4:46 AM MT), moved as it lies (the same blob, 142,514 bytes).
+`tests/ui/fit/face-widths.py` writes and checks it there and stays its one writer; `tests/ui/fit/measure.ts`,
+`tests/ui/fit.test.ts`, `tests/ui/fit-measure.test.ts`, `tests/ui/code-marks.test.ts` and `src/ui/own-words.ts`
+read it from there. No file under src/ imports from tests/ (MEASURED by rg over src).
+MEASURED on 7f017a64, 4:48 AM MT, focused: tsc --noEmit no error; the six test files that read the table or stand
+on it (fit, fit-measure, code-marks, own-words, the two Codex binders) 6 passed, 141 tests passed, 0 failed;
+`npm run build` exit 0, dist/ 2,532 files. The whole npm test: not run on it (the lead: no whole run for it alone).
+In the built site: 93,140 bytes inside dist/assets/game-*.js (1,804,190 bytes), 16,174 gzipped alone. It loads
+with the first screen, not with the Codex: that chunk is the one src/app/main.ts l.23 imports at start, and
+src/ui/bound.ts takes every binder eagerly.
+FOUND, not mended (G's tool): `python3 tests/ui/fit/face-widths.py --check` says the file on hand DIFFERS from
+what the fonts give, before the move as after it. MEASURED by making it anew to one side: no width of the table
+changes; 76 entries are added, all of one character ("²", which src/data/tables.json and
+src/data/plan-tables/GAME-PLAN-systems.json hold, no shown word), and the proof's strings follow text.json as it
+is now (143,969 bytes). I left the table as it lies. A comment of src/ui/compose.ts l.195 still names the old path.
+
+### 3. Stills of grown pages
+
+NOT DONE: they wait for the showcase's door to a live screen with a view (G: in the rev after the road's).
+
 ## C.4 and DOOR (Dec 3, 2026, about 4:45 AM MT): a Codex entry's own words take the height they need and the pane scrolls; post_revive reads the contract's tick
 
 Two things, two revs.
