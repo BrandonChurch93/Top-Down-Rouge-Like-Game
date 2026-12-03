@@ -8,8 +8,8 @@
 // it only through BombardierSeams (below) and the seams every role has (beat.ts).
 //
 // No number of the game is typed here: every one is read by its name (the settings bombardier.*, the kit
-// cards Bo1 to Bo4). Counts and lengths the data holds in a card's words and does not name yet are read off
-// those words (cardCount, cardWords of role.ts, cardNote here) and WAIT for a name of the data agent.
+// cards Bo1 to Bo4). What a card's field holds without a measure of its own is read by the data's view of
+// the kit cards' numbers (kitNumber).
 //
 // THE CLOCKS. A keg's ring is a hazard on its own clock (`blasts` of the bag): it locks, it bursts when its
 // tell ends, it is spent when its strike ends, whatever the Bombardier does meanwhile ("A mark and its
@@ -29,13 +29,12 @@
 // - The kegs on its back, the ground keg and the great barrel (LR106, l.370) are a picture of supply, the
 //   art's: the bag holds what the picture needs (the kegs thrown, the roll, the rings that wait).
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
-import type { KitCardCode } from '../../data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
-import { angleTo, cardCount, cardWords, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -145,16 +144,6 @@ export interface BombardierKit extends RoleKit {
   barrel: Card & { class: DamageClass; radiusL: number; windupS: number; strikeS: number };
 }
 
-/**
- * A number a kit card gives in the note of a field's label ("Wind-up, 0.6 s before the first throw") and the
- * data does not name yet: the number that stands where the pattern's one group is. WAITS for a name.
- */
-function cardNote(code: KitCardCode, field: string, pattern: RegExp): number {
-  const found = (kitCard(code).fields[field]?.note ?? '').match(pattern)?.[1];
-  const value = found === undefined ? NaN : Number(found);
-  if (!Number.isFinite(value)) throw new Error(`the card ${code} names no number in the note of ${field} by ${pattern}`);
-  return value;
-}
 
 const cache = new WeakMap<SimData, Map<number, BombardierKit>>();
 
@@ -192,11 +181,11 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       // Card Bo1, Strike (l.377): "the whole ring hurts at once, 0.15 s. Heavy."
       class: 'Heavy',
       // "three Landing rings", "throws are 0.4 s apart" (l.375), "Wind-up, 0.6 s before the first throw"
-      // (l.376): the card's words; WAIT for names.
-      count: cardCount('Bo1', 'Tell', /^(\w+) Landing rings/),
+      // (l.376).
+      count: kitNumber('Bo1', 'Tell', 'count'),
       radiusL: kitCardNumber('Bo1', 'Tell', 'radius_L'),
-      gapS: cardWords('Bo1', 'Tell', /throws are ([\d.]+) s apart/),
-      windupS: cardNote('Bo1', 'Wind-up', /^([\d.]+) s before the first throw/),
+      gapS: kitNumber('Bo1', 'Tell', 'gap_s'),
+      windupS: kitNumber('Bo1', 'Wind-up', 'before_s'),
       tellS: data.number('bombardier.lob.tell_s'),
       strikeS: kitCardNumber('Bo1', 'Strike', 'time_s'),
       recoveryS: kitCardDurationS('Bo1', 'Recovery'),
@@ -219,11 +208,10 @@ export function bombardierKit(data: SimData, land: number): BombardierKit {
       name: kitCard('Bo3').name,
       // Card Bo3, Strike (l.399): "all four burst together. Heavy."
       class: 'Heavy',
-      // "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier" (l.397): the card's words;
-      // WAIT for names.
-      count: cardCount('Bo3', 'Tell', /^(\w+) Landing rings/),
+      // "four Landing rings of radius 1.5 L centred 2.5 L from the Bombardier" (l.397).
+      count: kitNumber('Bo3', 'Tell', 'count'),
       radiusL: kitCardNumber('Bo3', 'Tell', 'radius_L'),
-      awayL: cardWords('Bo3', 'Tell', /centred ([\d.]+) L from/),
+      awayL: kitNumber('Bo3', 'Tell', 'away_L'),
       tellS: data.number('bombardier.ring.tell_s'),
       strikeS: kitCardDurationS('Bo3', 'Strike'),
       // "Recovery: straight into the opening" (l.400).

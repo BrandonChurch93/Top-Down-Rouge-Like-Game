@@ -8,8 +8,8 @@
 // it only through MarksmanSeams (below) and the seams every role has (beat.ts).
 //
 // No number of the game is typed here: every one is read by its name (the settings marksman.*, the kit cards
-// M1 to M4). Counts and lengths the data holds in a card's words and does not name yet are read off those
-// words (cardCount, cardMeasure, cardWords of role.ts) and WAIT for a name of the data agent.
+// M1 to M4). What a card's field holds without a measure of its own is read by the data's view of the kit
+// cards' numbers (kitNumber).
 //
 // THE CLOCKS. A bolt's line is a hazard on its own clock (`shots` of the bag): it locks, it flies when its
 // tell ends (its hazard is then the piece of the line the bolt flies through on the tick, l.156), it is
@@ -27,13 +27,13 @@
 //   props (GAME-PLAN-systems.md l.449): its rests ride round them and its leap ends at one (role.ts, footing).
 // - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
 import { asin } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { CLOCKWISE, addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, footingOf, held, holdOnGround, layOwn, namedOrNull, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
+import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, layOwn, noRound, ownOf, roundSolids, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -161,11 +161,11 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       name: kitCard('M1').name,
       // Card M1, Strike (l.317): "Each bolt that touches the knight is a Hit".
       class: 'Hit',
-      // "the rider is 2.5 L or more away" (l.314): the card's one length; WAITS for a name.
-      whenL: cardMeasure('M1', 'When', 'L'),
-      count: cardCount('M1', 'Tell', /^(\w+) Bolt lines/),
-      // "in a fan of 40 degrees" (l.315): the setting where the data names it, else the card's one angle.
-      fan: rad(namedOrNull(data, 'marksman.fan.angle_deg') ?? cardMeasure('M1', 'Tell', 'degree')),
+      // "the rider is 2.5 L or more away" (l.314).
+      whenL: kitNumber('M1', 'When', 'from_L'),
+      count: kitNumber('M1', 'Tell', 'count'),
+      // "in a fan of 40 degrees" (l.315).
+      fan: rad(data.number('marksman.fan.angle_deg')),
       wideL: kitCardNumber('M1', 'Tell', 'wide_L'),
       tellS: data.number('marksman.fan.tell_s'),
       strikeS: kitCardDurationS('M1', 'Strike'),
@@ -175,7 +175,7 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       name: kitCard('M2').name,
       // Card M2, Strike (l.327): "Hit each".
       class: 'Hit',
-      count: cardCount('M2', 'Tell', /^(\w+) single Bolt lines/),
+      count: kitNumber('M2', 'Tell', 'count'),
       gapS: data.number('marksman.burst.gap_s'),
       wideL: kitCardNumber('M2', 'Strike', 'wide_L'),
       tellS: data.number('marksman.burst.tell_s'),
@@ -187,13 +187,13 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       // Card M3, Strike (l.338): "Each ring touched is a Graze".
       class: 'Graze',
       withinL: kitCardNumber('M3', 'When', 'within_L'),
-      count: cardCount('M3', 'Tell', /^(\w+) Landing rings/),
+      count: kitNumber('M3', 'Tell', 'count'),
       radiusL: kitCardNumber('M3', 'Tell', 'radius_L'),
       // "the next three 1.4 L apart toward the rider", "Its landing spot is 3 L straight away from the
-      // rider, moved along the wall to stay 1 L inside it" (l.336): the card's words; WAIT for names.
-      spacingL: cardWords('M3', 'Tell', /([\d.]+) L apart/),
-      leapL: cardWords('M3', 'Tell', /landing spot is ([\d.]+) L/),
-      insideL: cardWords('M3', 'Tell', /stay ([\d.]+) L inside/),
+      // rider, moved along the wall to stay 1 L inside it" (l.336).
+      spacingL: kitNumber('M3', 'Tell', 'apart_L'),
+      leapL: kitNumber('M3', 'Strike', 'leap_L'),
+      insideL: kitNumber('M3', 'Tell', 'inside_L'),
       leapS: kitCardNumber('M3', 'Strike', 'in_s'),
       lifeS: kitCardNumber('M3', 'Strike', 'for_s'),
       tellS: data.number('marksman.fallback.tell_s'),
@@ -205,9 +205,9 @@ export function marksmanKit(data: SimData, land: number): MarksmanKit {
       class: 'Hit',
       slots: data.number('marksman.wall.slots'),
       // "Two neighbouring slots are left empty as the one gap", "the line in slot 6 is aimed at the rider"
-      // (l.349): the card's words; WAIT for names.
-      gapSlots: cardCount('M4', 'Tell', /(\w+) neighbouring slots/),
-      riderSlot: cardWords('M4', 'Tell', /line in slot (\d+) is aimed at the rider/),
+      // (l.349).
+      gapSlots: kitNumber('M4', 'Tell', 'gap_slots'),
+      riderSlot: kitNumber('M4', 'Tell', 'rider_slot'),
       over: data.number('marksman.wall.gap_lines_over'),
       fan: rad(data.number('marksman.wall.fan_deg')),
       gapL: data.number('marksman.wall.gap_L'),

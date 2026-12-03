@@ -16,6 +16,15 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
 | `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
 
+The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
+solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
+from, stride, footing?)` takes it as its last word (left out: the bare ring, as before) and its `Flight`
+carries `round?` (the turn kept round a prop); `roundSolids`, `rideToward`, `freeSpot`, `toSolid`,
+`inBounds`, `holdOnGround`. A signature that reckons a way by `fleeStep` hands it `footingOf(state)` and
+keeps the `round` it answers, so that its reckoning is the body's ride (the Fox's trail does).
+`BeatHost.round?(fight)` in `beat.ts`: a ground role hands its bag's turn, and a beat's coming body goes
+round the props by it; a flier leaves it out.
+
 Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, graceS? }`, `guardsTo`
 (the Warlord's guards), `under { toward }` (the body under through the tell), `ground` (the Skylord lands),
 `elsePlain` (no way out: the role's plain attack, l.144), `again` (its own end asks its joint once more;
@@ -28,6 +37,94 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## ROLES SOLIDS: a role's ground body asks the solid props and the walls of a map (Dec 3, 2026, 6:30 AM MT)
+
+The lead's word of 6:11 AM MT (the ring measure's finding is a fault of the build and mine). The tree:
+agent/boss-2 with main b636686e (T28) merged. DV17's names ride with it (below).
+
+WHAT WAS WRONG, MEASURED on d725f5f7 (the ring measure's rides): the Runner's body lay over a solid prop in
+32 of 90 Open Field fights and 17 of 70 Bridge fights, and its edge was beyond a map wall in 57 of 70 Bridge
+fights and 64 of 80 Courtyard fights. No ground role asked a solid; no role knew a wall of a map.
+
+WHAT IS BUILT (`src/sim/boss/role.ts`, the section "The solid props and a role's ground body"):
+- `footingOf(state)`: the solids that stand (the contract's `solidsOf`), the walls of the map (contract 3,
+  S3: `state.field.bounds`, the field's to write), the plan's feelers by name (`ground_enemy_feeler_ahead_L`,
+  `ground_enemy_feeler_rays`).
+- `roundSolids`: one stride among the props (ENEMIES-behaviours.md l.25, BALANCE-feel.md l.331): straight
+  where nothing is felt, bit for bit the role's own stride; else along the edge of the solid felt first, on
+  its nearer free side, the side kept until the goal opens; held inside the ring's wall and the map's; where
+  a wall shuts that side it takes the other, once a solid.
+- `rideToward`: a stride to a place, round the props; a place that lies in a prop or beyond a map's wall is
+  reached at the nearest free place to it (`freeSpot`).
+- `toSolid`: how far a travelling body goes before a solid or a map's wall stops it (ENEMIES-bosses.md l.154).
+- `fleeStep` with a footing: the props are rounded; a wall of the map is a wall to it as the ring's is, and
+  in the corner of two it rides on along the next, the same way round.
+- `holdOnGround`: the net under a role's own move (inside the ring's wall and the map's).
+THE ROLES: Runner (flight, the ride to its gate, the Gore's lane clipped with its travel time by share), the
+Fox's trail (laid by the same reckoning, so the body follows it), Marksman (the rest's flight, the circling,
+the Fall Back leap clipped at a prop or a wall in its share of the leap's time), Bombardier (flight, the walk
+in), Warlord (the step back after a Reave, the run to the standard, the hanging back), and a beat's body
+that comes to a place or comes up from under (`BeatHost.round`). The Skylord flies: it asks nothing.
+Not one number of the game is typed; no rest and no attack pins the knight; no role shoves.
+
+PICKS (5; `src/sim/boss/role.ts` 3, `runner.ts` 1, `marksman.ts` 1):
+- role.ts `steer` (BALANCE-feel.md l.331 gives the feelers' length and count and no more): as the frame's own
+  `wayRound` for a boss that walks. To undo: answer the straight way.
+- role.ts `freeSpot` (the plan names no rule for a goal that lies in a solid; l.449 lets no body stand there):
+  the nearest free place to it; a goal beyond a map's wall the same way.
+- role.ts `toSolid` (ENEMIES-bosses.md l.154 names the front edge and no width of the body behind it): the
+  lesser of the front edge's way and the body's own circle's way to the solid.
+- runner.ts, the gate ride (l.542 "it steers round it along the wall" names no rule of the steering): round
+  the block along the block's own edge, as every ground body does; not along the ring's wall, since a prop
+  may stand `way_out_clear_L` from that wall, less than the boar is wide.
+- marksman.ts, the Fall Back leap (l.338 names no word on a prop in the leap's way; l.154): the leap is a
+  travelling body's and ends where its body meets a solid; it is no flight over the prop.
+
+THE PROOF, `tests/sim/boss/role-solids.test.ts` (35 tests, MEASURED: 35 passed). The test lays its own props
+(the data's medium radius, no nearer each other than `prop_min_gap_L`, one edge `way_out_clear_L` from the
+ring's wall) and writes its own walls by the ring's measures (a way as wide as the ring's radius, a square
+of that side). It asks: the bare stride bit for bit; round a prop and onto the place; a goal in a prop; the
+inner side past a prop that stands `way_out_clear_L` from the wall; a flight with a prop on its way; the
+three cases of a travelling body and a prop; the footing's walls; a travelling body at a wall; a goal beyond
+a wall; a flight from a rider who comes straight at it on both walled grounds (through no wall, never
+standing, never caught in a corner); each of Runner, Marksman and Bombardier, both forms, on the three
+grounds, chased tick by tick through its loops (over no prop, inside the ring, through no wall, the bag
+JSON-safe); the Warlord's hanging back with a prop at its back and its step back onto a prop, both forms.
+CHECKED BY BREAKING IT (MEASURED, each undone at once): with the footing's solids emptied 26 of the 35 fail
+(both of the Warlord's among them); with its walls taken away 13 fail.
+NOT PROVEN BY A TEST OF ITS OWN: the Warlord's run to its standard round a prop (the same call as its step
+back); a beat's body that comes or comes up round a prop (`BeatHost.round`); the Marksman and the Bombardier
+on the walled way do not reach its walls in two loops (the walled square proves them).
+
+THE RIDES READ AGAIN, MEASURED (`RUNNER_RING=all npx vitest run tests/sim/boss/runner-ring.test.ts -t
+"ridden to their end"`, 1 passed, 33 s; 10 seeds a level, 240 fights, the real loop):
+| | Open Field (90) | Bridge (70) | Courtyard (80) |
+| --- | --- | --- | --- |
+| got away | 90 | 70 | 80 |
+| fights with its body over a solid prop | 0 (was 32) | 0 (was 17) | 0 (was 0) |
+| fights with its edge beyond a map wall | none stands | 0 (was 57) | 0 (was 64) |
+| top gate / bottom gate | 59 / 31 | 32 / 38 | 18 / 60 |
+| ride to the gate, ticks, median / most | 161 / 219 | 111 / 225 | 109 / 202 |
+STATED, not the field's own: the field of this tree (main b636686e) writes no `state.field.bounds`; B's
+INSIDE 2 (a153a52c, listed for t29) does. The measure wrote the walls into the state itself in all 150
+walled fights, from the field's own `wallsOf`, so the three lower rows of the walled columns are read as
+they will be when the field writes them. On main as it stands the roles know no wall and the old numbers
+hold. Both rides now assert it: no tick over a prop, and no tick beyond a wall where the state holds walls.
+A GATE BEYOND A WALL (the lead's Q2, with the manager): on a Bridge the ring is wider than the way, so both
+gates lie beyond the parapets. As built the Runner rides to the nearest place inside the wall to its gate
+and is through there (the same rule as a gate a prop stands on): 70 of 70 got away so. Whether a Bridge's
+gates go left and right changes only where the gate is; the ride is the same.
+
+DV17's NAMES (main holds d30a6ea3): `marksman.ts` and `bombardier.ts` read the cards' counts and lengths by
+`kitNumber` and `marksman.fan.angle_deg` by name; the reading off a card's words (`cardCount`, `cardWords`,
+`cardMeasure`, `cardNote`) is gone from both. `npx vitest run tests/sim/boss`, MEASURED: 94 files passed;
+1,674 tests: 1,646 passed, 0 failed, 10 skipped, 18 todo (J's files among them since the merge).
+
+NOT DONE: a shot at a map's wall (ENEMIES-behaviours.md l.246, "An enemy's shot ends at the first wall"): the
+Marksman's bolts and the Runner's knives are clipped at the ring's wall only. The lingering ground's shared
+clock (DV18, `lingering_ground_every_s`, not on main). The Fox's trail riders (owed). M9's line for my
+marks (the rows are the mapper's to lay). The Bombardier's way of running (with the manager).
 
 ## RUNNER RING: the Runner's ring at its lock, measured (addendum 007, rule 8; Dec 3, 2026, 5:46 AM MT)
 
