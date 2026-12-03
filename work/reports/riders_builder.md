@@ -3,7 +3,7 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
-## GOAL IN REACH (Dec 3, 2026, 3:26 PM MT): the standing rider of LA4.9 seed 8, its cause and its two lines (ed42b3dcd)
+## GOAL IN REACH (Dec 3, 2026, 3:25 PM MT): the standing rider of LA4.9 seed 8, its cause and its two lines (ed42b3dcd)
 
 The cards agent's finding (the lead's mail of 2:09 PM): LA4.9, seed 8, the kept-alive rider reaches no end in
 288,000 steps. Its scratch tree, never pushed: origin/agent/signs-a 9e5969e1 merged with my 9967ae66c, and in
