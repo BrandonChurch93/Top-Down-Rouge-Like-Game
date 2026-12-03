@@ -2,6 +2,25 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 11:15 AM MT: B SOLID 2 2f70686f, for t33, on CONTRACT 3B 3619d19e (the casts gone; FieldModule.freePlaceAlong wired; the cost with solids to be)
+
+What it stands on: main 34a176cf (T31 LANDED 2b954df4 and the kit landing's merge) by the merge f8bbb218 (11:05 AM MT; no file of my folders in it); CONTRACT 3B 3619d19e (A's mail of 11:12 AM MT, agent/integration) by the merge 9722f2b3. Both merges end with the trailer; no rebase, no force. The rev holds all of the held B SOLID TO BE (4db8f15c, 77e90d65), 3c345854, 4ed1e80f and this.
+
+- `src/sim/rider/way-out.ts`: `solidToBe` reads `h.effect === 'solid'` by the contract's HazardEffect; the stand-in string and its comment are gone. The two PICKs at solidToBe stand as they were.
+- `tests/sim/rider/way-out.test.ts`, `tests/sim/rider/words.test.ts`: the three casts are gone. words.test.ts asks every word of the contract's HAZARD_EFFECTS (and that 'none', 'slow', 'solid' are among them) where it asked the three typed words: it asks what it asked and any word to come.
+- `src/sim/field/index.ts`: the module's `freePlaceAlong` is the field's own function of ./solids.ts (the lead's mail of 10:12 AM MT, for J, addendum 012 rule 10). No change of its behaviour but 4ed1e80f's (a way of no length). `tests/sim/field/solids.test.ts`: `field.freePlaceAlong` is the function, and through the contract's FieldModule it gives the function's place, a new point.
+- Hazard.shape is AnyShape (3B): my readers took AnyShape already (shapeTouchesRider, shapeGap, circleAbout: the box among them); tsc has no error in src/sim/rider, src/sim/field or their tests.
+
+MEASURED on 2f70686f:
+- `npx tsc --noEmit`: 1 error, not mine: src/scenes/level/model.ts(1232,129), AnyShape handed to a Shape (the scene's; A's mail: "cured by its rev in the pair"). `npm run build`: exit 1, "build: FAIL at tsc", the same one error. So no whole `npm test` was run here: it stops at tsc.
+- `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract/hazard-effect.test.ts tests/engine-math.test.ts tests/no-clock.test.ts`: 41 files, 784 passed, 0 failed. `npx vitest run tests/sim/contract tests/sim/integration/way.test.ts`: 11 files, 160 passed, 0 failed.
+- Bites (/tmp/bites4.py, 18 changes of the lines of the solids to be, one at a time, way-out.test.ts): 17 red; 1 green, the cost's own cut (asking the standing points in every step a ridge stands), which changes no answer. One more on the field: the module made to call freePlace instead: solids.test.ts red (3 failed).
+- The cost of an asking with solids to be (the bench of /tmp/bench, second pass, ms a call, 0 / 12 solids of the level; `LandRule.SandRidgesCap` ridges in their tell near him): the named worst (no way out, a corridor 2 L wide for 1.5 s): no ridge 0.34 / 0.35; ridges near 0.53 / 0.49; ridges far off 0.39 / 0.38. The 13 thin stripes: no ridge 0.87 / 1.06; ridges near 1.18 / 1.13. At 4db8f15c the named worst with the ridges near was 0.72 / 0.60. The answers are the same in every case.
+
+PICKS: none new. way-out.ts 8 (two at solidToBe), field/solids.ts 4, rider/stand.ts 1, tests/sim/rider/death-moment.test.ts 1; rider/index.ts and field/index.ts as before.
+
+NOT DONE: a whole npm test and a green build on this tree (the scene's one error of 3B). The keg on the standard as a test in the repo (owed on T32's main: J2's 824e409d is not in main 34a176cf). No ride with L1's ridge laid as 'solid' and raised.
+
 ## Dec 3, 2026, 10:37 AM MT: on the way to the rev for t33 (3c345854 the cost with solids to be; 4ed1e80f freePlaceAlong's way of no length; BUILD-30's readers' line)
 
 Held by the lead at 10:02 AM MT: B SOLID TO BE waits for A's CONTRACT 3B sha (the casts go, the word is read by the contract's type), for t33. Not yet in hand at this hour; main is 261d92f5.
