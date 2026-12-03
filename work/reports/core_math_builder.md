@@ -1,5 +1,53 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 15 (60e80504 and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
+
+Found on putting my count beside the first boss agent's (the lead's mail of 1:52 PM MT: "One line to me if the two
+counts disagree on any line once both are on one tree"). His 140 bossBeat lines owed, mine 134: the 6 between are the
+moments keyed to every body (`bossBeat *|moment`): B007 `*|lastSeconds`, B008 `*|sprint`, B010 `*|B010`, B430
+`*|coins`, B439 `*|gate`, U004 `*|gate`. No middle boss sends one on main (MEASURED: `rg "type: 'bossBeat'" src/sim`
+finds the lords' frame.ts alone), and SOUND 13's list did not hold them: a line was a boss's only by its body or card.
+
+### What it holds
+
+- tests/sound/owed.test.ts: one more list, `every middle boss`, of the pairing's bossBeat lines whose key begins with
+  `*`; a line of it is asked when any ride of any middle boss asks it. The lands' rules keyed the same way under
+  attackBeat (10 lines) are the enemies' and are not held.
+- tests/sound/owed.json: written whole anew (the file removed, then the one command): 8 lines of the file added, the
+  6 lines and their list's two; no other line moved. 654 lines in 496 cues (648 in 490 of 72 bosses, and the 6).
+- src/data/MANIFEST.json not moved. No pick. Nothing played.
+
+### MEASURED
+
+- On the tree of 60e80504 (2:04 to 2:06 PM): before the list was rewritten the plain owed test was red on the 6 (test
+  4), and the write refused them (the red control); after it, `npx vitest run tests/sound/owed.test.ts`: 1 file, 6
+  passed. tsc shows no error in src/sound or tests/sound.
+- Never-pushed scratch d2abcda4 = origin trial/t33d 50d5c2e4 + 60e80504 + J BEATS 2cbabb62 (2:08 to 2:11 PM): the plain
+  owed test red as built (listed lines sound); lowered by the one command: 159 lines in 145 cues, of 58 bosses and the
+  6 (bossBeat 140, attackBeat 19); the plain test after: 6 passed. With the list lowered: tsc exit 0; focused
+  (tests/sound, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 files, 93 passed, 0 failed, 0 skipped. Build
+  not run on this rev (it moves two files of tests/sound).
+- SOUND 14 on the same three (scratch 160d9688, 2:02 PM): lowered to 153 lines in 139 cues of 58 bosses, the same
+  file byte for byte as on the scratch of 1:50 PM. The whole npm test runs on that scratch since 2:02 PM.
+- The two counts on one tree: bossBeat 140 and 140; attackBeat 19 and his 19 (16 signature tells, Powder Ring
+  recovery twice, Briar Snags). No line disagrees.
+
+### The ends of the bosses' loops still unmet after J BEATS 2cbabb62, by owner
+
+MEASURED on d2abcda4 by a scratch test (deleted; its one test ran past the 5 s limit and wrote its file whole): the
+four rides of each of the 120 rows against the end lines of src/sound/ends.json keyed to the body (attackBeat,
+bossBeat, hazardEnded.owner). 14 lines; 1 met, 13 not.
+
+- Met: B368 hazardEnded.owner `enemy_la8_arbiter_of_rays|Fall Back` (both rows of the Arbiter).
+- J (2): B358 at bossBeat `enemy_la8_gold_seam_titan|B359` and `...|B666`.
+- J2 (8): B137 `lock` at Swoop and at Cross Swoop (LA3 Mosquito Queen); `Fuse Roll|end` B443 of three bodies, B584,
+  B603, B670.
+- J2 or the signs, by J's table (2): B038 at bossBeat `enemy_la1_battlement_gargoyle|B045`; B384 at bossBeat
+  `enemy_la8_seraph_of_the_long_watch|B391` (the Dread form's loop takes the plain one's place).
+- SIGNS B (1): B314 at bossBeat `enemy_la7_deaths_head_moth|cloudGone` (and J's sayMoment must let it through, and
+  the data's view take the row).
+- Kind D of the keys mail (`Giant Cut-in|recovery`, B117 and B210): met; neither is in the lowered list.
+
 ## SOUND 14 (aabb85ee and this report's commit on agent/sound), Dec 3, 2026, Mountain Time
 
 Asked by the first boss agent's mail of 1:36 PM MT (routed by the lead's order of 12:58 PM MT); no order of the lead.
