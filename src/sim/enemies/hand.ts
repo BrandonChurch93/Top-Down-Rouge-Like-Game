@@ -3,7 +3,7 @@
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
 import type { Ctx, DamageClass, Enemy, Hazard, JsonObject, Shape, State, Vec } from '../contract/index';
-import type { CardKeys, CardStage } from './frame';
+import type { CardKeys, CardStage, Host } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
 
@@ -87,6 +87,14 @@ export function faceRider(state: State, e: Enemy): void {
   const to = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
   k.fx = to.x;
   k.fy = to.y;
+}
+
+/**
+ * The land's place for a card that would begin on this tick (Host.place; ENEMIES-behaviours.md l.38): the
+ * last question a hand asks. A host that holds no count (a bed of one hand) gives every body a place.
+ */
+export function takePlace(host: Host, e: Enemy): boolean {
+  return host.place ? host.place(e) : true;
 }
 
 /** The bodies of a role that are in a tell, a strike or a recovery: a card's attacks in progress. */

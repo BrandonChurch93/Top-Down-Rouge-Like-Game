@@ -91,10 +91,15 @@ export function classesOf(heading: string): DamageClass[] {
  * a card the data gives no class (a card of no strike of its own).
  */
 export function classOf(heading: string): DamageClass {
-  const named = namedOf(heading)?.strikeClass ?? (attackCardHas(SET, heading) ? attackCard(SET, heading).strikeClass : null);
-  const word = CLASS_WORDS.find((c) => c === named);
-  if (!word) throw new Error(`The data names no damage class for the card "${heading}"`);
+  const word = classOrNone(heading);
+  if (word === 'none') throw new Error(`The data names no damage class for the card "${heading}"`);
   return word;
+}
+
+/** The damage class of a card's strike, or 'none' for a card the data gives no class (a rally, a summons). */
+export function classOrNone(heading: string): DamageClass | 'none' {
+  const named = namedOf(heading)?.strikeClass ?? (attackCardHas(SET, heading) ? attackCard(SET, heading).strikeClass : null);
+  return CLASS_WORDS.find((c) => c === named) ?? 'none';
 }
 
 /**

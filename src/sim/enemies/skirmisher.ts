@@ -11,7 +11,7 @@ import { atan2, cos, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
@@ -282,7 +282,7 @@ export const skirmisher: Hand = {
       // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
       // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
       const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
-      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state)) {
+      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state) && takePlace(host, e)) {
         startTell(state, ctx, e, host, heading);
         return 'busy';
       }

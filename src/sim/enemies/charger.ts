@@ -5,7 +5,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, tierOf } from './hand';
+import { bagOf, bearing, dist, enter, faceRider, hazardBy, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Telegraphed Charger';
@@ -184,9 +184,14 @@ export const charger: Hand = {
     const lane = legOf(state, ctx, e, 0);
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';
+    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
+    if (!takePlace(host, e)) return 'free';
     startTell(state, ctx, e, host, heading, 0, dir);
     return 'busy';
   },
+
+  // "One reserved place for both" legs of the Twin Line (l.216): the first recovery keeps the place.
+  keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).leg === 0,
 
   hold(): void {
     // One hazard, the module's to shift (ai.hz); the hand keeps no clock of its own.
