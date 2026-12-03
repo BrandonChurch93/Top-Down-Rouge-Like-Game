@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, hitWords, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -14,7 +14,7 @@ const ALPHAS = [0, 0.25, 0.5, 1];
 
 /** The order of the kinds in a picture: the scene's own marks may lie among each other, the numbers are last. */
 const LAYER: Record<ItemKind, number> = {
-  ground: 0, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
+  ground: 0, solid: 1, prop: 1, arena: 2, warning: 3, hazard: 3, gem: 4, coin: 5, pickup: 6, chest: 7, enemy: 8, rider: 9, shot: 10,
   trace: 11, spark: 11, burst: 11, ring: 11, number: 12,
 };
 
@@ -197,10 +197,8 @@ describe('the model of a level\'s scene', () => {
     expect(shown(plain.id)).toEqual(bigOne);
     dev.state.boss = fightBefore;
     expect(shown(plain.id)).toEqual(plainOne);
-    // A Smite's hit, as the event says it (the contract's second revision; absent, it is none).
-    const smiteHit = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, smite: true, pos: { ...plain.pos } } as SimEvent;
-    expect(hitWords(smiteHit)).toEqual({ smite: true, guarded: false });
-    expect(hitWords({ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } })).toEqual({ smite: false, guarded: false });
+    // A Smite's hit, as the event says it (enemyHit.smite; absent, it is none: the plain hit above).
+    const smiteHit: SimEvent = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, smite: true, pos: { ...plain.pos } };
     const smiteModel = new SceneModel();
     smiteModel.tick(dev.state, [smiteHit]);
     const smiteNumbers = copy(smiteModel.list(dev.state, 0)).filter((it) => it.kind === 'number');
@@ -222,8 +220,7 @@ describe('the model of a level\'s scene', () => {
     expect(list.find((it) => it.kind === 'spark')!.look).not.toBe(SPARK_GUARD);
 
     // A hit a guard halved: the shield's spark, and no flash of the body (ENEMIES-behaviours.md l.163).
-    const guardedHit = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, guarded: true, pos: { ...plain.pos } } as SimEvent;
-    expect(hitWords(guardedHit)).toEqual({ smite: false, guarded: true });
+    const guardedHit: SimEvent = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, guarded: true, pos: { ...plain.pos } };
     const guardModel = new SceneModel();
     guardModel.tick(dev.state, [guardedHit]);
     const guardList = copy(guardModel.list(dev.state, 0));
