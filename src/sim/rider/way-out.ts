@@ -1,0 +1,646 @@
+// KEEP A WAY OUT (game-plan/ENEMIES-behaviours.md l.39; lead rulings LR458 and LR471 (1), game-plan/
+// LEAD-RULINGS.md l.581 and l.594): one pure function of the sim's state. A hand that would start an attack
+// passes the damage shapes of its card with their first and last tick; they are laid over the hazards that
+// stand and the solids, and the answer is whether the rider has a way out by that line, and where.
+// It writes nothing, draws no random number and tells no event; every number is the plan's, read by name.
+//
+// THE LINE, word by word, and where each word stands below:
+//  - "reachable space at the rider's actual speed after any crowd yield or Briar Snags slow": strideAt.
+//  - "Add `ClearancePad` to the rider's body circle against solids and to the rider's hurt circle against
+//    damage": rides, stays.
+//  - "Do not rely on hit safety to approve a new warning": nothing here reads his safety or his grace.
+//  - "`route_probe_step_s` and `route_probe_directions` equal compass bearings plus stopping": probeStepS,
+//    probeBearings, the loop of wayOut.
+//  - "Follow free points reachable from the rider across those steps, checking swept travel against solids
+//    and hazard start/end times, through the latest scheduled hit": the loop of wayOut.
+//  - the three widths, "a clear disk 1.16 L across", "in reach when the rider's ground pivot can get to any
+//    point of that disk": diskAt, diskCounts.
+//  - "A standstill answer counts if it remains safe and has that same open space to move out": the first
+//    lines of wayOut.
+//  - "a slow patch ... counts as a solid for these widths ... riding through a patch stays legal and slowed":
+//    diskAt (the widths), strideAt (the slow); a patch stops no travel.
+import { firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
+import type { AnyShape, Bounds, Ctx, Solid, State, Tick, Vec } from '../contract/index';
+import { enemyCards } from '../../data/index';
+import { cos, hypot, sin } from '../../core/math';
+import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
+import { bodiesShare, passed, standOf } from './stand';
+import { hurts } from './words';
+
+/** A damage shape as a hand lays it: where it lies, the tick it first hurts, and the tick it ends (it hurts on every tick from `from` and before `to`). */
+export interface Laid {
+  shape: AnyShape;
+  from: Tick;
+  to: Tick;
+}
+
+/** A way out: the middle of the clear disk, the tick his pivot comes to it, and whether he need not move for it. */
+export interface WayOut {
+  place: Vec;
+  at: Tick;
+  still: boolean;
+}
+
+/** What a hand tells of a start it asked the way out for (the capture's reading of a ride). */
+export type WayOutOutcome = 'begun' | 'delayed' | 'cancelled' | 'begunWithNone';
+export const WAY_OUT_OUTCOMES = ['begun', 'delayed', 'cancelled', 'begunWithNone'] as const satisfies readonly WayOutOutcome[];
+
+const CARD = 'Marks, sound and reserved attacks';
+const FIELD = 'Keep a way out';
+
+/**
+ * A number the line names in its own words, read from the card's raw words by its name.
+ * PICK (game-plan/ENEMIES-behaviours.md l.39; the lead's mail of Dec 3, 2026, 7:12 AM MT, "Read both from
+ * the card's raw by their names, marked PICK"): `route_probe_step_s` and `route_probe_directions` are no
+ * settings of src/data and have no named view; they stand in the raw words of src/data/enemy-cards.json
+ * alone. The number is the one that follows the name in backticks. To undo: read the two names from the
+ * data once it carries them (the lead's order DV20), in probeStepS and probeBearings alone.
+ */
+function namedInLine(name: string): number {
+  const raw = enemyCards.find((c) => c.heading === CARD)?.fields[FIELD]?.raw;
+  const found = raw === undefined ? null : new RegExp('`' + name + '`\\s+([0-9]+(?:\\.[0-9]+)?)').exec(raw);
+  if (found === null) throw new Error(`The card ${CARD} names no ${name} in ${FIELD}`);
+  return Number(found[1]);
+}
+
+let stepS: number | null = null;
+let bearings: readonly Vec[] | null = null;
+
+/** `route_probe_step_s`: the seconds of one step of the probe. */
+export function probeStepS(): number {
+  return (stepS ??= namedInLine('route_probe_step_s'));
+}
+
+/** A whole turn, in radians. */
+const TURN = Math.PI + Math.PI;
+
+/** `route_probe_directions` equal compass bearings, as unit vectors; the first along +x, each next a like part of a turn on. */
+export function probeBearings(): readonly Vec[] {
+  if (bearings === null) {
+    const count = namedInLine('route_probe_directions');
+    const made: Vec[] = [];
+    for (let i = 0; i < count; i++) made.push({ x: cos((TURN * i) / count), y: sin((TURN * i) / count) });
+    bearings = made;
+  }
+  return bearings;
+}
+
+/**
+ * The width of the arithmetic, in L: a place that TOUCHES the distance it must keep counts, as the bosses'
+ * and the lords' checks have it (two shapes laid EscapeGap apart "with no margin" leave one line of places
+ * at exactly the distance from both, and without this the rounding of the last digit decided). Far under
+ * any size of the game; no setting.
+ */
+const HAIR = Math.sqrt(Number.EPSILON);
+
+/**
+ * How often at most the middle of a disk is put out of what it lies too near to. A count of the code, not
+ * a number of the game: between two things one putting is enough; in a corner each is a part of the last.
+ * The count only ends a loop that a pocket with no room could else spin.
+ */
+const FIT_PASSES = 8;
+
+/**
+ * The squares of the probe are numbered from his own, this many to a side at most: a count of the code, far
+ * past any reach (a square is one step of his mount; the probe ends at the latest hit). A ride past them is
+ * not followed. The count keeps a square's number a small whole number, which the lookup is quick with.
+ */
+const SPAN = 1 << 15;
+const HALF_SPAN = SPAN >> 1;
+
+/**
+ * The most squares the probe keeps in one table laid out for its whole reach (a count of the code: where
+ * the latest hit is so far off that its reach has more squares, they are kept by their numbers instead).
+ */
+const TABLE = 1 << 14;
+
+interface Patch extends Laid {
+  share: number;
+}
+
+interface Body {
+  x: number;
+  y: number;
+  r: number;
+  small: boolean;
+}
+
+/** The ground of one asking: every thing the probe reads, gathered once. */
+interface Ground {
+  damage: Laid[];
+  patches: Patch[];
+  solids: readonly Solid[];
+  /** How far from his place the solids are known, in L (the field's solidsNear is asked again past it). */
+  known: number;
+  bodies: Body[];
+  bounds: Bounds | undefined;
+  ring: { x: number; y: number; r: number } | null;
+  /** rider_body_radius_L and rider_hurt_radius_L. */
+  body: number;
+  hurt: number;
+  pad: number;
+  /** The least the middle of a clear disk keeps from a damage shape and from a solid or a patch. */
+  fromDamage: number;
+  fromSolid: number;
+  /** His speed with no body and no patch on him, in L a tick. */
+  pace: number;
+  at: Vec;
+  /** What lies near one pivot, of each kind: lists of the disk's fitting alone, filled anew at each pivot. */
+  /** For each damage shape, the ticks he rides from its deepest place to be clear of it, at his whole speed. */
+  lead: number[];
+  nearDamage: Laid[];
+  nearPatches: Patch[];
+  nearSolids: Solid[];
+}
+
+/**
+ * The two distances of a clear disk (LR471 (1), point 1, game-plan/LEAD-RULINGS.md l.594: "A place counts as
+ * a way out when a clear disk 1.16 L across fits there: the disk's centre is 1.05 L or more from every
+ * damage shape and 0.58 L or more from every solid. Shapes are the cards' shapes, not the paint. ... It
+ * gives the three widths"): half of `EscapeGap` from every damage shape, half of `way_out_clear_L` from
+ * every solid; their sum is `way_out_solid_L`, which the data holds by its own name (the test holds the sum).
+ */
+export function diskDistances(ctx: Ctx): { fromDamage: number; fromSolid: number } {
+  return { fromDamage: ctx.data.number('EscapeGap') / (1 + 1), fromSolid: ctx.data.number('way_out_clear_L') / (1 + 1) };
+}
+
+/**
+ * True when a clear disk counts with its middle at a place (LR471 (1), point 1): `fromDamage` or more from
+ * every damage shape, `fromSolid` or more from every solid and from every slow patch ("a slow patch ...
+ * counts as a solid for these widths", l.39). Plain geometry: the shapes and the solids are the caller's,
+ * so a boss's check and a lord's can ask it with their own lists and their own named distance.
+ */
+export function diskCounts(at: Vec, damage: readonly AnyShape[], fromDamage: number, solids: readonly Solid[], patches: readonly AnyShape[], fromSolid: number): boolean {
+  for (const s of damage) if (shapeGap(s, at.x, at.y) < fromDamage - HAIR) return false;
+  for (const s of patches) if (shapeGap(s, at.x, at.y) < fromSolid - HAIR) return false;
+  return placeFree(solids, at.x, at.y, 0, fromSolid - HAIR);
+}
+
+/** The locked ring's wall, as the rider's step reads it (index.ts, holdInRing). */
+function ringOf(state: State): Ground['ring'] {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return null;
+  return { x: fight.ring.x, y: fight.ring.y, r: fight.ring.r };
+}
+
+/**
+ * The solids about his place: the field's (the live barriers among them, but for one he still passes),
+ * and the bodies that block ("A solid here is a wall, a pillar, a ring wall or a body that blocks", l.39):
+ * a giant's, a boss's and a lord's, as his own step has them (stand.ts).
+ * PICK (l.39 gives no rule for where a body will be): each body is taken where it stands at the asking. To
+ * undo: nothing; a hand that knows where its body goes lays that ground as a shape.
+ */
+function solidsAbout(state: State, ctx: Ctx, at: Vec, reach: number): readonly Solid[] {
+  const near = ctx.modules.field.solidsNear?.(state, ctx, at, reach) ?? solidsOf(state);
+  const solids: Solid[] = near.filter((s) => !passed(s));
+  let id = 0;
+  for (const e of state.enemies) {
+    if (e.gone || standOf(state, e) !== 'solid') continue;
+    id -= 1;
+    solids.push({ id, class: 'small', shape: solidCircle(e.pos.x, e.pos.y, e.radius) });
+  }
+  return solids;
+}
+
+function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
+  const now = state.clock.tick;
+  const damage: Laid[] = [];
+  const patches: Patch[] = [];
+  for (const l of laid) if (l.to > now && l.to > l.from) damage.push(l);
+  for (const h of state.hazards) {
+    if (h.phase === 'spent' || !(h.endAt > now)) continue;
+    const from = h.phase === 'live' ? now : h.liveAt;
+    if (hurts(h)) damage.push({ shape: h.shape, from, to: h.endAt });
+    else if (h.effect === 'slow') patches.push({ shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 });
+  }
+  const bodies: Body[] = [];
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    const stand = standOf(state, e);
+    if (stand === 'small' || stand === 'heavy') bodies.push({ x: e.pos.x, y: e.pos.y, r: e.radius, small: stand === 'small' });
+  }
+  const body = ctx.data.number('rider_body_radius_L');
+  const pad = ctx.data.number('ClearancePad');
+  const hurt = ctx.data.number('rider_hurt_radius_L');
+  const { fromDamage, fromSolid } = diskDistances(ctx);
+  const pace = state.build.derived.mountSpeed * stepSeconds();
+  const at = { x: state.rider.pos.x, y: state.rider.pos.y };
+  const field = ctx.modules.field.solidsNear !== undefined;
+  const known = field ? pace * ctx.ticks(probeStepS()) + body + pad + fromSolid + fromSolid : Infinity;
+  return {
+    damage, patches, bodies, body, pad, fromDamage, fromSolid, pace, at, known,
+    nearDamage: [], nearPatches: [], nearSolids: [],
+    lead: damage.map((s) => (hurt + pad + shapeDeepest(s.shape)) / pace),
+    solids: solidsAbout(state, ctx, at, known),
+    bounds: state.field.bounds,
+    ring: ringOf(state),
+    hurt,
+  };
+}
+
+/** True where a shape hurts on some tick after `a` and up to `b`. */
+function hurtsIn(s: Laid, a: Tick, b: Tick): boolean {
+  return s.from <= b && s.to > a + 1;
+}
+
+/**
+ * How far he rides in one tick from a place, in L: "the rider's actual speed after any crowd yield or Briar
+ * Snags slow" (l.39). His mount's speed (state.build.derived.mountSpeed), times the share the bodies about
+ * the place leave him (BALANCE-feel.md l.249, l.250; stand.ts, the one reading his own step takes), times
+ * the least share of the slow patches his pivot is in at that tick (ENEMIES-behaviours.md l.542; words.ts).
+ * PICK (l.39 names the crowd's yield and gives no rule for where the crowd will be): the bodies are counted
+ * where they stand at the asking, at each place the probe rides from; a Heavy or an Elite his circle
+ * overlaps slows him whichever way he rides (his own step slows him only riding into it; the probe takes
+ * the slower). To undo: count the bodies at his own place alone, in strideAt.
+ */
+function strideAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick): number {
+  let small = 0;
+  let heavy = false;
+  for (const b of g.bodies) {
+    const dx = b.x - x;
+    const dy = b.y - y;
+    const reach = g.body + b.r;
+    if (dx * dx + dy * dy > reach * reach) continue;
+    if (b.small) small += 1;
+    else heavy = true;
+  }
+  let share = small > 0 || heavy ? bodiesShare(ctx, small, heavy) : 1;
+  let slow = 1;
+  for (const p of g.patches) {
+    if (p.share >= slow || p.from > tick || p.to <= tick) continue;
+    if (!(shapeGap(p.shape, x, y) > HAIR)) slow = p.share;
+  }
+  share *= slow;
+  return g.pace * share;
+}
+
+/** True where his body with its pad stands inside the map's walls and the ring's wall. */
+function inWalls(g: Ground, x: number, y: number): boolean {
+  const keep = g.body + g.pad - HAIR;
+  const w = g.bounds;
+  if (w !== undefined) {
+    if ((w.x0 !== null && x < w.x0 + keep) || (w.x1 !== null && x > w.x1 - keep)) return false;
+    if ((w.y0 !== null && y < w.y0 + keep) || (w.y1 !== null && y > w.y1 - keep)) return false;
+  }
+  return g.ring === null || hypot(x - g.ring.x, y - g.ring.y) <= g.ring.r - keep;
+}
+
+/** True where his hurt circle with its pad, standing at a place, is clear of every shape that hurts after `a` and up to `b`. */
+function stays(g: Ground, x: number, y: number, a: Tick, b: Tick, spot: Vec): boolean {
+  spot.x = x;
+  spot.y = y;
+  for (const s of g.damage) {
+    if (hurtsIn(s, a, b) && shapeTouchesRider(s.shape, spot, spot, g.hurt + g.pad - HAIR)) return false;
+  }
+  return true;
+}
+
+/**
+ * True where some solid lies near enough to a travel to be met by it: a circle about the solid's whole
+ * shape, against a circle about the whole travel of his body with its pad. Where it is false no solid can
+ * be met, and the sweep is not asked; it changes no answer.
+ */
+function solidNear(g: Ground, px: number, py: number, qx: number, qy: number): boolean {
+  const mx = (px + qx) / (1 + 1);
+  const my = (py + qy) / (1 + 1);
+  const about = hypot(qx - px, qy - py) / (1 + 1) + g.body + g.pad;
+  for (const s of g.solids) {
+    const shape = s.shape;
+    const reach = about + shape.r + (shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0);
+    const dx = shape.x - mx;
+    const dy = shape.y - my;
+    if (dx * dx + dy * dy <= reach * reach) return true;
+  }
+  return false;
+}
+
+/**
+ * True where the travel from one free point to the next is free ("checking swept travel against solids and
+ * hazard start/end times"): his body with its pad, swept the whole way, meets no solid and ends inside the
+ * walls; his hurt circle with its pad meets no shape that hurts within the step. The hurt circle is read at
+ * points of the way no farther apart than its own padded radius, so no shape passes between two of them
+ * deeper than the pad is wide.
+ * `leaning` is true for the first travel of a rider who stands nearer to a solid than the pad at the asking
+ * (he leans on a pillar, he is held on a wall): his way off it is swept by his body alone and must end the
+ * pad clear. `first` is true for the first travel of all: where he stands as he is asked is the hit rule's
+ * for this tick, and the probe begins with his ride.
+ * PICK (l.39 pads every free point and does not say what a rider who is asked inside the pad does): he is
+ * where he is, and rides off. To undo: sweep the first travel padded too, and a knight on a wall has none.
+ */
+function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tick, b: Tick, leaning: boolean, first: boolean, spot: Vec): boolean {
+  if (!inWalls(g, qx, qy)) return false;
+  if (solidNear(g, px, py, qx, qy) && firstHit(g.solids, px, py, qx, qy, leaning ? g.body - HAIR : g.body + g.pad - HAIR) !== null) return false;
+  if (leaning && !placeFree(g.solids, qx, qy, g.body, g.pad - HAIR)) return false;
+  const reach = g.hurt + g.pad;
+  const parts = Math.max(1, Math.ceil(hypot(qx - px, qy - py) / reach));
+  for (const s of g.damage) {
+    if (!hurtsIn(s, a, b)) continue;
+    for (let j = first ? 1 : 0; j <= parts; j++) {
+      spot.x = px + ((qx - px) * j) / parts;
+      spot.y = py + ((qy - py) * j) / parts;
+      if (shapeTouchesRider(s.shape, spot, spot, reach - HAIR)) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * The least he rides from a place to have a circle of his, `keep` in radius, clear of a shape, in L: 0 where
+ * it is clear already. A floor: his way may be longer (a solid in it, a body on him), never shorter.
+ */
+function rideClear(s: Laid, x: number, y: number, keep: number): number {
+  const away = shapeGap(s.shape, x, y);
+  return away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(s.shape, x, y);
+}
+
+/**
+ * True where a point he comes to at a tick is lost already: it lies in a shape that has not begun to hurt,
+ * deeper than he can ride out of before it does, at his mount's whole speed and with nothing in his way.
+ * Such a point falls when the shape begins and no disk counts at it or at any point he comes to from it
+ * before then: it is followed no more. Nothing of the answer changes by it; the probe is spared the ground
+ * under a shape that he can never leave in time.
+ */
+function lost(g: Ground, x: number, y: number, tick: Tick): boolean {
+  // The lesser of the two widths that say so: within it of a shape he is hurt when it begins, and no disk
+  // counts at his pivot before.
+  const keep = Math.min(g.hurt + g.pad, g.fromDamage - g.fromSolid) - HAIR;
+  const damage = g.damage;
+  for (let i = 0; i < damage.length; i++) {
+    const s = damage[i]!;
+    // Not begun, and so near its start that a rider at its deepest could not be out of it in time.
+    if (!(s.from > tick) || !(tick + g.lead[i]! > s.from) || !(s.to > s.from + 1)) continue;
+    const ride = rideClear(s, x, y, keep);
+    if (ride > 0 && tick + ride / g.pace > s.from) return true;
+  }
+  return false;
+}
+
+/**
+ * The clear disk in reach of a free point his pivot comes to at a tick, or null: its middle (LR471 (1),
+ * points 1 and 2: "in reach when the rider's ground pivot can get to any point of such a disk"; so the
+ * middle lies no farther from his pivot than the disk's half). The middle starts on his pivot and is put
+ * straight out of each thing it lies too near to: a damage shape not ended as he comes, a patch, a solid,
+ * a wall, the ring's wall.
+ * A pivot nearer to such a shape than the disk's two distances differ lies in no disk that counts, and is
+ * not tried.
+ */
+function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
+  // What can bear on a disk about this pivot: the things nearer to the pivot than the disk's half and their
+  // own distance together. A thing farther off is far enough from every middle the pivot can reach.
+  const span = g.fromSolid + HAIR + HAIR;
+  const nearDamage = g.nearDamage;
+  const nearPatches = g.nearPatches;
+  const nearSolids = g.nearSolids;
+  let damageNear = 0;
+  let patchesNear = 0;
+  let solidsNear = 0;
+  for (const s of g.damage) {
+    if (!(s.to > tick)) continue;
+    const gap = shapeGap(s.shape, px, py);
+    if (!(gap > g.fromDamage - g.fromSolid - HAIR)) return null;
+    if (gap < g.fromDamage + span) nearDamage[damageNear++] = s;
+  }
+  for (const s of g.patches) if (s.to > tick && shapeGap(s.shape, px, py) < g.fromSolid + span) nearPatches[patchesNear++] = s;
+  for (const s of g.solids) if (solidGap(s.shape, px, py) < g.fromSolid + span) nearSolids[solidsNear++] = s;
+  let cx = px;
+  let cy = py;
+  for (let pass = 0; pass <= FIT_PASSES; pass++) {
+    let put = false;
+    for (let j = 0; j < damageNear; j++) {
+      const s = nearDamage[j]!;
+      const away = shapeAway(s.shape, cx, cy);
+      const short = g.fromDamage - away.d;
+      if (!(short > HAIR)) continue;
+      cx += away.nx * short;
+      cy += away.ny * short;
+      put = true;
+    }
+    for (let j = 0; j < patchesNear; j++) {
+      const s = nearPatches[j]!;
+      const away = shapeAway(s.shape, cx, cy);
+      const short = g.fromSolid - away.d;
+      if (!(short > HAIR)) continue;
+      cx += away.nx * short;
+      cy += away.ny * short;
+      put = true;
+    }
+    for (let j = 0; j < solidsNear; j++) {
+      const s = nearSolids[j]!;
+      if (!(g.fromSolid - solidGap(s.shape, cx, cy) > HAIR)) continue;
+      const out = pushOut(s.shape, cx, cy, 0, g.fromSolid);
+      cx = out.x;
+      cy = out.y;
+      put = true;
+    }
+    const w = g.bounds;
+    if (w !== undefined) {
+      if (w.x0 !== null && w.x0 + g.fromSolid - cx > HAIR) { cx = w.x0 + g.fromSolid; put = true; }
+      if (w.x1 !== null && cx - (w.x1 - g.fromSolid) > HAIR) { cx = w.x1 - g.fromSolid; put = true; }
+      if (w.y0 !== null && w.y0 + g.fromSolid - cy > HAIR) { cy = w.y0 + g.fromSolid; put = true; }
+      if (w.y1 !== null && cy - (w.y1 - g.fromSolid) > HAIR) { cy = w.y1 - g.fromSolid; put = true; }
+    }
+    if (g.ring !== null) {
+      const far = hypot(cx - g.ring.x, cy - g.ring.y);
+      const most = g.ring.r - g.fromSolid;
+      if (far - most > HAIR) {
+        if (!(most > 0)) return null;
+        cx = g.ring.x + ((cx - g.ring.x) * most) / far;
+        cy = g.ring.y + ((cy - g.ring.y) * most) / far;
+        put = true;
+      }
+    }
+    if (!put) return hypot(cx - px, cy - py) <= g.fromSolid + HAIR ? { x: cx, y: cy } : null;
+  }
+  return null;
+}
+
+/**
+ * KEEP A WAY OUT (game-plan/ENEMIES-behaviours.md l.39). `laid` is what a hand would lay: its card's damage
+ * shapes as they will lie, each with the tick it first hurts and the tick it ends. Asked BEFORE any mark or
+ * wind-up shows. Null: there is no way out, and the hand delays its attack, or cancels it ("If none exists,
+ * delay the later attack, or cancel it before showing any mark or wind-up"), whatever a cap would allow.
+ *
+ * The free points. From his pivot, in steps of `route_probe_step_s`, each point is followed along each of
+ * the `route_probe_directions` bearings and by stopping, at his actual speed there (strideAt). A travel is
+ * free by `rides`; a stop by `stays`. A point that a shape comes to hurt is followed no more.
+ * PICK (l.39, "Follow free points reachable from the rider across those steps", gives no rule for two
+ * points that come to the same ground by two ways): the ground is read in squares one bare step of his
+ * mount to a side (his pace times the step's ticks), his own place in the middle of one. A point is followed
+ * where no point of an earlier travel holds its square; the bearings of one step from one point are all
+ * followed, so each followed point rides all its bearings. A square is entered again once its point was
+ * hurt. The reading errs to one side only: every point followed is a ride he can make, so it finds no way
+ * out that is none; it may find one a step late, or miss one a full tree would thread. It is what holds the
+ * tick (the report has the measures). To undo: a smaller square, in the one line that makes `cell`.
+ *
+ * The end. The probe runs "through the latest scheduled hit": to the latest end among the laid shapes and
+ * the hazards that hurt (the lead's mail of Dec 3, 2026, 7:12 AM MT, point 1), and stops at the first disk
+ * that counts.
+ * PICK (the same words; a place he comes to at or past the latest end has nothing left to hurt it, and the
+ * three widths would ask nothing): a disk counts where his pivot comes to it BEFORE the latest end, against
+ * every shape not ended as he comes (a hazard that ends before he arrives closes no floor). To undo: let
+ * the last arrival count too, in the loop's bound.
+ *
+ * The standstill answer ("counts if it remains safe and has that same open space to move out"): asked
+ * first. He need not move where a clear disk is in reach of his pivot as he stands, against every shape
+ * laid or standing, whatever its start: no shape can come nearer to a place of that disk than the hurt
+ * circle's pad, so it remains safe. Standing on, waiting a shape out, makes no place a way out: a disk is
+ * asked for where his pivot COMES to a place, never again while he stays there.
+ * PICK (the same sentence; LR471 (1), point 4, "A gap or pocket that does not count may still be ... ridden
+ * and survived. No attack may rest on it"): so a knight who would stand in a tight gap until its two shapes
+ * end has no way out by standing. To undo: ask the disk again for every point that stands, at each step.
+ */
+export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
+  const g = gather(state, ctx, laid);
+  const now = state.clock.tick;
+  const spot: Vec = { x: 0, y: 0 };
+  // Nothing is laid and nothing hurts: there is nothing to get out of, and he is where he is.
+  if (g.damage.length === 0) return { place: g.at, at: now, still: true };
+  const here = diskAt(g, g.at.x, g.at.y, now);
+  if (here !== null) return { place: here, at: now, still: true };
+
+  let last = now;
+  for (const s of g.damage) if (s.to > last) last = s.to;
+  // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
+  // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.
+  if (!(g.pace > 0)) return null;
+  let soon = now;
+  for (const s of g.damage) {
+    const clear = now + rideClear(s, g.at.x, g.at.y, g.fromDamage - g.fromSolid - HAIR) / g.pace;
+    soon = Math.max(soon, Math.min(s.to, clear));
+  }
+  if (!(soon < last)) return null;
+  const stepTicks = Math.max(1, ctx.ticks(probeStepS()));
+  const compass = probeBearings();
+  const cell = g.pace * stepTicks;
+  if (!(cell > 0)) return null;
+  const leaning = !inWalls(g, g.at.x, g.at.y) || !placeFree(g.solids, g.at.x, g.at.y, g.body, g.pad - HAIR);
+
+  // The free points: their places, whether each still stands, and the square each holds.
+  const xs: number[] = [g.at.x];
+  const ys: number[] = [g.at.y];
+  const stands: boolean[] = [true];
+  // Which point holds a square. He rides no farther than a square a step, so his whole reach to the
+  // latest end is a table of squares about his own; a reach too wide for the table is kept by number.
+  const reach = Math.ceil((last - now) / stepTicks) + 1 + 1;
+  const side = reach + reach + 1;
+  const table = side * side <= TABLE ? new Int32Array(side * side) : null;
+  const byNumber = table === null ? new Map<number, number>() : null;
+  const middle = table === null ? HALF_SPAN : reach;
+  const span = table === null ? SPAN : side;
+  const keys: number[] = [middle * span + middle];
+  if (table !== null) table[keys[0]!] = 1;
+  else byNumber!.set(keys[0]!, 0);
+  const half = 1 / (1 + 1);
+  const ox = g.at.x;
+  const oy = g.at.y;
+  let front: number[] = [0];
+
+  for (let k = 0; ; k++) {
+    const a = now + k * stepTicks;
+    const b = a + stepTicks;
+    if (!(b < last)) return null;
+    const born = xs.length;
+    for (const i of front) {
+      if (!stands[i]) continue;
+      const px = xs[i]!;
+      const py = ys[i]!;
+      const stride = strideAt(ctx, g, px, py, a) * stepTicks;
+      if (!(stride > 0)) continue;
+      const mine = xs.length;
+      for (const way of compass) {
+        const qx = px + way.x * stride;
+        const qy = py + way.y * stride;
+        const ix = Math.floor((qx - ox) / cell + half) + middle;
+        const iy = Math.floor((qy - oy) / cell + half) + middle;
+        if (!(ix >= 0 && ix < span && iy >= 0 && iy < span)) continue;
+        const key = ix * span + iy;
+        const holder = table !== null ? table[key]! - 1 : (byNumber!.get(key) ?? -1);
+        if (holder >= 0 && holder < mine) continue;
+        const far = hypot(qx - g.at.x, qy - g.at.y) + g.body + g.pad + g.fromSolid + g.fromSolid;
+        if (far > g.known) {
+          // The probe has ridden past the solids it asked the field for: ask again, twice as far.
+          g.known = far + far;
+          g.solids = solidsAbout(state, ctx, g.at, g.known);
+        }
+        if (lost(g, qx, qy, b)) continue;
+        if (!rides(g, px, py, qx, qy, a, b, leaning && i === 0, k === 0 && i === 0, spot)) continue;
+        if (table !== null) table[key] = xs.length + 1;
+        else byNumber!.set(key, xs.length);
+        xs.push(qx);
+        ys.push(qy);
+        keys.push(key);
+        stands.push(true);
+      }
+    }
+    // A point he came to earlier and stood on: the shapes that come to hurt in this step end it.
+    let fell = false;
+    let hurting = false;
+    for (const s of g.damage) if (hurtsIn(s, a, b)) hurting = true;
+    for (let i = 0; hurting && i < born; i++) {
+      if (!stands[i] || stays(g, xs[i]!, ys[i]!, a, b, spot)) continue;
+      stands[i] = false;
+      if (table !== null) table[keys[i]!] = 0;
+      else byNumber!.delete(keys[i]!);
+      fell = true;
+    }
+    // The points he comes to at the step's end: the first with a clear disk in reach is the way out.
+    for (let i = born; i < xs.length; i++) {
+      const place = diskAt(g, xs[i]!, ys[i]!, b);
+      if (place !== null) return { place, at: b, still: false };
+    }
+    // What is followed in the next step: the points just come to; every standing point where ground opens
+    // or his speed changes with it (a shape ends, a patch starts or ends, or a point fell and its square is
+    // free again). A shape that begins opens nothing: every ride of a standing point that it leaves free
+    // was free before it and is ridden already, so the points are not ridden again for it.
+    const next = b + stepTicks;
+    let changed = fell;
+    for (const s of g.damage) if (hurtsIn(s, a, b) && !hurtsIn(s, b, next)) changed = true;
+    for (const p of g.patches) if ((p.from <= a && p.to > a) !== (p.from <= b && p.to > b)) changed = true;
+    front = [];
+    for (let i = changed ? 0 : born; i < xs.length; i++) if (stands[i]) front.push(i);
+    if (front.length > 0) continue;
+    // Nothing is left to follow at this step: go on at the step in which the ground next changes, if any
+    // point still stands and any change is ahead; else there is no way out. Every change after this step
+    // counts, the very next step's too: a shape that begins in it fells the points under it, and one that
+    // ends in it frees the step after.
+    let soonest = Infinity;
+    for (const s of g.damage) {
+      if (s.from > b && s.from < soonest) soonest = s.from;
+      if (s.to > b + 1 && s.to < soonest) soonest = s.to;
+    }
+    for (const p of g.patches) {
+      if (p.from > b && p.from < soonest) soonest = p.from;
+      if (p.to > b && p.to < soonest) soonest = p.to;
+    }
+    if (soonest === Infinity) return null;
+    for (let i = 0; i < xs.length; i++) if (stands[i]) front.push(i);
+    if (front.length === 0) return null;
+    k = Math.max(k, Math.ceil((soonest - now) / stepTicks) - (1 + 1));
+  }
+}
+
+/** The capture's reading of a ride: how the starts that asked the way out went. Plain data, in the rider's own bag. */
+export type WayOutCounts = Record<WayOutOutcome, number>;
+
+/**
+ * ONE teller (the capture's asks of Dec 3, 2026, 7:20 and 7:30 AM MT): a hand of the enemies or of the elites
+ * tells how a start went. A start is each warning that asks wayOut: a card's start, and each later warning
+ * of the same card that asks again. Each start tells exactly one end, once:
+ *  - 'begun': a way out was found and the attack began; 'cancelled': none, and it was given up;
+ *    'begunWithNone': none, and it began all the same (the count the judged list wants at nothing).
+ * And beside its end, at most once, the first time it is held: 'delayed' (none yet, and the attack waits).
+ * So the starts that asked are begun + cancelled + begunWithNone, and `delayed` says how many were held first.
+ * It counts into state.rider.own.wayOut, the rider's own bag: plain data, so a save and a replay hold it.
+ * The key is absent until the first tell.
+ */
+export function tellWayOut(state: State, outcome: WayOutOutcome): void {
+  const own = state.rider.own as { wayOut?: WayOutCounts };
+  const counts = (own.wayOut ??= { begun: 0, delayed: 0, cancelled: 0, begunWithNone: 0 });
+  counts[outcome] += 1;
+}
+
+/** What was told so far: four whole numbers. */
+export function wayOutCounts(state: State): WayOutCounts {
+  const counts = (state.rider.own as { wayOut?: WayOutCounts }).wayOut;
+  return { begun: counts?.begun ?? 0, delayed: counts?.delayed ?? 0, cancelled: counts?.cancelled ?? 0, begunWithNone: counts?.begunWithNone ?? 0 };
+}
