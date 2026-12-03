@@ -63,7 +63,10 @@ def ground_of(im):
 def densest(on, off, bw, bh):
     px = np.array(on).astype(int)
     grey = (np.abs(px[..., 0] - px[..., 1]) < 14) & (np.abs(px[..., 1] - px[..., 2]) < 14) & (px[..., 0] > 90) & (px[..., 0] < 200)
-    d = ((np.array(ImageChops.difference(on, off)).sum(2) > 30) & grey).astype(np.int32)
+    # the stone's grey, less the boars' brown: the boars' ivory edge is grey too, and a pile of boars holds more of it
+    brown = px[..., 0] - px[..., 2] > 40
+    changed = np.array(ImageChops.difference(on, off)).sum(2) > 30
+    d = (changed & grey).astype(np.int32) - (changed & brown).astype(np.int32)
     ii = np.pad(d.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
     s = ii[bh:, bw:] - ii[:-bh, bw:] - ii[bh:, :-bw] + ii[:-bh, :-bw]
     y, x = np.unravel_index(s.argmax(), s.shape)
