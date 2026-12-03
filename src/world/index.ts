@@ -14,13 +14,15 @@
 // land's `enter` and `leave`. Nothing else of this folder is called by the app.
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldFlags, WorldKind, WorldPainter } from '../contracts/world';
+import type { State } from '../sim/contract/index';
 import { ASSETS, PACKS, canLoad, loadPack, type LoadedPack } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
 import { installEffects } from './effects/index';
 import { paintFloors } from './floors/index';
+import { installMarks } from './marks/index';
 import { installRider } from './rider/index';
-import { drop, hold, lookPainter } from './sheets/pack';
+import { drop, heldBy, hold, lookPainter } from './sheets/pack';
 
 export { frameInfo, lay, scaleFor } from './sheets/pack';
 export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
@@ -71,7 +73,8 @@ const textures = new Map<string, Texture>();
 function stand(pack: string, loaded: LoadedPack): void {
   hold(loaded.json);
   for (const [name, t] of loaded.textures) textures.set(name, t);
-  const lines: Line[] = [...(waiting.get(pack) ?? [])];
+  // a look the pack holds back (pipeline/art/held.json) gets no painter: the scene's stand-in shows
+  const lines: Line[] = (waiting.get(pack) ?? []).filter((l) => !heldBy(loaded.json, l.kind, l.look, l.form));
   const named = new Set(lines.map((l) => `${l.kind} ${l.look} ${l.form}`));
   // a manifest's look with no painter named by code gets the plain one
   for (const look of loaded.json.looks) {
@@ -93,7 +96,7 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
   if (at >= 0) list[at] = line; else list.push(line);
   waiting.set(pack, list);
   const here = standing.get(pack);
-  if (here) {
+  if (here && !heldBy(here.loaded.json, kind, look, form)) {
     const i = here.lines.findIndex((l) => l.kind === kind && l.look === look && l.form === form);
     if (i >= 0) here.lines[i] = line; else here.lines.push(line);
     register(kind, look, form, painter);
@@ -143,6 +146,38 @@ export function frame(name: string): Texture | null {
   return textures.get(name) ?? null;
 }
 
+/** A drawn prop that sounds, where it stands: `key` is the cue's id of src/data/sound.json, `x`, `y` its place on the state's ground in L, `r` half its drawn size in L (absent: a point). */
+export interface PropPlace { key: string; x: number; y: number; r?: number }
+
+/** Where the sounding props near a view stand: a pure reading of the rules' view, no clock and no memory. */
+export type PropFeed = (view: State['view']) => readonly PropPlace[];
+
+const feeds = new Map<string, PropFeed>();
+const NO_PROPS: readonly PropPlace[] = Object.freeze([]);
+
+/**
+ * Name the one who knows where the sounding props of a pack stand: the painter that lays them. Like a
+ * painter of `paint`, it is asked only while its pack's textures stand, so no prop sounds that is not drawn.
+ * Named again, the newer one stands; null takes it back.
+ */
+export function feedProps(pack: string, feed: PropFeed | null): void {
+  if (feed) feeds.set(pack, feed); else feeds.delete(pack);
+}
+
+/**
+ * The drawn props that sound, near a view (the scene asks once a tick of the rules, with the rules' view,
+ * and says itself which are in view). Empty where no pack with a feed stands, and under Node.
+ */
+export function propsInView(view: State['view']): readonly PropPlace[] {
+  let all: readonly PropPlace[] = NO_PROPS;
+  for (const [pack, feed] of feeds) {
+    if (!standing.has(pack)) continue;
+    const got = feed(view);
+    if (got.length) all = all.length ? [...all, ...got] : got;
+  }
+  return all;
+}
+
 /** The pack every land shares (assets-src/body-common/part.json names it): loaded at `install`, never left. */
 export const SHARED = 'common';
 
@@ -170,7 +205,7 @@ export interface WorldDoor {
 
 /**
  * The one call of the app (R8), at boot, before the first level is shown: names the painters of the floor, of
- * the bodies and the giants, of the effects and of the rider, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
+ * the bodies and the giants, of the effects, of the rider and of the marks on the ground, and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
  * shown, and `leave(level)` at its end. With no pack on disk nothing is registered and the game plays on its
  * stand-ins. Called twice it names the same lines again and loads nothing twice. `packs` is the list of the
  * packs that lie at `base` (the game's: what `npm run art` wrote); a pack that is not on it is never asked for.
@@ -181,6 +216,7 @@ export function install(base: string = ASSETS, packs: readonly string[] = PACKS)
   installEffects();
   installRider();
   installBig();
+  installMarks();
   const failed: string[] = [];
   const quiet = (pack: string): Promise<boolean> =>
     !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base).catch((e: unknown) => {

@@ -1,0 +1,10 @@
+{
+  "note": "Frames held back from the packs by `npm run art` (pipeline/art/pack.mjs, heldOf). The part's own files stay as its painter left them; the scene lays its stand-in for a look that would show a held frame. A row leaves this file when its painter's new frames are handed in.",
+  "held": [
+    {
+      "part": "props-la1",
+      "frames": ["gem_tier0", "gem_tier1", "gem_tier2"],
+      "why": "The manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, ruling 2: the red gem and the green cluster go, and LOOT's three gems are retaken to PA3 before any gem is packed (the lead's mail of 3:45 AM MT: no red or green-cluster gem in a pack)."
+    }
+  ]
+}
