@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J M9: a mark in pieces is held by the floor (Dec 3, 2026, 9:46 AM MT)
+
+Branch agent/boss, ae1932e4 and this report's commit on it. Holds main 261d92f5 (merge ae1932e4, with the trailer). Tests only:
+tests/sim/boss/m9.test.ts, tests/sim/boss/helpers.ts, tests/sim/boss/breaker-la7.test.ts. No rule moved since
+f569efc2. src/data/MANIFEST.json is not moved. The order: the lead's mail of 9:30 AM MT.
+
+### What it holds
+
+- helpers.ts: `held(list, p)` (moved from breaker-la7.test.ts), `groundOf(shape, grain)` (the places of a
+  square grid that lie in a shape, any shape of the contract), `untold(shown, piece, grain)` (the sampled
+  ground of a piece that none of the shapes its tell showed holds).
+- m9.test.ts keeps the key `h.group ?? h.id`. For a mark that is a group it records what every piece of the
+  group showed on every tick of its tell (the printed footprint where a hazard carries one, else its shape),
+  and for every piece of the group on every tick it hurts it samples the piece's ground on a grid of 1/16 L
+  (a limit of the test) and counts the places no tell piece of the group showed. Every boss's test asserts
+  that count is 0. A piece that hurts with no tell of its own passes only where other pieces of its cast told
+  all its ground.
+- The count test asserts the proof was not empty (a boss laid a mark in pieces, places were held) and prints
+  it.
+- The control, a test of its own on LA7's Boggart: as laid, 0 untold; with one piece on one tick turned half
+  round across the kit's gap, untold above 0; with one piece on one tick laid in the strip itself, untold above
+  0; a piece whose cast told nothing is untold whole.
+- breaker-la7.test.ts: the strike's test runs behind two stones, where the Smash laid it and the nearest a
+  strip is shown for, asserts the overrun's ceiling and the tell's narrowest clear width by formula, holds
+  every live piece by `untold` too, and prints both readings (the lead's order under Q1).
+
+### MEASURED
+
+- Focused run in a second worktree at ae1932e4, niced: `npx vitest run tests/sim/boss tests/sim/integration
+  tests/sim/director tests/sound tests/bots tests/capture tests/scenes tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 202 files, 3,105 passed, 0 failed, 39 skipped, 11 todo. `npx tsc --noEmit -p .` 0. `node tools/plan-values.mjs --check`
+  0. `npm run build` 0 (dist/ holds 2,708 files). The whole `npm test` is NOT run by me.
+- `npx vitest run tests/sim/boss/m9.test.ts`: 34 passed. Printed: marks laid in pieces by LA4's and LA7's
+  Breakers: 2 casts, 220 pieces that hurt (a piece on a tick), 178,661 places of the floor held against their
+  cast's tell, 0 untold, 0 pieces too thin for the grid. Control: as laid 100 pieces, 138,971 places, 0 untold;
+  one piece turned across the gap 30 untold; one piece laid in the strip 22 untold.
+- Mutants of src/sim/boss/index.ts, `python3 /tmp/mutants_m9.py`, each alone against m9.test.ts: 5 of 5 red.
+  Live cut at the band's outer edge (163 untold); tell cut at a ring's inner edge (222); one side of the strip
+  hurts with no tell of its own, the other side told (68,281: the case the lead named); the strike lays the
+  whole band, strip or none (8,967); no group on the further pieces (22,977).
+- `npx vitest run tests/sim/boss/breaker-la7.test.ts`: 27 passed. Printed:
+  the stone where the Smash laid it: far side 3.350 L, 11 tell pieces, 3 live at the most, widest overrun
+  0.186 L a side (ceiling 0.188 L), narrowest floor the tell shows clear 1.782 L of 2.100 L (floor by formula
+  1.781 L); the nearest stone a strip is shown for: far side 1.951 L, 15 tell pieces, 3 live, widest overrun
+  0.318 L (ceiling 0.323 L), narrowest shown clear 1.608 L (floor 1.606 L).
+
+### A correction of my mail of 9:24 AM MT
+
+I wrote that the tell shows 1.706 to 1.828 L clear. Those came from a scratch test that sampled the floor
+coarsely and missed the narrowest place, the inner edge of the first ring behind the stone. The narrowest is
+the strip's width times fromL over (fromL + the band's thickness): 1.782 L behind the Smash stone and 1.608 L
+behind the nearest stone, now measured to 1/1000 L and asserted. The overruns stand (0.186 and 0.318 L printed
+by the test; 0.185 and 0.317 L in my mail, the same to a rounding).
+
+### A thing seen, not mended
+
+Behind the nearest stone one place of the test's grid lay on the very edge of the kit's gap and read as shown
+clear by the tell and hurt by the strike. A piece's edge is its `dir` and its `halfAngle` summed, made anew
+for every piece, so the tell's edge and the strike's differ in the last bit of a float. The test leaves out the
+grid's places within 1/1000 rad of the gap's edge (the same slack the tell's test used already). STATED: no
+rider's place can be held to one bit of an angle; the square grid of `untold` holds no place on that edge and
+reads 0. Said here because it is a line I moved in a test.
+
+### NOT DONE
+
+- Addendum 012: rule 10 (the Runner's gems, src/sim/boss/index.ts) is mine and waits for the data's rev. Rules
+  1 and 2 are in warlord-la1.ts and warlord-la3.ts, which are J2's files.
+- The 23 mutants of breaker-la7.test.ts were run at a74205ab and not again; no rule moved since.
+
 ## J LA7: Standing Stone, and the giants' DV20 names (Dec 3, 2026, 9:23 AM MT)
 
 Branch agent/boss, f569efc2 and this report's commit on it, on J ADDENDUM 011 32d73689. Holds main d2f4fe5b (T30 landed; merge 3f4085b7, with
@@ -71,8 +140,10 @@ src/data/MANIFEST.json is not moved. The card: game-plan/boss-cards/LA7-gloaming
   stone a strip is shown for (far side 1.951 L). The formula is halfL x band thickness / fromL (0.188 and
   0.323). My 0.2 L of 8:30 AM was the standard case alone. The test asserts the ceiling by that formula, no
   typed number.
-- The narrowest clear width the tell shows: 1.828 L (Smash stone), 1.706 L (nearest stone), against the
-  strip's 2.1 L. The live clear floor is never narrower than 2.1 L (asserted on every strike tick).
+- The narrowest clear width the tell shows: 1.782 L (Smash stone), 1.608 L (nearest stone), against the
+  strip's 2.1 L (CORRECTED at 9:46 AM: the 1.828 and 1.706 L first written here were a coarse scratch
+  sampling, see the section above). The live clear floor is never narrower than 2.1 L (asserted on every
+  strike tick).
 - The tantrum's times seen: recovery ends, 90 ticks of the tantrum (1.5 s), 120 ticks of the opening (2 s).
 - Giants: `npx vitest run tests/sim/boss/giant-charger.test.ts tests/sim/boss/giant-flanker.test.ts
   tests/sim/boss/giant.test.ts tests/sim/boss/giant-heavy.test.ts tests/sim/boss/breaker-la7.test.ts
