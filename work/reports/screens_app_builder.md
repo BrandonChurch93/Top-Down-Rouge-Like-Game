@@ -2,7 +2,7 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
-## The menus wait for their pictures, one stop for a land, an icon by its part; the whole run on t34 + fe2f4d80; BUILD-32B's lines. Dec 3, 2026, 4:09 PM MT
+## The menus wait for their pictures, one stop for a land, an icon by its part; the whole run on t34 + fe2f4d80; BUILD-32B's lines. Dec 3, 2026, 4:08 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is fe2f4d80; this commit adds the report alone. It replaces 6a2f7ebe for the trial after t34. It holds main f7c9f80a (merge 25726c26) and G3's agent/screens-3 b12a0a11 and d4901926 (merges 0909feb7, 124d2fa1).
 
@@ -18,7 +18,7 @@ THE FOUR PLACES (the lead's rule of 2:35 PM MT): over main the branch differs in
 ### MEASURED
 
 - THE WHOLE RUN, scratch 8191864a (never pushed), parents trial/t34 5e001e6f and fe2f4d80; `nice -n 15`, alone in its tree (beside it, in another tree, single test files of rev B); 3:46 to 4:05 PM MT. `npm test`: 713 files passed, 0 failed; 10,898 passed, 1 expected fail, 45 skipped, 14 todo (10,958 in all); 1,125.14 s; exit 0 (plan-values, tsc inside it). `npm run build` exit 0; dist 3,338 files, 93,662,580 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.` `node tests/app/page-check.mjs only=live`, `fresh`, `bar`, `menus`, `map`: each `page-check: all passed`.
-- THE QUICK LIST ON THE BRANCH ALONE (fe2f4d80, on main f7c9f80a) has one red that is not this rev's code: `tests/world/kit/ui_kit.test.ts`, "public/assets/ui/kit/register.json / pack.json is not what the sources give now". The branch holds the 38 layout files above and main does not hold their repack; on t34 + this rev the file is green (the whole run above). All else of the quick list green there; `npx tsc --noEmit` 0, build 0, hostcheck PASS.
+- THE QUICK LIST ON THE BRANCH ALONE (fe2f4d80, on main f7c9f80a) has one red that is not this rev's code: `tests/world/kit/ui_kit.test.ts`, "public/assets/ui/kit/register.json / pack.json is not what the sources give now". The branch holds the 38 layout files above and main does not hold their repack; on t34 + this rev the file is green (the whole run above). The quick list was run on 104e2d71's tree (205 files; 2 failed: this one and `tests/capture/playproof.test.ts`, red by my own change, cured by fe2f4d80, after which `tests/capture` alone was run again: 4 files, 72 passed); on fe2f4d80 itself the whole of it is covered by the whole run above and not by a second quick run. `npx tsc --noEmit` 0, build 0, hostcheck PASS on 104e2d71's tree.
 - The menus' wait, `tests/app/world-boot.test.ts` and `only=menus` in a browser: after a ride's Defeat, CONTINUE: 32 of 32 frames with `holding` true, `laid()` `defeat/defeat_standard`, 0 controls; then `main_menu/early_locked` with 7 controls. LOOKED AT: the waiting frame is byte-same as the Defeat frame (`cmp`); no stand-in in the first menu frame.
 - The World Map, `tests/app/map-focus.test.ts` (12 tests, four windows): each id once; Right, Left, Up and Down walk every land in sight, Back and `menu.map.enter`. RED CONTROL, SEEN: without `oneEach` in the walk 12 of 12 fail. In a browser (`only=map`, the computer's window): the same four walks by keys.
 
