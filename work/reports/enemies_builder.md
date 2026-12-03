@@ -1,5 +1,70 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 2:48 AM MT. ENEMIES, the wiring rev (on main d3960359): the reader, the Host, the director's sweep, M9's mend
+
+MEASURED on this rev's tree: `npm test` (the plan-values check, tsc --noEmit, vitest run) exit 0: 220 files,
+2,845 passed, 0 failed, 35 skipped; `npm run build` exit 0. src/data/MANIFEST.json is not moved by this rev.
+
+**What it holds**
+
+- `src/sim/enemies/bodies.ts`, the reader. The gait is read from the classes' `speed` or, where a card has
+  none, `gait` (the Rammer's fault, mended). The module's own roles are three (`OWN_ROLES`: Swarmer, Pack
+  Flanker, Heavy Shieldbearer): a body of those holds its role's cards; a named elite's cards are read for
+  his guard alone; every other body's cards are a hand's. No body of the roster throws at its spawn
+  (MEASURED: wiring.test.ts spawns every roster body of every level in each form the data gives it and
+  plays it; the 78 throws of the old reader are gone). `CardDef.kind` is 'cone' or 'lane' (the old rally
+  kind is gone: the Captain is the elites' hand's); `CardDef.mark` says whether the card lays a ground mark.
+- `src/sim/enemies/index.ts`, the module and the Host. One tick: hazards flip, every hand's `tick`, the bodies
+  think (a hand's body through `thinkHand`, the module's own through `think`; a body gone mid-tick is
+  skipped), then separate, holdGap, the solids. The Host the hands are handed: mayStart (grace over, on
+  screen, elites under the land's WarningBudget), stride, raw, way and step (clipped at the solids, no slide),
+  link and the optional `unlink(by, targets?)` (the elites' ask of 2:03 AM), spawnChild (cap, health, the
+  Small Child, the parent's mark), hurt, perish, escape. A hand's body takes its guard pose from the hand;
+  a death calls `hand.died`, then `hand.leave`; a withdrawn elite's cooldowns are handed back and run on from
+  the end of its arrival grace (ENEMIES-elites.md l.19). A summon, a helper and a Small Child pay nothing
+  (`isSummon`, `ai.small`). A body that perishes by a blast (the Sapper's, EB l.59) falls with no credit.
+- `src/sim/director/index.ts`, the sweep. On a level whose body list holds a Crow Sweep body the stampede's
+  turn forms a flock (`formSweep`): size and first edge drawn once on the stream 'spawn.event', the size under
+  the event cap, the lane by `pickSweep`, each crow asked for with its heading; the first sweep of the body's
+  first level opens the event-only lesson's beat; the book of sweeps is the director's own (`own.sweeps`).
+  Where no flock may form the stampede of the waves stands as before.
+- M9's mend of the regular Hook (the mapper's O29). A marked card lays its hazard at the tell; an unmarked
+  one (EB l.81, l.130, l.168, "No ground mark for a regular") lays it live at the strike's first tick.
+  `tests/sim/enemies/m9.test.ts` now plays the module's own six cards in the real module beside the hands'
+  24; its console line: `M9: enemies' hands: with a ground mark 17 (the plan's 17), without 13 (the plan's
+  13); 30 cards played (6 of them the module's own, in the real module), 0 not built; ...` (MEASURED).
+- The mapper's O28 (the nine hands wired into the module; a summon's no XP and no loot): in this rev.
+- Tests new or changed: `tests/sim/enemies/wiring.test.ts` (new, 11 tests), `m9.test.ts` (31),
+  `tests/sim/director/sweep.test.ts` (11, 3 new: the stampede's turn in the director's own run),
+  `cards.test.ts`, `bodies.test.ts`, `events.test.ts` (adapted to the reader and to the return's cooldowns).
+- Two small mends on the way: `crow.ts` writes `e.contact = false` on every think (not only the first); a
+  hand's body in its strike does not touch (the module's rule, kept for the hands).
+
+**PICKS new in this rev (6; 70 lines in 16 files in all)**
+
+- `bodies.ts` l.80: `CardDef.mark` is read from the card's Tell ("No ground mark") until
+  pipeline/GROUND-MARKS.tsv is in src/data (DV15).
+- `index.ts` l.658: the WarningBudget counts every elite attack in progress for a hand's start (BALANCE.md
+  l.331).
+- `index.ts` l.687: a child is held to the event cap while an event body lives, else to the ordinary cap (EB
+  l.340, l.367).
+- `index.ts` l.703: a child's health takes its parent's step of the minute (EB l.343, l.367).
+- `index.ts` l.747: a body felled by a blast drops with no credit and counts no kill (EB l.59, l.283).
+- `director/index.ts` l.481: an event is "in play" while its warning runs or a body of it lives (EB l.114).
+
+**NOT DONE**
+
+- The rally's Graze raise on a hand-played body (`Host.raw` is handed no body).
+- The reader's guess by count of times stays for the module's own three roles' cards until DATA2 and DV15 are
+  on main; m9 and `mark` switch to the data's view then.
+- "Only familiar Swarmer pressure" of the event-only lesson (EB l.648): the beat alone is reserved.
+- A Sapper's blast on boss-owned bodies. The WarningBudget of the old code's elite forms is counted by card
+  name.
+- clip.ts B13; `box`, 'wall' and `Hazard.mark` wait for CONTRACT 3.
+- The earlier NOT BUILT list stands: land twists, the Cantor's ray, walls stopping shots, the way-out rule,
+  the Flier's orbit, the Burrower's travel cap, the Banner's group seeking, tougher-tier health classes, the
+  Plunderer's escape gates, the pool's extras; the giant moves are J's.
+
 ## Dec 3, 2026, 2:01 AM MT. WAVE 0, D1 rev 2: the Toad's card, M9 against the data's list, elites rev 3
 
 Supersedes the two lines of the 1:47 AM section that say otherwise (Acid Glob NOT BUILT; M9 20 with, 3 without).

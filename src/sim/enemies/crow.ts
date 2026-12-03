@@ -135,11 +135,11 @@ export const crowSweep: Hand = {
       play.sweep = e.spawnTick;
       const len = hypot(e.vel.x, e.vel.y);
       lock(e, len > 0 ? { x: e.vel.x / len, y: e.vel.y / len } : { x: k.fx, y: k.fy });
-      // "No Hook, no independent crow contacts" (l.114): the band alone hurts.
-      e.contact = false;
       e.vel = { x: 0, y: 0 };
       k.st = 'tell';
     }
+    // "No Hook, no independent crow contacts" (l.114): the band alone hurts, on every tick of the flight.
+    e.contact = false;
     let band = bandOf(state, play.sweep);
     if (!band && k.st === 'tell') {
       const flock = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && o.spawnTick === e.spawnTick);
