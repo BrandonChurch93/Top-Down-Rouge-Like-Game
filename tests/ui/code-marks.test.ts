@@ -8,7 +8,7 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
-import widths from './fit/face-widths.json';
+import widths from '../../src/ui/face-widths.json';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 
 const missing = (widths as unknown as { missing: string[] }).missing;

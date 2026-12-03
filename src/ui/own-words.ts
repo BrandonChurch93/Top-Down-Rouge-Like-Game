@@ -8,10 +8,10 @@
 // (a `clip: "y"` box, src/ui/compose.ts) scrolls by its rows' new end.
 //
 // The measure is the plan's own (research/round7/compose/dk/measure.py: size_at, _breaks, _wrap_ends), with the
-// widths of the plan's faces made by HarfBuzz. STAND-IN: the table is read from tests/ui/fit/face-widths.json,
-// where the fit test keeps it; it belongs under src/data/ui/ (asked of G in the report), and this file's one
-// import line moves with it. The constants are the lint's own, each with its line; none is a number of the game.
-import widths from '../../tests/ui/fit/face-widths.json';
+// widths of the plan's faces made by HarfBuzz: src/ui/face-widths.json, written by tests/ui/fit/face-widths.py
+// alone and never edited by hand (the lead, Dec 3, 2026, 4:42 AM MT; the path named by G, 4:46 AM MT); the fit
+// test reads the same file. The constants are the lint's own, each with its line; none is a number of the game.
+import widths from './face-widths.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { sizeAt } from './text-size';

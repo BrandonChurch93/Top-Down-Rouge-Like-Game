@@ -6,7 +6,7 @@ import text from '../../src/data/text.json';
 import styles from '../../src/data/ui/styles.json';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { nameOf, words } from '../../src/ui/words';
-import widths from './fit/face-widths.json';
+import widths from '../../src/ui/face-widths.json';
 import { clean, judge, lineWidth, wrap } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
 

@@ -1,5 +1,5 @@
 // The fit of a word in its room, judged as the plan's own lint judges it (research/round7/compose/dk/measure.py,
-// fit_layout and its judge(), l.1463-1541), with the widths of the plan's own typefaces (face-widths.json, made
+// fit_layout and its judge(), l.1463-1541), with the widths of the plan's own typefaces (src/ui/face-widths.json, made
 // by face-widths.py from the font files with HarfBuzz; its sums equal HarfBuzz's whole lines, see its "proof").
 // What is the lint's and what is not:
 //   the room      the box, less the pad each side, less the icon and the gap beside it: the lint's rule. An icon's
@@ -16,7 +16,7 @@
 import rules from '../../../src/data/ui/rules.json';
 import styles from '../../../src/data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
-import widths from './face-widths.json';
+import widths from '../../../src/ui/face-widths.json';
 
 interface StyleRow { font: string; weight: number; tracking_em?: number; scales?: boolean }
 interface Face { adv: Record<string, number>; pair: Record<string, number> }
@@ -52,7 +52,7 @@ function faceOf(style: string): { face: Face; tracking: number; row: StyleRow } 
   if (row === undefined) throw new Error(`The style "${style}" is not in src/data/ui/styles.json.`);
   const tracking = row.tracking_em ?? 0;
   const face = faces[row.font]?.[String(row.weight)]?.[tracking !== 0 ? 'tracked' : 'plain'];
-  if (face === undefined) throw new Error(`tests/ui/fit/face-widths.json holds no widths for "${row.font}" at ${row.weight}${tracking !== 0 ? ', letter spaced' : ''}: run tests/ui/fit/face-widths.py.`);
+  if (face === undefined) throw new Error(`src/ui/face-widths.json holds no widths for "${row.font}" at ${row.weight}${tracking !== 0 ? ', letter spaced' : ''}: run tests/ui/fit/face-widths.py.`);
   return { face, tracking, row };
 }
 
