@@ -7,6 +7,7 @@ import { settingNumber, tacticalCarrierShares, tacticalItemChances } from '../..
 import { Random } from '../../../src/core/rng';
 import type { Stream } from '../../../src/core/rng';
 import { ticksOf } from '../../../src/sim/contract/index';
+import type { PickupKind } from '../../../src/sim/contract/index';
 import { LINE, PICKUP, PROP, field, tacticalCount } from '../../../src/sim/field/index';
 import { body } from '../rider/helpers';
 import { fieldFixture, tick } from './helpers';
@@ -18,7 +19,7 @@ const ITEMS = tacticalItemChances();
 const KINDS = tacticalCarrierShares();
 const MARK = settingNumber('tactical_carrier_share');
 /** The field's kind word of an item of the plan's drop_chances: its short word. */
-const kindOf = (word: string): string => word.toLowerCase();
+const kindOf = (word: string): PickupKind => word.toLowerCase() as PickupKind;
 const TACTICS = KINDS.map((k) => kindOf(k.word));
 /** A draw that lands on nothing: the last number under one. */
 const NOTHING = 1 - Number.EPSILON;

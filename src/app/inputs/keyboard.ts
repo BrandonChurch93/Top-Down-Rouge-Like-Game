@@ -20,8 +20,10 @@ export function keyIntent(code: string, ground: KeyGround, shift = false): Inten
   if (ground === 'ride') return null;
   if (code === 'Enter' || code === 'Space') return { kind: 'confirm' };
   if (code === 'Tab') return { kind: 'focus', step: shift ? -1 : 1 };
-  if (code === 'ArrowRight' || code === 'ArrowDown') return { kind: 'focus', step: 1 };
-  if (code === 'ArrowLeft' || code === 'ArrowUp') return { kind: 'focus', step: -1 };
+  if (code === 'ArrowRight') return { kind: 'focus', step: 1, across: true };
+  if (code === 'ArrowLeft') return { kind: 'focus', step: -1, across: true };
+  if (code === 'ArrowDown') return { kind: 'focus', step: 1 };
+  if (code === 'ArrowUp') return { kind: 'focus', step: -1 };
   if (code === 'KeyQ') return { kind: 'tab', step: -1 };
   if (code === 'KeyE') return { kind: 'tab', step: 1 };
   if (ground === 'hand') {

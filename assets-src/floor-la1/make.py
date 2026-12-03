@@ -6,9 +6,12 @@
   python3 assets-src/floor-la1/make.py --check    writes nothing; exit 0 only when all of them are as
                                                   this script makes them from original/ today
 
-The tool's files in original/ are never written. What stands here is cut and scaled only: no colour is
-changed and no alpha is cleaned (the pack cleans the tool's alpha, PACK SHAPE of the sheets' builder).
-No clock and no random number: the same originals give the same bytes.
+The tool's files in original/ are never written. What stands here is cut and scaled only, but for two
+things, both of ground.py beside this file: the base tile is joined to itself along a line of least
+difference so that it repeats by itself, and the worn paths are boxes of the tool's worn ground with an
+alpha written by script. No colour is changed and no alpha of the tool is cleaned (the pack cleans the
+tool's alpha, PACK SHAPE of the sheets' builder). No clock, and no random number but numpy's seeded with
+the game's seed: the same originals give the same bytes.
 Needs Python 3 with Pillow, numpy and OpenCV (cv2: the connected parts of a sheet of cut-outs).
 """
 import hashlib, io, json, math, os, sys
@@ -21,6 +24,7 @@ FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
 SOLIDS_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'solids.json')
 sys.path.insert(0, HERE)
 from solids import build_solids  # noqa: E402 (the three solid props: solids.py beside this file)
+from ground import quilt, wear  # noqa: E402 (the base that repeats by itself; the worn paths)
 
 # PICK: a paving slab's side is 0.27 L, LA1's painted scale
 # (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
@@ -28,15 +32,24 @@ SLAB_L = 0.27
 # PICK: a clump of flowers is 0.6 L across. LA1's clumps are 40 to 80 px across at its 150 px a L
 # (same NOTE.md, line 8, for the scale; read by ruler on references/approved/LA1, the clumps at its right edge).
 FLOWERS_L = 0.6
-# PICK: the longest stretch of worn earth (the long drift of the sheet) is 7 L long: at that size the grass
-# tufts painted on the wear are as small as the base's own tufts (read by ruler on the two takes), and LA1's
-# longest wear runs across its meadow (references/approved/ LA1; the lead's eye of Dec 3, 2026, 2:08 AM MT:
-# "paths of many sizes that join the paving").
-EARTH_LONGEST_L = 7.0
-# The side of the middle slab of the fourth sheet of decals, in that sheet's pixels: read by ruler on the take
-# (its slabs are 56 to 100 px from corner to corner, the middle one 78 px, so 55 px a side). A reading of a
-# picture, not a size of the game: with SLAB_L it gives the sheet's scale.
-SLAB_PX_SHEET_4 = 55.0
+# The width of a middle slab of the fifth sheet of decals, in that sheet's pixels: read by ruler on the take
+# (its slabs are low rhombi of three sizes, about 35, 85 and 140 px from corner to corner). A reading of a
+# picture, not a size of the game: with SLAB_L (LA1's slab from corner to corner) it gives the sheet's scale.
+SLAB_PX_SHEET_5 = 85.0
+# PICK (floor pass 3; the lead's order of Dec 3, 2026, 2:37 AM MT: "the base tile that repeats by itself, one
+# crisp layer"): the base's last 160 pixels are joined over its first 160, each way. Read by eye on the tile
+# laid four times at 100%: at 160 the join's line is lost in the blades; the tile keeps 1094 of its 1254 pixels.
+BASE_OVERLAP_PX = 160
+# PICK (floor pass 3; the same order: "the wear as broad worn paths, read from afar as LA1's"): the worn
+# paths, each its name, its length and width in L, how far its middle line bends (a share of its width), how
+# many half waves it makes, and where in the tool's worn ground its box is cut (shares of the free room).
+# LA1's worn stretches are 1.5 to 3 L wide and run for 4 to 10 L (read by ruler at its 148 px a L).
+WEAR = [('wear_a', 10.0, 3.4, 0.25, 1.0, (0.0, 0.0)), ('wear_b', 7.0, 3.0, 0.30, 0.6, (1.0, 0.34)), ('wear_c', 6.0, 4.2, 0.40, 0.5, (0.0, 0.66)),
+        ('wear_d', 4.0, 3.0, 0.15, 0.5, (1.0, 1.0)), ('wear_e', 2.6, 2.0, 0.10, 0.5, (0.6, 0.68))]
+# PICK, by eye on the paths laid on the base at the wide window beside LA1: how the alpha breaks. `noises`:
+# how strong and how large (in L) each noise is that bends the path's side; `soft`: the share of the half
+# width over which the wear comes in; `rim_l`: the clear rim of the file, so that no straight edge shows.
+WEAR_LOOK = {'noises': [(0.45, 0.30), (0.18, 0.09), (0.10, 0.03)], 'soft': 1.1, 'rim_l': 0.12}
 
 def sharpest():
     """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)
@@ -123,11 +136,12 @@ def build():
         p = os.path.join(HERE, 'original', name)
         originals['original/' + name] = sha(open(p, 'rb').read())
         return p
-    # The base: the tool's file as it is, byte for byte. It is laid at the sharpest window's pixels a L, so no
-    # window ever shows it larger than it was painted (never stretched, LR330 point 1).
-    base_bytes = open(orig('floor_base_t9.png'), 'rb').read()
-    base = Image.open(io.BytesIO(base_bytes)).convert('RGB')
-    files['base.png'] = base_bytes
+    # The base: the tool's file joined to itself so that it repeats by itself (ground.py, quilt), not scaled.
+    # It is laid at the sharpest window's pixels a L, so no window ever shows it larger than it was painted
+    # (never stretched, LR330 point 1).
+    tile, join_cols, join_rows = quilt(np.asarray(Image.open(orig('floor_base_t9.png')).convert('RGB')), BASE_OVERLAP_PX)
+    base = Image.fromarray(tile, 'RGB')
+    files['base.png'] = png_bytes(base)
     tile_l = base.width / px_per_l
     mean = np.asarray(base).reshape(-1, 3).mean(0)
     under = '#%02x%02x%02x' % tuple(int(round(v)) for v in mean)
@@ -151,19 +165,18 @@ def build():
     for name, box in zip(['stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes[4:]):
         out = cut(im, box, px_per_l / slab2_px_per_l); came[name] = 'original/floor_decals_t2.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
-    # The paving: the five worn groups of the fourth sheet, each with its own fringe of worn earth, at the
-    # size that makes its middle slab LA1's 0.27 L.
-    im, groups = groups_of(orig('floor_decals_t4.png'), 5, 2)
-    slab4_px_per_l = SLAB_PX_SHEET_4 / SLAB_L
-    for name, (box, own) in zip(['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e'], groups):
-        out = cut(own, box, px_per_l / slab4_px_per_l); came[name] = 'original/floor_decals_t4.png'
+    # The paving: the six groups of the fifth sheet (thick slabs of three sizes, eight to twenty to a group,
+    # each group with its own narrow fringe), at the size that makes its middle slab LA1's 0.27 L.
+    im, groups = groups_of(orig('floor_decals_t5.png'), 6, 3)
+    slab5_px_per_l = SLAB_PX_SHEET_5 / SLAB_L
+    for name, (box, own) in zip(['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], groups):
+        out = cut(own, box, px_per_l / slab5_px_per_l); came[name] = 'original/floor_decals_t5.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
-    # The worn earth: the five broad stretches of the sixth sheet (two long drifts, a large patch with bays, a
-    # middle one, a small one), at one scale.
-    im, groups = groups_of(orig('floor_earth_t6.png'), 5, 3)
-    earth_px_per_l = max(max(b[2] - b[0], b[3] - b[1]) for b, _ in groups) / EARTH_LONGEST_L
-    for name, (box, own) in zip(['earth_a', 'earth_b', 'earth_c', 'earth_d', 'earth_e'], groups):
-        out = cut(own, box, px_per_l / earth_px_per_l); came[name] = 'original/floor_earth_t6.png'
+    # The wear: five broad worn paths, each a box of the seventh take of the worn earth (one even field of
+    # worn ground) at its own pixels, with an alpha written by ground.py.
+    tex = np.asarray(Image.open(orig('floor_earth_t7.png')).convert('RGB'))
+    for k, (name, long_l, wide_l, bend, waves, at) in enumerate(WEAR):
+        out = Image.fromarray(wear(tex, k, long_l, wide_l, bend, waves, at, px_per_l, WEAR_LOOK), 'RGBA'); came[name] = 'original/floor_earth_t7.png'
         files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
     for name in sorted(n for n in sizes if n != 'base'):
         frames.append({'name': name, 'file': name + '.png'})
@@ -187,7 +200,9 @@ def build():
         'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6), **trace(n)} for n in sorted(sizes)},
         'files': {n: sha(files[n]) for n in sorted(files)},
         'originals': originals,
-        'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 4': round(slab4_px_per_l, 3), 'earth': round(earth_px_per_l, 3)},
+        'source_px_per_L': {'flowers': round(flowers_px_per_l, 3), 'stones of sheet 2': round(slab2_px_per_l, 3), 'paving of sheet 5': round(slab5_px_per_l, 3), 'wear (the worn ground at its own pixels)': round(px_per_l, 3)},
+        # The base's two joins, for the test that reads the step across them (tests/world/floors/floor_pixels.py).
+        'base_join': {'overlap_px': BASE_OVERLAP_PX, 'cols': join_cols, 'rows': join_rows},
     }
     out = {os.path.join(HERE, n): b for n, b in files.items()}
     out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()

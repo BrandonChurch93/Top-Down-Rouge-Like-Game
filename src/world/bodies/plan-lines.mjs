@@ -2,7 +2,7 @@
 // The numbers of the plan that the bodies draw by and that src/data/ does not hold by name yet: the rule of a
 // tell's keys and of a hold (game-plan/ENEMIES-animation.md, sections 4 and 5) and the outline pair and the
 // contact shadow (game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow; LR323), and the elite rim
-// (game-plan/LEAD-RULINGS.md, LR175, which words LR70's rim as LR202 draws it). Nothing here is
+// (game-plan/LEAD-RULINGS.md, LR175, which words LR70's rim as LR202 draws it) and the veteran ring (LR202). Nothing here is
 // typed: every value is matched on its one line of game-plan/ and kept with the file and the line it stood on.
 //   node src/world/bodies/plan-lines.mjs           writes src/world/bodies/plan-lines.json
 //   node src/world/bodies/plan-lines.mjs --check   exit 1 when the kept file differs from the plan
@@ -19,6 +19,9 @@ const FEEL = 'game-plan/BALANCE-feel.md';
 const RULINGS = 'game-plan/LEAD-RULINGS.md';
 /** LR175's sentence of the elite rim: its two lines, and the two proofs it was drawn on, each the px of a body of the Elite's length. */
 const RIM = /use the LR70 elite rim as LR202 draws it by code: a (\d+) px gold `(#[0-9A-Fa-f]{6})` line round the body with a (\d+) px dark `(#[0-9A-Fa-f]{6})` line outside it\. The two proofs measure (\d+) desktop and (\d+) upright phone px before the rim/;
+
+/** LR202's sentence of the veteran ring: its two lines, in device px on the upright phone, and that phone's width in px. */
+const RING = /a second ring drawn by code: (\d+) px bone-white (#[0-9A-Fa-f]{6}) plus (\d+) px dark (#[0-9A-Fa-f]{6}), in device px on the upright phone \(.*on other screens multiply by screen width over (\d+) and round up to a whole device px/;
 
 /** name, file, the pattern of its one line, the unit; a text value where `text` is true; which group of the pattern (the first where none is named). */
 const READS = [
@@ -45,6 +48,12 @@ const READS = [
   ['elite_rim_dark_rgb', RULINGS, RIM, 'rgb', true, 4],
   ['elite_rim_proof_desktop_px', RULINGS, RIM, 'px', false, 5],
   ['elite_rim_proof_phone_px', RULINGS, RIM, 'px', false, 6],
+  ['veteran_ring_light_px', RULINGS, RING, 'px', false, 1],
+  ['veteran_ring_light_rgb', RULINGS, RING, 'rgb', true, 2],
+  ['veteran_ring_dark_px', RULINGS, RING, 'px', false, 3],
+  ['veteran_ring_dark_rgb', RULINGS, RING, 'rgb', true, 4],
+  ['veteran_ring_phone_width_px', RULINGS, RING, 'px', false, 5],
+  ['veteran_from_level', ANIMATION, /\| Elite \| .* and, from Level (\d+), the veteran ring \(LR202\)/, 'level'],
   ['enemy_contact_shadow_w_L', FEEL, /apply the same neutral dark edge .* soft contact shadow \(([\d.]+) L × [\d.]+ L, up to \d+%, [\d.]+ L feather\) in code/, 'L'],
 ];
 

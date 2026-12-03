@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
+import { curveOf } from '../../../../src/sim/boss/lords/late';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
@@ -635,8 +636,13 @@ describe('G7 Silver Footfall', () => {
   const [stepFirst, stepLast] = takeWords(G7, 'Wind-up', 'Ease movement between the (\\w+) and (\\w+) keys');
   const [keyCount] = takeWords(G7, 'Keys', '^(\\w+) wind-up keys');
   const keys = COUNTS.indexOf(keyCount!.toLowerCase());
-  const stepFrom = PLACES.indexOf(stepFirst!) / (keys - 1);
-  const stepTo = PLACES.indexOf(stepLast!) / (keys - 1);
+  // The keys' times are the plan's (game-plan/ENEMIES-animation.md l.46 to l.48, by name from the data): as many
+  // keys as the card names or as the tell's length asks, whichever is more; the last at its named share of the
+  // tell, the others evenly before it.
+  const lordData = queen().data;
+  const count = Math.max(keys, lordData.number('tell_keys_min'), Math.ceil(tellS! / lordData.number('tell_key_every_s')));
+  const stepFrom = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepFirst!)) / (count - 1);
+  const stepTo = (lordData.number('tell_last_key_share') * PLACES.indexOf(stepLast!)) / (count - 1);
   /** To the first tell of Phase III, G7, with the bodiless rider at a place. */
   function toG7(f: LordFixture, p: (f: LordFixture) => Vec): void {
     enter(f);
@@ -654,7 +660,11 @@ describe('G7 Silver Footfall', () => {
     expect(own(f)).toMatchObject({ step: 'tell', card: 'G7', phase: 3, slot: 0, fallback: false });
     expect(tellR).toBe(r);
     expect(keys).toBeGreaterThan(2);
+    // The card's own count is the tell's count: its length asks no more keys than it names.
+    expect(count).toBe(keys);
     expect(stepTo).toBeGreaterThan(stepFrom);
+    // The later key is not the tell's last: she stands on the disk's middle before the strike.
+    expect(stepTo).toBeLessThan(lordData.number('tell_last_key_share'));
     const aim = own(f).aim;
     const start = { ...body.pos };
     const stop = at(start, aim, far!);
@@ -684,7 +694,8 @@ describe('G7 Silver Footfall', () => {
     expect(away(body.pos, stop)).toBeLessThan(NEAR);
     // HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, point 7): "eased, not an even pace
     // (l.632)". Her steps of one tick each: none goes back; they grow to the middle of the way and shrink
-    // from it, the same going in as coming out; the longest is longer than an even pace would make it.
+    // from it; the longest is longer than an even pace would make it and the first shorter. (The keys fall
+    // between ticks, so the steps going in are not tick for tick the steps coming out.)
     const first = gone.findIndex((d) => d > NEAR);
     const last = gone.findIndex((d) => d > far! - NEAR);
     const paces = gone.slice(first, last + 1).map((d, i) => d - (gone[first + i - 1] ?? 0));
@@ -694,7 +705,6 @@ describe('G7 Silver Footfall', () => {
       expect(p).toBeGreaterThan(0);
       if (i > 0 && i <= mid - 1) expect(p).toBeGreaterThan(paces[i - 1]!);
       if (i > mid + 1) expect(p).toBeLessThan(paces[i - 1]!);
-      expect(Math.abs(p - paces[paces.length - 1 - i]!)).toBeLessThan(NEAR);
     });
     expect(Math.max(...paces)).toBeGreaterThan(far! / paces.length + NEAR);
     expect(paces[0]!).toBeLessThan(far! / paces.length - NEAR);
@@ -1008,3 +1018,204 @@ describe('G8 Last Court', () => {
     }
   });
 });
+
+// Contract 3 (src/sim/contract/types.ts, B14: BossFight.figures; events.ts, V3: bossBeat): her copies are
+// written for the scene as the fight's figures, with the moments of their coming and going.
+describe('her copies as the contract\'s figures and their moments (contract 3, B14 and V3)', () => {
+  const moments = (f: LordFixture): string[] => events(f, 'bossBeat').map((e) => e.moment);
+  const FIGURE_MOMENTS = ['figuresAppear', 'figureVanishes', 'figuresFold'];
+
+  it('on every tick of a fight through her three phases the figures are her copies, each with a number that comes once in the fight, her own body\'s name and the copy\'s place and ticks; a moment is said on each tick one comes or goes, and on no other', () => {
+    const f = queen();
+    const body = enter(f);
+    // A span of the test for each phase: long enough for each loop to come round more than once.
+    const span = f.ctx.ticks(f.data.number('lord_level_length_s')) / kit(f).phases / 6;
+    const seen = new Set<number>();
+    let last = 0;
+    let before: number[] = [];
+    let said = moments(f).length;
+    const came: Record<number, number> = {};
+    const faced = new Set<number>();
+    for (let phase = 1; phase <= kit(f).phases; phase++) {
+      toPhase(f, phase);
+      // What a gate or a break moved is not this test's (the next one): the count starts anew.
+      before = (f.state.boss!.figures ?? []).map((g) => g.id);
+      for (const id of before) { seen.add(id); last = Math.max(last, id); }
+      said = moments(f).length;
+      for (let t = 0; t < span; t++) {
+        // The rider rides round the arena's middle so that the copies stand in many places.
+        rideTo(f, on(f, (t * BESIDE) / 2, ringOf(f).r / 2));
+        tick(f);
+        const figures = f.state.boss!.figures ?? [];
+        const props = view(f).props.filter((p) => p.kind === 'copy');
+        expect(figures).toHaveLength(props.length);
+        if (figures.length === 0) expect(f.state.boss!.figures).toBeUndefined();
+        figures.forEach((g, i) => {
+          const s = props[i]!.shape as { x: number; y: number };
+          expect(g).toMatchObject({ kind: 'copy', body: body.body, x: s.x, y: s.y, since: props[i]!.from, until: props[i]!.until });
+          // PICK (queen.ts, showFigures): a copy looks the way she looks.
+          expect(g.facing).toBe(Math.cos(own(f).face) < 0 ? -1 : 1);
+          faced.add(g.facing);
+          if (i > 0) expect(g.id).toBeGreaterThan(figures[i - 1]!.id);
+        });
+        const now = figures.map((g) => g.id);
+        const fresh = now.filter((id) => !before.includes(id));
+        const gone = before.filter((id) => !now.includes(id));
+        for (const id of fresh) {
+          // A number that comes once in the fight, counted up from one.
+          expect(seen.has(id)).toBe(false);
+          expect(id).toBeGreaterThan(last);
+          seen.add(id);
+          last = id;
+        }
+        const told = moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m));
+        said = moments(f).length;
+        const want: string[] = [];
+        if (fresh.length > 0) want.push('figuresAppear');
+        if (gone.length > 0) want.push('figuresFold');
+        expect(told).toEqual(want);
+        if (fresh.length > 0) came[phase] = (came[phase] ?? 0) + 1;
+        before = now;
+      }
+    }
+    // Copies came in every phase (G2; G5 and G6; G7 and G8), and the first of the fight was number one.
+    for (let phase = 1; phase <= kit(f).phases; phase++) expect(came[phase] ?? 0).toBeGreaterThan(1);
+    expect(faced.size).toBe(2);
+    expect(seen.has(1)).toBe(true);
+    console.log(`the Queen's figures, ${kit(f).phases} phases of ${span} ticks each: ${seen.size} figures in all, the last number ${last}; ticks on which copies came, by phase: ${Object.values(came).join(', ')}`);
+  });
+
+  it('G6: the copy that goes on her first hit is said as a figure that vanishes, once, and not as a fold', () => {
+    const f = queen();
+    enter(f);
+    toPhase(f, 2);
+    toTell(f, 'G6', () => rideTo(f, ringOf(f)));
+    expect(f.state.boss!.figures).toHaveLength(1);
+    const said = moments(f).length;
+    hit(f, 1);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figureVanishes']);
+    untilStep(f, 'recovery', 'G6');
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m))).toEqual(['figureVanishes']);
+  });
+
+  it('a gate reached while copies stand: the frame takes them off the bag and says their fold on that tick, once; MEASURED: the figures follow on her next tick, one tick later', () => {
+    const f = queen();
+    enter(f);
+    toTell(f, 'G2', () => rideTo(f, on(f, SOUTH, ringOf(f).r / 2)));
+    const stood = (f.state.boss!.figures ?? []).length;
+    expect(stood).toBeGreaterThan(0);
+    const said = moments(f).length;
+    toGate(f);
+    const gateTick = f.state.clock.tick;
+    expect(own(f).step).toBe('break');
+    expect(copies(f)).toHaveLength(0);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold').map((e) => e.tick)).toEqual([gateTick]);
+    // Until her next tick the contract's figures are the ones that stood.
+    expect(f.state.boss!.figures).toHaveLength(stood);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    until(f, () => own(f).step !== 'break', 'the break ends');
+    expect(moments(f).slice(said).filter((m) => FIGURE_MOMENTS.includes(m)).slice(0, 1)).toEqual(['figuresFold']);
+    expect(events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold')).toHaveLength(1);
+  });
+
+  it('her death while copies stand: their fold is said on the tick victory is locked, once, and the figures are gone on her next tick and stay gone', () => {
+    const f = queen();
+    enter(f);
+    toPhase(f, kit(f).phases);
+    until(f, () => { rideTo(f, on(f, SOUTH, ringOf(f).r / 2)); return (f.state.boss!.figures ?? []).length > 0; }, 'copies stand in her last phase');
+    const folds = () => events(f, 'bossBeat').filter((e) => e.moment === 'figuresFold');
+    const before = folds().length;
+    hit(f, lordBody(f).hp);
+    const died = f.state.clock.tick;
+    expect(own(f).step).toBe('dying');
+    expect(copies(f)).toHaveLength(0);
+    expect(folds().slice(before).map((e) => e.tick)).toEqual([died]);
+    tick(f);
+    expect(f.state.boss!.figures).toBeUndefined();
+    until(f, () => { expect(f.state.boss?.figures).toBeUndefined(); return f.state.boss === null || f.state.boss.stage === 'dead'; }, 'the fight ends');
+    expect(folds().slice(before)).toHaveLength(1);
+    expect(events(f, 'bossBeat').filter((e) => e.tick > died && (e.moment === 'figuresAppear' || e.moment === 'figureVanishes'))).toHaveLength(0);
+  });
+
+  it('G7: her own step is said once, on the tick it begins; a Queen with no way to go says none', () => {
+    const [far, r] = take(G7, 'When', 'up to NUM L toward the locked rider along a straight visible path; shorten to nearest legal stop\\. Lock a NUM L radius disk');
+    const toG7 = (f: LordFixture, p: (f: LordFixture) => Vec): void => {
+      enter(f);
+      toPhase(f, 2);
+      rideTo(f, p(f));
+      toGate(f);
+      until(f, () => own(f).step !== 'break', 'the break ends');
+    };
+    const f = queen();
+    toG7(f, (g) => at(lordBody(g).pos, bearingOf(lordBody(g).pos, ringOf(g)), far! * 2 + r!));
+    const body = lordBody(f);
+    const start = { ...body.pos };
+    const said = moments(f).length;
+    until(f, () => away(body.pos, start) > 0, 'her step begins');
+    expect(moments(f).slice(said).filter((m) => m === 'lordSteps')).toHaveLength(1);
+    // Said on that very tick: a tick before she had not moved and nothing was said.
+    untilStep(f, 'recovery', 'G7');
+    expect(moments(f).slice(said).filter((m) => m === 'lordSteps')).toHaveLength(1);
+
+    const g = queen();
+    toG7(g, (h) => at(lordBody(h).pos, bearingOf(lordBody(h).pos, ringOf(h)), lordBody(h).radius + kit(h).riderBodyR));
+    const none = moments(g).length;
+    untilStep(g, 'recovery', 'G7');
+    expect(moments(g).slice(none).filter((m) => m === 'lordSteps')).toHaveLength(0);
+  });
+});
+
+// The plan writes its eases as timing curves by two handles (game-plan/ENEMIES-animation.md l.49). The
+// numbers below are numbers of arithmetic, none of the game's: thirds, and handles chosen by the test.
+describe('a timing curve by its two handles (late.ts, curveOf)', () => {
+  const STEPS = 1000;
+  const shares = Array.from({ length: STEPS + 1 }, (_, i) => i / STEPS);
+
+  it('starts at nothing and ends at the whole, and outside the time it stands at its ends', () => {
+    const curve = curveOf(1 / 4, 0, 3 / 4, 1);
+    expect(curve(0)).toBe(0);
+    expect(curve(1)).toBe(1);
+    expect(curve(-1)).toBe(0);
+    expect(curve(2)).toBe(1);
+  });
+
+  it('with its handles on thirds of the time, at rest at both ends, it is the plain cubic that starts and ends at rest', () => {
+    const curve = curveOf(1 / 3, 0, 2 / 3, 1);
+    for (const s of shares) expect(curve(s)).toBeCloseTo(s * s * (3 - 2 * s), 12);
+  });
+
+  it('with both handles on the straight line it is an even pace', () => {
+    const curve = curveOf(1 / 5, 1 / 5, 7 / 10, 7 / 10);
+    for (const s of shares) expect(curve(s)).toBeCloseTo(s, 12);
+  });
+
+  it('a curve whose handles mirror each other is the same run backward; it never goes back; and it is not the cubic of thirds', () => {
+    const curve = curveOf(2 / 5, 0, 3 / 5, 1);
+    let last = 0;
+    let off = 0;
+    for (const s of shares) {
+      expect(curve(1 - s)).toBeCloseTo(1 - curve(s), 12);
+      expect(curve(s)).toBeGreaterThanOrEqual(last);
+      last = curve(s);
+      off = Math.max(off, Math.abs(curve(s) - s * s * (3 - 2 * s)));
+    }
+    expect(off).toBeGreaterThan(1 / STEPS);
+    // Slow at both ends: behind an even pace early, ahead of it late.
+    expect(curve(1 / 4)).toBeLessThan(1 / 4);
+    expect(curve(3 / 4)).toBeGreaterThan(3 / 4);
+  });
+
+  it('a curve with a handle at the very start (an ease out) is ahead of an even pace all the way', () => {
+    const curve = curveOf(0, 0, 3 / 5, 1);
+    for (const s of shares.slice(1, -1)) expect(curve(s)).toBeGreaterThan(s);
+  });
+
+  it('refuses handles outside the time', () => {
+    expect(() => curveOf(-1 / 10, 0, 1 / 2, 1)).toThrow(/outside the time/);
+    expect(() => curveOf(1 / 2, 0, 11 / 10, 1)).toThrow(/outside the time/);
+  });
+});
+

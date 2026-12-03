@@ -18,6 +18,36 @@
    "unit": "s",
    "file": "game-plan/ENEMIES-bosses.md",
    "line": 231
+  },
+  "elite_rim_gold_px": {
+   "value": 2,
+   "unit": "device px of the upright phone",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_gold_rgb": {
+   "value": "#D9A441",
+   "unit": "colour",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_dark_px": {
+   "value": 1,
+   "unit": "device px of the upright phone",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "elite_rim_dark_rgb": {
+   "value": "#1A1410",
+   "unit": "colour",
+   "file": "game-plan/LEAD-RULINGS.md",
+   "line": 232
+  },
+  "phone_px_per_L": {
+   "value": 96.4,
+   "unit": "device px of the upright phone a L",
+   "file": "game-plan/BALANCE-feel.md",
+   "line": 214
   }
  }
 }

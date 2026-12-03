@@ -1,0 +1,666 @@
+{
+ "screen": "Campaign ending, ending",
+ "screen_id": "campaign_ending",
+ "shape": "computer",
+ "proposals": [
+  "P2C-62 (a), (b): the Ending keeps the Title's lettering at its named width, 720, on this shape (its room is 1824 wide); the word is set at the size that fills that width, and the Round 5 painted widths are not taken.",
+  "P2C-62 (c): on the computer the key legend stands at the foot's left beside CONTINUE, not in a row of its own under it: the button keeps the painted foot line (its top about 908 px on UI46-1 m4).",
+  "P2C-62 (h), P2C-96 (d), P2C-147 (o): the riveted frame at the page's edge is the library's `w.page_frame`, over the scene and under the lettering and CONTINUE; the crest's seal lies on the top rail where the lettering hangs from the top edge, as painted. The frame is ground (P2C-161 (c)). STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed.",
+  "P2C-162 (a): CONTINUE does not rise inside the frame (`RISE = 0`); P2C-62 (h) keeps \"wears it as painted\". MEASURED on UI46-1 and UI46-2 m4, the painted plate's foot stands at about 1030 of 1080 px and about 735 of 768 pt, the composed one at 1032 and 729, inside the rails."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: the Ending painting",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "page frame",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "bleed": true,
+   "page_frame": true,
+   "children": [
+    {
+     "name": "page frame corner, top left",
+     "box": [
+      0.0,
+      0.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top_left",
+     "children": [
+      {
+       "name": "page frame corner piece, top left",
+       "box": [
+        0.0,
+        0.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, top right",
+     "box": [
+      1878.0,
+      0.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top_right",
+     "children": [
+      {
+       "name": "page frame corner piece, top right",
+       "box": [
+        -1008.0,
+        0.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot left",
+     "box": [
+      0.0,
+      1038.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_left",
+     "children": [
+      {
+       "name": "page frame corner piece, foot left",
+       "box": [
+        0.0,
+        -518.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot right",
+     "box": [
+      1878.0,
+      1038.0,
+      42.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_right",
+     "children": [
+      {
+       "name": "page frame corner piece, foot right",
+       "box": [
+        -1008.0,
+        -518.0,
+        1050.0,
+        560.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 1",
+     "box": [
+      42.0,
+      0.0,
+      833.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 1",
+       "box": [
+        -42.5,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 2",
+     "box": [
+      875.5,
+      0.0,
+      833.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 2",
+       "box": [
+        -42.0,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 3",
+     "box": [
+      1709.0,
+      0.0,
+      169.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 3",
+       "box": [
+        -42.0,
+        0.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 1",
+     "box": [
+      42.0,
+      1038.0,
+      657.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 1",
+       "box": [
+        -42.5,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 2",
+     "box": [
+      699.5,
+      1038.0,
+      501.5,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 2",
+       "box": [
+        -218.0,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 3",
+     "box": [
+      1201.0,
+      1038.0,
+      677.0,
+      42.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 3",
+       "box": [
+        -199.0,
+        -448.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 1",
+     "box": [
+      0.0,
+      42.0,
+      42.0,
+      300.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 1",
+       "box": [
+        0.0,
+        -42.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 2",
+     "box": [
+      0.0,
+      342.0,
+      42.0,
+      295.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 2",
+       "box": [
+        0.0,
+        -148.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 3",
+     "box": [
+      0.0,
+      637.0,
+      42.0,
+      401.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 3",
+       "box": [
+        0.0,
+        -46.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 1",
+     "box": [
+      1878.0,
+      42.0,
+      42.0,
+      268.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 1",
+       "box": [
+        -876.0,
+        -42.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 2",
+     "box": [
+      1878.0,
+      310.5,
+      42.0,
+      147.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 2",
+       "box": [
+        -876.0,
+        -179.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 3",
+     "box": [
+      1878.0,
+      458.0,
+      42.0,
+      148.0
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 3",
+       "box": [
+        -876.0,
+        -163.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 4",
+     "box": [
+      1878.0,
+      606.0,
+      42.0,
+      147.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 4",
+       "box": [
+        -876.0,
+        -179.5,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 5",
+     "box": [
+      1878.0,
+      753.5,
+      42.0,
+      284.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 5",
+       "box": [
+        -876.0,
+        -163.0,
+        918.0,
+        490.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    }
+   ],
+   "note": "STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed"
+  },
+  {
+   "name": "key legend 1 ground",
+   "box": [
+    48.0,
+    913.5,
+    356.5,
+    59.0
+   ],
+   "fill": "rgba(12,9,6,.75)"
+  },
+  {
+   "name": "key legend 1",
+   "box": [
+    59.0,
+    919.0,
+    334.5,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Enter",
+     "box": [
+      0.0,
+      0.0,
+      125.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Enter",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend CONTINUE",
+     "box": [
+      130.5,
+      0.0,
+      204.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.continue"
+    }
+   ]
+  },
+  {
+   "name": "key legend 2 ground",
+   "box": [
+    48.0,
+    973.0,
+    218.5,
+    59.0
+   ],
+   "fill": "rgba(12,9,6,.75)"
+  },
+  {
+   "name": "key legend 2",
+   "box": [
+    59.0,
+    975.5,
+    196.5,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Esc",
+     "box": [
+      0.0,
+      0.0,
+      83.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      88.5,
+      0.0,
+      108.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    747.5,
+    11.0,
+    425.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      249.5,
+      62.5,
+      175.5,
+      48.5
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      156.5,
+      0.0,
+      112.0,
+      112.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        29.0,
+        28.0,
+        53.5,
+        56.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    48.0,
+    123.0,
+    1824.0,
+    124.0
+   ],
+   "style": "title",
+   "size": 103.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.ending.title"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    601.0,
+    258.0,
+    718.0,
+    24.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    603.5,
+    892.0,
+    713.0,
+    140.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "focus": true,
+   "style": "button_on_gold",
+   "size": 90.0,
+   "scales": false,
+   "kind": "hero",
+   "text_key": "menu.common.continue"
+  }
+ ]
+}

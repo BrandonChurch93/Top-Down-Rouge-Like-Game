@@ -89,6 +89,25 @@
     1582,
     615
    ]
+  },
+  "swap": {
+   "note": "the two halt keys painted again (take 5 of the mount): the left figure is the mark key's repaint and gives the scale, the right one shifts its weight; polls in that sheet's own pixels",
+   "sheet": "assets-src/mount-destrier/original/t3_halt.png",
+   "keys": [
+    "halt-1",
+    "halt-2"
+   ],
+   "scaleBy": "halt-1",
+   "polls": {
+    "halt-1": [
+     650,
+     165
+    ],
+    "halt-2": [
+     1526,
+     225
+    ]
+   }
   }
  },
  "mane": {

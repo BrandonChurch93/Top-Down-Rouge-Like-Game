@@ -1,17 +1,19 @@
 // The bodies and their attack cards, read from the data: the catalogue (the body's id and name), the rosters
 // (its role and class words), the settings (health, radii, speeds) and the enemy cards (times and sizes).
 //
-// A card the data names measure by measure (the view enemyAttacks: enemyAttackNumber(card, name), the six
-// cards of the first land) is read by those names. Any other card (a later land's, outside Phase 1) holds
-// its numbers only as `measures` in the order the plan writes them.
-// PICK (src/data/enemy-cards.json, a card's `measures` hold no name): such a card is read by its field, its
-// unit and its place among the measures of that unit; the readings are listed in CARD_READS below.
+// A card the data names measure by measure (the view enemyAttacks: enemyAttackNumber(card, name)) is read by
+// those names. Every card's form, its ground mark, its damage class and its four times (tell, strike,
+// recovery, cooldown) are the data's attack cards' (src/data/attack-cards, DV15): a card whose form is no
+// cone and no lane throws. What the attack cards do not name of a card outside the view (its range, its
+// reach, its width, its angles) is held only as `measures` in the order the plan writes them.
+// PICK (src/data/enemy-cards.json, a card's `measures` hold no name): those are read by the field, the unit
+// and the place among the measures of that unit; the readings are listed in CARD_READS below.
 //
 // The cards this file reads are those of the behaviours the module's own code plays (OWN_ROLES: a cone that
 // stands, a lane the body travels). Every other body's cards are its hand's (./hands.ts): the nine other
 // behaviours', the event's and the sixteen named elites'. Such a body is read here for all but its cards.
-import { enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
-import type { EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
+import { attackCard, attackCardForm, attackCardLaysMark, enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
+import type { AttackCard, EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
 import { planNumber } from './plan';
 
@@ -26,17 +28,16 @@ export function radians(deg: number): number {
   return (deg * Math.PI) / HALF_TURN_DEG;
 }
 
-/** What the reader takes from each card: the field, the unit and the place among the measures of that unit. */
+/** The set of the data's attack cards that holds the behaviours' cards. */
+const SET = 'behaviours';
+
+/** What the reader takes by place from a card outside the view: the field, the unit and the place among the measures of that unit. */
 export const CARD_READS = {
   rangeL: ['When', 'L', 0],
-  cooldownS: ['When', 's', 0],
-  tellS: ['Tell', 's', 0],
   turnDeg: ['Tell', 'degree', 0],
-  strikeS: ['Strike', 's', 0],
   reachL: ['Strike', 'L', 0],
   widthL: ['Strike', 'L', 1],
   coneDeg: ['Strike', 'degree', 0],
-  recoveryS: ['Recovery', 's', 0],
 } as const;
 
 /** The nth measure of a unit in a field of a card; null when the card holds none. */
@@ -56,6 +57,8 @@ function need(card: EnemyCard, key: keyof typeof CARD_READS): number {
 export interface CardDef {
   /** The attack's name on its card (the heading before the comma). */
   name: string;
+  /** The card's whole heading, the key the data's tables of the cards are read by (Enemy.act.card). */
+  heading: string;
   /** A cone that stands (Hook, Shield Shove) or a lane the body travels (Cut-in). */
   kind: 'cone' | 'lane';
   class: DamageClass;
@@ -77,8 +80,7 @@ export interface CardDef {
    * True for a card whose tell lays its mark on the ground. A regular's Hook, Cut-in and Shield Shove lay
    * none (ENEMIES-behaviours.md l.81, l.130, l.168: "No ground mark for a regular ... The wind-up is the
    * warning"): the strike's shape comes with the strike. The elite's cards lay theirs (l.93, l.142, l.180).
-   * PICK (pipeline/GROUND-MARKS.tsv is not in src/data/ on this tree; ENEMIES-behaviours.md l.81): until the
-   * data's attack cards say it (attackCardLaysMark), a card lays none when its Tell opens "No ground mark".
+   * The data's attack cards say it (attackCardLaysMark, for a regular or not).
    */
   mark: boolean;
   /**
@@ -89,9 +91,21 @@ export interface CardDef {
   recoveryPush: number | null;
 }
 
-/** True for a card whose Tell lays a mark (CardDef.mark holds the reading). */
-function laysMark(card: EnemyCard): boolean {
-  return !(card.fields['Tell']?.raw ?? '').startsWith('No ground mark');
+/**
+ * A cone that stands or a lane the body travels: the form the data's attack cards name for the card. A card
+ * of any other form is no card of the module's own code and throws.
+ */
+function kindOf(heading: string): CardDef['kind'] {
+  const form = attackCardForm(SET, heading);
+  if (form !== 'cone' && form !== 'lane') throw new Error(`The card "${heading}" is of the form ${form}: no cone and no lane of the module's own code`);
+  return form;
+}
+
+/** One of the four times of a card by the data's attack cards. Throws where the data's card names none. */
+function timeOf(heading: string, name: keyof Pick<AttackCard, 'tell_s' | 'strike_s' | 'recovery_s' | 'cooldown_s'>): number {
+  const v = attackCard(SET, heading)[name];
+  if (v === undefined) throw new Error(`The attack card "${heading}" names no ${name}`);
+  return v;
 }
 
 /**
@@ -114,15 +128,13 @@ function classOf(word: string | null): DamageClass | undefined {
 }
 
 /** A card of the view enemyAttacks, read by the names of its measures. */
-function namedCardDef(heading: EnemyAttackCard, card: EnemyCard): CardDef {
+function namedCardDef(heading: EnemyAttackCard, regular: boolean): CardDef {
   const n = (name: Parameters<typeof enemyAttackNumber>[1]): number => enemyAttackNumber(heading, name);
   const has = (name: Parameters<typeof enemyAttackHas>[1]): boolean => enemyAttackHas(heading, name);
-  // A card with a cone's angle is a cone; any other is a lane. (The Rally, the one card of the view that is
-  // neither, is the Captain's: the second hand's, never read here.)
-  const kind: CardDef['kind'] = has('cone_deg') ? 'cone' : 'lane';
+  const kind = kindOf(heading);
   const pair = n('cuts') > 1;
   return {
-    name: heading.split(',')[0]!.trim(), kind,
+    name: heading.split(',')[0]!.trim(), heading, kind,
     class: classOf(enemyAttack(heading).strikeClass) ?? 'Graze',
     rangeL: n('range_L'), minL: has('rangeFrom_L') ? n('rangeFrom_L') : 0,
     cooldownS: n('cooldown_s'), tellS: n('tell_s'), strikeS: n('strike_s'), recoveryS: n('recovery_s'),
@@ -131,42 +143,43 @@ function namedCardDef(heading: EnemyAttackCard, card: EnemyCard): CardDef {
     halfAngle: kind === 'cone' ? radians(n('cone_deg')) / 2 : 0,
     pair,
     turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
-    mark: laysMark(card),
+    mark: attackCardLaysMark(SET, heading, regular),
     recoveryPush: has('recoveryPushShare') ? n('recoveryPushShare') : null,
   };
 }
 
-export function cardDef(card: EnemyCard, role: string): CardDef {
+/** One card as a body of a role plays it; regular: as a regular (a regular's card lays no mark where the plan says so). */
+export function cardDef(card: EnemyCard, role: string, regular: boolean): CardDef {
   const heading = namedCard(card);
-  return heading ? namedCardDef(heading, card) : placedCardDef(card, role);
+  return heading ? namedCardDef(heading, regular) : placedCardDef(card, role, regular);
 }
 
-/** A card the data does not name measure by measure: read by field, unit and place (CARD_READS). */
-function placedCardDef(card: EnemyCard, role: string): CardDef {
+/**
+ * A card the view enemyAttacks does not name measure by measure: its form, mark, class and times by the
+ * data's attack cards, its sizes by field, unit and place (CARD_READS).
+ */
+function placedCardDef(card: EnemyCard, role: string, regular: boolean): CardDef {
   const name = card.heading.split(',')[0]!.trim();
-  const strike = card.fields['Strike'];
   const tell = card.fields['Tell'];
-  if (!strike || !tell) throw new Error(`The card "${card.heading}" holds no Strike or no Tell field`);
-  const degrees = strike.measures.some((m) => m.unit === 'degree');
-  // A Strike with an angle is a cone; any other is a lane of a length and a width. The guess stands for the
-  // cards of OWN_ROLES alone, until the data names a form for each card (DATA2): then a card with none throws.
-  const kind: CardDef['kind'] = degrees ? 'cone' : 'lane';
-  const word = CLASS_WORDS.find((c) => new RegExp(`\\b${c}\\b`).test(strike.raw));
+  if (!tell) throw new Error(`The card "${card.heading}" holds no Tell field`);
+  const kind = kindOf(card.heading);
+  const word = classOf(attackCard(SET, card.heading).strikeClass);
+  if (!word) throw new Error(`The attack card "${card.heading}" names no damage class`);
   // PICK (ENEMIES-behaviours.md l.92, l.142): a card of two cuts opens its Tell with the word "Two".
   const pair = /^Two\b/.test(tell.raw);
   // The Pack Flanker's lane cards keep the Cut-in's least range (ENEMIES-behaviours.md l.129, l.141).
   const minL = kind === 'lane' && role === 'Pack Flanker' ? planNumber('cut_in_min_range_L') : 0;
   return {
-    name, kind,
-    class: word ?? 'Graze',
+    name, heading: card.heading, kind,
+    class: word,
     rangeL: need(card, 'rangeL'), minL,
-    cooldownS: need(card, 'cooldownS'), tellS: need(card, 'tellS'), strikeS: need(card, 'strikeS'), recoveryS: need(card, 'recoveryS'),
+    cooldownS: timeOf(card.heading, 'cooldown_s'), tellS: timeOf(card.heading, 'tell_s'), strikeS: timeOf(card.heading, 'strike_s'), recoveryS: timeOf(card.heading, 'recovery_s'),
     reachL: need(card, 'reachL'),
     widthL: kind === 'lane' ? need(card, 'widthL') : 0,
     halfAngle: kind === 'cone' ? radians(need(card, 'coneDeg')) / 2 : 0,
     pair,
     turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
-    mark: laysMark(card),
+    mark: attackCardLaysMark(SET, card.heading, regular),
     // The data names a Recovery's push share for the cards of the view enemyAttacks alone (recoveryPushShare).
     // PICK (BALANCE-build.md l.112, "an enemy card may only lower it for a pose"; ENEMIES-elites.md l.244 and
     // l.511 split a later card's share by side, which the data gives as prose and no card reads yet): a card
@@ -334,7 +347,7 @@ export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
     hurtRadius: data.number(`enemy_${sizeClass}_hurt_radius_L` as SettingName),
     gait,
     contactClass: classRow(data, hpClass).contact,
-    cards: reads ? own.map((c) => cardDef(c, role)) : [],
+    cards: reads ? own.map((c) => cardDef(c, role, !elite)) : [],
     guardHalf: guardDeg === null ? 0 : radians(guardDeg) / 2,
     guardMult: guardDeg === null ? 1 : planNumber('captain_guard_multiplier'),
     guardHalfTough: toughDeg === null ? 0 : radians(toughDeg) / 2,

@@ -17,15 +17,19 @@
 // WAITS FOR THE DATA AGENT: the name of the coins the stronger form's cart spills in a land other than the
 // Keep (CART_COINS below).
 //
-// WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026; its answers of 12:47 AM MT in brackets):
-// - The two gates in the ring wall and the gate that unbars [`ring.gates?: { dir, open }[]`]: the gate the
-//   Runner rides for stands in this role's bag (`gate`), and nothing is written on the ring.
-// - The Runner that got away [the event `bossEscaped`]: this role sets `escaped` in its bag on the tick it
-//   reaches the gate and stands; the frame takes the body out, fades its helpers and pays (l.543).
-// - The escape bar's stop while the fight is not live (l.542): the frame calls `move` only on a live tick, so
-//   the clock of this role (`lived`) counts the ticks it was called on with its body in reach.
-// - A solid block in its way to the gate (l.542 "it steers round it along the wall") [`field.raise`, read
-//   through solidsOf]: until blocks stand in the contract it rides straight for the gate.
+// ON CONTRACT 3:
+// - The two gates in the ring wall and the gate that unbars: `fight.ring.gates` (B6 (b)), written by this
+//   role on every tick it moves (`sayFight`), both barred until the gate it rides for unbars. The place of
+//   that gate stands in this role's bag too (`gate`).
+// - The escape bar: `fight.escapeLeft` (B5), the ticks left of runner.escape_s by this role's clock (`lived`).
+//   The frame calls `move` only on a live tick, and the clock counts the ticks on which its body is in reach
+//   (l.542, LR63), so the bar stands as the contract says it does.
+// - The Runner that got away [the event `bossEscaped`, the frame's]: this role sets `escaped` in its bag on
+//   the tick it reaches the gate and stands; the frame takes the body out, fades its helpers and pays (l.543).
+// WAITS:
+// - A solid block in its way to the gate (l.542 "it steers round it along the wall"): it rides straight for
+//   the gate. A ring locks clear of solid props (kit/addenda/007), so what could stand there is a barrier
+//   another module laid; none is laid in a Runner's ring today.
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 import { TAU } from '../../core/math';
@@ -36,7 +40,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, held, holdInRing, layOwn, leadingBand, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import { angleTo, dist, fleeStep, held, holdInRing, layOwn, leadingBand, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf, stamped } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -135,6 +139,30 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
   const value = ofLandCardOrNull(data, land, ending);
   if (value === null) throw new Error(`the Runner's card of land ${land} names no setting that ends in ${ending}`);
   return value;
+}
+
+/**
+ * The Runner's two gates (l.540 "two gates on opposite sides, at the top and the bottom of the ring (LR277),
+ * drawn as barred gaps in the wall"), as the contract's `ring.gates` holds them: each at its angle from the
+ * ring's centre, the top of the screen first (where y is least). `open` names the one that unbarred, if any.
+ */
+export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
+  return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * The contract's words of a Runner's fight, as they stand after this tick: the ring's two gates, the one it
+ * rides for open (B6 (b)), and the ticks left before it leaves (B5, `escapeLeft`).
+ */
+function sayFight(ctx: Ctx, fight: BossFight, own: { gate: { x: number; y: number } | null; lived: number }, escapeS: number): void {
+  const ring = fight.ring;
+  if (ring) {
+    const open = own.gate === null ? null : own.gate.y < ring.y ? 'top' : 'bottom';
+    const gates = runnerGates(open);
+    const now = ring.gates;
+    if (!now || now.length !== gates.length || now.some((g, k) => g.dir !== gates[k]!.dir || g.open !== gates[k]!.open)) ring.gates = gates;
+  }
+  fight.escapeLeft = Math.max(0, ctx.ticks(escapeS) - own.lived);
 }
 
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
@@ -1030,7 +1058,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     });
   }
 
-  return {
+  return stamped({
     role: 'Runner',
     key: RUNNER_KEY,
     kitOf: runnerKit,
@@ -1136,6 +1164,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         }
         act(state, ctx, fight, body);
       });
+      sayFight(ctx, fight, own, kit.escapeS);
     },
 
     /**
@@ -1185,5 +1214,5 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       // The land's signature hears every hit that leaves it alive (beat.ts).
       if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
     },
-  };
+  }, { caltrop: 'R1', flick: 'R2', gore: 'R3', cart: 'R4' });
 }

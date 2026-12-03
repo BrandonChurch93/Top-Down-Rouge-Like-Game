@@ -64,6 +64,17 @@ export function eliteBand(elite: string): EliteBand | null {
   return { from, to: eliteBodyNumber(elite, 'bandTo_L'), retreat: eliteBodyHas(elite, 'retreatInside_L') ? eliteBodyNumber(elite, 'retreatInside_L') : from };
 }
 
+/**
+ * The word of a body's gait as its land's roster names it ("Light health, Hit damage on cut-in, Run speed"), by
+ * the land's code and the body's name; null when the roster holds no such body or names no gait. The body's
+ * def of the module is made of the same word (../bodies.ts, `gait`: "The roster writes a body's gait under
+ * `speed` or under `gait`"), which a hand may not import (../frame.ts).
+ */
+export function rosterGait(land: string, name: string): string | null {
+  const classes = rosters.find((l) => l.code === land)?.bodies.find((b) => b.name === name)?.fields['Stats']?.classes;
+  return (classes?.['speed'] ?? classes?.['gait'])?.class ?? null;
+}
+
 /** The word of an elite's gait as the roster names it ("Elite health, Hit damage, Slow speed"); null when it names none. */
 export function eliteGait(elite: string): string | null {
   for (const land of rosters) {
