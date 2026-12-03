@@ -301,3 +301,15 @@ Harmonic Cadence, Chime Caller	duration_s	Strike~SeraphRallyDuration`
 Harmonic Cadence, Chime Caller	targets	Strike~SeraphRallyTargets`
 Harmonic Cadence, Chime Caller	refresh_s	Strike#s2
 Harmonic Cadence, Chime Caller	recovery_s	Recovery.duration_s
+Triple Briar Lunge, Alpha Dire Wolf	boxWide_L	Strike.wide_L
+Triple Briar Lunge, Alpha Dire Wolf	boxDeep_L	Strike.deep_L
+Acid Stampede, Bile-Belly Troll	boxWide_L	Strike.wide_L
+Acid Stampede, Bile-Belly Troll	boxDeep_L	Strike.deep_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	boxWide_L	Strike.wide_L
+Obsidian Lance-Charge, Obsidian Scarab-Guard	boxDeep_L	Strike.deep_L
+Twin-Blade Rush, Dread Champion	boxWide_L	Strike.wide_L
+Twin-Blade Rush, Dread Champion	boxDeep_L	Strike.deep_L
+Glamour Spear-Vault, Huntsman of the Glade	boxWide_L	Strike.wide_L
+Glamour Spear-Vault, Huntsman of the Glade	boxDeep_L	Strike.deep_L
+Cardinal Bastion March, Judicator of the Gate	boxWide_L	Strike.wide_L
+Cardinal Bastion March, Judicator of the Gate	boxDeep_L	Strike.deep_L

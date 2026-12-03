@@ -1,10 +1,11 @@
 // Settings the plan states only in its words, with no name in code marks: the sizes of game-plan/STORES.md
 // that the host check holds the built site against, the wallet's bound of the exact rules. A row of
 // pipeline/settings.prose.tsv gives the name (a PICK, said in the row's last column with why), the plan file
-// and the plan's own words with <n> where the number stands. The words must stand once in the file; the
+// and the plan's own words with <n> where the number stands (<w> where the plan writes the number as a word). The words must stand once in the file; the
 // number is never typed here. A name the plan already gives as a setting is a fault: the plan's own stands.
 import { parseValue } from './value.mjs';
 import { parseTsv } from './util.mjs';
+import { NUMBER_WORDS } from './views.mjs';
 
 export class ProseSettingError extends Error {}
 
@@ -28,21 +29,25 @@ export function readProseSettings(byPath, planDir, settings, where) {
     if (!name || !planFile || !pattern || !why) throw new ProseSettingError(`${at}: four columns are needed`);
     if (!/^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*$/.test(name)) throw new ProseSettingError(`${at}: ${name} is no name of a setting`);
     if (Object.hasOwn(settings, name) || Object.hasOwn(values, name)) throw new ProseSettingError(`${at}: ${name} is a setting already; the plan's own stands and no second one is made`);
-    const places = pattern.split('<n>');
-    if (places.length !== 2) throw new ProseSettingError(`${at}: the words name ${places.length - 1} places of a number; one <n> is needed`);
+    // <n> is a number in figures; <w> is a number the plan writes as a word (the words of views.mjs), a capital allowed.
+    const byWord = !pattern.includes('<n>') && pattern.includes('<w>');
+    const places = pattern.split(byWord ? '<w>' : '<n>');
+    if (places.length !== 2 || (!byWord && pattern.includes('<w>'))) throw new ProseSettingError(`${at}: the words name ${places.length - 1} places of a number; one <n> (figures) or one <w> (a number in a word) is needed`);
     if (/\d/.test(places.join(''))) throw new ProseSettingError(`${at}: the words hold a number; a number of the plan is never typed here`);
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
     if (!md) throw new ProseSettingError(`${at}: the plan file ${file} is not read`);
     const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`${esc(places[0])}(${NUM})${esc(places[1])}`, 'g');
+    const words = Object.keys(NUMBER_WORDS).filter((w) => Number.isInteger(NUMBER_WORDS[w])).flatMap((w) => [w, w[0].toUpperCase() + w.slice(1)]);
+    const re = new RegExp(`${esc(places[0])}(${byWord ? `(?<![A-Za-z])(?:${words.join('|')})(?![A-Za-z])` : NUM})${esc(places[1])}`, 'g');
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ProseSettingError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
     const unit = UNIT.exec(places[1])?.[1];
-    const entry = parseValue(unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
+    // A number in a word keeps the plan's word as its raw text; its value is the word's number.
+    const entry = byWord ? { ...parseValue(String(NUMBER_WORDS[hits[0].m[1].toLowerCase()])), raw: hits[0].m[1] } : parseValue(unit ? `${hits[0].m[1]} ${unit}` : hits[0].m[1]);
     if (!entry.parsed || entry.kind !== 'number') throw new ProseSettingError(`${at}: "${entry.raw}" of ${file} line ${hits[0].line} does not read as one number`);
     values[name] = entry;
-    provenance[name] = { file, line: hits[0].line, source: 'prose', words: hits[0].m[0], ownerBy: 'the plan\'s words; the plan gives the value no name in code marks', nameIsAPick: why, where: { file: where.path, line: r.line } };
+    provenance[name] = { file, line: hits[0].line, source: 'prose', words: hits[0].m[0], ...(byWord ? { numberInAWord: true } : {}), ownerBy: 'the plan\'s words; the plan gives the value no name in code marks', nameIsAPick: why, where: { file: where.path, line: r.line } };
   }
   return { values, provenance, count: Object.keys(values).length };
 }

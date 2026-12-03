@@ -29,6 +29,7 @@ import relicsJson from './relics.json';
 import tablesJson from './tables.json';
 import attackCardsJson from './attack-cards.json';
 import soundTriggersJson from './sound-triggers.json';
+import soundEndsJson from './sound-ends.json';
 ${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
@@ -177,6 +178,11 @@ export type EliteAttackCard =${union([...views.eliteAttacks.order])};
 /** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
 export type EliteAttackMeasure =${union([...views.eliteAttacks.names])};
 export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
+/** A behaviour's card whose numbers the view reads by the keys of pipeline/behaviour-numbers.where.tsv. */
+export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
+/** The keys of the behaviours' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
+export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
@@ -207,6 +213,7 @@ export interface Views {
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
+  behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -306,6 +313,16 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 /** One number of a named elite's card by its key. Throws when the card holds none. */
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A behaviour's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function behaviourAttack(card: BehaviourAttackCard): BehaviourAttack { return views.behaviourAttacks.cards[card]; }
+/** True when the behaviour's card holds this key. */
+export function behaviourAttackHas(card: BehaviourAttackCard, name: BehaviourAttackMeasure): boolean { return views.behaviourAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a behaviour's card by its key. Throws when the card holds none. */
+export function behaviourAttackNumber(card: BehaviourAttackCard, name: BehaviourAttackMeasure): number {
+  const v = views.behaviourAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }
@@ -522,6 +539,19 @@ export function soundTrigger(name: string): SoundTrigger {
 /** Whether a cue's moment is keyed by its own words (no beat of an attack, no event of the rules names it yet). */
 export function soundCueIsLoose(cue: string): boolean { return (soundTriggers.loose as string[]).includes(cue); }
 
+// What ends each loop of the sound list: for every cue the plan makes to loop, its lines of trigger and key
+// (the same shape as the lines that start it; an end told by any of its lines ends the loop).
+export interface SoundEnds { loops: SoundCueId[]; ends: Record<string, SoundTriggerLine[]>; counts: { loops: number; lines: number; byHand: number; byTrigger: Record<string, number> } }
+export const soundEnds = soundEndsJson as unknown as SoundEnds;
+/** True for a cue the plan makes to loop. */
+export function soundCueIsLoop(cue: string): boolean { return Object.hasOwn(soundEnds.ends, cue); }
+/** The lines that end one loop. Throws when the cue is no loop of the plan's sound list. */
+export function soundEndLines(cue: string): SoundTriggerLine[] {
+  const lines = soundEnds.ends[cue];
+  if (!lines) throw new Error('the sound ends hold no loop ' + cue);
+  return lines;
+}
+
 // The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
 export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
 export interface PlanTableFile { file: string; tables: PlanFileTable[] }
@@ -567,6 +597,7 @@ const PARTS = [
   ['// The tables of their own: the statuses', 'tables'],
   ['// The attack cards under one shape:', 'attack-cards'],
   ['// What fires each sound cue:', 'sound-triggers'],
+  ['// What ends each loop of the sound list:', 'sound-ends'],
   ['// The tables of the plan\'s files as the plan\'s own cells', 'plan-tables'],
   ['/** The hash of the whole data set.', 'manifest'],
 ];

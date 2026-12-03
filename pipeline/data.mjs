@@ -70,6 +70,7 @@ console.log(`catalogue: ${c.catalogue.groups} tables by ID, ${c.catalogue.items}
 console.log(`tables of their own: ${c.ownTables.tables} (${c.ownTables.rows} rows, ${c.ownTables.joinedRows} rows of a second table joined, ${c.ownTables.stages} stages, ${c.ownTables.textKeys} text keys held): ${Object.entries(c.ownTables.byTable).map(([n, k]) => `${n} ${k}`).join(', ')}; rows held against their plan lines: ${v.tableRows}`);
 console.log(`attack cards: ${c.attackCards.cards} (behaviours ${c.attackCards.behaviours}, elites ${c.attackCards.elites}, lords ${c.attackCards.lords}, kit ${c.attackCards.kit}): ${c.attackCards.withMark} name a danger mark on the ground, ${c.attackCards.withoutMark} name none; boss and giant cards: ${c.attackCards.bossCards} with ${c.attackCards.bossAttacks} attacks`);
 console.log(`sound triggers: ${c.soundTriggers.cues} cues (${c.soundTriggers.music} of them the music lines) with ${c.soundTriggers.lines} lines of trigger and key; ${c.soundTriggers.loose} cues keyed by their own words; the plan's map: ${c.soundTriggers.mapRows} rows, ${c.soundTriggers.mapMemberRows} member rows, ${c.soundTriggers.mapRowsWithoutCue} with no cue, ${c.soundTriggers.unresolved} members that name no id`);
+console.log(`sound ends: ${c.soundEnds.loops} loops with ${c.soundEnds.lines} lines of trigger and key that end them; ${c.soundEnds.byHand} rows of pipeline/sound-ends.where.tsv answer a start`);
 {
   const g = c.groundMarks, at = path.join(root, built.groundMarks.path);
   console.log(`ground marks (${built.groundMarks.path}): ${built.groundMarks.rows} cards, one line a card: ${g.all.withMark} with a ground mark, ${g.all.withoutMark} without ` +
@@ -79,6 +80,7 @@ console.log(`sound triggers: ${c.soundTriggers.cues} cues (${c.soundTriggers.mus
   else if (!opt('--out') && (!fs.existsSync(at) || fs.readFileSync(at, 'utf8') !== built.groundMarks.text)) groundMarksDiffer = true;
 }
 console.log(`elite numbers: ${c.eliteNumbers.numbers} on ${c.eliteNumbers.cards} cards in the view of the named elites' attacks, views.eliteAttacks (${c.eliteNumbers.byName} by a named measure, ${c.eliteNumbers.byPlace} by place, ${c.eliteNumbers.byWords} by the plan's words)`);
+console.log(`behaviour numbers: ${c.behaviourNumbers.numbers} on ${c.behaviourNumbers.cards} cards in the view of the behaviours' attacks, views.behaviourAttacks (${c.behaviourNumbers.byName} by a named measure, ${c.behaviourNumbers.byPlace} by place, ${c.behaviourNumbers.byWords + (c.behaviourNumbers.byPattern ?? 0)} by the plan's words, ${c.behaviourNumbers.byCard ?? 0} as another card's)`);
 console.log(`data set sha256: ${built.manifest.dataSetHash}`);
 for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);
 

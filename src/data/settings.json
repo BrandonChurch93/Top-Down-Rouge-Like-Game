@@ -763,6 +763,13 @@
     "unitInValue": "MB",
     "value": 200
   },
+  "burrower_soil_travel_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.20 s",
+    "unitInValue": "s",
+    "value": 1.2
+  },
   "camera_catchup_rate": {
     "kind": "number",
     "parsed": true,
@@ -922,11 +929,31 @@
     "unitInValue": "s",
     "value": 2
   },
+  "chariot.glint_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "One",
+    "value": 1
+  },
   "chariot.lid_slam.coins": {
     "kind": "number",
     "parsed": true,
     "raw": "5",
     "value": 5
+  },
+  "chariot.rail_inner_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.0 L",
+    "unitInValue": "L",
+    "value": 3
+  },
+  "chariot.rail_outer_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "6.5 L",
+    "unitInValue": "L",
+    "value": 6.5
   },
   "chariot.spill.coins": {
     "kind": "number",
@@ -1399,11 +1426,45 @@
       1.3
     ]
   },
+  "ember_wyrm.shard_length_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L",
+    "unitInValue": "L",
+    "value": 4
+  },
+  "ember_wyrm.shard_tell_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 s",
+    "unitInValue": "s",
+    "value": 0.9
+  },
+  "ember_wyrm.shard_width_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.22 L",
+    "unitInValue": "L",
+    "value": 0.22
+  },
+  "ember_wyrm.slab_break_hits": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3",
+    "value": 3
+  },
   "ember_wyrm.slab_vent_open_s": {
     "kind": "number",
     "parsed": true,
     "raw": "2.0",
     "value": 2
+  },
+  "ember_wyrm.slab_vent_range_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "4.0 L",
+    "unitInValue": "L",
+    "value": 4
   },
   "enemy_boss_body_radius_L": {
     "kind": "number",
@@ -2160,6 +2221,13 @@
     "unit": "enum",
     "value": "on"
   },
+  "flier_orbit_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3.00 L",
+    "unitInValue": "L",
+    "value": 3
+  },
   "flow_end_per_min": {
     "kind": "number",
     "parsed": true,
@@ -2618,6 +2686,13 @@
     "unitInValue": "s",
     "value": 5
   },
+  "hierarch.align_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 s",
+    "unitInValue": "s",
+    "value": 1
+  },
   "hierarch.broken_open_s": {
     "kind": "number",
     "parsed": true,
@@ -2632,12 +2707,26 @@
     "unitInValue": "L",
     "value": 1.5
   },
+  "hierarch.post_clear_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2 L",
+    "unitInValue": "L",
+    "value": 2
+  },
   "hierarch.post_offset_L": {
     "kind": "number",
     "parsed": true,
     "raw": "0.75 L",
     "unitInValue": "L",
     "value": 0.75
+  },
+  "hierarch.reform_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.6 s",
+    "unitInValue": "s",
+    "value": 0.6
   },
   "hierarch.square_L": {
     "kind": "number",
@@ -2678,6 +2767,13 @@
     "raw": "2.0 s",
     "unitInValue": "s",
     "value": 2
+  },
+  "horsethief.shadow_head_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.0 L",
+    "unitInValue": "L",
+    "value": 1
   },
   "horsethief.shadow_length_L": {
     "kind": "number",
@@ -3383,6 +3479,12 @@
     "raw": "3.0",
     "value": 3
   },
+  "marshal.isolate_min_guards": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "two",
+    "value": 2
+  },
   "marshal.isolate_open_s": {
     "kind": "number",
     "parsed": true,
@@ -3401,6 +3503,13 @@
     "parsed": true,
     "raw": "3.0",
     "value": 3
+  },
+  "marshal.rift_radius_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.9 L",
+    "unitInValue": "L",
+    "value": 0.9
   },
   "marshal.rift_tell_s": {
     "kind": "number",
@@ -5472,6 +5581,13 @@
     "raw": "6",
     "value": 6
   },
+  "summoner_retreat_inside_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.40 L",
+    "unitInValue": "L",
+    "value": 2.4
+  },
   "sunarcher.flank_range_L": {
     "kind": "number",
     "parsed": true,
@@ -5570,11 +5686,24 @@
     "unitInValue": "s",
     "value": 1.8
   },
+  "tithe_rider.greed_coins": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "three",
+    "value": 3
+  },
   "tithe_rider.greed_stagger_s": {
     "kind": "number",
     "parsed": true,
     "raw": "1.5",
     "value": 1.5
+  },
+  "tithe_rider.greed_window_s": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "2.0 s",
+    "unitInValue": "s",
+    "value": 2
   },
   "tithe_rider.r1_patch_life_s": {
     "kind": "number",

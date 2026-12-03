@@ -1560,6 +1560,18 @@
     },
     "words": "The total size is tracked and stays under 200 MB"
   },
+  "burrower_soil_travel_s": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 462,
+    "nameIsAPick": "The name is the plan's own, in code marks in the Burrower's opening words (game-plan/ENEMIES-behaviours.md l.462); the value is the most the travel under the soil may take; it stands in no setting table, so this row reads it (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 25
+    },
+    "words": "`burrower_soil_travel_s` is at most 1.20 s"
+  },
   "camera_catchup_rate": {
     "columns": {
       "Differs by shape?": "No",
@@ -1943,11 +1955,48 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "chariot.glint_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives how long before a junction the glint runs no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 20
+    },
+    "words": "One second before each junction, a single small glint"
+  },
   "chariot.lid_slam.coins": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
     "line": 203,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "chariot.rail_inner_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives the radius of the inner rail no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 19
+    },
+    "words": "an inner circle of radius 3.0 L"
+  },
+  "chariot.rail_outer_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 198,
+    "nameIsAPick": "PICK: the plan gives the radius of the outer rail no name (game-plan/boss-cards/, the card's line, l.198); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 18
+    },
+    "words": "an outer circle of radius 6.5 L"
   },
   "chariot.spill.coins": {
     "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
@@ -2960,6 +3009,54 @@
     "source": "table",
     "tableLine": 922
   },
+  "ember_wyrm.shard_length_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the length of a shard line no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 9
+    },
+    "words": "glowing slag shards (4.0 L length"
+  },
+  "ember_wyrm.shard_tell_s": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the tell of the slab's four shard lines no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 8
+    },
+    "words": "projects four cardinal 0.9 s Bolt lines of glowing slag shards"
+  },
+  "ember_wyrm.shard_width_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 106,
+    "nameIsAPick": "PICK: the plan gives the width of a shard line no name (game-plan/boss-cards/, the card's line, l.106); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 10
+    },
+    "words": " L length, 0.22 L width, Graze)"
+  },
+  "ember_wyrm.slab_break_hits": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 107,
+    "nameIsAPick": "PICK: the plan gives the hits that break the cracked slab no name (game-plan/boss-cards/, the card's line, l.107); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 11
+    },
+    "words": "The cracked slab breaks after 3 hits from the rider's weapons"
+  },
   "ember_wyrm.slab_vent_open_s": {
     "also": [
       {
@@ -2973,6 +3070,18 @@
     "line": 107,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "ember_wyrm.slab_vent_range_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 107,
+    "nameIsAPick": "PICK: the plan gives how near the Wyrm must hover for the slab to vent no name (game-plan/boss-cards/, the card's line, l.107); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 12
+    },
+    "words": "while the Wyrm is hovering within 4.0 L"
   },
   "enemy_boss_body_radius_L": {
     "columns": {
@@ -4997,6 +5106,18 @@
     "source": "table",
     "tableLine": 441
   },
+  "flier_orbit_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 436,
+    "nameIsAPick": "The name is the plan's own, in code marks in the Flier's opening words (game-plan/ENEMIES-behaviours.md l.436); it stands in no setting table and in no sentence the settings reader takes, so this row reads it (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 24
+    },
+    "words": "at a ground-shadow distance of `flier_orbit_L` 3.00 L"
+  },
   "flow_end_per_min": {
     "also": [
       {
@@ -6041,6 +6162,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hierarch.align_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives the time the astrolabe's rings take to align no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 21
+    },
+    "words": "swing into one line over 1.0 s with a rising chime"
+  },
   "hierarch.broken_open_s": {
     "also": [
       {
@@ -6069,6 +6202,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "hierarch.post_clear_L": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives how near the knight a post must be for its guard to wait no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 23
+    },
+    "words": "a guard whose post lies within 2 L of the knight waits where it is"
+  },
   "hierarch.post_offset_L": {
     "also": [
       {
@@ -6082,6 +6227,18 @@
     "line": 594,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "hierarch.reform_s": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 170,
+    "nameIsAPick": "PICK: the plan gives the time the square takes to form again no name (game-plan/boss-cards/, the card's line, l.170); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 22
+    },
+    "words": "and the square re-forms in 0.6 s"
   },
   "hierarch.square_L": {
     "also": [
@@ -6156,6 +6313,18 @@
     "line": 194,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "horsethief.shadow_head_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 193,
+    "nameIsAPick": "PICK: the plan gives the length of the shadow's head no name (game-plan/boss-cards/, the card's line, l.193); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 17
+    },
+    "words": "its head, the last 1.0 L, is the shadow of the Hob's own head and ears"
   },
   "horsethief.shadow_length_L": {
     "also": [
@@ -7564,6 +7733,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "marshal.isolate_min_guards": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 133,
+    "nameIsAPick": "PICK: the plan gives the least number of living guards for the Marshal to stand alone no name (game-plan/boss-cards/, the card's line, l.133); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 14
+    },
+    "words": "When at least two living guards are on the field"
+  },
   "marshal.isolate_open_s": {
     "also": [
       {
@@ -7597,6 +7779,18 @@
     "line": 132,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "marshal.rift_radius_L": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 132,
+    "nameIsAPick": "PICK: the plan gives the radius of a rift's danger ring no name (game-plan/boss-cards/, the card's line, l.132); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 13
+    },
+    "words": ", 0.9 L radius) and burns as a live striped ember rift"
   },
   "marshal.rift_tell_s": {
     "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
@@ -11090,6 +11284,18 @@
     "source": "table",
     "tableLine": 922
   },
+  "summoner_retreat_inside_L": {
+    "file": "game-plan/ENEMIES-behaviours.md",
+    "line": 362,
+    "nameIsAPick": "PICK: the plan gives the distance inside which the Summoner walks away no name (game-plan/ENEMIES-behaviours.md l.362, beside `RitualBand`); the name says the role, the act and the plan's word inside (asked by the behaviours owner, agent/enemies)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 26
+    },
+    "words": "retreat at Walk inside 2.40 L; targetable throughout"
+  },
   "sunarcher.flank_range_L": {
     "also": [
       {
@@ -11300,6 +11506,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "tithe_rider.greed_coins": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 159,
+    "nameIsAPick": "PICK: the plan gives the coins swept up that turn the Tithe-Rider no name (game-plan/boss-cards/, the card's line, l.159); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 15
+    },
+    "words": "sweeps up at least three freshly cooled coins"
+  },
   "tithe_rider.greed_stagger_s": {
     "also": [
       {
@@ -11313,6 +11532,18 @@
     "line": 159,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "tithe_rider.greed_window_s": {
+    "file": "game-plan/boss-cards/LA6-ashen-citadel.md",
+    "line": 159,
+    "nameIsAPick": "PICK: the plan gives the time after hardening in which the coins count no name (game-plan/boss-cards/, the card's line, l.159); the name is the one the signatures of lands six to eight read (the pick of their owner, agent/signs-b)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 16
+    },
+    "words": "from the same trail within 2.0 s of them hardening"
   },
   "tithe_rider.r1_patch_life_s": {
     "also": [

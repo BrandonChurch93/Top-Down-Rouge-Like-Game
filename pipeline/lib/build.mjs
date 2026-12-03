@@ -22,6 +22,7 @@ import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
 import { readAttackCards } from './attackcards.mjs';
 import { readSoundTriggers } from './soundtriggers.mjs';
+import { readSoundEnds } from './soundends.mjs';
 import { readWindowPromise } from './windowpromise.mjs';
 import { makeGroundMarks } from './groundmarks.mjs';
 import { readEliteNumbers } from './elitenumbers.mjs';
@@ -276,12 +277,30 @@ export function buildData(root, opt = {}) {
     views.provenance.eliteAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts, cards: r.provenance };
     return r;
   })();
+  // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
+  // The view of the enemy attacks stands as it was: the enemies' machine of main takes every card of it as one
+  // of its six (the behaviours owner's word of Dec 3, 2026, 1:59 AM MT).
+  const behaviourNumbersWhere = 'pipeline/behaviour-numbers.where.tsv';
+  const behaviourNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'behaviours').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-behaviours.md`,
+      (heading) => { if (!classes.has(heading)) throw new BuildError(`${behaviourNumbersWhere}: the attack cards hold no behaviour card "${heading}"`); return classes.get(heading); },
+      { path: behaviourNumbersWhere, text: fs.readFileSync(path.join(root, behaviourNumbersWhere), 'utf8') });
+    views.values.behaviourAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.behaviourAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: behaviourNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, the plan\'s words before the number, the plan\'s words as a pattern, or the number another card holds)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
 
   // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
   // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
   const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
   const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values },
     { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
+  // What ends each loop: the sound owner's rules over the starts, with pipeline/sound-ends.where.tsv.
+  const soundEndsWhere = 'pipeline/sound-ends.where.tsv', soundPlan = `${planDir}/SOUND.md`;
+  const soundEnds = readSoundEnds({ rows: cues.rows, order: cues.order, prov: cues.provenance, musicOrder: music.order }, soundTriggers.value,
+    { path: soundPlan, text: readSource(soundPlan) }, { path: soundEndsWhere, text: fs.readFileSync(path.join(root, soundEndsWhere), 'utf8') });
 
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
@@ -352,6 +371,8 @@ export function buildData(root, opt = {}) {
   put('provenance/attack-cards.json', attackCards.provenance);
   put('sound-triggers.json', soundTriggers.value);
   put('provenance/sound-triggers.json', soundTriggers.provenance);
+  put('sound-ends.json', soundEnds.value);
+  put('provenance/sound-ends.json', soundEnds.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -378,6 +399,7 @@ export function buildData(root, opt = {}) {
     ownTables: ownTables.counts,
     attackCards: attackCards.counts,
     soundTriggers: soundTriggers.counts,
+    soundEnds: soundEnds.counts,
     settingsByFile: bySource,
     settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
     settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
@@ -443,5 +465,6 @@ export function buildData(root, opt = {}) {
   const groundMarks = makeGroundMarks(attackCards.value, attackCards.provenance, ['kit']);
   counts.groundMarks = groundMarks.counts;
   counts.eliteNumbers = eliteNumbers.counts;
+  counts.behaviourNumbers = behaviourNumbers.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
