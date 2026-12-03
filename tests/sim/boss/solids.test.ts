@@ -503,8 +503,12 @@ describe("a solid stops the boss's walk as it stops a ground body's (BALANCE-fee
     return f;
   }
 
-  // The walk is slid along a solid's edge and has no feelers (BALANCE-feel.md l.331 gives them to the ground
-  // enemies): a round edge is walked round. The flat side of a Long solid that lies across the way is not.
+  // The walk has a ground body's feelers (BALANCE-feel.md l.331; ENEMIES-behaviours.md l.25; J STEER, the
+  // lead's order of Dec 3, 2026, 1:15 AM MT): a solid felt in the way is walked round on its nearer free
+  // side, the side kept until the way to the knight opens. Before J STEER the walk only slid along an edge,
+  // and the flat side of a Long solid across its way stopped it: these tests then asked that it met the
+  // solid, and of the Long solid across the way and of the corner no more than that it never stood in it.
+  // They ask more now: it feels the solid, is never in it, and comes to the knight.
   it('the giant walks round a solid that stands in its way, never into it, and comes to the knight: the two round solids, and the Long solid end on', () => {
     for (const make of [(f: BossFixture, c: Vec) => small(f, c), (f: BossFixture, c: Vec) => medium(f, c), (_f: BossFixture, c: Vec) => long(c, 0)]) {
       const f = resting();
@@ -518,55 +522,84 @@ describe("a solid stops the boss's walk as it stops a ground body's (BALANCE-fee
       // A little off its line, so that one side is the nearer way round.
       stand(f, make(f, at(ring, Math.PI / 2, f.data.number('rider_body_radius_L'))));
       expect(clearOf(f, from, b.radius)).toBeGreaterThan(0);
-      let met = false;
+      let felt = false;
       walkOn(f, acrossTicks(f), () => {
-        const gap = clearOf(f, b.pos, b.radius);
-        expect(gap).toBeGreaterThan(-NEAR);
-        if (gap < NEAR) met = true;
+        expect(clearOf(f, b.pos, b.radius)).toBeGreaterThan(-NEAR);
+        if (own(f).round !== 0) {
+          felt = true;
+          // The nearer free side: the solid's middle lies above its line, so it passes below.
+          expect(b.pos.y).toBeLessThanOrEqual(from.y + NEAR);
+        }
       });
-      expect(met).toBe(true);
+      expect(felt).toBe(true);
+      expect(own(f).round).toBe(0);
       expect(away(b.pos, riderAt)).toBeCloseTo(b.radius + f.data.number('rider_body_radius_L'));
     }
   });
 
-  it('a Long solid that lies across its way stops it: never in the solid, on any tick', () => {
+  it('a Long solid that lies across its way is walked round by its nearer end: never in the solid, on any tick, and it comes to the knight', () => {
     for (const angle of [Math.PI / 2, Math.PI / 4]) {
       const f = resting();
       const ring = ringOf(f);
       const b = bossBody(f);
       const from = at(ring, Math.PI, ring.r / 2);
+      const riderAt = at(ring, 0, ring.r / 2);
       b.pos = { ...from };
       b.prev = { ...from };
-      rideTo(f, at(ring, 0, ring.r / 2));
+      rideTo(f, riderAt);
       stand(f, long(at(ring, Math.PI / 2, f.data.number('rider_body_radius_L')), angle));
-      let met = false;
+      let felt = false;
       walkOn(f, acrossTicks(f), () => {
-        const gap = clearOf(f, b.pos, b.radius);
-        expect(gap).toBeGreaterThan(-NEAR);
-        if (gap < NEAR) met = true;
+        expect(clearOf(f, b.pos, b.radius)).toBeGreaterThan(-NEAR);
+        if (own(f).round !== 0) felt = true;
       });
-      expect(met).toBe(true);
+      expect(felt).toBe(true);
+      expect(away(b.pos, riderAt)).toBeCloseTo(b.radius + f.data.number('rider_body_radius_L'));
     }
   });
 
-  it('in the corner of a solid and the ring wall it stays in the ring and out of the solid on every tick', () => {
+  it('a slot between a solid and the ring wall, narrower than its body: it stays in the ring and out of the solid on every tick, walks round the solid by the side away from the wall, and comes to the knight beyond', () => {
     const f = resting();
     const ring = ringOf(f);
     const b = bossBody(f);
     // A slot between the wall and a solid, narrower than the giant; the knight beyond it along the wall.
     stand(f, medium(f, at(ring, 0, ring.r - b.radius - f.data.number('prop_medium_radius_L'))));
     const from = at(ring, -Math.PI / 4, ring.r - b.radius);
+    const riderAt = at(ring, Math.PI / 4, ring.r - f.data.number('rider_body_radius_L'));
     b.pos = { ...from };
     b.prev = { ...from };
-    rideTo(f, at(ring, Math.PI / 4, ring.r - f.data.number('rider_body_radius_L')));
-    let met = false;
+    rideTo(f, riderAt);
+    let felt = false;
     walkOn(f, acrossTicks(f), () => {
-      const gap = clearOf(f, b.pos, b.radius);
-      expect(gap).toBeGreaterThan(-NEAR);
+      expect(clearOf(f, b.pos, b.radius)).toBeGreaterThan(-NEAR);
       expect(away(b.pos, ring)).toBeLessThanOrEqual(ring.r - b.radius + NEAR);
-      if (gap < NEAR) met = true;
+      if (own(f).round !== 0) felt = true;
     });
-    expect(met).toBe(true);
+    expect(felt).toBe(true);
+    expect(away(b.pos, riderAt)).toBeCloseTo(b.radius + f.data.number('rider_body_radius_L'));
+  });
+
+  it('the kept side shut by the ring wall: with the solid\'s middle on the wall\'s side of a slot too narrow for it, it turns to the solid\'s other side, once, and comes to the knight', () => {
+    const f = resting();
+    const ring = ringOf(f);
+    const b = bossBody(f);
+    // The solid stands off the wall by less than the giant's width, its middle on the inner side of the
+    // giant's line: the nearer free side is the slot at the wall, and the slot is shut.
+    const prop = f.data.number('prop_medium_radius_L');
+    stand(f, medium(f, at(ring, 0, ring.r - prop - b.radius)));
+    const from = at(ring, -Math.PI / 8, ring.r - b.radius);
+    const riderAt = at(ring, Math.PI / 8, ring.r - f.data.number('rider_body_radius_L'));
+    b.pos = { ...from };
+    b.prev = { ...from };
+    rideTo(f, riderAt);
+    let turned = false;
+    walkOn(f, acrossTicks(f), () => {
+      expect(clearOf(f, b.pos, b.radius)).toBeGreaterThan(-NEAR);
+      expect(away(b.pos, ring)).toBeLessThanOrEqual(ring.r - b.radius + NEAR);
+      if (own(f).roundTurned) turned = true;
+    });
+    expect(turned).toBe(true);
+    expect(away(b.pos, riderAt)).toBeCloseTo(b.radius + f.data.number('rider_body_radius_L'));
   });
 
   it('with no solid on the list the walk is the walk of the open ring, to the bit', () => {

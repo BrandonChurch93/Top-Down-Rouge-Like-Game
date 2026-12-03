@@ -54,6 +54,9 @@ export interface Kit {
   reviveRestS: number;
   /** Walk, in L a second, and the leading edge of a travelling body. */
   walkLs: number;
+  /** A ground body's feelers (BALANCE-feel.md l.331): how far ahead they run, in L, and how many they are. */
+  feelerAheadL: number;
+  feelerRays: number;
   leadingEdgeL: number;
   /** The way-out check (LR29): the rider's plain riding speed, the margin off the tell, the widths. */
   rideLs: number;
@@ -126,6 +129,8 @@ export function kitOf(data: SimData, land: number): Kit {
     firstLoopExtraTellS: n('boss_first_loop_extra_tell_s'),
     reviveRestS: n('revive_boss_rest_s'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
+    feelerAheadL: proseNumber('ground_enemy_feeler_ahead_L'),
+    feelerRays: proseNumber('ground_enemy_feeler_rays'),
     leadingEdgeL: n('boss_leading_edge_L'),
     rideLs: n('knight_ride_speed_L_s'),
     reachMarginS: n('boss_reach_margin_s'),

@@ -123,6 +123,28 @@ function lock(f: Fixture, slidX = 0, slidY = 0): void {
   fight.ring!.locked = true;
   fight.stage = 'fight';
 }
+/**
+ * The length the ring's shown spot glides in a tick at the most (addendum 007 rule 6; the lead's pick of
+ * Dec 3, 2026, 1:30 AM MT, as the boss module has it): the knight's riding speed times (the ring's radius
+ * less the keep-inside) over the keep-inside, a tick's share of it.
+ */
+const KEEP = settingNumber('boss_arena_slide_keep_inside_L');
+const GLIDE = ((settingNumber('knight_ride_speed_L_s') * (RING_R - KEEP)) / KEEP) * stepSeconds();
+/**
+ * The lock of a ring that stands off the spot it was shown at (the knight's place), and the boss's part
+ * of each tick after it: the shown spot's offset from the locked centre, for the camera's next tick, moved
+ * toward none by the glide's length (the boss builder's mail of Dec 3, 2026, 1:58 AM MT).
+ */
+function lockOff(f: Fixture, offX: number, offY: number): void {
+  lock(f, offX, offY);
+  f.state.boss!.own.ringShownOff = { x: -offX, y: -offY };
+  glide(f);
+}
+function glide(f: Fixture): void {
+  const off = f.state.boss!.own.ringShownOff as unknown as { x: number; y: number };
+  const gap = Math.sqrt(off.x * off.x + off.y * off.y);
+  f.state.boss!.own.ringShownOff = gap <= GLIDE ? { x: 0, y: 0 } : { x: off.x - (off.x / gap) * GLIDE, y: off.y - (off.y / gap) * GLIDE };
+}
 /** The HUD-clear rectangle of the rectangle shown: its sides, left, right, top (under the strip) and bottom. */
 function clear(f: Fixture): { left: number; right: number; top: number; bottom: number } {
   const v = f.state.view;
@@ -273,19 +295,33 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
           expect(seen).toBe(EASE - 1);
         });
 
-        it('a ring that slid at its lock is closed on by the catch-up rule: no jump, and then the ring is whole in view', () => {
+        it('a ring that locks off the spot it was shown at is closed on by the boss\'s glide, with no slip of the camera\'s: the rectangle stands on the shown spot on every tick, moves by the glide\'s length at the most, is on the locked centre after the gap\'s ticks at that length, and then the ring is whole in view', () => {
           const f = fixture(w);
           toFight(f);
-          // Undo the plain lock and slide the ring by its keep-inside distance, as a wall of a map would.
-          const slid = settingNumber('boss_arena_slide_keep_inside_L');
-          lock(f, slid, -slid);
-          const before = { x: f.state.view.x, y: f.state.view.y };
-          tick(f);
-          const share = 1 - Math.exp(-settingNumber('camera_catchup_rate') * stepSeconds());
-          const moved = Math.sqrt((f.state.view.x - before.x) * (f.state.view.x - before.x) + (f.state.view.y - before.y) * (f.state.view.y - before.y));
-          expect(moved).toBeCloseTo(share * Math.sqrt(slid * slid + slid * slid), 9);
-          tick(f, WARNING * (1 + 1 + 1));
-          expect(slack(f)).toBeGreaterThanOrEqual(-1 / (PER_CENT * PER_CENT * PER_CENT));
+          // Undo the plain lock: the ring locks its keep-inside distance off him each way, as at a prop.
+          const gap = Math.sqrt(KEEP * KEEP + KEEP * KEEP);
+          lockOff(f, KEEP, -KEEP);
+          const ring = f.state.boss!.ring!;
+          const closes = Math.ceil(gap / GLIDE);
+          for (let i = 1; i <= closes + EASE; i++) {
+            const before = { x: f.state.view.x, y: f.state.view.y };
+            const off = f.state.boss!.own.ringShownOff as unknown as { x: number; y: number };
+            tick(f);
+            const c = clear(f);
+            // The shown spot is at the centre of the HUD-clear rectangle.
+            expect(Math.abs((c.left + c.right) / 2 - (ring.x + off.x))).toBeLessThanOrEqual(ROUNDING(f));
+            expect(Math.abs((c.top + c.bottom) / 2 - (ring.y + off.y))).toBeLessThanOrEqual(ROUNDING(f));
+            // No jump: at the lock the spot is where the rectangle stood, a glide's length on.
+            const moved = Math.sqrt((f.state.view.x - before.x) * (f.state.view.x - before.x) + (f.state.view.y - before.y) * (f.state.view.y - before.y));
+            expect(moved).toBeLessThanOrEqual(GLIDE + ROUNDING(f));
+            if (i < closes) expect(moved).toBeGreaterThan(GLIDE - ROUNDING(f));
+            if (i >= closes) {
+              expect(off).toEqual({ x: 0, y: 0 });
+              expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
+            }
+            if (i > closes) expect(moved).toBe(0);
+            glide(f);
+          }
         });
 
         it('the way back: when the middle boss is dead and its fight gone, the zoom eases to ZOOM_NONE and the centre to the knight, by no jump', () => {
@@ -499,18 +535,28 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
           }
         });
 
-        it('a ring that slid at its lock is stood on at the next step, whole in view, with no slide after it', () => {
+        it('a ring that locks off the spot it was shown at: the rectangle stands on the shown spot at every step as the boss glides it to the locked centre, and then on the ring, whole in view, and moves no more', () => {
           const f = still(w);
           toFight(f);
-          const slid = settingNumber('boss_arena_slide_keep_inside_L');
-          lock(f, slid, -slid);
-          tick(f);
+          const gap = Math.sqrt(KEEP * KEEP + KEEP * KEEP);
+          lockOff(f, KEEP, -KEEP);
           const ring = f.state.boss!.ring!;
+          const closes = Math.ceil(gap / GLIDE);
+          for (let i = 1; i <= closes; i++) {
+            const off = f.state.boss!.own.ringShownOff as unknown as { x: number; y: number };
+            tick(f);
+            expect(f.state.view.x).toBeCloseTo(ring.x + off.x, 9);
+            expect(f.state.view.y).toBeCloseTo(ring.y + off.y - f.state.view.base.hudTop * f.state.view.zoom / 2, 9);
+            glide(f);
+          }
           expect(f.state.view.x).toBeCloseTo(ring.x, 9);
           expect(f.state.view.y).toBeCloseTo(ring.y - f.state.view.base.hudTop * f.state.view.zoom / 2, 9);
           expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
           const stood = { x: f.state.view.x, y: f.state.view.y };
-          tick(f, EASE);
+          for (let i = 0; i < EASE; i++) {
+            tick(f);
+            glide(f);
+          }
           expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(stood);
         });
 
