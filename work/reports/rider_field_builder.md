@@ -2,6 +2,78 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 1:30 AM MT: T22 part 1, the shove's way round a body at a wall: built on a trial, waits for T21 LANDED
+
+The order (STATED: the lead, 1:03 AM MT, confirmed 1:09 AM MT beside addendum 007): in t22, behind one switch of my own, where the shove's taken-back part is stopped by a wall or a solid while a body stands over the knight, that part goes sideways round the body. Proof asked: the seven steers again, each clear within the ticks the plain shove takes on open ground, and with step 10 in.
+
+Where it is: NOT on this branch. It changes `src/sim/rider/index.ts` and two tests of t21, which the rules of Wave 0 bar until T21 LANDED. It is a patch kept outside the repo, `shove-round.patch` (4 files, 469 lines in, 11 out), made on the scratch merge `e2a247c` (the boss's `6424912` with my `191d7c17`, never pushed). It lands as my T22 rev after the merge of main.
+
+### A correction first: the seven steers of the entry below were at a thousandth of full tilt
+
+The table of the 1:03 AM entry below is wrong as a measure of play. The steer is on the grid of `STEER_GRID` (1000) and I gave it 1, so he rode at the floor of `steer_min_speed_ratio`. Mailed to the lead and the boss's builder at 1:08 AM MT. MEASURED again at full tilt, same pin (tick 1100, 0.52 L inside the Ogre), t21 code, ticks until clear:
+
+| Steer | Ticks |
+|---|---|
+| straight along the wall | 12 |
+| half along the wall, half toward the ring's middle | 14 |
+| half along the wall, half into the wall | 16 |
+| a tenth along the wall, the rest toward the middle | 22 |
+| straight at the ring's middle (through the Ogre) | 107 |
+| straight into the wall | not out in 200 |
+| none | not out in 200 |
+
+The same with `rider.takeHits` run each tick: same counts, no health lost (no landed Charge in that measure).
+
+### What the trial builds
+
+- `export const SHOVE_GOES_ROUND = true` in `src/sim/rider/index.ts`. Off, `move()` runs the t21 path to the letter (the shove, then the hold by wall and solids).
+- On: his own step is held by wall and solids first; then the shove; then the hold again. What that second hold takes back is the wall's push. For each body whose shove has a part against that push, that part is given back along the wall, away from the body, at the shove's own pace, in steps that end on the body's rim, each held by wall and solids, with the wall's line taken again after each step (a round wall turns under him). His velocity is not touched.
+- The side: the side his centre lies on from the body's line to the wall; dead in line, the side of his steer's part along the wall; with no steer, one fixed turn (left of the wall's push), the same in every replay.
+- His own way along the wall against that side is taken back in the same tick, so no steer holds him under the body.
+
+### MEASURED on the trial (1:26 to 1:29 AM MT)
+
+- `npx vitest run tests/sim/rider` with the switch on: 11 files, 248 passed, 0 failed. With the switch off (the one line flipped, then put back): 11 files, 248 passed, 0 failed. `npx tsc --noEmit -p .` clean both ways.
+- `npx vitest run tests/sim` with the switch on: 98 files, 1529 passed, 0 failed, 30 skipped. So the boss's tests, the pace test among them without the test's mend, pass with the switch on.
+- NOT RUN on the trial: whole `npm test` and `npm run build`. They are run on the real branch when the patch lands.
+
+The new test file `tests/sim/rider/shove-round.test.ts` (17 tests) asks, with the switch on: seven steers by four depths by five offsets off the line, each clear within the plain shove's longest way on open ground (from the body's centre: the reach at the soft pace), never through the wall, no step of a tick over his own full step and twice the shove's; with no steer no step over the shove's way along and against the wall together, his gap from the body never less, and he ends on the rim; the side; a contrary steer at every tilt; nothing added where the wall stops nothing; a hit's grace only waits; step 10 in, same ticks and same hash, no health lost; three solids of the real field (small, medium, long).
+
+Tick counts by steer and depth, from a scratch script of this stretch that I did not keep (so: measured then, not re-run for this entry; the tests above hold the bound of 20, not these single counts). Fixture: the ring's wall at his left, a body of `enemy_boss_body_radius_L`, reach 0.96 L.
+
+- Open ground, plain shove, no steer, by depth: 0.24 L, 5 ticks; 0.48, 10; 0.52, 11; 0.72, 15; 0.912, 19; 0.96 (the centre), 20.
+- At the wall, dead in line, depth 0.52 (the pace pin): along the wall 8; half along, half middle 11; half along, half wall 9; straight at the middle 12; into the wall 14; a tenth along 12; none 14.
+- At the wall, no steer, by depth: 0.019, 5; 0.24, 12; 0.48, 14; 0.72, 15; 0.912, 17; 0.96, 20.
+- Switch off, same fixture, dead in line: straight at the middle, into the wall and none are never out.
+
+### The proof as asked is met in one reading and not in the other
+
+Read to the letter (clear within the ticks the plain shove takes on open ground from the same depth), it is NOT met at shallow depths: 12 ticks against 5 at 0.24 L, 14 against 11 at 0.52 L. It is met against the open-ground count from the body's centre, 20 ticks, in every case run. The reason is geometry: sideways he must travel the chord, not the depth. The other reading (move along the wall until the gap has grown by the shove's step) meets the letter, but its first step is about 0.2 to 0.27 L in a tick, four to five times the shove's pace. I took the first and marked it PICK; it is my question to the lead in the T22 mail.
+
+### PICKs the trial adds (three, all in `src/sim/rider/index.ts`)
+
+1. The switch itself, on by the lead's order (ENEMIES-bosses.md l.128); to undo, false.
+2. The side, as above (the lead's pick, taken whole).
+3. The pace against the proof's count, as above.
+
+### Faults found while building
+
+1. In t21 the plain shove misses a body when his own step goes through the wall and the hold puts him back under the body, since the shove is measured before the hold. Cured under the switch by holding first. With the switch off it stands as in t21.
+2. A step capped at the rim's distance leaves him near the rim for ever. Cured: the pace, not the step, is fixed, and a step ends on the rim.
+3. The side pick alone leaves him held when he steers against the side. Cured by taking back his contrary way along the wall. The cost: more than a step off the line he is carried against his steer for those ticks; within his own step of the line his steer picks the side.
+4. NOT MEASURED, not in scope: `safety_after_hit_s` and `contact_damage_interval_s` are both 0.50, so a body that hurts on contact, standing over a knight who does not move, may keep him in grace, where no body shoves him.
+
+### The ring's shown spot (addendum 007 rule 6), asked of me at 1:25 AM MT
+
+The boss's builder will write `state.boss.own.ringShown`, the one spot the scene's ring and my camera aim at. Answered yes at 1:28 AM MT to him and at 1:29 AM MT to the mapper, with one need: `ringShownOff`, the spot's offset from the knight while it rides with him. STATED from the step order, not measured: my camera runs at the end of step 5 and he writes in step 6 or 14, so the absolute spot I read is the tick before's and the camera would trail the knight by a tick of his ride through the whole warning. The change is in `src/sim/rider/index.ts`, so it is in my T22 rev; my own slip of a ring that slid at its lock then goes.
+
+### NOT DONE
+
+- The patch is not landed (waits for T21 LANDED), so nothing of it is on this branch.
+- Whole `npm test` and `npm run build` with the patch.
+- The camera's read of the shown spot.
+- B1 after it: the rise as built, the nine tests un-skipped, the slow patch, barriers, walled maps, solids by land.
+
 ## Dec 3, 2026, 1:03 AM MT: RED 1 RULED by the lead, and a label of mine set right
 
 The lead, 1:02 AM MT (STATED, his mail to the boss's builder, copied to me): for t21 the boss's builder takes my patch for the test's rider and writes the hole down as a todo test; for T22 the boss's own body is left out of the way-out test for a knight whose circle overlaps it. My shove does not change, not for t21 and not after unless the manager says so.
