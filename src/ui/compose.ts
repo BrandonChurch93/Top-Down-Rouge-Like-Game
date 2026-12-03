@@ -6,10 +6,12 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import { STROKED_ICONS } from './icon-strokes';
 import type { LayoutElement, LayoutFile } from './layouts';
+import { linesTold } from './line-break';
+import { LINE_HEIGHT } from './own-words';
 import { sizeAt } from './text-size';
 import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
 import type { Piece } from './kit-register';
-import type { Pin, Rect, WindowLayout } from './window-rule';
+import type { Family, Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
 
@@ -37,11 +39,24 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
 
 /**
  * `flip` on a part: its picture mirrored in its own box, "h" left to right, "v" top to bottom (SCHEMA.md l.55);
- * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes.
+ * a `clip` cuts it after. `ink` on an icon's box: the colour of an icon drawn by strokes. `well` on a bar's
+ * fill (the file's `well: true`, SCHEMA.md l.544): its track's piece and the rect the track is drawn in, whole,
+ * for the painter that cuts the fill to the shape of the track's well; the fill's own `rect` is the well's box.
+ * `treatment` on a word: the NAME of the row of styles.json `treatments` the word is drawn in, its style's own or,
+ * where a state changes it, the dead label's (`states.<state>.label`); `color` stays that row's flat colour. The
+ * row's layers (an outline, a base, an edge) are the painter's to lay (G3's pick, its mail of Dec 3, 2026, 11:33
+ * AM MT by its heading). No field where the word's style names no row. `unit` on a word: the px of one unit of
+ * the layout where the word stands (what its `sizePx` was multiplied by), for a treatment's lengths that the
+ * styles give in the layout's px (a `shadow` of "0 1px 1px"; G3's ask of 11:57 AM MT). `tracking` on a word: the
+ * room between its letters in em of its size (styles.json `tracking_em`), where one is given. `told` on a word:
+ * its lines by the record's rules (src/ui/line-break.ts, G3's port of the record's breaker), as a list; the
+ * painter draws them joined and does not wrap. `text` stays the words as given, always, so that nothing that
+ * reads a word depends on whether the widths' table has come. Absent where the breaker gives none (the file sets
+ * the words on one line, they stand beside an icon, or the table has not come): the painter wraps as before.
  */
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside };
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[] };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -67,7 +82,11 @@ export interface Control {
 }
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
-export interface Scroll { name: string; rect: Rect; over: number; at: number }
+/**
+ * A list that scrolls: its window, how far its rows reach below it and how far it has been moved. `bar` is its
+ * scroll bar's track and `thumb` the thumb on it, where the list carries the bar (LEAD-RULINGS.md l.391, LR304).
+ */
+export interface Scroll { name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect }
 
 export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
 
@@ -88,6 +107,11 @@ export interface ComposeOptions {
    * fill lies in its track. The rect as given where the kit has no picture of the part or the picture has no well.
    */
   well?(piece: Piece, rect: Rect): Rect;
+  /**
+   * True for a control, by its id, whose press the app refuses as things stand (src/app/core.ts `shut`): it is
+   * drawn dead and takes no press, as one its binder turned off.
+   */
+  shut?(id: string): boolean;
 }
 
 const HEX = 16;
@@ -143,7 +167,7 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
   return bands;
 }
 const st = styles as unknown as {
-  styles: Record<string, { treatment: string; weight?: number }>;
+  styles: Record<string, { treatment: string; weight?: number; tracking_em?: number }>;
   treatments: Record<string, { color?: string; fill?: string }>;
   states: Record<string, { label?: string } | string>;
   hl_color: string;
@@ -219,12 +243,22 @@ function readFaces(items: Item[], plain: Set<Item>): void {
   }
 }
 
-function textPaint(style: string | undefined): { color: Paint; weight: number } {
+function textPaint(style: string | undefined): { color: Paint; weight: number; treatment: string | null; tracking: number | null } {
   const row = style !== undefined ? st.styles[style] : undefined;
   const t = row ? st.treatments[row.treatment] : undefined;
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
-  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0 };
+  return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null, tracking: row?.tracking_em ?? null };
 }
+
+/**
+ * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
+ * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
+ * given. This will not change."). Its one home is src/ui/own-words.ts (G3's, typed there for the fit, dk/measure.py
+ * l.1497; the lead's ruling of Dec 3, 2026, 12:29 PM MT: it stands typed until the data lays a row). It sets where
+ * a word at its room's top or foot stands and the space between two lines (G3's measure of Dec 3, 2026, 11:57 AM
+ * MT: at 1 a word at the top stood a tenth of its size high).
+ */
+export { LINE_HEIGHT };
 
 /** The states that take no press. */
 const OFF_STATES = ['disabled', 'dimmed'];
@@ -233,7 +267,7 @@ const OFF_STATES = ['disabled', 'dimmed'];
  * tip (game-plan/SCREENS-menus.md l.576, LR243) and a locked level of the Land view its lock line where START
  * stood (l.581). What the press does is its binder's to say (the lead's mail of Dec 3, 2026, 6:11 AM MT).
  */
-const DIM_STATES = [...OFF_STATES, 'locked'];
+export const DIM_STATES: readonly string[] = [...OFF_STATES, 'locked'];
 /** The state a control a binder turned off asks of the kit (the lead's mail of Dec 3, 2026, 8:46 AM MT, Q8). */
 export const DEAD_STATE = OFF_STATES[0]!;
 /**
@@ -255,10 +289,14 @@ export const DEAD_PLATE: Readonly<Record<string, string>> = Object.fromEntries([
  * the tool, whatever its style"). Null for a state with no label of its own.
  */
 export function deadInk(state: string | undefined): Paint | null {
+  const label = deadLabel(state);
+  return label !== null ? must(st.treatments[label]!.color!) : null;
+}
+/** The treatment of a dead label by its name (styles.json `states.<state>.label`), where it has a flat colour; else null. */
+export function deadLabel(state: string | undefined): string | null {
   const row = state !== undefined ? st.states[state] : undefined;
   const label = typeof row === 'object' ? row.label : undefined;
-  const css = label !== undefined ? st.treatments[label]?.color : undefined;
-  return css !== undefined ? must(css) : null;
+  return label !== undefined && st.treatments[label]?.color !== undefined ? label : null;
 }
 /**
  * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
@@ -312,6 +350,52 @@ export function controlId(el: LayoutElement, cards: number): string {
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
+/** The scroll bar's look and least thumb (styles.json `scrollbar`) and its width by family (rules.json shapes.<family>.scrollbar_w). */
+const BAR = styles.scrollbar;
+const barWidth = (family: Family): number => (rules.shapes as unknown as Record<string, { scrollbar_w: number; scale: number }>)[family]!.scrollbar_w;
+const barUnit = (family: Family): number => (rules.shapes as unknown as Record<string, { scrollbar_w: number; scale: number }>)[family]!.scale;
+/**
+ * The track and the thumb of a list's scroll bar, as the record's compose tool lays them (compose.py l.1438):
+ * `box` the list's window, `over` how far its rows reach below it, `at` how far it has been moved, `scale` the
+ * pixels of one layout unit there. Both are pills (their radius half the width). The thumb's gold is the first
+ * colour of the record's gradient, as every gradient of this composer is (the header of this file).
+ */
+function scrollBar(box: Rect, over: number, at: number, scale: number, family: Family, alpha: number): { items: Item[]; track: Rect; thumb: Rect } | null {
+  const trackPaint = parsePaint(BAR.track);
+  const thumbPaint = parsePaint(BAR.thumb);
+  if (trackPaint === null || thumbPaint === null || over <= 0) return null;
+  const width = barWidth(family) * scale;
+  const rows = box.height + over;
+  const length = Math.max(Math.min(box.height, BAR.min_thumb * barUnit(family) * scale), box.height * box.height / rows);
+  const track: Rect = { x: box.x + box.width - width, y: box.y, width, height: box.height };
+  const thumb: Rect = { x: track.x, y: box.y + (box.height - length) * (at / over), width, height: length };
+  const pill = (rect: Rect, fill: Paint): Item => ({ kind: 'rect', rect, fill, stroke: null, strokeW: 0, radius: width / 2, alpha });
+  return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
+}
+
+/** True where a point lies on a list's scroll bar (its track). */
+export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
+  sc.bar !== undefined && p.x >= sc.bar.x && p.y >= sc.bar.y && p.x < sc.bar.x + sc.bar.width && p.y < sc.bar.y + sc.bar.height;
+/**
+ * The bar itself dragged (LR304: "with a mouse the bar itself is dragged"): how far the list moves, in pixels,
+ * for a pointer that moved `dy` down the track: the thumb follows the pointer, so the list moves as much more as
+ * its rows are longer than the thumb's way. Nothing where the list has no bar or the thumb fills its track.
+ */
+export function barDrag(sc: Scroll, dy: number): number {
+  if (sc.bar === undefined || sc.thumb === undefined) return 0;
+  const way = sc.bar.height - sc.thumb.height;
+  return way > 0 ? dy * sc.over / way : 0;
+}
+/**
+ * Where the list stands when the thumb's middle is brought to `y` on the track, never past an end.
+ * PICK (LEAD-RULINGS.md l.391, LR304 says the bar is dragged and no more): a press on the track off the thumb
+ * brings the thumb under the pointer and the drag goes on from there; no paging by presses.
+ */
+export function barTo(sc: Scroll, y: number): number {
+  if (sc.bar === undefined || sc.thumb === undefined) return sc.at;
+  const way = sc.bar.height - sc.thumb.height;
+  return way > 0 ? Math.min(sc.over, Math.max(0, (y - sc.bar.y - sc.thumb.height / 2) / way * sc.over)) : sc.at;
+}
 /** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
 function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
   const top = y ? Math.max(r.y, box.y) : r.y;
@@ -398,6 +482,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
   let cards = 0;
+  /** The controls the app refuses (ComposeOptions.shut): each is drawn and taken as one its binder turned off. */
+  const shutEls = new Set<LayoutElement>();
+  const isOff = (el: LayoutElement): boolean => el.off === true || shutEls.has(el);
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
@@ -408,7 +495,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     return inner;
   };
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; grey: boolean; piece: Piece | null } = { ink: null, grey: false, piece: null }): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null, above: { ink: Paint | null; label: string | null; grey: boolean; piece: Piece | null } = { ink: null, label: null, grey: false, piece: null }): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -434,7 +521,12 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
     // What it holds stays dim (half: the STAND-IN of the state's grey, which no item carries yet), but the
     // words that are part of its label (`as_label`, SCHEMA.md l.59), which are drawn as the label is.
-    const state = el.off === true ? DEAD_STATE : el.state;
+    // A control the app refuses is dead as well. A stepper is pressed by its two arrows: dead where either is refused.
+    if (options.shut !== undefined && el.off !== true && el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
+      const id = controlId(el, cards);
+      if (el.role === 'stepper' ? STEPPER_ENDS.some((end) => options.shut!(`${id}:${end}`)) : options.shut(id)) shutEls.add(el);
+    }
+    const state = isOff(el) ? DEAD_STATE : el.state;
     const labelled = el.as_label === true && above.ink !== null;
     const a = alpha * (el.opacity ?? 1) / (above.grey && !labelled ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
@@ -450,7 +542,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const shape = el.shape === 'ellipse' ? 'ellipse' : el.shape === 'ring' ? 'ring' : 'rect';
       const off = state !== undefined && DIM_STATES.includes(state);
       const ink = off ? deadInk(state) : labelled ? above.ink : null;
-      const part = el.off === true && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
+      // The treatment that ink is the colour of, by its name: the dead label's own, or the one a dead control hands its label.
+      const inkOf = off ? deadLabel(state) : labelled ? above.label : null;
+      const part = isOff(el) && el.part !== undefined ? DEAD_PLATE[el.part] ?? el.part : el.part;
       // A plate painted dead is whole; any other part in a dead state is dim (the STAND-IN of the state's grey).
       // Where the kit has the part's picture the painter lays the state's own look on it (src/ui/paint.ts, THE
       // STATES OF THE STYLES; styles.json `states`), so the picture is told whole and is not dimmed twice.
@@ -477,7 +571,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       let beside: Beside | null = null;
@@ -519,6 +613,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const color = ink ?? paint.color;
         const wordAlpha = ink === null && off ? a / 2 : a;
         const mark = codeMark(words, room, sizeAt(el, file) * scale, color, wordAlpha);
+        // The record's own line ends (src/ui/line-break.ts, G3's port of the record's breaker; the lead's ruling of
+        // Dec 3, 2026, 12:14 PM MT): null where the file sets the words on one line or the widths' table has not
+        // come, and the painter wraps as before.
+        const told = mark !== null ? null : linesTold(el, file, words);
         if (mark !== null) items.push(...mark);
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
@@ -526,8 +624,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           // A word that names no place in its room stands in its middle, top to bottom (SCHEMA.md l.132, "defaults: center";
           // LR472 (1): "a title with fewer lines than its room is centred in the room").
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
-          lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
+          lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
+          ...(told !== null ? { told } : {}),
+          // The room between letters, in em of the word's size: the element's own, else its style's (styles.json
+          // `tracking_em`; the record writes it as letter-spacing, compose.py l.943). Named only where one is given.
+          ...((el.tracking_em ?? paint.tracking) !== null ? { tracking: (el.tracking_em ?? paint.tracking)! } : {}),
+          ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
       }
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
@@ -545,8 +648,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
     }
     const from = items.length;
     const foundFrom = found.length;
-    const dead = state !== undefined && DIM_STATES.includes(state) ? deadInk(state) : null;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, grey: el.off === true, piece: own });
+    const dim = state !== undefined && DIM_STATES.includes(state);
+    const dead = dim ? deadInk(state) : null;
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect, { ink: dead, label: dim ? deadLabel(state) : null, grey: isOff(el), piece: own });
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -560,9 +664,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const item = items[i]!;
           item.rect = { ...item.rect, y: item.rect.y - at };
           if (item.clip !== undefined) item.clip = { ...item.clip, y: item.clip.y - at };
+          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: { ...item.well.rect, y: item.well.rect.y - at } };
         }
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
-        scrolls.push({ name: el.name, rect, over, at });
+        // The one scroll bar of a list that scrolls (LEAD-RULINGS.md l.391, LR304: "a dark track and a gold thumb with
+        // no arrow caps"), by the record's rule (research/round7/compose/SCHEMA.md l.157; compose.py l.1438): at the
+        // box's right edge, inside it, the family's `scrollbar_w` wide; the track as high as the box; the thumb as
+        // long as the box is of the rows, never under `min_thumb`, and as far down as the list has been moved.
+        const bar = el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        if (bar !== null) items.push(...bar.items);
+        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }) });
         // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
         // in the window, its top at the window's top where it is taller than the window or lies above it.
         for (let i = foundFrom; i < found.length; i++) {
@@ -594,7 +705,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
   const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
   // Out of sight in a list that moves, a control waits and is live; cut by a box that never moves, it is none.
-  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && !isOff(f.el) && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
   const reached = found.map((f, i) => live[i]! && !f.cut);
   const hits = hitRects(lay, found.filter((_, i) => reached[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
