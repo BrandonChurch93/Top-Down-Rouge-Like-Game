@@ -29,6 +29,11 @@ interface Play {
   onDeath?: boolean;
   /** A card of the module's own code: the body that plays it, in the real module. */
   own?: { land: string; name: string };
+  /**
+   * A land rule's card (ENEMIES-behaviours.md l.505): it has no tell of a body's; the body plays the card
+   * of its own that the rule rides on, and what the rule lays on the ground is what is counted.
+   */
+  rides?: string;
 }
 
 /** The module's own cards lay nothing through the hands' bed. */
@@ -99,6 +104,7 @@ const PLAYS: readonly Play[] = [
   { heading: 'Crossing Pair, elite Pack Flanker', form: 'elite', lay: none, own: { land: 'LA1', name: 'Gargoyle Hound' } },
   { heading: 'Shield Shove, Heavy Shieldbearer', form: 'regular', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
   { heading: 'Braced Shove, elite Heavy Shieldbearer', form: 'elite', lay: none, own: { land: 'LA1', name: 'Ogre-Knight' } },
+  { heading: 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter', form: 'regular', lay: none, own: { land: 'LA2', name: 'Briar Thrall' }, rides: 'Hook' },
 ];
 
 /** The cards of the nine behaviours and the event that no hand plays yet. */
@@ -126,21 +132,22 @@ function playOwn(p: Play, own: { land: string; name: string }): Laid {
   const bed = makeBed();
   const attack = p.heading.split(',')[0]!.trim();
   const id = bodyId(bed.data, own.land, own.name);
-  const card = bodyDef(bed.data, id, p.form).cards.find((c) => c.name === attack);
-  if (!card) throw new Error(`The module reads no card "${attack}" for ${own.name} as ${p.form}`);
+  const card = bodyDef(bed.data, id, p.form).cards.find((c) => c.name === (p.rides ?? attack));
+  if (!card) throw new Error(`The module reads no card "${p.rides ?? attack}" for ${own.name} as ${p.form}`);
   // Where the card's "When" holds: the middle of its range, before the rider.
   const rider = bed.state.rider.pos;
   const e = bed.put(id, p.form, { x: rider.x + (card.minL + card.rangeL) / 2, y: rider.y });
-  const first = new Map<number, { phase: string; tick: number; liveAt: number; raw: number }>();
+  // A patch that hurts nothing (Hazard.effect: a slow) is no danger mark: it is counted with the neutral cues.
+  const first = new Map<number, { phase: string; tick: number; liveAt: number; raw: number; patch: boolean }>();
   const whole = bed.data.number('arrival_grace_s') + (card.pair ? 2 : 1) * (card.tellS + card.strikeS + card.recoveryS);
   bed.step(bed.ctx.ticks(whole) + 1, () => {
     for (const h of hazardsOf(bed, e)) {
-      if (h.attack === attack && !first.has(h.id)) first.set(h.id, { phase: h.phase, tick: bed.state.clock.tick, liveAt: h.liveAt, raw: h.raw ?? 0 });
+      if (h.attack === attack && !first.has(h.id)) first.set(h.id, { phase: h.phase, tick: bed.state.clock.tick, liveAt: h.liveAt, raw: h.raw ?? 0, patch: h.effect !== undefined });
     }
   });
   const seen = [...first.values()];
-  const marks = seen.filter((s) => s.phase === 'tell');
-  return { marks: marks.length, before: marks.every((s) => s.liveAt > s.tick), hits: seen.filter((s) => s.raw > 0).length, neutral: 0 };
+  const marks = seen.filter((s) => s.phase === 'tell' && !s.patch);
+  return { marks: marks.length, before: marks.every((s) => s.liveAt > s.tick), hits: seen.filter((s) => s.raw > 0).length, neutral: seen.filter((s) => s.patch).length };
 }
 
 /** Play a card once: the marks it lays in a tell, whether each stood a tick or more before it could hurt, and the hazards that could hurt. */

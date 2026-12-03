@@ -12,6 +12,7 @@ import { addHazard } from '../contract/index';
 import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
+import { noteSnagShot } from './landrule';
 import { classOf, classesOf, has, marked, num, tierNum } from './reads';
 import { radians } from './bodies';
 
@@ -190,6 +191,8 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
     });
     if (group < 0) {
       group = h.id;
+      // Briar Snags (l.539): a Thorn Archer's bolt leaves a snag where it ends; of a fan, the centre bolt.
+      noteSnagShot(ctx, e, h);
       // "Only the centre glob can reserve and make a puddle" (l.270): the reservation rides the first ray.
       const pool = state.hazards.find((p) => p.own['hand'] === RESERVE && p.ownerId === e.id && p.own['glob'] === -1 && p.phase !== 'spent');
       if (pool && h.shape.kind === 'capsule') {
