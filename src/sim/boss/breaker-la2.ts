@@ -149,6 +149,7 @@ export function crossedGraft(): BreakerSignature {
     name: 'Crossed Graft',
     key: CROSSED_GRAFT_KEY,
     seams: {
+      poses: { earned: 'graftSplit', beat: 'graft' },
       begin(_state, _ctx, fight) {
         laySignOwn(fight, CROSSED_GRAFT_KEY, none());
       },
