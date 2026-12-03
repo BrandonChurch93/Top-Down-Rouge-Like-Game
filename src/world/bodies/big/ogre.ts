@@ -1,0 +1,78 @@
+// The Siege-Breaker Ogre, the boss of 10:00 of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.18 to l.44;
+// the approved picture is EN4-1): its clips, timed by the rules' own kit of a Breaker's fight.
+import { settingNumber } from '../../../data/index';
+import { ticksOf } from '../../../sim/contract/ticks';
+import type { Clip } from '../clip';
+import { stepHz } from '../plan';
+import type { BigAttack, BigClips } from './big';
+import { even } from './big';
+import { cardAttack, need } from './cards';
+import type { BigBody } from './painter';
+import type { PartName } from './plan';
+import { bigTimes, bossMovePoseRate, bossShadowShare, codeMotionOfBig, kitOfLand, landOf, partKeys } from './plan';
+
+/** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
+export const OGRE_PART: PartName = 'body-la1-siege-breaker-ogre';
+
+/** The names the boss module gives a Breaker's three attacks and its two states of its own (src/sim/boss/index.ts). */
+const CHARGE = 'charge';
+const SMASH = 'smash';
+const QUAKE = 'quake';
+const WALL_STUN = 'wallStun';
+const WRONG_FOOT = 'wrongFoot';
+
+/**
+ * The Charge's strike: its length follows the lane, so the clip is the longest run (the card's length at its
+ * pace) and ends where the run ends; a shorter run begins further into it.
+ * PICK (the card, l.30: "2: travel pose, a charging run ...; impact pose, the leading club end at the lane's
+ * front 1 L as the damage starts"; no line times the two): the impact pose shows while the run covers its last
+ * leading edge (`boss_leading_edge_L` at the Charge's pace), the travel pose before it. To undo: `even(2, run)`.
+ */
+function chargeStrike(keys: number, lengthL: number, paceLs: number, edgeL: number): Clip {
+  const run = Math.max(1, ticksOf(lengthL / paceLs));
+  if (keys !== 2) return even(keys, run);
+  return { name: 'strike', starts: [0, Math.max(0, run - ticksOf(edgeL / paceLs))], ticks: run, loop: false };
+}
+
+/**
+ * The Wrong Foot's keys over the time the Ogre is open (the card, l.38: "1, a fast shuffle step ...; 2, a second
+ * step ...; 3, the boots cross and it lurches ...; 4, down on one knee ..., held and breathing as the opening
+ * pose; 5, it pushes up on the club (the opening ends)").
+ * PICK (the line orders the keys and times none): each key but the held one stands `boss_flinch_s`, the plan's
+ * one time of a body thrown off its feet, so three steps run faster than its walk and the knee is down for more
+ * than half of the opening; the fourth holds what is left; the fifth ends with the opening. To undo: name
+ * another time in `quick`.
+ */
+function wrongFoot(keys: number, openTicks: number, quick: number): Clip {
+  if (keys < 3 || quick * (keys - 1) >= openTicks) return even(keys, openTicks);
+  const starts = Array.from({ length: keys }, (_, k) => (k < keys - 1 ? quick * k : openTicks - quick));
+  return { name: 'hit', starts, ticks: openTicks, loop: false };
+}
+
+/** A Breaker's body of a part: the clips of its keys on the times of the kit of its land. */
+export function ogreBody(part: PartName = OGRE_PART): BigBody {
+  const keys = partKeys(part), id = keys.look;
+  const kit = kitOfLand(landOf(id)), times = bigTimes(landOf(id)), b = kit.breaker;
+  const n = (clip: string) => need(keys.clips, clip, part);
+  const charge: BigAttack = {
+    ...cardAttack(CHARGE, 'charge', b.charge, n, times),
+    strike: chargeStrike(n('charge-strike'), b.charge.lengthL, b.charge.paceLs, kit.leadingEdgeL),
+  };
+  const clips: BigClips = {
+    entry: even(n('entry'), n('entry') * times.entryKey),
+    move: even(n('move'), (n('move') * stepHz()) / bossMovePoseRate(), true),
+    rest: even(n('rest'), times.rest),
+    flinch: even(n('flinch'), times.flinch),
+    deathKeys: n('death'),
+    attacks: [charge, cardAttack(SMASH, 'smash', b.smash, n, times), cardAttack(QUAKE, 'quake', b.quake, n, times)],
+    own: {
+      // PICK (the card, l.39, orders the Wall Stun's four keys and times none): they split the stun evenly.
+      [WALL_STUN]: { prefix: 'wallstun', clip: even(n('wallstun'), ticksOf(b.wallStunS)) },
+      [WRONG_FOOT]: { prefix: 'wrongfoot', clip: wrongFoot(n('wrongfoot'), ticksOf(b.wrongFoot.openS), ticksOf(settingNumber('boss_flinch_s'))) },
+    },
+    times,
+    motion: codeMotionOfBig(),
+  };
+  n('open');
+  return { id, part, clips, radiusL: b.bodyR, shadowShare: bossShadowShare() };
+}

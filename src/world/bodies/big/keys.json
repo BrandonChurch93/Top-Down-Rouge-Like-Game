@@ -19,6 +19,30 @@
     "cry-recovery": 3,
     "death": 3
    }
+  },
+  "body-la1-siege-breaker-ogre": {
+   "pack": "la1",
+   "look": "enemy_la1_siege_breaker_ogre",
+   "form": "boss",
+   "clips": {
+    "move": 4,
+    "entry": 4,
+    "rest": 3,
+    "open": 1,
+    "flinch": 3,
+    "charge-tell": 4,
+    "charge-strike": 2,
+    "charge-recovery": 3,
+    "smash-tell": 3,
+    "smash-strike": 1,
+    "smash-recovery": 3,
+    "quake-tell": 3,
+    "quake-strike": 1,
+    "quake-recovery": 3,
+    "wrongfoot": 5,
+    "wallstun": 4,
+    "death": 3
+   }
   }
  }
 }

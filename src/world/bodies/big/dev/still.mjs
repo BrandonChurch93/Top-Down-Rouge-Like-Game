@@ -99,7 +99,6 @@ try {
     await page.waitForFunction(() => Boolean(window.bigDev), null, { timeout: 120000 }).catch(() => { throw new Error(`the big bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(([b]) => window.bigDev.load(b), [`/${OUT}/pack/`]);
     const info = await page.evaluate(([f]) => window.showcase.loadReplay(f), [file]);
-    const giant = await page.evaluate(() => window.bigDev.giant);
     // the fight asked: step to its warning (a fight stands, its number is the one asked)
     let seen = -1;
     let warning = null;
@@ -137,6 +136,8 @@ try {
       if (begun === null) break;
     }
     if (begun === null) { failed = true; console.error(`big still: ${name}: the fight never stands in ${M_PHASE} ${M_ATTACK} a ${NTH + 1}. time`); await context.close(); continue; }
+    // the page shows the body of this fight from here on (the giant's fight, the boss's)
+    const giant = await page.evaluate(([id]) => window.bigDev.pick(id), [begun.body.id]);
     // on by the share asked, counted in ticks of the rules: a step in which the rules stand still (a panel is open) is no tick
     const on = begun.tick + Math.floor((begun.until - begun.tick) * Number(M_SHARE ?? 0.5));
     await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${on}`));
@@ -178,7 +179,7 @@ try {
       console.log(`big still: ${dir}: ${clipS * 60} frames, one a step, from step ${from}, the rules stood still in ${stood} of them: ${said.map((s) => `${s.frame} ${s.now}`).join('; ')}`);
     }
     if (errors.length) { failed = true; console.error(`big still: errors of the page at ${name}: ${errors.join(' | ')}`); }
-    console.log(`big still: ${name}: installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the giant's painter was asked ${got.asked} times before the stills; requests to another site: ${outside.length}; steps a second ${hz}`);
+    console.log(`big still: ${name}: installBodies named ${loaded.named}, installBig ${loaded.big}, packs entered ${loaded.entered.join(', ')}; the painter of ${giant.id} was asked ${got.asked} times before the stills; requests to another site: ${outside.length}; steps a second ${hz}`);
     if (loaded.big < 1 || loaded.entered.length < 2) { failed = true; console.error(`big still: ${name}: the painter or a pack did not stand`); }
     if (outside.length) failed = true;
     await context.close();

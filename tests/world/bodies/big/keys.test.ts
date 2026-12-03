@@ -1,4 +1,4 @@
-// The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/): what the pack is handed is whole,
+// The painted keys of the big bodies (assets-src/body-la1-giant-boar-raider/, assets-src/body-la1-siege-breaker-ogre/): what the pack is handed is whole,
 // comes from the tool's untouched files, and is sized by the plan and not by a typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ import keptLines from '../../../../src/world/bodies/big/plan-lines.json';
 /** Each body: its part, its look, its form, its class in the plan's table of drawn lengths. */
 const BODIES = [
   { name: 'Giant Boar Raider', part: 'body-la1-giant-boar-raider', look: 'enemy_la1_giant_boar_raider', form: 'giant', className: 'Giant' },
+  { name: 'Siege-Breaker Ogre', part: 'body-la1-siege-breaker-ogre', look: 'enemy_la1_siege_breaker_ogre', form: 'boss', className: 'Boss' },
 ] as const;
 
 interface Part {

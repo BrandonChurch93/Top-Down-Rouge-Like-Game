@@ -21,21 +21,46 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, GIANT_BOAR_PART, attackOf, bigMomentOf, bigPainter, deathTicks, giantBody, installBig } from '../index';
-import type { BigMoment } from '../index';
+import { BODIES, GIANT_BOAR_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, deathTicks, giantBody, installBig, ogreBody } from '../index';
+import type { BigBody, BigMoment } from '../index';
+import { partKeys } from '../plan';
+import type { PartName } from '../plan';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
-const GIANT = giantBody(GIANT_BOAR_PART);
-const LINE = BODIES.find((b) => b.look === GIANT.id)!;
+/** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
+const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)];
+let GIANT: BigBody = ALL[0]!;
+let LINE = BODIES.find((b) => b.look === GIANT.id)!;
+
+/** What the page says of the body it shows. */
+function info(): Record<string, unknown> {
+  return {
+    id: GIANT.id, part: GIANT.part, radiusL: GIANT.radiusL, shadowShare: GIANT.shadowShare, deathTicks: deathTicks(GIANT.clips),
+    attacks: GIANT.clips.attacks.map((a) => ({ names: a.names, tell: a.tell.ticks, tellKeys: [...a.tell.starts], strike: a.strike.ticks, strikeKeys: [...a.strike.starts], recovery: a.recovery.ticks })),
+    own: Object.entries(GIANT.clips.own ?? {}).map(([state, o]) => ({ state, prefix: o.prefix, ticks: o.clip.ticks, keys: [...o.clip.starts] })),
+    first: attackOf(GIANT.clips, undefined)?.names[0],
+    times: GIANT.clips.times,
+  };
+}
+
+/** Show the body of this id from now on (the id of the data, the item's `look`). Every other keeps the scene's own painter. */
+function pick(look: string): Record<string, unknown> {
+  const body = ALL.find((b) => b.id === look);
+  if (!body) throw new Error(`The page holds no big body "${look}"`);
+  says('item');
+  GIANT = body;
+  LINE = BODIES.find((b) => b.look === body.id)!;
+  return info();
+}
 
 async function load(base: string): Promise<{ named: number; big: number; entered: string[] }> {
   await game.ready;
   const named = installBodies();
   const big = installBig();
-  const packs = ['common', LINE.pack];
+  const packs = ['common', ...new Set(BODIES.map((b) => b.pack))];
   for (const name of packs) await enter(name, base);
   return { named, big, entered: packs.filter((n) => entered(n)) };
 }
@@ -100,6 +125,9 @@ function moments(): StripMoment[] {
     mids(a.strike.starts, a.strike.ticks).forEach((t, k) => out.push({ at: { state: 'strike', until: base + a.strike.ticks, card: a.names[0] }, now: base + t, label: `${name}, strike ${k + 1}` }));
     mids(a.recovery.starts, a.recovery.ticks).forEach((t, k) => out.push({ at: { state: 'recovery', until: base + a.recovery.ticks, card: a.names[0] }, now: base + t, label: `${name}, recovery ${k + 1}` }));
   }
+  for (const [state, o] of Object.entries(c.own ?? {})) {
+    mids(o.clip.starts, o.clip.ticks).forEach((t, k) => out.push({ at: { state, until: base + o.clip.ticks }, now: base + t, label: `${o.prefix} ${k + 1}` }));
+  }
   const t = c.times;
   for (let k = 0; k < c.deathKeys; k++) out.push({ at: { deadAt: base }, now: base + t.deathHitstop + (k + 0.5) * t.deathKey, label: `death ${k + 1}` });
   out.push({ at: { deadAt: base }, now: base + t.deathHitstop + (c.deathKeys * t.deathKey + t.deathFall) / 2, label: 'death, fading' });
@@ -111,8 +139,19 @@ function moments(): StripMoment[] {
  * own pixels show), on a ground of one colour. Gives the PNG's data address, its size and the frames laid.
  */
 async function strip(list: StripMoment[], px: number, zoom: number, ground: number, perRow: number, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; frames: string[]; cellW: number; cellH: number }> {
-  /** The page's own: the room a figure gets, in L, and where its feet stand in it (the giant's keys are about two L wide). */
-  const CELL_W = 2.9, CELL_H = 2.5, FOOT = 0.9;
+  // The room a figure gets, in L, and where its feet stand in it: the reach of the body's own frames about their
+  // foot point, as the pack holds them, with a margin of the page's own.
+  const MARGIN = 0.15;
+  let up = 0, down = 0, side = 0;
+  for (const [clip, count] of Object.entries(partKeys(GIANT.part as PartName).clips)) {
+    for (let k = 1; k <= count; k++) {
+      const f = frameInfo(`${GIANT.part}/${clip}-${k}`);
+      if (!f) continue;
+      up = Math.max(up, f.hL * f.ay); down = Math.max(down, f.hL * (1 - f.ay));
+      side = Math.max(side, f.wL * f.ax, f.wL * (1 - f.ax));
+    }
+  }
+  const CELL_W = 2 * (side + MARGIN), CELL_H = up + down + 2 * MARGIN, FOOT = (up + MARGIN) / CELL_H;
   const rows = Math.ceil(list.length / perRow);
   const w = Math.ceil(Math.min(perRow, list.length) * CELL_W * px), h = Math.ceil(rows * CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -154,13 +193,9 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, strip, moments,
-  giant: {
-    id: GIANT.id, part: GIANT.part, radiusL: GIANT.radiusL, shadowShare: GIANT.shadowShare, deathTicks: deathTicks(GIANT.clips),
-    attacks: GIANT.clips.attacks.map((a) => ({ names: a.names, tell: a.tell.ticks, tellKeys: [...a.tell.starts], strike: a.strike.ticks, recovery: a.recovery.ticks })),
-    first: attackOf(GIANT.clips, undefined)?.names[0],
-    times: GIANT.clips.times,
-  },
+  load, says, fight, strip, moments, pick, info,
+  /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
+  giant: info(),
 };
 
 declare global {
