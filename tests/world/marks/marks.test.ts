@@ -6,9 +6,8 @@ import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, installMarks, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
-import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, paintLook } from '../../../src/world/marks/numbers';
+import { ACCENT_TICKS, GLOW_STEPS, NEUTRAL, coneShare, diskShare, edgeLook, flashes, paintLook } from '../../../src/world/marks/numbers';
 import { ENTRY_LOOK, arena, hazard, ring, strikesNow, warning } from '../../../src/world/marks/paint';
-import type { MarkSink } from '../../../src/world/marks/seam';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { count, grid, item, outside, recorder, type Part } from './raster';
 
@@ -398,7 +397,7 @@ describe('the scene\'s words of a mark', () => {
         paintDanger(card, t, live, plain.sink);
         const counted = recorder(1 / 32);
         const washes: Part[] = [];
-        const wash: MarkSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+        const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
         const sink = { ...counted.sink, wash } as WorldSink;
         paintDanger(card, t, live, sink);
         const washOf = plain.parts.filter((p) => p.colour === pal.fill);
@@ -436,7 +435,8 @@ describe('the scene\'s words of a mark', () => {
 
   it('R29: the strike\'s first tick lays the dark outer edge pale, once, and changes nothing else', () => {
     expect(settingWord('flashing')).toBe('on');
-    expect(n.accent).toBe(true);
+    expect(flashes()).toBe(true);
+    expect(flashes('on')).toBe(true);
     const live = withTicks({ ...lane, form: 'live', t: 1 }, 500, 540);
     const steady = recorder(1 / 32, 500 + ACCENT_TICKS + 1 / 64);
     hazard(live, steady.sink);
@@ -459,6 +459,17 @@ describe('the scene\'s words of a mark', () => {
       expect(changed).toBe(steady.parts.filter((p) => p.colour === n.edge).length);
       expect(changed).toBeGreaterThan(0);
     }
+    // The player's word of `flashing` on the sink (GAME-PLAN-settings.md l.36): at `reduced` and at `off` the
+    // first live tick is the steady outline, part for part; at `on` it wears the accent.
+    for (const word of ['reduced', 'off']) {
+      expect(flashes(word)).toBe(false);
+      const calm = recorder(1 / 32, 500);
+      hazard(live, { ...calm.sink, flashing: word } as WorldSink);
+      expect(calm.parts).toEqual(steady.parts);
+    }
+    const lit = recorder(1 / 32, 500);
+    hazard(live, { ...lit.sink, flashing: 'on' } as WorldSink);
+    expect(lit.parts.some((p) => p.colour === pal.bright && p.alpha === 1)).toBe(true);
     // Not before it is live, not in the tell however near its end, not in a later tick, not with no tick on the item.
     const before = recorder(1 / 32, 499.5);
     expect(strikesNow(live, before.sink)).toBe(false);

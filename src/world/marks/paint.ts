@@ -10,8 +10,8 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
-import { markOf, sinkOf, type MarkKind } from './seam';
+import { ACCENT_TICKS, ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { markOf, type MarkKind } from './seam';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -30,9 +30,8 @@ function layer(sink: WorldSink, colour: number, alpha: number): Lay {
  * none. A painter sees one mark and holds no cap itself.
  */
 function washLayer(sink: WorldSink, colour: number, alpha: number): Lay {
-  const s = sinkOf(sink);
-  if (!s.wash) return layer(sink, colour, alpha);
-  return (shape, x, y, sx, sy, rot, p0, p1) => s.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
+  if (!sink.wash) return layer(sink, colour, alpha);
+  return (shape, x, y, sx, sy, rot, p0, p1) => sink.wash!(shape, x, y, sx, sy, rot, colour, alpha, p0, p1);
 }
 
 /** The numbers of the paint for this picture: by the two settings the sink hands (kit/REQUESTS.md R30), or their starts. */
@@ -153,7 +152,7 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(washLayer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
-  stroke(layer(sink, accent && n.accent ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, accent && flashes(sink.flashing) ? n.palette.bright : n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 

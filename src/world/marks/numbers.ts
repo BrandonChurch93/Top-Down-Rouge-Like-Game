@@ -91,8 +91,6 @@ export interface PaintNumbers {
   /** The boss's ring: the band's width outside the wall, and its share of strength in the warning. */
   readonly arenaBandL: number;
   readonly arenaWarningShare: number;
-  /** Whether the strike's first frame wears its rim accent (the setting `flashing` at its start). */
-  readonly accent: boolean;
 }
 
 // The plan writes the wash and what the switch adds to it in per cent (GAME-PLAN-settings.md l.118, l.44):
@@ -171,10 +169,15 @@ export function paintLook(next?: PaintLook): PaintLook {
 // sizes no accent): for the first tick of the rules a mark is live, its dark outer edge is laid in the
 // palette's `Bright interior motion`, and nothing else of it changes: no shape grows, nothing is added.
 // GAME-PLAN-settings.md l.36: `flashing` at `reduced` "drops bright strike flares" and at `off` "removes all
-// flashes and uses steady outlines", so the accent is laid at `on` alone. The setting reaches no sink yet:
-// its own start is read (asked: the live word on the sink, as R30 gave the two of the marks).
+// flashes and uses steady outlines", so the accent is laid at `on` alone. The player's word is the sink's
+// `flashing` (kit/REQUESTS.md, the marks' row of update 17; on main since T30); where no sink hands one the
+// setting's own start is read.
 export const ACCENT_TICKS = 1;
 const FLASHING_ON = 'on';
+/** Whether the strike's first frame wears its rim accent, by the word of `flashing` handed, or the setting's start. */
+export function flashes(flashing?: string): boolean {
+  return (flashing ?? settingWord('flashing')) === FLASHING_ON;
+}
 
 const made = new Map<string, PaintNumbers>();
 let atStart: PaintNumbers | null = null;
@@ -232,7 +235,6 @@ export function paintNumbers(highlightAttacks?: boolean, markPalette?: string): 
     squareLanes: approved && SQUARE_LANES,
     arenaBandL: proseNumber('boss_arena_band_L'),
     arenaWarningShare: proseNumber('boss_arena_warning_band_strength_share'),
-    accent: settingWord('flashing') === FLASHING_ON,
   };
   made.set(key, numbers);
   if (highlightAttacks === undefined && markPalette === undefined) atStart = numbers;
