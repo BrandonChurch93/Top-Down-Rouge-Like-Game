@@ -1,6 +1,7 @@
 // What a key, a button of a controller or a tap means, before it becomes an input of the rules: one small
 // set of intents, the same for the three devices, and how each is taken on the screen that shows.
 // The bindings are game-plan/GAME-PLAN-settings.md l.276 to l.295 (the default map; key_bindings = defaults).
+import { LIVE_SCREENS } from '../../ui/flow';
 import type { ScreenNow } from '../../ui/flow';
 import { settingControl } from '../../ui/binders/settings';
 import { STEPPER_ENDS } from '../../ui/compose';
@@ -57,7 +58,7 @@ const sliderIds = (): string[] => settingRows().filter((r) => r.kind === 'range'
 
 const HAND = ['level_up', 'banish_confirm'];
 const PROMPTS = ['leave_prompt', 'end_run_confirm', 'restart_confirm'];
-const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
+const LIVE = LIVE_SCREENS;
 
 /** Take an intent on the screen showing. Returns what it became. */
 export function takeIntent(core: Core, focus: Focus, controls: readonly ControlLike[], intent: Intent): Taken {

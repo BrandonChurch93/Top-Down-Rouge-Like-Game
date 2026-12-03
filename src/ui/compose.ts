@@ -187,6 +187,30 @@ const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { s
 const ASIDE_ROLES = ['iconbox', 'icon'];
 /** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */
 export const STEPPER_ENDS = ['less', 'more'] as const;
+
+/**
+ * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
+ * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
+ * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
+ * (tests/ui/fit/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
+ * middle of the element's box, as high as its word would stand: the ring as the icons' ring, the cross as two
+ * rows of squares corner to corner (no item of the composer is a slanted line). It ends when the kit's cut
+ * caps bear the marks.
+ */
+export const CODE_MARKS = { ring: '\u25cb', cross: '\u2715' } as const;
+/** How many strokes wide a mark is: the share of the icons' ring (its stroke is an eighth of its height). */
+const MARK_STROKES = 8;
+function codeMark(words: string, rect: Rect, sizePx: number, color: Paint, alpha: number): Item[] | null {
+  if (words !== CODE_MARKS.ring && words !== CODE_MARKS.cross) return null;
+  const h = Math.min(sizePx, rect.width, rect.height), w = Math.max(1, h / MARK_STROKES);
+  const x = rect.x + (rect.width - h) / 2, y = rect.y + (rect.height - h) / 2;
+  if (words === CODE_MARKS.ring) return [{ kind: 'ring', rect: { x, y, width: h, height: h }, fill: null, stroke: color, strokeW: w, radius: 0, alpha }];
+  const out: Item[] = [];
+  for (let i = 0; i < MARK_STROKES; i++) {
+    for (const row of new Set([i, MARK_STROKES - 1 - i])) out.push({ kind: 'rect', rect: { x: x + i * (h / MARK_STROKES), y: y + row * (h / MARK_STROKES), width: h / MARK_STROKES, height: h / MARK_STROKES }, fill: color, stroke: null, strokeW: 0, radius: 0, alpha });
+  }
+  return out;
+}
 /** The share of a control that must be in sight inside its list's window for it to take a press: a control more than half cut off is no touch thing (research/round7/compose/proof/touch_p2c141.py, its head). */
 const IN_SIGHT = 1 / 2;
 
@@ -347,7 +371,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const isControl = el.role !== undefined && el.role !== 'read';
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
-        items.push({
+        const mark = codeMark(words, rect, sizeAt(el, file) * scale, paint.color, off ? a / 2 : a);
+        if (mark !== null) items.push(...mark);
+        else items.push({
           kind: 'text', rect, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
           valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
