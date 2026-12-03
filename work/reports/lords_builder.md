@@ -3,6 +3,31 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 8 SHIELD, Dec 3, 2026: 74798b59, a card's own shield outside a break (L2's ask for F3's wait)
+
+THE MANAGER'S RULING, not a pick: the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, C.3 (in the lead's
+mail of 3:45 AM MT): from the end of F3's strike, while the rider is outside the wall drawn in, the Winter
+Sovereign is "as in a phase break, unhittable and harmless (l.38), shown as one (shield hatch and text cue,
+l.42)". The card is L2's (lands 5 to 8); L2 asked two places of the frame at 3:49 AM MT.
+
+- `frame.ts`: `LordOwn.shielded: boolean` (false at the start; absent in an older save reads as off) and
+  `export function shield(c, on)`: sets it and `body.targetable = !on` (in a break or once dying the frame
+  holds the body untargetable itself and the call leaves it so).
+- `lordDamage`: while it is on every hit is turned away (dealt 0, no `enemyHit`, no gate crossed).
+- `seam.ts lordView`: `shield` is true in a break or while it is on.
+- It does not outlive its card: dropped, with `targetable` true again, at the start of the next tell and at
+  `lordRest` (a Rise again: he is hittable in the rest, l.43).
+- LEFT OUT of L2's list: a reset in `cancel()`. `cancel()` is called by the gate and the death only, both come
+  by a hit, and no hit deals while the shield is on. MEASURED: with the line in and with it out the tests gave
+  the same, so it is not there.
+- "Harmless" is the card's: the frame lays no hazard of its own outside a card.
+- MEASURED: `tests/sim/boss/lords/shield.test.ts` 8 passed (lands 1 to 4 on and off; the next tell; a Rise
+  again; in a break; an older save). Five faults by hand, each caught: the read in lordDamage out (4 fail), the
+  read in lordView out (4), the drop at the next tell out (1), the drop at lordRest out (1), `shield` writing
+  `targetable` in a break (1).
+- e5b3d1f9, the whole run, MEASURED 3:49 to 3:57 AM MT in a fresh worktree: npm test exit 0, 249 files passed,
+  1 skipped; 3,371 passed, 0 failed, 43 skipped; build exit 0 (702 files, 14,877,482 bytes).
+
 ## Rev 8 FIX, Dec 3, 2026: e5b3d1f9, two tests mended for trial t24; rule 7's "2 of 469" measured again
 
 No rule moved: two test files only (clear.test.ts, ride-suite.ts). Still on main fa0ae7a1; trial/t24 was
