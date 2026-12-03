@@ -1,0 +1,190 @@
+// The binder of the Land view and its Level Panel: the level the app will ride (Phase 1: the first level of
+// the first land, on a new save), its bosses and their times, its length, its first-clear reward, and the
+// seals of the lane up to it. No run is on hand on this screen (state is null): everything is read from the
+// data. See src/ui/bind.ts for a binder's shape.
+import { buildData, firstRideStart } from '../../sim/contract/index';
+import type { LevelData } from '../../sim/contract/index';
+import { stepHz } from '../../sim/contract/ticks';
+import { levels, planTable, rosters, settingNumber, strings } from '../../data/index';
+import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars } from '../bind';
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { words } from '../words';
+import { fightName } from './boss_warning';
+
+export const screens = ['land_view'] as const;
+
+/**
+ * The level the panel shows. PICK (work/PHASE-1-MAP.md 6.1, "Level Select opens the level panel of LA1 level
+ * 1 directly"; src/app/core.ts rides firstRideStart's level from this screen): the level of firstRideStart.
+ */
+export function shownLevel(): LevelData {
+  const data = buildData();
+  return data.level(firstRideStart(data).level);
+}
+
+const EVENT_KEYS = Object.keys(strings).filter((k) => k.startsWith('menu.land.event_'));
+/** The words of an event's key up to its first blank or mark: "Land rule: {rule}" is known by "Land rule". */
+const eventWords = (key: string): string => words(key).split(/[:{]/)[0]!.trim();
+const eventIn = (text: string): string | null => {
+  let best: string | null = null;
+  let at = -1;
+  for (const key of EVENT_KEYS) {
+    const i = text.toLowerCase().indexOf(eventWords(key).toLowerCase());
+    if (i >= 0 && (at < 0 || i < at)) { best = key; at = i; }
+  }
+  return best;
+};
+
+/** True when the land's roster holds a Plunderer, the plan's gold runner (kit/addenda/004, rules 4 and 5). */
+function landHasPlunderer(landNumber: number): boolean {
+  const land = rosters.find((l) => l.number === landNumber);
+  return land !== undefined && land.bodies.some((b) => b.fields['Behaviour']?.raw.split(/[ (+]/)[0] === 'Plunderer');
+}
+
+/**
+ * The text key of the level's featured event, or null where the panel shows none. Read from the plan's own
+ * table (GAME-PLAN-systems.md l.436 to l.447, kept in src/data/plan-tables/): the row of the level; the
+ * event is the one whose words (a `menu.land.event_*` key of the data) the row names first. A row's
+ * bracket may set a land apart ("in LA1 the Crow Sweep", "in LA1 the panel shows no featured event").
+ * PICKs: (1) a row that names no event of the data's words (level 1, "The land's first new role") shows
+ * `menu.land.event_new_foes`; (2) a land-rule lesson (`menu.land.event_rule`) needs the rule's name, which
+ * no view of the data gives: it shows none; (3) kit/addenda/004 rule 5: the Gold runner only in a land
+ * whose roster holds a Plunderer, `menu.land.event_new_foes` in the others.
+ */
+export function featuredKey(level: LevelData): string | null {
+  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.some((h) => h.startsWith('Featured event')));
+  const row = table?.rows.find((r) => Number(r[0]) === level.level);
+  if (table === undefined || row === undefined) return null;
+  const text = String(row[table.header.findIndex((h) => h.startsWith('Featured event'))]);
+  const open = text.indexOf('(');
+  const main = open < 0 ? text : text.slice(0, open);
+  const bracket = open < 0 ? '' : text.slice(open);
+  let key = eventIn(main) ?? 'menu.land.event_new_foes';
+  const own = bracket.indexOf(`in ${level.landCode} `);
+  if (own >= 0) {
+    const clause = bracket.slice(own).split(/[;)]/)[0]!;
+    if (/\bno featured event\b/.test(clause)) return null;
+    key = eventIn(clause) ?? key;
+  }
+  if (key === 'menu.land.event_gold_runner' && !landHasPlunderer(level.land)) key = 'menu.land.event_new_foes';
+  if (words(key).includes('{')) return null;
+  return key;
+}
+
+/** The first-clear reward of a level: the setting, a lord's on the lord's level, times the land's gold factor (BALANCE.md l.412), whole gold as the settlement pays it. */
+export function firstClearReward(level: LevelData): number {
+  const lord = level.fights.some((f) => f.row.lord === true);
+  const factor = 1 + settingNumber('land_gold_step') * (level.land - 1);
+  return Math.floor(settingNumber(lord ? 'lord_first_clear_bonus' : 'first_clear_bonus') * factor);
+}
+
+type Loose = LayoutElement & Record<string, unknown>;
+const sealNo = (el: LayoutElement): number | null => { const m = el.name.match(/^seal (\d+)$/); return m ? Number(m[1]) : null; };
+const centre = (el: LayoutElement): [number, number] => [el.box![0]! + el.box![2]! / 2, el.box![1]! + el.box![3]! / 2];
+function moveBy(el: LayoutElement, from: LayoutElement, to: LayoutElement): void {
+  if (!el.box || !from.box || !to.box) return;
+  const [fx, fy] = centre(from);
+  const [tx, ty] = centre(to);
+  el.box = [el.box[0]! + tx - fx, el.box[1]! + ty - fy, ...el.box.slice(2)];
+}
+
+/**
+ * The lane's seals for a save whose next level to win is `frontier`, with `selected` shown in the panel:
+ * each seal takes the look of a sample seal of its state (cleared before the frontier, current on it, locked
+ * past it), keeping its own place, number and badge; the ring goes to the selected seal and the knight to
+ * the frontier; the way is travelled up to the frontier; a locked seal lies under a fog patch.
+ */
+function bindLane(elements: LayoutElement[], selected: number, frontier: number): void {
+  const seals = new Map<number, LayoutElement>();
+  for (const el of elements) { const n = sealNo(el); if (n !== null) seals.set(n, el); }
+  const sample = new Map<string, { n: number; el: LayoutElement }>();
+  for (const [n, el] of seals) if (el.state !== undefined && !sample.has(el.state)) sample.set(el.state, { n, el: structuredClone(el) });
+  // The states are the samples' own words: the seal before the sample's current one is cleared, the one after it locked.
+  const now = [...seals].find(([, el]) => kids(el).length === 0);
+  if (now === undefined) return;
+  const stateOf = (n: number): string | undefined => seals.get(n)?.state;
+  const names = { cleared: stateOf(now[0] - 1), current: now[1].state, locked: stateOf(now[0] + 1) };
+  const before = new Map([...seals].map(([n, el]) => [n, structuredClone(el)]));
+
+  for (const [n, seal] of seals) {
+    const want = n < frontier ? names.cleared : n === frontier ? names.current : names.locked;
+    if (want === undefined || seal.state === want) continue;
+    const model = sample.get(want);
+    if (model === undefined) continue;
+    const badges = kids(seal).filter((k) => / badge$/.test(k.name));
+    const { box, name } = seal;
+    const loose = seal as Loose;
+    for (const k of Object.keys(loose)) delete loose[k];
+    Object.assign(loose, structuredClone(model.el), { box, name });
+    if (seal.text !== undefined) seal.text = String(n);
+    const own = kids(seal).filter((k) => !/ badge$/.test(k.name)).map((k) => {
+      const kid = { ...k, name: k.name.replace(`seal ${model.n} `, `seal ${n} `) };
+      if (/ number$/.test(kid.name)) kid.text = String(n);
+      return kid;
+    });
+    if (own.length + badges.length > 0) seal.children = [...own, ...badges]; else delete seal.children;
+  }
+
+  const was = (n: number): LayoutElement | undefined => before.get(n);
+  for (const el of elements) {
+    const ring = el.name.match(/^selected ring \(seal (\d+)\)$/);
+    if (ring) { const from = was(Number(ring[1])); const to = seals.get(selected); if (from && to) { moveBy(el, from, to); el.name = `selected ring (seal ${selected})`; } }
+    if (el.name.startsWith('knight ')) { const to = seals.get(frontier); if (to) moveBy(el, was(now[0])!, to); }
+  }
+
+  // The way: its dashes are travelled up to the frontier and ahead past it, in the samples' own states.
+  const ways = [...each(elements)].filter((el) => /^way \d+ to \d+/.test(el.name));
+  const end = (el: LayoutElement): number => Number(el.name.match(/^way \d+ to (\d+)/)![1]);
+  const travelled = ways.find((w) => end(w) <= now[0])?.state;
+  const ahead = ways.find((w) => end(w) > now[0])?.state;
+  for (const w of ways) { const s = end(w) <= frontier ? travelled : ahead; if (s !== undefined) w.state = s; }
+
+  // The fog: one patch over each locked seal, none over the others.
+  for (const layer of elements) {
+    const patches = kids(layer).filter((k) => /^fog patch \(seal \d+\)$/.test(k.name));
+    if (patches.length === 0) continue;
+    const of = (p: LayoutElement): number => Number(p.name.match(/\(seal (\d+)\)/)![1]);
+    for (const p of patches) if (of(p) <= frontier) p.hidden = true;
+    const model = patches[0]!;
+    for (const [n, seal] of seals) {
+      if (n <= frontier || patches.some((p) => of(p) === n)) continue;
+      const patch = structuredClone(model);
+      patch.name = `fog patch (seal ${n})`;
+      delete patch.hidden;
+      moveBy(patch, was(of(model))!, seal);
+      layer.children!.push(patch);
+    }
+  }
+}
+
+export const bind: Binder = (elements) => {
+  const level = shownLevel();
+  const land = levels.find((l) => l.number === level.land);
+  if (land !== undefined) setVars(elements, 'menu.map.land_name', { land_caps: land.name.toUpperCase() });
+  // The wallet: PICK (src/app/store.ts keeps no gold in Phase 1, work/PHASE-1-MAP.md 6): the layouts' mark of no value.
+  setText(named(elements, 'wallet'), NO_VALUE);
+  setVars(elements, 'menu.land.level', { level: level.level });
+
+  const featured = featuredKey(level);
+  for (const el of each(elements)) {
+    if (el.name === 'featured event') { if (featured === null) el.hidden = true; else { el.text_key = featured; delete el.vars; } }
+    else if (featured === null && /^featured head/.test(el.name)) el.hidden = true;
+  }
+
+  // The bosses, in the level's order, each with the wave clock of its warning; a row the level does not fill is left out.
+  for (const el of each(elements)) {
+    const m = el.name.match(/^boss (\d+)( clock)?$/);
+    if (!m) continue;
+    const fight = level.fights[Number(m[1]) - 1];
+    if (fight === undefined) { el.hidden = true; continue; }
+    if (m[2] === undefined) el.vars = { boss: fightName(fight, level.land) };
+    else el.vars = { clock: clockText(fight.atS * stepHz()) };
+  }
+  setVars(elements, 'menu.land.length', { clock: clockText(level.lengthS * stepHz()) });
+  setVars(elements, 'menu.land.first_clear_value', { amount: count(firstClearReward(level)) });
+
+  // The lane. The moment of a cleared level (it shows `menu.land.cleared`) has the next level as the one to win.
+  const cleared = byKey(elements, 'menu.land.cleared').length > 0;
+  bindLane(elements, level.level, cleared ? level.level + 1 : level.level);
+};
