@@ -2,6 +2,102 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## RUN SCREENS 2 and PAINT 2 (Dec 3, 2026, about 3:55 AM MT): the walk's four files taken; the floors behind the frames
+
+One rev for both: the merge e0820af4 and this report on top of it. It holds origin/main 1f6cef35 (T23; so fa0ae7a1)
+and origin/agent/screens 41445866 (WORLD BOOT 2). src/data/MANIFEST.json: not moved by me.
+
+MEASURED on e0820af4, 3:42 to 3:50 AM MT, in my clone with nothing else running and no kit pack in the tree:
+`npm test` exit 0; 277 files: 276 passed, 0 failed, 1 skipped; 3,818 tests: 3,776 passed, 0 failed, 42 skipped;
+tsc --noEmit exit 0 (within npm test); `npm run build` exit 0, dist/ 2,532 files.
+A run before it (a copy of the tree at af20fb58, while a build and the stills ran beside it on the same machine)
+was red on one test of mine by the runner's limit of time, not by a wrong value: tests/ui/binders/codex_bestiary
+"shows each body on every file of its moment" (every body on every file in one test; 4.2 s alone). Mended in
+51a3cca7: a test a page kind and window, and a body laid once on a file for both that test and the OWED list
+(MEASURED alone: the longest of them 1.4 s). No expectation was loosened.
+
+### RUN SCREENS 2 (the lead's mail of 3:28 AM MT)
+
+1. The four files of WALK MARK f6d1cb6b are taken byte for byte from origin/agent/capture 47ac0ba7 and none is
+   edited (commit af20fb58; MEASURED by `git diff --stat origin/agent/capture -- <the four>`: empty):
+   tools/lib/walk-list.mjs, tools/walk.mjs, tests/capture/walk.test.ts, tests/capture/walk-record.test.ts.
+2. The marked moments, MEASURED on e0820af4 by `againstPlan(composedScreens(), planScreens()).unplannedMoments`
+   of tools/lib/walk-list.mjs: 30, on ten screens. The capture agent's 30 is the count; the 29 was not mine.
+
+   | Screen | Count | Moments | Whose folder |
+   | --- | --- | --- | --- |
+   | codex_armoury | 2 | focus_tab, later_reveal_recipe | G3 |
+   | credits | 2 | from_settings_paused, from_settings_seen | G3 |
+   | resume_panel | 4 | discard_prompt, incompatible, over_title, tile_name | G3 |
+   | save_notices | 1 | unreadable | G3 |
+   | mount_won | 1 | longest_name | not mine |
+   | outfitter | 1 | locked_look_lord | not mine |
+   | remap_keys | 3 | capture_pad, controller_caps_nintendo, controller_caps_playstation | not mine |
+   | settings | 11 | controls_touch_only, focus_group_tab, packs_from_pause, packs_from_pause_reason, packs_restore_answer, packs_restore_running, packs_save, save_cannot_save, save_from_pause_reason, save_from_pause_reason_delete, save_read_only | not mine |
+   | stable | 4 | focus_tile_row_b, horse_cloth_stepper, preview_scrolled, widest_mount | not mine |
+   | upgrades | 1 | longest_value | not mine |
+
+   Mine 9, the others' 21.
+3. The two asks of the contract: STATED by the mapper (3:31 AM MT): both are in CONTRACT 3 (origin/agent/contract-3
+   83b27c6f; in the lead's trial t24): events.ts l.201 `{ type: 'landRuleMet'; land: number }`, types.ts l.306
+   `rider.reviveSafetyUntil: Tick` (0 by makeState, written by B's rise). NOT DONE until T24 lands: post_revive.ts
+   and land_rules.ts read them from the state and the events; today the app passes them (`RunFacts`).
+4. The two fades: STATED by the data agent (3:31 AM MT): `found_weapon_banner_fade_s` and `land_rule_caption_fade_s`
+   come in DV17 (no sooner than 4:28 AM MT), read by settingNumber. NOT DONE until DV17 is on main: both binders
+   end the banner and the caption with no fade. The fusion reveal's moment lengths: the plan states no time and the
+   data agent made no setting: the lead's to rule. Until then no length is typed and a moment ends on a press.
+5. A frame's band on the computer follows the compose tool: built in PAINT 2 below.
+
+### PAINT 2 (Q8's faults of 3:09 and 3:12 AM MT on PAINT 1; kit/REQUESTS.md R5)
+
+Code 51a3cca7: src/ui/kit-register.ts, src/ui/paint.ts, tests/ui/paint-kit.test.ts (50 tests), tests/ui/stills/screens3.mjs.
+Nothing of pipeline/art, assets-src or public/assets is edited or committed.
+
+What is drawn now, each as research/round7/compose/compose.py draws it (read by `git show origin/main:...`):
+
+- THE FLOOR behind a frame (`floorOf`, `floorTiles`): the part's `floor` picture, `floor_inset_pt` in from the
+  frame's outer edge, at `px_per_pt` of its own pixels a layout unit; cropped where the picture is larger than
+  the room (never stretched), mirrored and repeated where it is smaller; then a flat `floor_fill` where the row
+  names one; then the soft dark edge `inner_shadow_pt` wide in the styles' `inner_shadow`. Nothing for a hollow
+  piece (`floor: false`), a frame whose `middle` is `own`, a `fixed` part, a plate or a piece.
+- THE BAND of a frame is its `slice_pt` in layout units (a layout's own `slice_pt` over the register's): PAINT 1
+  drew it in pt of the shape, 1.4 times too thick on the computer (the lead's ruling of 3:28 AM MT, point 5).
+- A PIECE is laid whole inside its box, centred, never stretched (the tool's `object-fit: contain`).
+- THE FIGURES: the face is made with `featureSettings` from the register's `fonts.display.features` (Q8's fault 1).
+- THE LOAD: `Kit.ready` is a promise for every picture and the face; `Kit.faults()` names what did not load.
+  `committedKit().ready` is there for `window.showcase` (src/app is G's: one line for G, not built by me).
+  My stills now wait until the page asks for no more files before they draw.
+
+MEASURED by eye, 3:33 to 3:45 AM MT, on a build of 51a3cca7's code with Q8's pack copied in for the trial only
+(KIT 1, agent/world-kit 295168e, made by `node pipeline/art/ui_kit.mjs` in a copy; `fonts.display.features` set
+by hand to the styles' word, as Q8's 3e7cced0 writes it; the pack removed again before the whole test): 240 stills
+of hud, level_up and chest made, five looked at (level_up hand_held_card wide, iPad, upright phone; chest_lands
+sideways phone; the wide one again with the features): the three cards stand on parchment with the dark edge,
+the loadout strip and the upright phone's panel on iron, the pause box keeps its own middle, the figures are
+lining (0, 1, 2 read as figures). UNKNOWN: the other 235 stills, and every screen against its approved picture
+(Q8's proof does that).
+
+Seen on those stills and not PAINT's: level_up iPad, the third card: the recipe line's two icons lie under the
+first word of "Evolves Greatsword or Spiked Flail" (the composed sample; G's level_up). Icons, art wells and the
+second count chip are still stand-ins (G passes no icon as a piece yet).
+
+PICKS (2), both in src/ui/paint.ts and src/ui/kit-register.ts:
+- The soft dark edge is drawn as 12 flat bands whose darkness follows a Gaussian of sigma = half the blur, the
+  way a browser draws `inset 0 0 <blur>` (compose.py `floor_html`; kit/REQUESTS.md R5). The 12 is a count of the
+  painter, no number of the game.
+- A floor's crops are Sprites of sub-textures kept by address and rect and destroyed when no item uses them, so a
+  mirrored floor costs one picture (kit/REQUESTS.md R5: "from the pack, not from pictures of its own").
+
+NOT DONE, each with its owner:
+- A bar's fill inside the track's groove (the register's `well`; Q8's faults 2 and 3): the fill is an element of
+  its own with its own box and the bars are G's (the lead, 2:42 AM MT). A fill laid by the track's `well` needs
+  the bar's binder to give the track with the fill. UNKNOWN to me how G wants it; I build the helper on a word.
+- Icons by the register's pieces: compose passes none yet (G).
+- `window.showcase` giving the kit's load: src/app is G's.
+- The floor's corner radius (1.5 px in the tool) is not drawn; a plate's run is stretched, not mirrored (Q8's
+  fault 9, which finds no smear at 100%).
+- Carried from rev 3: the Bestiary's land filter in `show`; the resume strip's name plate following `named`.
+
 ## RUN SCREENS 1 (Dec 3, 2026, about 3:30 AM MT): the five run screens, G's cut of 2:23 AM
 
 Holds origin/main fa0ae7a1 (T22; so d8ad8b5b, BATCH 1) and origin/agent/screens 41445866 (WORLD BOOT 2: the
