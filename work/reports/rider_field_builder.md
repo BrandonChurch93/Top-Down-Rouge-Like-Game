@@ -2,6 +2,37 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 3:03 AM MT: B1 433c046 (holds d8ad8b5b): the raise routine, the lands' field, the merge of BATCH 1
+
+Three commits since B SHOVE, on main d8ad8b5b:
+
+- 07f9217, the raise routine (work/PHASE-2-MAP.md l.177): `rider.rise(state, ctx, source)`, the source `'revive'` or `'extraTry'` (type `RiseSource`, exported from the rider's file). It is the one routine both ways up go through: the Revive's choice in `overlayInput` calls it with `'revive'` and then marks the checkpoint `reviveChoice`; the Extra Try's caller (the run's flow, not mine) calls it with `'extraTry'`. The `revived` event carries the source. The seven tests of `tests/sim/rider/rise.test.ts` are un-skipped and pass.
+- 9b58823, `tests/sim/field/lands.test.ts` (3 tests): level 1 of every land is an Open Field and follows the plan's one list of rules and one class table; a land changes only where the solids stand (the seed's stream is named by the level). No code moved: the field was already written by the level's id and not by the land.
+- 433c046, the merge of origin/main d8ad8b5b (BATCH 1 LANDED). No conflict; `npm ci` rerun since package.json moved on main.
+
+MEASURED on 433c046: `npm test` exit 0, 228 files passed, 3,114 tests passed, 0 failed, 36 skipped; tsc inside it, clean; `npm run build` exit 0, 702 files, 14.19 MiB.
+
+STAND-INS until CONTRACT 3 (item 7 and the shove's): the contract on d8ad8b5b carries none of these (MEASURED: `rg "shoveWay|extraTryUsed|rises" src/sim/contract` finds nothing), so they live in the rider's file and are read through one small function, `awaited(state)`, to be swapped in one place:
+- `state.run.extraTryUsed` (set by `rise` when the source is `'extraTry'`), `state.stats.rises` (counted by `rise`), both made at `rider.init`;
+- `revived.source` on the event (a cast at the one `emit`);
+- `RiderModule.rise` and `RiderModule.shoveWay`, the types `RiseSource` and `ShoveWay`.
+
+PICKS: none new.
+
+NOT DONE, mine, in the order I build them next (wave 1 goes on; each a commit of its own with a whole run):
+1. The walled maps as geometry (`src/sim/field/maps.ts`): the Courtyard's and the Bridge's walls, the gates.
+2. The rider held inside the walls, the tangent slide (BALANCE-feel.md l.330), the shove going sideways at a real map wall (until now a long solid stood in for it).
+3. The camera at a map edge (l.175, `camera_wall_overscan_L`).
+4. The field's free places and breakables inside the walls; the Bridge's solids near the rails (`prop_density_per_100L2_bridge`).
+5. The hold in a corner of two solids.
+
+NOT DONE, waiting on others:
+- The Courtyard's eight pillars: their places (BALANCE-feel.md l.305, the coordinates 7.5 and 12.5) are in the plan's prose and in no setting or view of the data, DV15 included (MEASURED: `rg pillar src/data/settings.json src/data/views.json` finds `courtyard_pillar_count` alone). ASKED of the lead for the data agent: two views. Stand-in: no pillar is laid.
+- The walls for anyone but the rider and the field (enemies held, the ring's place, the scene): CONTRACT 3 (my ask L1: the classes wall, pillar, gate; `state.field.bounds`).
+- The slow patch (4a) and the timed solids (4b): CONTRACT 3 (Hazard `slow`; `state.barriers`). `pickups.test.ts` l.189 stays skipped for it.
+- The Herald's no-shove stance: the word of `BossFight.pose` as a constant of the contract (B11, the mapper's O6).
+- The war chest's drop: the Runner's and the chests', not mine.
+
 ## Dec 3, 2026, 2:39 AM MT: the look-ahead's cost, timed on the densest tick of LA1.1, rider none, seed 0 (the lead's order of 2:35 AM; OWED O7)
 
 MEASURED on 788eb66 (code 5759c04), by a scratch test that is not committed (kept outside the repo as `look-ahead-time.test.ts.txt`, its output as `look-ahead-time.log.txt`): `npx vitest run` of that one file, 34 s, node v20.20.2, 4 cores of this sandbox, one run. The times are of this machine; a phone is slower by a factor that is UNKNOWN.
