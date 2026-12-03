@@ -2,6 +2,101 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 4d7e88cd (T26)
+
+Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept (decals take 5, earth take 7); no take of the base (the lead's word of 4:34 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The base repeats by itself and lies in one layer. `assets-src/floor-la1/ground.py` (`quilt`) joins the tool's tile (take 9, bytes untouched in `original/`) over 160 pixels each way along the line where the two sides differ least; `base.png` is now 1,094 pixels, 11.10 L. `src/world/floors/layout.ts` lays it plainly side by side: no second layer, no mirror. Each pixel of the view is filled by the base once.
+- The wear: five paths, 2.6 to 10 L long, made by script from one even field of worn ground (earth take 7): the alpha is written by `ground.py` (`wear`) with the game's seed, no colour changed. Laid turned any way at 0.72 of full, so that they cross and join. `earth_a.png` to `earth_e.png` are gone.
+- The slabs: six groups of 8 to 20 thick slabs of three sizes with side faces (decals take 5), `paving_a.png` to `paving_f.png`; four in five groups lie on a patch of wear.
+- With SCENE 16 on main (T26), `solids.ts` and `things.ts` read `clearedAt` and `brokenAt` from the item's own type; the casts are gone. Nothing of mine stands in CONTRACT 3's table of owners (src/sim/contract/README.md l.447 to l.459).
+- For Q1: new frames `paving_f`, `wear_a` to `wear_e`; `earth_a` to `earth_e` gone; `base` 1,094 px; `part.json` made by `make.py`, every frame with its `from`. No new call of the seam.
+- Proof: `assets-src/floor-la1/proof/Dusk Knight - Floor LA1 pass 3 the base in one layer against two and the wear and slabs beside LA1 - 2616x1554.jpg` (`proof_pass3.py`); the four sheets of the windows are made anew (`proof.py`). The level in them is my own ride of the scene's demo fixture, seed 20261202, second 30; no committed replay (refused until RIDE T22).
+
+### MEASURED on the tested tree e257ae2d (main 4d7e88cd merged), 4:51 to 5:01 AM MT
+
+`npm test` exit 0: 347 files, 347 passed, 0 failed, 0 skipped; 4,756 tests, 4,654 passed, 0 failed, 91 skipped, 11 todo (tsc is its second step: 0). `npm run build` exit 0: dist/ holds 703 files, 18,572,421 bytes. Own: `npx vitest run tests/world/floors` 3 files, 33 passed; `python3 tests/world/floors/floor_pixels.py` pass; `python3 assets-src/floor-la1/make.py --check` 0. After the tested tree only this report and one proof picture were added. Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 4af9002a9e9364ff7f1e6da03087aa2a63bad415`): PASS, 50 pictures read, 43 named by a row of ASSETS.md, 7 with no row (as before: not mine), 50 with a block, 0 faults.
+
+### The measures of the floor's pixels, made anew (`tests/world/floors/floor_pixels.py`)
+
+The readings of FLOOR 2 could not judge a plain repeat, so three were replaced; each finds its dummies.
+
+- SEAM (the line where two tiles meet in the picture): before, the largest step across the line against a fixed bound; it flagged a line that no eye sees, because the card holds the texel at a tile's edge for the half pixel where two tiles meet. Now the step 2 pixels apart after a blur of 1 pixel, and a coarse one as before, each ranked among the same step on every other line of the picture; a line fails at rank 0.99 or over. MEASURED: the tile lines stand at rank 0.55 to 0.98 across (highest 0.9775, on the phones), 0.19 or less down.
+- JOIN (the script's own line inside the tile, read from `frames.json`): the step across it against the same line moved aside. MEASURED: 5.063 (bound 6.124) and 4.708 (bound 6.491): no larger than elsewhere.
+- REPEAT (a thing in the tile that the eye would meet again every 11 L): the largest landmark of the tile, in Lab, shapes of 0.3 to 2 L. MEASURED: 3.266 for the kept tile. LANDMARK 4.5 is a PICK from three pictures and one eye (the kept tile 3.266; the same with a spot 12 of 100 darker 5.328; base take 5, which showed its repeat, 6.377; the working reference 17.373), not a rule of the kit.
+- The dummies, all found: a slope; take 9 laid plainly without its join (3.284 over the bound 2.925); the same with decals; a straight join (7.195 over 6.164); the working reference; the darker spot.
+
+### The frame time again, and what else fills pixels twice (MEASURED here; a phone itself is UNKNOWN)
+
+`node tests/world/floors/dev/floor-time.mjs --n 60 --rounds 3`, 4:46 to 4:48 AM MT: the upright phone's window 1179x2556, seed 20261202, 30.00 s, 29 bodies, 180 pictures a way, Chromium 159.0.8154.6 in software (SwiftShader), two cores. Trial t26 was due to end about 4:48 AM MT and may have run beside it; a small script of mine did. The clean measure is owed when the lead says.
+
+| the ground | middle of the pictures | 95 of 100 under | parts drawn | pictures bound |
+|---|---|---|---|---|
+| the stand-in ground (no painted floor) | 103.6 ms | 114.3 ms | 305 | 0 |
+| the painted floor as it is (one layer, the wear, the decals) | 248.2 ms | 294.5 ms | 161 | 118 |
+| the painted floor, the base alone | 175.4 ms | 229.8 ms | 80 | 37 |
+| (LOOT 2, 28023f5d) the base in two layers, the decals of FLOOR 2 | 295.1 ms | 355.8 ms | 153 | 110 |
+| (LOOT 2, 28023f5d) the base in one layer, the decals of FLOOR 2 | 211.6 ms | 253.0 ms | 147 | 104 |
+
+- The one layer saves what it was measured to save: the floor as it is costs 46.9 ms a picture less than the two layers of FLOOR 2 did.
+- What else fills pixels twice: the wear. `python3 tests/world/floors/dev/twice.py` (from the layouts the painter gives): the wear's boxes fill 0.73 to 0.77 of the window once more (0.773 on the upright phone, 35 boxes); every other decal together 0.05 to 0.06; 0.64 of the window lies under at least one box, 0.13 to 0.15 under two or more. The wear and the decals cost 72.8 ms a picture here (248.2 less 175.4), where the second layer of the base cost 83.5 ms. The broad paths of this pass cost 36.6 ms more than the earth of FLOOR 2 did.
+- Why: a path's paint covers 0.35 to 0.46 of its own box (`wear_a` to `wear_e`, alpha of 12 or more); the rest of the box is clear and is filled all the same.
+- F's field `lordRing` on the ground's item (mail of 4:53 AM MT; agent/scene-18 aef850f9, not on main, nothing writes it today): NOT DONE in this rev. CORRECTED at 5:04 AM MT, after the mail FLOOR 3: I read the field's own words on agent/scene-18 (src/contracts/world.ts l.195 to l.202): it is there "so that the floor's painter keeps the things of a level's rim out of the ring". The floor lays no thing of a level's rim today (the base and the decals lie everywhere alike), so nothing is owed until it does; my QUESTION 2 of the mail (decals that touch the ring's line) was a misreading and is withdrawn in my next mail.
+- The mend I would make (NOT DONE; my pick): cut each path into cells of about 1 L and lay only the cells that hold paint: the same picture, about 0.3 of the window filled once more in the place of 0.77. It needs no new take and no new call of the seam; it adds frames to the pack.
+
+### The outline measure on painted bodies alone (MEASURED; the lead's order of 2:37 AM MT)
+
+A scratch merge, never pushed: this rev with `origin/agent/world-bodies` 7d0cdb5f (Q3) in a worktree of its own, the floor's dev page there naming Q3's `installBodies()` beside the floor and keeping the pack while the ground's painter is taken off for the second still. `node tests/world/floors/dev/floor-still.mjs --windows phoneUpright`, then the sums of `tests/world/floors/outline_measure.py` on the two stills: the upright phone 1179x2556 (the measure's own scale), second 30 of my own ride, seed 20261202, 29 bodies by the scene's count; every body the sums found is a Boar Raider (no Gargoyle Hound is among the readings).
+
+- Nine readings on painted Boar Raiders: eight bodies that stand alone, 2.849, 3.021, 3.161, 3.233, 3.264, 3.563, 3.635, 3.902 to 1, and a clump of about twenty read as one, 3.093 to 1. The line is 3.0 to 1 (BALANCE-feel.md, `Pass number`). Eight are over it; one is under: 2.849, a raider that stands beside a group of loose stones (the stones' dark side is the nearest floor there).
+- On the scene's stand-in ground the same nine read 3.871 to 4.779: the painted floor takes 0.6 to 1.2 off a painted body's number.
+- Not painted bodies, read by the same sums and under the line: the rider's stand-in where it touches a painted solid (1.926) and the round tower alone (1.943: a solid has no outline pair; the plan's line is for bodies).
+- Proof: `assets-src/floor-la1/proof/Dusk Knight - Floor LA1 outline measure on the painted Boar Raiders upright phone at 200 percent - 1992x798.jpg` (every reading with its body). The boar's picture is Q3's, generated by a machine as its own row in ASSETS.md says.
+- Not run: the other three windows; the hound; the nine fixed patches of the proof.
+
+### What a fresh eye would fault (the whole list is in the recipe)
+
+The base's blades coarser and yellower than LA1's; the wear patches each a shape of its own where LA1's is a wash that covers twice as much (MEASURED by one colour rule on both: 0.34 of LA1's middle field, 0.19 of the floor); the slabs grey, rounded, cobble-like in tidy islands where LA1's are flat tan squares in loose grids.
+
+### The takes, kept and not kept
+
+The floor reference 2 made, 1 kept; the base 10 made, 1 in use (take 9, joined by script); the decals 5 made, 3 in use; the worn earth 7 made, 1 in use; the drifts 2 made, none in use. Props and loot as in LOOT 2.
+
+## 4:27 AM MT, Dec 3: LOOT 2 (the floor's frame time, one layer against two; the loot's second pass); holds main 1f6cef3
+
+Ordered by the lead at 4:06 AM MT, points 2 and 3.
+
+### The frame time of the level with the base in one layer and in two (MEASURED here; a phone itself is UNKNOWN)
+
+`node tests/world/floors/dev/floor-time.mjs --n 60 --rounds 3` (new; a dev page of my folder, nothing of the game changes). The upright phone's window 1179x2556, seed 20261202, the scene's demo fixture through the seam at 30.00 s of its clock, the same tick for every reading, 29 bodies. One whole picture is the scene's draw, the renderer's render and the wait until the card has finished (gl.finish and one pixel read back). 180 pictures a way; the first round of each is not counted. Headless Chromium 159.0.8154.6 with the software renderer (SwiftShader), on the build machine of two cores, while trial t26 ran on the same machine (4:17 AM MT).
+
+| the ground | middle of the pictures | 95 of 100 under | parts drawn | pictures bound |
+|---|---|---|---|---|
+| the stand-in ground (no painted floor) | 103.7 ms | 121.9 ms | 305 | 0 |
+| the painted floor, the base in two layers (as it stands) | 295.1 ms | 355.8 ms | 153 | 110 |
+| the painted floor, the base in one layer | 211.6 ms | 253.0 ms | 147 | 104 |
+
+- The second layer of the base costs about 83.5 ms a picture here (295.1 less 211.6), 28 of 100 of the painted floor's picture. The whole painted floor costs about 108 ms over the stand-in with one layer and about 191 ms with two.
+- What this is and is not: a software renderer fills every pixel on the processor, so the numbers are a measure of pixels filled (the window is 3.0 million pixels and each layer of the base covers all of it), not of a phone's card. It says the second layer is the dearest single thing of the floor; it does not say what a phone does. A phone's frame time is UNKNOWN and stays under NOT DONE.
+- The readings are written to `out/work/floors/time/TIME.json` (not committed; `out/` is ignored).
+- It bears on pass 3: a base that repeats by itself in one layer saves that cost.
+
+### The loot's second pass (no take)
+
+- WITHDRAWN: my fault "the coin is a stack of four where SC1 shows single coins". MEASURED on SC1: it shows gold as piles of about four coins at five places and no single coin; `coin.png` is SC1's pile in count, size and finish.
+- MOOT: the red gem (the gems are PA3's by the manager's ruling).
+- MENDED by script: the gems' longest side now counts the plan's dark edge (`assets-src/props-la1/make.py`); the first tier was 0.39 L tall in its file, 1.6 times SC1's gem, and is now 0.30 L with its edge, its paint 0.24 L as SC1's by ruler; the second and the third follow (0.38, 0.46 L with the edge). The three gem files, `part.json` and `src/world/floors/things.json` are made anew by `make.py`; the original is untouched.
+- Proof: `assets-src/props-la1/proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x2608.jpg` (a new row: SC1 as it is beside the made files laid on it at SC1's pixels a L, 300%; the game-size rows made anew). It takes the place of the GEMS block's `... - 4024x1858.jpg` (the same sheet, one row less), which leaves the folder.
+- Fresh eye: the gems' edge is far heavier than SC1's own gems' thin outline (the plan's edge, BALANCE.md l.352; kept); faces cleaner than SC1's; the first tier small at the wide window.
+
+MEASURED on this tree (pictures' commit 9cd3bcaa): `npm test` exit 0: 238 files, 237 passed, 0 failed, 1 skipped; 3,249 tests, 3,207 passed, 0 failed, 42 skipped (4:22 to 4:29 AM MT). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 703 files. `python3 assets-src/props-la1/make.py --check` ok (24 files); own tests 3 files, 32 passed; `python3 tests/world/floors/floor_pixels.py` pass. Marks (origin/agent/gate 16a06c64, `node tools/marks.mjs --rev 9cd3bcaa48bba510d9c3d9f1b5e5287613b16173`): PASS, 48 pictures read, 41 named by a row, 7 with no row (Q3's takes not kept), 0 with no block, 0 faults.
+
+Takes: none made in this rev. Standing (made, kept): floor reference 2, 1; base 10, 1 in use; decals 4, 3; earth 6, 1; drifts 2, 0; props reference 1, 1; crate 1, 1; barrel 1, 1; loot reference 1, 1; loot sheet 1, 1 (its gold); gems 2, 1; chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1; keg 2, 1; open chests' sheet 1, 1; solids' reference 1, 1; the three solids' sheets 1, 1 each; break sheet 1, 1.
+
+NOT DONE: a phone's own frame time (UNKNOWN); the floor's pass 3 (in work: the base in one layer that repeats by itself, the wear as broad paths, the slabs); the outline measure on painted bodies; the shows of a cleared solid and of a broken prop in the demo still (wait for SCENE 16 on main).
+
 ## 4:14 AM MT, Dec 3: FLOOR LAND (the ground's painter answers for land 1 alone); holds main 1f6cef3
 
 F's fault (mail of 4:02 AM MT, SCENE 17 of agent/scene 5a7c428f, not on main) and the lead's order of 4:06 AM MT: from SCENE 17 on the ground's item carries the code of the land its level lies in as its look ('LA1' to 'LA8'; '' where no level stands behind it), and the scene drops a land's stand-in ground when a painter answers for that code. The floor was named for every ground (`ANY`), so LA1's painted ground would have lain under LA2 to LA8.

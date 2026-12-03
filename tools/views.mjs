@@ -179,7 +179,7 @@ export async function writeWindow(browser, baseUrl, window, jobs, hz, fps, out, 
         const asked = job.diagnostic ?? 'none';
         if (asked !== diagnostic) {
           const has = await opened.page.evaluate(() => typeof window.showcase.setDiagnostic === 'function');
-          if (!has) throw new Error(`the game's page has no call for the diagnostic view "${asked}" (window.showcase.setDiagnostic): the contract's Game does not hand the scene's setDiagnostic on yet`);
+          if (!has) throw new Error(`the game's page has no call for the diagnostic view "${asked}" (window.showcase.setDiagnostic): the app's Game does not fill Game.setDiagnostic of the contract yet (src/contracts/game.ts)`);
           await call(opened.page, 'setDiagnostic', asked);
           diagnostic = asked;
         }

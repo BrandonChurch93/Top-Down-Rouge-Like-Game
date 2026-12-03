@@ -377,6 +377,9 @@ describe('Wrong Foot (boss-cards/LA1-borderland-keep.md, the Ogre\'s signature)'
     expect(own(f).phase).toBe('earned');
     // The frame names the signature whose opening it stands in.
     expect(own(f).sign).toBe(wrongFoot().name);
+    // What it shows (the contract's B11, E15): the pose of the contract's own word, from this tick to the opening's end.
+    expect(f.state.boss!.pose).toBe('wrongFoot');
+    expect(bossBody(f).act).toMatchObject({ state: 'move', since: f.state.clock.tick, until: f.state.clock.tick + f.ctx.ticks(f.data.number('ogre.wrongfoot_open_s')), card: '' });
     expect(turned).toBeGreaterThan(limit);
     expect(turned - step).toBeLessThanOrEqual(limit + NEAR);
     expect(moves).toBeLessThan(window);

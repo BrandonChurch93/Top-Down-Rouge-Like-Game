@@ -1,0 +1,118 @@
+{
+  "part": "ui-kit",
+  "pack": "common",
+  "size": {
+    "px": 60.714286,
+    "setting": "enemy_giant_body_radius_L"
+  },
+  "alpha": "asis",
+  "made": "code",
+  "frames": [
+    {
+      "name": "digit_0",
+      "file": "field/digit_0.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_1",
+      "file": "field/digit_1.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_2",
+      "file": "field/digit_2.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_3",
+      "file": "field/digit_3.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_4",
+      "file": "field/digit_4.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_5",
+      "file": "field/digit_5.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_6",
+      "file": "field/digit_6.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_7",
+      "file": "field/digit_7.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_8",
+      "file": "field/digit_8.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "digit_9",
+      "file": "field/digit_9.png",
+      "anchor": [
+        21.0,
+        28.0
+      ]
+    },
+    {
+      "name": "health_track",
+      "file": "field/health_track.png",
+      "anchor": [
+        83.0,
+        14.5
+      ],
+      "from": "original/redraw/bar.groove.track.track.png"
+    },
+    {
+      "name": "health_fill",
+      "file": "field/health_fill.png",
+      "anchor": [
+        0,
+        8.5
+      ]
+    },
+    {
+      "name": "health_rim",
+      "file": "field/health_rim.png",
+      "anchor": [
+        83.0,
+        14.5
+      ],
+      "from": "original/redraw/bar.groove.track.track.png"
+    }
+  ]
+}

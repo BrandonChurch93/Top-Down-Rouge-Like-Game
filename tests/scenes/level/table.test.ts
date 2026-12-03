@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -118,9 +118,11 @@ describe('the draw table of a level\'s scene', () => {
     const byForm = ENEMY_FORMS.map((form) => picture(partsOf(item('enemy', { look: body, form, value: 1 })), blankItem()));
     expect(new Set(byForm).size).toBe(ENEMY_FORMS.length);
     for (const form of FORMS_WITH_HEALTH) {
-      const full = picture(partsOf(item('enemy', { look: body, form, value: 1 })), blankItem());
-      const half = picture(partsOf(item('enemy', { look: body, form, value: 0.5 })), blankItem());
+      // The health mark's own row (R38): the share left changes its picture, and nothing of the body's.
+      const full = picture(partsOf(item('health', { look: body, form, value: 1 })), blankItem());
+      const half = picture(partsOf(item('health', { look: body, form, value: 0.5 })), blankItem());
       expect(half).not.toBe(full);
+      expect(picture(partsOf(item('enemy', { look: body, form, value: 0.5 })), blankItem())).toBe(picture(partsOf(item('enemy', { look: body, form, value: 1 })), blankItem()));
     }
     // The states of a body each change its picture.
     const base = picture(partsOf(item('enemy', { look: body, form: 'regular' })), blankItem());
@@ -136,6 +138,7 @@ describe('the draw table of a level\'s scene', () => {
     const cases: DrawItem[] = [
       ...PHASE_1_BODIES.map((b) => item('enemy', { look: b.body, form: b.form, value: 0.5 })),
       item('rider', { size2: 1 }),
+      item('health', { look: PHASE_1_BODIES[0].body, form: FORMS_WITH_HEALTH[0], value: 0.5 }),
       item('hazard', { look: hazardLook('circle', 'Hit'), form: 'live', t: 1 }),
       item('hazard', { look: hazardLook('ring', 'Heavy'), form: 'tell', t: 0.5, size2: 0.5 }),
       item('hazard', { look: hazardLook('sector', 'Graze'), form: 'tell', t: 0.5, size2: 0.25, arc: 0.5, angle: 1 }),
@@ -202,7 +205,9 @@ describe('the draw table of a level\'s scene', () => {
       for (const p of parts) expect(hurts.has(p.colour), `the warning ${shape} is in no colour of a hurt`).toBe(false);
       pictures.add(picture(parts, it));
     }
-    expect(pictures.size).toBe(LOOKS.warnings.length);
+    // An entry mark of a boss's call is drawn as a circle's warning is (R27: the word is for a painter).
+    expect(pictures.size).toBe(LOOKS.warnings.length - 1);
+    expect(LOOKS.warnings).toEqual([...HAZARD_SHAPES, WARNING_ENTRY]);
     // The ring less its gap: one arc that faces away from the gap and stops at the gap's two sides.
     const gapDir = 1;
     const gapHalf = 0.3;

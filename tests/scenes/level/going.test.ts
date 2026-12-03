@@ -399,15 +399,21 @@ describe('the going of an elite at a boss\'s warning', () => {
       const model = new SceneModel();
       model.tick(state, []);
       const alive = shown(model, state, e.id)!;
+      const marks = (): number => model.list(state, 0).filter((o) => o.kind === 'health' && o.id === e.id).length;
+      const markedAlive = marks();
       state.clock.tick++;
       model.tick(state, [withdraw(state, e)]);
       const going = shown(model, state, e.id)!;
       const parts = (it: DrawItem) => { const rec = recorder(); rowOf('enemy').parts(it, rec.sink); return rec.parts; };
       const was = parts(alive);
       const now = parts(going);
-      const health = (list: typeof was) => list.filter((p) => p.colour === COLOUR.hpBack || p.colour === COLOUR.hpFill).length;
       const goldPoints = (list: typeof was) => list.filter((p) => p.shape === 'tri' && p.colour === COLOUR.elite);
-      expect(health(was)).toBeGreaterThan(0);
+      // The health mark is an item of its own (the row `health`, R38): one for him alive, none for him going.
+      expect(markedAlive).toBe(1);
+      expect(marks()).toBe(0);
+      // The body's own row lays no part of a health mark, alive or going.
+      const health = (list: typeof was) => list.filter((p) => p.colour === COLOUR.hpBack || p.colour === COLOUR.hpFill).length;
+      expect(health(was)).toBe(0);
       expect(health(now)).toBe(0);
       const cue = goldPoints(now).filter((p) => !goldPoints(was).some((q) => q.x === p.x && q.y === p.y));
       expect(cue.length).toBe(goldPoints(now).length - goldPoints(was).length);
@@ -418,8 +424,8 @@ describe('the going of an elite at a boss\'s warning', () => {
         expect(p.y).toBeCloseTo(going.y, 12);
         expect(Math.cos(p.rot)).toBeCloseTo(WAY.right.dx, 12);
       }
-      // The rest of him is as he was: every part of the living body that is no health mark is there still.
-      expect(now.length).toBe(was.length - health(was) + cue.length);
+      // The rest of him is as he was: every part of the living body is there still.
+      expect(now.length).toBe(was.length + cue.length);
     }
   });
 

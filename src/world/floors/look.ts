@@ -28,16 +28,28 @@ export interface DecalKind {
   readonly under?: readonly string[];
   /** The share of this kind's decals that have one under them. */
   readonly underShare?: number;
+  /** How solid the one under it is drawn; the kind's own `alpha` where none is given. */
+  readonly underAlpha?: number;
 }
 
 /**
- * From the ground up: worn earth, then paving (each group over a stretch of worn earth of its own, so that the
- * wear joins the paving as in LA1), then loose stones, then flowers. PICK (see the head of the file).
- * A kind's cells are its own (a salt of the hash), so the kinds do not line up with each other.
+ * How solid the wear lies on the grass at its middle. PICK of the floors' builder, MEASURED on the approved
+ * LA1: its worn stretches are about (185, 141, 75) where its grass is about (146, 130, 52); the tool's worn
+ * ground (floor_earth_t7) is (205, 151, 78) and the base (140, 136, 46), so at 0.72 the wear over the base
+ * comes to LA1's worn colour, and the grass still shows through it as it does in LA1.
+ */
+const WEAR_ALPHA = 0.72;
+
+/**
+ * From the ground up: the wear (broad worn paths, turned any way, so that they cross and join), then the
+ * paving (each group over a patch of wear of its own, so that the wear joins the paving as in LA1), then
+ * loose stones, then flowers. PICK (see the head of the file). The paving is not turned: its slabs are
+ * painted thick, seen from the front corner and steeply from above as LA1's, and a turn would stand them
+ * on their side faces. A kind's cells are its own (a salt of the hash), so the kinds do not line up.
  */
 export const DECALS: readonly DecalKind[] = [
-  { name: 'earth', frames: ['earth_a', 'earth_b', 'earth_c', 'earth_d', 'earth_e', 'earth_e'], cellL: 4.6, share: 0.45, turns: 'any', alpha: 1 },
-  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e'], cellL: 5.2, share: 0.42, turns: 'quarter', alpha: 1, under: ['earth_a', 'earth_b', 'earth_c', 'earth_d'], underShare: 0.8 },
+  { name: 'wear', frames: ['wear_a', 'wear_b', 'wear_c', 'wear_d', 'wear_e', 'wear_b'], cellL: 4.9, share: 0.8, turns: 'any', alpha: WEAR_ALPHA },
+  { name: 'paving', frames: ['paving_a', 'paving_b', 'paving_c', 'paving_d', 'paving_e', 'paving_f'], cellL: 5.2, share: 0.42, turns: 'none', alpha: 1, under: ['wear_d', 'wear_e', 'wear_d'], underShare: 0.8, underAlpha: WEAR_ALPHA },
   { name: 'stones', frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d'], cellL: 3.1, share: 0.3, turns: 'none', alpha: 1 },
   { name: 'flowers', frames: ['flowers_yellow', 'flowers_violet', 'flowers_yellow'], cellL: 2.9, share: 0.34, turns: 'none', alpha: 1 },
 ];
@@ -48,16 +60,6 @@ export const DECALS: readonly DecalKind[] = [
  * the decals are the first thing the word thins (the lead's order of Q2), the base is never thinned.
  */
 export const KEEP: Readonly<Record<string, number>> = { high: 1, medium: 0.5, low: 0.25 };
-
-/**
- * The base is laid twice: once whole, and once more over it at this share of alpha, moved by these shares of a
- * tile. Each layer is the base mirrored and repeated, never stretched; the two together have no mirror line,
- * since no edge of one layer lies on an edge of the other. PICK of the floors' builder: one layer alone showed
- * its mirror lines as a four-fold figure where four tiles meet (MEASURED: tests/world/floors/readings.json,
- * "one layer alone"); the shares 0.382 and 0.618 are the two parts of the golden cut, as far from a half and
- * from each other's lines as a shift can be. The cost is one more layer the size of the view.
- */
-export const SECOND_LAYER = { shiftX: 0.382, shiftY: 0.618, alpha: 0.5 } as const;
 
 // ---------------------------------------------------------------------------------------------------
 // The things on the ground (src/world/floors/things.ts): the props, the gems, the gold.
