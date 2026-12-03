@@ -2,6 +2,99 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## BUILD-31 A, the scroll bar and the hold's two calls: no control looks live and does nothing, Defeat acts on a fresh press alone, a list that scrolls carries the plan's one bar, the kit is told the time of its pictures. Dec 3, 2026, 2:26 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is dcc31b5f (bbef0f35 and, over it, the walks' named time limits, files of tests/ui alone); this commit adds the report alone. It holds main 3717e06c and G3's agent/screens-3 5c4fa4ad (the painter's `hold(word)`, `rowOf`'s stand-in face, the glyph rows 6d75453a).
+
+### What it holds (first-parent line over 86bd35c9)
+
+- 0324843b BUILD-31 A. `src/app/core.ts` `Core.shut(control)`: true for a control of the menu showing whose press this page refuses as its save stands; asked of the screen's own reducer, dry (no step is taken). `src/ui/compose.ts` `ComposeOptions.shut`: a shut control is drawn in its disabled state. `Core.saveStands()`: the screen is composed again when the save's standing changes. The Settings of a page that reads only show every row and change none (exact-rules l.129, H6). The Settings' own Export hands the code as the banner's does (l.131 H7, l.133 H8). New tests `tests/app/no-dead-control.test.ts` (5), `tests/app/defeat-fresh.test.ts` (2), `tests/app/stand-ins.ts`; `tests/app/page-check.mjs` section `only=fresh`.
+- 0bc99a9a THE SCROLL BAR (LEAD-RULINGS.md l.391, LR304; research/round7/compose/SCHEMA.md l.157; the record's rule read from compose.py l.1438). `src/ui/compose.ts`: a list of clip y whose rows are longer than its box carries a track at the box's right edge inside it, `rules.json shapes.<family>.scrollbar_w` wide by the window's scale and as high as the box, and a thumb whose length is the box's share of the rows, never under `styles.json scrollbar.min_thumb` by the family's scale, placed by how far the list is scrolled; two pill pieces in the styles' colours; none where the element says `scrollbar: false`. `src/app/game.ts`: a mouse drags the thumb or presses the track and wins over a control under it; a finger on the bar drags the list as before. New test `tests/ui/compose-scroll-bar.test.ts` (4); `page-check.mjs` section `only=bar`. The every-file walks of mine take a named patience (`WALK_MS`, `CARRY_MS`) in place of vitest's 5 s.
+- bbef0f35 THE HOLD's two calls. `src/app/world.ts` `WorldBoot.holds(kit, word)`: `run` at a ride's beginning, `menus` when the ride is left, each once at the change (a Retry tells nothing), not awaited, a failed letting go no fault of the ride. `tests/app/world-boot.test.ts` (2 new).
+- dcc31b5f THE NAMED PATIENCE (the lead's ruling of 1:58 PM MT): `tests/ui/fit/patience.ts` holds what each every-file walk of the composer's tests took on a loaded machine and gives it eight times that (two cores for four, a build beside it, and room: 2 x 2 x 2); the one number for all (`WALK_MS`) is gone from 13 files, 23 walks. The table is below.
+- Merges: main 3717e06c; G3's 1bae0a6e, 5c4fa4ad.
+
+### MEASURED on bbef0f35 (and, where said, on dcc31b5f)
+
+- `npm test` (whole, `nice -n 15`, nothing else running but one type check), 1:59 to 2:18 PM MT, on bbef0f35: 644 files passed, 0 failed; 9,688 passed, 1 expected fail, 45 skipped, 14 todo (9,748 in all); 1,146.51 s; exit 0.
+- On dcc31b5f, which changes files of tests/ui alone: `npx tsc --noEmit` exit 0; `npx vitest run tests/ui` 98 files passed, 0 failed; 1,088 passed; 78.55 s. The whole test was not run again on it; it is run on the background's tip, which holds it (below).
+- Quick list on its tree (the six folders, engine-math, no-clock), nothing else running: 191 files passed, 0 failed; 2,328 passed, 1 expected fail, 4 skipped, 1 todo (2,334 in all); 161.33 s. `npx tsc --noEmit` exit 0. `npm run build` exit 0; dist 3,234 files, 82,589,333 bytes. `npm run hostcheck -- --no-build`, last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- In a real browser on the built site: `node tests/app/page-check.mjs only=live` exit 0, 36 PASS lines; `only=fresh` all passed; `only=bar` all passed.
+- Defeat's fresh press (`only=fresh`, wide): controller A held from the ride through the moment is no press on Defeat, let go and pressed it is one; Enter held with its repeats, Space and a click in the moment do nothing; a thumb held where Retry will stand and lifted on Defeat is no press, a tap there is one; 0 page faults. Red control: with the refusal of a repeated key taken out of `src/app/game.ts` the Enter line fails; put back.
+- The scroll bar by `tests/ui/compose-scroll-bar.test.ts`: 1,569 carried files hold a list that scrolls; 1,738 lists carry the bar, 0 say no bar, 92 thumbs stand at the least length. Against the record's own rule (the file's `content_h` over the box): 1,738 lists in both, 338 in neither, 0 here alone, 7 in the record alone (import_save/focus_cancel_ipad_t150 `save rows`; six store/weapons_found_none ipad files' `stock`: there only the foot's room of `content_h` reaches under the box, no row does). Two red controls: a composer that lays no bar fails 3 of the 4 tests, a thumb that never moves fails 2.
+- The scroll bar in the browser (`only=bar`, wide, codex_bestiary/elite_entry): the thumb is 507 px long at x 1865 from y 250; dragged 254 px by the mouse it follows; it stops at the top and at the foot (525 to 1031); a press on the track brings the thumb's middle to the press (777.5 for 778); a finger on the bar dragged up drags the list (the thumb from 250 to 414); 0 page faults.
+- LOOKED AT: stills of the built page with the bound screen, `codex_bestiary/lord_entry` on the sideways phone and `victory/victory_unopened_chests` on the upright phone: the bar stands at the list's right edge inside the frame, a dark track and a light gold thumb; on the Victory the third damage row is cut by the list's edge as a list that scrolls is.
+- The hold's calls: `tests/app/world-boot.test.ts` 11 passed; two red controls (told at every drawing; a rejection let through) each fail one test. NOT MEASURED in a browser: the committed register has no row with a word, so nothing is let go today (G3's own browser check of the painter's half: its mail of 1:50 PM MT).
+- The whole test on 0324843b alone (1:26 to 1:53 PM MT, with my quick lists, stills and browser checks beside it) was RED by time alone: 10 files, 14 tests, every one `Test timed out` (5 s, 72 s, 120 s: tests/sim/weapons real loops, tests/bots/run, first-minute, whole_run, and my compose-well walk); 631 files and 9,649 tests passed. Not handed; the run above is the judge.
+
+### THE BACKGROUND (addendum 015 rule 1): built and measured, on its own line, NOT on this branch
+
+- One commit (4 files: `src/app/core.ts`, `src/app/game.ts`, `tests/app/away.test.ts`, `tests/app/hidden-page-check.mjs`) over dcc31b5f + the contract's c453fd49 + the stores' SAVES 11 0bf90158 (two merges): local sha b634056e. The page out of sight pauses and checkpoints in the task of its hiding, every time, and hands the save's leave that checkpoint. The seam agreed with the stores' agent: `Saves.leave(state, why)` begun in the calling task, answering `{ saved }`; the stores' `watchPageHidden` is wired to `document` visibilitychange and `window` pagehide.
+- MEASURED on b634056e, nothing else running (2:21 to 2:25 PM MT): quick list 193 files passed, 0 failed; 2,367 passed, 1 expected fail, 4 skipped, 1 todo; 162.27 s. `node tests/app/hidden-page-check.mjs` ALL PASS on the built site, its `red` arm 4 FAILED as it must. hostcheck's last line PASS. `page-check.mjs only=live` exit 0 (36 PASS lines), `only=fresh` and `only=bar` all passed. dist 3,231 files, 81,939,745 bytes.
+- `npx tsc --noEmit` there: 4 errors, none in a file of mine and none without c453fd49: src/scenes/level/model.ts l.1266 (`AnyShape` given where `Shape` is asked); tests/sim/boss/warlord-ride.ts l.182, l.187 (`string | null` for `string`); tests/world/marks/footprints.test.ts l.13 (a record that lacks the contract's new shapes). They are the contract's rev against today's scene, boss tests and marks; so `npm run build` stops at its type check and the site above was built by vite alone (`node node_modules/vite/bin/vite.js build`, exit 0).
+- The six time-limit reds of the first measure of this line (taken under my own load, with other runs beside it) are gone in the clean run above.
+- The whole `npm test` on b634056e: started 2:25 PM MT, not ended when this was written; its line is the next section's.
+- Not on agent/screens: no pushed branch of mine holds a rev of another agent that is not on main. It is handed as its own branch (QUESTIONS).
+
+### THE WALKS' TIME LIMITS (`tests/ui/fit/patience.ts`), ms
+
+What each took is the greater of two whole `npm test` on four cores: one beside a quick list, stills and three browser checks (1:26 to 1:53 PM MT, the loaded machine: ten files of that run timed out), one alone (1:59 to 2:18 PM MT). The limit is eight times that.
+
+| Walk | File | Took, loaded | Took, alone | Limit |
+|---|---|---|---|---|
+| codeMarksInCap | code-marks | 2,896 | 3,392 | 27,136 |
+| clipInWindow | compose-clip | 2,433 | 2,064 | 19,464 |
+| textSizeEveryElement | compose-controls | 1,178 | 1,381 | 11,048 |
+| deadWords | compose-dead | 1,205 | 1,276 | 10,208 |
+| frameWindows | compose-frame | 1,004 | 868 | 8,032 |
+| iconOnWord | compose-icon | 11,841 | 2,652 | 94,728 |
+| iconAlone | compose-icon | 3,274 | 1,939 | 26,192 |
+| iconByStrokes | compose-icon | 8,725 | 2,283 | 69,800 |
+| iconDimState | compose-icon | 6,153 | 3,349 | 49,224 |
+| padEveryWord | compose-pad | 1,968 | 1,840 | 15,744 |
+| roomPlace | compose-room | 3,021 | 2,953 | 24,168 |
+| roomCutWord | compose-room | 1,702 | 1,756 | 14,048 |
+| scrollBarEveryList | compose-scroll-bar | not in it | 3,508 | 28,064 |
+| scrollBarMouse | compose-scroll-bar | not in it | 999 | 7,992 |
+| scrollBarNone | compose-scroll-bar | not in it | 1,228 | 9,824 |
+| treatmentLinesTold | compose-treatment | 3,489 | 3,806 | 30,448 |
+| treatmentEveryWord | compose-treatment | 2,924 | 2,677 | 23,392 |
+| treatmentUnit | compose-treatment | 2,861 | 2,845 | 22,888 |
+| wellEveryFill | compose-well | 5,048 (its 5 s ran out) | 4,228 | 40,384 |
+| wellInList | compose-well | 2,547 | 2,757 | 22,056 |
+| pieceUnit | piece | 5,718 | 3,971 | 45,744 |
+| pieceIconAlone | piece | 3,476 | 2,749 | 27,808 |
+| fitMeasureMiss | fit-measure | 1,491 | 1,391 | 11,928 |
+
+- Left as they were: the carry's `CARRY_MS` and `CHECK_MS` (120 s each, named, the lead's word not to raise them); `tests/ui/carry.test.ts` took 6,308 loaded.
+- Not mine: the walks of G3 (paint-clip 3,116, paint-beside 2,406, paint-fill-rows 1,549, own-words 1,786) and of G2's binders (codex_bestiary_unmet 13,810, codex_bestiary_pairs 3,905, upgrades 2,215), loaded ms as vitest printed them; G3 was asked for named limits by mail.
+
+### PICKS (8 new)
+
+- `src/app/core.ts`, Export: the Settings' Export hands the code as the banner's offer does, and is dead with no save or on a page that reads only (exact-rules l.129 to l.133).
+- `src/app/core.ts`, read only: every Settings row that would set a value, Import, Delete and Export are shut; the rail, Back and the banner's offer stay (l.129, H6).
+- The banner is laid only where a composed file holds it (Title, Main, the Settings' two moments); elsewhere the dead controls are dimmed and no reason line is drawn (laying it would cover the header: a new form).
+- `src/ui/compose.ts`, the thumb's colour: the styles' gradient is drawn as its first colour, the composer's standing rule for a gradient.
+- `src/ui/compose.ts`, the bar's length: by the rows as drawn, not the file's `content_h` (1,430 of 1,738 lists then have a thumb a little longer than the record's, by the foot's room).
+- `src/ui/compose.ts` `barTo`: a press on the track brings the thumb's middle under the pointer (the plan names no rule for it).
+- `src/app/game.ts`: a mouse on the bar wins over a control whose reach lies under it.
+- `tests/ui/fit/patience.ts`: eight times the loaded time (the ruling names no factor).
+- Standing: `LINE_HEIGHT = 1.2` typed until the data's DV25 f8693a64 (`composeDefault('line_height')`) is on main; the arrows' half strength; `calmFlashing`; the rule 4 and rule 9 picks.
+
+### NOT DONE
+
+- The background on this branch (above).
+- "The banner its reason line" on the menus other than Title, Main and Settings.
+- The scroll bar: a moment's own `scroll` offset in a file is not honoured (a list opens at its top); a sideways list has no bar (the record gives none); world_map's `clip: true` lists do not scroll.
+- The hold: a screen opened inside a ride (Pause's Settings, a confirm) will draw a menus-only part as its plain plate once the register has words (on WORLD 10's register: scroll.track, scroll.thumb, button.danger, chip, icon.tick, field.text); the cure is in the register's words, told to the kit's painter by G3 and to the packs' agent by me.
+- Dead in every standing still: the paste box of Import takes no press.
+- Unchanged from the section below: rule 9's gaps; Resume and Abandon; the lord's CONTINUE; `well_mask`; two real tabs; `Item.shade`; the controller's default; remapped keys not saved; the Victory's weapon icons dark; the knight's fall standing still until the scene's rev 8 lands; 15 icon names a ring.
+
+### QUESTIONS, each with my pick
+
+- How the background is handed for t34. My pick: one branch `agent/screens-bg` = this tip + the merges of c453fd49 and 0bf90158 + the one background commit, pushed when its whole test has ended; all or none with those two. agent/screens itself stays whole without them, so the rest can land if either falls out.
+- The reason line on the other menus. My pick: wait for the planner's composed files that hold the banner there; the controls are dimmed now.
+
 ## WORDS 2 and the rules of addendum 012, a rev after t33's: the record's line ends told word by word, arrows only off the screen, the flashing's word to the scene, a row a weapon on the results, the death moment and the reveals. Dec 3, 2026, 1:19 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 86bd35c9; this commit adds the report alone. It holds main 470a8a74 (T32 landed, addendum 015) and G3's agent/screens-3 62463c9b.
