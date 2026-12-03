@@ -2,7 +2,7 @@
 // elite; the motion classes; each attack card as a state machine whose tell, strike and recovery last the
 // card's times in ticks; strikes made into hazards; contact; the arrival grace; spawn, damage, kill, remove,
 // the far removal and the clean-up. It imports the contract, the data and nothing of another module.
-import { addEnemy, addHazard, enemyById } from '../contract/index';
+import { addEnemy, addHazard, enemyById, noteDeparture, sharedStatus } from '../contract/index';
 import type { Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, SpawnRequest, State, Vec } from '../contract/index';
 import { GAITS, bodyDef, gaitSpeed } from './bodies';
 import type { BodyDef, CardDef } from './bodies';
@@ -55,6 +55,8 @@ interface Ai {
 const aiOf = (e: Enemy): Ai => e.ai as unknown as Ai;
 
 const DAMAGE_CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+/** The setting that holds each class's damage in land 1, level 1. */
+const CLASS_SETTING = { Graze: 'graze', Hit: 'hit', Heavy: 'heavy', Crushing: 'crushing' } as const;
 
 /** The span of the separation grid's key: a count of cells no field reaches, no number of the game. */
 const GRID_SPAN = 2 ** 20;
@@ -128,6 +130,20 @@ function capOf(state: State, e: Enemy, card: CardDef): number {
   return hookCap(state.meta.level.land);
 }
 
+/**
+ * The damage of a class on this level before armour (Hazard.raw): the class's number of land 1, level 1
+ * (BALANCE.md l.83 to l.86) times the level's and the land's damage steps.
+ * PICK (BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps level_dmg_step
+ * and land_dmg_step only, the reading the rider takes for a hazard that names no raw.
+ */
+function rawOf(state: State, ctx: Ctx, cls: DamageClass): number {
+  const { land, level } = state.meta.level;
+  return ctx.data.number(CLASS_SETTING[cls]) * (1 + ctx.data.number('level_dmg_step') * (level - 1)) * (1 + ctx.data.number('land_dmg_step') * (land - 1));
+}
+
+/** True for a body the push table of BALANCE-build.md l.98 to l.106 calls an elite. */
+const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedElite';
+
 /** The rider's place a lead time ahead, the lead capped (ENEMIES-behaviours.md l.125). */
 function leadPoint(state: State): Vec {
   const v = state.rider.vel;
@@ -190,7 +206,7 @@ function startTell(state: State, ctx: Ctx, e: Enemy, def: BodyDef, at: number, d
     shape: card.kind === 'cone'
       ? { kind: 'sector', x, y, rInner: 0, rOuter: card.reachL, dir: Math.atan2(dy, dx), halfAngle: card.halfAngle }
       : { kind: 'capsule', x0: x, y0: y, x1: x + dx * card.reachL, y1: y + dy * card.reachL, r: card.widthL / 2 },
-    liveAt: ai.until, endAt: ai.until + ctx.ticks(card.strikeS), once: true, own: {},
+    liveAt: ai.until, endAt: ai.until + ctx.ticks(card.strikeS), once: true, raw: rawOf(state, ctx, cls), own: {},
   });
   ai.hz = hazard.id;
 }
@@ -271,13 +287,15 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
     ai.left = [];
   }
 
-  // A stand-in the weapons and the enemies agreed on (the contract holds no push): a weapon leaves the asked
-  // displacement in enemy.status.push {x, y, tick}; the body's owner applies it in its move and clears it.
-  // PICK (GAME-PLAN-build.md l.67 to l.77 give the distance, no time): the whole of it is applied in one tick.
-  const push = e.status['push'] as { x: number; y: number } | undefined;
-  if (push) {
-    e.pos = { x: e.pos.x + push.x, y: e.pos.y + push.y };
-    delete e.status['push'];
+  // The push that waits (revision 1 of the contract, SharedStatus.push): left by a weapon or by enemies.push
+  // after the class rules; the body's owner applies it at the top of its move and clears it.
+  // PICK (BALANCE-build.md l.98 to l.112 give the distance, no time): the whole of it is applied in one tick.
+  // The pose is known here alone (BALANCE-build.md l.102, l.103, l.112): an elite in a tell or a strike is
+  // planted where its tell began and takes none of it.
+  const shared = sharedStatus(e);
+  if (shared.push) {
+    if (!(isElite(e) && (ai.st === 'tell' || ai.st === 'strike'))) e.pos = { x: e.pos.x + shared.push.x, y: e.pos.y + shared.push.y };
+    delete shared.push;
   }
 
   if (tick < e.stunUntil) {
@@ -604,6 +622,7 @@ export const enemies: EnemiesModule = {
     // The lead's ruling on `credit`: true for every body the rider's weapons or effects kill, a boss-owned
     // body and a helper included; a removal the rider did not earn goes by remove() and sends no kill.
     ctx.emit({ type: 'enemyKilled', id: e.id, body: e.body, form: e.form, weapon, credit: true, pos: { x: e.pos.x, y: e.pos.y } });
+    noteDeparture(state, e, true, weapon);
   },
 
   remove(state: State, ctx: Ctx, enemyId: number, how: RemoveHow): void {
@@ -616,5 +635,35 @@ export const enemies: EnemiesModule = {
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
     if (how === 'clearedOnScreen') ctx.modules.field.drop(state, ctx, e, false);
+    // No kill: the record says so (the far removal comes this way too).
+    noteDeparture(state, e, false, null);
+  },
+
+  push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
+    // The recipient table of BALANCE-build.md l.98 to l.106 and the cap of l.112: the whole distance on an
+    // ordinary body, elite_push_root_share on a Heavy regular and on an elite, none on a giant or a boss,
+    // never more than control_push_cap_L in a tick; asked twice in a tick, the longer stands.
+    // PICK (BALANCE-build.md l.102, "0.25 x while moving; 0.50 x in a named recovery"): the named elite's
+    // quarter has no name in the data, so he takes the table's half in every moving pose, as the weapons'
+    // own push asks it; the planted poses take none, in the move that applies it.
+    if (distance === 0) return;
+    const tick = state.clock.tick;
+    const half = ctx.data.number('elite_push_root_share');
+    const cap = ctx.data.number('control_push_cap_L');
+    for (const e of state.enemies) {
+      if (e.gone || e.hp <= 0 || e.form === 'giant' || e.form === 'boss') continue;
+      const dx = e.pos.x - from.x;
+      const dy = e.pos.y - from.y;
+      const len = Math.sqrt(dx * dx + dy * dy);
+      if (len > radius) continue;
+      const d = Math.max(-cap, Math.min(cap, distance * (isElite(e) || e.hpClass === 'Heavy' ? half : 1)));
+      // A body on the very point is sent the way the rider faces: the same every run.
+      const ux = len > 0 ? dx / len : state.rider.facing;
+      const uy = len > 0 ? dy / len : 0;
+      const shared = sharedStatus(e);
+      const has = shared.push;
+      if (has && has.tick === tick && Math.sqrt(has.x * has.x + has.y * has.y) >= Math.abs(d)) continue;
+      shared.push = { x: ux * d, y: uy * d, tick };
+    }
   },
 };
