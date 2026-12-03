@@ -30,7 +30,7 @@ interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
-  haltTurn: { tail: number; swing: number };
+  haltTurn: { tail: number; swing: number; cape: number };
 };
 
 const WHITE = 0xffffff;
@@ -45,6 +45,8 @@ export interface RiderPlan {
   /** Keys a second of the gallop and of the halt. */
   gallopRate: number;
   haltRate: number;
+  /** `knight_ride_speed_L_s`: the speed at which the cape streams level. */
+  rideSpeed: number;
   /** `facing_flip_s`, `rider_hit_recoil_s` in ticks; `rider_hit_recoil_L`. */
   flipTicks: number;
   recoilTicks: number;
@@ -67,6 +69,7 @@ export function riderPlan(): RiderPlan {
     // gallop steps its keys at the Sprint rate of the regulars' walk, the halt at their idle's rate.
     gallopRate: clips.movePoseRate.Sprint,
     haltRate: clips.idlePoseRate,
+    rideSpeed: settingNumber('knight_ride_speed_L_s'),
     flipTicks: settingNumber('facing_flip_s') * hz,
     recoilTicks: settingNumber('rider_hit_recoil_s') * hz,
     recoilL: settingNumber('rider_hit_recoil_L'),
@@ -148,6 +151,14 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
     mane = RIG.mane[pingPong(step, RIG.mane.length)]!;
     tail = RIG.tail[pingPong(step + 1, RIG.tail.length)]!;
     cape = RIG.cape[pingPong(step / 2, RIG.cape.length)]!;
+    // between gallop and halt the cape and the tail fall with the speed the rules give him (they bring him to a
+    // stand over `rider_stop_s` and up over `rider_accel_s`): at the whole riding speed they stream level, at
+    // none they lie as the hanging ones do. Read off the item alone: the painter keeps nothing.
+    if (m.speed !== undefined && p.rideSpeed > 0 && m.speed < p.rideSpeed) {
+      const slack = 1 - m.speed / p.rideSpeed;
+      capeRot = RIG.haltTurn.cape * slack;
+      tailRot = RIG.haltTurn.tail * slack;
+    }
   }
   // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
   // It is read at the middle of the tick, so the steps stand evenly either side of nothing and no tick lays a
@@ -213,8 +224,9 @@ export function riderPainter(frames: FrameBook): WorldPainter {
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
     layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
-    // the cape casts no outline (game-plan/BALANCE-feel.md l.212)
-    layer(KNIGHT, pose.cape, collar, pose.capeRot, false);
+    // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is measured
+    // on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md l.212)
+    layer(KNIGHT, pose.cape, collar, pose.capeRot, true);
     layer(KNIGHT, 'knight', seat, join.lean, true);
     if (flash) {
       one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);

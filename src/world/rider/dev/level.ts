@@ -37,7 +37,7 @@ let played = 0;
 let steps = 0;
 let door: WorldDoor | null = null;
 /** What happened to the rider on the way: the ticks of his hits and of his turns, for the proof's choice of a clip. */
-const seen = { hits: [] as number[], turns: [] as number[] };
+const seen = { hits: [] as number[], turns: [] as number[], halts: [] as number[], starts: [] as number[] };
 
 function need(): Sim {
   if (!run) throw new Error('No replay is loaded: call riderLevel.load first');
@@ -67,21 +67,27 @@ const riderLevel = {
     steps = file.steps;
     seen.hits.length = 0;
     seen.turns.length = 0;
+    seen.halts.length = 0;
+    seen.starts.length = 0;
     scene.reset();
     return { level: levelId(run.state.meta.level), steps, hz: stepHz(), sameData: file.dataHash === data.hash, fileData: file.dataHash, treeData: data.hash, field: own ? "the window's own (viewOf)" : "the replay's", viewW: start.view.w, viewH: start.view.h };
   },
   /** Step the rules to the step `to` of the replay, the scene ticked with every step's events, as the app ticks it. */
-  stepTo(to: number): { step: number; tick: number; end: string | null; enemies: number; hits: number[]; turns: number[] } {
+  stepTo(to: number): { step: number; tick: number; end: string | null; enemies: number; hits: number[]; turns: number[]; halts: number[]; starts: number[] } {
     const sim = need();
     while (played < Math.min(to, steps) && sim.state.run.end === null) {
       const facing = sim.state.rider.facing;
+      const stood = Math.hypot(sim.state.rider.vel.x, sim.state.rider.vel.y) === 0;
       const report = sim.step(inputs.get(played) ?? []);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
       if (sim.state.rider.facing !== facing) seen.turns.push(played);
+      const stands = Math.hypot(sim.state.rider.vel.x, sim.state.rider.vel.y) === 0;
+      if (stands && !stood) seen.halts.push(played);
+      if (!stands && stood) seen.starts.push(played);
     }
-    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), enemies: sim.state.enemies.length, hits: [...seen.hits], turns: [...seen.turns] };
+    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), enemies: sim.state.enemies.length, hits: [...seen.hits], turns: [...seen.turns], halts: [...seen.halts], starts: [...seen.starts] };
   },
   /** The app's way in: the rider's painter named, then `install(base)` and the door's `enter` of the run's level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {

@@ -1,5 +1,58 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 3, 2026, RIDER 3 (the lead's list of 4:01 AM MT: the contrast pass, the second halt key's legs, the fall of the cape, Reduce motion against SCENE 16; branch agent/world-rider)
+
+Start: 2:32 AM MT (the lead's mail). Written at 5:05 AM MT, 153 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What changed, by the lead's list
+
+- The contrast pass. The lead's list names l.216; on this tree l.216 of `game-plan/BALANCE-feel.md` is the contact shadow and the bullet `Pass number` stands on l.217, which is the line I measured. New: `assets-src/rider/contrast-pass.py`, the plan's own procedure (`research/round6/tools/mount_proof.py`, read by `git show`) on the rig as the game lays it; the pass's five numbers (91 px, nine patches, 10th percentile, 3.0:1, 2 px) are read out of the plan's line, none typed. MEASURED on the rev before (a9afc1c0): 0 of 9 patches passed; the 10th percentile was 0.00 on every patch, because the cape wore no edge and 18 % of the contour had no ink within reach (the median stood at 4.99 to 5.69). MENDED: the cape wears the rig's outline where it is the rig's outer shape (`build-rig.py`, `cape_hide`: left out where the horse lies under the cape in every key it is laid with; `edge/cape-*.png`). MEASURED now: 9 of 9 on the build's own floor of LA1.1, the least 3.91 (before the edge 3.19 to 3.57, after 3.91 to 4.32); 9 of 9 on the plan's reference floor, the least 3.80; 9 of 9 at each window's pixels, the least 3.96 (wide), 4.28 (iPad), 4.25 (both phones). `tests/world/rider/contrast.test.ts` holds `proof/contrast.json` to the plan's line and to the rig that stands (a sha256 over every key and edge), so a key changed with no new measure fails. Not measured: the other seven lands, a light laid over him, the rig in mid flip.
+- The second halt key's legs. A new take, `assets-src/mount-destrier/original/t3_halt.png` (mount take 5 of 12): two figures on one sheet, the standing horse of `t2_horse.png` painted again and the same horse resting its near hind leg on the toe, the near foreleg set back, the head lower. Both halt keys now come from that sheet (scaled by Lanczos x0.46038, so that its standing horse is as wide as `t2_horse.png`'s; `rig-marks.json`, `horse.swap`), so the cloth no longer jumps between the two keys, which it did: on `t2_horse.png` the second standing figure's saddle cloth sat higher and smaller. The six gallop keys are untouched.
+- The fall of the cape between gallop and halt. No new take and no memory: the rules bring him to a stand over `rider_stop_s` and up over `rider_accel_s`, and the item carries his speed, so the streaming cape and the tail turn down about collar and root by the share of `knight_ride_speed_L_s` he lacks, to where the hanging ones lie at none (`rig.json`, `haltTurn.cape`, measured by the script between the level cape and the hanging one). A rider held at part speed by the stick carries the cape part fallen. MEASURED by a test over the stop's ticks; SEEN on the one start of my ride (step 97; `--scan 2400` finds one start and no stop in this ride), `proof/Dusk Knight - Rider from halt to gallop tick by tick, ... steps 94 to 105 - 2160x600.png`: he turns on the same tick, so that strip shows the flip and the cape's rise together.
+- Reduce motion against SCENE 16: MEASURED on main 4d7e88cd (T26, which holds SCENE 16 6c866943): `tests/world/rider/reduce-motion.test.ts`, 2 tests, both pass. The scene's own `SceneModel` with `setReduceMotion(true)` lists the rider with no `since`, and the painter lays the new facing at full width on the turn's tick and on every tick of what would be the squash; with it off, the same turn squashes. The earlier test of RIDER 2 stood on an item I built by hand; this one stands on the scene's list.
+
+### Takes (the tripwire's count)
+
+- Made in this rev: 1, `model: "gpt_image_2_6_flare"` named in the call, 4:16 AM MT; kept. `t3_halt.png` sha256 `d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3`; MEASURED on the file's `caBX` block: `gpt-image-2.6-flare`, trainedAlgorithmicMedia. Looked at whole at its full size, figure by figure: no letter, no number, no danger colour, no rider. Not as asked: a small tuft of forelock between the ears of both figures.
+- In all: 8 made. `mount-destrier` 5 of 12 (5 kept in whole or in part; `t1_horse.png` out of use since `t2`); `rider` 3 of 12 (3 kept in whole or in part). The planned technique (layers, `kit/03-METHOD.md` l.96) holds; no fallback.
+- Passed in on this one, beside the three approved pictures of every take: my own kept key `assets-src/mount-destrier/keys/horse-halt-1.png` as cut from `t2_horse.png`. No rejected direction.
+
+### MEASURED
+
+- The whole `npm test` on this rev's tree (the branch with main 4d7e88cd merged, 4:54 to 5:03 AM MT, one run): 350 files, 350 passed, 0 failed, 0 skipped; 4,670 tests passed, 91 skipped, 11 todo, 0 failed; exit 0.
+- `npx tsc --noEmit -p .`: exit 0, no line.
+- `npm run build`: exit 0; `dist/` holds 703 files, 18,557,122 bytes; paths not relative 0; outside addresses 0.
+- My own folder alone (`npx vitest run tests/world/rider`): 4 files, 29 tests, all pass (painter, keys, contrast, reduce-motion).
+- `npm run art -- --out out/work/rider/assets` exit 0 (never committed); `node src/world/rider/dev/proof.mjs --strip 94 --ticks 12 --clip 330 --seconds 5 --still 1900` exit 0 at 4:52 AM MT on the merged tree: clip of steps 331 to 630 (300 pictures at 60 a second), hits at steps 348 and 585, turns at 382, 459, 465, 552, 555, 564; the stand-ins of the level fall from 25 to 22 parts with the painted rider laid and the rider's stand-in is not laid; nothing of him outside the window at the four windows.
+- The proofs are of my own ride, said on each still: the replay `replays/la1-1-none-seed-0.json` is of the data set `c6ca5081`, this tree holds `23fe4078` (DV16), so the build's player refuses the file by name and the page steps its inputs on this tree's rules (`proof/level.json`, `sameData: false`).
+- CONTRACT 3 (`src/sim/contract/README.md`, "What each owner fills", l.447 to l.459): the rows are B, C, D, E, J, F, G, H and I; none is the painters', none of the named lines is mine. The painter reads the scene's item only (`speed`, `hitAt`, `angle`, `since`), and nothing of the contract's state.
+
+### PICKS (each with its line in the recipes)
+
+- The cape wears the outline (`game-plan/BALANCE-feel.md` l.212 with l.217): `assets-src/rider/RECIPE.md`, PICKS. It undoes my own reading of RIDER 1 (the cape has none).
+- The fall by the item's speed (no line of the plan gives a fall; `knight_ride_speed_L_s`, `rider_stop_s`, `rider_accel_s` by name): `assets-src/rider/RECIPE.md`, PICKS.
+- Both halt keys from the one new sheet, the first giving the scale (`assets-src/mount-destrier/RECIPE.md`, PICKS, the count of keys).
+
+### What a fresh eye would fault (by the kinds of `kit/FAULTS.md`)
+
+- The fall lasts four ticks of a stop and five of a start, as the rules' own: brief. On the tick he stands the turned streaming cape gives way to the painted hanging one, a small step of shape (flicker or pop). While the cape is turned, its outline is left out where the horse lay under the level cape (visible seam or edge).
+- The halt's rested leg comes in one step of the idle's rate, with no key between (motion that stutters). A tuft of forelock on the halt keys under the mane's poll end. The halt keys are scaled from a larger sheet, the gallop keys are not (does not match, at a large size only).
+- With its outline the cape reads heavier against the grass than the approved cape, which has only its painted dark line (does not match the approved picture): the cost of the pass number.
+- Still standing from RIDER 2: the double turn's jump until `sinceBefore` is on main (R22); the hit's whole white shape; the pale lance at the game's size; the thin mane and tail against KN1-1.
+
+### NOT DONE
+
+- Stills and a clip from a committed replay: they wait on H's ride on the data set of main (the lead's ruling of 4:49 AM MT). Until then the proofs are of my own ride.
+- The cast in `momentOf` for `sinceBefore` stays until SCENE 18 is on main (R22; the scene agent's mail of 4:06 AM MT says it is typed there).
+- A stop is not seen in a picture: this ride holds none. The fall on a stop is measured by test only.
+- The contrast pass on the other seven lands, under a light, and in mid flip: not measured.
+- `public/assets/` and `src/world/sheets/packs.json`: not mine to commit (Q1).
+
+### QUESTIONS, each with my pick
+
+- A fall of the cape longer than the rules' stop needs the tick he halted (a line for `kit/REQUESTS.md`: the rider's item carries `haltedAt`, the tick his speed last fell to nothing, absent while he moves and under Reduce motion). The plan gives no time for it. My pick: not asked now; the fall by speed stands until Brandon has seen the clip of a stop.
+- The contrast picture carries lines of words and numbers (what each row is, the measure under each patch): it is a sheet of measure, not a picture of the game. My pick: kept so.
+
 ## Dec 3, 2026, RIDER 2 (the lead's list of 3:28 AM MT, items a to e, Reduce motion and the narrow gap; branch agent/world-rider)
 
 Start: 2:32 AM MT (the lead's mail). Written at 3:57 AM MT, 85 working minutes in all. Labels as below: MEASURED is what I ran or measured on the files; STATED is what a file of the repo or a mail says; UNKNOWN is said so. Every picture of both folders was generated, by the model `gpt_image_2_6_flare`; whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
