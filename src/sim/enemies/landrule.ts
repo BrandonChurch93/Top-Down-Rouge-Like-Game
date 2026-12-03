@@ -2,6 +2,8 @@
 // the rules share (the caps of l.522 to l.533, the shared placement of l.519) and the rules built so far:
 //  - Briar Snags, LA2 (l.537 to l.544): a root patch that slows and hurts nothing, left once by a completed
 //    Hook of a Briar Thrall, at the end of a Thorn Archer's bolt, and by a Bramble Pod's Shell Snap.
+//  - Cinder Fall, LA6 (l.581 to l.588): a warned Graze pulse at the feet of a Hellhound, an Obsidian Knight
+//    or an Iron Juggernaut that the rider or an ally's blast killed.
 // A follow-up is a hazard of its own, laid by the body that carries the rule and outliving it (l.517: "Drop
 // pending or live land effects on an arena boundary or stage end, not merely because their source gets hit").
 import { addHazard } from '../contract/index';
@@ -11,7 +13,7 @@ import type { SettingName } from '../../data/index';
 import { measure, rosterBody } from './bodies';
 import type { Host } from './frame';
 import { shapeTouches } from './hand';
-import { NEUTRAL_CLASS, cardOf } from './reads';
+import { NEUTRAL_CLASS, cardOf, classOf } from './reads';
 
 const SNAGS = 'Briar Snags, LA2 Swarmer, Skirmisher and Splitter';
 /** The rule's name, as its hazards carry it in `attack` and in `own.rule`. */
@@ -25,6 +27,13 @@ const REST = 'landrule.rest';
  * Pod"; l.539; l.517: "Other regular bodies of that role and arena helpers keep the plain attack").
  */
 export const SNAG_CARRIERS: readonly string[] = ['Briar Thrall', 'Thorn Archer', 'Bramble Pod'];
+
+const CINDER = 'Cinder Fall, LA6 Flanker, Heavy Shieldbearer and Charger';
+export const CINDER_RULE = CINDER.split(',')[0]!.trim();
+/** The word a Cinder Fall's pulse carries in Hazard.own.hand. */
+export const PULSE = 'landrule.cinder';
+/** The bodies whose death plays Cinder Fall (l.509, the land rule table; l.583). */
+export const CINDER_CARRIERS: readonly string[] = ['Hellhound', 'Obsidian Knight', 'Iron Juggernaut'];
 
 /**
  * The card that names the measures every land rule shares. PICK (ENEMIES-behaviours.md l.524, "Levels 1 to 3
@@ -91,10 +100,40 @@ function onFloor(state: State, ctx: Ctx, at: Vec, r: number): boolean {
   return free === undefined || (free.x === at.x && free.y === at.y);
 }
 
-/** True for a body that leaves snags: one of the rule's three, as a regular or an elite (l.544). */
-export function carriesSnags(ctx: Ctx, e: Enemy): boolean {
-  if (e.form !== 'regular' && e.form !== 'elite') return false;
-  return SNAG_CARRIERS.includes(rosterBody(ctx.data, e.body).name);
+/**
+ * True for a body that carries a rule: one of the rule's three, as a regular or an elite (l.517: "Other
+ * regular bodies of that role and arena helpers keep the plain attack"; a named elite's is its own card's).
+ */
+function carries(ctx: Ctx, e: Enemy, names: readonly string[]): boolean {
+  if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return false;
+  return names.includes(rosterBody(ctx.data, e.body).name);
+}
+
+/** True for a body that leaves snags (l.544). */
+export const carriesSnags = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, SNAG_CARRIERS);
+
+/**
+ * Lay a rule's effect, a disk, under what the rules share: the rule's cap, the site (siteFree), the land's
+ * place and the way out (Host.follow). Null, and nothing laid, when one of them says no. The site rests from
+ * the end of the effect's live phase: a mark of no size that shows nothing and carries the disk (the module
+ * has no bag of its own in the state).
+ */
+function layEffect(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, init: Omit<Hazard, 'id'>): Hazard | null {
+  const rule = init.attack;
+  if (init.shape.kind !== 'circle') throw new Error(`The effect of ${rule} is no disk`);
+  const { x, y, r } = init.shape;
+  if (ruleInPlay(state, rule) >= ruleCap(state, ctx, cap)) return null;
+  if (!siteFree(state, { x, y }, r)) return null;
+  const laid = host.follow ? host.follow(e, init) : addHazard(state, init);
+  if (!laid) return null;
+  const until = init.endAt + ctx.ticks(eliteAttackNumber(SHARED, 'snagSiteRest_s'));
+  addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: rule, class: NEUTRAL_CLASS, phase: 'tell',
+    shape: { kind: 'circle', x, y, r: 0 }, liveAt: until, endAt: until, once: true, raw: 0,
+    effect: 'none', ...(init.card === undefined ? {} : { card: init.card }),
+    own: { hand: REST, rule, rest: true, stays: true, effect: 'none', sx: x, sy: y, sr: r },
+  });
+  return laid;
 }
 
 /** The snag's disk: "0.90 L diameter" (l.540), the first length of its Tell. */
@@ -116,33 +155,20 @@ export function snagTimes(): { tell: number; live: number; rest: number } {
  * a test of the shared placement (l.519).
  * The patch (l.540 to l.543): a disk in its tell, then live: "no damage, but rider movement inside it uses
  * `BriarSpeedShare` 0.85 of the current movement speed"; the fade is the picture's alone.
- * The land's place and the way out are the host's (Host.follow). The site rests from the live phase's end:
- * a mark of no size that shows nothing and carries the disk (the module has no bag of its own in the state).
+ * The cap, the site, the land's place and the way out are layEffect's.
  */
 export function leaveSnag(state: State, ctx: Ctx, host: Host, e: Enemy, at: Vec): Hazard | null {
   if (!carriesSnags(ctx, e)) return null;
-  if (ruleInPlay(state, SNAG_RULE) >= ruleCap(state, ctx, 'LandRule.BriarSnagsCap')) return null;
   const r = snagRadius();
-  if (!onFloor(state, ctx, at, r) || !siteFree(state, at, r)) return null;
+  if (!onFloor(state, ctx, at, r)) return null;
   const times = snagTimes();
   const liveAt = state.clock.tick + ctx.ticks(times.tell);
-  const endAt = liveAt + ctx.ticks(times.live);
-  const init: Omit<Hazard, 'id'> = {
+  return layEffect(state, ctx, host, e, 'LandRule.BriarSnagsCap', {
     ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt, once: false, raw: 0,
+    shape: { kind: 'circle', x: at.x, y: at.y, r }, liveAt, endAt: liveAt + ctx.ticks(times.live), once: false, raw: 0,
     effect: 'slow', share: ctx.data.number('BriarSpeedShare'), card: SNAGS,
     own: { hand: SNAG, rule: SNAG_RULE, stays: true, place: true },
-  };
-  const snag = host.follow ? host.follow(e, init) : addHazard(state, init);
-  if (!snag) return null;
-  const until = endAt + ctx.ticks(times.rest);
-  addHazard(state, {
-    ownerId: e.id, owner: 'enemies', attack: SNAG_RULE, class: NEUTRAL_CLASS, phase: 'tell',
-    shape: { kind: 'circle', x: at.x, y: at.y, r: 0 }, liveAt: until, endAt: until, once: true, raw: 0,
-    effect: 'none', card: SNAGS,
-    own: { hand: REST, rule: SNAG_RULE, rest: true, stays: true, effect: 'none', sx: at.x, sy: at.y, sr: r },
   });
-  return snag;
 }
 
 /**
@@ -166,4 +192,40 @@ export function snagsWhereShotsEnd(state: State, ctx: Ctx, host: Host): void {
     const by = state.enemies.find((o) => o.id === h.ownerId && !o.gone);
     if (by) leaveSnag(state, ctx, host, by, { x: h.shape.x1, y: h.shape.y1 });
   }
+}
+
+/** True for a body whose death plays Cinder Fall. */
+export const carriesCinder = (ctx: Ctx, e: Enemy): boolean => carries(ctx, e, CINDER_CARRIERS);
+
+/** The pulse's measures: its radius in L, its tell and its strike in seconds (l.584, l.586). */
+export function cinderMeasures(): { radius: number; tell: number; strike: number } {
+  return { radius: enemyCardNumber(CINDER, 'Tell', 'radius_L'), tell: enemyCardNumber(CINDER, 'Tell', 'time_s'), strike: enemyCardNumber(CINDER, 'Strike', 'time_s') };
+}
+
+/**
+ * Cinder Fall (l.583 to l.588): "On an actual lethal hit to Hellhound, Obsidian Knight or Iron Juggernaut,
+ * once per corpse at its final feet": the module calls it from its kill alone ("Clear, despawn and
+ * called-helper removal never trigger it"), after the body let its own hazards go. A Landing ring in its
+ * tell, then "One ... Graze pulse inside the exact disk"; "no damaging fire pool"; the recovery is the
+ * picture's. Null, and "only ordinary elemental finish plays", when "it is not visible, already capped or
+ * the safe route fails" (the cap, the site, the place and the way out are layEffect's).
+ * PICK (l.583, "If it is not visible", names no test): visible as a body is logically on screen
+ * (BALANCE-feel.md l.404): not the whole of the disk lies outside the camera rectangle. To undo: the test
+ * of the view below.
+ * PICK (l.586, "clipped for terrain before warning"): the contract holds one shape a hazard and no clipped
+ * one; the disk is laid whole, and what of it lies in a solid meets no rider (he is never in one). To undo:
+ * lay the clipped shape when the contract holds one.
+ */
+export function cinderFall(state: State, ctx: Ctx, host: Host, e: Enemy): Hazard | null {
+  if (!carriesCinder(ctx, e)) return null;
+  const m = cinderMeasures();
+  const past = Math.max(Math.abs(e.pos.x - state.view.x) - state.view.w / 2, Math.abs(e.pos.y - state.view.y) - state.view.h / 2);
+  if (past >= m.radius) return null;
+  const cls = classOf(CINDER);
+  const liveAt = state.clock.tick + ctx.ticks(m.tell);
+  return layEffect(state, ctx, host, e, 'LandRule.CinderFallCap', {
+    ownerId: e.id, owner: 'enemies', attack: CINDER_RULE, class: cls, phase: 'tell',
+    shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: m.radius }, liveAt, endAt: liveAt + ctx.ticks(m.strike), once: true, raw: host.raw(cls),
+    card: CINDER, own: { hand: PULSE, rule: CINDER_RULE, place: true },
+  });
 }

@@ -22,7 +22,7 @@ import { flier, landed } from './flier';
 import type { Gait, Hand, Host, Laid, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, leaveSnag, snagsWhereShotsEnd } from './landrule';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
 import { inSummonGrace, isSummon } from './summoner';
@@ -1375,6 +1375,8 @@ function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   e.hp = 0;
   if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
   leave(state, ctx, e);
+  // Cinder Fall (l.588): "Death from an ally blast may start one only if it is a real gameplay death".
+  if (died) cinderFall(state, ctx, hostOf(state, ctx), e);
   if (!paysNothing(e)) {
     ctx.modules.field.drop(state, ctx, e, false);
     if (isElite(e)) ctx.modules.chests.drop(state, ctx, { x: e.pos.x, y: e.pos.y }, 'elite');
@@ -1751,6 +1753,9 @@ export const enemies: EnemiesModule = {
     // The cards a death plays (a Split, a Dead Fuse), before the body's hand lets it go.
     handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
     leave(state, ctx, e);
+    // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
+    // let go of what was its own; a removal never comes this way.
+    cinderFall(state, ctx, hostOf(state, ctx), e);
     state.stats.kills += 1;
     const minute = state.clock.minute;
     while (state.stats.killsByMinute.length <= minute) state.stats.killsByMinute.push(0);

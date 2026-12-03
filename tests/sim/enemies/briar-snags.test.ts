@@ -373,6 +373,20 @@ describe('Briar Snags: the cap, the site and the land\'s place (the shared place
     expect(lay(bed, e, apart(later + 1))).not.toBeNull();
   });
 
+  it('the cap asked of the data is the rule\'s own setting', () => {
+    const bed = makeBed();
+    atLevel(bed, laterLevel());
+    const e = idle(bed);
+    const asked: string[] = [];
+    const number = bed.ctx.data.number.bind(bed.ctx.data);
+    bed.ctx.data.number = ((name: Parameters<typeof number>[0]) => {
+      asked.push(name);
+      return number(name);
+    }) as typeof number;
+    expect(lay(bed, e)).not.toBeNull();
+    expect(asked.filter((n) => n.startsWith('LandRule.'))).toEqual(['LandRule.BriarSnagsCap']);
+  });
+
   it('no snag on a site that holds one, pending or live, nor for the site\'s rest after its live phase; then again', () => {
     const bed = makeBed();
     const e = idle(bed);
