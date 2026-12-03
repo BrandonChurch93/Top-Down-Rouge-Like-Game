@@ -87,6 +87,13 @@ export interface Control {
   unseen: boolean;
   /** The list that scrolls and holds the control (a Scroll's name), where one does. */
   list?: string;
+  /**
+   * Where a window cuts the control: that window's edge on each side it cuts. The hit rectangle ends there
+   * (game-plan/rulings/LR515.md l.17 (f): "A row that the window cuts is pressed only on the part of it that
+   * shows, and its hit rectangle ends at the window's edge"), so on that axis it may be less than a touch side.
+   * Not there on a control that stands whole in its window.
+   */
+  stop?: { top?: number; bottom?: number; left?: number; right?: number };
   /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
   reach?: number;
 }
@@ -787,7 +794,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   };
   const controls = found.map((f, i): Control => ({
     id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? ended(hits[h++]!, f.stop) : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
-    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }),
+    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }), ...(reached[i] && f.stop !== undefined ? { stop: f.stop } : {}),
   }));
   return { items, controls, scrolls };
 }

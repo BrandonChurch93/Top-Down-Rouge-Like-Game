@@ -4,7 +4,7 @@
 // are one group; the painter, who alone knows the words' drawn width, places both, so the icon rides on its word.
 import { describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
-import { compose } from '../../src/ui/compose';
+import { compose, STEPPER_ICONS } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import { STROKED_ICONS } from '../../src/ui/icon-strokes';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
@@ -83,6 +83,8 @@ describe('an icon beside words', () => {
         if (!shown(el, outer)) continue;
         if (cuts(el) || outer.some(cuts) || el.dim !== undefined) whole = false;
         if (el.icon !== undefined && wordOf(el) === null) icons.add(el.icon);
+        // A stepper's two arrows are icons alone too, each in its end cell (src/ui/compose.ts, STEPPER_ICONS).
+        if (el.role === 'stepper') for (const icon of STEPPER_ICONS) icons.add(icon);
         if (el.part === undefined || el.flip === undefined) continue;
         const key = `${el.part}\n${el.flip}`;
         want.set(key, (want.get(key) ?? 0) + 1);
