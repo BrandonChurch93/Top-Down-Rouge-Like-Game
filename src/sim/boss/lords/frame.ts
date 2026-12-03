@@ -130,6 +130,11 @@ export interface LordCard {
   /** True when its slot may start it now (its range); a card of any range is always ready. */
   ready(c: CardCtx): boolean;
   /**
+   * False when the card itself has no placement at this lock and names the plain fallback for it (D3 "If no
+   * visible seam fits, use D4"): the fallback takes the slot at once, with no walk. Asked after the aim locks.
+   */
+  fits?(c: CardCtx): boolean;
+  /**
    * The tell starts. The aim is locked (own.aim). The card lays its marks (lay, neutralMark) for a strike
    * that begins at `strikeAt`, and gives the ticks of that strike.
    */
@@ -597,7 +602,7 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: 
   const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
   const counts = (p: Vec): boolean =>
-    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
+    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
     && (refuge === undefined || refuge(p));
   const reached = (p: Vec): boolean =>
     firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
@@ -682,6 +687,10 @@ function startTell(c: CardCtx, card: LordCard, fallback: boolean): void {
   own.card = card.code;
   own.fallback = fallback;
   own.mem = {};
+  if (card.fits && !card.fits(c)) {
+    const plain = c.lord.cards[c.lord.section.fallback]!;
+    if (card.code !== plain.code) return startTell(c, plain, true);
+  }
   const tellS = tellSOf(c, card);
   const tellTicks = ctx.ticks(tellS);
   own.strikeTicks = Math.max(1, card.tell(c, tick + tellTicks));

@@ -3,6 +3,83 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 4, Dec 3, 2026: the Pharaoh of Dust (land 4), and a mark kept past its card
+
+### What the rev holds
+
+- `pharaoh.ts` (new): D1 to D7; he calls no helpers. `index.ts` registers him for land 4.
+  - D1 Twin Pillar Sight: two parallel lines toward the locked rider, 2.1 L between their inner edges, up to
+    7 L, clipped at the wall; a warning to 0.22 s of the strike, live from there to its end.
+  - D2 Sandstorm Wall: one bank from the gate or the back rim, whichever is farther from the rider, through
+    the middle to 2 L beyond it; only its 0.75 L front hurts, crossing the marked length in the strike's time.
+  - D3 Beneath the Crown: a ring 1.3 L ahead of a riding rider (at a still one), no farther than 4.2 L from
+    him; his body travels the straight line to it through the whole tell (hittable on every tick: tested) and
+    the ring is live from 0.22 s. With a solid in that line the plain fallback D4 takes the slot (`fits`).
+  - D4 Sarcophagus Mouth: a disk at the locked rider, live from the strike's first tick to 0.38 s. His fallback.
+  - D5 Crossed Horizons: two bands across the whole arena through a point 1.5 L ahead of him, 90 degrees
+    apart; the first live to 0.25 s, the second from 0.60 s; Crushing once; a wedge nearer the crossing than
+    2.2 L is no way out (`refuge`).
+  - D6 The Two Sand Glasses: a disk 2.4 L to each side of the rider, across his travel line; the nearer live
+    to 0.30 s, the farther from 0.35 s; before D4 (Phase II) the farther is KEPT live 1.40 s past the strike's
+    end, into D4's tell; before D7 (Phase III) it drains at the strike's end. One hit for both.
+  - D7 Pillars of the Last Door: two corridors of 2.1 L at 90 degrees about the locked rider's point, four
+    lines; the first pair live to 0.45 s, none through the pivot, the second pair from 1.10 s to the cutoff.
+- `frame.ts`:
+  - `hold(c, h, untilTick)`, `heldMarks(c)`, `followedBy(c)`, `LordOwn.held`, the step `'wait'` (pushed and
+    mailed to the second lords' agent as FRAME fed6072): a mark kept past its card's strike (l.33), drained by
+    the frame; the follow-up locks with the kept mark's shape joined to its own; with no way out beside it the
+    frame waits for the drain, then plays the plain fallback once in that slot; one hit across the kept mark
+    and its fellows; a gate, the death and the rest end it.
+  - `LordCard.fits?(c)`: false means the card names the fallback for this lock (D3); asked after the aim locks.
+  - The way out counts a place that only TOUCHES the damage gap (an arithmetic edge of 1e-9, no measure): D1's
+    seam and D7's corridor are exactly `boss_safe_gap_L` wide, "with no margin" (l.363), and a rider on the
+    seam's middle line is exactly the gap's half from each beam. Without it both cards fell to the fallback
+    (MEASURED while writing).
+- `numbers.ts`: the comment of `hitMultOf` cites BALANCE.md l.254 and l.263 (the data agent's mail, DV15).
+- Tests: `pharaoh-cards.test.ts` (25), `pharaoh-fight.test.ts` (8: the suite, no helpers, no reset),
+  `pharaoh-answers.ts`, `ride-la4-10.test.ts` (8), `hold.test.ts` (9, on a lord of plain cards made in the
+  test for land 4, in that file only).
+
+MEASURED, `npx vitest run tests/sim/boss/lords/ tests/engine-math`: 18 files, 217 passed, 1 skipped, 0 failed.
+MEASURED, six faults put into `pharaoh.ts` by hand, one at a time, each caught by a test of
+`pharaoh-cards.test.ts` and taken out again: D6 never kept (2 tests fail); `fits` always true (1); D5's two
+diagonals swapped (1); D7's first pair never extinguished (1); D3's clamp to 4.2 L off (1); D2 always from
+the gate (1).
+
+### PICKS added (12, all in `pharaoh.ts`, each with its plan line in the code)
+
+1. D1 (l.297): each line begins abreast of his body's middle, to his left and his right, so far out that the
+   2.1 L lie between the inner edges, his locked aim down the seam's middle. The card names no place of the stones.
+2. D2 (l.308): a rider as far from the gate as from the back rim is swept from the gate.
+3. D3 (l.319) "nearest legal point": his body whole inside the wall, drawn in toward the ring's middle, then
+   along the line toward him.
+4. D3 (l.319) "visible seam": no solid of the state in the straight line his body travels.
+5. D3 (l.322): the eruption has a first instant (0.22 s) and no last: live to the strike's end, as D1.
+6. D5 (l.341) "ahead of the Pharaoh": along his locked aim from his body's middle.
+7. D5 (l.341) "a different diagonal": his locked aim, 45 degrees to each side; the first is the one to his left.
+8. D6 (l.352) "perpendicular to the gate" for a stopped rider: the disks on the line square to the gate's line.
+9. D6 (l.352, l.355) "the nearer disk": nearer to the Pharaoh; of two as near, the one to his left.
+10. D6 (l.352) "a second legal disk and forward gap": whole inside the wall and a way out with it (l.30).
+11. D7 (l.363) "a legal interior point": the locked rider's own place, drawn in from the wall until the clear
+    disk of the way out fits at it.
+12. D7 (l.363) "Rotate the entire set": the first corridor along his locked aim; when that leaves no way out,
+    the set turned by 45 degrees.
+
+### NOT DONE, NOT PROVEN (new with this rev)
+
+- D7's rotation (PICK 12) is written and NOT PROVEN: in an open ring the rider always stands in the
+  intersection (MEASURED: no test of mine reaches the second heading).
+- D7 by the wall: a line of the second pair whose middle lies beyond the wall is not laid (tested). The card's
+  "legal interior point" may mean a point where all four lines stand; then the point is drawn in farther.
+- D3's "thin neutral trail" and D7's pivot are the picture's: `Hazard.effect 'none'` and `bossBeat` (`pivot`)
+  of CONTRACT 3. Nothing of them is built.
+- D4 "clipped at the arena rim": the disk is a whole circle (the contract has no clipped shape); what of it
+  lies beyond the wall no rider stands in.
+- `lord_hit_land_mult` of land 1 (1.08, BALANCE.md l.263, LR58): no file of src/data holds it; Vane's strikes
+  take the factor 1 until the data agent's view of all eight lands stands (its mail, DV15). Lands 2 and 3
+  are 1 by l.254, which is what they take.
+- The ring-lock measure of addendum 007 rule 8: owed in one line after T21 LANDED.
+
 ## Rev 3, Dec 3, 2026: the Drowned Baron (land 3)
 
 ### MANAGER (addendum 008, rule 7: the lords' reading, one line)

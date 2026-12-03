@@ -9,12 +9,14 @@ import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
 import { BARON_LAND, baron } from './baron';
 import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
+import { PHARAOH_LAND, pharaoh } from './pharaoh';
 import { VANE_LAND, vane } from './vane';
 import { WARDEN_LAND, warden } from './warden';
 
 registerLord(VANE_LAND, vane);
 registerLord(WARDEN_LAND, warden);
 registerLord(BARON_LAND, baron);
+registerLord(PHARAOH_LAND, pharaoh);
 
 export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
 export type { Lord, LordCard, LordOwn, LordStep } from './frame';
