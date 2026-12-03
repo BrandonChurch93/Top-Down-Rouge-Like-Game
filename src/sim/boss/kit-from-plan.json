@@ -1,5 +1,5 @@
 {
-  "note": "Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds a view of the kit cards.",
+  "note": "Made by tests/sim/boss/plan-kit.ts from the lines of game-plan/ named here. Not typed by hand; a stand-in until src/data/ holds the entry times of LR108.",
   "values": {
     "boss.entry_s": {
       "value": 1,
@@ -7,107 +7,11 @@
       "file": "game-plan/LEAD-RULINGS.md",
       "line": 165
     },
-    "breaker.charge.recovery_s": {
-      "value": 0.7,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 263
-    },
-    "breaker.quake.band_L": {
-      "value": 0.6,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 282
-    },
-    "breaker.quake.inner_L": {
-      "value": 1,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 282
-    },
-    "breaker.quake.outer_L": {
-      "value": 6,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 282
-    },
-    "breaker.quake.recovery_s": {
-      "value": 0.8,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 283
-    },
-    "breaker.quake.strike_s": {
-      "value": 1,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 282
-    },
-    "breaker.smash.offset_L": {
-      "value": 1.8,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 270
-    },
-    "breaker.smash.radius_L": {
-      "value": 2,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 270
-    },
-    "breaker.smash.recovery_s": {
-      "value": 1.2,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 273
-    },
-    "breaker.smash.strike_s": {
-      "value": 0.15,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 272
-    },
     "giant.entry_s": {
       "value": 0.75,
       "unit": "s",
       "file": "game-plan/LEAD-RULINGS.md",
       "line": 165
-    },
-    "giant.warcry.radius_L": {
-      "value": 2.5,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 628
-    },
-    "giant.warcry.recovery_s": {
-      "value": 0.6,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 631
-    },
-    "giant.warcry.strike_s": {
-      "value": 0.5,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 630
-    },
-    "giant.warcry.tell_s": {
-      "value": 0.9,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 628
-    },
-    "shared.band_L": {
-      "value": 0.6,
-      "unit": "L",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 157
-    },
-    "warning.clear_at_s": {
-      "value": 1,
-      "unit": "s",
-      "file": "game-plan/ENEMIES-bosses.md",
-      "line": 60
     }
   }
 }

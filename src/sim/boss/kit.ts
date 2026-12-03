@@ -2,13 +2,17 @@
 //
 // Where they come from:
 // - the settings of the plan (src/data/settings.json), through ctx.data;
-// - the card "Giant Hook, inherited giant Swarmer move" of ENEMIES-behaviours.md (src/data/enemy-cards.json:
-//   the measures of its fields Tell, Strike, Recovery and When);
-// - the kit cards' own numbers, for which src/data/ holds no view yet: the stand-in kit-from-plan.json beside
-//   this file (made from the lines of game-plan/ by tests/sim/boss/plan-kit.ts, kept true by a test). Every
-//   read of it goes through `plan()` below: when the lead mails the name of the data view, swap that one
-//   function.
-import type { CardField, SettingName } from '../../data/index';
+// - the card "Giant Hook, inherited giant Swarmer move" of ENEMIES-behaviours.md, by the data's view of the
+//   enemy cards' named measures (enemyCardNumber);
+// - the kit cards B1, B2, B3 and G1 of ENEMIES-bosses.md, by the data's view of the kit cards (kitCardNumber,
+//   kitCardDurationS);
+// - two values the plan holds only in its words, by the data's view of them (proseNumber): the moment the
+//   field clears and the thickness of a travelling band;
+// - the two entry times of LR108, for which src/data/ holds no view: the stand-in kit-from-plan.json beside
+//   this file (made from the line of game-plan/LEAD-RULINGS.md by tests/sim/boss/plan-kit.ts, kept true by a
+//   test). Every read of it goes through `plan()` below: when the data holds them, swap that one function.
+import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import type { SettingName } from '../../data/index';
 import type { DamageClass, SimData } from '../contract/index';
 import kitFromPlan from './kit-from-plan.json';
 
@@ -78,29 +82,23 @@ export interface Kit {
   };
 }
 
-/** The measure of a unit in a field of a card; throws when the card does not give exactly what is asked. */
-function measure(field: CardField | undefined, unit: string, what: string): number {
-  const found = field?.measures.filter((m) => m.unit === unit) ?? [];
-  if (found.length !== 1) throw new Error(`The card Giant Hook gives ${found.length} measures in ${unit} for ${what}; one is needed`);
-  return found[0]!.value;
-}
+/** The heading of the Giant Swarmer's inherited move, as the plan writes it (ENEMIES-behaviours.md). */
+const GIANT_HOOK = 'Giant Hook, inherited giant Swarmer move';
 
-function giantHook(data: SimData): Kit['giant']['hook'] {
-  const cards = data.tables.enemyCards.filter((c) => c.heading.startsWith('Giant Hook'));
-  if (cards.length !== 1) throw new Error(`The data holds ${cards.length} cards named Giant Hook; one is needed`);
-  const f = cards[0]!.fields;
+function giantHook(): Kit['giant']['hook'] {
+  const of = (field: string, name: string) => enemyCardNumber(GIANT_HOOK, field, name);
   return {
     name: 'Giant Hook',
-    tellS: measure(f['Tell'], 's', 'the tell'),
-    strikeS: measure(f['Strike'], 's', 'the strike'),
-    recoveryS: measure(f['Recovery'], 's', 'the recovery'),
+    tellS: of('Tell', 'duration_s'),
+    strikeS: of('Strike', 'duration_s'),
+    recoveryS: of('Recovery', 'duration_s'),
     // ENEMIES-bosses.md, the giants' table: "Hook: Cone ... Hit".
     class: 'Hit',
     openRecovery: false,
-    reachL: measure(f['Strike'], 'L', 'the reach of the cone'),
+    reachL: of('Strike', 'cone_L'),
     // The card names the cone by its full angle (ENEMIES-behaviours.md, Hook: "55-degree full Cone").
-    halfAngle: rad(measure(f['Strike'], 'degree', 'the angle of the cone')) / 2,
-    rangeL: measure(f['When'], 'L', 'the range at which it is tried'),
+    halfAngle: rad(of('Strike', 'angle_deg')) / 2,
+    rangeL: of('When', 'within_L'),
   };
 }
 
@@ -120,7 +118,7 @@ export function kitOf(data: SimData, land: number): Kit {
   if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
   const kit: Kit = {
     warningS: n('boss_warning_s'),
-    clearAtS: plan('warning.clear_at_s'),
+    clearAtS: proseNumber('boss_warning_field_clears_at_s'),
     ringR: n('boss_arena_radius_L'),
     restS: rest,
     openingS: n('boss_opening_s'),
@@ -135,17 +133,17 @@ export function kitOf(data: SimData, land: number): Kit {
       bodyR: n('enemy_giant_body_radius_L'),
       hurtR: n('enemy_giant_hurt_radius_L'),
       openBonus: n('open_bonus_giant'),
-      hook: giantHook(data),
+      hook: giantHook(),
       warcry: {
         name: 'Warcry Rally',
-        tellS: plan('giant.warcry.tell_s'),
-        strikeS: plan('giant.warcry.strike_s'),
-        recoveryS: plan('giant.warcry.recovery_s'),
+        tellS: kitCardNumber('G1', 'Tell', 'filling_s'),
+        strikeS: kitCardDurationS('G1', 'Strike'),
+        recoveryS: kitCardDurationS('G1', 'Recovery'),
         // ENEMIES-bosses.md, card G1: "the band grows to 2.5 L. Hit".
         class: 'Hit',
         openRecovery: false,
-        radiusL: plan('giant.warcry.radius_L'),
-        bandL: plan('shared.band_L'),
+        radiusL: kitCardNumber('G1', 'Tell', 'to_L'),
+        bandL: proseNumber('travelling_band_thick_L'),
       },
       // PICK (ENEMIES-bosses.md l.105, l.627): the data holds boss_helper_cap as one number, and it is the
       // Giant Swarmer's cap ("cap 6"). The caps of the other roles are not in the data; the Breaker calls none
@@ -161,7 +159,7 @@ export function kitOf(data: SimData, land: number): Kit {
         name: 'Breaker Charge',
         tellS: n('breaker.charge.tell_s'),
         strikeS: null,
-        recoveryS: plan('breaker.charge.recovery_s'),
+        recoveryS: kitCardDurationS('B1', 'Recovery'),
         // ENEMIES-bosses.md, card B1: "Only its leading edge hurts ... Heavy".
         class: 'Heavy',
         openRecovery: false,
@@ -172,26 +170,26 @@ export function kitOf(data: SimData, land: number): Kit {
       smash: {
         name: 'Overhead Smash',
         tellS: n('breaker.smash.tell_s'),
-        strikeS: plan('breaker.smash.strike_s'),
-        recoveryS: plan('breaker.smash.recovery_s'),
+        strikeS: kitCardDurationS('B2', 'Strike'),
+        recoveryS: kitCardDurationS('B2', 'Recovery'),
         // Card B2: "the whole ring hurts at once. Heavy"; its recovery is open.
         class: 'Heavy',
         openRecovery: true,
         rangeL: n('breaker.smash.range_L'),
-        radiusL: plan('breaker.smash.radius_L'),
-        offsetL: plan('breaker.smash.offset_L'),
+        radiusL: kitCardNumber('B2', 'Tell', 'radius_L'),
+        offsetL: kitCardNumber('B2', 'Tell', 'centredInFront_L'),
       },
       quake: {
         name: 'Quake Stomp',
         tellS: n('breaker.quake.tell_s'),
-        strikeS: plan('breaker.quake.strike_s'),
-        recoveryS: plan('breaker.quake.recovery_s'),
+        strikeS: kitCardDurationS('B3', 'Strike'),
+        recoveryS: kitCardDurationS('B3', 'Recovery'),
         // Card B3: "Only the band hurts, and only where it is at that moment. Hit".
         class: 'Hit',
         openRecovery: false,
-        innerL: plan('breaker.quake.inner_L'),
-        outerL: plan('breaker.quake.outer_L'),
-        bandL: plan('breaker.quake.band_L'),
+        innerL: kitCardNumber('B3', 'Strike', 'from_L'),
+        outerL: kitCardNumber('B3', 'Strike', 'to_L'),
+        bandL: kitCardNumber('B3', 'Strike', 'thick_L'),
         gap: rad(n('breaker.quake.gap_deg')),
         gapOffset: rad(n('breaker.quake.gap_offset_deg')),
       },

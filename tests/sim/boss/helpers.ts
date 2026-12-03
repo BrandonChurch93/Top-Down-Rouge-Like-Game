@@ -3,7 +3,7 @@
 //
 // No number of the game is typed here. The numbers a test expects are read from the data (the settings, the
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
-import { enemyCards, rosters } from '../../../src/data/index';
+import { enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
@@ -111,10 +111,36 @@ export function bossFixture(): BossFixture {
 
 const planKit = readKitFromPlan().values;
 
-/** A number of the kit cards, off its own line of game-plan/ (plan-kit.ts). */
+/**
+ * Where each number of the kit stands in the data: the kit cards B1, B2, B3 and G1 of ENEMIES-bosses.md, and
+ * the two values the plan holds in its words. Written apart from the module's own reads (src/sim/boss/kit.ts),
+ * so a value wired to the wrong field there fails a test here.
+ */
+const KIT_VIEW: Record<string, () => number> = {
+  'warning.clear_at_s': () => proseNumber('boss_warning_field_clears_at_s'),
+  'shared.band_L': () => proseNumber('travelling_band_thick_L'),
+  'breaker.charge.recovery_s': () => kitCardDurationS('B1', 'Recovery'),
+  'breaker.smash.radius_L': () => kitCardNumber('B2', 'Tell', 'radius_L'),
+  'breaker.smash.offset_L': () => kitCardNumber('B2', 'Tell', 'centredInFront_L'),
+  'breaker.smash.strike_s': () => kitCardDurationS('B2', 'Strike'),
+  'breaker.smash.recovery_s': () => kitCardDurationS('B2', 'Recovery'),
+  'breaker.quake.strike_s': () => kitCardDurationS('B3', 'Strike'),
+  'breaker.quake.band_L': () => kitCardNumber('B3', 'Strike', 'thick_L'),
+  'breaker.quake.inner_L': () => kitCardNumber('B3', 'Strike', 'from_L'),
+  'breaker.quake.outer_L': () => kitCardNumber('B3', 'Strike', 'to_L'),
+  'breaker.quake.recovery_s': () => kitCardDurationS('B3', 'Recovery'),
+  'giant.warcry.radius_L': () => kitCardNumber('G1', 'Strike', 'to_L'),
+  'giant.warcry.tell_s': () => kitCardDurationS('G1', 'Wind-up'),
+  'giant.warcry.strike_s': () => kitCardDurationS('G1', 'Strike'),
+  'giant.warcry.recovery_s': () => kitCardDurationS('G1', 'Recovery'),
+};
+
+/** A number of the kit: from the data's view of the kit cards, or (the entry times of LR108) off its line of game-plan/ (plan-kit.ts). */
 export function planNumber(name: string): number {
+  const view = KIT_VIEW[name];
+  if (view) return view();
   const v = planKit[name];
-  if (!v) throw new Error(`plan-kit.ts reads no value named ${name}`);
+  if (!v) throw new Error(`neither the data's views nor plan-kit.ts hold a value named ${name}`);
   return v.value;
 }
 
