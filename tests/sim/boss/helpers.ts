@@ -5,7 +5,7 @@
 // card Giant Hook of enemy-cards.json) or from the plan's own lines (plan-kit.ts), never from the module.
 import { catalogue, enemyCards, kitCardDurationS, kitCardNumber, proseNumber, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, GroundThing, Hazard, LevelId, Modules, RemoveHow, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
 import type { BossOwn, BossPhase } from '../../../src/sim/boss/index';
@@ -45,7 +45,7 @@ const STUB_XP_NEED = 12;
 /** The weapon a test hits with: any id; the boss passes it on and reads nothing of it. */
 export const TEST_WEAPON: DataId = 'test-weapon';
 
-export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
+export function bossFixture(with_: { rider?: boolean; level?: LevelId } = {}): BossFixture {
   const calls: Calls = { removed: [], killed: [], spawned: [], withdrawals: 0, withdrawnAt: [], resumes: 0, xp: [], placed: [], gold: [], handsOpened: 0, chestsDropped: 0, chests: [], fieldDrops: 0 };
   const stubs = stubModules();
   const modules: Partial<Modules> = {
@@ -109,7 +109,11 @@ export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
   };
   // The ring's wall is the rider module's (its step 5): a test of the wall takes the real one.
   if (with_.rider) modules.rider = rider;
-  return { ...makeFixture({ modules }), calls, xpNeed: STUB_XP_NEED };
+  // Without it the rider is the stub, who is moved by nothing; the way out from under the boss's body is the
+  // real rider's all the same (addendum 008 rule 3: one function, read by the check, copied nowhere), so that
+  // a check with the knight over the body is the game's check in every fixture.
+  else modules.rider = { ...stubs.rider, shoveWay: rider.shoveWay } as Modules['rider'];
+  return { ...makeFixture(with_.level === undefined ? { modules } : { modules, start: { level: with_.level } }), calls, xpNeed: STUB_XP_NEED };
 }
 
 /**

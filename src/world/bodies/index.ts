@@ -10,6 +10,7 @@ import { regularBody, regularPainter } from './regular';
 /** The bodies that have painted keys: the id of the data, the pack and the part of assets-src/ (part.json). */
 export const PAINTED: readonly { readonly id: string; readonly pack: string; readonly part: string }[] = [
   { id: 'enemy_la1_boar_raider', pack: 'la1', part: 'body-la1-boar-raider' },
+  { id: 'enemy_la1_gargoyle_hound', pack: 'la1', part: 'body-la1-gargoyle-hound' },
 ];
 
 /** What the sheets add to src/world/index.ts (PACK, step 2): read where it stands, so this file builds before and after. */

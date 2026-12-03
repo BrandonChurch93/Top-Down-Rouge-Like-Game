@@ -2040,6 +2040,7 @@
       "name": "Drowned Bell-Captain",
       "role": "Warlord",
       "settings": [
+        "bellcaptain.bank.inset_L",
         "bellcaptain.bank.tell_s",
         "bellcaptain.clapper.open_s",
         "bellcaptain.clapper.range_L",

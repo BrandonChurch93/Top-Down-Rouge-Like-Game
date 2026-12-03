@@ -44,7 +44,7 @@ try {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(base + LEVEL_PAGE());
   await page.waitForFunction(() => Boolean(window.sheetsLevel), null, { timeout: 60000 });
-  await page.evaluate(([s]) => window.sheetsLevel.startRun('computer', s), [seed]);
+  await page.evaluate(([s]) => { window.sheetsLevel.bodiesOnly(); return window.sheetsLevel.startRun('computer', s); }, [seed]);
   const got = await page.evaluate(([sec]) => window.sheetsLevel.rideTo(sec), [second]);
   const most = await page.evaluate(() => window.sheetsLevel.zoomTo(1));
   const sets = [];
