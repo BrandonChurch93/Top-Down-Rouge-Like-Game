@@ -23,10 +23,10 @@ const git = (...p) => spawnSync('git', p, { cwd: at('.'), encoding: 'utf8', maxB
 // ---- M1: the game builds and every test passes.
 function run(script) {
   const t0 = process.hrtime.bigint();
-  const r = spawnSync('npm', ['run', script], { cwd: at('.'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const r = spawnSync('npm', ['run', script], { cwd: at('.'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1', FORCE_COLOR: '0' } });
   const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
   log.push(`===== npm run ${script}: exit code ${r.status}, ${seconds.toFixed(2)} s, ${mt()}`, r.stdout ?? '', r.stderr ?? '');
-  return { code: r.status, seconds, out: (r.stdout ?? '') + (r.stderr ?? '') };
+  return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, '') };
 }
 {
   const head = git('rev-parse', '--short', 'HEAD').stdout.trim();
@@ -102,15 +102,57 @@ try {
       if (m) hits.push({ path, line: text.slice(0, m.index).split('\n').length, what });
     }
   }
+  // The files a sparse clone does not hold: their sizes are asked of the host (GitHub's tree listing,
+  // through the gh command), never fetched. With --no-remote, or with no gh, they stay NOT MEASURED.
+  let remote = null;
+  if (absent && !a['no-remote']) {
+    try { remote = remoteSizes(); } catch (e) { remote = { fault: String(e.message ?? e).split('\n')[0] }; }
+    if (remote && !remote.fault) {
+      for (const [path, bytes] of remote.sizes) {
+        if (bytes > largest.bytes) largest = { path, bytes };
+        if (limitMb && bytes >= limitMb * 1024 * 1024 && !over.includes(path)) over.push(path);
+      }
+    }
+  }
   const mb = (b) => (b / 1024 / 1024).toFixed(3);
   const ok = Number.isFinite(limitMb) && over.length === 0 && hits.length === 0 && present > 0;
-  log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits }, null, 2));
+  log.push(`===== M15, ${mt()}`, JSON.stringify({ limitMb, tracked: tracked.length, present, absent, searched, skippedBinary, largest, over, hits, remote: remote ? (remote.fault ? remote : { commit: remote.commit, files: remote.sizes.size, missing: remote.missing }) : null }, null, 2));
   say('M15', ok ? 'PASS' : 'FAIL',
     `largest tracked file ${largest.path} at ${mb(largest.bytes)} MiB against repo.maxFileMb ${limitMb}${over.length ? `; ${over.length} at or over the limit: ${over.slice(0, 5).join(', ')}` : ''}` +
     `; ${present} of ${tracked.length} tracked files are checked out and were sized` +
-    `${absent ? ` (${absent} are not checked out in this sparse clone: their sizes are NOT MEASURED here)` : ''}` +
-    `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched): ${hits.length} found` +
+    `${absent ? ` (${absent} are not checked out in this sparse clone: ${remote && !remote.fault ? `the sizes of ${remote.sizes.size} files of commit ${remote.commit} were read from the host's tree listing, ${remote.missing} of the tracked files are not in it` : `their sizes are NOT MEASURED here${remote?.fault ? ` (the host's listing could not be read: ${remote.fault})` : ''}`})` : ''}` +
+    `; search for keys and passwords in ${searched} text files (${skippedBinary} pictures, sounds and other binary files not searched${absent ? `; the ${absent} files not checked out are NOT SEARCHED here` : ''}): ${hits.length} found` +
     `${hits.length ? `: ${hits.slice(0, 8).map((h) => `${h.path}:${h.line} (${h.what})`).join(', ')}` : ''}`);
+}
+
+// Sizes of every file of HEAD's tree from the host, walking down where a listing is cut short.
+function remoteSizes() {
+  const url = git('remote', 'get-url', 'origin').stdout.trim();
+  const m = url.match(/github\.com[:/]([^/]+)\/(.+?)(?:\.git)?$/);
+  if (!m) throw new Error(`origin is not a GitHub address`);
+  const commit = git('rev-parse', '--short', 'HEAD').stdout.trim();
+  const pushed = git('branch', '-r', '--contains', 'HEAD').stdout.trim();
+  if (!pushed) throw new Error(`commit ${commit} is not pushed, so the host cannot list it`);
+  const sizes = new Map();
+  const api = (sha, recursive) => {
+    const r = spawnSync('gh', ['api', `repos/${m[1]}/${m[2]}/git/trees/${sha}${recursive ? '?recursive=1' : ''}`], { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+    if (r.error || r.status !== 0) throw new Error(r.error ? 'the gh command is not on this machine' : (r.stderr || 'gh api failed').trim());
+    return JSON.parse(r.stdout);
+  };
+  const walk = (sha, prefix) => {
+    const all = api(sha, true);
+    if (!all.truncated) {
+      for (const e of all.tree) if (e.type === 'blob') sizes.set(prefix + e.path, e.size);
+      return;
+    }
+    for (const e of api(sha, false).tree) {
+      if (e.type === 'blob') sizes.set(prefix + e.path, e.size);
+      else if (e.type === 'tree') walk(e.sha, `${prefix}${e.path}/`);
+    }
+  };
+  walk(git('rev-parse', 'HEAD^{tree}').stdout.trim(), '');
+  const tracked = git('ls-files', '-z').stdout.split('\0').filter(Boolean);
+  return { commit, sizes, missing: tracked.filter((p) => !sizes.has(p)).length };
 }
 
 mkdirSync(at('out/work/gate'), { recursive: true });

@@ -18,7 +18,8 @@
     "budget": "node tools/budget.mjs",
     "still": "node tools/still.mjs",
     "determinism": "node tools/determinism.mjs",
-    "gate": "node tools/gate.mjs"
+    "gate": "node tools/gate.mjs",
+    "modes": "node tools/modes-check.mjs"
   },
   "dependencies": {
     "pixi.js": "8.23.0"
