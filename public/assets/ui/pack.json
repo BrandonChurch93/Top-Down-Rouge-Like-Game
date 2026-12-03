@@ -3,7 +3,7 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face's licence), which is no original of a picture. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "2eacda386455206747c9551e757d4cb6d640ed86d52305785689ee033d164bd7",
-    "assets-src/ui-kit/kit.json": "29491b169ba284fbea24aa5f20e8c82094a25f1f37af3bcef714dfaaf8c85395"
+    "assets-src/ui-kit/kit.json": "d3fe45a6230a345ec2d7b68c242d87fcc1888d2d43066a9b55fcbc297fdefe6d"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-wght.ttf": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d",
@@ -17,12 +17,14 @@
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
+    "assets-src/ui-kit/original/plate.stat.plate.webp": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
     "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
     "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
     "assets-src/ui-kit/original/redraw/button.disabled.plate.png": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
     "assets-src/ui-kit/original/redraw/button.gold.normal.png": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
     "assets-src/ui-kit/original/redraw/button.iconbox.pause.png": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
+    "assets-src/ui-kit/original/redraw/button.iron.normal.png": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
     "assets-src/ui-kit/original/redraw/button.small.gold.normal.png": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
     "assets-src/ui-kit/original/redraw/button.small.iron.normal.png": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
     "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
@@ -32,12 +34,15 @@
     "assets-src/ui-kit/original/redraw/icon.coin_stack.png": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
     "assets-src/ui-kit/original/redraw/icon.hold.png": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
     "assets-src/ui-kit/original/redraw/icon.horseshoe.png": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034",
+    "assets-src/ui-kit/original/redraw/icon.hourglass.png": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3",
+    "assets-src/ui-kit/original/redraw/icon.level_star.png": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
     "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
     "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
     "assets-src/ui-kit/original/redraw/icon.skip.png": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8",
     "assets-src/ui-kit/original/redraw/icon.skull.large.png": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8",
     "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
     "assets-src/ui-kit/original/redraw/panel.crest.crest.png": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "assets-src/ui-kit/original/redraw/pennant.victory.pennant.png": "f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2",
     "assets-src/ui-kit/original/redraw/pill.dark.pill.png": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
     "assets-src/ui-kit/original/redraw/pill.dark.plain.png": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
     "assets-src/ui-kit/original/redraw/pill.dark.riveted.png": "ee8201e6711fbf0e5fde4708b4ee100f798019fe6e9a1c51233273188abdcb92",
@@ -47,10 +52,12 @@
     "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
     "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
     "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+    "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
     "assets-src/ui-kit/original/redraw/seal.seal.png": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
     "assets-src/ui-kit/original/redraw/seal.star.pale.png": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
     "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
     "assets-src/ui-kit/original/redraw/section.pill.pill.png": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6",
+    "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
     "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
@@ -98,6 +105,11 @@
       "sha256": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03"
     },
     {
+      "file": "kit/box.block.webp",
+      "bytes": 507574,
+      "sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba"
+    },
+    {
       "file": "kit/button.disabled.png",
       "bytes": 441227,
       "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7"
@@ -111,6 +123,11 @@
       "file": "kit/button.iconbox.pause.png",
       "bytes": 60184,
       "sha256": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855"
+    },
+    {
+      "file": "kit/button.iron.png",
+      "bytes": 337647,
+      "sha256": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef"
     },
     {
       "file": "kit/button.small.gold.png",
@@ -208,6 +225,21 @@
       "sha256": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8"
     },
     {
+      "file": "kit/icon.skull.large.png",
+      "bytes": 22588,
+      "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
+    },
+    {
+      "file": "kit/icon.stat.hourglass.png",
+      "bytes": 21221,
+      "sha256": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3"
+    },
+    {
+      "file": "kit/icon.stat.level.png",
+      "bytes": 9253,
+      "sha256": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9"
+    },
+    {
       "file": "kit/key.square.webp",
       "bytes": 93670,
       "sha256": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6"
@@ -231,6 +263,11 @@
       "file": "kit/panel.frame.webp",
       "bytes": 296134,
       "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4"
+    },
+    {
+      "file": "kit/pennant.victory.png",
+      "bytes": 178358,
+      "sha256": "f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2"
     },
     {
       "file": "kit/pill.dark.plain.png",
@@ -283,9 +320,19 @@
       "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf"
     },
     {
+      "file": "kit/plate.row.webp",
+      "bytes": 446912,
+      "sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef"
+    },
+    {
+      "file": "kit/plate.stat.webp",
+      "bytes": 507574,
+      "sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba"
+    },
+    {
       "file": "kit/register.json",
-      "bytes": 38206,
-      "sha256": "e481cda87e1c17fd4ee4d059faa7624ff9dc8251235e2e661128a3f402ff7531"
+      "bytes": 44027,
+      "sha256": "b72babc9be85f6b1628ad35c1e5dafea0017320fc6f7a3b44a40640691e6b3ee"
     },
     {
       "file": "kit/seal.png",
@@ -306,6 +353,11 @@
       "file": "kit/section.pill.png",
       "bytes": 79889,
       "sha256": "42af710aae4f1ab4ca82d4a2354b0c40823921c29cbb6415b4a27380798d1bc6"
+    },
+    {
+      "file": "kit/section.strip.gold.png",
+      "bytes": 137078,
+      "sha256": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207"
     },
     {
       "file": "kit/section.strip.iron.webp",
@@ -393,8 +445,18 @@
         "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp"
       ]
     },
-    "button.disabled/whole": {
+    "box.block/whole": {
       "sheet": 6,
+      "x": 0,
+      "y": 0,
+      "w": 2078,
+      "h": 229,
+      "from": [
+        "assets-src/ui-kit/original/plate.stat.plate.webp"
+      ]
+    },
+    "button.disabled/whole": {
+      "sheet": 7,
       "x": 0,
       "y": 0,
       "w": 2083,
@@ -404,7 +466,7 @@
       ]
     },
     "button.gold/whole": {
-      "sheet": 7,
+      "sheet": 8,
       "x": 0,
       "y": 0,
       "w": 842,
@@ -414,7 +476,7 @@
       ]
     },
     "button.iconbox.pause/whole": {
-      "sheet": 8,
+      "sheet": 9,
       "x": 0,
       "y": 0,
       "w": 250,
@@ -423,8 +485,18 @@
         "assets-src/ui-kit/original/redraw/button.iconbox.pause.png"
       ]
     },
+    "button.iron/whole": {
+      "sheet": 10,
+      "x": 0,
+      "y": 0,
+      "w": 1500,
+      "h": 156,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.iron.normal.png"
+      ]
+    },
     "button.small.gold/whole": {
-      "sheet": 9,
+      "sheet": 11,
       "x": 0,
       "y": 0,
       "w": 1278,
@@ -434,7 +506,7 @@
       ]
     },
     "button.small.iron/whole": {
-      "sheet": 10,
+      "sheet": 12,
       "x": 0,
       "y": 0,
       "w": 1115,
@@ -444,7 +516,7 @@
       ]
     },
     "card.frame.dark/whole": {
-      "sheet": 11,
+      "sheet": 13,
       "x": 0,
       "y": 0,
       "w": 1160,
@@ -454,7 +526,7 @@
       ]
     },
     "card.frame.default/whole": {
-      "sheet": 12,
+      "sheet": 14,
       "x": 0,
       "y": 0,
       "w": 1075,
@@ -464,7 +536,7 @@
       ]
     },
     "divider/whole": {
-      "sheet": 13,
+      "sheet": 15,
       "x": 0,
       "y": 0,
       "w": 1393,
@@ -474,7 +546,7 @@
       ]
     },
     "floor.iron/whole": {
-      "sheet": 14,
+      "sheet": 16,
       "x": 0,
       "y": 0,
       "w": 1536,
@@ -484,7 +556,7 @@
       ]
     },
     "floor.parchment/whole": {
-      "sheet": 15,
+      "sheet": 17,
       "x": 0,
       "y": 0,
       "w": 1530,
@@ -494,7 +566,7 @@
       ]
     },
     "frame.ready/whole": {
-      "sheet": 16,
+      "sheet": 18,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -504,7 +576,7 @@
       ]
     },
     "header.plate/whole": {
-      "sheet": 17,
+      "sheet": 19,
       "x": 0,
       "y": 0,
       "w": 1390,
@@ -514,7 +586,7 @@
       ]
     },
     "icon.banish/whole": {
-      "sheet": 18,
+      "sheet": 20,
       "x": 0,
       "y": 0,
       "w": 72,
@@ -524,7 +596,7 @@
       ]
     },
     "icon.boss_skull/whole": {
-      "sheet": 19,
+      "sheet": 21,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -534,7 +606,7 @@
       ]
     },
     "icon.close/whole": {
-      "sheet": 20,
+      "sheet": 22,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -544,7 +616,7 @@
       ]
     },
     "icon.coin/whole": {
-      "sheet": 21,
+      "sheet": 23,
       "x": 0,
       "y": 0,
       "w": 58,
@@ -554,7 +626,7 @@
       ]
     },
     "icon.guide_arrow/whole": {
-      "sheet": 22,
+      "sheet": 24,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -564,7 +636,7 @@
       ]
     },
     "icon.hold/whole": {
-      "sheet": 23,
+      "sheet": 25,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -574,7 +646,7 @@
       ]
     },
     "icon.horseshoe/whole": {
-      "sheet": 24,
+      "sheet": 26,
       "x": 0,
       "y": 0,
       "w": 49,
@@ -584,7 +656,7 @@
       ]
     },
     "icon.pause/whole": {
-      "sheet": 25,
+      "sheet": 27,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -594,7 +666,7 @@
       ]
     },
     "icon.reroll/whole": {
-      "sheet": 26,
+      "sheet": 28,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -604,7 +676,7 @@
       ]
     },
     "icon.skip/whole": {
-      "sheet": 27,
+      "sheet": 29,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -613,8 +685,38 @@
         "assets-src/ui-kit/original/redraw/icon.skip.png"
       ]
     },
+    "icon.skull.large/whole": {
+      "sheet": 30,
+      "x": 0,
+      "y": 0,
+      "w": 99,
+      "h": 109,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.skull.large.png"
+      ]
+    },
+    "icon.stat.hourglass/whole": {
+      "sheet": 31,
+      "x": 0,
+      "y": 0,
+      "w": 90,
+      "h": 113,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.hourglass.png"
+      ]
+    },
+    "icon.stat.level/whole": {
+      "sheet": 32,
+      "x": 0,
+      "y": 0,
+      "w": 87,
+      "h": 102,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.level_star.png"
+      ]
+    },
     "key.square/whole": {
-      "sheet": 28,
+      "sheet": 33,
       "x": 0,
       "y": 0,
       "w": 304,
@@ -624,7 +726,7 @@
       ]
     },
     "marker.chest/whole": {
-      "sheet": 29,
+      "sheet": 34,
       "x": 0,
       "y": 0,
       "w": 156,
@@ -634,7 +736,7 @@
       ]
     },
     "node.badge/whole": {
-      "sheet": 30,
+      "sheet": 35,
       "x": 0,
       "y": 0,
       "w": 251,
@@ -644,7 +746,7 @@
       ]
     },
     "panel.crest/whole": {
-      "sheet": 31,
+      "sheet": 36,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -654,7 +756,7 @@
       ]
     },
     "panel.frame/whole": {
-      "sheet": 32,
+      "sheet": 37,
       "x": 0,
       "y": 0,
       "w": 1439,
@@ -663,8 +765,18 @@
         "assets-src/ui-kit/original/panel.frame.frame.webp"
       ]
     },
+    "pennant.victory/whole": {
+      "sheet": 38,
+      "x": 0,
+      "y": 0,
+      "w": 780,
+      "h": 197,
+      "from": [
+        "assets-src/ui-kit/original/redraw/pennant.victory.pennant.png"
+      ]
+    },
     "pill.dark.plain/whole": {
-      "sheet": 33,
+      "sheet": 39,
       "x": 0,
       "y": 0,
       "w": 381,
@@ -674,7 +786,7 @@
       ]
     },
     "pill.dark/whole": {
-      "sheet": 34,
+      "sheet": 40,
       "x": 0,
       "y": 0,
       "w": 302,
@@ -684,7 +796,7 @@
       ]
     },
     "pill.dark.riveted/whole": {
-      "sheet": 35,
+      "sheet": 41,
       "x": 0,
       "y": 0,
       "w": 821,
@@ -694,7 +806,7 @@
       ]
     },
     "pill.pale/whole": {
-      "sheet": 36,
+      "sheet": 42,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -704,7 +816,7 @@
       ]
     },
     "pips.diamond.empty/whole": {
-      "sheet": 37,
+      "sheet": 43,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -714,7 +826,7 @@
       ]
     },
     "pips.diamond.filled/whole": {
-      "sheet": 38,
+      "sheet": 44,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -724,7 +836,7 @@
       ]
     },
     "pips.star.filled/whole": {
-      "sheet": 39,
+      "sheet": 45,
       "x": 0,
       "y": 0,
       "w": 256,
@@ -734,7 +846,7 @@
       ]
     },
     "plate.boss_name/whole": {
-      "sheet": 40,
+      "sheet": 46,
       "x": 0,
       "y": 0,
       "w": 1809,
@@ -744,7 +856,7 @@
       ]
     },
     "plate.level/whole": {
-      "sheet": 41,
+      "sheet": 47,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -754,7 +866,7 @@
       ]
     },
     "plate.note/whole": {
-      "sheet": 42,
+      "sheet": 48,
       "x": 0,
       "y": 0,
       "w": 1066,
@@ -763,11 +875,31 @@
         "assets-src/ui-kit/original/redraw/plate.note.plate.png"
       ]
     },
+    "plate.row/whole": {
+      "sheet": 49,
+      "x": 0,
+      "y": 0,
+      "w": 2040,
+      "h": 478,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp"
+      ]
+    },
+    "plate.stat/whole": {
+      "sheet": 50,
+      "x": 0,
+      "y": 0,
+      "w": 2078,
+      "h": 229,
+      "from": [
+        "assets-src/ui-kit/original/plate.stat.plate.webp"
+      ]
+    },
     "register/whole": {
-      "sheet": 43
+      "sheet": 51
     },
     "seal/whole": {
-      "sheet": 44,
+      "sheet": 52,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -777,7 +909,7 @@
       ]
     },
     "seal.star.pale/whole": {
-      "sheet": 45,
+      "sheet": 53,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -787,7 +919,7 @@
       ]
     },
     "seal.star.wax/whole": {
-      "sheet": 46,
+      "sheet": 54,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -797,7 +929,7 @@
       ]
     },
     "section.pill/whole": {
-      "sheet": 47,
+      "sheet": 55,
       "x": 0,
       "y": 0,
       "w": 800,
@@ -806,8 +938,18 @@
         "assets-src/ui-kit/original/redraw/section.pill.pill.png"
       ]
     },
+    "section.strip.gold/whole": {
+      "sheet": 56,
+      "x": 0,
+      "y": 0,
+      "w": 864,
+      "h": 108,
+      "from": [
+        "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png"
+      ]
+    },
     "section.strip.iron/whole": {
-      "sheet": 48,
+      "sheet": 57,
       "x": 0,
       "y": 0,
       "w": 2078,
@@ -817,7 +959,7 @@
       ]
     },
     "slot.hud.final/whole": {
-      "sheet": 49,
+      "sheet": 58,
       "x": 0,
       "y": 0,
       "w": 440,
@@ -827,7 +969,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 50,
+      "sheet": 59,
       "x": 0,
       "y": 0,
       "w": 220,
@@ -837,7 +979,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 51,
+      "sheet": 60,
       "x": 0,
       "y": 0,
       "w": 414,
@@ -847,7 +989,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 52,
+      "sheet": 61,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -857,7 +999,7 @@
       ]
     },
     "timer.flourish/whole": {
-      "sheet": 53,
+      "sheet": 62,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -867,7 +1009,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 54,
+      "sheet": 63,
       "x": 0,
       "y": 0,
       "w": 564,
