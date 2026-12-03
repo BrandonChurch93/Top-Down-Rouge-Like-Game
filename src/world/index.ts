@@ -14,7 +14,7 @@
 // land's `enter` and `leave`. Nothing else of this folder is called by the app.
 import type { Texture } from 'pixi.js';
 import type { LookFor, WorldFlags, WorldKind, WorldPainter } from '../contracts/world';
-import { ASSETS, canLoad, loadPack, type LoadedPack } from './sheets/load';
+import { ASSETS, PACKS, canLoad, loadPack, type LoadedPack } from './sheets/load';
 import { installBodies } from './bodies/index';
 import { paintFloors } from './floors/index';
 import { drop, hold, lookPainter } from './sheets/pack';
@@ -155,8 +155,8 @@ export interface WorldDoor {
   readonly ready: Promise<boolean>;
   /**
    * Load the land of a level (`LA1.1`, or the land's code). Answers true once its pictures stand and the scene
-   * draws them; false where the land has no pack, where the load failed, and under Node: the scene then draws
-   * its stand-ins. Never rejects. Twice is one load.
+   * draws them; false where the land has no pack (no file is asked for then), where the load failed, and under
+   * Node: the scene then draws its stand-ins. Never rejects. Twice is one load.
    */
   enter(level: string): Promise<boolean>;
   /** Release the land of a level: its textures are freed, the stand-ins show again. Safe where nothing was entered. */
@@ -169,14 +169,15 @@ export interface WorldDoor {
  * The one call of the app (R8), at boot, before the first level is shown: names the painters of the floor and
  * of the bodies and loads the shared pack. Then `enter(level)` at a level's start, awaited before the scene is
  * shown, and `leave(level)` at its end. With no pack on disk nothing is registered and the game plays on its
- * stand-ins. Called twice it names the same lines again and loads nothing twice.
+ * stand-ins. Called twice it names the same lines again and loads nothing twice. `packs` is the list of the
+ * packs that lie at `base` (the game's: what `npm run art` wrote); a pack that is not on it is never asked for.
  */
-export function install(base: string = ASSETS): WorldDoor {
+export function install(base: string = ASSETS, packs: readonly string[] = PACKS): WorldDoor {
   paintFloors();
   installBodies();
   const failed: string[] = [];
   const quiet = (pack: string): Promise<boolean> =>
-    enter(pack, base).catch((e: unknown) => {
+    !packs.includes(pack) ? Promise.resolve(false) : enter(pack, base).catch((e: unknown) => {
       failed.push(`${pack}: ${e instanceof Error ? e.message : String(e)}`);
       return false;
     });
