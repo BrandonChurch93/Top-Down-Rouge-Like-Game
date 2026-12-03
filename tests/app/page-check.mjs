@@ -39,10 +39,12 @@ try {
     await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
     const opened = await page.evaluate(async () => {
       try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
-      return { screen: window.game.screen(), layout: window.game.layout(), controls: window.game.controls().length };
+      return { screen: window.game.screen(), layout: window.game.layout(), controls: window.game.controls().length, world: window.game.world() };
     });
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
+    // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
+    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
     const missing = loaded.filter((l) => l.status >= 400);
     say(missing.length === 0, `${name}: the Title loads ${loaded.length} files, ${loaded.reduce((sum, l) => sum + l.bytes, 0)} bytes, none refused${missing.length ? ': ' + missing.map((l) => `${l.status} ${l.url}`).join(', ') : ''}`);
@@ -82,9 +84,11 @@ try {
       let steps = 0;
       while (g.screen().id !== 'level_up' && steps < limit) { g.advance(60); steps += 60; }
       await g.draw();
-      return { screen: g.screen(), steps, cards: g.controls().filter((c) => c.id.startsWith('card:')).length, hash: g.stateHash(), standIns: g.standIns().screens.map((s) => s.id) };
+      return { screen: g.screen(), steps, cards: g.controls().filter((c) => c.id.startsWith('card:')).length, hash: g.stateHash(), standIns: g.standIns().screens.map((s) => s.id), world: g.world(), level: g.state().meta.start.level };
     });
     say(!hand.fault && hand.screen.id === 'level_up' && hand.cards > 0, `${name}: Title, Ride, a hand: ${JSON.stringify(hand).slice(0, 300)}`);
+    // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
+    say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0, `${name}: the painted world in the run: ${JSON.stringify(hand.world)}`);
     await still(page, `${name}--live--hand`);
 
     // The run's own screens, bound to the run (stills only): the HUD after a pick, Pause on both tabs, the

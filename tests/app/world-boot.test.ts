@@ -1,0 +1,126 @@
+// WORLD BOOT (kit/REQUESTS.md R8): the app calls the one install of src/world/index.ts at boot, the land's enter
+// at a level's start before its scene is shown, and its leave at the level's end; the scene is told the player's
+// graphics quality at boot and at each change of the option. With no pack (and under Node) every answer is
+// false and the game plays on its stand-ins as before. The door here is a fake that keeps what it was asked.
+import { describe, expect, it } from 'vitest';
+import { choicesOf, createStore } from '../../src/app/store';
+import { installOfWorld, noWorld, WorldBoot } from '../../src/app/world';
+import type { Install } from '../../src/app/world';
+import { levels, settingWord } from '../../src/data/index';
+import { composed, makeCore, stepTo } from './helpers';
+
+/** A door that keeps its calls; `packs` are the lands it has pictures for. */
+function fake(packs: readonly string[]) {
+  const calls: string[] = [];
+  const answers: ((painted: boolean) => void)[] = [];
+  const install: Install = () => {
+    calls.push('install');
+    return {
+      ready: Promise.resolve(true),
+      enter(level) { calls.push(`enter ${level}`); return new Promise<boolean>((answer) => answers.push(() => answer(packs.includes(level)))); },
+      leave(level) { calls.push(`leave ${level}`); },
+      faults: () => [],
+    };
+  };
+  /** The loads asked for so far answer. */
+  const land = async (): Promise<void> => { for (const answer of answers.splice(0)) answer(true); await Promise.resolve(); await Promise.resolve(); };
+  return { calls, install, land };
+}
+/** The first level of the first two lands, by the rules' way of naming a level ("LA1.1": the land's code and the level's place, counted from one). */
+const [FIRST, SECOND] = levels.map((land) => `${land.code}.${land.bosses.indexOf(land.bosses[0]!) + 1}`) as [string, string];
+
+describe('WORLD BOOT: the one install, the land entered and left', () => {
+  it('boot installs once and enters nothing', () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    expect(door.calls).toEqual(['install']);
+    expect(world.report()).toMatchObject({ level: null, entering: false, painted: false });
+  });
+
+  it('a level\'s start enters its land; until the land answers the scene is not shown; then its pictures stand', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const entered = world.begin(FIRST);
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`]);
+    expect(world.entering()).toBe(true);
+    expect(world.painted()).toBe(false);
+    await door.land();
+    expect(await entered).toBe(true);
+    expect(world.entering()).toBe(false);
+    expect(world.painted()).toBe(true);
+  });
+
+  it('the same level again (Retry, Restart) is no second load and no leave', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const once = world.begin(FIRST);
+    await door.land();
+    expect(world.begin(FIRST)).toBe(once);
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`]);
+    expect(world.painted()).toBe(true);
+  });
+
+  it('another level leaves the one before, then enters; a land with no pack answers false and is shown on stand-ins', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    void world.begin(FIRST);
+    await door.land();
+    const other = world.begin(SECOND);
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`, `leave ${FIRST}`, `enter ${SECOND}`]);
+    expect(world.painted(), 'the pictures of the land left do not stand for the next').toBe(false);
+    await door.land();
+    expect(await other).toBe(false);
+    expect(world.report()).toMatchObject({ level: SECOND, entering: false, painted: false });
+  });
+
+  it('a level\'s end leaves its land, once; an answer that comes after it is no answer', async () => {
+    const door = fake([FIRST]);
+    const world = new WorldBoot(door.install);
+    const late = world.begin(FIRST);
+    world.end();
+    world.end();
+    expect(door.calls).toEqual(['install', `enter ${FIRST}`, `leave ${FIRST}`]);
+    await door.land();
+    expect(await late).toBe(false);
+    expect(world.report()).toMatchObject({ level: null, entering: false, painted: false });
+  });
+
+  it('with no pack on disk the game plays on stand-ins as before: the door of today answers false and a run rides to its first hand', async () => {
+    for (const install of [installOfWorld(), noWorld]) {
+      const world = new WorldBoot(install);
+      const core = makeCore();
+      core.onRun = () => { void world.begin(core.state()!.meta.start.level); };
+      core.act('menu.title.ride');
+      expect(world.at()).toBe(core.state()!.meta.start.level);
+      expect(await world.begin(core.state()!.meta.start.level)).toBe(false);
+      expect(world.report()).toMatchObject({ entering: false, painted: false, faults: [] });
+      stepTo(core, 'level_up');
+      expect(composed(core).controls.some((c) => c.id === 'card:0')).toBe(true);
+    }
+  });
+});
+
+describe('WORLD BOOT: the scene is told the graphics quality', () => {
+  it('at boot the data\'s word, at each change of the option the new word, and nothing between', () => {
+    const told: (string | null)[] = [];
+    const scene = { setQuality: (word: string | null) => { told.push(word); } };
+    const world = new WorldBoot(noWorld);
+    const store = createStore();
+    world.quality(scene, store.graphicsQuality());
+    expect(told).toEqual([settingWord('graphics_quality')]);
+    world.quality(scene, store.graphicsQuality());
+    expect(told.length).toBe(1);
+    const others = choicesOf('graphics_quality').filter((word) => word !== settingWord('graphics_quality'));
+    expect(others.length).toBeGreaterThan(0);
+    for (const word of others) { store.setGraphicsQuality(word); world.quality(scene, store.graphicsQuality()); world.quality(scene, store.graphicsQuality()); }
+    expect(told).toEqual([settingWord('graphics_quality'), ...others]);
+    expect(world.report().quality).toBe(others.at(-1));
+  });
+
+  it('a word that is no choice of the plan\'s row is refused by name; a scene with no such part is left alone', () => {
+    const store = createStore();
+    expect(() => store.setGraphicsQuality('finest')).toThrow(/Graphics quality is one of/);
+    expect(choicesOf('graphics_quality')).toContain(settingWord('graphics_quality'));
+    expect(() => new WorldBoot(noWorld).quality({}, store.graphicsQuality())).not.toThrow();
+  });
+});
