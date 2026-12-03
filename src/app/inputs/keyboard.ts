@@ -35,7 +35,23 @@ export function keyIntent(code: string, ground: KeyGround, shift = false): Inten
   return null;
 }
 
-/** The keys that steer, held in the order they went down. */
+/** No steer: what every device sends off the ride. */
+const REST = { x: 0, y: 0 };
+
+/**
+ * What a device sends the rules as steering: its own steer on the ride, none off it. One rule for the keys,
+ * the controller and the finger, so no steer leaves the app while a hand, a chest or a menu shows.
+ */
+export const steerOn = (ground: KeyGround, steer: { x: number; y: number }): { x: number; y: number } => (ground === 'ride' ? steer : { ...REST });
+
+/**
+ * The keys that steer, held in the order they went down. They are kept on every screen and sent only on the
+ * ride (steerOn): a key pressed while a hand shows and held on steers when the ride comes back.
+ * PICK (game-plan/GAME-PLAN-settings.md l.278, l.281, l.285: `S` and the arrows steer on the ride, and on a hand
+ * `S` is Skip and the arrows move the focus; the plan says nothing of such a key held on into the ride): a key
+ * that was the screen's own key is held like any other, so it does the screen's thing once and, still down when
+ * the ride comes back, steers. One rule for every key: the rider goes where the keys that are down point.
+ */
 export class KeySteer {
   private readonly down: { code: string; dir: Dir }[] = [];
   press(code: string): boolean {

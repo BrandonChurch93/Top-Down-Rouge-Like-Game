@@ -1129,6 +1129,18 @@
       "unit": "",
       "value": 0.5
     },
+    "heavy_shieldbearer_GuardArc_deg": {
+      "raw": "`GuardArc` 100 degrees full centred on its facing",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 100
+    },
+    "heavy_shieldbearer_tougher_tier_GuardArc_deg": {
+      "raw": "Tougher tier stays Heavy and uses a 120-degree `GuardArc`",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 120
+    },
     "lesson_beat_s": {
       "raw": "The 18 s `lesson_beat_s` reserves",
       "readFromProse": true,

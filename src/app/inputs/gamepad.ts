@@ -20,6 +20,8 @@ export interface PadRead { steer: { x: number; y: number }; intents: Intent[]; a
 export class PadReader {
   private was: boolean[] = [];
   private stickWas = 0;
+  /** The controller went and the next read is its coming back: what is held then is held, not fresh. */
+  private back = false;
   read(pad: PadLike, ride: boolean, onPause: boolean): PadRead {
     const dead = settingNumber('gamepad_deadzone');
     const down = (i: number): boolean => pad.buttons[i]?.pressed === true;
@@ -36,6 +38,14 @@ export class PadReader {
       if (d > 0) { x /= d; y /= d; }
     }
     const active = len > 0 || pad.buttons.some((b) => b.pressed);
+    if (this.back) {
+      // A controller that comes back: a button or a lean held at that moment is no press and no focus step until
+      // it has been at rest (the lead's ruling of Dec 2, 11:18 PM MT). It still steers: a hold is a hold.
+      this.back = false;
+      this.stickWas = len > 0 ? 1 : 0;
+      this.was = pad.buttons.map((b) => b.pressed);
+      return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
+    }
     if (fresh(PAD.menu)) intents.push({ kind: 'pause' });
     if (fresh(PAD.b)) intents.push({ kind: ride ? 'pause' : 'back' });
     if (!ride) {
@@ -56,5 +66,6 @@ export class PadReader {
     this.was = pad.buttons.map((b) => b.pressed);
     return { steer: { x: Math.round(x * STEER_GRID), y: Math.round(y * STEER_GRID) }, intents, active };
   }
-  forget(): void { this.was = []; this.stickWas = 0; }
+  /** The controller went away: nothing is held any more, and what is held when it comes back is not fresh. */
+  forget(): void { this.was = []; this.stickWas = 0; this.back = true; }
 }
