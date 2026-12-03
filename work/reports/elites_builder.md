@@ -2,6 +2,65 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 4 (Dec 3, 2026, 2:03 AM MT), branch agent/elites
+
+On top of rev 3 (below). The table of the 32 cards in rev 2's section stands, but for two lines of "Waits":
+Solar Standard now waits for "the links that break as a regular leaves the zone (l.275)" and "her step free
+of the planted staff (l.275)"; Harmonic Cadence for "the staff held (l.551) and the refresh a broken staff
+cancels (l.554)".
+
+### What changed (each with its test)
+
+- Harmonic Cadence's one refresh (l.554): at the card's refresh time after the strike's first tick the bodies
+  the rally linked, that live and are linked still, are linked again to the same end (as the War Banner's
+  hand refreshes its own). A Caller that left sends none; each held tick moves it by one. `chime-caller.test.ts`.
+- Solar Standard's zone (l.275): it stays where she stood on the strike's first tick; once a tick (the hand's
+  `tick`, so held or not) a regular that comes into it is linked to the zone's end while fewer than the
+  card's count are linked; it ends at its time or when she leaves. `sun-priestess.test.ts`.
+- The reads ask the elites' own view by its name (`views.eliteAttacks`, the data agent's DV15) when the data
+  holds it, after `views.enemyAttacks`. It is not on main; on main today the table of reads.ts still serves.
+
+### MEASURED
+
+At 28815f7 (holds main 3da2954 and agent/enemies 48f87e5), in the foreground in this clone, 1:59 to 2:02 AM MT:
+
+- `npm test`: exit 0. vitest 203 files passed, 0 failed; 2574 tests passed, 0 failed, 32 skipped; tsc clean.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 52 tests passed (34 in the elites' files, 18 of the machine).
+- `npm run build`: exit 0.
+- src/data/MANIFEST.json: not moved by me.
+- Each new rule turned off in play.ts, the folder run, the file restored: the refresh off, 1 test fails; the
+  forgetting at leave off, 1 fails; the living-and-linked filter off, 1 fails; the held tick's shift off, 1
+  fails; the zone off, 1 fails; its count off, 1 fails; its end off, 1 fails; "the zone follows her" for
+  "the zone stays", 1 fails. That the zone is tended in `tick` and not in `think` was not checked that way
+  (the held case of the test passes).
+- With the data agent's branch (a local merge of 28815f7 with origin/agent/data-views c334e97, never pushed,
+  deleted after): tsc clean; the folder's 52 tests pass; `standIns()` counts 0 where main counts 107 (all 30
+  cards are read from the view by name).
+- M9, card by card against `pipeline/GROUND-MARKS.tsv` of origin/agent/data-views c334e97 (set `elites`, 32
+  rows) and the table of rev 2: the same 23 cards with a ground mark, the same 9 with a neutral cue only,
+  0 differences; the data's form word agrees with this folder's on all 32.
+
+### PICKS (19: cards.ts 9, play.ts 10). Against rev 3's list of 18:
+
+- NEW 18. The planted zone is the staff's and no clock of the body: it runs on while she is held (l.20 pauses
+  "the elite, all its clocks, and its marks" on a freeze and names no planted zone), as the links the module
+  keeps do.
+
+### NOT DONE (against rev 3's list)
+
+- Done: the rally's refresh; the rally's zone, but for the links that break as a regular leaves it.
+- STATED by the data agent (1:54 AM): the veteran trims are not named yet; so no Level 6 trim is built.
+- Taking the table out of reads.ts waits for DV15 on main.
+- The rest stands: children out of a rally and the child form, pools, slow patches, the Sand Ridge, the
+  Chime-Staff prop, the Fae Glamour copy, Ashen Finality (CONTRACT 3); clipping a lane or a shot at boundary
+  walls (LR71); the EscapeGap; `Hand.died`; Belly Belch's one-beat harm; the wiring (D's, after T21 LANDED).
+
+### Question (to D), with my pick
+
+1. "Links break if a regular leaves 3.20 L" (l.275): the Host's `unlink(by)` ends every link of a body. My
+   pick: an optional second member, `unlink(by, targets?)`, when D next moves the frame (no bed breaks); until
+   then a body that walks out of the zone keeps its link to the zone's end.
+
 ## ELITES rev 3 (Dec 3, 2026, 1:47 AM MT), branch agent/elites
 
 On top of rev 2 (below; its table of the 32 cards and their forms stands unchanged).
