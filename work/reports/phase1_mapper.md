@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## Dec 3, 2026, 9:22 AM MT. T30 LANDED read into the list; addendum 012 placed; rev 8 is for T31 LANDED
+
+The lead's mails of 9:13 AM MT (T30 LANDED, main d2f4fe5b; "OWED rev 8 on T31 LANDED") and 9:21 AM MT (the second reading of the 55 lords' cards, for rev 8).
+
+- MERGED (MEASURED): origin/main d2f4fe5b into `agent/parts` (b24f45f4) and into `agent/phase2-map` (fd0bae5e), each a merge with the trailer once, pushed 9:14 AM MT. Main moved since to f9595466 (addendum 012, `kit/addenda/` alone: MEASURED by `git diff --name-only`), not merged yet.
+- MEASURED 9:11 AM MT by `git merge-base --is-ancestor`: each of t30's 24 revs is an ancestor of main d2f4fe5b. `origin/trial/t30` 1827c42b itself is not (the lead: the landed tree was merged anew and differs from the trial's in five kit/ paths).
+- THE T30 PASS over the store (scratch, `patch8_t30.py`; a row closes only where its rev is an ancestor of main): 45 rows closed by T30 (O59 O64 O92 O159 O160 O187 O195 O298 O299 O300 O309 O310 O311 O312 O313 O314 O315 O316 O318 O319 O320 O321 O322 O323 O324 O327 O334 O335 O340 O346 O349 O357 O360 O370 O380 O385 O389 O395 O396 O405 O422 O429 O448 O449 O466); 47 rows whose rev landed and whose rest went on to its owner (20 wait on nothing, 14 on another owner, 12 on the lead, 1 on Brandon). O422 (hostcheck) closes on the lead's word "hostcheck green", O458 (seams) moves on "seams 4 of 4": both STATED by the lead's mail, not run by me.
+- T31'S LIST (the lead, 9:13 AM MT, 14 revs): each sha is a commit of its owner's branch (MEASURED 9:14 AM MT). Read against the rows: J2's d04ec512 does not hold 824e409d, the rev that makes the Warchief's standard a part (MEASURED by ancestry), so B KEG PART's rule is proven in t31 by B's own test alone; ELITES 10 a6a590e9 does not hold ENEMIES 7 c12899f4 (ENEMIES 9 in the list does). Built and in no rev of the list (MEASURED by ancestry): REPLAYS T30 93dada44 and `agent/capture-t30` f960b92c (DV21 in the list moves the data set to 9572e632 and would refuse them: mailed 8:47 AM MT), UPGRADES MEND 37de6ebd, KIT 5 5ec532ee and KIT WELLS 1a2cfc74, FX 14 98c7a044, SCENE 28, ENEMIES 10 59df98da (the lead: t32), BESTIARY PAIRS 29e285fb, G's 0c33ad59.
+- READ, the six reports that moved between 9:01 and 9:12 AM MT, oldest first: screens_helper_3 (the kit's measure: 46,571 elements name one of 60 parts with no row), effects_painter (FX 14), kit_builder (KIT WELLS), rider_field_builder (B KEG PART), enemies_builder (ENEMIES 10, Briar Snags), tools_builder (GATE T29: 19 PASS, 8 FAIL, 7 NOT BUILT, 2 NOT GREEN, 1 NOT DUE). 5 new rows, 6 rows updated.
+- ADDENDUM 012 (sizes and lengths, 9:17 AM MT) placed: 5 new rows (the data's nine settings; the rear hoof's measure, Q4; Take over's 2.0 s and its test, V1; the reveal's three moments, G; the Runner's 24 gems, J) and 7 rows moved (O142 opened again, O336, O194, O366, O367, O16, O390). Six of them wait on the data, which waits on the lead's word on how an addendum's setting is taken.
+- THE STORE NOW (scratch, not a rev): main f9595466; 348 open of 509 ids: nothing 129, another owner 88, the lead 81, not owed 22, Brandon 11, the data 9, CONTRACT 4 8, UNKNOWN 0; against rev 7: 100 closed, 154 new, 120 moved.
+- NOT DONE: OWED rev 8 (by the lead's word on T31 LANDED); the second reading of the 55 lords' cards (begun after this block); no whole `npm test` since 7:51 AM MT (one is owed on the rev I mail).
+
 ## Dec 3, 2026, 8:59 AM MT. The reports of 8:41 to 8:53 AM MT read to the end (9 moved); rev 8's writer made ready; no rev, no mail
 
 Rev 8 waits for T30 LANDED. Main is not merged here. MEASURED by a fresh fetch at 8:59 AM MT: main is b370ceda; trial/t30 is 1827c42b; T30 has not landed.
