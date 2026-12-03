@@ -2,6 +2,43 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 1:23 PM MT, Dec 3: FLOOR 6, the Courtyard's pillars by the painter of the game (the lead's order of 7:55 AM MT); holds main 470a8a74
+
+The clean still owed since 7:55 AM MT ("The pillar's clean still: on WORLD 5's tree once it is on main"). It became possible with T31 (B's class `pillar`, `src/sim/field/solids.ts` l.166 to l.183) and was made on T32's main, merged at 12:49 PM MT as 73d3176a (the merge of 470a8a74, trailer at its end).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What it holds
+
+- `tests/world/floors/dev/courtyard.ts`, `courtyard.html`, `courtyard-still.mjs`: a dev page of my own, because the two dev pages that exist (the scene's and the sheets') start LA1.1 alone, an Open Field, which lays no pillar. It starts a run of the real rules at the first land's first Walled Courtyard, whose number it reads from the plan's own table of map shapes (GAME-PLAN-systems.md l.437 to l.449; no level's number is typed), rides by inputs alone toward the middle of the pillars named, a share of the way, and takes the packs in by the app's door (`install(base)`, the door's `enter` of the run's level). It packs `assets-src/` into `out/work/floors/assets/` (never `public/assets/`). No part of the built site; it reads no clock.
+- `tests/world/floors/courtyard.test.ts` (3 tests, no browser): a run of the real rules at that level holds `courtyard_pillar_count` solids of the class `pillar`, ids from 0, at the plan's pairs through `planPoint` (BALANCE-feel.md l.305); the solids' painter answers for the class and lays the plan's shadow and then one frame on each, the frame by the solid's id, and every frame of the class is worn by some pillar; the page and its script hold none of the clock's or the random words.
+- `assets-src/floor-la1/proof_courtyard.py` and three JPEGs of quality 92 under `assets-src/floor-la1/proof/` (1,052,859, 1,424,155 and 849,726 bytes): the wide window and the upright phone each beside LA1 at the same pixels a L, and the four pillars in view at 300 percent, each pixel three times.
+- No picture generated, no take, no row of ASSETS.md, no frame, no number of the game changed. Take counts as they stood: pillar reference 1 made, 1 kept; pillar sheet 2 made, 1 in use (take 2, sha256 d982fc72...5cf8, model gpt_image_2_6_flare).
+
+### MEASURED (my own ride, no committed replay; said on each still)
+
+- Level LA1.3, seed 20261202, tick 59 (0.98 s of the rules' clock), no enemy yet. The door: pack la1 stood, the shared pack ready, no fault, a painter for the ground and for the class `pillar`. Pillars of the plan 8, of them in the field 8.
+- Wide (1920x1080, 80 px a L; rider at 0, -3.8): before the packs 81 parts and no picture; through the door 166 parts, 165 of them pictures. In view: pillar 0 (`solid_pillar_a`, whole) and pillar 1 (`solid_pillar_b`, broken at two thirds).
+- Upright phone (1179x2556, 96.44 px a L; rider at 3.8, 0): before 75 parts and no picture; through the door 153 parts, 152 of them pictures. In view: pillar 1 (`solid_pillar_b`) and pillar 2 (`solid_pillar_c`, the stub).
+- The same bytes each time: the wide still made three times, sha256 c3072d82f00d...4609d all three; the upright made twice, adde6c96f9a1 both.
+- The stand-ins still named after the door are the scene's for the enemy, its form and flash, the elite's going, the shot and the weapon's trace; none of them is a solid or the ground.
+
+- On the tested tree 5692024e (the merge 73d3176a of main 470a8a74 and this work), 1:02 to 1:21 PM MT, niced: whole `npm test` exit 0, 621 files of 621 passed, 0 failed; 9,507 tests passed, 1 expected fail, 46 skipped, 14 todo, 0 failed. `npm run build` exit 0, dist/ 2,911 files, 77,475,610 bytes. `npx tsc --noEmit` 0. `python3 assets-src/floor-la1/make.py --check` 0. `node tools/marks.mjs --rev 5692024e...` PASS, 246 pictures read, 246 named by a row. Quick list (tests/world/floors, tests/scenes/level, engine-math, no-clock): 37 files, 256 passed, 1 todo. The known red of `tests/world/sheets/held.test.ts` did not show on this tree.
+- The build's own word on the approved pictures: NOT CHECKED (a sparse clone; 172 of 172 files of the manifest are not checked out).
+
+### What a fresh eye would fault (kinds of kit/FAULTS.md; no number given)
+
+- Each pillar stands on the floor as one thing with one closed outline: no leaf skirt, no halo, no stray pixel, no cut edge. The three are told apart at the size of the game (whole, broken top, stub).
+- Does not match the approved picture: the stone is paler and pinker than the warm grey-brown stone of LA1's ruins, and its blocks lie in an even grid where LA1's are weathered and uneven.
+- Does not match the approved picture: the dark outline is heavier than the thin dark edge of LA1's ruins, so the pillar reads as set on top of the meadow.
+- The soft shadow under it is hardly seen at the size of the game; LA1's ruins sit in a shadow that ties them to the grass.
+- A repeat: the same yellow flower at the left foot and the same violet spray at the right foot of all three. With eight in one Courtyard it will read as a stamp.
+- Not in these stills: the Courtyard's wall (the rider is 3.8 L from the start) and a crowd.
+
+### NOT DONE
+
+- No take 3 of the pillar sheet (the lead's word of 7:21 AM MT stands). The sixth seam dummy stays an `it.todo`.
+
 ## 8:27 AM MT, Dec 3: FLOOR 5, rev 4 (the seam line put back; a test file alone); holds main 7fcf9876
 
 The lead's order of 8:25 AM MT, from its reading of WORLD 5's changed tests. My fault, in floor pass 4 (7e4a9726, in FLOOR 4 ff5ca6ca): in `tests/world/floors/floor.test.ts` I changed `expect(v.seam_with_decals.pass).toBe(true)` to a check of its type and took the dummies' least count from 6 to 5, when the meter stopped finding the unjoined take 9 with the decals on. That loosened a test; a dummy that is no longer found is owed by name, not dropped.
