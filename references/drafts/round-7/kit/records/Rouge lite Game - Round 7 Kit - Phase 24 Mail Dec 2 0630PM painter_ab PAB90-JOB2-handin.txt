@@ -1,0 +1,47 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 6:30 PM MST" (the reminder that came with it); saved by root, clock read 6:33:45 PM MT, Wed Dec 2 2026]
+PAB90 JOB 2 (plan R28): done and DRYRUN only. Files are in r6/marks/out/pab90/land_r28/. Clock: started 6:28 PM MT, ended 6:30:24 PM MT, Wed Dec 2.
+
+Plan (MEASURED): 110 rows and 14,851,837 B, all under references/drafts/round-7/kit/records/. Links: 84 for root to make, under r6/kit/out/pab90/land_r28/src/ (LINKS-R28.tsv). The other 26 rows use originals under r6/kit. I made no links.
+- Rows by kind: a 1 (Root Mail 49), b 1, s 2, m 26, o 11, k 0, p 31 (PCD63–68), q 38 (PAB86–89), j 0.
+- status_dec2l is taken at 12,662 B (sha f7e1606f…). Its R27B line 28 had 11,628 B. status_dec2m is new at 9,112 B.
+- Size warning: two q rows make up 13.6 MB of the plan. They are PAB87 delta87.json (8,453,078 B) and MAIN-DELTA-1.tsv (5,182,212 B). They pass R27B's rules, so I kept them. If you don't want them, add them to R28-LEAVE-OUT.txt and I will rebuild.
+
+Since R27B:
+- Candidates that are already R27C rows with the same name and bytes were not staged again: 638 R27C rows (a 4, b 5, s 5, m 247, o 66, k 17, p 161, q 126, j 7).
+- Drifted since R27B (an R27C name with other bytes now): 0.
+- Drift between my two reads (build and check28): 0.
+- Main was read at 23380873 for both reads. Already on main with the same bytes: a 38, b 5, m 70. On main by name with other bytes: 0. Destinations on main: 0.
+
+Left out, each never opened (MEASURED counts):
+- Matched a line of R28-LEAVE-OUT.txt: 17. I read the list at the build at 1,365 B (sha f39a4e83…, 22 lines), and it was the same at the check.
+- Under a folder named root_only: 18.
+- Under a folder named qual: 2.
+- The four DISK-PLAN-8_NOT-PROVED inventories: 4, left out for good.
+- The old name bars as in R27B: a 52, s 10, m 28, o 10, p 2, q 4.
+- Older than the landing-24 cut: s 6, o 317.
+
+Appended files are handled as R27B handled them: r6/STATE.md, r6/BRIEF.md and r6/kit/ROOT-PICKS-376-ON.md are barred by name and never opened, and check28 fails any row that is one of them. The commit message's base line is left open ("&lt;ROOT FILLS IN: main's head at the push&gt;"), and the trailer appears once at the end. check28.py: 0 failures, exit 0. stage8 DRYRUN was not run because the links don't exist yet.
+
+One correction: my first build put R27B's KBA-REDRAW-65 line into the commit message, though R28 has no k rows. I renamed that run's six outputs with _NOT-PROVED-stale-KBA-line, made the line depend on k rows and rebuilt. Nothing was removed.
+
+Files (bytes, SHA-256):
+- STAGE-PLAN-R28.md: 64,076, 9123db0912df17dfc5b4b8cf3a2f95e4270e03a89453641ea7000dc34a0ae553
+- LINKS-R28.tsv: 17,177, 719348a7dd6de7697adc59e1dc4b6a8a03048302dd2c0698f58b5053d8884987
+- CHECK-R28.txt: 1,255, 3274308506200def374053256a49f445988a32e9b24ca70144d0ffc7826f8907
+- COMMIT-MSG-R28.txt: 1,153, 062c3839c84be5473eae14d73f33e9a72e54aa0a66d869b946e3d72cb0038e31
+- mkplan28.py: 18,977, 24e39a9614e88e00269aebcd7e7ee100a2e54970301c6a05d27dba5be3bc731b
+- check28.py: 7,567, e8be7b27a9c9be5e5169f3612bde9c21a1e5b65190edf7a81dec20c467c66c3c
+- .r28-state.json: 72,758, 8ba5db8c4704e4bb57cf531ffdf9b5450b251ed9fcf4fd4c4f587b1cb986d6c6
+- FETCH-LEDGER-R28.tsv: 928, 5f7edb8e44a9645cfc0ba3e09af4e5ed2813f207ced6afd4d3225de3b29b32e6
+- SHA256SUMS: 1,305, d913eca8408c1beb42f875c37953581066400fde5380e1c62b077492d4b43c59
+- STAGE-PLAN-R28_NOT-PROVED-stale-KBA-line.md: 64,076, 8d3956e5919596a5cb1b687c040f84b3df3bd90fb4ce3c0d6cedc6a4f4e16b49
+- LINKS-R28_NOT-PROVED-stale-KBA-line.tsv: 17,177, 719348a7… (the same as LINKS-R28.tsv)
+- COMMIT-MSG-R28_NOT-PROVED-stale-KBA-line.txt: 1,250, 043b5ca5747c1156af46053caa7846468d815d90351140dbc0b5dbfd103afa3f
+- FETCH-LEDGER-R28_NOT-PROVED-stale-KBA-line.tsv: 928, 2c63872efde12f7420b2a9a83df79d5de6bf4340ad398d6c465c996d2a895543
+- mkplan28_NOT-PROVED-stale-KBA-line.py: 18,946, 3eb840898b7a0841e3588420a1735db1398042bf75dd5ba6f62c08bb3cd3118f
+- .r28-state_NOT-PROVED-stale-KBA-line.json: 72,758, 365a1bbe…
+
+Free bytes: at the start, / 1,330,200,576 B and /dev/shm 128,290,816 B; at the end, / 1,376,342,016 B and /dev/shm 128,290,816 B.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments; the characters &lt; and &gt; in the base-line quote are as the mail reached root]

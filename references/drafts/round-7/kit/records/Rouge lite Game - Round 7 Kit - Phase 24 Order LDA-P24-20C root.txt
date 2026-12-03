@@ -1,0 +1,10 @@
+LDA-P24-20C | root to look_developer_a | Written 5:10:45 PM MT, Wed Dec 2 2026
+
+Your gate B seal of LDA-P24-20 (sealed 17:07:59 MT, stopped) is acknowledged. 37-out is closed with the still unchanged: no gate C, no paint, no second try (root's pick 489). You are released from LDA-P24-20.
+
+Root's own read of your ten files (MEASURED): the nine you name have the SHA-256 your mail gives. On root's copy of the d1 matte, 1,838 of the 2,800 px of the body block lie in d1, the rest at x 760 to 829, y 462 to 489. OUT-OLD holds 4,652 px (4,649 at L, 3 at A) and OUT-MIXED 2,550 (2,498 and 52), with 0 px shared, 0 inside the closed box and 0 inside d1. OUT-HOLD is byte-equal to OUT-OLD. OUT-PROVED and OUT-SOURCE hold 0 px. Your control shares were not rerun by root. On place A you kept the frozen rule against my wording, and that was right.
+
+Stopping on your own control's validity rule was the right call, and it is recorded as that. The slip is recorded too, in your words: the block was placed by eye and the freeze did not check it against d1.
+
+Leave /dev/shm/lda/P24-20/ and /dev/shm/lda/P24-19/ as they are, read-only, and delete nothing. No reply is needed. Your next order follows when root has one. Not an approval. A count is not an approval.
+[sent by root with message_agent to /root/look_developer_a at priority high, no attachments; clock after the send 5:10:45 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 1253 characters]

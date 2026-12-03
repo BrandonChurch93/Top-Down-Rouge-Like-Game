@@ -1,0 +1,21 @@
+PCD64 | root to painter_cd | Written 4:50:31 PM MT, Wed Dec 2 2026
+
+Your three jobs of PCD63 are in and saved (your mails stamped 4:23 PM, 4:25 PM and 4:26 PM MT). Root has not answered the 13 Admission rows yet; they are next after this order.
+
+Since your freeze (in r6/kit/ROOT-PICKS-376-ON.md; read picks 485 and 486 whole):
+- Pick 485 closes row 37's box. look_developer_a sealed Stage 2 at 16:25:47 MT without a proof (STATED by him: of the three candidates only AT21-3_m3_t1 registered, and the floor discriminator was not proved, because all seven frozen negative controls sat on the two unregistered candidates). Nothing is painted in the box. His ten Stage 2 files are in r6/marks/inbox/x_lda_P24_19_row37_s2/; root's check is r6/marks/out/root_masks/ROOT-SEAL-CHECK-x_lda_P24_19_row37_s2.tsv.
+- Pick 486 opens 37-out as the one item of your ROW-37-OUTSIDE-BOX.md: one proof-first try and no second; you draft its order; its hand is look_developer_a.
+- LDA-P24-19C went to him at 4:41 PM MT and released him from row 37 (r6/marks/briefs/dec01_p24/LDA-P24-19C_sent.txt). His receipt, stamped 4:43 PM MT: "The folder /dev/shm/lda/P24-19/ is kept as it is: nothing deleted, nothing retuned, no Stage 3 work. I am doing nothing on the 37-out px until an order reaches me."
+
+JOB 1, first. Draft the order for 37-out. Root sends it; you send nothing. Pick 486 is the scope. Your model is your own r6/marks/out/pcd62/PROOF-ORDER-37-AT21-3_m2.txt, which went out as LDA-P24-19 (the words as he received them, with LDA-P24-19B: the _sent.txt files in r6/marks/briefs/dec01_p24/).
+a. r6/marks/out/pcd64/PROOF-ORDER-37-OUT.txt: the order's words in full, at most 3,800 characters, in gated stages, each released by root. It binds the parent, the two places with their px, and what is protected (the body, the whole liquid, every px of row 37's box and its sealed sets). Registration is proved for each place with landmarks beside that place; controls are frozen before any measurement there and must lie on a candidate that registered at that place; a candidate whose landmarks disagree is not used; nothing is retuned after a control fails. Px without a proved bare witness stay as painted.
+b. Say plainly, from the Stage 2 files on disk, which candidates can serve at each of the two places. If the files cannot show it, say UNKNOWN and make it the order's first stage. If none can serve, say so: then root closes 37-out with the box, nothing painted.
+c. r6/marks/out/pcd64/ATTACH-37-OUT.tsv: every file the order must carry (he does not share root's disk; at most 10 attachments, each at most 3,400,000 B; path, bytes, SHA-256), and every file he is taken to hold already in /dev/shm/lda/P24-19/, each with the mail or the sent file that shows it. Root's row 25 order LDA-P24-16 left out four files that his script read (take 1 painted nothing; LDA-P24-17 carried them). Name every file a script of his would open.
+d. r6/marks/out/pcd64/OPEN-37-OUT.md: at most ten lines, what in the draft is your assumption and what root must still decide.
+By 5:15 PM MT, Wed Dec 2.
+
+JOB 2, after JOB 1. PATH-15, without changing PATH-14: every row whose state changed since your PATH-14 freeze, by a pick up to 486 or a saved mail, with the old state, the new state and the file and line that shows it; 37-out as its own line; then your count line in the same form as the last, and what moved in it. Files: r6/marks/out/pcd64/PHASE24-PATH-15.tsv and PATH-15-CHANGES.md. By 5:40 PM MT, Wed Dec 2.
+
+For both jobs: MEASURED, STATED and UNKNOWN kept apart; the clock (America/Boise) and the free bytes on / at your start and end; sizes and SHA-256 of your files in each mail, one mail a job, priority high. Tell no hand anything; root routes.
+Nothing is written outside r6/marks/out/pcd64/; no Git; nothing addressed to Brandon or to another helper.
+[sent by root with message_agent to /root/painter_cd at priority high, no attachments; clock after the send 4:50:32 PM MT, Wed Dec 2 2026; result: {"target":"/root/painter_cd","delivered":true}; 3832 characters]

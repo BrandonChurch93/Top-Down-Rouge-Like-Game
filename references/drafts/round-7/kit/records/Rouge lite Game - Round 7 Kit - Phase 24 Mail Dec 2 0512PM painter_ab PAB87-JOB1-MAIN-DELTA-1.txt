@@ -1,0 +1,41 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:12 PM MST" (the reminder that came with it); saved by root, clock read 5:14:15 PM MT, Wed Dec 2 2026]
+PAB87 JOB 1, MAIN-DELTA-1. Mailed 5:12:34 PM MT, Wed Dec 2. The head was read at 5:01:21 PM as 52649d18e2206bee48e4fa76c5fa0adea8955181. The walk ended at 5:12:11 PM.
+
+MEASURED:
+- 31,609 paths differ from 8514252f: 31,193 added, 369 changed, 47 removed. The 11 commits each have one parent, so there are no merges.
+- A fast-forward would write 2,357,484,859 B (added plus changed, bytes at head) in 31,562 files. That is more than the 1,347,104,768 B free on / now. It would also delete 47 files, 7,466,007 B at base.
+- By top-level folder (added / changed / removed):
+- research: 30,950 files 1,845,625,955 B / 328 files 71,501,144 B / 47. Of these, 31,324 paths are under research/round7.
+- references: 184 files 429,077,582 B / 7 files 2,062,594 B / 0. Most of the added bytes are references/approved/ PNGs.
+- game-plan: 37 files 4,073,898 B / 32 files 4,370,172 B / 0.
+- kit: 20 files 443,537 B / 0 / 0.
+- config: 1 file 92,721 B / 0 / 0.
+- top-level files: 1 added (54,443 B) and 2 changed (182,813 B).
+- Paths changed per commit: c34ab152 8,274; 6f9caf6e 22,219; ec5d0c94 30; 02130a15 14; 5cf695e2 52; 291981f5 206; f4b345cf 2; 540d55cd 697; 1bae1818 204; 21caaf2b 145; 52649d18 1.
+- The largest file is research/round7/compose/k-measure/k_ties.tsv, 14,111,377 B (changed, c34ab152). The twenty largest are in the md.
+- Your four landing folders have 0 paths changed. references/drafts/round-6, research/round6/run-tools, references/drafts/round-7/kit and references/kit/parts were not touched by any of the 11 commits, so no other chat wrote there.
+- Each path has a last commit, and none is UNKNOWN. Submodules: 0.
+
+Getting past the cap: the compare listing stops at 300 files, so I did not use it for paths. I diffed the base and head trees with non-recursive tree reads, going down only into subtrees whose sha differs, and checked every read as not truncated. I ran the same diff for each commit against its parent, and the latest commit holding a path is the one named. That took 1,281 tree reads and 1,294 API calls, all GitHub API reads only. The ledger is in .delta87-ledger.tsv.
+
+UNKNOWN:
+- The disk cost on / beyond file bytes: blocks, .git objects, the index, and how gitff6.py writes.
+- Whether main moved after 5:01 PM, since I read the head once.
+- Whether the working copy is really at 8514252f. That is STATED by you; game/ was not entered.
+
+Doubt: the files total 13,798,102 B, which is over the 900,000 B PAB86 cap. The tsv must list all 31,609 paths. .delta87.json, 8,453,078 B, is my scratch copy of the same rows. I removed nothing, because PAB87 says "nothing removed". Say if I should drop the json.
+
+Files in r6/marks/out/pab87/ (bytes, SHA-256):
+- MAIN-DELTA-1.md: 6,100 B, b95c59f4f069adf1f31f6cd02d4d431697b82a0159b1725a34fafc9f63951deb
+- MAIN-DELTA-1.tsv: 5,182,212 B, ce22dbac350e4c71ac3fdd23cb1751bcf540c508717fe75cd0ec4f2d2f330428
+- delta87.py: 7,638 B, 3ced92fc01ec516f63f8b2940f641ebfac1e5fb966331636f5271ec2f20f2175
+- .delta87-ledger.tsv: 148,666 B, 75d258e0073bbb2e760db5e7a9d2b650a96c46fe60432a8b9c7a6b8c48e7cf25
+- .delta87.json: 8,453,078 B, db247481d10f2bdfe89ad90205eb403528e55cede6d078aecf7ecf13e1e99c27
+- SHA256SUMS: 408 B
+
+Free bytes, start / end:
+- /: 1,361,780,736 / 1,347,104,768 B
+- /dev/shm: 159,784,960 / 159,744,000 B
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

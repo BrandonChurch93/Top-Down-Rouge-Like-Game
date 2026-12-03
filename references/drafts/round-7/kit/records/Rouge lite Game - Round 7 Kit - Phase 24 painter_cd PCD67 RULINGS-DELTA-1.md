@@ -1,0 +1,269 @@
+# LEAD-RULINGS delta
+
+MEASURED: the file grew from 505440 B to 1310006 B, a net increase of 804566 B. Two appended sections contribute 782056 B across 258 lines, including 186 new numbered rows (LR333–LR518); edits through the old end contribute 22510 B net. Numbered table occurrences: 342 → 528; 58 changed, 0 removed. The body of a row can change without changing its point heading. API main pinned at 2026-12-02 17:45:53 MST: f0b70ae6782ebb6bcd7849d721c440800853ef9c. Base 8514252fe0ce8543da7299366419db09bc7fed97. Raw contents fetches used those full hashes.
+
+The earlier set appended Nov 30 decisions on ground danger paint and movement, run and menu screens, the title, tell keys and the kit. The later set adds the composed screens, the renewed kit, text, stores, the window/layout rule, pack pages and sound. LR514 also says that long rows are kept whole in their own files; this comparison does not imply those files were fetched.
+
+## Headings and editorial changes
+
+- Replaces previous title, head line 1: Lead rulings (Project Planner), Nov 28 to Dec 2, 2026
+- New heading, head line 421: Rulings of Nov 30, 2026, 10:12 AM to 4:57 PM MT: the questions about the screens, the title word, where a danger mark is painted, which attacks get one, and the way out
+- New heading, head line 602: Rulings of Nov 30, 2026, 5:33 PM MT, to Dec 2, 2026: the composed screens, the kit painted again, the words, the stores, the window rule and the pack pages, and the sound
+- Base title replaced: Lead rulings (Project Planner), Nov 28 to 30, 2026
+- Other edits in the original prefix: lines 3 and 312. Eighteen unchanged range-index lines (such as LR95 to LR110) are separate from individual numbered ruling occurrences. Including those index lines, the count is 360 → 546 table rows bearing LR identifiers.
+
+## New rulings
+
+Each item quotes the first point cell of the numbered row. The source writes the full ruling on the same long table line.
+
+- LR333 (head:456): Where the rider is hurt, and what the floor shows: the danger marks are painted where they hurt (closes G23 of the fourth file of rulings)
+- LR334 (head:457): Which the composed HUD follows: the px tables of Screen 3 or LR-U5
+- LR335 (head:458): Where the count of level-ups waiting, `+{n}`, stands
+- LR336 (head:459): Which run screens are shown at Text size 125% and 150%
+- LR337 (head:460): A key cap or a controller cap on the live HUD
+- LR338 (head:461): The touch stick: the fixed place, the small and large sizes, and what shows before the first touch
+- LR339 (head:462): Whether the view size (the zoom) is still open
+- LR340 (head:463): What the first-chest summary prints
+- LR341 (head:464): Which device's icon `Hold to ride` shows
+- LR342 (head:465): HUD values on the first boss warning, at 05:00
+- LR343 (head:466): HUD values on the seven land-rule lessons
+- LR344 (head:467): The boss warning: one banner with a swapped word, or five pictures
+- LR345 (head:468): Room for the longest boss name on the upright phone
+- LR346 (head:469): `{boss} got away.`: where, how long, and in which part
+- LR347 (head:470): A composed computer picture for Guarded and Level clear
+- LR348 (head:471): A plain level boss and a Giant: one picture for both
+- LR349 (head:472): The pick step of Hold and Banish: prompt, badge, cancel (changes one cell of the Back table of the exact rules, for the pick step alone)
+- LR350 (head:473): The tools' helper lines on touch, where there is no hover
+- LR351 (head:474): Key caps and controller caps on the hand's tools
+- LR352 (head:475): What number Skip shows on the first hand
+- LR353 (head:476): Text size 150% on the upright hand: scroll or change
+- LR354 (head:477): The Banish confirm: which button opens in focus
+- LR355 (head:478): A dimmed Redraw: its look and its helper line
+- LR356 (head:479): Where the overflow line sits, and a war chest's gold as one sum or two
+- LR357 (head:480): Quick Chests: the summary only, and any mark of a skipped reveal
+- LR358 (head:481): Skipping a reveal: a tap anywhere, or the one plated Skip button (read with LR144)
+- LR359 (head:482): The evolve or fuse choice: which control opens in focus
+- LR360 (head:483): The evolve or fuse choice with three or more ready changes: the fixture, and whether it scrolls (changes LR321 (3), which is T1 point 3 of the third file of rulings, for this screen alone)
+- LR361 (head:484): Whether Fusion and Evolution share `run.evolve.continue`
+- LR362 (head:485): Which value Hits taken shows
+- LR363 (head:486): Whether Build or Stats scrolls on other shapes
+- LR364 (head:487): What the player sees after a return from the background or a rotation
+- LR365 (head:488): Storage failed on Leave: `Save and leave` dimmed, or a banner over the prompt
+- LR366 (head:489): What stands dimmed under the End the run confirm and the Restart confirm
+- LR367 (head:490): `Kept {amount} gold from the last run.`: where and how long
+- LR368 (head:491): Which save the Revive pictures use
+- LR369 (head:492): FALLEN: a crimson vignette, or local dim only (changes LR153 for FALLEN)
+- LR370 (head:493): CONTROLLER LOST over a hand, a chest or Pause: where it stands, and what is dimmed (read with LR153)
+- LR371 (head:494): Where the lines for things won stand on a lord's level
+- LR372 (head:495): Where the achievement lines stand, and how many at once
+- LR373 (head:496): Unopened chests on Victory: which fixture, and what amount
+- LR374 (head:497): Whether the main button keeps `NEXT LEVEL` where there is no next level
+- LR375 (head:498): Defeat in a boss ring: which boss, health and gold
+- LR376 (head:499): Whether the store's age-rating check changes what is composed
+- LR377 (head:500): Whether Defeat scrolls on the upright phone
+- LR378 (head:501): Title (M1): the Title has no layout table on any shape
+- LR379 (head:502): Title (M2): the build strip of the returning Title's Resume card on the upright phone, one row of six or two rows of three (adds to LR305)
+- LR380 (head:503): Title (M3): where a storage banner or an other-tab banner sits on the Title at first launch
+- LR381 (head:504): Main menu (M4): Main has no layout table on any shape
+- LR382 (head:505): Main menu (M5): the NEW mark and the equipped rider in the title art are proposals Brandon has not passed
+- LR383 (head:506): Main menu (M6): the computer keeps a drawn Back on Main, and Main has no header bar: where it sits (adds to LR124)
+- LR384 (head:507): Main menu (M7): which save shows the second equipped look, and on which shapes
+- LR385 (head:508): Main menu (M8): where the line `Run abandoned. {amount} gold kept.` sits, and how long it stays
+- LR386 (head:509): Resume panel (M9): the Resume Run panel has no layout table
+- LR387 (head:510): Resume panel (M10): three words (RESUME, ABANDON, BACK): a prompt, or a panel with an X
+- LR388 (head:511): Resume panel (M11): which parent is drawn behind it, Title or Main
+- LR389 (head:512): Resume panel (M12): no checked save holds the boss-restart state
+- LR390 (head:513): Resume panel (M13): an incompatible saved run: Resume disabled, an explanation and a discard; no key and no place
+- LR391 (head:514): Abandon confirm (M14): Abandon-and-ride: which parent is behind it
+- LR392 (head:515): Abandon confirm (M15): is `CONFIRM` in the destructive red here
+- LR393 (head:516): Settings (M16): Settings has no layout table
+- LR394 (head:517): Settings (M17): which Controls rows the iPad shows
+- LR395 (head:518): Settings (M18): which control each row uses; Card input delay and the dead zones
+- LR396 (head:519): Settings (M19): five things in the Save group and the shake slider have no text key
+- LR397 (head:520): Settings (M20): Text size 125% and 150%: which menu screens get a picture
+- LR398 (head:521): Settings (M21): Settings opened from Pause: over the dimmed run or a full screen, and whether any group is left out
+- LR399 (head:522): Settings (M22): `Hold click to steer` while Mouse control is not Steer: hidden, or shown disabled
+- LR400 (head:523): Remap keys (M23): Remap keys has no screen entry, no layout and no picture
+- LR401 (head:524): Remap keys (M24): the 17 action names have no text keys
+- LR402 (head:525): Remap keys (M25): do key caps and controller caps show on menus on the touch shapes, and where is the computer's legend
+- LR403 (head:526): Remap keys (M26 and M26a): a panel with an X, or a full view with a Back box (corrects `game-plan/GAME-PLAN-settings.md` lines 55 and 240); and, as point (a), a controller list added to the same view
+- LR404 (head:527): Import save (M27): the Import views have no layout table
+- LR405 (head:528): Import save (M28): the paste box as its own step, or one view that grows a preview
+- LR406 (head:529): Import save (M29): three rejected fixtures, of which two have their own words
+- LR407 (head:530): Delete save (M30): the Delete prompts have no layout table
+- LR408 (head:531): Save notices (M31): where each banner sits, and whether it pushes the content down
+- LR409 (head:532): Save notices (M32): recovery for data this build cannot read: one sentence, and no buttons, layout or fixture
+- LR410 (head:533): Save notices (M33): which screen proves the read-only second tab
+- LR411 (head:534): World Map (M34): the World Map has no layout table
+- LR412 (head:535): World Map (M35): the knight marker on the realm: draw it or not
+- LR413 (head:536): World Map (M36): the eight lord flags carry emblems that are proposals
+- LR414 (head:537): World Map (M37): where the lock tip opens, now that pinned tips are retired
+- LR415 (head:538): World Map (M38): does the wallet show in the map's header
+- LR416 (head:539): Land view (M39): the Land view and the Level Panel have no layout table
+- LR417 (head:540): Land view (M40): the lock line of a level: a tooltip, or the Level Panel
+- LR418 (head:541): Land view (M41): what a found-weapon seal shows after the reveal, and after the weapon is bought
+- LR419 (head:542): Land view (M42): is START pinned outside the scrolling panel on the upright phone
+- LR420 (head:543): Land view (M43): Lands 2 to 8 show their land rule as the featured event, and no picture shows it
+- LR421 (head:544): Loadout (M44): the Loadout has no layout table
+- LR422 (head:545): Loadout (M45): on the upright phone, which picker is open first, and how the player swaps
+- LR423 (head:546): Loadout (M46): where a locked mount's lock line goes on the phones
+- LR424 (head:547): Loadout (M47): does the wallet show on the Loadout
+- LR425 (head:548): Outfitter (M48): the Outfitter has no layout table; and the wallet in its header (changes LR127 and `game-plan/SCREENS-menus.md` line 486 in one word)
+- LR426 (head:549): Outfitter (M49): five tabs: Round 6 let them scroll, and no row of tabs may scroll
+- LR427 (head:550): Outfitter (M50): a land armour locked behind a lord: which line the Outfitter shows
+- LR428 (head:551): Store (M51): the Store on the computer and the iPad is in words only
+- LR429 (head:552): Store (M52): the sideways Store's tabs: 48 pt high in the fixture, 52 pt by LR-K7
+- LR430 (head:553): Store (M53): does NEW show inside the Store, and when does it clear (read with LR247 (20) and LR382)
+- LR431 (head:554): Store (M54): no short-gold item is named
+- LR432 (head:555): Store (M55): at Text size 125% and 150% on the upright Store, what gives way first
+- LR433 (head:556): Buy confirm (M56): which button holds focus when a Buy prompt opens
+- LR434 (head:557): Buy confirm (M57): one prompt, and two keys with the same word BUY
+- LR435 (head:558): Buy confirm (M58): the Buy prompt has no layout table
+- LR436 (head:559): Refund confirm (M59): Save A has a saved run, so which fixture shows the prompt without the saved-run line
+- LR437 (head:560): Upgrades (M60): Upgrades has no layout table
+- LR438 (head:561): Upgrades (M61): the computer has a Round 6 picture of one moment only
+- LR439 (head:562): Upgrades (M62): LR-K6 lists Upgrades among the screens with a detail area, yet nothing there is locked
+- LR440 (head:563): Stable (M63): the Stable has no layout table
+- LR441 (head:564): Stable (M64): can the player change the mount or the cloth in the Stable
+- LR442 (head:565): Stable (M65): where the detail area for a locked mount sits
+- LR443 (head:566): Stable (M66): the mutation names are to be confirmed before final art
+- LR444 (head:567): Codex (M67): the Codex has no layout table (corrects section 7 of the layout library's README)
+- LR445 (head:568): Codex Armoury (M68): the computer and the iPad rest on Round 5 pictures
+- LR446 (head:569): Codex Bestiary (M69): an entry: a full view with Back, or a panel over the grid with an X
+- LR447 (head:570): Codex Bestiary (M70): five of the six Bestiary moments rest on Round 5 pictures
+- LR448 (head:571): Codex Bestiary (M71): do the header's met count and the land jump row show on the entry view
+- LR449 (head:572): Codex Achievements (M72): no fixture shows a finished achievement or a prize granted
+- LR450 (head:573): Codex Achievements (M73): five rows kept as a study and nine tasks listed: how many rows show
+- LR451 (head:574): Mount won (M74): Round 6 keeps a Back arrow, and this view has no header bar
+- LR452 (head:575): Mount won (M75): the five other lord mounts have no reveal picture
+- LR453 (head:576): Campaign ending (M76): the ending's prose is UNKNOWN (LR103)
+- LR454 (head:577): Campaign ending (M77): the ending rests on Round 5 pictures only
+- LR455 (head:578): Credits (M78): the names in the credits are UNKNOWN, and the panel is empty
+- LR456 (head:579): Credits (M79): does a later viewing show the WORLD MAP button
+- LR457 (head:580): Credits (M80): Credits from Main: two plan lines say so, and Main has no entry for it (corrects `game-plan/GAME-PLAN-settings.md` line 69 and `game-plan/SCREENS-menus.md` line 568)
+- LR458 (head:581): What counts as a way out: the width, ruled on Board D with five fresh readers (settles point 12 of LR333)
+- LR459 (head:582): The title word on pictures painted before the name: Brandon's two messages of about 10:10 AM and about 10:24 AM MT, Nov 30, 2026 (read with LR246 (3) and LR231)
+- LR460 (head:583): Text keys: the answers to the text tools builder's mail of 12:33 PM MT on the keys of Settings, Remap keys and the World Map's land tip (corrects the key named in LR396; adds to LR400 and LR414)
+- LR461 (head:584): The fifth note's part 5, the reference chat's mails of about 12:13 PM MT: the sorting line T5 (three blind readers put shuffled cut bodies in time order) after two sorts of passed strips failed
+- LR462 (head:585): The fifth note's part 6, the reference chat's mails of about 12:13 PM MT: the look forms L1, L2, L5, L6, L7, L8 and L9 on the keys of AT185-1 and AT183-1 (L6 read with LR333)
+- LR463 (head:586): AT93-1 moment 7: the entry the lead owed once three blind readers read the picture as a second wind-up (the entry of LR330 (8); read with LR229)
+- LR464 (head:587): The boards on the honest paint, six files over five hours: the Bolt's track and its faint and lit stretches, the fronts on the footprint, how overlapping marks are painted after three blind readings, and Brandon's pictures (adds to LR333 points 5 and 6 and its cost note on overlap; changes M1 point 3 of LR465; read with LR477 (1) and (3))
+- LR465 (head:588): The order to the reference chat on how floor marks are painted from now on: the mark painter's rule, C1 take 4, hit and dodge moments, ways out, and what is asked back (the order LR333 promised; read with LR458, LR464 and LR466)
+- LR466 (head:589): The reference chat's M5 b list of every picture that shows a danger mark (1,228 rows): which pictures get their marks again, and how (adds to LR95 and LR280; corrects M3 of LR465 for AT1-1 and AT1-3)
+- LR467 (head:590): Brandon's message of Nov 30, 2026 on the ground marks: which attacks get a ground mark at all (MW1 to MW10; overtakes decision record D5 and the rule of `game-plan/SPINE.md` marked (PP) for a regular's close strikes and shots; widened by LR473; read with LR474)
+- LR468 (head:591): The kit: the cutter's gaps 1 to 26 (KG1 to KG26), with the three rules that run through the kit rulings and the ruling on way 2
+- LR469 (head:592): The kit: the reference chat's working picks 1 to 54 (KP1 to KP54), and what `passed` means (three bins)
+- LR470 (head:593): The reference chat's eleven questions of 4:33 AM MT (tell keys, readers, the kit's corners and floor, the scale), the recoloured head, and its proposals 6a to 6e of 10:00 AM MT
+- LR471 (head:594): The way-out width, card by card: LR458 applied to every card after six checkers read the plan again (WD1 to WD14 and WD2a; changes the M4 Bolt Wall and the W4 Muster Line; changes LR105's widths; corrects LR458 point 2)
+- LR472 (head:595): The composed screens (G2): a prompt's title is laid for its key's widest fill, and the nine answers to the compose tool builder's job 4 report (read with LR468 (6) and (7) and LR469 (42) and (43))
+- LR473 (head:596): The reference chat's fifth note, part 8, section A (Brandon's words on ground marks): a regular's wind-up in the moving preview, and which bodies carry the mark families (changes LR467 (7))
+- LR474 (head:597): The reference chat's fifth note, part 8, section B: where pictures and plan lines collide with MW1 to MW9 (LR467), and the look of an enemy shot in flight (changes LR314 (2) and Screen 19's Fae Glamour moment; supersedes the painted rim order of FX6-1; adds settings beside `shot_flight_height_L` of LR333 point 7)
+- LR475 (head:598): Sheet QV, the blind reading of the knight plate (C1) by five seats, scored against the pass line of LR322 (2) (the reference chat's fifth note, part 8, section C)
+- LR476 (head:599): The painting back of old marks: the tests of a removal in three lines with one proof added, the mattes, floor that no markless view shows, the a* number, and the queue (adds to LR226 (5)(a); the reference chat's fifth note, part 8, section D)
+- LR477 (head:600): BD7 as built: the width of the dark surround on the Bolt's lit stretch and on the cone's travelling arc, tracks that cross, Bolt tracks that land on the same frame, and a track that ends at a wall (corrects LR464 (7); the one exception to LR464 (4) point 1; the reference chat's fifth note, part 8, section E)
+- LR478 (head:637): The line `run.chest.choice_closes_fusion` has no state to be shown in (asked by the evolve layout writer, its report of 5:32 PM MT, Nov 30, 2026: the line cannot be shown truthfully); and the lead's answers to the run rows' open points, P2C-133 of Dec 1, 2026 (rows LR478, LR480, LR481, LR485 and LR490)
+- LR479 (head:638): Where a frame of the kit is sliced: at the kit's run, not at its corner number, where the corner's art reaches past the number (asked by the compose tool builder, its mails of 5:52 and 5:58 PM MT, Nov 30, 2026)
+- LR480 (head:639): Buttons on the kit's riveted plates: the rivets stay; where a button's word and icon stand; what a group of buttons gives up when they do not fit (asked by the layout library builder, its mail of 6:40 PM MT, Nov 30, 2026, point a)
+- LR481 (head:640): One rule for what a frame holds: `w.frame_in` (asked by the layout library builder, points b and d of its mail of 6:40 PM MT, Nov 30, 2026; amends RULINGS-3 T1 point 3, which is LR321 (3), and RULINGS-3 F12, which stands in LR240 (10) and LR314 (1))
+- LR482 (head:641): The panel's inset and the focus ring: `S.panel_in` on the two phones (asked by the layout library builder, point c of its mail of 6:40 PM MT, Nov 30, 2026)
+- LR483 (head:642): A full bar reads full: the fill reaches the ends of the track's well (asked by the layout library builder, point e of its mail of 6:40 PM MT, Nov 30, 2026)
+- LR484 (head:643): Five points of the layout library builder after G2R-5 to G2R-7 (LR480 to LR482) went in: the frame rule as a floor, one room for a card in all its states, Skip, one group one step, the measure of the drawn cell (its mail of 7:20 PM MT by its clock, Nov 30, 2026; amends G2R-6 points 1 and 2, which are LR481 (1) and (2))
+- LR485 (head:644): A tool's cap on a narrow plate; one plan of the Level up hand for every device (asked by the level up writer, its mail of 7:34 PM MT, Nov 30, 2026: LR351, the cap at the tool's trailing end, inside the button, never taking room from the word or the count, against G2R-5 point 2, which is LR480 (2), on a tool 176.5 pt wide; the one exception to LR480 (1) and (2))
+- LR486 (head:645): The body under a header starts clear of a focus ring: `chrome.header` (asked by the layout library builder, its mail of 8:26 PM MT by its clock, Nov 30, 2026, on a find of the Settings writer)
+- LR487 (head:646): G2R-13 Part 1, the look: a composed screen is built to its painted reference; the standard, the type, the sizes per shape and the shared parts, with its four lists of corrections of 10:27 PM to 11:57 PM MT (amends LR232; re-rules LR241 (1), LR243 (1), G2R-2 point 5 (LR472 (2) answer 5), LR-K2 (4), which is LR239 (4), LR240 (9), LR313 (4) and M67 (LR444); replaces LR332 (6) L4; amends G2R-5 points 1 and 2 (LR480) and G2R-10 point 2 (LR485), whose points 5 and 7 fall; amends exact rule C6 for the two phones), and P2C-134 of 10:55 AM MT, Dec 1, 2026, the lead's answers on this row's open points (errata in the lead's own quotations, three clauses; notes LR223 (3) and LR125 on the smallest text), and P2C-139 (c) of 11:10 AM MT, Dec 1, 2026 (table 7 written whole; the erratum of P2C-133 (c) noted), and one sentence each at (15) on P2C-144 (LR514) and P2C-168 (LR491), ruled after this row closed
+- LR488 (head:647): G2R-13a: the numbers of G2R-13 Part 1 (LR487) against the four reference measurers' summaries (corrects cells of LR487's type table and button table and numbers of its points 21, 23, 31, 32 and 33; changes no form but the header's seal)
+- LR489 (head:648): The answers the screen writers share, of G2R-13 Part 2: the shared answers S1 to S11 and N1 to N11 with the lead's two topics L1 and L2; Part 2's points P2-1 to P2-60 (the Level up's six, P2-38 to P2-43, in one sentence each); the 19 P2C rulings on parts and rules that several screens share, with P2C-25 in one sentence; P2C-136, the lead's answers on this row's open points; and, ruled after the row closed, P2C-193 and P2C-194, in one sentence for each of their points or rules that name this row (LR511 has them whole)
+- LR490 (head:649): Seventeen small rulings made while the second integration was answered, N1 to N17, Nov 30, 2026 (N1 and N3 add to LR409; N2 to LR408; N4 corrects LR472 (2) point 5; N5 adds to LR354 and LR407; N6 to LR341; N7 rewords the line of LR473; N8 adds to LR465 (5) and LR474 (8); N9 to LR464 (9); N10 renames the setting of LR477 (1) and widens it to every front; N11 hangs from LR465 (1) point 2 and LR464 (3); N12 adds to LR333 and LR458; N13 hangs from LR471 (2) and (2a); N14 adds to LR474 (8) and LR464 (7); N15 hangs from LR390; N16 from LR394 and LR403 (a); N17 from LR351, with LR485)
+- LR491 (head:650): The kit painted again: the order, the lead's additions and lists, the rulings on kit pieces of Dec 1, the lead's answers to the reference chat's mails of Dec 1, what has landed, what is held, and the stand-ins on the composed screens
+- LR492 (head:651): The composed screens of the HUD: the HUD (`hud`) (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed. (changes LR142 for the iPad and the computer) (changes LR241 (1) and LR147 for the Pause box on the iPad and the computer) (changes LR35 for the upright phone's health bar and clock) (changes LR335 for where the count after the level word is drawn)
+- LR493 (head:652): The composed screens of Level up: `level_up` and `banish_confirm` (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR157 for the hand the tools' lesson stands on; amends LR321 (3) for closed rows on the sideways phone; read with LR487 for G2R-13 Part 1's points on these screens, which re-rule LR240 (9) and LR313 (4))
+- LR494 (head:653): The composed screens of the chest: Chest (`chest`) (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed. (changes LR356 for where the overflow and the war chest's line are told)
+- LR495 (head:654): The composed screens of Evolve: Evolve or Fuse choice (`evolve_fuse_choice`), Evolution (`evolution`) and Fusion (`fusion`) (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed, after the kit switch and the farm's rounds.
+- LR496 (head:655): The composed screens of the Boss: the Boss bar (`boss_bar`) and the Boss warning (`boss_warning`) (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR345 in the order of the warning's two rows and, on the iPad alone, in the name's size; changes LR346 in its piece; changes LR109's last sentence)
+- LR497 (head:656): The composed screens of Lessons: `found_banner`, `teach_captions`, `land_rules` (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR157 for the hand of the tools' lesson, P2C-76 (f), the rule LR493's; changes LR341 for the mouse, P2C-131 (e), the ruling LR491's)
+- LR498 (head:657): The composed screens of Pause and its prompts: Pause, the Leave prompt, the End the run confirm, the Restart confirm, Controller lost (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed.
+- LR499 (head:658): The composed screens of Results: Victory, Defeat, the revive prompt and the post-revive safety window (`victory`, `defeat`, `revive_prompt`, `post_revive`) (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed (changes R38 (LR371) for the strip's place).
+- LR500 (head:659): The composed screens of Title: the Title, the Main menu, the Resume panel and the Abandon confirm (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed. (changes LR379 for the Resume card's strip and for the names on the sideways phone's Resume panel; LR381 for which control on Main is gold; LR410 for the read-only Main under a banner)
+- LR501 (head:660): The composed screens of the World map layout writer: World map (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed. (changes LR414, M37, for the land tip's place on the iPad and on the computer)
+- LR502 (head:661): The composed screens of the Land view: Land view (`land_view`) (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed (changes M39 (LR416) and `game-plan/SCREENS-menus.md` lines 498 and 480: the route stands whole on the four shapes, in tiers).
+- LR503 (head:662): The composed screens of the Loadout: the Loadout and the Outfitter (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR422 for the Loadout's pickers; changes LR423 for the place of the Loadout's line; changes N10 of LR489 for the name on a look's tile)
+- LR504 (head:663): The composed screens of the Stable: the Stable and Mount won (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed (changes LR442 for where the upright phone's detail area stands).
+- LR505 (head:664): The composed screens of Upgrades: Upgrades and the Refund prompt (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (reads G2R-13a point 4 (LR488) for one list on the computer; reads LR-K4 (1) (LR241 (1)) for one form of row on the computer)
+- LR506 (head:665): The composed screens of the Store: the Store and the Buy prompt (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR439, M62, for where the price stands with `BUY`, by N11 of LR489; changes LR435, M58, for the Buy prompt's arrangement, by `store 8`)
+- LR507 (head:666): The composed screens of the Codex: Armoury, Bestiary and Achievements (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed. (changes LR444 for the tabs on the upright phone: two rows at 18 pt, not one row at 13)
+- LR508 (head:667): The composed screens of the Settings layout writer: Settings (Nov 30 to Dec 2, 2026): what the lead ruled on them, seen composed.
+- LR509 (head:668): The composed screens of Saves: `delete_save`, `import_save`, `save_notices`, `remap_keys` (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed.
+- LR510 (head:669): The composed screens of the Ending: `campaign_ending`, `credits`, `kit_swatch`, `app_icon` (Nov 30 to Dec 1, 2026): what the lead ruled on them, seen composed. (read with LR451, LR453 and LR455)
+- LR511 (head:670): The compose tool's releases 2 and 4 and the library's stamps (the second, the tenth, the eleventh, the twelfth, the fourteenth and the fifteenth), with the small answers to the two builders: which of their proposals are taken, which are not, what is drawn as a STAND-IN until a kit piece lands, the lead's answers to the open points of this row and of LR512, the kit switch as seen on seven modules at the three Text sizes with the page frame, the lead's answers on the composed screens of pass 1 and pass 2 (the render rounds, the sliver rule, the browser's placing of a line, the words, stamp 23, releases 5 and 6, the K record and the seam rules), the close of the composed screens (rounds 3 and 4, round 4 the last drawing; the foot rule and the other rules for every screen; stamps 23B and 24; releases 6 and 6a; what each of the twenty screens keeps as a known item), and what is live since the switch (the corrections P2C-42, P2C-47, P2C-55, P2C-67, P2C-93, P2C-96 (f), P2C-99, P2C-103, P2C-108, P2C-122 (a) to (f), P2C-124, P2C-128, P2C-137, P2C-147, P2C-186, P2C-188, P2C-193 and P2C-194 to G2R-13 Part 2; changes one number of P2C-44 in LR506 and the sideways header's inset of P2C-96 (e) in LR491, closes the lead's note of P2C-87 (d) in LR502, and amends the last case of P2C-111 (a) in LR500)
+- LR512 (head:671): The words of the composed screens: a key's longest value, the keys the writers asked for, the attacks' names in the Codex and the attack each phase of a lord names, the case of the words on buttons and tabs, the rooms of keys, which tool judges a string's fit, the glue of a paragraph's last two words where a no-break space stands, a key for the ride lesson on the computer, where a caption breaks, and the pack pages' words (the corrections P2C-24, P2C-43, P2C-61, P2C-88, P2C-94, P2C-114, P2C-117, P2C-167 and P2C-187 to G2R-13 Part 2; by P2C-143 (c) this is also the row of Part 2's P2-54, the one order of text keys to the text tools builder, and P2-60, the fill of a relic's foot line, which its point (9) writes whole; amends P2C-16 in LR503, Part 2's `title 9` for `View victory`, `game-plan/GAME-PLAN-text.md` line 30 and the reading of G2R-13 Part 1 point 41 in LR487; ends the waits of P2C-82 (e) in LR508 and P2C-84 (h) in LR495)
+- LR513 (head:672): The stores: the road from the finished showcase to the App Store and Google Play, and the extra try by an ad (Dec 1, 2026). The notes on LR5 and LR61 are the store plan writer's edits ST-023 and ST-024, not notes of this row (S23; P2C-152 (d)).
+- LR514 (head:673): Long rows of `game-plan/LEAD-RULINGS.md` are written whole as files (P2C-132); the assembler's sheet, all 94 items: what is taken, the lead's own answers, the two heads, and stage 2 (P2C-144) (with LR499 changes LR371 in where the things won strip stands on the two-column shapes; gives LR487 a note on point 30; gives notes to LR29, LR341, LR353, LR371, LR403 and LR410)
+- LR515 (head:674): The window rule: which of the four layouts a real window gets, how the interface scales, what a touch thing's hit rectangle is, and what a change of the window does in a run (changes LR302 (2); read with LR311, LR513, LR125 and LR241)
+- LR516 (head:675): The pack pages: where a player buys a pack, built with the game and switched off in the showcase (Dec 1, 2026; changes LR513 at point 7 of S2, at P2C-142 (g) and, for the place of the restore row, at S22; read with LR513 S7, S17, S22 and S24, and with LR500, LR508 and LR517)
+- LR517 (head:676): The composed screens of the pack pages: the list and a pack's page (Dec 1, 2026): what the lead ruled on them, seen composed.
+- LR518 (head:677): The sound of the game (Dec 2, 2026): the list of every sound, the rules of how sound is made and played, the proposed ElevenLabs budget and the order of spending, the music, and the test Brandon asked for; `game-plan/SOUND.md` (changes row D56 of `game-plan/GAME-PLAN-systems.md`; read with LR513, S16)
+
+## Changed earlier rulings
+
+- LR2 (base:28; head:28): `The` in names [old point: "The" in names]
+- LR5 (base:31; head:31): The Store button
+- LR23 (base:49; head:49): Which weapons are open, and how the other eight are found
+- LR29 (base:55; head:55): Boss arena
+- LR61 (base:87; head:87): Refund
+- LR95 (base:152; head:152): Attack strips: what a strip is, and three classes of fault
+- LR96 (base:153; head:153): Bolt lines: the warned width is the hurt width
+- LR103 (base:160; head:160): The ending's words and the credits' names
+- LR105 (base:162; head:162): W4 Muster Line: the row stands abreast and sweeps the ring
+- LR122 (base:179; head:179): Shared confirmations and lock tips
+- LR124 (base:181; head:181): Main menu, Back
+- LR125 (base:182; head:182): Every screen
+- LR126 (base:183; head:183): Measured fog, lord flags and seal badges on the maps
+- LR127 (base:184; head:184): Outfitter tabs, catalogue order and two-moment proof
+- LR128 (base:185; head:185): Import preview values, destructive Delete red and Pause Save state on UI34
+- LR135 (base:192; head:192): Bestiary header and land jump
+- LR142 (base:199; head:199): READY on phones
+- LR144 (base:201; head:201): Skip cue
+- LR153 (base:210; head:210): Frozen field
+- LR212 (base:269; head:269): Preview method
+- LR214 (base:271; head:271): AT4-2 and AT4-3 Bolt lines
+- LR223 (occurrence 2) (base:301; head:301): Touch sizes: what the 48 pt floor measures, the sizes a control is drawn at, and the sideways phone (adds to LR125 and LR141)
+- LR226 (occurrence 2) (base:304; head:304): Old marks on a painted floor (the reference chat's working pick JOIN, settled)
+- LR230 (occurrence 2) (base:308; head:308): The ground view (working rule; one look by Brandon is open)
+- LR232 (base:319; head:319): The typeface (a working pick; the boards go to Brandon)
+- LR238 (base:325; head:325): The kit: what is painted, how it is cut, how it is sized
+- LR239 (base:326; head:326): States are made by code; what is painted as a pair
+- LR240 (base:327; head:327): Sizes the plan did not give (adds to LR223)
+- LR241 (base:328; head:328): The computer and the iPad: design boxes and sizes
+- LR242 (base:329; head:329): Back and Close (replaces draft 11 of the screens drafts; read with LR124)
+- LR243 (base:330; head:330): How a locked thing explains itself (read with LR122)
+- LR246 (base:333; head:333): Words are set in the typeface, the big ones too (applies LR229 (5))
+- LR247 (base:334; head:334): The two kit gap lists: twenty answers (adds to LR238 to LR246; where it differs from them it is later and governs)
+- LR263 (base:350; head:350): The Boggart's slab is one prop (EN99-1, EN126-1, AT136-1)
+- LR268 (base:355; head:355): AT169-1, the Ember Wyrm's Cross Swoop: the kit's numbers
+- LR270 (base:357; head:357): G2 Pounce Chain and the Giant Cut-in: way A, chevrons, FX6-2
+- LR276 (base:363; head:363): A lord's moving front with no depth on its card is 0.7 L deep
+- LR280 (base:367; head:367): Every ground mark on a strip is laid by code
+- LR301 (base:388; head:388): Destructive red for DELETE SAVE (adds to LR128)
+- LR302 (base:389; head:389): The safe box on every touch shape, with no exception for the HUD (replaces the upright Pause place of LR141; read with LR147 and LR241)
+- LR304 (base:391; head:391): A list that does not fit its room (answers question 11)
+- LR305 (base:392; head:392): A word that does not fit its slot (answers question 12)
+- LR308 (base:395; head:395): Small corrections to screen entries: later moments, the NEW badge, empty slots, Level Panel lines, the Pause backdrop
+- LR310 (base:397; head:397): Text sizes: every place one is written, to be replaced by one table
+- LR311 (base:398; head:398): What a screen's layout file holds, and which screens have no layout yet
+- LR313 (base:400; head:400): First hand and first chest (UI85): one card face, and the Skip sentence only where Skip is (adds to LR143)
+- LR314 (base:401; head:401): Land-rule captions (UI86): one ribbon part, the Fae Glamour beat, the Sand Ridges bracket
+- LR315 (base:402; head:402): Upright Loadout (UI73-3): one picker at a time, so two moments
+- LR316 (base:403; head:403): Outfitter (UI74): look names at 16 pt and the achievement task at 14 pt in rooms that hold them (adds to LR127)
+- LR317 (base:404; head:404): Stable (UI76): mutation rows are tapped
+- LR318 (base:405; head:405): The first-defeat hint sits beside UPGRADES, outside the button (read with LR58)
+- LR321 (base:408; head:408): Text size 125% and 150%: what scales, how a screen answers, how it is checked
+- LR322 (base:409; head:409): The knight plate: the blind question has two words, and the plate's pass line (changes LR222 (e))
+- LR324 (base:411; head:411): Where the rider's hurt circle sits on his body: an open gap and its working rule (G23)
+- LR329 (base:416; head:416): Tell keys for three short strips: AT183-1 (after AT1-3), AT184-1 (after AT22-5), AT185-1 (after AT28-3, for AT28-5)
+- LR330 (base:417; head:417): The reference chat's second mail of 2:31 AM MT: floors smaller than their field, the kit cutter's readings, icons, AT93-1 moment 7
+- LR331 (base:418; head:418): Text tools: the lint, relic stat lines, the chest's gold, the edits to the text file, blanks that fill in capitals, and the check of text fit (adds to LR327)
+- LR332 (base:419; head:419): The compose tool and the layout library: tab rows, one type scale, what grows with Text size, margins, header, dock, prompt, nodes, the art cache, tabs
+
+## Removed rulings
+
+None.

@@ -1,0 +1,13 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:51 PM MST" (the reminder that came with it); saved by root, clock read 5:52:10 PM MT, Wed Dec 2 2026]
+PCD67 | one hand-in for root | 2026-12-02 17:51:05 MST. All eight requested files are under r6/marks/out/pcd67/. MEASURED: raw GitHub API accepted all four reads. Main pinned at 17:45:53 MST, f0b70ae6782ebb6bcd7849d721c440800853ef9c; base 8514252fe0ce8543da7299366419db09bc7fed97. 842 entry objects / 514 codes at each ref; 0 added, 0 removed, 4 changed, all UI86-1/2/3/4 Fae Glamour m6, only pass_in and test. LEAD-RULINGS +804566 B: 186 new individual LR rows (333–518), 58 edited, none removed. Touch report covers all 82 physical rows (70 owners, 12 aliases), preserving 37-out as scope-only. Exact TSV field round-trip and row coverage verified.
+STATED in the pinned text: regular Gloam Hound m6 must show the real hound shadowed at its new feet, the copy gone, the full 0.72 s wind-up after the 0.22 s step, and no lane. Direct rows 48/50/53; plate-panel owners 49/51/52/54 and aliases 72–75. Removing the lane changes the picture criterion, not the a/b/d records or the c floor-texture hold. LR476 changes what proves whole old-mark removal, not earlier scoped bins; LR474 (3) leaves row 47 amber roots; LR473 leaves row 42's three Shatter Shard lines. UNKNOWN: actual deployed pixels or revised detector threshold. Advisory only; no row was changed, no picture opened, no test rerun, no paint or approval.
+Bytes and SHA-256:
+ENTRIES-DELTA-1.md | 4948 | ae2ce7951065f40308a079ec4284ff912dae8e9f30dfd6d5a0f65bcaa50a676f
+ENTRIES-DELTA-1.tsv | 9973 | 497cf54bdf272e60196306ab7b3c03bdb114b09469d1fdd4d84750f5fdcd12e3
+RULINGS-DELTA-1.md | 37799 | f293d162a04924d01f2811f359241737e9dc1827889d42ae9df8f42af4a89647
+PHASE24-TOUCH-1.md | 59928 | fa33cdbac63cf118defb2179315d5cfc4a805270caac411c769b3926880b938f
+src/8514252f-LEAD-RULINGS.md | 505440 | fa1f6bb44478f54f3461f7c681598e8c73ee3799562d1a18ee854d2812c0a94a
+src/8514252f-ROUND6-ENTRIES.json | 1306447 | e29bae50b0ac88281d6958285ba44d8cb2375660f6144149827a3bcadf864932
+src/f0b70ae6-LEAD-RULINGS.md | 1310006 | 5af727e34f1920505817d3b2441c5bc7ec347e06796132393e509f34733975e9
+src/f0b70ae6-ROUND6-ENTRIES.json | 1306567 | da37f33c21e14e34e9f923d1abbbaf62f2003c4ae801cf718263c2cad98bd28f
+[no attachments]
