@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import type { Ctx, DataId, Derived, Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DataId, Derived, Enemy, EnemiesModule, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
 // Units (no number of the game)
@@ -645,18 +645,27 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
 }
 
+/** The contract's enemies.pushShare: the share of a push a body takes on this tick, for its class and its pose. */
+type PushShare = (state: State, ctx: Ctx, enemy: Enemy) => number;
+
 /**
  * Push a body away from a point (a pull: a negative distance). The recipient table of BLD l.67: full on an
  * ordinary body, elite_push_root_share on a Heavy regular and an elite, none on a giant or a boss; never
  * more than control_push_cap_L.
- * PICK (BLD l.71, l.72): the named elite's quarter push while moving and the planted poses are the enemy
- * cards'; this module cannot see a pose and asks the class ceiling.
+ * The share by pose (BLD l.107, l.108: a named elite's quarter push while moving, its half in a named
+ * recovery, none in a planted tell or strike) is the enemies' to tell: the contract's
+ * `enemies.pushShare(state, ctx, enemy)` is asked when the module has it, and its answer stands in place of
+ * the class share here; without it this module cannot see a pose and takes the class ceiling.
  * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
  */
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   if (!alive(e) || hardBody(e) || distance === 0) return;
-  const share = isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1;
+  // The call is the contract's (the lead's ruling of Dec 2, 2026, 8:01 PM MT); read through a type of this
+  // module's own so that it stands with the contract's line and before it.
+  const enemies: EnemiesModule & { pushShare?: PushShare } = f.ctx.modules.enemies;
+  const share = enemies.pushShare?.(f.state, f.ctx, e) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  if (share <= 0) return;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;
