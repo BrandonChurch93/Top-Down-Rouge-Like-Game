@@ -3,13 +3,14 @@
 // Glob and Puddle (l.263 to l.272: the Bolt's band, aim, cooldown and cap, and a pool where the glob stops).
 // The LA8 Cantor's cardinal ray (l.603) and the land rules that hang on a Bolt's end (l.537, l.570, l.592)
 // are not built: a body whose card they are plays the plain card of its form.
-// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); "clipped
-// against solid terrain" and the glob's stop at a wall (l.266, l.267); "A boss boundary cancels both"
+// A shot ends at the first wall and at a standing Sand Ridge (shotStops, openLen: l.246, l.257, l.267, l.564).
+// NOT BUILT of the pool: "Recheck the safe route at that lock" (l.266: the way out rule, l.39); the ring
+// "clipped against solid terrain" (l.266); "A boss boundary cancels both"
 // (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard } from '../contract/index';
-import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { addHazard, firstHit, solidsOf } from '../contract/index';
+import type { AnyShape, Barrier, Ctx, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { BILE_RULE, noteSnagShot, restSite, ruleCap, ruleInPlay, siteFree } from './landrule';
@@ -23,6 +24,8 @@ const ELITE = 'Fan Shot, elite Skirmisher';
 const ACID = 'Acid Glob and Puddle, LA3 Venom Toad';
 /** The word a shot of this hand carries in Hazard.own.hand. */
 const SHOT = 'skirmisher.shot';
+/** The key of a shot that a wall or a standing ridge ended: it hurts on the tick of its last step and flies no more. */
+const STOPPED = 'stopped';
 /** The words a Toad's pool carries in Hazard.own.hand: its reservation until the glob stops, the ring after. */
 const RESERVE = 'skirmisher.reserve';
 const POOL = 'skirmisher.pool';
@@ -92,12 +95,62 @@ function headingOf(e: Enemy): string {
  * the early lands and the later count from the land the card names.
  * PICK (ENEMIES-behaviours.md l.242, "in early lessons": the card names no time): the first lesson beat of
  * a role, the director's lessonUntil, as the Cut-in's lesson cap reads it today.
- * NOT BUILT: "when the safe gap remains" (l.242) and "a visible free line" (l.242): no solid of the field
- * stops a shot (BALANCE-feel.md l.326, the contract's Solid), so nothing in the state can hide a line.
+ * NOT BUILT: "when the safe gap remains" (l.242). "A visible free line" (l.242) is lineFree's, below.
  */
 export function skirmisherCap(state: State): number {
   if (inLesson(state)) return num(REGULAR, 'capInLessons');
   return state.meta.level.land >= num(REGULAR, 'capLaterFromLand') ? num(REGULAR, 'capLater') : num(REGULAR, 'cap');
+}
+
+/**
+ * What ends a shot of this hand: "stopped at first wall or rider impact" (l.246); "clipped individually at
+ * walls" (l.257); "At wall, rider impact or maximum range stop" (l.267); and a Sand Ridge that stands (l.564:
+ * "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the near
+ * edge with a small sand puff, no bounce or penetration"). The walls are the solids of the class 'wall'
+ * (contract 3, S2); a ridge is a barrier that says it stops shots (S1). No prop and no pillar of the field
+ * ends a shot (BALANCE-feel.md l.326: solids "never block shots").
+ */
+export function shotStops(state: State): Solid[] {
+  return solidsOf(state).filter((s) => s.class === 'wall' || (s.class === 'barrier' && (s as Barrier).stopsShots === true));
+}
+
+/**
+ * How far a disk of radius `r` flies from (x, y) along the unit way (ux, uy) before it first meets one of
+ * `stops`, `len` at the most: the whole `len` when the way is clear. The disk's own radius is in the test,
+ * so a shot ends where its rim meets the near edge (l.564, "terminate at the near edge").
+ */
+export function openLen(stops: readonly Solid[], x: number, y: number, ux: number, uy: number, len: number, r: number): number {
+  if (stops.length === 0 || !(len > 0)) return len;
+  const hit = firstHit(stops, x, y, x + ux * len, y + uy * len, r);
+  return hit ? hit.t * len : len;
+}
+
+/**
+ * "Only in `FireBand` with a visible free line" (l.242): true when the card's disk, flown from the body
+ * along its aim, comes as far along it as the rider lies (its reach at the most) before a wall or a
+ * standing ridge ends it.
+ * PICK (l.242 names the free line and no test of it; l.37, "Attack attempts blocked by walls ... do not
+ * enter wind-up"; l.564, "New attack previews treat the ridge as solid terrain"): the line is the centre
+ * ray's, with the shot's own width, to the rider's place along the aim; a wall behind the rider hides
+ * nothing. To undo: the call in the hand's think.
+ */
+export function lineFree(state: State, e: Enemy, heading: string, aim: Vec): boolean {
+  const stops = shotStops(state);
+  if (stops.length === 0) return true;
+  const rider = state.rider.pos;
+  const need = Math.min(num(heading, 'shotReach_L'), (rider.x - e.pos.x) * aim.x + (rider.y - e.pos.y) * aim.y);
+  return openLen(stops, e.pos.x, e.pos.y, aim.x, aim.y, num(heading, 'shotReach_L'), num(heading, 'shotDiameter_L') / 2) >= need;
+}
+
+/**
+ * The ground a ray's shot may cross from the body: a capsule to its reach, or to where a wall or a
+ * standing ridge would end it now (l.257, "clipped individually at walls"; l.564: a preview takes the ridge
+ * as solid terrain).
+ */
+function rayShape(stops: readonly Solid[], e: Enemy, heading: string, dir: Vec): Extract<AnyShape, { kind: 'capsule' }> {
+  const r = num(heading, 'shotDiameter_L') / 2;
+  const open = openLen(stops, e.pos.x, e.pos.y, dir.x, dir.y, num(heading, 'shotReach_L'), r);
+  return { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * open, y1: e.pos.y + dir.y * open, r };
 }
 
 /** The bearings of a card's rays round the locked aim: the centre, then a pair to each side for a fan. */
@@ -120,12 +173,10 @@ export function rayBearings(heading: string, aim: Vec): Vec[] {
  * asked for where its glob stops (poolsFollow).
  */
 function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string, aim: Vec): Laid[] {
-  const reach = num(heading, 'shotReach_L');
+  const stops = shotStops(state);
   const from = state.clock.tick + ctx.ticks(num(heading, 'tell_s'));
   const to = from + ctx.ticks(num(heading, 'shotTravel_s'));
-  return rayBearings(heading, aim).map((dir) => ({
-    shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * reach, y1: e.pos.y + dir.y * reach, r: num(heading, 'shotDiameter_L') / 2 }, from, to,
-  }));
+  return rayBearings(heading, aim).map((dir) => ({ shape: rayShape(stops, e, heading, dir), from, to }));
 }
 
 function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, aim: Vec): void {
@@ -145,11 +196,14 @@ function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   // tell ends, so it is drawn as a tell and never hurts; the shots are laid at the release.
   if (!marked(heading, tierOf(e) === 'regular', 'Bolt line')) return;
   const cls = classOf(heading);
-  const reach = num(heading, 'shotReach_L');
+  // Each line is locked as long as its shot may fly on this tick: to a wall or a standing ridge, or to its
+  // reach. A ridge that rises after the lock makes the shot shorter and moves no line (l.564, "an already
+  // warned Bolt or Ram can only become shorter, never change direction"; l.519, "Never slide a locked mark").
+  const stops = shotStops(state);
   for (const dir of rayBearings(heading, aim)) {
     const h = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: (isToad(ctx, e) ? ACID : heading).split(',')[0]!.trim(), class: cls, phase: 'tell',
-      shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * reach, y1: e.pos.y + dir.y * reach, r: num(heading, 'shotDiameter_L') / 2 },
+      shape: rayShape(stops, e, heading, dir),
       liveAt: k.until, endAt: k.until, once: true, raw: host.raw(cls), own: { hand: 'skirmisher.line' },
     });
     play.marks.push(h.id);
@@ -166,12 +220,16 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
   const dirs = rayBearings(heading, { x: k.dx, y: k.dy });
   const toad = isToad(ctx, e);
   const attack = (toad ? ACID : heading).split(',')[0]!.trim();
+  const stops = shotStops(state);
+  const r = num(heading, 'shotDiameter_L') / 2;
   let group = -1;
   for (const dir of dirs) {
-    // The shot's first step is flown on the tick of its release, so that its last ends at the reach.
+    // The shot's first step is flown on the tick of its release, so that its last ends at the reach; a wall
+    // or a standing ridge within that step ends it there (flown).
+    const open = openLen(stops, e.pos.x, e.pos.y, dir.x, dir.y, step, r);
     const h = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack, class: cls, phase: 'live',
-      shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * step, y1: e.pos.y + dir.y * step, r: num(heading, 'shotDiameter_L') / 2 },
+      shape: { kind: 'capsule', x0: e.pos.x, y0: e.pos.y, x1: e.pos.x + dir.x * open, y1: e.pos.y + dir.y * open, r },
       liveAt: state.clock.tick, endAt: state.clock.tick + ticks, once: true, raw: host.raw(cls),
       // Contract 3 (H9): the shot's place one tick before, for the picture between two ticks.
       prev: { x: e.pos.x, y: e.pos.y },
@@ -190,6 +248,7 @@ function release(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string):
       }
     }
     h.own['group'] = group;
+    if (open < step) h.own[STOPPED] = true;
   }
 }
 
@@ -264,7 +323,19 @@ export const skirmisher: Hand = {
 
   /** The shots in flight: each a capsule from where it was to where it is (the swept test). */
   tick(state: State, ctx: Ctx, host: Host): void {
+    // A shot that a wall or a standing ridge ended on the tick before (l.246, "stopped at first wall"): it
+    // stood live for that tick, where its last step could still land; it is spent now, alone ("clipped
+    // individually at walls", l.257), and the rays that flew with it count one ray fewer. One that landed
+    // on the rider in that last step is live no more and is not seen here: its fan goes with it, below.
+    for (const h of state.hazards) {
+      if (h.own['hand'] !== SHOT || h.phase !== 'live' || h.own[STOPPED] !== true) continue;
+      h.phase = 'spent';
+      for (const o of state.hazards) {
+        if (o !== h && o.own['hand'] === SHOT && o.phase === 'live' && o.own['group'] === h.own['group']) o.own['rays'] = (o.own['rays'] as number) - 1;
+      }
+    }
     const left = new Map<number, number>();
+    let stops: Solid[] | null = null;
     for (const h of state.hazards) {
       if (h.own['hand'] !== SHOT || h.phase !== 'live') continue;
       const group = h.own['group'] as number;
@@ -279,7 +350,15 @@ export const skirmisher: Hand = {
         continue;
       }
       const { x1, y1, r } = h.shape;
-      h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + (h.own['vx'] as number), y1: y1 + (h.own['vy'] as number), r };
+      const vx = h.own['vx'] as number;
+      const vy = h.own['vy'] as number;
+      // The share of this tick's step that is open: the whole of it, or as far as the first wall or ridge
+      // that stands on this tick (one raised after the lock as well: the shot is made shorter, l.564).
+      stops ??= shotStops(state);
+      const hit = stops.length > 0 ? firstHit(stops, x1, y1, x1 + vx, y1 + vy, r) : null;
+      const share = hit ? hit.t : 1;
+      if (hit) h.own[STOPPED] = true;
+      h.shape = { kind: 'capsule', x0: x1, y0: y1, x1: x1 + vx * share, y1: y1 + vy * share, r };
       h.prev = { x: x1, y: y1 };
     }
     poolsFollow(state, ctx, host);
@@ -321,7 +400,9 @@ export const skirmisher: Hand = {
     // of it (Host.aim; Geometric Formation, l.605), and null is no shot on this tick.
     const aimed = (): Vec | null => {
       const plain = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
-      return host.aim ? host.aim(e, heading, plain) : plain;
+      const aim = host.aim ? host.aim(e, heading, plain) : plain;
+      // "Only in `FireBand` with a visible free line" (l.242).
+      return aim !== null && lineFree(state, e, heading, aim) ? aim : null;
     };
     // A land rule's start, before the body's own feet are tested (Host.ruleStart; Fae Glamour, l.593): the
     // card's "When" and the shapes it would lay, read where the body stands when the rule asks.
