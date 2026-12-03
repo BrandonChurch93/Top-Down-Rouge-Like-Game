@@ -25,8 +25,9 @@ export function canLoad(): boolean {
  * with no mipmaps (PACK.md, The texture: the pack is cut for the sharpest window and the camera never shows a
  * frame under about two thirds of its pixels). A frame is a sub-rect of its sheet with the pack's anchor as
  * its `defaultAnchor`; no trim and no turn is set (the frame as packed is "the whole frame" of the seam).
+ * `mipmaps` is for the measure of PACK.md (mipmaps on against off); the game loads without.
  */
-export async function loadPack(pack: string, base: string = ASSETS): Promise<LoadedPack> {
+export async function loadPack(pack: string, base: string = ASSETS, mipmaps = false): Promise<LoadedPack> {
   if (!canLoad()) throw new Error('loadPack needs a page: under Node no picture is loaded.');
   const dir = `${base}${pack}/`;
   const answer = await fetch(`${dir}pack.json`);
@@ -34,7 +35,9 @@ export async function loadPack(pack: string, base: string = ASSETS): Promise<Loa
   const json = (await answer.json()) as PackJson;
   const { Assets, Rectangle, Texture: Tex } = await import('pixi.js');
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
-  const sheets = await Promise.all(urls.map((src) => Assets.load<Texture>({ src, data: { scaleMode: 'linear', autoGenerateMipmaps: false } })));
+  // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
+  const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
+  const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps } })));
   const textures = new Map<string, Texture>();
   for (const [name, f] of Object.entries(json.frames)) {
     const sheet = sheets[f.sheet];
@@ -50,7 +53,7 @@ export async function loadPack(pack: string, base: string = ASSETS): Promise<Loa
       released = true;
       for (const t of textures.values()) t.destroy(false);
       textures.clear();
-      for (const url of urls) void Assets.unload(url);
+      for (const name of names) void Assets.unload(name);
     },
   };
 }

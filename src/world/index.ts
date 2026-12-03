@@ -97,12 +97,12 @@ export function paint(pack: string, kind: WorldKind, look: string, form: string,
  * once they stand; false under Node, where nothing is loaded, and where `leave` came before the load ended.
  * A pack that does not load throws: the stand-ins go on showing.
  */
-export function enter(pack: string, base: string = ASSETS): Promise<boolean> {
+export function enter(pack: string, base: string = ASSETS, mipmaps = false): Promise<boolean> {
   if (standing.has(pack)) return Promise.resolve(true);
   if (!canLoad()) return Promise.resolve(false);
   let run = coming.get(pack);
   if (!run) {
-    run = loadPack(pack, base).then((loaded) => {
+    run = loadPack(pack, base, mipmaps).then((loaded) => {
       if (coming.get(pack) !== run) { loaded.release(); return false; }
       coming.delete(pack);
       stand(pack, loaded);
