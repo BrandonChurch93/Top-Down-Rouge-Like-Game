@@ -5,11 +5,11 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { dataTable, settingNumbers } from '../../src/data/index';
+import { dataTable, musicList, settingNumbers } from '../../src/data/index';
 import { firstRideStart } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
 import { mutationId } from '../../src/sim/weapons/frame';
-import { OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesOf, isLoop, landOf, newMemory, oneTrack, pairing, signalsOf } from '../../src/sound/index';
+import { ANY, CUE_IDS, KEY_JOIN, OWN_TRACKS, SoundCounter, TRACKS_SUPPLIED, cueCounts, cuesFitting, cuesOf, isLoop, landOf, newMemory, oneTrack, pairing, signalsOf } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import { madeFor } from './events';
 import { ROOT } from './gen/pairing-gen';
@@ -209,5 +209,58 @@ describe('the sound on the events CONTRACT 3 added', () => {
     expect(oneTrack(['S021'])).toEqual(['S020']);
     expect(oneTrack(['S021'], new Set(['S021']))).toEqual(['S021']);
     expect(oneTrack(['S018', 'S020'])).toEqual(['S018', 'S020']);
+  });
+
+  it('THE ORDER: of two tracks paired with one trigger, one at a named key and one at `*`, the named one alone fires at that key', () => {
+    // The lead's mail of Dec 3, 2026, 5:17 AM MT, on the manager's mail BUILD-24 (5:10 AM MT), point 3.
+    // The two lines as they stand (src/sound/pairing-ahead.json, S020 and S021; the data's view once it holds them).
+    expect(pairing['S020']).toEqual([{ trigger: 'ringLocked.lord', key: ANY }]);
+    expect(pairing['S021']).toEqual([{ trigger: 'ringLocked.lord', key: 'The Dawn Archon' }]);
+    const lock = (card: string): Signal => ({ trigger: 'ringLocked.lord', key: card });
+    // The control: as paired, his lock fits both. With the rule out, cuesOf is cuesFitting and the lines after fail.
+    expect(cuesFitting(lock('The Dawn Archon'))).toEqual(['S020', 'S021']);
+    // The rule: his own alone at his ring, the lords' track at every other lord's.
+    expect(cuesOf(lock('The Dawn Archon'))).toEqual(['S021']);
+    expect(cuesOf(lock('Castellan Vane'))).toEqual(['S020']);
+    expect(cuesFitting(lock('Castellan Vane'))).toEqual(['S020']);
+    expect(OWN_TRACKS).toEqual({ S021: 'S020' });
+
+    // Every other two cues that meet at one trigger this way, one at `*` and one at a named key: none is of two
+    // tracks of the music list, and each still fires with the other (the PICK of src/sound/pairing.ts).
+    const tracks = Object.keys(musicList).filter((cue) => musicList[cue as keyof typeof musicList]['kind'] === 'track');
+    const any: Record<string, string[]> = {};
+    const named: Record<string, { cue: string; key: string }[]> = {};
+    for (const cue of CUE_IDS) {
+      for (const pair of pairing[cue]!) {
+        if (pair.key === ANY) (any[pair.trigger] ??= []).push(cue);
+        else if (!pair.key.split(KEY_JOIN).includes(ANY)) (named[pair.trigger] ??= []).push({ cue, key: pair.key });
+      }
+    }
+    const told: string[] = [];
+    let pairs = 0;
+    let ofTracks = 0;
+    for (const trigger of Object.keys(any)) {
+      const others = named[trigger] ?? [];
+      if (others.length === 0) continue;
+      const cues = new Set(others.map((other) => other.cue));
+      for (const star of any[trigger]!) {
+        for (const cue of cues) {
+          if (cue === star) continue;
+          pairs += ONE;
+          if (!tracks.includes(star) || !tracks.includes(cue)) continue;
+          ofTracks += ONE;
+          expect([star, cue]).toEqual(['S020', 'S021']);
+        }
+      }
+      if (trigger === 'ringLocked.lord') continue;
+      told.push(`${trigger}: ${any[trigger]!.join(', ')} with ${cues.size} named`);
+      // Both still fire: the first named key of the trigger fires its own cue and every cue at `*`.
+      const first = others[0]!;
+      const heard = cuesOf({ trigger: trigger as Signal['trigger'], key: first.key });
+      expect(heard, trigger).toContain(first.cue);
+      for (const star of any[trigger]!) expect(heard, trigger).toContain(star);
+    }
+    expect(ofTracks).toBe(ONE);
+    console.log(`SOUND pairs of cues that meet at one trigger, one at \`*\` and one at a named key: ${pairs}, of two tracks ${ofTracks} (S020, S021); the other ${pairs - ofTracks} at ${told.length} triggers, all sounding together: ${told.join('; ')}`);
   });
 });
