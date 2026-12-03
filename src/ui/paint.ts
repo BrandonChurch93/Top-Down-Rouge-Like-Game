@@ -7,10 +7,26 @@
 // (from the site's own folder, never from an outside address); with no file, or until it has loaded, in the
 // browser's own serif face (the stand-in). A word wider than its box is scaled down to fit, so no word leaves
 // its box.
-import { Assets, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture } from 'pixi.js';
+// BY CODE: a part the slicing record draws by code and the register carries under `by_code` (a bar's fill, the
+// spent tool's dashed plate) is drawn here from the record's own numbers, where the register has no picture of
+// that name; the sums are kit-register.ts `rampBands` and `dashesOf`, the compose tool's own.
+// THE STATES OF THE STYLES: a part drawn by its own picture in a state the register names no other picture for
+// takes the state's look from src/data/ui/styles.json (src/ui/state-look.ts): its filter as one colour matrix
+// on the part and its floor, its glow as soft copies of the part's shape under it. A part painted dead takes no
+// filter a second time.
+// AN ICON BESIDE WORDS (R58): the word carries its icon (compose.ts `Beside`); the two are one group, placed by
+// the words' drawn width (src/ui/beside.ts). The icon is the kit's picture of its name, else its strokes, else a
+// ring in its ink (the STAND-IN of an icon the kit has not cut).
+// MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
+// BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
+// icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
+import { Assets, BlurFilter, ColorMatrixFilter, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
-import { parsePaint, type Composed, type Item } from './compose';
-import { addressOf, addressesOf, COMMITTED, floorOf, lay, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
+import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item } from './compose';
+import { iconStrokes, STROKED_ICONS } from './icon-strokes';
+import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { glowMatrix, stateLook, type Look } from './state-look';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -30,6 +46,9 @@ export interface Kit {
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
 }
+
+/** A quarter of a full turn, in the canvas's angles. */
+const QUARTER_TURN = Math.PI / 2;
 
 /** How many bands the soft edge inside a frame is drawn in (a fineness of the drawing, no number of the game). */
 const SHADOW_STEPS = 12;
@@ -136,15 +155,20 @@ export class ScreenPainter {
    */
   private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
-    const add = (item: Item, drawn: readonly Container[]): void => {
+    const add = (item: Item, made: readonly Container[]): void => {
       g = null;
+      const drawn = item.kind !== 'text' && item.flip !== undefined ? [mirrored(item.rect, item.flip, made)] : made;
       if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
       else for (const one of drawn) this.root.addChild(one);
     };
-    for (const item of items) {
-      if (item.kind === 'text') { add(item, [this.word(item)]); continue; }
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i]!;
+      if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : [this.word(item)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
+      // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
+      const stroked = item.kind === 'rect' ? this.stroked(item, items[i + 1]) : null;
+      if (stroked !== null) { add(item, [stroked.drawn]); if (stroked.ring) i += 1; continue; }
       if (item.clip !== undefined) {
         const own = new Graphics();
         shape(own, item);
@@ -163,30 +187,144 @@ export class ScreenPainter {
   private painted(item: Item): Container[] | null {
     const piece = pieceOf(item);
     const laid = lay(this.kit.register, piece, item.rect);
-    if (laid.kind === 'stand_in') return null;
+    if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
     const made: Container[] = [];
-    let part: Container;
-    if (laid.kind === 'slices') {
-      made.push(...this.floor(item, piece));
-      const slices = new NineSliceSprite({ texture, leftWidth: laid.cut.left, topHeight: laid.cut.top, rightWidth: laid.cut.right, bottomHeight: laid.cut.bottom });
-      slices.width = laid.width;
-      slices.height = laid.height;
-      slices.scale.set(laid.scale);
-      part = slices;
-    } else {
-      const whole = new Sprite(texture);
-      whole.width = laid.width;
-      whole.height = laid.height;
-      part = whole;
+    // The part's picture in its place; a glow is a second one of it.
+    const picture = (): Container => {
+      // A turned part's file stands upright and is read lying down, its top at the left (the compose tool turns
+      // it a quarter against the clock, compose.py l.146): the file's left is the read picture's foot, its top the
+      // left, its right the top, its foot the right. The file is laid in its own shape and turned a quarter back
+      // about its top left corner, which lies at the read picture's left foot.
+      const turned = laid.turned === true;
+      let part: Container;
+      let foot = laid.height;
+      if (laid.kind === 'slices') {
+        const cut = turned ? { left: laid.cut.bottom, top: laid.cut.left, right: laid.cut.top, bottom: laid.cut.right } : laid.cut;
+        const slices = new NineSliceSprite({ texture, leftWidth: cut.left, topHeight: cut.top, rightWidth: cut.right, bottomHeight: cut.bottom });
+        slices.width = turned ? laid.height : laid.width;
+        slices.height = turned ? laid.width : laid.height;
+        slices.scale.set(laid.scale);
+        foot = laid.height * laid.scale;
+        part = slices;
+      } else {
+        const whole = new Sprite(texture);
+        whole.width = turned ? laid.height : laid.width;
+        whole.height = turned ? laid.width : laid.height;
+        part = whole;
+      }
+      part.label = laid.part;
+      part.position.set(laid.x, turned ? laid.y + foot : laid.y);
+      if (turned) part.rotation = -QUARTER_TURN;
+      part.alpha = item.alpha;
+      return part;
+    };
+    if (laid.kind === 'slices') made.push(...this.floor(item, piece));
+    made.push(picture());
+    const look = this.look(piece, laid.part);
+    return look === null || piece === undefined ? made : this.inState(look, made, picture, piece);
+  }
+
+  /**
+   * The look the styles give the part's state, or null: no state, a state the register draws by another
+   * picture (`drawn` is then that picture's name), a part painted dead in that state (the register's
+   * `painted_as`, or compose.ts PAINTED_DEAD: the dead plates), a state that changes no picture.
+   */
+  private look(piece: Piece | undefined, drawn: string): Look | null {
+    if (piece === undefined || piece.state === undefined || drawn !== piece.part) return null;
+    if (PAINTED_DEAD.includes(piece.part) || rowOf(this.kit.register, piece)?.row.painted_as === piece.state) return null;
+    return stateLook(piece.state);
+  }
+
+  /**
+   * A part in a state of the styles: the glows first, the widest lowest (each a copy of the part's picture in the
+   * glow's colour, blurred; the styles' px are units of the layout), then the part and its floor in one holder
+   * that carries the state's colour matrix. STATED, not measured against the compose tool's page: CSS lays each
+   * `drop-shadow` on the picture with the shadows before it, and blurs by a Gaussian of half the blur; here each
+   * glow is a copy of the part alone, blurred by the canvas's own blur at the blur's length.
+   */
+  private inState(look: Look, made: Container[], picture: () => Container, piece: Piece): Container[] {
+    const unit = piece.unit ?? piece.pt;
+    const out: Container[] = [];
+    for (const glow of [...look.glows].reverse()) {
+      const under = picture();
+      under.label = `${under.label}:glow`;
+      under.position.set(under.x + glow.dx * unit, under.y + glow.dy * unit);
+      const colour = new ColorMatrixFilter();
+      colour.matrix = glowMatrix(glow) as ColorMatrix;
+      under.filters = glow.blur > 0 ? [colour, new BlurFilter({ strength: glow.blur * unit })] : [colour];
+      out.push(under);
     }
-    part.label = laid.part;
-    part.position.set(laid.x, laid.y);
-    part.alpha = item.alpha;
-    made.push(part);
-    return made;
+    if (look.matrix === null) return [...out, ...made];
+    const holder = new Container();
+    holder.label = `${piece.part}:${piece.state}`;
+    for (const one of made) holder.addChild(one);
+    const colour = new ColorMatrixFilter();
+    colour.matrix = look.matrix as ColorMatrix;
+    holder.filters = [colour];
+    return [...out, holder];
+  }
+
+  /**
+   * A part the record draws by code (the register's `by_code`), or null where the register names none for the
+   * part: a bar's fill as its bands over the item's box (compose.ts has cut the box to the bar's amount; the
+   * look does not depend on its length), the spent tool's plate as its face and its dashes.
+   */
+  private coded(item: Item, piece: Piece | undefined): Container[] | null {
+    const code = codeOf(this.kit.register, piece);
+    if (code === null || piece === undefined) return null;
+    const g = new Graphics();
+    g.label = code.name;
+    if (code.row.kind === 'ramp') {
+      const bands = rampBands(code.row, item.rect);
+      if (bands.length === 0) return null;
+      for (const band of bands) g.rect(band.rect.x, band.rect.y, band.rect.width, band.rect.height).fill({ color: band.color, alpha: item.alpha });
+      return [g];
+    }
+    const dashes = dashesOf(code.row, piece.pt, item.rect);
+    const face = dashes !== null ? parsePaint(dashes.face.color) : null;
+    const stroke = dashes !== null ? parsePaint(dashes.stroke) : null;
+    if (dashes === null || face === null || stroke === null) return null;
+    const r = dashes.face.rect;
+    if (dashes.face.radius > 0) g.roundRect(r.x, r.y, r.width, r.height, dashes.face.radius);
+    else g.rect(r.x, r.y, r.width, r.height);
+    g.fill({ color: face.color, alpha: dashes.face.alpha * item.alpha });
+    for (const line of dashes.lines) g.moveTo(line.x1, line.y1).lineTo(line.x2, line.y2);
+    for (const arc of dashes.arcs) {
+      const from = arc.quarter * QUARTER_TURN;
+      g.moveTo(arc.x + arc.radius * Math.cos(from), arc.y + arc.radius * Math.sin(from)).arc(arc.x, arc.y, arc.radius, from, from + QUARTER_TURN);
+    }
+    g.stroke({ color: stroke.color, alpha: item.alpha, width: dashes.line, cap: 'butt' });
+    return [g];
+  }
+
+  /**
+   * An icon the record draws by strokes, or null: any other part, an icon with no glyph of strokes, or no
+   * colour to draw it in. STAND-IN of the label's colour: compose.ts tells the icon's box and no ink; the ink
+   * is that of the stand-in ring it lays next on the same box (the ink it picks for the plate under the icon),
+   * until the box carries the label's colour itself (asked of G, Dec 3, 2026, 10:07 AM MT).
+   */
+  private stroked(item: Item, next: Item | undefined): { drawn: Graphics; ring: boolean } | null {
+    const piece = pieceOf(item);
+    if (piece === undefined || item.kind === 'text') return null;
+    // The stand-in ring of the icon: the item after its box, on the same box.
+    const ring = next !== undefined && next.kind === 'ring' && next.stroke !== null
+      && next.rect.x === item.rect.x && next.rect.y === item.rect.y && next.rect.width === item.rect.width && next.rect.height === item.rect.height ? next : null;
+    // The strokes' colour: the one the composer tells on the icon's box (`ink`), else the stand-in ring's.
+    const ink = item.ink !== undefined ? { color: item.ink.color, alpha: item.ink.alpha * item.alpha } : ring !== null ? { color: ring.stroke!.color, alpha: ring.stroke!.alpha * ring.alpha } : null;
+    if (ink === null) return null;
+    const strokes = iconStrokes(piece.part, item.rect);
+    if (strokes === null) return null;
+    const g = new Graphics();
+    g.label = piece.part;
+    for (const stroke of strokes) {
+      stroke.points.forEach(([x, y], at) => (at === 0 ? g.moveTo(x, y) : g.lineTo(x, y)));
+      // The compose tool's glyphs are stroked with round ends and round joins (compose.py `icon_html`).
+      g.stroke({ color: ink.color, alpha: ink.alpha, width: stroke.width, cap: 'round', join: 'round' });
+    }
+    return { drawn: g, ring: ring !== null };
   }
 
   /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
@@ -257,6 +395,20 @@ export class ScreenPainter {
     }
   }
 
+  /**
+   * A word and the icon beside it, as one group: the words are fitted in the room the icon and the gap leave,
+   * then both are placed by the words' drawn size. The icon is under its words in the list (it is drawn first).
+   */
+  private beside(item: Item & { kind: 'text' }, icon: Beside): Container[] {
+    const room: IconRoom = { width: iconWidth(this.kit.register, icon.piece, icon.h), height: icon.h, gap: icon.gap, side: icon.side };
+    const text = this.word({ ...item, rect: wordsRoom(item.rect, room) });
+    const at = groupOf(item.rect, room, { width: text.width, height: text.height }, item.align, item.valign);
+    text.position.set(Math.round(at.words.x), Math.round(at.words.y));
+    const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
+    const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
+    return [...drawn, text];
+  }
+
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
@@ -289,6 +441,28 @@ export class ScreenPainter {
     this.drain();
     this.root.destroy({ children: true });
   }
+}
+
+/** The pictures of a part mirrored in its own box: left to right ('h') or top to bottom ('v'). */
+function mirrored(rect: Rect, flip: 'h' | 'v', drawn: readonly Container[]): Container {
+  const holder = new Container();
+  holder.label = `flip:${flip}`;
+  for (const one of drawn) holder.addChild(one);
+  if (flip === 'h') { holder.scale.x = -1; holder.x = rect.x + rect.x + rect.width; } else { holder.scale.y = -1; holder.y = rect.y + rect.y + rect.height; }
+  return holder;
+}
+
+/**
+ * STAND-IN: an icon beside words that the kit has no picture of and that is not drawn by strokes is a ring in
+ * its ink on its box, as the composer's stand-in of an icon alone is; its line is the line of the icons drawn by
+ * strokes at that size (the first stroked icon's own line in the glyph's box).
+ */
+function standIn(box: Item & { kind: 'rect' }, icon: Beside): Graphics {
+  const g = new Graphics();
+  g.label = `${icon.piece.part}:stand-in`;
+  const line = STROKED_ICONS.map((part) => iconStrokes(part, box.rect)?.[0]?.width).find((w) => w !== undefined) ?? 1;
+  shape(g, { kind: 'ring', rect: box.rect, fill: null, stroke: icon.ink, strokeW: line, radius: 0, alpha: icon.alpha });
+  return g;
 }
 
 function shape(g: Graphics, item: Item & { kind: 'rect' | 'ellipse' | 'ring' }): void {
