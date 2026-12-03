@@ -3,12 +3,12 @@
 // shapes for the scene (state.shapes). No rule reads any of them: these tests read what the weapons say
 // against what the weapons did (the slot's own counts, the hits sent, the status a body shows). Every
 // expected number is read from the data, from the slot or from the hits.
-import { afterAll, describe, expect, it } from 'vitest';
-import { cos, sin } from '../../../src/core/math';
+import { describe, expect, it } from 'vitest';
+import { atan2, cos, sin } from '../../../src/core/math';
 import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
-import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
+import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { contract3Events, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { addShock, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
@@ -17,41 +17,28 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { checkRows, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
 import type { CheckRow, WeaponFixture } from './helper';
 
-// The weapons send weaponFired and statusLaid only when the contract's EVENT_TYPES names them (frame.ts,
-// contract3Events: the integration bed faults an event of any other name). This file proves the events as
-// they will be sent, so it sets the switch for itself (before its cases are laid out: some ride as they are
-// listed) and puts it back.
-const AS_SHIPPED = contract3Events.on;
-contract3Events.on = true;
-afterAll(() => { contract3Events.on = AS_SHIPPED; });
+describe('the events the weapons send are the contract\'s', () => {
+  // A name of either list is a kind of the contract (src/sim/contract/README.md, pick 15; the integration
+  // bed's own rule, tests/sim/integration/bed.ts, KINDS).
+  const names: readonly string[] = [...EVENT_TYPES, ...CONTRACT_3_EVENTS];
 
-describe('the switch of the two events', () => {
-  const names: readonly string[] = EVENT_TYPES;
-  const mine = ['weaponFired', 'statusLaid'] as const;
-
-  it('as shipped, it is on exactly when EVENT_TYPES names both events', () => {
-    for (const name of mine) expect((CONTRACT_3_EVENTS as readonly string[]).includes(name) || names.includes(name)).toBe(true);
-    expect(AS_SHIPPED).toBe(mine.every((name) => names.includes(name)));
-  });
-
-  it('as shipped, every weapon at its first rank and its evolved row and every fusion sends only events that EVENT_TYPES names', () => {
-    contract3Events.on = AS_SHIPPED;
-    try {
-      for (const c of CARRIED) {
-        const id = `${c.id}, ${c.row.label}`;
-        const fx = weaponFixture(c.id, c.row.rank, c.row.form);
-        still(fx, 1, 0);
-        const sent = new Set<string>();
-        for (let i = 0; i < fx.ctx.ticks(settingNumber('status_shock_s')); i++) {
-          weapons.fire(fx.state, fx.ctx);
-          for (const e of fx.ctx.takeEvents()) sent.add(e.type);
-          fx.state.clock.tick += 1;
-        }
-        expect([...sent].filter((type) => !names.includes(type)), id).toEqual([]);
+  it('every weapon at its first rank and its evolved row and every fusion sends only events the contract names, weaponFired and statusLaid among them', () => {
+    const all = new Set<string>();
+    for (const c of CARRIED) {
+      const id = `${c.id}, ${c.row.label}`;
+      const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+      still(fx, 1, 0);
+      const sent = new Set<string>();
+      for (let i = 0; i < fx.ctx.ticks(settingNumber('status_shock_s')); i++) {
+        weapons.fire(fx.state, fx.ctx);
+        for (const e of fx.ctx.takeEvents()) sent.add(e.type);
+        fx.state.clock.tick += 1;
       }
-    } finally {
-      contract3Events.on = true;
+      expect([...sent].filter((type) => !names.includes(type)), id).toEqual([]);
+      for (const type of sent) all.add(type);
     }
+    expect(all.has('weaponFired')).toBe(true);
+    expect(all.has('statusLaid')).toBe(true);
   });
 });
 
@@ -440,6 +427,29 @@ describe('contract 3: the weapons the helper built', () => {
     expect(count(seen, 'jump')).toBeLessThanOrEqual(count(seen, 'snap') * settingNumber('f_stormward_jumps'));
   });
 
+  it('unbroken_charge: each jab shows its lane, a capsule from the knight along the facing, the Lance\'s width and its last rank\'s jab length', () => {
+    const r = fusionRow('unbroken_charge');
+    const fx = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(fx);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    const seen = watch(fx, span(fx));
+    const lanes = seen.shapes.flat().filter((s) => s.shape.kind === 'capsule');
+    const ids = new Set(lanes.map((s) => s.id));
+    expect(ids.size).toBeGreaterThan(0);
+    expect(ids.size).toBeLessThanOrEqual(fx.slot.own['attackNo'] as number);
+    const lastRank = checkRows('knight_lance').filter((row) => row.form === 'base').at(-1)!;
+    for (const s of lanes) {
+      if (s.shape.kind !== 'capsule') continue;
+      expect(s.weapon).toBe('unbroken_charge');
+      expect(s.phase).toBe('live');
+      expect(s.flight).toBeUndefined();
+      expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
+      expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_jab_length_L', lastRank));
+      expect(s.shape.r).toBeCloseTo(settingNumber('w_lance_lane_width_L') / 2);
+    }
+  });
+
   it('unbroken_charge: the Lance\'s beats, `land` once for an attack that hits, `block` for a hit the shield turns', () => {
     const r = fusionRow('unbroken_charge');
     const standing = weaponFixture('unbroken_charge', r.rank, r.form);
@@ -473,6 +483,7 @@ describe('contract 3: the mount\'s lines', () => {
   for (const line of lines) {
     it(`${line}: a line's beats and shapes are under \`${mutationId(line)}\`, the slot of no weapon and the base form; its statuses are told under it`, () => {
       const said: Fired[] = [];
+      let shown = 0;
       AT.forEach(([rank, form]) => {
         const id = pool.find((x) => factsOf(x)!.element.toLowerCase() === line)!;
         const fx = weaponFixture(id, rank, form);
@@ -496,9 +507,21 @@ describe('contract 3: the mount\'s lines', () => {
             expect(told).toEqual(gained);
           }
         }
+        // A shape of a line that stands one tick is the place of an effect going off: the line says a beat on that tick.
+        seen.shapes.forEach((list, i) => {
+          for (const s of list.filter((x) => x.weapon === mutationId(line) && x.from === x.until)) {
+            expect(s.from).toBe(seen.ticks[i]);
+            expect(own.some((b) => b.tick === s.from), `${line}, tick ${s.from}`).toBe(true);
+          }
+        });
+        shown += seen.shapes.flat().filter((x) => x.weapon === mutationId(line)).length;
         said.push(...own);
       });
       expect(said.length).toBeGreaterThan(0);
+      // Every line whose effect has a place of its own on the ground shows it in these rides, but the two whose
+      // only such effects answer a hit on the rider (the Steel line's pulse, the Blight line's puff) or a marked
+      // body's death (the Blight line's spread): no rider is hurt here.
+      if (!['steel', 'blight'].includes(line)) expect(shown).toBeGreaterThan(0);
     });
   }
 });
@@ -543,5 +566,101 @@ describe('contract 3: a barrier that stops shots (Barrier.stopsShots; ENEMIES-be
 
   it('a row whose arrows pierce reaches the foe behind a barrier that stops no shot', () => {
     expect(rows.some((r) => shoot(r, false).far > 0)).toBe(true);
+  });
+});
+
+describe('contract 3: a barrier that stops shots and the Cinder Hatchets', () => {
+  const range = settingNumber('w_hatchets_range_L');
+  /** A ridge across the whole fan half way down the hatchets' range, and a foe behind it on the way of the fan's left edge hatchet. */
+  function volley(r: CheckRow, stopsShots: boolean | undefined) {
+    const fx = weaponFixture('cinder_hatchets', r.rank, r.form);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    // The fan's first hatchet (BALANCE-weapons.md l.129): on the facing when the row has one, else on the fan's left edge.
+    const edge = rowSetting('w_hatchets_count', r) > 1 ? (rowSetting('w_hatchets_fan_deg', r) / 2) * DEG : 0;
+    const way = facingAngle(fx.state) + LEFT * edge;
+    const out = range - range / 2 / 2;
+    const far = still(fx, out * cos(way), out * sin(way));
+    // The foe stands behind the ridge.
+    expect(out * cos(way) * facing).toBeGreaterThan(range / 2 + body + far.hurtRadius);
+    expect(range / 2 / 2).toBeGreaterThan(body + far.hurtRadius + settingNumber('w_hatchets_radius_L'));
+    const ask: BarrierAsk = {
+      shape: solidCapsule(at.x + (range / 2) * facing, at.y, range + range, body + body, atan2(1, 0)),
+      until: fx.state.clock.tick + span(fx), owner: 'enemies',
+    };
+    if (stopsShots !== undefined) ask.stopsShots = stopsShots;
+    fx.modules.field.raise!(fx.state, fx.ctx, ask);
+    const seen = watch(fx, span(fx));
+    const flown = seen.shapes.flat().filter((s) => s.flight === true && s.shape.kind === 'capsule');
+    const reached = Math.max(...flown.map((s) => (s.shape.kind === 'capsule' ? (s.shape.x1 - at.x) * facing : 0)));
+    return { far: fx.hits.filter((h) => h.enemyId === far.id && h.kind !== 'status').length, reached, thrown: new Set(flown.map((s) => s.id)).size };
+  }
+
+  for (const r of [checkRows('cinder_hatchets')[0]!, checkRows('cinder_hatchets').at(-1)!]) {
+    it(`cinder_hatchets, ${r.label}: every hatchet ends at the ridge's near edge; the foe behind it is hit only when the ridge stops no shot`, () => {
+      const stopped = volley(r, true);
+      expect(stopped.thrown).toBeGreaterThan(0);
+      expect(stopped.far).toBe(0);
+      expect(stopped.reached).toBeLessThan(range / 2 - body);
+      const open = volley(r, false);
+      expect(open).toEqual(volley(r, undefined));
+      expect(open.thrown).toBe(stopped.thrown);
+      expect(open.far).toBeGreaterThan(0);
+      expect(open.reached).toBeGreaterThan(range / 2 + body);
+    });
+  }
+});
+
+describe('contract 3A2: a hit that spends a Shock says so (EnemyHit.shockSpent, W4)', () => {
+  const bonus = settingNumber('status_shock_bonus');
+  /** A still foe in the Greatsword's first cut, with a Shock laid on it before the first tick or with none. */
+  function cuts(shocked: boolean) {
+    const r = checkRows('greatsword')[0]!;
+    const fx = weaponFixture('greatsword', r.rank, r.form);
+    const foe = still(fx, (body + body) * fx.state.rider.facing, 0);
+    // The body outlives every cut of the ride.
+    foe.maxHp = Number.MAX_SAFE_INTEGER;
+    foe.hp = foe.maxHp;
+    if (shocked) {
+      addShock({ state: fx.state, ctx: fx.ctx, slot: fx.slot, own: {}, id: 'thunder_bell', key: 'thunder_bell', prefix: 'w', now: fx.state.clock.tick, d: fx.state.build.derived, evolved: false }, foe);
+    }
+    watch(fx, fx.ctx.ticks(settingNumber('status_shock_s')));
+    return fx.hits.filter((h) => h.enemyId === foe.id && h.kind !== 'status');
+  }
+
+  it('greatsword: the first cut on a Shocked body spends the Shock: it carries the flag and the bonus; no other hit has the key', () => {
+    const plain = cuts(false);
+    const shocked = cuts(true);
+    expect(plain.length).toBeGreaterThan(1);
+    expect(shocked.map((h) => h.tick)).toEqual(plain.map((h) => h.tick));
+    expect(shocked[0]!.shockSpent).toBe(true);
+    expect(shocked[0]!.amount).toBeCloseTo(plain[0]!.amount * (1 + bonus));
+    for (const h of shocked.slice(1)) expect('shockSpent' in h).toBe(false);
+    expect(shocked.slice(1).map((h) => h.amount)).toEqual(plain.slice(1).map((h) => h.amount));
+    for (const h of plain) expect('shockSpent' in h).toBe(false);
+  });
+
+  const bell = [checkRows('thunder_bell')[0]!, checkRows('thunder_bell').at(-1)!].filter((r) => rowSetting('w_bell_shock', r) as unknown as boolean);
+  for (const r of bell) {
+    it(`thunder_bell, ${r.label}: every hit that says it spent a Shock fell on a body that showed \`shock\` after the tick before, and some do`, () => {
+      const fx = weaponFixture('thunder_bell', r.rank, r.form);
+      for (const e of field(fx)) {
+        e.maxHp = Number.MAX_SAFE_INTEGER;
+        e.hp = e.maxHp;
+      }
+      const seen = watch(fx, span(fx) + span(fx));
+      const spent = fx.hits.filter((h) => h.shockSpent === true);
+      expect(spent.length).toBeGreaterThan(0);
+      for (const h of spent) {
+        const i = seen.ticks.indexOf(h.tick);
+        expect(i).toBeGreaterThan(0);
+        expect(seen.shown[i - 1]!.get(h.enemyId) ?? []).toContain('shock');
+      }
+      for (const h of fx.hits) expect(h.shockSpent ?? true).toBe(true);
+    });
+  }
+
+  it('a row of the Thunder Bell lays Shock (or the cases above are empty)', () => {
+    expect(bell.length).toBeGreaterThan(0);
   });
 });
