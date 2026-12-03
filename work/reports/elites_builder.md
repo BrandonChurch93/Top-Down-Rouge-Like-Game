@@ -2,6 +2,74 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 10, each live capsule prints its card's own footprint (Dec 3, 2026, 8:52 AM MT), branch agent/elites, code rev 0b198170
+
+Holds ELITES 9 whole. One code commit on top of ELITES 9's tip af064705: 0b198170 (built in a second tree as 1876212e on
+21d340c9 while ELITES 9's whole run went, then picked onto af064705; the whole run below is of 0b198170). Main is not merged anew;
+`src/data/MANIFEST.json` is not moved.
+
+### 1. What the ruling asked and what is built
+
+The lead's ruling of 8:22 AM MT, MEASURED by the lead on F's SCENE 27 (`isShot`): a hazard that is live, once,
+a capsule and carries no printed mark is drawn as a missile and not laid on the ground. "Each carries its
+card's own footprint."
+
+play.ts `printedOf(form, motion)`, read in `lay`: every mark that can hurt and whose shape is a capsule says
+its printed footprint in `Hazard.mark`, by the word its card's Tell gives the footprint:
+
+| Form | `Hazard.mark.kind` | The card's words (ENEMIES-elites.md) |
+|---|---|---|
+| shot (six cards) | boltLine | "Bolt lines" l.141, l.284, l.339, l.405, l.484; l.309 ruled with them (BUILD-28, 2d). Unchanged from ELITES 8. |
+| rush (six cards) | lane | "Charge lane" l.109, l.175, l.241, l.373, l.440, l.508 |
+| lash (Chain-Collar Lash and its Cross-Snap) | lane | "Charge lane FX6-2 ... anchored at his boots" l.86; "a second 3.20 L by 0.55 L lane" l.92 |
+| strip (Horn-Toss Fissure, Judgement Halberd-Cross) | fissure | "Fissure strip" l.252; "four perpendicular crimson Fissure-style arms" l.519 |
+
+- The lash: the card prints a lane and the chain's head is the hurt shape that runs down it ("moving
+  chain-head hurtbox ... sweeping straight out 3.20 L along the locked lane", l.87). So the head is not a thing
+  that flies with no ground: the ground is the lane, the head is the hurt shape cut from it, as a rush's box.
+- The strips were not named in the ruling. They are live, once capsules too, so by the lead's measure they
+  were drawn as missiles; they now say 'fissure'. This was my reading, ruled yes (below).
+- The shape printed is the mark as it was laid (a copy: a lane or a strip as far as its wall, a shot's line
+  as far as its disk flies); `from` is the tick its tell began on. It stands as laid while the hurt shape moves
+  (a shot's line is still made shorter by a wall that rises on it after, as since ELITES 8).
+- A mark that is no capsule (a cone, a disk, a ring, a band) prints none: its shape is its footprint.
+- A neutral mark (no class) prints none; it carries `effect: 'none'` on the hazard (D's note of 8:26 AM MT).
+
+No new PICK: the kinds are the cards' own words. PICK count unchanged: play.ts 28, cards.ts 24, reads.ts 1 (53).
+
+RULED by the lead, 8:41 AM MT (STATED): yes, the two strip cards (l.252, l.519) say the kind fissure (the
+contract has it, src/sim/contract/types.ts l.660).
+
+### 2. The tests
+
+- tests/sim/enemies/elites/lanes.test.ts (24 in the file, one new): for every card that lays a rush, a lash, a
+  strip or a shot, each such mark holds `Hazard.mark` of its form's kind; the printed shape is the shape the
+  tell drew when first seen; `from` is the tick the tell began; the mark stands unchanged to the hazard's end.
+  New: a mark whose shape is no capsule prints none (every other card that can hurt, ridden once).
+- tests/sim/enemies/elites/walls.test.ts: the strip's printed footprint ends where the strip does at a wall,
+  as the shot's line does (it asked none of a strip before).
+
+Rule-offs (the rule taken off, lanes.test.ts and walls.test.ts run, the rule put back), five rules:
+- the rush says none: 6 failed. The lash says none: 1 failed. The strip says 'lane': 2 failed. `from` the
+  tick it goes live: 21 failed.
+- NOT red: the printed shape as the hazard's own object and not a copy (24 passed): the hand writes a new
+  shape to a moving hazard each tick and does not change the old one, so the copy guards against a later
+  writer and no ride of mine shows the difference.
+
+### 3. MEASURED on the tree at 0b198170 (this machine)
+
+- `npm test`: exit 0; 533 files passed, 0 failed; 8,210 tests passed, 0 failed, 45 skipped, 21 todo (889 s).
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0.
+- Quick list (tests/sim/enemies, the two root tests, tests/sim/boss/elites-t0.test.ts): 60 files, 810 passed.
+
+### 4. NOT DONE
+
+- As ELITES 9, section 4, less its first line.
+- D's ENEMIES 8 d33899a8 (`takePlace(host, e, () => Laid[])`, `hasRoom`): not on my tree; the hands pass no
+  shapes yet, so they are not asked. With the way-out work after T30 LANDED.
+
+
 ## ELITES 9, the last three veteran trims: all sixteen (Dec 3, 2026, 8:36 AM MT), branch agent/elites, code rev 21d340c9
 
 Holds ELITES 8 whole. Three code commits on top of e2ff9da1: 1629de4d (Cinder Burst), c65ab28a (Flank Bile
