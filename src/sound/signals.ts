@@ -100,7 +100,9 @@ function firedBy(memory: SoundMemory, event: Extract<SimEvent, { type: 'weaponFi
 /**
  * A gem's size word. The contract's `size` is the gem's tier by `gem_tier_breaks`, NONE the small one; the sound
  * list has one cue for "small or middle" (P001) and one for "large or merged" (P002): large is the tier past
- * the last break. Whether a gem holds merged experience no event says.
+ * the last break. A gem that holds merged experience is a large gem (HIS RULING, the manager's mail BUILD-22,
+ * Dec 3, 2026, 3:39 AM MT: "the merge of l.353 goes into the LARGE gem", BALANCE.md l.353,
+ * GAME-PLAN-systems.md l.133), so the size alone tells P002.
  */
 const LARGE = 'large';
 const isLarge = (size: number | undefined): boolean => size !== undefined && size >= settingNumbers('gem_tier_breaks').length;
