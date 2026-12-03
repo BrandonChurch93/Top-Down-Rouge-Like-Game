@@ -285,6 +285,24 @@ export function commonFolder(paths) {
 }
 
 /**
+ * The phase from which the play proof fails on a page's answer that the rider never gave (the lead's
+ * mail of Dec 2, 2026, 11:30 PM MT, to tools: "the gate's count to fail on is answers.never of the
+ * capture's record, from Phase 2"). Before it the count is said in the line and fails nothing.
+ */
+export const NEVER_FAILS_FROM_PHASE = 2;
+export const neverFailsIn = (phase) => Number(phase) >= NEVER_FAILS_FROM_PHASE;
+
+/**
+ * The count of one route of the play record: the page's inputs of an open reward that the rider never
+ * gave (pairs[].routes[].answers.never, tools/playproof.mjs). Null where the record does not measure it:
+ * a record of the tool before the field, or a route not played by the rider that reads the state.
+ */
+export function neverOf(route) {
+  const n = route?.answers?.never;
+  return Number.isInteger(n) && n >= 0 ? n : null;
+}
+
+/**
  * PLAY. PASS only if the record is of this commit's built site (its dist sum equals the fresh build's) and
  * holds the expected pairs, each passed, each of its routes with its replay equal, and a still kept.
  * NOT GREEN, with the command to run, when the record is missing or of another build; FAIL when the record is
@@ -294,9 +312,13 @@ export function commonFolder(paths) {
  * with the command; a record of this build with a pair missing, not passed, a route's replay not equal, no
  * still, a still's file gone, or dist/ moved during the proof reads FAIL; a record whose commit is not HEAD
  * while its site is equal is said in the line and not failed (the ruling compares the site, by the one sum).
+ * PICKS (the lead's mail of Dec 2, 2026, 11:30 PM MT, to tools; the capture's mail of 11:26 PM MT: "read a
+ * missing answers as not measured, not as 0"): with `neverFails` a route whose count is above 0 reads FAIL,
+ * and a route whose count is not measured reads NOT GREEN with the command (nothing is proven of it);
+ * without `neverFails` both are said in the line and fail nothing.
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
- *   expected: string[], exists: (path: string) => boolean, command: string, head?: string,
+ *   expected: string[], exists: (path: string) => boolean, command: string, head?: string, neverFails?: boolean,
  * }} m
  */
 export function readPlay(m) {
@@ -322,6 +344,7 @@ export function readPlay(m) {
   if (m.record.distMovedDuringTheProof === true) faults.push('dist/ moved while the pairs were played (the record says so)');
   const stills = [];
   const passed = [];
+  const never = { measured: 0, total: 0, above: [], unmeasured: [] };
   for (const name of m.expected) {
     const p = byName.get(name);
     if (!p) { faults.push(`the pair ${name} is not in the record`); continue; }
@@ -335,6 +358,17 @@ export function readPlay(m) {
     if (unequal.length) faults.push(`the pair ${name}: the headless replay is not equal on ${unequal.join(', ')}`);
     if (routes.length && kept.length === 0) faults.push(`the pair ${name} kept no still`);
     if (gone.length) faults.push(`the pair ${name}: ${gone.length} of its ${kept.length} stills ${gone.length === 1 ? 'is' : 'are'} not there (${gone[0] ?? 'a still with no path'})`);
+    for (const r of routes) {
+      const n = neverOf(r);
+      const route = r.route ?? 'a route with no name';
+      if (n === null) { never.unmeasured.push(`${name} ${route}`); continue; }
+      never.measured++;
+      never.total += n;
+      if (n === 0) continue;
+      const kinds = Object.entries(r.answers?.neverGiven ?? {}).filter(([, count]) => count > 0).map(([kind, count]) => `${kind} ${count}`).join(', ');
+      never.above.push(`${name} ${route} ${n}${kinds ? ` (${kinds})` : ''}`);
+      if (m.neverFails) faults.push(`the pair ${name}: on ${route} the page took ${n} answer${n === 1 ? '' : 's'} of an open reward that the rider never gave${kinds ? ` (${kinds})` : ''}`);
+    }
     if (faults.length === before) passed.push(`${name} (${routes.length} route${routes.length === 1 ? '' : 's'}: ${routes.map((r) => `${r.route} ${endWord(r.end) ?? 'no end'}`).join(', ')}; ${kept.length} still${kept.length === 1 ? '' : 's'})`);
     stills.push(...kept.filter((s) => s !== null));
   }
@@ -343,9 +377,15 @@ export function readPlay(m) {
   const text = `${of}; ${passed.length} of ${m.expected.length} pairs passed from Main to the results with the headless replay equal and a still kept` +
     `${passed.length ? `: ${passed.join('; ')}` : ''}` +
     `; the stills: ${stills.length ? `${stills.length} under ${commonFolder(stills)}` : 'none'}` +
+    `; the page's answers of an open reward that the rider never gave (answers.never): ` +
+    `${never.measured === 0 ? 'not measured (no route of the record holds the count)' : never.total === 0 ? `0 on ${never.measured} route${never.measured === 1 ? '' : 's'}` : `${never.total} on ${never.measured} route${never.measured === 1 ? '' : 's'}: ${list(never.above, 9)}`}` +
+    `${never.measured && never.unmeasured.length ? `; not measured on ${never.unmeasured.length}: ${list(never.unmeasured, 9)}` : ''}` +
+    `${m.neverFails ? '' : `${never.total > 0 || never.unmeasured.length ? ' (no failed check in this phase)' : ''}; the count fails the play proof from Phase ${NEVER_FAILS_FROM_PHASE}`}` +
     `${extra.length ? `; ${extra.length} more pair${extra.length === 1 ? '' : 's'} in the record, not asked by this gate: ${list(extra)}` : ''}` +
     `${faults.length ? `; ${faults.length} fault${faults.length === 1 ? '' : 's'}: ${list(faults, 9)}` : ''}`;
-  return { state: faults.length ? 'FAIL' : 'PASS', text };
+  if (faults.length) return { state: 'FAIL', text };
+  if (m.neverFails && never.unmeasured.length) return { state: 'NOT GREEN', text: `${text}; the count is not measured on ${never.unmeasured.length} route${never.unmeasured.length === 1 ? '' : 's'}, so it is not proven to be 0. ${run}` };
+  return { state: 'PASS', text };
 }
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
@@ -634,7 +674,7 @@ function remoteSizes() {
 // ---- PLAY: the level plays from Main to its results in the three windows with each of the three inputs.
 if (phase === '1') {
   const rec = readRecord(PLAY_RECORD);
-  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, head: git('rev-parse', 'HEAD').stdout.trim() });
+  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, neverFails: neverFailsIn(phase), head: git('rev-parse', 'HEAD').stdout.trim() });
   log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
   say('PLAY', read.state, read.text);
 }

@@ -354,15 +354,15 @@ function needControl(controls, id, what) {
  */
 function driver(input, { page, cdp }, grid, zonePct) {
   const sent = { events: 0 };
-  // The focus of the keys and the controller. Where the page gives it (window.showcase.focus(), a thin call
-  // onto the app's own) it is read; where it does not, it is reckoned as the app keeps it. The app asks for it
-  // at a picture only once a key or a button was the last device (src/app/game.ts, paint): `used` says when.
-  // PICK (the lead's ruling of Dec 2, 11:06 PM MT, point 2, "until it stands, reckon it at every picture the
-  // proof draws"): reckoned by the follower above at each picture and at each press, as intents.ts keeps it.
+  // The focus of the keys and the controller is read from the page (window.showcase.focus(), a thin call onto
+  // Game.focus(); the lead's ruling of Dec 2, 11:06 PM MT, point 2). The follower above reckons it beside the
+  // reading, as the app keeps it: it stands in where the page says null (no key and no button used yet: a
+  // Confirm then lands on the first control) and it says how often the page moved its focus by itself. The
+  // app asks for its focus at a picture only once a key or a button was the last device: `used` says when.
   const focus = focusFollower();
   let used = false;
   const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
-  const readFocus = () => page.evaluate(() => (typeof window.showcase.focus === 'function' ? window.showcase.focus() : undefined));
+  const readFocus = () => call(page, 'focus');
   /** Goes to a control one move at a time, with the controls of each moment, and confirms on it. */
   const walk = async (what, control, controls, screen, look, next, confirm) => {
     if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
@@ -370,9 +370,9 @@ function driver(input, { page, cdp }, grid, zonePct) {
       const now = moved === 0 || !look ? { screen, controls } : await look();
       if (!now.controls.some((c) => c.id === control.id && c.enabled)) return false;
       const reckoned = focus.on(now.screen, now.controls);
-      // The page's focus, read: undefined where the page has no such call, null where no key and no button
-      // was used yet (a press then takes the first control, as the follower has it).
-      const read = (await readFocus()) ?? null;
+      // The page's focus, read: null where no key and no button was used yet (a press then takes the first
+      // control, as the follower has it).
+      const read = await readFocus();
       if (read !== null) sent.focus = 'read';
       else sent.focus ??= 'reckoned';
       // Where the page's focus is not where the proof's presses alone would have put it, the page moved it

@@ -16,7 +16,7 @@ export interface SimLike {
 }
 
 /**
- * How many calls of step() a run may take, as a multiple of the level's length in ticks, before the command
+ * PICK (no line of the plan; a guard of the command): how many calls of step() a run may take, as a multiple of the level's length in ticks, before the command
  * says it did not reach an end. A guard of the command against a run that hangs, not a number of the game:
  * fights and settling stand outside the wave clock, and every hand and chest takes calls of its own.
  */
@@ -73,11 +73,28 @@ export interface RunRecord {
   maxOnScreen: number;
   events: Record<string, number>;
   attacks: Record<AttackKind, AttackCount>;
+  /** The wave clock, in seconds, at which each elite came (the event eliteArrived), in the order they came. */
+  eliteCameS: number[];
+  /** The wave clock, in seconds, at which each elite was killed, in the order they fell: `eliteKilled` of this file. */
+  eliteKilledS: number[];
   /** Every hit that took health: the slot it landed in (a minute of the wave clock, or a fight), what gave it, how many and the health taken. */
   harm: { slot: string; what: string; hits: number; taken: number }[];
   /** The slot the run ended in. */
   endSlot: string;
   replay: ReplayFile;
+}
+
+/** The forms of a body that is an elite (EnemyForm of the contract). */
+const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
+
+/**
+ * True for the event of an elite killed.
+ * PICK (the manager's mail of Dec 2, 2026, 10:43 PM MT, part 3, asks for "elites killed and when" and names no
+ * event): a kill with credit (enemyKilled.credit) of a body of the form elite or namedElite. An elite that
+ * withdraws at a boss warning or is taken off the field is no kill.
+ */
+export function eliteKilled(event: SimEvent): boolean {
+  return event.type === 'enemyKilled' && event.credit && ELITE_FORMS.includes(event.form);
 }
 
 /** The source word the field gives the cards when a gem is gathered (src/sim/field/index.ts, the calls of cards.gainXp). */
@@ -109,16 +126,19 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     return state.clock.held === 'none' ? `${m}:00 to ${m + 1}:00` : `${m}:00, the boss warning and fight`;
   };
   const bossAttacks = new Set<string>();
+  const eliteCameS: number[] = [];
+  const eliteKilledS: number[] = [];
   let maxAlive = 0;
   let maxOnScreen = 0;
   let steps = 0;
-  // The model's lines read the level and the kills when the wave clock shows each whole minute (balance_model.py
-  // l.609 to 611); they are read here from the state at the same clocks, whoever writes the lists of stats.
+  // PICK (the plan's rows do not say at which clock; research/round8/model/balance_model.py l.609 to 611 does):
+  // the model's lines read the level and the kills when the wave clock shows each whole minute; they are read here from the state at the same clocks, whoever writes the lists of stats.
   const minuteTicks = S_PER_MIN * hz;
   const wholeMinutes = Math.floor(level.lengthS / S_PER_MIN);
   const levelAt: number[] = [state.xp.level];
   const killsAt: number[] = [state.stats.kills];
-  // The XP of gems gathered, as the gems held it (the rider's gain multiple taken off again), and the ground at each whole minute.
+  // PICK (the plan gives the model's pickup share and no way to measure it in a run): the share gathered is the
+  // XP of gems gathered over that and the XP still lying. The XP of gems gathered, as the gems held it (the rider's gain multiple taken off again), and the ground at each whole minute.
   let gathered = 0;
   const lyingXp = (): number => state.field.gems.reduce((a, g) => a + g.xp, 0);
   const shareNow = (): number | null => {
@@ -137,8 +157,12 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     steps++;
     for (const event of report.events) {
       events[event.type] = (events[event.type] ?? 0) + 1;
+      if (event.type === 'eliteArrived') eliteCameS.push(state.clock.wave / hz);
+      if (eliteKilled(event)) eliteKilledS.push(state.clock.wave / hz);
       if (event.type === 'xpGained' && event.source === GEM_SOURCE) gathered += event.amount / state.build.derived.xpMult;
       if (event.type === 'riderHit' && event.taken > 0) {
+        // PICK (ruling O10 names the three kinds and not how a landed hit is told apart): a touch is contact; a
+        // hit from a boss's body or by a boss's attack is boss; every other is a tell.
         const kind: AttackKind = event.attack === 'contact' ? 'contact' : bossIds.has(event.from) || bossAttacks.has(event.attack) ? 'boss' : 'tell';
         landed[kind]++;
         const body = bodyOf.get(event.from) ?? state.enemies.find((e) => e.id === event.from)?.body ?? 'a body not seen';
@@ -187,10 +211,12 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const waveS = state.clock.wave / hz;
   const maxHp = state.rider.maxHp;
   const lost = stats.lostByMinute.reduce((a, b) => a + b, 0);
+  // PICK (the target row "Health lost per minute" names no clock): the minutes are the wave clock's, with no
+  // floor of half a minute as the model has.
   const minutes = Math.max(waveS, 1 / hz) / S_PER_MIN;
   const seconds = (tick: number) => (tick < 0 ? null : tick / hz);
   const cleared = end.route === 'clear';
-  // The model's line: the level at each whole minute; a run that has ended counts as 0 from then on; a clear holds its last level at the level's end.
+  // PICK (as the model counts, no line of the plan): the level at each whole minute; a run that has ended counts as 0 from then on; a clear holds its last level at the level's end.
   const levelByMinute = Array.from({ length: wholeMinutes + 1 }, (_, m) => (m === wholeMinutes && cleared ? state.xp.level : (levelAt[m] ?? 0)));
   // Kills by the end of each minute; the model prints this line for clearing runs only.
   const killsByMinute = Array.from({ length: wholeMinutes }, (_, m) => (m === wholeMinutes - 1 && cleared ? stats.kills : (killsAt[m + 1] ?? stats.kills)));
@@ -228,6 +254,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     maxOnScreen,
     events,
     attacks,
+    eliteCameS,
+    eliteKilledS,
     harm: [...harm.values()],
     endSlot: slotNow(),
     replay: sim.replay(),
