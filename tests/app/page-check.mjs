@@ -96,7 +96,7 @@ try {
           for (let s = 0; s < 4000 && !ended(); s++) {
             const id = g.screen().id;
             if (id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(60); }
-            else if (id === 'chest') { g.pressControl('run.chest.collect'); g.advance(2); }
+            else if (id === 'chest') { g.pressControl(g.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect'); g.advance(2); }
             else if (id === 'evolve_fuse_choice') { g.pressControl('card:0'); g.advance(2); }
             else g.advance(60);
           }

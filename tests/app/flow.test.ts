@@ -316,7 +316,7 @@ describe('the results', () => {
       const id = core.screen().id;
       if (id === 'level_up' && core.act('card:0') === 'none') core.act('run.card.tool_skip');
       if (id === 'evolve_fuse_choice') core.act('card:0');
-      if (id === 'chest') core.act('run.chest.collect');
+      if (id === 'chest') core.act(core.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect');
       if (!core.step()) break;
       n += 1;
     }
