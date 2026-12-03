@@ -1,5 +1,42 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS HIT 2 (the hit and the stunned body by the bodies' painter's export; holds origin agent/world-bodies d1b766cb; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 1:57 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS PROOF 2 46281e72
+
+- By the lead's word of 1:52 PM MT ("cut it on a branch that holds origin agent/world-bodies d1b766cb, test it there, and hand it to the sheets' painter as a pair with the bodies' rev"): ed8a0671 is the merge of origin agent/world-bodies d1b766cb, which is NOT on main. This rev stands only together with d1b766cb.
+- `src/world/bodies/big/hit.ts` is gone. `painter.ts` (the giant, the Ogre) and `elite.ts` (the Captain) read `hitLookOf` and `reducedHitTint` of `src/world/bodies/plan.ts`: one reading of the word of `flashing` and one tint for every painted body.
+- The tint's time: under reduced the dark shape is laid while `sink.now - hitAt < ticks` of `reducedHitTint()` where the item gives the hit's tick, else for the flag's length; the white shape (on, or no word) stands for the flag's length as before; off lays nothing.
+- A stunned body (the item's flag) tells the box of the key it stands in through `noteBody` of `src/world/bodies/ice.ts`: its middle and sides in L, hung on the feet, mirrored by the facing, the height with the squash, the lean left out (`boxOf`, painter.ts). The scene's item `status`, `frozen` right after it then lays the ice block round the body as drawn (his `frozenMark`). I lay no ice: a stunned boss or elite is not always frozen (the Wall Stun), and the scene's item says which.
+- No part, no key, no pack and no picture of the game changed. One line of the giant's RECIPE.md names the new place of the tint.
+
+### PICK
+
+- The tint's colour and opacity are the bodies' painter's, shared (`edge_dark_rgb`, game-plan/BALANCE-feel.md l.214; `contact_shadow_alpha_pct`, l.216); its time is read by his reader in plan.ts. No number typed here.
+- The box told of a stunned body is the upright key's, lean left out: the ice block has its own lean by the body's id (ice.ts); the plan gives the block no size (his PICK at `frozenMark`, ice.ts l.129).
+
+### MEASURED (on this tree: 46281e72 merged with origin agent/world-bodies d1b766cb, and the change)
+
+- `nice -n 15 npx tsc --noEmit`: exit 0.
+- `nice -n 15 npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 12 files, 212 tests passed, 4 skipped (the skipped are of tests/world/bodies/keys.test.ts, not mine). It holds his frozen.test.ts and painter.test.ts and my five files (86 tests; four new, two in painter.test.ts and two in captain.test.ts, and the test of the word of `flashing` now compares with his `reducedHitTint()`).
+- The new tests: the tint is laid at every tick from the hit below `ticks` and at none from `ticks` on, the white still is; a stunned body paints with a sink that throws at any shape, and his `frozenMark` after it lays its first box at the key's middle with the key's width and the ice's margin, on the other side when mirrored; not stunned, the block lies round the disc of the rules.
+- `node src/world/bodies/big/dev/hit.mjs` (exit 0), then `python3 src/world/bodies/big/dev/hit-proof.py`: the sheet of a hit differs from the committed one in no pixel (PIL, the difference's box is empty); git sees no change of the file.
+- NOT run: the whole `npm test`, the build, the level proof (no picture of it can change by this rev unless a body of mine is hit under reduced or frozen in the replay; UNKNOWN whether the replay freezes one).
+
+### The lead's eye (1:52 PM MT), STATED
+
+- On the hit sheet, on and off read at once on all three; under reduced the darker body is plain on the Raider and the Ogre; on the Captain (dark armour) it can hardly be told from no hit at 100 percent. No change ordered: it goes to the manager with the shared pick.
+- The dark square under the Captain: asked of the scene agent by the lead. R12 (the bar and the number over a body) is the scene agent's with the kit's painter; I mailed the scene agent the stills.
+
+### Not done
+
+- A picture of a frozen big body in the level: the committed replay is the ground of the proof and I did not look for a frozen body of mine in it.
+- The open items of GIANTS PROOF below stand as they are.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANTS PROOF (the level proof of the committed replay; a hit by the word of `flashing`; holds main 470a8a74, T32 landed; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 1:04 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
