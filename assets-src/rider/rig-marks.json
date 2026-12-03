@@ -19,7 +19,7 @@
   "tailRootX": 215
  },
  "horse": {
-  "sheet": "assets-src/mount-destrier/original/t1_horse.png",
+  "sheet": "assets-src/mount-destrier/original/t2_horse.png",
   "keys": [
    "gallop-1",
    "gallop-2",
@@ -43,14 +43,53 @@
    1080,
    606
   ],
-  "poll": [
-   1163,
-   556
-  ],
   "dock": [
    926,
    648
-  ]
+  ],
+  "touch": {
+   "note": "the gallop keys that stand on a hoof (2 the hind landing, 3 the drive off the hind toes, 4 the fore landing, 5 the fore support); 1 and 6 are in the air",
+   "keys": [
+    "gallop-2",
+    "gallop-3",
+    "gallop-4",
+    "gallop-5"
+   ]
+  },
+  "polls": {
+   "gallop-1": [
+    338,
+    150
+   ],
+   "gallop-2": [
+    750,
+    150
+   ],
+   "gallop-3": [
+    1178,
+    160
+   ],
+   "gallop-4": [
+    1580,
+    165
+   ],
+   "gallop-5": [
+    336,
+    600
+   ],
+   "gallop-6": [
+    755,
+    598
+   ],
+   "halt-1": [
+    1162,
+    575
+   ],
+   "halt-2": [
+    1582,
+    615
+   ]
+  }
  },
  "mane": {
   "sheet": "assets-src/mount-destrier/original/t2_mane.png",
@@ -59,7 +98,7 @@
    "mane-2",
    "mane-3"
   ],
-  "overhang": 1.45,
+  "overhang": 1.8,
   "inset": 0.15,
   "sink": 0.25
  },
@@ -92,7 +131,37 @@
   "collar": [
    640,
    290
-  ]
+  ],
+  "ride": {
+   "note": "how the knight rides the stride, a key of the horse: [how far he lifts out of the saddle, as a share of 1 L; how far he leans, in radians, forward for a rider looking right]. lean: the lean of every gallop key, to the line of the lance and of his back on the approved KN1-1. The painter's eye; no number of the game.",
+   "lean": 0.06,
+   "keys": {
+    "gallop-1": [
+     0.0,
+     -0.03
+    ],
+    "gallop-2": [
+     0.0,
+     0.0
+    ],
+    "gallop-3": [
+     0.03,
+     0.04
+    ],
+    "gallop-4": [
+     0.02,
+     0.05
+    ],
+    "gallop-5": [
+     0.01,
+     0.02
+    ],
+    "gallop-6": [
+     0.0,
+     -0.01
+    ]
+   }
+  }
  },
  "cape": {
   "sheet": "assets-src/rider/original/t1_rider.png",
@@ -110,9 +179,23 @@
   "collarInset": 0.05
  },
  "halt": {
-  "note": "how far the tail and the cape hang at a halt, turned about their roots, in radians (anticlockwise on the screen for a rider looking right), and how far they swing about that: the painter's eye, no number of the game",
+  "note": "how far the tail hangs at a halt, turned about its root, in radians (clockwise on the screen for a rider looking right), and how far the tail and the hanging cape swing about that: the painter's eye, no number of the game",
   "tailTurn": -1.0,
-  "capeTurn": -0.75,
   "swing": 0.05
+ },
+ "capeHang": {
+  "sheet": "assets-src/rider/original/t3_cape.png",
+  "keys": [
+   "cape-hang-1",
+   "cape-hang-2",
+   "cape-hang-3"
+  ],
+  "order": [
+   0,
+   1,
+   2
+  ],
+  "claspShare": 0.06,
+  "note": "the cape painted hanging, for the halt: hung by its clasp, the upper right end of each shape; claspShare is how much of the cape's length round that end is taken as the clasp"
  }
 }

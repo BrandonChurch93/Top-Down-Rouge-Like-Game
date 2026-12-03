@@ -29,10 +29,34 @@ describe('the keys of the knight on the Destrier', () => {
     const names = (m: Part) => new Set(m.frames.map((f) => f.name));
     const horse = [...rig.gallop, ...rig.halt].map((s) => `horse-${s}`);
     for (const key of [...horse, ...rig.mane, ...rig.tail]) for (const pre of ['', 'edge-', 'flash-']) expect(names(mount), `${pre}${key}`).toContain(`${pre}${key}`);
-    for (const key of ['knight', ...rig.cape]) for (const pre of ['', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
+    for (const key of ['knight', ...rig.cape, ...rig.capeHang]) for (const pre of ['', 'flash-']) expect(names(knight), `${pre}${key}`).toContain(`${pre}${key}`);
     expect(names(knight)).toContain('edge-knight');
-    for (const cape of rig.cape) expect(names(knight)).not.toContain(`edge-${cape}`);
+    for (const cape of [...rig.cape, ...rig.capeHang]) expect(names(knight)).not.toContain(`edge-${cape}`);
     expect(Object.keys(rig.states).sort()).toEqual([...rig.gallop, ...rig.halt].sort());
+  });
+
+  it('leave the narrow gaps open (BALANCE-feel l.214): the cut says, for every key with an edge, how many pixels of gap it left unfilled, and the legs, the hair and the knight have some', () => {
+    for (const folder of ['assets-src/mount-destrier', 'assets-src/rider']) {
+      const index = JSON.parse(readFileSync(join(ROOT, folder, 'keys/index.json'), 'utf8')) as { keys: Record<string, { openGapPx?: number }> };
+      const part = JSON.parse(readFileSync(join(ROOT, folder, 'part.json'), 'utf8')) as { frames: { name: string }[] };
+      const edged = part.frames.filter((f) => f.name.startsWith('edge-')).map((f) => f.name.slice('edge-'.length));
+      expect(edged.length).toBeGreaterThan(0);
+      for (const key of edged) expect(index.keys[key]!.openGapPx, key).toBeGreaterThan(0);
+      for (const [key, k] of Object.entries(index.keys)) if (!edged.includes(key)) expect(k.openGapPx, key).toBeUndefined();
+    }
+  });
+
+  it('stand on the ground: a key that stands on a hoof has its lowest hoof where the standing horse has it, and a key in the air is not below it', () => {
+    const states = rig.states as Record<string, { hoof: number; touch: boolean }>;
+    const standing = states[rig.halt[0]!]!.hoof;
+    const onHoof = rig.gallop.filter((k) => states[k]!.touch);
+    // the stride has keys on the ground and keys in the air
+    expect(onHoof.length).toBeGreaterThanOrEqual(2);
+    expect(onHoof.length).toBeLessThan(rig.gallop.length);
+    for (const k of [...rig.gallop, ...rig.halt]) {
+      if (states[k]!.touch) expect(states[k]!.hoof, k).toBeCloseTo(standing, 3);
+      else expect(states[k]!.hoof, k).toBeLessThan(standing);
+    }
   });
 
   it('name, frame by frame, a file that is there and the tool\'s untouched original it comes from, by the sha256 kept at the cut', () => {
