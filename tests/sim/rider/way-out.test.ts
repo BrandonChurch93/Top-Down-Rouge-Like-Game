@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, settingNumber } from '../../../src/data/index';
 import { hashState, makeFixture, placeFree, shapeBox, solidCapsule, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, Fixture, Hazard, Shape, Solid, Vec } from '../../../src/sim/contract/index';
-import { shapeAway, shapeDepth, shapeTouchesRider } from '../../../src/sim/rider/geometry';
+import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
 import { WAY_OUT_OUTCOMES, diskCounts, diskDistances, probeBearings, probeStepS, tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
 import type { Laid } from '../../../src/sim/rider/way-out';
@@ -154,6 +154,7 @@ describe('the measure between shapes (shapeAway) is the hit test\'s own', () => 
         for (let j = 0 - N; j <= N; j++) {
           const p = { x: o.x + i * PAD * TWO + HAIR, y: o.y + j * PAD * TWO - HAIR };
           const away = shapeAway(shape, p.x, p.y);
+          expect(shapeGap(shape, p.x, p.y)).toBe(away.d);
           for (const r of [0, HURT, HURT + PAD, FROM_SOLID, FROM_DAMAGE]) {
             if (Math.abs(away.d - r) < HAIR) continue;
             expect(shapeTouchesRider(shape, p, p, r), `(${i}, ${j}) radius ${r}`).toBe(away.d <= r);
@@ -173,6 +174,7 @@ describe('the measure between shapes (shapeAway) is the hit test\'s own', () => 
           const p = { x: o.x + i * PAD * TWO + HAIR, y: o.y + j * PAD * TWO - HAIR };
           const deep = shapeDepth(shape, p.x, p.y);
           expect(deep).toBeGreaterThanOrEqual(0);
+          expect(deep).toBeLessThanOrEqual(shapeDeepest(shape));
           if (shapeAway(shape, p.x, p.y).d > HAIR) expect(deep, `(${i}, ${j})`).toBe(0);
           if (!(deep > HAIR)) continue;
           for (const way of WAYS) expect(shapeAway(shape, p.x + way.x * (deep - HAIR), p.y + way.y * (deep - HAIR)).d, `(${i}, ${j})`).toBeLessThan(HAIR);
@@ -184,6 +186,7 @@ describe('the measure between shapes (shapeAway) is the hit test\'s own', () => 
   it('a circle, a capsule, a box and a ring have a depth at their thickest; a sector reads none', () => {
     const deepest = [shapes[0]!, shapes[1]!, shapes[5]!].map((s) => (s.kind === 'circle' ? shapeDepth(s, s.x, s.y) : s.kind === 'capsule' ? shapeDepth(s, s.x0, s.y0) : s.kind === 'box' ? shapeDepth(s, s.x, s.y) : 0));
     expect(deepest).toEqual([CLEAR, HURT, BODY]);
+    expect([shapes[0]!, shapes[1]!, shapes[5]!].map(shapeDeepest)).toEqual(deepest);
     expect(shapeDepth(shapes[2]!, o.x + (CLEAR + GAP) / TWO, o.y)).toBeCloseTo((GAP - CLEAR) / TWO);
     expect(shapeDepth(shapes[4]!, o.x, o.y - CLEAR)).toBe(0);
   });
@@ -583,6 +586,86 @@ describe('a fence that hurts now, with one gate', () => {
     expect(diskCounts(past, [f.state.hazards[0]!.shape], FROM_DAMAGE, [], [], FROM_SOLID)).toBe(true);
     expect(past.y).toBeLessThan(o.y + BODY + PAD + PAD / TWO - FROM_SOLID);
     expect(wayOut(f.state, f.ctx, [])).toBeNull();
+  });
+});
+
+describe('a point that a shape comes to hurt is followed no more', () => {
+  it('under a pool he cannot ride out of before it hurts there is no way out, though the pool ends and clear ground is left where he stood while another shape still stands', () => {
+    const f = bed();
+    const o = at(f);
+    const pool: Laid = laid(f, { kind: 'circle', x: o.x, y: o.y, r: longOf(f) }, N);
+    // Another shape far off ends later: the probe runs on past the pool's end.
+    const later: Laid = laid(f, { kind: 'circle', x: o.x, y: o.y + longOf(f) * TWO, r: HURT }, N, N + N + N);
+    expect(strideOf(f) * N).toBeLessThan(longOf(f));
+    // Once the pool has ended his own place is a clear disk.
+    expect(diskCounts(o, [later.shape], FROM_DAMAGE, [], [], FROM_SOLID)).toBe(true);
+    expect(wayOut(f.state, f.ctx, [pool, later])).toBeNull();
+    // The twin: a pool he rides out of in time has a way out.
+    const small: Laid = laid(f, { kind: 'circle', x: o.x, y: o.y, r: strideOf(f) * TWO }, N);
+    expect(wayOut(f.state, f.ctx, [small, later])).not.toBeNull();
+  });
+});
+
+describe('a change in the very next step is not passed over', () => {
+  /** Four boxes that hurt, closed about him: he stands unhurt in the pocket and no ride of a stride is free. */
+  function pocket(f: Fixture, fromSteps: number, toSteps: number): Laid[] {
+    const o = at(f);
+    const inner = HURT + PAD + strideOf(f) / N;
+    const half = HURT / TWO;
+    const off = inner + half;
+    const reach = off + half;
+    return [
+      laid(f, shapeBox(o.x + off, o.y - reach, o.x + off, o.y + reach, half), fromSteps, toSteps),
+      laid(f, shapeBox(o.x - off, o.y - reach, o.x - off, o.y + reach, half), fromSteps, toSteps),
+      laid(f, shapeBox(o.x - reach, o.y + off, o.x + reach, o.y + off, half), fromSteps, toSteps),
+      laid(f, shapeBox(o.x - reach, o.y - off, o.x + reach, o.y - off, half), fromSteps, toSteps),
+    ];
+  }
+
+  it('walls of hurt that end two steps on leave a way out after them, while a far shape still stands', () => {
+    const f = bed();
+    const o = at(f);
+    const walls = pocket(f, 0, TWO);
+    const far: Laid = laid(f, { kind: 'circle', x: o.x, y: o.y + longOf(f) * TWO, r: HURT }, 0, N);
+    // Alone, the walls leave no way out: nothing counts at or past the latest end.
+    expect(wayOut(f.state, f.ctx, walls)).toBeNull();
+    const out = wayOut(f.state, f.ctx, [...walls, far]);
+    expect(out).not.toBeNull();
+    expect(out!.still).toBe(false);
+    expect(out!.at).toBeGreaterThan(walls[0]!.to);
+    expect(out!.at).toBeLessThan(far.to);
+  });
+
+  it('a shape that hurts him for one tick of the very next step, where he stands walled in, leaves no way out', () => {
+    const f = bed();
+    const o = at(f);
+    const walls = pocket(f, 0, N / TWO);
+    const far: Laid = laid(f, { kind: 'circle', x: o.x, y: o.y + longOf(f) * TWO, r: HURT }, 0, N + N);
+    // The twin: without the one tick he waits the walls out and rides to a disk.
+    expect(wayOut(f.state, f.ctx, [...walls, far])).not.toBeNull();
+    const from = now(f) + STEP * TWO;
+    const blink: Laid = { shape: { kind: 'circle', x: o.x, y: o.y, r: HURT }, from, to: from + 1 };
+    expect(wayOut(f.state, f.ctx, [...walls, far, blink])).toBeNull();
+  });
+});
+
+describe('the squares are kept two ways, and both give one answer', () => {
+  it('a hazard far off that never ends (a reach too wide for the table of squares) changes no answer, with a way out and with none', () => {
+    for (const tight of [false, true]) {
+      const ask = (endless: boolean): ReturnType<typeof wayOut> => {
+        const f = bed();
+        const o = at(f);
+        const long = longOf(f);
+        const half = strideOf(f) * TWO;
+        // A lane along y over him, to ride out of; in the tight twin a wall of solids along each edge.
+        if (tight) for (const side of [-1, 1]) solid(f, solidCapsule(o.x + side * (half + PAD), o.y, long + long, PAD + PAD, QUARTER));
+        if (endless) hazard(f, { kind: 'circle', x: o.x + long * TWO * TWO, y: o.y, r: HURT }, 'Hit');
+        return wayOut(f.state, f.ctx, [laid(f, shapeBox(o.x, o.y - long, o.x, o.y + long, half), N)]);
+      };
+      const plain = ask(false);
+      expect(plain === null).toBe(tight);
+      expect(ask(true)).toEqual(plain);
+    }
   });
 });
 
