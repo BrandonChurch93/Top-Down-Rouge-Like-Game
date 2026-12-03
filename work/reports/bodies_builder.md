@@ -8,6 +8,17 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 3, 2026, BODY ROWS (the ledger's rows of the regulars' ten takes that had none; no picture, no code, no take)
+
+Written at 6:38 AM MT (start 12:53 AM MT; 345 working minutes). On BODY HEADS 17b699f1; the lead's word of 6:36 AM MT (`the 10 rows`).
+
+- `ASSETS.md`: ten rows added at the end (l.222 to l.231), none rewritten (MEASURED: `git diff --numstat 17b699f1 -- ASSETS.md` = 10 added, 0 deleted). Seven of the Boar Raider and three of the Gargoyle Hound, every one a file under `original/not-kept/` that no key is cut from; each row holds the file's size and sha256 (read from the bytes), what it lacked, the pictures passed in, where its prompt stands whole, and the model.
+- The model of each row is read from the file's own `caBX` block: `gpt-image-2.6-flare` in all ten (MEASURED on the bytes). The Boar Raider's seven were asked before the rule of 1:15 AM MT with `model` not set, and their rows say so; the hound's three named `gpt_image_2_6_flare` in the call (STATED by the hound's RECIPE.md).
+- A SLIP, MENDED BEFORE THE PUSH: the first writing of nine of the rows named the path a file had before it was moved, in code marks, and `npm run marks` read each as a row whose picture is not in the tree (9 faults). The rows now name that path in words only. Nothing of it was pushed.
+- MEASURED, 6:37 AM MT, in the thrown-away worktree after `npm run art`: `npm run marks` PASS, 113 pictures read, 113 named by a row, 0 with no row, 113 with a block, 0 faults (at BODY HEADS: 103 with a row, 10 with none). The tests that read `ASSETS.md` and my own (`npx vitest run tests/tools/marks.test.ts tests/tools/gate2.test.ts tests/doorways/rights.test.ts tests/world/bodies`): 10 files, 240 passed, 0 failed, 4 skipped. NO whole `npm test` on this rev: trial t29 runs (the lead's rule of 6:14 AM MT); the whole test is owed on the next rev that is mailed.
+- Takes: none. Made / in use as at BODY HEADS: Boar Raider 15 / 8; Gargoyle Hound 14 / 7; Boar Raider elite 7 / 6; Gargoyle Hound elite 17 / 8.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, BODY HEADS (the elite hound's landing key painted again; the hound's head oval made the whole head, leaning; the crumbs an oval cuts loose mended in both elites; holds main b636686e, T28)
 
 Start: 12:53 AM MT. Written at 6:34 AM MT; working minutes so far: 341. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
