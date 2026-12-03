@@ -350,20 +350,32 @@ export function takeKills(): Kill[] {
 }
 
 /**
- * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175):
- * the whole steps of boss_kill_proc_every_share of its full health a boss has lost at a health `hp`. Every
- * kill effect of this module counts a boss by these steps and by nothing else; the boss keeps no count.
+ * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175,
+ * and l.601 for a giant): the whole steps of boss_kill_proc_every_share of its full health a boss or a giant
+ * has lost at a health `hp`. Every kill effect of this module counts them by these steps and by nothing
+ * else; the boss module keeps no count.
  */
 export function bossSteps(e: Enemy, hp: number = e.hp): number {
   return Math.floor((e.maxHp - Math.max(hp, 0)) / e.maxHp / num('boss_kill_proc_every_share'));
 }
 
 /**
+ * True for a body whose kill effects go by health steps: a boss, and a giant as a boss (ENEMIES-bosses.md
+ * l.601, "They run every boss rule of section 1", and l.175 stands in section 1; the lead's ruling of Dec 2,
+ * 2026, 8:05 PM MT): a body the boss module owns whose form is 'boss' or 'giant'. A body, or its record in
+ * state.departed.
+ */
+export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
+  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant');
+}
+
+/**
  * The kill effects a loss of health sets off, read after the damage: one for a body it killed; for a boss
- * one for each step its health went past since `before` (its death is the last of those steps, not one more).
+ * or a giant (stepped) one for each step its health went past since `before` (its death is the last of
+ * those steps, not one more).
  */
 export function killEffects(e: Enemy, before: number, killed: boolean): number {
-  if (e.form !== 'boss') return killed ? 1 : 0;
+  if (!stepped(e)) return killed ? 1 : 0;
   return bossSteps(e) - bossSteps(e, before);
 }
 

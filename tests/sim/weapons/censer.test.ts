@@ -220,29 +220,31 @@ describe('the Thurible of Judgement: the heal on a kill', () => {
     });
   }
 
-  it('on a boss the kill effect goes off as the smoke takes it past each boss_kill_proc_every_share of its health (D14)', () => {
-    const { fx, from } = wounded(r);
-    // A boss of which one tick takes 2 / rank_cap of one step: the third tick is the first past a step.
-    const perTick = 2 / settingNumber('rank_cap');
-    const boss = body(fx, r, (damage(r) * smite) / (procShare * perTick), 'boss');
-    const before = Math.ceil(1 / perTick) - 1;
-    for (let i = 0; i < before; i++) smoke(fx, r);
-    expect(boss.hp).toBeLessThan(boss.maxHp);
-    expect(fx.state.rider.hp).toBe(from);
-    smoke(fx, r);
-    expect(fx.state.rider.hp).toBeCloseTo(from + one);
-    // A small body of the same health, hit as often, heals nothing: it has not died.
-    const other = wounded(r);
-    body(other.fx, r, boss.maxHp);
-    for (let i = 0; i <= before; i++) smoke(other.fx, r);
-    expect(other.fx.state.rider.hp).toBe(other.from);
-  });
+  for (const form of ['boss', 'giant'] as const) {
+    it(`on a ${form} the kill effect goes off as the smoke takes it past each boss_kill_proc_every_share of its health (D14; a giant as a boss, ENEMIES-bosses.md l.601)`, () => {
+      const { fx, from } = wounded(r);
+      // A boss of which one tick takes 2 / rank_cap of one step: the third tick is the first past a step.
+      const perTick = 2 / settingNumber('rank_cap');
+      const boss = body(fx, r, (damage(r) * smite) / (procShare * perTick), form);
+      const before = Math.ceil(1 / perTick) - 1;
+      for (let i = 0; i < before; i++) smoke(fx, r);
+      expect(boss.hp).toBeLessThan(boss.maxHp);
+      expect(fx.state.rider.hp).toBe(from);
+      smoke(fx, r);
+      expect(fx.state.rider.hp).toBeCloseTo(from + one);
+      // A small body of the same health, hit as often, heals nothing: it has not died.
+      const other = wounded(r);
+      body(other.fx, r, boss.maxHp);
+      for (let i = 0; i <= before; i++) smoke(other.fx, r);
+      expect(other.fx.state.rider.hp).toBe(other.from);
+    });
 
-  it('a boss\'s death is the last of its steps, and all of them together stay under the cap', () => {
-    const { fx, from } = wounded(r);
-    body(fx, r, damage(r), 'boss');
-    smoke(fx, r);
-    expect(fx.state.enemies.every((e) => e.gone)).toBe(true);
-    expect(fx.state.rider.hp).toBeCloseTo(from + one);
-  });
+    it(`a ${form}'s death is the last of its steps, and all of them together stay under the cap`, () => {
+      const { fx, from } = wounded(r);
+      body(fx, r, damage(r), form);
+      smoke(fx, r);
+      expect(fx.state.enemies.every((e) => e.gone)).toBe(true);
+      expect(fx.state.rider.hp).toBeCloseTo(from + one);
+    });
+  }
 });

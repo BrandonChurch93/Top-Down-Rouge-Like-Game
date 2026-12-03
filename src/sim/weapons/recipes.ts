@@ -63,7 +63,7 @@ const STAGE_RANKED = 2;
 const STAGE_FINAL = 3;
 
 /**
- * PICK (BALANCE-build.md l.138, "take a matching weapon to rank 3 for stage 2"): the rank of stage 2 is
+ * PICK (BALANCE-build.md l.140, "take a matching weapon to rank 3 for stage 2"): the rank of stage 2 is
  * written only in prose and is no setting. It is taken here as the middle rank of rank_cap, which is that
  * rank; a setting for it is asked of the lead.
  */
