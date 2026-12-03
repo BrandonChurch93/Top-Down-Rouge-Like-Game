@@ -239,8 +239,12 @@ describe('J OVER on the real rider: the way-out check with the knight over the b
       }
       if (!over(f, b)) continue;
       out.over += 1;
-      if (told) out.told += 1;
-      else {
+      if (told) {
+        out.told += 1;
+        // The lords' finding: he is never counted clear of the body with no time taken.
+        expect(o.way!.clear, `fight ${fight}, tick ${f.state.clock.tick}`).not.toBe(null);
+        expect(o.way!.clear!.ticks, `fight ${fight}, tick ${f.state.clock.tick}`).toBeGreaterThanOrEqual(1);
+      } else {
         out.rested += 1;
         run += 1;
         out.longestRests = Math.max(out.longestRests, run);
