@@ -14,7 +14,7 @@
 // is never mended by hand. To write it: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
+import { attackCardsOf, catalogue, dataTable, fusions, kitCards, levels, soundCues, weapons } from '../../../src/data/index';
 import type { SoundCueId } from '../../../src/data/index';
 import { LINE, PICKUP } from '../../../src/sim/field/index';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -273,6 +273,20 @@ const LAND_PREFIX = /^LA(\d+)\b/;
 const BOSS_NAME = /^(.+?) \(LA(\d+)\): (.*)$/;
 const ELITE_NAME = /^(.+?) \(LA(\d+),[^)]*\)(?::| arrival:) ?(.*)$/;
 
+/**
+ * The name an elite's attack carries: the first part of its card's heading (game-plan/ENEMIES-elites.md, read into
+ * the data's attack cards: "Obsidian Lance-Charge, Obsidian Scarab-Guard"). A cue row may name it by its last
+ * words alone (game-plan/SOUND.md, L032, L033: "Lance-Charge"); the heading's whole name is what a hazard and a
+ * beat carry (ENEMIES-elites.md l.238). A word no card of that elite ends with is kept as the row writes it.
+ */
+function eliteAttack(elite: string, words: string): string {
+  const own = attackCardsOf('elites')
+    .map((card) => card.card.split(', '))
+    .filter((parts) => parts.slice(1).join(', ') === elite)
+    .map((parts) => parts[0]!);
+  return own.find((name) => name === words) ?? own.find((name) => name.endsWith(` ${words}`)) ?? words;
+}
+
 export function makePairing(): Made {
   const rows = coverage();
   const members = new Map<string, CoverageRow[]>();
@@ -378,7 +392,7 @@ export function makePairing(): Made {
       if (named && body && / arrival:/.test(name)) out = [pair('eliteArrived', body.id)];
       else if (named && body) {
         const [attack, beatWord] = named[3]!.split(',').map((s) => s.trim());
-        out = [pair('attackBeat', key(body.id, attack!, beatOf(beatWord ?? '')))];
+        out = [pair('attackBeat', key(body.id, eliteAttack(named[1]!, attack!), beatOf(beatWord ?? '')))];
       } else if (body && /on death/.test(name)) out = [pair('enemyKilled.body', body.id)];
       else if (body) {
         // A named elite's own moment that is no tell and no strike (l.572 to l.577): a beat of the body.
@@ -501,7 +515,11 @@ export function makePairing(): Made {
         // A land rule: an attack of ENEMIES-behaviours.md that a body of the land starts.
         const rule = /land rule, ([^:]+): (.*)$/.exec(name);
         if (rule) {
-          const beat = /starts?\b/.test(rule[2]!) ? 'tell' : 'strike';
+          // PICK (game-plan/SOUND.md, A059, "the ridge crumbles after 2.00 s"; game-plan/ENEMIES-behaviours.md l.565:
+          // the Strike of Sand Ridges packs the crest for its 2.00 s, the Recovery is "At solid expiry ... the crest
+          // breaks inward"): a crumbling is the card's recovery, not its strike. The find of the elites' owner
+          // (5:33 AM MT, by the data's mail of 5:47 AM MT). To undo: take the word out of this line.
+          const beat = /starts?\b/.test(rule[2]!) ? 'tell' : /\bcrumbles\b/.test(rule[2]!) ? 'recovery' : 'strike';
           out = [pair('attackBeat', key(ANY, rule[1]!.trim(), beat))];
         }
       }

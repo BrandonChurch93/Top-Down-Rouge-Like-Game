@@ -1,5 +1,57 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 8 (on T28; two finds of the elites' owner taken into the maker), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main b636686e (T28, which holds SOUND 6; SOUND 7 is in the trial t29). One change since
+SOUND 7 (6e30de04) beside the merge: `tests/sound/gen/pairing-gen.ts` and the remade `src/sound/pairing-ahead.json`.
+src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed (the data's mail of 5:47 AM MT, point 4: the finds of the elites' owner, 5:33 AM MT)
+
+- L032, L033: keyed `enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell` and `|strike` (they were
+  `|Lance-Charge|`). The maker now reads an elite's attack name from the data's attack cards (`attackCardsOf('elites')`,
+  the heading "Obsidian Lance-Charge, Obsidian Scarab-Guard", ENEMIES-elites.md l.238): the card of that elite whose
+  name is the row's words or ends with them. Of the 66 lines of the elites' attacks, 64 were the card's name already.
+- A059 ("the ridge crumbles after 2.00 s"): keyed `*|Sand Ridges|recovery` (it was `|strike`). PICK, in the maker
+  (ENEMIES-behaviours.md l.565: the Strike packs the crest for its 2.00 s; the Recovery is the crumbling). The pick
+  is the elites' owner's; I took it.
+- `pairing-ahead.json` remade on T28's data (DV17): 37 cues ahead (the 34 of SOUND 6 that DV17 does not hold: 17
+  stages, 16 gates, E066; and these 3). The 44 the view holds by now are out of the file. The data follows in its
+  next cut (its pick of the order: the maker first).
+
+### MEASURED on the tree of this head (6:14 to 6:16 AM MT), focused, as the lead ordered at 5:40 AM MT
+
+- `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/sound`: 6 files, 64 tests passed. Printed: 1,356 cues; 37 ahead of the view; no trigger of
+  the sound the view does not name; 1,275 cues of the rules, 81 waiting (app 61, scene 20); the two rides as in SOUND 6
+  (14,011 events, 51 cues; 2,159 events, 29 cues), no loop left sounding.
+- The whole `npm test` and the build on this head: NOT run (no whole run beside a trial; the trial is the judge).
+
+### The lead's question of 5:52 AM MT (a lord's tell with no liveAt), answered at 6:14 AM MT, and one word of it mended
+
+No row of SOUND.md for a lord's attack needs the live tick at the tell; the 'strike' beat on the live tick serves.
+MEASURED on the pairing and src/data/sound.json: 170 D cues; 55 sound at a 'tell', all one-shots, none a loop to the
+strike; 56 at 'strike'; 1 at 'recovery' (D019); the one loop (D061) starts at a bossBeat; `liveAt` is read nowhere
+in src/sound/. MENDED: my line said all 55 are shorter than their tell. 54 are; D036 (W4 Call the Hunt) is 1.1 s for
+a tell of 1.10 s, as long as it. The answer stands.
+
+### Found on the way, NOT DONE (MEASURED by a script on the pairing and src/data/attack-cards.json, 6:18 AM MT)
+
+Of the 935 lines of the pairing at `attackBeat`, 909 name an attack by a name the data's attack cards hold (a card's
+heading before its comma, a lord's card without its code, a boss's attack by name). 26 do not, at 24 cues:
+- E064, E065: `Acid Glob`; the card is "Acid Glob and Puddle, LA3 Venom Toad". Which name the hazard carries: the
+  enemies' owner's word.
+- 24 lines of the bosses (22 cues): B086 Thorn Stakes; B098 Bare-Wing Volley; B100 Broken Hunt Count; B114 Briar
+  Snag; B127 "every spit"; B128 "each glob"; B134 "gas pocket of the signature False Moorings"; B139 Feeding Reach;
+  B151 Committed Landing; B165 Venom Spray; B170 Sun-Mirror Flank; B197 Sand-Plunge Collapse; B223 Wall-Shatter
+  Ricochet; B230 Interruptible Frost Breath; B284 Standing Stone; B292 Follow Her Through; B333 Pin the Shadow; B376
+  Snag the Chain; B404 Rails; B452 Hook or Shield Shove (3 lines); B554 "every jar"; B651 Chain Blast. Four are the
+  row's prose and no name (B127, B128, B134, B554): the maker's to mend with the boss owners' names. The others may
+  be names the bosses' own tables hold and the data's view does not: UNKNOWN, not looked at.
+These cues are silent until the name their owner sends is the name in the key. Nothing breaks.
+
+### PICKS: 1 new (A059 at the recovery), 26 marked in src/sound and tests/sound. NOT DONE otherwise: as SOUND 7.
+
 ## SOUND 7 (two tracks at one trigger: the named one alone; and SOUND 6b, the game's chunk made light again), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main 4d7e88cd (T26). Two changes since SOUND 6 (cdd9dcfc), both in `src/sound/` and
