@@ -1,6 +1,36 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## PARTS TEST LIMIT (Dec 3, 2026, 4:05 PM MT): a named limit for the tests that run pipeline/parts.mjs
+## TEST LIMITS (Dec 3, 2026, 4:30 PM MT): every long test of tests/tools names its limit
+
+The lead's mail of 4:18 PM MT: tests/tools/picture-helpers.test.ts "writes files that carry nothing of where
+they came from, and the key apart" ran 7,566 ms against vitest's 5,000 ms in the mapper's whole run on
+trial/t34, a run that was not alone (alone 1,163 ms); each long test is to name its limit.
+
+What was read: the times of every test of tests/tools in a whole npm test that ran alone (the scratch of
+trial/t34 5e001e6f + 494b6e08, 707 files green, below). Nine tests took 350 ms or more; the two that fell took
+675 and 1,163 ms alone, so everything from about a third of a second up is held as long. All nine have a named
+limit now, a minute each, its ground in a comment above the constant; no expect moved.
+
+| file | constant | tests | why they are long | in the whole run alone |
+| --- | --- | --- | --- | --- |
+| parts.test.ts (494b6e08) | SCRIPT_LIMIT_MS | 2 | start pipeline/parts.mjs five and three times | 997, 887 ms |
+| picture-helpers.test.ts | SCRIPT_LIMIT_MS | 5 | start crops, sheet, seq, pack as processes | 1,916, 1,320, 883, 645, 517 ms |
+| gate.test.ts | SCRIPT_LIMIT_MS | 1 | starts tools/gate.mjs once | 647 ms |
+| config-level.test.ts | ENV_LIMIT_MS | 1 | makes the tools' whole env of the repo | 1,760 ms |
+
+- MEASURED on this rev: `npx vitest run` of the four files, 4 files, 83 passed, 0 failed; `npx tsc --noEmit` exit 0.
+- tests/ui/paint-clip.test.ts (5,834 ms in the data agent's whole run on t33d; 3,197 ms in my whole run alone)
+  is not mine: work/reports/screens_helper_3.md names it as that agent's, with src/ui/paint.ts lent for PAINT.
+- No PICK.
+
+### The whole run of 494b6e08 on trial/t34's tip (MEASURED, alone, niced)
+
+Scratch 708c40dd, never pushed: parents trial/t34 5e001e6f and agent/gate 494b6e08. `npx tsc --noEmit` exit 0;
+`npm test` exit 0, 3:59:54 to 4:18:03 PM MT: 707 files passed, 0 failed; 10,892 tests, 10,833 passed (1 of them
+an expected fail), 0 failed, 46 skipped, 13 todo; 1,088.7 s. `npm run build` exit 0: dist 3,338 files,
+93,543,785 bytes. The first run's test of parts.test.ts took 997 ms in it.
+
+## PARTS TEST LIMIT (Dec 3, 2026, 3:59 PM MT): a named limit for the tests that run pipeline/parts.mjs
 
 The lead's mail of 3:40 PM MT: tests/tools/parts.test.ts "writes the first run's list by --first-run alone" ran
 7,119 ms against vitest's 5,000 ms in the second boss agent's whole run under load (alone 675 ms, 17 of 17).
