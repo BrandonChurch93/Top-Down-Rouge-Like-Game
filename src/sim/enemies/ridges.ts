@@ -135,15 +135,47 @@ function tipOpen(state: State, ctx: Ctx, tip: Vec, r: number): boolean {
  *  - "at least one route around a tip at the way-out width": tipOpen of one tip or the other.
  *  - "Do not raise in a doorway, dead-end mouth or against another barrier".
  *    PICK (l.561 names the three and no measure): against another barrier = nearer to one than
- *    `way_out_clear_L`, the floor that counts as open between two solids; a doorway = neither tip open,
- *    which the tips' test refuses already; a dead-end mouth is left to the way out, which the frame asks
- *    with the ridge on the ground. To undo: the barrier's width in clearOfSolids.
+ *    `way_out_clear_L`, the floor that counts as open between two solids; a doorway, and a dead end's
+ *    mouth that the ridge would shut = neither tip open, which the tips' test refuses already; before a
+ *    danger the way out is asked as well, by the frame at the lay with the ridge on the ground. To undo:
+ *    the barrier's width in clearOfSolids.
  */
 function groundHolds(state: State, ctx: Ctx, at: Vec, ridge: Ridge): boolean {
   if (!clearOfSolids(solidsOf(state), at, ridge, ctx.data.number('way_out_clear_L'))) return false;
   const [a, b] = ridge.tips;
   if (!wholeInView(state, a, ridge.r) || !wholeInView(state, b, ridge.r)) return false;
   for (const p of spine(ridge)) if (!onFloor(state, ctx, p, ridge.r)) return false;
+  return tipOpen(state, ctx, a, ridge.r) || tipOpen(state, ctx, b, ridge.r);
+}
+
+/**
+ * The ridge a hazard carries, read back from its own capsule: its tips, its middle, its half depth, and the
+ * bearing it was laid across (ridgeAt makes the tips a quarter turn off the bearing; this turns them back).
+ * No minus zero comes of it: the capsule holds none (ridgeAt) and a difference of equals is plus zero.
+ */
+export function ridgeOf(h: Hazard): Ridge {
+  if (h.shape.kind !== 'capsule') throw new Error(`A ridge is a capsule, not a ${h.shape.kind}`);
+  const s = h.shape;
+  const far = hypot(s.x1 - s.x0, s.y1 - s.y0);
+  const dir = far > 0 ? { x: (s.y1 - s.y0) / far, y: (s.x0 - s.x1) / far } : { x: 0, y: 0 };
+  return { mid: { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 }, dir, tips: [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }], r: s.r };
+}
+
+/**
+ * The route's part of the ground's tests, asked again on the tick the tell ends, on the solids and the marks
+ * of that tick: no part of the ridge on a solid and none nearer to a barrier than the way-out width; one tip
+ * or the other open at the way-out widths (so no doorway and no dead end's mouth that the ridge would shut).
+ * PICK (the lead's, Dec 3, 2026, 11:45 AM MT, named to the manager; l.564, "At tell end recheck no rider or
+ * ground body overlaps and at least one complete reachable route stays open through the full 2.00 s solid
+ * window", names the recheck and no reader of the route; the rider's way out is the way out of a danger of
+ * l.39 and answers "where he is" where none stands or is warned): where no danger stands the route of l.564
+ * is held by these tests of l.561 run again, and by the way out where one does (routeOpen). The view and the
+ * floor are the lay's alone: a camera that moved shuts no route. The feeler from the anchor is the lay's too
+ * (where a Ram ended); asked from the ridge's own middle it lies inside the ridge. To undo: the call in tick.
+ */
+function routeRound(state: State, ctx: Ctx, ridge: Ridge): boolean {
+  if (!clearOfSolids(solidsOf(state), ridge.mid, ridge, ctx.data.number('way_out_clear_L'))) return false;
+  const [a, b] = ridge.tips;
   return tipOpen(state, ctx, a, ridge.r) || tipOpen(state, ctx, b, ridge.r);
 }
 
@@ -250,7 +282,9 @@ export const ridges: LandRule = {
   /**
    * The tell's end (l.564): "recheck no rider or ground body overlaps and at least one complete reachable
    * route stays open through the full 2.00 s solid window. If either fails, go straight to harmless crumble;
-   * do not delay or displace anything." Otherwise the field raises the solid for its time (contract 3, S1: a
+   * do not delay or displace anything." The route is asked twice: of the ground as it is on this tick
+   * (routeRound), then of the rider's way out (routeOpen), which is asked only where the ground holds.
+   * Otherwise the field raises the solid for its time (contract 3, S1: a
    * barrier, which stops the straight floor-level shots of either side). Nothing is raised to be asked of
    * and taken off again: a raise moves what lies under it.
    * "At solid expiry collision drops immediately" (l.565): the field takes the barrier off in the clean-up
@@ -272,7 +306,7 @@ export const ridges: LandRule = {
       }
       if (solid !== undefined || tick < h.liveAt) continue;
       const shape = ridgeSolid(h);
-      const id = !overlapped(state, ctx, shape) && routeOpen(state, ctx, h)
+      const id = !overlapped(state, ctx, shape) && routeRound(state, ctx, ridgeOf(h)) && routeOpen(state, ctx, h)
         ? ctx.modules.field.raise?.(state, ctx, { shape, until: h.endAt, owner: 'enemies', ownerId: h.ownerId, stopsShots: true })
         : undefined;
       if (id === undefined) crumble(state, h);

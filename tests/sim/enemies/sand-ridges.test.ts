@@ -11,8 +11,9 @@ import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index
 import { ruleCap, ruleInPlay, siteFree } from '../../../src/sim/enemies/landrule';
 import { warningBudget } from '../../../src/sim/enemies/plan';
 import { NEUTRAL_CLASS, marksOf, num } from '../../../src/sim/enemies/reads';
-import { tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
-import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeAt, ridgeMeasures, ridgeSolid, ridges } from '../../../src/sim/enemies/ridges';
+import { wayOut } from '../../../src/sim/rider/way-out';
+import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeAt, ridgeMeasures, ridgeOf, ridgeSolid, ridges } from '../../../src/sim/enemies/ridges';
+import type { Ridge } from '../../../src/sim/enemies/ridges';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -402,24 +403,22 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
     }
   });
 
-  it('the route at the tell\'s end by the rider\'s own reader (contract 3B): the ridge in its tell is read as the solid it will be. The plug of a doorway before a danger crumbles; with a way round its tips, or read without the word, it is raised', () => {
-    const seen: Record<string, unknown[]> = {};
+  it('the hazard the rule lays is one the rider\'s own reader takes as the solid it will be (contract 3B): asked on the tell\'s last tick, the plug of a doorway before a warned danger leaves no way out; with a way round its tips, or without the word, there is one', () => {
+    const none: Record<string, boolean> = {};
     for (const ground of ['plug', 'open tips', 'no word'] as const) {
       const bed = makeBed();
       bed.step();
-      doubled.push(bed.ctx.modules.rider);
-      Object.assign(bed.ctx.modules.rider, { wayOut, tellWayOut });
       const h = end(bed, idle(bed), spot(bed))!;
       expect([h.effect, h.phase]).toEqual(['solid', 'tell']);
-      // Asked at its lay with nothing that hurts: he is where he is, and the ridge is begun.
-      expect(wayOutCounts(bed.state)).toEqual({ begun: 1, delayed: 0, cancelled: 0, begunWithNone: 0 });
+      bed.step(h.liveAt - bed.state.clock.tick - 1);
+      expect([h.phase, bed.state.clock.tick, barriersOf(bed.state).length]).toEqual(['tell', h.liveAt - 1, 0]);
       const mid = midOf(h);
       const c = capsule(h);
       const long = bed.state.view.w + bed.state.view.w;
       // The knight before its middle, the ridge's own length from it: on no part of it and leaning on nothing.
       bed.state.rider.pos = { x: mid.x - m.across, y: mid.y };
-      // In the tell the ground changes. A wall from each of its tips outward on its own line: the ridge will
-      // be the plug of a doorway as wide as itself.
+      // A wall from each of its tips outward on its own line: the ridge will be the plug of a doorway as
+      // wide as itself.
       if (ground !== 'open tips') {
         const wall = (id: number, side: number): Solid => ({ id, class: 'wall', shape: { kind: 'capsule', x: mid.x, y: mid.y + side * (m.across / 2 + c.r + long), hx: 0, hy: long, r: c.r } });
         bed.state.field.solids = [wall(900021, 1), wall(900022, -1)];
@@ -432,12 +431,103 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
       bed.state.hazards.push({ id: 800021, ownerId: 0, owner: 'enemies', attack: 'A hit of the test', class: 'Hit', phase: 'tell', shape: shapeBox(mid.x - long, mid.y, mid.x, mid.y, long), liveAt: h.endAt - 1, endAt: h.endAt + bed.ctx.ticks(m.solid), once: true, raw: 1, own: { stays: true } });
       // The control: the same hazard without the contract's word, as a reader met it before 3B.
       if (ground === 'no word') h.effect = 'none';
-      bed.step(h.liveAt - bed.state.clock.tick - 1);
-      expect([h.phase, barriersOf(bed.state).length]).toEqual(['tell', 0]);
-      bed.step();
-      seen[ground] = [barriersOf(bed.state).length, ridgesOf(bed).length, h.phase, wayOutCounts(bed.state).begun, wayOutCounts(bed.state).cancelled];
+      none[ground] = wayOut(bed.state, bed.ctx, []) === null;
     }
-    expect(seen).toEqual({ plug: [0, 0, 'spent', 1, 1], 'open tips': [1, 1, 'live', 2, 0], 'no word': [1, 1, 'live', 2, 0] });
+    expect(none).toEqual({ plug: true, 'open tips': false, 'no word': false });
+  });
+
+  it('the ground asked again at the tell\'s end (l.564\'s route where no danger stands): what came in the tell is read on that tick; refused, the crumble, and the way out is not asked', () => {
+    const CAME = ['nothing', 'a post at each tip', 'a post at one tip', 'a barrier within the width', 'a prop in that place', 'a danger at each tip', 'a danger at one tip', 'a neutral shape at each tip', 'a solid under it',
+      'posts a hair inside the width', 'posts a hair outside it', 'dangers a hair inside the width', 'dangers a hair outside it'] as const;
+    const seen: Record<string, unknown[]> = {};
+    for (const came of CAME) {
+      const bed = makeBed();
+      bed.step();
+      const way = double(bed, () => true);
+      const e = idle(bed);
+      const at = spot(bed);
+      const h = end(bed, e, at)!;
+      bed.step();
+      const x = nearX(at, e.radius) + m.thick / 2;
+      const r = m.thick / 2;
+      const clear = bed.data.number('way_out_clear_L');
+      const wide = bed.data.number('way_out_solid_L');
+      // Beyond a tip on the ridge's own line, half the width from its round end (or the gap named): a solid, or a shape that hurts.
+      const post = (id: number, side: number, cls: Solid['class'] = 'small', gap = clear / 2): Solid => solid(id, cls, x, at.y + side * (m.across / 2 + gap + r), r);
+      const hurt = (side: number, gap = wide / 2): Hazard => danger(bed, e, { x, y: at.y + side * (m.across / 2 + gap + r) }, r);
+      // The widths are measured from the ridge's round end: a quarter of its half depth inside one, and outside it.
+      const hair = r / 4;
+      if (came === 'a post at each tip') bed.state.field.solids = [post(900031, 1), post(900032, -1)];
+      if (came === 'a post at one tip') bed.state.field.solids = [post(900031, 1)];
+      if (came === 'a barrier within the width') bed.state.field.solids = [post(900033, 1, 'barrier')];
+      if (came === 'a prop in that place') bed.state.field.solids = [post(900033, 1, 'medium')];
+      if (came === 'a danger at each tip') for (const side of [1, -1]) hurt(side);
+      if (came === 'a danger at one tip') hurt(1);
+      if (came === 'a neutral shape at each tip') for (const side of [1, -1]) hurt(side).effect = 'none';
+      if (came === 'a solid under it') bed.state.field.solids = [solid(900034, 'small', x, at.y + m.across / 4, r / 2)];
+      if (came === 'posts a hair inside the width') bed.state.field.solids = [post(900035, 1, 'small', clear - hair), post(900036, -1, 'small', clear - hair)];
+      if (came === 'posts a hair outside it') bed.state.field.solids = [post(900035, 1, 'small', clear + hair), post(900036, -1, 'small', clear + hair)];
+      if (came === 'dangers a hair inside the width') for (const side of [1, -1]) hurt(side, wide - hair);
+      if (came === 'dangers a hair outside it') for (const side of [1, -1]) hurt(side, wide + hair);
+      bed.step(h.liveAt - bed.state.clock.tick - 1);
+      expect([h.phase, barriersOf(bed.state).length, way.asks.length], came).toEqual(['tell', 0, 1]);
+      bed.step();
+      seen[came] = [barriersOf(bed.state).length, h.phase, way.asks.length, way.told.join(' ')];
+    }
+    const raised = [1, 'live', 2, 'begun begun'];
+    const crumbled = [0, 'spent', 1, 'begun'];
+    expect(seen).toEqual({
+      nothing: raised, 'a post at each tip': crumbled, 'a post at one tip': raised, 'a barrier within the width': crumbled, 'a prop in that place': raised,
+      'a danger at each tip': crumbled, 'a danger at one tip': raised, 'a neutral shape at each tip': raised, 'a solid under it': crumbled,
+      'posts a hair inside the width': crumbled, 'posts a hair outside it': raised, 'dangers a hair inside the width': crumbled, 'dangers a hair outside it': raised,
+    });
+  });
+
+  it('the ridge asked of at the tell\'s end is the ridge that was laid, read back from its hazard\'s capsule: its middle, its bearing, its tips in their order, its half depth', () => {
+    const BEARINGS: Vec[] = [RIGHT, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }, { x: 3, y: 4 }, { x: -5, y: 2 }];
+    const flat = (r: Ridge): number[] => [r.mid.x, r.mid.y, r.dir.x, r.dir.y, r.tips[0].x, r.tips[0].y, r.tips[1].x, r.tips[1].y, r.r];
+    let read = 0;
+    for (const bearing of BEARINGS) {
+      const bed = makeBed();
+      bed.step();
+      const e = idle(bed);
+      const at = spot(bed);
+      const laid = ridgeAt(bed.ctx, e, at, bearing)!;
+      const got = flat(ridgeOf(end(bed, e, at, bearing)!));
+      flat(laid).forEach((v, i) => expect(got[i], `${bearing.x} ${bearing.y} ${i}`).toBeCloseTo(v, 9));
+      for (const v of got) expect(Object.is(v, -0), `${bearing.x} ${bearing.y}`).toBe(false);
+      read++;
+    }
+    expect(read).toBe(BEARINGS.length);
+    const bed = makeBed();
+    bed.step();
+    const e = idle(bed);
+    expect(() => ridgeOf(danger(bed, e, spot(bed), 1))).toThrow('A ridge is a capsule');
+    // A capsule of no length (a ridge as deep as it is long) has no bearing and is read without a fault.
+    const other = makeBed();
+    other.step();
+    const dot = end(other, idle(other), spot(other))!;
+    const tip = { x: capsule(dot).x0, y: capsule(dot).y0 };
+    dot.shape = { kind: 'capsule', x0: tip.x, y0: tip.y, x1: tip.x, y1: tip.y, r: capsule(dot).r };
+    expect(ridgeOf(dot)).toEqual({ mid: tip, dir: { x: 0, y: 0 }, tips: [tip, tip], r: m.thick / 2 });
+  });
+
+  it('two ridges tip to tip: nearer than the way-out width, the first stands and the second, whose tell ends a tick later, meets its crest as a barrier and crumbles; farther, both stand', () => {
+    const stand = (share: number): unknown[] => {
+      const bed = makeBed();
+      atLevel(bed, laterLevel());
+      bed.step();
+      const e = idle(bed);
+      const at = spot(bed);
+      const first = end(bed, e, at)!;
+      bed.step();
+      const second = end(bed, e, { x: at.x, y: at.y + m.across + bed.data.number('way_out_clear_L') * share })!;
+      expect([first.phase, second.phase, second.liveAt - first.liveAt]).toEqual(['tell', 'tell', 1]);
+      bed.step(second.liveAt - bed.state.clock.tick);
+      return [first.phase, second.phase, barriersOf(bed.state).length];
+    };
+    expect(stand(0.5)).toEqual(['live', 'spent', 1]);
+    expect(stand(1.01)).toEqual(['live', 'live', 2]);
   });
 
   it('a ridge that another hand spent before its time is lowered with it', () => {
