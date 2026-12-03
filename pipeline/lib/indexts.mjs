@@ -193,6 +193,8 @@ export interface EliteBody { name: EliteBodyName; heading: string; land: string;
 export interface EliteTrim { name: string; heading: string; land: string; card: string; verb: string; trim: string }
 /** The three class words of a Bestiary entry in capitals, as the capitals lines menu.codex.health, menu.codex.damage and menu.codex.speed show them. */
 export interface BestiaryEntryClasses { health: string; damage: string; speed: string }
+/** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
+export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
 /** A gate of a lord's three phases, by the plan's own name. */
@@ -256,8 +258,9 @@ export interface Views {
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
-  eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null> };
+  eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
+  runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
   lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
@@ -360,6 +363,12 @@ export function bestiaryClasses(id: string): BestiaryEntryClasses {
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
   return e;
 }
+/** What the Runner of a land spills and how long it can be out of reach, by the land's code (LA1 to LA8). Throws for a land the plan holds no Runner of. */
+export function runnerLand(land: string): RunnerLand {
+  const e = (views.runnerLands.byLand as Record<string, RunnerLand | undefined>)[land];
+  if (e === undefined) throw new Error('the plan holds no Runner of the land ' + land);
+  return e;
+}
 /** The class word of the lords in capitals for one of the three capitals lines (the key of the text file, as menu.codex.health). Throws for another key. */
 export function lordClassCaps(line: string): string {
   const w = (views.bestiaryWords.lordClassCaps.words as Record<string, string | undefined>)[line];
@@ -371,6 +380,12 @@ export function eliteTrim(elite: string): EliteTrim {
   const t = (views.eliteTrims.elites as Record<string, EliteTrim | undefined>)[elite];
   if (t === undefined) throw new Error('the plan names no elite called ' + elite);
   return t;
+}
+/** The damage classes the veteran trim of a named elite writes as "<Class> once" in its Changes, in the plan's order (none where it writes none), by the elite's name. Throws for a name the elites' file has no section for. */
+export function eliteTrimClasses(elite: string): string[] {
+  const c = (views.eliteTrims.strikeClasses as Record<string, string[] | undefined>)[elite];
+  if (c === undefined) throw new Error('the plan names no elite called ' + elite);
+  return c;
 }
 /** The veteran trim an attack card of a named elite bears (the card by the plan's heading), or null for a card that bears none. Throws for a heading that is no attack card of a named elite. */
 export function eliteTrimOfCard(heading: string): EliteTrim | null {
