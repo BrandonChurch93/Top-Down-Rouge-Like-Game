@@ -7,6 +7,7 @@
 // the boss folder wires it where the game composes its modules.
 import type { BossModule } from '../../contract/index';
 import { boss } from '../index';
+import { ARCHON_LAND, archon } from './archon';
 import { BARON_LAND, baron } from './baron';
 import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
 import { MONARCH_LAND, monarch } from './monarch';
@@ -23,6 +24,7 @@ registerLord(PHARAOH_LAND, pharaoh);
 registerLord(SOVEREIGN_LAND, sovereign);
 registerLord(MONARCH_LAND, monarch);
 registerLord(QUEEN_LAND, queen);
+registerLord(ARCHON_LAND, archon);
 
 export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
 export type { Lord, LordCard, LordOwn, LordStep } from './frame';
