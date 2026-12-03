@@ -4,9 +4,9 @@
 // against what the weapons did (the slot's own counts, the hits sent, the status a body shows). Every
 // expected number is read from the data, from the slot or from the hits.
 import { afterAll, describe, expect, it } from 'vitest';
-import { cos, sin } from '../../../src/core/math';
+import { atan2, cos, sin } from '../../../src/core/math';
 import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
-import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
+import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
 import { contract3Events, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
@@ -544,4 +544,46 @@ describe('contract 3: a barrier that stops shots (Barrier.stopsShots; ENEMIES-be
   it('a row whose arrows pierce reaches the foe behind a barrier that stops no shot', () => {
     expect(rows.some((r) => shoot(r, false).far > 0)).toBe(true);
   });
+});
+
+describe('contract 3: a barrier that stops shots and the Cinder Hatchets', () => {
+  const range = settingNumber('w_hatchets_range_L');
+  /** A ridge across the whole fan half way down the hatchets' range, and a foe behind it on the way of the fan's left edge hatchet. */
+  function volley(r: CheckRow, stopsShots: boolean | undefined) {
+    const fx = weaponFixture('cinder_hatchets', r.rank, r.form);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    // The fan's first hatchet (BALANCE-weapons.md l.129): on the facing when the row has one, else on the fan's left edge.
+    const edge = rowSetting('w_hatchets_count', r) > 1 ? (rowSetting('w_hatchets_fan_deg', r) / 2) * DEG : 0;
+    const way = facingAngle(fx.state) + LEFT * edge;
+    const out = range - range / 2 / 2;
+    const far = still(fx, out * cos(way), out * sin(way));
+    // The foe stands behind the ridge.
+    expect(out * cos(way) * facing).toBeGreaterThan(range / 2 + body + far.hurtRadius);
+    expect(range / 2 / 2).toBeGreaterThan(body + far.hurtRadius + settingNumber('w_hatchets_radius_L'));
+    const ask: BarrierAsk = {
+      shape: solidCapsule(at.x + (range / 2) * facing, at.y, range + range, body + body, atan2(1, 0)),
+      until: fx.state.clock.tick + span(fx), owner: 'enemies',
+    };
+    if (stopsShots !== undefined) ask.stopsShots = stopsShots;
+    fx.modules.field.raise!(fx.state, fx.ctx, ask);
+    const seen = watch(fx, span(fx));
+    const flown = seen.shapes.flat().filter((s) => s.flight === true && s.shape.kind === 'capsule');
+    const reached = Math.max(...flown.map((s) => (s.shape.kind === 'capsule' ? (s.shape.x1 - at.x) * facing : 0)));
+    return { far: fx.hits.filter((h) => h.enemyId === far.id && h.kind !== 'status').length, reached, thrown: new Set(flown.map((s) => s.id)).size };
+  }
+
+  for (const r of [checkRows('cinder_hatchets')[0]!, checkRows('cinder_hatchets').at(-1)!]) {
+    it(`cinder_hatchets, ${r.label}: every hatchet ends at the ridge's near edge; the foe behind it is hit only when the ridge stops no shot`, () => {
+      const stopped = volley(r, true);
+      expect(stopped.thrown).toBeGreaterThan(0);
+      expect(stopped.far).toBe(0);
+      expect(stopped.reached).toBeLessThan(range / 2 - body);
+      const open = volley(r, false);
+      expect(open).toEqual(volley(r, undefined));
+      expect(open.thrown).toBe(stopped.thrown);
+      expect(open.far).toBeGreaterThan(0);
+      expect(open.reached).toBeGreaterThan(range / 2 + body);
+    });
+  }
 });

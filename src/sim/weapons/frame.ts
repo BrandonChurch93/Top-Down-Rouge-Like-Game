@@ -173,9 +173,11 @@ export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBe
  * a barrier that stops shots (src/sim/contract/types.ts, Barrier.stopsShots; game-plan/ENEMIES-behaviours.md
  * l.564, "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the
  * near edge ... no bounce or penetration"); null when no such barrier is in its way.
- * PICK (ENEMIES-behaviours.md l.564 names the rider's arrows and no other weapon): of the weapons' shots the
- * Longbow's arrows alone are straight floor-level shots. The Wild Hunt's arrows curve, a hatchet, a glaive
- * and a stone are thrown and turn, and every other weapon is an area or a strike with no flight.
+ * PICK (ENEMIES-behaviours.md l.564 names the rider's arrows and no other weapon): every body of a weapon that
+ * flies along the floor ends at it: the Longbow's and The Wild Hunt's arrows, a hatchet, a glaive on either
+ * leg, a stone (each file calls this). What comes from above reads no barrier (a falcon's dive, a bolt, a
+ * lobbed fireball), nor does what the knight swings or lays (a cut, a ball on its chain, a wave, a field).
+ * To undo for one weapon: take its call out.
  * PICK (l.564, "at the near edge"): the shot ends where its own circle first touches the barrier's shape.
  */
 export function shotStop(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): Vec | null {
