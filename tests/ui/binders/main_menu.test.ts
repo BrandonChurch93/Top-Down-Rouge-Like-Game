@@ -1,0 +1,125 @@
+// The Main menu's binder and reducer: the wallet, the open level, the two earned doors and their lock tip.
+// Every expectation is read from the data or from the layouts as carried: a composed moment is itself a view.
+import { describe, expect, it } from 'vitest';
+import { levels } from '../../../src/data/index';
+import { each, named } from '../../../src/ui/bind';
+import { BINDERS } from '../../../src/ui/bound';
+import type { LayoutElement } from '../../../src/ui/layouts';
+import { EARNED, LEVEL_SELECT, RESUME_CARD, STORE, UPGRADES, bind, doorKey, lockKey, momentOf, press, screens, show, viewOf } from '../../../src/ui/binders/main_menu';
+import type { Door, MainView } from '../../../src/ui/binders/main_menu';
+import { TABS } from '../../../src/ui/binders/codex_armoury';
+import { emptyKept, openLevel } from '../../../src/ui/binders/g2/account';
+import { OPENS } from '../../../src/ui/binders/g2/deeds';
+import { hasWords } from '../../../src/ui/words';
+import { FAMILIES, boundOf, carried, look, plain, pressable, unanswered } from './g2-kit';
+
+const SCREEN = screens[0];
+const FILES = carried(SCREEN);
+const NONE = [].length;
+const doorOn = (elements: LayoutElement[], door: Door): LayoutElement | undefined => [...each(elements)].find((el) => el.text_key === doorKey(door));
+const lineOn = (elements: LayoutElement[]): LayoutElement => [...each(elements)].find((el) => el.text_key === 'menu.main.land_line')!;
+/** The view a composed moment shows, read off its file. */
+function viewOn(elements: LayoutElement[]): MainView {
+  const line = lineOn(elements).vars!;
+  return {
+    gold: plain(named(elements, 'wallet')!.text!),
+    open: { land: levels.find((l) => l.name === line['land'])!.code!, level: Number(line['level']) },
+    run: named(elements, 'Resume card') !== null,
+    doors: EARNED.filter((d) => doorOn(elements, d)?.state === undefined),
+    tip: null,
+  };
+}
+const shown = (elements: LayoutElement[], view: MainView): LayoutElement[] => { const out = structuredClone(elements); show(out, view); return out; };
+const DEAD: Record<string, string> = {
+  settings: 'the gear is the app\'s: it opens the Settings (the frame\'s cut of 3:39 AM MT)',
+  back: 'with no tip open Back leaves Main for the Title: the road\'s to take (a null); with a tip open it is taken (the test of Back below)',
+};
+const LOCKED: MainView = { gold: NONE, open: openLevel(emptyKept()), run: false, doors: [], tip: null };
+const EARNT: MainView = { ...LOCKED, doors: EARNED };
+
+describe('the binder of the Main menu', () => {
+  it('is found by its file; with no view of the road every file stands as composed', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(FILES.length).toBeGreaterThan(NONE);
+    for (const of of FILES) expect(boundOf(bind, SCREEN, of), of.name).toEqual(of.file.elements);
+  });
+  it('each composed moment is its own view shown: the wallet, the open level, the doors', () => {
+    for (const of of FILES) {
+      const view = viewOn(of.file.elements);
+      expect(momentOf(view), of.name).toBe(of.moment);
+      expect(look(boundOf(bind, SCREEN, of, view)), of.name).toEqual(look(of.file.elements));
+    }
+    expect([...new Set(FILES.map((f) => viewOn(f.file.elements).doors.length))].sort()).toEqual([NONE, EARNED.length]);
+  });
+  it('a moment shows the view of the other: its wallet, its open level, and each door locked or open as the other file has it', () => {
+    for (const of of FILES) {
+      const other = FILES.find((f) => f.family === of.family && f.size === of.size && f.moment !== of.moment)!;
+      const made = shown(of.file.elements, viewOn(other.file.elements));
+      expect(named(made, 'wallet')!.text, of.name).toBe(named(other.file.elements, 'wallet')!.text);
+      expect(lineOn(made).vars, of.name).toEqual(lineOn(other.file.elements).vars);
+      for (const door of EARNED) {
+        const [mine, theirs] = [doorOn(made, door)!, doorOn(other.file.elements, door)!];
+        expect([mine.state, mine.part], `${of.name} ${door}`).toEqual([theirs.state, theirs.part]);
+      }
+      // Nothing else of the file moves: the boxes stand.
+      expect([...each(made)].map((el) => el.box), of.name).toEqual([...each(of.file.elements)].map((el) => el.box));
+    }
+  });
+  it('each earned door has its lock line in the words', () => {
+    for (const door of EARNED) { expect(hasWords(doorKey(door)), door).toBe(true); expect(hasWords(lockKey(door)), door).toBe(true); }
+  });
+});
+
+describe('the road of the Main menu', () => {
+  it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
+    for (const of of FILES.filter((f) => f.family === family)) {
+      const view = viewOn(of.file.elements);
+      const controls = pressable(of.file, shown(of.file.elements, view));
+      expect(controls.length, of.name).toBeGreaterThan(NONE);
+      expect(unanswered(controls, (id) => press(view, id), DEAD), of.name).toEqual([]);
+    }
+  });
+  it('each door opens its screen: Level Select the World Map, Upgrades, the Store, the Stable, the Codex on its first tab; the Resume card its panel where a ride is saved', () => {
+    const codex = Object.values(TABS)[NONE]!;
+    const doors: [string, string][] = [[LEVEL_SELECT, OPENS.map], [UPGRADES, OPENS.upgrades], [STORE, OPENS.store], [doorKey('stable'), OPENS.stable], [doorKey('codex'), codex]];
+    for (const [control, screen] of doors) {
+      expect(press(EARNT, control), control).toEqual({ kind: 'open', view: EARNT, screen });
+      expect(BINDERS[screen], screen).toBeDefined();
+    }
+    expect(press(EARNT, RESUME_CARD)).toBeNull();
+    const saved = { ...EARNT, run: true };
+    expect(press(saved, RESUME_CARD)).toEqual({ kind: 'open', view: saved, screen: OPENS.resume });
+    expect(BINDERS[OPENS.resume]).toBeDefined();
+    for (const id of [...Object.keys(DEAD), 'menu.common.cancel']) expect(press(EARNT, id)).toBeNull();
+  });
+  it('a locked door opens its lock tip and no screen; the tip closes on the next press of it, moves to the other locked door, and goes with a press that is taken', () => {
+    const [one, two] = EARNED;
+    const tipped = { ...LOCKED, tip: one };
+    expect(press(LOCKED, doorKey(one))).toEqual({ kind: 'stay', view: tipped });
+    expect(press(tipped, doorKey(one))).toEqual({ kind: 'stay', view: LOCKED });
+    expect(press(tipped, doorKey(two))).toEqual({ kind: 'stay', view: { ...LOCKED, tip: two } });
+    expect(press(tipped, STORE)).toEqual({ kind: 'open', view: LOCKED, screen: OPENS.store });
+    expect(press(tipped, LEVEL_SELECT)).toEqual({ kind: 'open', view: LOCKED, screen: OPENS.map });
+    // One door earned: it opens, the other still tips.
+    const half: MainView = { ...LOCKED, doors: [two] };
+    expect(press(half, doorKey(two))?.kind).toBe('open');
+    expect(press(half, doorKey(one))).toEqual({ kind: 'stay', view: { ...half, tip: one } });
+  });
+  it('Back closes an open tip and stays; with none open Main is left', () => {
+    expect(press({ ...LOCKED, tip: EARNED[NONE]! }, 'back')).toEqual({ kind: 'stay', view: LOCKED });
+    expect(press(LOCKED, 'back')).toBeNull();
+    expect(press(EARNT, 'back')).toBeNull();
+  });
+  it('the view of an account: its wallet, the level to win next, its saved ride, its doors; a tip stays open only while its door is locked', () => {
+    const empty = emptyKept();
+    expect(viewOf(empty)).toEqual(LOCKED);
+    const first = levels[NONE]!, done = first.levels.map((l) => l.level);
+    const account = { ...empty, gold: done.length, clears: { [first.code!]: done.slice(NONE, done.length - [first].length) }, run: {}, doors: [EARNED[NONE]!] };
+    const view = viewOf(account, { ...LOCKED, tip: EARNED[EARNED.length - [first].length]! });
+    expect(view).toEqual({ gold: account.gold, open: { land: first.code, level: done[done.length - [first].length] }, run: true, doors: [EARNED[NONE]], tip: EARNED[EARNED.length - [first].length] });
+    expect(viewOf(account, { ...LOCKED, tip: EARNED[NONE]! }).tip).toBeNull();
+    // A land won: the level to win next is the first of the land after it.
+    const next = levels[[first].length]!;
+    expect(viewOf({ ...empty, clears: { [first.code!]: done } }).open).toEqual({ land: next.code, level: next.levels[NONE]!.level });
+  });
+});

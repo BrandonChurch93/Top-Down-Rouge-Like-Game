@@ -32,8 +32,8 @@
 //
 // WAITS:
 // - `marshal.rift_radius_L` (l.132 "0.9 L radius") and `marshal.isolate_min_guards` (l.133 "at least two
-//   living guards"): numbers the card writes with no name, asked of the data agent on Dec 3, 2026 (laid for
-//   its DV16). While the data holds none of a name: no rift is laid, the banner never goes out.
+//   living guards"): numbers the card writes with no name. They wait no more: the data names them since
+//   its DV16 (main 4d7e88cd). A data set that holds none of a name: no rift is laid, the banner never goes out.
 // - "never triggers Cinder Fall when any called guard dies" (l.135): the land's rule on a helper's death is
 //   the enemies' and the frame's (CONTRACT 3), no part of the role's seams.
 import type { BossFight, Json } from '../contract/index';

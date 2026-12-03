@@ -1,0 +1,87 @@
+card	key	read
+Heavy Cleave, Ironclad Captain	trimWithin_L	Changes/remains inside ([\d.]+) L/
+Heavy Cleave, Ironclad Captain	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Heavy Cleave, Ironclad Captain	trimReach_L	Changes/narrower ([\d.]+) L/
+Heavy Cleave, Ironclad Captain	trimCone_deg	Changes/([\d.]+)-degree Cone/
+Heavy Cleave, Ironclad Captain	trimStrike_s	Changes/Hit once, ([\d.]+) s/
+Heavy Cleave, Ironclad Captain	trimRecovery_s	Changes/extended ([\d.]+) s unguarded Recovery/
+Chain-Collar Lash, Houndmaster	trimWithin_L	Changes/rider is within ([\d.]+) L/
+Chain-Collar Lash, Houndmaster	trimReach_L	Changes/second ([\d.]+) L by/
+Chain-Collar Lash, Houndmaster	trimLaneWidth_L	Changes/L by ([\d.]+) L lane/
+Chain-Collar Lash, Houndmaster	trimAngle_deg	Changes/angled ([\d.]+) degrees/
+Chain-Collar Lash, Houndmaster	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Chain-Collar Lash, Houndmaster	trimRecovery_s	Changes/by a ([\d.]+) s Recovery/
+Triple Briar Lunge, Alpha Dire Wolf	trimSettle_s	Changes/'s ([\d.]+) s pivot settle/
+Triple Briar Lunge, Alpha Dire Wolf	trimWithin_L	Changes/remains within ([\d.]+) L/
+Triple Briar Lunge, Alpha Dire Wolf	trimReach_L	Changes/fourth ([\d.]+) L by/
+Triple Briar Lunge, Alpha Dire Wolf	trimLaneWidth_L	Changes/L by ([\d.]+) L FX/
+Triple Briar Lunge, Alpha Dire Wolf	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Triple Briar Lunge, Alpha Dire Wolf	trimRecovery_s	Changes/the ([\d.]+) s final Recovery/
+Crossed Hex-Wands, Elder Briar Witch	trimWithin_L	Changes/stays in ([\d.]+) L/
+Crossed Hex-Wands, Elder Briar Witch	trimOriginSide_L	Changes/twin origins ([\d.]+) L left/
+Crossed Hex-Wands, Elder Briar Witch	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Crossed Hex-Wands, Elder Briar Witch	trimRecovery_s	Changes/her ([\d.]+) s Recovery/
+Belly Belch, Bile-Belly Troll	trimPools	Changes/up to `min\(([\d.]+), /
+Belly Belch, Bile-Belly Troll	trimFlank_deg	Changes/\(([\d.]+) degrees left and right/
+Belly Belch, Bile-Belly Troll	trimRing_L	Changes/flanks of the ([\d.]+) L ring edge/
+Belly Belch, Bile-Belly Troll	poolDiameter_L	Changes/\(([\d.]+) L diameter/
+Belly Belch, Bile-Belly Troll	poolTell_s	Changes/, ([\d.]+) s tell/
+Belly Belch, Bile-Belly Troll	poolLive_s	Changes/live ([\d.]+) s/
+Belly Belch, Bile-Belly Troll	poolSiteRest_s	Changes/`LandRule.SiteRest` ([\d.]+) s/
+Belly Belch, Bile-Belly Troll	poolEscapeGap_L	Changes/`EscapeGap` ([\d.]+) L/
+Mire Grasp, Coven Mire-Witch	trimRing_L	Changes/staggered ([\d.]+) L Landing ring/
+Mire Grasp, Coven Mire-Witch	trimAlong_L	Changes/onset ([\d.]+) L along/
+Mire Grasp, Coven Mire-Witch	trimTell_s	Changes/with a ([\d.]+) s tell/
+Mire Grasp, Coven Mire-Witch	trimStrike_s	Changes/third ([\d.]+) s Strike impact/
+Mire Grasp, Coven Mire-Witch	trimStrikeLonger_s	Changes/Strike phase by ([\d.]+) s/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimWithin_L	Changes/rider is inside ([\d.]+) L/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimTurn_s	Changes/during a ([\d.]+) s turn/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimTell_s	Changes/fresh ([\d.]+) s FX/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimReach_L	Changes/lane \(([\d.]+) L by/
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimLaneWidth_L	Changes/L by ([\d.]+) L, /
+Obsidian Lance-Charge, Obsidian Scarab-Guard	trimRecovery_s	Changes/before its ([\d.]+) s Recovery/
+Sunburst Split-Orb, Sun-Priestess	trimRay_L	Changes/adds ([\d.]+) L forward and backward rays/
+Sunburst Split-Orb, Sun-Priestess	trimDisk_L	Changes/rays \(([\d.]+) L disks/
+Sunburst Split-Orb, Sun-Priestess	trimTell_s	Changes/([\d.]+) s cross tell/
+Glacial Cleave, Frost Giant Jarl	trimRays	Changes/to (\w+) elite-only rays/
+Glacial Cleave, Frost Giant Jarl	trimSpread_deg	Changes/centre, ([\d.]+) degrees left/
+Glacial Cleave, Frost Giant Jarl	trimSpreadFar_deg	Changes/and ([\d.]+) degrees left/
+Glacial Cleave, Frost Giant Jarl	trimTell_s	Changes/, ([\d.]+) s tell/
+Crystal Hail Fan, Blizzard Caller	trimWave1Rays	Changes/fires the ([\d.]+) alternating rays/
+Crystal Hail Fan, Blizzard Caller	trimWave1Step_deg	Changes/and \+([\d.]+) degrees\) on a/
+Crystal Hail Fan, Blizzard Caller	trimWave1Tell_s	Changes/on a ([\d.]+) s tell/
+Crystal Hail Fan, Blizzard Caller	trimWave2After_s	Changes/([\d.]+) s after Wave/
+Crystal Hail Fan, Blizzard Caller	trimWave2Rays	Changes/on the ([\d.]+) exact complementary/
+Crystal Hail Fan, Blizzard Caller	trimWave2Step_deg	Changes/and \+([\d.]+) degrees\) per/
+Crystal Hail Fan, Blizzard Caller	trimWave2Tell_s	Changes/its fresh ([\d.]+) s tell/
+Crystal Hail Fan, Blizzard Caller	trimWave2Release_s	Changes/releasing ([\d.]+) s post/
+X-Cleave Finish, Dread Champion	finalityRadius_L	Changes/warns a ([\d.]+) L radius/
+X-Cleave Finish, Dread Champion	finalityTell_s	Changes/\(([\d.]+) s tell/
+X-Cleave Finish, Dread Champion	finalityEscapeGap_L	Changes/`EscapeGap` ([\d.]+) L/
+X-Cleave Finish, Dread Champion	finalityStrike_s	Changes/Hit once over ([\d.]+) s/
+X-Cleave Finish, Dread Champion	finalityFadeKeys	Changes/and (\w+) ash-fade keys/
+X-Cleave Finish, Dread Champion	finalityFade_s	Changes/ash-fade keys over ([\d.]+) s/
+Tri-Orb Barrage, Brimstone Warlock	trimRadius_L	Changes/warned ([\d.]+) L radius/
+Tri-Orb Barrage, Brimstone Warlock	trimTell_s	Changes/\(([\d.]+) s tell/
+Tri-Orb Barrage, Brimstone Warlock	trimStrike_s	Changes/Graze once over ([\d.]+) s/
+Chain-Snare Orbit, Huntsman of the Glade	trimRadius_L	Changes/solid ([\d.]+) L radius/
+Chain-Snare Orbit, Huntsman of the Glade	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Chain-Snare Orbit, Huntsman of the Glade	trimStrike_s	Changes/([\d.]+) s Hit once/
+Chain-Snare Orbit, Huntsman of the Glade	trimRecovery_s	Changes/his ([\d.]+) s Recovery/
+Fairy Ring Snare, Armillary Countess	trimAfter_s	Changes/([\d.]+) s after S/
+Fairy Ring Snare, Armillary Countess	trimInner_L	Changes/ring from ([\d.]+) L to/
+Fairy Ring Snare, Armillary Countess	trimOuter_L	Changes/L to ([\d.]+) L radius/
+Fairy Ring Snare, Armillary Countess	trimTell_s	Changes/with a ([\d.]+) s tell/
+Fairy Ring Snare, Armillary Countess	trimStrike_s	Changes/\(([\d.]+) s active/
+Fairy Ring Snare, Armillary Countess	trimFade_s	Changes/\(([\d.]+) s dissolve/
+Judgement Halberd-Cross, Judicator of the Gate	trimWithin_L	Changes/stays inside ([\d.]+) L/
+Judgement Halberd-Cross, Judicator of the Gate	trimTurn_deg	Changes/halberd ([\d.]+) degrees/
+Judgement Halberd-Cross, Judicator of the Gate	trimTell_s	Changes/fresh ([\d.]+) s tell/
+Judgement Halberd-Cross, Judicator of the Gate	trimReach_L	Changes/, ([\d.]+) L by/
+Judgement Halberd-Cross, Judicator of the Gate	trimLaneWidth_L	Changes/L by ([\d.]+) L each/
+Judgement Halberd-Cross, Judicator of the Gate	trimRecovery_s	Changes/his ([\d.]+) s unguarded Recovery/
+Resonant Chime-Staff, Chime Caller	trimTell_s	Changes/warned ([\d.]+) s tell/
+Resonant Chime-Staff, Chime Caller	trimRadius_L	Changes/\(([\d.]+) L radius Cone/
+Resonant Chime-Staff, Chime Caller	trimCone_deg	Changes/Cone, ([\d.]+) degrees/
+Resonant Chime-Staff, Chime Caller	trimStrike_s	Changes/Hit once over ([\d.]+) s/
+Fairy Ring Snare, Armillary Countess	class	Changes/active (\w+) pulse/

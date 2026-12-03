@@ -363,6 +363,11 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     expect(first.own).toEqual({});
     expect(second.phase).toBe('tell');
     expect(second.own).toEqual({ mark_state: 'preview' });
+    // The contract's words of it: an outline of the whole lane from the lock, whose tell begins at the first dive's end.
+    expect(second.mark).toEqual({ kind: 'stampede', shape: second.shape, from: f.state.clock.tick, preview: true });
+    expect(first.mark).toBeUndefined();
+    expect(first.tellAt).toBe(f.state.clock.tick);
+    expect(second.tellAt).toBe(first.endAt);
     // The timeline (l.468). The stronger form's first loop tells longer as every first loop (l.159).
     const tell = f.ctx.ticks(n(f, 'skylord.cross.tell_s') + extra(f));
     const pace = n(f, 'skylord.swoop.pace_L_per_s');
@@ -389,6 +394,8 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     expect(own(f).phase).toBe('tell');
     expect(own(f).dive).toBe(2);
     expect(second.own).toEqual({ mark_state: 'tell' });
+    expect(second.mark).toEqual({ kind: 'stampede', shape: secondLane, from: first.tellAt });
+    expect(second.tellAt).toBe(f.state.clock.tick);
     expect(second.phase).toBe('tell');
     expect(f.body.targetable).toBe(false);
     until(f, () => own(f).phase === 'strike', 'the second dive');

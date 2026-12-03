@@ -217,6 +217,26 @@ describe('a mark kept past its card (l.33)', () => {
     expect(own(f)).toMatchObject({ slot: 2, fallback: false });
   });
 
+  it('its beats (contract 3: attackBeat, hazardEnded): kept, it says no end at its card\'s end; a follow-up laid and given up at its lock says nothing; the kept mark says its end once, when it drains', () => {
+    const f = lordFixture({ land: LAND });
+    ask.grow = true;
+    ask.linger = gap(f) + f.ctx.ticks(k.approachS);
+    kept(f);
+    const said = (from: number): string[] => f.ctx.events.slice(from).flatMap((e) => (e.type === 'attackBeat' ? [`${e.attack}: ${e.beat}${e.hazard === -1 ? '' : ', a mark'}`] : e.type === 'hazardEnded' ? [`${e.attack}: ended, ${e.hit ? 'hit' : 'not hit'}`] : []));
+    const keeper = section.cardHeading[KEEPER]!;
+    // The keeper's card: its mark's tell and strike, its recovery; the mark is kept, so no end of it yet.
+    expect(said(0)).toEqual([`${keeper}: tell, a mark`, `${keeper}: strike, a mark`, `${keeper}: recovery`]);
+    const from = f.ctx.events.length;
+    untilStep(f, 'wait');
+    // The follow-up laid its mark at its lock and the way-out check took it back on that tick.
+    expect(said(from)).toEqual([]);
+    until(f, () => own(f).step !== 'wait', 'the wait ends');
+    // The old mark drains and the plain fallback tells on the same tick. On this lord of the test the
+    // fallback is a card that lays a mark when it is the follow-up's own; a plain one lays none.
+    const fallback = section.fallback === FOLLOW ? [`${section.cardHeading[FOLLOW]!}: tell, a mark`] : [];
+    expect(said(from)).toEqual([`${keeper}: ended, not hit`, ...fallback]);
+  });
+
   it('a gate ends it', () => {
     const f = lordFixture({ land: LAND });
     ask.linger = gap(f);

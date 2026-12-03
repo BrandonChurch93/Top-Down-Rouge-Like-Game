@@ -121,8 +121,20 @@ def main():
     for label, file, box in (('the fixture: the props through the seam, their painted shadow cut away, the plan\'s contact shadow under them, 200%', 'floor-wide-demo-floor.png', (1280, 60, 1860, 220)),):
         c = Image.open(os.path.join(STILLS, file)).convert('RGB').crop(box)
         row4.append((label, c.resize((c.width * 2, c.height * 2), Image.NEAREST)))
-    W = max(W, max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row3, row4)))
-    rows = (row0, row1, row2, row3, row4)
+    # the second pass: the made files laid on the approved SC1 at SC1's own pixels a L (its knight by ruler), beside
+    # SC1's own gems and piles of coins, at 300%: are they of SC1's size and finish?
+    SC1_PX_PER_L = 148
+    part = json.load(open(os.path.join(HERE, 'part.json')))
+    made_px_per_L = part['size']['px'] / (part['size']['times'] * json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))[part['size']['setting']]['value'])
+    sc = approved('SC1').convert('RGBA'); k = SC1_PX_PER_L / made_px_per_L
+    for name, (x, y) in (('gem_tier0', (468, 778)), ('coin', (518, 784)), ('gem_tier1', (566, 778)), ('pouch', (618, 792)), ('gem_tier2', (652, 684)), ('purse', (590, 628))):
+        pic = Image.open(os.path.join(HERE, name + '.png')).convert('RGBA'); pic = pic.resize((max(1, round(pic.width * k)), max(1, round(pic.height * k))), Image.LANCZOS)
+        sc.alpha_composite(pic, (x - pic.width // 2, y - pic.height))
+    own = approved('SC1').crop((380, 560, 780, 800)); mine = sc.convert('RGB').crop((380, 560, 780, 800))
+    row5 = [('approved SC1 as it is: its own gems (cyan), pile of coins and chest, 300%', own.resize((own.width * 3, own.height * 3), Image.LANCZOS)),
+            ('the same place with the made files laid on it at SC1\'s pixels a L: purse and tier 2 above; tier 0, coin, tier 1, pouch below; 300%', mine.resize((mine.width * 3, mine.height * 3), Image.LANCZOS))]
+    W = max(W, max(sum(p.width for _, p in r) + PAD * (len(r) + 1) for r in (row3, row4, row5)))
+    rows = (row0, row1, row5, row2, row3, row4)
     H = PAD + sum(LAB + max(p.height for _, p in r) + PAD for r in rows)
     sheet = Image.new('RGB', (W, H), (24, 24, 26)); d = ImageDraw.Draw(sheet)
     y = PAD
@@ -132,7 +144,7 @@ def main():
             d.text((x + 2, y + 2), label, fill=(235, 235, 230), font=f14)
             sheet.paste(pic, (x, y + LAB)); x += pic.width + PAD
         y += LAB + max(p.height for _, p in row) + PAD
-    for old in glob.glob(os.path.join(HERE, 'proof', 'Dusk Knight - Loot LA1 gems and gold beside their reference*')): os.remove(old)
+    for old in glob.glob(os.path.join(HERE, 'proof', 'Dusk Knight - Loot LA1 gems*')): os.remove(old)
     out = os.path.join(HERE, 'proof', f'Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - {W}x{H}.jpg')
     sheet.save(out, 'JPEG', quality=QUALITY)
     size = os.path.getsize(out)

@@ -5,7 +5,10 @@
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import { proseNumber } from '../../data/index';
 import type { Json } from '../contract/index';
-import { animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, push, row, strikeProps } from './frame';
+import {
+  animScale, beat, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
+  ownNumber, periodS, push, row, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { couchClock, lanceTimes } from './knight_lance';
 import { radial, sized } from './shapes';
@@ -28,8 +31,14 @@ function tick(f: Fire): void {
   const couch = couchClock(f);
   rideClock(f, couch.from);
   const cooldown = row(f, 'cooldown_s');
-  if (cycle(f, cooldown)) {
-    const couched = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
+  // The beats of the Lance it keeps (knight_lance.ts; game-plan/SOUND.md l.277 to l.279): `couched` on the
+  // first tick the couch clock is full, and `couchedThrust` in place of `fire` for an attack that starts couched.
+  const ready = couch.from >= 0 && f.now - couch.from >= f.ctx.ticks(row(f, 'couch_s'));
+  if (ready && f.own['couchTold'] !== true) beat(f, 'couched', r.pos);
+  f.own['couchTold'] = ready;
+  if (cycle(f, cooldown, true, null)) {
+    const couched = ready;
+    beat(f, couched ? 'couchedThrust' : 'fire', r.pos);
     f.own['couched'] = couched;
     f.own['hitIds'] = [];
     f.own['waved'] = false;
@@ -66,6 +75,9 @@ function tick(f: Fire): void {
     if (taken.length > 0 && f.own['waved'] !== true) {
       // One wave an attack that hits. PICK (WPN l.1100): the wave takes the Bulwark's wind-up and hit span.
       f.own['waved'] = true;
+      // PICK (game-plan/SOUND.md l.346, "the lance lands and the shield answers"; src/sim/contract/events.ts,
+      // WEAPON_BEATS): the beat `land`, once an attack, on the tick its first hit lands and the wave is called.
+      beat(f, 'land', r.pos);
       f.own['waveAt'] = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
       f.own['waveIds'] = [];
     }
@@ -74,6 +86,8 @@ function tick(f: Fire): void {
   if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
     const radius = radial(f, row(f, 'wave_radius_L'));
     const taken = ownList<number>(f.own, 'waveIds');
+    // For the scene (contract 3, W1): the wave's circle while it hits.
+    show(f, `wave@${waveAt}`, { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radius }, { from: waveAt, until: waveAt + f.ctx.ticks(num('w_bulwark_hit_s')) - 1 });
     strikeProps(f, (b) => inCircle(b, r.pos.x, r.pos.y, radius));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
@@ -95,6 +109,8 @@ function block(f: Fire): boolean {
   if (ride < 0 || f.now - ride < f.ctx.ticks(row(f, 'couch_s'))) return false;
   if (f.now < ownNumber(f.own, 'blockAt', f.now)) return false;
   f.own['blockAt'] = f.now + f.ctx.ticks(row(f, 'block_every_s'));
+  // The beat `block` (game-plan/SOUND.md l.346, "While couched, the shield also blocks one enemy hit").
+  beat(f, 'block', f.state.rider.pos);
   return true;
 }
 

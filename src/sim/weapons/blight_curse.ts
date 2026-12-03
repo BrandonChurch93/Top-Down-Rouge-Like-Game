@@ -7,7 +7,10 @@
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addRot, aimable, animScale, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send, stepped } from './frame';
+import {
+  addRot, aimable, animScale, beat, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row,
+  rowHas, send, stepped,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
 
@@ -69,6 +72,8 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
   if (t.back >= 0) {
     // The chain stays alive until its returns are drawn; they are dropped when the body is gone (l.104).
     if (!standing(last)) { t.left = 0; return; }
+    // The beat `jump` (game-plan/SOUND.md l.329, "with no other foe in reach the jumps return to the same body").
+    beat(f, 'jump', last.pos);
     send(f, last, t.back);
     t.left -= 1;
     t.nextAt = f.now + gap;
@@ -81,6 +86,10 @@ function advance(f: Fire, t: Thread, marks: Mark[]): void {
     ? nearest(aimable(f.state), f.state.rider.pos, num('aim_reach_nearest_L'))
     : nearest(foes(f.state), from, num('w_curse_jump_range_L'), t.taken);
   if (next) {
+    // The beat `jump` (game-plan/SOUND.md l.329): every strike of a thread after its first is a jump. The
+    // first is the cast's own strike (`fire`), or the strike of a Pestilence burst (`burst`).
+    const opening = t.pest ? t.left === 1 + row(f, 'pest_jumps') : t.last < 0;
+    if (!opening) beat(f, 'jump', next.pos);
     strike(f, t, next, marks);
     t.left -= 1;
     t.nextAt = f.now + gap;
@@ -132,6 +141,8 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
     for (let i = 0; i < born; i++) {
       // w_curse_max_threads: extra bursts are dropped.
       if (threads.length >= num('w_curse_max_threads')) break;
+      // The beat `burst` (game-plan/SOUND.md l.330, "a foe that dies within its Rot time bursts").
+      beat(f, 'burst', m);
       // PICK (BALANCE-weapons.md l.899: the plan gives a burst no time of its own): a burst's first strike
       // lands one jump gap after the death is seen, as a jump from the dead foe; the dead foe is on its list.
       threads.push({
