@@ -221,7 +221,8 @@ describe("the player's options (RunStart.options and the input options)", () => 
       const inputs: InputBody[] = [];
       if (n % hz === 0) inputs.push({ type: 'steer', x: ((n * 37) % 2001) - 1000, y: ((n * 91) % 2001) - 1000 });
       if (n === 2 * hz) inputs.push({ type: 'pause' });
-      // Inside the Pause, as from Settings: the other of what stands.
+      // PICK (the contract's CONTRACT OPTIONS names the input and no moment for a test of it): the step after
+      // the Pause, as from Settings, and the other of what stands.
       if (n === 2 * hz + 1) inputs.push({ type: 'options', quickChests: !optionOn(run.state, rules.data, 'quickChests') });
       if (n === 3 * hz) inputs.push({ type: 'resume' });
       run.step(inputs);
