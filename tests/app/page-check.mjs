@@ -105,6 +105,10 @@ try {
       for (const [label, move] of walk) {
         const at = await page.evaluate(async (src) => { const g = window.game; await (0, eval)(`(${src})`)(g); await g.draw(); return g.screen(); }, move.toString());
         say(at.id === label || at.moment === label || (label === 'field' && ['hud', 'boss_bar', 'boss_warning', 'level_up'].includes(at.id)) || (label === 'results' && (at.id === 'victory' || at.id === 'defeat')), `${name}: live ${label}: ${JSON.stringify(at)}`);
+        if (label === 'results') {
+          const end = await page.evaluate(() => { const s = window.game.state(); return { end: s.run.end, scene: window.game.standIns().scene.map((x) => x.id), modules: window.game.standIns().screens.map((x) => x.id) }; });
+          console.log(`page-check: NOTE  ${name}: the run's end ${JSON.stringify(end.end)}; stand-ins of the scene [${end.scene.join(', ')}], of the app [${end.modules.join(', ')}]`);
+        }
         await still(page, `${name}--live--${label}`);
       }
     }
