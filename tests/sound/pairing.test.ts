@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundTriggers } from '../../src/data/index';
+import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossAttackCards, kitCards, levels, soundCues, soundTriggers } from '../../src/data/index';
 import { ANY, KEY_JOIN, TRIGGERS } from '../../src/sound/triggers';
 import { AHEAD_FILE, ROOT, aheadOf, makePairing, textOf } from './gen/pairing-gen';
 
@@ -61,5 +61,23 @@ describe('the pairing of every sound cue with what fires it', () => {
 
   it('finds an id of the catalogue for every member the plan\'s map names', () => {
     expect(made.unresolved).toEqual([]);
+  });
+
+  it('names in every line of an attack\'s beat an attack the data holds', () => {
+    // The names a beat may carry: a card's heading up to its first comma, without a lord's code ("V1. Gate Sweep,
+    // Castellan Vane" sends `Gate Sweep`: src/sim/boss/lords/cards.ts), a kit card's name, a boss's own attack and
+    // a boss's signature (the words before the colon of its cell).
+    const names = new Set<string>([
+      ...attackCards.cards.map((card) => card.card.split(',')[0]!.replace(/^[A-Z]+\d+\. /, '').trim()),
+      ...Object.values(kitCards).map((card) => card.name),
+      ...bossAttackCards().flatMap((boss) => boss.attacks.map((attack) => attack.name ?? '')),
+      ...levels.flatMap((land) => land.bosses.map((boss) => boss['Signature']?.raw.split(':')[0]!.trim() ?? '')),
+    ]);
+    const lines = Object.entries(made.pairing).flatMap(([cue, pairs]) => pairs.filter((p) => p.trigger === 'attackBeat').map((p) => ({ cue, attack: p.key.split(KEY_JOIN)[1]! })));
+    const strange = lines.filter((line) => line.attack !== ANY && !names.has(line.attack));
+    console.log(`SOUND attack names: ${lines.length} lines of attackBeat in ${new Set(lines.map((line) => line.cue)).size} cues; `
+      + `${strange.length} name no attack of the data${strange.length > 0 ? `: ${strange.map((line) => `${line.cue} "${line.attack}"`).join(', ')}` : ''}`);
+    expect(lines.length).toBeGreaterThan(0);
+    expect(strange).toEqual([]);
   });
 });
