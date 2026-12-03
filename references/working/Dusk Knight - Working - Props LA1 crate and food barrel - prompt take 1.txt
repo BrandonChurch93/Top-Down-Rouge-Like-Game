@@ -1,0 +1,11 @@
+A reference sheet of two small breakable props for a top-down 2D action game set in a ruined medieval borderland keep. Two objects only, side by side on a plain flat pale warm-grey background, each whole, large and clearly lit, with wide empty space around it, and a soft dark contact shadow on the ground under and to the lower right of each.
+
+LEFT: a sturdy wooden supply crate, a little wider than tall, of thick weathered oak planks with two crossed diagonal boards on its front face, dark iron corner straps with rivets, a rope handle on one side, a few knocks and chips at the corners.
+
+RIGHT: a squat open oak barrel of food, bound by three dark iron hoops, its lid off, heaped to above the rim with one big roast haunch of meat on the bone (golden brown), a round loaf of bread and a few green apples.
+
+View: both seen from the game's camera, from the front and steeply from above (about 50 degrees down), so the top face and the front are both seen, upright, not tilted, no ground plane drawn but the shadow.
+
+Style: hand-painted game art exactly as in the first picture passed in (the finished game view: see its treasure chest at the lower left and the wooden shields): rich painterly colour, crisp dark outline around every object, strong readable shapes, warm light from the upper left, small highlights on iron and wood grain. Colours and materials of the second picture (the land): warm honey and umber oak, grey-brown iron, the same sunlit warmth. The third picture shows how this land's props are drawn alone on a plain ground: the same outline weight and finish.
+
+No letters, no numbers, no symbols or emblems, no red or crimson paint, no glow, no people, no other objects, no frame, no border, no text.
