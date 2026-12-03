@@ -177,10 +177,16 @@
  },
  "mount_wingless_drake": {
   "size": [
-   640,
-   480
+   1280,
+   960
   ],
-  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+  "content_box": [
+   0,
+   0,
+   1280,
+   811
+  ],
+  "proof": "a STAND-IN shape, not the source's size (UNKNOWN; no composed file of main names a larger cache of it than the 640 one): its 640 px cache is 640 by 480, the one size that gives its 11 head crops of loadout on main; the foot share 811 of 960 gives its three figure boxes of stable on main (widest_mount, the computer, three Text sizes); 405 and 406 of 480 do not"
  },
  "pyre_nova": {
   "size": null,
@@ -189,5 +195,15 @@
  "rune_stones": {
   "size": null,
   "long": 640
+ },
+ "mutation_fire_blazing_hooves": {
+  "size": null,
+  "long": 1280,
+  "proof": "the composed files of stable on main name its 1280 cache, so the source is longer than 640 px; its shape is read by no layout of stable (rebuilt equal at 1280 by 700, 900 by 1700 and square)"
+ },
+ "mutation_steel_forged_plate": {
+  "size": null,
+  "long": 1280,
+  "proof": "the composed files of stable on main name its 1280 cache, so the source is longer than 640 px; its shape is read by no layout of stable (rebuilt equal at 1280 by 700, 900 by 1700 and square)"
  }
 }

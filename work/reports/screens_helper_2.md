@@ -6,6 +6,26 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 3 (Dec 3, 2026, 6:42 AM MT): the Stable through the gate; the Stable's turn laid for O76, NOT APPROVED
+
+- The gate, MEASURED with `lay.py stable --prove` against origin/main b636686e: 84 equal, 24 equal but for the
+  root of a path (the `ref` line), 0 differ, of 108. Loadout 21 + 36, title 84, main_menu 207 + 12 run again
+  with the same index: 0 differ.
+- Fitted: the Wingless Drake's foot share, 811 of 960, from its three figure boxes of main (`widest_mount`, the
+  computer); 405 and 406 of 480 do not give them, so the stand-in states 1280 by 960 (its 640 cache is 640 by
+  480, the size loadout's head crops ask). UNKNOWN: its source's own size. The two stage paintings are longer
+  than 640 px (main names their 1280 cache); their shape is read by no layout (three shapes tried, 108 equal).
+- New: `pipeline/compose/moments/stable.py` and `pipeline/compose/layouts/stable/stall_turned_not_approved_*`
+  (12). The planning's module has no state of a turn; `build(mod, S, m)` wraps the library's `w.turning` for the
+  one build and puts the library's placeholder `TURNED` (the Store's `preview_turned`) in the mount's own box.
+  MEASURED: each file differs from the planning's `stall_save_a` of its shape in the screen's name, the `ref`
+  line and that one element (two shapes read line by line); lint PASS; drawn on a copy in /tmp at three Text
+  sizes, four shapes: tool exit 0, 0 MISS lines; two pictures looked at.
+- PICK (O76; no plan line names the turned stall): the placeholder stands in the mount's own box, not in the
+  library's default figure box at the stall's foot, so nothing else of the stall moves when the mount turns.
+- NOT DONE: no binder reads the new file (the lead's rule: no screen's code is changed until the rev is
+  listed); the Outfitter (99 differ) and the Store (146 differ) are not through the gate.
+
 ### COMPOSER 2 (Dec 3, 2026, 6:30 AM MT): everything of COMPOSER 1 moved out of research/ into pipeline/compose/; loadout through the gate
 
 - The manager's BUILD-27 and the lead's mail of 6:11 AM MT: nothing is laid, changed, moved or removed under

@@ -10,7 +10,7 @@ build's own: Brandon has not seen it, and it carries `not_approved` in its name.
 | Here | Holds |
 | --- | --- |
 | `lay.py` | The one command. It puts the composer on the path (no bytecode, no picture cache written), lays the moments of `moments/<screen>.py` over the planning's module by import, and writes `layouts/<screen>/`. `--prove` rebuilds the planning's moments and compares each file with `origin/main`'s, byte for byte. `--tool <copy> --render <folder>`, both outside the repo, draws the pictures. |
-| `moments/<screen>.py` | The build's moments of a screen: `more(mod)` gives the list. The planning's `screens/<screen>.py` stays byte-equal to main. |
+| `moments/<screen>.py` | The build's moments of a screen: `more(mod)` gives the list; `build(mod, S, m)`, where it stands, lays a moment the planning's module has no state for, by the library's own parts. The planning's `screens/<screen>.py` stays byte-equal to main. |
 | `layouts/<screen>/` | Every new composed file, `<moment>_<shape>[_t125 or _t150].json`, the moment's id holding `not_approved`. No file here stands over one of the planning's. |
 | `standin/` | The stand-in for the painted art's library, which is in no tree of main, and its gate (`standin/README.md`). |
 

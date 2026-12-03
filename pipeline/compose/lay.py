@@ -81,8 +81,12 @@ def _stage(tool, write_cache):
 
 
 def _more(name):
+    """(more, build) of moments/<name>.py: the build's moments, and its own build where a moment asks the library
+    for what the planning's module does not (build(mod, S, m); absent: the module's own build)."""
     f = os.path.join(HERE, 'moments', f'{name}.py')
-    return _load(f'dk_build_moments_{name}', f).more if os.path.exists(f) else None
+    if not os.path.exists(f): return None, None
+    m = _load(f'dk_build_moments_{name}', f)
+    return m.more, getattr(m, 'build', None)
 
 
 def main(argv=None):
@@ -101,9 +105,11 @@ def main(argv=None):
     from dk import shapes, chrome
     mod = importlib.import_module(f'screens.{name}')
     planning = mod.moments(); ids = {m['id'] for m in planning}
+    build = mod.build
     if a.prove: moments = planning
     else:
-        more = _more(name)
+        more, own = _more(name)
+        if own: build = lambda S, m: own(mod, S, m)
         if more is None: print(f'ERROR no pipeline/compose/moments/{name}.py'); return 2
         moments = more(mod)
         for m in moments:
@@ -119,7 +125,7 @@ def main(argv=None):
                 if sn not in m.get('shapes', shapes.NAMES): continue
                 try:
                     del chrome.OWED[:]
-                    lay = mod.build(shapes.get(sn, sc), m)
+                    lay = build(shapes.get(sn, sc), m)
                 except Exception as e:
                     print(f'ERROR {name} {m["id"]} {sn}{tag}: {type(e).__name__}: {e}'); code = 2; continue
                 lay.setdefault('screen', f'{mod.TITLE}, {m["id"]}'); lay.setdefault('screen_id', mod.ID)
