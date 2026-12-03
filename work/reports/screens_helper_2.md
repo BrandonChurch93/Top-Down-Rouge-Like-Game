@@ -6,6 +6,44 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### VICTORY SEAL 1 (Dec 3, 2026, 11:26 AM MT): the build's copy of Main's `view_victory`, its seal named by the kit's row
+
+Commits: `f4aa943a5` (the 12 files, the binder, the test), `f71b60c8f` (merges of G's f44de1ea7 and main
+e403b9037), `75e199a70` (merges of main 34a176cf0, T31 landed, and of G's f4cc800ec, his CARRY 7, which carries
+the 12 and lays the road's row).
+
+The lead's PICK of 10:41 AM MT (told by G at 10:42): the planning's 12 `main_menu/view_victory_*` files name the
+seal of VIEW VICTORY by the path of a file of the kit (`references/kit/parts/redraw/seal.seal.png`), which the
+game does not hold; the build lays 12 not-approved copies naming the row, the game shows them in the planning's
+place, the planning's 12 stay byte for byte.
+
+- `pipeline/compose/moments/main_menu.py`: `view_victory_not_approved`, the planning's own state
+  (`view: victory`), nothing added. 12 files in `pipeline/compose/layouts/main_menu/`, lint PASS, no path from
+  a root. MEASURED against the carried planning's files, file for file: 2 fields differ in each,
+  `elements[8].icon` (`seal` for the path) and `screen` (the moment's name).
+- `src/ui/binders/main_menu.ts`: `momentOf(view, moments = [])` answers `VICTORY_BUILT` where the planning's
+  `view_victory` is asked for and `moments` holds the copy; every other view, and every view with no moments
+  given, as before.
+- `tests/ui/binders/main_menu.test.ts`: the old tests read the carried files but the copy, so they stand before
+  and after the carry; one new test reads the 12 from where they are laid: one for every file of the planning's
+  moment, equal to it but for the icon, the icon no path, the copy its own view shown, VIEW VICTORY live.
+- `pipeline/compose/README.md`: the row of the moment.
+- Pictures: NOT rendered (the files equal the planning's but for the icon's name; the painter draws the row).
+
+MEASURED on `f71b60c8f` (the 12 not yet carried): whole `npm test` (nice -n 15, 1001 s) exit 0: 586 files
+passed of 586; 8,951 tests: 8,891 passed, 0 failed, 46 skipped, 14 todo.
+MEASURED on `75e199a70` (main 34a176cf0 and G's CARRY 7 in it; every laid file of mine equals its carried copy,
+`cmp` over `pipeline/compose/layouts/*/*.json`: 0 differ, 0 missing): whole `npm test` (nice -n 15, 1026 s)
+exit 0: 611 files passed of 611; 9,297 tests: 9,236 passed, 0 failed, 46 skipped, 15 todo. `npx tsc --noEmit
+-p .` clean; `npm run build` exit 0; `node tools/hostcheck.mjs` last line `PASS: no outside address, every
+loaded path relative and in the site, no size line failed.`; `node --test pipeline/tests/` 141 pass, 0 fail;
+`git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` printed nothing
+(origin/main then 34a176cf0). `src/data/MANIFEST.json`: no commit of mine moves it
+(`git log origin/main..HEAD -- src/data/MANIFEST.json` printed nothing). NOT in 75e199a70: main ba580d086
+(Addendum 013, pushed after the measure began) and G's 85a1dc334.
+
+PICKS: 0 of mine (the PICK is the lead's). NOT DONE: nothing of this rev.
+
 ### BUY LOOKS 1, OUTFITTER LORD 1 and STABLE STEPPER 1 (Dec 3, 2026, 10:30 AM MT): the last three rows of the audit, composed and bound
 
 Commits: `bea2f4796` (Buy confirm), `51f59bae2` (Outfitter), `4d28a3e32` (Stable), `3d8b57a2d` (merge of G's
