@@ -1,4 +1,4 @@
-// Weapon 8, the Frost Horn (game-plan/BALANCE-weapons.md l.467 to l.509; timing l.130). Aim: Facing; fires on
+// Weapon 8, the Frost Horn (game-plan/BALANCE-weapons.md l.467 to l.509; timing l.131). Aim: Facing; fires on
 // every cooldown. One gust an attack: a cone on the facing, half its angle each side, live from the wind-up
 // for the hit span; each foe in it once a gust. A hit lays the row's Chill stacks; the evolved form (Horn of
 // the Long Winter) Freezes outright by the class rules of the frame. Area scales the cone's length, not its
