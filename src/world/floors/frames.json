@@ -1,0 +1,186 @@
+{
+  "made_by": "assets-src/floor-la1/make.py; do not edit by hand",
+  "part": "floor-la1",
+  "pack": "la1",
+  "pxPerL": 98.534446,
+  "tileL": 12.726514,
+  "under": "#888124",
+  "frames": {
+    "base": {
+      "px": [
+        1254,
+        1254
+      ],
+      "wL": 12.726514,
+      "hL": 12.726514
+    },
+    "earth_a": {
+      "px": [
+        400,
+        147
+      ],
+      "wL": 4.059494,
+      "hL": 1.491864
+    },
+    "earth_b": {
+      "px": [
+        342,
+        241
+      ],
+      "wL": 3.470867,
+      "hL": 2.445845
+    },
+    "earth_c": {
+      "px": [
+        386,
+        211
+      ],
+      "wL": 3.917412,
+      "hL": 2.141383
+    },
+    "earth_d": {
+      "px": [
+        224,
+        173
+      ],
+      "wL": 2.273317,
+      "hL": 1.755731
+    },
+    "flowers_violet": {
+      "px": [
+        62,
+        49
+      ],
+      "wL": 0.629222,
+      "hL": 0.497288
+    },
+    "flowers_yellow": {
+      "px": [
+        59,
+        47
+      ],
+      "wL": 0.598775,
+      "hL": 0.476991
+    },
+    "paving_a": {
+      "px": [
+        165,
+        183
+      ],
+      "wL": 1.674541,
+      "hL": 1.857219
+    },
+    "paving_b": {
+      "px": [
+        140,
+        121
+      ],
+      "wL": 1.420823,
+      "hL": 1.227997
+    },
+    "paving_c": {
+      "px": [
+        119,
+        127
+      ],
+      "wL": 1.207699,
+      "hL": 1.288889
+    },
+    "paving_d": {
+      "px": [
+        75,
+        120
+      ],
+      "wL": 0.761155,
+      "hL": 1.217848
+    },
+    "paving_e": {
+      "px": [
+        92,
+        118
+      ],
+      "wL": 0.933684,
+      "hL": 1.197551
+    },
+    "paving_f": {
+      "px": [
+        96,
+        95
+      ],
+      "wL": 0.974279,
+      "hL": 0.96413
+    },
+    "paving_g": {
+      "px": [
+        107,
+        121
+      ],
+      "wL": 1.085915,
+      "hL": 1.227997
+    },
+    "stones_a": {
+      "px": [
+        52,
+        35
+      ],
+      "wL": 0.527734,
+      "hL": 0.355206
+    },
+    "stones_b": {
+      "px": [
+        56,
+        53
+      ],
+      "wL": 0.568329,
+      "hL": 0.537883
+    },
+    "stones_c": {
+      "px": [
+        63,
+        60
+      ],
+      "wL": 0.63937,
+      "hL": 0.608924
+    },
+    "stones_d": {
+      "px": [
+        63,
+        70
+      ],
+      "wL": 0.63937,
+      "hL": 0.710411
+    }
+  },
+  "files": {
+    "base.png": "049f624a07657f2690ada68a092830e3c6b4d998f8ec0c7ebd779792d0807fac",
+    "earth_a.png": "5c845cb5e1c4b0b8d69dc4df61b1986371f74fcda2d3d8afb36925e16889ca94",
+    "earth_b.png": "cdc822516204b83a07349e20a3e67517a4b855ad1fac8b6d4def103600698ea8",
+    "earth_c.png": "7372986d2016f7a366b569c557e8aa40551515f74ecd30128c62a0b54324134a",
+    "earth_d.png": "bf7a32b95cbc217def910371e944558d52fcc2309eefcc3b7081f3d3e956469c",
+    "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+    "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
+    "paving_a.png": "f430d4040dc8b4ab3504768002480eca1f2f64880268e6f9b28ca0862c48c98c",
+    "paving_b.png": "7b0ec0ee82b162b9578d0b3daa2a53933bd7242b2ecd69fd4a4768ac90133c75",
+    "paving_c.png": "e0a7462e0f6f70ebe0d3706bea2f046ba37c529a57f37d813fe209ac02d1945f",
+    "paving_d.png": "72a055829a0e702ca54cfc3656b48dc3674fb999cd24359a88def879b0b21388",
+    "paving_e.png": "e9e74a4c3580089f6622165a74140536e249ace9c3dd551e979df45dd01881f2",
+    "paving_f.png": "61a2f8da207883e878c603fb7bc008192c303e5f1bb7ba2bc72c3557b3b98742",
+    "paving_g.png": "13b8552c7bc36f1f9d93aa7c398a099d848bb2e5d1d96cb1962628a06e9220f0",
+    "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
+    "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
+    "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
+    "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f"
+  },
+  "originals": {
+    "original/floor_base_t5.png": "049f624a07657f2690ada68a092830e3c6b4d998f8ec0c7ebd779792d0807fac",
+    "original/floor_decals_t1.png": "d376616225f5aef991056e3d1e95d4ae621b67bbd8c35651ad89a56d8b5c0b84",
+    "original/floor_decals_t2.png": "b15d277dbb7f6871a9187eac028f1cbafe13069103906c37d6722d3472e3d070",
+    "original/floor_earth_t1.png": "71733f52335fd3ad9f8eadee01e259c609ec84b2d878bfcda02d267f7a6395b5"
+  },
+  "source_px_per_L": {
+    "paving of sheet 1": 243.559,
+    "flowers": 473.333,
+    "paving and stones of sheet 2": 343.078,
+    "earth": 187.0
+  }
+}

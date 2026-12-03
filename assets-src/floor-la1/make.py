@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""assets-src/floor-la1/make.py: the floor's files, made from the tool's own files in original/.
+
+  python3 assets-src/floor-la1/make.py            writes base.png, the decals, part.json and
+                                                  src/world/floors/frames.json
+  python3 assets-src/floor-la1/make.py --check    writes nothing; exit 0 only when all of them are as
+                                                  this script makes them from original/ today
+
+The tool's files in original/ are never written. What stands here is cut and scaled only: no colour is
+changed and no alpha is cleaned (the pack cleans the tool's alpha, PACK SHAPE of the sheets' builder).
+No clock and no random number: the same originals give the same bytes.
+Needs Python 3 with Pillow, numpy and OpenCV (cv2: the connected parts of a sheet of cut-outs).
+"""
+import hashlib, io, json, math, os, sys
+import numpy as np, cv2
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
+FRAMES_JSON = os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')
+
+# PICK: a paving slab's side is 0.27 L, LA1's painted scale
+# (references/drafts/round-6/extra/ground/pair/NOTE.md, line 8: "a paving slab is 40 px wide (0.27 L)").
+SLAB_L = 0.27
+# PICK: a clump of flowers is 0.6 L across. LA1's clumps are 40 to 80 px across at its 150 px a L
+# (same NOTE.md, line 8, for the scale; read by ruler on references/approved/LA1, the clumps at its right edge).
+FLOWERS_L = 0.6
+# PICK: the longest patch of worn earth is 4 L long: LA1's worn patches run 150 to 600 px at 150 px a L
+# (same NOTE.md, line 8; read by ruler on LA1's meadow), and its tufts then stand 0.17 L, near LA1's.
+EARTH_LONGEST_L = 4.0
+
+def sharpest():
+    """The most pixels 1 L takes in any of the four windows: the sum of pipeline/art/pack.mjs (sharpest)
+    and of src/core/window.ts (visibleArea), from config/showcase.json and src/data/settings.json by name."""
+    windows = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))['windows']
+    s = json.load(open(os.path.join(ROOT, 'src', 'data', 'settings.json')))
+    area, lo, hi = s['view_area_L2']['value'], s['view_min_aspect']['value'], s['view_max_aspect']['value']
+    out = {}
+    for name, w in windows.items():
+        if not isinstance(w, dict) or not w.get('width', 0) > 0: continue
+        ar = w['width'] / w['height']; c = min(hi, max(lo, ar))
+        width_l = math.sqrt(area * c); height_l = math.sqrt(area / c)
+        if ar > hi: width_l = height_l * ar
+        out[name] = w['width'] / width_l
+    return max(out.values()), out
+
+def parts_of(path, grow=41):
+    """The separate cut-outs of a sheet, each the box of its solid pixels, in reading order (rows of the
+    sheet, then left to right). Pixels nearer than `grow` belong to one cut-out (a scatter of pebbles)."""
+    im = Image.open(path).convert('RGBA')
+    solid = (np.asarray(im)[..., 3] > 128).astype(np.uint8)
+    n, lab = cv2.connectedComponents(cv2.dilate(solid, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (grow, grow))))
+    boxes = []
+    for i in range(1, n):
+        ys, xs = np.nonzero((lab == i) & (solid > 0))
+        boxes.append((int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1))
+    row = lambda b: 0 if (b[1] + b[3]) / 2 < im.height / 2 else 1
+    boxes.sort(key=lambda b: (row(b), b[0]))
+    return im, boxes
+
+def one_slab_px(im):  # noqa: the lone slabs of a sheet
+    """The side of one slab in the sheet's pixels: the slabs that stand alone are squares on a corner, so the
+    side is the box's width over the root of two (the median of the lone slabs of the upper row)."""
+    solid = (np.asarray(im)[..., 3] > 128).astype(np.uint8)
+    solid[im.height // 2:] = 0  # the paving is the sheet's upper row
+    n, _, st, _ = cv2.connectedComponentsWithStats(solid)
+    areas = sorted(st[i, 4] for i in range(1, n) if st[i, 4] > 1000)
+    lone = [st[i] for i in range(1, n) if st[i, 4] > 1000 and st[i, 4] < 1.5 * areas[0]]
+    return float(np.median([(s[2] + s[3]) / 2 for s in lone])) / math.sqrt(2)
+
+def cut(im, box, factor, pad=6):
+    """One cut-out, with `pad` clear pixels round it, scaled down by `factor` (never up) with its colours
+    weighted by their alpha, so no fringe of the clear pixels' colour comes in."""
+    assert factor <= 1.0, 'a picture is never scaled up'
+    x0, y0, x1, y1 = box
+    c = im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+    w, h = max(1, round(c.width * factor)), max(1, round(c.height * factor))
+    return c.convert('RGBa').resize((w, h), Image.LANCZOS).convert('RGBA')
+
+def png_bytes(im):
+    b = io.BytesIO(); im.save(b, 'PNG', optimize=False); return b.getvalue()
+
+def sha(b): return hashlib.sha256(b).hexdigest()
+
+def build():
+    px_per_l, windows = sharpest()
+    files = {}
+    originals = {}
+    def orig(name):
+        p = os.path.join(HERE, 'original', name)
+        originals['original/' + name] = sha(open(p, 'rb').read())
+        return p
+    # The base: the tool's file as it is, byte for byte. It is laid at the sharpest window's pixels a L, so no
+    # window ever shows it larger than it was painted (never stretched, LR330 point 1).
+    base_bytes = open(orig('floor_base_t5.png'), 'rb').read()
+    base = Image.open(io.BytesIO(base_bytes)).convert('RGB')
+    files['base.png'] = base_bytes
+    tile_l = base.width / px_per_l
+    mean = np.asarray(base).reshape(-1, 3).mean(0)
+    under = '#%02x%02x%02x' % tuple(int(round(v)) for v in mean)
+    frames = [{'name': 'base', 'file': 'base.png', 'alone': True, 'opaque': True}]
+    sizes = {'base': [base.width, base.height]}
+    # The decals of the first sheet: three groups of paving and two clumps of flowers. Its scatter of pale
+    # pebbles is not cut: at game size it read as white specks, and one scatter laid many times read as a repeat.
+    im, boxes = parts_of(orig('floor_decals_t1.png'))
+    assert len(boxes) == 6, boxes
+    slab_px_per_l = one_slab_px(im) / SLAB_L
+    flowers_px_per_l = max(boxes[3][2] - boxes[3][0], boxes[4][2] - boxes[4][0]) / FLOWERS_L
+    for name, box in zip(['paving_b', 'paving_a', 'paving_c', 'flowers_yellow', 'flowers_violet'], boxes):
+        src = flowers_px_per_l if name.startswith('flowers') else slab_px_per_l
+        out = cut(im, box, px_per_l / src)
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    # The decals of the second sheet: four more groups of paving and four scatters of loose stones, at that
+    # sheet's own slab size (a slab is the same 0.27 L in both).
+    im, boxes = parts_of(orig('floor_decals_t2.png'), grow=81)
+    assert len(boxes) == 8, boxes
+    slab2_px_per_l = one_slab_px(im) / SLAB_L
+    for name, box in zip(['paving_d', 'paving_e', 'paving_f', 'paving_g', 'stones_a', 'stones_b', 'stones_c', 'stones_d'], boxes):
+        out = cut(im, box, px_per_l / slab2_px_per_l)
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    # The patches of worn earth of the second sheet.
+    im, boxes = parts_of(orig('floor_earth_t1.png'))
+    assert len(boxes) == 4, boxes
+    earth_px_per_l = max(max(b[2] - b[0], b[3] - b[1]) for b in boxes) / EARTH_LONGEST_L
+    for name, box in zip(['earth_a', 'earth_b', 'earth_c', 'earth_d'], boxes):
+        out = cut(im, box, px_per_l / earth_px_per_l)
+        files[name + '.png'] = png_bytes(out); sizes[name] = [out.width, out.height]
+    for name in sorted(n for n in sizes if n != 'base'):
+        frames.append({'name': name, 'file': name + '.png'})
+    part = {
+        'part': 'floor-la1', 'pack': 'la1',
+        'size': {'px': base.width, 'L': round(tile_l, 6),
+                 'pick': 'the base tile is laid at the sharpest window\'s pixels a L (the windows of config/showcase.json through view_area_L2, view_min_aspect and view_max_aspect of src/data/settings.json; the sum of pipeline/art/pack.mjs, sharpest), so it is never drawn larger than painted (LR330 point 1); made by assets-src/floor-la1/make.py'},
+        'anchor': 'centre',
+        'frames': frames,
+    }
+    meta = {
+        'made_by': 'assets-src/floor-la1/make.py; do not edit by hand',
+        'part': 'floor-la1', 'pack': part['pack'], 'pxPerL': round(px_per_l, 6), 'tileL': round(tile_l, 6), 'under': under,
+        'frames': {n: {'px': sizes[n], 'wL': round(sizes[n][0] / px_per_l, 6), 'hL': round(sizes[n][1] / px_per_l, 6)} for n in sorted(sizes)},
+        'files': {n: sha(files[n]) for n in sorted(files)},
+        'originals': originals,
+        'source_px_per_L': {'paving of sheet 1': round(slab_px_per_l, 3), 'flowers': round(flowers_px_per_l, 3), 'paving and stones of sheet 2': round(slab2_px_per_l, 3), 'earth': round(earth_px_per_l, 3)},
+    }
+    out = {os.path.join(HERE, n): b for n, b in files.items()}
+    out[os.path.join(HERE, 'part.json')] = (json.dumps(part, indent=2) + '\n').encode()
+    out[FRAMES_JSON] = (json.dumps(meta, indent=2) + '\n').encode()
+    return out, meta
+
+def main():
+    out, meta = build()
+    if '--check' in sys.argv:
+        bad = [os.path.relpath(p, ROOT) for p, b in out.items() if not os.path.exists(p) or open(p, 'rb').read() != b]
+        for p in bad: print('make.py --check: not as made today:', p)
+        sys.exit(1 if bad else 0)
+    for p, b in out.items():
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, 'wb').write(b)
+    print(json.dumps(meta, indent=1))
+
+if __name__ == '__main__':
+    main()

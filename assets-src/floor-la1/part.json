@@ -1,0 +1,86 @@
+{
+  "part": "floor-la1",
+  "pack": "la1",
+  "size": {
+    "px": 1254,
+    "L": 12.726514,
+    "pick": "the base tile is laid at the sharpest window's pixels a L (the windows of config/showcase.json through view_area_L2, view_min_aspect and view_max_aspect of src/data/settings.json; the sum of pipeline/art/pack.mjs, sharpest), so it is never drawn larger than painted (LR330 point 1); made by assets-src/floor-la1/make.py"
+  },
+  "anchor": "centre",
+  "frames": [
+    {
+      "name": "base",
+      "file": "base.png",
+      "alone": true,
+      "opaque": true
+    },
+    {
+      "name": "earth_a",
+      "file": "earth_a.png"
+    },
+    {
+      "name": "earth_b",
+      "file": "earth_b.png"
+    },
+    {
+      "name": "earth_c",
+      "file": "earth_c.png"
+    },
+    {
+      "name": "earth_d",
+      "file": "earth_d.png"
+    },
+    {
+      "name": "flowers_violet",
+      "file": "flowers_violet.png"
+    },
+    {
+      "name": "flowers_yellow",
+      "file": "flowers_yellow.png"
+    },
+    {
+      "name": "paving_a",
+      "file": "paving_a.png"
+    },
+    {
+      "name": "paving_b",
+      "file": "paving_b.png"
+    },
+    {
+      "name": "paving_c",
+      "file": "paving_c.png"
+    },
+    {
+      "name": "paving_d",
+      "file": "paving_d.png"
+    },
+    {
+      "name": "paving_e",
+      "file": "paving_e.png"
+    },
+    {
+      "name": "paving_f",
+      "file": "paving_f.png"
+    },
+    {
+      "name": "paving_g",
+      "file": "paving_g.png"
+    },
+    {
+      "name": "stones_a",
+      "file": "stones_a.png"
+    },
+    {
+      "name": "stones_b",
+      "file": "stones_b.png"
+    },
+    {
+      "name": "stones_c",
+      "file": "stones_c.png"
+    },
+    {
+      "name": "stones_d",
+      "file": "stones_d.png"
+    }
+  ]
+}
