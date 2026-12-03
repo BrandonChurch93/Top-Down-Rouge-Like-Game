@@ -2,6 +2,96 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 8, BUILD-28 point 2 (the shots), the boltLine mark, seven more veteran trims (Dec 3, 2026, 8:20 AM MT), branch agent/elites, code rev e2ff9da1
+
+Holds ELITES 7 whole. Two code commits on top of it: 4f4d3925 (seven veteran trims) and e2ff9da1 (the
+manager's BUILD-28, 2c to 2e, and the lead's ruling of 7:59 AM MT on the swept shot in the state). Main is not
+merged anew (the lead, 8:01 AM MT: "merge main only after I broadcast T30 LANDED"); `src/data/MANIFEST.json`
+is not moved. The commits above e2ff9da1 on the branch (three more trims) are ELITES 9's and are not measured
+by this section's whole run.
+
+### 1. BUILD-28 point 2, as built
+
+- 2a, 2b: unchanged; they confirm what ELITES 7 held (a lane reaches the card's length and no farther and
+  nothing lies behind the origin; the leading box is clipped inside the lane for all six rushes).
+- 2c: a shot's disk's MIDDLE flies from the shot's origin to the card's length in the card's time, evenly
+  (play.ts `headAt`: `len * at / n` for every sweep). The six cards: Crossed Hex-Wands (l.143), Sunburst
+  Split-Orb (l.286) with its split rays, Glacial Cleave's splinters (l.309), Crystal Hail Fan (l.341), Tri-Orb
+  Barrage (l.407), Armillary Ring-Volley (l.486). MEASURED for all six by tests/sim/enemies/elites/lanes.test.ts: the middle is at the origin on the first live tick's
+  start and at the card's length after ticks(card's time), the same step each tick.
+- 2d: a shot's line is `flight(x, y, ux, uy, from, to, r)` of cards.ts: a plain capsule as wide as the disk,
+  round at both ends, half a disk past the length and half a disk behind the origin. It is not a lane and is
+  not set in. It is what the warning paints and what a way-out check will read (`Hazard.shape` in the tell,
+  and `Hazard.mark.shape`).
+- 2e: the pick "a shot born with a wall nearer than its own width is over on that tick" is gone. A shot ends
+  where its disk first meets a wall: `firstHit(solids, x0, y0, x1, y1, r)` with the disk's radius
+  (play.ts `openTo`, `shotOpen`), at the lay and on every tick of flight; a wall that rises in flight shortens
+  the line on the ground and the mark with it. Note: main's regular shot (src/sim/enemies/skirmisher.ts, its
+  header) says its own stop at a wall is NOT BUILT; mine does not copy code from it.
+- The swept shot in the state (the lead, 7:59 AM MT, no contract change): every shot of the six cards writes
+  `Hazard.mark = { kind: 'boltLine', shape, from }`, `shape` the laid line and `from` the tick it was laid.
+  Nothing else of this hand writes a mark. MEASURED by lanes.test.ts ("only shots hold a mark").
+
+Rule-offs (each rule taken off in turn, the tests of the folder run, the rule put back; script not
+committed): middle to edge 18 failed; laid line set in 21; wall by centre at lay 6; wall by centre in flight
+1; no end at the wall 8; no mark 19; mark kind 12; mark not shortened 1; flight from the origin each tick 6.
+
+### 2. The two picks that stand as stand-ins (2e), for work/PICKS.md
+
+1. "A round head is never less deep than it is wide" (cards.ts, `lane`). The one card it changes: Cardinal
+   Bastion March, Judicator of the Gate (l.505): its box is 1.15 L wide by 0.95 L deep, so its round head is
+   as deep as wide. MEASURED by a listing of the heads: every other head is at least as deep as wide
+   (Chain-Collar Lash 0.55 by 0.65; Triple Briar Lunge 0.65 by 0.70; Acid Stampede 0.95 by 0.95; Obsidian
+   Lance-Charge 0.90 by 0.95; Twin-Blade Rush 0.95 by 0.95; Glamour Spear-Vault 0.60 by 0.70).
+2. "A lane a wall cuts shorter than its width is a round as wide as it is long" (cards.ts, `lane`). It can
+   change only the lanes a wall or a solid may cut: Chain-Collar Lash, Houndmaster (l.83, clipped by l.88) with
+   its Cross-Snap; Horn-Toss Fissure, Obsidian Scarab-Guard (l.249); Judgement Halberd-Cross, Judicator (l.516)
+   with its Star-Turn. No shot: a shot's line is `flight`.
+
+### 3. Seven more veteran trims (4f4d3925; thirteen of sixteen now)
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Elder Briar Witch, Crossed Hex-Wands | Double-X Volley (l.147) | shots x2, a second act | trimWithin_L (gate, fresh lock), trimOriginSide_L, trimTell_s, trimRecovery_s |
+| Coven Mire-Witch, Mire Grasp | Three-Ring Snare (l.224) | a third disk | trimAlong_L, trimRing_L, trimTell_s, trimStrike_s |
+| Sun-Priestess, Sunburst Split-Orb | Four-Way Solar Cross (l.290) | two more rays | trimRay_L, trimDisk_L, trimTell_s, the trim's class |
+| Frost Giant Jarl, Glacial Cleave | five splinters (l.313) | shots x5 | trimSpread_deg, trimSpreadFar_deg, trimRays (throws if the count differs) |
+| Blizzard Caller, Crystal Hail Fan | Staggered Twin-Wave (l.345) | a second fan on the first lock | trimWave2After_s |
+| Armillary Countess, Fairy Ring Snare | Closing Rim Echo (l.479) | a hollow ring after the pulse | trimInner_L, trimOuter_L, trimAfter_s, trimTell_s, trimStrike_s |
+| Chime Caller, Resonant Chime-Staff | Harmonic Echo-Ring (l.547) | cone at the staff, a second act | trimRadius_L, trimCone_deg |
+
+PICKS new (4, all in cards.ts, each with its plan line and undo): l.147 "after R1" (the trim is asked as the
+release pose ends, no pause of its own); l.224 (the third ring bears the card's own class: the data's trim
+class is null); l.290 (the new rays fly the split's one time, split_s); l.479 ("0.20 s after S1": S1 is the
+strike's first tick). PICK count by `rg -c PICK`: play.ts 26, cards.ts 22, reads.ts 1 (49; ELITES 7 had 45).
+
+Tests: tests/sim/enemies/elites/trims-marks.test.ts (new, 19 tests) and one more row of trims.test.ts.
+Rule-offs: 30 rules of the seven trims each red when taken off, but one: the Sun-Priestess trim's tell
+(the card's pause_s and the trim's trimTell_s are both 0.76 in the data, so no ride can tell the two apart).
+
+### 4. MEASURED on the tree at e2ff9da1 (this machine)
+
+- `npm test`: exit 0; 533 test files passed, 0 failed; 8,195 tests passed, 0 failed, 45 skipped, 21 todo (979 s).
+- `npx tsc --noEmit`: 0 errors (inside `npm test`, and alone).
+- `npm run build`: exit 0.
+- tests/sim/enemies/elites alone: 29 files, 394 passed.
+
+### 5. NOT DONE
+
+- The way-out asks (l.108, l.177, l.218, l.309 and every trim's "safe route"): B's `wayOut` / `tellWayOut`
+  are in trial t30, not on my tree; built after T30 LANDED. Each such card says so in its `waits`.
+- D's l.646 (`inLesson`), the sound key of Obsidian Lance-Charge (`OWED_CUES`): after T30 LANDED.
+- Three trims: Troll Flank Bile Spill (l.192), Dread Champion Ashen Finality (l.390), Warlock Cinder Burst
+  (l.411): ELITES 9, on the branch above this rev.
+- The Chime-Staff as a part (D's ENEMIES 7 c12899f4, `Hand.partHit`, `host.escape`): needs D's rev on my tree.
+- Briar Snag / Root Glyph slow, Sand Ridge as a solid, the Fae Glamour copy: as listed in ELITES 4, section 7.
+
+### 6. QUESTION
+
+- `isShot` of model.ts (main l.1385: a live `once` capsule) lists my live rush lanes and lash heads as
+  missiles too: they are `once` capsules with no mark. My pick: not in this rev; if F says they are painted
+  as missiles, I lay `mark: { kind: 'lane', shape, from }` on the rushes, lashes and strips.
+
 ## ELITES 7, six veteran trims, the 3B line, main at T29 (Dec 3, 2026, 7:50 AM MT), branch agent/elites, code rev f13da2ce
 
 Holds ELITES 6 whole. Four commits on top of it: ea96e3f7 (the trims and my 3B line), 820d0dc9 (merge of
