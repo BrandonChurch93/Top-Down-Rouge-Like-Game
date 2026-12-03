@@ -62,7 +62,7 @@
     "ready": true,
     "stood": false,
     "faults": [
-      "la1: The pack la1 was not loaded: its sheet la1-0.webp is 4096 by 3708 px, and this device draws no picture over 2048 px a side (WebGL MAX_TEXTURE_SIZE)."
+      "la1: The pack la1 was not loaded: its sheet la1-0.webp is 4096 by 4036 px, and this device draws no picture over 2048 px a side (WebGL MAX_TEXTURE_SIZE)."
     ],
     "ground": false,
     "counts": {
@@ -173,8 +173,8 @@
   },
   "file": {
     "file": "pipeline/art/proof/Dusk Knight - the level through the door on a device held to 2048 px, la1 refused, seed 20261202 tick 1800 - 1920x1080.png",
-    "bytes": 126564,
-    "sha256": "8360a6c94726ada2ab0fbb10ba3aa93df1eec9391f8a4ee7fc20d0fcd123ffcc"
+    "bytes": 126448,
+    "sha256": "f1ca0c0be93f2d90567c5bf82df88bc719e960d4d6b327d29c1d100df678fd36"
   },
   "outside": 0,
   "errors": []
