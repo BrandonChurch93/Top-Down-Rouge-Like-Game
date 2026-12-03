@@ -2,7 +2,7 @@
 // game-plan/GAME-PLAN-exact-rules.md, section J, the chest counts over many seeds by chest_odds, and the first
 // chest of a first run. Every expected number is read from the data or from the plan's own text; none is typed.
 import { describe, expect, it } from 'vitest';
-import { catalogue, fusions, levels, settingNumber, settingNumbers, settings } from '../../../src/data/index';
+import { catalogue, fusions, gamblersBonesChestShift, levels, settingNumber, settingNumbers, settings } from '../../../src/data/index';
 import type { ChestPlace, DataId, GroundChest, Recipe, State } from '../../../src/sim/contract/index';
 import { poolOf } from '../../../src/sim/cards/hand';
 import { RELIC_IDS, WEAPON_IDS, baseOf, partnerRelic } from '../../../src/sim/cards/pool';
@@ -100,11 +100,11 @@ describe('the drop of a chest (exact-rules D1)', () => {
 
   it('Gambler\'s Bones moves points from the one-place chest by its rank\'s row; at rank_cap the odds are those the plan prints', () => {
     const bones = 'relic_gamblers_bones';
-    const printed = /\(rank (\d+): ([\d/]+)\)/.exec(settings.gamblers_bones_chest_shift.raw as string)!;
-    expect(Number(printed[1])).toBe(cap());
+    const example = gamblersBonesChestShift.example;
+    expect(example.rank).toBe(cap());
     const r = rig();
     const slot = carry(r.state, bones, cap());
-    expect(dropOdds(r.state, 'elite').map((o) => o.points)).toEqual(numbersIn(printed[2]!));
+    expect(dropOdds(r.state, 'elite').map((o) => o.points)).toEqual(example.odds);
     const rows = Object.values(settings.relic_gamblers_bones.value as Record<string, number[]>);
     expect(rows.length).toBe(cap());
     rows.forEach((row, i) => {

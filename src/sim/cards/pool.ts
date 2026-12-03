@@ -1,7 +1,7 @@
 // The item identities of the cards (exact-rules A1 to A3), read from the data: the weapons of the armoury,
 // the twelve relics, which relic evolves which weapon, which weapons are in every run's pool, and the hidden
 // draw weights. Nothing here is state: every table is made once from src/data/ and never changes.
-import { catalogue, firstRun, fusions, settings } from '../../data/index';
+import { cardWeights as dataCardWeights, catalogue, firstRun, fusions, settings } from '../../data/index';
 import type { PlanTable } from '../../data/index';
 import type { DataId } from '../contract/index';
 
@@ -98,14 +98,17 @@ export interface CardWeights {
 }
 
 /**
- * The hidden draw weights (card_weights, game-plan/BALANCE.md l.999).
- * PICK (BALANCE.md l.999): the data holds this setting as unparsed text, so this one function reads it from
- * the setting's own text by its labelled words and throws if the text is another. The lead is adding a typed
- * view of it; when it is on main this function is the one place to swap.
+ * The hidden draw weights (card_weights, game-plan/BALANCE.md l.999), from the data's typed view of the setting.
+ * PICK (BALANCE.md l.999): the weight in brackets stands with the words "first two hands"; it is read as the weight
+ * of a new weapon in the first early_new_weapon_hands hands, the hands that hold the new-weapon guarantee.
  */
 export function cardWeights(): CardWeights {
-  const raw = settings.card_weights.raw;
-  const m = typeof raw === 'string' ? /^owned weapon rank (\d+), new weapon (\d+) \(first two hands (\d+)\), recipe relic (\d+), other relic (\d+)$/.exec(raw) : null;
-  if (!m) throw new Error(`The setting card_weights is not in the words this reader knows: "${String(raw)}"`);
-  return { ownedWeaponRank: Number(m[1]), newWeapon: Number(m[2]), newWeaponEarly: Number(m[3]), recipeRelic: Number(m[4]), otherRelic: Number(m[5]) };
+  const w = dataCardWeights.weights;
+  return {
+    ownedWeaponRank: w['owned weapon rank'],
+    newWeapon: w['new weapon'],
+    newWeaponEarly: dataCardWeights.inBrackets['new weapon']?.weight ?? w['new weapon'],
+    recipeRelic: w['recipe relic'],
+    otherRelic: w['other relic'],
+  };
 }

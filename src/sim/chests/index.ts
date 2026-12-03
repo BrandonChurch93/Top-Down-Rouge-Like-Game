@@ -5,7 +5,7 @@
 //
 // The chests never read the cards' folder: legality is ctx.modules.cards.legalRanks, a rank is
 // ctx.modules.cards.grant, a recipe is ctx.modules.weapons.readyRecipes and applyRecipe.
-import { settingColumns, settingNumber, settingNumbers, settings } from '../../data/index';
+import { gamblersBonesChestShift, settingNumber, settingNumbers, settings } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
 import { takeId } from '../contract/index';
@@ -37,7 +37,7 @@ function oddsOf(name: SettingName): { count: number; points: number }[] {
 /**
  * The odds of a chest at its drop (exact-rules D1): chest_odds for an elite and an early middle boss,
  * boss_chest_odds_from_level5 for a later middle boss; Gambler's Bones moves points from the one-place chest
- * to the three-place and the five-place by its rank's row, under luck_chest_shift_cap (BALANCE-build.md l.60).
+ * to the three-place and the five-place, so many points for each rank, under luck_chest_shift_cap (BALANCE-build.md l.60).
  * PICK (BALANCE.md l.1002): the level from which a middle boss uses its own odds is no setting of its own; it is
  * read from the end of the setting's name.
  */
@@ -46,22 +46,24 @@ export function dropOdds(state: State, source: GroundChest['source']): { count: 
   if (!from) throw new Error(`The setting ${BOSS_ODDS} names no level`);
   const odds = oddsOf(source === 'boss' && state.meta.level.level >= Number(from[1]) ? BOSS_ODDS : 'chest_odds');
   const bones = state.build.relics.find((slot) => slot.item === BONES);
-  if (!bones || odds.length < 2) return odds;
-  const rows = settingColumns(BONES);
-  const row = rows[Object.keys(rows)[bones.rank - 1] ?? ''];
-  const unit = (settings[BONES].unit ?? '').split(' / ');
-  if (!Array.isArray(row) || row.length !== unit.length) throw new Error(`The setting ${BONES} has no row for rank ${bones.rank}`);
-  // The row's columns by their own words: "single-to-three", "single-to-five" (the first column is the crit chance).
-  const wanted = odds.slice(1).map((_, i) => {
-    const col = unit.findIndex((word, at) => at > 0 && word.startsWith('single-to-') && at === i + 1);
-    if (col < 0) throw new Error(`The setting ${BONES} names no shift for the chest of ${odds[i + 1]!.count} places`);
-    return row[col] as number;
+  if (!bones) return odds;
+  // The points each rank moves, by the data's view of gamblers_bones_chest_shift: from the chest of fromItems places to that of toItems.
+  const moves = gamblersBonesChestShift.perRank.map((move) => {
+    const from = odds.findIndex((o) => o.count === move.fromItems);
+    const to = odds.findIndex((o) => o.count === move.toItems);
+    if (from < 0 || to < 0) throw new Error(`The setting ${gamblersBonesChestShift.setting} names a chest of ${move.fromItems} or ${move.toItems} places, which the odds do not hold`);
+    return { from, to, points: move.points * bones.rank };
   });
-  // Transfer from the one-place chest only, never below zero, at most the cap; if only part fits, in the row's own proportion.
-  const want = wanted.reduce((sum, x) => sum + x, 0);
-  const fits = Math.min(want, settingNumber('luck_chest_shift_cap'), odds[0]!.points);
-  const share = want > 0 ? fits / want : 0;
-  return odds.map((o, i) => ({ count: o.count, points: i === 0 ? o.points - fits : o.points + wanted[i - 1]! * share }));
+  // Transfer never below zero and at most the cap; if only part fits, in the moves' own proportion (BALANCE-build.md l.60).
+  const out = odds.map((o) => ({ ...o }));
+  const want = moves.reduce((sum, m) => sum + m.points, 0);
+  const least = Math.min(...moves.map((m) => odds[m.from]!.points));
+  const share = want > 0 ? Math.min(want, settingNumber('luck_chest_shift_cap'), least) / want : 0;
+  for (const m of moves) {
+    out[m.from]!.points -= m.points * share;
+    out[m.to]!.points += m.points * share;
+  }
+  return out;
 }
 
 function rollDrop(state: State, stream: Stream, source: GroundChest['source']): DropRoll {
