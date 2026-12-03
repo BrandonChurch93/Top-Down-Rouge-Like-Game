@@ -17,6 +17,16 @@ export function base(code: string, heading: string): Pick<LordCard, 'code' | 'na
   return { code, name: nameOf(heading), cls: classOf(heading), ...timesOf(heading), call: false };
 }
 
+/**
+ * A card's own moment that no attack's beat carries (contract 3, V3: the event bossBeat, src/sim/contract/
+ * events.ts). The names of the lords of lands 5 to 8, as the contract lists them: 'rimWarned', 'rimRises'
+ * (F3); 'figuresAppear', 'figureVanishes', 'figuresFold' (the Queen's copies); 'lordSteps' (G7, R1);
+ * 'handover' (R6).
+ */
+export function say(c: CardCtx, moment: string): void {
+  c.ctx.emit({ type: 'bossBeat', id: c.body.id, body: c.body.body, moment });
+}
+
 /** The seconds of the tell under way, with the first loop's hold when it has one: what the frame gave the card. */
 export function tellSeconds(c: CardCtx, strikeAt: number): number {
   return (strikeAt - c.state.clock.tick) / c.ctx.data.stepHz;
