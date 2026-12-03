@@ -33,7 +33,7 @@ ID = 'land_view'
 TITLE = 'Land view and Level Panel'
 SHEETS = ['UI71', 'UI36']        # Round 6 UI71-1 to UI71-4, which follow Round 5 UI36-1 to UI36-4
 
-R6 = '/tmp/land_view_ref/'     # Round 6 pictures read from git (references/drafts/round-6/clean/Rouge lite Game - Round 6 UI71-...), as the Store's writer does
+R6 = 'references/drafts/round-6/clean/Rouge lite Game - Round 6 '     # Round 6 pictures, named as the composed files of layouts/land_view/ name them
 R5 = 'references/drafts/round-5/clean/Rouge lite Game - Round 5 '
 FX = 'Layout fixture: values not modelled'     # RULINGS-6 rule FX
 
@@ -141,18 +141,18 @@ def moments():
         return m
     return [
         mo('level_open', 'UI71-1 to UI71-4, moment 1', f'{A}. Level 4 selected: Ring or wall, three bosses, LENGTH 10:00, +200, START',
-           'A', 4, R6 + 'UI71-3_m1_c.webp'),
+           'A', 4, R6 + 'UI71-3_m1_c take 2 - Clean - 794x1741.webp'),
         mo('level_cleared', 'UI71-1 to UI71-4, moment 2', f'{A}. Level 3 selected: a tick and Cleared; no FEATURED EVENT (LR129); START',
-           'A', 3, R6 + 'UI71-3_m2_c.webp'),
+           'A', 3, R6 + 'UI71-3_m2_c take 2 - Clean - 794x1741.webp'),
         mo('level_locked', 'UI71-1 to UI71-4, moment 3', f'{A}. Level 5 selected: the lock line in START\'s place (M40); the dark Pyre Nova mark; Crow Sweep',
-           'A', 5, R6 + 'UI71-3_m3_c.webp'),
+           'A', 5, R6 + 'UI71-3_m3_c take 2 - Clean - 794x1741.webp'),
         mo('lord_level_best_bar', 'UI71-3 and UI71-4, moment 4; UI36-1 and UI36-2, moment 4',
            f'{Wd}. Level 10: Longest survived 15:00, Best lord fight 34% left in phase II, +500',
-           'B_weald', 10, R6 + 'UI71-3_m4_c.webp'),
+           'B_weald', 10, R6 + 'UI71-3_m4_c take 2 - Clean - 794x1741.webp'),
         mo('lord_level_no_bar', 'never drawn', f'{B}. Keep Level 10 before any attempt: The lord, no best-lord bar, +400', 'B', 10),
         mo('level_after_abandon', 'never drawn', 'Save A after Abandon: wallet 2,263. Level 4 with the line Longest survived 04:30', 'A_left', 4),
         mo('route_fog', 'UI71-1 to UI71-4, moment 1', f'{A}. The route: Levels 5 to 10 under fog, their lock seals clear above it; dark found-weapon badges on seals 5 and 8',
-           'A', 4, R6 + 'UI71-1_m1.webp'),
+           'A', 4, R6 + 'UI71-1_m1 - Clean - 1672x941.webp'),
         mo('featured_event_others', 'never drawn', f'{Wd}. Level 2: Land rule: Briar Snags. {FX} (which Weald levels this save has cleared, and whether Iron Snares is revealed)',
            'B_weald', 2),
         mo('featured_event_others_new_foes', 'never drawn', f'{B}. Level 1: New foes', 'B', 1, shapes=up),
