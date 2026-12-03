@@ -175,8 +175,10 @@ export interface Rally {
  * `capLater` from it on.
  */
 export interface Pool {
+  /** The name the Troll's cap counts its pools under, whichever of his cards laid them (l.177: "across all Troll moves"). */
+  of: string;
   cls: DamageClass;
-  /** The trail spots lie this far apart along the wake, from its start. */
+  /** The trail spots lie this far apart along the wake, from its start; 0 for the pools of no wake. */
   spot: number;
   r: number;
   tell: number;
@@ -186,6 +188,15 @@ export interface Pool {
   cap: number;
   capLater: number;
   laterFrom: number;
+}
+
+/** The pools a veteran's card spills on its flanks as its strike begins (l.192). */
+export interface Spill {
+  pool: Pool;
+  /** No more than this many of one cast. */
+  most: number;
+  /** The sites, in the order they are attempted, from the body's feet and the bearing to the rider. */
+  sites(feet: Vec, ux: number, uy: number): Vec[];
 }
 
 /**
@@ -245,6 +256,7 @@ export interface Card {
   summon: Summon | null;
   rally: Rally | null;
   pool: Pool | null;
+  spill: Spill | null;
   ridge: Ridge | null;
   /** The plan's name of the veteran trim this card plays (l.24), on a veteran's card; null on a plain elite's and on a card that bears none. */
   trim: string | null;
@@ -375,6 +387,7 @@ interface CardInit {
   summon?: Summon;
   rally?: Rally;
   pool?: Pool;
+  spill?: Spill;
   ridge?: Ridge;
   trim?: string;
 }
@@ -395,7 +408,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
     });
   };
   /** The trim a card bears, on a veteran's card alone. */
@@ -623,6 +636,8 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   // 5. Bile-Belly Troll (l.164).
   {
     const h = 'Acid Stampede, Bile-Belly Troll';
+    // The Troll's pools are counted under the name of the card that words them and their cap (l.174, l.177).
+    const POOLS = h.slice(0, h.indexOf(',')).trim();
     add({
       heading: h, line: 172, form: 'rush', forms: 'rush + pools of the wake',
       waits: [
@@ -633,7 +648,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       // "Troll Bile Pools ... each legal pool locks a fixed 1.00 L diameter ... 0.74 s tell ... live 2.50 s, Graze
       // once per rider overlap ... obeying `LandRule.SiteRest` 1.50 s" (l.177). The class is the card's second.
       pool: {
-        cls: cls(h, 1), spot: eliteNumber(h, 'poolTrailSpot_L'), r: eliteNumber(h, 'poolDiameter_L') / 2,
+        of: POOLS, cls: cls(h, 1), spot: eliteNumber(h, 'poolTrailSpot_L'), r: eliteNumber(h, 'poolDiameter_L') / 2,
         tell: ticks(eliteNumber(h, 'poolTell_s')), live: ticks(eliteNumber(h, 'poolLive_s')), rest: ticks(eliteNumber(h, 'poolSiteRest_s')),
         cap: eliteNumber(h, 'poolCap'), capLater: eliteNumber(h, 'poolCapLater'), laterFrom: eliteNumber(h, 'poolCapLaterFromLevel'),
       },
@@ -641,8 +656,30 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     });
     const b = 'Belly Belch, Bile-Belly Troll';
     const n = (k: string): number => eliteNumber(b, k);
+    // "Level 6 veteran trim adds Flank Bile Spill (LR54): after S1, attempts up to `min(2, TrollBilePoolCap -
+    // live_troll_pools, legal_sites)` elite-only Troll Bile Pools (1.00 L diameter ... 0.74 s tell ... live
+    // 2.50 s, Graze once) on opposite flanks of the 2.00 L ring edge (90 degrees left and right of rider
+    // bearing), obeying `LandRule.SiteRest` 1.50 s, no overlap ... (omitting any pool cleanly if cap or site
+    // checks fail ...)" (l.192). The pool's own numbers are the trim's; the cap is the Troll's, which the
+    // Stampede's card words (l.174) and the trim names without a number.
+    // PICK (l.192 "left and right": no order is named, and one pool alone may be left under the cap): the left
+    // flank is attempted first. To undo: the order of `sites`.
+    const t = trimOf(b);
+    const spill: Spill | null = t ? {
+      pool: {
+        of: POOLS, cls: trimCls(b, t), spot: 0, r: t.n('poolDiameter_L') / 2,
+        tell: ticks(t.n('poolTell_s')), live: ticks(t.n('poolLive_s')), rest: ticks(t.n('poolSiteRest_s')),
+        cap: eliteNumber(h, 'poolCap'), capLater: eliteNumber(h, 'poolCapLater'), laterFrom: eliteNumber(h, 'poolCapLaterFromLevel'),
+      },
+      most: t.n('trimPools'),
+      sites: (feet, ux, uy) => [LEFT, RIGHT].map((side) => {
+        const u = turn(ux, uy, Math.sign(side) * radians(t.n('trimFlank_deg')));
+        return { x: feet.x + u.x * t.n('trimRing_L'), y: feet.y + u.y * t.n('trimRing_L') };
+      }),
+    } : null;
     add({
-      heading: b, line: 183, form: 'disk', forms: 'disk at the feet', waits: ['the disk clipped at walls (l.188)', 'the Level 6 bile wedge (l.192)'],
+      heading: b, line: 183, form: 'disk', forms: t ? 'disk at the feet + pools on the flanks' : 'disk at the feet', ...(t ? { trim: t.name } : {}), ...(spill ? { spill } : {}),
+      waits: ['the disk clipped at walls (l.188)', ...(t ? ['the spilt pool\'s way out at poolEscapeGap_L (l.192)'] : [])],
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         // PICK (l.188 "S1 bursts ... on exact impact frame", "No damage after S1 beat"; the plan names no length

@@ -14,7 +14,7 @@ import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, Sol
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
 import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite, flight, lane } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Whom } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -650,10 +650,10 @@ function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   return host.way(e, lock.ux * act.rush, lock.uy * act.rush) >= 1;
 }
 
-/** The pools of a card in play, pending or live, whoever laid them (l.177: the cap is "across all Troll moves"). */
-function poolsInPlay(state: State, card: Card): number {
+/** The pools of a name in play, pending or live, whoever laid them (l.177: the cap is "across all Troll moves"). */
+function poolsInPlay(state: State, pool: Pool): number {
   let n = 0;
-  for (const h of state.hazards) if (h.own['pool'] === card.name && h.phase !== 'spent') n += 1;
+  for (const h of state.hazards) if (h.own['pool'] === pool.of && h.phase !== 'spent') n += 1;
   return n;
 }
 
@@ -684,24 +684,47 @@ function siteFree(state: State, ctx: Ctx, bag: EliteBag, p: Vec, r: number): boo
  * CONTRACT 3, H3: `again: 'overlap'` is "Graze once per rider overlap"; H6: `tellAt`.
  */
 function seedPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, pool: Pool, lock: Lock): void {
-  const tick = state.clock.tick;
   const stop = { x: e.pos.x, y: e.pos.y };
   const len = Math.max(0, (stop.x - lock.ox) * lock.ux + (stop.y - lock.oy) * lock.uy);
   const spots: Vec[] = [];
   for (let d = pool.spot; d < len; d += pool.spot) spots.push({ x: stop.x - lock.ux * (len - d), y: stop.y - lock.uy * (len - d) });
   const later = state.meta.level.level >= pool.laterFrom;
-  const order = later ? [...spots, stop] : [stop, ...spots];
-  const cap = later ? pool.capLater : pool.cap;
+  layPools(state, ctx, e, host, bag, card, pool, later ? [...spots, stop] : [stop, ...spots], NO_MOST);
+}
+
+/** No count of its own on the pools of one cast: the cap alone bounds them. */
+const NO_MOST = -1;
+
+/**
+ * The Flank Bile Spill of a veteran's Belly Belch (l.192): "after S1, attempts up to `min(2, TrollBilePoolCap
+ * - live_troll_pools, legal_sites)` elite-only Troll Bile Pools ... on opposite flanks of the 2.00 L ring edge
+ * (90 degrees left and right of rider bearing)".
+ * PICK (l.192 "after S1", and the Belch's S1 is its strike's first step, ./cards.ts; "of rider bearing" names
+ * no tick, and the Belch's ring is round his feet with no locked line): the pools are attempted on the
+ * strike's first tick, on the flanks of the bearing to the rider as he stands on that tick; a rider on the
+ * Troll's own centre is read on the bearing locked at the tell. To undo: `u` below.
+ */
+function spillPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, spill: Spill, lock: Lock): void {
+  const u = bearing(e.pos, state.rider.pos, { x: lock.ux, y: lock.uy });
+  layPools(state, ctx, e, host, bag, card, spill.pool, spill.sites({ x: e.pos.x, y: e.pos.y }, u.x, u.y), spill.most);
+}
+
+/** Lay a pool at each of the sites in their order that the cap, the cast's own count and the site's checks let. */
+function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, pool: Pool, order: Vec[], most: number): void {
+  const tick = state.clock.tick;
+  const cap = state.meta.level.level >= pool.laterFrom ? pool.capLater : pool.cap;
   bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
+  let laid = 0;
   for (const p of order) {
-    if (poolsInPlay(state, card) >= cap) return;
+    if (poolsInPlay(state, pool) >= cap || laid === most) return;
     if (!siteFree(state, ctx, bag, p, pool.r)) continue;
+    laid += 1;
     const liveAt = tick + pool.tell;
     const endAt = liveAt + pool.live;
     addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
       liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
-      own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: card.name, stays: true },
+      own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: pool.of, stays: true },
     });
     bag.sites.push({ x: p.x, y: p.y, r: pool.r, until: endAt + pool.rest });
   }
@@ -1051,6 +1074,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       k.st = 'strike';
       k.until = bag.until;
       strikeBegins(state, ctx, e, host, bag, card);
+      if (card.spill && bag.lock) spillPools(state, ctx, e, host, bag, card, card.spill, bag.lock);
       // An act none of whose marks hurts strikes with no hazard (a call's births, a rally's links).
       if (!act.marks.some((m) => m.cls !== null)) bare(ctx, e, card.name, 'strike');
     }

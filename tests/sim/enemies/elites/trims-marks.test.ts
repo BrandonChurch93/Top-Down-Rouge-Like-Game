@@ -6,11 +6,12 @@
 // Every place and time below is made of the card's and the trim's own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
 import { eliteTrimClass, eliteTrimNumber, eliteTrimOfCard } from '../../../../src/data/index';
+import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
-import { cardsOfElite, eliteNumber } from '../../../../src/sim/enemies/elites/index';
+import { cardsOfElite, eliteClass, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
-import { half, makeEliteBed, polar, runOut, start } from './bed';
+import { half, makeEliteBed, NEVER, polar, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
 
 type N = (key: string) => number;
@@ -617,5 +618,127 @@ describe('Cinder Burst: the veteran trim of Tri-Orb Barrage, Brimstone Warlock (
     expect(rings(seen).length).toBe(0);
     // Inside where the ring would lie and off the orb's line: nothing hurts there.
     expect(over(1).length).toBe(0);
+  });
+});
+
+// "Level 6 veteran trim adds Flank Bile Spill (LR54): after S1, attempts up to `min(2, TrollBilePoolCap -
+// live_troll_pools, legal_sites)` elite-only Troll Bile Pools (1.00 L diameter double-rimmed crimson acid-crest
+// Landing ring ..., 0.74 s tell, 3 Wind-up / 1 active / 3 fade effect keys, live 2.50 s, Graze once) on
+// opposite flanks of the 2.00 L ring edge (90 degrees left and right of rider bearing), obeying
+// `LandRule.SiteRest` 1.50 s, no overlap and `EscapeGap` 2.1 L (omitting any pool cleanly if cap or site checks
+// fail ...)" (l.192).
+describe('Flank Bile Spill: the veteran trim of Belly Belch, Bile-Belly Troll (ENEMIES-elites.md l.192)', () => {
+  const h = 'Belly Belch, Bile-Belly Troll';
+  const stampede = 'Acid Stampede, Bile-Belly Troll';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const cap: N = (key) => eliteNumber(stampede, key);
+  // He stands off the Troll along the ground's y: the flanks of that bearing lie along its x.
+  const rider: Vec = { x: 0, y: half(n('near_L')) };
+  const flanks = (): Vec[] => [{ x: t('trimRing_L'), y: 0 }, { x: -t('trimRing_L'), y: 0 }];
+  const places = (): Vec[] => [...flanks(), { x: t('trimRing_L') + t('poolDiameter_L') + t('poolDiameter_L'), y: 0 }];
+  const pools = (seen: Seen): Mark[] => seen.laid.filter((l) => l.form === 'pool');
+  const centres = (w: Watch, of: Mark[]): Vec[] => of.map((l) => { const c = w.shape(l); if (c.kind !== 'circle') throw new Error('a pool is a circle'); return { x: c.x, y: c.y }; });
+  const near = (got: Vec[], want: Vec[]): void => {
+    expect(got.length).toBe(want.length);
+    got.forEach((p, i) => { expect(p.x).toBeCloseTo(want[i]!.x); expect(p.y).toBeCloseTo(want[i]!.y); });
+  };
+  /** A Troll's pool that lies elsewhere, as his Stampede leaves one: of his cap's name, far from the flanks. */
+  const elsewhere = (bed: EliteBed): void => {
+    addHazard(bed.state, {
+      ownerId: NEVER, owner: 'enemies', attack: stampede.slice(0, stampede.indexOf(',')), class: eliteClass(stampede, 1)!, phase: 'live',
+      shape: { kind: 'circle', x: NEVER, y: NEVER, r: half(t('poolDiameter_L')) }, liveAt: 0, endAt: NEVER, once: false, own: { stays: true, pool: stampede.slice(0, stampede.indexOf(',')) },
+    });
+  };
+
+  /** Play the Belch once on a bed: where its pools were laid, in their order. */
+  const spots = (bed: EliteBed): Vec[] => {
+    const at = new Map<number, Vec>();
+    bed.rider(rider.x, rider.y);
+    runOut(bed, start(bed, h), () => {
+      for (const hz of bed.hazards()) {
+        const c = hz.shape;
+        if (hz.own['form'] === 'pool' && c.kind === 'circle' && !at.has(hz.id)) at.set(hz.id, { x: c.x, y: c.y });
+      }
+    });
+    return [...at.values()];
+  };
+
+  it('it reads: the card spills pools of the trim\'s own size, times and class, no more than the trim\'s count, under the Troll\'s own cap', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(plain.spill).toBeNull();
+    const spill = card.spill!;
+    expect(spill).not.toBeNull();
+    expect(spill.most).toBe(t('trimPools'));
+    expect(spill.pool.cls).toBe(eliteTrimClass(eliteOf(h)));
+    expect(spill.pool.r).toBe(half(t('poolDiameter_L')));
+    expect(spill.pool.tell).toBe(ticks(t('poolTell_s')));
+    expect(spill.pool.live).toBe(ticks(t('poolLive_s')));
+    expect(spill.pool.rest).toBe(ticks(t('poolSiteRest_s')));
+    expect([spill.pool.cap, spill.pool.capLater, spill.pool.laterFrom]).toEqual([cap('poolCap'), cap('poolCapLater'), cap('poolCapLaterFromLevel')]);
+    expect(card.acts.map((a) => a.marks.length)).toEqual(plain.acts.map((a) => a.marks.length));
+  });
+
+  it('a veteran\'s belch spills a pool on each flank of the rider\'s bearing, on the ring\'s edge, as the strike begins: warned, then live, and safe beside', () => {
+    const w = watch(h, true, rider, places());
+    const ticks = (s: number): number => w.bed.ctx.ticks(s);
+    const disk = w.seen.laid.find((l) => l.form === 'disk')!;
+    const spilt = pools(w.seen);
+    expect(spilt.length).toBe(Math.min(t('trimPools'), cap('poolCapLater')));
+    near(centres(w, spilt), flanks().slice(0, spilt.length));
+    for (const pool of spilt) {
+      const c = w.shape(pool);
+      if (c.kind !== 'circle') throw new Error('a pool is a circle');
+      expect(c.r).toBe(half(t('poolDiameter_L')));
+      expect(pool.cls).toBe(eliteTrimClass(eliteOf(h)));
+      expect(pool.harm).toBe(true);
+      expect(pool.at, 'on the strike\'s first tick').toBe(disk.liveAt);
+      expect(pool.liveAt - pool.at).toBe(ticks(t('poolTell_s')));
+      expect(pool.endAt - pool.liveAt).toBe(ticks(t('poolLive_s')));
+    }
+    spilt.forEach((pool, i) => expect(w.over(i)).toContain(pool));
+    expect(w.over(places().length - 1).length).toBe(0);
+    // One place, held while the pools are warned and given back when they lie (l.174).
+    expect(w.bed.places.took.length).toBe(1);
+    expect(w.bed.places.gave.length).toBe(1);
+    expect(w.bed.places.gave[0]!).toBe(spilt[0]!.liveAt);
+    // His strike and recovery are the card's.
+    expect(w.seen.end - (disk.liveAt + ticks(n('strike_s')))).toBe(ticks(n('recovery_s')));
+  });
+
+  it('the flanks are those of the bearing to the rider as the strike begins, not as the tell began', () => {
+    // He rides a quarter turn round the Troll while the ring is warned.
+    const moved: Vec = { x: rider.y, y: 0 };
+    const w = watch(h, true, rider, [], (bed) => { if (bed.bag().st === 'tell') bed.rider(moved.x, moved.y); });
+    near(centres(w, pools(w.seen)), [{ x: 0, y: -t('trimRing_L') }, { x: 0, y: t('trimRing_L') }].slice(0, pools(w.seen).length));
+    expect(pools(w.seen).length).toBeGreaterThan(0);
+  });
+
+  it('a Troll\'s pool that lies elsewhere counts under the one cap: the spill is one fewer, the left flank first', () => {
+    const bed = makeEliteBed(eliteOf(h), false, true);
+    elsewhere(bed);
+    const spilt = spots(bed);
+    expect(spilt.length).toBe(Math.min(t('trimPools'), cap('poolCapLater') - 1));
+    near(spilt, flanks().slice(0, spilt.length));
+  });
+
+  it('a flank that is not free holds none, and the other flank holds its pool', () => {
+    const bed = makeEliteBed(eliteOf(h), false, true);
+    const field = bed.ctx.modules.field as { freePlace?: (s: unknown, c: unknown, p: Vec, r: number) => Vec };
+    const was = field.freePlace;
+    const [left, right] = flanks() as [Vec, Vec];
+    field.freePlace = (_s, _c, p) => (Math.hypot(p.x - left.x, p.y - left.y) < half(t('poolDiameter_L')) ? { x: p.x, y: p.y + t('poolDiameter_L') } : p);
+    try {
+      near(spots(bed), [right]);
+    } finally {
+      if (was) field.freePlace = was;
+      else delete field.freePlace;
+    }
+  });
+
+  it('below the level the data names, the ring alone', () => {
+    const w = watch(h, false, rider, places());
+    expect(pools(w.seen).length).toBe(0);
+    expect(w.seen.laid.filter((l) => l.harm).map((l) => l.form)).toEqual(['disk']);
   });
 });
