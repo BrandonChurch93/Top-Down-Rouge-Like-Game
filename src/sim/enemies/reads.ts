@@ -61,7 +61,7 @@ export function standIns(table: Record<string, Record<string, StandIn>>): void {
   for (const [heading, rows] of Object.entries(table)) STAND[heading] = { ...(STAND[heading] ?? {}), ...rows };
 }
 
-export { at, like, words, LOW };
+export { at, like, words, LOW, COUNT_WORDS };
 export type { StandIn };
 
 interface Named { numbers: Record<string, number | undefined>; strikeClass?: string | null }
@@ -124,6 +124,13 @@ export function tierNum(state: State, ctx: Ctx, heading: string, name: string): 
 }
 
 const CLASS_WORDS: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+
+/**
+ * The class word of a mark that harms nothing (a birth circle, a rally's outline): the contract's Hazard
+ * holds a class for every hazard, so a neutral mark carries the least, with raw 0 and own.effect 'none',
+ * until CONTRACT 3's Hazard.mark says it.
+ */
+export const NEUTRAL_CLASS: DamageClass = CLASS_WORDS[0]!;
 
 /**
  * The damage classes a card's Strike names, in the order of its words (a stand-in until the data names each:
