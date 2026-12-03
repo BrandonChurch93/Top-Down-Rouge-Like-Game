@@ -274,11 +274,8 @@ function standingGuards(state: State, fight: BossFight): { id: number }[] {
  * The post a guard carries on its own body for the enemies' module (THE GUARDS' SEAM above): the place it
  * walks to and stands on, the outward step of its side (one of the four compass steps, each part a whole
  * nought or one, to or fro, and never a nought with a sign), and whether the post is clear of the knight.
- * STAND-IN: the word is the contract's to name on Enemy (asked Dec 3, 2026, 12:09 PM MT; with the contract's builder since);
- * until its cut is on main it is read and written through this type, with the same keys.
+ * The word is the contract's: Enemy.post, an EnemyPost (R73; src/sim/contract/types.ts, post.ts).
  */
-export type GuardPost = { x: number; y: number; face: Vec; clear: boolean };
-type Posted = { id: number; post?: GuardPost };
 
 /**
  * The guards' seam, written: each body whose id a post names carries that post (a post names living guards
@@ -286,7 +283,7 @@ type Posted = { id: number; post?: GuardPost };
  * Only this file writes the word, and one boss fights at a time, so a post on a body is this square's.
  */
 function laySeam(state: State, posts: readonly Post[]): void {
-  for (const e of state.enemies as Posted[]) {
+  for (const e of state.enemies) {
     const post = posts.find((p) => p.guard === e.id);
     if (post === undefined) {
       if (e.post !== undefined) delete e.post;

@@ -11,12 +11,11 @@
 // one, the test of its own value runs; on one that does not, the fixture stands another number of the data
 // in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
-import { addHazard, buildData, shapeBox, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { BossRing, Bounds, Enemy, Hazard, Shape, Solid, SolidShape } from '../../../src/sim/contract/index';
+import { addHazard, buildData, postStrays, shapeBox, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import type { BossRing, Bounds, Enemy, EnemyPost, Hazard, Shape, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn, standardFits, standardPlace, standardStep } from '../../../src/sim/boss/warlord-la8';
-import type { GuardPost } from '../../../src/sim/boss/warlord-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
@@ -1449,12 +1448,12 @@ describe('addendum 014, rule 8: the square is laid about the standard\'s place, 
 // ---------------------------------------------------------------------------------------------------------
 
 /** The post a body carries, or none. */
-const postOf = (e: Enemy): GuardPost | undefined => (e as Enemy & { post?: GuardPost }).post;
+const postOf = (e: Enemy): EnemyPost | undefined => e.post;
 /** The posts every body of the field carries, by the body's id. */
-const carried = (f: F): Map<number, GuardPost> => new Map(f.state.enemies.filter((e) => postOf(e) !== undefined).map((e) => [e.id, postOf(e)!]));
+const carried = (f: F): Map<number, EnemyPost> => new Map(f.state.enemies.filter((e) => postOf(e) !== undefined).map((e) => [e.id, postOf(e)!]));
 /** What the square's own list says each living guard should carry: the list is proved by the tests above. */
-function owedPosts(f: F): Map<number, GuardPost> {
-  const owed = new Map<number, GuardPost>();
+function owedPosts(f: F): Map<number, EnemyPost> {
+  const owed = new Map<number, EnemyPost>();
   for (const p of sq(f).posts) {
     if (p.guard < 0) continue;
     const out = OUT.find((o) => Math.abs((p.x - sq(f).place!.x) * o.x + (p.y - sq(f).place!.y) * o.y - half(f)) < NEAR)!;
@@ -1467,7 +1466,7 @@ function oneMore(f: F): Enemy {
   const like = guards(f)[0]!;
   const more = structuredClone(like);
   more.id = Math.max(...f.state.enemies.map((e) => e.id)) + 1;
-  delete (more as Enemy & { post?: GuardPost }).post;
+  delete more.post;
   f.state.enemies.push(more);
   own(f).guards.push({ id: more.id, kind: own(f).guards[0]!.kind });
   return more;
@@ -1487,6 +1486,8 @@ describe('addendum 014, rule 10: the guards\' seam, the post each guard carries'
     expect(carried(f)).toEqual(owedPosts(f));
     for (const g of guards(f)) {
       const post = postOf(g)!;
+      // Whole by the contract's own reading of a post (R73): its place, its face one of the four, its clear.
+      expect(postStrays(post)).toEqual([]);
       // On the square's outline about the standard's place, facing straight out of its side.
       expect((post.x - sq(f).place!.x) * post.face.x + (post.y - sq(f).place!.y) * post.face.y).toBeCloseTo(half(f), 9);
       expect(far(post, sq(f).place!)).toBeCloseTo(Math.hypot(half(f), n(f, 'hierarch.post_offset_L')), 9);
@@ -1526,7 +1527,7 @@ describe('addendum 014, rule 10: the guards\' seam, the post each guard carries'
     tick(f);
     expect(postOf(first)!.clear).toBe(true);
     expect(carried(f)).toEqual(owedPosts(f));
-    delete (first as Enemy & { post?: GuardPost }).post;
+    delete first.post;
     postOf(guards(f)[1]!)!.x += clearL;
     tick(f);
     expect(carried(f)).toEqual(owedPosts(f));
@@ -1585,7 +1586,7 @@ describe('addendum 014, rule 10: the guards\' seam, the post each guard carries'
     while (guards(f).length < sq(f).posts.length + 1) oneMore(f);
     const stranger = structuredClone(guards(f)[0]!);
     stranger.id = Math.max(...f.state.enemies.map((e) => e.id)) + 1;
-    (stranger as Enemy & { post?: GuardPost }).post = { x: 0, y: 0, face: { x: 1, y: 0 }, clear: true };
+    (stranger as Enemy & { post?: EnemyPost }).post = { x: 0, y: 0, face: { x: 1, y: 0 }, clear: true };
     f.state.enemies.push(stranger);
     tick(f);
     const posted = guards(f).filter((g) => postOf(g) !== undefined);
@@ -1599,7 +1600,7 @@ describe('addendum 014, rule 10: the guards\' seam, the post each guard carries'
   it('this file moves no guard and writes no other word of one: a tick and a call of the signature\'s own leave every body as it was but for its post', () => {
     const f = formed(hierarch(), W);
     const bare = () => f.state.enemies.map((e) => {
-      const copy = structuredClone(e) as Enemy & { post?: GuardPost };
+      const copy = structuredClone(e) as Enemy & { post?: EnemyPost };
       delete copy.post;
       return copy;
     });
