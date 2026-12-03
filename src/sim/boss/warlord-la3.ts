@@ -35,12 +35,13 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
+// The clapper's size as a target (the card gives none, l.140 to l.142): the manager's addendum 012, rule 2
+// (kit/addenda/012-sizes-and-lengths.md): "Its target circle is `bellcaptain.clapper.radius_L` about the
+// clapper's place on its stand. A weapon's hit on that circle counts only on a tick on which the rider's
+// place is inside the approach circle of line 141 and the open sign shows." Built as his ruling, read by
+// its name (`clapper`, `rung`).
+//
 // WAITS:
-// - The clapper's size as a target: the card gives none (l.140 to l.142; asked of the lead for the manager).
-//   Until it is named its body is handed in (`given.clapperL`).
-//   PICK (l.141 "the empty stand's clapper is neutral and targetable", l.143 "A hit cannot count ... without
-//   the neutral open sign": a toll whose clapper has no body would show a thing to strike that nothing can
-//   strike): with no size handed in the signature is off whole: no toll, no clapper, no hit counts.
 // - The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
 //   l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag;
 //   nothing is written on a guard yet (the role's own WAITS, warlord.ts: CONTRACT 3 and after).
@@ -74,12 +75,6 @@ export function clapperOwn(fight: BossFight): ClapperOwn {
   return signOwn<ClapperOwn>(fight, EMPTY_BANK_CLAPPER_KEY);
 }
 
-/** What the plan does not name yet, handed in until it does (see WAITS). */
-export type ClapperGiven = {
-  /** The clapper's radius as a target, in L. */
-  clapperL?: number;
-};
-
 /**
  * The two stands' places, each `bellcaptain.bank.inset_L` inside the ring wall (l.140).
  * PICK (l.140 "opposite sides of the ring" names no sides): the two ends of the ring's level line, the first
@@ -94,9 +89,8 @@ export function bankPlaces(ctx: Ctx, fight: BossFight): [Vec, Vec] {
   ];
 }
 
-/** Empty-Bank Clapper, for the Warlord's role: `warlord(frame, [emptyBankClapper(given)])`. */
-export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSeams> {
-  const size = given.clapperL ?? null;
+/** Empty-Bank Clapper, for the Warlord's role: `warlord(frame, [emptyBankClapper()])`. */
+export function emptyBankClapper(): Signature<WarlordSeams> {
   return {
     land: 3,
     role: 'Warlord',
@@ -127,7 +121,7 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
        * the approach circle before the window ends.
        */
       beat(state, ctx, fight, body, joint) {
-        if (size === null || joint.next !== 'rest') return null;
+        if (joint.next !== 'rest') return null;
         const own = clapperOwn(fight);
         const bag = warlordOwn(fight);
         if (joint.last === 'roar') {
@@ -185,23 +179,29 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
         return null;
       },
 
-      /** The clapper as a target (l.141 "targetable for ..."): at the empty bank, while its window is open. */
+      /**
+       * The clapper as a target (l.141 "targetable for ..."): at the empty bank, while its window is open.
+       * Its size is addendum 012's, rule 2: `bellcaptain.clapper.radius_L` about the clapper's place on its
+       * stand.
+       */
       clapper(state, ctx, fight) {
-        if (size === null) return null;
         const own = clapperOwn(fight);
         const banks = bankPlaces(ctx, fight);
-        return { at: banks[banks.length - 1]!, radiusL: size, takes: !own.rung && state.clock.tick < own.window };
+        const radiusL = ctx.data.number('bellcaptain.clapper.radius_L');
+        return { at: banks[banks.length - 1]!, radiusL, takes: !own.rung && state.clock.tick < own.window };
       },
 
       /**
        * Can do (l.142) "hit its clapper from inside its circle with any weapon"; Never (l.143) "A hit cannot
        * count remotely or without the neutral open sign": it counts once, in the window, with the rider
-       * inside the approach circle.
-       * PICK (l.142 "from inside its circle" names no part of the rider): his middle, the circle's line inside.
+       * inside the approach circle. Addendum 012, rule 2: "only on a tick on which the rider's place is inside
+       * the approach circle of line 141 and the open sign shows": his place is his middle, and the open sign
+       * shows while the window is open.
+       * PICK (rule 2 "inside the approach circle" does not say whose the circle's own line is): the line is inside.
        */
       rung(state, ctx, fight) {
         const own = clapperOwn(fight);
-        if (size === null || own.rung || state.clock.tick >= own.window) return false;
+        if (own.rung || state.clock.tick >= own.window) return false;
         const banks = bankPlaces(ctx, fight);
         const empty = banks[banks.length - 1]!;
         const away = hypot(state.rider.pos.x - empty.x, state.rider.pos.y - empty.y);
