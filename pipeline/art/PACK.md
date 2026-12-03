@@ -22,6 +22,8 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
 | `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/`: on the sheets' own page and in the real level (`--seed`, `--at` seconds) |
 | `node pipeline/art/measure.mjs` | the measure of the texture format, below |
+| `node src/world/sheets/dev/painted.mjs --what "<piece>"` | the pair of a painted piece: one tick of the real level at the wide window, with the stand-ins and with the packs of `public/assets/` entered, and the place where they differ at 400 percent |
+| `node src/world/sheets/dev/mip.mjs` | the measure of mipmaps on a moving body, below |
 
 The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTURE.md l.129 and l.142 give `pack` to the reviewers' pack). The file stays `pipeline/art/pack.mjs`.
 
@@ -183,6 +185,21 @@ RULING (mine, the order of Q1 gives it to the measure):
 
 UNKNOWN: the load time on a phone and on a graphics card (measured here in software only). UNKNOWN: the bytes of a whole land (no painted sheet exists yet).
 
+## The measure of mipmaps
+
+`node src/world/sheets/dev/mip.mjs` (facts in `proof/mipmaps.json`). MEASURED on the real level at the wide window, seed 20261202, tick 1800, the Boar Raider's packs entered once without and once with mipmaps (PixiJS 8.23.0, Chromium on software drawing; the sheet of 512x500 stood with 1 level and with 10). 16 pictures of the one tick, the draw's alpha stepping from 0 toward 1, so that the bodies move by parts of a pixel. `edge` is the summed step of brightness between neighbours in the bodies' box (higher is crisper); `flicker` is how much that sum swings over the 16 pictures, its standard deviation over its mean.
+
+| Zoom of the rules' camera | Pixels of the sheet a screen pixel | Mipmaps | Edge | Flicker |
+| --- | --- | --- | --- | --- |
+| 1 | 1.23 | off | 1,275,226 | 0.262% |
+| 1 | 1.23 | on | 1,038,643 | 0.208% |
+| 1.25 (`boss_camera_max_zoom_out`) | 1.54 | off | 988,986 | 0.278% |
+| 1.25 | 1.54 | on | 655,406 | 0.248% |
+
+RULING: mipmaps stay off. With them the bodies lose 19% of their edges at zoom 1 and 34% at the widest zoom, and the flicker they take away is 0.05 and 0.03 of a percent, on a swing that is already under 0.3%. My look at the sheet `proof/Dusk Knight - mipmaps off and on at 400 percent, zoom 1 above and the widest zoom below - 1928x1088.jpg` (off left, on right): off, the dark rim, the tusks and the shield's ring read; on, the body goes soft at zoom 1 and muddy at the widest zoom, the face is lost. No shimmer shows in either. The loader keeps `mipmaps` as an option of `enter` for this measure alone.
+
+STILL UNKNOWN: the load time on a phone and on a graphics card. No machine here can answer it: the cloud machines draw in software (kit/shared/PERPLEXITY-FACTS.md, as `tools/browser.mjs` says), so the times of the format's measure are software times.
+
 ## PICKS
 
 | Pick | Rests on |
@@ -193,7 +210,7 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 | The pack scales down to the sharpest judged window (98.53 px a L) and never up | the four windows of config/showcase.json; the camera only zooms out (`boss_camera_max_zoom_out`, src/data/settings.json) |
 | 4 px of border around a frame, filled with the frame's own edge | research/motion-test/tools/pack_atlas.py l.25, l.76 |
 | Alpha cleaned 12..236 by default | slice.py l.22; MEASURED on my one test take: 241 pixels at 255 of 224,683 not clear |
-| No mipmaps, linear filtering | a frame is never shown under 0.65 of its pixels (80 / 98.53 / 1.25, the wide window at the boss's zoom); mipmaps add a third to picture memory (game-plan/STORES.md l.175). UNKNOWN: shimmer of a moving body at 0.65, not measured; one word in `src/world/sheets/load.ts` turns them on. |
+| No mipmaps, linear filtering | MEASURED, The measure of mipmaps above: with mipmaps a body loses 19% to 34% of its edges and gains nothing that shows; mipmaps also add a third to picture memory (game-plan/STORES.md l.175). |
 | Frames are trimmed, with no `Texture.trim`; the anchor may lie outside 0..1 | the scene builder's ruling 1 on SEAM SHAPE dca88c53 |
 | A pack's painters stand in the register only while its textures stand | the scene builder's rulings 6 and 8 |
 | `npm run art` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
