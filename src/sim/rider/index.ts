@@ -163,6 +163,16 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    STATED: a death ends the run in its own tick, after step 5 of that tick, and no tick runs after the
  *    end: the view of a run that ended by death stands where that step 5 left it.
  *  - A window that changes in a fight (rule 7): the zoom eases from where it stands to the new window's.
+ *  - REDUCE MOTION (the manager's point 7 of Dec 2, 2026, 9:39 PM MT; the option the rules hold, read by
+ *    optionOn): no ease. The zoom steps to the fight's zoom at the first tick of the ring's warning, and
+ *    steps back at the tick the ease back would end; a window that changes in a fight steps to its zoom at
+ *    once. So the view is the rules' rectangle on every tick, with no cut of the drawing's: the clearing
+ *    of LR33 and the spawn band read what he sees. A run with motion reads none of this and moves by no bit.
+ *    PICK (the ruling names the zoom): the ring's weights on the centre step with the zoom, out and back,
+ *    since a zoom stepped under a centre still easing would leave the ring cut by the HUD-clear rectangle
+ *    through the ease; and a ring that slid at its lock is stood on at once, with no slide after it.
+ *    PICK (not ruled): an option turned on in the middle of an ease back holds what stands to the ease's
+ *    end; turned off in the middle of that hold, the ease is joined where it would stand, by one step.
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
  * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
@@ -215,19 +225,23 @@ function camera(state: State, ctx: Ctx, rides = true): void {
     cam.easeAt = state.clock.tick - 1;
   }
   const easeTicks = ctx.ticks(ctx.data.number('boss_camera_ease_s'));
+  const still = optionOn(state, ctx.data, 'reduceMotion');
+  // Reduce motion: toward a fight the ease is over at its first tick (the step out).
+  if (still && ring !== null) cam.easeAt = state.clock.tick - easeTicks;
   const t = easeTicks > 0 ? Math.min(1, (state.clock.tick - cam.easeAt) / easeTicks) : 1;
   const share = t * t * (3 - (t + t));
-  // At the end of the ease each is its target to the bit.
-  const zoom = t < 1 ? cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share : cam.zoomTo;
-  const onX = t < 1 ? cam.onXFrom + (cam.onXTo - cam.onXFrom) * share : cam.onXTo;
-  const onY = t < 1 ? cam.onYFrom + (cam.onYTo - cam.onYFrom) * share : cam.onYTo;
+  // At the end of the ease each is its target to the bit. Reduce motion: on the way back what stands is
+  // held to the tick the ease would end, and steps there.
+  const zoom = t >= 1 ? cam.zoomTo : still ? cam.zoom : cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share;
+  const onX = t >= 1 ? cam.onXTo : still ? cam.onX : cam.onXFrom + (cam.onXTo - cam.onXFrom) * share;
+  const onY = t >= 1 ? cam.onYTo : still ? cam.onY : cam.onYFrom + (cam.onYTo - cam.onYFrom) * share;
   const w = base.w * zoom;
   const h = base.h * zoom;
   const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
   const rest = restOffset(ctx, base, w, h);
-  const leadS = !rides || optionOn(state, ctx.data, 'reduceMotion') ? 0 : ctx.data.number('camera_lead_s');
+  const leadS = !rides || still ? 0 : ctx.data.number('camera_lead_s');
   let leadX = r.vel.x * leadS;
   let leadY = r.vel.y * leadS;
   const lead = Math.sqrt(leadX * leadX + leadY * leadY);
@@ -241,7 +255,8 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fx = toX + (cam.fx - toX) * left;
   cam.fy = toY + (cam.fy - toY) * left;
 
-  if (onX === 0 && onY === 0) {
+  if ((onX === 0 && onY === 0) || still) {
+    // Reduce motion: no slide after a ring that slid at its lock; the rectangle stands on it at once.
     cam.slipX = 0;
     cam.slipY = 0;
   } else if (cam.slipX !== 0 || cam.slipY !== 0) {

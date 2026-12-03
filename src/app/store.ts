@@ -19,6 +19,12 @@ export interface Store {
   setReduceMotionWord(word: MotionWord): void;
   quickChests(): boolean;
   setQuickChests(on: boolean): void;
+  /**
+   * Whether the guide arrows to chests and elites show (the setting offscreen_arrows, game-plan/GAME-PLAN-settings.md
+   * l.39); the data's word until the app is told. Danger warnings always show (LR83).
+   */
+  guideArrows(): boolean;
+  setGuideArrows(on: boolean): void;
   /** Runs started since the page loaded: the seed of the next run is drawn from it. */
   runsStarted(): number;
   countRun(): void;
@@ -41,6 +47,7 @@ export function createStore(): Store {
   let runs = 0;
   let motion = motionWord(settingWord('reduce_motion'));
   let quick = settingWord('quick_chests') === ON;
+  let arrows = settingWord('offscreen_arrows') === ON;
   return {
     textSizePct: () => textSize,
     setTextSizePct(pct) {
@@ -54,6 +61,8 @@ export function createStore(): Store {
     setReduceMotionWord(word) { motion = motionWord(word); },
     quickChests: () => quick,
     setQuickChests(on) { quick = on; },
+    guideArrows: () => arrows,
+    setGuideArrows(on) { arrows = on; },
     runsStarted: () => runs,
     countRun() { runs += 1; },
   };

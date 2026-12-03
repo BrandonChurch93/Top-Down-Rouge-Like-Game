@@ -78,6 +78,21 @@ describe('the binder of the boss warning', () => {
     for (const el of live.elements) if (el.name.startsWith('boss edge marker')) expect(el.hidden).toBe(true);
   });
 
+  it('the sample\'s faint arena ring is the field\'s to draw: hidden live in every family, kept on the fixed moment', () => {
+    const state = runState();
+    for (const [fight, moment] of [[0, 'warning_giant'], [fightsOf(state).length - 1, 'warning_boss']] as const) {
+      warn(state, fight);
+      for (const family of FAMILIES) {
+        const file = layout('boss_warning', moment, family);
+        const rings = (elements: typeof file.elements) => elements.filter((el) => el.name.startsWith('faint arena ring'));
+        expect(rings(file.elements).length).toBeGreaterThan(0);
+        const live = bound('boss_warning', file, state, freshRunUi(), true);
+        expect(rings(live.elements).every((el) => el.hidden === true)).toBe(true);
+        expect(rings(bound('boss_warning', file, null, freshRunUi(), false).elements).some((el) => el.hidden === true)).toBe(false);
+      }
+    }
+  });
+
   it('the kinds and names of every fight the data holds: a lord by the land\'s lord, a stronger form as Dread, a Runner, a giant, a boss', () => {
     const state = runState();
     const seen = new Set<string>();
