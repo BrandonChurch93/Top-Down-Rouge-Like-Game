@@ -654,12 +654,8 @@ export interface BoxShape {
 
 /**
  * Contract 3 (H1): every shape, the box among them. A weapon's shape is one (WeaponShape.shape).
- * PICK (work/CONTRACT-3-ASKS.md, H1, "B's rider tests it; F draws it"; the kit's rule 4, "never mend inside
- * a module's folder"): Hazard.shape stays a Shape in this cut and takes the box in the next. A box in
- * Shape today breaks four readers that are not the contract's: src/sim/rider/geometry.ts l.58
- * (shapeTouchesRider), bots/policy.ts l.247 (shapeDistance), the scene's dev ride, ride.ts l.17 (shapeCentre)
- * and tests/sim/boss/helpers.ts l.320 (inside). Each can take an AnyShape now, with no break, since every
- * Shape is one; when the four do, Hazard.shape becomes an AnyShape by one line here. To undo: nothing.
+ * Contract 3B: Hazard.shape is one too, so a hazard may be a box; a reader of a hazard's shape takes an
+ * AnyShape. (Contract 3 held it a Shape until every reader that is not the contract's took the wider type.)
  */
 export type AnyShape = Shape | BoxShape;
 
@@ -744,7 +740,8 @@ export interface Hazard {
   class: DamageClass;
   /** `tell` cannot hurt yet; `live` hurts on a touch; `spent` is taken out at the clean-up. */
   phase: 'tell' | 'live' | 'spent';
-  shape: Shape;
+  /** Contract 3B: any shape, the box among them (AnyShape). */
+  shape: AnyShape;
   /** The tick the tell ends and the strike is live; the tick the hazard ends. */
   liveAt: Tick;
   endAt: Tick;
@@ -847,10 +844,8 @@ export interface Coin {
 /**
  * Contract 3 (S4; GAME-PLAN-systems.md l.118 to l.129; BALANCE-build.md l.116 to l.134): the pickup kinds of
  * the plan.
- * PICK (work/CONTRACT-3-ASKS.md, S4; the kit's rule 4): the list and its type are here and Pickup.kind stays
- * a string in this cut: typed, it breaks the field's placePickup (src/sim/field/index.ts l.233, `kind:
- * string`) and a test of the scene that writes an unknown kind on purpose (tests/scenes/level/model.test.ts
- * l.302). When the two take PickupKind, Pickup.kind becomes one by one line here. To undo: nothing.
+ * Contract 3B: Pickup.kind is a PickupKind. (Contract 3 held it a string until the field's placePickup and
+ * the scene's test of an unknown kind took the type.)
  */
 export const PICKUP_KINDS = ['food', 'horn', 'keg', 'phial'] as const;
 export type PickupKind = (typeof PICKUP_KINDS)[number];
@@ -860,7 +855,7 @@ export interface Pickup {
   id: number;
   pos: Vec;
   /** The pickup's kind word of the plan: one of PICKUP_KINDS. */
-  kind: string;
+  kind: PickupKind;
   amount: number;
 }
 

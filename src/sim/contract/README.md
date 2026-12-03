@@ -380,7 +380,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | R12 | `RiderModule.shoveWay?(state, ctx, body, from?): ShoveWay \| null` | `modules.ts` |
 | W1 | `state.shapes: WeaponShape[]`, written whole by the weapons at the end of step 7; no rule reads it | `types.ts` |
 | W2, W5 | `build.own: JsonObject`; `rider.rearHoof?: Vec` | `types.ts` |
-| H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box in the next cut (pick 7) | `types.ts`, `state.ts` |
+| H1 | `BoxShape { kind: 'box', x, y, hx, hy, w }`, `AnyShape`, `shapeBox(x0, y0, x1, y1, halfWidth)`. `Hazard.shape` takes the box since CONTRACT 3B (pick 7, closed) | `types.ts`, `state.ts` |
 | H2 to H10 | On a hazard, all optional: `group`, `groupUntil`, `again`, `effect`, `share`, `tellAt`, `mark` (`HazardMark`), `card`, `prev`, `gapDir`, `gapL` | `types.ts` |
 | E1, E2 | `SpawnRequest.heading?`, `parent?`; `Enemy.parent?`; the form `child` | `modules.ts`, `types.ts` |
 | E3 to E7, E14, E15 | On a body, all optional: `pose` (`EnemyPose`), `facing`, `rallyUntil`, `takenMult`, `holdAttackUntil`, `shown` (`SHOWN_STATUSES`, the draw order), `act` (`EnemyAct`) | `types.ts` |
@@ -394,7 +394,7 @@ Tests: `tests/sim/contract/contract3.test.ts`. The ids are the asks' own.
 | B4 | `stats.lordKilled?` beside the event `lordKilled` | `types.ts`, `events.ts` |
 | S1 | `Barrier` (a `Solid` of class `barrier`), `state.field.barriers?`, `FieldModule.raise?(state, ctx, ask: BarrierAsk): number`, `lower?(state, ctx, id): boolean`; `solidsOf(state)` gives the solids and then the barriers; `RIDER_PASSING` | `types.ts`, `modules.ts`, `state.ts` |
 | S2, S3 | `SolidClass` gains `wall`, `pillar`, `gate`, `barrier`; `Solid.passableBy?`; `state.field.bounds?` (`Bounds`) | `types.ts` |
-| S4 | `PICKUP_KINDS`, `PickupKind`. `Pickup.kind` takes the type in the next cut (pick 8) | `types.ts` |
+| S4 | `PICKUP_KINDS`, `PickupKind`. `Pickup.kind` is the type since CONTRACT 3B (pick 8, closed) | `types.ts` |
 | C1 | `CardsModule.atClear?(state, ctx)`; the stub field's `beginClear` calls it | `modules.ts`, `stubs.ts` |
 | P1, P2 | `Game.setDiagnostic?(name)`; `Game.startRun(start, seed, capRow, buildCommit?)` | `src/contracts/game.ts` |
 
@@ -413,7 +413,7 @@ The field stamps `clearedAt` on the entries of `state.field.solids` each time it
 
 ### The events
 
-The names of the new events stand in `CONTRACT_3_EVENTS`; `EVENT_TYPES` stays the events of before the cut until the sound's count takes them (pick 14). None is sent until its owner sends it.
+The names of the new events stand in `CONTRACT_3_EVENTS`, and since CONTRACT 3B in `EVENT_TYPES` too, which is every event name once (pick 14, closed). None is sent until its owner sends it.
 
 | Ask | Event | Sent by |
 |---|---|---|
@@ -428,7 +428,7 @@ The names of the new events stand in `CONTRACT_3_EVENTS`; `EVENT_TYPES` stays th
 | R7 | `propBroken { pos }`, `itemDropped { kind, pos }`, `freezeEnded` | field |
 | G1 | `landRuleMet { land }` | director |
 | R3 | `revived.source?` | rider |
-| H13 | `enemyHit.source?: 'enemy'` on the event and `EnemyHit.source?` on the call; `weapon` takes a null in the next cut (pick 10) | enemies |
+| H13 | `enemyHit.source?: 'enemy'` on the event and `EnemyHit.source?` on the call; `weapon` takes a null since CONTRACT 3B (pick 10, closed) | enemies |
 | V5, B7, E13 | `pickupCollected.size?`, `eliteArrived.veteran?`, `bossWarning.dread?` and `role?`, `ringLocked.role?`, `eliteWithdrawn.pos?` | field, director, boss |
 
 ### Words, and what was not cut
@@ -467,38 +467,34 @@ Not cut, by the asks' own state: H11, E6, E10, B9, C2 and B6 (d) need no cut; E8
 4. One name, `lordPhase { fight, card, phase }` (`events.ts`).
 5. The escape clock is a count of ticks left, `BossFight.escapeLeft`, and no tick (`types.ts`).
 6. A child's credited kill is a `kill` in the tallies; it pays nothing, by its form (`state.ts`, `killKind`).
-7. `Hazard.shape` stays a `Shape` in this cut: a box in it breaks four readers outside the contract (`src/sim/rider/geometry.ts` l.58, `bots/policy.ts` l.247, `src/scenes/level/dev/ride.ts` l.17, `tests/sim/boss/helpers.ts` l.320). Each can take an `AnyShape` now; when the four do, one line here widens the hazard (`types.ts`, `AnyShape`).
-8. `Pickup.kind` stays a string in this cut: typed, it breaks `src/sim/field/index.ts` l.233 and `tests/scenes/level/model.test.ts` l.302 (`types.ts`, `PICKUP_KINDS`).
+7. `Hazard.shape` stays a `Shape` in this cut: a box in it breaks four readers outside the contract (`src/sim/rider/geometry.ts` l.58, `bots/policy.ts` l.247, `src/scenes/level/dev/ride.ts` l.17, `tests/sim/boss/helpers.ts` l.320). Each can take an `AnyShape` now; when the four do, one line here widens the hazard (`types.ts`, `AnyShape`). CLOSED by CONTRACT 3B: `Hazard.shape` is an `AnyShape`.
+8. `Pickup.kind` stays a string in this cut: typed, it breaks `src/sim/field/index.ts` l.233 and `tests/scenes/level/model.test.ts` l.302 (`types.ts`, `PICKUP_KINDS`). CLOSED by CONTRACT 3B: `Pickup.kind` is a `PickupKind`.
 9. The barriers stand in `state.field.barriers`, the field's own, and not in a list of the state's own; a barrier's id is the field's (`types.ts`, `Barrier`).
-10. `weapon` stays a `DataId` in this cut, in the call `EnemyHit` and in the event `enemyHit`, with `source?: 'enemy'` beside it in both: a null in the call breaks `tests/sim/weapons/burn.test.ts` l.47 and `tests/sim/weapons/mutation.test.ts` l.98, a null in the event breaks `src/sound/signals.ts` l.100. Until the three take a null, the sender of such a hit writes the dealing body's own data id (`modules.ts`, `events.ts`).
+10. `weapon` stays a `DataId` in this cut, in the call `EnemyHit` and in the event `enemyHit`, with `source?: 'enemy'` beside it in both: a null in the call breaks `tests/sim/weapons/burn.test.ts` l.47 and `tests/sim/weapons/mutation.test.ts` l.98, a null in the event breaks `src/sound/signals.ts` l.100. Until the three take a null, the sender of such a hit writes the dealing body's own data id (`modules.ts`, `events.ts`). CLOSED by CONTRACT 3B: `weapon` is `DataId | null` in both; a sender that still writes the body's id stays right.
 11. `revived.source` and `eliteWithdrawn.pos` are optional until their owners send them (`events.ts`).
 12. `ringChanged` is sent on the tick `ring.r` stands on `ring.next.r` (`events.ts`).
 13. The hash, rule 9: a field of the cut at rest is not hashed (`hash.ts`).
-14. The new events' names stand in `CONTRACT_3_EVENTS` and not in `EVENT_TYPES`: the sound's count holds one made event for each name of `EVENT_TYPES` (`tests/sound/count.test.ts` l.80), and a longer list breaks it. When the sound makes one of each, the names move into `EVENT_TYPES` (`events.ts`).
-15. The bed takes a name of either list, `EVENT_TYPES` or `CONTRACT_3_EVENTS`, as a kind of the contract; the names do not move for it (`tests/sim/integration/bed.ts`, `KINDS`; the lead's order of Dec 3, 2026, 5:07 AM MT, on C's finding). `tests/sim/integration/contract3-events.test.ts` puts one event of every new name through the bed's check. An owner who sends a new event before 3B keys his sending on `CONTRACT_3_EVENTS`; a switch that reads `EVENT_TYPES` turns with 3B.
+14. The new events' names stand in `CONTRACT_3_EVENTS` and not in `EVENT_TYPES`: the sound's count holds one made event for each name of `EVENT_TYPES` (`tests/sound/count.test.ts` l.80), and a longer list breaks it. When the sound makes one of each, the names move into `EVENT_TYPES` (`events.ts`). CLOSED by CONTRACT 3B: the names stand in `EVENT_TYPES` too; `CONTRACT_3_EVENTS` stays as the list of what contract 3 brought.
+15. The bed takes a name of either list, `EVENT_TYPES` or `CONTRACT_3_EVENTS`, as a kind of the contract; the names do not move for it (`tests/sim/integration/bed.ts`, `KINDS`; the lead's order of Dec 3, 2026, 5:07 AM MT, on C's finding). `tests/sim/integration/contract3-events.test.ts` puts one event of every new name through the bed's check. An owner who sends a new event before 3B keys his sending on `CONTRACT_3_EVENTS`; a switch that reads `EVENT_TYPES` turns with 3B. CLOSED by CONTRACT 3B: the bed's `KINDS` is `EVENT_TYPES` alone.
 
-### What CONTRACT 3B waits for (CONTRACT 3A2; the lead's mails of Dec 3, 2026, 4:49 and 5:07 AM MT)
+### CONTRACT 3B: the four flips, cut (Dec 3, 2026; on main `2b954df4`, trial t31 landed)
 
-3B is one rev of the contract's own lines, cut when the lines below, each its owner's, are on main. The list is what stands on `fb5d6f71` (main `b636686e` and the contract's revs to 3A3), MEASURED on Dec 3, 2026, 7:24 AM MT: each flip put alone on a detached tree, `npx tsc --noEmit -p .`, the tree put back. It takes the place of the list of 11 lines read on main `4d7e88cd` (CONTRACT 3A2), which the tree outgrew. Every cure is one word of a type (`Shape` to `AnyShape` in a parameter, `string` to `PickupKind`, `| null`); no rule moves.
+One rev of the contract's own lines, held until every reader that is not the contract's took the wider type (CONTRACT 3A2; the lead's mails of Dec 3, 2026, 4:49 and 5:07 AM MT). The lists of what each flip waited for stood here from 3A2 to 3A5 and are in this file's history; the owners' cures are on main.
 
-| 3B's line | What the flip breaks today | The owner's lines that must stand first | Owner |
-|---|---|---|---|
-| `Hazard.shape` takes `AnyShape` (pick 7) | 379 errors in 40 files | `bots/policy.ts` l.266, `tests/bots/policy.test.ts` l.323, l.324 | H |
-| | | `src/sim/rider/index.ts` l.1330 | B |
-| | | `src/sim/enemies/hand.ts` l.163, `tests/sim/enemies/handbed.ts` l.115 | D |
-| | | `tests/sim/enemies/elites/bed.ts` l.165 | D2 |
-| | | `src/sim/boss/runner-la2.ts` l.121, `skylord.ts` l.1059, `warlord-la8.ts` l.170; 12 test files under `tests/sim/boss/` that hand a hazard's shape to a helper typed `Shape` (`tests/sim/boss/helpers.ts`) | J |
-| | | `src/sim/boss/lords/archon.ts` l.402, `frame.ts` l.845, `late.ts` l.34, `queen.ts` l.466, `vane.ts` l.67; 14 test files under `tests/sim/boss/lords/` | L1 |
-| `Pickup.kind` takes `PickupKind` (pick 8) | 2 errors | `src/sim/field/index.ts` l.249 | B |
-| | | `tests/sim/integration/contract3-fills.test.ts` l.167 (cured in 3B itself) | the contract |
-| `weapon` may be null in `EnemyHit` and in `enemyHit` (pick 10) | 2 errors | `tests/sim/weapons/burn.test.ts` l.47, `tests/sim/weapons/mutation.test.ts` l.98 | C |
-| The 19 names of `CONTRACT_3_EVENTS` move into `EVENT_TYPES` (pick 14) | none: tsc clean; `npx vitest run tests/sound tests/bots` with the flip, 16 files, 184 passed | nothing owed; the switches of C and J that read `CONTRACT_3_EVENTS` turn with 3B, and the bed's `KINDS` drops its second list | |
+| The flip | What a reader meets | Picks closed |
+|---|---|---|
+| `Hazard.shape: AnyShape` (`types.ts`) | a hazard may be a box; a reader of a hazard's shape takes an `AnyShape` and says what a box does | 7 |
+| `Pickup.kind: PickupKind` (`types.ts`) | a pickup's kind is one of `PICKUP_KINDS`; a writer of another word does not build | 8 |
+| `weapon: DataId \| null` in the call `EnemyHit` (`modules.ts`) and in the event `enemyHit` (`events.ts`) | a hit no weapon dealt may say null; `source: 'enemy'` still says whose it is, and a sender that writes the body's own id stays right | 10 |
+| The 19 names of `CONTRACT_3_EVENTS` stand in `EVENT_TYPES` too (`events.ts`) | `EVENT_TYPES` is every event name once; `CONTRACT_3_EVENTS` stays, the list of what contract 3 brought; a reader that joined the two lists reads `EVENT_TYPES` alone | 14, 15 |
 
-Cured since the list of 11: B's `src/sim/rider/geometry.ts`, F's `src/scenes/level/dev/ride.ts` and `tests/scenes/level/model.test.ts`, the sound's `src/sound/signals.ts`, `tests/sound/count.test.ts` and `src/sound/triggers.ts`. On J's tip `57fb7bc4` (not on main) the shape flip leaves 123 errors in 30 files: J's helper takes an `AnyShape` there, and J's three source lines, 8 of J's test files and L1's lines with 8 of its test files still stand.
+With the flips ride two lines of their own section each: a hazard that will be a solid, and the first free place along a way (below).
 
-The probe, for an owner who wants to see its own lines: on a clean tree change one line of the contract and run `npx tsc --noEmit -p .`, then `git checkout -- src/sim/contract`. The four lines: in `types.ts`, `shape: Shape;` of `interface Hazard` to `shape: AnyShape;`; in `types.ts`, `kind: string;` of `interface Pickup` to `kind: PickupKind;`; in `modules.ts`, `weapon: DataId;` of `interface EnemyHit` to `weapon: DataId | null;`, with the same word in the `enemyHit` line of `events.ts`; in `events.ts`, the names of `CONTRACT_3_EVENTS` added to `EVENT_TYPES`. 3B is cut when the probe on the landed main names nothing but the contract's own line.
+The probe that measured each flip before the cut, for an owner who wants to see a rev of its own against a flip to come: on a clean tree change the one line of the contract and run `npx tsc --noEmit -p .`, then `git checkout -- src/sim/contract`.
 
-Beside 3B, and no line of the contract: the readers of a fight's stage. `BossStage` has held 'break' and 'dying' since contract 3 (`types.ts`; a lord's phase break and his death, `clock.held` 'fight' through both), and L1 keeps the lords' two stages behind one switch, off, while these read `stage === 'fight'` alone (MEASURED by L1, and read again on main `4d7e88cd`). Each reader says, for what it shows, which of 'break' and 'dying' it holds with 'fight'; the switch turns when the seven stand:
+### The readers of a fight's stage (no line of the contract)
+
+The readers of a fight's stage. `BossStage` has held 'break' and 'dying' since contract 3 (`types.ts`; a lord's phase break and his death, `clock.held` 'fight' through both), and L1 keeps the lords' two stages behind one switch, off, while these read `stage === 'fight'` alone (MEASURED by L1, and read again on main `4d7e88cd`). Each reader says, for what it shows, which of 'break' and 'dying' it holds with 'fight'; the switch turns when the seven stand:
 
 | The reader's line | What it reads the stage for | Owner |
 |---|---|---|
@@ -541,4 +537,45 @@ One pick, marked in `modules.ts`: the contract imports nothing from a module's f
 - A ridge that crumbles at the tell's end (l.562) is spent or removed on that tick, so no later asking sees a solid that never stood.
 - The scene draws it in the neutral family, as `'none'`.
 
-Who reads it, each in a rev of its own after this cut: B's way out (the widths and the swept travel) and F's painter. Until B's read lands, a `'solid'` in its tell is no solid to the way out.
+The conditions it rides on (the manager's BUILD-30, 2, Dec 3, 2026, 10:34 AM MT; `game-plan/ENEMIES-behaviours.md`): (a) in its tell it is a picture and nothing else (l.562, "No solid collision in the tell"); (b) while it stands it is a wall and only a wall, during the rider's hit-safety too, with no damage, no speed status and no aim or input change (l.564), and the wall is the barrier its maker raises, since his movement reads the field's solids and no hazard; (c) the previews read it as solid terrain (l.564); (d) at its end the collision drops at once (l.565); (e) no reader of a hazard's effect passes over it in silence; (f) it is drawn neutral, with none of danger's shapes (l.562; `LEAD-RULINGS.md` l.377, LR290).
+
+For (e), every reader of a hazard on the tree 3B was cut on (main `2b954df4`; B's at `4ed1e80f`, D's at `d14b3d24`), and what each does with `'solid'`. STATED by a grep of `.effect` over `src/` and `bots/` and by each owner's own mail:
+
+| The reader | What it reads the effect for | With `'solid'` | Owner |
+|---|---|---|---|
+| `src/sim/rider/words.ts`, `hurts` (the hit step) | a hazard with any effect never hurts | no hit, no health, no status, in the tell or standing, in his safety or out of it | B |
+| `src/sim/rider/words.ts`, `slowShare` (his speed) | `'slow'` and live alone slows | never slows | B |
+| `src/sim/rider/way-out.ts`, `gather` (the previews' reader, (c)) | `'slow'` is a patch | on main `2b954df4` passed over; on B's `4ed1e80f` a solid from `liveAt` to `endAt` while in its tell, and the field's barrier once live | B |
+| `src/sim/enemies/index.ts`, `sendBeat` | an effect makes the `attackBeat`'s class `none` | class `none` | D |
+| `src/sim/enemies/index.ts`, the giving back of a body's place | a hazard with an effect keeps no place for its body | keeps no place | D |
+| `src/sim/enemies/landrule.ts`, `siteFree` | a tell with no effect is a danger mark a rule's effect may not cover | passed over; a ridge carries `own.rule` and is held by the branch above | D |
+| `src/sim/enemies/elites/play.ts` l.808 | a mark with no effect may hurt at a ridge's tip | passed over | D2 |
+
+Three readers of a hazard do not read its effect at all, and so would read a `'solid'` in silence; each is its owner's line to turn before a ridge is shown:
+
+| The reader | What it does today | Owed | Owner |
+|---|---|---|---|
+| `src/scenes/level/model.ts` l.36, `isWarning` | the neutral family is a hazard whose `raw` is 0, not one with an effect | read `effect !== undefined` as neutral, for (f); until then a `'solid'` is drawn neutral only where its maker writes `raw: 0` too | F |
+| `bots/policy.ts` l.336 (`threatShape`) | every hazard not spent is a threat the gate's rider flees | a hazard with an effect is no danger; a `'solid'` is ground to ride round from `liveAt` | H |
+| `src/scenes/level/dev/ride.ts` l.54 | skips a hazard whose `raw` is 0 | as the scene's | F |
+
+The test of (e), with its red control, is `tests/sim/contract/hazard-effect.test.ts`: a whole run of the loop with the real rider, steered, with a hazard that carries a hit and a share kept on his centre through its tell and through its standing. With `'solid'` (and with `'none'`) his whole part of the state is at every tick what it is with no hazard at all, and no `riderHit` and no `statusLaid` is told. The control: the same hazard with no effect hurts him while it stands, and with `'slow'` it changes his ride.
+
+Not built by this cut: the wall itself (its maker's barrier, L1), B's read on main, the enemies' grounded movement against a standing ridge (D), the painter's and the gate rider's lines above.
+
+### The first free place along a way (CONTRACT 3B's sixth line; J's ask for addendum 012, rule 10; the lead's order of Dec 3, 2026, 10:12 AM MT)
+
+`FieldModule.freePlaceAlong?(state, ctx, pos, radius, wx, wy): Vec` (`modules.ts`), optional, beside `freePlace`: the first place from `pos` along the way (wx, wy), never back, where a circle of `radius` lies clear of every solid. It is the field's own function as it stands (`src/sim/field/solids.ts`, `freePlaceAlong`); B wires it on the field in a rev of its own, and until then a guarded call gets no answer. B's words on it:
+
+- (wx, wy) is a unit way; a way of zero gives `pos` back unmoved. A place that is clear already comes back as it is (a new point, equal).
+- The clear is `freePlace`'s own, so a place it gives is one `freePlace` leaves as it is.
+- It reads the laid solids and the live barriers within one cell's side of `pos`, and no wall, a map's or a ring's: its caller holds the place to those.
+- Pure: it writes nothing and draws nothing.
+
+Its first caller is the boss, for a gem's place "moved straight toward the ring's middle to the first place where one may" (addendum 012, rule 10).
+
+### The Wild Hunt's two starts (CONTRACT 3B; the manager's BUILD-30, 1, and the lead's order of Dec 3, 2026, 10:35 AM MT)
+
+`WEAPON_BEATS` gains one name, `'volley'`: the tick The Wild Hunt's two arrows leave. The Hunt has two attacks and each tells its own start (`game-plan/SOUND.md` l.318, l.350, l.351, l.1775, l.1807): a falcon's dive sends `'fire'` on the tick it begins (W044, the dive's cue for all three weapons of its row), the arrows send `'volley'` (W076, the Hunt's alone), and a dive that lands sends `'land'` (W077) as before. One PICK, marked in `events.ts`: the dive keeps `'fire'` and the arrows take the new name, so no row of the sound's table moves but W076.
+
+Owed by their owners on this cut: C's senders, three lines on the tree 3B was cut on (the sound agent's measure of Dec 3, 2026, mailed by the lead at 10:41 AM MT: on a scratch ride the Hunt's 846 `'fire'` are all sent at the arrows' cycle start, none on a tick arrows left, and no dive's start sends anything): `'volley'` on the tick the arrows are loosed (`src/sim/weapons/the_wild_hunt.ts`, where `loosed` turns true, not the cycle's start); `'fire'` on the tick a falcon begins its dive (`src/sim/weapons/storm_falcons.ts` l.231; the `quiet` switch of l.58 to l.65 and its PICK go, and the Hunt's `quiet: true`); and the arrows' cycle start sends no beat (`cycle(..., null)`). And the sound's table (`tests/sound/gen/pairing-gen.ts`, `W076: 'volley'`), with the manager's test: on a ride with the Wild Hunt W044 is asked for at a dive's start and at no pair of arrows, W076 the other way round, with a red control.
