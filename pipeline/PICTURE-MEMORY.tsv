@@ -1,0 +1,15 @@
+# The ledger of picture memory (game-plan/STORES.md l.175). Made by `node src/app/doorways/picture-memory.mjs` from the pictures under public/; never edited by hand.
+# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded; a land's pictures are loaded for that land and released after it.
+# sheet side at most	4096 px
+# danger line	300 MB
+group	file	width_px	height_px	bytes_loaded
+# sum	base	0 files	0.0 MB
+# sum	LA1	0 files	0.0 MB
+# sum	LA2	0 files	0.0 MB
+# sum	LA3	0 files	0.0 MB
+# sum	LA4	0 files	0.0 MB
+# sum	LA5	0 files	0.0 MB
+# sum	LA6	0 files	0.0 MB
+# sum	LA7	0 files	0.0 MB
+# sum	LA8	0 files	0.0 MB
+# peak	the base alone	0.0 MB	of 300 MB

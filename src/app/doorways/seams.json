@@ -78,8 +78,12 @@
    "plan_line": 175,
    "opens": "Sprite sheets are 4096 px a side at most, loaded per land and released",
    "owner": "K1 with the measurement page (tools, npm run probe)",
-   "state": "UNKNOWN: no proof named",
-   "proof": null
+   "state": "MEASURED, part: the ledger is written and current (0 picture files ship today); on the built page the count of textures peaks at 3.0 MB at most over the four judged windows (the stand-ins), the widest texture 2048 px. NOT proved: sheets loaded per land and released (no sheet ships yet, 0 textures released in a run); the peak on the measurement's results screen (the tools agent's page; the count is offered as window.__pictureMemory)",
+   "proof": [
+    "pipeline/PICTURE-MEMORY.tsv (the ledger, made by node src/app/doorways/picture-memory.mjs)",
+    "tests/doorways/picture-memory.test.ts (M12.8)",
+    "node tests/doorways/picture-memory-check.mjs (a command on the built page; last line `picture-memory: PASS`)"
+   ]
   },
   {
    "n": 9,
