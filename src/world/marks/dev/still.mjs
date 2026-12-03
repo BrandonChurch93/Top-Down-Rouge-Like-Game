@@ -1,12 +1,13 @@
 // The proof stills and clips of the marks (Q6), from the game's own page with the painters registered.
 //   node src/world/marks/dev/still.mjs --replay <file> --steps 5850,7400 [--window wide|ipad|phoneUpright|phoneSideways|all]
-//        [--clip <seconds>] [--stand-ins | --painted | --bare] [--interface off] [--out <dir>]
+//        [--clip <seconds>] [--stand-ins | --painted | --bare | --plan-look] [--interface off] [--out <dir>]
 // The page is the game's page (index.html), served by the pinned Vite from the source with one module put
 // before the app's: src/world/marks/dev/install.ts, which registers the painters. With --stand-ins nothing is
 // put there, and the picture is the scene's own stand-ins: the pair to hold a mark against. With --painted
 // install-painted.ts is put there instead: it calls the world's door, which loads the level's packs: the
 // marks on the painted floor (public/assets/ must hold the packs: Q1's). With --bare install-bare.ts is put
-// there: the painted floor with no mark at all, the floor of the contrast screen (screen.py).
+// there: the painted floor with no mark at all, the floor of the contrast screen (screen.py). With --plan-look install-plan.ts: the
+// painted floor and the marks as the plan words them, the lower half of the ruled pair.
 // The replay is played by the capture's own tool (tools/views.mjs, writeWindow): each still is the page at a
 // step of the replay, its state held against the rules played headless. A replay of another data set is
 // refused there as everywhere. The files go to out/work/marks-paint/ (git ignores it) unless --out names a place.
@@ -34,6 +35,8 @@ const painted = a.painted !== undefined;
 const INSTALL = '/src/world/marks/dev/install.ts';
 const PAINTED = '/src/world/marks/dev/install-painted.ts';
 const bare = a.bare !== undefined;
+const planLook = a['plan-look'] !== undefined;
+const PLAN = '/src/world/marks/dev/install-plan.ts';
 const BARE = '/src/world/marks/dev/install-bare.ts';
 
 const rules = await openRules();
@@ -57,7 +60,7 @@ try {
       transformIndexHtml: {
         order: 'pre',
         handler: (html) => html.replace('<script type="module" src="/src/app/main.ts">',
-          `<script type="module" src="${bare ? BARE : painted ? PAINTED : INSTALL}"></script>\n    <script type="module" src="/src/app/main.ts">`),
+          `<script type="module" src="${bare ? BARE : planLook ? PLAN : painted ? PAINTED : INSTALL}"></script>\n    <script type="module" src="/src/app/main.ts">`),
       },
     }],
   });
@@ -71,7 +74,7 @@ try {
       const common = { replay: found, anyWindow: true, diagnostic: 'none', interface: a.interface !== 'off' };
       const jobs = [];
       for (const step of steps) {
-        const stem = `marks-s${step}-${window.name}${standIns ? '-standins' : bare ? '-bare' : painted ? '-painted' : ''}${a.interface === 'off' ? '-plain' : ''}`;
+        const stem = `marks-s${step}-${window.name}${standIns ? '-standins' : bare ? '-bare' : planLook ? '-planlook' : painted ? '-painted' : ''}${a.interface === 'off' ? '-plain' : ''}`;
         if (clip === null) jobs.push({ ...common, file: `${stem}.png`, entry: { name: `${stem}.png`, kind: 'still', view: { tick: step, clock: 'step', window: window.name } } });
         else jobs.push({ ...common, file: `${stem}-${clip}s.mp4`, entry: { name: `${stem}-${clip}s.mp4`, kind: 'clip', view: { tick: step, clock: 'step', window: window.name, lengthSeconds: clip } } });
       }

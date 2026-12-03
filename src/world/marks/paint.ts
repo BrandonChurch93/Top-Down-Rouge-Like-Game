@@ -10,7 +10,7 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { settingNumber } from '../../data/index';
-import { ARENA_TICKS, CUE, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
+import { ARENA_TICKS, CUE, GLOW_STEPS, NEUTRAL, coneShare, diskShare, paintNumbers, ringShare, shockShare, type PaintNumbers } from './numbers';
 import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
@@ -42,12 +42,12 @@ export function cardOf(it: WorldItem): Card {
   const shape = dot < 0 ? it.look : it.look.slice(0, dot);
   switch (shape) {
     case 'circle': return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 };
-    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size };
+    case 'capsule': return { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes };
     case 'sector': return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc };
     case 'ring':
       // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
       // from the gap, whose safe wedge is the gap. It shrinks and closes as every safe wedge does.
-      if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc };
+      if (it.kind === 'warning' && it.arc > 0) return { kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle + Math.PI, half: Math.PI - it.arc, ring: true };
       return { kind: 'round', x: it.x, y: it.y, r: it.size, hole: it.size2 };
     default:
       throw new Error(`The marks have no shape "${shape}" (${it.kind} ${it.id}, look "${it.look}")`);
@@ -63,18 +63,19 @@ export function paintDanger(card: Card, t: number, live: boolean, sink: WorldSin
   const under = n.outsetL - w.dark - w.pale / 2;
   fill(layer(sink, n.palette.fill, n.washFrom + n.washClimb * p), card, under);
   front(card, p, live, sink, n, w, under);
-  stroke(layer(sink, n.palette.rim, 1), card, n.outsetL, w.dark);
+  stroke(layer(sink, n.edge, 1), card, n.outsetL, w.dark);
   stroke(layer(sink, n.palette.bright, 1), card, n.outsetL - w.dark, w.pale);
 }
 
 function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
   const core = layer(sink, n.palette.core, n.coreStrength);
-  const dark = layer(sink, n.palette.rim, 1);
+  const dark = layer(sink, n.edge, 1);
   const pale = layer(sink, n.palette.bright, 1);
   const line = w.pale;
   const around = line + w.surround * 2;
   if (card.kind === 'lane') {
     laneFront(card, p, live, core, dark, pale, w, under);
+    if (!live && n.glowMost > 0) laneGlow(card, p, sink, n, w, under);
     return;
   }
   const build = card.kind === 'wedge' ? wedgeBuild(card, under) : 'round';
@@ -106,9 +107,9 @@ function front(card: Card, p: number, live: boolean, sink: WorldSink, n: PaintNu
     return;
   }
   // A shockwave: a fill from the hole outward, and the arc at its head. On a ring (a round card whose hole
-  // stays open) the head crosses the band by the tell's share of the band's own width.
+  // stays open, or the same with a gap) the head crosses the band by the tell's share of the band's own width.
   const open = card.hole - n.outsetL;
-  const r = Math.min(most, card.kind === 'round' && hole > 0 ? open + ringShare(p) * (painted - open) : shockShare(p) * painted);
+  const r = Math.min(most, hole > 0 && (card.kind === 'round' || card.ring === true) ? open + ringShare(p) * (painted - open) : shockShare(p) * painted);
   const from = hole > 0 ? hole : 0;
   if (r <= from) return;
   // The fill's inner end lies under the hole's two edges. Its share of the fill's radius is kept in steps as
@@ -179,6 +180,15 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
       if (across > 0) core('box', card.x + ux * ((a + b) / 2), card.y + uy * ((a + b) / 2), b - a, across, turn);
     }
   };
+  if (card.square) {
+    // Square ends: one box from the painted back end to the head, and the head's line right across.
+    core('box', card.x + ux * ((head - big) / 2), card.y + uy * ((head - big) / 2), head + big, big * 2, turn);
+    if (live) return;
+    const mid = head - w.pale / 2;
+    dark('box', card.x + ux * mid, card.y + uy * mid, w.pale + w.surround * 2, big * 2, turn);
+    pale('box', card.x + ux * mid, card.y + uy * mid, w.pale, big * 2, turn);
+    return;
+  }
   if (head >= 0) core('half', card.x, card.y, big, big, turn + Math.PI);
   else slices(-big, head, 0);
   const body = Math.min(head, len);
@@ -192,6 +202,31 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
   const at = head - w.pale / 2;
   dark('box', card.x + ux * at, card.y + uy * at, w.pale + w.surround * 2, across, turn);
   pale('box', card.x + ux * at, card.y + uy * at, w.pale, across, turn);
+}
+
+/**
+ * The brightening of a lane's fill toward its head (numbers.ts, the look ruled by the approved FX6-3): steps
+ * of `Bright interior motion` over the fill, rising evenly from nothing `glowReachL` behind the head to
+ * `glowMost` at it. Laid on a lane with square ends only: across a round end the steps would overrun it.
+ */
+function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
+  if (!card.square) return;
+  const big = card.r + under;
+  const dx = card.x2 - card.x;
+  const dy = card.y2 - card.y;
+  const len = Math.hypot(dx, dy);
+  if (big <= 0) return;
+  const turn = Math.atan2(dy, dx);
+  const ux = Math.cos(turn);
+  const uy = Math.sin(turn);
+  const head = -big + p * (len + big * 2) - w.pale - w.surround;
+  const each = n.glowReachL / GLOW_STEPS;
+  for (let i = 0; i < GLOW_STEPS; i++) {
+    const to = head - each * (GLOW_STEPS - 1 - i);
+    const from = Math.max(to - each, -big);
+    if (to <= from) continue;
+    layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS)('box', card.x + ux * ((from + to) / 2), card.y + uy * ((from + to) / 2), to - from, big * 2, turn);
+  }
 }
 
 /** The row `hazard`: a danger mark in its tell or its strike. */
