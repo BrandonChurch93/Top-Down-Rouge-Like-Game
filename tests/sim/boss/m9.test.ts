@@ -67,14 +67,19 @@ function play(f: BossFixture): Seen[] {
     if (own(f).loop !== 0) break;
     for (const h of f.state.hazards as Hazard[]) {
       if (h.owner !== 'boss') continue;
-      const s = seen.get(h.id) ?? { card: h.card ?? '', kind: h.shape.kind, firstPhase: h.phase, toldTicks: 0, hurt: false };
+      // The hazards of one cast are one mark (the contract's H2, Hazard.group): a Quake whose band is left
+      // unfilled in a strip lays its tell and its strike in pieces (index.ts, layPieces), and the pieces of
+      // the tell are not, one for one, the pieces of the strike. That the ground those pieces show is hurt
+      // in the strike, all of it but the overrun beside the strip, is held in breaker-la7.test.ts.
+      const mark = h.group ?? h.id;
+      const s = seen.get(mark) ?? { card: h.card ?? '', kind: h.shape.kind, firstPhase: h.phase, toldTicks: 0, hurt: false };
       if (h.phase === 'tell') {
         // A mark that is seen in its tell has not hurt yet.
         expect(s.hurt, `${s.card} is told after it hurt`).toBe(false);
         s.toldTicks += 1;
       }
       if (h.phase === 'live') s.hurt = true;
-      seen.set(h.id, s);
+      seen.set(mark, s);
     }
   }
   expect(own(f).loop, 'the loop comes round').toBe(1);
