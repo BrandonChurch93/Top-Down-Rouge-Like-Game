@@ -367,3 +367,47 @@ MEASURED, 9:05 to 9:08 PM, on the tree of the commit that holds this section (bu
 The bed's runs: every printed fact as at db06c81. Six end hashes as at db06c81; the scripted steer's (seed 20261202) moved from a701c4346f378ff5 to 64fa550fc1784e02 with the same death tick (16962) and the same printed facts. UNKNOWN which of the four heads moved it.
 
 A fault of the tests' setting, not of a module: tests/bots/files.ts l.19 reads `research/round8/model/balance_model_corrected_output.txt` (named at bots/plan.ts l.176). On a checkout that leaves research/ out, as rule 1 of the work asks, four files of tests/bots fail at their import (MEASURED 9:04 PM: `npm test` exit 1, 4 failed, 138 passed, 1767 tests passed). With that one file (27,199 bytes) added to the sparse checkout the run above is whole.
+
+## The field camera, the way-out mend, the options' first reader, and the camera's step in the settling (9:11 to 9:16 PM MT)
+
+Heads in: main 7f5051d, B `agent/rider-field` d78f899 (B CAMERA 3: the field camera in the rider's step; `state.view.x, y` are the camera's and no longer the knight's; the lead is 0 under `optionOn(state, ctx.data, 'reduceMotion')`), J `agent/boss` 2e8c95c (d502f22: the way-out check by one measure, the Hook and the Charge checked too), E `agent/cards-chests` dbd6bcd (E OPTIONS: the chests read `optionOn(state, ctx.data, 'quickChests')`), C `agent/weapons` 73183b5, D 0721505.
+
+MEASURED, 9:11 to 9:14 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 143 files, 1876 passed, 28 skipped (185 s); `npm run build` exit 0, dist/ 683 files, 12,858,694 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the seven bed runs.
+
+New in the contract (the lead's ruling of 9:11 PM MT): `RiderModule.settleCamera?(state, ctx)`, optional. The loop's `settleTick` calls it once in every tick of the fly-in after Clear, after the clock's tick and before `field.settle`. It writes the view and the rider's own camera state, moves no body, reads no input, draws no random number. PICK (exact-rules F4 names no place): before the settlement, so the tick that sets Victory moves the camera too. Test: tests/sim/loop/gate.test.ts (1 new). STATED: no real rider has it at this commit (B fills it), and no bed run reaches a Clear by riding.
+
+The bed's own fault, mended: `run-wall` asked that a body pushed to the wall stand 0 L from the point where its line meets the wall a tick later. The push is applied at the top of the body's move and the body then takes its own step. The bound is now that step (the body's velocity in the state over one tick; `farthestBeyondStep` of ring.ts). MEASURED on this tree: 4 pushes on helpers would have ended past the wall in the wall run and 2 in the `far` run; none stands past it a tick later; the farthest stands 0.04 L from the meeting point, 2.3e-14 L more than its own step. So D's clip leaves the body on the wall's line.
+
+What the runs gave (every hash differs from 1ca8df9, since the view's centre is in the state):
+
+| run | at 1ca8df9 | here |
+| --- | --- | --- |
+| the kiter, 20261202 | giant's fight 18180 to 26795, 16 openings, 15 loops 8.6 to 9.97 s (mean 8.92), helpers 4 or 5 at each opening; last fight from 44975, 5 openings; death 46985; 14 hits; 5 hands | giant's fight 18180 to 28044, 18 openings, 17 loops 8.6 to 10.05 s (mean 8.85), helpers 5 5 6 5 5 5 5 5 5 5 5 5 5 5 5 5 4 5; last fight from 46224, 9 openings; death 49054; 13 hits; 5 hands; dac18e67901556df (93) |
+| the kiter on Computer 16:9 | death 25882 in the giant's fight, 14 openings, the seventh with no helper | death 31938 in the giant's fight, 26 openings, 25 loops 8.6 to 10.02 s, 5 or 6 helpers at every opening; 13849 ticks after the ease at zoom 1.0774410774410774, the ring cut in 0; b7af67faf3473253 (57) |
+| `far`, 20261203 | death 21704, 6 openings, 0 hands, no push in the fight | death 21704, 6 openings, 1 hand; 17 pushes waited in the locked ring, 2 would have ended past the wall; 6ed50abeb4d5622c (40) |
+| `far` with the revive | death 23469, 9 openings, 1 push at the wall (the Rise again's) | death 23919, 10 openings, 28 pushes in the locked ring, 4 would have ended past the wall; 13bf37ba0a33d087 (45) |
+| `straight` | death 19984, 3 openings, 10 Giant Hooks | death 19846, 3 openings, 9 Giant Hooks; 49191244ee216fb1 (37) |
+| scripted, 20261202 | death 16962 | death 16902; 095a79a26e4da716 (38) |
+| scripted + purchases | death 19226 in the fight | death 17442 before the fight, 6 hands; ba6bd1bfa0bc0a4a (42) |
+
+Rule 7 of addendum 005 holds in every run that has it (the suite is green). Which of B's camera and J's mend moved which figure is not split on this tree.
+
+## Main 9d31dba and B FIELD 2 85a7fec through the bed (9:17 to 9:20 PM MT)
+
+Heads in: main 9d31dba (trial t12), B `agent/rider-field` 85a7fec (B FIELD 2: a breakable laid off screen by the spawn band's rule; the food mark given at spawn), and the heads of the section before.
+
+MEASURED, 9:17 to 9:20 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 143 files, 1880 passed, 28 skipped (178 s); `npm run build` exit 0, dist/ 683 files, 12,860,258 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the seven bed runs.
+
+MEASURED, the split of J's way-out mend (d502f22) from B's field camera, 9:16 PM, by `npx vitest run tests/sim/integration/run-every-tick.test.ts` in a worktree at 231859a (B d78f899 in, d502f22 not): the kiter's run of seed 20261202 is the same with and without the mend, to the end hash dac18e67901556df. Every change of his figures against 1ca8df9 is the camera's.
+
+The runs after B FIELD 2: the kiter's and the wide kiter's printed facts as in the section before (death 49054 and 31938; hashes bfd6c8e983c87249 (93) and 244d0d49c0373f5a (57)); `far` death 21435, 6 openings with 6 helpers at each, no hand, no push in the ring, cb6dd1c428d0ef40 (37); `far` with the revive death 22958, 8 openings, 6 pushes waited in the locked ring, 1 would have ended past the wall and stands on it a tick later (0 L more than its own step), 2b069b926eb011d2 (41); `straight` death 19984, 10 Giant Hooks, 8853797109f0eacf (35); scripted death 16902, 766a0cf8bc9f4fa8 (38); scripted + purchases death 17442, d5eac5bdcb973f82 (40).
+
+## The wide window at the boss's block as composed; settleCamera filled (9:22 to 9:26 PM MT)
+
+Heads in: main 3fc88a5, B `agent/rider-field` 288635e (the rider's `settleCamera`), and the heads of the section before.
+
+MEASURED, 9:22 to 9:25 PM, on the tree of the commit that holds this section (but for this section's own text): `npm test` exit 0, 144 files, 1897 passed, 32 skipped (188 s); `npm run build` exit 0, dist/ 683 files, 12,860,301 bytes, 0 outside addresses, 0 paths that are not relative. 0 faults in the eight bed runs. The seven runs of before end on the hashes of 58eacc0, so B's `settleCamera` moves no run of the bed (none reaches a Clear by riding).
+
+The manager's ruling of 9:16 PM MT (the lead's mail of 9:18 PM): hudTop is the bottom of the boss's block as composed, the same value always. Nothing moves in the bed's tests by it: no bed run takes hudTop from the app (six ride the fixture's square window with no strip; `run-wide` builds its view from the plan's table, 12%, and holds the zoom to the table's 1.08; it stands as the plan's row).
+
+Added, `tests/sim/integration/run-wide-block.test.ts` (4 own tests): the kiter, seed 20261202, on the wide window of config/showcase.json (1920x1080) with the strip that `hudTopShareOf` of src/ui/hud-top.ts measures on the composed layout at the first Text size. MEASURED: the block is 19.2% of the height, 2.59375 L of 13.5 L (the plan's share 12.0%); the zoom the ring of 6 L needs over it, by the bed's own sum (the ring seen and the data's band, over the window's width and its height less the strip), is 1.1736389684813755, under the cap 1.25; the rules' zoom is that value at each of the 8686 ticks from the ease's end to the run's end; the outer ring is cut in 0 ticks (slack -2.8e-14 L, under the rounding); death at tick 26775 in the giant's fight, 16 openings (helpers 6 5 6 6 5 6 6 6 5 6 6 5 4 5 6 6), one hand; end hash 3b5ddb70acb2810e (47). No zoom is typed in the test. `ring.ts` now keeps the radius of the ring it watched (`ringR`) and exports the band it reads from the data.

@@ -372,50 +372,141 @@ function reachOf(kit: Kit, tellS: number): number {
   return Math.max(0, tellS - kit.reachMarginS) * kit.rideLs;
 }
 
-/** The floor a clear disk of way_out_clear_L may stand on: the ring, less half the disk from its wall. */
-function floorOf(fight: BossFight, kit: Kit): Circle {
-  const ring = fight.ring!;
-  return { x: ring.x, y: ring.y, r: ring.r - kit.wayOutClearL / 2 };
+/** A piece of the edge of the ground a mark keeps a clear disk's centre off: a whole circle, or a whole line. */
+type Edge = Circle | { p: Vec; e: Vec };
+
+/**
+ * What a card gives the way-out check of its mark, for the distance a clear disk's centre keeps from damage:
+ * the edges of the ground that distance forbids (whole circles and whole lines that hold every piece of its
+ * edge), the corners where two pieces meet at an angle, and whether a place is that far from the mark or more.
+ */
+interface Kept {
+  edges: Edge[];
+  corners: Vec[];
+  counts: (p: Vec) => boolean;
 }
 
 /**
- * How far the rider is from the nearest place of the Quake's gap that counts as a way out, for a gap whose
- * middle is at an angle: a place of the gap where a clear disk of way_out_clear_L fits (clear of both edges
- * of the band and of the ring wall), from where the gap is boss_safe_gap_L wide (l.280: "from 1.83 L from the
- * Ogre's centre, where it is 2.1 L wide").
+ * The way-out check, the one measure of every card (lead rulings LR29, LR458, LR471 (1); ENEMIES-bosses.md
+ * l.144; game-plan/LEAD-RULINGS.md l.594). Point 1: a place counts when a clear disk way_out_clear_L across
+ * fits there, its centre boss_safe_gap_L / 2 or more from every damage shape and way_out_clear_L / 2 or more
+ * from every solid (so way_out_solid_L, the sum of the two, between a mark and a solid). Point 2: it is in
+ * reach when the rider's ground pivot can get to any point of such a disk in the tell less
+ * boss_reach_margin_s: the nearest centre that counts may be half the disk farther than he can ride.
+ * The nearest centre is the rider's own place, or the foot of his place on an edge, or a point where two edges
+ * meet; each is kept only if it counts and stands on the floor.
  * PICK (l.144 "by a path clear of the ring wall, map walls, solid blocks and every mark live then"): the path
- * is the straight line. Inside a ring with no solid on it (the Open Field) a straight line never leaves the
- * floor; no mark of the boss is live while a tell is laid; the Ogre's own body is not counted as a block.
+ * is the straight line, and the ring wall is the only solid. The contract's state holds no map wall and no
+ * solid block (state.field.props are the field's breakable props, which stop no body); no mark of the boss is
+ * live while a tell is laid; the boss's own body is not counted as a block.
  */
-function gapAway(fight: BossFight, boss: Enemy, kit: Kit, mid: number, rider: Vec): number {
-  const half = kit.breaker.quake.gap / 2;
-  const clear = kit.wayOutClearL / 2;
-  const floor = floorOf(fight, kit);
-  const o = boss.pos;
-  // Where the gap is as wide as the safe gap: the chord of that width.
-  const wide: Circle = { x: o.x, y: o.y, r: kit.safeGapL / (unitOf(half).y + unitOf(half).y) };
-  // The two edges of the gap, each moved into the gap by half the disk.
-  const e1 = unitOf(mid - half);
-  const e2 = unitOf(mid + half);
-  const p1 = { x: o.x - e1.y * clear, y: o.y + e1.x * clear };
-  const p2 = { x: o.x + e2.y * clear, y: o.y - e2.x * clear };
-  // Where the two moved edges meet.
-  const m = unitOf(mid);
-  const apex = { x: o.x + (m.x * clear) / unitOf(half).y, y: o.y + (m.y * clear) / unitOf(half).y };
-  const counts = (p: Vec): boolean => {
-    const vx = p.x - o.x;
-    const vy = p.y - o.y;
-    return e1.x * vy - e1.y * vx >= clear - EDGE && vx * e2.y - vy * e2.x >= clear - EDGE && beyond(wide, p) && within(floor, p);
+function wayOut(fight: BossFight, kit: Kit, rider: Vec, tellS: number, mark: (fromDamage: number) => Kept): boolean {
+  const ring = fight.ring!;
+  const fromSolid = kit.wayOutClearL / 2;
+  const floor: Circle = { x: ring.x, y: ring.y, r: ring.r - fromSolid };
+  const { edges, corners, counts } = mark(kit.safeGapL / 2);
+  const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
+  for (const edge of edges) {
+    if ('r' in edge) places.push(...nearestOn(edge, rider), ...circlesCross(edge, floor));
+    else places.push(footOn(edge.p, edge.e, rider), ...lineCrosses(edge.p, edge.e, floor));
+  }
+  const away = nearest(rider, places, (p) => counts(p) && within(floor, p));
+  return away - fromSolid <= reachOf(kit, tellS);
+}
+
+/** A round mark: the centre of a clear disk keeps outside the mark grown by the distance. */
+function roundMark(mark: Circle): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const out: Circle = { x: mark.x, y: mark.y, r: mark.r + fromDamage };
+    return { edges: [out], corners: [], counts: (p) => beyond(out, p) };
   };
-  return nearest(rider, [
-    rider,
-    footOn(p1, e1, rider), footOn(p2, e2, rider),
-    ...nearestOn(wide, rider), ...nearestOn(floor, rider),
-    ...lineCrosses(p1, e1, wide), ...lineCrosses(p2, e2, wide),
-    ...lineCrosses(p1, e1, floor), ...lineCrosses(p2, e2, floor),
-    apex,
-    ...circlesCross(wide, floor),
-  ], counts);
+}
+
+/**
+ * The Quake's gap with its middle at an angle (card B3, l.280): the centre of a clear disk keeps the distance
+ * from both edges of the band, so the gap counts from where it is boss_safe_gap_L wide ("from 1.83 L from the
+ * Ogre's centre, where it is 2.1 L wide"; LR471 (1) point 1 "in a wedge ... the largest circle that fits").
+ * The ground inside the band's start is no way out (l.280): it is nearer the band than the distance.
+ */
+function gapMark(boss: Enemy, kit: Kit, mid: number): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const half = kit.breaker.quake.gap / 2;
+    const o = boss.pos;
+    // The two edges of the gap, each moved into the gap by the distance, and where the two meet.
+    const e1 = unitOf(mid - half);
+    const e2 = unitOf(mid + half);
+    const p1 = { x: o.x - e1.y * fromDamage, y: o.y + e1.x * fromDamage };
+    const p2 = { x: o.x + e2.y * fromDamage, y: o.y - e2.x * fromDamage };
+    const m = unitOf(mid);
+    const apex = { x: o.x + (m.x * fromDamage) / unitOf(half).y, y: o.y + (m.y * fromDamage) / unitOf(half).y };
+    return {
+      edges: [{ p: p1, e: e1 }, { p: p2, e: e2 }],
+      corners: [apex],
+      counts: (p) => {
+        const vx = p.x - o.x;
+        const vy = p.y - o.y;
+        return e1.x * vy - e1.y * vx >= fromDamage - EDGE && vx * e2.y - vy * e2.x >= fromDamage - EDGE;
+      },
+    };
+  };
+}
+
+/** A fan from a point (the Hook's cone): the fan grown by the distance has an arc, two sides and three round corners. */
+function fanMark(fan: Shape & { kind: 'sector' }): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const o = { x: fan.x, y: fan.y };
+    const e1 = unitOf(fan.dir - fan.halfAngle);
+    const e2 = unitOf(fan.dir + fan.halfAngle);
+    const d = unitOf(fan.dir);
+    const side = unitOf(fan.halfAngle);
+    return {
+      edges: [
+        { x: o.x, y: o.y, r: fan.rOuter + fromDamage },
+        { x: o.x, y: o.y, r: fromDamage },
+        { x: o.x + e1.x * fan.rOuter, y: o.y + e1.y * fan.rOuter, r: fromDamage },
+        { x: o.x + e2.x * fan.rOuter, y: o.y + e2.y * fan.rOuter, r: fromDamage },
+        { p: { x: o.x + e1.y * fromDamage, y: o.y - e1.x * fromDamage }, e: e1 },
+        { p: { x: o.x - e2.y * fromDamage, y: o.y + e2.x * fromDamage }, e: e2 },
+      ],
+      corners: [],
+      counts: (p) => {
+        // The place as the fan sees it: along its middle line, and off it to either side.
+        const vx = p.x - o.x;
+        const vy = p.y - o.y;
+        const along = vx * d.x + vy * d.y;
+        const off = Math.abs(vy * d.x - vx * d.y);
+        let away: number;
+        if (side.x * off - side.y * along <= 0) away = Math.max(0, hypot(along, off) - fan.rOuter);
+        else {
+          const t = Math.min(fan.rOuter, Math.max(0, along * side.x + off * side.y));
+          away = hypot(along - side.x * t, off - side.y * t);
+        }
+        return away >= fromDamage - EDGE;
+      },
+    };
+  };
+}
+
+/** A lane (the Charge's capsule): the lane grown by the distance has two sides and two round ends. */
+function laneMark(lane: Shape & { kind: 'capsule' }): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const r = lane.r + fromDamage;
+    const length = hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+    const e = length > 0 ? { x: (lane.x1 - lane.x0) / length, y: (lane.y1 - lane.y0) / length } : { x: 1, y: 0 };
+    return {
+      edges: [
+        { x: lane.x0, y: lane.y0, r },
+        { x: lane.x1, y: lane.y1, r },
+        { p: { x: lane.x0 - e.y * r, y: lane.y0 + e.x * r }, e },
+        { p: { x: lane.x0 + e.y * r, y: lane.y0 - e.x * r }, e },
+      ],
+      corners: [],
+      counts: (p) => {
+        const t = Math.min(length, Math.max(0, (p.x - lane.x0) * e.x + (p.y - lane.y0) * e.y));
+        return hypot(p.x - lane.x0 - e.x * t, p.y - lane.y0 - e.y * t) >= r - EDGE;
+      },
+    };
+  };
 }
 
 /**
@@ -430,25 +521,27 @@ function quakeGap(fight: BossFight, boss: Enemy, kit: Kit, rider: Vec, tellS: nu
   const own = bossOwn(fight);
   const q = kit.breaker.quake;
   const side = own.loop % 2 === 0 ? -1 : 1;
-  const reach = reachOf(kit, tellS);
   if (!(q.gapTurnStep > 0)) throw new Error('the step by which the Quake gap turns is not above nothing');
   for (let offset = q.gapOffset; ; offset -= q.gapTurnStep) {
     const off = Math.max(0, offset);
     const mid = own.aim + side * off;
-    if (gapAway(fight, boss, kit, mid, rider) <= reach) return wrap(mid);
+    if (wayOut(fight, kit, rider, tellS, gapMark(boss, kit, mid))) return wrap(mid);
     if (off <= 0) return null;
   }
 }
 
 /**
- * True when the rider can ride clear of a round mark in its tell: to a place outside it where a clear disk of
- * way_out_clear_L fits, on the floor, in his reach (l.144). The path is the straight line, as for the gap.
+ * The plain attack of a role fails the check itself (l.145 "If the plain attack itself would fail the check
+ * (the knight pinned against a wall by a block), the boss takes its rest instead"): the rest of the land takes
+ * the attack's place, with no mark laid.
+ * PICK (l.145 names the rest and not what follows it): the one rest stands for the attack and for the rest
+ * after it; the loop then goes on as written, to its next place or, from its last place, to its opening.
  */
-function clearOfRound(fight: BossFight, kit: Kit, mark: Circle, rider: Vec, tellS: number): boolean {
-  const floor = floorOf(fight, kit);
-  const out: Circle = { x: mark.x, y: mark.y, r: mark.r + kit.wayOutClearL / 2 };
-  const away = nearest(rider, [rider, ...nearestOn(out, rider), ...nearestOn(floor, rider), ...circlesCross(out, floor)], (p) => beyond(out, p) && within(floor, p));
-  return away <= reachOf(kit, tellS);
+function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
+  const own = bossOwn(fight);
+  own.attack = '';
+  own.phase = 'rest';
+  own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
 }
 
 /** The plain attack of a role, which aims at the knight and whose safe ground is a sideways step (l.145). */
@@ -502,13 +595,16 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
   switch (attack) {
     case 'hook': {
       const f = front(boss, own.aim);
-      shape = { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: own.aim, halfAngle: kit.giant.hook.halfAngle };
+      const fan: Shape & { kind: 'sector' } = { kind: 'sector', x: f.x, y: f.y, rInner: 0, rOuter: kit.giant.hook.reachL, dir: own.aim, halfAngle: kit.giant.hook.halfAngle };
+      // The way-out check on the plain attack itself (l.145): no place clear of the fan in reach, and the giant rests.
+      if (!wayOut(fight, kit, rider, tellS, fanMark(fan))) return restInstead(state, ctx, fight);
+      shape = fan;
       break;
     }
     case 'warcry': {
       shape = warcryShape(boss, kit, 1, true);
       // The way-out check (LR29): no place clear of the cry in reach, and the giant plays its plain attack.
-      if (!clearOfRound(fight, kit, { x: boss.pos.x, y: boss.pos.y, r: kit.giant.warcry.radiusL }, rider, tellS)) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (!wayOut(fight, kit, rider, tellS, roundMark({ x: boss.pos.x, y: boss.pos.y, r: kit.giant.warcry.radiusL }))) return startTell(state, ctx, fight, boss, plainOf(own));
       // The entry marks: as many as the cap, evenly round the ring wall (card G1).
       // PICK (ENEMIES-bosses.md l.628 gives "six points of the ring wall" and no angles): the first mark stands
       // half a step round from the line to the rider, the others at even steps from it.
@@ -528,7 +624,10 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       own.toWall = wall <= c.lengthL;
       own.lane = Math.min(c.lengthL, wall);
       strikeS = own.lane / c.paceLs;
-      shape = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
+      const lane: Shape & { kind: 'capsule' } = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
+      // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
+      if (!wayOut(fight, kit, rider, tellS, laneMark(lane))) return restInstead(state, ctx, fight);
+      shape = lane;
       break;
     }
     case 'smash': {
@@ -536,7 +635,7 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const f = front(boss, own.aim);
       shape = { kind: 'circle', x: f.x + cos(own.aim) * s.offsetL, y: f.y + sin(own.aim) * s.offsetL, r: s.radiusL };
       // The way-out check (LR29): no place clear of the ring in reach, and the Ogre plays its plain attack.
-      if (!clearOfRound(fight, kit, shape, rider, tellS)) return startTell(state, ctx, fight, boss, plainOf(own));
+      if (!wayOut(fight, kit, rider, tellS, roundMark(shape))) return startTell(state, ctx, fight, boss, plainOf(own));
       break;
     }
     case 'quake': {
@@ -803,6 +902,8 @@ function nextPhase(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void 
       // opening, as the loop has no rest there to use up.
       return afterAttack(state, ctx, fight, boss, true);
     case 'rest':
+      // A rest that stood for the loop's last attack (l.145) is followed by the loop's opening.
+      if (own.step >= LAST_STEP) return afterAttack(state, ctx, fight, boss, false);
       return beginStep(state, ctx, fight, boss, own.step + 1);
     case 'opening':
       setOpen(state, ctx, fight, false, tick);

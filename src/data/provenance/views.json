@@ -865,6 +865,92 @@
         "line": 486,
         "words": "(ramps to 16.0 L/s)"
       },
+      "reduce_motion_HitFlash_tint_s": {
+        "agreesWith": "HitFlash_s",
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"enemy `HitFlash` becomes a gentle <n> s opacity tint with no bright pulse\" (pipeline/views.where.tsv line 70)",
+        "line": 97,
+        "words": "enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse"
+      },
+      "reduce_motion_boss_camera_crossfade_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"Replaces zoom swoop with a <n> s opacity cross-fade (or single step cut) to the framed ring view\" (pipeline/views.where.tsv line 73)",
+        "line": 101,
+        "words": "Replaces zoom swoop with a 0.20 s opacity cross-fade (or single step cut) to the framed ring view"
+      },
+      "reduce_motion_camera_lead_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"sets `camera_lead_s` = <n> s so camera never drifts ahead of movement\" (pipeline/views.where.tsv line 74)",
+        "line": 101,
+        "words": "sets `camera_lead_s` = 0.0 s so camera never drifts ahead of movement"
+      },
+      "reduce_motion_card_fade_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"Steady golden glow border and crisp <n> s opacity fade\" (pipeline/views.where.tsv line 72)",
+        "line": 100,
+        "words": "Steady golden glow border and crisp 0.15 s opacity fade"
+      },
+      "reduce_motion_chest_fade_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"a calm open-chest frame and a <n> s opacity fade straight into the chest summary\" (pipeline/views.where.tsv line 71)",
+        "line": 98,
+        "words": "a calm open-chest frame and a 0.20 s opacity fade straight into the chest summary"
+      },
+      "reduce_motion_facing_flip_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"<n> s crisp instant mirror flip.\" (pipeline/views.where.tsv line 75)",
+        "line": 102,
+        "words": "0.00 s crisp instant mirror flip."
+      },
+      "reduce_motion_mark_preview_fade_s": {
+        "agreesWith": "setting:mark_preview_close_s",
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"The missing pieces of the edge fade in over the same <n> s without growing along the outline\" (pipeline/views.where.tsv line 77)",
+        "line": 104,
+        "words": "The missing pieces of the edge fade in over the same 0.15 s without growing along the outline"
+      },
+      "reduce_motion_mark_step1_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 1 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "line": 103,
+        "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
+      },
+      "reduce_motion_mark_step2_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 2 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "line": 103,
+        "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
+      },
+      "reduce_motion_mark_step3_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 3 of 3 of the plan's words \"a steady positional step at <n>%, <n>% and <n>% of the authored tell\" (pipeline/views.where.tsv line 76)",
+        "line": 103,
+        "words": "a steady positional step at 0%, 50% and 90% of the authored tell"
+      },
+      "reduce_motion_plinth_snap_deg": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"Crisp <n> deg angle snaps on button press\" (pipeline/views.where.tsv line 78)",
+        "line": 105,
+        "words": "Crisp 45 deg angle snaps on button press"
+      },
+      "reduce_motion_rider_hit_jolt_L": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 2 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 69)",
+        "line": 97,
+        "words": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt"
+      },
+      "reduce_motion_rider_hit_tint_s": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "number 1 of 2 of the plan's words \"rider hit recoil becomes a steady <n> s outline tint with `<n> L` sprite jolt\" (pipeline/views.where.tsv line 69)",
+        "line": 97,
+        "words": "rider hit recoil becomes a steady 0.15 s outline tint with `0.00 L` sprite jolt"
+      },
+      "reduce_motion_screen_shake_pct": {
+        "file": "game-plan/GAME-PLAN-settings.md",
+        "how": "the plan's words \"Forced to `<n>` (zero camera translation and zero roll).\" (pipeline/views.where.tsv line 68)",
+        "line": 95,
+        "words": "Forced to `0` (zero camera translation and zero roll)."
+      },
       "rune_stone_jump_gap_s": {
         "file": "game-plan/BALANCE-weapons.md",
         "how": "the plan's words \"a Rune Stone uses <n> s too\" (pipeline/views.where.tsv line 26)",

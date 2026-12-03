@@ -371,9 +371,17 @@ class Loop implements Sim {
     if (clock.sinceCheckpoint >= plan.checkpoint) ctx.checkpoint('livePlay');
   }
 
-  /** A tick of the fly-in after Clear (exact-rules F4): the clock and the settlement, nothing else. */
+  /**
+   * A tick of the fly-in after Clear (exact-rules F4): the clock, the rider's camera and the settlement,
+   * nothing else. The camera's step (RiderModule.settleCamera, the lead's ruling of Dec 2, 2026, 9:11 PM MT)
+   * moves no body.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md F4 names no place for it): the camera comes before the
+   * settlement, as the rider's step 5 comes before every step that can end a run, so the tick that sets
+   * Victory moves the camera too.
+   */
   private settleTick(): void {
     this.state.clock.tick += 1;
+    this.modules.rider.settleCamera?.(this.state, this.ctx);
     this.modules.field.settle(this.state, this.ctx);
   }
 

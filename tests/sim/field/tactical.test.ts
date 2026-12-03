@@ -43,7 +43,7 @@ function script(f: FieldFixture, numbers: number[]): Scripted {
   f.ctx.stream = (name) => (name === 'prop.drop' ? made : real(name));
   return s;
 }
-interface Own { propItem: Record<string, string>; carriers: Record<string, string>; foodCarrier: number }
+interface Own { propItem: Record<string, string>; carriers: Record<string, string>; foodCarriers: number[] }
 const ownOf = (f: FieldFixture): Own => f.state.field.own as unknown as Own;
 /** Let the next standard prop come: the tick on which the wave clock reaches its time. */
 function nextProp(f: FieldFixture, n: number): void {
@@ -254,17 +254,20 @@ describe('the tactical carriers (BALANCE-build.md l.130, l.132)', () => {
     expect(ownOf(f).carriers).toEqual({ [String(next.id)]: TACTICS[0]! });
   });
 
-  it('a body holds one reservation: the food mark passes over a tactical carrier, and the food carrier is not marked', () => {
+  it('a body holds one reservation: the food mark is given at spawn before the tactical draw, so the food carrier is not drawn and the next one is', () => {
     const f = fieldFixture();
     const at = farPlace(f, 0);
-    const tactical = body(f, at.x, at.y);
-    const other = body(f, at.x, at.y);
-    script(f, [0, 0]);
-    // The second food opportunity marks the next eligible regular (l.122).
+    // The second food opportunity: a mark waits for the next eligible regular that comes (l.122).
     f.state.clock.wave = FOOD + FOOD - 1;
     tick(f);
+    const fed = body(f, at.x, at.y);
+    const tactical = body(f, at.x, at.y);
+    const s = script(f, [0, 0]);
+    tick(f);
+    expect(ownOf(f).foodCarriers).toEqual([fed.id]);
+    // Two draws, both the second body's: its mark and its kind. The food carrier took none.
+    expect(s.draws).toBe(2);
     expect(ownOf(f).carriers).toEqual({ [String(tactical.id)]: TACTICS[0]! });
-    expect(ownOf(f).foodCarrier).toBe(other.id);
   });
 
   it('the rolls are plain data of the field\'s own part: a save holds them', () => {

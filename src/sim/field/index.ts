@@ -69,7 +69,7 @@ export interface Receipt {
  *  - flyGems, flyCoins: ids of the gems and coins already pulled, in id order: they fly on until they arrive.
  *  - foodNext, propNext: the number (from 1) of the next food opportunity and the next standard prop.
  *  - foodMarkUntil: the wave tick at which a pending mark of a regular falls back to a food prop; -1 when none waits.
- *  - foodCarrier: the id of the regular marked to carry food; -1 when none.
+ *  - foodCarriers: the ids of the regulars marked to carry food, in the order they were marked.
  *  - propLoot: the gold rolled for a standard prop at its spawn, by the prop's id ('pouch' or 'coin').
  *  - propItem: the tactical item rolled and reserved for a standard prop at its spawn, by the prop's id.
  *  - carriers: the tactical item reserved on a marked regular at its spawn, by the body's id.
@@ -83,7 +83,7 @@ interface FieldOwn {
   foodNext: number;
   propNext: number;
   foodMarkUntil: number;
-  foodCarrier: number;
+  foodCarriers: number[];
   propLoot: Record<string, string>;
   propItem: Record<string, string>;
   carriers: Record<string, string>;
@@ -206,7 +206,7 @@ function foodCount(state: State): number {
   let n = 0;
   for (const p of state.field.pickups) if (p.kind === PICKUP.food) n++;
   for (const p of state.field.props) if (p.kind === PROP.food) n++;
-  if (own.foodCarrier >= 0) n++;
+  n += own.foodCarriers.length;
   if (own.foodMarkUntil >= 0) n++;
   return n;
 }
@@ -293,7 +293,12 @@ function mayCarry(e: Enemy): boolean {
  * of state.enemies itself, and draws on prop.drop: one draw for the mark of each eligible body, and one
  * more for the kind of a marked one.
  * PICK (BALANCE-build.md l.132, "No tactical or food source is created by time spent in a fight with the
- * wave clock stopped"): a body that comes while the wave clock is held is not rolled, then or later.
+ * wave clock stopped"): a body that comes while the wave clock is held is not rolled, then or later, and
+ * takes no food mark.
+ * The food mark (BALANCE-build.md l.122, "mark the next eligible regular in stable order"; the manager's
+ * ruling of Dec 2, 2026, 8:44 PM MT): the mark is given at spawn, to the next eligible regular that comes,
+ * in id order, before that body's tactical draw. PICK (l.122 "the next"): a body that came on the tick
+ * the opportunity fell due, or before it, is not the next; the first that comes on a later tick is.
  */
 function markCarriers(state: State, ctx: Ctx): void {
   const own = ownOf(state);
@@ -305,7 +310,15 @@ function markCarriers(state: State, ctx: Ctx): void {
   const share = ctx.data.number('tactical_carrier_share');
   const stream = ctx.stream('prop.drop');
   for (const e of state.enemies) {
-    if (e.id < from || !mayCarry(e) || e.id === own.foodCarrier) continue;
+    if (e.id < from || !mayCarry(e)) continue;
+    // A food mark that waits is given here, at the body's spawn, before its tactical draw: a food carrier
+    // is no "eligible non-food carrier" (l.130) and is not drawn for a tactic, so a body holds one
+    // reservation (the manager's ruling of Dec 2, 2026, 8:44 PM MT on BALANCE-build.md l.122).
+    if (own.foodMarkUntil >= 0) {
+      own.foodCarriers.push(e.id);
+      own.foodMarkUntil = -1;
+      continue;
+    }
     if (stream.next() >= share) continue;
     const u = stream.next();
     const kinds = tacticalCarrierShares();
@@ -330,20 +343,37 @@ function inView(state: State, p: Vec, radius = 0): boolean {
 
 /**
  * Put a breakable prop on the field.
- * PICK (BALANCE-build.md l.132: "placements and fallback use the feel sheet"; BALANCE-feel.md names no place
- * for a breakable): prop_start_clear_L from the rider, in a direction drawn on the stream prop.drop, with
- * the radius of the small class (prop_small_radius_L). A standard prop's gold is rolled at its spawn
- * (BALANCE-build.md l.130: a pouch by breakable_gold_pouch_chance, else a single coin), and with it the
- * prop's one tactical roll (rollPropItem). A food prop gives food only and has no roll (l.130).
+ * The place (the manager's ruling of Dec 2, 2026, 8:44 PM MT; BALANCE-build.md l.132, "placements and
+ * fallback use the feel sheet"; BALANCE-feel.md l.398, l.404; BALANCE.md l.340; GAME-PLAN-systems.md l.473):
+ * a breakable is laid logically off screen, so that none appears in sight from nothing: past the edge of
+ * the rectangle shown, on a bearing from its middle drawn on the stream prop.drop, by the spawn band's rule
+ * with the prop's radius (prop_small_radius_L) in the sprite's half width's place; then at the first legal
+ * place of playable floor from there (BALANCE-build.md l.122, "the first legal location").
+ * PICK (l.398, "max(spawn_ring_margin_L, sprite_half_width_L + 0.15 L) past the screen edge": the 0.15 L
+ * has no name in the data): the prop's centre lies spawn_ring_margin_L and its radius past the edge, as the
+ * director lays a body (src/sim/director/index.ts, spawnPlace). That is never less than the plan's
+ * distance, so the whole prop is out of the rectangle on the tick it is laid (l.404).
+ * OWED with the first walled level: the first legal place of playable floor. LA1.1 is an Open Field and the
+ * rules' state holds no wall and no solid prop, so every place is legal.
+ * prop_start_clear_L (BALANCE-feel.md l.548) is the solid-prop-free radius about the player's spawn: it is
+ * not read here, and is owed with the solid props.
+ * A standard prop's gold is rolled at its spawn (BALANCE-build.md l.130: a pouch by
+ * breakable_gold_pouch_chance, else a single coin), and with it the prop's one tactical roll (rollPropItem).
+ * A food prop gives food only and has no roll (l.130).
  */
 function placeProp(state: State, ctx: Ctx, kind: string): void {
   const stream = ctx.stream('prop.drop');
   const angle = stream.next() * 2 * Math.PI;
-  const far = ctx.data.number('prop_start_clear_L');
-  const r = state.rider.pos;
+  const radius = ctx.data.number('prop_small_radius_L');
+  const out = ctx.data.number('spawn_ring_margin_L') + radius;
+  // Where the bearing from the rectangle's middle crosses the rectangle grown by `out` on every side.
+  const v = state.view;
+  const cx = cos(angle);
+  const cy = sin(angle);
+  const t = Math.min(cx === 0 ? Infinity : (v.w / 2 + out) / Math.abs(cx), cy === 0 ? Infinity : (v.h / 2 + out) / Math.abs(cy));
   const id = takeId(state, 'prop');
   // PICK (the plan names no health of a breakable): hp is not used; a prop breaks at the rider's touch.
-  state.field.props.push({ id, pos: { x: r.x + cos(angle) * far, y: r.y + sin(angle) * far }, kind, hp: 0, radius: ctx.data.number('prop_small_radius_L') });
+  state.field.props.push({ id, pos: { x: v.x + cx * t, y: v.y + cy * t }, kind, hp: 0, radius });
   if (kind === PROP.standard) {
     ownOf(state).propLoot[String(id)] = stream.next() < ctx.data.number('breakable_gold_pouch_chance') ? LINE.pouch : LINE.coin;
     rollPropItem(state, ctx, id);
@@ -370,26 +400,17 @@ function schedule(state: State, ctx: Ctx): void {
     if (n % 2 === 1) placeProp(state, ctx, PROP.food);
     else own.foodMarkUntil = wave + ctx.ticks(ctx.data.number('food_carrier_fallback_s'));
   }
-  if (own.foodMarkUntil >= 0) {
-    // Eligible: a natural, payout-eligible ordinary regular, no helper, elite, boss or Plunderer
-    // (BALANCE-build.md l.130). PICK (l.122, "mark the next eligible regular in stable order"): the first
-    // live one in id order, at once if one is on the field, else the first that comes inside the fallback.
-    // PICK (l.130 marks the "non-food carriers" for a tactic and says no more): a body holds one reservation,
-    // so the food mark passes over a regular that carries a tactic.
-    const mark = state.enemies.find((e) => mayCarry(e) && own.carriers[String(e.id)] === undefined);
-    if (mark) {
-      own.foodCarrier = mark.id;
-      own.foodMarkUntil = -1;
-    } else if (wave >= own.foodMarkUntil) {
-      own.foodMarkUntil = -1;
-      placeProp(state, ctx, PROP.food);
-    }
+  // The wait for an eligible regular to come (markCarriers gives the mark at its spawn) is
+  // food_carrier_fallback_s of the wave clock; past it a food breakable is placed instead (l.122).
+  if (own.foodMarkUntil >= 0 && wave >= own.foodMarkUntil) {
+    own.foodMarkUntil = -1;
+    placeProp(state, ctx, PROP.food);
   }
   // A carrier that left without a kill lifts its reservation.
-  if (own.foodCarrier >= 0) {
-    const e = enemyById(state, own.foodCarrier);
-    if (!e || e.gone) own.foodCarrier = -1;
-  }
+  own.foodCarriers = own.foodCarriers.filter((id) => {
+    const e = enemyById(state, id);
+    return e !== undefined && !e.gone;
+  });
   for (const id in own.carriers) {
     const e = enemyById(state, Number(id));
     if (!e || e.gone) delete own.carriers[id];
@@ -564,7 +585,7 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
 export const field: FieldModule = {
   init(state, _ctx) {
     const own: FieldOwn = {
-      flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarrier: -1, propLoot: {},
+      flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},
       propItem: {}, carriers: {}, seenEnemy: state.nextId.enemy, flyGemAge: [], flyCoinAge: [], receipt: null,
     };
     state.field.own = own as unknown as JsonObject;
@@ -752,8 +773,9 @@ export const field: FieldModule = {
    */
   drop(state, ctx, from: Enemy, credit) {
     const own = ownOf(state);
-    if (own.foodCarrier === from.id) {
-      own.foodCarrier = -1;
+    const fed = own.foodCarriers.indexOf(from.id);
+    if (fed >= 0) {
+      own.foodCarriers.splice(fed, 1);
       if (credit) placePickup(state, ctx, from.pos, PICKUP.food, ctx.data.number('food_heal'));
     }
     // A marked carrier's reservation goes to the loose pickup at its death; a body removed by the warning
