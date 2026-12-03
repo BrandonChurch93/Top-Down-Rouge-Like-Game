@@ -12,6 +12,7 @@ import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { CODE_MARKS, compose } from '../ui/compose';
+import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
 import { hudRowShare } from '../ui/hud-top';
@@ -63,7 +64,7 @@ export interface AppGame extends Game {
 
 const MS_PER_S = 1000;
 const S_PER_MIN = 60;
-const LIVE = ['hud', 'boss_bar', 'boss_warning', 'teach_captions'];
+const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice'];
 
 /** The system's insets in CSS px (pt), read from the page: env(safe-area-inset-*) through a probe. */
