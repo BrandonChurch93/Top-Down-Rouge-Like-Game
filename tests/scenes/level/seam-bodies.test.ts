@@ -289,6 +289,55 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(step(0, 0)).toBe(-1);
   });
 
+  it('faces a body the way its owner tells over the way it moves (Enemy.facing), by the same dead zone and hold; a told way of no length is not told', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state: State = dev.state;
+    const body: Enemy = state.enemies[0]!;
+    const share = facingDeadShare();
+    const hold = ticksOf(facingHoldS());
+    const none: SimEvent[] = [];
+    // A model never ticked with the state: the told way's side, against the way it moves and against the rider's side.
+    for (const side of [1, -1] as const) {
+      body.vel = { x: -side, y: 0 };
+      state.rider.pos = { x: body.pos.x - side, y: body.pos.y };
+      body.facing = { x: side, y: 0 };
+      const fresh = new SceneModel();
+      expect(fresh.list(state, 0).find((it) => it.kind === 'enemy' && it.id === body.id)!.facing).toBe(side);
+      // Told straight up the screen, or a way of no length: the way it moves.
+      for (const way of [{ x: 0, y: -1 }, { x: 0, y: 0 }]) {
+        body.facing = way;
+        expect(new SceneModel().list(state, 0).find((it) => it.kind === 'enemy' && it.id === body.id)!.facing, JSON.stringify(way)).toBe(-side);
+      }
+    }
+    const model = new SceneModel();
+    const facing = (): number => model.list(state, 0).find((it) => it.kind === 'enemy' && it.id === body.id)!.facing;
+    const step = (fx: number, fy: number, vx: number): number => {
+      state.clock.tick++;
+      body.facing = { x: fx, y: fy };
+      body.vel = { x: vx, y: 0 };
+      model.tick(state, none);
+      return facing();
+    };
+    // It walks left the whole test through and is told to face right: right.
+    expect(step(1, 0, -1)).toBe(1);
+    for (let n = 0; n < hold; n++) expect(step(1, 0, -1)).toBe(1);
+    // Told nearly straight down, its sideways part inside the dead zone: it keeps its side, whatever it walks.
+    const lean = share / 2;
+    const down = Math.sqrt(1 - lean * lean);
+    for (let n = 0; n < 2 * hold; n++) expect(step(-lean, down, -1)).toBe(1);
+    // Told clearly left: it turns on that tick; told right on the next: held for the hold's ticks.
+    expect(step(-1, 0, 1)).toBe(-1);
+    for (let n = 1; n < hold; n++) expect(step(1, 0, 1)).toBe(-1);
+    expect(step(1, 0, 1)).toBe(1);
+    // No longer told: the way it moves, as before the field.
+    for (let n = 0; n < hold; n++) step(1, 0, 1);
+    state.clock.tick++;
+    delete body.facing;
+    body.vel = { x: -1, y: 0 };
+    model.tick(state, none);
+    expect(facing()).toBe(-1);
+  });
+
   it('gives the same facing at any share between two ticks, and to a state it was never ticked with the plain look', () => {
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const model = new SceneModel();

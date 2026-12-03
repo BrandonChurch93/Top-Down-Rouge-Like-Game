@@ -9,11 +9,12 @@ import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ELITE_FORMS, FLAG, eliteGoing } from '../../../src/scenes/level/kinds';
+import { ELITE_FORMS, FLAG, RING_GOING, eliteGoing } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR } from '../../../src/scenes/level/standin-style';
-import { rowOf } from '../../../src/scenes/level/table';
+import { layItem, rowOf, standInIdsLeft } from '../../../src/scenes/level/table';
+import { ANY, register, unregister } from '../../../src/world/index';
 import { leavingOf } from '../../../src/ui/edge-marker';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -31,6 +32,11 @@ const HALVINGS = 24;
 const LONG_TEST_MS = 60_000;
 /** The four judged windows (config/showcase.json, windows, note), by name. */
 const WINDOW_SHAPES: Record<string, true> = { wide: true, ipad: true, phoneUpright: true, phoneSideways: true };
+
+/** The stand-in of an elite's going, by its id of the list (standins.ts). */
+const GOING_STAND_IN = 'level.elite.going';
+/** Shares of the way between two ticks a picture is asked at: no number of the game. */
+const SHARES = [0, 0.25, 0.5, 0.75] as const;
 
 const EDGES = ['left', 'right', 'up', 'down'] as const;
 type Edge = (typeof EDGES)[number];
@@ -388,7 +394,7 @@ describe('the going of an elite at a boss\'s warning', () => {
     expect(offs).toBeGreaterThanOrEqual(seen[0]!);
   }, LONG_TEST_MS);
 
-  it('draws him with no health mark and with the gold cue of his going, two points ahead of him', () => {
+  it('draws him with no health mark, and lists the gold cue of his going as an item of its own (R36): the kind ring, the look going', () => {
     for (const form of ELITE_FORMS) {
       const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
       const state = dev.state;
@@ -400,32 +406,90 @@ describe('the going of an elite at a boss\'s warning', () => {
       model.tick(state, []);
       const alive = shown(model, state, e.id)!;
       const marks = (): number => model.list(state, 0).filter((o) => o.kind === 'health' && o.id === e.id).length;
+      const cues = (alpha = 0): DrawItem[] => copy(model.list(state, alpha).filter((o) => o.kind === 'ring' && o.look === RING_GOING));
       const markedAlive = marks();
+      // No cue while he lives.
+      expect(cues()).toEqual([]);
       state.clock.tick++;
+      const born = state.clock.tick;
       model.tick(state, [withdraw(state, e)]);
       const going = shown(model, state, e.id)!;
-      const parts = (it: DrawItem) => { const rec = recorder(); rowOf('enemy').parts(it, rec.sink); return rec.parts; };
+      const parts = (it: DrawItem) => { const rec = recorder(); rowOf(it.kind).parts(it, rec.sink); return rec.parts; };
       const was = parts(alive);
       const now = parts(going);
-      const goldPoints = (list: typeof was) => list.filter((p) => p.shape === 'tri' && p.colour === COLOUR.elite);
       // The health mark is an item of its own (the row `health`, R38): one for him alive, none for him going.
       expect(markedAlive).toBe(1);
       expect(marks()).toBe(0);
-      // The body's own row lays no part of a health mark, alive or going.
+      // The body's own row lays no part of a health mark, alive or going, and no part of the cue: every part
+      // of the living body is there still, and no other.
       const health = (list: typeof was) => list.filter((p) => p.colour === COLOUR.hpBack || p.colour === COLOUR.hpFill).length;
       expect(health(was)).toBe(0);
       expect(health(now)).toBe(0);
-      const cue = goldPoints(now).filter((p) => !goldPoints(was).some((q) => q.x === p.x && q.y === p.y));
-      expect(cue.length).toBe(goldPoints(now).length - goldPoints(was).length);
-      expect(cue.length).toBeGreaterThan(1);
-      // Ahead of him, the way he goes, outside his body, pointing that way.
-      for (const p of cue) {
+      expect(now.map((p) => p.shape)).toEqual(was.map((p) => p.shape));
+      // The cue: one item, his id, his form, his shown place, his radius, his way.
+      const [cue, ...more] = cues();
+      expect(more).toEqual([]);
+      expect([cue!.id, cue!.form, cue!.x, cue!.y, cue!.size, cue!.facing, cue!.flags]).toEqual([e.id, form, going.x, going.y, going.size, going.facing, 0]);
+      expect(Math.cos(cue!.angle)).toBeCloseTo(WAY.right.dx, 12);
+      expect(Math.sin(cue!.angle)).toBeCloseTo(WAY.right.dy, 12);
+      expect(cue!.angle).toBe(going.angle);
+      // Among the scene's own marks: over every body, mark of health, the knight, shot and weapon's shape.
+      const list = model.list(state, 0);
+      const at = list.findIndex((o) => o.kind === 'ring' && o.look === RING_GOING);
+      for (const [i, o] of list.entries()) {
+        if (['enemy', 'health', 'rider', 'shot', 'shape'].includes(o.kind)) expect(i, o.kind).toBeLessThan(at);
+        if (o.kind === 'number') expect(i, o.kind).toBeGreaterThan(at);
+      }
+      // `t`: the share of his going that is spent, by the rules' ticks, between two ticks too.
+      const end = born + lasts;
+      for (const alpha of SHARES) expect(cues(alpha)[0]!.t).toBeCloseTo(alpha / (end - born), 12);
+      // Past his halt he goes, and the cue goes with him between two ticks.
+      for (let i = 0; i <= halt; i++) {
+        state.clock.tick++;
+        model.tick(state, []);
+      }
+      const spent = state.clock.tick - born;
+      const places = new Set<number>();
+      for (const alpha of SHARES) {
+        const c = cues(alpha)[0]!;
+        const body = shown(model, state, e.id, alpha)!;
+        expect(c.t).toBeCloseTo((spent + alpha) / (end - born), 12);
+        expect([c.x, c.y]).toEqual([body.x, body.y]);
+        places.add(c.x);
+      }
+      expect(places.size).toBe(SHARES.length);
+      // The stand-in of the cue: gold points ahead of him, the way he goes, outside his body, pointing that way.
+      const laid = parts(cue!);
+      expect(laid.length).toBeGreaterThan(1);
+      for (const p of laid) {
+        expect([p.shape, p.colour]).toEqual(['tri', COLOUR.elite]);
         expect(p.x - going.x).toBeGreaterThan(going.size);
         expect(p.y).toBeCloseTo(going.y, 12);
         expect(Math.cos(p.rot)).toBeCloseTo(WAY.right.dx, 12);
       }
-      // The rest of him is as he was: every part of the living body is there still.
-      expect(now.length).toBe(was.length + cue.length);
+      // A painter named for the look takes the cue whole: the scene lays nothing of its own for it.
+      const seen: { look: string; form: string; id: number }[] = [];
+      register('ring', RING_GOING, ANY, (it) => { seen.push({ look: it.look, form: it.form, id: it.id }); });
+      try {
+        const rec = recorder();
+        expect(layItem(cue!, rec.sink)).toBe(true);
+        expect(rec.parts).toEqual([]);
+        expect(seen).toEqual([{ look: RING_GOING, form, id: e.id }]);
+        // The going's stand-in stays named while his body's row is not painted whole, and goes with it.
+        expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(true);
+        register('enemy', ANY, ANY, () => {});
+        expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(false);
+        unregister('ring', RING_GOING, ANY);
+        expect(standInIdsLeft().has(GOING_STAND_IN)).toBe(true);
+      } finally {
+        unregister('ring', RING_GOING, ANY);
+        unregister('enemy', ANY, ANY);
+      }
+      // Off the list with him: forgotten at the warning's end.
+      state.clock.tick = end;
+      model.tick(state, []);
+      expect(cues()).toEqual([]);
+      expect(shown(model, state, e.id)).toBeUndefined();
     }
   });
 

@@ -67,9 +67,10 @@ export function paintedHealthBarTop(r: number): number {
  * How far sideways a body's direction must lean before it turns to that side, as a share of the direction's
  * length, and the seconds from one turn of a body to its next, at the least.
  * PICK (game-plan/BALANCE-feel.md l.519 and l.520 give `facing_flip_deadzone` and `facing_flip_s` for the
- * knight's mount; the plan has no line for an enemy's turn, and src/sim/contract/types.ts l.386 gives an
- * enemy a speed and no facing): an enemy turns by the mount's two settings. A body that comes straight down
- * the screen at the knight then keeps the side it had, where it flipped on every tick its speed crossed zero.
+ * knight's mount; the plan has no line for an enemy's turn, and src/sim/contract/types.ts l.541 to l.545
+ * give an enemy a way it faces and no side): an enemy turns by the mount's two settings, over the way its
+ * owner tells as over the way it moves. A body that comes straight down the screen at the knight then keeps
+ * the side it had, where it flipped on every tick its sideways part crossed zero.
  */
 export function facingDeadShare(): number {
   return settingNumber('facing_flip_deadzone');
@@ -130,9 +131,23 @@ export function deadBodyListedTicks(form: Enemy['form']): number {
   return ticksOf(FIGHT_FORMS.includes(form) ? deadFightBodyListedS() : deadBodyListedS());
 }
 
-/** The side a body looks to with nothing remembered of it: the way it moves; one that stands, to the rider. */
+/**
+ * The way a body is told to face by its owner (Enemy.facing, E4 of the contract's revision 3: "Absent = not
+ * told: a reader takes the way it moves"), or undefined where it is not told. A told way of no length is read
+ * as not told.
+ */
+export function toldWay(e: Enemy): { x: number; y: number } | undefined {
+  const way = e.facing;
+  return way !== undefined && (way.x !== 0 || way.y !== 0) ? way : undefined;
+}
+
+/**
+ * The side a body looks to with nothing remembered of it: the way it is told to face; not told, the way it
+ * moves; one that stands, to the rider.
+ */
 export function facingAtFirst(e: Enemy, riderX: number, x: number = e.pos.x): 1 | -1 {
-  const toward = e.vel.x !== 0 ? e.vel.x : riderX - x;
+  const told = toldWay(e);
+  const toward = told !== undefined && told.x !== 0 ? told.x : e.vel.x !== 0 ? e.vel.x : riderX - x;
   return toward < 0 ? -1 : 1;
 }
 
@@ -232,10 +247,12 @@ export class BodyMoments {
         m.turnedAt = now - this.hold;
         continue;
       }
-      // The direction it moves in; standing, the direction to the rider.
+      // The direction its owner tells (Enemy.facing); not told, the direction it moves in; standing, the
+      // direction to the rider. The dead zone and the hold stand over all three.
+      const told = toldWay(e);
       const moves = e.vel.x !== 0 || e.vel.y !== 0;
-      const dx = moves ? e.vel.x : rider.x - e.pos.x;
-      const dy = moves ? e.vel.y : rider.y - e.pos.y;
+      const dx = told ? told.x : moves ? e.vel.x : rider.x - e.pos.x;
+      const dy = told ? told.y : moves ? e.vel.y : rider.y - e.pos.y;
       const length = Math.hypot(dx, dy);
       if (length <= 0 || Math.abs(dx) < this.deadShare * length) continue;
       const side = dx < 0 ? -1 : 1;
