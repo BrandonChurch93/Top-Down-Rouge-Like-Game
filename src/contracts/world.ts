@@ -13,8 +13,8 @@ import type { Texture } from 'pixi.js';
 
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
-  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'rider'
-  | 'shot' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+  | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'health' | 'rider'
+  | 'shot' | 'shape' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
 /**
  * The yes or no facts of a thing, as bits of `WorldItem.flags`. The values live twice, in the scene and in
@@ -39,6 +39,13 @@ export interface WorldFlags {
   readonly big: 512;
   /** An elite going off at a boss's warning. */
   readonly leaving: 1024;
+  /**
+   * A named elite in veteran trim (kit/REQUESTS.md R46; game-plan/ENEMIES-elites.md l.24, "Starting on Level 6
+   * of each land, named elites appear in veteran trim"; ENEMIES-animation.md l.32, the veteran ring): on a
+   * body's item, living, going off or dead. Optional only until `FLAG` of src/world/index.ts carries the
+   * value too (that file is not the scene's): the scene sets the bit from this rev on.
+   */
+  readonly veteran?: 2048;
 }
 
 /**
@@ -71,21 +78,30 @@ export interface WorldItem {
   readonly facing: 1 | -1;
   /**
    * The row inside the kind. enemy: the body's id of the data (`enemy_la1_boar_raider`). hazard:
-   * `<shape>.<class>` (`circle.Heavy`). warning: the shape. gem: its tier. coin: coin, pouch, purse. pickup:
+   * `<shape>.<class>` (`circle.Heavy`). warning: the shape of an event's mark (circle, capsule, sector, ring),
+   * or `entry` for an entry mark of a boss's call, where one of the called comes in (kit/REQUESTS.md R27). gem: its tier. coin: coin, pouch, purse. pickup:
    * food, horn, keg, phial. prop: standard, food. solid: its size class. ring, spark: the cause. burst: the
    * id of the data of the body that died (as enemy). ground: the code of the land the level lies in (`LA1`
-   * to `LA8`), '' where no level stands behind it. rider, arena, chest, shot, trace, number: ''.
+   * to `LA8`), '' where no level stands behind it. health: the id of the data of the body it is the mark of
+   * (as enemy). rider, arena, chest, shot, trace, number: ''.
    */
   readonly look: string;
   /**
    * enemy: its form (regular, elite, namedElite, giant, boss, helper, event). burst: the form of the body
    * that died. hazard and warning: the phase (tell, live). arena: warning, fight, dead. chest: its source
-   * (elite, boss, war). Else '' or a damage class.
+   * (elite, boss, war). health: the form of the body it is the mark of. Else '' or a damage class.
    */
   readonly form: string;
   /** A share from 0 to 1: how far a tell has run, how much of a mark's life is spent. */
   readonly t: number;
-  /** A damage number's value; a body's share of health left. */
+  /**
+   * A damage number's value; a body's share of health left. health (kit/REQUESTS.md R38): the mark of the
+   * health of one living body that has one (an elite, a named elite, a giant, a boss), an item of its own
+   * laid over every living body and under the rider: `x`, `y` the middle of the bar as the scene lifts it
+   * over the body (R12), `size` the body's radius, `value` the share of its health left (0 to 1), `id`,
+   * `look` and `form` the body's, and of `flags` the body's `untargetable` alone. None is listed for a dead
+   * body nor for an elite going off.
+   */
   readonly value: number;
   /** Bits of `WorldFlags`. */
   readonly flags: number;
@@ -104,10 +120,14 @@ export interface WorldItem {
    * rules' `vel`, 0 at a halt; `hitAt`, the tick of his last hit, absent where he was never hit, and with it
    * `angle`, the direction the hit threw him, in radians: away from the body that struck, or against his
    * facing where no body did (the rules' event names no place of such a hit); `since`, the tick his facing
-   * last changed, absent while it has not.
+   * last changed, absent while it has not; and `sinceBefore` (kit/REQUESTS.md R22), the tick of his facing
+   * change before that one, absent where there was none and wherever `since` is absent: the facing before
+   * this one had lasted `since - sinceBefore` ticks when it ended, so a turn begun inside an unfinished flip
+   * can start where that flip stood. On every other kind it is absent.
    */
   readonly speed?: number | undefined;
   readonly since?: number | undefined;
+  readonly sinceBefore?: number | undefined;
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
@@ -125,6 +145,61 @@ export interface WorldItem {
    * towards 1), for a painter alone: the scene lays nothing of its own for it.
    */
   readonly brokenAt?: number | undefined;
+  /**
+   * kinds hazard, warning and shot (kit/REQUESTS.md R29): the rules' two ticks of the mark, `liveAt` the tick
+   * its tell ends and it is live from (Hazard.liveAt), `endAt` the tick it ends (Hazard.endAt). A live
+   * mark's age at a picture is `sink.now - liveAt`, and the share of its live time that is spent is that over
+   * `endAt - liveAt`; in the tell, `liveAt - sink.now` is the time left to the strike. An entry mark of a
+   * boss's call carries those of the call. Absent on every other kind.
+   */
+  readonly liveAt?: number | undefined;
+  readonly endAt?: number | undefined;
+  /**
+   * What a living body does now (kind enemy; kit/REQUESTS.md R7, R19), as the rules' contract says it
+   * (src/sim/contract/types.ts, EnemyAct and BossFight.pose). `state`: for a body of a fight (the fight's
+   * `enemyId` or one of its `enemyIds`) the fight's `pose` where its owner writes one ('entry', 'approach',
+   * 'tell', 'strike', 'recovery', 'rest', 'opening' ... : each owner lists the words of its roles); else
+   * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
+   * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
+   * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
+   * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
+   * and `until`. Whether a tell is the card's first is the painter's to reckon (`until` less
+   * `stateSince` beside the card's tell).
+   */
+  readonly state?: string | undefined;
+  readonly stateSince?: number | undefined;
+  readonly until?: number | undefined;
+  readonly card?: string | undefined;
+  /**
+   * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
+   * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
+   * `id` the shape's own; `look` the weapon's id of the data (`mutation_<line>` for a mutation's);
+   * `form` the weapon's form (base, evolved, fusion); `value` the weapon's slot (-1 for a mutation's).
+   * `shape` the kind of its geometry, and by it: circle: `x`, `y`, `size` = r. sector: `x`, `y`, `size` the
+   * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle. ring: `x`, `y`, `size`,
+   * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
+   * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
+   * of its long side.
+   * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
+   * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
+   * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
+   * (game-plan/BALANCE-weapons.md l.124: a cut on the knight's left sweeps from his left to his right, the
+   * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
+   * knight's facing of the same tick; 1 on every other shape.
+   * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S), with `endAt`
+   * the last tick it was in the list and `t` 1: a painter fades it by `sink.now` less `endAt`. `endAt` is
+   * absent while it is in the list. `liveAt` is absent.
+   */
+  readonly shape?: string | undefined;
+  /**
+   * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
+   * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`
+   * item's own x, y) and its radius, in L, so that the floor's painter keeps the things of a level's rim
+   * out of the ring (the lead's mail of Dec 3, 2026, 4:03 AM MT, the scene's Question 1). Absent: no lord's
+   * ring is locked. The object is the scene's own, used again at the next picture: read it, do not keep it.
+   */
+  readonly lordRing?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
 }
 
 /**
@@ -169,6 +244,11 @@ export interface WorldSink {
    * Absent or 0: a list drawn for no screen.
    */
   readonly pixelL?: number;
+  /**
+   * The width of the window drawn, in device pixels (kit/REQUESTS.md R47: a line the plan sizes on the
+   * upright phone scales by this width over that phone's). Absent or 0: a list drawn for no screen.
+   */
+  readonly widthPx?: number;
   /** The two heights of a number in the field, in points of the screen. Absent: the scene's own. */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
   /**
@@ -183,6 +263,13 @@ export interface WorldSink {
    */
   readonly blood?: boolean;
   readonly brightnessPct?: number;
+  /**
+   * The player's `highlight_enemy_attacks` (true: on) and the word of his `danger_mark_palette`, as the one
+   * who shows the scene handed them, each for itself (kit/REQUESTS.md R30). Absent: nobody handed it, and a
+   * painter lays what it lays at the setting's own start.
+   */
+  readonly highlightAttacks?: boolean;
+  readonly markPalette?: string;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */
