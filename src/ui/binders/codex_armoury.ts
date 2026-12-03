@@ -10,6 +10,7 @@ import { fusions, levels, planTable, relics, weapons } from '../../data/index';
 import { hasWords, nameOf } from '../words';
 import { saveA } from './fixtures/account';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 
 export const screens = ['codex_armoury'] as const;
 
@@ -359,7 +360,7 @@ function showDetail(elements: LayoutElement[], view: ArmouryView, chosen: string
  */
 export const bind: Binder = (elements, ctx) => {
   const sample = chosenIn(elements);
-  const given = ctx.view as ArmouryView | undefined;
+  const given = viewIn<ArmouryView>(ctx);
   const chosen = given?.chosen ?? sample;
   if (given !== undefined && (chosen === null || (isMet(given, chosen) && sample !== null && armouryMoment(chosen) === armouryMoment(sample)))) return show(elements, given, ctx.file);
   const view = shownView();
