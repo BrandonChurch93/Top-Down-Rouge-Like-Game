@@ -285,8 +285,8 @@ export function controlId(el: LayoutElement, cards: number): string {
 }
 
 /**
- * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a word or a
- * mark shows when its middle is inside, and then only the part of it inside (its `clip`). A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
+ * A list that scrolls (`clip`) shows only what lies inside its box: a face is cut to the box, a mark shows
+ * when its middle is inside, a word when any part of it is, and then only the part of it inside (its `clip`). A list whose rows end below its box scrolls (LEAD-RULINGS.md LR363:
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
@@ -322,7 +322,9 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     }
     const midX = r.x + r.width / 2;
     const midY = r.y + r.height / 2;
-    if (!((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
+    // A mark shows when its middle is inside. A word shows by any part of it in sight (the lore of a pane whose
+    // box begins a line over the pane's foot keeps that line: LR363, "one cut row"), cut to that part below.
+    if (item.kind !== 'text' && !((!y || (midY >= box.y && midY <= box.y + box.height)) && (!x || (midX >= box.x && midX <= box.x + box.width)))) continue;
     // Kept, and past the window on an axis it cuts (lore grown past a pane's foot, a chip's word past its row):
     // the part in sight goes with it, inside any window that cut it before.
     if (bottom - top < r.height || right - left < r.width) {
@@ -463,7 +465,6 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const words = el.text !== undefined ? el.text : el.text_key !== undefined ? options.words(el.text_key, el.vars) : el.name_id !== undefined ? options.nameOf(el.name_id) : null;
       if (words !== null && el.size !== undefined) {
         const paint = textPaint(el.style);
-        const isControl = el.role !== undefined && el.role !== 'read';
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
         // The room a word keeps free left and right (research/round7/compose/SCHEMA.md l.135, `pad`): its words
@@ -480,7 +481,9 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         else items.push({
           kind: 'text', rect: room, text: words, color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
-          valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
+          // A word that names no place in its room stands in its middle, top to bottom (SCHEMA.md l.132, "defaults: center";
+          // LR472 (1): "a title with fewer lines than its room is centred in the room").
+          valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
         });
       }
