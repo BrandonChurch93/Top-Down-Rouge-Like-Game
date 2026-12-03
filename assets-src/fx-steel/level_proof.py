@@ -67,6 +67,17 @@ def labelled(label, images, gap=PAD):
     return sheet
 
 
+def stacked(rows, what):
+    if not rows:
+        return
+    sheet = Image.new('RGB', (max(r.width for r in rows), sum(r.height for r in rows)), BG)
+    y = 0
+    for r in rows:
+        sheet.paste(r, (0, y))
+        y += r.height
+    save(sheet, what)
+
+
 def main():
     # the first word: the wide window's tick; then `<window>=<tick>` for a window whose run differs (the field of
     # view is a rule, so each window plays its own run of the seed and has its own tick with deaths in a crowd)
@@ -74,7 +85,8 @@ def main():
     ticks = {name: tick for name in WORDS}
     for word in sys.argv[2:]:
         name, n = word.split('=')
-        ticks[name] = int(n)
+        if name != 'split':
+            ticks[name] = int(n)
     stills, source = {}, ''
     for name in WORDS:
         facts = json.load(open(os.path.join(OUT, f'FACTS-t{ticks[name]}.json')))
@@ -119,15 +131,34 @@ def main():
         label = (f"Blood {word}: a death of the level (wide window, {source}, tick {s['tick']}) at 100 and at 400 percent; "
                  f"beside it approved {key}, moments 1 and 2, with its Boar Raider as tall as the game's, at 100 and at 400 percent.")
         rows.append(labelled(label, [cut, cut.resize((CROP * 4, CROP * 4), Image.NEAREST)] + small + big))
-    if rows:
-        w = max(r.width for r in rows)
-        sheet = Image.new('RGB', (w, sum(r.height for r in rows)), BG)
-        y = 0
-        for r in rows:
-            sheet.paste(r, (0, y))
-            y += r.height
-        save(sheet, 'A death in the level at 100 and 400 percent beside FX4-3 and FX4-2')
+    stacked(rows, 'A death in the level at 100 and 400 percent beside FX4-3 and FX4-2')
 
+    # who draws what at one death (the lead's order of 3:06 AM MT, Dec 3 2026): the bodies' falling clip is not in
+    # main's pack yet, so `split=<the out/work/effects of a tree with the bodies' branch merged>,<its rev>,<tick>,<tick>`
+    # reads that tree's stills: the same place, with the effects painted and with the scene's stand-in in their place
+    split = []
+    for word in sys.argv[2:]:
+        if not word.startswith('split='):
+            continue
+        folder, rev, *at = word[6:].split(',')
+        hz = None
+        for t in at:
+            facts = json.load(open(os.path.join(folder, f'FACTS-t{t}.json')))
+            got = {s['mode']: s for s in facts['stills'] if s.get('window') == 'wide' and s.get('blood') and 'mode' in s}
+            s = got['painted']
+            kills = [d for d in stills[('wide', 'painted', True)]['recent'] if d['type'] == 'kill']
+            best = max(kills, key=lambda k: (sum(1 for o in kills if abs(o['px'] - k['px']) < CROP // 2 and abs(o['py'] - k['py']) < CROP // 2), k['tick']))
+            box = (best['px'] - CROP // 2, best['py'] - CROP // 2, best['px'] + CROP // 2, best['py'] + CROP // 2)
+            cuts = [Image.open(os.path.join(folder, '..', '..', '..', got[m]['file'])).convert('RGB').crop(box).resize((CROP * 4, CROP * 4), Image.NEAREST) for m in ('painted', 'standin')]
+            refs = [approved('FX4-3', 'on', m) for m in (1, 2)]
+            f4 = GAME_BODY_L * s['pxPerL'] / BODY_PX * 4
+            big = [r.resize((round(r.width * f4), round(r.height * f4)), Image.LANCZOS) for r in refs]
+            label = (f"Who draws what at one death, in the level at 400 percent (wide window, {source}; a merge of this branch and the bodies' {rev}, "
+                     f"made for this still and pushed nowhere), tick {s['tick']}, {s['tick'] - best['tick']} ticks after the death at the middle. "
+                     f"1: the bodies' falling clip (Q3) under the painted effects (Q7). 2: the same with the scene's stand-in in the effects' place, "
+                     f"so the falling bodies show. 3 and 4: approved FX4-3, moments 1 and 2, its Boar Raider as tall as the game's, at 400 percent.")
+            split.append(labelled(label, cuts + big))
+    stacked(split, 'Who draws what at a death in the level at 400 percent beside FX4-3')
 
 if __name__ == '__main__':
     main()

@@ -1,5 +1,26 @@
 # effects_painter: report (newest on top)
 
+## FX 1 (the deaths and the sparks in the real level), branch agent/world-effects
+
+Written 3:34 AM MT, Thursday December 3 2026 (started 2:32 AM MT). The proof is under `assets-src/fx-steel/proof/`; it is made by `src/world/effects/dev/still.mjs` (the stills, the clip's frames) and `assets-src/fx-steel/level_proof.py` (the sheets), nothing by hand.
+
+- What the stills ride, MEASURED: the committed `replays/la1-1-none-seed-0.json` is refused by the rules until RIDE T22 (data c6ca5081 against main's eaac330b), so each still is the dev page's own rider on the real rules (`createSim`, the first ride's start, cap row `computer`) at seed 20261202, and says so in its line (the lead's word of 3:16 AM MT). The field of view is a rule (`viewOf(width / height)`, as the capture does), so each window plays ITS OWN run of that seed: one tick does not exist in all four. `still.mjs --find 3000,30000` rides each window to the run's end and names the ticks with the most deaths in the 12 ticks before; the stills are the first of each list: wide tick 14746 (196 bodies, 7 deaths in the half second before), iPad tick 10988 (122, 6), upright phone tick 7374 (95, 7), sideways phone tick 10982 (126, 6). The runs end (the rider dies) at ticks 16406, 14446, 14550 and 12900.
+- "Beside FX7-1 at the same size": FX7-1 is scaled so that one L of it is as many pixels as one L of the window (FX7-1 is the wide window's picture: its width stands for the wide window's 24 L), then set about its middle into the window's size. Pixels a L, MEASURED from the page: wide 80.00, iPad 98.53, upright phone 96.44, sideways phone 96.44.
+- A death at 100 and at 400 percent: the 240 pixel square about the place with the most deaths of the wide still, blood on beside FX4-3 and blood off beside FX4-2 (moments 1 and 2, their Boar Raider as tall as the game's). In this run every death in view comes in a cluster (one cut of the Greatsword fells five at tick 14743), so the square holds five deaths, not one; one death alone is in the sheet of FX DEATH.
+- Who draws what at one death, shown: main's pack holds no falling clip of the bodies yet (it comes with WORLD 3), so the sheet `Who draws what at a death...` is made from a merge of this branch (81c72f4) and `origin/agent/world-bodies` e01561a in a worktree of its own, pushed nowhere: the same square with the effects painted and with the scene's stand-in ring in their place, 3 and 9 ticks after the death, beside FX4-3.
+- The clip: 300 frames, one a tick of the rules, 60 a second, the wide window from tick 14747, h264 at crf 23, 8.2 MB.
+- What a fresh eye would fault, by what the level shows (the next rev's work, in this order):
+  1. THE EFFECTS HIDE THE FALL. Five deaths in one place lay five flashes, five dust rings and five sprays: the bodies' falling clip under them cannot be seen at 3 ticks nor at 9. Approved FX4-3 shows each body whole with a small spark at the wound and a few thin spurts. Mine is too much for a crowd: the dust and the spray reach beyond the body, the splinters are large and grey and read as rubble.
+  2. The dust's lobes are hard (approved: soft), the embers stay near (approved: thin streaks that fly far), the splinters (approved: few, small, the body's own gear).
+  3. The burst is laid over the gems that drop at the death for its 0.3 s (kit/03: a death never hides a pickup). The order of the layers is the scene's; my half is to keep the burst thin enough to see through. Filed to the lead as a fault of the kind "covers what must be read".
+  4. No direction of the blow (R15), the hound bleeds until the burst carries the form (R16), the settings come by `setEffects` (R14).
+  5. The white slash of FX4-3 and FX7-1 is P11's, not in this rev.
+- Asked and entered by the lead in kit/REQUESTS.md: R14 (the sink carries `blood_effects` and `vfx_brightness_pct`), R15 (the angle on the spark's and the burst's item), R16 (the burst carries the dead body's look and form); ordered of the scene for SCENE 16.
+- The Giant Boar Raider's death spray is mine (the lead, 3:16 AM MT; /root/giants_painter's times, 3:22 AM MT: it begins at `deadAt` + the hitstop + three death keys, read from `bigTimes(1)` of `src/world/bodies/big/`, at half the drawn length toward `facing`). Not painted yet.
+- P11 so far, not committed: one take of the Greatsword's cut (`gpt_image_2_6_flare`), kept so far, and the script that bends it onto the arcs of `w_greatsword_arc_deg`; no painter, no proof yet.
+- MEASURED after the merge of main fa0ae7a1 (T22), rev 3ad0a13: `npm test` exit 0, 235 files (234 passed, 1 skipped), 3,195 passed, 0 failed, 42 skipped; tsc exit 0; `npm run build` exit 0. The numbers of this rev are in the mail and in the commit after this one.
+- Takes: fx-steel 2 made, 2 kept (glow 1 of 12, matter 1 of 12); fx-greatsword 1 made (swing 1 of 12). All `gpt_image_2_6_flare`.
+
 ## FX DEATH (Q7, P12 of work/SAMPLE-MAP.md 3.2), branch agent/world-effects
 
 Started 2:32 AM MT, Thursday December 3 2026. The full account of the pictures is `assets-src/fx-steel/RECIPE.md`; this file holds what the mail has no room for.
