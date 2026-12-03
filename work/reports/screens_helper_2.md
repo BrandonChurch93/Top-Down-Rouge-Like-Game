@@ -21,11 +21,47 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
   EQUIP, BUY, the lock's two lines and the achievement's task are in place; every picture of `art/cache/` is a
   stand-in box or ring (the files are not in the repo). On the upright phone the Store's second row of tiles
   shows no name (it is cut by the list's window, as composed).
-- Text size 125% and 150%: bound and tested on every file of the three sizes (the same expectations); the
-  stills are taken at 100% alone, so I have not seen 125% and 150% drawn (UNKNOWN).
-- The gate's seam titles (`M12.10: `, `M12.11: `, `M12.16: `, tools/GATE-2.md on agent/gate): those lines of
-  game-plan/STORES.md section 4 are the layout under forced safe areas, the input, and the words for touch and
-  for an app. None is proved by a binder test of mine, so no test of mine is titled so (PICK: no title).
+- Text size 125% and 150%: bound and tested on every file of the three sizes (the same expectations); drawn
+  and looked at after this rev, see the next section.
+- The gate's seam titles (`M12.10: `, `M12.11: `, `M12.16: `, tools/GATE-2.md on agent/gate): none is proved by
+  a binder test of mine, so no test of mine is titled so (the lead's ruling of 1:37 AM MT: the pick stands).
+  The three lines of game-plan/STORES.md section 4: M12.10 = l.177 "Layout: `viewport-fit=cover`, safe areas
+  that can be set from outside, and any resize or turn during a run handled by the window rule (LR515)";
+  M12.11 = l.178 "Input: pointer events and the standard Gamepad mapping"; M12.16 = l.183 "Words: the strings
+  that name keys, a mouse, a tab or a browser have wordings for touch and for an app". Mailed at 1:40 AM MT to
+  /root/tools_builder and /root/sandbox_prober. STATED by /root/sandbox_prober (1:42 AM MT): M12.16 is its own
+  with G after T21 LANDED; M12.10 and M12.11 are not its own and it told the lead they lack an owner.
+
+### The look at 125% and 150% (owed to the lead; MEASURED 1:41 to 1:47 AM MT on the build of b4cc9af8)
+
+- How: a scratch script (not committed) on the built page in the headless browser, the four windows; for each
+  of 125 and 150, `window.game.setTextSize(pct)`, `window.game.openScreen(screen, moment)`, a still of the
+  stage. 243 stills a size (every moment of my eight in every window that holds it), 0 page faults, no moment
+  refused. The files drawn are the `_t125` and `_t150` ones as composed (a still shows no binder's work).
+- LOOKED AT by me, both sizes side by side, in the wide window, the iPad, the upright phone and the sideways
+  phone, one moment a screen (24 sheets): world_map `realm_save_a`, mount_won `longest_name`, upgrades
+  `forge_save_a`, refund_confirm `refund_with_saved_run`, store `focus_tab_stock_buy`, buy_confirm
+  `found_weapon_over_store`, outfitter `owned_equip`, stable `mutation_preview`. The other moments are drawn
+  and NOT looked at.
+- SEEN, all eight: the words are larger at 125% and larger again at 150% (G's mend holds); titles, wallets,
+  tabs, rows, prompts and buttons keep their words inside their plates; a list shows fewer rows and its last
+  row cut by the list's window (it scrolls), a long word goes to two lines (HORSE CLOTH and its value on the
+  Stable at 150%, a tile's name on the Outfitter, the prompt's lines); the Store's tiles turn from a grid of
+  pictures into rows at 150% on the computer.
+- SEEN and listed as faults or doubts, each as composed (none is a binder's):
+  1. upgrades, iPad at 150% (and under refund_confirm): ATTACK SPEED goes to two lines and its second line
+     stands on the row's lower edge.
+  2. A title's rule with its diamond is drawn through the foot of the title's letters: upgrades on the computer
+     (UPGRADES), refund_confirm in every window (REFUND UPGRADES?), outfitter and mount_won on the sideways
+     phone. The same is seen at 100% (the stills of b4cc9af8), so it is not the Text size's.
+  3. world_map, iPad at 150%: the fourth column's plaques (SCORCHED WASTES, FROSTPEAK PASS) are cut by the
+     window's right edge and a pan bar stands under the map (the map pans there); on the sideways phone the
+     second plaque is cut by the tip's panel at both sizes (the map pans there too).
+  4. stable, sideways phone, both sizes: a cream bar with no word stands over the Equipped plate (the top of
+     the mutation panel, cut by the list's window).
+  5. upgrades on the computer, both sizes: a row's five pips are seen as one small gold dot (the empty pips
+     are not seen against the row).
+  6. Pictures: every well, medallion and painting is a stand-in box or ring (art/cache is not in the repo).
 
 ### 1f39813f (committed 1:03 AM MT): world_map, mount_won, upgrades, refund_confirm
 
