@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## PAINT: R68 SEEN, THE ICONS IN ONE INK, AND MAIN (Dec 3, 2026, 11:19 AM MT)
+## PAINT: R68 SEEN, THE ICONS IN ONE INK, AND MAIN (Dec 3, 2026, 11:18 AM MT)
 
 The lead's mail of 11:02 AM MT: merge main, R68 in my next rev through G, a still of the bar's fill in its well.
 Holds origin/main 34a176cf0 (T31's 2b954df4 and kit landing 32, merged) and origin/agent/screens f4cc800e.
@@ -53,7 +53,7 @@ and scroll.track carry `turned: true`, read as rev 0ca0a25cf reads them; knob.ro
 shapes come in its rev 4. The path `references/kit/parts/redraw/seal.seal.png` on Main's view_victory is the
 row `seal`: the layout's name is G's to change.
 
-MEASURED (11:15 to 11:18 AM MT, on acbebd1ac, niced): quick list (tests/ui, tests/app, tests/packs,
+MEASURED (11:15 to 11:17 AM MT, on acbebd1ac, niced): quick list (tests/ui, tests/app, tests/packs,
 engine-math, no-clock, scenes/level/seam-18) 127 files passed; 1,441 tests: 1,439 passed, 0 failed, 2 skipped.
 tsc clean. Build 0: dist 3,183 files, 79,226,885 bytes. hostcheck PASS. Before it, on f14fd854e (the merge of
 main and the R68 test, 11:09 to 11:12 AM MT): 126 files passed; 1,434 tests: 1,432 passed, 0 failed, 2 skipped;
