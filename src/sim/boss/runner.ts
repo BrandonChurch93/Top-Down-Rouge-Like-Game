@@ -12,12 +12,10 @@
 // A land's signature changes this role only through RunnerSeams below (role.ts, Signature): the fight of a
 // land with no signature handed in, and every seam a signature leaves out, plays the plain kit.
 //
-// WAITS FOR THE DATA AGENT (asked Dec 3, 2026; the plan's words of the role, in no card, so no card's words
-// to read them off; no stand-in is typed, and what needs them stays off):
-// - `runner.burst_s` (l.541 "Every 5.0 s it bursts to Sprint for 1.0 s"): until it is named the Runner never
-//   bursts; `runner.burst_every_s` is read and waits with it.
-// - `runner.helpers_at_s` (l.546 "let loose at 15 s"): until it is named no helper is let loose.
-// - The name of the coins the stronger form's cart spills in a land other than the Keep (CART_COINS below).
+// Named by the data since DV15 (main d8ad8b5b): `runner.burst_s` (l.541 "it bursts to Sprint for 1.0 s") and
+// `runner.helpers_at_s` (l.546 "let loose at 15 s").
+// WAITS FOR THE DATA AGENT: the name of the coins the stronger form's cart spills in a land other than the
+// Keep (CART_COINS below).
 //
 // WAITS FOR CONTRACT 3 (asked of the mapper Dec 3, 2026; its answers of 12:47 AM MT in brackets):
 // - The two gates in the ring wall and the gate that unbars [`ring.gates?: { dir, open }[]`]: the gate the
@@ -38,7 +36,7 @@ import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, V
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, dist, fleeStep, held, holdInRing, layOwn, leadingBand, namedOrNull, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import { angleTo, cardCount, cardMeasure, dist, fleeStep, held, holdInRing, layOwn, leadingBand, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -97,17 +95,25 @@ export interface RunnerKit extends RoleKit {
   /** Its gaits, in L a second (Run, and Sprint in a burst, l.541). */
   runLs: number;
   sprintLs: number;
-  /** A burst starts every so many seconds and lasts so long; the length null while the data does not name it. */
+  /** A burst starts every so many seconds and lasts so long. */
   burstEveryS: number;
-  burstS: number | null;
+  burstS: number;
   /** The live seconds of the fight after which it leaves (l.542). */
   escapeS: number;
-  /** The longest it can be out of reach in one go; nothing when it is always hittable (LR63). */
-  unreachableMaxS: number;
+  /**
+   * The longest it can be out of reach in one go; nothing when it is always hittable (LR63). Null where the
+   * land's card names no such setting: there the Runner is always hittable.
+   * PICK (boss-cards/LA2-wild-hunt-forest.md l.172 and boss-cards/LA3-rotwood-marsh.md l.173: "unreachable
+   * time is zero (LR63)", with no setting's name, where the other lands' cards write
+   * `<runner>.unreachable_max_s` = 0): a card with no such name gives no time out of reach, and no number
+   * is typed for it. Asked of the data agent by SIGNS A (`hart.unreachable_max_s`); when the names land they
+   * are read as every other land's.
+   */
+  unreachableMaxS: number | null;
   helperCap: number;
   helper: string;
-  /** The live seconds of the fight at which the helpers are let loose; null while the data does not name it. */
-  helpersAtS: number | null;
+  /** The live seconds of the fight at which the helpers are let loose. */
+  helpersAtS: number;
   /** The gold spill (l.545; LR91): the share of its health between two spills, what one spill holds, the sizes and the cap. */
   spill: { share: number; pouches: number; coins: number; pouchGold: number; coinGold: number; capGold: number };
   caltrop: Card & { class: DamageClass; withinL: number; count: number; radiusL: number; spacingL: number; lifeS: number };
@@ -118,12 +124,17 @@ export interface RunnerKit extends RoleKit {
 
 const cache = new WeakMap<SimData, Map<number, RunnerKit>>();
 
-/** One of the land's Runner card's own settings, by the end of its name (`<runner>.spill.coins`, LR91). */
-function ofLandCard(data: SimData, land: number, ending: string): number {
+/** One of the land's Runner card's own settings, by the end of its name (`<runner>.spill.coins`, LR91); null when the card names none. */
+function ofLandCardOrNull(data: SimData, land: number, ending: string): number | null {
   const card = (bossCards[`LA${land}`] ?? []).find((c) => c.role === 'Runner');
   const name = card?.settings.find((s) => s.endsWith(ending));
-  if (name === undefined) throw new Error(`the Runner's card of land ${land} names no setting that ends in ${ending}`);
-  return data.number(name);
+  return name === undefined ? null : data.number(name);
+}
+
+function ofLandCard(data: SimData, land: number, ending: string): number {
+  const value = ofLandCardOrNull(data, land, ending);
+  if (value === null) throw new Error(`the Runner's card of land ${land} names no setting that ends in ${ending}`);
+  return value;
 }
 
 /** The Runner's kit in a land (the rest between attacks and the spill are the land's). */
@@ -150,12 +161,12 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
     runLs: data.number('speed_run') * ride,
     sprintLs: data.number('speed_sprint') * ride,
     burstEveryS: data.number('runner.burst_every_s'),
-    burstS: namedOrNull(data, 'runner.burst_s'),
+    burstS: data.number('runner.burst_s'),
     escapeS: data.number('runner.escape_s'),
-    unreachableMaxS: ofLandCard(data, land, '.unreachable_max_s'),
+    unreachableMaxS: ofLandCardOrNull(data, land, '.unreachable_max_s'),
     helperCap: bossHelperCap('Runner'),
     helper: HELPER,
-    helpersAtS: namedOrNull(data, 'runner.helpers_at_s'),
+    helpersAtS: data.number('runner.helpers_at_s'),
     spill: {
       share: data.number('runner.spill_every_share'),
       pouches: ofLandCard(data, land, '.spill.pouches'),
@@ -870,15 +881,13 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         hazard.shape = { kind: 'capsule', x0: l.x0 + ux * a, y0: l.y0 + uy * a, x1: l.x0 + ux * b, y1: l.y0 + uy * b, r: kit.flick.wideL / 2 };
       });
     }
-    // The burst (l.541): every runner.burst_every_s it rides at Sprint for the burst's time. WAITS for the
-    // data's name of that time: while it has none the Runner never bursts.
-    if (kit.burstS !== null) {
-      own.sinceBurst += 1;
-      if (own.burstLeft > 0) own.burstLeft -= 1;
-      if (own.sinceBurst >= ctx.ticks(kit.burstEveryS)) {
-        own.sinceBurst = 0;
-        own.burstLeft = ctx.ticks(kit.burstS);
-      }
+    // The burst (l.541): every runner.burst_every_s it rides at Sprint for the burst's time (runner.burst_s,
+    // named by the data since DV15), on its way to the gate too (l.542 "with its usual Sprint bursts").
+    own.sinceBurst += 1;
+    if (own.burstLeft > 0) own.burstLeft -= 1;
+    if (own.sinceBurst >= ctx.ticks(kit.burstEveryS)) {
+      own.sinceBurst = 0;
+      own.burstLeft = ctx.ticks(kit.burstS);
     }
     // Its gait; a slow of the weapons slows it (LR67).
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
@@ -998,8 +1007,8 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
         if (!own.leaving && own.lived >= ctx.ticks(kit.escapeS)) own.leaving = true;
-        // The helpers (l.546). WAITS for the data's name of their time: while it has none, none is let loose.
-        if (!own.helped && !own.leaving && kit.helpersAtS !== null && own.lived >= ctx.ticks(kit.helpersAtS)) {
+        // The helpers (l.546), at runner.helpers_at_s (named by the data since DV15).
+        if (!own.helped && !own.leaving && own.lived >= ctx.ticks(kit.helpersAtS)) {
           own.helped = true;
           loose(state, ctx, fight, body);
         }
