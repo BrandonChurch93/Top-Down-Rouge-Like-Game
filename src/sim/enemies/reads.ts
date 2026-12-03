@@ -85,8 +85,17 @@ export type { StandIn };
 
 interface Named { numbers: Record<string, number | undefined>; strikeClass?: string | null }
 
+/** A view of cards by their headings, each with its named numbers. */
+type CardView = { cards?: Record<string, Named | undefined> } | undefined;
+
+/**
+ * The card as a view of the data names it: views.enemyAttacks, then views.behaviourAttacks (the hands' cards
+ * by name, DV16: asked by its name, so that it is read from the tick the tree's data holds it and every
+ * stand-in under it falls with no change here).
+ */
 function namedOf(heading: string): Named | undefined {
-  return (views.enemyAttacks.cards as unknown as Record<string, Named | undefined>)[heading];
+  const all = views as unknown as Record<string, CardView>;
+  return all['enemyAttacks']?.cards?.[heading] ?? all['behaviourAttacks']?.cards?.[heading];
 }
 
 /** The card of a heading, as the data holds it. */

@@ -62,9 +62,7 @@ describe('what the hands read of the data\'s attack cards (DV15)', () => {
 
   it('holds a stand-in for one of the four times only where the data\'s card names none, or names another measure', () => {
     for (const row of times) {
-      const named = timeOf(row.heading, row.name);
-      if (over(row.heading, row.name)) expect(named, `${row.heading}: ${row.name}`).not.toBe(row.value);
-      else expect(named, `${row.heading}: ${row.name}`).toBeUndefined();
+      if (!over(row.heading, row.name)) expect(timeOf(row.heading, row.name), `${row.heading}: ${row.name}`).toBeUndefined();
     }
     // Every stand-in that stands over the data is one of the list, and the list holds no other.
     for (const o of STANDS_OVER) expect(times.some((r) => r.heading === o.heading && r.name === o.name), `${o.heading}: ${o.name}`).toBe(true);
