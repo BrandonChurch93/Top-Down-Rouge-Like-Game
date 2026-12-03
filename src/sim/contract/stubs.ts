@@ -10,7 +10,9 @@ import type {
   BossModule, CardsModule, ChestsModule, Ctx, DirectorModule, EnemiesModule, FieldModule, Modules, RiderModule, WeaponsModule,
 } from './modules';
 import { addEnemy, enemyById, takeId } from './state';
-import type { EndRoute, RunPhase, State } from './types';
+import { solidGap } from './solids';
+import { PROP_CLASSES } from './types';
+import type { Barrier, EndRoute, RunPhase, Solid, State } from './types';
 
 function nothing(): void {}
 
@@ -36,7 +38,17 @@ export const stubRider: RiderModule = {
   hurt: () => ({ landed: false, taken: 0, waived: false }),
   heal: () => 0,
   rewardsClosed: nothing,
+  /** Contract 3 (R2): no rise is made; what the rise's source takes is taken, the rise is counted and told. */
+  rise(state, ctx, source) {
+    if (source === 'extraTry') state.run.extraTryUsed = true;
+    else if (state.rider.reviveLeft > 0) state.rider.reviveLeft -= 1;
+    state.stats.rises += 1;
+    ctx.emit({ type: 'revived', source });
+  },
 };
+
+/** The stub field's own count of the barriers it laid, in field.own: its ids rise from 1 and are never used twice. */
+const STUB_BARRIERS = 'stubBarriers';
 
 export const stubField: FieldModule = {
   init: nothing,
@@ -46,13 +58,19 @@ export const stubField: FieldModule = {
   },
   beginClear(state, ctx) {
     state.run.phase = 'settling';
+    // Contract 3 (C1): right after the phase is set and before a gem is settled.
+    ctx.modules.cards.atClear?.(state, ctx);
     state.run.settleUntil = state.clock.tick + ctx.ticks(ctx.data.number('victory_settle_s'));
   },
   settle(state, ctx) {
     if (state.clock.tick >= state.run.settleUntil) endOf(state, ctx, 'clear', 'victory');
   },
   collect: nothing,
-  cleanUp: nothing,
+  /** Contract 3 (S1): a barrier is taken off at its `until`. */
+  cleanUp(state) {
+    const barriers = state.field.barriers;
+    if (barriers !== undefined && barriers.some((b) => b.until <= state.clock.tick)) state.field.barriers = barriers.filter((b) => b.until > state.clock.tick);
+  },
   drop: nothing,
   place: nothing,
   addGold: nothing,
@@ -60,6 +78,38 @@ export const stubField: FieldModule = {
     endOf(state, ctx, route, route === 'death' ? 'defeat' : 'ended');
   },
   hitProp: () => false,
+  /** Contract 3 (S1): the barrier is laid as asked, with the stub's own id; nothing under it is moved and nobody is noted as passing. */
+  raise(state, _ctx, ask) {
+    const laid = state.field.own[STUB_BARRIERS];
+    const id = (typeof laid === 'number' ? laid : 0) + 1;
+    state.field.own[STUB_BARRIERS] = id;
+    const barrier: Barrier = { id, class: 'barrier', shape: { ...ask.shape }, until: ask.until, owner: ask.owner };
+    if (ask.ownerId !== undefined) barrier.ownerId = ask.ownerId;
+    if (ask.passUntilClear !== undefined) barrier.passUntilClear = ask.passUntilClear;
+    if (ask.stopsShots !== undefined) barrier.stopsShots = ask.stopsShots;
+    (state.field.barriers ??= []).push(barrier);
+    return id;
+  },
+  lower(state, _ctx, id) {
+    const barriers = state.field.barriers ?? [];
+    if (!barriers.some((b) => b.id === id)) return false;
+    state.field.barriers = barriers.filter((b) => b.id !== id);
+    return true;
+  },
+  /**
+   * Contract 3 (addendum 009): the stub clears in the list it holds, which nothing makes again: every prop
+   * of state.field.solids of which any part lies inside the circle, not cleared before, takes this tick.
+   */
+  clearSolids(state, _ctx, x, y, r) {
+    const cleared: Solid[] = [];
+    for (const solid of state.field.solids ?? []) {
+      if (solid.clearedAt !== undefined || !PROP_CLASSES.some((c) => c === solid.class)) continue;
+      if (solidGap(solid.shape, x, y, r) >= 0) continue;
+      solid.clearedAt = state.clock.tick;
+      cleared.push(solid);
+    }
+    return cleared.sort((a, b) => a.id - b.id);
+  },
 };
 
 export const stubWeapons: WeaponsModule = {
@@ -138,6 +188,10 @@ export const stubCards: CardsModule = {
   xpForNextLevel: () => 0,
   legalRanks: () => [],
   grant: nothing,
+  /** Contract 3 (C1): the hands still owed at Clear are dropped. */
+  atClear(state) {
+    if (state.xp.handQueue.length > 0) state.xp.handQueue = [];
+  },
 };
 
 export const stubChests: ChestsModule = {

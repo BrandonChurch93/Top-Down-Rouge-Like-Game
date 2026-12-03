@@ -1,10 +1,48 @@
 // The events that come out of the rules (work/PHASE-1-MAP.md, 3.4): for the screens, the sound counts and
 // the riders. One tagged union; each event carries the world tick it happened on. The sound events of
 // game-plan/sound/cues.tsv are mapped from these outside the rules.
-import type { ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, Tick, Vec } from './types';
+import type { ChestPlace, ChestSource, CheckpointWhy, DamageClass, DataId, EndRoute, EnemyForm, HandCard, PickupKind, RiseSource, Slot, Tick, Vec } from './types';
 
 /** The tools of a hand (exact-rules C). */
 export type Tool = 'reroll' | 'banish' | 'hold';
+
+/**
+ * Contract 3 (V1, V6; ENEMIES-behaviours.md l.81; SOUND.md, section 6): the beats of an attack. 'tell' when
+ * its tell starts (for a lane shown as a preview first: when its fill starts); 'preview' when such an
+ * outline is first shown (ENEMIES-bosses.md l.465); 'lock' when a tell locks; 'strike' on the tick the
+ * hazard goes live or the shot leaves, hit or miss; 'recovery' when the recovery starts; 'end' when the
+ * attack's travelling or standing thing is over. 'lock' and 'end' are sent only by a card whose cue needs them.
+ */
+export const ATTACK_BEATS = ['tell', 'preview', 'lock', 'strike', 'recovery', 'end'] as const;
+export type AttackBeat = (typeof ATTACK_BEATS)[number];
+
+/**
+ * Contract 3 (V2; SOUND.md, E031 to E099, L007, L075 to L080, D006, B002): a body's own moments that are no
+ * attack. 'surface' is the burrower coming up. The asks' rev 19: 'glyph' and 'snag' are sent on the tick
+ * their slow patch is laid (ENEMIES-elites.md l.143, l.111), 'cadence' once a cast, on the tick of its
+ * refresh pulse (l.554).
+ */
+export const ENEMY_BEATS = [
+  'dig', 'under', 'surface', 'escape', 'split', 'linksSnap', 'copyStep', 'staffBroken', 'summon', 'helperRemoved',
+  'glyph', 'snag', 'cadence',
+] as const;
+export type EnemyBeat = (typeof ENEMY_BEATS)[number];
+
+/**
+ * Contract 3 (W3; BALANCE-weapons.md l.118, l.124, l.137; SOUND.md l.271 to l.382): the named moments of a
+ * weapon. 'fire' is the tick an attack starts, sent from the weapons' frame for every weapon, with or
+ * without a foe; the others are each weapon's own. A closed list, so that tsc holds the names. The asks'
+ * rev 19: 'second' (the Pyre of Kings' second ring) and 'burn' (the Censer's circle when it burns).
+ */
+export const WEAPON_BEATS = [
+  'fire', 'couched', 'couchedThrust', 'pass', 'land', 'burst', 'catch', 'block', 'ready', 'snap', 'pull', 'bite', 'jump', 'bounce', 'summon',
+  'end', 'shatter', 'second', 'burn',
+] as const;
+export type WeaponBeat = (typeof WEAPON_BEATS)[number];
+
+/** Contract 3 (W4; BALANCE-build.md l.85 to l.90): the statuses whose first laying on a body is told. */
+export const LAID_STATUSES = ['bleed', 'burn', 'chill', 'freeze', 'shock', 'rot', 'root'] as const;
+export type LaidStatus = (typeof LAID_STATUSES)[number];
 
 /** What a module hands to ctx.emit: an event without its tick (the context stamps it). */
 export type SimEventBody =
@@ -17,8 +55,14 @@ export type SimEventBody =
    * `guarded` is true for a hit a frontal guard halved (hitGuarded, hits.ts): the scene shows a shield spark
    * and no flinch of the body (ENEMIES-behaviours.md l.163); `amount` is what landed after the guard. Absent
    * for every other hit.
+   * Contract 3 (H13; ENEMIES-behaviours.md l.283, l.305): a hit no weapon of the rider dealt (the Sapper's
+   * blast, the Dead Fuse) says `source: 'enemy'`; such a hit is credited to no weapon, whatever `weapon` holds.
+   * PICK (work/CONTRACT-3-ASKS.md, H13; the kit's rule 4): `weapon` stays a DataId in this cut and the sender
+   * writes the dealing body's own data id in it: a null here breaks the sound's reader (src/sound/signals.ts
+   * l.100, on main d8ad8b5b). When that line takes a null, one line here makes it `DataId | null`. To undo:
+   * nothing. (W4) `shockSpent` is true when this hit spent a Shock that stood on the body; absent else.
    */
-  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean }
+  | { type: 'enemyHit'; id: number; weapon: DataId; amount: number; crit: boolean; pos: Vec; smite?: boolean; guarded?: boolean; source?: 'enemy'; shockSpent?: true }
   /**
    * `credit` (revision 1, the lead's ruling): true for every kill the rider earned, by a weapon or an effect
    * of his, a boss and a boss-owned body included; false only for a removal he did not earn: the field
@@ -35,7 +79,8 @@ export type SimEventBody =
   | { type: 'enemyKilled'; id: number; body: DataId; form: EnemyForm; weapon: DataId | null; credit: boolean; helper?: boolean; burning?: boolean; pos: Vec }
   | { type: 'riderHit'; class: DamageClass; raw: number; taken: number; attack: string; from: number }
   | { type: 'riderHealed'; amount: number; source: string }
-  | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec }
+  /** Contract 3 (V5; SOUND.md, P002): `size` is a gem's tier by gem_tier_breaks, 0 the small one; absent on a thing that is no gem. */
+  | { type: 'pickupCollected'; kind: string; amount: number; pos: Vec; size?: number }
   | { type: 'xpGained'; amount: number; source: string }
   | { type: 'levelEarned'; level: number }
   | { type: 'handOpened'; handNo: number; cards: HandCard[] }
@@ -50,21 +95,110 @@ export type SimEventBody =
   | { type: 'evolved'; item: DataId; into: DataId }
   | { type: 'fused'; parents: DataId[]; into: DataId }
   | { type: 'mutationStage'; element: string; stage: number }
-  | { type: 'eliteArrived'; id: number; body: DataId; slot: number }
-  | { type: 'eliteWithdrawn'; id: number; body: DataId; hp: number }
+  /** Contract 3 (V5; SOUND.md, L081): `veteran` is true when the elites' data names this one the veteran; absent else. */
+  | { type: 'eliteArrived'; id: number; body: DataId; slot: number; veteran?: boolean }
+  /** Contract 3 (E13): `pos` is where it stood, as enemyKilled has it. Optional until the director sends it. */
+  | { type: 'eliteWithdrawn'; id: number; body: DataId; hp: number; pos?: Vec }
   | { type: 'eliteReturned'; id: number; body: DataId; hp: number }
   | { type: 'eventStarted'; kind: string }
-  | { type: 'bossWarning'; fight: number; card: string }
+  /** Contract 3: `role` is BossFight.role (B7); `dread` is true for a warning with the Dread look (V5; SOUND.md, B006). Absent = not told. */
+  | { type: 'bossWarning'; fight: number; card: string; role?: string; dread?: boolean }
   /** Revision 1 says the two counts: `left` the on-screen bodies that left their loot; `removed` all taken off. */
   | { type: 'fieldCleared'; left: number; removed: number }
-  | { type: 'ringLocked'; fight: number }
+  /** Contract 3 (B7): `role` is BossFight.role; absent = not told. */
+  | { type: 'ringLocked'; fight: number; role?: string }
   | { type: 'bossOpen'; fight: number; open: boolean }
   | { type: 'bossKilled'; fight: number; card: string; last: boolean }
   | { type: 'quarterReached'; quarter: number }
   | { type: 'checkpoint'; why: CheckpointWhy; hash: string }
   | { type: 'revivePrompt' }
-  | { type: 'revived' }
-  | { type: 'runEnded'; route: EndRoute; bankedGold: number };
+  /** Contract 3 (R3; STORES.md l.184): `source` is what paid the rise; absent = 'revive', as before. */
+  | { type: 'revived'; source?: RiseSource }
+  | { type: 'runEnded'; route: EndRoute; bankedGold: number }
+  // -------------------------------------------------------------------------------------------------
+  // Contract 3: the events it adds. None is sent until its owner sends it.
+  /**
+   * V1, V6: one beat of an attack, one event a hazard. `id` is the body's number, as enemySpawned.id, and is
+   * never left out (a loop that several bodies share ends with the last of them). `hazard` is the hazard's
+   * id, -1 on a beat that lays none. `body` is the body's data id, `attack` the name Hazard.attack holds.
+   * `pos` at 'strike' is where the strike lands, not where the body stands. `liveAt` is the tick the strike
+   * goes live, on a 'tell' whose sender knows it. It stands in place of every module's own tellStarted and
+   * hazardStruck.
+   * PICK (work/CONTRACT-3-ASKS.md, V1 and section 4; ENEMIES-bosses.md l.487 to l.505): `class` is the hit's
+   * class, or 'none' for a mark that hurts nothing (a hazard with `effect`). To undo: drop the word and let
+   * a reader ask the hazard.
+   */
+  | { type: 'attackBeat'; id: number; hazard: number; body: DataId; attack: string; class: DamageClass | 'none'; beat: AttackBeat; pos: Vec; liveAt?: Tick }
+  /** V2: a body's own moment that is no attack. `id` is the body's number and is never left out. */
+  | { type: 'enemyBeat'; id: number; body: DataId; beat: EnemyBeat }
+  /**
+   * V2, V7: a hazard is over: a shot ended, hit or missed; a lasting thing is gone. The enemies send it for
+   * their hazards, a boss for its own. `id` is the owner's body number and `body` its data id, so that the
+   * end of a boss's lasting thing ends its loop of the sound; both optional.
+   */
+  | { type: 'hazardEnded'; attack: string; hit: boolean; id?: number; body?: DataId }
+  /**
+   * V3 (SOUND.md, section 6.6, l.580 on): a boss card's own moment that no attack's beat carries. `id` is the
+   * body's number, `body` its data id, `moment` a short name its owner gives. The names so far, each owner's
+   * list: the Skylord 'climb', 'perch', 'land', 'takeoff', 'blockCrumble', 'crash'; the Warlord 'guardsIn',
+   * 'stepBack', 'topple', 'raise'; the Runner 'coins', 'gate', 'lastSeconds', 'sprint', 'helpersIn'; the
+   * lords of lands 1 to 4 'lordEnters', 'gateReached', 'breakEnds', 'victoryLocked', 'ringBreaks',
+   * 'helpersCalled', 'helperReleased', 'helpersMoved', 'propsRise', 'propsSink', 'bodySinks', 'bodyRises',
+   * 'pivot'; the lords of lands 5 to 8 'rimWarned', 'rimRises', 'figuresAppear', 'figureVanishes',
+   * 'figuresFold', 'lordSteps', 'handover'; a lord's march 'step', on each weight transfer (the asks' rev 19).
+   * A string, since the list grows with each card (the mapper's pick).
+   */
+  | { type: 'bossBeat'; id: number; body: DataId; moment: string }
+  /**
+   * B3 (ENEMIES-lords.md l.38): a lord reached a gate of his health, on the tick it is reached; `phase` is
+   * the phase just entered, a number as BossFight.phase is: 2 at the first gate, 3 at the second.
+   * PICK (work/CONTRACT-3-ASKS.md, B3 and section 4; ENEMIES-lords.md l.38): one name, `lordPhase`, beside
+   * lordKilled. To undo: rename it.
+   */
+  | { type: 'lordPhase'; fight: number; card: string; phase: number }
+  /**
+   * B4 (ENEMIES-lords.md l.43; exact-rules F6, H5): a lord's victory locked, on that tick. `mount` is the
+   * mount awarded, `opensLand` the land it opens; null when none. The same three values are kept in
+   * state.stats.lordKilled. bossKilled stays for the ring's end, lord_death_s later, with the payout.
+   */
+  | { type: 'lordKilled'; fight: number; card: string; land: number; mount: DataId | null; opensLand: number | null }
+  /** B5 (ENEMIES-bosses.md l.540 to l.543): a fight ended without a kill: the boss left. `pos` is where it left the ring. */
+  | { type: 'bossEscaped'; fight: number; card: string; pos: Vec }
+  /**
+   * B13 (ENEMIES-lords.md l.377): the ring's radius changed; `r` is the new one.
+   * PICK (work/CONTRACT-3-ASKS.md, B13, names the event and not its tick; ENEMIES-lords.md l.377): it is
+   * sent once for each change, on the tick ring.r stands on ring.next.r. To undo: send it elsewhere.
+   */
+  | { type: 'ringChanged'; fight: number; r: number }
+  /**
+   * V9 (SOUND.md, S018, A054; ENEMIES-bosses.md l.540 to l.543): the ring is over, sent once at every end of
+   * a ring: the boss's death, an escape, a fight that a revive or a gate resets. The fight's frame sends it.
+   */
+  | { type: 'ringFell'; fight: number }
+  /**
+   * W3, V8: a named moment of a weapon. `slot` is its index in build.weapons, -1 for a mutation line, whose
+   * `weapon` is then `mutation_<line>`; `pos` is where it happens. `last` is written only on the beat
+   * 'end': true when none of that weapon's things is open on the field after it. The geometry is state.shapes.
+   */
+  | { type: 'weaponFired'; slot: number; weapon: DataId; form: Slot['form']; beat: WeaponBeat; pos: Vec; last?: boolean }
+  /** W4: a status was laid on a body that did not hold it; sent on that tick only, by the weapons. `weapon` is what laid it. */
+  | { type: 'statusLaid'; id: number; status: LaidStatus; weapon: DataId }
+  /** R6 (SOUND.md, section 6, M001 to M009): the knight started or stopped moving; sent on the change only. */
+  | { type: 'riderMoved'; moving: boolean }
+  /** R6: the knight's facing flipped; sent on the change only. */
+  | { type: 'riderTurned'; facing: 1 | -1 }
+  /** R6 (SOUND.md, A031, B004): the first tick of the knight's touch with a solid, the ring's wall or a boss's body. `id` is the solid's or the body's, where it has one. */
+  | { type: 'riderBumped'; into: 'small' | 'heavy' | 'ringWall' | 'boss'; id?: number }
+  /** R7 (SOUND.md, P011): the field broke a prop. */
+  | { type: 'propBroken'; pos: Vec }
+  /** R7 (SOUND.md, P013): the field dropped a pickup. */
+  | { type: 'itemDropped'; kind: PickupKind; pos: Vec }
+  /** R7 (SOUND.md, P014): the Phial's freeze is over: one event, sent by the field phial_freeze_s after the touch. A body's own thaw is not told. */
+  | { type: 'freezeEnded' }
+  /** R10 (SOUND.md, R028): the revive's safety aura ended: sent by the rider once, on the first tick at or past rider.reviveSafetyUntil, and not when the run ended first. */
+  | { type: 'auraEnded' }
+  /** G1 (SCREENS-run.md l.1026): a land's rule first acted on this run, on that tick. "Once" over the save is the app's. */
+  | { type: 'landRuleMet'; land: number };
 
 /** An event as it leaves the rules: with the world tick it happened on. */
 export type SimEvent = SimEventBody & { tick: Tick };
@@ -76,4 +210,17 @@ export const EVENT_TYPES = [
   'chestChoice', 'chestRedrawn', 'chestCollected', 'evolved', 'fused', 'mutationStage', 'eliteArrived',
   'eliteWithdrawn', 'eliteReturned', 'eventStarted', 'bossWarning', 'fieldCleared', 'ringLocked', 'bossOpen',
   'bossKilled', 'quarterReached', 'checkpoint', 'revivePrompt', 'revived', 'runEnded',
+] as const satisfies readonly SimEvent['type'][];
+
+/**
+ * Contract 3: the names of the events this cut added; none is sent until its owner sends it.
+ * PICK (work/CONTRACT-3-ASKS.md, the V rows; the kit's rule 4): they stand in a list of their own and
+ * EVENT_TYPES stays the events of before the cut: the sound's count holds one made event for each name of
+ * EVENT_TYPES (tests/sound/count.test.ts l.80; src/sound/triggers.ts l.5), and a longer list breaks it. When
+ * the sound makes one of each, the names move into EVENT_TYPES and this list goes. To undo: nothing.
+ */
+export const CONTRACT_3_EVENTS = [
+  'attackBeat', 'enemyBeat', 'hazardEnded', 'bossBeat', 'lordPhase', 'lordKilled', 'bossEscaped', 'ringChanged', 'ringFell',
+  'weaponFired', 'statusLaid', 'riderMoved', 'riderTurned', 'riderBumped', 'propBroken', 'itemDropped', 'freezeEnded', 'auraEnded',
+  'landRuleMet',
 ] as const satisfies readonly SimEvent['type'][];
