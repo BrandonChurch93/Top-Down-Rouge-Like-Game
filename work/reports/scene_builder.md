@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:40 AM MT)
+## SCENE 25: main 7fcf9876 merged; the wind-up seen in four windows; the ring-spot still in the other three; four rows of update 17; the scene's side of O59 (written Dec 3, 7:52 AM MT)
 
 Branch `agent/scene-25`, on SCENE 24 801f78e0 (it holds 22, 23 and 24): five commits of code before the
 merge (8b14bd59, ba22a960, 59e3f7b0, 38651a5b, 55648452), the merge of main 7fcf9876 (T29) 6dd91211, one
@@ -21,6 +21,9 @@ What it holds:
   --windows wide,ipad,phoneSideways,phoneUpright`: a run of the merged tree, the acts by the rules (no dev
   stand-in), stopped at the first tick a Boar Raider is 34 of the 42 ticks of its Hook's tell (0.8 and a
   little: 34/42 = 0.81, the first tick at or past 0.8). No code of the scene changed for it.
+  PLAINLY: the page is the scene's dev page, which enters no pack, so every body on these stills is a
+  stand-in and the wind-up seen is the scene's code. It is no proof of the built page: there every body of
+  LA1.1 is painted and the scene lays no wind-up by code (the next section).
 - **The ring-spot still in the other three windows (the lead's (2)).** `ring-spot-still.mjs --hud --windows
   a,b,c`: the run is started as the app starts it, with the top HUD strip told to the rules
   (`composedHudShare()`, the device scale of the window from src/scenes/test/plan-values.json);
@@ -179,6 +182,41 @@ scene25-wind-phoneSideways-400.png d316683ea124; scene25-wind-phoneUpright-400.p
 scene25-ring-spot-ipad-seed2-behind.png d0a2fdce56a8; scene25-ring-spot-phoneSideways-seed3-behind.png
 ffde7cf90a65; scene25-ring-spot-phoneUpright-seed3-behind.png 976123170aa2; scene25-demo-wide-pillar.png
 26e0eed01088.
+
+The lead's question of 7:36 AM (BUILD-24: does a strike of LA1.1 come with nothing drawn before it), my
+half, answered by mail at 7:49 AM. MEASURED on main itself: a worktree at 7fcf9876 (/tmp/main-wt, sparse as
+my clone), `npm run build` exit 0, dist/ served, `?mode=probe&scene=game&window=wide`, LA1.1, seed 20261202,
+by a script of mine under that worktree's out/work (not committed; it reads `window.showcase`):
+
+- FAULT of main: the picture throws in the Giant Boar Raider's War Cry: "The marks have no shape "entry"
+  (warning 0, look "entry")", first at tick 18600 (5:10), again at 18626. The scene lays the entry marks of
+  a boss's call as `warning` items of the look `entry` (model.ts l.1155 on main; kit/REQUESTS.md R27, asked
+  by the marks' painter); the marks' painter is named for every look of `warning` and its `cardOf`
+  (src/world/marks/paint.ts l.53) has no case for it. The cure is the marks' painter's; a stopgap of mine,
+  if ordered, is one line (the look back to `circle`). UNKNOWN: whether a rev of Q6 not on main holds it;
+  what a visitor's page does when a picture throws (not run in `live`).
+- Ride A, a standing knight kept alive: stops at the first level-up hand (tick 603). At tick 432 a Boar
+  Raider regular is 34 of 42 ticks into Hook: painted, its cleaver arm raised behind it, unlike the walking
+  one beside it; no part by code; about 32 px wide at 100 percent (cut at 400 percent: attach copy
+  main-7fcf9876-built-wide-tick432-hook-tell-400.png 2571dfd836b4).
+- Ride B, my own ride of the rider `all`, kept alive (39205 steps, cleared), played by the page from its
+  replay to tick 18626 with a picture every 30 ticks: 619 drawn, 2 threw (above), no other page error.
+  Forms seen: boar_raider regular (tick 60), gargoyle_hound regular (3600), ironclad_captain namedElite
+  (5400), boar_raider event (7290), boar_raider elite (10800), giant_boar_raider giant (18180). Each has a
+  painter (STATED: public/assets/la1/pack.json; src/world/bodies/index.ts l.20, l.21), so no body of LA1.1
+  is a stand-in once the pack stands and nothing winds up by the scene's code on the built page.
+- STATED (read on main): for a painted body the scene lays nothing by code: model.ts l.1064 skips the
+  striking part where `lookFor('enemy', look, form)` answers; table.ts l.928 to l.939 calls the painter and
+  then only `enemyOver` (l.369 to l.375: the slow ring and the marks). The seam tells the scene nothing of a
+  painter's keys, so it cannot fall back card by card.
+- Looked at: the tick 432 cut, and the giant 53 of 66 ticks into Giant Hook at tick 18326 (painted, a
+  crimson cone on the ground before it). NOT looked at: the Hound (Cut-in, tick 4073) and the Captain
+  (Rally 5623, Heavy Cleave 5752): the stills were taken but my cut missed the bodies (I map a place of
+  the rules to the app's canvas wrongly). No tell of an elite Boar Raider reached 0.8 in the ride; no elite
+  Hound came.
+
+The lead's question of 7:43 AM (the dark squares along the edges), answered by mail at 7:45, STATED: not the
+scene's; the app's guide markers (src/app/game.ts l.229 to l.237, src/ui/edge-marker.ts l.240, l.248).
 
 STATED, the lead's question of 7:05 AM, answered by mail at 7:09: the order of the layers is floor, solids,
 the arena ring, marks, pickups, bodies by y, the rider, shots (model.ts l.2 to l.4); a mark lies over a
