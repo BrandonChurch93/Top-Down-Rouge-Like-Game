@@ -167,7 +167,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;
-        const pixelL = (sink as WorldSink & { readonly pixelL?: number }).pixelL ?? 0;
+        const pixelL = sink.pixelL ?? 0;
         for (const line of rings) {
           const rgb = dark > 0 ? mixRgb(line.rgb, line.dark, dark) : line.rgb;
           // PICK (game-plan/ENEMIES-behaviours.md l.629, `slow rim goes dark`): as it darkens the rim draws in

@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
+import { settingNumber, settingWord } from '../../../src/data/index';
 import { mixRgb, regularBody, regularPainter, SHADOW_FRAME } from '../../../src/world/bodies/regular';
 import { planTable } from '../../../src/data/plan-tables';
 import type { FrameBook } from '../../../src/world/bodies/regular';
@@ -314,5 +315,19 @@ describe('the painter of a regular painted body', () => {
 
   it('reads the plan\'s lines as they stand in game-plan/ today', () => {
     expect((read() as { values: unknown }).values).toEqual(kept.values);
+  });
+
+  it('reads from src/data the lines the data names (DV16), and the scripts\' copy of them says the same', () => {
+    expect(LINES_IN_DATA).toHaveLength(18);
+    for (const name of LINES_IN_DATA) {
+      const line = kept.values[name].value;
+      if (typeof line === 'string') {
+        expect(settingWord(name).toLowerCase(), name).toBe(line.toLowerCase());
+        expect(lineColour(name), name).toBe(parseInt(line.slice(1), 16));
+      } else {
+        expect(settingNumber(name), name).toBe(line);
+        expect(lineNumber(name), name).toBe(line);
+      }
+    }
   });
 });
