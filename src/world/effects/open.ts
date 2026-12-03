@@ -130,8 +130,8 @@ export const HORN = {
   /** The dying gust at its strongest, at the end of the life. */
   after: 0.75,
   /** Under the gust a body still shows: the paint is see-through. */
-  body: 0.6,
-  glow: 0.35,
+  body: 0.42,
+  glow: 0.28,
 } as const;
 
 /**

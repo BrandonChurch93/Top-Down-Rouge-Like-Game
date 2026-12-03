@@ -2,13 +2,14 @@
 
 ## FX 9: fault 7, fourth try: the flash on a share of the regular deaths
 
-Written 6:04 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 8 (4db9c5e7); no new picture, no take.
+Written 6:00 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 8 (4db9c5e7); no new picture, no take.
 
 - WHAT: `LOOK.flashShare` of `src/world/effects/steel.ts`: the flash's heart and its embers are laid on half of the regular deaths, chosen by the body's own id (`shareOf(id, 5)`: the same bodies every time, no memory, no random number); an elite's and a big body's blow always carry them. The spray (or the grit), the splinters and the dust stay on every death. A body of stone, or blood off: the grit's embers stand and the flash's own embers are no longer laid over them (MEASURED before: two sets of embers on every such death).
 - WHY THIS WAY: the three ways before (smaller pieces; a thinner dust; throwing what flies the blow's way) did not part deaths that stand in one place; a painter knows its own item and no other death, so the only cure on my side is fewer lights by the id. It is the pick I wrote under FX 6.
 - MEASURED on the real level (the page's own ride, seed 20261202, wide window, tick 13160; 6 deaths and 15 hits in the last half second): 592 pictures laid before, 585 after. The sheet: `assets-src/fx-steel/proof/Dusk Knight - Steel deaths in a crowd in the real level before and after the flash is thinned at 100 and 400 percent - 2952x1574.jpg` (`assets-src/fx-steel/thin_proof.py`).
 - A FRESH EYE: LESSENED, not cured. The far streaks are about halved and the bodies at the crowd's edge are seen; where five bodies are struck and die on one spot the sparks of the HITS (15 in that half second, one a struck body, as FX7-1 has them) and the lit deaths still make a bright knot over the chests. What is left on my side would be to thin the hits' sparks too, which FX7-1 does not do; my pick: leave the hits, and judge again when the painted knight and the weapons' pieces (FX 7) are in the same tree, for the stand-in traces and the pale stand-in rider add to the white now.
 - Also: the STONE pick's comment in `index.ts` names `game-plan/ENEMIES-bosses.md` l.695 for the Battlement Gargoyle.
+- THE FROST HORN'S FAN (the fault I wrote under FX 5: a saturated cyan that hides the bodies in it): `HORN.body` 0.6 to 0.42 and `HORN.glow` 0.35 to 0.28 in `open.ts` (6:03 AM MT); the bodies in the fan are seen through it now, tinted blue, and the fan is duller for it. Approved FX4-6 shows its bodies whole over the ice; the order of layers is the scene's. The sheet of `assets-src/fx-horn/proof/` is made again; the recipe says the change.
 - TESTS: `steel.test.ts` +1 (the share by the id, the same ids every time, elites and big bodies always, one set of embers on a stone body); two tests name a lit id. MEASURED: `npx vitest run tests/world/effects` 6 files, 103 passed, 0 failed; `npx tsc --noEmit` clean. The whole test: NOT RUN (held).
 
 ## FX 8: the field's small lights (a gem and a pickup taken, a chest dropped, a heal, a level, a revive), part `fx-rings`

@@ -21,7 +21,7 @@ The picture of `original/` was generated, by the model `gpt_image_2_6_flare` (Op
 
 ## PICKS
 
-- PICK (`open.ts`, `HORN`; `game-plan/BALANCE-weapons.md` l.131, the Frost Horn's row; `src/sim/weapons/frost_horn.ts`): the gust is half the cone's length on the first tick and whole at 0.3 of its life (it grows about its point, so it stays inside the cone); from 0.5 it thins to 0.15 while the dying gust shows to 0.75. Paint at 0.6 (a body under it still shows), light at 0.35.
+- PICK (`open.ts`, `HORN`; `game-plan/BALANCE-weapons.md` l.131, the Frost Horn's row; `src/sim/weapons/frost_horn.ts`): the gust is half the cone's length on the first tick and whole at 0.3 of its life (it grows about its point, so it stays inside the cone); from 0.5 it thins to 0.15 while the dying gust shows to 0.75. Paint at 0.42 and light at 0.28 (changed Dec 3, 2026, 6:03 AM MT from 0.6 and 0.35, under which a body in the fan was hardly seen; approved FX4-6 shows its bodies whole).
 - PICK (the painter picks the pair of the nearest angle of the data and makes it wider or narrower by what is left): the two angles of the data lie exactly on their pieces; an angle between them (a card that widens the cone, if one comes) is still filled.
 - PICK (what the painter reads of its item): the scene lists no item for a weapon's shape yet (CONTRACT 3's `state.shapes`; the lead granted the ask at 4:18 AM MT for SCENE 18). The fields the painter reads are said at the painter in `open.ts` and asked of the lead for `kit/REQUESTS.md`.
 
