@@ -93,8 +93,9 @@ describe('the binder of the Bestiary', () => {
         expect(said(named(laid(c.file.elements, view), 'slain')!)).toBe(words(slain.text_key!, { count: NO_VALUE }));
         const tally = view.met.length + bodyIds().length;
         expect(said(named(laid(c.file.elements, { ...view, slain: { [body]: tally } }), 'slain')!)).toBe(words(slain.text_key!, { count: count(tally) }));
-        // A body the account has not met has no page.
-        expect(() => laid(c.file.elements, { ...view, met: view.met.filter((id) => id !== body) })).toThrow();
+        // A body the account has not met: the lock's detail on the plain body's page (codex_bestiary_unmet.test.ts), and no page of another kind.
+        const without = (): LayoutElement[] => laid(c.file.elements, { ...view, met: view.met.filter((id) => id !== body) });
+        if (moment === PAGES.body) expect(named(without(), 'lore')).toBeNull(); else expect(without).toThrow();
         // The lore and the class words the lists wrote are the data's, where the data holds them.
         const lore = said(named(c.file.elements, 'lore')!);
         const roster = rosters.flatMap((l) => l.bodies).find((r) => r.name === nameOf(body));
@@ -253,12 +254,14 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     }
   });
 
-  it('refuses a body on a file of another moment, and a body the account has not met', () => {
+  it('refuses a body on a file of another moment, and a body the account has not met on a page of its kind that is not the plain one', () => {
     const file = fileOf(SCREEN, PAGES.body);
     const other = bodyIds().find((id) => bestiaryMoment(id) === PAGES.elite)!;
     expect(() => laid(file.elements, whole(other))).toThrow();
-    const same = bodyIds().find((id) => bestiaryMoment(id) === PAGES.body && id !== entryIn(file.elements))!;
-    expect(() => laid(file.elements, { ...a, met: a.met.filter((id) => id !== same), opened: same })).toThrow();
+    // Not met, a body's page is the plain one (the lock's detail), whatever its kind: never the page of its kind.
+    expect(() => laid(file.elements, { ...a, met: a.met.filter((id) => id !== other), opened: other })).not.toThrow();
+    const kind = fileOf(SCREEN, PAGES.elite);
+    expect(() => laid(kind.elements, { ...a, met: a.met.filter((id) => id !== other), opened: other })).toThrow();
   });
 
   it('OWED: the words that still do not fit, by name. PICKED: the cards each lord\'s phases name, and the names that took a line more than composed, by name', () => {
@@ -306,9 +309,8 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
 });
 
 describe('the Bestiary\'s reducer', () => {
-  const DEAD: Dead[] = [
-    { is: (id) => id.startsWith(controlOf('tile unmet ')), why: 'a body not met is a silhouette with a padlock until its entry is earned (SCREENS-menus.md l.246)' },
-  ];
+  // No control of the tab is dead: a body not met is selected too, and its page is the lock's detail (LR243 (1)).
+  const DEAD: Dead[] = [];
 
   it('takes every control a composed moment leaves live, or names it dead', () => {
     for (const moment of momentsOf(SCREEN)) {
@@ -319,7 +321,7 @@ describe('the Bestiary\'s reducer', () => {
     }
   });
 
-  it('a tab stays or opens its sibling, a chip goes to its land or to all, a body met opens its page, a body not met does nothing', () => {
+  it('a tab stays or opens its sibling, a chip goes to its land or to all, a body opens its page, met or not', () => {
     for (const [tab, screen] of Object.entries(TAB_SCREENS)) {
       const step = press(a, tab)!;
       if (screen === SCREEN) expect(step).toEqual({ kind: 'stay', view: a });
@@ -331,8 +333,7 @@ describe('the Bestiary\'s reducer', () => {
       expect(press(step.view, 'menu.codex.filter_all'), land.code).toEqual({ kind: 'stay', view: a });
     }
     for (const id of bodyIds()) {
-      const step = press(a, controlOf(`tile ${nameOf(id)}`));
-      if (!a.met.includes(id)) { expect(step, id).toBeNull(); continue; }
+      const step = press(a, controlOf(a.met.includes(id) ? `tile ${nameOf(id)}` : `tile unmet ${id}`));
       expect(step, id).toEqual({ kind: 'stay', view: { ...a, opened: id } });
       expect(closed(step!.view), id).toEqual(a);
     }
