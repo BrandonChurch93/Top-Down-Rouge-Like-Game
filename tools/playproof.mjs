@@ -373,6 +373,10 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const controlsNow = async (screen) => {
     const key = `${screen.id}/${screen.moment}`;
     if (!laid.has(key)) { await call(page, 'renderGame'); laid.add(key); }
+    const controls = await call(page, 'controls');
+    if (controls.length) return controls;
+    // A screen that gives no control at all has not been laid yet: one picture, and the controls are asked for again.
+    await call(page, 'renderGame');
     return call(page, 'controls');
   };
 
