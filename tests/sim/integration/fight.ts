@@ -3,7 +3,7 @@
 import { expect, it } from 'vitest';
 import { kitCardNumber } from '../../../src/data';
 import type { BedRun } from './bed';
-import { realModules } from './bed';
+import { criesOf, realModules } from './bed';
 
 /** The openings of the first fight: the ticks at which they began. */
 function opens(run: BedRun): number[] {
@@ -32,14 +32,33 @@ export function giantFight(run: () => BedRun, rally: boolean): void {
     for (const n of run().facts.boss.helpersAtOpen) expect(n).toBeLessThanOrEqual(cap);
   });
 
-  // A Rally that finds the cap full calls nobody, so the bed does not ask for a call in every loop: it asks
-  // that the Rally's helpers stand at the start of every opening.
-  it.runIf(whole && rally)('addendum 005, rule 7: the Rally\'s helpers stand at the start of every opening', () => {
-    // The openings of the giant's own fight, the first: a later fight is another boss's.
-    const giants = opens(run()).length;
-    const standing = run().facts.boss.helpersAtOpen.slice(0, giants);
-    expect(standing.length).toBeGreaterThan(0);
-    expect(run().facts.boss.rallyTicks.length).toBeGreaterThan(0);
-    for (const n of standing) expect(n).toBeGreaterThan(0);
+  // What rule 7 asks of a ride, and no more. A Rally that finds the cap full calls nobody (card G1), and a cry
+  // that would leave the rider no way out is not laid: the giant plays its plain attack in its stead
+  // (ENEMIES-bosses.md l.144), as it does for a rider held between a solid and the ring's wall. So the bed does
+  // not ask for helpers at every opening, which is one ride's luck (the lead's word of Dec 2, 2026, 10:47 PM
+  // MT): it asks that the giant cries in its fight, that every cry that comes to its strike with room under
+  // the cap brings helpers in before the next cry is laid (card G1, the Strike: "Six regulars enter at the
+  // marks"), and that no helper enters but after a cry's strike.
+  it.runIf(whole && rally)('addendum 005, rule 7: the giant cries, and every cry that strikes with room under the cap brings helpers in', () => {
+    const cap = kitCardNumber('G1', 'When', 'cap');
+    const boss = run().facts.boss;
+    const end = boss.killTicks[0] ?? Infinity;
+    expect(opens(run()).length).toBeGreaterThan(0);
+    const cries = criesOf(run().facts);
+    // A cry whose strike began before the fight's end; the last may be cut short by the giant's death.
+    const struck = cries.filter((m) => m.helpersBefore !== null && m.liveAt < end);
+    expect(struck.length).toBeGreaterThan(0);
+    const entered = boss.rallyTicks.filter((t) => t < end);
+    expect(entered.length).toBeGreaterThan(0);
+    for (const cry of struck) {
+      if (cry.helpersBefore! >= cap) continue;
+      const next = cries.find((m) => m.tick > cry.tick);
+      const until = next === undefined ? end : next.tick;
+      expect(entered.some((t) => t >= cry.liveAt && t < until), `the cry laid at tick ${cry.tick} struck at ${cry.liveAt} with ${cry.helpersBefore} helpers standing and brought none in`).toBe(true);
+    }
+    for (const tick of entered) {
+      const last = cries.filter((m) => m.tick <= tick).at(-1);
+      expect(last !== undefined && last.helpersBefore !== null && last.liveAt <= tick, `helpers entered at tick ${tick} and no cry had struck`).toBe(true);
+    }
   });
 }

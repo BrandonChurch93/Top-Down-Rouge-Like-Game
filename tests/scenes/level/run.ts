@@ -9,7 +9,7 @@ import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DevScene } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
-import type { PartSink, ShapeName } from '../../../src/scenes/level/table';
+import type { PictureSink, ShapeName } from '../../../src/scenes/level/table';
 
 /** The three windows of Phase 1 (work/PHASE-1-MAP.md), by their names in config/showcase.json. */
 export const PHASE_1_WINDOWS = ['wide', 'ipad', 'phoneUpright'] as const;
@@ -30,9 +30,24 @@ export interface Part {
   x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number; p1: number;
 }
 
-export function recorder(): { sink: PartSink; parts: Part[] } {
+/** A picture part as a painter laid it. */
+export interface Pic {
+  frame: string;
+  x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean;
+}
+
+/** A sink that keeps what was laid: the shapes, the pictures, and both in the order they were laid. */
+export function recorder(): { sink: PictureSink; parts: Part[]; pictures: Pic[]; order: ('shape' | 'picture')[] } {
   const parts: Part[] = [];
-  return { parts, sink: { add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); } } };
+  const pictures: Pic[] = [];
+  const order: ('shape' | 'picture')[] = [];
+  return {
+    parts, pictures, order,
+    sink: {
+      add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); order.push('shape'); },
+      picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => { pictures.push({ frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add }); order.push('picture'); },
+    },
+  };
 }
 
 /** A copy of a list of the model: the model uses its items again at the next call. */

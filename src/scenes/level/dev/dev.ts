@@ -60,9 +60,11 @@ function load(which: string, row: string, after: number): { enemies: number; haz
  * The demo state with its elites taken off as the rules take them at a boss's warning (the event
  * eliteWithdrawn, each out of the list of bodies), then `after` ticks more: for the stills of their going.
  * Before it they are put at three places of the view, so that each has another edge nearest; where they
- * stand is the page's choice and no number of the game.
+ * stand is the page's choice and no number of the game. `eased`: through those ticks the view eases out as
+ * the rules' camera does for a ring, here to the most this window zooms out (work/CAMERA.md rule 2, the cap
+ * by the window's shape) over boss_camera_ease_s, so that the stills show the going against a view that grows.
  */
-function loadGoing(row: string, after: number): { going: number; tick: number; haltTicks: number; lastTicks: number } {
+function loadGoing(row: string, after: number, eased = false): { going: number; tick: number; haltTicks: number; lastTicks: number; zoom: number } {
   const dev = demoScene(width / height, capRow(row));
   const state = dev.state;
   const v = state.view;
@@ -79,14 +81,22 @@ function loadGoing(row: string, after: number): { going: number; tick: number; h
   const tick = state.clock.tick;
   state.enemies = state.enemies.filter((e) => !elites.includes(e));
   scene.tick(state, elites.map((e) => ({ type: 'eliteWithdrawn', tick, id: e.id, body: e.body, hp: e.hp })));
+  const base = { w: v.w, h: v.h };
+  const cap = eased ? settingNumber(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out') : v.zoom;
+  const ease = ticksOf(settingNumber('boss_camera_ease_s'));
   for (let i = 0; i < after; i++) {
     state.clock.tick++;
+    if (eased) {
+      v.zoom = 1 + (cap - 1) * Math.min(1, (i + 1) / ease);
+      v.w = base.w * v.zoom;
+      v.h = base.h * v.zoom;
+    }
     scene.tick(state, []);
   }
   shown = state;
   run = null;
   const by = eliteGoing();
-  return { going: elites.length, tick: state.clock.tick, haltTicks: ticksOf(by.haltS), lastTicks: ticksOf(by.lastS) };
+  return { going: elites.length, tick: state.clock.tick, haltTicks: ticksOf(by.haltS), lastTicks: ticksOf(by.lastS), zoom: v.zoom };
 }
 
 function need(): State {
