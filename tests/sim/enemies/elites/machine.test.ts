@@ -193,7 +193,9 @@ describe('the elites\' hand', () => {
     expect(stood).toBeLessThan(n('reach_L'));
     bed.e.status['rootUntil'] = bed.state.clock.tick + card.recovery;
     const rooted = bed.state.clock.tick + 1;
-    const seen = runOut(bed, at, () => expect(bed.hazards().length).toBe(0));
+    // The lane is cleared on the tick the root is met: no hazard of the body's is in play from then on (a spent
+    // one is dropped by the module at the tick's end).
+    const seen = runOut(bed, at, () => expect(bed.hazards().filter((h) => h.phase !== 'spent').length).toBe(0));
     expect(bed.e.pos.x).toBe(stood);
     // One lunge only, and the whole recovery from the tick the root was met.
     expect(seen.laid.map((l) => l.form)).toEqual(['rush']);
