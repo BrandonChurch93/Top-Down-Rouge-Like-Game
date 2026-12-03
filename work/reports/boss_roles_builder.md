@@ -29,6 +29,51 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## ROLES C3 r2: the bag's card, the Runner's gates and bar, the hazards' words (Dec 3, 2026, 5:21 AM MT)
+
+On BOMBARDIER 2 7258ba74 (main 4d7e88cd). The lead's word of 5:17 AM MT: one rev. Built in a scratch tree
+beside the whole run of 397a4299 and applied here as one patch; `LoopOwn.card` built here.
+
+What it holds:
+- `LoopOwn.card` (J's ask of 5:16 AM MT, for `Enemy.act` of a role's body, R19; the manager's rule
+  BUILD-24 point 1 as the lead's mail of 5:17 AM MT gives it): role.ts `sayCard(fight, key, cards)`. The bag
+  says the code of the kit card its attack plays while a tell, a strike or a recovery of it runs, '' in
+  every other phase (a wind-up with no mark, a run, a perch, a flight, a rest, an opening, a signature's
+  beat or stand). Each role hands its attack words: Skylord swoop S1, drop S2, call S3, cross S4; Warlord
+  call W1, roar W2, reave W3, muster W4; Runner caltrop R1, flick R2, gore R3, cart R4; Marksman fan M1,
+  burst M2, fallback M3, wall M4; Bombardier lob Bo1, roll Bo2, ring Bo3, barrel Bo4. Written after every
+  call of the role (`stamped`: begin, move, rest, hit, died), so the frame reads it the same tick.
+- The hazards' words (CONTRACT 3 H6, H8): role.ts `stampHazards(state, codes)`. Every hazard of owner
+  'boss' that says no `tellAt` gets the tick it was laid; one that says no `card` gets the code of the kit
+  card whose name its `attack` is (a signature's hazard is no kit card and gets none). A maker that wrote
+  its own words keeps them.
+- The Cross Swoop's second lane on `Hazard.mark` (H7; ENEMIES-bosses.md l.465): `mark` = kind 'stampede',
+  the lane's shape, `from` the lock, `preview` true until its fill starts at the first dive's end, when
+  the role clears the key (the contract's own rule of the key); `tellAt` is that tick from the lock on.
+  The bag's `mark_state` stays beside it.
+- The Runner on the fight's fields (runner.ts `sayFight`, after the body's step in `move`):
+  `fight.ring.gates`, two gates (`runnerGates(open)`: the top one, y least, and the bottom one), both
+  barred until the one it rides for unbars; `fight.escapeLeft`, the ticks left of `runner.escape_s` by the
+  role's own clock (`lived`), never under 0. `bossEscaped` stays the frame's, from the bag's `escaped`.
+
+Tests: new tests/sim/boss/stamp.test.ts (11: a role a test for the hazards' words and for the bag's card,
+and one of a hazard that plays no kit card); runner.test.ts 2 todos made real (the gates, the bar);
+skylord.test.ts asserts the preview's `mark` and `tellAt` through the Cross Swoop.
+
+Checked against the askers' files (MEASURED 5:19 AM MT, a scratch on origin/trial/t27 750dc773, read and
+never merged, with this rev's files and SIGNS A 62d81f90's six files laid over): tsc 0;
+`npx vitest run tests/sim/boss`: 91 files passed; 1,574 tests: 1,535 passed, 10 skipped, 29 todo, 0 failed.
+
+NOT DONE: `Hazard.group` and `again: { every }` on lingering ground (no name of the data for l.157 "once a
+second"; asked of the data agent for DV18); `Hazard.mark` for the lanes whose hurting band travels (the
+Swoop, the Fuse Roll, the cart); the Runner steering round a block (todo); the Marksman and the Bombardier
+on DV17's kitNumber names (not on main).
+
+MEASURED: tsc 0; `npx vitest run tests/sim/boss` (5:18 AM MT): 67 files passed; 989 tests: 972 passed,
+10 skipped, 7 todo, 0 failed; mathcheck the same bits. On 31db0ca6 (5:20 to 5:29 AM MT) `npm test` EXIT 0: 351 files passed; 4,864 tests:
+4,763 passed, 91 skipped, 10 todo, 0 failed. `npm run build` EXIT 0: dist/ 703 files, 0 paths not
+relative, 0 outside addresses. The commit after it moves this file alone.
+
 ## BOMBARDIER 2: its test on a tree with DV17's names and on one without (Dec 3, 2026, 5:13 AM MT)
 
 The lead's mail of 5:03 AM MT: trial/t27 (750dc773) red on tests/sim/boss/bombardier.test.ts, 2 failed.
@@ -139,7 +184,9 @@ J's frame's and the role's between them, to be agreed with J); lingering ground'
 NOT in this rev: `Enemy.pose`, `facing`, `act` on a boss's body (J POSE is J's, R19); the Runner on
 `ring.gates` and `escapeLeft`; the Marksman and the Bombardier on DV17's names.
 
-MEASURED: see the mail's line and the top of this section's end, filled after the whole run.
+MEASURED on 397a4299 (4:51 to 5:01 AM MT): `npm test` EXIT 0: 350 files passed; 4,849 tests: 4,744 passed,
+91 skipped, 14 todo, 0 failed. `npm run build` EXIT 0: dist/ 703 files, 0 paths not relative, 0 outside
+addresses. Not mailed alone: BOMBARDIER 2 (above) carried it.
 
 ## SKYLORD r5: the land's long block (the Hollowmoon Owl's S2 log; Dec 3, 2026, 4:44 AM MT)
 

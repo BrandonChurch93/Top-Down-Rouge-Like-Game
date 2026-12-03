@@ -2,6 +2,7 @@
 // with their version markers, the export code, and the page hidden.
 export * from './account';
 export * from './base64url';
+export * from './claim';
 export * from './crc32c';
 export * from './doorway';
 export * from './export-code';

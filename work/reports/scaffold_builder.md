@@ -1,5 +1,108 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 5: H6 in full (O157): one tab writes, the others read, Take over, Dec 3, 2026
+
+Written Dec 3, 2026, 5:38 AM MT. Rule: `game-plan/GAME-PLAN-exact-rules.md` l.129 (H6) and its row J20 (l.226).
+
+### 1. What is built
+
+- `src/app/save/claim.ts` (new): the writer's claim (`WriterClaim`: take, wait, stopWaiting, release) and
+  the line between tabs (`TabLine`: say, hear); their forms on the browser (`webClaim` on its locks,
+  `webLine` on its broadcast channel) and `pageTabs(name)`, which gives both for this page, or null where
+  the browser has neither.
+- `src/app/save/saves.ts`: `createSaves({ door, rules, tabs })`. With `tabs`:
+  - the page that gets the claim at `open()` writes its token into the store (key `claim`: the count of
+    the claim's holders) and writes the profile; a page that does not get it has the status `elsewhere`,
+    shows what the store last held (account, settings, the saved ride) and changes nothing;
+  - every write and every removal reads the token first and is refused when it is not this page's;
+  - `takeOver()`: says the word on the line, waits for the claim, then reads the store again and answers
+    as `open()` does; `stopTakeOver()` leaves the wait;
+  - `onClaim(listener)`: the page that writes hears `asked` (it may still write: the app pauses the ride
+    and gives its checkpoint; then everything is committed, the claim let go, and the page reads only),
+    or `lost` (the token was found another's at a write; the app pauses the ride);
+  - in a page that reads only, `changeAccount`, `setSetting`, `beginRun`, `checkpoint`, `discardRun`,
+    `settle`, `confirmImport`, `deleteAll`, `reset` and `retry` change nothing in memory or in the store
+    and answer `saved: false` (`settle`: `paid: false`, the receipt answered is not kept);
+  - with the store not answering at launch no claim is asked for at all; `retry()` takes the claim
+    before it commits, and without it writes nothing and keeps the page's memory.
+  Without `tabs` (a store build: `game-plan/STORES.md` l.934, "an app has no second tab") the save works
+  as it did, and a profile another page wrote is still never overwritten (the count of its writes).
+- What the app (G) does with it: hand `pageTabs(<a name>) ?? undefined` to `createSaves`; show
+  `menu.save.other_tab` with `menu.save.take_over` while `status()` is `elsewhere` and dim what H6 names;
+  on `onClaim` pause the ride and, when `asked`, call `checkpoint`; `Take over` calls `takeOver()`.
+
+### 2. A fault found by its own test and mended before the first push of a whole run
+
+A page whose store took no write at launch holds no claim. Its next change was read as a claim lost and
+the page went to `elsewhere`, where H6's last sentence wants it to ride on in memory under H7's banner.
+Mended in `owns()` (saves.ts): no claim is a write that failed, not a claim lost. Held by the test "a page
+whose store took no write at launch takes the claim before it commits again".
+
+### 3. PICKS (each is a comment in the code with its line)
+
+- H6 names "a shared, exclusive writer claim" and no way: the browser's own locks between the pages of one
+  origin, and its broadcast channel for the asking. Nothing is loaded for them, no clock is read
+  (`tests/no-clock.test.ts`) and no number of the game is needed (claim.ts, header).
+- H6 names no time after which an old tab "cannot reply" (a fault of the plan, mailed to the lead with
+  this pick): there is none. Take over waits for the claim itself: it comes when the old tab has
+  checkpointed and let go, or when the old tab is gone (then the store's last successful save is what is
+  read); while the old tab holds the claim and is silent, the wait goes on and the player may leave it.
+- H6, "atomic ownership token checked on every write": the token is the count of holders, written by each
+  new holder under the browser's claim; check and write are two calls of the doorway with no turn of the
+  page between them where the store answers at once, as the browser's storage does (saves.ts, header).
+- A page asked to let go while its store fails lets go all the same and keeps in memory what the store
+  lacks, for H7's export (saves.ts, `handOver`).
+
+### 4. MEASURED
+
+- `npx vitest run tests/app/save/`: 4 files, 99 passed, 0 failed. `tests/app/save/tabs.test.ts` (new):
+  15 tests; 12 under `M11: one tab writes the profile and the others read it`, 3 of claim.ts.
+- `node tests/app/save/page-check.mjs` in Chromium 159.0.8154.6, on the browser's own storage, locks and
+  channel, 20 lines, ALL PASS; its six new lines on two and three real tabs of one profile: the second
+  reads; its change is refused, the storage letter for letter; Take over (the first asked, paused, its
+  checkpoint given, the second holds that state to the hash and writes); J20 (the first tab's click and
+  purchase write nothing); the tab that wrote closed and a third takes over with the last successful
+  save; the first takes over again and is offered the storage's ride.
+- A check by changes of the new lines, the tests run on each: saves.ts 36 changes, 36 caught at the end
+  (five were missed on the first pass and each got its assertion or its test: a reader hearing the ask,
+  any word asking, Retry save without the claim, a blocked store asking for the claim, a page with no
+  claim writing); claim.ts 8 changes, 8 caught. Five of the changes made a Take over never answer: every
+  Take over of the tests now fails in 5 s (`within`), and the file's long tests in 30 s.
+- NOT COVERED by a test, said plainly: the token check before a removal (every removal of this file
+  follows a write of the account in the same pass, so no test reaches it alone); the read-only page whose
+  store stops answering at a reread (`readStore`'s catch).
+
+### 5. O161 (`visibilitychange` in a real browser): tried, not done
+
+MEASURED Dec 3, 5:36 AM MT, Chromium 159.0.8154.6 driven by playwright-core: `document.visibilityState`
+stayed `visible` and no `visibilitychange` came in headless (new and `--headless=old`) and in a headed
+browser under Xvfb, with a second tab brought to the front, a second tab in one window of a persistent
+profile, the window minimised, focus emulation switched off, the life-cycle state set to frozen, and a
+window opened by the page: seven roads, none hides a page. The road `pagehide` stays proved in the real
+browser and `visibilitychange` in vitest on a stand-in document. It waits on a browser with a real tab
+strip that is not driven this way (the sandbox's desktop browser, or a device).
+
+## SAVES 4: the upgrades' ids by the data's tables (O155), and the signatures' headers on DV16, Dec 3, 2026
+
+Written Dec 3, 2026, 5:08 AM MT, on SAVES 3 81d160c8 (main 4d7e88cd).
+
+- O155 (work/OWED.md: "The upgrades' ids are checked for form only"): the data carries the tables
+  `upgrades` (ten rows) and `upgradeSingles` (three) since DV15. `ranks` of the account now takes only an
+  id of `upgrades`, with a whole rank from nought to as many as that row has prices (the one cell of the
+  row that is a list: no column's name and no number is typed); `purchases` takes only an id of
+  `upgradeSingles`, each once. `src/app/save/account.ts`, `knownIds` and `keyChecks`.
+- The rules read a rank as `up_<kind>` first (`src/sim/weapons/stats.ts` l.37), which is the table's id, so
+  an account's `ranks` can be handed to a ride's start as it stands.
+- MEASURED: `npx vitest run tests/app/save/`: 3 files, 84 passed, 0 failed (the sample account of
+  `export-code.test.ts` holds two upgrades, one at its last rank, and a single purchase; eight refused
+  shapes more; every upgrade at its last rank and every single purchase together is an account). A check
+  by eight changes of the new lines: eight caught.
+- NOT DONE: `first_ride` is still a list of names checked for their form (I2 names no list of its flags).
+- THE SIGNATURES' HEADERS (comments only, six sources and six tests of lands 6 to 8): the numbers the cards
+  write with no name are in the data since DV16 (main 4d7e88cd), so each header's WAITS says they wait no
+  more and what a data set without them does; the tests' headers say when the stand-ins are used.
+- The whole run of the tree is in the mail `SAVES 4 <rev>`.
+
 ## J3, SIGNS B: the change of land 8 that never ended, and the tests' own loops, Dec 3, 2026
 
 Written Dec 3, 2026, 4:56 AM MT, on main 4d7e88cd (T26 LANDED, merged as ae0a3e50). The lead's mail of 4:49 AM
