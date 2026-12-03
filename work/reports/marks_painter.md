@@ -1,7 +1,46 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes).
+
+## After MARKS 14 (Dec 3, 2026, 12:10 to 12:20 PM MT): the bracket in two forms at four angles, for the lead's choice
+
+The lead's order of 12:10 PM MT (MARKS 14 4e111960 received): "Paint both, yours and this, level and at three
+angles between, on the floors you have, at 100 and 400 percent on one sheet, say which reads as a bracket at
+every angle, and bring it; the one that does goes in with R71's bracket, not before."
+The painter is NOT changed: src/world/marks/paint.ts and numbers.ts are as 4e111960 (a5b800cd) has them.
+
+WHAT IT HOLDS
+- src/world/marks/dev/bracket-forms.ts (+ its config) and dev/bracket-sheet.py: the sheet's tool. Row A is the
+  painter's own bracket, laid by the painter. Row B is the lead's form (the back across each end; a dash along
+  each long side, parted from the back by a gap; no piece has a corner), built by the tool from the painter's
+  own line, read from the parts the painter laid (0.138 L wide, graphite edge 0.046 L, the tan between), so
+  the rows differ in form alone. The gap and the dash's length come from the command line, in line widths.
+- dev/lay-parts.ts: the reading of parts onto a floor, taken out of solid-on-floor.ts so both tools use one.
+  MEASURED: solid-on-floor.ts writes the same bytes as before (sha256 eabd5e775f3b of its .bin, both).
+- The sheet and its two 100 percent cuts in assets-src/marks/proof/ (MADE.txt): `Dusk Knight - Marks solid
+  bracket in two forms joined and parted level and at three angles on the floors of lands 8 and 2 at 100 and
+  400 percent - 3523x2920.png`; `... on the land 8 floor at 100 percent - 695x348.png`; `... land 2 ...`.
+
+WHAT I SEE (LOOKED AT by me at 100 and 400 percent, both floors; no number)
+- A, joined: level and at 22.5 degrees two square brackets. At 45 degrees each piece is a chevron with a blunt
+  nose, an arrow head pointing outward; at 67.5 degrees nearly so. It does not read as a bracket at every angle.
+- B, parted, gap half a line, dash two and a half lines: at all four angles a back with two dashes, the corner
+  bare; no piece and no pair reads as an arrow head, and the three pieces of an end hold together as one
+  bracket broken at its corners. B is the one that reads as a bracket at every angle. MY PICK of its two
+  measures (to become PICK 20 when it goes in with R71's bracket): gap 0.5, dash 2.5 line widths. Looked at
+  and let go: gap 1 with dash 2 (the six pieces scatter into dashes, the fault of MARKS 13 again); gap 0.35
+  (at 100 percent the corner closes on the dark floor and the chevron is back).
+- What a fresh eye would fault in B: six dark-edged pieces on a ridge of 1.50 L are busy; level it can be read
+  as a bar and an equals sign; on land 2 the graphite sinks into the floor and the tan pieces stand as loose
+  sticks; on land 8 the graphite outweighs the tan; heavy and flat, hard-edged code paint; neither floor is
+  land 4, the ridge's own.
+
+MEASURED on this commit (dev tools and report only; no code of the painter or of a test changed):
+`npx tsc --noEmit` exit 0; `npx vitest run tests/world/marks tests/engine-math.test.ts tests/no-clock.test.ts`:
+7 files passed, 0 failed; 221 tests passed, 0 failed. The whole npm test was NOT run on it: it is handed to no trial (4e111960 stays MARKS 14's sha).
+
+NOT DONE: B as a case of the painter with its test (with R71's `bracket`, by the lead's word). Else as MARKS 14.
 
 ## MARKS 14 (Dec 3, 2026, 11:34 AM to 12:12 PM MT): the tan bracket that reads as a bracket; the look `neutral`; three faults of the cue `coming`
 
