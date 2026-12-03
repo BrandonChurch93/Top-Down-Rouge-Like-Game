@@ -163,7 +163,8 @@ ANSWERS OWED BY THE LEAD'S MAIL OF 7:50 AM MT (read in the code, not measured by
   level goes on"; l.543 "If it gets away: it rides through the gate and is gone ... The waves and clock
   resume, and the level goes on"; l.186 "A Runner that escapes pays no chest"). In `runner.ts`
   the escape bar is the ticks left of `runner.escape_s` by the role's own clock (`lived`; `sayFight`): it
-  runs through the whole fight wherever the rider is, as l.119 and l.542 have it, so a rider who does not
+  runs on every tick after its start on which the body can be hit (runner.ts l.1173), wherever the rider
+  is, as l.119 and l.542 have it, so a rider who does not
   ride it down in that time sees it leave. H's mail and rides did not reach me: whether an all-upgrades
   rider who CHASES catches the stronger Runner is UNKNOWN and not measured by me (FOX TRAIL, below,
   measured a rider on one Runner's trail, not a kill).
