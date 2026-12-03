@@ -30,14 +30,35 @@ MEASURED, all on bd6b5034d:
 - Addendum 007, rule 9, rules 1 and 2 (t22), by the table's riders: the giant killed in 15 of 20 runs by the
   no-upgrades rider (median 35.5 s; on t21 15 of 20, 44.0 s) and in 20 of 20 by the all-upgrades rider (13.0 s;
   on t21 12.0 s). The six rides and the seconds in a pocket are J's (the lead's word of 2:42 AM).
-- The ride's time: the table was written 15 to 19 minutes after the start (3:16 AM), with the record, replay,
-  determinism and npm test (520 s) beside it on 4 cores.
+- The ride's time: the table was written 19 minutes after the start (3:16 to 3:35 AM; the command's own count:
+  60 runs in 1,164.7 s), with the record, replay, determinism and npm test (520 s) beside it on 4 cores.
+- That command's end (it is the gate's ride, so it rode the levels for M10 after its table): exit 0, `bots:
+  PASS  60 of 60 rides reached an end without error; the table was not compared (no --check); M10: 160 cues
+  fired in 320 rides of the levels, 193 not reached, 0 outside the list`. The levels' ride inside it: 320
+  rides in 655.5 s, 4 side by side; it wrote `bots/out/levels.md` again.
+
+### LEVELS on t22 (bots/out/levels.md, made on bd6b5034d; MEASURED by that ride)
+
+- 1 of 80 levels reach their own end in every ride (LA1.1: clear at 10:00, 38,146 ticks, 10 of 10 waves, 5 of
+  5 elites, giant met, boss met, 2 of 2 fights won, 66 cues 40,569 times); 79 are `not built`; of 320 rides 4
+  reach the level's own end, 0 end another way, 316 throw.
+- What each `not built` waits on: `src/sim/boss/index.ts` l.1746 (the fight is no fight the boss module
+  holds), 200 rides, 50 levels: the boss module (J; BOSSES P2 is in trial t24, not on this tree);
+  `src/sim/enemies/bodies.ts` l.105 (a card holds no L or s measure in its field), 116 rides, 29 levels: the
+  enemies module (D; ENEMIES 2 after T24 LANDED).
+- M6, the highest count beside each cap (all hold; a ride that throws counts to its throw): phone 150 of
+  `cap_phone` and 180 of `cap_event_phone` (LA3.10); ipad 179 and 217 (LA3.10); computer 173 (LA7.9) and 182
+  (LA3.10).
+- M10: 160 cues fired 5,584,115 times in 320 rides, of 353 the rules of today can fire; 193 not reached
+  (named in the table); 0 outside the list. The counter is origin/agent/sound 4ded049b5's as merged with
+  main's SOUND 3.
+- NOT DONE on this tree: `node bots/run.mjs --check` (a second whole ride of the table).
 
 Addendum 009, my readers of solids (STATED, read in the files): `bots/policy.ts` l.511 reads the list through
 the contract's `solidsOf(state)`; `bots/solids.ts` takes the list it is handed. No file of `bots/` reads
 `state.field.solids` bare, and none calls `field.solidsNear`.
 
-### O90 (the mapper's row), in f43200b00, on main since nothing: edits of existing files after T21 LANDED
+### O90 (the mapper's row), in f43200b00: edits of existing files, after T21 LANDED
 
 - `npm run bots` (the gate's ride of `bots/run.mjs`: no `--level`, `--seeds`, `--rider`, `--model-way`) prints
   M10 under the riders' table: the count of every sound cue over the rides of the levels, the cues never
