@@ -97,6 +97,30 @@
    "sheetSha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3",
    "openGapPx": 196
   },
+  "horse-rear-1": {
+   "sheet": "assets-src/mount-destrier/original/t4_rear.png",
+   "box": [
+    658,
+    219,
+    1136,
+    881
+   ],
+   "scale": 0.65437,
+   "sheetSha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48",
+   "openGapPx": 193
+  },
+  "horse-rear-2": {
+   "sheet": "assets-src/mount-destrier/original/t4_rear.png",
+   "box": [
+    1234,
+    95,
+    1648,
+    885
+   ],
+   "scale": 0.65437,
+   "sheetSha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48",
+   "openGapPx": 289
+  },
   "mane-1": {
    "sheet": "assets-src/mount-destrier/original/t2_mane.png",
    "box": [
