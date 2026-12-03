@@ -5,6 +5,7 @@ import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ANY, FLAG, SHARED, entered, install, lookFor, packOf } from '../../../src/world/index';
 import { PACKS } from '../../../src/world/sheets/load';
+import { AHEAD } from '../../../src/world/sheets/words';
 import { ROOT, mine } from '../../../pipeline/art/pack.mjs';
 import { PAINTED } from '../../../src/world/bodies/index';
 import { FLAG as SCENE_FLAG } from '../../../src/scenes/level/kinds';
@@ -23,25 +24,30 @@ describe('the door of the painted world', () => {
     expect(Object.keys(FLAG).length).toBeGreaterThan(0);
   });
 
-  it('gives every flag a bit of its own, the veteran\'s (kit/REQUESTS.md R46) and Reduce Motion\'s (R63) with them', () => {
-    const bits = [...(Object.values(FLAG) as number[]), FLAG.reduceMotion];
+  it('gives every flag a bit of its own, the veteran\'s (kit/REQUESTS.md R46), Reduce Motion\'s (R63) and the hit tint\'s (R75) with them', () => {
+    const ahead = AHEAD as Record<string, number>;
+    const here = FLAG as unknown as Record<string, number>;
+    const bits = [...(Object.values(FLAG) as number[]), ...Object.values(ahead)];
     for (const b of bits) expect(Number.isInteger(Math.log2(b)), String(b)).toBe(true);
     expect(new Set(bits).size).toBe(bits.length);
     // a plain key, as in the scene's own list (src/scenes/level/kinds.ts) since SCENE 21 is on main
     expect(Object.keys(FLAG)).toContain('veteran');
-    // Reduce Motion's bit (kit/REQUESTS.md R63) is read by its name and is not among the keys until the scene's
-    // own list on main holds it (words.ts, the PICK): SCENE 29's holds it, main's does not yet.
-    expect('reduceMotion' in FLAG).toBe(true);
-    expect(Object.keys(FLAG)).not.toContain('reduceMotion');
+    // The bits asked by the scene whose rev is not on main yet (words.ts, AHEAD and the PICK): each is read by
+    // its name with its bit and is not among the keys, on a main with and without that rev.
+    expect(Object.keys(ahead).sort()).toEqual(['hitTint', 'reduceMotion']);
+    for (const [k, b] of Object.entries(ahead)) {
+      expect(k in FLAG, k).toBe(true);
+      expect(here[k], k).toBe(b);
+      expect(Object.keys(FLAG), k).not.toContain(k);
+    }
     // The two lists are one: every key of this one is the scene's with the same bit, and every key of the scene's
-    // is read here by its name with the same bit, on a main with and without SCENE 29.
-    // When the scene's list on main holds `reduceMotion` (SCENE 29 landed), the uncounted key goes: `reduceMotion`
-    // becomes a plain key of FLAG and the line is whole again, `Object.keys(FLAG).sort()` equal to the scene's.
+    // is read here by its name with the same bit; a key of the scene's that is not counted here is one of AHEAD.
+    // When the scene's list on main holds a key of AHEAD (SCENE 29 landed), it leaves AHEAD and becomes a plain
+    // key of FLAG; with AHEAD empty the line is whole again, `Object.keys(FLAG).sort()` equal to the scene's.
     const scene = SCENE_FLAG as Record<string, number>;
-    const here = FLAG as unknown as Record<string, number>;
     for (const k of Object.keys(FLAG)) expect(scene[k], k).toBe(here[k]);
     for (const k of Object.keys(scene)) expect(here[k], k).toBe(scene[k]);
-    expect(Object.keys(scene).filter((k) => !Object.keys(FLAG).includes(k)).every((k) => k === 'reduceMotion')).toBe(true);
+    expect(Object.keys(scene).filter((k) => !Object.keys(FLAG).includes(k)).filter((k) => !(k in ahead))).toEqual([]);
   });
 
   it('names the pack of a level by its land', () => {
