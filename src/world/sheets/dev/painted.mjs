@@ -85,8 +85,13 @@ try {
     // the level's end: the door's leave, and the stand-ins show again
     const left = await page.evaluate(() => { const still = window.sheetsLevel.worldLeave(); return { still, counts: window.sheetsLevel.show(0.5) }; });
     door.left = { entered: left.still, pictures: left.counts.pictures, parts: left.counts.parts };
-    if (left.still || left.counts.pictures || left.counts.parts !== before.counts.parts) throw new Error(`after the door's leave the level is not back on its stand-ins: ${JSON.stringify(left)}`);
-    console.log(`painted: the door: no pack ${JSON.stringify(door.noPack)}; ${door.level} is pack ${door.pack}; left: ${JSON.stringify(door.left)}`);
+    if (left.still) throw new Error(`after the door's leave the land's pack still stands: ${JSON.stringify(left)}`);
+    // The door keeps the shared pack for the page's life (the effects of every land lie in it): what is still a
+    // picture after the leave is of that pack. With it let go too, nothing painted is left.
+    const bare = await page.evaluate(() => { const still = window.sheetsLevel.leaveShared(); return { still, counts: window.sheetsLevel.show(0.5) }; });
+    door.bare = { entered: bare.still, pictures: bare.counts.pictures, parts: bare.counts.parts };
+    if (bare.still || bare.counts.pictures || bare.counts.parts !== before.counts.parts) throw new Error(`with the land's and the shared pack let go the level is not back on its stand-ins: ${JSON.stringify(bare)}`);
+    console.log(`painted: the door: no pack ${JSON.stringify(door.noPack)}; ${door.level} is pack ${door.pack}; left: ${JSON.stringify(door.left)}; the shared pack let go too: ${JSON.stringify(door.bare)}`);
   }
   const painted = Object.entries(after.bodies.looks).filter(([, l]) => l.painted);
   const facts = { made: `node src/world/sheets/dev/painted.mjs --what "${what}"${a.door ? ' --door' : ''}${typeof a.box === 'string' ? ` --box ${a.box}` : ''}`, browser: version, drawing, window: name, width, height, seed, tick: got.tick, door, clockS: got.clockS, end: got.end, packs: stood, base: packBase, named: after.bodies.named, before: { ...before.counts, looks: before.bodies.looks }, after: { ...after.counts, looks: after.bodies.looks }, files, outside: outside.length, errors };
