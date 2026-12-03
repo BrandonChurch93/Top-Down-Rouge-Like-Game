@@ -4,6 +4,8 @@
 // read as a Rally by a guess; here none throws and every hazard of the body is one of its two cards'.
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
 import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../../src/data/index';
+import type { DataId, Enemy } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
 import { idByName, walkerOf } from './bed';
@@ -104,5 +106,85 @@ describe('the named elites in the real module', () => {
     // The zone over, the module's pursuit takes her on, beyond it.
     bed.step(card.rally!.ticks);
     expect(Math.hypot(e.pos.x - staff!.x, e.pos.y - staff!.y)).toBeGreaterThan(tether);
+  });
+
+  // Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): the planted Chime-Staff in the real module,
+  // born by its `spawn`, struck through its `damage`, taken off by its `remove` (ENEMIES-elites.md l.540 to
+  // l.544; kit/addenda/012-sizes-and-lengths.md, rule 3).
+  describe('the Chime Caller\'s planted staff in the real module', () => {
+    const NAME = 'Chime Caller';
+    const heading = 'Resonant Chime-Staff, Chime Caller';
+    const card = all.find((c) => c.heading === heading)!;
+    const WEAPON = 'test.weapon' as DataId;
+    /** The Caller in the card's range of a rider who stands, stepped until its staff stands: the bed, the Caller and the staff. */
+    const planted = (hpMult?: number): { bed: ReturnType<typeof makeBed>; e: Enemy; staff: Enemy } => {
+      const bed = makeBed();
+      const rider = bed.state.rider.pos;
+      const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + (eliteNumber(heading, 'rangeFrom_L') + eliteNumber(heading, 'range_L')) / 2, y: rider.y }, hpMult);
+      const staff = (): Enemy | undefined => bed.state.enemies.find((o) => o.form === 'part' && o.parent === e.id && !o.gone);
+      let guard = all.filter((c) => c.elite === NAME).reduce((sum, c) => sum + c.cooldown, 0);
+      while (!staff() && guard-- > 0) bed.step();
+      expect(staff(), 'the staff is planted').toBeDefined();
+      return { bed, e, staff: staff()! };
+    };
+
+    it('is a part of the Caller\'s, its target circle the Light row\'s by its name, its health the Light class\'s as grown as the Caller', () => {
+      // A Caller of the second level of its land: the growth is the data's own step, by its name.
+      const growth = 1 + probe.data.number('level_hp_step');
+      const { bed, e, staff } = planted(growth);
+      expect(staff.owner).toBe('enemies');
+      expect(staff.hurtRadius).toBe(settingNumber('enemy_light_hurt_radius_L'));
+      expect(staff.radius).toBe(settingNumber('enemy_light_body_radius_L'));
+      expect(staff.maxHp).toBeCloseTo(settingNumber('hp_light') * growth);
+      expect(staff.hp).toBe(staff.maxHp);
+      expect(staff.contact).toBe(false);
+      expect(Math.hypot(staff.pos.x - e.pos.x, staff.pos.y - e.pos.y)).toBeCloseTo(eliteNumber(heading, 'plant_L'));
+      expect(hazardsOf(bed, e).some((h) => h.attack === card.name)).toBe(true);
+    });
+
+    it('a hit of the rider\'s on it lands through the module; the one that takes the last of its health breaks it and the arc with it', () => {
+      const { bed, e, staff } = planted();
+      const hp = e.hp;
+      const some = staff.maxHp / 2;
+      expect(bed.modules.enemies.damage(bed.state, bed.ctx, { enemyId: staff.id, amount: some, crit: false, weapon: WEAPON })).toEqual({ dealt: some, killed: false });
+      expect(staff.gone).toBe(false);
+      // More than is left: what was left is what landed.
+      expect(bed.modules.enemies.damage(bed.state, bed.ctx, { enemyId: staff.id, amount: staff.maxHp, crit: false, weapon: WEAPON })).toEqual({ dealt: staff.maxHp - some, killed: false });
+      expect(staff.gone).toBe(true);
+      expect(e.hp).toBe(hp);
+      expect(e.gone).toBe(false);
+      const events = [...bed.events, ...bed.ctx.takeEvents()];
+      expect(events.filter((x) => x.type === 'enemyBeat' && x.id === e.id).map((x) => (x.type === 'enemyBeat' ? x.beat : ''))).toEqual(['staffBroken']);
+      expect(events.filter((x) => x.type === 'enemyHit' && x.id === staff.id).map((x) => (x.type === 'enemyHit' ? x.amount : 0))).toEqual([some, staff.maxHp - some]);
+      // No kill, no reward: the staff "shatters into harmless gold dust, no drops" (l.542).
+      expect(bed.state.stats.kills).toBe(0);
+      expect(bed.calls.drops.length).toBe(0);
+      expect(hazardsOf(bed, e).filter((h) => h.phase !== 'spent').length).toBe(0);
+      // The Caller reforms for the broken recovery and never chimes: no mark of the card goes live.
+      bed.step(card.prop!.recovery, () => expect(hazardsOf(bed, e).some((h) => h.attack === card.name && h.phase === 'live')).toBe(false));
+    });
+
+    it('a Caller killed in the tell takes its staff with it, with no pulse (l.542)', () => {
+      const { bed, e, staff } = planted();
+      bed.modules.enemies.kill(bed.state, bed.ctx, e.id, WEAPON);
+      expect(e.gone).toBe(true);
+      expect(staff.gone).toBe(true);
+      expect(hazardsOf(bed, e).filter((h) => h.phase !== 'spent').length).toBe(0);
+      const events = [...bed.events, ...bed.ctx.takeEvents()];
+      expect(events.some((x) => x.type === 'enemyBeat' && x.beat === 'staffBroken')).toBe(false);
+    });
+
+    it('unbroken, it is recalled when the chime is over: no part of the Caller\'s stands in the recovery', () => {
+      const { bed, e, staff } = planted();
+      let live = false;
+      let guard = card.acts[0]!.tell + card.acts[0]!.strike + card.recovery;
+      while (!staff.gone && guard-- > 0) {
+        bed.step();
+        if (hazardsOf(bed, e).some((h) => h.attack === card.name && h.phase === 'live')) live = true;
+      }
+      expect(live, 'the chime pulsed').toBe(true);
+      expect(staff.gone).toBe(true);
+      expect(e.gone).toBe(false);
+    });
   });
 });
