@@ -145,13 +145,18 @@ export function fillFaults(events: readonly SimEvent[], state: State, worldTick:
     }
   }
 
-  // B15: a boss's part is the boss's and has no contact.
+  // B15, and contract 3A3 for a part of the enemies: a part has no contact, whoever owns it; an enemies'
+  // part names the body that holds it in `parent`, and that body is no part itself.
+  let parts = 0;
   for (const enemy of state.enemies) {
     if (enemy.form !== 'part') continue;
-    bump(facts.written, "form 'part'");
-    if (enemy.owner !== 'boss') faults.push(`the part ${enemy.id} (${enemy.body}) is owned by ${enemy.owner}`);
+    parts += 1;
     if (enemy.contact) faults.push(`the part ${enemy.id} (${enemy.body}) has contact`);
+    if (enemy.owner !== 'enemies') continue;
+    if (enemy.parent === undefined) faults.push(`the enemies' part ${enemy.id} (${enemy.body}) names no holder in parent`);
+    else if (state.enemies.some((e) => e.id === enemy.parent && e.form === 'part')) faults.push(`the enemies' part ${enemy.id} (${enemy.body}) is held by the part ${enemy.parent}`);
   }
+  if (parts > 0) bump(facts.written, "form 'part'");
   if (state.enemies.some((e) => e.form === 'child')) bump(facts.written, "form 'child'");
 
   // The fight: B1 (the phase, from 1 to its count), B5 (the escape clock counts down or stands), B10 (the

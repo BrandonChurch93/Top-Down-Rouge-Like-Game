@@ -10,7 +10,7 @@ import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/i
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, veteranFromLevel } from '../../../src/scenes/level/kinds';
+import { FLAG, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
@@ -78,7 +78,9 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
   });
 
   it('R28: the marks lie soonest on top, a live one over a tell, and two of one tick keep the state\'s order', () => {
-    expect(MARK_DRAW_ORDER).toBe('soonest_on_top');
+    // The word is the data's (DV18); the rule the scene has for it is the order asserted below.
+    expect(MARK_DRAW_ORDER).toBe(settingWord('mark_draw_order'));
+    expect(MARK_OVERLAP_PAINT).toBe(settingWord('mark_overlap_paint'));
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const state = dev.state;
     const model = new SceneModel();
@@ -111,24 +113,29 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     for (const name of PHASE_1_WINDOWS) {
       const px = windowPx(name);
       const dev = demoScene(aspectOf(name));
-      const got: { highlight: boolean | undefined; palette: string | undefined; widthPx: number | undefined; pixelL: number | undefined }[] = [];
-      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, widthPx: s.widthPx, pixelL: s.pixelL }); });
+      const got: { highlight: boolean | undefined; palette: string | undefined; flashing: string | undefined; widthPx: number | undefined; pixelL: number | undefined }[] = [];
+      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, flashing: s.flashing, widthPx: s.widthPx, pixelL: s.pixelL }); });
       const scene = new viewModule.LevelView();
       scene.resize(px.width, px.height);
       scene.tick(dev.state, dev.events);
       scene.draw(dev.state, 1);
       const word = settingWord('danger_mark_palette');
+      const flashing = settingWord('flashing');
       scene.setHighlightAttacks(true);
       scene.setMarkPalette(word);
+      scene.setFlashing(flashing);
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(false);
       scene.setMarkPalette(`${word}.other`);
+      scene.setFlashing(`${flashing}.other`);
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(null);
       scene.setMarkPalette(null);
+      scene.setFlashing(null);
       scene.draw(dev.state, 1);
-      expect(got.map((g) => [g.highlight, g.palette])).toEqual([[undefined, undefined], [true, word], [false, `${word}.other`], [undefined, undefined]]);
+      expect(got.map((g) => [g.highlight, g.palette, g.flashing])).toEqual([[undefined, undefined, undefined], [true, word, flashing], [false, `${word}.other`, `${flashing}.other`], [undefined, undefined, undefined]]);
       expect(() => scene.setMarkPalette('')).toThrow(/danger_mark_palette/);
+      expect(() => scene.setFlashing('')).toThrow(/flashing/);
       // The width is the canvas's own, on every picture, and a pixel of it is the sink's pixel.
       for (const g of got) {
         expect(g.widthPx).toBe(px.width);

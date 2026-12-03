@@ -4,14 +4,19 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, RIDER_PASSING, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, solidGap, solidTouch, solidsOf, stepSeconds } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
-import type { Barrier, Bounds, Ctx, DamageClass, Enemy, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
+import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { exp, hypot, pow, powInt } from '../../core/math';
+import { exp, hypot, pow } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
+import { SOLID_INSIDE, bodiesShare, passed, standOf } from './stand';
+import { tellWayOut, wayOut } from './way-out';
+import type { Laid, WayOut, WayOutOutcome } from './way-out';
+
+export { SOLID_INSIDE };
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
 export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
@@ -376,6 +381,12 @@ function classSetting(cls: DamageClass): SettingName {
   return cls.toLowerCase() as SettingName;
 }
 
+/**
+ * One thing that touches him on a tick of step 10: a hazard (with its place in state.hazards) or a body,
+ * and how high its damage class is.
+ */
+interface Strike { height: number; hazard: Hazard | null; at: number; body: Enemy | null }
+
 /** The setting that holds the model's share of attacks dodged, by kind (ruling O10). */
 const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', tell: 'dodge_tell', boss: 'dodge_boss', lord: 'dodge_lord' };
 
@@ -431,63 +442,6 @@ function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' |
   const maker = from >= 0 ? enemyById(state, from) : undefined;
   if (maker && maker.hpClass === 'Lord') return 'lord';
   return (owner ?? maker?.owner) === 'boss' ? 'boss' : 'tell';
-}
-
-/**
- * The switch of the solid body inside as at its rim (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT,
- * point 1: "One switch, on"; his ruling, not a pick). The grace is not touched (BALANCE-feel.md l.251). After
- * it a giant's, a boss's or a lord's body is solid again by l.250, inside as at its rim: while his circle
- * lies over such a body and no grace runs, the part of his own step that points at the body's middle is not
- * taken, the part along the flank is kept whole, and the shove of addendum 008 carries him out. On:
- *  - the shove's thumb (sideOf) is his steer as his step keeps it, less the part that points at the body's
- *    middle: a knight who steers at the middle of a body that stands over him at a wall has no thumb along
- *    the wall, and the shove takes him out the shorter way. MEASURED before it, Dec 3, 2026 (a giant
- *    enemy_boss_body_radius_L inside a Courtyard wall, the knight between its middle and the wall, steering
- *    at its middle on every tick): he lay over it on 600 ticks of 600; the thumb read whole had a part along
- *    the wall back toward the middle, and the shove went "his way" back under the body;
- *  - at the rim, of a step that would end inside the body the part at its middle is taken to the rim and no
- *    farther (throughBodies): he stands on the rim, and does not step into the body and wait for the shove;
- *  - where the shove moves nothing because neither side is free (addendum 008, rule 2, fifth bound) his step
- *    is taken whole and that body's shove is not laid on it (throughBodies, shutIn; "zero hard pin",
- *    BALANCE-feel.md l.250);
- *  - where a line of the plan carries him through a body, that line governs: the grace (phasing), and the
- *    Herald on its wide stilts (standOf; ENEMIES-bosses.md l.128 and its card l.166).
- * Regular enemies and elites are not touched; a lord's body is as a boss's (addendum 008, rule 7); the shove
- * takes nothing from his riding. Off: the rider is as he was before the ruling. To undo, false here.
- */
-export const SOLID_INSIDE = true;
-
-/**
- * The key of the boss fight's own state under which the Hollow Herald keeps its stilts (the boss module's
- * BETWEEN_THE_STILTS_KEY, src/sim/boss/warlord-la7.ts; `wide` is true while they are planted wide). A name,
- * read here as the manager's mail BUILD-22 orders: "read V1's fight.own['warlord.la7'].wide".
- */
-const STILTS_KEY = 'warlord.la7';
-
-/**
- * True for the Herald of LA7 while its stilts are planted wide (ENEMIES-bosses.md l.128: "One case gives no
- * shove: the Herald of LA7 while its stilts are planted wide"; its card, LA7-gloaming-glade.md l.166: "While
- * the stilts are planted wide the Herald's body gives no shove ... and the stilts are thin posts that do not
- * block the knight"): he rides straight under it.
- */
-function onWideStilts(state: State, e: Enemy): boolean {
-  if (!SOLID_INSIDE) return false;
-  const fight = state.boss;
-  if (fight === null || fight.enemyId !== e.id) return false;
-  const stilts = fight.own[STILTS_KEY];
-  return typeof stilts === 'object' && stilts !== null && !Array.isArray(stilts) && stilts['wide'] === true;
-}
-
-/** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
-type Stand = 'small' | 'heavy' | 'solid' | 'none';
-function standOf(state: State, e: Enemy): Stand {
-  const form: string = e.form;
-  const hpClass: string = e.hpClass;
-  if (onWideStilts(state, e)) return 'none';
-  if (form === 'giant' || form === 'boss' || hpClass === 'Boss' || hpClass === 'Lord') return 'solid';
-  if (form === 'elite' || form === 'namedElite' || hpClass === 'Heavy' || hpClass === 'Elite') return 'heavy';
-  if (hpClass === 'Fodder' || hpClass === 'Light' || hpClass === 'Medium') return 'small';
-  return 'none';
 }
 
 /**
@@ -574,11 +528,7 @@ function throughBodies(state: State, ctx: Ctx): readonly Enemy[] {
     vy = (ty / t) * speed;
     heavy = true;
   }
-  // PICK (BALANCE-feel.md l.249, l.250 name each speed a minimum): where both rules bear on him the slower
-  // of the two holds and they are not multiplied, so that he never rides under the Heavy slide's speed.
-  let mult = 1;
-  if (small > 0) mult = Math.max(ctx.data.number('rider_small_crowd_floor'), powInt(ctx.data.number('rider_small_crowd_mult'), small));
-  if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
+  const mult = bodiesShare(ctx, small, heavy);
   r.vel.x = vx * mult;
   r.vel.y = vy * mult;
   return whole ?? NO_BODIES;
@@ -1241,11 +1191,6 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
   return near.some(passed) ? near.filter((s) => !passed(s)) : near;
 }
 
-/** True for a barrier the knight still passes (Barrier.passing holds RIDER_PASSING). */
-function passed(s: Solid): boolean {
-  return s.class === 'barrier' && ((s as Barrier).passing?.includes(RIDER_PASSING) ?? false);
-}
-
 /**
  * The tangent slide off a solid of the field (BALANCE-feel.md l.330: "smooth circle-vs-shape tangent sliding
  * (rider_body_radius_L = 0.36 L). Riding diagonally into a pillar or wall preserves the full tangential
@@ -1389,7 +1334,20 @@ function holdBySolids(state: State, ctx: Ctx): void {
  * The rider as he is built: the contract's two optional calls of his (shoveWay, R12; rise, item 7 of
  * CONTRACT 3) are here.
  */
-export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'>> = {
+/**
+ * What the rider's object carries past the contract's RiderModule: the way-out probe and its teller
+ * (./way-out.ts; game-plan/ENEMIES-behaviours.md l.39), for the hands of the enemies and of the elites.
+ * OWED (asked of the lead with rev B WAY OUT): two optional lines of RiderModule, as shoveWay has one; until
+ * the contract carries them a hand reads them guarded.
+ */
+export interface RiderWayOut {
+  wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null;
+  tellWayOut(state: State, outcome: WayOutOutcome): void;
+}
+
+export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'>> & RiderWayOut = {
+  wayOut,
+  tellWayOut,
   /**
    * The shove's way for a knight who does not steer (addendum 008, rule 3: the boss's way-out check reads it
    * as ctx.modules.rider.shoveWay?.(...) and copies nothing). From a place where his circle lies over the
@@ -1537,7 +1495,22 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     camera(state, ctx, false);
   },
 
-  /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */
+  /**
+   * Step 10: of the live hazards and the bodies with `contact` that touch him on this tick, the one of the
+   * highest damage class is tried first, then an attack before a body, then the older (the manager's mail
+   * BUILD-26, Dec 3, 2026, 5:55 AM MT, point 5; game-plan/ENEMIES-behaviours.md l.27: "At the same instant,
+   * apply the highest eligible damage class, then attack before body on a tie, then the older attack or
+   * earlier arrival; never stack"). The first that lands starts the safety, which turns the rest away, so
+   * no two stack. A class is as high as its damage in the data (classSetting: BALANCE.md l.83 to l.86), so
+   * no order of the four words is typed here.
+   * PICK (ENEMIES-behaviours.md l.27 says "eligible" and not of what): a hit is eligible where the two
+   * timers and its own words (`again`, `group`) let it land. One that the shield blocks or the model's way
+   * waives takes no health and starts no safety, as before this rev, and the next in the order is tried.
+   * To undo: leave the loop of the strikes after the first that `land` took past the timers.
+   * PICK (the same line, "the older attack or earlier arrival", does not say older by what): the hazard
+   * earlier in state.hazards and the body earlier in state.enemies, the order each was made in, as before
+   * this rev. To undo: a memory of the tick each body's touch began, and the earlier of them first.
+   */
   takeHits(state, ctx) {
     followMaxHp(state);
     const r = state.rider;
@@ -1550,7 +1523,11 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     const now = state.clock.tick;
     wordsBegin(words, state.hazards, now);
     const touched: string[] = [];
-    for (const h of state.hazards) {
+    // What touches him on this tick, the hazards in the list's order and the bodies after them.
+    let strikes: Strike[] | null = null;
+    const hazards = state.hazards;
+    for (let at = 0; at < hazards.length; at++) {
+      const h = hazards[at]!;
       if (h.phase === 'spent' || !hurts(h)) continue;
       // A mark of a cast whose one hit has landed is spent from its first tick, in its tell too.
       if (ofSpentGroup(words, h)) {
@@ -1561,30 +1538,49 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
       const clock = overlapClock(h);
       if (clock !== null) touched.push(clock);
-      if (!mayLand(words, h)) continue;
-      const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
-      const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
-      const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
-      if (result.landed) {
-        // A shot is spent by its first landed hit; a pool stays.
-        if (h.once) h.phase = 'spent';
-        wordsLanded(words, state.hazards, h, now);
-      }
-      if (r.hp <= 0) break;
+      (strikes ??= []).push({ height: ctx.data.number(classSetting(h.class)), hazard: h, at, body: null });
     }
-    wordsEnd(words, touched);
-    if (Object.keys(words).length > 0) own.words = words;
-    else delete own.words;
-    if (r.hp <= 0) return;
     for (const e of state.enemies) {
       if (!e.contact || e.gone) continue;
       const dx = e.pos.x - r.pos.x;
       const dy = e.pos.y - r.pos.y;
       const reach = e.radius + radius;
       if (dx * dx + dy * dy > reach * reach) continue;
-      land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
-      if (r.hp <= 0) return;
+      (strikes ??= []).push({ height: ctx.data.number(classSetting(e.contactClass)), hazard: null, at: 0, body: e });
     }
+    if (strikes !== null) {
+      // The sort keeps the order of equals (the language since ES2019; the build targets ES2022): an attack
+      // before a body, the older first.
+      if (strikes.length > 1) strikes.sort((a, b) => b.height - a.height);
+      for (const s of strikes) {
+        const h = s.hazard;
+        if (h === null) {
+          const e = s.body!;
+          land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
+        } else if (h.phase === 'live' && mayLand(words, h)) {
+          // (Its own words let it land: its clock of `again` has run, and no hit of its cast landed on
+          // this tick before it. One they hold back is not met by his timers and is not counted.)
+          const given = h.raw ?? h.own['raw']; // Revision 1 of the contract: Hazard.raw first, the older own.raw after.
+          const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
+          const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
+          if (result.landed) {
+            // A shot is spent by its first landed hit; a pool stays.
+            if (h.once) h.phase = 'spent';
+            wordsLanded(words, hazards, h, now);
+            // The marks of its cast after it in the list are spent on this tick, in their tell too, as
+            // they were when the list was walked once.
+            for (let i = s.at + 1; i < hazards.length; i++) {
+              const o = hazards[i]!;
+              if (o.phase !== 'spent' && hurts(o) && ofSpentGroup(words, o)) o.phase = 'spent';
+            }
+          }
+        }
+        if (r.hp <= 0) break;
+      }
+    }
+    wordsEnd(words, touched);
+    if (Object.keys(words).length > 0) own.words = words;
+    else delete own.words;
   },
 
   /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */

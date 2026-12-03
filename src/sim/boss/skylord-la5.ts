@@ -26,10 +26,6 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - Three numbers the card writes with no name (asked of the data agent): the cone's width, "90 deg", its
-//   length, "3.0 L" (l.106), and the breath's time, "0.4 s" (l.107: the kit's own S3 strikes for another
-//   time, so the card's is its own). Until they are named they are handed in (`given.coneDeg`, `given.lenL`,
-//   `given.breathS`); with any missing the signature is off whole and the Matriarch plays the kit's S3.
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { atan2, cos, sin } from '../../core/math';
 import type { BossFight, Json, Shape } from '../contract/index';
@@ -61,21 +57,8 @@ export function breathOwn(fight: BossFight): BreathOwn {
   return signOwn<BreathOwn>(fight, FROST_BREATH_KEY);
 }
 
-/** What the card writes with no name, handed in until the data names it (see WAITS). */
-export type BreathGiven = {
-  /** The cone's whole width, in degrees (l.106). */
-  coneDeg?: number;
-  /** The cone's length, in L (l.106). */
-  lenL?: number;
-  /** How long the breath is live, in seconds (l.107). */
-  breathS?: number;
-};
-
-/** Interruptible Frost Breath, for the Skylord's role: `skylord(frame, [interruptibleFrostBreath(given)])`. */
-export function interruptibleFrostBreath(given: BreathGiven = {}): Signature<SkylordSeams> {
-  const coneDeg = given.coneDeg ?? null;
-  const lenL = given.lenL ?? null;
-  const breathS = given.breathS ?? null;
+/** Interruptible Frost Breath, for the Skylord's role: `skylord(frame, [interruptibleFrostBreath()])`. */
+export function interruptibleFrostBreath(): Signature<SkylordSeams> {
   return {
     land: LAND,
     role: 'Skylord',
@@ -97,7 +80,6 @@ export function interruptibleFrostBreath(given: BreathGiven = {}): Signature<Sky
        * own cap, which are the card's.
        */
       beat(state, ctx, fight, body, joint) {
-        if (coneDeg === null || lenL === null || breathS === null) return null;
         if (joint.next !== 'call') return null;
         const kit = skylordKit(ctx.data, LAND).call;
         const own = breathOwn(fight);
@@ -110,16 +92,16 @@ export function interruptibleFrostBreath(given: BreathGiven = {}): Signature<Sky
           x: body.pos.x + u.x * body.radius + 0,
           y: body.pos.y + u.y * body.radius + 0,
           rInner: 0,
-          rOuter: lenL,
+          rOuter: ctx.data.number('matriarch.breath_len_L'),
           dir: face,
-          halfAngle: rad(coneDeg) / 2,
+          halfAngle: rad(ctx.data.number('matriarch.breath_cone_deg')) / 2,
         };
         return {
           name: FROST_BREATH,
           marks: [{ class: 'Hit', shape: cone }],
           clearOf: null,
           tellS: ctx.data.number('matriarch.s3_tell_s'),
-          strikeS: breathS,
+          strikeS: ctx.data.number('matriarch.breath_s'),
           recoveryS: kit.recoveryS,
           openS: 0,
           instead: true,
@@ -145,13 +127,13 @@ export function interruptibleFrostBreath(given: BreathGiven = {}): Signature<Sky
        * her that the cone does not cover.
        */
       hit(state, ctx, fight, body, _dealt, now) {
-        if (coneDeg === null || !now || now.name !== FROST_BREATH || now.phase === 'recovery') return null;
+        if (!now || now.name !== FROST_BREATH || now.phase === 'recovery') return null;
         const own = breathOwn(fight);
         if (own.cut) return null;
         const rider = state.rider.pos;
         const off = atan2(rider.y - body.pos.y, rider.x - body.pos.x) - own.dir;
         const turn = atan2(sin(off), cos(off));
-        if ((turn < 0 ? -turn : turn) <= rad(coneDeg) / 2) return null;
+        if ((turn < 0 ? -turn : turn) <= rad(ctx.data.number('matriarch.breath_cone_deg')) / 2) return null;
         own.cut = true;
         return { openS: ctx.data.number('matriarch.breath_interrupt_open_s'), coins: 0, skip: 0, slowTo: null };
       },
