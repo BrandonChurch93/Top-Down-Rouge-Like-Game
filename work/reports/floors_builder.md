@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 1f6cef3
+## 4:50 AM MT, Dec 3: FLOOR 3 (floor pass 3: the base in one layer, the wear as paths, the slabs); holds main 4d7e88cd (T26)
 
 Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept (decals take 5, earth take 7); no take of the base (the lead's word of 4:34 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
@@ -11,6 +11,7 @@ Ordered by the lead at 2:37 AM MT and again at 4:34 AM MT. Two takes, both kept 
 - The base repeats by itself and lies in one layer. `assets-src/floor-la1/ground.py` (`quilt`) joins the tool's tile (take 9, bytes untouched in `original/`) over 160 pixels each way along the line where the two sides differ least; `base.png` is now 1,094 pixels, 11.10 L. `src/world/floors/layout.ts` lays it plainly side by side: no second layer, no mirror. Each pixel of the view is filled by the base once.
 - The wear: five paths, 2.6 to 10 L long, made by script from one even field of worn ground (earth take 7): the alpha is written by `ground.py` (`wear`) with the game's seed, no colour changed. Laid turned any way at 0.72 of full, so that they cross and join. `earth_a.png` to `earth_e.png` are gone.
 - The slabs: six groups of 8 to 20 thick slabs of three sizes with side faces (decals take 5), `paving_a.png` to `paving_f.png`; four in five groups lie on a patch of wear.
+- With SCENE 16 on main (T26), `solids.ts` and `things.ts` read `clearedAt` and `brokenAt` from the item's own type; the casts are gone. Nothing of mine stands in CONTRACT 3's table of owners (src/sim/contract/README.md l.447 to l.459).
 - For Q1: new frames `paving_f`, `wear_a` to `wear_e`; `earth_a` to `earth_e` gone; `base` 1,094 px; `part.json` made by `make.py`, every frame with its `from`. No new call of the seam.
 - Proof: `assets-src/floor-la1/proof/Dusk Knight - Floor LA1 pass 3 the base in one layer against two and the wear and slabs beside LA1 - 2616x1554.jpg` (`proof_pass3.py`); the four sheets of the windows are made anew (`proof.py`). The level in them is my own ride of the scene's demo fixture, seed 20261202, second 30; no committed replay (refused until RIDE T22).
 
