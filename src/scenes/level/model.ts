@@ -27,12 +27,19 @@ import { lookFor } from '../../world/index';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+/** The marks that carry the bit `reduceMotion` while the option is on: the ones a painter moves. */
+const STILLED: readonly EffectKind[] = ['ring', 'spark', 'burst'];
 
 /**
  * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
- * (src/contracts/level-scene.ts, tick and draw: the contract gives the scene no clock of its own): a mark
- * ages on the rules' tick count, so it stands still while the rules do (a card, a pause); its age at a
- * draw is the ticks since its event and the draw's alpha.
+ * (src/contracts/level-scene.ts, tick and draw: the contract gives the scene no clock of its own; the
+ * effects' painter's ask of Dec 3, 2026, 2:43 PM MT, on a hit's spark held through the revive prompt and
+ * the death moment): a mark ages on the gate's tick count, as a hit's flash does (list, `flashNow`), so it
+ * runs out its own length where the world stands under a prompt or after a run's end, and stands still
+ * only where the gate does (a picture asked again). `born` is in that count: the event's tick and what the
+ * world had stood before it (stoodBefore). While the world runs the count is the rules' own. Its age at a
+ * draw is the ticks since its event and the draw's alpha. To undo: `born` the event's tick again, and the
+ * age read from the world's tick in tick() and list().
  */
 interface Effect {
   kind: EffectKind;
@@ -96,8 +103,12 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * ticks lies between the two, as every body lies between its `prev` and its `pos`. `end` is the tick he is
  * forgotten at: the warning's end as the rules hold it, so the tick before it is the last he is drawn at.
  */
-/** An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING). */
-interface Coming { dx: number; dy: number }
+/**
+ * An elite that comes on through an edge of the view: the way he comes (kinds.ts, RING_COMING); `shown`, the
+ * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
+ * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
+ */
+interface Coming { dx: number; dy: number; shown: number; hid: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
@@ -106,6 +117,11 @@ interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoo
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
+
+/** 1 for a mark that is laid under every other mark (the look `neutral`), 0 for the others. */
+function underMarks(h: Hazard): number {
+  return isPlainNeutral(h) ? 1 : 0;
+}
 
 export class SceneModel {
   /** The camera of the last list. */
@@ -341,7 +357,8 @@ export class SceneModel {
       this.worldTickSeen = now;
       this.gateAtWorldTick = state.run.gateTick;
     }
-    // The flash's own count at this tick of the world : an event of this tick is stamped by it.
+    // The flash's own count at this tick of the world : an event of this tick is stamped by it. A mark of
+    // the scene's own (Effect) is born by the same count.
     const flashTick = now + this.stoodBefore;
     // The rules' view of this tick and of the one before: a picture between two ticks lies between the two.
     const v = state.view;
@@ -434,8 +451,26 @@ export class SceneModel {
     // spent, or when the rules hold him no more.
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
-      if (e.onScreenTick < 0) this.comingWay(state, e);
-      else if (now >= e.onScreenTick + this.comingLasts) this.comings.delete(e.id);
+      if (e.onScreenTick < 0) { this.comingWay(state, e); continue; }
+      const c = this.comings.get(e.id);
+      if (!c) continue;
+      // PICK (game-plan/ENEMIES-bosses.md l.71, "through the screen edge ... with an edge cue", and
+      // ENEMIES-elites.md l.18, the arrival "over `arrival_grace_s`", name no rectangle; MEASURED by the
+      // marks' painter on Dec 3, 2026, 2:13 PM MT: an elite from above had his cue gone while his body was
+      // still behind the top HUD strip, since the rules count his first tick on screen from the view's own
+      // top; weighed by the lead's order of 2:35 PM MT): the cue's time is counted from the first tick the
+      // rules have him on screen AND not the whole of his box is above the strip's lower side, which is the
+      // rules' own word for "on screen" (game-plan/BALANCE-feel.md l.404) with the view's top moved to
+      // where the second place of the cue is held (list(), `top`). Where the strip hides nothing of him at
+      // the rules' tick, that tick stands, so the other three edges and a view with no strip are as before.
+      // A cue from above so outlasts his arrival's grace by the ticks he spends behind the strip. To undo:
+      // `shown` is the rules' tick at once.
+      if (c.shown < 0) {
+        const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
+        if (e.pos.y + e.radius > top) c.shown = c.hid ? now : e.onScreenTick;
+        else c.hid = true;
+      }
+      if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
     for (const id of this.comings.keys()) {
       const e = enemyById(state, id);
@@ -464,7 +499,8 @@ export class SceneModel {
 
     // Marks whose life is spent, flashes that ended.
     let kept = 0;
-    for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
+    const markTick = flashTick + this.stoodFor(state);
+    for (const fx of this.effects) if (markTick - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (flashTick - at >= this.flashEvery) this.flashAt.delete(id);
 
@@ -533,14 +569,14 @@ export class SceneModel {
         if (!guarded) this.moments.hit(e.id, e.tick);
         if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
-        this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
         // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
-        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
+        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
-        if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
+        if (this.numbered(big)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
       case 'bossKilled':
@@ -562,7 +598,7 @@ export class SceneModel {
         this.moments.killed(e.id, e.tick, e.pos.x, e.pos.y, body, r.x);
         // The burst's item names the body that died, as the body's own item does: its id of the data in
         // `look`, its form in `form` (kit/REQUESTS.md R16), and the direction of the blow in `angle` (R15).
-        const fx = this.add('burst', bodyLook(e.body).id, e.tick, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
+        const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
         break;
@@ -597,7 +633,7 @@ export class SceneModel {
         break;
       }
       case 'riderHealed':
-        this.ring('heal', e.tick, r.x, r.y, this.riderR, true);
+        this.ring('heal', e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'revived':
         this.riderRoseAt = e.tick;
@@ -608,17 +644,17 @@ export class SceneModel {
         // To undo: drop the line.
         this.riderFlashUntil = 0;
         // Its paint on the floor first: an item of its own, listed with the ground's things (RING_REVIVE_FLOOR).
-        this.ring(RING_REVIVE_FLOOR, e.tick, r.x, r.y, this.riderR, true);
-        this.ring(RING_REVIVE, e.tick, r.x, r.y, this.riderR, true);
+        this.ring(RING_REVIVE_FLOOR, e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
+        this.ring(RING_REVIVE, e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'levelEarned':
-        this.ring('level', e.tick, r.x, r.y, this.riderR, true);
+        this.ring('level', e.tick + this.stoodBefore, r.x, r.y, this.riderR, true);
         break;
       case 'pickupCollected':
-        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick, e.pos.x, e.pos.y, this.loose, false);
+        this.ring(e.kind === 'gem' ? 'gem' : 'pickup', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose, false);
         break;
       case 'chestDropped':
-        this.ring('chest', e.tick, e.pos.x, e.pos.y, this.loose * RATIO.chest, false);
+        this.ring('chest', e.tick + this.stoodBefore, e.pos.x, e.pos.y, this.loose * RATIO.chest, false);
         break;
       default:
         break;
@@ -686,7 +722,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; } else this.comings.set(e.id, { dx, dy });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false });
   }
 
   /**
@@ -1060,7 +1096,14 @@ export class SceneModel {
     const marks = this.marks;
     marks.length = 0;
     for (const h of state.hazards) if (h.phase !== 'spent' && isGround(h, now)) marks.push(h);
-    marks.sort((p, q) => q.liveAt - p.liveAt);
+    // A mark with an effect that is no solid (kinds.ts, WARNING_NEUTRAL: the Captain's bone-gold aura among
+    // them) is laid before every other: game-plan/ENEMIES-elites.md l.43, "under all danger marks".
+    // PICK (that line speaks of the Captain's aura alone, and a hazard does not name its footprint's family
+    // on this base: kit/REQUESTS.md R71 is not on main; the marks' painter's word of Dec 3, 2026, 1:08 PM
+    // MT): every mark of the look `neutral` lies under the others, since none of them hurts (types.ts, H4
+    // and H5) and a danger mark must read over it; among themselves, and the others among themselves, the
+    // order above stands. To undo, or to narrow it to the aura when a hazard names it: underMarks below.
+    marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
     if (fight) this.wallMarks(state, fight, now, a);
 
@@ -1077,7 +1120,7 @@ export class SceneModel {
     // A revive's paint on the floor (kinds.ts, RING_REVIVE_FLOOR; the lead's order of Dec 3, 2026, 1:52 PM
     // MT: "They are floor paint: laid under every body"): under every body and the knight, over the ground
     // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
-    for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, now, a, rx, ry);
+    for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, flashNow, a, rx, ry);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -1343,6 +1386,10 @@ export class SceneModel {
       const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
       it.look = RING_GOING;
       it.form = g.form;
+      // How far over his place the top of a health mark of his form is, in L, as on the coming's item (asked
+      // by the marks' painter on Dec 3, 2026, 2:13 PM MT; the lead's YES of 2:35 PM MT): a cue laid over him
+      // starts where it started while he was coming. He is listed with no health mark as he goes (R36).
+      it.size2 = FORMS_WITH_HEALTH.includes(g.form) ? healthTop(bodyLook(g.body).id, g.form, g.radius) : 0;
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       const span = g.end - g.born;
@@ -1362,7 +1409,10 @@ export class SceneModel {
       // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
       // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
       if (Math.abs(x - cam.x) > halfW + reach + this.comingFrom + e.radius * RATIO.cull || Math.abs(y - cam.y) > halfH + reach + this.comingFrom + e.radius * RATIO.cull) continue;
-      const spent = e.onScreenTick >= 0 ? (now + a - e.onScreenTick) / this.comingLasts : 0;
+      // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
+      // scene was not ticked with since the rules had him on screen, from the rules' tick.
+      const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
+      const spent = from >= 0 ? (now + a - from) / this.comingLasts : 0;
       if (spent >= 1) continue;
       const it = this.item('ring', e.id, x, y, e.radius);
       it.look = RING_COMING;
@@ -1390,8 +1440,8 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, now, a, rx, ry);
-    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, flashNow, a, rx, ry);
 
     return this.out;
   }
@@ -1576,7 +1626,9 @@ export class SceneModel {
     }
   }
 
+  /** One mark of the scene's own, at `now` of the marks' count (Effect); none once its life is spent. */
   private effect(fx: Effect, now: number, alpha: number, rx: number, ry: number): void {
+    if (now - fx.born >= fx.life) return;
     const t = clamp01((now - fx.born + alpha) / fx.life);
     const it = this.item(fx.kind, fx.id, fx.follow ? rx : fx.x, fx.follow ? ry : fx.y, fx.size);
     it.x2 = fx.x2;
@@ -1584,7 +1636,9 @@ export class SceneModel {
     it.look = fx.look;
     it.t = t;
     it.value = fx.value;
-    it.flags = fx.flags;
+    // The player's word on motion, on the marks a painter moves (the effects' painter's ask of Dec 3, 2026,
+    // 2:43 PM MT: "set the bit on every `ring` item while the option is on (also `spark` and `burst`)").
+    it.flags = this.reduceMotion && STILLED.includes(fx.kind) ? fx.flags | FLAG.reduceMotion : fx.flags;
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
     it.form = fx.form;
     it.angle = fx.angle;
