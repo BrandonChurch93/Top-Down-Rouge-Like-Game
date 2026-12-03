@@ -289,7 +289,7 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
   it('the readings were made from these layouts and these pictures, and they pass', () => {
     const r = JSON.parse(readFileSync(join(HERE, 'readings.json'), 'utf8')) as {
       pass: boolean; layouts_sha256: string; frames_sha256: Record<string, string>;
-      floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; repeat: { pass: boolean; lines: number } }>;
+      floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; seam_with_decals: { pass: boolean; lines: number }; repeat: { pass: boolean; lines: number } }>;
       dummies: Record<string, { found?: boolean }>;
     };
     expect(r.layouts_sha256).toBe(sha(file));
@@ -300,12 +300,13 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
     let lines = 0;
     for (const v of Object.values(r.floor)) {
       expect(v.seam_base_alone.pass).toBe(true);
+      expect(v.seam_with_decals.pass).toBe(true);
       expect(v.repeat.pass).toBe(true);
       lines += v.seam_base_alone.lines;
     }
     expect(lines).toBeGreaterThan(8);
     // A test that cannot fail proves nothing: both dummies were found.
     const found = Object.values(r.dummies).map((d) => d.found).filter((f) => f !== undefined);
-    expect(found).toEqual([true, true, true]);
+    expect(found).toEqual([true, true, true, true]);
   });
 });

@@ -10,7 +10,7 @@ import { PACK } from '../../../../src/world/floors/layout';
 
 const floorDev = {
   pack: PACK,
-  /** The floor on: its pack loaded from `base` (a folder that `npm run pack -- --out` wrote). True once it stands. */
+  /** The floor on: its pack loaded from `base` (a folder that `npm run art -- --out` wrote). True once it stands. */
   async on(base: string): Promise<boolean> {
     paintFloors();
     return enter(PACK, base);

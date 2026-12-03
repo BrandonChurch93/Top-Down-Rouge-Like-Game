@@ -27,6 +27,7 @@
  },
  "tolerances": {
   "seam": 1.1,
+  "seam_rank_with_decals": 0.99,
   "loud_Lstar": 1.55,
   "strip_L": 2.0,
   "fine_L": 0.08,
@@ -86,9 +87,56 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 5
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 331,
+     "fine": 0.727,
+     "fine_else": 1.476,
+     "coarse": 0.196,
+     "coarse_else": 0.572,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "fine": 0.534,
+     "fine_else": 1.476,
+     "coarse": 0.163,
+     "coarse_else": 0.572,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1349,
+     "fine": 0.786,
+     "fine_else": 1.476,
+     "coarse": 0.357,
+     "coarse_else": 0.572,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 151,
+     "fine": 1.091,
+     "fine_else": 1.319,
+     "coarse": 0.25,
+     "coarse_else": 0.53,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "fine": 0.745,
+     "fine_else": 1.319,
+     "coarse": 0.309,
+     "coarse_else": 0.53,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 5,
@@ -195,9 +243,56 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 5
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 331,
+     "fine": 0.633,
+     "fine_else": 1.246,
+     "coarse": 0.186,
+     "coarse_else": 0.482,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "fine": 0.534,
+     "fine_else": 1.246,
+     "coarse": 0.144,
+     "coarse_else": 0.482,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1349,
+     "fine": 0.786,
+     "fine_else": 1.246,
+     "coarse": 0.329,
+     "coarse_else": 0.482,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 151,
+     "fine": 0.766,
+     "fine_else": 1.023,
+     "coarse": 0.23,
+     "coarse_else": 0.457,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "fine": 0.696,
+     "fine_else": 1.023,
+     "coarse": 0.288,
+     "coarse_else": 0.457,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 5,
@@ -304,9 +399,56 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 5
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 331,
+     "fine": 0.633,
+     "fine_else": 1.102,
+     "coarse": 0.184,
+     "coarse_else": 0.406,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "fine": 0.518,
+     "fine_else": 1.102,
+     "coarse": 0.117,
+     "coarse_else": 0.406,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1349,
+     "fine": 0.774,
+     "fine_else": 1.102,
+     "coarse": 0.313,
+     "coarse_else": 0.406,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 151,
+     "fine": 0.764,
+     "fine_else": 0.988,
+     "coarse": 0.201,
+     "coarse_else": 0.377,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "fine": 0.677,
+     "fine_else": 0.988,
+     "coarse": 0.22,
+     "coarse_else": 0.377,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 5,
@@ -422,9 +564,65 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 6
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 67,
+     "fine": 0.635,
+     "fine_else": 1.758,
+     "coarse": 0.384,
+     "coarse_else": 0.509,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 696,
+     "fine": 1.14,
+     "fine_else": 1.758,
+     "coarse": 0.321,
+     "coarse_else": 0.509,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1085,
+     "fine": 1.252,
+     "fine_else": 1.758,
+     "coarse": 0.27,
+     "coarse_else": 0.509,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1714,
+     "fine": 1.094,
+     "fine_else": 1.758,
+     "coarse": 0.355,
+     "coarse_else": 0.509,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 479,
+     "fine": 1.381,
+     "fine_else": 1.581,
+     "coarse": 0.24,
+     "coarse_else": 0.432,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 868,
+     "fine": 0.904,
+     "fine_else": 1.581,
+     "coarse": 0.378,
+     "coarse_else": 0.432,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 5,
@@ -531,9 +729,56 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 5
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 249,
+     "fine": 0.655,
+     "fine_else": 1.296,
+     "coarse": 0.203,
+     "coarse_else": 0.512,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1024,
+     "fine": 0.517,
+     "fine_else": 1.296,
+     "coarse": 0.171,
+     "coarse_else": 0.512,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1503,
+     "fine": 0.884,
+     "fine_else": 1.296,
+     "coarse": 0.319,
+     "coarse_else": 0.512,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 289,
+     "fine": 0.989,
+     "fine_else": 1.223,
+     "coarse": 0.224,
+     "coarse_else": 0.465,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 768,
+     "fine": 0.689,
+     "fine_else": 1.223,
+     "coarse": 0.333,
+     "coarse_else": 0.465,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 5,
@@ -640,9 +885,56 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 5
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 699,
+     "fine": 0.998,
+     "fine_else": 1.524,
+     "coarse": 0.26,
+     "coarse_else": 0.451,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1178,
+     "fine": 1.133,
+     "fine_else": 1.524,
+     "coarse": 0.249,
+     "coarse_else": 0.451,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1953,
+     "fine": 0.874,
+     "fine_else": 1.524,
+     "coarse": 0.298,
+     "coarse_else": 0.451,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 693,
+     "fine": 1.263,
+     "fine_else": 1.404,
+     "coarse": 0.259,
+     "coarse_else": 0.442,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1172,
+     "fine": 0.859,
+     "fine_else": 1.404,
+     "coarse": 0.328,
+     "coarse_else": 0.442,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 4,
@@ -759,9 +1051,74 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 7
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 590,
+     "fine": 0.459,
+     "fine_else": 1.31,
+     "coarse": 0.211,
+     "coarse_else": 0.443,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1058,
+     "fine": 0.908,
+     "fine_else": 1.31,
+     "coarse": 0.298,
+     "coarse_else": 0.443,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 51,
+     "fine": 0.957,
+     "fine_else": 1.391,
+     "coarse": 0.3,
+     "coarse_else": 0.571,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 809,
+     "fine": 0.98,
+     "fine_else": 1.391,
+     "coarse": 0.247,
+     "coarse_else": 0.571,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1278,
+     "fine": 0.714,
+     "fine_else": 1.391,
+     "coarse": 0.334,
+     "coarse_else": 0.571,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 2037,
+     "fine": 0.812,
+     "fine_else": 1.391,
+     "coarse": 0.391,
+     "coarse_else": 0.571,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 2505,
+     "fine": 0.757,
+     "fine_else": 1.391,
+     "coarse": 0.291,
+     "coarse_else": 0.571,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 6,
@@ -885,9 +1242,65 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 6
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 271,
+     "fine": 0.78,
+     "fine_else": 1.317,
+     "coarse": 0.276,
+     "coarse_else": 0.417,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 740,
+     "fine": 1.048,
+     "fine_else": 1.317,
+     "coarse": 0.213,
+     "coarse_else": 0.417,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 446,
+     "fine": 1.173,
+     "fine_else": 1.487,
+     "coarse": 0.221,
+     "coarse_else": 0.491,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1205,
+     "fine": 1.187,
+     "fine_else": 1.487,
+     "coarse": 0.299,
+     "coarse_else": 0.491,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 1673,
+     "fine": 0.728,
+     "fine_else": 1.487,
+     "coarse": 0.33,
+     "coarse_else": 0.491,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 2432,
+     "fine": 0.734,
+     "fine_else": 1.487,
+     "coarse": 0.33,
+     "coarse_else": 0.491,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 7,
@@ -1028,9 +1441,74 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 7
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 51,
+     "fine": 0.563,
+     "fine_else": 1.262,
+     "coarse": 0.194,
+     "coarse_else": 0.496,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 519,
+     "fine": 0.647,
+     "fine_else": 1.262,
+     "coarse": 0.214,
+     "coarse_else": 0.496,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1278,
+     "fine": 0.5,
+     "fine_else": 1.262,
+     "coarse": 0.156,
+     "coarse_else": 0.496,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1747,
+     "fine": 0.662,
+     "fine_else": 1.262,
+     "coarse": 0.299,
+     "coarse_else": 0.496,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 2505,
+     "fine": 1.047,
+     "fine_else": 1.262,
+     "coarse": 0.29,
+     "coarse_else": 0.496,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 121,
+     "fine": 0.964,
+     "fine_else": 1.14,
+     "coarse": 0.232,
+     "coarse_else": 0.491,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 590,
+     "fine": 0.622,
+     "fine_else": 1.14,
+     "coarse": 0.298,
+     "coarse_else": 0.491,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 6,
@@ -1154,9 +1632,65 @@
     }
    ],
    "seam_with_decals": {
-    "pass": false,
+    "pass": true,
     "lines": 6
    },
+   "seam_with_decals_lines": [
+    {
+     "axis": "x",
+     "at": 201,
+     "fine": 0.533,
+     "fine_else": 1.533,
+     "coarse": 0.358,
+     "coarse_else": 0.488,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 960,
+     "fine": 0.872,
+     "fine_else": 1.533,
+     "coarse": 0.267,
+     "coarse_else": 0.488,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 1429,
+     "fine": 0.987,
+     "fine_else": 1.533,
+     "coarse": 0.25,
+     "coarse_else": 0.488,
+     "pass": true
+    },
+    {
+     "axis": "x",
+     "at": 2187,
+     "fine": 1.0,
+     "fine_else": 1.533,
+     "coarse": 0.348,
+     "coarse_else": 0.488,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 516,
+     "fine": 1.133,
+     "fine_else": 1.335,
+     "coarse": 0.243,
+     "coarse_else": 0.417,
+     "pass": true
+    },
+    {
+     "axis": "y",
+     "at": 985,
+     "fine": 0.835,
+     "fine_else": 1.335,
+     "coarse": 0.344,
+     "coarse_else": 0.417,
+     "pass": true
+    }
+   ],
    "repeat": {
     "pass": true,
     "lines": 7,
@@ -1269,6 +1803,29 @@
      "fine_else": 1.029,
      "coarse": 0.2,
      "coarse_else": 0.348,
+     "pass": false
+    }
+   ]
+  },
+  "the kept base laid plainly, not mirrored, the decals on, read by rank: a seam must be found": {
+   "found": true,
+   "lines": [
+    {
+     "axis": "x",
+     "at": 960,
+     "fine": 2.388,
+     "fine_else": 1.586,
+     "coarse": 0.251,
+     "coarse_else": 0.579,
+     "pass": false
+    },
+    {
+     "axis": "y",
+     "at": 540,
+     "fine": 2.298,
+     "fine_else": 1.539,
+     "coarse": 0.344,
+     "coarse_else": 0.568,
      "pass": false
     }
    ]

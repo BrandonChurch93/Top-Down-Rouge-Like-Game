@@ -33,6 +33,8 @@ PART = os.path.join(ROOT, 'assets-src', 'floor-la1')
 REFERENCE = os.path.join(ROOT, 'references', 'working', 'Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png')
 
 SEAM_TOL = 1.10
+# with the decals on: the share of all the picture's lines a tile line must not read above (PICK, mine: no plan or kit line gives it)
+SEAM_RANK = 0.99
 # PICK of the floors' builder: the shared contrast above which a mirrored or repeated shape is seen at game
 # size, in L*. Set between the readings it was calibrated on (readings.json, "calibration"): the base in its
 # two layers, where the builder's eye finds no mirror line (0.5 to 1.3 over the four windows), and pictures
@@ -101,7 +103,10 @@ def edges(lay, layers=None):
     return (sorted({x for l in ls for x in lines(cx, W, l['ox']) if 16 < x < W - 16}),
             sorted({y for l in ls for y in lines(cy, H, l['oy']) if 16 < y < H - 16}))
 
-def seam(img, lay, layers=None):
+def seam(img, lay, layers=None, by='median'):
+    """by 'median': a tile line may read no more than SEAM_TOL times the picture's median line (the base alone, an even
+    field). by 'rank': with the decals on, a line that a decal crosses reads above the median as any such line does, so a
+    tile line is held instead to the picture's own spread: no more than the reading that SEAM_RANK of all lines stay under."""
     L = lstar(img); B = cv2.GaussianBlur(L, (0, 0), 15)
     out = {'pass': True, 'lines': 0}
     for axis, at in ((1, edges(lay, layers)[0]), (0, edges(lay, layers)[1])):
@@ -113,8 +118,14 @@ def seam(img, lay, layers=None):
         for e in at:
             # the edge lies between column e - 1 and column e; a pixel's rounding either way is read too
             f = float(max(fine[e - 2: e + 1])); c = float(max(coarse[e - 1: e + 2]))
-            fm = float(np.median(fine[8: n - 9])); cm = float(np.median(coarse[8: n - 8]))
-            ok = f <= fm * SEAM_TOL and c <= cm * SEAM_TOL
+            if by == 'rank':
+                # every line read as the tile line is: the largest of its three neighbours
+                f3 = np.maximum.reduce([fine[8: n - 11], fine[9: n - 10], fine[10: n - 9]]); c3 = np.maximum.reduce([coarse[8: n - 10], coarse[9: n - 9], coarse[10: n - 8]])
+                fm = float(np.quantile(f3, SEAM_RANK)); cm = float(np.quantile(c3, SEAM_RANK))
+                ok = f <= fm and c <= cm
+            else:
+                fm = float(np.median(fine[8: n - 9])); cm = float(np.median(coarse[8: n - 8]))
+                ok = f <= fm * SEAM_TOL and c <= cm * SEAM_TOL
             out['lines'] += 1; out['pass'] = out['pass'] and ok
             out.setdefault('worst', []).append({'axis': 'x' if axis == 1 else 'y', 'at': e, 'fine': round(f, 3), 'fine_else': round(fm, 3), 'coarse': round(c, 3), 'coarse_else': round(cm, 3), 'pass': ok})
     return out
@@ -155,18 +166,18 @@ def main():
     layouts = json.load(open(os.path.join(HERE, 'layouts.json')))
     res = {'made_by': 'tests/world/floors/floor_pixels.py', 'layouts_sha256': sha(os.path.join(HERE, 'layouts.json')),
            'frames_sha256': {n: sha(os.path.join(PART, n)) for n in sorted(os.listdir(PART)) if n.endswith('.png')},
-           'tolerances': {'seam': SEAM_TOL, 'loud_Lstar': LOUD, 'strip_L': STRIP_L, 'fine_L': FINE_L, 'broad_L': BROAD_L},
+           'tolerances': {'seam': SEAM_TOL, 'seam_rank_with_decals': SEAM_RANK, 'loud_Lstar': LOUD, 'strip_L': STRIP_L, 'fine_L': FINE_L, 'broad_L': BROAD_L},
            'floor': {}, 'dummies': {}, 'calibration': {}}
     if out_dir: os.makedirs(out_dir, exist_ok=True)
     ok = True
     for name, lay in layouts['layouts'].items():
         base_only = draw(lay, with_decals=False); full = draw(lay)
-        s = seam(base_only, lay); s2 = seam(full, lay); r = repeat(full, lay); r0 = repeat(base_only, lay)
+        s = seam(base_only, lay); s2 = seam(full, lay, by='rank'); r = repeat(full, lay); r0 = repeat(base_only, lay)
         res['floor'][name] = {'seam_base_alone': {k: s[k] for k in ('pass', 'lines')}, 'seam_lines': s.get('worst', []),
-                              'seam_with_decals': {k: s2[k] for k in ('pass', 'lines')},
+                              'seam_with_decals': {k: s2[k] for k in ('pass', 'lines')}, 'seam_with_decals_lines': s2.get('worst', []),
                               'repeat': {k: r[k] for k in ('pass', 'lines', 'loudest')}, 'repeat_lines': r['readings'],
                               'repeat_base_alone': {k: r0[k] for k in ('pass', 'lines', 'loudest')}}
-        ok = ok and s['pass'] and r['pass'] and r0['pass']
+        ok = ok and s['pass'] and s2['pass'] and r['pass'] and r0['pass']
         if out_dir:
             Image.fromarray(np.clip(full + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(out_dir, f'{name}.png'))
             if lay['quality'] == 'high': Image.fromarray(np.clip(base_only + 0.5, 0, 255).astype(np.uint8)).save(os.path.join(out_dir, f'{name}-base-alone.png'))
@@ -180,15 +191,17 @@ def main():
     d2 = repeat(draw(first, base=ref, with_decals=False, layers=one), first, one)
     d3 = repeat(draw(first, with_decals=False, layers=one), first, one)
     d4 = seam(draw(first, mirrored=False, with_decals=False, layers=one), first, one)
+    d5 = seam(draw(first, mirrored=False, layers=one), first, one, by='rank')
     res['dummies'] = {'slope laid plainly: a seam must be found': {'found': not d1['pass'], 'lines': d1.get('worst', [])[:1]},
                       'working reference laid mirrored in one layer: a repeat must be found': {'found': not d2['pass'], 'loudest': d2['loudest']},
                       'the kept base in one layer alone: a repeat must be found': {'found': not d3['pass'], 'loudest': d3['loudest']},
-                      'the kept base laid plainly, not mirrored (for the record, no demand)': {'seam_found': not d4['pass'], 'lines': d4.get('worst', [])[:2]}}
+                      'the kept base laid plainly, not mirrored (for the record, no demand)': {'seam_found': not d4['pass'], 'lines': d4.get('worst', [])[:2]},
+                      'the kept base laid plainly, not mirrored, the decals on, read by rank: a seam must be found': {'found': not d5['pass'], 'lines': d5.get('worst', [])[:2]}}
     res['calibration'] = {'the base in its two layers, loudest of all layouts': max(v['repeat_base_alone']['loudest'] for v in res['floor'].values()),
                           'the base in one layer alone': d3['loudest'], 'working reference mirrored in one layer': d2['loudest'],
                           'takes not kept, one layer alone (read once on Dec 3, 2026, files not in the repo)': {'base take 2': 1.469, 'base take 6': 1.805, 'base take 4': 2.089, 'base take 1': 2.332},
                           'LOUD': LOUD}
-    ok = ok and (not d1['pass']) and (not d2['pass']) and (not d3['pass'])
+    ok = ok and (not d1['pass']) and (not d2['pass']) and (not d3['pass']) and (not d5['pass'])
     res['pass'] = bool(ok)
     json.dump(res, open(os.path.join(HERE, 'readings.json'), 'w'), indent=1); open(os.path.join(HERE, 'readings.json'), 'a').write('\n')
     print('floor_pixels:', 'pass' if ok else 'FAIL')
