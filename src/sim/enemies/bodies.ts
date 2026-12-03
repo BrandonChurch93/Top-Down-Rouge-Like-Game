@@ -1,0 +1,212 @@
+// The bodies and their attack cards, read from the data: the catalogue (the body's id and name), the rosters
+// (its role and class words), the settings (health, radii, speeds) and the enemy cards (times and sizes).
+//
+// PICK (src/data/enemy-cards.json): the data names no field for a card's times and sizes; each card field
+// holds its numbers as `measures` in the order the plan writes them. A value is read by its field, its unit
+// and its place among the measures of that unit. The reads are listed in CARD_READS below.
+import type { EnemyCard, RosterBody, SettingName } from '../../data/index';
+import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
+import { planNumber } from './plan';
+
+/** The damage classes, for finding the class word of a card's Strike field. */
+const CLASS_WORDS: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
+/** The gaits of the plan from the slowest (BALANCE.md, the speed classes): the settings speed_<gait>. */
+export const GAITS = ['Slow', 'Walk', 'Run', 'Sprint'] as const;
+/** Degrees in half a turn: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
+
+export function radians(deg: number): number {
+  return (deg * Math.PI) / HALF_TURN_DEG;
+}
+
+/** What the reader takes from each card: the field, the unit and the place among the measures of that unit. */
+export const CARD_READS = {
+  rangeL: ['When', 'L', 0],
+  cooldownS: ['When', 's', 0],
+  tellS: ['Tell', 's', 0],
+  turnDeg: ['Tell', 'degree', 0],
+  strikeS: ['Strike', 's', 0],
+  reachL: ['Strike', 'L', 0],
+  widthL: ['Strike', 'L', 1],
+  coneDeg: ['Strike', 'degree', 0],
+  rallyS: ['Strike', 's', 1],
+  recoveryS: ['Recovery', 's', 0],
+} as const;
+
+/** The nth measure of a unit in a field of a card; null when the card holds none. */
+export function measure(card: EnemyCard, field: string, unit: string, n: number): number | null {
+  const all = card.fields[field]?.measures.filter((m) => m.unit === unit) ?? [];
+  return all[n]?.value ?? null;
+}
+
+function need(card: EnemyCard, key: keyof typeof CARD_READS): number {
+  const [field, unit, n] = CARD_READS[key];
+  const v = measure(card, field, unit, n);
+  if (v === null) throw new Error(`The card "${card.heading}" holds no ${unit} measure ${n} in its field ${field}`);
+  return v;
+}
+
+/** One attack card as the machine reads it. Lengths in L, times in seconds, angles in radians. */
+export interface CardDef {
+  /** The attack's name on its card (the heading before the comma). */
+  name: string;
+  /** A cone that stands (Hook, Heavy Cleave), a lane the body travels (Cut-in), or the Rally (no damage). */
+  kind: 'cone' | 'lane' | 'rally';
+  class: DamageClass;
+  /** The rider must be this near, and for a lane no nearer than minL. */
+  rangeL: number;
+  minL: number;
+  cooldownS: number;
+  tellS: number;
+  strikeS: number;
+  recoveryS: number;
+  /** A cone's reach or a lane's length, and a lane's width. */
+  reachL: number;
+  widthL: number;
+  halfAngle: number;
+  /** True for a card of two cuts (Raking Pair, Crossing Pair); the turn of the second fan. */
+  pair: boolean;
+  turn: number;
+  /** The Rally's radius is rangeL; how long its links last. */
+  rallyS: number;
+}
+
+export function cardDef(card: EnemyCard, role: string): CardDef {
+  const name = card.heading.split(',')[0]!.trim();
+  const strike = card.fields['Strike'];
+  const tell = card.fields['Tell'];
+  if (!strike || !tell) throw new Error(`The card "${card.heading}" holds no Strike or no Tell field`);
+  const degrees = strike.measures.some((m) => m.unit === 'degree');
+  const seconds = strike.measures.filter((m) => m.unit === 's').length;
+  // A Strike with an angle is a cone; one with two times (the strike, then how long its effect lasts) and no
+  // angle is the Rally; any other is a lane of a length and a width.
+  const kind: CardDef['kind'] = degrees ? 'cone' : seconds > 1 ? 'rally' : 'lane';
+  const word = CLASS_WORDS.find((c) => new RegExp(`\\b${c}\\b`).test(strike.raw));
+  // PICK (ENEMIES-behaviours.md l.92, l.142): a card of two cuts opens its Tell with the word "Two".
+  const pair = /^Two\b/.test(tell.raw);
+  // The Pack Flanker's lane cards keep the Cut-in's least range (ENEMIES-behaviours.md l.129, l.141).
+  const minL = kind === 'lane' && role === 'Pack Flanker' ? planNumber('cut_in_min_range_L') : 0;
+  return {
+    name, kind,
+    class: kind === 'rally' || !word ? 'Graze' : word,
+    rangeL: need(card, 'rangeL'), minL,
+    cooldownS: need(card, 'cooldownS'), tellS: need(card, 'tellS'), strikeS: need(card, 'strikeS'), recoveryS: need(card, 'recoveryS'),
+    reachL: need(card, 'reachL'),
+    widthL: kind === 'lane' ? need(card, 'widthL') : 0,
+    halfAngle: kind === 'cone' ? radians(need(card, 'coneDeg')) / 2 : 0,
+    pair,
+    turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
+    rallyS: kind === 'rally' ? need(card, 'rallyS') : 0,
+  };
+}
+
+/** One body in one form. */
+export interface BodyDef {
+  id: DataId;
+  name: string;
+  role: string;
+  hpClass: string;
+  hp: number;
+  radius: number;
+  hurtRadius: number;
+  /** The gait's place in GAITS, and the speeds of every gait in L a second. */
+  gait: number;
+  contactClass: DamageClass;
+  cards: CardDef[];
+  /** The frontal guard of the named elite: its half angle in radians (0 when none) and what it leaves of a hit. */
+  guardHalf: number;
+  guardMult: number;
+}
+
+const cache = new WeakMap<SimData, Map<string, BodyDef>>();
+
+function lower(word: string): string {
+  return word.toLowerCase();
+}
+
+/** The roster body of a data id: the catalogue gives the name and the land, the rosters the body. */
+export function rosterBody(data: SimData, id: DataId): RosterBody {
+  for (const group of Object.values(data.tables.catalogue)) {
+    const item = group.items[id];
+    if (!item) continue;
+    const name = item['Shown name']?.raw;
+    const land = data.tables.rosters.find((l) => l.code === item['Land']?.raw);
+    const body = land?.bodies.find((b) => b.name === name);
+    if (body) return body;
+  }
+  throw new Error(`The data holds no roster body for the id "${id}"`);
+}
+
+/** The data id of a body of a land by its name. */
+export function bodyId(data: SimData, landCode: string, name: string): DataId {
+  for (const group of Object.values(data.tables.catalogue)) {
+    for (const id of group.order) {
+      const item = group.items[id]!;
+      if (item['Land']?.raw === landCode && item['Shown name']?.raw === name) return id;
+    }
+  }
+  throw new Error(`The catalogue holds no body "${name}" of ${landCode}`);
+}
+
+/** The class table of BALANCE.md section 4 (Class, Health, XP, Typical speed, Contact): the row of a class word. */
+function classRow(data: SimData, hpClass: string): { index: number; contact: DamageClass } {
+  const table = data.tables.firstRun['enemies']!.tables.find((t) => t.header.includes('Class') && t.header.includes('Typical speed'));
+  if (!table) throw new Error('The data holds no class table of the enemies');
+  const index = table.rows.findIndex((r) => r['Class']?.raw.startsWith(hpClass));
+  const contact = CLASS_WORDS.find((c) => c === table.rows[index]?.['Contact']?.raw);
+  if (index < 0 || !contact) throw new Error(`The class table holds no contact class for "${hpClass}"`);
+  return { index, contact };
+}
+
+/** The speed of a gait in L a second: its share of the knight's riding speed (BALANCE.md, the speed classes). */
+export function gaitSpeed(data: SimData, gait: number): number {
+  const at = Math.min(Math.max(gait, 0), GAITS.length - 1);
+  return data.number(`speed_${lower(GAITS[at]!)}` as SettingName) * data.number('knight_ride_speed_L_s');
+}
+
+export function bodyDef(data: SimData, id: DataId, form: EnemyForm): BodyDef {
+  let byKey = cache.get(data);
+  if (!byKey) cache.set(data, (byKey = new Map()));
+  const key = `${id}|${form}`;
+  const known = byKey.get(key);
+  if (known) return known;
+
+  const body = rosterBody(data, id);
+  const classes = body.fields['Stats']?.classes;
+  const role = body.fields['Behaviour']?.raw;
+  const baseClass = classes?.['health']?.class;
+  const gait = GAITS.findIndex((g) => g === classes?.['speed']?.class);
+  if (!role || !baseClass || gait < 0) throw new Error(`The roster body "${body.name}" holds no role, health class or gait`);
+
+  const cards = data.tables.enemyCards;
+  const named = baseClass === 'Elite';
+  const elite = form === 'elite' || form === 'namedElite' || named;
+  let own: EnemyCard[];
+  if (named) own = cards.filter((c) => c.heading.endsWith(`, ${body.name}`));
+  else {
+    const ofRole = (data.tables.enemyCardsByBehaviour[role] ?? []).map((i) => cards[i]!);
+    own = ofRole.filter((c) => c.heading.endsWith(elite ? `, elite ${role}` : `, ${role}`));
+  }
+  if (own.length === 0) throw new Error(`The data holds no attack card for "${body.name}" as ${form}`);
+
+  // An elite form: Elite health times its class's share (elite_version_hp_by_class), the elite's radii, the
+  // Elite row's contact (BALANCE.md l.231). A named elite is of the Elite class itself.
+  const hpClass = elite ? 'Elite' : baseClass;
+  const sizeClass = lower(hpClass);
+  const share = elite && !named ? data.numbers('elite_version_hp_by_class')[classRow(data, baseClass).index] : 1;
+  if (share === undefined) throw new Error(`elite_version_hp_by_class holds no share for the class ${baseClass}`);
+  const guardDeg = named ? measure(cards.find((c) => c.heading.includes(body.name) && c.fields['Class words'])!, 'Class words', 'degree', 0) : null;
+  const def: BodyDef = {
+    id, name: body.name, role, hpClass,
+    hp: data.number(`hp_${sizeClass}` as SettingName) * share,
+    radius: data.number(`enemy_${sizeClass}_body_radius_L` as SettingName),
+    hurtRadius: data.number(`enemy_${sizeClass}_hurt_radius_L` as SettingName),
+    gait,
+    contactClass: classRow(data, hpClass).contact,
+    cards: own.map((c) => cardDef(c, role)),
+    guardHalf: guardDeg === null ? 0 : radians(guardDeg) / 2,
+    guardMult: guardDeg === null ? 1 : planNumber('captain_guard_multiplier'),
+  };
+  byKey.set(key, def);
+  return def;
+}
