@@ -59,6 +59,7 @@ export const stubField: FieldModule = {
   endRun(state, ctx, route) {
     endOf(state, ctx, route, route === 'death' ? 'defeat' : 'ended');
   },
+  hitProp: () => false,
 };
 
 export const stubWeapons: WeaponsModule = {
@@ -67,6 +68,8 @@ export const stubWeapons: WeaponsModule = {
   rebuild: nothing,
   readyRecipes: () => [],
   applyRecipe: nothing,
+  block: () => false,
+  freeze: nothing,
 };
 
 export const stubEnemies: EnemiesModule = {
@@ -94,6 +97,7 @@ export const stubEnemies: EnemiesModule = {
     const e = enemyById(state, enemyId);
     if (e) e.gone = true;
   },
+  push: nothing,
 };
 
 export const stubDirector: DirectorModule = {
@@ -120,6 +124,7 @@ export const stubBoss: BossModule = {
     if (row.last) state.clock.held = 'cleared';
   },
   damage: () => ({ dealt: 0, killed: false }),
+  rest: nothing,
 };
 
 export const stubCards: CardsModule = {
