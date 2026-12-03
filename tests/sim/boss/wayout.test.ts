@@ -10,6 +10,7 @@
 // the gap is found here by a search over a grid of places, not by the module's own arithmetic.
 import { describe, expect, it } from 'vitest';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, hookMeasure, own, phaseLog, planNumber, radians, rideRound, rideTo, tick, until, untilPhase } from './helpers';
+import { wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
 import { boss } from '../../../src/sim/boss/index';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
@@ -523,7 +524,7 @@ describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)
     // To the rest that takes the place of the next loop's first Charge.
     heldLog(f, centre, () => own(f).phase === 'rest' && own(f).step === 0);
     expect(own(f).attack).toBe('');
-    expect(own(f).tripped).toBe(false);
+    expect(wrongFootOwn(f.state.boss!).tripped).toBe(false);
     // The ring is whole again, and the rider turns the Ogre by more than its limit in a window.
     ring.r = whole;
     const window = f.ctx.ticks(f.data.number('ogre.wrongfoot_window_s'));
@@ -532,15 +533,15 @@ describe('the way-out check on the plain attack itself (ENEMIES-bosses.md l.145)
     const away = whole / 2;
     let angle = 0;
     // The trip comes before half the window is over, inside the rest.
-    for (let i = 0; i < window / 2 && own(f).phase !== 'wrongFoot'; i++) {
+    for (let i = 0; i < window / 2 && own(f).phase !== 'earned'; i++) {
       expect(own(f).phase).toBe('rest');
       expect(own(f).attack).toBe('');
       angle += step;
       rideRound(f, away, angle);
       tick(f);
     }
-    expect(own(f).phase).toBe('wrongFoot');
-    const trip = phaseLog(f, () => own(f).phase !== 'wrongFoot');
+    expect(own(f).phase).toBe('earned');
+    const trip = phaseLog(f, () => own(f).phase !== 'earned');
     expect(trip.length).toBe(1);
     expect(trip[0]!.ticks).toBe(f.ctx.ticks(f.data.number('ogre.wrongfoot_open_s')));
     // No second rest: the tell of the second place.

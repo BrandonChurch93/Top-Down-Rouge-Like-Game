@@ -2,6 +2,8 @@
 // rules read from the data (src/sim/boss/kit.ts) is held here to its line of game-plan/.
 import { describe, expect, it } from 'vitest';
 import { kitCardNumber, proseNumber } from '../../../src/data/index';
+import { kitOf } from '../../../src/sim/boss/kit';
+import { bossFixture } from './helpers';
 import { readKitFromPlan } from './plan-kit';
 
 describe('the lines of game-plan/ the boss tests read themselves', () => {
@@ -23,5 +25,9 @@ describe('the lines of game-plan/ the boss tests read themselves', () => {
     expect(kitCardNumber('G1', 'When', 'cap')).toBe(fromPlan.values['giant.warcry.helper_cap']!.value);
     // The card's line names the count twice ("calls up to 6 ... (cap 6)"): both are the cap.
     expect(fromPlan.values['giant.warcry.helper_calls']!.value).toBe(fromPlan.values['giant.warcry.helper_cap']!.value);
+  });
+
+  it('the skid of card B4, which the plan gives no name, is read by the kit as its line says', () => {
+    expect(kitOf(bossFixture().data, 1).breaker.twin.recoveryS).toBe(fromPlan.values['breaker.twin.skid_s']!.value);
   });
 });
