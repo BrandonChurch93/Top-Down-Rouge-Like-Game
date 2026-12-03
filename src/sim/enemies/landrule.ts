@@ -120,7 +120,10 @@ function disksOf(shape: AnyShape): { x: number; y: number; r: number }[] {
  *    rule that stands meets it (a claim that waits for its place, `own.claim`, has no footprint yet);
  *  - "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host
  *    another instance (any intersection of shapes counts as the same site)": no site at rest meets it;
- *  - "or obscure another mark": no mark of an attack in its tell meets it.
+ *  - "or obscure another mark": no mark of an attack in its tell meets it;
+ *  - the lead's ruling of Dec 3, 2026, 11:34 AM MT: a hazard with effect 'solid' (contract 3B: ground that
+ *    will stand, or stands, as a solid), in its tell or live, bars the site whether or not it carries a
+ *    rule's name, and whoever laid it.
  * PICK (l.519, "obscure another mark", names no measure): a mark is obscured where the two shapes meet. To
  * undo: the last test below.
  * The footprint asked for: a disk, a capsule or a box (disksOf).
@@ -129,12 +132,18 @@ export function siteFree(state: State, shape: AnyShape): boolean {
   const disks = disksOf(shape);
   const meets = (other: AnyShape): boolean => disks.some((d) => shapeTouches(other, d, d.r));
   for (const h of state.hazards) {
+    // A solid to be or a standing one, of any owner: no rule's effect is laid where a wall rises.
+    if (h.effect === 'solid' && (h.phase === 'tell' || h.phase === 'live') && meets(h.shape)) return false;
     if (h.owner !== 'enemies' || h.phase === 'spent') continue;
     if (typeof h.own['rule'] === 'string') {
       if (h.own['rest'] === true) {
         if (meets(h.own['site'] as unknown as AnyShape)) return false;
       } else if (h.own['claim'] !== true && meets(h.shape)) return false;
-    } else if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
+      continue;
+    }
+    // A mark of an attack in its tell: one that hurts. Of the marks with an effect, 'solid' is barred above;
+    // 'none' and 'slow' of no rule are no attack's mark and bar nothing.
+    if (h.phase === 'tell' && h.effect === undefined && meets(h.shape)) return false;
   }
   return true;
 }

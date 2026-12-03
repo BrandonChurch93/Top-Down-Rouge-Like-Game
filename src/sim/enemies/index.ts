@@ -195,6 +195,8 @@ function landsAt(h: Hazard): Vec {
  */
 function sendBeat(state: State, ctx: Ctx, e: Enemy, stage: 'tell' | 'strike' | 'recover', heading: string, own: CardDef | undefined, until: number): void {
   const h = hazardOf(state, aiOf(e));
+  // A hazard with an effect never hurts (contract H4, H5), a 'solid' among them (3B: "It never hurts and never
+  // slows"): the beat of an attack that lays one carries the class 'none'.
   const neutral = h !== undefined && (h.effect !== undefined || h.own['effect'] === 'none');
   const cls: DamageClass | 'none' = neutral ? 'none' : h ? h.class : own ? own.class : classOrNone(heading);
   const pos = stage === 'strike' && h ? landsAt(h) : { x: e.pos.x, y: e.pos.y };
@@ -585,6 +587,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
   }
   for (const h of state.hazards) {
     if (h.owner !== 'enemies' || h.ownerId !== e.id || (h.phase !== 'tell' && h.phase !== 'live')) continue;
+    // A mark of the body's own that hurts keeps its place of the land's ceiling. One with an effect hurts
+    // nothing and keeps none: 'none', 'slow', and 'solid' as well (3B: a wall to be is no attack on the rider).
     if (h.effect === undefined && h.own['effect'] !== 'none') return;
   }
   freePlace(e);

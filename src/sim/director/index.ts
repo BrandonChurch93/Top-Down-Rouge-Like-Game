@@ -11,6 +11,7 @@ import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlac
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
 import type { FileBook } from './file-budget';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
+import { ruleActing } from './rule-met';
 import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 
@@ -127,6 +128,8 @@ interface Own {
   files?: number;
   /** The budget of the files on the levels the rule's row holds for (./file-budget.ts); absent on every other. */
   fileBook?: FileBook;
+  /** True once the land's rule was met on this run and `landRuleMet` said (./rule-met.ts); absent before. */
+  ruleMet?: true;
 }
 
 const ownOf = (state: State): Own => state.director.own as unknown as Own;
@@ -752,6 +755,15 @@ export const director: DirectorModule = {
     noteLessonTell(state);
     // The rule's answers to the files asked for, on every tick, a held clock's among them.
     if (own.fileBook) readFileAnswers(own.fileBook, state.enemies, state.hazards, tick);
+    // The land's rule first acted (./rule-met.ts): said once a run, on every tick alike, a held clock's too.
+    // PICK (src/sim/contract/events.ts, `landRuleMet`: "first acted on this run, on that tick"; the contract
+    // names the director its sender, and the director's one step of a tick stands before the enemies' move,
+    // where a rule acts): the event is said on the tick after the rule's first hazard was laid, one tick
+    // late. To undo: a step of the director after the enemies' move, or the enemies as the sender.
+    if (!own.ruleMet && ruleActing(state.hazards)) {
+      own.ruleMet = true;
+      ctx.emit({ type: 'landRuleMet', land: state.meta.level.land });
+    }
 
     // The elite slots that fall due are noted even while the clock is held: a boss takes priority (LR4).
     for (const slot of state.due.elites) {
