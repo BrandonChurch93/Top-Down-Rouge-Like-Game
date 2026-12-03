@@ -2,6 +2,47 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## WORLD BOOT 3: the door's reds of trial t25 mended (two of mine, two of G3's), on the main T26 LANDED left. Dec 3, 2026, 5:06 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`; the tree measured is 1ebca67a (this commit changes this file only). It holds origin/main 4d7e88cd (T26 LANDED: the fifteen revs from CONTRACT 3 83b27c6f to SCENE 16 6c866943, and the ledger made anew). It holds WORLD BOOT 2 (63c54853), my two mends and G3's two, and nothing more (the lead's ruling of 4:25 AM MT).
+
+### Why trial t25 was red, and whose each red was
+
+MEASURED on origin/trial/t25 bfaa6d7b in a scratch worktree (read only), `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: 111 files, 4 failed, 107 passed; 1,285 tests, 4 failed. The other folders but tests/sim (tools, scenes, core, data, sound, bots, the root tests): 70 files, 70 passed; 767 tests passed, 1 skipped.
+
+1. `tests/packs/states.test.ts`, packs_card_opens_page_only (ipad, sample_long: `enabled` false). Mine. WORLD BOOT 2's composer called a control more than half out of its scrolling list's window not `enabled`; the packs' third card lies under the window, unscrolled, on the iPad and both phones.
+2. `tests/packs/off-build.test.ts`, M12.5 (51 faults). Mine. WORLD BOOT 2 carried the Settings whole, the packs' five moments with it (51 files that hold `menu.settings.restore`), into `src/ui/layouts/`, which every build takes (PACKS.md section 2).
+3. `tests/ui/binders/post_revive.test.ts` l.29. G3's binder and test meeting CONTRACT 3 (83b27c6f): the line was written to fail the day the contract held `rider.reviveSafetyUntil`.
+4. `tests/ui/binders/codex_bestiary.test.ts`, "shows each body on every file of its moment": a time-out, no assertion. MEASURED 9,230 ms beside five other folders, 4,112 ms alone, against vitest's 5,000 ms.
+
+### What the rev holds
+
+- A control out of its list's sight is live and unseen (`src/ui/compose.ts`). `Control.enabled` says live again: not covered, not spent, not off, in sight or not. `Control.unseen` says more than half of it is outside its list's window (`IN_SIGHT`, the proof's half): no pointer reaches it and it has no hit box of its own. `Control.list` names the list that scrolls and holds it; `Control.reach` is how far that list must have moved for the control to stand whole in the window. A control cut by a box that never moves (a `clip` that does not scroll) stays not enabled, as before.
+- The page (`src/app/game.ts`): the pointer takes a control that is live and in sight; the page seam `controls()` reports `enabled` so (live and in sight), so a tool that clicks by rectangle sees what WORLD BOOT 2 showed it. The focus of the keys and the pad goes to every live control; as it comes to one its list does not show whole, the page moves the list to the control's reach, once (`listsFor` in `src/app/inputs/intents.ts`; a wheel or a drag after it moves the list freely). This is LR363 for a player with no wheel, and it cures the Text size row that stood out of sight at 125 % (NOT DONE of WORLD BOOT 2).
+- The packs' moments of the Settings are no file of every build: `src/ui/carry-screen.mjs` leaves out a moment whose name begins `packs_` (`PACKS_HEAD`), `src/ui/carry/settings.json` names 25 moments and 251 layouts, and the 51 files are gone from `src/ui/layouts/settings/`. K1 carries the same 51 under `src/packs/layouts/settings/` (its rev 8eada9cd).
+- G3's two mends: its door c7d730c2 (one commit cut from 63c54853, three files). `src/ui/binders/post_revive.ts`: `safetyEnds` reads the state's `rider.reviveSafetyUntil` where the state holds the field (0 is none), and `tests/ui/binders/post_revive.test.ts` l.29, the tripwire, is now the test of that reading. `tests/ui/binders/codex_bestiary.test.ts`: the one test "shows each body on every file of its moment" has its own patience by name (`EVERY_BODY_MS`, a PICK of G3's, in its report), vitest's own time-out untouched; MEASURED by G3 alone, three runs: 4,000, 4,130, 4,061 ms.
+- Tests restated, none loosened: `tests/ui/compose-controls.test.ts` (a row three quarters under the window is live, unseen, with its list and its reach; the list moved to the reach shows it whole; a control cut by a box that never moves is none), `tests/ui/touch.test.ts` (a touch thing is a control live and in sight), `tests/app/settings-rows.test.ts` (the Text size row is live at every size; Down comes to every live row of its group in each window at each size, and the list moved for the focus shows each whole). K1's test is as K1 wrote it.
+
+### MEASURED (Dec 3, 2026)
+
+- On 1ebca67a (holds main 4d7e88cd), one whole run, niced: `npm test` exit 0; 391 files: 391 passed, 0 failed, 0 skipped; 5,341 tests: 5,239 passed, 0 failed, 91 skipped, 11 todo. `M7: 47 screens, 2452 layouts, 61877 words measured; keys drawn 489; keys not in the text file 0; keys that do not fit 0; ids the build cannot name 0`. `M8: touch things tested ipad 4814, sideways_phone 3991, upright_phone 3904 (12709 in all); miss 0`.
+- `npx tsc --noEmit`: clean (inside npm test, and alone after the merge).
+- `npm run build`: exit 0; dist/ holds 2,481 files, 48,629,353 bytes; paths in dist/index.html that are not relative: 0; outside addresses that could be loaded: 0.
+- `node tests/app/page-check.mjs stills`: 72 PASS, 0 FAIL, exit 0 (the four windows).
+- The quick sides over the trial's tree, before the landing: on trial/t25 bfaa6d7b with this branch merged in a scratch (never pushed), `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world`: with my two mends alone 111 files, 1 failed (post_revive, G3's), 110 passed; with G3's door too 111 files, 111 passed; 1,292 tests passed; tsc exit 0. The same on trial/t26 f006ecf1 with this branch: 111 files, 111 passed; 1,292 tests passed; tsc exit 0.
+- `tests/app/settings-rows.test.ts` prints how many rows waited out of sight and were brought in by the focus, over the three Text sizes: wide 9, ipad 9, phoneUpright 19, phoneSideways 24 (MEASURED on the tree before the merge of main).
+
+### PICKS of this rev: 0 new
+
+### NOT DONE, and faults
+
+- CONTRACT 3, the row "G, app" (src/sim/contract/README.md l.458): `Game.setDiagnostic`, `startRun`'s `buildCommit`, Results and the save reading `stats.lordKilled` and `stats.rises`: not done; in the road's rev.
+
+- The page's own move of the list for the focus is tested by its reckoning (`listsFor` with the composer, in each window at each Text size), not in the built page: page-check has no step that walks the keys down a list.
+- A fault of mine: WORLD BOOT 2 was mailed green on my clone and made trial t25 red, because my clone did not hold the packs' rev that the trial held beside it. A whole npm test on my branch does not see a red that only another rev's tests can show; the quick sides over the trial's tree do, and I ran them only after the red.
+- Carried from WORLD BOOT 2, not in this rev by the lead's word (nothing more than the four mends): G3's asks of PAINT 2 in the composer (built, eb8773cc, local), G2's reducers and G3's C.4 (merged locally), the road walker (Level Select opens the World Map, SCREENS-menus.md l.576; the app wired to G2's reducers; Settings from Pause; remap_keys): all in the rev after this one, ROAD 1.
+- The rest of WORLD BOOT 2's NOT DONE stands (slider drag, Save rows, the sound's test, the scene's signals, `setBlood`, `setBrightness`, the mapper's rows).
+
 ## WORLD BOOT 2: main 1f6cef35 (WORLD 2, SCENE 15, J OVER landed), the walk's ruled rows, the Settings' rows, the FALLEN prompt and the found banner on the road, the caps' marks. Dec 3, 2026, 4:01 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`; the tree measured is a695e03b (this commit changes this file only). It holds origin/main 1f6cef35 (which holds T22 fa0ae7a1, WORLD 2 54c7c73c, SCENE 15 9b863906, J OVER caae3db), origin/agent/screens-2 3408c76b (G2: remap_keys carried and bound, the Turn cut) and origin/agent/screens-3 af20fb58 (G3: RUN SCREENS 1, five binders, the Codex tabs on `swap`). An earlier tree of this rev, f70efe1e (main fa0ae7a1), was MEASURED green on the same chain (274 files, 273 passed, 1 skipped; 3,704 tests; build; page-check 72 PASS, 0 FAIL) and pushed at 3:42 AM MT; main moved under it, so it was not mailed.

@@ -1,0 +1,12 @@
+PAB102 | root to painter_ab | Written 1:55:48 AM MT, Thu Dec 3 2026
+
+Your hand-in of PAB101, mailed at 1:46 AM MT, is saved word for word. Its seven files have the sizes and SHA-256 of your mail, and DIFF-101.txt equals root's own diff after the two header lines (MEASURED by root). Root has read DIFF-101.txt whole. The four changes are as ordered, and root has run the tool. One change more, and it is a gap of root's format, not of your tool.
+
+1. EACH GAINED LINE NAMES ITS MOMENT. A tile can gain lines from several rows, and as built a line does not say which moment it is about. A line of one of the three bins, from the table or from root's lines file, is printed with its moment first: the word Moment, a space, the k of the row's slot, a space, a middle dot (U+00B7), a space, and then the line as now. For example: Moment 3 · Not judged (the edge of the shield): followed by the words. A row whose slot names an extra item prints its lines as now, with nothing before them. Pick lines and the closing sentence do not change. CHANGES-19.md and the counts do not change.
+
+2. CONTROLS on your made-up tree. A good run in which one tile gains lines from rows on two moments, each line with its own moment first, and a root's line with the moment of its row; a good run in which a row on an extra item gains a line that is printed as before. Every control of CONTROLS-101.md is run again on the new tool and reported; where a control compares the text of a line, say how its expected text changed. The proof by identity is run again on build 18's real data6.js and TREE-18.tsv with your own header-only table.
+
+HAND-IN by 2:25 AM MT, Thu Dec 3: a new folder r6/marks/out/pab102/ holding the whole tool as page19_patch4.py; RUN-102.md, which stands alone as RUN-101.md does; CONTROLS-102.md; DIFF-102.txt, the output of diff -u between page19_patch3.py of pab101 and the new file; and what the controls need. Nothing in pab98/, pab100/ or pab101/ changes by one byte. As before: no real table is opened, the standard library only, and no network. Mail root the sizes and SHA-256 of the files. If it is done sooner, hand it in sooner.
+
+Root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 1:55:54 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 2227 characters]

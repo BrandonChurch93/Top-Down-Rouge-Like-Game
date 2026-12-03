@@ -1,0 +1,1213 @@
+{
+  "counts": {
+    "byHand": 12,
+    "byTrigger": {
+      "app.goldCount": 1,
+      "app.screen": 9,
+      "attackBeat": 6,
+      "bossBeat": 2,
+      "bossBeatEnded": 3,
+      "bossKilled": 2,
+      "enemyBeat": 4,
+      "lastGone.body": 35,
+      "lastGone.form": 1,
+      "lordKilled": 3,
+      "riderMoved": 6,
+      "ringFell": 2,
+      "ringLocked": 8,
+      "runBegins": 9,
+      "runEnded": 73,
+      "scene.propOutOfView": 4,
+      "weaponFired": 2,
+      "weaponFired.last": 1,
+      "weaponLaidDown": 3
+    },
+    "lines": 233,
+    "loops": 83
+  },
+  "ends": {
+    "A001": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A002": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A003": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A004": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A005": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A006": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A007": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A008": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A011": [
+      {
+        "key": "A011",
+        "trigger": "scene.propOutOfView"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A022": [
+      {
+        "key": "A022",
+        "trigger": "scene.propOutOfView"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A024": [
+      {
+        "key": "A024",
+        "trigger": "scene.propOutOfView"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A028": [
+      {
+        "key": "A028",
+        "trigger": "scene.propOutOfView"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A054": [
+      {
+        "key": "*",
+        "trigger": "bossKilled"
+      },
+      {
+        "key": "",
+        "trigger": "ringFell"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "A063": [
+      {
+        "key": "*",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "A064": [
+      {
+        "key": "*",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "A065": [
+      {
+        "key": "*",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "B038": [
+      {
+        "key": "enemy_la1_battlement_gargoyle",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la1_battlement_gargoyle|B045",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B045": [
+      {
+        "key": "enemy_la1_battlement_gargoyle",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B110": [
+      {
+        "key": "enemy_la2_reliquary_hart",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B137": [
+      {
+        "key": "enemy_la3_bloodfen_mosquito_queen|Swoop|lock",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la3_bloodfen_mosquito_queen",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la3_bloodfen_mosquito_queen|Cross Swoop|lock",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B180": [
+      {
+        "key": "enemy_la4_great_roc",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B234": [
+      {
+        "key": "enemy_la5_mammoth_bull",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B235": [
+      {
+        "key": "enemy_la5_mammoth_bull",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B238": [
+      {
+        "key": "enemy_la5_draugr_sled_robber",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B265": [
+      {
+        "key": "enemy_la6_ashen_tithe_rider",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B310": [
+      {
+        "key": "enemy_la7_deaths_head_moth",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B314": [
+      {
+        "key": "enemy_la7_deaths_head_moth|B314",
+        "trigger": "bossBeatEnded"
+      },
+      {
+        "key": "enemy_la7_deaths_head_moth",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B331": [
+      {
+        "key": "enemy_la7_hob_horse_thief",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B354": [
+      {
+        "key": "enemy_la8_gold_seam_titan",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B358": [
+      {
+        "key": "enemy_la8_gold_seam_titan|B358",
+        "trigger": "bossBeatEnded"
+      },
+      {
+        "key": "enemy_la8_gold_seam_titan",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B368": [
+      {
+        "key": "enemy_la8_arbiter_of_rays|B368",
+        "trigger": "bossBeatEnded"
+      },
+      {
+        "key": "enemy_la8_arbiter_of_rays",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B384": [
+      {
+        "key": "enemy_la8_seraph_of_the_long_watch",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la8_seraph_of_the_long_watch|B391",
+        "trigger": "bossBeat"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B391": [
+      {
+        "key": "enemy_la8_seraph_of_the_long_watch",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B401": [
+      {
+        "key": "enemy_la8_treasury_chariot",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B415": [
+      {
+        "key": "enemy_la8_giant_brazen_eye_wheel",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B443": [
+      {
+        "key": "enemy_la1_powder_badger|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la1_powder_badger",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la4_cinder_dung_roller|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la4_cinder_dung_roller",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la5_icebound_mortarman|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la5_icebound_mortarman",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B455": [
+      {
+        "key": "enemy_la5_crag_wyvern_matriarch",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la6_ember_wyrm",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B548": [
+      {
+        "key": "enemy_la1_fox_plunder_rider",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B584": [
+      {
+        "key": "enemy_la6_twin_forge_wardens|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la6_twin_forge_wardens",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B603": [
+      {
+        "key": "enemy_la7_spore_duchess|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la7_spore_duchess",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B640": [
+      {
+        "key": "enemy_la2_hollowmoon_owl",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "B670": [
+      {
+        "key": "enemy_la8_smoke_chain_bearer|Fuse Roll|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_smoke_chain_bearer",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "D061": [
+      {
+        "key": "*",
+        "trigger": "lordKilled"
+      },
+      {
+        "key": "enemy_la4_pharaoh_of_dust",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E027": [
+      {
+        "key": "regular",
+        "trigger": "lastGone.form"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E029": [
+      {
+        "key": "enemy_la1_rookery_gargoyle",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la2_night_owlkin",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la4_desert_roc_chick",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la5_crag_wyvern",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la6_ash_drake",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la8_winged_sentinel",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E030": [
+      {
+        "key": "enemy_la3_plague_mosquito",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la7_gorget_moth",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E032": [
+      {
+        "key": "enemy_la2_root_creeper|surface",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la2_root_creeper",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E033": [
+      {
+        "key": "enemy_la1_camp_looter",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la2_relic_stag",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la3_sunken_peddler",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "enemy_la7_gilded_hob",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E096": [
+      {
+        "key": "enemy_la8_marble_acolyte|Geometric Formation|end",
+        "trigger": "attackBeat"
+      },
+      {
+        "key": "enemy_la8_marble_acolyte",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E097": [
+      {
+        "key": "enemy_la3_mud_lurker|surface",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la3_mud_lurker",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E098": [
+      {
+        "key": "enemy_la4_dune_wyrmling|surface",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la4_dune_wyrmling",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "E099": [
+      {
+        "key": "enemy_la5_ice_burrower|surface",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la5_ice_burrower",
+        "trigger": "lastGone.body"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "M001": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "M002": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "M003": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "M010": [
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "R017": [
+      {
+        "key": "end",
+        "trigger": "app.goldCount"
+      }
+    ],
+    "S001": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S002": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S003": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S004": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S005": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S006": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S007": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S008": [
+      {
+        "key": "*",
+        "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S018": [
+      {
+        "key": "*",
+        "trigger": "bossKilled"
+      },
+      {
+        "key": "",
+        "trigger": "ringFell"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S020": [
+      {
+        "key": "*",
+        "trigger": "lordKilled"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S021": [
+      {
+        "key": "The Dawn Archon",
+        "trigger": "lordKilled"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "S024": [
+      {
+        "key": "defeat",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "map",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "store",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "credits",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "S026": [
+      {
+        "key": "victory",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "map",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "store",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "credits",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "S027": [
+      {
+        "key": "victory",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "defeat",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "map",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "store",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "credits",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "S028": [
+      {
+        "key": "victory",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "defeat",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "store",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "credits",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "S029": [
+      {
+        "key": "victory",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "defeat",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "map",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "credits",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "S033": [
+      {
+        "key": "victory",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "defeat",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "title",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "main",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "map",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "store",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "ending",
+        "trigger": "app.screen"
+      },
+      {
+        "key": "",
+        "trigger": "runBegins"
+      }
+    ],
+    "W008": [
+      {
+        "key": "spiked_flail",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "evolved_morning_star_of_ruin",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "comet_flail",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "W022": [
+      {
+        "key": "rime_glaive|catch",
+        "trigger": "weaponFired"
+      },
+      {
+        "key": "evolved_winters_crescent|catch",
+        "trigger": "weaponFired"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "W043": [
+      {
+        "key": "storm_falcons",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "evolved_storm_eagles",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "the_wild_hunt",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "W047": [
+      {
+        "key": "censer",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "evolved_thurible_of_judgement",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "cathedral_of_dawn",
+        "trigger": "weaponLaidDown"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "W051": [
+      {
+        "key": "saints_ray|end",
+        "trigger": "weaponFired"
+      },
+      {
+        "key": "evolved_eye_of_dawn|end",
+        "trigger": "weaponFired"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "W058": [
+      {
+        "key": "plague_mire",
+        "trigger": "weaponFired.last"
+      },
+      {
+        "key": "evolved_drowned_fen",
+        "trigger": "weaponFired.last"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "X007": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "X008": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ],
+    "X009": [
+      {
+        "key": "stopped",
+        "trigger": "riderMoved"
+      },
+      {
+        "key": "*",
+        "trigger": "runEnded"
+      }
+    ]
+  },
+  "loops": [
+    "M001",
+    "M002",
+    "M003",
+    "M010",
+    "W008",
+    "W022",
+    "W043",
+    "W047",
+    "W051",
+    "W058",
+    "X007",
+    "X008",
+    "X009",
+    "E027",
+    "E029",
+    "E030",
+    "E032",
+    "E033",
+    "E096",
+    "E097",
+    "E098",
+    "E099",
+    "B038",
+    "B045",
+    "B110",
+    "B137",
+    "B180",
+    "B234",
+    "B235",
+    "B238",
+    "B265",
+    "B310",
+    "B314",
+    "B331",
+    "B354",
+    "B358",
+    "B368",
+    "B384",
+    "B391",
+    "B401",
+    "B415",
+    "B443",
+    "B455",
+    "B548",
+    "B584",
+    "B603",
+    "B640",
+    "B670",
+    "D061",
+    "R017",
+    "A001",
+    "A002",
+    "A003",
+    "A004",
+    "A005",
+    "A006",
+    "A007",
+    "A008",
+    "A011",
+    "A022",
+    "A024",
+    "A028",
+    "A054",
+    "A063",
+    "A064",
+    "A065",
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S006",
+    "S007",
+    "S008",
+    "S018",
+    "S020",
+    "S021",
+    "S024",
+    "S026",
+    "S027",
+    "S028",
+    "S029",
+    "S033"
+  ]
+}

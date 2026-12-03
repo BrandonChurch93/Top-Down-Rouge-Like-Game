@@ -1,5 +1,81 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## PARTS 4 on T22: holds fa0ae7a1 (Dec 3, 2026, 3:23 AM MT)
+
+Ordered by the lead at 3:15 AM MT (T22 LANDED: merge origin/main, run the whole test and the build, mail the rev by its name). The merge is `381d74a` (no conflict; no file of PARTS 4 moved by it: `git diff origin/main HEAD` names `parts/PARTS.json`, `pipeline/parts.mjs` and this file alone). `src/data/MANIFEST.json` is not moved.
+
+### MEASURED on 381d74a, 3:15 to 3:23 AM MT
+
+- `npm test` exit 0: 231 files (230 passed, 1 skipped), 3,166 tests, 3,123 passed, 0 failed, 43 skipped, 0 todo. tsc inside it and alone: exit 0.
+- `npm run build` exit 0: 702 files, 14,877,482 bytes (the lead's trial: the same two numbers).
+- `npm run parts -- --check`: PASS, 2,310 parts, all stand-in, 27 lines kept of parts the data no longer names.
+- The lead's trial counts 3,124 passed and 42 skipped; mine 3,123 and 43; the sum is the same 3,166. STATED cause: my clone holds neither `references/kit/parts/` nor `research/round7/compose/layouts/` (the standing rule: never check them out whole), so `tests/tools/review.test.ts` (1) and `tests/ui/carry.test.ts` (1) both skip by their own `skipIf`. Which of the two the lead's clone runs: UNKNOWN to me.
+- The 43 skipped, by file: run-away 9, rise 7, run-every-tick 4, run-purchases 4, run-wall 4, run-wide-block 4, run-wide 4, pickups 2, ringshown 1, ringspot 1, blight_curse.real 1, review 1, carry 1. Against d8ad8b5b (34): the two ringspot tests of the slide run now; new are rise 7 (until B1), pickups 2 (CONTRACT 3), and the "switch off" halves of ringspot and ringshown (1 each, `it.runIf(!RING_SLIDES_OFF_PROPS)`: not owed while the switch is on).
+
+### NOT DONE
+
+- Nothing of PARTS 4 changed: every part is a stand-in until a painter's folder names it (the register reads the folders; no painter's part is on main yet).
+
+## OWED rev 2 and ASKS rev 21 (Dec 3, 2026, 3:09 AM MT)
+
+Ordered by the lead at 2:53 AM MT (OWED rev 2 on d8ad8b5b) and at 3:06 and 3:08 AM MT (addendum 009 into ASKS as rev 21). Both files are on `agent/phase2-map`, which holds main `83c5599a`.
+
+### What it holds
+
+- ASKS rev 21: `36ec599`. One new line, S5 (section 1.4): `Solid.clearedAt?: number` and `FieldModule.clearSolids?(state, ctx, x, y, r): Solid[]`, B's pick as the lead's mail of 3:08 AM MT states it; A says whether it is CONTRACT 3 or 3B. L1's answers of 2:46 AM MT laid on V3 and B3. 83 lines, 67 confirmed (MEASURED by the State cells: 82 and 66 before S5). A mailed between 3:06 and 3:08 AM MT (the clock read before and after, not at the mail), with J2's fact for B15.
+- OWED rev 2: `127fd5b`, `work/OWED.md`, 643 lines. 238 open rows (MEASURED by the script that wrote it): nothing 60, the lead 38, CONTRACT 3 37, UNKNOWN 36, another owner 35, not owed 11, the data 10, Brandon 6, CONTRACT 4 5. 11 rows closed since rev 1 (section 3.1), 60 new, 38 moved to another wait. Ids are kept from rev to rev; a changed row carries `*`, a new one **new**.
+- New in the file: section 2.2 (21 rows built and waiting on a landing or on t22), 2.3 (what moved), 3.1 (closed), and in section 5 the head read for each rev and whether the branch holds BATCH 1 (12 of 27 at 2:59 AM MT, MEASURED).
+- Addendum 009: ten rows (O240 to O249), one an owner, from the lead's two mails.
+- One mail to G (between 3:08 and 3:09 AM MT): the wait of O203 to O205 (three keys of the plan's text no screen names).
+
+### NOT DONE
+
+- Rows without a mark were not read again; the count of todo and skip lines on the branches and the search for the rules' stand-ins were not run again on d8ad8b5b.
+- The Phase 2 gate was not run by me (it is the tools agent's order).
+- Whether A's cut carries S1's three asks of 2:33 AM MT: UNKNOWN until `agent/contract-3` is on origin (not there at 2:59 AM MT, MEASURED).
+- The owners were not mailed their rows a second time: the order of 2:35 AM MT said once.
+
+## PARTS 4: the register reads the data's own tables; holds d8ad8b5b (Dec 3, 2026, 3:05 AM MT)
+
+Ordered by the lead at 2:53 AM MT (BATCH 1 LANDED): merge main, never rebase; the readers' guesses give way to DV15's views. Branch `agent/parts`, over PARTS 3 `c243579` (on main since 2:49 AM MT). Files: `pipeline/parts.mjs`, `parts/PARTS.json`, this file. `src/data/MANIFEST.json` is not moved.
+
+### What it holds
+
+- `9a5c987`: the merge of main `d8ad8b5b`, no conflict. MEASURED before any edit: `npm run parts -- --check` PASS, the register byte for byte as on main.
+- `pipeline/parts.mjs`: the kinds `pickup`, `field_chest` and `status` read `src/data/tables.json` (the tables `pickups` and `statuses`, by the data's ids, in the plan's order) through one reader, `tableIds(d, name)`, which throws where the table is not there. They read the plan's table of `src/data/plan-tables/GAME-PLAN-systems.json` by the names' slugs before. The weapons' forms still read that file (the column "Starter or found"): the data has no view of it that I found.
+- `parts/PARTS.json`, made again: 2,310 parts in 25 kinds, every one `stand-in` (MEASURED by the command). Three ids are the data's now: `experience_gem_small_middle_large` to `experience_gem`, `gold_coin_gold_pouch` to `gold_coin`, `chill_then_freeze` to `chill`. The three old lines are kept as `gone` (27 kept lines, 24 before): the register drops no line.
+- PICK (the comment of `tableIds`; `kit/05-ARCHITECTURE.md`, the data is read by its own names): the data's id, not the slug of the plan's cell. Easy to undo: three lines of `KINDS`.
+
+### MEASURED (my sparse clone, on `9a5c987` with the two files changed, 2:54 to 3:04 AM MT)
+
+- `npm test` as its three steps (`plan-values --check`, `tsc --noEmit`, `vitest run`): exit 0; 223 files, 3,068 tests, 3,034 passed, 0 failed, 34 skipped, 0 todo. Two of the 34 are skipped by the clone alone (`references/kit/parts/`, `research/` not checked out); the lead's trial counts 33.
+- `tests/tools/parts.test.ts`: 17 passed (its l.34 counts the pickups and statuses from the plan's table, apart from the script, and still agrees). `tests/scenes/level/parts.test.ts`, "finds every key the wired scene carries in the register": passed.
+- `npm run build`: exit 0, 702 files. `npm run parts -- --check`: PASS.
+
+### NOT DONE
+
+- The `attack` kind is 87 lines read from the catalogue; DV15 holds 156 attack cards. Whether the kind follows the data's cards is open: my pick is to leave it until an owner of a painted attack names its part.
+- Main moved to `83c5599a` (PROGRESS update 14, addendum 009) after the run: MEASURED, it changes `kit/` and `work/PICKS.md` only. Not merged here.
+- A fault of mine that cannot be mended: the merge `c243579` of 2:11 AM MT carries no `Co-authored-by` trailer (`git merge --no-edit` leaves none), and it is on main. Every merge since has its message amended before the push.
+- The clock: three mails of 2:34 to 2:37 AM MT named times I had not read. I read `TZ=America/Boise date` before each time now.
+
+## OWED rev 1 and ASKS rev 19 (Dec 3, 2026, 2:35 AM MT)
+
+Ordered by the lead at 2:08 AM MT: merge T21, one ON T21 line; then `work/OWED.md` on `agent/phase2-map`, kept as ASKS is.
+
+### What it holds
+
+- ON T21: `agent/parts` `c243579` (main `d3960359` merged into PARTS 3 `5a7e6ed`, no conflict). MEASURED: npm test 189 files, 2,629 passed, 0 failed, 34 skipped; tsc 0; build 0, 698 files; `npm run parts -- --check` 0. Mailed 2:17 AM MT.
+- OWED rev 1: `fdd256e` on `agent/phase2-map`, `work/OWED.md`, 510 lines, 189 rows (MEASURED by the script that wrote it). By what it waits on: CONTRACT 3 37, CONTRACT 4 2, the data 18, another owner 26, the lead 24, Brandon 4, nothing 33, UNKNOWN 36, not owed 9. Section 4 holds the 34 skipped tests by name, the rules' stand-ins on main, the gaps of PHASE-2-MAP still open and the six CONTRACT 3 waits no ask carries; section 5 the 25 reports read with branch, head and whether it holds T21. Mailed 2:33 AM MT.
+- ASKS rev 19: `4711f55` on `agent/phase2-map`. S1's mail of 2:33 AM MT laid on W3 (`second`, `burn`), V2 (`glyph`, `snag`, `cadence`), V3 (`step`), B3 (the type of `lordPhase.phase`). C, D2, L1, L2 asked at 2:34 AM MT; A told. (My mails of that minute said 2:41 and 2:44: I wrote the time without reading the clock. MEASURED by the commits: OWED rev 1 at 2:33, ASKS rev 19 at 2:34.)
+- Asked for OWED at 2:34 AM MT, each with a pick: B (the Herald's stance: `BossFight.pose`, B11), L1 (the clipped shape), D (the ring's landing tick and gap; `SpawnRequest` timers), the floors (`sink.quality`), the sheets (the sink's `add`).
+
+### NOT DONE
+
+- OWED reads the top block of each report only; the Phase 2 gate was not run; main's own tree was not run (the skipped tests are those of `c243579`).
+- The answers to the mails of 2:34 AM MT: C, D2 and B are in ASKS rev 20; the rest are not in yet.
+- The register is not made again: it waits on `src/data/tables.json` (DV15) on main.
+
 ## PARTS 3: the screens a first run meets (Dec 3, 2026, 2:00 AM MT)
 
 Ordered by the lead at 1:53 AM MT (point 2): ask I for the list its walk makes and G for the road's order, mark them `sample` from that list by a command, and say UNKNOWN for what neither proves. Branch `agent/parts`, over PARTS 2 `689e69a`. Files: `pipeline/parts.mjs`, `parts/FIRST-RUN.json` (new), `parts/PARTS.json`, `tests/tools/parts.test.ts`, this file.

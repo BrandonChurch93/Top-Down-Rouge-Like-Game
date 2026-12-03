@@ -1,0 +1,141 @@
+line	kind	what	bytes	blocks_now	packed_xz6	B_freed_blocks	offer	why
+1	att	r6/marks/inbox/x_kbb_P24_13_row34_partB/AT4-3_m3_t1_from_m7_key_r2.png	2052	4096	-	4096	offer	twin of attachment 18db7678
+2	att	r6/marks/inbox/x_hbb_P24_6_row33_stop/AT4-3_m2_t1_unwitnessed_key_r1.png	459	4096	-	4096	offer	twin of attachment bc5acd09
+3	xz	r6/marks/inbox/x_kba_P24_5_row23/KBA-P24-5 AT97-1_m1_c_t1.tsv	172775	176128	10764	163840	offer	named only in records: r6/kit/redraw/inbox/x_mail_dec2/MAIL-0149PM-knight_builder_a-KBA-P24-5-handin.txt; r6/m
+4	xz	rr6-deploy/data6.js	9407201	9412608	718280	8691712	hold	a tool or page names it: r6/kit/out/pab36/data6_final.py; r6/kit/out/pab36/family_captions.py; r6/kit/out/pab3
+5	xz	r6/state/landed.json	5671814	5672960	504468	5165056	hold	root's live state folder
+6	xz	rr5-deploy/data5.js	3227970	3231744	267408	2961408	hold	a tool or page names it: r5/tmp/app_before_viewpick_1240.js; r5/tmp/app_before_words_fix_1318.js; r5/tmp/pipel
+7	xz	rr-deploy/data5.js	3222650	3223552	267068	2953216	hold	a tool or page names it: r5/tmp/app_before_viewpick_1240.js; r5/tmp/app_before_words_fix_1318.js; r5/tmp/pipel
+8	xz	r6/inbox/c1_t3/C1-KNIGHT-MARKS-TAKE3.tar	13660160	13664256	11797420	1863680	hold	a tool or page names it: r6/tmp/m5b_inventory.py
+9	xz	r6/marks/inbox/x_kbb_KBB40_job3/rem41.npy	1573480	1576960	548	1572864	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job3/build41.py
+10	xz	r6/preview/frames_tk.csv	1031333	1032192	44468	987136	hold	a tool or page names it: r6/marks/mw_who.py; r6/preview/before_a1/app_tk.js; r6/preview/before_fam2b/app_tk.js
+11	xz	r5/state/landed.json	914783	917504	74156	839680	hold	a tool or page names it: r3/tmp/bodies_try.py; r3/tmp/dry/verify_ui_sc.py; r3/tmp/pipeline.before_band.py (+50
+12	xz	r6/marks/out/MARKS-LIST-M5b-stills.tsv	737176	737280	23684	712704	hold	a tool or page names it: r6/marks/inbox/x_hbb_LAY1/hbb_lay1_read.py; r6/marks/m5b_shown_report.py; r6/marks/mw
+13	xz	r6/marks/inbox/x_kbb_KBB40_job2/code/clamp3.npy	681028	684032	336	679936	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job2/code/build40.py
+14	xz	r6/marks/inbox/x_kbb_KBB40_job2/code/claw5.npy	681028	684032	412	679936	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job2/code/build40.py; r6/marks/inbox/x_kbb_KBB40_job2/code
+15	xz	r6/marks/inbox/x_kbb_KBB40_job2/code/g3b.npy	681028	684032	376	679936	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job2/code/build40.py
+16	xz	r6/marks/inbox/x_kbb_KBB40_job2/code/pad6.npy	681028	684032	412	679936	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job2/code/build40.py; r6/marks/inbox/x_kbb_KBB40_job2/code
+17	xz	r6/marks/inbox/x_kbb_KBB40_job2/code/g4.npy	681028	684032	372	679936	hold	a tool or page names it: r6/marks/inbox/x_kbb_KBB40_job2/code/build40.py
+18	xz	r6/marks/out/pcd48/PHASE24-PACKETS.tsv	498833	499712	17244	479232	hold	a tool or page names it: r6/marks/out/pab62/check62.py; r6/marks/out/pab63/check63.py; r6/marks/out/pab63/writ
+19	xz	r6/state/disk/DISK-PLAN-8.tsv	544047	544768	92208	450560	hold	root's live state folder
+20	xz	r6/out/m5c/M0b_no_mark_regulars/LANDED.m0b.r3.root.json	405926	409600	39492	368640	hold	a tool or page names it: r6/kit/out/pab38/build_plan7.sh; r6/kit/out/pab38/stage_plan7.py; r6/kit/out/pab44/ma
+21	xz	r6/kit/out/pab44/LANDED.b18.proposed.json	406730	409600	39504	368640	hold	a tool or page names it: r6/kit/out/pab44/make_landed_b18.py; r6/kit/out/pab44/make_landed_b18b.py; r6/kit/out
+22	xz	r6/kit/out/pab44/LANDED.b18b.proposed.json	406810	409600	39512	368640	hold	a tool or page names it: r6/kit/out/pab44/make_landed_b18b.py; r6/kit/out/pab45/build19.py; r6/kit/out/pab46/b
+23	xz	r6/kit/out/pab68/land_mend3/parts/kit_parts_measured.json	405793	409600	63836	344064	hold	a tool or page names it: r6/kit/out/pab53/d18/mkpath10.py; r6/kit/out/pab53/d18/mkpath10b.py; r6/kit/out/pab53
+24	xz	r6/kit/out/pab78/land_r23b/parts/kit_parts_measured.json	406739	409600	64144	344064	hold	a tool or page names it: r6/kit/out/pab53/d18/mkpath10.py; r6/kit/out/pab53/d18/mkpath10b.py; r6/kit/out/pab53
+25	xz	r6/kit/out/pab77/land_r23/parts/kit_parts_measured.json	406765	409600	64108	344064	hold	a tool or page names it: r6/kit/out/pab53/d18/mkpath10.py; r6/kit/out/pab53/d18/mkpath10b.py; r6/kit/out/pab53
+26	xz	r6/kit/out/pab78/land_r23b/parts/kit_parts_status.json	410483	413696	67324	344064	hold	a tool or page names it: r6/kit/out/pab53/d18/mk17.py; r6/kit/out/pab53/d18/mk18.py; r6/kit/out/pab53/d18/mk19
+27	xz	r6/kit/out/pab77/land_r23/parts/kit_parts_status.json	410509	413696	67348	344064	hold	a tool or page names it: r6/kit/out/pab53/d18/mk17.py; r6/kit/out/pab53/d18/mk18.py; r6/kit/out/pab53/d18/mk19
+28	xz	r6/kit/out/pab68/land_mend3/parts/kit_parts_status.json	409537	409600	67040	339968	hold	a tool or page names it: r6/kit/out/pab53/d18/mk17.py; r6/kit/out/pab53/d18/mk18.py; r6/kit/out/pab53/d18/mk19
+29	xz	r6/kit/out/pab76/run1_SHEET-OVER-6000-PX-TALL/PAB76-EDGE-INK.tsv	359446	364544	47244	315392	hold	a tool or page names it: r6/kit/out/pab76/run1_SHEET-OVER-6000-PX-TALL/scan76-run1.py; r6/kit/out/pab76/scan76
+30	xz	r6/marks/out/M5b-SHOWN-PAINTED-by-tile.tsv	311958	315392	14444	299008	hold	a tool or page names it: r6/marks/m5b_shown_report.py; r6/marks/mw_who.py; r6/marks/out/pcd44/audit_page_take.
+31	xz	r6/kit/STAGE-PLAN-7.rev5b.tsv	366065	368640	76716	290816	hold	a tool or page names it: r6/kit/out/pab49/stage_plan7r5c.py
+32	xz	r6/kit/STAGE-PLAN-7.tsv	368060	368640	76784	290816	hold	a tool or page names it: r6/kit/out/pab38/place_plan7.py; r6/kit/out/pab38/stage_plan7.py; r6/kit/out/pab44/pl
+33	xz	r6/kit/out/pab70/FINAL-KIT-REPORT-DRAFT22.md	318013	319488	49472	266240	hold	a tool or page names it: r6/kit/out/pab70/check22.py; r6/kit/out/pab70/mk22.py; r6/kit/out/pab70/mkplan21.py (
+34	xz	r6/kit/STAGE-PLAN-7.rev5b.md	325548	327680	57472	266240	hold	a tool or page names it: r6/kit/out/pab49/stage_plan7r5c.py
+35	xz	r6/kit/STAGE-PLAN-7.md	325586	327680	57588	266240	hold	a tool or page names it: r6/kit/out/pab38/build_plan7.sh; r6/kit/out/pab38/stage_plan7.py; r6/kit/out/pab44/st
+36	xz	r6/marks/out/MW-WHO-by-tile.tsv	273582	274432	18500	253952	hold	a tool or page names it: r6/marks/inbox/x_hbb_LAY1/hbb_lay1_read.py; r6/marks/mw_who.py; r6/marks/out/pcd19/ch
+37	xz	r6/kit/out/pab68/land_mend3/parts/kit_parts_measured.tsv	311708	315392	61016	253952	hold	a tool or page names it: r6/kit/out/pab53/land_r1/build.py; r6/kit/out/pab53/land_r1/plan.py; r6/kit/out/pab53
+38	xz	r6/kit/out/pab78/land_r23b/parts/kit_parts_measured.tsv	312653	315392	61280	253952	hold	a tool or page names it: r6/kit/out/pab53/land_r1/build.py; r6/kit/out/pab53/land_r1/plan.py; r6/kit/out/pab53
+39	xz	r6/kit/out/pab77/land_r23/parts/kit_parts_measured.tsv	312666	315392	61292	253952	hold	a tool or page names it: r6/kit/out/pab53/land_r1/build.py; r6/kit/out/pab53/land_r1/plan.py; r6/kit/out/pab53
+40	xz	r6/kit/out/pab78/land_r23b/parts/kit_parts_status.tsv	315922	319488	63144	253952	hold	a tool or page names it: r6/kit/out/pab37/build_kit_report.py; r6/kit/out/pab45/build_kit_report_r2.py; r6/kit
+41	xz	r6/kit/out/pab77/land_r23/parts/kit_parts_status.tsv	315935	319488	63140	253952	hold	a tool or page names it: r6/kit/out/pab37/build_kit_report.py; r6/kit/out/pab45/build_kit_report_r2.py; r6/kit
+42	xz	r6/kit/out/pab68/land_mend3/parts/kit_parts_status.tsv	314977	315392	62856	249856	hold	a tool or page names it: r6/kit/out/pab37/build_kit_report.py; r6/kit/out/pab45/build_kit_report_r2.py; r6/kit
+43	xz	r6/kit/STAGE-PLAN-7.rev5a.tsv	311890	315392	66616	245760	hold	a tool or page names it: r6/kit/out/pab49/stage_plan7r5b.py
+44	xz	r6/state/disk/DISK-PLAN-6.tsv	252881	253952	18324	233472	hold	root's live state folder
+45	xz	r6/kit/STAGE-PLAN-7.rev5a.md	279295	282624	50592	229376	hold	a tool or page names it: r6/kit/out/pab49/stage_plan7r5b.py; r6/kit/out/pab49/write_plan7r5b.py
+46	xz	r6/marks/out/pcd46/PHASE24-STATE-2.tsv	215890	217088	14516	200704	hold	a tool or page names it: r6/marks/out/pab60/check60.py; r6/marks/out/pab61/check61.py; r6/marks/out/pcd46/mend
+47	xz	r6/marks/out/pab63/PCD49-CHECK.tsv	209117	212992	13040	196608	hold	a tool or page names it: r6/marks/out/pab63/write63.py
+48	xz	r6/marks/out/pcd43/PHASE24-STATE.tsv	212322	212992	13276	196608	hold	a tool or page names it: r6/marks/out/pab57/check57.py; r6/marks/out/pab57/check58.py; r6/marks/out/pab58/hits
+49	xz	r6/state/disk/WORKSPACE-WRAPPER-PRUNE-dec2_0242MT.jsonl	238234	245760	46552	196608	hold	root's live state folder
+50	xz	r6/marks/out/pab85/DISK-PLAN-8_NOT-PROVED-rg-globs-let-game-in.tsv	211762	212992	21824	188416	hold	a tool or page names it: r6/state/land_r27c/mk_r27c.py
+51	xz	r6/kit/STAGE-PLAN-7.rev5.tsv	245688	245760	54780	188416	hold	a tool or page names it: r6/kit/out/pab47/stage_plan7r5a.py
+52	xz	r6/marks/out/M5b-SHOWN-PAINTED-records.tsv	191550	192512	8752	180224	hold	a tool or page names it: r6/marks/m5b_shown_report.py; r6/marks/out/pcd44/audit_page_take.py
+53	xz	r6/kit/STAGE-PLAN-7.rev5.md	217474	221184	42300	176128	hold	a tool or page names it: r6/kit/out/pab47/stage_plan7r5a.py; r6/kit/out/pab47/write_plan7r5a.py
+54	xz	r6/state/disk/COLD-TEXT-XZ-dec2_0923MT.jsonl	224229	229376	52380	176128	hold	root's live state folder
+55	xz	r6/pp/in/repo_074556fa/research/round7/compose/list/screens_menus.json	192119	192512	22812	167936	hold	a tool or page names it: r6/pp/in/repo_074556fa/research/round7/compose/dk/tests/text_file_edits_r6.py
+56	xz	r6/pp/in/repo_074556fa/research/round7/compose/dk/widgets.py	216507	217088	57308	159744	hold	a tool or page names it: r6/pp/in/repo_074556fa/research/round7/compose/dk/tiles.py
+57	xz	r6/state/disk/recovered_members/74a295e5bda241b2b78c40c5cbbc4dec/R7_Rev3_Frozen_Controls_Pilot.tar.gz/r7/tmp/kit_pilot_knight_a/frozen_controls_2/control_table.json	143039	143360	8488	131072	hold	root's live state folder
+58	xz	r6/kit/out/pab84/land_r27/STAGE-PLAN-R27.md	151903	155648	23268	131072	hold	a tool or page names it: r6/marks/briefs/dec01_p24/p24e_PAB85.py; r6/marks/briefs/dec01_p24/p24e_PAB86.py; r6/
+59	xz	r6/state/disk/recovered_members/dec1_pass3/1ca389b47822/references/kit/kit_parts.json	140812	143360	19152	122880	hold	root's live state folder
+60	xz	r6/marks/inbox/x_hbb_PB_crosswalk/hbb_pb_matte_crosswalk.tsv	142771	143360	19376	122880	hold	a tool or page names it: r6/marks/inbox/x_hbb_PB2_check/hbb_pb2_check.py
+61	xz	r6/state/disk/VERIFY-7E-root.tsv	131296	135168	14992	118784	hold	root's live state folder
+62	xz	r6/kit/inbox/x_R7_Kitcut7_Proved_Tool/kit_parts.json	132183	135168	18384	114688	hold	a tool or page names it: r6/kit/inbox/rev2_key/kitcut7.py; r6/kit/inbox/rev4/kitcut7.py; r6/kit/inbox/x_R7_Kit
+63	xz	r6/kit/STAGE-PLAN-7.rev4.tsv	147762	151552	35292	114688	hold	a tool or page names it: r6/kit/out/pab46/stage_plan7r5.py
+64	xz	r6/pp/in/repo_074556fa/research/round7/compose/compose.py	158188	159744	44828	114688	hold	a tool or page names it: r6/ground/compose.py; r6/ground/swap_floor.sh; r6/kit/inbox/x_kba_K24_t1/x/seamstep7.
+65	xz	r6/marks/out/pcd53/PHASE24-PATH-6.tsv	119817	122880	11404	110592	hold	a tool or page names it: r6/marks/briefs/dec01_p24/p24e_HBA-P24-9.py; r6/marks/briefs/dec01_p24/p24e_PCD53.py;
+66	xz	r6/state/disk/dedupe_f/ATTACHMENT-TAR-PRUNE-F-20261202T103118Z_dry.json	127019	131072	19968	110592	hold	root's live state folder
+67	xz	r6/state/disk/dedupe_f/DUPES.tsv	132229	135168	22428	110592	hold	root's live state folder
+68	xz	r4/state/landed.json	111338	114688	4620	106496	hold	a tool or page names it: r3/tmp/bodies_try.py; r3/tmp/dry/verify_ui_sc.py; r3/tmp/pipeline.before_band.py (+50
+69	xz	r6/kit/STAGE-PLAN-7.rev4.md	131985	135168	28172	106496	hold	a tool or page names it: r6/kit/out/pab46/stage_plan7r5.py; r6/kit/out/pab46/write_plan7r5.py
+70	xz	r6/keep/rerun/sheets.json	111077	114688	11120	102400	hold	a tool or page names it: r3/spec/build_spec.py; r3/tmp/bodies_try.py; r3/tmp/build_spec_before_bodies.py (+26)
+71	xz	r6/pp/in/repo_074556fa/references/kit/KIT-PARTS.md	129945	131072	28156	102400	hold	a tool or page names it: r6/kit/first_parts_digest.py; r6/kit/inbox/x_kbb_KBB24_stepcheck/kbb22_lay.py; r6/kit
+72	xz	r6/state/disk/DISK-PLAN-7.tsv	107947	110592	10788	98304	hold	root's live state folder
+73	xz	r6/pp/in/repo_074556fa/research/round7/compose/list/SCREENS-run.md	111491	114688	17764	94208	hold	a tool or page names it: r5/tools/playview.py; r6/pp/in/repo_074556fa/research/round7/compose/dk/hud.py; r6/pp
+74	xz	r6/pp/tk/ROUND6-tell-keys.md	112152	114688	19112	94208	hold	a tool or page names it: r6/marks/mw_who.py; r6/preview/before_a1/clips_tk.js; r6/preview/before_fam2b/clips_t
+75	xz	r6/state/disk/recovered_members/dec1_pass3/1ca389b47822/references/kit/KIT-PARTS.md	119676	122880	25268	94208	hold	root's live state folder
+76	xz	r6/marks/out/pcd34/PCD34.tsv	120797	122880	28672	94208	hold	a tool or page names it: r6/marks/out/pcd34/pcd34.py
+77	xz	r6/marks/out/pcd52/PACKET-PLAN.tsv	88581	90112	2860	86016	hold	a tool or page names it: r6/marks/briefs/dec01_p24/p24e_PCD53.py; r6/marks/out/pcd53/build_tables.py; r6/marks
+78	xz	r6/marks/out/pab62/PCD48-CHECK.tsv	97236	98304	10340	86016	hold	a tool or page names it: r6/marks/briefs/dec01_p24/p24e_PAB73-GO.py; r6/marks/out/pab62/write62.py
+79	xz	r6/marks/out/pcd43/PHASE24-STATE.md	88265	90112	6572	81920	hold	a tool or page names it: r6/marks/out/pab57/check57.py; r6/marks/out/pab57/check58.py; r6/marks/out/pab60/chec
+80	xz	r6/marks/out/pcd51/PHASE24-PATH-5.tsv	91120	94208	9800	81920	hold	a tool or page names it: r6/marks/briefs/dec01_p24/assemble_p24c.py; r6/marks/briefs/dec01_p24/p24e_HBB-P24-3.
+81	xz	r6/state/disk/DEDUPE-LINKS-dec1_0653MT_dry-dryrun.json	92686	94208	12008	81920	hold	root's live state folder
+82	xz	r6/pp/in/repo_074556fa/research/round7/compose/list/SCREENS-menus.md	104099	106496	20952	81920	hold	a tool or page names it: r6/code/UI55-1_exports.py; r6/pp/in/repo_074556fa/research/round7/compose/dk/chrome.p
+83	xz	r6/state/disk/recovered_members/dec1_pass3/149cb89e762e/build_kit.py	116279	118784	32776	81920	hold	root's live state folder
+84	xz	r6/marks/out/pcd49/PHASE24-PATH-4.tsv	87328	90112	8804	77824	hold	a tool or page names it: r6/marks/out/pab63/check63.py
+85	xz	r6/tools/mark_paint7_e3r2.py	99343	102400	22424	77824	hold	a tool or page names it: r6/kit/out/pab46/stage_plan7r5.py; r6/kit/out/pab46/write_plan7r5.py; r6/out/pef_e3r2
+86	xz	r6/pp/in/repo_074556fa/research/round7/lead/g2/RULINGS-G2.md	112639	114688	35308	77824	hold	a tool or page names it: r6/kit/out/pab45/build_kit_report_r2.py; r6/pp/in/repo_074556fa/research/round7/compo
+87	xz	r6/marks/out/MW-WHO-LIST-B.tsv	75226	77824	3328	73728	hold	a tool or page names it: r6/kit/out/pab49/ground_marks_proposed.py; r6/marks/briefs/dec01_p24/p24e_KBB-P24-11.
+88	xz	r6/marks/out/pcd47/PHASE24-PATH-3.tsv	83098	86016	8528	73728	hold	a tool or page names it: r6/marks/out/pab61/check61.py; r6/marks/out/pab61/probe61.py; r6/marks/out/pab63/chec
+89	xz	r6/run-tools/authors/run_tools_look_developer_a/sheets_tn_a.py	96010	98304	22220	73728	hold	a tool or page names it: r6/run-tools/authors/run_tools_look_developer_a/tn_a.py
+90	xz	r6/run-tools/authors/run_tools_look_developer_a/code/sheets_tn_a.py	96010	98304	22220	73728	hold	a tool or page names it: r6/run-tools/authors/run_tools_look_developer_a/tn_a.py
+91	xz	r6/tools/mark_paint7.py	86251	90112	20088	69632	hold	a tool or page names it: r6/marks/inbox/x_hba_CHK5_job4_bd7/BD7_check.py; r6/marks/inbox/x_hba_m5c_check/code/
+92	xz	r6/state/disk/recovered_members/74a295e5bda241b2b78c40c5cbbc4dec/R7_Rev3_Frozen_Controls_Pilot.tar.gz/r7/tmp/kit_pilot_knight_a/KIT-PARTS.md	93669	94208	22416	69632	hold	root's live state folder
+93	xz	r6/state/disk/recovered_members/dec1_pass3/149cb89e762e/KIT-PARTS.md	93669	94208	22416	69632	hold	root's live state folder
+94	xz	r6/kit/redraw/inbox/x_kba_REDRAW_64/KBA-REDRAW-64.tsv	69819	73728	7632	65536	hold	a tool or page names it: r6/kit/redraw/inbox/x_kba_REDRAW_64/kba_redraw64.py
+95	xz	r6/state/disk/DEDUPE-LINKS-dec1_0037MT-dryrun.json	71529	73728	7544	65536	hold	root's live state folder
+96	xz	r6/kit/out/pab84/land_r27/DRYRUN-1.txt	71543	73728	4828	65536	hold	a tool or page names it: r6/kit/out/root_l21/land_l21/Rouge lite Game - Round 7 Kit - Final Report As Of Landi
+97	xz	r6/run-tools/authors/run_tools_look_developer_a/specs_a.py	78630	81920	15360	65536	hold	a tool or page names it: r6/run-tools/authors/run_tools_look_developer_a/mk6.py
+98	xz	r6/kit/redraw/send/kba_redraw_65/KBA-REDRAW-65_main_6f9caf6e_MANIFEST.tsv	88531	90112	21980	65536	hold	a tool or page names it: r6/kit/redraw/inbox/x_kba_REDRAW_65_handin1/kba65_fetch.py; r6/marks/briefs/dec01_p24
+99	xz	r6/marks/out/M5b-R1-RECIPE-OWNERS.tsv	67400	69632	4116	61440	hold	frees under 64 KiB
+100	xz	r6/kit/STAGE-PLAN-3A.md	82411	86016	21360	61440	hold	frees under 64 KiB
+101	xz	r6/tools/mark_paint7_union_e9f7b630.py	74834	77824	17432	57344	hold	frees under 64 KiB
+102	xz	r4/tmp/landchecks-repo-before.sha	79011	81920	21552	57344	hold	frees under 64 KiB
+103	xz	r6/pp/in/repo_074556fa/research/round7/compose/dk/measure.py	79628	81920	23332	57344	hold	frees under 64 KiB
+104	xz	r6/state/disk/recovered_members/dec1_pass3/22d5a2bc0965/Cutter Copy/kitcut7_edge.py	79721	81920	24076	57344	hold	root's live state folder
+105	xz	r6/state/disk/recovered_members/dec1_pass3/1ca389b47822/research/round7/compose/compose.py	81039	81920	24120	57344	hold	root's live state folder
+106	xz	r6/marks/inbox/x_hbb_PB_mattes_01/hbb_pb_mattes_01.tar	92160	94208	34660	57344	hold	frees under 64 KiB
+107	xz	r6/kit/inbox/x_kba_K17C_t2_stock/Rouge lite Game - Round 7 Kit K17C Take 2 - Stock R5 Desk Read.tar	665600	667648	606700	57344	hold	frees under 64 KiB
+108	xz	r6/kit/inbox/x_kba_packetJ_intake/Dusk Knight - Round 7 Packet J - Cutter Intake.tar	768000	770048	710728	57344	hold	frees under 64 KiB
+109	xz	r5/tmp/app_before_viewpick_1240.js	66659	69632	14216	53248	hold	frees under 64 KiB
+110	xz	rr-src/app.js	68209	69632	14640	53248	hold	frees under 64 KiB
+111	xz	r5/tmp/app_before_words_fix_1318.js	68366	69632	14656	53248	hold	frees under 64 KiB
+112	xz	rr-pagea/app.js	69024	69632	14840	53248	hold	frees under 64 KiB
+113	xz	rr5-deploy/app.js	69209	69632	14940	53248	hold	frees under 64 KiB
+114	xz	r6/marks/inbox/x_hbb_m5c_exact/tools/hb_m1_work/mark_paint7.py	71252	73728	16588	53248	hold	a tool or page names it: r6/marks/inbox/x_hba_CHK5_job4_bd7/BD7_check.py; r6/marks/inbox/x_hba_m5c_check/code/
+115	xz	r6/kit/inbox/rev4/kitcut7.py	75117	77824	22784	53248	hold	frees under 64 KiB
+116	xz	r6/kit/inbox/x_kba_K17A_t1_bounded/Rouge lite Game - Round 7 Kit K17A Take 1 - Bounded Escape Desk Read.tar	204800	204800	147860	53248	hold	frees under 64 KiB
+117	xz	r6/kit/inbox/x_kba_K17C_t1_stock/Rouge lite Game - Round 7 Kit K17C Take 1 - Stock R5 Desk Read.tar	634880	634880	580256	53248	hold	frees under 64 KiB
+118	xz	r6/kit/inbox/x_kba_letter_crops/Rouge lite Game - Round 7 Kit - Standing Take Letter Crops.tar	727040	729088	674436	53248	hold	frees under 64 KiB
+119	xz	blender-test/stage/knight_b1/bt/knight.py	65726	69632	18320	49152	hold	frees under 64 KiB
+120	xz	r6/pp/in/repo_86ce8230/RULING-WIDTHS.md	70143	73728	22796	49152	hold	frees under 64 KiB
+121	xz	r6/pp/in/repo_588d83e6/RULING-WIDTHS.md	71706	73728	23308	49152	hold	frees under 64 KiB
+122	xz	r6/pp/in/repo_e5c9412/RULING-WIDTHS.md	71823	73728	23360	49152	hold	frees under 64 KiB
+123	xz	r6/state/disk/recovered_members/74a295e5bda241b2b78c40c5cbbc4dec/R7_Rev3_Frozen_Controls_Pilot.tar.gz/r7/kitcut7.py	72537	73728	22200	49152	hold	root's live state folder
+124	xz	r6/kit/inbox/x_kba_K30A_t2_endnote/Rouge lite Game - Round 7 Kit K30A Take 2 - Badge End Note.tar	204800	204800	152492	49152	hold	frees under 64 KiB
+125	xz	r6/pp/in/repo_074556fa/research/round7/compose/dk/README.md	65905	69632	23052	45056	hold	frees under 64 KiB
+126	xz	r4/tmp/r3repo_before.sha	68341	69632	22396	45056	hold	frees under 64 KiB
+127	xz	r4/tmp/r3repo_after.sha	68341	69632	22400	45056	hold	frees under 64 KiB
+128	xz	r6/pp/in/repo_074556fa/research/round7/compose/SCHEMA.md	68654	69632	22424	45056	hold	frees under 64 KiB
+129	xz	r6/kit/inbox/x_kba_K29_t1_bounded/Rouge lite Game - Round 7 Kit K29 Take 1 - Bounded Pointed Plate Desk Read.tar	471040	471040	422412	45056	hold	frees under 64 KiB
+130	xz	r6/marks/inbox/x_ldb_PB1_step1_first3/LDB-PB1_step1_first3.tar	6676480	6676480	6630332	45056	hold	frees under 64 KiB
+131	xz	r4/tmp/rr_after.sha	76330	77824	35016	40960	hold	frees under 64 KiB
+132	xz	r4/tmp/rr_before.sha	76330	77824	35008	40960	hold	frees under 64 KiB
+133	xz	r4/tmp/rr_now.sha	80984	81920	37136	40960	hold	frees under 64 KiB
+134	xz	r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_01.tar	4536320	4538368	4497216	40960	hold	frees under 64 KiB
+135	xz	r6/kit/inbox/x_kba_K30B_t2_alpha_path/Rouge lite Game - Round 7 Kit K30B Take 2 - Alpha Path Desk Read.tar	573440	573440	532588	36864	hold	frees under 64 KiB
+136	xz	r6/marks/inbox/x_hbb_MW2_shell_inputs/hbb_mw2_shell_inputs_02.tar	4444160	4444160	4412972	28672	hold	frees under 64 KiB
+137	xz	r6/inbox/hb_AT163_m1a_t2_not_selected.tar	614400	614400	593796	20480	hold	frees under 64 KiB
+138	xz	r6/kit/redraw/sent/attach_kba37/P2C131 model crops for controls.tar	143360	143360	123936	16384	hold	frees under 64 KiB
+139	xz	r6/marks/inbox/x_hbb_BD7_native/hbb_bd7_native_03.tar	1003520	1003520	988776	12288	hold	frees under 64 KiB
+140	xz	r6/outbox/blind/R6_Outline_Blind_Sheet_D0038.tar	860160	860160	849772	8192	hold	frees under 64 KiB
