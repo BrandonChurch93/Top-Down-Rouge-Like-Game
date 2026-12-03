@@ -30,6 +30,9 @@
 // the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
 // picture, see WELLS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
+// And on every row with a `file`, `hold`: `run` or `menus`, when the picture is held (see HOLDS below); the same
+// word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
+// the record gives one original ship as one file; the second row says whose it is (`copy_of`).
 //
 // It reads no clock and no random number: the same sources give the same bytes.
 import { execFileSync } from 'node:child_process';
@@ -84,6 +87,50 @@ export const AHEAD = [
 export const BUILT = ['knob.round'];
 export const BUILT_LIST = 'src/data/ui/kit_parts.json';
 export const LAYOUTS = 'src/ui/layouts';
+/**
+ * THE HOLD OF A PICTURE (the lead's ruling of Dec 3, 2026, 12:03 PM MT; the shape agreed by mail with the
+ * ledger's keeper, the sheets' painter and the screens' painter, 12:08 PM MT). Every picture of the kit has one
+ * of two words: `run`, it stays loaded while the page stands; `menus`, it is released while a land is loaded
+ * and loaded again when the menus stand, never held together with a land. The word is the FILE's: it stands on
+ * every row of the register that has that `file` and on the file's row of pack.json's `sheets` (the ledger
+ * reads it there). A track's well mask has its track's word.
+ * How a picture gets its word, worked out and not typed: `run` when a carried layout of a screen that can
+ * stand while a land is loaded names it, or it is built into a control (`built_into`); else `menus`.
+ * The screens that can stand while a land is loaded: every screen of the run half (HALVES.run, its `screens`),
+ * and the screens of the menus half listed in OVER_A_RUN, each with what lets it stand there: `by`, a cross
+ * reference of the run half's own list, or `app`, the app's road as the screens' agent stated it. The build
+ * fails on a cross reference of the data that no row of the list stands by, and on a name of the list the data
+ * does not hold. Where a row names `moments`, only those moments of the screen stand in a run.
+ * PICK (src/data/ui/screens_run.json l.13-19, `pause_settings`, "Settings opened from Pause"; the screens'
+ * agent, by mail of Dec 3, 2026, 12:07 PM MT, STATED from src/app/roads.ts l.108-115, SETTINGS_OPENS and
+ * NOT_IN_RUN): Settings, and from it Remap keys and Credits. Import and Delete take no press in a run.
+ * PICK (src/data/ui/screens_run.json l.21-28, `progress_cannot_be_saved`, "The banner 'Progress cannot be
+ * saved' over a run screen"; src/data/ui/screens_menus.json l.2120, the moment `cannot_save_banner`, "over
+ * Settings Display", and the moment `other_tab`, "over Settings"): those two moments of the save notices (the
+ * screens' painter's asking, 12:08 PM MT).
+ * PICK (src/data/ui/screens_run.json l.30-37, `mount_won`; the screens' agent, the same mail: "keep run ...
+ * the run's state stands under it", game-plan/GAME-PLAN-exact-rules.md l.172): Mount won.
+ * PICK (the screens' agent, the same mail, STATED from src/app/core.ts l.596-604: "Upgrades opened from
+ * Victory or Defeat ... and its two prompts buy_confirm and refund_confirm"): Upgrades, the refund prompt, and
+ * of the buy prompt the moments that stand over Upgrades (src/data/ui/screens_menus.json l.4556 and l.4620,
+ * `upgrade_rank` and `single_purchase`, "over Upgrades"; l.4643, `focus_trap`, names no opener and is taken
+ * with them, the safe side). Its other moments stand over the Store or the Loadout, which stand only after the
+ * run is left (the same mail).
+ * THE SAFE SIDE: a wrong `run` costs memory; a wrong `menus` is a picture released under a screen that stands.
+ */
+export const HOLDS = ['run', 'menus'];
+export const HALVES = { run: 'src/data/ui/screens_run.json', menus: 'src/data/ui/screens_menus.json' };
+const APP_ROAD = 'src/app/core.ts';
+export const OVER_A_RUN = [
+  { screen: 'settings', by: 'pause_settings' },
+  { screen: 'remap_keys', by: 'pause_settings' },
+  { screen: 'credits', by: 'pause_settings' },
+  { screen: 'save_notices', moments: ['cannot_save_banner', 'other_tab'], by: 'progress_cannot_be_saved' },
+  { screen: 'mount_won', by: 'mount_won' },
+  { screen: 'upgrades', app: APP_ROAD },
+  { screen: 'refund_confirm', app: APP_ROAD },
+  { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
+];
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
@@ -383,6 +430,72 @@ export function take(root = ROOT, rev = 'origin/main') {
 }
 
 /**
+ * The hold of every picture of the register's rows (see HOLDS): the file to its word, and the screens that
+ * name each file. A file no layout names and no control is built from is of the menus (the lead's ruling of
+ * Dec 3, 2026, 12:03 PM MT, on node.open).
+ * @returns {{ holds: Map<string, string>, askedBy: Map<string, string[]>, faults: string[] }}
+ */
+export function holdsOf(root, parts) {
+  const faults = [];
+  const run = readJson(join(root, HALVES.run));
+  const menus = readJson(join(root, HALVES.menus));
+  const runScreens = new Set(run.screens.map((s) => s.id));
+  const menuScreens = new Map(menus.screens.map((s) => [s.id, s]));
+  const crosses = (run.cross_references ?? []).map((x) => x.id);
+  for (const id of crosses) if (!OVER_A_RUN.some((o) => o.by === id)) faults.push(`${HALVES.run} holds the cross reference ${id}, which no row of OVER_A_RUN stands by: say which screens of the menus half it lets stand in a run`);
+  /** screen to its moments that can stand in a run; null, every moment. */
+  const over = new Map();
+  for (const { screen, moments, by } of OVER_A_RUN) {
+    if (by !== undefined && !crosses.includes(by)) faults.push(`OVER_A_RUN names the cross reference ${by}, which ${HALVES.run} does not hold`);
+    const s = menuScreens.get(screen);
+    if (!s) { faults.push(`OVER_A_RUN names the screen ${screen}, which ${HALVES.menus} does not hold`); continue; }
+    for (const m of moments ?? []) if (!(s.moments ?? []).some((x) => x.id === m)) faults.push(`OVER_A_RUN names the moment ${m} of ${screen}, which ${HALVES.menus} does not hold`);
+    over.set(screen, moments ?? null);
+  }
+  const askedBy = new Map();
+  const inRun = new Set();
+  const folders = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
+  for (const screen of folders) {
+    if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`the layouts' folder ${screen} is a screen of neither half of the data`); continue; }
+    const dir = join(root, LAYOUTS, screen);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const layout = readJson(join(dir, f));
+      // The moment of a layout: its file's name before its shape (the layout's own `shape`).
+      const stem = f.slice(0, -'.json'.length);
+      const at = typeof layout.shape === 'string' ? stem.lastIndexOf(`_${layout.shape}`) : -1;
+      const moment = at > 0 ? stem.slice(0, at) : stem;
+      const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
+      const walk = (e) => {
+        for (const [name, state] of [[e.part, e.state], [e.icon, undefined]]) {
+          if (typeof name !== 'string' || !parts[name]) continue;
+          const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
+          const row = to && parts[to] ? parts[to] : parts[name];
+          for (const file of [row.file, row.well_mask]) {
+            if (!file) continue;
+            const list = askedBy.get(file) ?? [];
+            if (!list.includes(screen)) list.push(screen);
+            askedBy.set(file, list);
+            if (stands) inRun.add(file);
+          }
+        }
+        for (const c of e.children ?? []) walk(c);
+      };
+      for (const e of layout.elements ?? []) walk(e);
+    }
+  }
+  const holds = new Map();
+  for (const row of Object.values(parts)) {
+    const built = (row.built_into ?? []).length > 0;
+    for (const file of [row.file, row.well_mask]) {
+      if (!file) continue;
+      if (built || inRun.has(file)) holds.set(file, HOLDS[0]);
+      else if (!holds.has(file)) holds.set(file, HOLDS[1]);
+    }
+  }
+  return { holds, askedBy, faults };
+}
+
+/**
  * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
  * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number }}
  */
@@ -398,6 +511,9 @@ export function build(root = ROOT) {
   const lacking = [];
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
+  /** The first name, by the alphabet, of the rows the record gives one original (rows made from a take have their own). */
+  const ownerOf = new Map();
+  for (const name of Object.keys(kit.rows).sort()) { const r = kit.rows[name]; if (typeof r.original === 'string' && !r.take && !ownerOf.has(r.original)) ownerOf.set(r.original, name); }
   /** The shipped masks: path to the track's name. */
   const wellFiles = new Map();
 
@@ -425,7 +541,11 @@ export function build(root = ROOT) {
   const picture = (name) => {
     const row = kit.rows[name];
     const from = `${SRC}/${row.original}`;
-    const out = `kit/${name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
+    // Two rows the record gives one and the same original are one picture: it ships once, under the first of
+    // their names, and the other row says `copy_of` (the lead's ruling of Dec 3, 2026, 12:03 PM MT; a picture
+    // shipped twice is held twice). Each row keeps its own kind and numbers.
+    const owner = ownerOf.get(row.original) ?? name;
+    const out = `kit/${owner}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
     if (!files.has(out)) {
       const path = join(root, from);
       if (!existsSync(path)) { faults.push(`${name}: its original ${from} is not there (run --take)`); return null; }
@@ -443,7 +563,7 @@ export function build(root = ROOT) {
         originals[`${SRC}/${row.take}`] = row.take_sha256;
       } else originals[from] = row.sha256;
     }
-    return { file: out, from: row.take ? `${SRC}/${row.take}` : from };
+    return { file: out, from: row.take ? `${SRC}/${row.take}` : from, ...(owner !== name ? { owner } : {}) };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -476,6 +596,7 @@ export function build(root = ROOT) {
     // word of Dec 3, 2026, 9:15 AM MT).
     if (typeof row.source === 'string' && !row.source.startsWith(KIT_FILES)) out.not_a_part = row.source;
     out.from = pic.from;
+    if (pic.owner) out.copy_of = pic.owner;
     return { row: out };
   };
 
@@ -553,6 +674,12 @@ export function build(root = ROOT) {
 
   const asked = (name) => asks.get(name)?.screens;
   for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; const into = asks.get(name)?.built_into; if (into) row.built_into = into; }
+  // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
+  for (const row of Object.values(parts)) if (typeof row.copy_of === 'string' && !parts[row.copy_of]) delete row.copy_of;
+  // The hold of every picture, on every row of it (see HOLDS).
+  const held = holdsOf(root, parts);
+  faults.push(...held.faults);
+  for (const row of Object.values(parts)) if (row.file) row.hold = held.holds.get(row.file);
   const register = {
     version: VERSION,
     note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen, the chest opening, Victory and Defeat: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
@@ -579,7 +706,7 @@ export function build(root = ROOT) {
   const texts = {};
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
-    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes) });
+    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes), ...(held.holds.has(path) ? { hold: held.holds.get(path) } : {}) });
     if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
     const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path);
     if (font) {

@@ -3,6 +3,91 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+
+## KIT 7: the hold of every picture, one file for two rows of one original (12:12 PM MT, Dec 3, 2026)
+
+The lead's rulings of 12:03 PM MT on the proposal below: (1) two holds, yes, in the kit rev after WORLD 9; (2) the ledger's count stays the judge; (3) one file for each byte-same pair, with a test that both names still resolve; (4) node.open kept, hold menus. "Agree the field's name and values ... by mail before you cut."
+
+AGREED BY MAIL BEFORE THE CUT (each STATED by its sender):
+- The ledger's keeper (sandbox_prober, 12:08 PM MT): yes; the ledger reads `hold` from `sheets[]` of public/assets/ui/pack.json and nowhere else; any other word is a fault; a picture with no `hold` counts as base; peak = base (run and unmarked) + the heaviest of (menus, each land).
+- The sheets' painter (12:08 PM MT): yes to all four; `sheets[].hold` troubles nothing of its.
+- The screens' painter (screens_helper_3, 12:08 PM MT): yes; an unknown field on a row passes today; it will refuse a `hold` that is neither word and read a row with no `hold` as run; a `copy_of` row must carry its own `file`, `size`, `kind` and what its kind is laid by; the save banner over a run screen must be run.
+- The screens' agent (screens_app_builder, 12:07 PM MT, "STATED from the code and the plan, not run"): Mount won stays run (the run's state stands under it when built); also standing while a land is loaded: Upgrades from Victory or Defeat with its two prompts, and from Pause Settings, then Remap keys and Credits; Import and Delete take no press in a run. Loadout, Land view, Main, the Store, the Stable, the Outfitter and the Codex stand only after the run is left.
+
+WHAT THE REV HOLDS:
+- `hold`, `run` or `menus`, on every row of the register with a `file` and on every picture's row of the pack's `sheets`. Worked out by `holdsOf` (pipeline/art/ui_kit.mjs) from the carried layouts and the data's two screen lists. The menus screens that can stand in a run are one list, `OVER_A_RUN`, each row a PICK with its line: Settings, Remap keys, Credits, Mount won, Upgrades, the refund prompt, the buy prompt's three moments over Upgrades, and the save notices' two moments over Settings. The build fails if the data gains a cross reference the list does not stand by.
+- One file for two rows of one original: `plate.stat` and `box.block` ship as `kit/box.block.webp`; `icon.skull.large` and `icon.boss_skull` as `kit/icon.boss_skull.png`. The second row says `copy_of` and keeps its own kind and numbers.
+- `assets-src/ui-kit/held_measure.mjs` now reads the hold from the pack and works none out.
+
+MEASURED on the working tree before the commit:
+- `node pipeline/art/ui_kit.mjs` and `--check`: 182 parts on 171 pictures, 6 by code, 1 lacking, 175 files, 22,520,070 bytes, whole (rev 4: 173 pictures, 177 files, 23,043,253 bytes).
+- `node assets-src/ui-kit/held_measure.mjs`: the kit 171 pictures, 114.2 MB loaded (rev 4: 116.2). Hold run: 117 pictures, 87.1 MB. Hold menus: 54 pictures, 27.1 MB. The ledger's measure of this tree as it counts today: base 128.5 MB, LA1 71.2 MB, peak 199.8 MB of 300. By the two holds: in a run 172.6 MB, in the menus 128.5 MB, so the peak 172.6 MB.
+- THE PROPOSAL SAID 158.9 MB; the cut gives 172.6 MB. The difference is the screens' agent's fact, not known to me at the proposal: Upgrades with its two prompts, Credits and Mount won stand over a run; with the two save notices' moments their pictures are 15.7 MB more than Settings and Remap keys alone (MEASURED on this tree: 71.4 MB by the proposal's rule, 87.1 MB by the cut's; the proposal's own 158.9 MB was on rev 4's tree, 2 MB heavier by the two pairs).
+- Kit quick list (tests/world/kit, tests/engine-math.test.ts, tests/no-clock.test.ts): 8 files, 70 passed. tsc 0. `npm run marks`: PASS, 342 pictures, 0 with no row. `wells/make.py --check`: whole.
+- `tests/world/kit/ui_kit.hold.test.ts`, 10 tests. Each of these changes to the script, put in and taken out again, turned it red: no picture given `run` (4 failed); a file for every row again (2 failed); the row of Mount won dropped from the list (3 failed); no `copy_of` on the second row (1 failed); the menus screens of a run forgotten (2 failed).
+- SEEN: stills of Pause (pause_stats) in the four windows after the cut are the same px as the stills kept from before it (the stat plates are `plate.stat`, now read from `kit/box.block.webp`). The stills of Defeat (defeat_standard: `box.block`, `plate.stat`, `icon.skull.large`) differ from the kept ones only in the box of the word GOLD on its plate, which main centred since the kept still was taken (8:24 AM MT); the skull, the stat plates and the block are the same px.
+
+NOT DONE: nothing releases a picture yet (the painter is the screens' agent's, the ledger the keeper's); no browser measure of the peak by hold (the keeper's check, once the loader releases). UNKNOWN: the decode time of the menus' 27.1 MB when the menus stand again.
+
+The pictures of hold menus, heaviest first (MEASURED, the file's header times four bytes):
+
+| picture | bytes loaded | asked by |
+|---|---|---|
+| kit/plaque.land.png | 5,249,148 | world_map |
+| kit/panel.gold.png | 4,418,652 | abandon_confirm main_menu resume_panel save_notices |
+| kit/plinth.webp | 2,835,072 | abandon_confirm buy_confirm loadout outfitter store |
+| kit/button.danger.c.t1.webp | 1,906,800 | delete_save |
+| kit/well.art.chosen.png | 1,218,240 | abandon_confirm buy_confirm codex_armoury codex_bestiary loadout outfitter stable |
+| kit/well.art.locked.png | 1,218,240 | abandon_confirm buy_confirm codex_achievements codex_armoury codex_bestiary loadout outfitter stable |
+| kit/button.second2.png | 1,102,896 | abandon_confirm main_menu resume_panel |
+| kit/button.dock.png | 1,067,520 | abandon_confirm main_menu resume_panel save_notices |
+| kit/field.text.png | 596,904 | import_save |
+| kit/button.danger.png | 551,616 | delete_save |
+| kit/node.cleared.webp | 497,024 | land_view |
+| kit/node.locked.webp | 495,616 | land_view |
+| kit/node.open.webp | 492,800 | no carried layout |
+| kit/scroll.track.webp | 443,312 | world_map |
+| kit/scroll.track.well.png | 443,312 | world_map |
+| kit/chip.selected.png | 408,720 | codex_armoury codex_bestiary |
+| kit/chip.unselected.png | 406,848 | codex_armoury codex_bestiary |
+| kit/icon.achievement.all_six_ablaze.png | 207,936 | codex_achievements |
+| kit/icon.achievement.bound_in_union.png | 207,936 | codex_achievements |
+| kit/icon.achievement.dawnbringer.png | 207,936 | codex_achievements |
+| kit/icon.achievement.forge_master.png | 207,936 | codex_achievements |
+| kit/icon.achievement.keeper_of_the_bestiary.png | 207,936 | codex_achievements |
+| kit/icon.achievement.rider_of_every_beast.png | 207,936 | codex_achievements |
+| kit/icon.achievement.slayer_of_hosts.png | 207,936 | codex_achievements |
+| kit/icon.achievement.unbroken_oath.png | 207,936 | codex_achievements |
+| kit/icon.achievement.unscathed.png | 207,936 | codex_achievements |
+| kit/badge.iron.png | 167,904 | abandon_confirm buy_confirm loadout outfitter stable |
+| kit/icon.padlock.png | 167,040 | abandon_confirm buy_confirm codex_achievements codex_armoury codex_bestiary land_view loadout outfitter stable store world_map |
+| kit/icon.element.blight.png | 138,384 | stable |
+| kit/icon.element.fire.png | 138,384 | stable |
+| kit/icon.element.frost.png | 138,384 | stable |
+| kit/icon.element.holy.png | 138,384 | stable |
+| kit/icon.element.steel.png | 138,384 | stable |
+| kit/icon.element.storm.png | 138,384 | stable |
+| kit/node.current.png | 128,832 | land_view |
+| kit/tag.new.png | 83,520 | abandon_confirm main_menu resume_panel store |
+| kit/icon.laurel_padlock.png | 64,680 | codex_achievements |
+| kit/bar.groove.track.png | 61,800 | codex_achievements |
+| kit/bar.groove.track.well.png | 61,800 | codex_achievements |
+| kit/icon.horse.gold.png | 57,564 | abandon_confirm main_menu resume_panel save_notices |
+| kit/medallion.element.png | 56,640 | stable |
+| kit/icon.book.png | 49,632 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.turn_left.png | 27,360 | abandon_confirm buy_confirm loadout outfitter stable store |
+| kit/base.knight.png | 22,140 | land_view |
+| kit/icon.land_badge.flame.png | 20,448 | land_view |
+| kit/icon.land_badge.tower.png | 20,160 | land_view |
+| kit/icon.tick.png | 19,272 | abandon_confirm buy_confirm codex_achievements land_view loadout outfitter stable |
+| kit/scroll.thumb.png | 18,288 | world_map |
+| kit/pips.dot.empty.png | 15,372 | stable |
+| kit/pips.dot.filled.png | 15,372 | stable |
+| kit/icon.crossed_swords.png | 7,560 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.castle.png | 7,020 | abandon_confirm main_menu resume_panel save_notices |
+| kit/icon.crown.png | 3,312 | land_view |
+| kit/path.dash.travelled.png | 1,188 | land_view |
+
 ## The kit's picture memory: which pictures are held only while their screens stand (a proposal, 11:48 AM MT, Dec 3, 2026)
 
 The lead's asking of 11:45 AM MT: "which of the kit's pictures are held only while their screen stands, and the picture ledger's peak then". Owed with the sheets' painter as one proposal before WORLD 9 is handed. Nothing of the game is changed by this section; the handed rev stays 013fa433.
