@@ -1,0 +1,832 @@
+// Standing Stone, the signature of the Briar Boggart, the Breaker of Gloaming Glade (land 7):
+// game-plan/boss-cards/LA7-gloaming-glade.md l.52 to l.58 and the rows of its attacks, l.47 to l.50. The stone
+// the Smash plants, where and how long it stands, the second Charge that plants it at its lane's end, and the
+// Twin Charge its stone clips with no stun; the strip behind the stone that the Quake's band is left unfilled
+// in, when it is shown and when not, and the tantrum a knight in the strip earns. Every expected number is
+// read from the settings, the kit's cards or off the kit's own marks.
+import { describe, expect, it } from 'vitest';
+import { kitCardNumber, levels } from '../../../src/data/index';
+import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
+import { breakerSigns } from '../../../src/sim/boss/roles';
+import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
+import type { Barrier, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, held, hit, own, planNumber, radians, rideTo, tick, until, untilPhase, untold } from './helpers';
+import type { BossFixture } from './helpers';
+
+const SIGN = standingStone();
+const LAND = SIGN.land;
+
+/** The Briar Boggart in its ring, plain or stronger: the first such fight of the land. */
+function boggart(strong = false, land = LAND): BossFixture {
+  for (const lv of levels.find((l) => l.number === land)!.levels) {
+    const fight = lv.fights.findIndex((x) => x.role === 'Breaker' && (x.strongerForm === true) === strong);
+    if (fight < 0) continue;
+    const level: LevelId = `LA${land}.${lv.level}`;
+    const f = bossFixture({ level });
+    enter(f, fight);
+    expect(own(f).kind).toBe('breaker');
+    return f;
+  }
+  throw new Error(`land ${land} has no ${strong ? 'stronger' : 'plain'} Breaker`);
+}
+
+function s(f: BossFixture) {
+  return standingStoneOwn(f.state.boss!);
+}
+
+function barriers(f: BossFixture): Barrier[] {
+  return f.state.field.barriers ?? [];
+}
+
+/** Half the stone's width on the floor. */
+function half(f: BossFixture): number {
+  return f.data.number('boggart.stone_across_L') / 2;
+}
+
+/** From the Boggart's middle to the middle of the Smash's ring (card B2). */
+function reach(f: BossFixture): number {
+  return f.data.number('enemy_boss_hurt_radius_L') + planNumber('breaker.smash.offset_L');
+}
+
+function put(f: BossFixture, at: Vec): void {
+  const b = bossBody(f);
+  b.pos = { ...at };
+  b.prev = { ...at };
+}
+
+/**
+ * The tick the rest before an attack ends, with the Boggart and the rider where the test puts them: the
+ * attack locks on it, aimed from the one at the other.
+ */
+function lock(f: BossFixture, after: string, attack: string, boggartAt: Vec, riderAt: Vec): void {
+  until(f, () => own(f).phase === 'rest' && own(f).attack === after && own(f).until - f.state.clock.tick <= 1, `the last tick of the rest before the ${attack}`);
+  put(f, boggartAt);
+  rideTo(f, riderAt);
+  tick(f);
+  expect(own(f).phase).toBe('tell');
+  expect(own(f).attack).toBe(attack);
+}
+
+/**
+ * The Smash locked with the Boggart on the middle of the fight's ring and the rider on the middle of its
+ * Landing ring, at a bearing from the Boggart. Gives the Landing ring.
+ */
+function smashLocked(f: BossFixture, bearing = 0): { x: number; y: number; r: number } {
+  const ring = f.state.boss!.ring!;
+  lock(f, 'charge', 'smash', { x: ring.x, y: ring.y }, { x: ring.x + Math.cos(bearing) * reach(f), y: ring.y + Math.sin(bearing) * reach(f) });
+  const mark = hazard(f).shape;
+  if (mark.kind !== 'circle') throw new Error('the Smash has no ring');
+  return { x: mark.x, y: mark.y, r: mark.r };
+}
+
+/** The one stone on the floor. */
+function stone(f: BossFixture): Barrier {
+  expect(barriers(f)).toHaveLength(1);
+  const b = barriers(f)[0]!;
+  expect(b.id).toBe(s(f).solid);
+  return b;
+}
+
+describe('Standing Stone: wired (LA7-gloaming-glade.md l.52)', () => {
+  it('the Breaker of land 7 carries it, and its fight begins with no stone on the floor', () => {
+    const sign = breakerSigns().find((x) => x.land === LAND);
+    expect(sign?.name).toBe('Standing Stone');
+    expect(sign?.key).toBe(STANDING_STONE_KEY);
+    const f = boggart();
+    expect(s(f).solid).toBe(-1);
+    expect(barriers(f)).toHaveLength(0);
+  });
+
+  it('the Breaker of another land plants no stone', () => {
+    const f = boggart(false, LAND - 1);
+    expect(f.state.boss!.own[STANDING_STONE_KEY]).toBeUndefined();
+  });
+});
+
+describe('Standing Stone: the stone the Smash plants (l.48, l.53)', () => {
+  it('as the ring\'s damage starts the stone stands on the middle of the Landing ring, round, boggart.stone_across_L across, a solid of the boss\'s that hurts nobody', () => {
+    const f = boggart();
+    const landing = smashLocked(f);
+    // Through the whole tell no stone stands.
+    until(f, () => {
+      if (own(f).phase === 'tell') expect(barriers(f)).toHaveLength(0);
+      return own(f).phase === 'strike';
+    }, 'the Smash\'s strike');
+    // The first tick of the strike: the ring hurts and the stone stands.
+    expect(own(f).from).toBe(f.state.clock.tick);
+    expect(hazard(f).phase).toBe('live');
+    const b = stone(f);
+    expect(b.shape).toEqual({ kind: 'circle', x: landing.x, y: landing.y, r: half(f) });
+    expect(b.owner).toBe('boss');
+    expect(b.ownerId).toBe(bossBody(f).id);
+    expect(b.class).toBe('barrier');
+    expect(b.stopsShots).toBeUndefined();
+    // "it never hurts the rider" (l.56): the stone is no hazard; the Smash's ring is the one mark there is.
+    expect(f.state.hazards.filter((h) => h.phase !== 'spent')).toHaveLength(1);
+    // It stands clear of the Boggart that drove it in.
+    expect(solidGap(b.shape, bossBody(f).pos.x, bossBody(f).pos.y, bossBody(f).radius)).toBeGreaterThanOrEqual(0);
+  });
+
+  it('it never falls or moves: it stands where it landed through the Smash\'s recovery, the rest, the Quake and the opening, and the Boggart hauls it out as the opening ends', () => {
+    const f = boggart();
+    const landing = smashLocked(f);
+    untilPhase(f, 'strike', 'smash');
+    const id = stone(f).id;
+    const seen = new Set<string>();
+    until(f, () => {
+      if (own(f).loop === 0) {
+        const b = stone(f);
+        expect(b.id).toBe(id);
+        expect(b.shape).toEqual({ kind: 'circle', x: landing.x, y: landing.y, r: half(f) });
+        seen.add(`${own(f).phase}/${own(f).attack}`);
+      }
+      return own(f).loop === 1;
+    }, 'the next loop');
+    expect([...seen]).toEqual(['strike/smash', 'recovery/smash', 'rest/smash', 'tell/quake', 'strike/quake', 'recovery/quake', 'opening/quake']);
+    // The new loop begins with the stone in its hand.
+    expect(barriers(f)).toHaveLength(0);
+    expect(s(f).solid).toBe(-1);
+    // And the next Smash plants it anew.
+    untilPhase(f, 'strike', 'smash');
+    expect(barriers(f)).toHaveLength(1);
+  });
+
+  it('the Charge and the Quake Stomp plant none', () => {
+    const f = boggart();
+    until(f, () => {
+      if (own(f).attack === 'charge') expect(barriers(f)).toHaveLength(0);
+      return own(f).phase === 'tell' && own(f).attack === 'smash';
+    }, 'the Smash\'s tell');
+    // No Smash in the loop's second place (the test takes it off the floor): the Quake plants nothing.
+    untilPhase(f, 'strike', 'smash');
+    f.state.field.barriers = [];
+    s(f).solid = -1;
+    untilPhase(f, 'recovery', 'quake');
+    expect(barriers(f)).toHaveLength(0);
+  });
+
+  it('a Smash that lands across the ring of light: the stone stands as near as it can whole inside it', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    // The Boggart near the east of the wall, the rider east of it: the Landing ring's middle is nearer the
+    // wall than half the stone.
+    const b = bossBody(f);
+    const at = { x: ring.x + ring.r - b.radius - reach(f) + half(f) / 2, y: ring.y };
+    lock(f, 'charge', 'smash', at, { x: at.x + b.radius + f.data.number('rider_body_radius_L'), y: ring.y });
+    const mark = hazard(f).shape;
+    if (mark.kind !== 'circle') throw new Error('the Smash has no ring');
+    expect(Math.hypot(mark.x - ring.x, mark.y - ring.y) + half(f)).toBeGreaterThan(ring.r);
+    untilPhase(f, 'strike', 'smash');
+    const st = stone(f).shape;
+    expect(Math.hypot(st.x - ring.x, st.y - ring.y) + half(f)).toBeCloseTo(ring.r, NEAR);
+    expect(st.y).toBeCloseTo(ring.y, NEAR);
+  });
+
+  it('a knight who stands where it is driven in passes it until he is clear of it', () => {
+    const f = boggart();
+    const landing = smashLocked(f);
+    until(f, () => own(f).phase === 'tell' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the Smash\'s tell');
+    rideTo(f, { x: landing.x, y: landing.y });
+    tick(f);
+    expect(stone(f).passing).toEqual([RIDER_PASSING]);
+    rideTo(f, { x: landing.x, y: landing.y + half(f) + f.data.number('rider_body_radius_L') + NEAR });
+    tick(f);
+    expect(stone(f).passing ?? []).toEqual([]);
+  });
+
+  it('it leaves the field with the Boggart when it dies', () => {
+    const f = boggart();
+    smashLocked(f);
+    untilPhase(f, 'recovery', 'smash');
+    expect(barriers(f)).toHaveLength(1);
+    expect(hit(f, bossBody(f).hp * 2).killed).toBe(true);
+    expect(barriers(f)).toHaveLength(0);
+    expect(s(f).solid).toBe(-1);
+  });
+});
+
+describe('Standing Stone: the second Charge that runs in the Smash\'s place (l.48)', () => {
+  /** The second Charge locked from the west of the ring at a rider east of the Boggart, beyond the Smash's reach. */
+  function secondCharge(f: BossFixture, away: number): { x1: number; y1: number } {
+    const ring = f.state.boss!.ring!;
+    expect(away).toBeGreaterThan(f.data.number('breaker.smash.range_L'));
+    const west = ring.x - ring.r + bossBody(f).radius;
+    lock(f, 'charge', 'charge', { x: west, y: ring.y }, { x: west + away, y: ring.y });
+    expect(own(f).step).toBe(1);
+    const mark = hazard(f).shape;
+    if (mark.kind !== 'capsule') throw new Error('the Charge has no lane');
+    return { x1: mark.x1, y1: mark.y1 };
+  }
+
+  it('a run that ends short of the wall: the stone is driven in at the lane\'s end as the run ends, and the Boggart that stands against it walks clear of it', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    const end = secondCharge(f, f.data.number('breaker.smash.range_L') + NEAR);
+    expect(own(f).toWall).toBe(false);
+    // The lane's end is whole inside the ring by more than half the stone.
+    expect(Math.hypot(end.x1 - ring.x, end.y1 - ring.y) + half(f)).toBeLessThan(ring.r);
+    until(f, () => {
+      if (own(f).phase === 'tell' || own(f).phase === 'strike') expect(barriers(f)).toHaveLength(0);
+      return own(f).phase === 'recovery';
+    }, 'the Charge\'s recovery');
+    const b = stone(f);
+    expect(b.shape.kind).toBe('circle');
+    expect(b.shape.x).toBeCloseTo(end.x1, NEAR);
+    expect(b.shape.y).toBeCloseTo(end.y1, NEAR);
+    expect(b.shape.r).toBe(half(f));
+    // The Boggart's front is at the lane's end: its body is in the stone, and it passes its own stone.
+    const body = bossBody(f);
+    expect(solidGap(b.shape, body.pos.x, body.pos.y, body.radius)).toBeLessThan(0);
+    expect(b.passing).toContain(body.id);
+    // The rider behind it: in its rest the Boggart walks at him, out of the stone, and then the stone stops it.
+    rideTo(f, { x: ring.x - ring.r / 2, y: ring.y });
+    untilPhase(f, 'rest', 'charge');
+    const from = body.pos.x;
+    // It walks out, a step of its walk a tick: the stone it passes does not throw it out.
+    const stride = Math.hypot(body.vel.x, body.vel.y) / f.data.stepHz;
+    expect(stride).toBeGreaterThan(0);
+    expect(stride).toBeLessThan(-solidGap(b.shape, body.pos.x, body.pos.y, body.radius));
+    let last = body.pos.x;
+    until(f, () => {
+      expect(Math.abs(body.pos.x - last)).toBeLessThanOrEqual(stride + NEAR * NEAR);
+      last = body.pos.x;
+      return solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius) >= 0 || own(f).phase !== 'rest';
+    }, 'clear of the stone');
+    expect(body.pos.x).toBeLessThan(from);
+    expect(solidGap(stone(f).shape, body.pos.x, body.pos.y, body.radius)).toBeGreaterThanOrEqual(0);
+    tick(f);
+    expect(stone(f).passing ?? []).toEqual([]);
+  });
+
+  it('a run that ends in the ring wall takes the Wall Stun and plants no stone: none stands in that loop', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    lock(f, 'charge', 'charge', { x: ring.x, y: ring.y }, { x: ring.x + ring.r - f.data.number('rider_body_radius_L'), y: ring.y });
+    expect(own(f).step).toBe(1);
+    expect(own(f).toWall).toBe(true);
+    untilPhase(f, 'wallStun');
+    expect(barriers(f)).toHaveLength(0);
+    until(f, () => {
+      expect(barriers(f)).toHaveLength(0);
+      return own(f).loop === 1;
+    }, 'the next loop');
+  });
+});
+
+describe('Standing Stone: the Twin Charge of the stronger form (l.50)', () => {
+  /**
+   * The stronger Boggart with its stone planted east of the ring's middle, at the last tick of the rest
+   * before the Twin Charge; then the Boggart west of the stone and the rider east of it, on one line.
+   */
+  function twinAtStone(f: BossFixture, withStone: boolean): void {
+    const ring = f.state.boss!.ring!;
+    smashLocked(f);
+    untilPhase(f, 'strike', 'smash');
+    const st = stone(f).shape;
+    if (!withStone) {
+      f.state.field.barriers = [];
+      s(f).solid = -1;
+    }
+    lock(f, 'quake', 'twin', { x: ring.x - ring.r / 2, y: st.y }, { x: st.x + half(f) + f.data.number('boss_safe_gap_L'), y: st.y });
+  }
+
+  it('a lane clipped by its own planted stone stops there with no stun; with no stone the same lane runs on', () => {
+    const clear = boggart(true);
+    twinAtStone(clear, false);
+    const open = { lane: own(clear).lane, toWall: own(clear).toWall };
+
+    const f = boggart(true);
+    twinAtStone(f, true);
+    const st = stone(f).shape;
+    const body = bossBody(f);
+    // The lane is told up to where the Boggart's body meets the stone.
+    expect(own(f).lane).toBeLessThan(open.lane);
+    expect(own(f).lane).toBeCloseTo(st.x - half(f) - body.radius - body.pos.x, NEAR);
+    expect(own(f).toWall).toBe(false);
+    until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike' || own(f).run === 1, 'the end of the first run');
+    // No Wall Stun: the first run ended and the Twin goes on.
+    expect(own(f).phase).not.toBe('wallStun');
+    expect(f.state.boss!.open).toBe(false);
+    expect(solidGap(st, body.pos.x, body.pos.y, body.radius)).toBeCloseTo(0, NEAR);
+    expect(stone(f).shape).toEqual(st);
+  });
+
+  it('the second lane is drawn from that stop, at the rider of that moment', () => {
+    const f = boggart(true);
+    twinAtStone(f, true);
+    const st = stone(f).shape;
+    const body = bossBody(f);
+    until(f, () => own(f).phase === 'strike' && own(f).until - f.state.clock.tick <= 1, 'the last tick of the first run');
+    // He rides to the Boggart's side, clear of the stone.
+    rideTo(f, { x: st.x - half(f) - body.radius, y: st.y + f.state.boss!.ring!.r / 2 });
+    tick(f);
+    expect(own(f).run).toBe(1);
+    expect(own(f).phase).toBe('tell');
+    const stop = { ...body.pos };
+    expect(solidGap(st, stop.x, stop.y, body.radius)).toBeCloseTo(0, NEAR);
+    const mark = hazard(f).shape;
+    if (mark.kind !== 'capsule') throw new Error('the second run has no lane');
+    // From the Boggart's front where it stopped, along its aim at him.
+    const aim = Math.atan2(f.state.rider.pos.y - stop.y, f.state.rider.pos.x - stop.x);
+    expect(mark.x0).toBeCloseTo(stop.x + Math.cos(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);
+    expect(mark.y0).toBeCloseTo(stop.y + Math.sin(aim) * f.data.number('enemy_boss_hurt_radius_L'), NEAR);
+  });
+});
+
+// ---------------------------------------------------------------------------------------------------
+// The strip behind the stone and the tantrum (l.53 to l.58)
+
+/** The Quake's band on its card (ENEMIES-bosses.md, card B3). */
+const BAND = { fromL: kitCardNumber('B3', 'Strike', 'from_L'), toL: kitCardNumber('B3', 'Strike', 'to_L'), thickL: kitCardNumber('B3', 'Strike', 'thick_L') };
+
+/** The grain of the grids the tests below look at the floor by: limits of the test, no numbers of the game. */
+const GRAIN_L = BAND.thickL / 8;
+const GRAIN_TURNS = 360;
+
+function halfL(f: BossFixture): number {
+  return f.data.number('boggart.lee_width_L') / 2;
+}
+
+/** The Smash on the ring's middle plants the stone east of it; gives the stone on the floor. */
+function planted(f: BossFixture): { x: number; y: number; r: number } {
+  smashLocked(f);
+  untilPhase(f, 'strike', 'smash');
+  const st = stone(f).shape;
+  if (st.kind !== 'circle') throw new Error('the stone is not round');
+  return { x: st.x, y: st.y, r: st.r };
+}
+
+/** The Quake locked with the Boggart and the rider where the test puts them. */
+function quake(f: BossFixture, boggartAt: Vec, riderAt: Vec): void {
+  lock(f, 'smash', 'quake', boggartAt, riderAt);
+}
+
+/** A place behind the stone on the line from the Boggart through it, so far beyond the stone's far side. */
+function behind(st: { x: number; y: number; r: number }, from: Vec, beyond: number): Vec {
+  const away = Math.hypot(st.x - from.x, st.y - from.y);
+  return { x: st.x + ((st.x - from.x) / away) * (st.r + beyond), y: st.y + ((st.y - from.y) / away) * (st.r + beyond) };
+}
+
+/**
+ * The Quake locked with the Boggart on the ring's middle, where it struck the Smash, and the rider behind
+ * the stone, in the middle of the strip: the strip is shown. Gives the stone.
+ */
+function sheltered(f: BossFixture): { x: number; y: number; r: number } {
+  const ring = f.state.boss!.ring!;
+  const st = planted(f);
+  quake(f, { x: ring.x, y: ring.y }, behind(st, ring, halfL(f)));
+  expect(s(f).lee).not.toBeNull();
+  return st;
+}
+
+/** The boss's marks in a phase. */
+function marks(f: BossFixture, phase: Hazard['phase']): Hazard[] {
+  return f.state.hazards.filter((h) => h.owner === 'boss' && h.phase === phase);
+}
+
+/** A place by the strip's own measures: so far along its middle line from the Boggart, so far across it. */
+function inStrip(f: BossFixture, along: number, across: number): Vec {
+  const lee = s(f).lee!;
+  return { x: lee.x + Math.cos(lee.dir) * along - Math.sin(lee.dir) * across, y: lee.y + Math.sin(lee.dir) * along + Math.cos(lee.dir) * across };
+}
+
+/** Where a place stands by the strip's measures. */
+function byStrip(lee: { x: number; y: number; dir: number }, p: Vec): { along: number; across: number } {
+  const dx = p.x - lee.x;
+  const dy = p.y - lee.y;
+  return { along: dx * Math.cos(lee.dir) + dy * Math.sin(lee.dir), across: dy * Math.cos(lee.dir) - dx * Math.sin(lee.dir) };
+}
+
+/** True where a place lies in the kit's gap, by an angle's slack inside its edges or outside them. */
+function inGap(f: BossFixture, p: Vec, slack: number): boolean {
+  const b = bossBody(f).pos;
+  const off = Math.atan2(Math.sin(Math.atan2(p.y - b.y, p.x - b.x) - own(f).gapMid), Math.cos(Math.atan2(p.y - b.y, p.x - b.x) - own(f).gapMid));
+  return Math.abs(off) <= radians(f.data.number('breaker.quake.gap_deg')) / 2 + slack;
+}
+
+/** The floor the band crosses, as a grid round the Boggart. */
+function floor(f: BossFixture): Vec[] {
+  const out: Vec[] = [];
+  for (let r = BAND.fromL + NEAR; r < BAND.toL; r += GRAIN_L) {
+    for (let i = 0; i < GRAIN_TURNS; i++) out.push(at(bossBody(f).pos, (i / GRAIN_TURNS) * Math.PI * 2, r));
+  }
+  return out;
+}
+
+/** The kit's band, whole, as a tell shows it: the one mark of a Quake with no strip. */
+function wholeBand(f: BossFixture): void {
+  expect(s(f).lee).toBeNull();
+  expect(own(f).lee).toBeNull();
+  expect(own(f).pieces).toEqual([]);
+  const tells = marks(f, 'tell');
+  expect(tells).toHaveLength(1);
+  const shape = tells[0]!.shape;
+  if (shape.kind !== 'sector') throw new Error('the Quake has no band');
+  expect(shape.rInner).toBe(BAND.fromL);
+  expect(shape.rOuter).toBe(BAND.toL);
+  expect(shape.halfAngle).toBeCloseTo(Math.PI - radians(f.data.number('breaker.quake.gap_deg')) / 2, 9);
+  until(f, () => {
+    if (own(f).phase === 'strike') expect(marks(f, 'live')).toHaveLength(1);
+    return own(f).phase === 'recovery';
+  }, 'the Quake\'s recovery');
+  expect(s(f).tantrum).toBe(false);
+}
+
+describe('Standing Stone: the strip behind the stone (l.53, l.56)', () => {
+  it('is shown from the first tick of the Quake\'s tell: on the line from the Boggart through the stone, boggart.lee_width_L wide, from the stone\'s far side to the ring wall', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    const st = sheltered(f);
+    // The first tick of the tell.
+    expect(own(f).phase).toBe('tell');
+    expect(hazard(f).liveAt - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('breaker.quake.tell_s') + f.data.number('boss_first_loop_extra_tell_s')));
+    const lee = s(f).lee!;
+    expect({ x: lee.x, y: lee.y }).toEqual({ x: ring.x, y: ring.y });
+    expect(lee.dir).toBeCloseTo(Math.atan2(st.y - ring.y, st.x - ring.x), 9);
+    expect(lee.halfL).toBe(f.data.number('boggart.lee_width_L') / 2);
+    expect(lee.fromL).toBeCloseTo(Math.hypot(st.x - ring.x, st.y - ring.y) + st.r, 9);
+    expect(lee.toL).toBeCloseTo(ring.r, 9);
+    // "0.3 L wider than the stone on each side" (l.53).
+    expect(lee.halfL - st.r).toBeCloseTo((f.data.number('boggart.lee_width_L') - f.data.number('boggart.stone_across_L')) / 2, 9);
+    // "never narrower than boss_safe_gap_L" (l.53).
+    expect(lee.halfL * 2).toBeGreaterThanOrEqual(f.data.number('boss_safe_gap_L'));
+    // The frame holds the same strip.
+    expect(own(f).lee).toEqual({ dir: lee.dir, halfL: lee.halfL, fromL: lee.fromL });
+    // The tell's mark is laid in pieces, one cast: every piece a tell of the Quake's own class, damage and ticks.
+    const tells = marks(f, 'tell');
+    expect(tells.length).toBeGreaterThan(1);
+    expect(tells[0]!.id).toBe(own(f).hazard);
+    expect(tells.slice(1).map((h) => h.id)).toEqual(own(f).pieces);
+    for (const h of tells) {
+      expect(h.group).toBe(own(f).hazard);
+      expect({ attack: h.attack, class: h.class, raw: h.raw, liveAt: h.liveAt, endAt: h.endAt, once: h.once, ownerId: h.ownerId })
+        .toEqual({ attack: hazard(f).attack, class: hazard(f).class, raw: hazard(f).raw, liveAt: hazard(f).liveAt, endAt: hazard(f).endAt, once: false, ownerId: bossBody(f).id });
+    }
+    let clearInStrip = 0;
+    for (const p of floor(f)) {
+      const { along, across } = byStrip(lee, p);
+      // The strip as the pieces can leave it: its near end is the arc round the Boggart through the stone's
+      // far side, which lies nearer than the straight end beside the stone.
+      const strip = along > 0 && Math.hypot(along, across) >= lee.fromL && Math.abs(across) <= lee.halfL;
+      // "The kit's own gap is always drawn too" (l.53): no piece lies in it.
+      if (inGap(f, p, -NEAR)) expect(held(tells, p)).toBe(false);
+      // Outside the gap, the floor the tell leaves unfilled lies inside the strip, all of it.
+      else if (!inGap(f, p, NEAR) && !strip) expect(held(tells, p)).toBe(true);
+      if (strip && !held(tells, p)) clearInStrip += 1;
+    }
+    expect(clearInStrip).toBeGreaterThan(0);
+    // The strip's middle line is unfilled all along, and its whole width at the outer edge of each ring of the mark.
+    for (let along = lee.fromL + NEAR; along < BAND.toL; along += GRAIN_L) expect(held(tells, inStrip(f, along, 0))).toBe(false);
+    for (let r = lee.fromL + BAND.thickL; r < BAND.toL; r += BAND.thickL) {
+      for (const side of [-1, 1]) {
+        const across = side * (lee.halfL - NEAR);
+        expect(held(tells, inStrip(f, Math.sqrt(r * r - across * across) - NEAR, across))).toBe(false);
+      }
+    }
+  });
+
+  /** The two stones the strip is measured behind: where the Smash laid it, and as near the Boggart as a strip is shown for. */
+  const STONES: [string, (f: BossFixture) => void][] = [
+    ['the stone where the Smash laid it, the Boggart where it struck', (f) => { sheltered(f); }],
+    ['the nearest stone a strip is shown for', (f) => {
+      const st = planted(f);
+      const from = { x: st.x - f.data.number('boggart.stone_min_from_L') - NEAR, y: st.y };
+      quake(f, from, behind(st, from, halfL(f)));
+      expect(s(f).lee).not.toBeNull();
+    }],
+  ];
+
+  for (const [what, lay] of STONES) it(`the band passes on both sides of the stone and nothing hurts inside the strip on any tick of the strike; no floor the tell showed clear is hurt; beside the strip the clear floor is wider by the measured overrun at the most (${what})`, () => {
+    const f = boggart();
+    lay(f);
+    const lee = { ...s(f).lee! };
+    const tells = marks(f, 'tell').map((h) => ({ ...h, shape: { ...h.shape } }));
+    // The narrowest floor the tell shows clear behind the stone, across the strip: at the inner edge of each
+    // ring of the mark, where its wedge, as wide as the strip at the ring's outer edge, is narrowest.
+    let narrowest = lee.halfL * 2;
+    for (let r = lee.fromL + NEAR; r < BAND.toL; r += BAND.thickL) {
+      let width = 0;
+      for (const side of [-1, 1]) {
+        let across = 0;
+        while (across < r && !held(tells, inStrip(f, Math.sqrt(r * r - across * across), side * across))) across += NEAR;
+        width += across;
+      }
+      narrowest = Math.min(narrowest, width);
+    }
+    // Under the strip's width, and no narrower than the strip's width times the radius of the stone's far
+    // side over the radius of the first ring's outer edge.
+    expect(narrowest).toBeLessThan(lee.halfL * 2);
+    expect(narrowest).toBeGreaterThanOrEqual((lee.halfL * 2 * lee.fromL) / (lee.fromL + BAND.thickL) - NEAR);
+    const grid = floor(f);
+    // The floor the tell shows clear. Not the grid's places on the very edge of the kit's gap: a piece's
+    // edge there is its `dir` and its `halfAngle` summed, made anew for every piece, and the tell's and the
+    // strike's differ in the last bit (seen behind the nearest stone, a place of the grid on the edge itself).
+    const shownClear = grid.filter((p) => !held(tells, p) && !(inGap(f, p, NEAR) && !inGap(f, p, -NEAR)));
+    const strip: Vec[] = [];
+    // The strip, to a hair inside its edges.
+    for (let along = lee.fromL + NEAR; along <= lee.toL; along += GRAIN_L) {
+      for (let across = NEAR - lee.halfL; across < lee.halfL - NEAR; across += GRAIN_L) strip.push(inStrip(f, along, across));
+      strip.push(inStrip(f, along, lee.halfL - NEAR));
+    }
+    untilPhase(f, 'strike', 'quake');
+    let widest = 0;
+    let bothSides = 0;
+    let mostLive = 0;
+    const hurt = new Set<number>();
+    until(f, () => {
+      if (own(f).phase !== 'strike') return true;
+      const live = marks(f, 'live');
+      mostLive = Math.max(mostLive, live.length);
+      for (const h of live) expect(h.group).toBe(own(f).hazard);
+      // The floor's proof M9 holds every cast in pieces to (helpers.ts, untold): each piece hurts told ground alone.
+      for (const h of live) expect(untold(tells.map((t) => t.shape), h.shape, GRAIN_L)).toHaveLength(0);
+      for (const p of strip) expect(held(live, p)).toBe(false);
+      for (const p of shownClear) expect(held(live, p)).toBe(false);
+      grid.forEach((p, i) => {
+        if (held(live, p)) hurt.add(i);
+      });
+      // The band of this tick, whole behind the stone's far side: it hurts on both sides of the strip, and
+      // the floor it leaves clear beside the strip at its outer edge is the overrun.
+      const inner = Math.min(...live.map((h) => (h.shape.kind === 'sector' ? h.shape.rInner : 0)));
+      const outer = Math.max(...live.map((h) => (h.shape.kind === 'sector' ? h.shape.rOuter : 0)));
+      if (inner >= lee.fromL) {
+        const ceiling = (lee.halfL * BAND.thickL) / lee.fromL;
+        for (const side of [-1, 1]) {
+          let across = lee.halfL;
+          while (!held(live, inStrip(f, Math.sqrt(outer * outer - across * across) - NEAR, side * across)) && across < outer) across += NEAR;
+          const place = inStrip(f, Math.sqrt(outer * outer - across * across) - NEAR, side * across);
+          // Not where the kit's own gap begins beside the strip.
+          if (inGap(f, place, NEAR)) continue;
+          bothSides += 1;
+          widest = Math.max(widest, across - lee.halfL);
+          expect(across - lee.halfL).toBeLessThanOrEqual(ceiling + NEAR);
+          // At its inner edge the band hurts right up to the strip.
+          const edge = lee.halfL + NEAR;
+          expect(held(live, inStrip(f, Math.sqrt(inner * inner - edge * edge) + NEAR, side * edge))).toBe(true);
+        }
+      }
+      return false;
+    }, 'the end of the Quake\'s strike');
+    expect(bothSides).toBeGreaterThan(0);
+    // The widest overrun: above nothing, and no wider than the strip's half width times the band's thickness
+    // over the radius of the stone's far side.
+    expect(widest).toBeGreaterThan(0);
+    expect(widest).toBeLessThanOrEqual((lee.halfL * BAND.thickL) / lee.fromL + NEAR);
+    console.log(`READING LA7 strip (${what}): the stone's far side ${lee.fromL.toFixed(3)} L from the Boggart; ${tells.length} tell pieces, ${mostLive} live at the most; widest overrun ${widest.toFixed(3)} L a side (ceiling ${((lee.halfL * BAND.thickL) / lee.fromL).toFixed(3)} L); narrowest floor the tell shows clear ${narrowest.toFixed(3)} L of the strip's ${(lee.halfL * 2).toFixed(3)} L (floor ${((lee.halfL * 2 * lee.fromL) / (lee.fromL + BAND.thickL)).toFixed(3)} L)`);
+    // Over the strike the band hurt all the floor it crosses but the gap and the strip with its overrun.
+    grid.forEach((p, i) => {
+      const { along, across } = byStrip(lee, p);
+      const r = Math.hypot(p.x - lee.x, p.y - lee.y);
+      // Nearer than the stone's far side, on the Boggart's other side, or beside the strip by more than the overrun.
+      const clearOfStrip = r < lee.fromL - GRAIN_L || along <= 0 || Math.abs(across) > lee.halfL * (1 + BAND.thickL / lee.fromL) + GRAIN_L;
+      if (!inGap(f, p, NEAR) && clearOfStrip && r < BAND.toL - GRAIN_L) expect(hurt.has(i)).toBe(true);
+    });
+    // The strike over, every piece is spent.
+    expect(own(f).phase).toBe('recovery');
+    expect(marks(f, 'live')).toHaveLength(0);
+    expect(marks(f, 'tell')).toHaveLength(0);
+    expect(own(f).pieces).toEqual([]);
+    // And the strip is shown no longer.
+    expect(s(f).lee).toBeNull();
+    expect(own(f).lee).toBeNull();
+  });
+
+  it('no stone on the floor: no strip, and the Quake is the kit\'s whole band', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    const st = planted(f);
+    f.state.field.barriers = [];
+    s(f).solid = -1;
+    quake(f, { x: ring.x, y: ring.y }, behind(st, ring, halfL(f)));
+    wholeBand(f);
+  });
+
+  it('a stone within boggart.stone_min_from_L of the Boggart as the Quake starts: no strip; a hair further: the strip', () => {
+    for (const [more, shown] of [[0, false], [NEAR, true]] as const) {
+      const f = boggart();
+      const st = planted(f);
+      const from = { x: st.x - f.data.number('boggart.stone_min_from_L') - more, y: st.y };
+      quake(f, from, behind(st, from, halfL(f)));
+      expect(s(f).lee !== null).toBe(shown);
+      if (!shown) wholeBand(f);
+    }
+  });
+
+  it('a strip the ring wall would cut: no strip, though its middle line has room for the knight', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    // The stone against the east of the wall (the Smash that lands across the ring of light).
+    const b = bossBody(f);
+    const smashAt = { x: ring.x + ring.r - b.radius - reach(f) + half(f) / 2, y: ring.y };
+    lock(f, 'charge', 'smash', smashAt, { x: smashAt.x + b.radius + f.data.number('rider_body_radius_L'), y: ring.y });
+    untilPhase(f, 'strike', 'smash');
+    const st = stone(f).shape;
+    if (st.kind !== 'circle') throw new Error('the stone is not round');
+    // The Boggart south of the stone and a little west: the strip would run north along the wall.
+    const bearing = radians(360 / 4 - 360 / 30);
+    const away = f.data.number('boggart.stone_min_from_L') * 2;
+    const from = { x: st.x - Math.cos(bearing) * away, y: st.y - Math.sin(bearing) * away };
+    expect(Math.hypot(from.x - ring.x, from.y - ring.y) + b.radius).toBeLessThan(ring.r);
+    const knight = behind(st, from, f.data.number('rider_body_radius_L') + NEAR);
+    expect(Math.hypot(knight.x - ring.x, knight.y - ring.y) + f.data.number('rider_body_radius_L')).toBeLessThan(ring.r);
+    // The east corner of the strip's near end lies outside the ring.
+    const far = behind(st, from, 0);
+    const corner = { x: far.x + Math.sin(bearing) * halfL(f), y: far.y - Math.cos(bearing) * halfL(f) };
+    expect(Math.hypot(corner.x - ring.x, corner.y - ring.y)).toBeGreaterThan(ring.r);
+    quake(f, from, knight);
+    wholeBand(f);
+  });
+
+  it('a prop that stands in the strip\'s width: no strip; the same prop a hair clear of it: the strip', () => {
+    for (const [into, shown] of [[NEAR, false], [-NEAR, true]] as const) {
+      const f = boggart();
+      const ring = f.state.boss!.ring!;
+      const st = planted(f);
+      const r = f.data.number('rider_body_radius_L');
+      const along = Math.hypot(st.x - ring.x, st.y - ring.y) + st.r + halfL(f) * 2;
+      f.state.field.solids = [{ id: stone(f).id + 1, class: 'small', shape: solidCircle(ring.x + along, ring.y + halfL(f) + r - into, r) }];
+      quake(f, { x: ring.x, y: ring.y }, behind(st, ring, halfL(f)));
+      expect(s(f).lee !== null).toBe(shown);
+      if (!shown) wholeBand(f);
+    }
+  });
+
+  it('a stone whose far side the band never reaches: no strip', () => {
+    const f = boggart();
+    const ring = f.state.boss!.ring!;
+    const st = planted(f);
+    // The Boggart west of the ring's middle, so that the stone's far side is as far from it as the band reaches.
+    const from = { x: st.x + st.r - BAND.toL, y: st.y };
+    expect(Math.hypot(from.x - ring.x, from.y - ring.y) + bossBody(f).radius).toBeLessThan(ring.r);
+    quake(f, from, behind(st, from, f.data.number('rider_body_radius_L') + NEAR));
+    wholeBand(f);
+  });
+
+  it('the knight reaches it in the tell less boss_reach_margin_s or there is no strip: to the tick', () => {
+    for (const [more, shown] of [[-NEAR, true], [NEAR, false]] as const) {
+      const f = boggart();
+      const ring = f.state.boss!.ring!;
+      const st = planted(f);
+      // The place of the strip's middle line he is to reach: where his body stands clear of the stone.
+      const place = behind(st, ring, f.data.number('rider_body_radius_L'));
+      const near = halfL(f) - f.data.number('rider_hurt_radius_L');
+      const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+      const tellS = f.data.number('breaker.quake.tell_s') + f.data.number('boss_first_loop_extra_tell_s');
+      const rides = Math.floor(((tellS - f.data.number('boss_reach_margin_s')) * f.data.number('knight_ride_speed_L_s')) / stride);
+      // He stands south of it and a little west, a straight ride from it with no solid in his way.
+      const knight = at(place, radians(-(360 / 4) - 360 / 72), near + rides * stride + more);
+      expect(Math.hypot(knight.x - ring.x, knight.y - ring.y) + f.data.number('rider_body_radius_L')).toBeLessThan(ring.r);
+      quake(f, { x: ring.x, y: ring.y }, knight);
+      expect(s(f).lee !== null).toBe(shown);
+      if (!shown) wholeBand(f);
+    }
+  });
+});
+
+describe('Standing Stone: the tantrum (l.54, l.55, l.57)', () => {
+  /** Rides the Quake's strike through, the knight where `rides` puts him on each tick; the tick the band passed the stone on. */
+  function strike(f: BossFixture, rides: (passed: boolean, passing: boolean) => Vec): number {
+    untilPhase(f, 'strike', 'quake');
+    let passedAt = -1;
+    until(f, () => {
+      if (own(f).phase !== 'strike') return true;
+      // The band's outer edge is beyond the stone's far side as this tick begins: the first such tick is the pass.
+      const lee = s(f).lee!;
+      const beyond = marks(f, 'live').some((h) => h.shape.kind === 'sector' && h.shape.rOuter > lee.fromL);
+      const passing = beyond && passedAt < 0;
+      rideTo(f, rides(passedAt >= 0, passing));
+      if (passing) passedAt = f.state.clock.tick + 1;
+      return false;
+    }, 'the end of the Quake\'s strike');
+    expect(passedAt).toBeGreaterThan(0);
+    return passedAt;
+  }
+
+  /** A place outside the strip: in the kit's gap, beyond the band's start. */
+  function outside(f: BossFixture): Vec {
+    return at(bossBody(f).pos, own(f).gapMid, f.state.boss!.ring!.r / 2);
+  }
+
+  it('a knight inside the strip as the band passes the stone: the Boggart stands open for boggart.tantrum_open_s as the Quake\'s recovery ends, then its normal opening, and the stone stands through both', () => {
+    const f = boggart();
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    const inStripNow = inStrip(f, lee.fromL + lee.halfL, 0);
+    const strikeFrom = hazard(f).liveAt;
+    strike(f, () => inStripNow);
+    // The Quake's own strike and recovery are the kit's.
+    expect(f.state.clock.tick - strikeFrom).toBe(f.ctx.ticks(planNumber('breaker.quake.strike_s')));
+    expect(own(f).phase).toBe('recovery');
+    expect(s(f).tantrum).toBe(true);
+    const recoveryFrom = f.state.clock.tick;
+    until(f, () => {
+      if (own(f).phase === 'recovery') expect(f.state.boss!.open).toBe(false);
+      return own(f).phase !== 'recovery';
+    }, 'the end of the Quake\'s recovery');
+    expect(f.state.clock.tick - recoveryFrom).toBe(f.ctx.ticks(planNumber('breaker.quake.recovery_s')));
+    // The tantrum, on the tick the recovery ends: open, with the opening bonus, in its own pose.
+    expect(own(f).phase).toBe('earned');
+    expect(own(f).sign).toBe('Standing Stone');
+    expect(f.state.boss!.pose).toBe('tantrum');
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.boss!.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('boggart.tantrum_open_s')));
+    expect(s(f).tantrum).toBe(false);
+    const tantrumFrom = f.state.clock.tick;
+    until(f, () => {
+      if (own(f).phase === 'earned') {
+        expect(f.state.boss!.open).toBe(true);
+        expect(barriers(f)).toHaveLength(1);
+      }
+      return own(f).phase !== 'earned';
+    }, 'the end of the tantrum');
+    expect(f.state.clock.tick - tantrumFrom).toBe(f.ctx.ticks(f.data.number('boggart.tantrum_open_s')));
+    // "Then it goes to haul out the stone, which is its normal opening" (l.54).
+    expect(own(f).phase).toBe('opening');
+    expect(f.state.boss!.open).toBe(true);
+    expect(f.state.boss!.openUntil - f.state.clock.tick).toBe(f.ctx.ticks(f.data.number('boss_opening_s')));
+    expect(barriers(f)).toHaveLength(1);
+    until(f, () => own(f).loop === 1, 'the next loop');
+    expect(barriers(f)).toHaveLength(0);
+    expect(s(f)).toEqual({ armed: false, x: s(f).x, y: s(f).y, solid: -1, lee: null, mark: -1, passed: false, tantrum: false });
+  });
+
+  it('a knight outside the strip as the band passes: no tantrum, and the opening follows the recovery', () => {
+    const f = boggart();
+    sheltered(f);
+    const out = outside(f);
+    strike(f, () => out);
+    expect(s(f).passed).toBe(true);
+    expect(s(f).tantrum).toBe(false);
+    const seen: string[] = [];
+    until(f, () => {
+      if (seen.at(-1) !== own(f).phase) seen.push(own(f).phase);
+      return own(f).loop === 1;
+    }, 'the next loop');
+    expect(seen).toEqual(['recovery', 'opening', 'tell']);
+  });
+
+  it('the tick the band passes the stone decides: inside on that tick alone earns it, inside on every tick but that one does not', () => {
+    for (const earns of [true, false]) {
+      const f = boggart();
+      sheltered(f);
+      const lee = { ...s(f).lee! };
+      const inNow = inStrip(f, lee.fromL + lee.halfL, 0);
+      const out = outside(f);
+      const passedAt = strike(f, (_passed, passing) => (passing === earns ? inNow : out));
+      expect(s(f).passed).toBe(true);
+      expect(s(f).tantrum).toBe(earns);
+      // The pass: the first tick of the strike that began with the band's outer edge beyond the stone's far side.
+      const strikeFrom = passedAt - f.ctx.ticks(planNumber('breaker.quake.strike_s'));
+      expect(strikeFrom).toBeLessThan(0 + passedAt);
+    }
+  });
+
+  it('inside is his middle in the strip: a hair inside its edge or its near end earns it, a hair outside does not', () => {
+    for (const [dAlong, dAcross, earns] of [[NEAR, -NEAR, true], [NEAR, NEAR, false], [-NEAR, -NEAR, false]] as const) {
+      const f = boggart();
+      sheltered(f);
+      const lee = { ...s(f).lee! };
+      const place = inStrip(f, lee.fromL + dAlong, lee.halfL + dAcross);
+      strike(f, () => place);
+      expect(s(f).tantrum).toBe(earns);
+    }
+  });
+
+  it('the stronger form: the Twin Charge\'s tell starts as the tantrum ends, with no rest, and the opening follows the Twin Charge', () => {
+    const f = boggart(true);
+    sheltered(f);
+    const lee = { ...s(f).lee! };
+    const inNow = inStrip(f, lee.fromL + lee.halfL, 0);
+    strike(f, () => inNow);
+    untilPhase(f, 'earned');
+    expect(own(f).attack).toBe('quake');
+    expect(f.state.boss!.pose).toBe('tantrum');
+    const from = f.state.clock.tick;
+    until(f, () => own(f).phase !== 'earned', 'the end of the tantrum');
+    expect(f.state.clock.tick - from).toBe(f.ctx.ticks(f.data.number('boggart.tantrum_open_s')));
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('twin');
+    expect(f.state.boss!.open).toBe(false);
+    expect(barriers(f)).toHaveLength(1);
+    const seen: string[] = [];
+    until(f, () => {
+      const now = `${own(f).phase}/${own(f).attack}`;
+      if (seen.at(-1) !== now) seen.push(now);
+      return own(f).phase === 'opening';
+    }, 'the opening');
+    expect(seen.every((x) => x.endsWith('/twin'))).toBe(true);
+    expect(seen).not.toContain('rest/twin');
+    expect(barriers(f)).toHaveLength(1);
+  });
+
+  it('no strip, no tantrum: a knight behind a stone that shelters nothing earns none', () => {
+    const f = boggart();
+    const st = planted(f);
+    const from = { x: st.x - f.data.number('boggart.stone_min_from_L'), y: st.y };
+    const knight = behind(st, from, halfL(f));
+    quake(f, from, knight);
+    expect(s(f).lee).toBeNull();
+    until(f, () => own(f).phase === 'opening' || own(f).phase === 'earned', 'what follows the Quake');
+    expect(own(f).phase).toBe('opening');
+  });
+});
