@@ -52,6 +52,8 @@ const PAINTED: readonly string[] = [...new Set(SOLIDS.map((s) => s.class))];
  * list of classes to hold their class (assets-src/floor-la1/solids.py, WAITING).
  */
 const MADE = [...solids.solids, ...solids.waiting];
+/** The rows that wait, by a type that also holds when none waits (an empty list of a JSON file has no row type). */
+const WAITING: readonly { frame: string; class: string }[] = solids.waiting;
 
 describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
   it('give every class of the rules a picture, in the land\'s pack, and no other class', () => {
@@ -63,7 +65,7 @@ describe('the solid props of land 1 (assets-src/floor-la1/solids.py)', () => {
     for (const c of PAINTED) expect(CLASSES, c).toContain(c);
     for (const c of OWED) expect(PAINTED, c).not.toContain(c);
     // a frame that waits is of a class whose painter is owed, and the painter reads none of them
-    for (const s of solids.waiting) expect(OWED, s.frame).toContain(s.class);
+    for (const s of WAITING) expect(OWED, s.frame).toContain(s.class);
     expect(SOLIDS).toHaveLength(solids.solids.length);
     // a wall is painted in more than one direction; a round thing has none
     for (const s of SOLIDS) expect(s.angleDeg !== undefined, s.frame).toBe(s.class === 'long');
