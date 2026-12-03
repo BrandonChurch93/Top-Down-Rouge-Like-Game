@@ -1,5 +1,79 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 3:43 AM MT. ENEMIES on DV15 (holds main fa0ae7a1, ELITES f2ebed5)
+
+MEASURED on this rev's tree: on 022e0226 (this rev adds this report alone): `npm test` (the
+plan-values check, tsc --noEmit, vitest run) exit 0: 266 files passed, 1 skipped; 3,494 tests passed, 0
+failed, 43 skipped; `npm run build` exit 0, 702 files.
+
+**What it holds**
+
+- Merges: main d8ad8b5b (batch 1: DV15, the data set eaac330b), 83c5599a (addendum 009, kit alone) and
+  fa0ae7a1 (T22 LANDED); origin/agent/elites 6a79cab (ELITES rev 5) and f2ebed5 (rev 6). No conflict. src/data/MANIFEST.json is not moved by me (main's
+  DV15 moved it).
+- `bodies.ts`: the reader's guess is out. A card's form is the data's (`attackCardForm('behaviours', ...)`):
+  a cone or a lane, and a card of any other form throws ("a card with no named form throws": the data names
+  a form for every card, so the throw is for a form the module's own code does not play). Its ground mark is
+  `attackCardLaysMark` (for a regular or not), its class the attack card's `strikeClass`, its four times
+  (tell, strike, recovery, cooldown) the attack card's. Still by place, for a card outside the view
+  enemyAttacks (the Shield Shove, the Braced Shove): the range, the reach, the width, the angles (the PICK at
+  the file's head, narrowed). `cardDef(card, role, regular)`.
+- `reads.ts`, the hands' reader: the four times are read from the data's attack card where a hand holds no
+  stand-in; 65 stand-ins of times fall (MEASURED by the edit's count; each was equal to the data's value,
+  MEASURED by a one-off comparison before the edit). The class is the attack card's `strikeClass`
+  (`strikeClasses` for the Deep Fuse); the marks are `marksOf(heading, regular)` by the plan's terms and
+  `marked(heading, regular, term?)`; the Skirmisher asks for its Bolt line by the term.
+- Stand-ins of a time that stay, each because the data's card names none (its `unclear`): Single Bolt
+  strike_s; Rally tell_s and strike_s; Double Break tell_s; Turnback Ram tell_s and strike_s. And ONE that
+  stands over the data (`STANDS_OVER`): the Fan Shot's strike_s. The data's card says 0.65 s, which is the
+  shots' travel ("5.00 L maximum travel in 0.65 s"); the body's strike is "Source strike 0.14 s total"
+  (ENEMIES-behaviours.md l.257). The same reading is in the Acid Glob's card (0.65 s, "over 0.65 s", l.268;
+  no hand reads it). Told to the lead for the data.
+- `m9.test.ts`: the plan's side is `attackCardLaysMark`, the stand-in is out. The line: `M9: enemies' hands:
+  with a ground mark 17 (the plan's 17), without 13 (the plan's 13); 30 cards played (6 of them the module's
+  own, in the real module), 0 not built; the plan's side is the data's attack cards
+  (pipeline/GROUND-MARKS.tsv)` (MEASURED).
+- `hands.test.ts`, 4 new tests: a stand-in of a time stands only where the data names none or in
+  STANDS_OVER (where the two differ: the list falls when the data mends); a time with no stand-in is the
+  data's; class and marks are the data's; the module's own six cards carry the data's form, mark, class and
+  times, and a card of another form throws.
+
+- The lead's order of 3:10 AM MT (a ride of LA1.6 threw at a Plunderer's spawn: `The card "Back Kick,
+  Plunderer" holds no s measure 0 in its field When`): mended since 2bc7639 (a Plunderer's cards are its
+  hand's). New `tests/sim/director/first-minute.test.ts` (83 tests): each of the 80 levels in the loop of the
+  rules with the real director and the real enemies' module, to the tick the wave clock enters its next
+  minute, no throw; and LA1.6 played on until a body of a hand is on the field, and as long again. MEASURED
+  beside it: the first minute of every level holds bodies of the module's own three roles alone, so the
+  hands' bodies in the director's run are held by the LA1.6 test and, body by body, by wiring.test.ts.
+  MEASURED once by a throwaway (not in the suite: 75 to 134 s a level): LA1.6, LA3.9 and LA7.9 played for
+  their whole length (36,000 ticks each) with a rider who stands, no throw; LA1.6 showed Swarmer, Plunderer,
+  the Crow-Swarm's event, Pack Flanker, Heavy Shieldbearer and War Banner.
+- `reads.ts` asks a card's named numbers of views.enemyAttacks, then of views.behaviourAttacks by its name
+  (DV16, d79eb59 on agent/data-views, not on this tree): STATED by the data agent at 3:28 AM MT, its 267
+  numbers equal my stand-in table; so every stand-in is shadowed from the tick DV16 is on main, with no
+  change here. NOT MEASURED on a tree that holds DV16.
+- Answered to the elites (3:07 and 3:34 AM MT), their picks: their hand keeps a named elite in its band and
+  steps it away inside a ready card's least range; my pursuit is unchanged.
+
+**Addendum 009 (the lead's two mails of 3:06 and 3:08 AM MT)**
+
+- STATED from a search of my folders: one reader of solids, `src/sim/enemies/index.ts` l.247, through
+  `solidsOf(state)` (a flying body reads none); the Host's `way` and `step` and the module's clip of bodies
+  use that one. No file of mine reads `state.field.solids` bare. `spawnChild` asks `field.freePlace`. The
+  director reads no solid. So a prop that `solidsOf` leaves out stops no body of mine, with no change here.
+
+**PICKS**: none new; one falls (bodies.ts, `mark`). 69 lines in 16 files.
+
+**NOT DONE**
+
+- The other measures of the hands' cards (202 stand-ins by the count 267 less 65, the first STATED from my
+  1:47 AM section) stand until DV16 is on main; then the tables are to be taken out of the files (they are
+  shadowed, not gone), and my three settings read by their names (flier_orbit_L, burrower_soil_travel_s,
+  summoner_retreat_inside_L).
+- A card of two cuts is still known by its Tell's first word (bodies.ts l.166, a PICK); the attack card's
+  mark count would say it, but a mark's count is not a cut's count by any line I found.
+- The NOT DONE list of the 2:48 AM section stands, less its second line (the reader's guess).
+
 ## Dec 3, 2026, 2:48 AM MT. ENEMIES, the wiring rev (on main d3960359): the reader, the Host, the director's sweep, M9's mend
 
 MEASURED on this rev's tree: `npm test` (the plan-values check, tsc --noEmit, vitest run) exit 0: 220 files,
