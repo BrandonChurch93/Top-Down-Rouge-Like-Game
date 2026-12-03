@@ -6,6 +6,7 @@
 //     --still <step>                            the step of the stills, one a window of config/showcase.json
 //     --clip <step> --seconds 5                 the first step of the clip (the wide window), its length
 //     --out assets-src/rider/proof
+//     --scan <step>                             no picture: the steps of his hits and turns up to that step
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
 // recorded ride only where the page finds the replay's data set to be this tree's (level.json, sameData).
 // Written: a PNG a window, an MP4 of the clip (a picture a step of the rules), and level.json with what was
@@ -28,7 +29,7 @@ const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
 const stillStep = Number(a.still);
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -66,6 +67,13 @@ try {
     const before = await page.evaluate(() => window.riderLevel.show(0).standIns.map((s) => s.id ?? s));
     const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
     if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
+    if (a.scan !== undefined) {
+      // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
+      const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
+      console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}`);
+      await context.close();
+      break;
+    }
     let clip = null;
     if (key === 'wide' && clipStep !== null) {
       await page.evaluate((s) => window.riderLevel.stepTo(s), clipStep);
@@ -97,7 +105,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);
