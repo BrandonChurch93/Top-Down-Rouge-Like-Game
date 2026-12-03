@@ -34,7 +34,23 @@ A lord's body is read as addendum 008: l.28's shove "releases overlaps without b
   `baron-answers.ts` (the rider's answer of each card, shared by the two), `ride-la3-10.test.ts` (8).
   `ride-suite.ts`: a lord without helpers has no "real helpers" test.
 
-MEASURED, `npx vitest run tests/sim/boss/lords/`: 12 files, 130 passed, 1 skipped, 0 failed (the one skipped
+- For the second lords' agent (its mail of 1:44 AM MT, asks 1, 2 and 4; MEASURED faults of my reader):
+  - `LordSection.entry`: a phase's one-time entry card ("II: F3 once to set the rim, then F4, F2, F6", l.377;
+    "G4 once per fight on phase entry", l.555). The frame plays it once when the break ends, at slot -1: a
+    full tell, its strike, its plain recovery (never open, l.40), the rest, then slot 0. A Rise again does
+    not replay it (l.43), in the loop or in its own tell.
+  - The reward line of lands 5 to 8 (a coat after the name, a note after the picture, no land for the last
+    lord): the mount by its picture's first word and the name it begins with; `opensLand` null for land 8.
+  - `Lord.tend?(c)`: every tick of the fight, after a landed strike is noted and before the step's end.
+  - `sections.test.ts` (23): the eight sections against the plan's lines; an entry card played by the frame
+    on a lord of plain cards made in the test.
+  - NOT in this rev: ask 3 (a mark that outlives its strike into the named follow-up, l.33). It comes with
+    the Pharaoh, who has the first of the five (D6 to D4).
+- A fault of my own, found by the whole run and mended before the mail: `baron.ts` called Math.hypot,
+  atan2, sin and cos (tests/engine-math.test.ts: the rules use src/core/math). MEASURED at 14c8122: npm test
+  1 failed (that one), 2,343 passed. 14c8122 is pushed and is NOT a rev to try.
+
+MEASURED, `npx vitest run tests/sim/boss/lords/`: 13 files, 153 passed, 1 skipped, 0 failed (the one skipped
 is LA1.10's real Rammers, D1).
 
 ### PICKS added (6, all in `baron.ts`, each with its plan line in the code)

@@ -6,6 +6,7 @@
 // His order (I: B1, B3, B1. II: B4, B3, B2. III: B6, B3, B5), his fallback (B3), his signature (B5), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection). At a gate he stands
 // where it caught him ("sinks him to his hips; he rises dragging it", l.211).
+import { atan2, cos, hypot, sin } from '../../../core/math';
 import type { Ctx, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, stampCard, timesOf } from './cards';
 import { answerable, endHazards, frontFoot, laid, lay, spend } from './frame';
@@ -110,8 +111,8 @@ function mireBreath(code: string, heading: string): LordCard {
       const near = { x: rider.pos.x, y: rider.pos.y };
       lay(c, this, { kind: 'circle', x: near.x, y: near.y, r }, strikeAt, of).own['part'] = 'near';
       // "one 2.6 L farther along the rider's current travel line. If still, use the line away from the lord."
-      const moving = Math.hypot(rider.vel.x, rider.vel.y) > 0;
-      const dir = moving ? Math.atan2(rider.vel.y, rider.vel.x) : c.own.aim;
+      const moving = hypot(rider.vel.x, rider.vel.y) > 0;
+      const dir = moving ? atan2(rider.vel.y, rider.vel.x) : c.own.aim;
       const far = along(near, dir, farL);
       // PICK (l.239 "Drop the second if illegal" names no test): the far ring is illegal when it does not lie
       // whole inside the wall, or when with it the two leave the rider no way out (l.30).
@@ -140,8 +141,8 @@ function onArc(at: Vec, aim: number, side: number, turn: number, over: number, s
   // Constant curvature: the arc's radius is its length over the angle it turns through.
   const R = over / turn;
   const a = s / R;
-  const forth = R * Math.sin(a);
-  const aside = side * R * (1 - Math.cos(a));
+  const forth = R * sin(a);
+  const aside = side * R * (1 - cos(a));
   return { p: along(along(at, aim, forth), aim + TURN / 4, aside), dir: aim + side * a };
 }
 

@@ -149,15 +149,16 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     for (const phase of r.phases) {
       const first = r.struck.find((s) => s.phase === phase);
       const order = section.order[phase - 1]!;
-      // The first card of a phase, or the plain fallback when the rider stood outside its range.
-      expect([order[0], section.fallback]).toContain(first?.card);
+      // The first card of a phase (its one-time entry card where it has one), or the plain fallback when the
+      // rider stood outside its range.
+      expect([section.entry[phase - 1] ?? order[0], section.fallback]).toContain(first?.card);
     }
   });
 
   it('every card that struck is a card of the phase it struck in, or the fallback', () => {
     const r = run();
     expect(r.struck.length).toBeGreaterThan(0);
-    for (const s of r.struck) expect([...section.order[s.phase - 1]!, section.fallback]).toContain(s.card);
+    for (const s of r.struck) expect([...section.order[s.phase - 1]!, section.entry[s.phase - 1], section.fallback]).toContain(s.card);
   });
 
   it('every card of his reaches its strike, and his strikes land on a rider who rides round him', () => {

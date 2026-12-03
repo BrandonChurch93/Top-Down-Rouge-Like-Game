@@ -149,6 +149,12 @@ export interface Lord {
   section: LordSection;
   cards: Record<string, LordCard>;
   helpers: LordHelpers | null;
+  /**
+   * Every tick of the fight, after a landed strike is noted and before the step under way is asked whether it
+   * has run out: what a lord keeps beside his cards (figures and marks that outlive a card; a strike held by
+   * moving own.until while its own condition waits).
+   */
+  tend?(c: CardCtx): void;
 }
 
 /** Makes the lord of a land from the data. */
@@ -176,7 +182,7 @@ export function lordOf(ctx: Ctx, land: number): Lord {
   if (!maker) throw new Error(`The lord of land ${land} is not built: src/sim/boss/lords/ holds the lords of lands ${[...makers.keys()].sort().join(', ')}`);
   const section = lordSection(ctx.data, land);
   const lord = maker(ctx, section, lordKit(ctx.data, land));
-  for (const code of [...section.order.flat(), section.fallback, section.signature]) {
+  for (const code of [...section.order.flat(), ...section.entry.filter((e): e is string => e !== null), section.fallback, section.signature]) {
     if (!lord.cards[code]) throw new Error(`${section.name}: the card ${code} of his fight order has no code in src/sim/boss/lords/`);
   }
   byLand.set(land, lord);
@@ -672,7 +678,8 @@ function nextStep(c: CardCtx): void {
       // "Use open only on the loop's final slot, the named signature, or a card's explicit rider condition.
       // A signature in the final slot earns one window, not two" (l.40); a fallback that took a slot for want
       // of a path or of range opens only when that slot is the loop's last (l.30).
-      const open = card.openS !== null && (lastSlot(c) || (!own.fallback && card.code === c.lord.section.signature));
+      // A phase's one-time entry card (slot -1) "follows its own recovery" (l.40): never open.
+      const open = card.openS !== null && own.slot >= 0 && (lastSlot(c) || (!own.fallback && card.code === c.lord.section.signature));
       own.step = 'recovery';
       own.from = tick;
       own.until = tick + ctx.ticks(open ? card.openS! : card.recoveryS);
@@ -708,8 +715,20 @@ function nextStep(c: CardCtx): void {
     case 'break':
       // "the next phase begins with a full tell" (l.38): its loop from its first slot.
       body.targetable = true;
-      own.slot = 0;
       own.loop = 0;
+      {
+        // "any phase-entry card is used once and does not stand in for the loop's last card" (l.40): it is
+        // played once before the loop's first slot, at the place before it (slot -1), with a full tell, its
+        // own plain recovery and the rest; the rest's end begins slot 0. A Rise again does not replay it
+        // (l.43): lordRest goes to the same place with no card.
+        const entry = c.lord.section.entry[own.phase - 1];
+        if (entry) {
+          own.slot = -1;
+          startTell(c, c.lord.cards[entry]!, false);
+          return;
+        }
+      }
+      own.slot = 0;
       beginSlot(c);
       return;
     case 'dying':
@@ -957,6 +976,7 @@ export function lordMove(state: State, ctx: Ctx): void {
 
   noteLanded(c);
   tendHelpers(c);
+  c.lord.tend?.(c);
   if (frozen(c)) {
     body.vel.x = 0;
     body.vel.y = 0;

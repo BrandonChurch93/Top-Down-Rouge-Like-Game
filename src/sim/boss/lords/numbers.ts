@@ -229,6 +229,12 @@ export interface LordSection {
   heading: string;
   /** The cards of each phase in order, by code (V1 ...), the plain fallback and the signature. */
   order: string[][];
+  /**
+   * The one-time card a phase begins with, by code; null for a phase with none (l.40 "any phase-entry card is
+   * used once and does not stand in for the loop's last card"; the Sovereign's "II: F3 once to set the rim,
+   * then F4, F2, F6", l.377).
+   */
+  entry: (string | null)[];
   fallback: string;
   signature: string;
   /** True when his Fight order has him "Reset in the gate-side half" at a gate (Vane's, l.54). */
@@ -241,11 +247,23 @@ export interface LordSection {
 }
 
 const ORDER = /^I: ([^.]+)\. II: ([^.]+)\. III: ([^.]+)\. Plain fallback: (\w+)\. Signature: (\w+)\./;
-const REWARD = /First clear: (.+?) \((MO[\d-]+)\) and ([^.]+)\./;
+/**
+ * "First clear: Giant Boar (MO7-1) and Blackwood Weald." The plan writes a coat after some names ("War Bear,
+ * ivory white (MO5-3)", "Wingless Drake in ember red (MO14-2)"), a note after a picture ("(MO15-1, the working picture, LR233; ...)") and, for the last
+ * lord, no land ("(MO12-3), and game completion."): the mount is found by its picture's first word and the
+ * name it begins with, the land by its name among the levels.
+ */
+const REWARD = /First clear: ([^(]+?) \((MO\d+-\d+)[^)]*\),? and ([^.]+)\./;
+/** "F3 once to set the rim, then F4, F2, F6": a phase's one-time entry card, then its loop. */
+const ENTRY = /^(\w+) once\b.*?, then (.+)$/;
 
 function mountOf(data: SimData, name: string, picture: string): DataId {
   const stable = data.tables.catalogue['Stable'];
-  const found = stable ? stable.order.filter((id) => stable.items[id]!['Shown name']?.raw === name && stable.items[id]!['Picture']?.raw === picture) : [];
+  const found = stable ? stable.order.filter((id) => {
+    const shown = stable.items[id]!['Shown name']?.raw;
+    const drawn = stable.items[id]!['Picture']?.raw;
+    return shown !== undefined && drawn !== undefined && (name === shown || name.startsWith(`${shown},`) || name.startsWith(`${shown} `)) && drawn.split(' ')[0] === picture;
+  }) : [];
   if (found.length !== 1) throw new Error(`the Stable holds ${found.length} mounts named ${name} (${picture})`);
   return found[0]!;
 }
@@ -259,8 +277,10 @@ export function lordSection(data: SimData, land: number): LordSection {
   const codes = (list: string) => list.split(',').map((c) => c.trim());
   const cardHeading: Record<string, string> = {};
   for (const a of row.lord.attacks) cardHeading[a.code] = `${a.code}. ${a.heading}`;
-  const phases = [codes(order[1]!), codes(order[2]!), codes(order[3]!)];
-  for (const code of [...phases.flat(), order[4]!, order[5]!]) {
+  const lists = [order[1]!, order[2]!, order[3]!].map((list) => ENTRY.exec(list));
+  const entry = lists.map((m) => (m ? m[1]! : null));
+  const phases = [order[1]!, order[2]!, order[3]!].map((list, i) => codes(lists[i] ? lists[i]![2]! : list));
+  for (const code of [...phases.flat(), ...entry.filter((e): e is string => e !== null), order[4]!, order[5]!]) {
     if (!cardHeading[code]) throw new Error(`${row.lord.name}'s fight order names ${code}, which is no card of his`);
   }
   const reward = REWARD.exec(words(heading, 'Death and reward'));
@@ -270,6 +290,7 @@ export function lordSection(data: SimData, land: number): LordSection {
     name: row.lord.name,
     heading,
     order: phases,
+    entry,
     fallback: order[4]!,
     signature: order[5]!,
     resets: /\bReset in the gate-side half\b/.test(words(heading, 'Fight order')),
