@@ -214,23 +214,24 @@ describe('freezeEnded (Contract 3, R7; SOUND.md P011): one event, phial_freeze_s
     expect(ofType(f, 'freezeEnded')).toEqual([{ type: 'freezeEnded' }]);
   });
 
-  it('a level cleared within the freeze is still told; a run that ended first is told nothing and the time is dropped', () => {
+  it('a level cleared or a run ended within the freeze tells nothing, and the time is dropped at once', () => {
     const cleared = fieldFixture();
     phial(cleared);
     tick(cleared);
     field.beginClear(cleared.state, cleared.ctx);
     expect(cleared.state.run.phase).toBe('settling');
-    tick(cleared, FREEZE);
-    expect(ofType(cleared, 'freezeEnded').length).toBe(1);
+    expect('thawAt' in own(cleared)).toBe(false);
+    tick(cleared, FREEZE + 1);
+    expect(ofType(cleared, 'freezeEnded')).toEqual([]);
 
     const ended = fieldFixture();
     phial(ended);
     tick(ended);
     field.endRun(ended.state, ended.ctx, 'death');
-    expect(['live', 'settling']).not.toContain(ended.state.run.phase);
+    expect(ended.state.run.phase).not.toBe('live');
+    expect('thawAt' in own(ended)).toBe(false);
     tick(ended, FREEZE + 1);
     expect(ofType(ended, 'freezeEnded')).toEqual([]);
-    expect('thawAt' in own(ended)).toBe(false);
   });
 });
 

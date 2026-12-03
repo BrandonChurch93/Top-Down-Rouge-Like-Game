@@ -631,6 +631,7 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
     chestGoldAtEnd: gold.chestGoldAtEnd, total, lines: { ...lines }, damageByWeapon: { ...state.stats.damageByWeapon }, fight,
   };
   ownOf(state).receipt = receipt;
+  delete ownOf(state).thawAt; // the run ended within a Phial's freeze: no freezeEnded (the pick of beginClear)
   state.run.phase = phase;
   state.run.overlay = null;
   state.run.settleUntil = 0;
@@ -722,6 +723,11 @@ export const field: BuiltField = {
     // Contract 3 (C1; exact-rules F4): the cards drop the hands owed, right after the phase is set and
     // before a gem is settled.
     ctx.modules.cards.atClear?.(state, ctx);
+    // PICK (src/sim/contract/events.ts l.196 does not say what a freeze does that outlives the level; l.198
+    // says of the aura's end "not when the run ended first"): the same here. A level cleared or a run ended
+    // within the freeze drops its time and tells nothing (here and in settleRun). To undo: send it from the
+    // steps of the settling.
+    delete ownOf(state).thawAt;
     state.run.settleUntil = state.clock.tick + ctx.ticks(ctx.data.number('victory_settle_s'));
     const f = state.field;
     for (const g of f.gems) {
@@ -770,16 +776,14 @@ export const field: BuiltField = {
    * at the touch radius; every other thing is taken at the touch radius (BALANCE-build.md l.118).
    */
   collect(state, ctx) {
+    if (state.run.phase !== 'live') return;
     const own = ownOf(state);
     // Contract 3 (R7): the Phial's freeze is over, on the first tick at or past its time.
-    // PICK (src/sim/contract/events.ts l.196 does not say what a freeze does that outlives the run; l.198
-    // says of the aura's end "not when the run ended first"): the same here. It is told while the level is
-    // live or settling; a run that ended first drops the time and tells nothing.
     if (own.thawAt !== undefined && state.clock.tick >= own.thawAt) {
       delete own.thawAt;
-      if (state.run.phase === 'live' || state.run.phase === 'settling') ctx.emit({ type: 'freezeEnded' });
+      ctx.emit({ type: 'freezeEnded' });
     }
-    if (state.run.phase !== 'live' || state.rider.hp <= 0) return;
+    if (state.rider.hp <= 0) return;
     const f = state.field;
     const at = state.rider.pos;
     const reach = state.build.derived.pickupRadius;
