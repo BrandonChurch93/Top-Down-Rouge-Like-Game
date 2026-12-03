@@ -2,6 +2,25 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## ON T21 — rev 260c0c5 + this file (Dec 3, 2026, 2:19 AM MT)
+
+260c0c5 = 97ddf21 + merge of origin/main d396035 (T21 LANDED). The merge had no conflict; I mended nothing.
+No file of mine changed. src/data/MANIFEST.json is main's (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json` prints nothing).
+
+MEASURED on 260c0c5:
+
+- `npm test`, 2:09 to 2:18 AM MT: Test Files 210: 210 passed, 0 failed; Tests 3116: 3081 passed, 0 failed, 35 skipped.
+- `tests/sim/integration/run-wall.test.ts`, red on 1b09fe5, is green here (it is one of the 210).
+- `npx tsc --noEmit`, 2:18 AM MT: exit 0.
+- `npm run build`, 2:18 AM MT: exit 0; dist/ 698 files, 13.08 MiB; 0 paths not relative; 0 outside addresses.
+
+Why run-wall was red before (MEASURED 1:32 AM MT): it passed in my clone on main b9888f8 and f878077 (13 passed,
+4 skipped) and failed on 1b09fe5, which held b9888f8. The files 1b09fe5 held beyond main were the weapons'
+(src/sim/weapons, tests/sim/weapons). Which of them moved the ride was not looked for (UNKNOWN).
+
+NOT DONE, as below: a real ride a fusion (the lead's word of 1:30 AM MT: yes, by the one change of
+real_ride.ts, with the stand-ins' end). Not started; whose it is waits on the weapons agent's word.
+
 ## WEAPONS-2, C2 + C3 — rev 1b09fe5 + this file (Dec 3, 2026, 1:26 AM MT)
 
 Branch agent/weapons-2. 1b09fe5 = my Stormward Snares b01fe1b + merge of origin/agent/weapons 679cb94 (the
