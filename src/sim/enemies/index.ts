@@ -566,7 +566,8 @@ function eliteCardInPlay(ctx: Ctx, e: Enemy): string | null {
  * has under way (a pause between two acts of a card is read as its recovery: the hand writes the stage so).
  */
 function shareOf(state: State, ctx: Ctx, e: Enemy): number {
-  if (e.form === 'giant' || e.form === 'boss') return 0;
+  // A part stands where it was planted (contract 3A3; ENEMIES-elites.md l.538, "stationary"): no push moves it.
+  if (e.form === 'giant' || e.form === 'boss' || e.form === 'part') return 0;
   if (e.form === 'namedElite') {
     if (planted(ctx, e)) return planNumber('named_elite_push_share_planted');
     if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
@@ -1115,7 +1116,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // PICK (ENEMIES-behaviours.md l.340, "If capped, reduce the new brood"; l.367): the cap a child is held
       // to is the field's on this tick, the event's while an event's bodies stand on it (BALANCE.md l.297 to
       // l.301), counted over every body of the enemies' own, as the director counts its arrivals.
-      const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone);
+      const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
       const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
       if (mine.length >= cap) return null;
       // A child of a fight's helper is a helper (ENEMIES-behaviours.md l.699: "including anything those
@@ -1150,7 +1151,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
       return child;
     },
     hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
-      if (target.owner !== 'enemies' || target.gone || target.hp <= 0) return false;
+      // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
+      // Chime-Staff"): another body's blast leaves it.
+      if (target.owner !== 'enemies' || target.gone || target.hp <= 0 || isPart(target)) return false;
       const dealt = Math.min(rawOf(state, ctx, cls), target.hp);
       target.hp -= dealt;
       if (target.hp > 0) return false;
@@ -1163,7 +1166,20 @@ export function hostOf(state: State, ctx: Ctx): Host {
   return host;
 }
 
-/** True for a body that pays nothing at its death: a fight's helper, a Summoner's summon, a Small Child. */
+/**
+ * Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'; ENEMIES-elites.md l.551, l.554: the Chime
+ * Caller's planted Chime-Staff): a part of the enemies' own, a thing an elite planted. It names the body
+ * that holds it in `parent`; it never thinks, moves or touches, pays nothing, stands in no cap, and no
+ * health of its own takes it off the field: what lands on it is handed to its holder's hand (Hand.partHit).
+ */
+function isPart(e: Enemy): boolean {
+  return e.form === 'part';
+}
+
+/**
+ * True for a body that pays nothing at its death: a fight's helper, a Summoner's summon, a Small Child. (A
+ * part pays nothing either, and never comes here: no kill takes it, enemies.kill.)
+ */
 function paysNothing(e: Enemy): boolean {
   return e.owner !== 'enemies' || e.form === 'helper' || isSummon(e) || aiOf(e).small === 1;
 }
@@ -1298,6 +1314,11 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   e.targetable = false;
   e.contact = false;
   unlink(state, e.id);
+  // Contract 3A3: a part never outlives the body that holds it (ENEMIES-elites.md l.540, "Killing Chime
+  // Caller ... also dissolves the planted staff harmlessly"): it leaves with no kill and no reward.
+  if (!isPart(e)) {
+    for (const o of state.enemies) if (o.owner === 'enemies' && !o.gone && isPart(o) && o.parent === e.id) enemies.remove(state, ctx, o.id, 'silent');
+  }
 }
 
 /**
@@ -1342,7 +1363,8 @@ export const enemies: EnemiesModule = {
       for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
       // The bodies of this tick, the children of that step among them; a child born while the bodies think
       // (a Summoner's, a Splitter's at a death) thinks from the next tick on.
-      const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+      // A part (contract 3A3) stands where it was planted: it is no body of the tick's thought or crowd.
+      const all = state.enemies.filter((e) => e.owner === 'enemies' && !e.gone && !isPart(e));
       const hands = all.map((e) => handOf(e));
       const active = new Map<string, number>();
       all.forEach((e, i) => {
@@ -1393,7 +1415,8 @@ export const enemies: EnemiesModule = {
     const margin = ctx.data.number('despawn_far_margin_L');
     const delay = ctx.ticks(ctx.data.number('despawn_far_delay_s'));
     for (const e of state.enemies) {
-      if (e.owner !== 'enemies' || e.gone) continue;
+      // A part leaves with its holder alone (contract 3A3), never by the far removal.
+      if (e.owner !== 'enemies' || e.gone || isPart(e)) continue;
       const ai = aiOf(e);
       if (ai.st !== 'move' || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
@@ -1429,7 +1452,8 @@ export const enemies: EnemiesModule = {
     // A ground body is born clear of every solid (ENEMIES-behaviours.md l.29, "Skip blocked or unsafe
     // points"; contract 2, FieldModule.freePlace): the field gives the place nearest the one asked where the
     // body is free, the place itself when it is. A body that flies is left where it was asked.
-    const at = def.flies ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, def.radius) ?? request.pos;
+    // A part (contract 3A3) is planted where its holder's card says: it blocks nothing and is not moved.
+    const at = def.flies || request.form === 'part' ? request.pos : ctx.modules.field.freePlace?.(state, ctx, request.pos, def.radius) ?? request.pos;
     const toRider = { x: state.rider.pos.x - at.x, y: state.rider.pos.y - at.y };
     const len = hypot(toRider.x, toRider.y);
     const id = state.nextId.enemy;
@@ -1468,6 +1492,23 @@ export const enemies: EnemiesModule = {
     const e = enemyById(state, hit.enemyId);
     if (!e || e.gone || !e.targetable) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
+    // Contract 3A3: what lands on a part of the enemies' is handed to its holder's hand, which keeps the
+    // part's own health in its card's state; the part's `hp` is never read or spent here, and the holder's
+    // health is not touched. The hand says how much of it landed.
+    // PICK (src/sim/contract/types.ts, EnemyForm, 'part', "hands the damage dealt to the holder's hand":
+    // no word of a part whose holder's hand takes none): the whole amount is told as dealt and nothing is
+    // kept. To undo: the line of `landed` below.
+    if (isPart(e)) {
+      const asked = e.takenMult === undefined ? hit.amount : hit.amount * e.takenMult;
+      const holder = e.parent === undefined ? undefined : enemyById(state, e.parent);
+      const hand = holder && !holder.gone ? handOf(holder) : undefined;
+      const landed = holder && hand?.partHit ? hand.partHit(state, ctx, holder, e, asked, hit, hostOf(state, ctx)) : asked;
+      ctx.emit({
+        type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: landed, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
+        ...(hit.smite === true ? { smite: true } : {}), ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+      });
+      return { dealt: landed, killed: false };
+    }
     // Contract 3, E7 (b) (ENEMIES-bosses.md l.485; ENEMIES-lords.md l.41): the share a boss or a lord wrote
     // on its helper stands before the guard's.
     let amount = e.takenMult === undefined ? hit.amount : hit.amount * e.takenMult;
@@ -1503,6 +1544,8 @@ export const enemies: EnemiesModule = {
     ctx.emit({
       type: 'enemyHit', id: e.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: e.pos.x, y: e.pos.y },
       ...(hit.smite === true ? { smite: true } : {}), ...(guarded ? { guarded: true } : {}),
+      // Contract 3A2 (EnemyHit.shockSpent): copied from the request as `smite` is; absent when not true.
+      ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
     });
     const killed = e.hp <= 0;
     if (killed) enemies.kill(state, ctx, e.id, hit.weapon);
@@ -1512,6 +1555,10 @@ export const enemies: EnemiesModule = {
   kill(state: State, ctx: Ctx, enemyId: number, weapon: DataId | null): void {
     const e = enemyById(state, enemyId);
     if (!e || e.gone) return;
+    // PICK (src/sim/contract/types.ts, EnemyForm, 'part', "never removes the part by `hp`"; the contract
+    // names no kill of a part): a part is no body to kill: its holder's hand alone takes it off the field
+    // (Host.escape), so a kill asked of it does nothing. To undo: this line.
+    if (e.owner === 'enemies' && isPart(e)) return;
     e.hp = 0;
     // The cards a death plays (a Split, a Dead Fuse), before the body's hand lets it go.
     handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
@@ -1549,7 +1596,7 @@ export const enemies: EnemiesModule = {
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit
     // of a kill. Every other way leaves nothing.
-    if (how === 'clearedOnScreen') ctx.modules.field.drop(state, ctx, e, false);
+    if (how === 'clearedOnScreen' && !isPart(e)) ctx.modules.field.drop(state, ctx, e, false);
     // No kill: the record says so (the far removal comes this way too).
     noteDeparture(state, e, false, null);
   },

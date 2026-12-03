@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { Ctx, DamageClass, DataId, Enemy, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -150,6 +150,13 @@ export interface Hand {
    * its tell or its strike; a hand that says nothing takes every push as before.
    */
   planted?(e: Enemy): boolean;
+  /**
+   * Contract 3A3 (src/sim/contract/types.ts, EnemyForm, 'part'): a hit of the rider's landed on a part this
+   * hand's body holds (`part.parent` is `holder.id`). The hand keeps the part's own health in its card's
+   * state and gives back how much of `amount` landed; the module tells that as the hit and never takes the
+   * part off the field by its `hp`: the hand does (Host.escape) when its card says the part is broken.
+   */
+  partHit?(state: State, ctx: Ctx, holder: Enemy, part: Enemy, amount: number, hit: EnemyHit, host: Host): number;
   /**
    * This hand says `host.free` itself for the places its bodies took by `host.place`: the module gives such a
    * place back only when the body is gone.
