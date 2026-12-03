@@ -57,7 +57,7 @@ const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', 
 /**
  * The damage of a class on this level before armour: the class's number times the level's and the land's
  * damage steps (BALANCE-build.md l.41: "Use the enemy-scaled hit value, not unscaled class damage").
- * PICK (game-plan/BALANCE.md l.90, "Later levels and lands multiply them (section 5)"): the two steps
+ * PICK (game-plan/BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps
  * level_dmg_step and land_dmg_step only. The tuning of lands 4 to 8 and the land rules' share
  * (wave_dmg_land_mult, boss_hit_land_mult, land_rule_damage_share) are outside Phase 1; an owner that needs
  * another value writes it as the number `raw` in its hazard's `own` bag, and step 10 uses that instead.
