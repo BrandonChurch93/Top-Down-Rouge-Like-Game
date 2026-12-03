@@ -1,6 +1,7 @@
 // The binder of Victory and Defeat: every line of the results (work/PHASE-1-MAP.md 1.9). See src/ui/bind.ts for a binder's shape.
 import type { State } from '../../sim/contract/index';
 import { stepHz } from '../../sim/contract/ticks';
+import { receiptOf } from '../../sim/field/index';
 import { NO_VALUE, byKey, clockText, count, each, kids, named, setText, setVars, share } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
@@ -8,24 +9,24 @@ import { nameOf } from '../words';
 
 export const screens = ['victory', 'defeat'] as const;
 
-/** The names of the gold lines of a results screen in State.gold.lines, by the line's text key. PICK (work/PHASE-1-MAP.md 1.9; src/sim/contract/types.ts l.512 names the first of them): the names the settlement is expected to write; a line the state does not hold shows NO_VALUE. */
-export const GOLD_LINE: Record<string, string> = {
-  'run.result.survival_bonus': 'quarter_bonus',
-  'run.result.clear_bonus': 'clear_bonus',
-  'run.result.first_clear_bonus': 'first_clear_bonus',
-  'run.result.gold_kept': 'gold_kept',
-  'run.result.gold_lost': 'gold_lost',
-  'run.result.base_pay': 'base_pay',
-};
-
-/** The amount of each gold line of the results, by its text key; null where the state holds none. */
-export function goldLines(state: State): Record<string, number | null> {
-  const out: Record<string, number | null> = {
-    'run.result.collected': state.gold.collected,
-    'run.result.ground_chests': state.gold.chestGoldAtEnd,
+/**
+ * The amount of each gold line of the results, by the line's text key: every line apart, as the settlement's
+ * receipt holds it (src/sim/field/index.ts, receiptOf: exact-rules G3, F5). Null before the run has ended.
+ * "Base pay" is the receipt's defeat_floor; "Gold lost" is what the route did not keep.
+ */
+export function goldLines(state: State): Record<string, number> | null {
+  const r = receiptOf(state);
+  if (r === null) return null;
+  return {
+    'run.result.collected': r.collected,
+    'run.result.ground_chests': r.chestGoldAtEnd,
+    'run.result.survival_bonus': r.quarterGold,
+    'run.result.clear_bonus': r.clearBonus,
+    'run.result.first_clear_bonus': r.firstClearBonus,
+    'run.result.gold_kept': r.kept,
+    'run.result.gold_lost': r.notKept,
+    'run.result.base_pay': r.defeatFloor,
   };
-  for (const [key, line] of Object.entries(GOLD_LINE)) out[key] = state.gold.lines[line] ?? null;
-  return out;
 }
 
 function bindResults(elements: LayoutElement[], state: State): void {
@@ -34,19 +35,20 @@ function bindResults(elements: LayoutElement[], state: State): void {
   setText(named(elements, 'stat TIME value'), clockText(state.clock.wave));
   setText(named(elements, 'stat KILLS value'), count(end.kills));
   setText(named(elements, 'stat LEVEL value'), count(end.runLevel));
-  const lines = goldLines(state);
+  const receipt = receiptOf(state);
+  const lines = goldLines(state) ?? {};
   for (const strip of each(elements)) {
     const list = kids(strip);
     list.forEach((el, i) => {
       if (el.text_key === undefined || !(el.text_key in lines) || !el.name.startsWith('line ')) return;
-      if (el.text_key === 'run.result.survival_bonus') el.vars = { n: state.gold.quarters };
+      if (el.text_key === 'run.result.survival_bonus') el.vars = { n: receipt?.quarters ?? state.gold.quarters };
       const amount = lines[el.text_key];
       const value = list[i + 1];
-      if (value !== undefined && / amount$/.test(value.name)) setText(value, amount === null || amount === undefined ? NO_VALUE : count(amount));
+      if (value !== undefined && / amount$/.test(value.name)) setText(value, amount === undefined ? NO_VALUE : count(amount));
     });
   }
   const total = named(elements, 'total gold amount');
-  if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(end.bankedGold) }; }
+  if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
   const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name));
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
@@ -62,12 +64,13 @@ function bindResults(elements: LayoutElement[], state: State): void {
       else if (/^damage (?!art |row )/.test(k.name) && k.text !== undefined) setText(k, count(damage));
     }
   });
-  // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health.
-  const boss = state.boss;
-  const foe = boss === null ? undefined : state.enemies.find((e) => e.id === boss.enemyId);
-  if (boss !== null) setVars(elements, 'run.defeat.ring_heading', { boss: nameOf(boss.card) });
-  const bar = named(elements, 'boss health bar fill');
-  if (bar && foe !== undefined) bar.amount = share(foe.hp, foe.maxHp);
+  // The ring heading of a defeat inside a boss's ring: the boss's shown name and what was left of its health (exact-rules G7).
+  const fight = receipt?.fight ?? null;
+  if (fight !== null) {
+    setVars(elements, 'run.defeat.ring_heading', { boss: nameOf(fight.card) });
+    const bar = named(elements, 'boss health bar fill');
+    if (bar) bar.amount = share(fight.hp, fight.maxHp);
+  }
   // Phase 1 holds one level and no Upgrades screen (work/PHASE-1-MAP.md 6.1): the two buttons show, dim.
   for (const key of ['run.victory.next', 'run.result.upgrades']) for (const el of byKey(elements, key)) el.off = true;
 }

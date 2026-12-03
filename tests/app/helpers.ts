@@ -1,0 +1,55 @@
+// What the tests of the app share: a core at a reference window, the way to a hand, and the controls of
+// the screen showing, composed from its carried layout as the page composes them.
+import { readFileSync } from 'node:fs';
+import showcase from '../../config/showcase.json';
+import { createCore } from '../../src/app/core';
+import type { Core } from '../../src/app/core';
+import { stepHz } from '../../src/sim/index';
+import { bound } from '../../src/ui/bound';
+import { compose } from '../../src/ui/compose';
+import type { Composed } from '../../src/ui/compose';
+import type { LayoutFile } from '../../src/ui/layouts';
+import { referenceWindow } from '../../src/ui/window-rule';
+import { nameOf, words } from '../../src/ui/words';
+
+const windows = showcase.windows as unknown as Record<string, { width: number; height: number }>;
+export const WINDOW_NAMES = Object.keys(windows);
+export const windowOf = (name: string) => referenceWindow(name, windows[name]!);
+export const SEED = showcase.seed;
+export const makeCore = (window = 'wide', seed = SEED): Core => createCore({ window: windowOf(window), seed });
+
+export function layoutFile(id: string, moment: string, family: string): LayoutFile {
+  return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}.json`, import.meta.url), 'utf8')) as LayoutFile;
+}
+
+/** The screen showing, composed as the page composes it. */
+export function composed(core: Core): Composed {
+  const screen = core.screen();
+  const lay = core.layout();
+  const file = layoutFile(screen.id, screen.moment ?? screen.id, lay.family);
+  const laid = bound(screen.id, file, core.fixed() ? null : core.state(), core.ui(), !core.fixed());
+  return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
+}
+
+const SECONDS_PER_MINUTE = 60; // a unit of time
+/** The most steps a hand can take to open on today's registry: a minute of the wave clock (the stand-in of the experience), twice over. */
+export const handLimit = (): number => SECONDS_PER_MINUTE * stepHz() * WINDOW_NAMES.length;
+
+/** Step until the screen's id is the one asked; throws past the limit. Returns the steps taken. */
+export function stepTo(core: Core, id: string, limit = handLimit()): number {
+  let n = 0;
+  while (core.screen().id !== id) {
+    if (n >= limit || !core.step()) throw new Error(`"${id}" was not reached in ${n} steps; the screen is ${JSON.stringify(core.screen())}`);
+    n += 1;
+  }
+  return n;
+}
+
+/** From the Title of a first launch to an open hand that takes presses. */
+export function toHand(core: Core): void {
+  core.act('menu.title.ride');
+  stepTo(core, 'level_up');
+  const state = core.state()!;
+  const overlay = state.run.overlay!;
+  while (core.state()!.run.gateTick < overlay.inputFrom) core.step();
+}

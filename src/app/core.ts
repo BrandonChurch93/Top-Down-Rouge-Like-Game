@@ -13,7 +13,7 @@ import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
 import type { FrameRules, Sim } from './rules';
-import { SoundCounts } from './sounds';
+import { SoundCounts } from '../sound/cues';
 import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { createStore } from './store';
 import type { Store } from './store';
@@ -54,7 +54,7 @@ export interface Core {
   act(control: string): Taken;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
-  /** One call of step() of the rules; false outside a run. */
+  /** One call of step() of the rules; false outside a run and after its end. */
   step(): boolean;
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
@@ -257,6 +257,8 @@ export function createCore(options: CoreOptions): Core {
   function step(): boolean {
     if (sim === null) return false;
     const state = sim.state;
+    // The run has ended: the results stand and the rules take no more steps.
+    if (state.run.end !== null) return false;
     if (relay !== null) {
       if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
     }
