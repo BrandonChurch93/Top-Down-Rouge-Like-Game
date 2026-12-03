@@ -10,46 +10,108 @@
     "level_up",
     "chest",
     "victory",
-    "defeat"
+    "defeat",
+    "pause"
   ],
   "originals": {
     "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+    "assets-src/ui-kit/original/cap.bumper.cap.webp": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",
     "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
     "assets-src/ui-kit/original/floor.iron.floor.webp": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
     "assets-src/ui-kit/original/floor.parchment.floor.webp": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f",
     "assets-src/ui-kit/original/frame.ready.frame.webp": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86",
     "assets-src/ui-kit/original/key.square.cap.webp": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
+    "assets-src/ui-kit/original/key.wide.cap.webp": "1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf",
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+    "assets-src/ui-kit/original/node.cleared.webp": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b",
+    "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
+    "assets-src/ui-kit/original/node.open.webp": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
     "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
     "assets-src/ui-kit/original/plate.stat.plate.webp": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+    "assets-src/ui-kit/original/redraw/badge.gold.png": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+    "assets-src/ui-kit/original/redraw/badge.iron.png": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+    "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
     "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
     "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
     "assets-src/ui-kit/original/redraw/button.disabled.plate.png": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+    "assets-src/ui-kit/original/redraw/button.dock.normal.png": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594",
     "assets-src/ui-kit/original/redraw/button.gold.normal.png": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "assets-src/ui-kit/original/redraw/button.iconbox.box.png": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
     "assets-src/ui-kit/original/redraw/button.iconbox.pause.png": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
     "assets-src/ui-kit/original/redraw/button.iron.normal.png": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
     "assets-src/ui-kit/original/redraw/button.small.gold.normal.png": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
     "assets-src/ui-kit/original/redraw/button.small.iron.normal.png": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
     "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
     "assets-src/ui-kit/original/redraw/card.frame.default.frame.png": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "assets-src/ui-kit/original/redraw/chip.selected.png": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+    "assets-src/ui-kit/original/redraw/chip.unselected.png": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+    "assets-src/ui-kit/original/redraw/frame.page.rails_t1.png": "cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7",
+    "assets-src/ui-kit/original/redraw/header.bar.bar.png": "935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4",
     "assets-src/ui-kit/original/redraw/header.plate.plate.png": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "assets-src/ui-kit/original/redraw/icon.achievement.all_six_ablaze.png": "132db5a715c3fa0f08526ba98f958aede8a952822eb2b30792d70dd437d6e70b",
+    "assets-src/ui-kit/original/redraw/icon.achievement.bound_in_union.png": "e82636c5d912df1999259187fd9341381b9d97a3e9b32738c96dc2eed8978277",
+    "assets-src/ui-kit/original/redraw/icon.achievement.dawnbringer.png": "5eb18688dd8db2ef02c1b58cf88618b38762a34bd92aa2d394dfc3a3176d61e1",
+    "assets-src/ui-kit/original/redraw/icon.achievement.forge_master.png": "7f9e5a47eda6894dd98999fb834093bfa806f4bbed267cc73aadbc66230408db",
+    "assets-src/ui-kit/original/redraw/icon.achievement.keeper_of_the_bestiary.png": "ec3311fa125e6930d9b464650205d0b105b4a137ac1318d520c5f01916c77e2c",
+    "assets-src/ui-kit/original/redraw/icon.achievement.rider_of_every_beast.png": "e491e378ed034e0e643371dc737a54ef0e768b45e663039ad04bc4afdbbd7ae8",
+    "assets-src/ui-kit/original/redraw/icon.achievement.slayer_of_hosts.png": "664a2152b0cd3e63dcee84dbd7316c5a1eacdde05b2236368697bd36ef4cbc3a",
+    "assets-src/ui-kit/original/redraw/icon.achievement.unbroken_oath.png": "326b7deceef2eb1581c2da17693d8792bb9fcf25271c0fbadaeab478e60a46ac",
+    "assets-src/ui-kit/original/redraw/icon.achievement.unscathed.png": "c960db302346df4fa5ba994c96ea1302a3d182ec546cbdc86593c9cf46973988",
+    "assets-src/ui-kit/original/redraw/icon.back.png": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974",
     "assets-src/ui-kit/original/redraw/icon.banish.png": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+    "assets-src/ui-kit/original/redraw/icon.book.png": "d4a5194444169af87b5680535733fa5b907b55a4469630353b9faa9c225e4fb4",
     "assets-src/ui-kit/original/redraw/icon.coin_stack.png": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+    "assets-src/ui-kit/original/redraw/icon.controller_lost.png": "8743182fc33acc3ff620821cbe6b9b293e65f59ab67110e194fa232ad5b2a40f",
+    "assets-src/ui-kit/original/redraw/icon.crown.crown_t1.png": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1",
+    "assets-src/ui-kit/original/redraw/icon.element.blight.png": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8",
+    "assets-src/ui-kit/original/redraw/icon.element.fire.png": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766",
+    "assets-src/ui-kit/original/redraw/icon.element.frost.png": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e",
+    "assets-src/ui-kit/original/redraw/icon.element.holy.png": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48",
+    "assets-src/ui-kit/original/redraw/icon.element.steel.png": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384",
+    "assets-src/ui-kit/original/redraw/icon.element.storm.png": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294",
+    "assets-src/ui-kit/original/redraw/icon.gear.png": "773b394dc59034e0a2d040a33d54517b89e46fbc419b1e0840787d0725cf307a",
     "assets-src/ui-kit/original/redraw/icon.hold.png": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+    "assets-src/ui-kit/original/redraw/icon.horse.gold.png": "b413dbe5cd72d3c01aa3c0d2e4e9d6058227c34a261efe5802057b8028268402",
     "assets-src/ui-kit/original/redraw/icon.horseshoe.png": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034",
     "assets-src/ui-kit/original/redraw/icon.hourglass.png": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3",
+    "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+    "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380",
+    "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9",
     "assets-src/ui-kit/original/redraw/icon.level_star.png": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
+    "assets-src/ui-kit/original/redraw/icon.menu.castle.png": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
+    "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
+    "assets-src/ui-kit/original/redraw/icon.padlock.png": "b9662a1c49b64b9fc38e049a7240145225954c8dbcaead708262c6134f377b42",
     "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
     "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+    "assets-src/ui-kit/original/redraw/icon.single.card_pair.png": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991",
+    "assets-src/ui-kit/original/redraw/icon.single.chest.png": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e",
+    "assets-src/ui-kit/original/redraw/icon.single.winged_heart.png": "3a47429381766673c16c17d77b2f073946972b62409ad1d45a0f58de482420b3",
     "assets-src/ui-kit/original/redraw/icon.skip.png": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8",
     "assets-src/ui-kit/original/redraw/icon.skull.large.png": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8",
+    "assets-src/ui-kit/original/redraw/icon.stat.blue_gem.png": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c",
+    "assets-src/ui-kit/original/redraw/icon.stat.crossed_swords.png": "52501905eecbc5e1bc8b849846f25c2ebce0dc05f30d74a3fde7d05af241fe8c",
+    "assets-src/ui-kit/original/redraw/icon.stat.heart.png": "5d6c0c9e38d1d4b920e403bd52b26e94e549b0d9269fc5f820e0156513f2e69c",
+    "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905",
+    "assets-src/ui-kit/original/redraw/icon.stat.horseshoe.png": "f0a469c5ba56c609c59711daeef4ad083f5383418db90e03e155d44c264e882c",
+    "assets-src/ui-kit/original/redraw/icon.stat.leaf_drop.png": "eb53315e04d28ff965d4988ceec53c7ab3898b7e3f26cab191995d6027cdf5dc",
+    "assets-src/ui-kit/original/redraw/icon.stat.magnet.png": "0bbcff783bb373accca84669c816a2bf8069ba09388a6c1bd6458dcbf8a388ba",
+    "assets-src/ui-kit/original/redraw/icon.stat.pouch.png": "06a45d0fc1824235890c0501e44ec8fbdd557f6f366b028b9ff925599d425339",
+    "assets-src/ui-kit/original/redraw/icon.stat.shield.png": "5b9cb66a37e3dd0d4c83048ae38db1fe09fc704c4f3ef4ba2e3c7f9f59d19792",
+    "assets-src/ui-kit/original/redraw/icon.stat.sun_ring.png": "6466ec20f7e59cba93d12fcb48a123891f907ebaaf9542d57ecef53f28dbf95a",
+    "assets-src/ui-kit/original/redraw/icon.stat.sword.png": "4c1b5ce3770c5fce1f9ceceb406b99aa9e1f3012a4c77c1ec1c65bc22aec5f12",
+    "assets-src/ui-kit/original/redraw/icon.tick.png": "53d433da5dfac19f5913778c877cbcae130736c24e7b43f0da57312ebe2daeca",
+    "assets-src/ui-kit/original/redraw/icon.turn.png": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6",
+    "assets-src/ui-kit/original/redraw/icon.warning.png": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
     "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
+    "assets-src/ui-kit/original/redraw/medallion.element.medallion.png": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5",
+    "assets-src/ui-kit/original/redraw/node.current.node.png": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03",
     "assets-src/ui-kit/original/redraw/panel.crest.crest.png": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "assets-src/ui-kit/original/redraw/path.dash.travelled.png": "d9b67de13d895cbb49678c48035356ecdb5b7c5cd8276f460db714e38a8657e2",
     "assets-src/ui-kit/original/redraw/pennant.victory.pennant.png": "f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2",
     "assets-src/ui-kit/original/redraw/pill.dark.pill.png": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
     "assets-src/ui-kit/original/redraw/pill.dark.plain.png": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
@@ -59,10 +121,15 @@
     "assets-src/ui-kit/original/redraw/pips.diamond.filled.png": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
     "assets-src/ui-kit/original/redraw/pips.dot.empty.png": "b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa",
     "assets-src/ui-kit/original/redraw/pips.dot.filled.png": "986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe",
+    "assets-src/ui-kit/original/redraw/plaque.land.plaque.png": "41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43",
     "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+    "assets-src/ui-kit/original/redraw/plate.lesson.stud.png": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b",
     "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
     "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+    "assets-src/ui-kit/original/redraw/plate.notice.stud.png": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15",
     "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
+    "assets-src/ui-kit/original/redraw/plate.wallet.plate.png": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
+    "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
     "assets-src/ui-kit/original/redraw/seal.seal.png": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
     "assets-src/ui-kit/original/redraw/seal.star.pale.png": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
     "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
@@ -70,6 +137,8 @@
     "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "assets-src/ui-kit/original/redraw/tab.selected.png": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
+    "assets-src/ui-kit/original/redraw/tab.unselected.png": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
     "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
     "assets-src/ui-kit/original/redraw/well.art.chosen.png": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
     "assets-src/ui-kit/original/redraw/well.art.locked.png": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
@@ -77,7 +146,10 @@
     "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
-    "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b"
+    "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+    "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
+    "assets-src/ui-kit/original/takes/icon_restart_t1.png": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
+    "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f"
   },
   "fonts": {
     "display": {
@@ -95,6 +167,97 @@
     }
   },
   "parts": {
+    "badge": {
+      "file": "kit/badge.iron.png",
+      "size": [
+        583,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 583,
+        "h": 72
+      },
+      "kind": "plate",
+      "caps": [
+        50,
+        50
+      ],
+      "run": 483,
+      "clear_from": [
+        32,
+        31
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/badge.iron.png",
+      "states": {
+        "gold": "badge.gold",
+        "iron": "badge.iron"
+      },
+      "default_state": "iron",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_bestiary",
+        "evolve_fuse_choice",
+        "fusion",
+        "loadout",
+        "outfitter",
+        "stable"
+      ]
+    },
+    "badge.gold": {
+      "file": "kit/badge.gold.png",
+      "size": [
+        652,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 652,
+        "h": 72
+      },
+      "kind": "plate",
+      "caps": [
+        44,
+        86
+      ],
+      "run": 522,
+      "clear_from": [
+        29,
+        29
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/badge.gold.png"
+    },
+    "badge.iron": {
+      "file": "kit/badge.iron.png",
+      "size": [
+        583,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 583,
+        "h": 72
+      },
+      "kind": "plate",
+      "caps": [
+        50,
+        50
+      ],
+      "run": 483,
+      "clear_from": [
+        32,
+        31
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/badge.iron.png"
+    },
     "bar.boss.notch": {
       "file": "kit/bar.boss.notch.webp",
       "size": [
@@ -150,6 +313,41 @@
         "defeat"
       ]
     },
+    "bar.groove.track": {
+      "file": "kit/bar.groove.track.png",
+      "size": [
+        515,
+        30
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 515,
+        "h": 30
+      },
+      "kind": "plate",
+      "caps": [
+        30,
+        30
+      ],
+      "run": 455,
+      "way": 3,
+      "well": [
+        10,
+        6,
+        10,
+        7
+      ],
+      "clear_from": [
+        11,
+        11
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/bar.groove.track.track.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
     "bar.health.track": {
       "file": "kit/bar.health.track.png",
       "size": [
@@ -184,7 +382,8 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "bar.xp.track": {
@@ -221,7 +420,8 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "box.block": {
@@ -285,6 +485,37 @@
         "level_up"
       ]
     },
+    "button.dock": {
+      "file": "kit/button.dock.png",
+      "size": [
+        1112,
+        240
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1112,
+        "h": 240
+      },
+      "kind": "plate",
+      "caps": [
+        155,
+        120
+      ],
+      "run": 837,
+      "clear_from": [
+        29,
+        29
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.dock.normal.png",
+      "asked_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ]
+    },
     "button.gold": {
       "file": "kit/button.gold.png",
       "size": [
@@ -312,7 +543,64 @@
       "asked_by": [
         "chest",
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
+      ]
+    },
+    "button.iconbox": {
+      "file": "kit/button.iconbox.png",
+      "size": [
+        192,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 192
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 36,
+        "top": 36,
+        "right": 36,
+        "bottom": 36
+      },
+      "slice_pt": 10,
+      "floor_inset_pt": 5,
+      "floor_fill": "#17130f",
+      "inner_shadow_pt": 9,
+      "run": [
+        120,
+        120
+      ],
+      "fixed": true,
+      "middle": "own",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/button.iconbox.box.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "credits",
+        "delete_save",
+        "import_save",
+        "land_view",
+        "loadout",
+        "main_menu",
+        "outfitter",
+        "refund_confirm",
+        "remap_keys",
+        "resume_panel",
+        "save_notices",
+        "settings",
+        "stable",
+        "store",
+        "title",
+        "upgrades",
+        "world_map"
       ]
     },
     "button.iconbox.pause": {
@@ -345,7 +633,8 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "button.iron": {
@@ -374,7 +663,8 @@
       "from": "assets-src/ui-kit/original/redraw/button.iron.normal.png",
       "asked_by": [
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "button.small": {
@@ -466,6 +756,30 @@
         "level_up"
       ]
     },
+    "cap.bumper": {
+      "file": "kit/cap.bumper.webp",
+      "size": [
+        436,
+        206
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 436,
+        "h": 206
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/cap.bumper.cap.webp",
+      "asked_by": [
+        "buy_confirm",
+        "controller_lost",
+        "outfitter",
+        "remap_keys",
+        "settings",
+        "store"
+      ]
+    },
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
       "size": [
@@ -532,6 +846,90 @@
         "level_up"
       ]
     },
+    "chip": {
+      "file": "kit/chip.unselected.png",
+      "size": [
+        652,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 652,
+        "h": 156
+      },
+      "kind": "plate",
+      "caps": [
+        38,
+        32
+      ],
+      "run": 582,
+      "clear_from": [
+        24,
+        24
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/chip.unselected.png",
+      "states": {
+        "selected": "chip.selected",
+        "unselected": "chip.unselected"
+      },
+      "default_state": "unselected",
+      "asked_by": [
+        "codex_armoury",
+        "codex_bestiary"
+      ]
+    },
+    "chip.selected": {
+      "file": "kit/chip.selected.png",
+      "size": [
+        655,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 655,
+        "h": 156
+      },
+      "kind": "plate",
+      "caps": [
+        41,
+        42
+      ],
+      "run": 572,
+      "clear_from": [
+        24,
+        25
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/chip.selected.png"
+    },
+    "chip.unselected": {
+      "file": "kit/chip.unselected.png",
+      "size": [
+        652,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 652,
+        "h": 156
+      },
+      "kind": "plate",
+      "caps": [
+        38,
+        32
+      ],
+      "run": 582,
+      "clear_from": [
+        24,
+        24
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/chip.unselected.png"
+    },
     "divider": {
       "file": "kit/divider.webp",
       "size": [
@@ -593,6 +991,26 @@
         "chest"
       ]
     },
+    "frame.page.rails.t1": {
+      "file": "kit/frame.page.rails.t1.png",
+      "size": [
+        1499,
+        800
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1499,
+        "h": 800
+      },
+      "kind": "piece",
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/redraw/frame.page.rails_t1.png",
+      "asked_by": [
+        "campaign_ending",
+        "mount_won"
+      ]
+    },
     "frame.ready": {
       "file": "kit/frame.ready.webp",
       "size": [
@@ -613,6 +1031,43 @@
         "hud",
         "level_up",
         "chest"
+      ]
+    },
+    "header.bar": {
+      "file": "kit/header.bar.png",
+      "size": [
+        1363,
+        216
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1363,
+        "h": 216
+      },
+      "kind": "plate",
+      "caps": [
+        54,
+        54
+      ],
+      "run": 1255,
+      "clear_from": [
+        18,
+        18
+      ],
+      "status": "fault",
+      "from": "assets-src/ui-kit/original/redraw/header.bar.bar.png",
+      "asked_by": [
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "land_view",
+        "refund_confirm",
+        "stable",
+        "store",
+        "upgrades",
+        "world_map"
       ]
     },
     "header.plate": {
@@ -644,6 +1099,216 @@
         "chest"
       ]
     },
+    "icon.achievement.all_six_ablaze": {
+      "file": "kit/icon.achievement.all_six_ablaze.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.all_six_ablaze.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.bound_in_union": {
+      "file": "kit/icon.achievement.bound_in_union.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.bound_in_union.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.dawnbringer": {
+      "file": "kit/icon.achievement.dawnbringer.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.dawnbringer.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.forge_master": {
+      "file": "kit/icon.achievement.forge_master.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.forge_master.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.keeper_of_the_bestiary": {
+      "file": "kit/icon.achievement.keeper_of_the_bestiary.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.keeper_of_the_bestiary.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.rider_of_every_beast": {
+      "file": "kit/icon.achievement.rider_of_every_beast.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.rider_of_every_beast.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.slayer_of_hosts": {
+      "file": "kit/icon.achievement.slayer_of_hosts.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.slayer_of_hosts.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.unbroken_oath": {
+      "file": "kit/icon.achievement.unbroken_oath.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.unbroken_oath.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.achievement.unscathed": {
+      "file": "kit/icon.achievement.unscathed.png",
+      "size": [
+        228,
+        228
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 228,
+        "h": 228
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.achievement.unscathed.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.back": {
+      "file": "kit/icon.back.png",
+      "size": [
+        107,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 107,
+        "h": 72
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.back.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "credits",
+        "delete_save",
+        "import_save",
+        "land_view",
+        "loadout",
+        "main_menu",
+        "outfitter",
+        "refund_confirm",
+        "remap_keys",
+        "resume_panel",
+        "save_notices",
+        "settings",
+        "stable",
+        "store",
+        "upgrades",
+        "world_map"
+      ]
+    },
     "icon.banish": {
       "file": "kit/icon.banish.png",
       "size": [
@@ -660,7 +1325,9 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.banish.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "banish_confirm",
+        "teach_captions"
       ]
     },
     "icon.banish.light": {
@@ -685,6 +1352,28 @@
         "level_up"
       ]
     },
+    "icon.book": {
+      "file": "kit/icon.book.png",
+      "size": [
+        141,
+        88
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 141,
+        "h": 88
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.book.png",
+      "asked_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ]
+    },
     "icon.boss_skull": {
       "file": "kit/icon.boss_skull.png",
       "size": [
@@ -704,7 +1393,34 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "restart_confirm"
+      ]
+    },
+    "icon.castle": {
+      "file": "kit/icon.castle.png",
+      "size": [
+        45,
+        39
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 39
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.menu.castle.png",
+      "asked_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
       ]
     },
     "icon.close": {
@@ -725,7 +1441,10 @@
       "take": "original/takes/icon_close_t2.png",
       "from": "assets-src/ui-kit/original/takes/icon_close_t2.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "abandon_confirm",
+        "banish_confirm",
+        "resume_panel"
       ]
     },
     "icon.coin": {
@@ -748,7 +1467,232 @@
         "level_up",
         "chest",
         "victory",
-        "defeat"
+        "defeat",
+        "pause",
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "controller_lost",
+        "end_run_confirm",
+        "kit_swatch",
+        "land_view",
+        "leave_prompt",
+        "loadout",
+        "main_menu",
+        "outfitter",
+        "refund_confirm",
+        "restart_confirm",
+        "resume_panel",
+        "save_notices",
+        "stable",
+        "store",
+        "teach_captions",
+        "upgrades",
+        "world_map"
+      ]
+    },
+    "icon.controller_lost": {
+      "file": "kit/icon.controller_lost.png",
+      "size": [
+        253,
+        165
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 253,
+        "h": 165
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.controller_lost.png",
+      "asked_by": [
+        "controller_lost"
+      ]
+    },
+    "icon.crossed_swords": {
+      "file": "kit/icon.crossed_swords.png",
+      "size": [
+        45,
+        42
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 45,
+        "h": 42
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png",
+      "asked_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
+      ]
+    },
+    "icon.crown": {
+      "file": "kit/icon.crown.png",
+      "size": [
+        36,
+        23
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 23
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.crown.crown_t1.png",
+      "asked_by": [
+        "land_view"
+      ]
+    },
+    "icon.element.blight": {
+      "file": "kit/icon.element.blight.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.blight.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.element.fire": {
+      "file": "kit/icon.element.fire.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.fire.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.element.frost": {
+      "file": "kit/icon.element.frost.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.frost.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.element.holy": {
+      "file": "kit/icon.element.holy.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.holy.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.element.steel": {
+      "file": "kit/icon.element.steel.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.steel.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.element.storm": {
+      "file": "kit/icon.element.storm.png",
+      "size": [
+        186,
+        186
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 186,
+        "h": 186
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.element.storm.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "icon.gear": {
+      "file": "kit/icon.gear.png",
+      "size": [
+        106,
+        108
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 106,
+        "h": 108
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.gear.png",
+      "asked_by": [
+        "pause",
+        "abandon_confirm",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "main_menu",
+        "restart_confirm",
+        "resume_panel",
+        "save_notices",
+        "title"
       ]
     },
     "icon.guide_arrow": {
@@ -769,7 +1713,32 @@
       "take": "original/takes/icon_guide_arrow_t1.png",
       "from": "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png",
       "asked_by": [
-        "hud"
+        "hud",
+        "boss_warning",
+        "teach_captions"
+      ]
+    },
+    "icon.hits_taken": {
+      "file": "kit/icon.hits_taken.png",
+      "size": [
+        33,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png",
+      "asked_by": [
+        "pause",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "restart_confirm"
       ]
     },
     "icon.hold": {
@@ -788,7 +1757,8 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.hold.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "teach_captions"
       ]
     },
     "icon.hold.light": {
@@ -810,7 +1780,30 @@
       "ink": true,
       "ink_colour": "#f4ecd8",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "banish_confirm"
+      ]
+    },
+    "icon.horse.gold": {
+      "file": "kit/icon.horse.gold.png",
+      "size": [
+        123,
+        117
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 123,
+        "h": 117
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.horse.gold.png",
+      "asked_by": [
+        "abandon_confirm",
+        "main_menu",
+        "resume_panel",
+        "save_notices"
       ]
     },
     "icon.horseshoe": {
@@ -829,7 +1822,9 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.horseshoe.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "banish_confirm",
+        "teach_captions"
       ]
     },
     "icon.horseshoe.ink": {
@@ -851,7 +1846,95 @@
       "ink": true,
       "ink_colour": "#070100",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "banish_confirm",
+        "teach_captions"
+      ]
+    },
+    "icon.land_badge.flame": {
+      "file": "kit/icon.land_badge.flame.png",
+      "size": [
+        71,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 72
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png",
+      "asked_by": [
+        "land_view"
+      ]
+    },
+    "icon.land_badge.tower": {
+      "file": "kit/icon.land_badge.tower.png",
+      "size": [
+        70,
+        72
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 70,
+        "h": 72
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png",
+      "asked_by": [
+        "land_view"
+      ]
+    },
+    "icon.laurel_padlock": {
+      "file": "kit/icon.laurel_padlock.png",
+      "size": [
+        210,
+        77
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 210,
+        "h": 77
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.padlock": {
+      "file": "kit/icon.padlock.png",
+      "size": [
+        180,
+        232
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 180,
+        "h": 232
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.padlock.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "land_view",
+        "loadout",
+        "outfitter",
+        "stable",
+        "store",
+        "world_map"
       ]
     },
     "icon.pause": {
@@ -872,7 +1955,51 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause",
+        "banish_confirm",
+        "boss_bar",
+        "boss_warning",
+        "controller_lost",
+        "credits",
+        "end_run_confirm",
+        "evolution",
+        "evolve_fuse_choice",
+        "found_banner",
+        "fusion",
+        "land_rules",
+        "leave_prompt",
+        "post_revive",
+        "restart_confirm",
+        "revive_prompt",
+        "settings",
+        "teach_captions",
+        "title"
+      ]
+    },
+    "icon.quit": {
+      "file": "kit/icon.quit.png",
+      "size": [
+        74,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 74,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.quit is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear and icon.back passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its door and its arrow's shaft are lighter than the body of the kit's icon.gear, its arrowhead is small, and it is narrower than the gear. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "take": "original/takes/icon_quit_t1.png",
+      "from": "assets-src/ui-kit/original/takes/icon_quit_t1.png",
+      "asked_by": [
+        "pause",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "restart_confirm"
       ]
     },
     "icon.reroll": {
@@ -891,7 +2018,8 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.reroll.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "teach_captions"
       ]
     },
     "icon.reroll.light": {
@@ -914,7 +2042,121 @@
       "ink_colour": "#f4ecd8",
       "asked_by": [
         "level_up",
-        "chest"
+        "chest",
+        "banish_confirm"
+      ]
+    },
+    "icon.restart": {
+      "file": "kit/icon.restart.png",
+      "size": [
+        69,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 69,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.restart is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.gear, icon.back and icon.turn passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its ring's band is lighter than the body of the kit's icon.gear, which stands on the same iron plate between it and the quit mark; and it is the mirror of the kit's icon.turn: the two must never share a screen (the lead's eye). The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "take": "original/takes/icon_restart_t1.png",
+      "from": "assets-src/ui-kit/original/takes/icon_restart_t1.png",
+      "asked_by": [
+        "pause",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "restart_confirm"
+      ]
+    },
+    "icon.resume": {
+      "file": "kit/icon.resume.png",
+      "size": [
+        64,
+        75
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 75
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The record's icon.resume is a placeholder the compose tool drew by code; research/round7/compose/icons.json names the meaning only as an alias and references/kit/ holds no file of it (RECIPE.md, Pause (KIT 6)). Take 1, the one take ordered (gpt_image_2_6_flare, UI17-1 and the kit's icon.banish, icon.hold and icon.reroll passed in; the whole words of the call in RECIPE.md, written before the call), was shown to the lead beside the kit's nearest icons at the game's size and KEPT AS A PIECE, NOT APPROVED, by his word of Dec 3, 2026, 8:56 AM MT; it goes on Brandon's list. Its faults, as the lead let them stand: its line is the dark line of the kit's icon.banish and icon.hold and reads light beside the heavy word of the gold button. The piece is made from the take by pieces/make.py: its inside set whole, cut to its drawn box, reduced once to the kit's icon height.",
+      "take": "original/takes/icon_resume_t1.png",
+      "from": "assets-src/ui-kit/original/takes/icon_resume_t1.png",
+      "asked_by": [
+        "pause",
+        "controller_lost",
+        "end_run_confirm",
+        "leave_prompt",
+        "restart_confirm"
+      ]
+    },
+    "icon.single.card_pair": {
+      "file": "kit/icon.single.card_pair.png",
+      "size": [
+        48,
+        45
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 45
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.single.card_pair.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.single.chest": {
+      "file": "kit/icon.single.chest.png",
+      "size": [
+        48,
+        37
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 37
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.single.chest.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.single.winged_heart": {
+      "file": "kit/icon.single.winged_heart.png",
+      "size": [
+        48,
+        34
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 34
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.single.winged_heart.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
       ]
     },
     "icon.skip": {
@@ -934,7 +2176,10 @@
       "from": "assets-src/ui-kit/original/redraw/icon.skip.png",
       "asked_by": [
         "level_up",
-        "chest"
+        "chest",
+        "banish_confirm",
+        "fusion",
+        "teach_captions"
       ]
     },
     "icon.skull.large": {
@@ -955,6 +2200,153 @@
       "asked_by": [
         "victory",
         "defeat"
+      ]
+    },
+    "icon.stat.area": {
+      "file": "kit/icon.stat.area.png",
+      "size": [
+        36,
+        33
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 33
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.sun_ring.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.armour": {
+      "file": "kit/icon.stat.armour.png",
+      "size": [
+        31,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 31,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.shield.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.attack_speed": {
+      "file": "kit/icon.stat.attack_speed.png",
+      "size": [
+        36,
+        34
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 34
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.crossed_swords.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.damage": {
+      "file": "kit/icon.stat.damage.png",
+      "size": [
+        36,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.sword.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.gold": {
+      "file": "kit/icon.stat.gold.png",
+      "size": [
+        33,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 33,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.pouch.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.healing": {
+      "file": "kit/icon.stat.healing.png",
+      "size": [
+        36,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.leaf_drop.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.health": {
+      "file": "kit/icon.stat.health.png",
+      "size": [
+        36,
+        33
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 33
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.heart.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
       ]
     },
     "icon.stat.hourglass": {
@@ -997,6 +2389,164 @@
         "defeat"
       ]
     },
+    "icon.stat.mount_speed": {
+      "file": "kit/icon.stat.mount_speed.png",
+      "size": [
+        36,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.horseshoe.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.pickup": {
+      "file": "kit/icon.stat.pickup.png",
+      "size": [
+        35,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 35,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.magnet.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.stat.xp": {
+      "file": "kit/icon.stat.xp.png",
+      "size": [
+        36,
+        36
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 36,
+        "h": 36
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.stat.blue_gem.png",
+      "asked_by": [
+        "buy_confirm",
+        "refund_confirm",
+        "upgrades"
+      ]
+    },
+    "icon.tick": {
+      "file": "kit/icon.tick.png",
+      "size": [
+        73,
+        66
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 66
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.tick.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "land_view",
+        "loadout",
+        "outfitter",
+        "stable"
+      ]
+    },
+    "icon.tick.dark": {
+      "file": "kit/icon.tick.png",
+      "size": [
+        73,
+        66
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 73,
+        "h": 66
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.tick.png",
+      "copy_of": "icon.tick",
+      "ink": true,
+      "ink_colour": "#0c0906",
+      "asked_by": [
+        "codex_achievements"
+      ]
+    },
+    "icon.turn_left": {
+      "file": "kit/icon.turn_left.png",
+      "size": [
+        76,
+        90
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 76,
+        "h": 90
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.turn.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "loadout",
+        "outfitter",
+        "stable",
+        "store"
+      ]
+    },
+    "icon.warning": {
+      "file": "kit/icon.warning.png",
+      "size": [
+        99,
+        86
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 99,
+        "h": 86
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/icon.warning.png",
+      "asked_by": [
+        "import_save",
+        "main_menu",
+        "resume_panel",
+        "save_notices",
+        "settings",
+        "title"
+      ]
+    },
     "key.square": {
       "file": "kit/key.square.webp",
       "size": [
@@ -1013,7 +2563,54 @@
       "status": "passed",
       "from": "assets-src/ui-kit/original/key.square.cap.webp",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "pause"
+      ]
+    },
+    "key.wide": {
+      "file": "kit/key.wide.webp",
+      "size": [
+        924,
+        211
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 924,
+        "h": 211
+      },
+      "kind": "plate",
+      "caps": [
+        66,
+        66
+      ],
+      "run": 792,
+      "clear_from": [
+        21,
+        20
+      ],
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/key.wide.cap.webp",
+      "asked_by": [
+        "pause",
+        "abandon_confirm",
+        "buy_confirm",
+        "campaign_ending",
+        "credits",
+        "delete_save",
+        "end_run_confirm",
+        "import_save",
+        "leave_prompt",
+        "loadout",
+        "mount_won",
+        "outfitter",
+        "remap_keys",
+        "restart_confirm",
+        "save_notices",
+        "settings",
+        "stable",
+        "store",
+        "world_map"
       ]
     },
     "marker.chest": {
@@ -1035,6 +2632,51 @@
         "hud"
       ]
     },
+    "medallion.element": {
+      "file": "kit/medallion.element.png",
+      "size": [
+        118,
+        120
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 118,
+        "h": 120
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/medallion.element.medallion.png",
+      "asked_by": [
+        "stable"
+      ]
+    },
+    "node": {
+      "file": "kit/node.open.webp",
+      "size": [
+        350,
+        352
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 352
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/node.open.webp",
+      "states": {
+        "cleared": "node.cleared",
+        "current": "node.current",
+        "locked": "node.locked",
+        "open": "node.open"
+      },
+      "default_state": "open",
+      "asked_by": [
+        "land_view"
+      ]
+    },
     "node.badge": {
       "file": "kit/node.badge.webp",
       "size": [
@@ -1053,6 +2695,70 @@
       "asked_by": [
         "level_up"
       ]
+    },
+    "node.cleared": {
+      "file": "kit/node.cleared.webp",
+      "size": [
+        352,
+        353
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 352,
+        "h": 353
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/node.cleared.webp"
+    },
+    "node.current": {
+      "file": "kit/node.current.png",
+      "size": [
+        176,
+        183
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 176,
+        "h": 183
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/node.current.node.png"
+    },
+    "node.locked": {
+      "file": "kit/node.locked.webp",
+      "size": [
+        352,
+        352
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 352,
+        "h": 352
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/node.locked.webp"
+    },
+    "node.open": {
+      "file": "kit/node.open.webp",
+      "size": [
+        350,
+        352
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 350,
+        "h": 352
+      },
+      "kind": "piece",
+      "status": "passed",
+      "from": "assets-src/ui-kit/original/node.open.webp"
     },
     "panel.crest": {
       "file": "kit/panel.crest.png",
@@ -1073,7 +2779,8 @@
         "level_up",
         "chest",
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "panel.frame": {
@@ -1108,8 +2815,48 @@
       "asked_by": [
         "level_up",
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
+    },
+    "path.dash": {
+      "file": "kit/path.dash.travelled.png",
+      "size": [
+        27,
+        11
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 11
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/path.dash.travelled.png",
+      "states": {
+        "travelled": "path.dash.travelled"
+      },
+      "default_state": "travelled",
+      "asked_by": [
+        "land_view"
+      ]
+    },
+    "path.dash.travelled": {
+      "file": "kit/path.dash.travelled.png",
+      "size": [
+        27,
+        11
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 27,
+        "h": 11
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/path.dash.travelled.png"
     },
     "pennant.victory": {
       "file": "kit/pennant.victory.png",
@@ -1188,7 +2935,8 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "pill.dark.riveted": {
@@ -1278,7 +3026,8 @@
         "hud",
         "level_up",
         "chest",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "pips.diamond.empty": {
@@ -1393,6 +3142,37 @@
       "status": "fault",
       "from": "assets-src/ui-kit/original/pips.star_filled.png"
     },
+    "plaque.land": {
+      "file": "kit/plaque.land.png",
+      "size": [
+        1927,
+        681
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1927,
+        "h": 681
+      },
+      "kind": "frame",
+      "slice": {
+        "left": 36,
+        "top": 36,
+        "right": 36,
+        "bottom": 36
+      },
+      "slice_pt": 9,
+      "run": [
+        1855,
+        609
+      ],
+      "middle": "own",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plaque.land.plaque.png",
+      "asked_by": [
+        "world_map"
+      ]
+    },
     "plate.boss_name": {
       "file": "kit/plate.boss_name.png",
       "size": [
@@ -1419,6 +3199,27 @@
       "from": "assets-src/ui-kit/original/redraw/plate.boss_name.png",
       "asked_by": [
         "hud"
+      ]
+    },
+    "plate.lesson.stud": {
+      "file": "kit/plate.lesson.stud.png",
+      "size": [
+        18,
+        18
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 18,
+        "h": 18
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.lesson.stud.png",
+      "asked_by": [
+        "resume_panel",
+        "teach_captions",
+        "world_map"
       ]
     },
     "plate.level": {
@@ -1448,7 +3249,8 @@
       "asked_by": [
         "hud",
         "level_up",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "plate.note": {
@@ -1477,6 +3279,28 @@
       "from": "assets-src/ui-kit/original/redraw/plate.note.plate.png",
       "asked_by": [
         "chest"
+      ]
+    },
+    "plate.notice.stud": {
+      "file": "kit/plate.notice.stud.png",
+      "size": [
+        9,
+        9
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 9,
+        "h": 9
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.notice.stud.png",
+      "asked_by": [
+        "codex_armoury",
+        "found_banner",
+        "land_rules",
+        "main_menu"
       ]
     },
     "plate.row": {
@@ -1508,7 +3332,8 @@
       "from": "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp",
       "asked_by": [
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "plate.stat": {
@@ -1537,7 +3362,75 @@
       "from": "assets-src/ui-kit/original/plate.stat.plate.webp",
       "asked_by": [
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
+      ]
+    },
+    "plate.wallet": {
+      "file": "kit/plate.wallet.png",
+      "size": [
+        585,
+        156
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 585,
+        "h": 156
+      },
+      "kind": "plate",
+      "caps": [
+        54,
+        54
+      ],
+      "run": 477,
+      "clear_from": [
+        48,
+        48
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plate.wallet.plate.png",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "kit_swatch",
+        "land_view",
+        "loadout",
+        "main_menu",
+        "outfitter",
+        "refund_confirm",
+        "resume_panel",
+        "save_notices",
+        "stable",
+        "store",
+        "upgrades",
+        "world_map"
+      ]
+    },
+    "plinth": {
+      "file": "kit/plinth.webp",
+      "size": [
+        1712,
+        414
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 1712,
+        "h": 414
+      },
+      "kind": "piece",
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp",
+      "asked_by": [
+        "abandon_confirm",
+        "buy_confirm",
+        "loadout",
+        "outfitter",
+        "store"
       ]
     },
     "seal": {
@@ -1560,7 +3453,8 @@
         "level_up",
         "chest",
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "seal.star.pale": {
@@ -1580,7 +3474,8 @@
       "from": "assets-src/ui-kit/original/redraw/seal.star.pale.png",
       "asked_by": [
         "hud",
-        "chest"
+        "chest",
+        "pause"
       ]
     },
     "seal.star.wax": {
@@ -1602,7 +3497,8 @@
         "level_up",
         "chest",
         "victory",
-        "defeat"
+        "defeat",
+        "pause"
       ]
     },
     "section.pill": {
@@ -1813,6 +3709,104 @@
         "chest"
       ]
     },
+    "tab": {
+      "file": "kit/tab.unselected.png",
+      "size": [
+        671,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 671,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        64,
+        64
+      ],
+      "run": 543,
+      "clear_from": [
+        63,
+        60
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/tab.unselected.png",
+      "states": {
+        "selected": "tab.selected",
+        "unselected": "tab.unselected"
+      },
+      "default_state": "unselected",
+      "asked_by": [
+        "pause",
+        "buy_confirm",
+        "codex_achievements",
+        "codex_armoury",
+        "codex_bestiary",
+        "controller_lost",
+        "delete_save",
+        "end_run_confirm",
+        "import_save",
+        "leave_prompt",
+        "outfitter",
+        "remap_keys",
+        "restart_confirm",
+        "save_notices",
+        "settings",
+        "store"
+      ]
+    },
+    "tab.selected": {
+      "file": "kit/tab.selected.png",
+      "size": [
+        677,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 677,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        60,
+        64
+      ],
+      "run": 553,
+      "clear_from": [
+        60,
+        64
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/tab.selected.png"
+    },
+    "tab.unselected": {
+      "file": "kit/tab.unselected.png",
+      "size": [
+        671,
+        192
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 671,
+        "h": 192
+      },
+      "kind": "plate",
+      "caps": [
+        64,
+        64
+      ],
+      "run": 543,
+      "clear_from": [
+        63,
+        60
+      ],
+      "status": "not judged",
+      "from": "assets-src/ui-kit/original/redraw/tab.unselected.png"
+    },
     "timer.flourish": {
       "file": "kit/timer.flourish.png",
       "size": [
@@ -1857,7 +3851,8 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/well.art.normal.png",
       "asked_by": [
-        "level_up"
+        "level_up",
+        "pause"
       ]
     },
     "well.art.chosen": {
@@ -1935,6 +3930,12 @@
       "gloss_at": 0.37,
       "gloss_strength": 1
     },
+    "bar.fill.gold": {
+      "kind": "ramp",
+      "top": "#F6AD35",
+      "bottom": "#D18019",
+      "gloss": "#FFDE78"
+    },
     "bar.fill.red": {
       "kind": "ramp",
       "top": "#E00C08",
@@ -1954,7 +3955,58 @@
       "radius_pt": 5,
       "content": "#A09E9A",
       "painted_as": "disabled"
+    },
+    "icon.arrow": {
+      "kind": "glyph",
+      "box": [
+        24,
+        24
+      ],
+      "strokes": [
+        {
+          "d": "M9.5 4.5 17 12l-7.5 7.5",
+          "width": 3
+        },
+        {
+          "d": "M16.5 12H4",
+          "width": 3
+        }
+      ],
+      "cap": "round",
+      "join": "round",
+      "ink": "the label's colour",
+      "glyph": "<path d='M9.5 4.5 17 12l-7.5 7.5' fill='none' stroke-width='3'/><path d='M16.5 12H4' fill='none' stroke-width='3'/>",
+      "record": "research/round7/compose/icons.json",
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
+    },
+    "icon.plus": {
+      "kind": "glyph",
+      "box": [
+        24,
+        24
+      ],
+      "strokes": [
+        {
+          "d": "M12 4.5v15M4.5 12h15",
+          "width": 3
+        }
+      ],
+      "cap": "round",
+      "join": "round",
+      "ink": "the label's colour",
+      "glyph": "<path d='M12 4.5v15M4.5 12h15' fill='none' stroke-width='3'/>",
+      "record": "research/round7/compose/icons.json",
+      "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
     }
   },
-  "lacking": []
+  "lacking": [
+    {
+      "name": "references/kit/parts/redraw/seal.seal.png",
+      "what": "icon",
+      "screens": [
+        "main_menu"
+      ],
+      "why": "the slicing record holds no row of this name"
+    }
+  ]
 }

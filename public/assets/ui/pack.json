@@ -3,47 +3,108 @@
   "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face's licence), which is no original of a picture. The screens read kit/register.json, not this file.",
   "sources": {
     "assets-src/ui-kit/made/part.json": "2eacda386455206747c9551e757d4cb6d640ed86d52305785689ee033d164bd7",
-    "assets-src/ui-kit/kit.json": "5bd85f4249f910c3410e4c9ba5b64b79a1fd0c8042b84196cd9d5b31b05e1666"
+    "assets-src/ui-kit/kit.json": "b0c2b01565665e75dff52dc8d19309b3ba4b0f7f05bebc1b067bc6e78bbecd06"
   },
   "originals": {
     "assets-src/ui-kit/fonts/Vollkorn-wght.ttf": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d",
     "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
+    "assets-src/ui-kit/original/cap.bumper.cap.webp": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",
     "assets-src/ui-kit/original/divider.divider.webp": "9c21d89212fdee35ae88d3c92a051e202618f6e0c5522dbd42780eb8d28eeb79",
     "assets-src/ui-kit/original/drafts/Rouge lite Game - Round 7 Kit Slot Hud Final Take 2 Gold Rim At Twice The Landed Size - 440x440.png": "c667f0a1b2da0b2a547ff2a8266de4a0d8b62bd767d38fbdf70fc0c2e6996d75",
     "assets-src/ui-kit/original/floor.iron.floor.webp": "2fd68ccb0306d195460ecba103608f4139c9743770e1be0190db11ac2a376703",
     "assets-src/ui-kit/original/floor.parchment.floor.webp": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f",
     "assets-src/ui-kit/original/frame.ready.frame.webp": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86",
     "assets-src/ui-kit/original/key.square.cap.webp": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6",
+    "assets-src/ui-kit/original/key.wide.cap.webp": "1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf",
     "assets-src/ui-kit/original/node.badge.badge.webp": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534",
+    "assets-src/ui-kit/original/node.cleared.webp": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b",
+    "assets-src/ui-kit/original/node.locked.webp": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf",
+    "assets-src/ui-kit/original/node.open.webp": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
     "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
     "assets-src/ui-kit/original/plate.stat.plate.webp": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+    "assets-src/ui-kit/original/redraw/badge.gold.png": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987",
+    "assets-src/ui-kit/original/redraw/badge.iron.png": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a",
     "assets-src/ui-kit/original/redraw/bar.boss.track.track.png": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+    "assets-src/ui-kit/original/redraw/bar.groove.track.track.png": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
     "assets-src/ui-kit/original/redraw/bar.health.track.track.png": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
     "assets-src/ui-kit/original/redraw/bar.xp.track.track.webp": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
     "assets-src/ui-kit/original/redraw/button.disabled.plate.png": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7",
+    "assets-src/ui-kit/original/redraw/button.dock.normal.png": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594",
     "assets-src/ui-kit/original/redraw/button.gold.normal.png": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab",
+    "assets-src/ui-kit/original/redraw/button.iconbox.box.png": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
     "assets-src/ui-kit/original/redraw/button.iconbox.pause.png": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
     "assets-src/ui-kit/original/redraw/button.iron.normal.png": "9acd947bcb0532a92c39308e99556d072651a5ece47b437f731eca2133b97cef",
     "assets-src/ui-kit/original/redraw/button.small.gold.normal.png": "ba0c3849094d76dc6973c161c7766429f338e52f95edfdbd247cfce6d5f55fd3",
     "assets-src/ui-kit/original/redraw/button.small.iron.normal.png": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1",
     "assets-src/ui-kit/original/redraw/card.frame.dark.frame.png": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
     "assets-src/ui-kit/original/redraw/card.frame.default.frame.png": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+    "assets-src/ui-kit/original/redraw/chip.selected.png": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f",
+    "assets-src/ui-kit/original/redraw/chip.unselected.png": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32",
+    "assets-src/ui-kit/original/redraw/frame.page.rails_t1.png": "cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7",
+    "assets-src/ui-kit/original/redraw/header.bar.bar.png": "935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4",
     "assets-src/ui-kit/original/redraw/header.plate.plate.png": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2",
+    "assets-src/ui-kit/original/redraw/icon.achievement.all_six_ablaze.png": "132db5a715c3fa0f08526ba98f958aede8a952822eb2b30792d70dd437d6e70b",
+    "assets-src/ui-kit/original/redraw/icon.achievement.bound_in_union.png": "e82636c5d912df1999259187fd9341381b9d97a3e9b32738c96dc2eed8978277",
+    "assets-src/ui-kit/original/redraw/icon.achievement.dawnbringer.png": "5eb18688dd8db2ef02c1b58cf88618b38762a34bd92aa2d394dfc3a3176d61e1",
+    "assets-src/ui-kit/original/redraw/icon.achievement.forge_master.png": "7f9e5a47eda6894dd98999fb834093bfa806f4bbed267cc73aadbc66230408db",
+    "assets-src/ui-kit/original/redraw/icon.achievement.keeper_of_the_bestiary.png": "ec3311fa125e6930d9b464650205d0b105b4a137ac1318d520c5f01916c77e2c",
+    "assets-src/ui-kit/original/redraw/icon.achievement.rider_of_every_beast.png": "e491e378ed034e0e643371dc737a54ef0e768b45e663039ad04bc4afdbbd7ae8",
+    "assets-src/ui-kit/original/redraw/icon.achievement.slayer_of_hosts.png": "664a2152b0cd3e63dcee84dbd7316c5a1eacdde05b2236368697bd36ef4cbc3a",
+    "assets-src/ui-kit/original/redraw/icon.achievement.unbroken_oath.png": "326b7deceef2eb1581c2da17693d8792bb9fcf25271c0fbadaeab478e60a46ac",
+    "assets-src/ui-kit/original/redraw/icon.achievement.unscathed.png": "c960db302346df4fa5ba994c96ea1302a3d182ec546cbdc86593c9cf46973988",
+    "assets-src/ui-kit/original/redraw/icon.back.png": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974",
     "assets-src/ui-kit/original/redraw/icon.banish.png": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797",
+    "assets-src/ui-kit/original/redraw/icon.book.png": "d4a5194444169af87b5680535733fa5b907b55a4469630353b9faa9c225e4fb4",
     "assets-src/ui-kit/original/redraw/icon.coin_stack.png": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d",
+    "assets-src/ui-kit/original/redraw/icon.controller_lost.png": "8743182fc33acc3ff620821cbe6b9b293e65f59ab67110e194fa232ad5b2a40f",
+    "assets-src/ui-kit/original/redraw/icon.crown.crown_t1.png": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1",
+    "assets-src/ui-kit/original/redraw/icon.element.blight.png": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8",
+    "assets-src/ui-kit/original/redraw/icon.element.fire.png": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766",
+    "assets-src/ui-kit/original/redraw/icon.element.frost.png": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e",
+    "assets-src/ui-kit/original/redraw/icon.element.holy.png": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48",
+    "assets-src/ui-kit/original/redraw/icon.element.steel.png": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384",
+    "assets-src/ui-kit/original/redraw/icon.element.storm.png": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294",
+    "assets-src/ui-kit/original/redraw/icon.gear.png": "773b394dc59034e0a2d040a33d54517b89e46fbc419b1e0840787d0725cf307a",
     "assets-src/ui-kit/original/redraw/icon.hold.png": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192",
+    "assets-src/ui-kit/original/redraw/icon.horse.gold.png": "b413dbe5cd72d3c01aa3c0d2e4e9d6058227c34a261efe5802057b8028268402",
     "assets-src/ui-kit/original/redraw/icon.horseshoe.png": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034",
     "assets-src/ui-kit/original/redraw/icon.hourglass.png": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3",
+    "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8",
+    "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380",
+    "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9",
     "assets-src/ui-kit/original/redraw/icon.level_star.png": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9",
+    "assets-src/ui-kit/original/redraw/icon.menu.castle.png": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1",
+    "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634",
+    "assets-src/ui-kit/original/redraw/icon.padlock.png": "b9662a1c49b64b9fc38e049a7240145225954c8dbcaead708262c6134f377b42",
     "assets-src/ui-kit/original/redraw/icon.pause.png": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d",
     "assets-src/ui-kit/original/redraw/icon.reroll.png": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24",
+    "assets-src/ui-kit/original/redraw/icon.single.card_pair.png": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991",
+    "assets-src/ui-kit/original/redraw/icon.single.chest.png": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e",
+    "assets-src/ui-kit/original/redraw/icon.single.winged_heart.png": "3a47429381766673c16c17d77b2f073946972b62409ad1d45a0f58de482420b3",
     "assets-src/ui-kit/original/redraw/icon.skip.png": "a13f12cbe56a49ae317a7fbe772ef1c2dabdc71dd474e6972fd28a111d59ffd8",
     "assets-src/ui-kit/original/redraw/icon.skull.large.png": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8",
+    "assets-src/ui-kit/original/redraw/icon.stat.blue_gem.png": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c",
+    "assets-src/ui-kit/original/redraw/icon.stat.crossed_swords.png": "52501905eecbc5e1bc8b849846f25c2ebce0dc05f30d74a3fde7d05af241fe8c",
+    "assets-src/ui-kit/original/redraw/icon.stat.heart.png": "5d6c0c9e38d1d4b920e403bd52b26e94e549b0d9269fc5f820e0156513f2e69c",
+    "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905",
+    "assets-src/ui-kit/original/redraw/icon.stat.horseshoe.png": "f0a469c5ba56c609c59711daeef4ad083f5383418db90e03e155d44c264e882c",
+    "assets-src/ui-kit/original/redraw/icon.stat.leaf_drop.png": "eb53315e04d28ff965d4988ceec53c7ab3898b7e3f26cab191995d6027cdf5dc",
+    "assets-src/ui-kit/original/redraw/icon.stat.magnet.png": "0bbcff783bb373accca84669c816a2bf8069ba09388a6c1bd6458dcbf8a388ba",
+    "assets-src/ui-kit/original/redraw/icon.stat.pouch.png": "06a45d0fc1824235890c0501e44ec8fbdd557f6f366b028b9ff925599d425339",
+    "assets-src/ui-kit/original/redraw/icon.stat.shield.png": "5b9cb66a37e3dd0d4c83048ae38db1fe09fc704c4f3ef4ba2e3c7f9f59d19792",
+    "assets-src/ui-kit/original/redraw/icon.stat.sun_ring.png": "6466ec20f7e59cba93d12fcb48a123891f907ebaaf9542d57ecef53f28dbf95a",
+    "assets-src/ui-kit/original/redraw/icon.stat.sword.png": "4c1b5ce3770c5fce1f9ceceb406b99aa9e1f3012a4c77c1ec1c65bc22aec5f12",
+    "assets-src/ui-kit/original/redraw/icon.tick.png": "53d433da5dfac19f5913778c877cbcae130736c24e7b43f0da57312ebe2daeca",
+    "assets-src/ui-kit/original/redraw/icon.turn.png": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6",
+    "assets-src/ui-kit/original/redraw/icon.warning.png": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615",
     "assets-src/ui-kit/original/redraw/marker.chest.plate.png": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6",
+    "assets-src/ui-kit/original/redraw/medallion.element.medallion.png": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5",
+    "assets-src/ui-kit/original/redraw/node.current.node.png": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03",
     "assets-src/ui-kit/original/redraw/panel.crest.crest.png": "8f532167ea96668020b720b875d5fa0576f7b8e395af03f5327d2bdfc4e07e0e",
+    "assets-src/ui-kit/original/redraw/path.dash.travelled.png": "d9b67de13d895cbb49678c48035356ecdb5b7c5cd8276f460db714e38a8657e2",
     "assets-src/ui-kit/original/redraw/pennant.victory.pennant.png": "f6907144736e76d2e7ce73d73e48d66fedd215ff9055f2e24dd6b6e405d42fc2",
     "assets-src/ui-kit/original/redraw/pill.dark.pill.png": "fad3d5bf59b4797c2cbd2d3ac2e690fe50c122d399c6c23a99f52b5bee4436d4",
     "assets-src/ui-kit/original/redraw/pill.dark.plain.png": "c7248a28fd2cbc5987e4c38493fb5150b5e97fb2f855c6cb26672fad7480491e",
@@ -53,10 +114,15 @@
     "assets-src/ui-kit/original/redraw/pips.diamond.filled.png": "49d38173f33a2a25ab54a4ba272c9dc30d3f9d4fb8899a725487ff7440152037",
     "assets-src/ui-kit/original/redraw/pips.dot.empty.png": "b6d9cd5fc38badf53e9cea568815e98dcc80f8b479d7901086097c1bb4987afa",
     "assets-src/ui-kit/original/redraw/pips.dot.filled.png": "986184203d0f95bf3563c342b924cc9ab562010c089493aecbc1b85e23f5aebe",
+    "assets-src/ui-kit/original/redraw/plaque.land.plaque.png": "41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43",
     "assets-src/ui-kit/original/redraw/plate.boss_name.png": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8",
+    "assets-src/ui-kit/original/redraw/plate.lesson.stud.png": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b",
     "assets-src/ui-kit/original/redraw/plate.level.plate.png": "ff9f0e3e66475e79857b92b17df0dd2dcde856be6bdf3f951cdca9aca8705f45",
     "assets-src/ui-kit/original/redraw/plate.note.plate.png": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf",
+    "assets-src/ui-kit/original/redraw/plate.notice.stud.png": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15",
     "assets-src/ui-kit/original/redraw/plate.row.normal_t3.webp": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
+    "assets-src/ui-kit/original/redraw/plate.wallet.plate.png": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd",
+    "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0",
     "assets-src/ui-kit/original/redraw/seal.seal.png": "e104eaf3af32ca1ada4fa873618d84f3f7f435a80da5fe7958fe20e70d98fffc",
     "assets-src/ui-kit/original/redraw/seal.star.pale.png": "a2cd3336a4e3365d1bf1e1a7dffad58b2693962c128822ee9257ec0728f8011b",
     "assets-src/ui-kit/original/redraw/seal.star_wax.png": "fe9ab9ea781783324f447c68a725ec2b898c121ed1cbbe2dfe0b505ec7a84b6b",
@@ -64,6 +130,8 @@
     "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png": "4f42ffcd96cb1c5d661d917a359d45129e2e9bdbdf6a4be63a8e5bfdffeb3207",
     "assets-src/ui-kit/original/redraw/slot.hud.slot.png": "afc7ab2bc94275b2480d9fa9d144bcf3fda686cf61cd96ff0f4a7d5ef886db76",
     "assets-src/ui-kit/original/redraw/strip.parchment.strip.png": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4",
+    "assets-src/ui-kit/original/redraw/tab.selected.png": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419",
+    "assets-src/ui-kit/original/redraw/tab.unselected.png": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a",
     "assets-src/ui-kit/original/redraw/timer.flourish.flourish.png": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3",
     "assets-src/ui-kit/original/redraw/well.art.chosen.png": "507014bd5a99bc5f5fff663106b515c39a3d1cbd6507f422d7f3dab9b2bed358",
     "assets-src/ui-kit/original/redraw/well.art.locked.png": "1d42eaf8a1b77846daf19f5da5382414067a2e0bbcb16561d8fcd29fc23134ee",
@@ -71,7 +139,10 @@
     "assets-src/ui-kit/original/section.strip.iron.webp": "fb20d873bc4d16929683d6f5ed2e10dc908f6d5bff3c8749e4a3b202b912a713",
     "assets-src/ui-kit/original/slot.slot.webp": "761e4095010dc740593d5155ebef27d0142c72ef42ba9d34b036de296337cc6d",
     "assets-src/ui-kit/original/takes/icon_close_t2.png": "8e0fbe2622b5ecf34607359ec4bfccb010af20309863b59af6ebf1cfdd755a10",
-    "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b"
+    "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png": "07e549f6b0f95610969519c9a1f8aa51c685206a376e23772c481651fde5c65b",
+    "assets-src/ui-kit/original/takes/icon_quit_t1.png": "022ba8b2958141c4f1f6a13c81f12df9bbac4ba8d7f74231e66400cc469491d3",
+    "assets-src/ui-kit/original/takes/icon_restart_t1.png": "b23b0149d54080f299bcf5309e1d5d25e09f76c7e88f1d20d612b44c2f8b4c4f",
+    "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f"
   },
   "texts": {
     "fonts/OFL.txt": {
@@ -91,6 +162,16 @@
       "sha256": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d"
     },
     {
+      "file": "kit/badge.gold.png",
+      "bytes": 45359,
+      "sha256": "2fe34b895cc75e51aeb757aa2e1e41e6903363e0fa35d330d7ec3799be2b8987"
+    },
+    {
+      "file": "kit/badge.iron.png",
+      "bytes": 37818,
+      "sha256": "b3953b37c7fb8ab092535e17c3be82646e66105044ae15986d220c35d99bac3a"
+    },
+    {
       "file": "kit/bar.boss.notch.webp",
       "bytes": 181442,
       "sha256": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e"
@@ -99,6 +180,11 @@
       "file": "kit/bar.boss.track.png",
       "bytes": 129477,
       "sha256": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28"
+    },
+    {
+      "file": "kit/bar.groove.track.png",
+      "bytes": 15414,
+      "sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139"
     },
     {
       "file": "kit/bar.health.track.png",
@@ -121,6 +207,11 @@
       "sha256": "31058c18c4f3c3f1f7cfd482acd5d8e34deb849d010e41b3c999eeb167c517f7"
     },
     {
+      "file": "kit/button.dock.png",
+      "bytes": 298206,
+      "sha256": "388094166ca67fbb9cead947d8cac08387008c0d5fb8884ed74ed93ef5c6e594"
+    },
+    {
       "file": "kit/button.gold.png",
       "bytes": 209285,
       "sha256": "d9c01d71512e77e78d90dd07c6ca4b09eda3347f151a839e3ec796d91cc9f1ab"
@@ -129,6 +220,11 @@
       "file": "kit/button.iconbox.pause.png",
       "bytes": 60184,
       "sha256": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855"
+    },
+    {
+      "file": "kit/button.iconbox.png",
+      "bytes": 35059,
+      "sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6"
     },
     {
       "file": "kit/button.iron.png",
@@ -146,6 +242,11 @@
       "sha256": "9e1aa351b3f0d7384a414e1331a5aa41e0f883b02fd81fb590fc8101f8c159c1"
     },
     {
+      "file": "kit/cap.bumper.webp",
+      "bytes": 88032,
+      "sha256": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b"
+    },
+    {
       "file": "kit/card.frame.dark.png",
       "bytes": 92881,
       "sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a"
@@ -154,6 +255,16 @@
       "file": "kit/card.frame.default.png",
       "bytes": 49035,
       "sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578"
+    },
+    {
+      "file": "kit/chip.selected.png",
+      "bytes": 119207,
+      "sha256": "5b6a5089ee215bf332c3e80b4df6c03be3d2eae3711386ae8afe8e200707928f"
+    },
+    {
+      "file": "kit/chip.unselected.png",
+      "bytes": 125303,
+      "sha256": "4997d4b8e7d203e21cddd7b0b8309ee6191c6e99725bc08b80bfa83940f96a32"
     },
     {
       "file": "kit/divider.webp",
@@ -171,9 +282,19 @@
       "sha256": "993ced7c8ef08efbff8ab86445a69c96267a02c78e1ea1724e79b638e41eb66f"
     },
     {
+      "file": "kit/frame.page.rails.t1.png",
+      "bytes": 160073,
+      "sha256": "cbf717edc41f1a799496e678ec78d407ec605cc347b688e17c1b98f51a5809d7"
+    },
+    {
       "file": "kit/frame.ready.webp",
       "bytes": 45926,
       "sha256": "6d82c544d684dfb72e51acc8adc5164027d90320751de618b70f06d775276a86"
+    },
+    {
+      "file": "kit/header.bar.png",
+      "bytes": 293574,
+      "sha256": "935e9721b8c35f8ae847fbf0db3f363d71b920a7768747b6c2eb148d07715bc4"
     },
     {
       "file": "kit/header.plate.png",
@@ -181,14 +302,74 @@
       "sha256": "27d7725f427f9d9904e72e3d64aea139413783d9a5d60948c78da983c03a7af2"
     },
     {
+      "file": "kit/icon.achievement.all_six_ablaze.png",
+      "bytes": 89717,
+      "sha256": "132db5a715c3fa0f08526ba98f958aede8a952822eb2b30792d70dd437d6e70b"
+    },
+    {
+      "file": "kit/icon.achievement.bound_in_union.png",
+      "bytes": 96620,
+      "sha256": "e82636c5d912df1999259187fd9341381b9d97a3e9b32738c96dc2eed8978277"
+    },
+    {
+      "file": "kit/icon.achievement.dawnbringer.png",
+      "bytes": 90234,
+      "sha256": "5eb18688dd8db2ef02c1b58cf88618b38762a34bd92aa2d394dfc3a3176d61e1"
+    },
+    {
+      "file": "kit/icon.achievement.forge_master.png",
+      "bytes": 94897,
+      "sha256": "7f9e5a47eda6894dd98999fb834093bfa806f4bbed267cc73aadbc66230408db"
+    },
+    {
+      "file": "kit/icon.achievement.keeper_of_the_bestiary.png",
+      "bytes": 83975,
+      "sha256": "ec3311fa125e6930d9b464650205d0b105b4a137ac1318d520c5f01916c77e2c"
+    },
+    {
+      "file": "kit/icon.achievement.rider_of_every_beast.png",
+      "bytes": 102297,
+      "sha256": "e491e378ed034e0e643371dc737a54ef0e768b45e663039ad04bc4afdbbd7ae8"
+    },
+    {
+      "file": "kit/icon.achievement.slayer_of_hosts.png",
+      "bytes": 96041,
+      "sha256": "664a2152b0cd3e63dcee84dbd7316c5a1eacdde05b2236368697bd36ef4cbc3a"
+    },
+    {
+      "file": "kit/icon.achievement.unbroken_oath.png",
+      "bytes": 92144,
+      "sha256": "326b7deceef2eb1581c2da17693d8792bb9fcf25271c0fbadaeab478e60a46ac"
+    },
+    {
+      "file": "kit/icon.achievement.unscathed.png",
+      "bytes": 97042,
+      "sha256": "c960db302346df4fa5ba994c96ea1302a3d182ec546cbdc86593c9cf46973988"
+    },
+    {
+      "file": "kit/icon.back.png",
+      "bytes": 8421,
+      "sha256": "8da679dc798d951eb8ed644e8fb574a4fd302a03cb4031f1f037b6586e1a6974"
+    },
+    {
       "file": "kit/icon.banish.png",
       "bytes": 8745,
       "sha256": "0caeaf13ef3744323017e2677682b0c2c84bf600630cce9a90341d14ad1c0797"
     },
     {
+      "file": "kit/icon.book.png",
+      "bytes": 24764,
+      "sha256": "d4a5194444169af87b5680535733fa5b907b55a4469630353b9faa9c225e4fb4"
+    },
+    {
       "file": "kit/icon.boss_skull.png",
       "bytes": 22588,
       "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
+    },
+    {
+      "file": "kit/icon.castle.png",
+      "bytes": 4152,
+      "sha256": "6fdb837cae2abd5283a38c158d5e9dd4c1f5498e33d9e88e3544c6975d92b1f1"
     },
     {
       "file": "kit/icon.close.png",
@@ -201,9 +382,64 @@
       "sha256": "7db52b738c735f054670448107614cb1de0e27496185e673964424998dda211d"
     },
     {
+      "file": "kit/icon.controller_lost.png",
+      "bytes": 53338,
+      "sha256": "8743182fc33acc3ff620821cbe6b9b293e65f59ab67110e194fa232ad5b2a40f"
+    },
+    {
+      "file": "kit/icon.crossed_swords.png",
+      "bytes": 4757,
+      "sha256": "dc0b5642311b4d06568162ef4f46df32db32f3884a98098e22fcf4a6997f4634"
+    },
+    {
+      "file": "kit/icon.crown.png",
+      "bytes": 2073,
+      "sha256": "caa9df0f6f06f18ebd5ce3f0c80311ec873f4110460bb8122825e9d4c6707af1"
+    },
+    {
+      "file": "kit/icon.element.blight.png",
+      "bytes": 27852,
+      "sha256": "0231c0367cf0f91b2fe0cdf4a204df4f679d091ce514c33fddfafe7244efd3b8"
+    },
+    {
+      "file": "kit/icon.element.fire.png",
+      "bytes": 27168,
+      "sha256": "460b0e977e7f21969be9345ed6d2107fb8c8627f21cc84b8c3779ecbe3426766"
+    },
+    {
+      "file": "kit/icon.element.frost.png",
+      "bytes": 42688,
+      "sha256": "c8d27e79835c03ed2a3f9eac68ac20cd5ccf3f8e26ade4ef0e35cecd13ee227e"
+    },
+    {
+      "file": "kit/icon.element.holy.png",
+      "bytes": 42323,
+      "sha256": "46325fcd282798f595fa9e2a208cf2333adbb0a08a5dbeb2c6e7583ff552ea48"
+    },
+    {
+      "file": "kit/icon.element.steel.png",
+      "bytes": 54200,
+      "sha256": "7aa1e80995431a452aa1f5534f59dbb3cca5d7e6f80c25120a83a0ba930d2384"
+    },
+    {
+      "file": "kit/icon.element.storm.png",
+      "bytes": 16295,
+      "sha256": "984a548e669868081d810ffbd6b33624587a77a8c75535a522448a3f024b6294"
+    },
+    {
+      "file": "kit/icon.gear.png",
+      "bytes": 17143,
+      "sha256": "773b394dc59034e0a2d040a33d54517b89e46fbc419b1e0840787d0725cf307a"
+    },
+    {
       "file": "kit/icon.guide_arrow.png",
       "bytes": 6212,
       "sha256": "aef31ae86ca5413544f25bfe5d2dcb2827852eaf52934a98a18b6cdef474693d"
+    },
+    {
+      "file": "kit/icon.hits_taken.png",
+      "bytes": 2843,
+      "sha256": "9982ce3034ea148027e2b96e9c623519a8660741a9dde2edd8ff4c50afbc2905"
     },
     {
       "file": "kit/icon.hold.png",
@@ -211,9 +447,34 @@
       "sha256": "3635078d8b328d5bbaa9d194622d11f151b64176eacd773a0464039ec9135192"
     },
     {
+      "file": "kit/icon.horse.gold.png",
+      "bytes": 23929,
+      "sha256": "b413dbe5cd72d3c01aa3c0d2e4e9d6058227c34a261efe5802057b8028268402"
+    },
+    {
       "file": "kit/icon.horseshoe.png",
       "bytes": 5403,
       "sha256": "d26e68981552fed7b47078e5bd0ffd6bbfcc4c11868db69128fe21b161a09034"
+    },
+    {
+      "file": "kit/icon.land_badge.flame.png",
+      "bytes": 11680,
+      "sha256": "cb07f444df7d128b2900138d05d700d8317350265b5b6f966d41a7f7b0722bc8"
+    },
+    {
+      "file": "kit/icon.land_badge.tower.png",
+      "bytes": 11527,
+      "sha256": "df9a12c3c98bac4c4d8371805c53f6a71130ee121157cbb96666f596faa11380"
+    },
+    {
+      "file": "kit/icon.laurel_padlock.png",
+      "bytes": 25323,
+      "sha256": "dfc516c3f0c3ac07fbbb081137d4d2c567392be8eaaae86b90325502ac7a15a9"
+    },
+    {
+      "file": "kit/icon.padlock.png",
+      "bytes": 69190,
+      "sha256": "b9662a1c49b64b9fc38e049a7240145225954c8dbcaead708262c6134f377b42"
     },
     {
       "file": "kit/icon.pause.png",
@@ -221,9 +482,39 @@
       "sha256": "20fe3f7b80728e64abc42b69bb2cb3920f610c553fa0959203a438907a8e382d"
     },
     {
+      "file": "kit/icon.quit.png",
+      "bytes": 7263,
+      "sha256": "cbf462b2d02459f19534d115633d23ca8c27722def5926c6fda84ec4228874b3"
+    },
+    {
       "file": "kit/icon.reroll.png",
       "bytes": 6358,
       "sha256": "eb7e51e6ba8cb3ca0c2a95ea903bfdccfba2db9d92c4373c4dbd9d0e2920bd24"
+    },
+    {
+      "file": "kit/icon.restart.png",
+      "bytes": 8026,
+      "sha256": "fc3bd709a26d567b371087d5d0ac7501a2d3d34785e9a7ae1b446375e0ab9fc4"
+    },
+    {
+      "file": "kit/icon.resume.png",
+      "bytes": 4648,
+      "sha256": "ead2145872bd8482030dfa54f84c5a58d176c011cee9f62848ba3c038fe69079"
+    },
+    {
+      "file": "kit/icon.single.card_pair.png",
+      "bytes": 5648,
+      "sha256": "84b76e852fa6c8e8ef6ab1443c20ac23f3482674ed48f2ae0bcbdebf9bad3991"
+    },
+    {
+      "file": "kit/icon.single.chest.png",
+      "bytes": 4871,
+      "sha256": "d6df4efc15d3012fd51ed8d77ea66df255ad19239af07f0b9e085070ca115f4e"
+    },
+    {
+      "file": "kit/icon.single.winged_heart.png",
+      "bytes": 3736,
+      "sha256": "3a47429381766673c16c17d77b2f073946972b62409ad1d45a0f58de482420b3"
     },
     {
       "file": "kit/icon.skip.png",
@@ -236,6 +527,41 @@
       "sha256": "4a7876f6c733cdbfec92f8fb93fb9ea1402ae3a3d61438a5460c008b37e9d3f8"
     },
     {
+      "file": "kit/icon.stat.area.png",
+      "bytes": 2702,
+      "sha256": "6466ec20f7e59cba93d12fcb48a123891f907ebaaf9542d57ecef53f28dbf95a"
+    },
+    {
+      "file": "kit/icon.stat.armour.png",
+      "bytes": 3170,
+      "sha256": "5b9cb66a37e3dd0d4c83048ae38db1fe09fc704c4f3ef4ba2e3c7f9f59d19792"
+    },
+    {
+      "file": "kit/icon.stat.attack_speed.png",
+      "bytes": 3201,
+      "sha256": "52501905eecbc5e1bc8b849846f25c2ebce0dc05f30d74a3fde7d05af241fe8c"
+    },
+    {
+      "file": "kit/icon.stat.damage.png",
+      "bytes": 2392,
+      "sha256": "4c1b5ce3770c5fce1f9ceceb406b99aa9e1f3012a4c77c1ec1c65bc22aec5f12"
+    },
+    {
+      "file": "kit/icon.stat.gold.png",
+      "bytes": 3295,
+      "sha256": "06a45d0fc1824235890c0501e44ec8fbdd557f6f366b028b9ff925599d425339"
+    },
+    {
+      "file": "kit/icon.stat.healing.png",
+      "bytes": 3599,
+      "sha256": "eb53315e04d28ff965d4988ceec53c7ab3898b7e3f26cab191995d6027cdf5dc"
+    },
+    {
+      "file": "kit/icon.stat.health.png",
+      "bytes": 2876,
+      "sha256": "5d6c0c9e38d1d4b920e403bd52b26e94e549b0d9269fc5f820e0156513f2e69c"
+    },
+    {
       "file": "kit/icon.stat.hourglass.png",
       "bytes": 21221,
       "sha256": "f0cd59fe599094b2282759199878e313432e0f3191cf2a316635bbdda89908c3"
@@ -246,9 +572,44 @@
       "sha256": "11a42ca9dbc0bb9418877c6ca9cff2e5c0f3212203615bef018ef00f8fc205b9"
     },
     {
+      "file": "kit/icon.stat.mount_speed.png",
+      "bytes": 3497,
+      "sha256": "f0a469c5ba56c609c59711daeef4ad083f5383418db90e03e155d44c264e882c"
+    },
+    {
+      "file": "kit/icon.stat.pickup.png",
+      "bytes": 2784,
+      "sha256": "0bbcff783bb373accca84669c816a2bf8069ba09388a6c1bd6458dcbf8a388ba"
+    },
+    {
+      "file": "kit/icon.stat.xp.png",
+      "bytes": 3499,
+      "sha256": "2f089ecf49c9048045427120b52e92d1db7802e42e1d0b80d1e99b4655098f3c"
+    },
+    {
+      "file": "kit/icon.tick.png",
+      "bytes": 6357,
+      "sha256": "53d433da5dfac19f5913778c877cbcae130736c24e7b43f0da57312ebe2daeca"
+    },
+    {
+      "file": "kit/icon.turn_left.png",
+      "bytes": 10464,
+      "sha256": "495df43b07a191efd3e9b56126a496c5bc5cceac30c9e078363869162a484ea6"
+    },
+    {
+      "file": "kit/icon.warning.png",
+      "bytes": 12236,
+      "sha256": "dcddfc1aef954613cb7ceebf98d632869ae4a67f2e1bbb41bf39e5c187e32615"
+    },
+    {
       "file": "kit/key.square.webp",
       "bytes": 93670,
       "sha256": "8f02b006a1b98cc822093e62f2a92f97f9e4c3ca49387c8fb09b9eb86fbeb1c6"
+    },
+    {
+      "file": "kit/key.wide.webp",
+      "bytes": 205198,
+      "sha256": "1c8633e2071ea71b0e77283c257e726381bb4d2a970e76261e82a47db77995cf"
     },
     {
       "file": "kit/marker.chest.png",
@@ -256,9 +617,34 @@
       "sha256": "f18d574f0280dafeb1c2c1ece51072a2b82b5bab6aada84c82cf639127c001a6"
     },
     {
+      "file": "kit/medallion.element.png",
+      "bytes": 18435,
+      "sha256": "574f5948b8803e71be8853c539a06f635707ead38e79941388e14050f1ae35c5"
+    },
+    {
       "file": "kit/node.badge.webp",
       "bytes": 75052,
       "sha256": "8e50a8774c3e5c3a1c5b92cbb52035a47376eae18b46adff8af70c5178c4e534"
+    },
+    {
+      "file": "kit/node.cleared.webp",
+      "bytes": 133364,
+      "sha256": "ca96564af93af019ea6242ea997cd86fef901c09b7a85713d616e5356a537a5b"
+    },
+    {
+      "file": "kit/node.current.png",
+      "bytes": 43510,
+      "sha256": "5ccc62504e97f66f02afca1c4fd19bc934e261dea6e9c7fb84f15f50b1d68a03"
+    },
+    {
+      "file": "kit/node.locked.webp",
+      "bytes": 138440,
+      "sha256": "a1461e6dd5b0a04cd85142e9e345b4d5df7c0a5bec1e5830748a56c6ad55ccaf"
+    },
+    {
+      "file": "kit/node.open.webp",
+      "bytes": 143940,
+      "sha256": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22"
     },
     {
       "file": "kit/panel.crest.png",
@@ -269,6 +655,11 @@
       "file": "kit/panel.frame.webp",
       "bytes": 296134,
       "sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4"
+    },
+    {
+      "file": "kit/path.dash.travelled.png",
+      "bytes": 873,
+      "sha256": "d9b67de13d895cbb49678c48035356ecdb5b7c5cd8276f460db714e38a8657e2"
     },
     {
       "file": "kit/pennant.victory.png",
@@ -331,9 +722,19 @@
       "sha256": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068"
     },
     {
+      "file": "kit/plaque.land.png",
+      "bytes": 699643,
+      "sha256": "41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43"
+    },
+    {
       "file": "kit/plate.boss_name.png",
       "bytes": 227916,
       "sha256": "dedeb7453e81915b0cf3b746db0e59508129e53b07226b28abf70e79d18828c8"
+    },
+    {
+      "file": "kit/plate.lesson.stud.png",
+      "bytes": 1046,
+      "sha256": "c6eae3103a3d9bac5510dc399477d44b5c013b956d143ea9ec0fe05c2b8f120b"
     },
     {
       "file": "kit/plate.level.png",
@@ -346,6 +747,11 @@
       "sha256": "26414d86bddca89fc6db9e5d09f166b46600a3c86da384dccb0d031bd5f724cf"
     },
     {
+      "file": "kit/plate.notice.stud.png",
+      "bytes": 357,
+      "sha256": "96f0f57aa5386a434cecda9fda9de79ec8f371db7913cd9ee8071752924bee15"
+    },
+    {
       "file": "kit/plate.row.webp",
       "bytes": 446912,
       "sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef"
@@ -356,9 +762,19 @@
       "sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba"
     },
     {
+      "file": "kit/plate.wallet.png",
+      "bytes": 94737,
+      "sha256": "d371004f9db76746b6a91a56c481974a02c0b4f1cfe9b2ad73beff207baf23cd"
+    },
+    {
+      "file": "kit/plinth.webp",
+      "bytes": 873882,
+      "sha256": "e93043d4f3bc4af2180baeb906a741619f1ee53f564e806e7e5ca1b500c0f8c0"
+    },
+    {
       "file": "kit/register.json",
-      "bytes": 47533,
-      "sha256": "88a737fd6ae2da6fda0d2a408a8c658e88c0fd6016b8434b0e7118f4cf7ea9db"
+      "bytes": 100788,
+      "sha256": "47f192894820134d5bbe14ecbe76097d0bf793fb5acdf9b91326b88714a44313"
     },
     {
       "file": "kit/seal.png",
@@ -411,6 +827,16 @@
       "sha256": "a8a77c1469f57d4d2d43edf078689d0328a6b6f083062fd4e2e9992331b885b4"
     },
     {
+      "file": "kit/tab.selected.png",
+      "bytes": 147889,
+      "sha256": "0c61bd142bcf059dc37ac3168003cf3f1b4cf75f4fd0d29b925079ce38027419"
+    },
+    {
+      "file": "kit/tab.unselected.png",
+      "bytes": 154253,
+      "sha256": "bc15d1a9b2cc93f8e2b81b25fffa9d375313e16effdb52fc21f46b7d1ab5532a"
+    },
+    {
       "file": "kit/timer.flourish.png",
       "bytes": 13726,
       "sha256": "1c611bf242b33d31a8f27b7c4e2bb7564f651e7fa0254d3705f87afc36cd75e3"
@@ -441,8 +867,28 @@
         "assets-src/ui-kit/fonts/Vollkorn-wght.ttf"
       ]
     },
-    "bar.boss.notch/whole": {
+    "badge.gold/whole": {
       "sheet": 2,
+      "x": 0,
+      "y": 0,
+      "w": 652,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/badge.gold.png"
+      ]
+    },
+    "badge.iron/whole": {
+      "sheet": 3,
+      "x": 0,
+      "y": 0,
+      "w": 583,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/badge.iron.png"
+      ]
+    },
+    "bar.boss.notch/whole": {
+      "sheet": 4,
       "x": 0,
       "y": 0,
       "w": 192,
@@ -452,7 +898,7 @@
       ]
     },
     "bar.boss.track/whole": {
-      "sheet": 3,
+      "sheet": 5,
       "x": 0,
       "y": 0,
       "w": 2074,
@@ -461,8 +907,18 @@
         "assets-src/ui-kit/original/redraw/bar.boss.track.track.png"
       ]
     },
+    "bar.groove.track/whole": {
+      "sheet": 6,
+      "x": 0,
+      "y": 0,
+      "w": 515,
+      "h": 30,
+      "from": [
+        "assets-src/ui-kit/original/redraw/bar.groove.track.track.png"
+      ]
+    },
     "bar.health.track/whole": {
-      "sheet": 4,
+      "sheet": 7,
       "x": 0,
       "y": 0,
       "w": 943,
@@ -472,7 +928,7 @@
       ]
     },
     "bar.xp.track/whole": {
-      "sheet": 5,
+      "sheet": 8,
       "x": 0,
       "y": 0,
       "w": 2056,
@@ -482,7 +938,7 @@
       ]
     },
     "box.block/whole": {
-      "sheet": 6,
+      "sheet": 9,
       "x": 0,
       "y": 0,
       "w": 2078,
@@ -492,7 +948,7 @@
       ]
     },
     "button.disabled/whole": {
-      "sheet": 7,
+      "sheet": 10,
       "x": 0,
       "y": 0,
       "w": 2083,
@@ -501,8 +957,18 @@
         "assets-src/ui-kit/original/redraw/button.disabled.plate.png"
       ]
     },
+    "button.dock/whole": {
+      "sheet": 11,
+      "x": 0,
+      "y": 0,
+      "w": 1112,
+      "h": 240,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.dock.normal.png"
+      ]
+    },
     "button.gold/whole": {
-      "sheet": 8,
+      "sheet": 12,
       "x": 0,
       "y": 0,
       "w": 842,
@@ -512,7 +978,7 @@
       ]
     },
     "button.iconbox.pause/whole": {
-      "sheet": 9,
+      "sheet": 13,
       "x": 0,
       "y": 0,
       "w": 250,
@@ -521,8 +987,18 @@
         "assets-src/ui-kit/original/redraw/button.iconbox.pause.png"
       ]
     },
+    "button.iconbox/whole": {
+      "sheet": 14,
+      "x": 0,
+      "y": 0,
+      "w": 192,
+      "h": 192,
+      "from": [
+        "assets-src/ui-kit/original/redraw/button.iconbox.box.png"
+      ]
+    },
     "button.iron/whole": {
-      "sheet": 10,
+      "sheet": 15,
       "x": 0,
       "y": 0,
       "w": 1500,
@@ -532,7 +1008,7 @@
       ]
     },
     "button.small.gold/whole": {
-      "sheet": 11,
+      "sheet": 16,
       "x": 0,
       "y": 0,
       "w": 1278,
@@ -542,7 +1018,7 @@
       ]
     },
     "button.small.iron/whole": {
-      "sheet": 12,
+      "sheet": 17,
       "x": 0,
       "y": 0,
       "w": 1115,
@@ -551,8 +1027,18 @@
         "assets-src/ui-kit/original/redraw/button.small.iron.normal.png"
       ]
     },
+    "cap.bumper/whole": {
+      "sheet": 18,
+      "x": 0,
+      "y": 0,
+      "w": 436,
+      "h": 206,
+      "from": [
+        "assets-src/ui-kit/original/cap.bumper.cap.webp"
+      ]
+    },
     "card.frame.dark/whole": {
-      "sheet": 13,
+      "sheet": 19,
       "x": 0,
       "y": 0,
       "w": 1160,
@@ -562,7 +1048,7 @@
       ]
     },
     "card.frame.default/whole": {
-      "sheet": 14,
+      "sheet": 20,
       "x": 0,
       "y": 0,
       "w": 1075,
@@ -571,8 +1057,28 @@
         "assets-src/ui-kit/original/redraw/card.frame.default.frame.png"
       ]
     },
+    "chip.selected/whole": {
+      "sheet": 21,
+      "x": 0,
+      "y": 0,
+      "w": 655,
+      "h": 156,
+      "from": [
+        "assets-src/ui-kit/original/redraw/chip.selected.png"
+      ]
+    },
+    "chip.unselected/whole": {
+      "sheet": 22,
+      "x": 0,
+      "y": 0,
+      "w": 652,
+      "h": 156,
+      "from": [
+        "assets-src/ui-kit/original/redraw/chip.unselected.png"
+      ]
+    },
     "divider/whole": {
-      "sheet": 15,
+      "sheet": 23,
       "x": 0,
       "y": 0,
       "w": 1393,
@@ -582,7 +1088,7 @@
       ]
     },
     "floor.iron/whole": {
-      "sheet": 16,
+      "sheet": 24,
       "x": 0,
       "y": 0,
       "w": 1536,
@@ -592,7 +1098,7 @@
       ]
     },
     "floor.parchment/whole": {
-      "sheet": 17,
+      "sheet": 25,
       "x": 0,
       "y": 0,
       "w": 1530,
@@ -601,8 +1107,18 @@
         "assets-src/ui-kit/original/floor.parchment.floor.webp"
       ]
     },
+    "frame.page.rails.t1/whole": {
+      "sheet": 26,
+      "x": 0,
+      "y": 0,
+      "w": 1499,
+      "h": 800,
+      "from": [
+        "assets-src/ui-kit/original/redraw/frame.page.rails_t1.png"
+      ]
+    },
     "frame.ready/whole": {
-      "sheet": 18,
+      "sheet": 27,
       "x": 0,
       "y": 0,
       "w": 352,
@@ -611,8 +1127,18 @@
         "assets-src/ui-kit/original/frame.ready.frame.webp"
       ]
     },
+    "header.bar/whole": {
+      "sheet": 28,
+      "x": 0,
+      "y": 0,
+      "w": 1363,
+      "h": 216,
+      "from": [
+        "assets-src/ui-kit/original/redraw/header.bar.bar.png"
+      ]
+    },
     "header.plate/whole": {
-      "sheet": 19,
+      "sheet": 29,
       "x": 0,
       "y": 0,
       "w": 1390,
@@ -621,8 +1147,108 @@
         "assets-src/ui-kit/original/redraw/header.plate.plate.png"
       ]
     },
+    "icon.achievement.all_six_ablaze/whole": {
+      "sheet": 30,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.all_six_ablaze.png"
+      ]
+    },
+    "icon.achievement.bound_in_union/whole": {
+      "sheet": 31,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.bound_in_union.png"
+      ]
+    },
+    "icon.achievement.dawnbringer/whole": {
+      "sheet": 32,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.dawnbringer.png"
+      ]
+    },
+    "icon.achievement.forge_master/whole": {
+      "sheet": 33,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.forge_master.png"
+      ]
+    },
+    "icon.achievement.keeper_of_the_bestiary/whole": {
+      "sheet": 34,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.keeper_of_the_bestiary.png"
+      ]
+    },
+    "icon.achievement.rider_of_every_beast/whole": {
+      "sheet": 35,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.rider_of_every_beast.png"
+      ]
+    },
+    "icon.achievement.slayer_of_hosts/whole": {
+      "sheet": 36,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.slayer_of_hosts.png"
+      ]
+    },
+    "icon.achievement.unbroken_oath/whole": {
+      "sheet": 37,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.unbroken_oath.png"
+      ]
+    },
+    "icon.achievement.unscathed/whole": {
+      "sheet": 38,
+      "x": 0,
+      "y": 0,
+      "w": 228,
+      "h": 228,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.achievement.unscathed.png"
+      ]
+    },
+    "icon.back/whole": {
+      "sheet": 39,
+      "x": 0,
+      "y": 0,
+      "w": 107,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.back.png"
+      ]
+    },
     "icon.banish/whole": {
-      "sheet": 20,
+      "sheet": 40,
       "x": 0,
       "y": 0,
       "w": 72,
@@ -631,8 +1257,18 @@
         "assets-src/ui-kit/original/redraw/icon.banish.png"
       ]
     },
+    "icon.book/whole": {
+      "sheet": 41,
+      "x": 0,
+      "y": 0,
+      "w": 141,
+      "h": 88,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.book.png"
+      ]
+    },
     "icon.boss_skull/whole": {
-      "sheet": 21,
+      "sheet": 42,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -641,8 +1277,18 @@
         "assets-src/ui-kit/original/redraw/icon.skull.large.png"
       ]
     },
+    "icon.castle/whole": {
+      "sheet": 43,
+      "x": 0,
+      "y": 0,
+      "w": 45,
+      "h": 39,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.menu.castle.png"
+      ]
+    },
     "icon.close/whole": {
-      "sheet": 22,
+      "sheet": 44,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -652,7 +1298,7 @@
       ]
     },
     "icon.coin/whole": {
-      "sheet": 23,
+      "sheet": 45,
       "x": 0,
       "y": 0,
       "w": 58,
@@ -661,8 +1307,108 @@
         "assets-src/ui-kit/original/redraw/icon.coin_stack.png"
       ]
     },
+    "icon.controller_lost/whole": {
+      "sheet": 46,
+      "x": 0,
+      "y": 0,
+      "w": 253,
+      "h": 165,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.controller_lost.png"
+      ]
+    },
+    "icon.crossed_swords/whole": {
+      "sheet": 47,
+      "x": 0,
+      "y": 0,
+      "w": 45,
+      "h": 42,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.menu.crossed_swords.png"
+      ]
+    },
+    "icon.crown/whole": {
+      "sheet": 48,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 23,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.crown.crown_t1.png"
+      ]
+    },
+    "icon.element.blight/whole": {
+      "sheet": 49,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.blight.png"
+      ]
+    },
+    "icon.element.fire/whole": {
+      "sheet": 50,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.fire.png"
+      ]
+    },
+    "icon.element.frost/whole": {
+      "sheet": 51,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.frost.png"
+      ]
+    },
+    "icon.element.holy/whole": {
+      "sheet": 52,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.holy.png"
+      ]
+    },
+    "icon.element.steel/whole": {
+      "sheet": 53,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.steel.png"
+      ]
+    },
+    "icon.element.storm/whole": {
+      "sheet": 54,
+      "x": 0,
+      "y": 0,
+      "w": 186,
+      "h": 186,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.element.storm.png"
+      ]
+    },
+    "icon.gear/whole": {
+      "sheet": 55,
+      "x": 0,
+      "y": 0,
+      "w": 106,
+      "h": 108,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.gear.png"
+      ]
+    },
     "icon.guide_arrow/whole": {
-      "sheet": 24,
+      "sheet": 56,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -671,8 +1417,18 @@
         "assets-src/ui-kit/original/takes/icon_guide_arrow_t1.png"
       ]
     },
+    "icon.hits_taken/whole": {
+      "sheet": 57,
+      "x": 0,
+      "y": 0,
+      "w": 33,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.hits_taken.png"
+      ]
+    },
     "icon.hold/whole": {
-      "sheet": 25,
+      "sheet": 58,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -681,8 +1437,18 @@
         "assets-src/ui-kit/original/redraw/icon.hold.png"
       ]
     },
+    "icon.horse.gold/whole": {
+      "sheet": 59,
+      "x": 0,
+      "y": 0,
+      "w": 123,
+      "h": 117,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.horse.gold.png"
+      ]
+    },
     "icon.horseshoe/whole": {
-      "sheet": 26,
+      "sheet": 60,
       "x": 0,
       "y": 0,
       "w": 49,
@@ -691,8 +1457,48 @@
         "assets-src/ui-kit/original/redraw/icon.horseshoe.png"
       ]
     },
+    "icon.land_badge.flame/whole": {
+      "sheet": 61,
+      "x": 0,
+      "y": 0,
+      "w": 71,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.land_badge.flame.png"
+      ]
+    },
+    "icon.land_badge.tower/whole": {
+      "sheet": 62,
+      "x": 0,
+      "y": 0,
+      "w": 70,
+      "h": 72,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.land_badge.tower.png"
+      ]
+    },
+    "icon.laurel_padlock/whole": {
+      "sheet": 63,
+      "x": 0,
+      "y": 0,
+      "w": 210,
+      "h": 77,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.laurel_padlock.png"
+      ]
+    },
+    "icon.padlock/whole": {
+      "sheet": 64,
+      "x": 0,
+      "y": 0,
+      "w": 180,
+      "h": 232,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.padlock.png"
+      ]
+    },
     "icon.pause/whole": {
-      "sheet": 27,
+      "sheet": 65,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -701,8 +1507,18 @@
         "assets-src/ui-kit/original/redraw/icon.pause.png"
       ]
     },
+    "icon.quit/whole": {
+      "sheet": 66,
+      "x": 0,
+      "y": 0,
+      "w": 74,
+      "h": 75,
+      "from": [
+        "assets-src/ui-kit/original/takes/icon_quit_t1.png"
+      ]
+    },
     "icon.reroll/whole": {
-      "sheet": 28,
+      "sheet": 67,
       "x": 0,
       "y": 0,
       "w": 69,
@@ -711,8 +1527,58 @@
         "assets-src/ui-kit/original/redraw/icon.reroll.png"
       ]
     },
+    "icon.restart/whole": {
+      "sheet": 68,
+      "x": 0,
+      "y": 0,
+      "w": 69,
+      "h": 75,
+      "from": [
+        "assets-src/ui-kit/original/takes/icon_restart_t1.png"
+      ]
+    },
+    "icon.resume/whole": {
+      "sheet": 69,
+      "x": 0,
+      "y": 0,
+      "w": 64,
+      "h": 75,
+      "from": [
+        "assets-src/ui-kit/original/takes/icon_resume_t1.png"
+      ]
+    },
+    "icon.single.card_pair/whole": {
+      "sheet": 70,
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 45,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.single.card_pair.png"
+      ]
+    },
+    "icon.single.chest/whole": {
+      "sheet": 71,
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 37,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.single.chest.png"
+      ]
+    },
+    "icon.single.winged_heart/whole": {
+      "sheet": 72,
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 34,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.single.winged_heart.png"
+      ]
+    },
     "icon.skip/whole": {
-      "sheet": 29,
+      "sheet": 73,
       "x": 0,
       "y": 0,
       "w": 75,
@@ -722,7 +1588,7 @@
       ]
     },
     "icon.skull.large/whole": {
-      "sheet": 30,
+      "sheet": 74,
       "x": 0,
       "y": 0,
       "w": 99,
@@ -731,8 +1597,78 @@
         "assets-src/ui-kit/original/redraw/icon.skull.large.png"
       ]
     },
+    "icon.stat.area/whole": {
+      "sheet": 75,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 33,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.sun_ring.png"
+      ]
+    },
+    "icon.stat.armour/whole": {
+      "sheet": 76,
+      "x": 0,
+      "y": 0,
+      "w": 31,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.shield.png"
+      ]
+    },
+    "icon.stat.attack_speed/whole": {
+      "sheet": 77,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 34,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.crossed_swords.png"
+      ]
+    },
+    "icon.stat.damage/whole": {
+      "sheet": 78,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.sword.png"
+      ]
+    },
+    "icon.stat.gold/whole": {
+      "sheet": 79,
+      "x": 0,
+      "y": 0,
+      "w": 33,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.pouch.png"
+      ]
+    },
+    "icon.stat.healing/whole": {
+      "sheet": 80,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.leaf_drop.png"
+      ]
+    },
+    "icon.stat.health/whole": {
+      "sheet": 81,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 33,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.heart.png"
+      ]
+    },
     "icon.stat.hourglass/whole": {
-      "sheet": 31,
+      "sheet": 82,
       "x": 0,
       "y": 0,
       "w": 90,
@@ -742,7 +1678,7 @@
       ]
     },
     "icon.stat.level/whole": {
-      "sheet": 32,
+      "sheet": 83,
       "x": 0,
       "y": 0,
       "w": 87,
@@ -751,8 +1687,68 @@
         "assets-src/ui-kit/original/redraw/icon.level_star.png"
       ]
     },
+    "icon.stat.mount_speed/whole": {
+      "sheet": 84,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.horseshoe.png"
+      ]
+    },
+    "icon.stat.pickup/whole": {
+      "sheet": 85,
+      "x": 0,
+      "y": 0,
+      "w": 35,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.magnet.png"
+      ]
+    },
+    "icon.stat.xp/whole": {
+      "sheet": 86,
+      "x": 0,
+      "y": 0,
+      "w": 36,
+      "h": 36,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.stat.blue_gem.png"
+      ]
+    },
+    "icon.tick/whole": {
+      "sheet": 87,
+      "x": 0,
+      "y": 0,
+      "w": 73,
+      "h": 66,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.tick.png"
+      ]
+    },
+    "icon.turn_left/whole": {
+      "sheet": 88,
+      "x": 0,
+      "y": 0,
+      "w": 76,
+      "h": 90,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.turn.png"
+      ]
+    },
+    "icon.warning/whole": {
+      "sheet": 89,
+      "x": 0,
+      "y": 0,
+      "w": 99,
+      "h": 86,
+      "from": [
+        "assets-src/ui-kit/original/redraw/icon.warning.png"
+      ]
+    },
     "key.square/whole": {
-      "sheet": 33,
+      "sheet": 90,
       "x": 0,
       "y": 0,
       "w": 304,
@@ -761,8 +1757,18 @@
         "assets-src/ui-kit/original/key.square.cap.webp"
       ]
     },
+    "key.wide/whole": {
+      "sheet": 91,
+      "x": 0,
+      "y": 0,
+      "w": 924,
+      "h": 211,
+      "from": [
+        "assets-src/ui-kit/original/key.wide.cap.webp"
+      ]
+    },
     "marker.chest/whole": {
-      "sheet": 34,
+      "sheet": 92,
       "x": 0,
       "y": 0,
       "w": 156,
@@ -771,8 +1777,18 @@
         "assets-src/ui-kit/original/redraw/marker.chest.plate.png"
       ]
     },
+    "medallion.element/whole": {
+      "sheet": 93,
+      "x": 0,
+      "y": 0,
+      "w": 118,
+      "h": 120,
+      "from": [
+        "assets-src/ui-kit/original/redraw/medallion.element.medallion.png"
+      ]
+    },
     "node.badge/whole": {
-      "sheet": 35,
+      "sheet": 94,
       "x": 0,
       "y": 0,
       "w": 251,
@@ -781,8 +1797,48 @@
         "assets-src/ui-kit/original/node.badge.badge.webp"
       ]
     },
+    "node.cleared/whole": {
+      "sheet": 95,
+      "x": 0,
+      "y": 0,
+      "w": 352,
+      "h": 353,
+      "from": [
+        "assets-src/ui-kit/original/node.cleared.webp"
+      ]
+    },
+    "node.current/whole": {
+      "sheet": 96,
+      "x": 0,
+      "y": 0,
+      "w": 176,
+      "h": 183,
+      "from": [
+        "assets-src/ui-kit/original/redraw/node.current.node.png"
+      ]
+    },
+    "node.locked/whole": {
+      "sheet": 97,
+      "x": 0,
+      "y": 0,
+      "w": 352,
+      "h": 352,
+      "from": [
+        "assets-src/ui-kit/original/node.locked.webp"
+      ]
+    },
+    "node.open/whole": {
+      "sheet": 98,
+      "x": 0,
+      "y": 0,
+      "w": 350,
+      "h": 352,
+      "from": [
+        "assets-src/ui-kit/original/node.open.webp"
+      ]
+    },
     "panel.crest/whole": {
-      "sheet": 36,
+      "sheet": 99,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -792,7 +1848,7 @@
       ]
     },
     "panel.frame/whole": {
-      "sheet": 37,
+      "sheet": 100,
       "x": 0,
       "y": 0,
       "w": 1439,
@@ -801,8 +1857,18 @@
         "assets-src/ui-kit/original/panel.frame.frame.webp"
       ]
     },
+    "path.dash.travelled/whole": {
+      "sheet": 101,
+      "x": 0,
+      "y": 0,
+      "w": 27,
+      "h": 11,
+      "from": [
+        "assets-src/ui-kit/original/redraw/path.dash.travelled.png"
+      ]
+    },
     "pennant.victory/whole": {
-      "sheet": 38,
+      "sheet": 102,
       "x": 0,
       "y": 0,
       "w": 780,
@@ -812,7 +1878,7 @@
       ]
     },
     "pill.dark.plain/whole": {
-      "sheet": 39,
+      "sheet": 103,
       "x": 0,
       "y": 0,
       "w": 381,
@@ -822,7 +1888,7 @@
       ]
     },
     "pill.dark/whole": {
-      "sheet": 40,
+      "sheet": 104,
       "x": 0,
       "y": 0,
       "w": 302,
@@ -832,7 +1898,7 @@
       ]
     },
     "pill.dark.riveted/whole": {
-      "sheet": 41,
+      "sheet": 105,
       "x": 0,
       "y": 0,
       "w": 821,
@@ -842,7 +1908,7 @@
       ]
     },
     "pill.pale/whole": {
-      "sheet": 42,
+      "sheet": 106,
       "x": 0,
       "y": 0,
       "w": 206,
@@ -852,7 +1918,7 @@
       ]
     },
     "pips.diamond.empty/whole": {
-      "sheet": 43,
+      "sheet": 107,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -862,7 +1928,7 @@
       ]
     },
     "pips.diamond.filled/whole": {
-      "sheet": 44,
+      "sheet": 108,
       "x": 0,
       "y": 0,
       "w": 60,
@@ -872,7 +1938,7 @@
       ]
     },
     "pips.dot.empty/whole": {
-      "sheet": 45,
+      "sheet": 109,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -882,7 +1948,7 @@
       ]
     },
     "pips.dot.filled/whole": {
-      "sheet": 46,
+      "sheet": 110,
       "x": 0,
       "y": 0,
       "w": 61,
@@ -892,7 +1958,7 @@
       ]
     },
     "pips.square.empty/whole": {
-      "sheet": 47,
+      "sheet": 111,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -902,7 +1968,7 @@
       ]
     },
     "pips.square.filled/whole": {
-      "sheet": 48,
+      "sheet": 112,
       "x": 0,
       "y": 0,
       "w": 236,
@@ -912,7 +1978,7 @@
       ]
     },
     "pips.star.filled/whole": {
-      "sheet": 49,
+      "sheet": 113,
       "x": 0,
       "y": 0,
       "w": 256,
@@ -921,8 +1987,18 @@
         "assets-src/ui-kit/original/pips.star_filled.png"
       ]
     },
+    "plaque.land/whole": {
+      "sheet": 114,
+      "x": 0,
+      "y": 0,
+      "w": 1927,
+      "h": 681,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plaque.land.plaque.png"
+      ]
+    },
     "plate.boss_name/whole": {
-      "sheet": 50,
+      "sheet": 115,
       "x": 0,
       "y": 0,
       "w": 1809,
@@ -931,8 +2007,18 @@
         "assets-src/ui-kit/original/redraw/plate.boss_name.png"
       ]
     },
+    "plate.lesson.stud/whole": {
+      "sheet": 116,
+      "x": 0,
+      "y": 0,
+      "w": 18,
+      "h": 18,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.lesson.stud.png"
+      ]
+    },
     "plate.level/whole": {
-      "sheet": 51,
+      "sheet": 117,
       "x": 0,
       "y": 0,
       "w": 407,
@@ -942,7 +2028,7 @@
       ]
     },
     "plate.note/whole": {
-      "sheet": 52,
+      "sheet": 118,
       "x": 0,
       "y": 0,
       "w": 1066,
@@ -951,8 +2037,18 @@
         "assets-src/ui-kit/original/redraw/plate.note.plate.png"
       ]
     },
+    "plate.notice.stud/whole": {
+      "sheet": 119,
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 9,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.notice.stud.png"
+      ]
+    },
     "plate.row/whole": {
-      "sheet": 53,
+      "sheet": 120,
       "x": 0,
       "y": 0,
       "w": 2040,
@@ -962,7 +2058,7 @@
       ]
     },
     "plate.stat/whole": {
-      "sheet": 54,
+      "sheet": 121,
       "x": 0,
       "y": 0,
       "w": 2078,
@@ -971,11 +2067,31 @@
         "assets-src/ui-kit/original/plate.stat.plate.webp"
       ]
     },
+    "plate.wallet/whole": {
+      "sheet": 122,
+      "x": 0,
+      "y": 0,
+      "w": 585,
+      "h": 156,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plate.wallet.plate.png"
+      ]
+    },
+    "plinth/whole": {
+      "sheet": 123,
+      "x": 0,
+      "y": 0,
+      "w": 1712,
+      "h": 414,
+      "from": [
+        "assets-src/ui-kit/original/redraw/plinth.turning_t1.webp"
+      ]
+    },
     "register/whole": {
-      "sheet": 55
+      "sheet": 124
     },
     "seal/whole": {
-      "sheet": 56,
+      "sheet": 125,
       "x": 0,
       "y": 0,
       "w": 240,
@@ -985,7 +2101,7 @@
       ]
     },
     "seal.star.pale/whole": {
-      "sheet": 57,
+      "sheet": 126,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -995,7 +2111,7 @@
       ]
     },
     "seal.star.wax/whole": {
-      "sheet": 58,
+      "sheet": 127,
       "x": 0,
       "y": 0,
       "w": 115,
@@ -1005,7 +2121,7 @@
       ]
     },
     "section.pill/whole": {
-      "sheet": 59,
+      "sheet": 128,
       "x": 0,
       "y": 0,
       "w": 800,
@@ -1015,7 +2131,7 @@
       ]
     },
     "section.strip.gold/whole": {
-      "sheet": 60,
+      "sheet": 129,
       "x": 0,
       "y": 0,
       "w": 864,
@@ -1025,7 +2141,7 @@
       ]
     },
     "section.strip.iron/whole": {
-      "sheet": 61,
+      "sheet": 130,
       "x": 0,
       "y": 0,
       "w": 2078,
@@ -1035,7 +2151,7 @@
       ]
     },
     "slot.hud.final/whole": {
-      "sheet": 62,
+      "sheet": 131,
       "x": 0,
       "y": 0,
       "w": 440,
@@ -1045,7 +2161,7 @@
       ]
     },
     "slot.hud/whole": {
-      "sheet": 63,
+      "sheet": 132,
       "x": 0,
       "y": 0,
       "w": 220,
@@ -1055,7 +2171,7 @@
       ]
     },
     "slot/whole": {
-      "sheet": 64,
+      "sheet": 133,
       "x": 0,
       "y": 0,
       "w": 414,
@@ -1065,7 +2181,7 @@
       ]
     },
     "strip.parchment/whole": {
-      "sheet": 65,
+      "sheet": 134,
       "x": 0,
       "y": 0,
       "w": 771,
@@ -1074,8 +2190,28 @@
         "assets-src/ui-kit/original/redraw/strip.parchment.strip.png"
       ]
     },
+    "tab.selected/whole": {
+      "sheet": 135,
+      "x": 0,
+      "y": 0,
+      "w": 677,
+      "h": 192,
+      "from": [
+        "assets-src/ui-kit/original/redraw/tab.selected.png"
+      ]
+    },
+    "tab.unselected/whole": {
+      "sheet": 136,
+      "x": 0,
+      "y": 0,
+      "w": 671,
+      "h": 192,
+      "from": [
+        "assets-src/ui-kit/original/redraw/tab.unselected.png"
+      ]
+    },
     "timer.flourish/whole": {
-      "sheet": 66,
+      "sheet": 137,
       "x": 0,
       "y": 0,
       "w": 200,
@@ -1085,7 +2221,7 @@
       ]
     },
     "well.art.chosen/whole": {
-      "sheet": 67,
+      "sheet": 138,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -1095,7 +2231,7 @@
       ]
     },
     "well.art.locked/whole": {
-      "sheet": 68,
+      "sheet": 139,
       "x": 0,
       "y": 0,
       "w": 564,
@@ -1105,7 +2241,7 @@
       ]
     },
     "well.art/whole": {
-      "sheet": 69,
+      "sheet": 140,
       "x": 0,
       "y": 0,
       "w": 564,
