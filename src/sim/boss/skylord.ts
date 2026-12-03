@@ -6,8 +6,8 @@
 // the second Swoop's perch.
 //
 // Every number is read by its name from src/data/ (the settings `skylord.*`, the kit cards S1 to S4, the
-// plan's words by the data's view of them). Three lengths and one count the data holds in a card's words and
-// does not name yet are read off that card (cardMeasure, cardCount): WAITS for a name of the data agent.
+// plan's words by the data's view of them, and what a card's field holds without a measure of its own by
+// the data's view of the kit cards' numbers, kitNumber).
 //
 // The land's own kit (ENEMIES-bosses.md l.750, "Kit overrides the card lists"): where the land's Skylord card
 // names a roll (`<body>.roll_len_L`, `.roll_s`, `.roll_width_L`: the Great Roc's column drum,
@@ -19,20 +19,20 @@
 //   view (the Swoop's wind-up, l.433) and true otherwise (l.421 "It can be hit whenever it is on screen").
 //   Where it is (on the ground, in the air, out of the view) stands in this role's bag as `air`, for the
 //   scene's shadow, until the contract carries a height.
-// - The fallen block as a solid (l.444). Only the field writes solids, and it has no call for a block of a
-//   boss. The blocks stand in this role's bag (`blocks`: where, how wide, until when); they stop nobody yet
-//   and the frame's way-out check does not count them yet.
+// - The fallen block as a solid (l.444): a barrier of the field (field.raise of CONTRACT 3), from the tick
+//   it lies to the tick it crumbles away, taken off where a signature shatters or takes it. The blocks stand
+//   in this role's bag too (`blocks`: where, how wide, until when, the barrier's id).
 // - The second lane of the Cross Swoop as a preview (l.465, `mark_state` = `preview`). Its hazard stands in
 //   the phase `tell` from the first moment and says `mark_state` in its own bag until its fill starts.
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
-import { angleTo, cardCount, cardMeasure, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
+import { angleTo, chord, dist, held, holdInRing, layOwn, leadingBand, ownOf, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
 import { seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
@@ -142,8 +142,8 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
     openingS: data.number('boss_opening_s'),
     flyLs: data.number('speed_run') * data.number('knight_ride_speed_L_s'),
     perchS: kitCardNumber('S1', 'Recovery', 'time_s'),
-    // WAITS for a name: "standing 1 L inside the wall at the lane's far end" (l.435), the one length of the field.
-    insideL: cardMeasure('S1', 'Recovery', 'L'),
+    // "standing 1 L inside the wall at the lane's far end" (l.435).
+    insideL: kitNumber('S1', 'Recovery', 'inside_L'),
     helperCap: bossHelperCap('Skylord'),
     swoop: {
       name: kitCard('S1').name,
@@ -152,10 +152,8 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       tellS: data.number('skylord.swoop.tell_s'),
       wideL,
       paceLs: data.number('skylord.swoop.pace_L_per_s'),
-      // PICK (l.434 "the lane's leading 1.8 L" beside l.432 "Stampede lane ... 1.8 L wide"): the card writes
-      // the depth of what hurts with the lane's own width, so the depth is read as that width. WAITS for a
-      // name of its own in the data.
-      leadingL: wideL,
+      // "The body hurts (the lane's leading 1.8 L)" (l.434).
+      leadingL: kitNumber('S1', 'Strike', 'leading_L'),
     },
     drop: {
       name: kitCard('S2').name,
@@ -166,8 +164,8 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       strikeS: kitCardDurationS('S2', 'Strike'),
       flightS: kitCardNumber('S2', 'Recovery', 'time_s'),
       blockLifeS: data.number('skylord.block_life_s'),
-      // WAITS for a name: "a solid obstacle 1 L across" (l.444), the one length of the field; half of it.
-      blockR: cardMeasure('S2', 'Strike', 'L') / 2,
+      // "a solid obstacle 1 L across" (l.444); half of it.
+      blockR: kitNumber('S2', 'Strike', 'across_L') / 2,
       roll: rollOf(data, land),
       logL: ofLandCardOrNull(data, land, '.drop.obstacle_length_L'),
     },
@@ -181,8 +179,8 @@ export function skylordKit(data: SimData, land: number): SkylordKit {
       radiusL: kitCardNumber('S3', 'Strike', 'to_L'),
       // The shared rule of l.157: "Travelling bands are 0.6 L thick unless the card says otherwise".
       bandL: proseNumber('travelling_band_thick_L'),
-      // WAITS for a name: "Up to three Fliers enter at the edges" (l.456), a count the card writes as a word.
-      fliers: cardCount('S3', 'Strike', /[Uu]p to (\w+) Fliers/),
+      // "Up to three Fliers enter at the edges" (l.456).
+      fliers: kitNumber('S3', 'Strike', 'count'),
     },
     cross: {
       name: kitCard('S4').name,
@@ -203,9 +201,46 @@ export type Lane = { x0: number; y0: number; x1: number; y1: number; length: num
 /**
  * A fallen block (l.444): its number in the fight, where it lies, its radius and the tick it crumbles away.
  * A land's block that is longer than it is across (the kit's `drop.logL`) says `hx`, `hy` too: from its middle
- * to the middle of one of its round ends. A round block says neither.
+ * to the middle of one of its round ends. A round block says neither. `solid` is the field's id of the
+ * barrier that makes it a solid (field.raise of CONTRACT 3); absent where the field has no such call.
  */
-export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number };
+export type Block = { id: number; x: number; y: number; r: number; until: Tick; hx?: number; hy?: number; solid?: number };
+
+/**
+ * A block stands as a solid of the field to its `until` (l.444 "a solid obstacle ... solid to the knight and
+ * to helpers on the ground; Fliers pass over it. The way-out check counts it as solid"): a barrier, which
+ * blocks and never hurts and stops no shot. Whoever it lands on passes it until he is once clear of it (the
+ * barrier's `passUntilClear`): kit/addenda/008, no body is pinned and a role shoves nobody.
+ */
+function raiseBlock(state: State, ctx: Ctx, body: Enemy, block: Block, until: Tick = block.until): void {
+  const shape = block.hx === undefined || block.hy === undefined
+    ? { kind: 'circle' as const, x: block.x, y: block.y, r: block.r }
+    : { kind: 'capsule' as const, x: block.x, y: block.y, hx: block.hx, hy: block.hy, r: block.r };
+  const id = ctx.modules.field.raise?.(state, ctx, { shape, until, owner: 'boss', ownerId: body.id, passUntilClear: true });
+  if (id === undefined) delete block.solid;
+  else block.solid = id;
+}
+
+/** The blocks of the bag that stay; the solid of each that goes is taken off the field. */
+function keepBlocks(state: State, ctx: Ctx, own: { blocks: Block[] }, stays: (block: Block) => boolean): void {
+  if (own.blocks.every(stays)) return;
+  for (const block of own.blocks) {
+    if (!stays(block) && block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+  }
+  own.blocks = own.blocks.filter(stays);
+}
+
+/**
+ * A block a lane ends at lies until that dive has ended (SkylordSeams.lane): its solid with it. The field
+ * alone writes a barrier, so the block's solid is taken off and laid again to the dive's end; the block's own
+ * `until` stands, and a block whose lane is given up crumbles as it would have (`keepBlocks`).
+ */
+function holdBlock(state: State, ctx: Ctx, body: Enemy, own: { blocks: Block[] }, id: number, until: Tick): void {
+  const block = id < 0 ? undefined : own.blocks.find((b) => b.id === id);
+  if (!block || block.until >= until) return;
+  if (block.solid !== undefined) ctx.modules.field.lower?.(state, ctx, block.solid);
+  raiseBlock(state, ctx, body, block, until);
+}
 
 /**
  * The ground a block covers: a circle, or the long block from round end to round end.
@@ -699,6 +734,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       liveAt, endAt: liveAt + diveTicks(ctx, kit, lane), once: false, raw: frame.raw(state, ctx, s.class), own: {},
     });
     own.hazard = hazard.id;
+    holdBlock(state, ctx, body, own, stop, hazard.endAt);
     own.phase = 'tell';
     own.from = tick;
     own.until = liveAt;
@@ -749,6 +785,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     });
     own.hazard = hazard.id;
     own.preview = preview.id;
+    holdBlock(state, ctx, body, own, stop, hazard.endAt);
+    holdBlock(state, ctx, body, own, secondStop, preview.endAt);
     own.phase = 'tell';
     own.from = tick;
     own.until = liveAt;
@@ -847,7 +885,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // The land's signature may put a stand before the attack, once, or take a block off the floor.
     const before = own.asked ? null : seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
     if (before && 'take' in before) {
-      own.blocks = own.blocks.filter((b) => b.id !== before.take);
+      keepBlocks(state, ctx, own, (b) => b.id !== before.take);
     } else if (before) {
       own.asked = true;
       bt.cut(state, ctx, fight, body);
@@ -872,7 +910,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     const block = own.blocks.find((b) => b.id === own.stop);
     const crash = block ? seamsFor(state)?.crashed?.(state, ctx, fight, body, own.lane, block) ?? null : null;
     if (block && crash) {
-      own.blocks = own.blocks.filter((b) => b.id !== block.id);
+      keepBlocks(state, ctx, own, (b) => b.id !== block.id);
       at = crash.at;
       openS = crash.openS;
     }
@@ -907,7 +945,10 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     // The land's signature may give the block another life (none: no block lies) and lay lines from it.
     const landed = seamsFor(state)?.landed?.(state, ctx, fight, body, block) ?? null;
     if (landed?.lifeS !== undefined) block.until = tick + ctx.ticks(landed.lifeS);
-    if (block.until > tick) own.blocks.push(block);
+    if (block.until > tick) {
+      own.blocks.push(block);
+      raiseBlock(state, ctx, body, block);
+    }
     if (landed?.lines) bt.ground(state, ctx, fight, body, landed.lines);
   }
 
@@ -1183,7 +1224,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         // A block crumbles away when its time is over (skylord.block_life_s); a block a lane under way ends at
         // lies until that dive has ended (SkylordSeams.lane).
         const lies = (b: Block): boolean => tick < b.until || b.id === own.stop || b.id === own.secondStop;
-        if (!own.blocks.every(lies)) own.blocks = own.blocks.filter(lies);
+        keepBlocks(state, ctx, own, lies);
         // The land's block that rolls rolls on its own clock, a held tick too.
         rollOn(state, ctx, fight, body);
         // A Freeze holds its flight, its rest, its perch and its opening, and no tell and no dive (LR67).
@@ -1248,7 +1289,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       if (!mine || !block) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
-      if (struck.breaks) own.blocks = own.blocks.filter((b) => b.id !== block.id);
+      if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id);
       if (struck.openS === null || own.phase === 'beat') return;
       // "dropping it onto the basalt floor in a ... open grounded stagger" (LA6 l.107): it drops where it
       // hovers. A dive under way is flown out first: the stand is played at the loop's next joint.

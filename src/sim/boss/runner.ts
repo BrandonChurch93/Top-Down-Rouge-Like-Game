@@ -6,8 +6,8 @@
 // the Cart Fishtail after the Knife Flick (l.587). No opening while it is running for the gate (l.550).
 //
 // Every number is read by its name from src/data/ (the settings `runner.*`, the land's Runner card's own
-// settings, the kit cards R1 to R4). Counts and angles the data holds in a card's words and does not name yet
-// are read off that card (cardMeasure, cardCount): WAITS for a name of the data agent.
+// settings, the kit cards R1 to R4). What a card's field holds without a measure of its own is read by the
+// data's view of the kit cards' numbers (kitNumber).
 //
 // A land's signature changes this role only through RunnerSeams below (role.ts, Signature): the fight of a
 // land with no signature handed in, and every seam a signature leaves out, plays the plain kit.
@@ -29,14 +29,14 @@
 // - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
 //   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
 import { TAU } from '../../core/math';
-import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, dist, fleeStep, held, holdInRing, layOwn, leadingBand, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import { angleTo, dist, fleeStep, held, holdInRing, layOwn, leadingBand, ownOf, seamsOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
 import type { Flight, Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -183,8 +183,8 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       tellS: kitCardNumber('R1', 'Tell', 'time_s'),
       // "Recovery: none; the run goes on" (l.559).
       recoveryS: 0,
-      // WAITS for a name: "five Landing rings" (l.556), a count the card writes as a word.
-      count: cardCount('R1', 'Tell', /^(\w+) Landing rings/),
+      // "five Landing rings" (l.556).
+      count: kitNumber('R1', 'Tell', 'count'),
       radiusL: kitCardNumber('R1', 'Tell', 'radius_L'),
       spacingL: data.number('runner.caltrop.spacing_L'),
       lifeS: kitCardNumber('R1', 'Strike', 'for_s'),
@@ -196,10 +196,9 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       withinL: kitCardNumber('R2', 'When', 'within_L'),
       tellS: kitCardNumber('R2', 'Tell', 'time_s'),
       recoveryS: kitCardDurationS('R2', 'Recovery'),
-      // WAITS for names: "three Bolt lines in a fan of 30 degrees" (l.568), a count the card writes as a word
-      // and the one angle of its Tell.
-      count: cardCount('R2', 'Tell', /^(\w+) Bolt lines/),
-      fan: rad(cardMeasure('R2', 'Tell', 'degree')),
+      // "three Bolt lines in a fan of 30 degrees" (l.568).
+      count: kitNumber('R2', 'Tell', 'count'),
+      fan: rad(kitNumber('R2', 'Tell', 'fan_deg')),
       wideL: kitCardNumber('R2', 'Tell', 'wide_L'),
       strikeS: kitCardDurationS('R2', 'Strike'),
     },
@@ -224,8 +223,8 @@ export function runnerKit(data: SimData, land: number): RunnerKit {
       tellS: kitCardNumber('R4', 'Tell', 'time_s'),
       recoveryS: kitCardDurationS('R4', 'Recovery'),
       reachL: kitCardNumber('R4', 'Tell', 'reach_L'),
-      // WAITS for a name: "Cone of 120 degrees" (l.590), the one angle of the field.
-      halfAngle: rad(cardMeasure('R4', 'Tell', 'degree')) / 2,
+      // "Cone of 120 degrees" (l.590).
+      halfAngle: rad(kitNumber('R4', 'Tell', 'cone_deg')) / 2,
       strikeS: kitCardDurationS('R4', 'Strike'),
       coins: cartCoins === undefined ? 0 : data.number(cartCoins),
     },

@@ -6,9 +6,9 @@
 // range; otherwise a second Call to Arms up to the cap), opening. The stronger form slots the Muster Line
 // after the Rallying Roar (l.519).
 //
-// Every number is read by its name from src/data/ (the settings `warlord.*`, the kit cards W1 to W4). Lengths
-// and counts the data holds in a card's words and does not name yet are read off that card (cardMeasure,
-// cardCount, cardWords): WAITS for a name of the data agent.
+// Every number is read by its name from src/data/ (the settings `warlord.*`, the kit cards W1 to W4). What a
+// card's field holds without a measure of its own is read by the data's view of the kit cards' numbers
+// (kitNumber).
 //
 // WAITS FOR THE DATA AGENT (asked Dec 3, 2026; the plan's words of the role, in no card, so no card's words
 // to read them off; no stand-in is typed):
@@ -24,27 +24,29 @@
 //   gust's radius stand in this role's bag for the scene.
 // - The haste of a guard the gust passed (l.502) [the rally's link, speed only]: the guards hasted and the
 //   tick each haste ends stand in the bag (`hasted`); nothing moves faster yet.
-// - The guards' smaller damage near the banner (l.477) [`Enemy.takenMult`]: the banner's place stands in the
-//   bag (`banner`); nothing is written on a guard yet. It does not hold while the Warlord is open (l.483).
-// - The guards' hold in the Warlord's own tells (l.485) [`Enemy.holdAttackUntil`]: the tick the hold ends
-//   stands in the bag (`guardsHeldUntil`); nothing is written on a guard yet.
+// WRITTEN ON THE GUARDS since CONTRACT 3 (E7; `writeGuards`, last thing on every tick):
+// - `Enemy.takenMult` (l.477): a guard inside `warlord.banner_radius_L` of the planted, standing banner takes
+//   the damage less `warlord.banner_guard_share`; not in the Warlord's opening (l.483), not while a stagger
+//   took its glow (Stagger.noGlow).
+// - `Enemy.holdAttackUntil` (l.485): the tick the hold of the Warlord's own tells ends, a beat's walk
+//   (Beat.guardsTo), a stagger's pause (Stagger.hold) and a beat's grace (Beat.helpers.graceS): the latest.
 // - The guards' walk to a place a beat names (Beat.guardsTo; LA3-blighted-mire.md l.141 "Already risen guards
 //   walk to the indicated bank, harmless while moving"): the place stands in the bag (`guardsTo`) and the
-//   hold in `guardsHeldUntil`, tick for tick; nothing is written on a guard yet. A guard is the enemies'
-//   body: the contract has no word by which its boss names it a place to walk to or takes its touch away
-//   (asked of the mapper for CONTRACT 4).
-// - What a stagger takes from the guards (Stagger; LA4-scorched-wastes.md l.158): the guards whose glow fell
-//   (`noGlow`), the guards paused and the tick each pause ends (`paused`) stand in the bag; nothing is
-//   written on a guard yet. The glow waits for `Enemy.takenMult`; a pause is a guard that neither walks nor
-//   attacks, and the contract has the word for the second only (`Enemy.holdAttackUntil`).
+//   guards begin no attack (`Enemy.holdAttackUntil`). A guard is the enemies' body: the contract has no word
+//   by which its boss names it a place to walk to or takes its touch away (asked of the mapper for
+//   CONTRACT 4).
+// - A paused guard (Stagger.hold; LA4-scorched-wastes.md l.158) begins no attack (`Enemy.holdAttackUntil`);
+//   that it stands still has no word of the contract (asked of the mapper for CONTRACT 4).
+// - "guards keep their distance (2 L)" in the Warlord's tells (l.485): `warlord.guard_keep_L` is read into
+//   the kit; a guard's walk is the enemies' own, with no word of the contract for it.
 import { TAU } from '../../core/math';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
-import { angleTo, cardCount, cardMeasure, cardWords, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
+import { angleTo, dist, held, holdInRing, layOwn, namedOrNull, ownOf, setOpen, stepBody, stepToward, strongerForm, tellSeconds, unitOf } from './role';
 import { addPart, fadePart, seamsOf } from './role';
 import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
 
@@ -235,11 +237,11 @@ export function warlordKit(data: SimData, land: number): WarlordKit {
       name: kitCard('W1').name,
       tellS: kitCardNumber('W1', 'Tell', 'time_s'),
       recoveryS: kitCardDurationS('W1', 'Recovery'),
-      // WAITS for names: "entry marks ... at four points of the ring, at least 2 L from the rider" (l.490) and
-      // "up to four guards step in" (l.492): two counts the card writes as words, and the one length of its Tell.
-      marks: cardCount('W1', 'Tell', /at (\w+) points/),
-      guards: cardCount('W1', 'Strike', /[Uu]p to (\w+) guards/),
-      clearL: cardMeasure('W1', 'Tell', 'L'),
+      // "entry marks ... at four points of the ring, at least 2 L from the rider" (l.490) and "up to four
+      // guards step in" (l.492).
+      marks: kitNumber('W1', 'Tell', 'count'),
+      guards: kitNumber('W1', 'Strike', 'count'),
+      clearL: kitNumber('W1', 'Tell', 'clear_L'),
     },
     roar: {
       name: kitCard('W2').name,
@@ -258,12 +260,11 @@ export function warlordKit(data: SimData, land: number): WarlordKit {
       withinL: kitCardNumber('W3', 'When', 'within_L'),
       tellS: data.number('warlord.reave.tell_s'),
       reachL: kitCardNumber('W3', 'Tell', 'reach_L'),
-      // WAITS for names: "Cone ... of 130 degrees" (l.510), the one angle of the field, and "steps back 1.5 L
-      // toward the banner" (l.513), the one length of the field.
-      halfAngle: rad(cardMeasure('W3', 'Tell', 'degree')) / 2,
+      // "Cone ... of 130 degrees" (l.510) and "steps back 1.5 L toward the banner" (l.513).
+      halfAngle: rad(kitNumber('W3', 'Tell', 'cone_deg')) / 2,
       strikeS: kitCardDurationS('W3', 'Strike'),
       recoveryS: kitCardDurationS('W3', 'Recovery'),
-      backL: cardMeasure('W3', 'Recovery', 'L'),
+      backL: kitNumber('W3', 'Recovery', 'back_L'),
     },
     muster: {
       name: kitCard('W4').name,
@@ -274,8 +275,8 @@ export function warlordKit(data: SimData, land: number): WarlordKit {
       deepL: kitCardNumber('W4', 'Tell', 'deep_L'),
       gapL: kitCardNumber('W4', 'Tell', 'wide_L'),
       offsetL: data.number('warlord.muster.gap_offset_L'),
-      // WAITS for a name: "brought toward the rider in steps of 0.5 L" (l.522), read off the card's words.
-      stepL: cardWords('W4', 'Tell', /in steps of ([\d.]+) L/),
+      // "brought toward the rider in steps of 0.5 L" (l.522).
+      stepL: kitNumber('W4', 'Tell', 'step_L'),
       // "marches broadside across the whole ring at Run" (l.524).
       paceLs: data.number('speed_run') * ride,
     },
@@ -1055,6 +1056,35 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
   }
 
   /**
+   * What the Warlord writes on its living guards, last thing on a tick (CONTRACT 3, E7 (b) and (c)).
+   * `holdAttackUntil` (l.485 "During the Warlord's own tells, guards ... do not attack"): the latest of the
+   * hold of its own tells and its beats' walks, a stagger's pause and a beat's grace; taken off the guard
+   * when none of them stands. `takenMult` (l.477 "Guards inside 3 L of the planted banner glow at the rim and
+   * take less damage"; l.483 "The guards' glow fades while it leans"): what is left of a hit when the share
+   * `warlord.banner_guard_share` is taken off it; taken off the guard when it does not glow. With `off`
+   * (the Warlord died) both are taken off.
+   */
+  function writeGuards(state: State, ctx: Ctx, fight: BossFight, off: boolean): void {
+    const kit = kitFor(state, ctx);
+    const own = warlordOwn(fight);
+    const tick = state.clock.tick;
+    const glows = !off && own.planted && !own.toppled && own.phase !== 'opening' && kit.bannerL !== null;
+    for (const g of own.guards) {
+      const e = enemyById(state, g.id);
+      if (!e || e.gone) continue;
+      let hold = off ? tick : own.guardsHeldUntil;
+      if (!off) {
+        for (const p of own.paused) if (p.id === g.id && p.until > hold) hold = p.until;
+        for (const p of own.graced) if (p.id === g.id && p.until > hold) hold = p.until;
+      }
+      if (hold > tick) e.holdAttackUntil = hold;
+      else if (e.holdAttackUntil !== undefined) delete e.holdAttackUntil;
+      if (glows && !own.noGlow.includes(g.id) && dist(e.pos, own.banner) <= kit.bannerL!) e.takenMult = 1 - kit.bannerGuardShare;
+      else if (e.takenMult !== undefined) delete e.takenMult;
+    }
+  }
+
+  /**
    * The guards of a beat (Beat.guardsTo): while the Warlord is in its beats and one of them named a place,
    * the place stands in the bag and the guards' hold runs tick for tick; the tick it leaves its beats both
    * end. A beat that follows at the same joint and names no place holds them where the last sent them.
@@ -1116,8 +1146,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         }
         break;
       case 'rest':
-        // "hangs back at Slow, keeping 5 L away" (l.477). WAITS for the data's name of that length: while it
-        // has none the Warlord stands where it is.
+        // "hangs back at Slow, keeping 5 L away" (l.477): `warlord.keep_L`, named by the data since DV16.
         if (kit.keepL !== null) {
           const rider = state.rider.pos;
           const away = dist(body.pos, rider);
@@ -1218,6 +1247,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);
+      writeGuards(state, ctx, fight, false);
     },
 
     /**
@@ -1262,6 +1292,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       tend(state, ctx, fight, body, true);
       hangClapper(state, ctx, fight, body);
       sendGuards(state, own);
+      writeGuards(state, ctx, fight, false);
     },
 
     /**
@@ -1289,6 +1320,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       const clapper = own.clapper < 0 ? undefined : enemyById(state, own.clapper);
       if (clapper) fadePart(state, ctx, clapper);
       own.clapper = -1;
+      writeGuards(state, ctx, fight, true);
     },
   };
 }

@@ -29,6 +29,45 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## ROLES C3 r1: the roles on CONTRACT 3 and DV16 (main 4d7e88cd, T26; Dec 3, 2026, 4:52 AM MT)
+
+Holds main 4d7e88cd (merge ed2b691d). Built ahead of the landing in a scratch tree on origin/trial/t26, which
+was read and never merged or pushed; applied here as one patch after the merge of main.
+
+What it holds:
+- kitNumber (DV16). Every length, count and angle the three roles read off a card's words is read by its
+  name now: Skylord `S1 Recovery.inside_L`, `S1 Strike.leading_L`, `S2 Strike.across_L`, `S3 Strike.count`;
+  Warlord `W1 Tell.count`, `W1 Strike.count`, `W1 Tell.clear_L`, `W3 Tell.cone_deg`, `W3 Recovery.back_L`,
+  `W4 Tell.step_L`; Runner `R1 Tell.count`, `R2 Tell.count`, `R2 Tell.fan_deg`, `R4 Tell.cone_deg`.
+  One pick is gone with it (the Swoop's leading depth read as the lane's width: the data names it).
+  The tests keep their own reading of the card's words (measureOf, countOf, lengthOf): two readings that
+  must agree. The Marksman's and the Bombardier's names are DV17's (not on this main): they still read the
+  card's words (cardCount, cardWords), and three tests of the Bombardier stay todo.
+- The Warlord's guards on the contract's words (warlord.ts `writeGuards`, after `sendGuards` in `move` and
+  `rest`, and with `off` in `died`): `Enemy.holdAttackUntil` on each guard to the latest of the role's hold
+  (`guardsHeldUntil`), its pause and its grace, taken off when none is ahead; `Enemy.takenMult` =
+  1 - `warlord.banner_guard_share` on a guard inside `warlord.banner_radius_L` of a planted, standing banner
+  (not in the opening, not a guard of `noGlow`), taken off otherwise. beat.ts `call()` writes
+  `holdAttackUntil` on a graced helper. The Warlord's own hang-back by `warlord.keep_L` is live.
+- The Skylord's block as a solid (skylord.ts `raiseBlock`, `keepBlocks`, `holdBlock`; `Block.solid`): a
+  barrier of the field (`field.raise`) from the tick it lies to its `until`, owner 'boss', the body's id,
+  `passUntilClear` true (kit/addenda/008: who it lands on passes it until clear; no role shoves), no
+  `stopsShots`; round, or the long block's capsule (SolidShape's middle and half vector, the bag's own
+  habit). Taken off (`field.lower`) where a signature shatters or takes it and when it crumbles. A block a
+  lane ends at is laid again to the dive's end at the lock; the block's own `until` stands. A rolling drum
+  is a solid from its halt. New tests/sim/boss/skylord-solid.test.ts (5 tests).
+
+Tests turned from todo to real: warlord.test.ts 3 (the hang-back, the banner's share, the hold in tells);
+beat.test.ts the glow's and the hold's assertions. Still todo, with why: a hasted guard's speed step and a
+guard's keep-off and turn (no word of the contract by which a boss lays them; asked for CONTRACT 4); the
+Runner's gate, escape and steering round a block (next rev: `ring.gates`, `escapeLeft`, `bossEscaped` are
+J's frame's and the role's between them, to be agreed with J); lingering ground's shared clock.
+
+NOT in this rev: `Enemy.pose`, `facing`, `act` on a boss's body (J POSE is J's, R19); the Runner on
+`ring.gates` and `escapeLeft`; the Marksman and the Bombardier on DV17's names.
+
+MEASURED: see the mail's line and the top of this section's end, filled after the whole run.
+
 ## SKYLORD r5: the land's long block (the Hollowmoon Owl's S2 log; Dec 3, 2026, 4:44 AM MT)
 
 Plan: ENEMIES-bosses.md l.716 "Hollowmoon Owl S2 block 2 L long (`owl.drop.obstacle_length_L` = 2.0)";
