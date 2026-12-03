@@ -12,6 +12,7 @@ import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { each } from '../../../src/ui/bind';
 import { judge } from '../fit/measure';
+import { patience } from '../fit/patience';
 import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
@@ -190,15 +191,8 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(by(PAGES.lord).length + by(PAGES.elite).length + by(PAGES.rule).length + by(PAGES.body).length).toBe(bodyIds().length);
   });
 
-  /**
-   * PICK (G, Dec 3, 4:27 AM MT: "a patience by name on that one test"; as CHECK_MS of
-   * tests/ui/carry-screen.test.ts): the walk of each body over every file of its page. As one test it took,
-   * MEASURED alone, three runs, Dec 3, 4:29 AM MT, a sandbox of four cores: 4,000 ms, 4,130 ms, 4,061 ms; G in
-   * trial t25: 4,112 ms alone, 9,230 ms beside five other folders, where it failed by vitest's own clock of
-   * 5,000 ms with no assertion failing. Here it is a test a page kind and window besides, each with the same
-   * patience by name; vitest's own time-out is not touched.
-   */
-  const EVERY_BODY_MS = 30_000;
+  // The walk of each body over every file of its page, a test a page kind and window, has its own time limit by
+  // its name in tests/ui/fit/patience.ts (the lead's ruling of Dec 3, 2026, 1:58 PM MT); vitest's own is not touched.
 
   it.each(kinds)('shows each body on every file of its moment %s in the window %s: its name, its land, its pictures, its words of the data', (moment, shape) => {
     for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
@@ -237,7 +231,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         if (tiles.length > 0) expect(entryIn(elements), at).toBe(id);
       }
     }
-  }, EVERY_BODY_MS);
+  }, patience('bestiaryEveryBody'));
 
   it('the lord the lists composed names under his phases what the rule of phaseCards gives: the plan\'s own line (SCREENS-menus.md l.264)', () => {
     const lord = Object.entries(DETAILS).find(([, moment]) => moment === PAGES.lord)![0];

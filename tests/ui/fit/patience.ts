@@ -62,6 +62,38 @@ export const WALK_TOOK_MS = {
   pieceIconAlone: 3_476,
   /** fit-measure: a miss for every one-line word once its box is as narrow as the word less a hair. */
   fitMeasureMiss: 1_491,
+
+  // The painter's walks and the Codex's (the third screens agent's rows). Each is the greatest that vitest
+  // printed for the walk in the quick lists of Dec 3, 2026 on a sandbox of two cores, the whole quick list
+  // running beside it (1:46 PM and 2:27 PM MT; paint-beside's is the first screens agent's of 1:26 PM MT).
+  /** paint-clip: each word or mark that carries a clip is drawn under a mask of it. */
+  paintClipMask: 3_232,
+  /** paint-beside: every word that carries an icon is laid as a group, the icon first. */
+  paintBesideGroup: 2_406,
+  /** paint-fill-rows: a fill in the well of a track asks a part the register draws by code. */
+  paintFillRows: 1_733,
+  /** paint-states: how many elements carry each owed pair. */
+  paintStatesOwed: 794,
+  /** paint-icons: how many elements name each icon drawn by strokes. */
+  paintIconsNamed: 757,
+  /** paint-ink: how many drawn parts ask a row in one ink. */
+  paintInkAsked: 782,
+  /** paint-hold-ride: a ride walked in one window, every screen drawn for the pictures it asks. */
+  holdRideWalk: 10_736,
+  /** paint-hold-ride: the red control, the first ride on a register with every row let go. */
+  holdRideRedControl: 762,
+  /** own-words: the Bestiary's page of one kind in one window, every body's own words. */
+  ownWordsBestiary: 1_885,
+  /** own-words: the Armoury in one window, every entry's own words. */
+  ownWordsArmoury: 738,
+  /** own-words: the Armoury's binder lays the road's view in one window. */
+  ownWordsArmouryView: 1_109,
+  /** codex_bestiary: each body on every file of one page kind in one window. */
+  bestiaryEveryBody: 2_254,
+  /** codex_bestiary_unmet: the lock's detail on every file of the plain body's page, a body of every kind. */
+  bestiaryUnmetEveryFile: 15_475,
+  /** codex_bestiary_pairs: every land of the page's kind with every body of the pane's kind on each laid file. */
+  bestiaryPairsEveryLand: 3_938,
 } as const;
 
 export type Walk = keyof typeof WALK_TOOK_MS;
