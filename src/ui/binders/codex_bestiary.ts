@@ -4,9 +4,9 @@
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
-import { bestiaryClasses, bestiaryLore, catalogue, planTable, rosters } from '../../data/index';
+import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { nameOf } from '../words';
-import { growHead, growOwnWords, ownNeeds } from '../own-words';
+import { growHead, growOwnWords, needOf, ownNeeds } from '../own-words';
 import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
@@ -103,15 +103,39 @@ export function attacksOf(id: string): string[] {
   if (group === undefined) return [];
   return group.order.filter((a) => group.items[a]!['Body ID']?.raw === id).map((a) => group.items[a]!['Shown name']!.raw);
 }
+const CARD = 'Card';
 /**
- * What a body's page cannot show because src/data does not hold it (each a line of OWED in the report):
- * which attack each phase of a lord brings (game-plan/ENEMIES-lords.md holds them in prose; the catalogue
- * names a lord's attacks with no phase). The page leaves those boxes out rather than show another body's words.
+ * The cards a lord's page names under each of his phases, in the phases' order (the data's view of the lords'
+ * fights: views.lordFights, by the land's code). The plan asks for "all three ... phases on each lord's entry,
+ * with the visible change and a new attack, from its own card in ENEMIES-lords.md" (game-plan/SCREENS-menus.md
+ * l.246) and writes one lord out: "Phase I: ... Gate Sweep. Phase II: ... Pike Wall. Phase III: ... Banner
+ * Reversal and Last Gate" (l.264).
+ * PICK (SCREENS-menus.md l.246 and l.264; which card is "a new attack" where a phase brings several is not
+ * written): a phase names the first card it brings that no earlier phase brought (its entry card, then its
+ * loop in order), the lord's plain fallback and the card that calls his helpers left aside; and the lord's
+ * signature too, in the phase whose loop holds it. For Castellan Vane this is the plan's own line, l.264.
  */
-export function lacks(id: string): string[] {
-  const out: string[] = [];
-  if (kindOf(id) === LORD) out.push('phase attacks');
-  return out;
+export function phaseCards(id: string): string[][] {
+  const fight = lordFightOfLand(landOf(id)!);
+  const aside = new Set([fight.fallback, ...(fight.helpers === null ? [] : [fight.helpers.calledBy])]);
+  const seen = new Set<string>();
+  return fight.phases.map((loop, p) => {
+    const entry = fight.phaseEntry[p] ?? null;
+    const brought = [...(entry === null ? [] : [entry]), ...loop].filter((card) => !seen.has(card));
+    for (const card of brought) seen.add(card);
+    const first = brought.find((card) => !aside.has(card) && card !== fight.signature);
+    return [...(first === undefined ? [] : [first]), ...(loop.includes(fight.signature) ? [fight.signature] : [])];
+  });
+}
+/** The shown names of those cards: the catalogue's attacks of the body, by their card. */
+export function phaseAttacks(id: string): string[][] {
+  const group = catalogue[ATTACKS];
+  const shown = (card: string): string => {
+    const attack = group?.order.find((a) => group.items[a]!['Body ID']?.raw === id && group.items[a]![CARD]?.raw === card);
+    if (attack === undefined) throw new Error(`The catalogue names no attack of "${id}" for the card ${card}.`);
+    return group!.items[attack]!['Shown name']!.raw;
+  };
+  return phaseCards(id).map((cards) => cards.map(shown));
 }
 
 const TILE = 'tile ';
@@ -149,6 +173,12 @@ const ART = /(enemy_[a-z0-9_]+?)(\.phase\d+)?\.webp$/;
 const LAND_ART = /LA\d+(?=(?:_\d+)?\.webp$)/;
 const RULE_KEYS = /^(menu\.codex\.rule_|run\.hud\.land_rule_)la\d+$/;
 const ATTACK = 'attack ';
+const PHASE = /^tile phase \d+$/;
+/** The words of a phase's tile: its count of the phases, and the attacks it names. */
+const PHASE_TEXT = /^phase \d+ line \d+$/;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
+/** A line of a phase's tile that names an attack: the lines after its first, which counts the phases. */
+const PHASE_LINE = /^phase \d+ line (?!1$)\d+$/;
 const WORDS = ' words';
 /**
  * The elements of a body's page: the group `entry`, or on the sideways phone (whose page is the whole view,
@@ -163,7 +193,7 @@ const leaveOut = (el: LayoutElement | null | undefined): void => { if (el !== nu
 /**
  * Give the page of a file composed for one body to another body of its kind: its name, its land, its
  * pictures, its two sentences, its class words, its attacks' names and its land's rule, each from the data.
- * A box whose words the data does not hold is left out (see lacks).
+ * A line of a lord's phase that names no attack of his is left out (see phaseCards).
  */
 function retarget(elements: LayoutElement[], sample: string, opened: string): void {
   const page = pageOf(elements);
@@ -183,7 +213,7 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
   const classes = classesOf(opened);
   const plate = named(page, 'classes');
   kids(plate ?? { name: '' }).filter((k) => k.vars?.['class_caps'] !== undefined).forEach((k, i) => { k.vars = { ...k.vars, class_caps: classes[i]! }; });
-  // A named elite's rows, one an attack; a lord's phases keep their pictures and their count, and lose the attacks' names.
+  // A named elite's rows, one an attack.
   const rows = [...each(page)].filter((k) => k.name.startsWith(ATTACK) && !k.name.endsWith(WORDS) && k.text_key === undefined);
   const attacks = attacksOf(opened);
   if (rows.length > 0 && rows.length !== attacks.length) throw new Error(`The Bestiary's page holds ${rows.length} rows of attacks and "${opened}" has ${attacks.length}.`);
@@ -191,15 +221,64 @@ function retarget(elements: LayoutElement[], sample: string, opened: string): vo
     row.name = `${ATTACK}${attacks[i]!}`;
     for (const k of kids(row)) { k.name = `${row.name}${WORDS}`; if (k.vars?.['attack'] !== undefined) k.vars = { ...k.vars, attack: attacks[i]! }; }
   });
-  for (const el of each(page)) if (rows.length === 0 && el.vars?.['attack'] !== undefined) leaveOut(el);
+  // A lord's phases keep their pictures and their count; each names its attacks (phaseAttacks), a line an attack, and a line with no attack is left out.
+  const phases = [...each(page)].filter((el) => PHASE.test(el.name));
+  if (phases.length === 0) return;
+  const brought = phaseAttacks(opened);
+  if (brought.length !== phases.length) throw new Error(`The Bestiary's page holds ${phases.length} phases and "${opened}" has ${brought.length}.`);
+  phases.forEach((phase, p) => {
+    const lines = kids(phase).filter((k) => k.vars?.['attack'] !== undefined);
+    const names = brought[p]!;
+    if (names.length > lines.length) throw new Error(`The Bestiary's page holds ${lines.length} lines for the attacks of phase ${p + 1} and "${opened}" brings ${names.length}.`);
+    lines.forEach((line, i) => { if (names[i] === undefined) leaveOut(line); else line.vars = { ...line.vars, attack: names[i]! }; });
+    if (names.length === lines.length) return;
+    // A phase of fewer attacks than its tile was composed for stands on the boxes of a tile of the page composed
+    // for that many (the lead's ruling of Dec 3, 2026, 1:37 AM MT: on the composed boxes of its kind).
+    const like = phases.find((o) => o !== phase && sameSize(o, phase) && attackLines(o).length === names.length);
+    if (like === undefined) return;
+    const [mine, theirs] = [kids(phase).filter(isPhaseText), kids(like).filter(isPhaseText)];
+    theirs.forEach((from, i) => {
+      const to = mine[i]!;
+      to.box = [...from.box!];
+      if (from.valign === undefined) delete to.valign; else to.valign = from.valign;
+    });
+  });
+}
+const attackLines = (phase: LayoutElement): LayoutElement[] => kids(phase).filter((k) => k.vars?.['attack'] !== undefined);
+const isPhaseText = (el: LayoutElement): boolean => PHASE_TEXT.test(el.name);
+const sameSize = (a: LayoutElement, b: LayoutElement): boolean => a.box !== undefined && b.box !== undefined && a.box[W] === b.box[W] && a.box[H] === b.box[H];
+
+/**
+ * The lines of a phase that name its attacks share the room the file composed for them: a line takes the
+ * height of its own words (the file marks the first of two so, `own_words`), the lines under it begin where it
+ * ends, and the last ends where the file ended it, where its own words have the room; where they have not,
+ * the rule of own words grows it and the tile about it (`isOwn`).
+ */
+function settlePhases(elements: LayoutElement[], room: Room): void {
+  for (const phase of [...each(pageOf(elements))].filter((el) => PHASE.test(el.name))) {
+    const lines = attackLines(phase).filter((line) => line.hidden !== true && line.box !== undefined);
+    if (lines.length < 2) continue;
+    const foot = lines[lines.length - 1]!.box![Y]! + lines[lines.length - 1]!.box![H]!;
+    let top = lines[0]!.box![Y]!;
+    lines.forEach((line, i) => {
+      const need = needOf(line, room);
+      if (need === null) return;
+      const last = i === lines.length - 1;
+      const tall = last ? Math.max(foot - top, 0) : need.height;
+      line.box = [line.box![X]!, top, line.box![W]!, last && tall === 0 ? need.height : tall];
+      if (need.lines > (line.lines ?? 1)) line.lines = need.lines;
+      top += line.box[H]!;
+    });
+  }
 }
 
 const OWN = ['lore', 'land rule name', 'land rule words'];
 /**
  * The words of a page that are one body's own (research/round7/compose/look/codex_bestiary/RULES.md l.65, rule
- * 19): its two sentences, its land's rule by name and in words, and its attacks' names.
+ * 19): its two sentences, its land's rule by name and in words, its attacks' names, and the attacks a lord's
+ * phases name.
  */
-export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS));
+export const isOwn = (el: LayoutElement): boolean => OWN.includes(el.name) || (el.name.startsWith(ATTACK) && el.name.endsWith(WORDS)) || PHASE_LINE.test(el.name);
 
 const HEAD_WORD = 'entry panel head word';
 const HEAD_RULE = 'entry panel head rule';
@@ -258,6 +337,7 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
   if (entry !== null && sample !== null && entry !== sample) {
     retarget(elements, sample, entry);
     if (room !== undefined) {
+      settlePhases(elements, room);
       growOwnWords(elements, room, isOwn, composed);
       picked = growHead(elements, room, isHead, isHeadRule);
     }

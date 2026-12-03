@@ -5,7 +5,7 @@ import { NO_VALUE, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { rosters } from '../../../src/data/index';
 import { isDark } from '../../../src/ui/binders/codex_armoury';
-import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, lacks, landOf, loreOf, teachesRule, bind, bodyIds, entryIn, isHead, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
+import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, landOf, loreOf, phaseAttacks, phaseCards, teachesRule, bind, bodyIds, entryIn, isHead, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
 import { needOf, widths } from '../../../src/ui/own-words';
 import type { Picked } from '../../../src/ui/own-words';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
@@ -221,7 +221,9 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
           if (id !== sample && !nameOf(id).includes(nameOf(sample))) expect(el.name.includes(nameOf(sample)), `${at}: ${el.name}`).toBe(false);
         }
         const named_ = page.filter((el) => el.vars?.['attack'] !== undefined).map((el) => el.vars!['attack']);
-        if (id !== sample) expect(named_, at).toEqual(moment === PAGES.elite ? attacksOf(id) : []);
+        // A named elite's rows are its attacks; a lord's phases name the attacks his phases bring (the file's own lord too: the plan's line, SCREENS-menus.md l.264).
+        if (moment === PAGES.lord) expect(named_, at).toEqual(phaseAttacks(id).flat());
+        else if (id !== sample) expect(named_, at).toEqual(moment === PAGES.elite ? attacksOf(id) : []);
         if (moment === PAGES.rule) {
           expect(by('land rule name')!.text_key, at).toBe(`menu.codex.rule_${landOf(id)!.toLowerCase()}`);
           expect(by('land rule words')!.text_key, at).toBe(`run.hud.land_rule_${landOf(id)!.toLowerCase()}`);
@@ -233,6 +235,22 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     }
   }, EVERY_BODY_MS);
 
+  it('the lord the lists composed names under his phases what the rule of phaseCards gives: the plan\'s own line (SCREENS-menus.md l.264)', () => {
+    const lord = Object.entries(DETAILS).find(([, moment]) => moment === PAGES.lord)![0];
+    for (const file of filesOf(PAGES.lord)) {
+      const tiles = [...each(file.elements)].filter((el) => /^tile phase \d+$/.test(el.name));
+      expect(tiles.map((t) => (t.children ?? []).filter((k) => k.vars?.['attack'] !== undefined).map((k) => k.vars!['attack']))).toEqual(phaseAttacks(lord));
+    }
+    // Every lord: three phases, each with an attack to name, none named twice, and each a card of his own.
+    for (const id of bodyIds().filter((body) => bestiaryMoment(body) === PAGES.lord)) {
+      const cards = phaseCards(id);
+      expect(cards.length, id).toBe(phaseCards(lord).length);
+      for (const phase of cards) expect(phase.length, id).toBeGreaterThan(0);
+      expect(new Set(cards.flat()).size, id).toBe(cards.flat().length);
+      for (const name of phaseAttacks(id).flat()) expect(attacksOf(id), id).toContain(name);
+    }
+  });
+
   it('refuses a body on a file of another moment, and a body the account has not met', () => {
     const file = fileOf(SCREEN, PAGES.body);
     const other = bodyIds().find((id) => bestiaryMoment(id) === PAGES.elite)!;
@@ -241,8 +259,9 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(() => laid(file.elements, { ...a, met: a.met.filter((id) => id !== same), opened: same })).toThrow();
   });
 
-  it('OWED: the bodies whose page the data cannot fill, and the words that still do not fit, by name. PICKED: the names that took a line more than composed, by name', () => {
-    const holes = bodyIds().filter((id) => lacks(id).length > 0 && DETAILS[id] === undefined).map((id) => `${id} | no ${lacks(id).join(', ')} in src/data`);
+  it('OWED: the words that still do not fit, by name. PICKED: the cards each lord\'s phases name, and the names that took a line more than composed, by name', () => {
+    // PICKED: the cards each lord's phases name (phaseCards), a line a phase; the file's own lord is the plan's line and is not a pick.
+    const phases = bodyIds().filter((id) => bestiaryMoment(id) === PAGES.lord && DETAILS[id] === undefined).flatMap((id) => phaseCards(id).map((cards, p) => `${id} | phase ${p + 1} | ${cards.join(', ')}`));
     const misses = new Set<string>();
     const picked = new Set<string>();
     const faults: string[] = [];
@@ -276,8 +295,8 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         }
       }
     }
-    console.log(['bestiary OWED: bodies whose page the data cannot fill: ' + holes.length, ...holes, 'bestiary PICKED: names that took a line more than the composed two: ' + picked.size, ...[...picked].sort(), 'bestiary OWED: words that do not fit their page: ' + misses.size, ...[...misses].sort()].join('\n'));
-    expect(holes).toEqual(owed.codex_bestiary_holes);
+    console.log(['bestiary PICKED: the cards the lords\' phases name: ' + phases.length, ...phases, 'bestiary PICKED: names that took a line more than the composed two: ' + picked.size, ...[...picked].sort(), 'bestiary OWED: words that do not fit their page: ' + misses.size, ...[...misses].sort()].join('\n'));
+    expect(phases).toEqual(owed.codex_bestiary_phases_picked);
     expect(faults).toEqual([]);
     expect([...misses].sort()).toEqual([...(owed.codex_bestiary_owed as string[])].sort());
     expect([...picked].sort()).toEqual([...(owed.codex_bestiary_picked as string[])].sort());
