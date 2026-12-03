@@ -31,7 +31,7 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } f
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, mutationLines, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { RING_LOOKS } from '../rings';
 import type { RingLook } from '../rings';
@@ -62,14 +62,19 @@ function inputs(state: State, hz: number): InputBody[] {
     if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
     if (overlay.kind === 'chest') {
       if (overlay.stage === 'reveal') return [{ type: 'skip' }];
-      if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+      if (overlay.stage === 'choice') {
+        // a recipe asked for by name first (`want` holds it as `chest:<id of the result>`), else the first offered: a ride that names none rides as before
+        const asked = wants.filter((w) => w.startsWith('chest:')).map((w) => w.slice('chest:'.length)).find((w) => overlay.choices.some((c) => String(c) === w));
+        return [{ type: 'prompt', prompt: 'chestChoice', choice: (asked as never) ?? overlay.choices[0] ?? null }];
+      }
       return [{ type: 'prompt', prompt: 'chestCollect' }];
     }
     if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
     // The weapons the page was asked to carry (`want`), the first named first; else the first card.
     for (const w of wants) {
-      const at = overlay.cards.findIndex((c) => c.kind === 'weapon' && c.item === w);
+      // a weapon by its id, or a relic by its id (`relic_...`: no weapon's id begins so, so a ride that names weapons alone rides as before)
+      const at = overlay.cards.findIndex((c) => (c.kind === 'weapon' || (c.kind === 'relic' && w.startsWith('relic_'))) && c.item === w);
       if (at >= 0) return [{ type: 'pick', position: at }];
     }
     return [{ type: 'pick', position: 0 }];
@@ -129,7 +134,7 @@ const effectsDev = {
   /** The effects' lines out of the register (the stand-ins show) or in again. */
   paint(on: boolean): void {
     if (on) { installEffects(); return; }
-    for (const l of weaponLines(() => null)) unregister('shape', l.look, ANY);
+    for (const l of [...weaponLines(() => null), ...mutationLines(() => null)]) unregister('shape', l.look, ANY);
     unregister('trace', ANY, ANY);
     unregister('burst', ANY, ANY);
     unregister('spark', '', ANY);
@@ -201,11 +206,27 @@ const effectsDev = {
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
   },
+  /**
+   * The steel line's pulse, for a still alone. No ride of the page's rider reaches the stage that lays it
+   * (work/reports/effects_painter.md, FX 14), so the page shows the scene a COPY of the state's list of shapes
+   * with one more in it: the circle the rules lay (src/sim/weapons/mutation.ts l.265) at the knight, on this
+   * tick and for this tick, its radius the data's (`mutation_steel_ironclad`, the second number) with no
+   * growth of the mount's power. The state of the rules is not written: the scene keeps the shape on for its
+   * own short time, as it keeps every shape that left the list. Answers the radius in L.
+   */
+  pulseHere(): number {
+    const st = need().state;
+    const r = settingNumbers('mutation_steel_ironclad')[1] ?? 0;
+    const now = st.clock.tick;
+    const pulse = { id: Number.MAX_SAFE_INTEGER, slot: -1, weapon: 'mutation_steel', form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: st.rider.pos.x, y: st.rider.pos.y, r } };
+    scene.tick({ ...st, shapes: [...(st.shapes ?? []), pulse] } as unknown as State, []);
+    return r;
+  },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
   want(list: string[]): string[] { wants = [...list]; return wants; },
   /** The weapons' shapes that began since the run's start, and what the knight carries now: weapon, form, rank. */
-  shapes(): { begun: typeof begun; build: { weapon: string; form: string; rank: number }[] } {
-    return { begun, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
+  shapes(): { begun: typeof begun; build: { weapon: string; form: string; rank: number }[]; mutation: Record<string, number> } {
+    return { begun, mutation: { ...need().state.build.mutation }, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
   deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
@@ -233,12 +254,23 @@ const effectsDev = {
     }
     return out;
   },
-  show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
+  show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
     scene.draw(need().state, alpha);
     stage.renderer.render(top);
     finish(stage);
-    return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
+    // The scene's own list of the stand-ins it can still lay (table.ts, standInIdsLeft), by id; and, of the
+    // things this very picture listed (the model's list, read only), each kind, look and form for which the
+    // register answers no painter: the scene's own test (table.ts, layItem), so what was laid by a stand-in.
+    const listed = (scene as unknown as { model: { out: { kind: string; look: string; form: string }[] } }).model.out;
+    const unpainted: Record<string, number> = {};
+    const painted: Record<string, number> = {};
+    for (const it of listed) {
+      const into = lookFor(it.kind as never, it.look, it.form) ? painted : unpainted;
+      const key = `${it.kind}|${it.look}|${it.form}`;
+      into[key] = (into[key] ?? 0) + 1;
+    }
+    return { ...(scene as LevelView).counts(), standIns: scene.standIns().length, left: scene.standIns().map((x) => x.id), unpainted, painted };
   },
   png(alpha: number): string {
     effectsDev.show(alpha);

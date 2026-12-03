@@ -1,0 +1,18 @@
+{
+  "part": "fx-trail",
+  "pack": "common",
+  "size": {
+    "px": 170,
+    "L": 1,
+    "pick": "game-plan/BALANCE-build.md l.151: Fire 3, Scorched Earth, `mutation_fire_scorched_earth`, its first number: the full width of the trail at its widest, 1.00 L. The widths are the first numbers of tuples, which no single setting holds; 170 px is the band cut.py MEASURED on the sheet (pieces/index.json, bandPx). tests/world/effects/mutations.test.ts reads both and fails if either parts from this line."
+  },
+  "anchor": "centre",
+  "alpha": "asis",
+  "frames": [
+    {
+      "name": "trail",
+      "file": "pieces/trail.png",
+      "from": "original/t1_trail.png"
+    }
+  ]
+}

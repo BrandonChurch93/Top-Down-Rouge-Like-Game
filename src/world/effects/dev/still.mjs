@@ -42,6 +42,7 @@ const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) 
 const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
 /** The weapons the page's own rider takes where a hand offers one, the first named first (another ride than without: the still says so). */
 const want = typeof a.want === 'string' ? a.want.split(',') : [];
+const pulseAt = typeof a.pulse === 'string' ? Number(a.pulse) : 0;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
@@ -253,6 +254,7 @@ try {
     for (let t = from; t <= to; t += 600) await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
     const got = await w.page.evaluate(() => window.effectsDev.shapes());
     console.log(`effects still: carried at the end: ${got.build.map((b) => `${b.weapon} ${b.form} rank ${b.rank}`).join(', ')}`);
+    console.log(`effects still: the mount's stages at the end: ${Object.entries(got.mutation).map(([k, v]) => `${k} ${v}`).join(', ')}`);
     const by = new Map();
     for (const b of got.begun) { const k = `${b.weapon} ${b.form} ${b.kind} ${b.phase}`; by.set(k, [...(by.get(k) ?? []), b.tick]); }
     for (const [k, ticks] of by) console.log(`effects still: ${k}: ${ticks.length} begun, first ${ticks.slice(0, 4).join(' ')}, last ${ticks.slice(-6).join(' ')}`);
@@ -316,6 +318,7 @@ try {
   if (tick > 0) {
     for (const name of names) {
       const w = await open(name);
+      let pulsed = null;
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
@@ -331,10 +334,15 @@ try {
       await w.page.evaluate(() => window.effectsDev.paint(true));
       // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
       for (const t of more) {
+        // --pulse 14880: at that tick the page shows the scene the steel line's pulse (dev.ts, pulseHere): said in the still's facts
+        if (pulseAt > 0 && !pulsed && pulseAt <= t) {
+          await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [pulseAt]);
+          pulsed = { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
+        }
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         const shot = await w.page.evaluate(() => { const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, inView: window.effectsDev.bodies() }; });
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', blood, brightnessPct: brightness, counts: shot.counts, want, ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

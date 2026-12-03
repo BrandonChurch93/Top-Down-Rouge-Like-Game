@@ -1,0 +1,29 @@
+{
+  "sheet": "original/t1_trail.png",
+  "sha256": "57a7ccdccb373a409b02a105d2b54406a143dbf164d29e72e65bf4b57468395f",
+  "sheetSize": [
+    2048,
+    768
+  ],
+  "middleRow": 383,
+  "bandRows": [
+    298,
+    458
+  ],
+  "bandPx": 170,
+  "frame": [
+    255,
+    340
+  ],
+  "frameAt": [
+    896,
+    213
+  ],
+  "bandOfFrame": 0.5,
+  "lengthInBands": 1.5,
+  "rowsPaintedShare": [
+    0.808,
+    0.119,
+    0.07
+  ]
+}
