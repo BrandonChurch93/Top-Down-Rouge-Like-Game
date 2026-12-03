@@ -68,13 +68,16 @@ describe('the size of a copy', () => {
 });
 
 describe('the draft of the status text', () => {
-  const phases = phasesTable(progress);
+  const table = phasesTable(progress);
+  // The draft is tried on the table's own rows with the states set here (the first done, the rest still to
+  // come), so that the test does not hang on how far the build stands in kit/PROGRESS.md today.
+  const phases = table.map((p, i) => ({ ...p, status: i === 0 ? 'done' : 'pending' }));
   const units = [{ unit: 'sample', state: 'not started', rounds: '0', score: '', lowestOfFive: '' }];
   const draft = (over: Record<string, unknown> = {}) => draftStatus({ time: 'TIME MT', phases, currentPhase: phases[0]!.phase, files: ['a.png', 'b.png'], clock, units, cfg, commit: 'abc1234', branch: 'main', workingCopyUp: false, landed: [], ...over });
 
   it('reads every phase of the table of kit/PROGRESS.md', () => {
-    expect(phases.map((p) => p.phase)).toEqual(cfg.phases.map((p: { id: number }) => p.id));
-    for (const p of phases) { expect(p.name.length).toBeGreaterThan(0); expect(p.receives.length).toBeGreaterThan(0); expect(p.status).toMatch(/^(done|in progress|pending)$/); }
+    expect(table.map((p) => p.phase)).toEqual(cfg.phases.map((p: { id: number }) => p.id));
+    for (const p of table) { expect(p.name.length).toBeGreaterThan(0); expect(p.receives.length).toBeGreaterThan(0); expect(p.status).toMatch(/^(done|in progress|pending)$/); }
   });
   it('reads a status cell that goes on with a date', () => {
     const rows = phasesTable('## Phases\n\n| Phase | Plain summary | Brandon receives | Status |\n|---|---|---|---|\n| 0 | A: b | c | done (Dec 2, 2026) |\n| 1 | D: e | f | in progress (since Dec 2, 2026, 6:15 PM MT) |\n| 2 | G: h | i | pending |\n');
@@ -88,6 +91,14 @@ describe('the draft of the status text', () => {
     for (const head of order) { const i = text.indexOf(head); expect(i, head).toBeGreaterThan(at); at = i; }
     for (const p of phases.slice(1)) expect(text).toContain(`- Phase ${p.phase} (${p.name}): ${p.summary} | You receive: ${p.receives}`);
     expect(text).not.toContain(`- Phase ${phases[0]!.phase} (`);
+  });
+  it('leaves a later phase that is done out of the phases remaining, and says none when none remains', () => {
+    const second = phases[1]!;
+    const third = phases[2]!;
+    const text = draft({ phases: phases.map((p) => (p.phase === second.phase ? { ...p, status: 'done' } : p)) });
+    expect(text).not.toContain(`- Phase ${second.phase} (`);
+    expect(text).toContain(`- Phase ${third.phase} (${third.name}): ${third.summary} | You receive: ${third.receives}`);
+    expect(draft({ phases: phases.map((p) => ({ ...p, status: 'done' })) })).toContain('Phases remaining:\n- none');
   });
   it('gives the hours of the game and of the film apart, and the score line', () => {
     const text = draft();
