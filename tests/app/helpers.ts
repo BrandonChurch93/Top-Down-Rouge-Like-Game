@@ -7,10 +7,11 @@ import type { Core } from '../../src/app/core';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules } from '../../src/sim/index';
 import { bound } from '../../src/ui/bound';
+import { chestFile, pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
 import type { Composed } from '../../src/ui/compose';
 import type { LayoutFile } from '../../src/ui/layouts';
-import { referenceWindow } from '../../src/ui/window-rule';
+import { referenceWindow, textScales } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 
 const windows = showcase.windows as unknown as Record<string, { width: number; height: number }>;
@@ -22,16 +23,21 @@ export const makeCore = (window = 'wide', seed = SEED, modules?: () => Modules):
 /** The registry with no foe on the field: the enemies, the director and the boss are the contract's stubs, every other module the real one. The one way a test rides a whole level to its Clear. */
 export const quietField = (): Modules => ({ ...buildModules(), enemies: stubEnemies, director: stubDirector, boss: stubBoss });
 
-export function layoutFile(id: string, moment: string, family: string): LayoutFile {
-  return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}.json`, import.meta.url), 'utf8')) as LayoutFile;
+/** A carried layout, at the first Text size unless one is named (1.25, 1.5: as the file's own `text_scale`). */
+export function layoutFile(id: string, moment: string, family: string, textScale: number = textScales()[0]!): LayoutFile {
+  const tail = textScale === textScales()[0] ? '' : `_t${pctOf(textScale)}`;
+  return JSON.parse(readFileSync(new URL(`../../src/ui/layouts/${id}/${moment}_${family}${tail}.json`, import.meta.url), 'utf8')) as LayoutFile;
 }
 
 /** The screen showing, composed as the page composes it. */
 export function composed(core: Core): Composed {
   const screen = core.screen();
   const lay = core.layout();
-  const file = layoutFile(screen.id, screen.moment ?? screen.id, lay.family);
-  const laid = bound(screen.id, file, core.fixed() ? null : core.state(), core.ui(), !core.fixed());
+  const state = core.fixed() ? null : core.state();
+  const own = layoutFile(screen.id, screen.moment ?? screen.id, lay.family);
+  // The chest's summary takes Redraw and the overflow's note from other composed files, as the page does (src/app/game.ts).
+  const file = screen.id === 'chest' ? chestFile(own, state, (moment, scale) => layoutFile(screen.id, moment, lay.family, scale))! : own;
+  const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
   return compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
 }
 
