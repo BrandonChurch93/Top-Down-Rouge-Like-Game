@@ -14,9 +14,12 @@
 // textures given back is the group's files at least) and loaded again by the next ride with no second copy held.
 // The menus' hold (the lead's ruling of Dec 3, 2026, 12:03 PM MT: a picture whose pack marks it `hold: "menus"`
 // is released when a land is loaded and loaded again when the menus stand): the same proof by the page's own
-// count. The count keeps the sizes of the textures held; the pictures of the menus whose size no other picture
-// has are held on the Title, are not held in the run, and are held again on the Title after the run. While no
-// pack marks a picture so, the check says it in a NOTE line and proves nothing of the menus.
+// count, on a second page of each window. The count keeps the sizes of the textures held, and the pictures of
+// the menus are told by the sizes no other picture has. The page shows only what a screen asks, so every moment
+// that has a layout is shown first (window.game.moments(): all in the first window, each screen's first moment
+// in the others); the menus' pictures are then held, are not held in the run, the peak of that page stands
+// under the danger line, and they are held again when the screens are shown after the run. While no pack marks
+// a picture so, the check says it in a NOTE line and proves nothing of the menus.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
@@ -99,12 +102,60 @@ try {
     const freed = m.run.liveBytes - m.left.liveBytes;
     say(land.length > 0 && m.left.runStands === false && freed >= landBytes && m.left.released - m.run.released >= land.length, `${name}: the land's sheets are released when the run is left (${m.left.released - m.run.released} textures given back, ${mb(freed)} MB${freed === landBytes ? ', the group to the byte' : ''}; ${mb(m.left.liveBytes)} MB held after)`);
     say(land.length > 0 && m.again.runStands === true && m.again.liveBytes - m.left.liveBytes >= landBytes && m.again.liveBytes <= m.run.liveBytes && m.again.peakBytes < plan.dangerBytes, `${name}: the next ride loads the land again and holds no second copy (${mb(m.again.liveBytes)} MB held, ${mb(m.run.liveBytes)} MB in the first ride; the peak of the whole ${mb(m.again.peakBytes)} MB)`);
-    // The menus' hold, by the page's own count: held while the menus stand, given back when the land is
-    // loaded (no texture of the menus' own sizes is held in the run), and loaded again when the menus stand again.
+    // The menus' hold, by the page's own count, on a page of its own (the lines above stay as they were). The
+    // page shows only what a screen asks, so the menus are made to stand: every moment that has a layout
+    // (window.game.moments(), no list typed here) is shown, all of them in the first window and the first
+    // moment of every screen in the others. Then the run is ridden: no texture of the menus' own sizes is held
+    // in it. Then the run is left and the screens are shown again: the menus' pictures are held again.
     if (menusOwn.length > 0) {
-      say(ofMenus(m.title.held) > 0, `${name}: the menus' pictures are held while the menus stand (${ofMenus(m.title.held)} textures of the menus' own sizes held on the Title)`);
-      say(ofMenus(m.run.held) === 0 && ofMenus(m.again.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(m.run.held)} textures of the menus' own sizes held in the run, ${ofMenus(m.again.held)} in the next ride; ${mb(m.run.liveBytes)} MB held in the run)`);
-      say(ofMenus(m.left.held) > 0, `${name}: the menus' pictures are loaded again when the menus stand again (${ofMenus(m.left.held)} textures of the menus' own sizes held on the Title after the run)`);
+      const second = await context.newPage();
+      const faults2 = [];
+      second.on('pageerror', (e) => faults2.push(String(e.message)));
+      await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const w = await second.evaluate(async ({ steps, all }) => {
+        try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
+        const g = window.game;
+        const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
+        const show = async (every) => {
+          const seen = new Set();
+          let shown = 0;
+          for (const name of g.moments()) {
+            const cut = name.indexOf('/');
+            const id = name.slice(0, cut);
+            if (!every && seen.has(id)) continue;
+            seen.add(id);
+            g.openScreen(id, name.slice(cut + 1));
+            await g.draw();
+            shown += 1;
+          }
+          return shown;
+        };
+        try {
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          const shown = await show(all);
+          const stand = snap();
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          g.pressControl('menu.title.ride');
+          if (g.state() === null) return { fault: 'Ride started no run after the menus were shown.' };
+          for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
+          const run = snap();
+          g.openScreen('title', 'first_ride');
+          await g.draw(); await g.draw();
+          const shownAgain = await show(false);
+          const again = snap();
+          return { shown, stand, run, shownAgain, again };
+        } catch (e) { return { fault: String(e.message ?? e) }; }
+      }, { steps: STEPS, all: name === windows[0][0] });
+      if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
+      else {
+        measures[measures.length - 1].menus = w;
+        say(ofMenus(w.stand.held) > 0, `${name}: the menus' pictures are held while the menus stand (${w.shown} moments shown; ${ofMenus(w.stand.held)} textures of the menus' own sizes held, ${mb(w.stand.liveBytes)} MB held in all)`);
+        say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run)`);
+        say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
+        say(ofMenus(w.again.held) > 0, `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run; ${ofMenus(w.again.held)} textures of the menus' own sizes held)`);
+      }
     }
     await context.close();
   }
