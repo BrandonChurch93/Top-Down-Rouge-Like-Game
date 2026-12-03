@@ -1,5 +1,25 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 8 and ASKS rev 24 (Dec 3, 2026, 12:24 PM MT, read from the clock)
+
+OWED rev 8: `agent/phase2-map` 48cb82e1 (`work/OWED.md`, pushed 12:23 PM MT). ASKS rev 24: 9430dfdf (pushed 12:13 PM MT).
+
+- Counts (MEASURED by the script that writes the file): 466 open rows of 649 ids; 122 closed in this rev; 294 new; 129 moved to another wait. By wait: the lead 166, nothing 144, another owner 105, not owed 25, Brandon 15, CONTRACT 4 8, the data 3, UNKNOWN 0. Rev 7: 294 open.
+- It holds main d6a3d888 (T31's 2b954df4, the kit's landing 32, addenda 013 and 014, the kit's update 19): merged into `agent/phase2-map` (4bddea64, f1b8791c, e5751b54) and `agent/parts` (b9c6b589, 46564f0a, 7bcc7cec), each a merge with the trailer.
+- The whole run of this rev, MEASURED: `nice -n 15 npm test` on `agent/parts` b9c6b589 (main 34a176cf with my parts and report), 11:22:43 to 11:39 AM MT: exit 0; 595 files passed of 595; 9,132 passed, 0 failed, 47 skipped, 15 todo; 971.81 s. `tsc --noEmit` 0; the parts' test 17 passed; `node pipeline/parts.mjs --check` PASS; `npm run build` exit 0 (2,782 files in dist). Main moved after it by six files under `kit/` alone (MEASURED by `git diff --name-only 34a176cf origin/main`); the run was NOT made again on d6a3d888.
+- The lords' second reading (section 4.7): 52 of 55 cards AGREE, 3 DIFFER (D7, A2, R4). Read on main; L1's Rev 18 and L2's rev 10 are not on main and were not read again line by line.
+- Addenda 012, 013 and 014: each setting and rule has its line on the row it changes, with the owner the lead or the kit names.
+- Read for it: every report that moved up to the fetch of 12:04 PM MT (31 reports in three fetches since 11:36 AM MT), each to its end; `kit/PROGRESS.md` updates 18 and 19; `kit/REQUESTS.md` R54 to R71. Eight branches moved with code and no report line: their rows hold the commits' subjects, marked STATED.
+- ASKS rev 24 adds N7 (R71: a hazard with an effect names its mark) and N8 (`Enemy.post`, a guard's post for addendum 014). N8 came to me from V1 by mail at 12:09 PM MT, asked as "one cut of the contract": I cut no contract, so I forwarded it word for word to A and told V1.
+
+Faults of mine in this stretch, said plainly:
+- The first whole run (11:07 to 11:20 AM MT) was spoiled by my own scripts beside it and stopped; it is counted nowhere.
+- My mail to V1 says "Done at 12:11 PM MT"; the clock read 12:09:49 PM MT after it was sent. A time written without reading the clock. The same mail told V1 its own time (12:14 PM MT) ran ahead.
+- d31 left two rows of F as they stood though SCENE 29 rev 5 built them (O600, R69; O594, the lead's point 5); found at the cut and set right before the push.
+- The rev was promised on T31's landing (11:02 AM MT) and was cut at 12:23 PM MT: the reports kept moving and I read each fetch to its end before cutting.
+
+NOT DONE: the whole run on d6a3d888; reports pushed after 12:04 PM MT; the lead's mails to other agents (read only as owners or the kit quote them); no owner's proof run by me; the gate.
+
 ## Dec 3, 2026, 11:30 AM MT. Main merged into both branches; the one whole run is running; a first run of mine was stopped, my fault
 
 MERGED (MEASURED). `origin/main` 34a176cf is merged into `agent/parts` as b9c6b589 and into `agent/phase2-map` as 4bddea64, each a merge commit that ends with the trailer once (MEASURED by `git log -1 --format=%B | grep -c Co-authored-by`: 1 and 1), both pushed. `package.json` and `package-lock.json` did not move in the merge.
