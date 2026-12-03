@@ -2,6 +2,126 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESTIARY: A LAND CHOSEN IN THE ROW SHOWS THAT LAND'S PAGE (Dec 3, 2026, 8:19 AM MT)
+
+Rev cfc597a8, one commit on f414b97e. Third of the NOT DONE of the d8477104 mail (the land filter). MANIFEST.json
+not moved. Files: src/ui/binders/codex_bestiary.ts, tests/ui/binders/codex_bestiary_lands.test.ts (new),
+tests/ui/binders/codex_owed.json (+ `codex_bestiary_lands_owed`). Rides t31. origin/main and origin/agent/screens
+not merged since f954bd63 (the lead's 8:01 AM rule: main only after T30 LANDED).
+
+- What was missing: `BestiaryView.land` was set by a press on a chip, and no moment laid it: the 24 composed
+  files of `land_filter_selected` and `land_page` showed only the two lands the lists composed (LA1, LA2).
+- Built:
+  - `landMoment(land)`: the lesson's page (`land_filter_selected`) for a land that has a lesson
+    (`menu.codex.lesson_<land>` exists), the rule's page (`land_page`) for the others. MEASURED: 1 land of 8 has
+    a lesson (LA1).
+  - `viewMoment(view, beside)`: where a page stands alone (phones), the land's page until a body is opened;
+    beside the grid, the land's page only while the opened body is one of the land's, of the kind the lists
+    composed beside that page.
+  - `show` on a land's file: the painting, the land's name, the rule's name and words (or the lesson), the 22
+    tiles re-dressed with the land's bodies in the catalogue's order (a met body: picture and name; an unmet
+    one: darkened picture and padlock), the lit chip moved to the land's chip; the chips row's place stays the
+    file's. A name takes the lines it needs (`settleNames`: the name's box grows upward, the picture gives the
+    height, the padlock goes up), and the pane's `content_h` follows the tiles' foot.
+  - `press`: phones as before (a chip sets `land`, a tile opens its page, Back returns to the land's page, All
+    lands to the grid). Beside the grid a chip keeps an opened body that fits, else opens the land's first met
+    body of the page's kind, else does nothing; a tile of another kind pressed there drops `land`.
+  - `show` throws for a land on the other kind's page and for an opened body not of the land beside its page.
+- PICKS (3, all in src/ui/binders/codex_bestiary.ts):
+  - a land with no composed page of its own is shown on the composed page of its kind (the lead's ruling of
+    1:37 AM MT for a body with no page of its own, taken for a land likewise; game-plan/SCREENS-menus.md l.246;
+    the lists' own line, research/round7/compose/screens/codex_bestiary.py l.618 and l.239);
+  - a name of more lines than the lists' two takes them (the lead's 5:07 AM mail, point 4;
+    game-plan/GAME-PLAN-text.md l.34);
+  - beside the grid: a chip opens the land's first met body of the page's kind, nothing where none is met; a
+    tile of another kind drops the land (no file holds those pairs, see QUESTION).
+- MEASURED (tests/ui/binders/codex_bestiary_lands.test.ts, 9 passed, 0 failed):
+  - 22 bodies a land, 8 lands, every land shown on each of the 12 files of its page;
+  - the names' rule gives the boxes of the composed two-line page from the one-line page, 23 times;
+  - OWED, kept by name in codex_owed.json: 35 names of 9 bodies do not fit their tile with every body met (one
+    word wider than the tile): briar_huntmistress 7, leech_broodmother 7, rotcap_sporemother 6, hollowmoon_owl
+    5, wolfmother_thane 3, runecarver 2, icebound_mortarman 2, glamour_changeling 2, brigand_quarrelmaster 1;
+    by window: computer_t150 8, upright_phone_t150 8, sideways_phone_t125 5, ipad_t125 4, sideways_phone_t150
+    4, computer_t125 3, upright_phone_t125 2, sideways_phone 1;
+  - names reach 3 lines in every window; the smallest picture then (file units), at 100/125/150: computer
+    142/115/88, ipad 72/54/122, sideways phone 46.5/32.5/49.5, upright phone 62.5/48.5/34;
+  - with Save A beside the grid, 1 chip of 8 opens a land's page (LA1's);
+  - pairs no file holds beside the grid: land_filter_selected with elite_entry, lord_entry, land_rule_entry;
+    land_page with entry, elite_entry, lord_entry.
+- MEASURED, the rev (8:16-8:18 AM MT, this machine; STATED to the lead's log): quick list `vitest run tests/ui
+  tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts`: 101 files passed, 0 failed; 1,269
+  tests: 1,268 passed, 0 failed, 1 skipped. `tsc --noEmit` clean. `npm run build` exit 0, dist 2,612 files,
+  68,609,715 bytes. `npm run hostcheck -- --no-build`: PASS. Whole `npm test` not run.
+- STATED, not ported from the lists:
+  - `page_plan` (codex_bestiary.py) takes fewer columns, or wide tiles, where a word does not fit; it needs kit
+    numbers src/data does not hold, so the composed columns stay: hence the 35 OWED names and the small
+    pictures above;
+  - the chips row's `scroll_x` and `fade` stay as composed: no file of src/ reads `scroll_x`, and the lists'
+    `reveal` (the chosen chip brought into view) is not ported, so a lit chip past the row's end is out of sight;
+  - the head modes of `page_head` (the painting dropped or centred by room) are not ported: the head keeps the
+    file's;
+  - pictures are asked as plain `<id>.webp` unless the file's own tile already holds that body's path.
+- NOT DONE: no still of a land's page other than the two composed (the road's Bestiary row still hands
+  `bestiaryMoment`, G's roads.ts l.92: one line mailed to G); on the computer and iPad with nothing opened and
+  the file's sample body unmet, `show` throws and bind keeps the fixture (a fresh account, once saves exist).
+- QUESTION: the six pairs above have no file. My pick, not built: lay the land's pane from the land's file onto
+  the file of the body's own moment (two files read for one page), so every chip opens its land beside the grid.
+- Also this hour (the lead's 8:18 AM mail, Victory's two words): the lines named are src/ui/compose.ts's
+  (l.343-350, the label ink of a state, a word's pad); compose.ts is G's by G's frame ("Not yours: compose.ts"),
+  every commit on it is of G's line. The one name: G. Said to G by mail.
+
+## RESUME: A TILE NAMED SHOWS ITS NAME PLATE (Dec 3, 2026, 8:02 AM MT)
+
+Rev 047241de, one commit on f954bd63. Second of the NOT DONE of the d8477104 mail (`ResumeView.named` laid by no
+moment). MANIFEST.json not moved. Files: src/ui/binders/resume_panel.ts, tests/ui/binders/resume_panel.test.ts.
+Rides t31 (t30 holds f954bd63).
+
+- What was missing: `ResumeView.named` was a field of the view that no moment laid; the three composed files
+  `tile_name_sideways_phone{,_t125,_t150}.json` (game-plan/SCREENS-menus.md l.545, LR500: a tap on a tile shows
+  its name on the sideways phone) showed only the fixture's Greatsword over weapons tile 1.
+- Built:
+  - `resumeMoment(view, discarding, moments)`: gives `tile_name` when a tile is named, the run is readable and
+    not at its lord, and `moments` (the road's `where.moments`) holds it; `panel` otherwise. With no list of
+    moments handed it answers as before.
+  - `show(elements, view, room?)` and `bind` (hands `ctx.file` as the room): the plate is laid by the lists'
+    own rule, ported from research/round7/compose/dk/widgets.py l.3537-3586 and screens/resume_panel.py
+    l.614-626: width = the name's width, rounded up, plus the file's own pad (the composed plate's width less
+    its composed word's); centred over the tile; held inside the family's design box; above the tile, and under
+    it where above would cover the panel's head word; the pointer faces the tile (turned a half turn when the
+    plate stands under).
+  - `press(given, control)`: a press on a tile names it; a press on the tile already named, or any other step,
+    puts the name away (the lists' line, screens/resume_panel.py l.51: "Any tap or a move of the focus puts it
+    away").
+- MEASURED (tests/ui/binders/resume_panel.test.ts, 18 passed, 0 failed; 5 new):
+  - with the fixture's view the rule gives the three composed plates to the unit (boxes [286,190.5,101,51],
+    [293.5,190.5,120,51], [301.5,191.5,139,54.5]);
+  - every weapon, evolved form, fusion and relic named on every cell of the three files: the name on one line
+    and fitting (the fit judge of tests/ui/fit/measure.ts), the plate inside the design box, clear of its tile
+    and of the head word, the pointer the file's own distance from the tile;
+  - the widest plate: 186 / 226 / 267 units at Text size 1 / 1.25 / 1.5 (Horn of the Long Winter, evolved) of a
+    design box 734 wide;
+  - weapons tiles 1 to 4 put the plate under the tile, weapons 5 and 6 and every relic tile above it.
+- MEASURED, the quick list on this tree, 8:00-8:02 AM MT: 100 files passed; 1,260 tests: 1,259 passed, 0 failed,
+  1 skipped; tsc --noEmit clean; build exit 0, dist 2,612 files, 68,605,866 bytes; hostcheck --no-build exit 0
+  PASS. The whole `npm test` not run on this tree.
+- STATED, where this differs from the lists or is not closed:
+  - the lists break the name onto a second line past a cap `tip_max_w` (dk/shapes.py l.148: 329 at the
+    smallest), a number src/data does not hold. Here the name stays on one line; MEASURED the widest plate is
+    267, under that cap, so with today's names the two rules give the same plate;
+  - where the plate is pushed against the design box's edge, the pointer is held in from the plate's end by the
+    words' own `pad` field; the lists use their `S.pad`. They differ only in that pushed case;
+  - `boss_note` has no composed plate: a tile named at the lord shows no name;
+  - UNKNOWN whether the pointer is painted turned: `rotate` on an element is read by no file of src/ui or
+    src/app but layouts.ts (the type), edge-marker.ts (which writes it) and this binder;
+  - the Resume road's row is not yet in src/app/roads.ts as read on this branch: until G's row hands
+    `where.moments` to `resumeMoment`, the app shows `panel` and no plate. One line mailed to G.
+- NOT DONE (carry): QUARRELMASTER on the iPad (the manager's); stills of the page kinds not yet reached, the
+  lord's page among them (wait for the save wiring); rules 13-18 not rerun on grown pages; the room of a
+  left-out box not closed; Bestiary land filter.
+- CORRECTION (8:03 AM MT): this section and my mail of ddf433b6 first listed "the name plate of the run strip's tiles
+  (`resume_strip`)" as carried. That was wrong: there is no such screen, and the older carried line "the resume
+  strip's name plate following `named`" is this very work, now done.
+
 ## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:48 AM MT)
 
 Rev 360a8300, one commit on 5c12da87. First of the NOT DONE of the d8477104 mail, by the lead's word of 7:39 AM

@@ -8,7 +8,7 @@ import { summonerRaiseCount } from '../../data/index';
 import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { bodyDef, bodyId, rosterBody } from './bodies';
-import type { Hand, Host } from './frame';
+import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, clearAt, dist, enter, faceRider, holdHazard, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { classOf, COUNT_WORDS, NEUTRAL_CLASS, num, tierNum } from './reads';
 
@@ -149,6 +149,7 @@ function startCast(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
   play.marks = spots.map((p) => addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: NEUTRAL_CLASS, phase: 'tell',
     shape: { kind: 'circle', x: p.x, y: p.y, r: num(heading, 'circleRadius_L') }, liveAt: k.until, endAt: k.until, once: true, raw: 0,
+    effect: 'none',
     own: { hand: CUE, effect: 'none' },
   }).id);
   k.hz = -1;
@@ -234,7 +235,15 @@ export const summoner: Hand = {
         // "Skip if no valid spot is available" (l.375); "Do not cast if all spots fail" (l.386).
         const spots = castSpots(state, ctx, e, heading, aim);
         // The land's place, asked last (Host.place; l.38, "or active spawn cue").
-        if (spots.length > 0 && takePlace(host, e)) {
+        // Keep a way out (l.39): the ring's disk alone can hurt, for the one tick the tell ends on; a cast
+        // with no ring lays no damage shape and asks nothing.
+        const laid = (): Laid[] => {
+          if (!ringed(heading)) return [];
+          const c = diskAt(e, heading, aim);
+          const from = tick + ctx.ticks(num(heading, 'tell_s'));
+          return [{ shape: { kind: 'circle', x: c.x, y: c.y, r: num(heading, 'diskRadius_L') }, from, to: from + ctx.ticks(1 / ctx.data.stepHz) }];
+        };
+        if (spots.length > 0 && takePlace(host, e, laid)) {
           startCast(state, ctx, e, host, heading, aim, spots);
           return 'busy';
         }

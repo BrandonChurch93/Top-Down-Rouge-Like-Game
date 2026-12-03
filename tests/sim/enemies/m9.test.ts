@@ -109,6 +109,16 @@ function planHasMark(heading: string, form: EnemyForm): boolean {
   return attackCardLaysMark('behaviours', heading, form === 'regular');
 }
 
+/**
+ * The list's side (pipeline/GROUND-MARKS.tsv, the cell `mark`: the gate's count, the tools agent's mail of
+ * Dec 3, 2026, 7:50 AM MT): true for a card whose plan line names a ground mark for any form. Six cards of
+ * the set name one that a regular does not lay ("No ground mark for a regular", LR467 (1): Hook, Cut-in,
+ * Shield Shove, Single Bolt, Shell Snap, Back Kick): the list counts each with a ground mark.
+ */
+function listNamesMark(heading: string): boolean {
+  return attackCardLaysMark('behaviours', heading, false);
+}
+
 interface Laid { marks: number; before: boolean; hits: number; neutral: number }
 
 /** Play a card of the module's own code once in the real module: the same count, of the hazards of its body. */
@@ -172,11 +182,24 @@ describe('M9: a card lays the ground mark its plan line names before the hit, an
     for (const p of PLAYS) expect(headings.has(p.heading), p.heading).toBe(true);
     for (const h of NOT_BUILT) expect(headings.has(h), h).toBe(true);
     expect(new Set(PLAYS.map((p) => p.heading)).size).toBe(PLAYS.length);
+    // By the form played: what was laid beside what the plan's line says of that form.
     const withMark = PLAYS.filter((p) => (laid.get(p.heading)?.marks ?? 0) > 0).length;
     const without = PLAYS.filter((p) => laid.get(p.heading)?.marks === 0).length;
     const planWith = PLAYS.filter((p) => planHasMark(p.heading, p.form)).length;
-    const planWithout = PLAYS.length - planWith;
-    console.log(`M9: enemies' hands: with a ground mark ${withMark} (the plan's ${planWith}), without ${without} (the plan's ${planWithout}); ${PLAYS.length} cards played (${PLAYS.filter((p) => p.own).length} of them the module's own, in the real module), ${NOT_BUILT.length} not built; the plan's side is the data's attack cards (pipeline/GROUND-MARKS.tsv)`);
-    expect([withMark, without]).toEqual([planWith, planWithout]);
+    expect([withMark, without]).toEqual([planWith, PLAYS.length - planWith]);
+    // By the list's cell `mark`, as the gate counts: a card whose line names a mark is one of the cards with
+    // a ground mark when its line held in the form played: the mark laid before the hit, or, for a regular's
+    // card whose mark the plan gives to an elite, a giant, a boss or a lord alone, none laid by the regular.
+    const held = (p: Play): boolean => {
+      const got = laid.get(p.heading);
+      return got !== undefined && (planHasMark(p.heading, p.form) ? got.marks > 0 && got.before : got.marks === 0);
+    };
+    const listWith = PLAYS.filter((p) => listNamesMark(p.heading));
+    const listWithout = PLAYS.filter((p) => !listNamesMark(p.heading));
+    const regularNone = listWith.filter((p) => !planHasMark(p.heading, p.form));
+    const cardsWith = listWith.filter(held).length;
+    const cardsWithout = listWithout.filter(held).length;
+    console.log(`M9: enemies' hands: with a ground mark ${cardsWith} (the list's ${listWith.length}; ${cardsWith - regularNone.filter(held).length} laid it before the hit, ${regularNone.filter(held).length} are a regular's card that lays none as its line says, its mark being an elite's, a giant's, a boss's or a lord's), without ${cardsWithout} (the list's ${listWithout.length}); ${PLAYS.length} cards played (${PLAYS.filter((p) => p.own).length} of them the module's own, in the real module), ${NOT_BUILT.length} not built`);
+    expect([cardsWith, cardsWithout]).toEqual([listWith.length, listWithout.length]);
   });
 });

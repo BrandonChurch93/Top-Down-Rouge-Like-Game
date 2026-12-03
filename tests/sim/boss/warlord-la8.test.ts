@@ -11,7 +11,7 @@
 // one, the test of its own value runs; on one that does not, the fixture stands another number of the data
 // in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
-import { addHazard, buildData } from '../../../src/sim/contract/index';
+import { addHazard, buildData, shapeBox } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, Shape } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
@@ -759,6 +759,31 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     until(f, () => sq(f).formed, 'the square forms');
     expect(sq(f).open).not.toBe(E);
     expect(sq(f).open).not.toBe(W);
+  });
+
+  // The box (contract 3, H1): a hazard's shape takes it in the contract's next cut. Until then it is put
+  // on the test's mark through the wider type, which is the type the square's reader takes. The multiples
+  // of NEAR are the test's own places about the side's middle: a place just past a half length or a half
+  // width, and well inside the whole of it. No number of the game.
+  const asMark = (box: ReturnType<typeof shapeBox>): Hazard['shape'] => box as unknown as Hazard['shape'];
+  it.each([
+    ['along the side', (m: P) => shapeBox(m.x - NEAR, m.y, m.x + NEAR, m.y, NEAR), true],
+    ['across the side', (m: P) => shapeBox(m.x, m.y - NEAR - NEAR, m.x, m.y + NEAR + NEAR, NEAR), true],
+    ['turned an eighth, its near half over the place', (m: P) => shapeBox(m.x - NEAR / 2, m.y - NEAR / 2, m.x + NEAR + NEAR, m.y + NEAR + NEAR, NEAR), true],
+    ['turned an eighth, the place past its width', (m: P) => shapeBox(m.x - 4 * NEAR, m.y, m.x, m.y + 4 * NEAR, NEAR), false],
+    ['long beside the side, the place past its width', (m: P) => shapeBox(m.x - 4 * NEAR, m.y + 1.5 * NEAR, m.x + 4 * NEAR, m.y + 1.5 * NEAR, NEAR), false],
+    ['long across beside the place, the place past its width', (m: P) => shapeBox(m.x + 3 * NEAR, m.y - 4 * NEAR, m.x + 3 * NEAR, m.y + 4 * NEAR, NEAR), false],
+    ['wide and short, the place past its length', (m: P) => shapeBox(m.x + NEAR / 2, m.y, m.x + 2.5 * NEAR, m.y, 4 * NEAR), false],
+    ['of no length, on the place', (m: P) => shapeBox(m.x, m.y, m.x, m.y, NEAR), true],
+    ['of no length, beside the place within its width', (m: P) => shapeBox(m.x + NEAR / 2, m.y, m.x + NEAR / 2, m.y, NEAR), false],
+  ] as const)('a live box %s is a live mark where it holds a place of the side, and nowhere else', (_name, box, holds) => {
+    const f = formed(hierarch(), W);
+    stand(f, outside(f, N));
+    const mid = by(f, SOUTH, 0);
+    expect(half(f)).toBeGreaterThan(8 * NEAR);
+    liveMark(f, mid).shape = asMark(box(mid));
+    chime(f);
+    expect(sq(f).open).toBe(holds ? E : SOUTH);
   });
 
   it.each([['capsule'], ['sector'], ['ring']] as const)('a live %s over the side is a live mark too', (kind) => {

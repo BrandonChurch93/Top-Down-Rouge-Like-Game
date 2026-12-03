@@ -108,11 +108,11 @@ describe('where the solids stand', () => {
         other += 1;
         expect(all.length).toBeGreaterThan(0);
       } else {
-        // The Walled Courtyard: the plan's pinned pillars, Small solids, and nothing else
+        // The Walled Courtyard: the plan's pinned pillars, of the class 'pillar' and the Small size, and nothing else
         // (BALANCE-feel.md l.305; ./pillars.test.ts). No solid of a cell stands there.
         other += 1;
         expect(all.length).toBe(settingNumber('courtyard_pillar_count'));
-        for (const s of all) expect(s).toEqual({ id: s.id, class: 'small', shape: { kind: 'circle', x: s.shape.x, y: s.shape.y, r: SMALL_R } });
+        for (const s of all) expect(s).toEqual({ id: s.id, class: 'pillar', shape: { kind: 'circle', x: s.shape.x, y: s.shape.y, r: SMALL_R } });
         expect(all.map((s) => s.id)).toEqual(all.map((_, i) => i));
         // Far from every pillar no solid moves a place; the walls alone hold it (./walls.test.ts).
         for (const s of all) expect(solidGap(s.shape, SIDE, 0, BODY)).toBeGreaterThan(GAP);
