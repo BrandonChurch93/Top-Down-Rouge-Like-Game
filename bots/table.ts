@@ -263,6 +263,7 @@ function groundLines(input: TableInput, group: RiderRuns[]): string[] {
     const shares = heads.map((_, i) => runs.records.map((r) => r.xpGatheredShareByMinute[i] ?? null));
     out.push(bar([`Riders, ${runs.rider}: runs that reached the clock`, ...gems.map((v) => show(v.filter((x) => x !== null).length))]));
     out.push(bar([`Riders, ${runs.rider}: gems lying`, ...gems.map((v) => show(meanOf(v)))]));
+    out.push(bar([`Riders, ${runs.rider}: XP lying in them`, ...heads.map((_, i) => show(meanOf(runs.records.map((r) => r.xpLyingByMinute[i] ?? null))))]));
     out.push(bar([`Riders, ${runs.rider}: share of the kills' XP gathered`, ...shares.map((v) => show(meanOf(v.map((x) => (x === null ? null : x * 100))), '%'))]));
   }
   return out;
@@ -383,7 +384,7 @@ export function printTable(input: TableInput, eventTypes: readonly string[] = []
     out.push('', '### Attacks really avoided, by kind (ruling O10)', '', 'An attack met is one that would have landed as the rider saw it; really avoided is the share of those after which no hit of the kind landed.', '', ...attackLines(input, group));
     out.push('', '### Rider level by minute (median of all runs; an ended run counts as 0)', '', ...minuteLines(input, group, 'level'));
     out.push('', '### Kills by minute (median of clears)', '', ...minuteLines(input, group, 'kills'));
-    out.push('', '### Gems lying and the share of the kills\' XP gathered, by minute (mean of the runs that reached the clock)', '', `The ground holds no more than \`gem_merge_over\` gems (${input.gemCap === undefined ? 'not read here' : show(input.gemCap)}); past it the XP of a kill joins a gem already lying, however far (BALANCE-build.md, the XP cap). The share is the XP gathered from gems over that and the XP lying, as the gems held it; the model's level rows above are of a rider who gathers every gem.`, '', ...groundLines(input, group));
+    out.push('', '### Gems lying, the XP in them and the share of the kills\' XP gathered, by minute (mean of the runs that reached the clock)', '', `The ground holds no more than \`gem_merge_over\` gems (${input.gemCap === undefined ? 'not read here' : show(input.gemCap)}); past it the XP of a kill joins a gem already lying, however far (BALANCE-build.md, the XP cap). The share is the XP gathered from gems over that and the XP lying, as the gems held it; the model's level rows above are of a rider who gathers every gem.`, '', ...groundLines(input, group));
     out.push('', '### Bodies alive in the opening minute', '', ...openingLines(input, group));
     out.push('', '### The highest count of bodies alive beside the cap (M6)', '', ...capLines(input, group));
     out.push('', '### Events fired (the sound cues are mapped from these outside the rules)', '', ...eventLines(group, eventTypes));

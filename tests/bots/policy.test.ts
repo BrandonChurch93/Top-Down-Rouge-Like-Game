@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
 import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
-import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, decide, goalOf, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
+import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -222,6 +222,34 @@ describe('steering by a plain rule', () => {
     const b = body(other, strike / 2, 0);
     const place = after(other, mindOf(), steerOf(other, mindOf()));
     expect(Math.hypot(place.x - b.pos.x, place.y - b.pos.y)).toBeGreaterThan(b.radius + mind.senses.bodyR);
+  });
+
+  it('rides out through the bodies that ring him while the grace of a hit runs, and not without it', () => {
+    const ringed = (grace: boolean): { state: State; mind: Mind; ring: Enemy[]; at: number } => {
+      const state = fresh();
+      const mind = mindOf();
+      // Bodies stand still all round him, shoulder to shoulder, inside the place one look ahead takes him to.
+      const r = data.number('rider_body_radius_L');
+      const at = reachOf(state, mind) / 2;
+      const count = Math.ceil((2 * Math.PI * at) / (2 * r));
+      const ring = Array.from({ length: count }, (_, i) => body(state, at * Math.cos((2 * Math.PI * i) / count), at * Math.sin((2 * Math.PI * i) / count)));
+      // The rider module's own tick of the grace's end (agent B's mail): the safety of the hit that just landed.
+      if (grace) state.rider.own['graceUntil'] = state.clock.tick + Math.round(data.number('safety_after_hit_s') * data.stepHz);
+      return { state, mind, ring, at };
+    };
+    const held = ringed(false);
+    expect(graceLeftS(held.state, held.mind.senses)).toBe(0);
+    const stay = after(held.state, held.mind, steerOf(held.state, held.mind));
+    expect(Math.hypot(stay.x, stay.y)).toBeLessThan(held.at);
+    const free = ringed(true);
+    expect(graceLeftS(free.state, free.mind.senses)).toBeCloseTo(data.number('safety_after_hit_s'));
+    const out = after(free.state, free.mind, steerOf(free.state, free.mind));
+    expect(Math.hypot(out.x, out.y)).toBeGreaterThan(free.at);
+    // The place he comes out at is clear of every body of the ring.
+    for (const b of free.ring) expect(Math.hypot(out.x - b.pos.x, out.y - b.pos.y)).toBeGreaterThan(b.radius + free.mind.senses.bodyR);
+    // A grace that is over is no grace.
+    free.state.rider.own['graceUntil'] = free.state.clock.tick;
+    expect(graceLeftS(free.state, free.mind.senses)).toBe(0);
   });
 
   it('likes a place that draws in what lies loose', () => {

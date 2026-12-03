@@ -3,12 +3,12 @@
 import { describe, expect, it } from 'vitest';
 import {
   BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, parseBand, readCardScore, readLevers, readModelOutput, readModelSeeds,
-  readRecipes, readTargets, rowHolds, tablesOf,
+  FEEL_FILE, readRecipes, readTargets, readTopHudShare, rowHolds, tablesOf,
 } from '../../bots/plan';
 import type { Measure } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
 import { inside } from '../../bots/stats';
-import { balanceTables, balanceText, buildText, data, level, modelOutputText, modelText, systemsText } from './files';
+import { balanceTables, balanceText, buildText, data, level, modelOutputText, modelText, read, systemsText } from './files';
 
 const targets = readTargets(balanceText, level);
 const model = readModelOutput(modelOutputText, level);
@@ -227,5 +227,27 @@ describe('tables written with bars', () => {
     const [table] = tablesOf(text);
     expect(table!.header).toEqual(['A', 'B']);
     expect(table!.rows.map((r) => [r.line, ...r.cells])).toEqual([[4, 'x', 'y'], [5, 'z', 'w']]);
+  });
+});
+
+describe('the window\'s top HUD strip', () => {
+  const feel = read(FEEL_FILE);
+  const made = (JSON.parse(read('src/data/plan-tables/BALANCE-feel.json')) as { tables: { header: string[]; rows: string[][] }[] }).tables
+    .find((t) => t.header.includes('Top HUD share') && t.header.includes('Aspect'))!;
+
+  it('reads the share of the row whose aspect is the window\'s, as the pipeline\'s table holds it', () => {
+    const a = made.header.indexOf('Aspect');
+    const h = made.header.indexOf('Top HUD share');
+    const clear = made.header.findIndex((c) => c.startsWith('Clear H'));
+    const size = made.header.findIndex((c) => c.startsWith('Visible W x H'));
+    expect(made.rows.length).toBeGreaterThan(1);
+    for (const row of made.rows) {
+      const got = readTopHudShare(feel, Number(row[a]));
+      expect(`${Math.round(got.value * 100)}%`).toBe(row[h]);
+      expect(feel.split('\n')[got.line - 1]).toContain(row[0]!);
+      // The plan's own check: the clear height of the row is its height less the strip.
+      const height = Number(row[size]!.split('x')[1]);
+      expect(height * (1 - got.value)).toBeCloseTo(Number(row[clear]), 1);
+    }
   });
 });

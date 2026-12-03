@@ -23,7 +23,7 @@ export const SKILL_STREAM = 'bots.skill';
 /**
  * What the rider does, for the head of the table: the table says which rider its rows are of.
  */
-export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. The rider of the first table (bots/out at c314eb5) did none of these but the first.';
+export const RIDER_NOTE = 'The rider of these rows (bots/policy.ts, the mends of Dec 2, 2026 after the first table): he rides for the nearest loose thing no body stands over; with nothing loose in sight he rides back to the nearest thing he left (the ground holds no more than `gem_merge_over` gems, and past it a kill\'s XP joins a gem already lying, however far); after a hit that landed he rides out through the bodies while the grace of that hit runs (BALANCE-feel.md l.251; the manager\'s word of 8:05 PM MT); every loose thing in sight pulls him, so a pile outweighs one gem; with nothing free to gather he fights an elite in sight, standing inside his first weapon\'s reach of it, and else rides round the crowd that stands over the gems. The rider of the first table (bots/out at c314eb5) did none of these but the first.';
 
 /** The health class word of an elite, as the contract's Enemy.hpClass holds it. */
 export const ELITE_CLASS = 'Elite';
@@ -272,6 +272,18 @@ function draw(mind: Mind, kind: AttackKind | 'lord'): boolean {
   return reacted;
 }
 
+/**
+ * The seconds of free riding left to him: after a hit that landed, for as long as that hit's safety runs, no
+ * body slows or turns him (BALANCE-feel.md l.251). The rider module keeps the tick it ends at in its own bag
+ * as `graceUntil` and names it for the riders (agent B's mail of Dec 2, 2026, 8:22 PM MT: "the same fact
+ * without my function: state.clock.tick < state.rider.own.graceUntil"). On rules that keep no such tick he
+ * has no grace and rides as before.
+ */
+export function graceLeftS(state: State, senses: Senses): number {
+  const until = state.rider.own['graceUntil'];
+  return typeof until === 'number' && until > state.clock.tick ? (until - state.clock.tick) / senses.hz : 0;
+}
+
 /** The gap between the rider and a body, in L: under zero when they overlap. */
 function gapTo(e: Enemy, px: number, py: number, senses: Senses): number {
   return dist(px, py, e.pos.x, e.pos.y) - e.radius - senses.bodyR;
@@ -452,11 +464,15 @@ function placeCost(x: number, y: number, seen: Seen, state: State, senses: Sense
     }
   }
   // A body is judged along the way too, where it will be at each moment if it holds its course: the nearest counts.
+  // While his grace runs no body holds him and none can hurt him: he rides through the pack, and a body counts
+  // only from the moment the grace is over (the place at the end of the look ahead always counts).
+  const grace = graceLeftS(state, senses);
   for (const b of seen.bodies) {
     let least = Infinity;
     for (let i = 1; i <= OWN.pathSamples; i++) {
       const t = i / OWN.pathSamples;
       const s = t * senses.lookS;
+      if (s < grace && i < OWN.pathSamples) continue;
       const gap = dist(p.x + (x - p.x) * t, p.y + (y - p.y) * t, b.x + b.vx * s, b.y + b.vy * s) - b.r - senses.bodyR;
       if (gap < least) least = gap;
     }

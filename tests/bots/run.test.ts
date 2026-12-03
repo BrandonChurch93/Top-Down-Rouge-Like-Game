@@ -122,6 +122,7 @@ describe('one run measured', () => {
     expect(record.gemsLyingByMinute.slice(0, MINUTES + 1).every((g) => g === 0)).toBe(true);
     expect(record.gemsLyingByMinute.slice(MINUTES + 1).every((g) => g === null)).toBe(true);
     expect(record.xpGatheredShareByMinute.every((x) => x === null)).toBe(true);
+    expect(record.xpLyingByMinute).toEqual(record.gemsLyingByMinute);
   });
 
   it('counts the bodies alive at the opening clocks, the most alive and the hits that landed by kind', () => {
@@ -274,9 +275,9 @@ describe('the table', () => {
     const levels = section('### Rider level by minute');
     expect(levels.find((l) => l.startsWith('| Model'))).toContain(model.levelByMinute.value.map((v) => show(v)).join(' | '));
     expect(levels.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length);
-    const ground = section('### Gems lying and the share');
+    const ground = section('### Gems lying, the XP in them and the share');
     expect(ground.join('\n')).toContain('`gem_merge_over`');
-    expect(ground.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length * 3);
+    expect(ground.filter((l) => l.startsWith('| Riders,')).length).toBe(RIDER_NAMES.length * 4);
     const kills = section('### Kills by minute');
     expect(kills.find((l) => l.startsWith('| Model'))).toContain(model.killsByMinute.value.map((v) => show(v)).join(' | '));
     const opening = section('### Bodies alive in the opening minute');

@@ -466,3 +466,30 @@ export function readRecipes(systemsText: string, buildText: string, weaponIdByNa
   }
   return { value: out, file: SYSTEMS_FILE, line: weapons.headerLine };
 }
+
+// ---------------------------------------------------------------------------------------------------
+// The window's top HUD strip (work/CAMERA.md: the riders start from the window's view with its hudTop)
+
+export const FEEL_FILE = 'game-plan/BALANCE-feel.md';
+
+/**
+ * The top HUD share of the window whose aspect is nearest the one asked for, from the plan's table of device
+ * shapes (BALANCE-feel.md, the columns Aspect and Top HUD share), as a share of the height.
+ * PICK (work/CAMERA.md, "Who builds what", G and H; the lead's mail of Dec 2, 2026, 8:17 PM MT): the plan's
+ * share stands for the strip until the function of src/ui/ that measures the composed HUD is on main.
+ */
+export function readTopHudShare(feelText: string, aspect: number): Cited<number> {
+  const table = tableWith(feelText, FEEL_FILE, 'Device shape', 'Aspect', 'Top HUD share');
+  const a = column(table, FEEL_FILE, 'Aspect');
+  const h = column(table, FEEL_FILE, 'Top HUD share');
+  let best: { line: number; share: number; off: number } | null = null;
+  for (const row of table.rows) {
+    const at = Number(row.cells[a]);
+    const pct = /^(\d+(?:\.\d+)?)%$/.exec(row.cells[h] ?? '');
+    if (!Number.isFinite(at) || !pct) throw new Error(`${FEEL_FILE} l.${row.line}: the row gives no aspect or no top HUD share`);
+    const off = Math.abs(at - aspect);
+    if (best === null || off < best.off) best = { line: row.line, share: Number(pct[1]) / 100, off };
+  }
+  if (best === null) throw new Error(`${FEEL_FILE} l.${table.headerLine}: the table of device shapes has no row`);
+  return { value: best.share, file: FEEL_FILE, line: best.line };
+}

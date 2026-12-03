@@ -61,6 +61,8 @@ export interface RunRecord {
    * did not reach, and for a share with nothing left yet.
    */
   gemsLyingByMinute: (number | null)[];
+  /** The XP those gems hold. */
+  xpLyingByMinute: (number | null)[];
   xpGatheredShareByMinute: (number | null)[];
   /** Bodies alive at each of the opening clocks asked for; null when the run ended before it. */
   aliveAt: (number | null)[];
@@ -123,6 +125,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   };
   const gemsAt: (number | null)[] = [state.field.gems.length];
   const shareAt: (number | null)[] = [shareNow()];
+  const lyingAt: (number | null)[] = [lyingXp()];
   // The first hand, chest and evolution on the wave clock, which holds in a boss fight as the model's clock does.
   const firstWave = { card: -1, chest: -1, evolution: -1 };
 
@@ -156,6 +159,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
       killsAt.push(st.kills);
       gemsAt.push(state.field.gems.length);
       shareAt.push(shareNow());
+      lyingAt.push(lyingXp());
     }
     let alive = 0;
     let onScreen = 0;
@@ -215,6 +219,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     levelByMinute,
     killsByMinute,
     gemsLyingByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => gemsAt[m] ?? null),
+    xpLyingByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => lyingAt[m] ?? null),
     xpGatheredShareByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => shareAt[m] ?? null),
     aliveAt,
     maxAlive,
