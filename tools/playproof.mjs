@@ -705,9 +705,11 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
             // A chest that is still being revealed has no Collect yet: its Skip when it shows one, the Continue of
             // the reveal of its change when that stands at rest, or the rider waits a step.
             // That press is the proof's own and no answer of the rider's: he gives his answer again after it.
+            // No chest is collected by it: the count is of the Collects pressed.
             control = chestOwnPress(controls);
             own = false;
-            if (control === null) { if (input.prompt === 'chestCollect') collected -= 1; continue; }
+            if (input.prompt === 'chestCollect') collected -= 1;
+            if (control === null) continue;
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
