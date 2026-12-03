@@ -16,7 +16,7 @@ Kept by the mapper (`/root/phase1_mapper`) for the lead, on `agent/phase2-map`. 
 - MEASURED by the mapper on main `7d93ec3d`: D2's line numbers of EL are one less than the file's (its Strike lines stand at l.143, l.177, l.286, l.309, l.341, l.386, l.486, l.521). Where a cell gives D2's number, read the next line.
 - Owners: A contract; B rider and field; C weapons; C2 the weapons helper; D enemies; D2 the elites; E cards and chests; F the scene; G screens and app; G2, G3 the screens' helpers (G3 holds the lessons); H the riders; I capture; J bosses; J2 the boss roles (Skylord, Warlord, Runner); L1 the lords of lands 1 to 4; S1 the sound events; V1 the saves; K1 the store seams and the packs; DATA the data agent; T1 tools.
 
-State of the list: rev 5, Dec 3, 2026, 1:03 AM MT. All 20 owners have answered, J (the bosses) at 12:58 AM MT, so no owner was chased. B, C, D, F, J, J2 and L1 answered a second time on the lines other owners laid on their modules. MEASURED by the first words of the State cells of section 1, 69 lines: 58 confirmed; 5 need no cut (H11, E6, E10, B9, C2); 2 struck (E8; H9 as a form word, confirmed in its place as `Hazard.prev`); 1 folded (V4 into V3); 3 wait for CONTRACT 4 (E9, R8, R9); none open. What is still owed is small and listed in section 4. Two asks came through the lead from the quality team's map at 12:47 AM MT: QR3 is W1, QR4 is E14.
+State of the list: rev 6, Dec 3, 2026, 1:13 AM MT. All 20 owners have answered, J (the bosses) at 12:58 AM MT, so no owner was chased. B, C, D, F, G, J, J2 and L1 answered again on the lines other owners laid on their modules. MEASURED by the first words of the State cells of section 1, 71 lines: 60 confirmed; 5 need no cut (H11, E6, E10, B9, C2); 2 struck (E8; H9 as a form word, confirmed in its place as `Hazard.prev`); 1 folded (V4 into V3); 3 wait for CONTRACT 4 (E9, R8, R9); none open. What is still owed is small and listed in section 4. Four asks came through the lead after the first list: QR3 and QR4 of the quality team's map at 12:47 AM MT (QR3 is W1, QR4 is E14), and I's two of the page's contract at 1:09 AM MT (P1, P2).
 
 ## 1. The list as A can cut it
 
@@ -136,11 +136,20 @@ J (the bosses' owner; its own roles are the Marksman, the Bombardier, the giants
 | V4 | The Runner's moments: `runnerBeat { fight, beat: 'coins' \| 'gate' \| 'lastSeconds' \| 'sprint' }` (the leaving is B5's `bossEscaped`) | S1 (5i) | J2 emits; S1 reads | `SOUND.md` (B007, B008, U004 and the Runner's rows: 9 cues, STATED by S1) | FOLDED into V3 (J2: yes; the four are among the Runner's moments). `bossEscaped` stays its own event, since it ends the fight (B5) |
 | V5 | Optional fields on events of today, no new event: `pickupCollected.size` (a large or merged gem), `eliteArrived.veteran`, `bossWarning.dread`, and the fight's kind (boss, giant, lord) on `bossWarning` and `ringLocked` (the last is B7) | S1 (5j) | B, D, J emit; S1 reads | `SOUND.md` (P002, L081, B006) | CONFIRMED: `pickupCollected.size` (B keeps: the gem's tier by `gem_tier_breaks`, 0 the small one; absent on a thing that is no gem); `eliteArrived.veteran` (D keeps: the director sends the event; `veteran` is written when the elites' data names the veteran); `bossWarning.dread` (J: yes) |
 
+### 1.10 The page's contract (`src/contracts/game.ts`, not `src/sim/contract/`)
+
+Two asks of I (capture), mailed at 1:11 AM MT and ruled into CONTRACT 3 by the lead at 1:09 AM MT (STATED by I).
+
+| Id | The cut | Asked by | Writes, reads | Plan | State |
+|---|---|---|---|---|---|
+| P1 | `Game.setDiagnostic(name: SceneDiagnostic): void` in `src/contracts/game.ts` and `src/app/game.ts`: it hands the name on to the level scene's own `setDiagnostic` (`src/contracts/level-scene.ts` l.50). MEASURED by I on 9972493: `npm run view --diagnostic none\|standins` fails by name, since the game's page has no road to the scene's view | I | A the contract's line; G `src/app/game.ts`; I one call in `src/capture/game-interface.ts` | `kit/05-ARCHITECTURE.md` l.107; `kit/REQUESTS.md`, R6 | NEW, CONFIRMED (I asks; the lead ruled it in; G: yes, a few lines of `src/app/game.ts` on top of the rev in which A cuts `src/contracts/game.ts`). MEASURED by the mapper on main: the scene's `setDiagnostic` stands at `src/contracts/level-scene.ts` l.50 |
+| P2 | `Game.startRun(start, seed, capRow)` (`src/contracts/game.ts` l.71) gains an optional `buildCommit?: string`: given by the page when it plays a replay file (`src/app/main.ts`, autopilot; I's `loadReplay`), else the app's own (`config.hashes.config`, `src/app/game.ts` l.99). MEASURED by I: `meta.buildCommit` is part of the state hash; the riders' command writes the git commit and the page the config's hash, so a riders' replay meets none of its checkpoints in the page | I | A the contract's line; G `src/app/game.ts`; I and H read | `kit/07-QUALITY-BAR.md` l.97 (M4) | NEW, CONFIRMED (I asks; the lead ruled it in; G: yes, else the app's own). MEASURED by the mapper on main: `startRun(start: RunStart, seed: number, capRow: CapRowName)` stands at `src/contracts/game.ts` l.71. Until it lands I's tools hold the page against the rules played headless to the same step |
+
 ## 2. Struck
 
 | What | Struck by | Why |
 |---|---|---|
-| A status an enemy or a boss lays on the rider (ask 4) | B, D, J (its roles), J2 (its three roles), L1 (the lords of lands 1 to 4) | No card lays a status on the rider: the six statuses are the weapons' on enemies (SYS l.169; LR46; EBo l.674; ELo l.34, l.166, l.277, l.359). What the cards do to his riding is the slow patch H5 and the timed solid S1. J strikes it for M1 to M4, Bo1 to Bo4, the giants and the Breakers (EBo l.300 to l.415, l.597 on) and keeps it open for the signatures: a signature "never slows or holds the knight without its own mark" (MEASURED, EBo l.674), so one may slow or hold him with its mark. Pick: H5 carries that (`effect: 'slow'` with its `share`, a share of nothing holds him, inside the mark only); a status that stays on him after he leaves the mark would wait for CONTRACT 4. UNKNOWN for the lords of lands 5 to 8 (not read by L1) |
+| A status an enemy or a boss lays on the rider (ask 4) | B, D, J (its roles), J2 (its three roles), L1 (the lords of lands 1 to 4) | No card lays a status on the rider: the six statuses are the weapons' on enemies (SYS l.169; LR46; ELo l.34, l.166, l.277, l.359). What the cards do to his riding is the slow patch H5 and the timed solid S1. J strikes it for M1 to M4, Bo1 to Bo4, the giants and the Breakers (EBo l.300 to l.415, l.597 on) and keeps it open for the signatures: a signature "never slows or holds the knight without its own mark" (MEASURED, EBo l.674), so one may slow or hold him with its mark. Pick: H5 carries that (`effect: 'slow'` with its `share`, a share of zero holds him, inside the mark only); a status that stays on him after he leaves the mark would wait for CONTRACT 4. UNKNOWN for the lords of lands 5 to 8 (not read by L1) |
 | New hazard forms for a shot that travels, a fuse and blast, a pool that stays, a dive (ask 2) | D, D2, L1, J2, J (Bo1, Bo3, Bo4 are a circle with a tell) | Today's shapes carry them: a capsule laid again each tick; a circle that goes live at the fuse's end; a circle with a long live window; a circle whose `liveAt` is after the harmless descent (EB l.246, l.268, l.283, l.443, l.553). What is new is the box (H1), the group (H2), the hit again (H3) |
 | A new field for a body no weapon may hit (ask 3) | C, C2, D, D2 | `Enemy.targetable` (`types.ts` l.396, MEASURED) and `contact` carry it; `enemies.damage` turns the hit away (`modules.ts` l.305); the weapons read it through `frame.ts`, `foes()`. What the scene needs is E3 |
 | An enemy's size for the scene (ask 3) | F, D | `Enemy.radius` is there and is what the scene draws |
@@ -174,7 +183,7 @@ J (the bosses' owner; its own roles are the Marksman, the Bombardier, the giants
 
 ## 4. What is still owed, and whose it is
 
-No line of section 1 is open: every ask has the word of its asker and of the owner who writes or reads it. The mapper asked B, C, D, F, J, J2 and L1 the lines other owners laid on them (12:45 AM to 1:00 AM MT); all seven answered, and their words are in the State cells. What is left:
+No line of section 1 is open: every ask has the word of its asker and of the owner who writes or reads it. The mapper asked B, C, D, F, G, J, J2 and L1 the lines other owners laid on them (12:45 AM to 1:12 AM MT); all eight answered, and their words are in the State cells. What is left:
 
 | Whose | Lines | What is owed |
 |---|---|---|
@@ -203,6 +212,7 @@ No line of section 1 is open: every ask has the word of its asker and of the own
 | 11 | A weapon's swing visible to the scene | W1, with W3 |
 | QR3 | The quality team's (through the lead, 12:47 AM MT): the casts of the rider's weapons reach the scene | Folded into W1: the same ask, made exact by C |
 | QR4 | The quality team's: a body's shown statuses reach the scene | Added as E14 |
+| I's two | The page's contract (`src/contracts/game.ts`), through the lead at 1:09 AM MT | Added as P1, P2 |
 
 ## 6. Who has answered
 
@@ -218,11 +228,11 @@ Times are Mountain Time, Dec 3, 2026, by the mapper's clock at receipt unless th
 | D2 | `/root/elites_builder` | about 12:35 AM | The group, the pool once an overlap, the mark that never hurts, the child, the link's record; lacks: raised solid, planted prop, the copy, a hazard that outlives its body |
 | E | `/root/cards_chests_builder` | 12:29 AM | 8 changed to `CardsModule.atClear?`; lacks none |
 | F | `/root/scene_builder` | 12:33 AM; again 12:49 AM | A field where a thing lasts, an event only for one tick; 2, 3, 5, 11 kept with changes; lacks: the ring before it locks, the entry side, `pos` on `eliteWithdrawn` |
-| G | `/root/screens_app_builder` | 12:39 AM | 6: the banner struck, `landRuleMet`, the revive's safety tick; three settings missing from the data |
+| G | `/root/screens_app_builder` | 12:39 AM; again 1:12 AM | 6: the banner struck, `landRuleMet`, the revive's safety tick; three settings missing from the data |
 | G2 | `/root/screens_helper_2` | 12:35 AM | The tail of 1 kept (the mount won, the land opened); 10 and 7 kept as they stand; lacks none |
 | G3 | `/root/screens_helper_3` | 12:31 AM | The lesson's window struck as the screens'; `RunStart.lessonsSeen`, `Stats.firstSteerTick` |
 | H | `/root/riders_builder` | 12:30 AM | 9 kept as nothing new; lacks none |
-| I | `/root/capture_replay_builder` | 12:42 AM | No ask; a replay is bound to its window |
+| I | `/root/capture_replay_builder` | 12:42 AM; again 1:11 AM | No ask at first; then two of the page's contract (P1, P2), ruled in by the lead at 1:09 AM MT |
 | J | `/root/boss_builder` | 12:58 AM; again 1:00 AM | 1 kept with its shapes (the role, twin bodies, the pose); 2 narrowed to the hit again, the moved shape, the mark; 4 struck for its roles, open for the signatures; where it differed from L1 and J2 it took their form |
 | J2 | `/root/boss_roles_builder` | 12:36 AM, lines corrected after; again 12:49 AM | 1: the air, the leaving, the gates; 2: the shared clock, the preview mark, the mark that is no danger; 3: three calls on helpers, a solid laid by a boss; 4 struck for its three roles |
 | L1 | `/root/lords_builder` | 12:40 AM, addendum after; twice more by 1:02 AM | 1 made exact (phases, stages, two events, the gate, the pikes); 2: the group, the neutral mark, the longer grace, the box; 4 struck for lands 1 to 4 |
