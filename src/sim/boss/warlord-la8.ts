@@ -323,13 +323,24 @@ function crossesSquare(c: Vec, half: number, ax: number, ay: number, bx: number,
   // The part of the line between the square's two pairs of sides: from `from` to `to` of its length, 0 to 1.
   let from = 0;
   let to = 1;
-  for (const [a, d, mid] of [[ax, bx - ax, c.x], [ay, by - ay, c.y]] as const) {
-    if (d === 0) {
-      if (Math.abs(a - mid) > half) return false;
-      continue;
-    }
-    const t0 = (mid - half - a) / d;
-    const t1 = (mid + half - a) / d;
+  // Between the west side and the east.
+  const dx = bx - ax;
+  if (dx === 0) {
+    if (Math.abs(ax - c.x) > half) return false;
+  } else {
+    const t0 = (c.x - half - ax) / dx;
+    const t1 = (c.x + half - ax) / dx;
+    from = Math.max(from, Math.min(t0, t1));
+    to = Math.min(to, Math.max(t0, t1));
+    if (from > to) return false;
+  }
+  // Between the north side and the south.
+  const dy = by - ay;
+  if (dy === 0) {
+    if (Math.abs(ay - c.y) > half) return false;
+  } else {
+    const t0 = (c.y - half - ay) / dy;
+    const t1 = (c.y + half - ay) / dy;
     from = Math.max(from, Math.min(t0, t1));
     to = Math.min(to, Math.max(t0, t1));
     if (from > to) return false;
@@ -353,9 +364,11 @@ function gapToSquare(shape: SolidShape, c: Vec, half: number): number {
   const bx = shape.x + hx;
   const by = shape.y + hy;
   if (crossesSquare(c, half, ax, ay, bx, by)) return 0 - shape.r;
-  let gap = Math.min(outOfSquare(c, half, ax, ay), outOfSquare(c, half, bx, by)) - shape.r;
-  for (const sx of [-half, half]) for (const sy of [-half, half]) gap = Math.min(gap, solidGap(shape, c.x + sx, c.y + sy));
-  return gap;
+  return Math.min(
+    Math.min(outOfSquare(c, half, ax, ay), outOfSquare(c, half, bx, by)) - shape.r,
+    solidGap(shape, c.x - half, c.y - half), solidGap(shape, c.x + half, c.y - half),
+    solidGap(shape, c.x - half, c.y + half), solidGap(shape, c.x + half, c.y + half),
+  );
 }
 
 /**
@@ -369,16 +382,32 @@ function gapToSquare(shape: SolidShape, c: Vec, half: number): number {
  * toward it answers for it.
  */
 export function standardFits(ctx: Ctx, ring: BossRing, solids: readonly Solid[], bounds: Bounds | null, c: Vec): boolean {
-  const half = ctx.data.number('hierarch.square_L') / 2;
-  const clear = ctx.data.number('way_out_clear_L');
-  for (const sx of [-half, half]) for (const sy of [-half, half]) if (hypot(c.x + sx - ring.x, c.y + sy - ring.y) > ring.r - clear) return false;
+  return fitsWith(ring, solids, bounds, c, ctx.data.number('hierarch.square_L') / 2, ctx.data.number('way_out_clear_L'));
+}
+
+/** standardFits with the square's half and the width read once: the search asks it of many places. */
+function fitsWith(ring: BossRing, solids: readonly Solid[], bounds: Bounds | null, c: Vec, half: number, clear: number): boolean {
+  const inner = ring.r - clear;
+  const west = c.x - half - ring.x;
+  const east = c.x + half - ring.x;
+  const north = c.y - half - ring.y;
+  const south = c.y + half - ring.y;
+  if (hypot(west, north) > inner || hypot(east, north) > inner || hypot(west, south) > inner || hypot(east, south) > inner) return false;
   if (bounds !== null) {
     if (bounds.x0 !== null && c.x - half - bounds.x0 < clear) return false;
     if (bounds.x1 !== null && bounds.x1 - (c.x + half) < clear) return false;
     if (bounds.y0 !== null && c.y - half - bounds.y0 < clear) return false;
     if (bounds.y1 !== null && bounds.y1 - (c.y + half) < clear) return false;
   }
-  for (const solid of solids) if (gapToSquare(solid.shape, c, half) < clear) return false;
+  // A solid is measured only where it could be too near: one whose every part lies beyond the circle
+  // through the square's corners by the width or more is clear of the whole square.
+  const corner = hypot(half, half);
+  for (const solid of solids) {
+    const shape = solid.shape;
+    const reach = shape.r + (shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0);
+    if (hypot(shape.x - c.x, shape.y - c.y) - reach - corner >= clear) continue;
+    if (gapToSquare(shape, c, half) < clear) return false;
+  }
   return true;
 }
 
@@ -401,39 +430,58 @@ export function standardStep(ctx: Ctx): number {
  * place. Of two as far, the more northern; of two as far and as far north, the more western. The order is
  * reckoned in whole steps, so no rounding of a length decides it, and it reads nothing but the ring, the
  * solids and the data: the same ring on the same field gives the same place.
+ * How the order is made: the net is taken ring by ring outward, each ring one step wide and sorted by
+ * itself, so a place found near the middle costs only the rings up to it (the lock is one tick of the
+ * fight, and the whole net is tens of thousands of places).
  * Why that step: a place nearer than one stride of the body that walks to it could not be told from it on
  * the ground, and the square of a place the net misses lies less than a step from one it holds.
  * What it costs: a place that passes only between the net's places (ground narrower than a step) is not
  * found; such a fight has no square (rule 4). To undo: another length in standardStep.
- * How far the net reaches: a square whose middle lies `far` from the ring's middle has a corner at least
- * the root of `far` squared and the square's half-diagonal squared from it, and that corner must lie
- * `way_out_clear_L` inside the wall; no place farther than that is looked at.
+ * How far the net reaches: the square's corner farthest from the ring's middle must lie `way_out_clear_L`
+ * inside the wall. A square that stands straight out along a compass axis reaches farthest so (out along
+ * a diagonal its one corner meets the wall sooner), and there its two outer corners lie the square's half
+ * to either side of the axis; no place farther than that is looked at.
  */
 export function standardPlace(ctx: Ctx, ring: BossRing, solids: readonly Solid[], bounds: Bounds | null): Vec | null {
-  const middle = { x: ring.x, y: ring.y };
-  if (standardFits(ctx, ring, solids, bounds, middle)) return middle;
   const half = ctx.data.number('hierarch.square_L') / 2;
-  const inner = ring.r - ctx.data.number('way_out_clear_L');
+  const clear = ctx.data.number('way_out_clear_L');
+  const middle = { x: ring.x, y: ring.y };
+  if (fitsWith(ring, solids, bounds, middle, half, clear)) return middle;
+  const inner = ring.r - clear;
   const room = inner * inner - (half * half + half * half);
   if (!(room > 0)) return null;
   const step = standardStep(ctx);
-  const most = Math.floor(Math.sqrt(room) / step);
-  // Each place of the net as one whole number: how far (in steps, squared), then how far north, then how
-  // far west. Sorted, they stand in the order the PICK names.
+  const most = Math.floor((Math.sqrt(inner * inner - half * half) - half) / step);
   const across = most + most + 1;
-  const keys: number[] = [];
-  for (let j = -most; j <= most; j++) {
-    for (let i = -most; i <= most; i++) {
-      const far = i * i + j * j;
-      if (far > 0 && far <= most * most) keys.push((far * across + (j + most)) * across + (i + most));
+  const c = { x: ring.x, y: ring.y };
+  // Ring by ring outward, each one step wide: the places farther than `out - 1` steps and no farther than
+  // `out`. Every place of a ring lies nearer than every place of the next, so the first that passes in a
+  // ring, taken in the PICK's order, is the nearest of all, and no ring beyond it is ever laid.
+  for (let out = 1; out <= most; out++) {
+    const keys: number[] = [];
+    for (let j = -out; j <= out; j++) {
+      // In this row: the columns i with (out - 1)^2 < i^2 + j^2 <= out^2, found in whole numbers.
+      const over = out * out - j * j;
+      const under = (out - 1) * (out - 1) - j * j;
+      let last = Math.floor(Math.sqrt(over));
+      while (last * last > over) last -= 1;
+      while ((last + 1) * (last + 1) <= over) last += 1;
+      let first = under < 0 ? 0 : Math.floor(Math.sqrt(under)) + 1;
+      while (first > 0 && (first - 1) * (first - 1) > under) first -= 1;
+      while (first * first <= under) first += 1;
+      for (let i = first; i <= last; i++) {
+        // One whole number a place: how far (in steps, squared), then how far north, then how far west.
+        const far = i * i + j * j;
+        if (i > 0) keys.push((far * across + (j + most)) * across + (most - i));
+        keys.push((far * across + (j + most)) * across + (most + i));
+      }
     }
-  }
-  keys.sort((a, b) => a - b);
-  for (const key of keys) {
-    const i = (key % across) - most;
-    const j = (Math.floor(key / across) % across) - most;
-    const c = { x: ring.x + i * step, y: ring.y + j * step };
-    if (standardFits(ctx, ring, solids, bounds, c)) return c;
+    keys.sort((p, q) => p - q);
+    for (const key of keys) {
+      c.x = ring.x + ((key % across) - most) * step;
+      c.y = ring.y + ((Math.floor(key / across) % across) - most) * step;
+      if (fitsWith(ring, solids, bounds, c, half, clear)) return { x: c.x, y: c.y };
+    }
   }
   return null;
 }

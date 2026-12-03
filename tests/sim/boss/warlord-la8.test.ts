@@ -1123,6 +1123,28 @@ describe('addendum 014, rule 1: the standard\'s one place, found when the ring l
     expect(west.x).toBeCloseTo(o.x - steps * step, 12);
   });
 
+  it('the search reaches as far as a square can stand: a wall of the map that leaves only the last place of the net along an axis, and that place is found; a step less ground, and none is', () => {
+    const f = hierarch();
+    const o = ringOf(f);
+    const step = standardStep(f.ctx);
+    const inner = o.r - clearL(f);
+    // The farthest a square can stand from the ring's middle: straight out along an axis, its two outer corners at the width from the wall.
+    const axis = Math.sqrt(inner * inner - half(f) * half(f)) - half(f);
+    const last = Math.floor(axis / step);
+    expect(last).toBeGreaterThan(1);
+    for (const out of OUT) {
+      // A wall behind the square, the width and a hair less than a step short of the last place: only the last column of the net is left.
+      const back = last * step - half(f) - clearL(f) - NEAR;
+      const none: Bounds = { x0: null, y0: null, x1: null, y1: null };
+      const wall = (at: number): Bounds => (out.x > 0 ? { ...none, x0: o.x + at } : out.x < 0 ? { ...none, x1: o.x - at } : out.y > 0 ? { ...none, y0: o.y + at } : { ...none, y1: o.y - at });
+      const place = placeOn(f, [], wall(back))!;
+      expect(place).not.toBeNull();
+      expect(place.x).toBeCloseTo(o.x + out.x * last * step, 9);
+      expect(place.y).toBeCloseTo(o.y + out.y * last * step, 9);
+      expect(placeOn(f, [], wall(back + step))).toBeNull();
+    }
+  });
+
   it('the walls of the map are the field\'s own at the lock: a ring locked on a field with a wall too near the middle\'s square takes the place the walls leave, not the middle and not the bare field\'s', () => {
     const f = hierarch();
     const o = ringOf(f);
