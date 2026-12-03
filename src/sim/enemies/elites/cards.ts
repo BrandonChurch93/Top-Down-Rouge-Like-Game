@@ -22,6 +22,8 @@ export interface Lock {
   ux: number; uy: number;
   ax: number; ay: number;
   vx: number; vy: number;
+  /** For a mark that follows a shot (`Mark.ends`): how far that shot's middle went, when a wall ended it short of its length. */
+  far?: number;
 }
 
 /** How a live mark's shape moves from tick to tick. Kept in `Hazard.own.m`. */
@@ -64,6 +66,11 @@ export interface Mark {
   live: number;
   /** It is not laid when a mark of this group of the cast has landed. */
   unless: number;
+  /**
+   * It follows the shot of this group of the cast: it is laid where that shot ended and when (at its length,
+   * or at the wall that ended it short, `Lock.far`), and not at all when the shot landed on the rider.
+   */
+  ends: number;
   make(l: Lock): Laid;
 }
 
@@ -323,12 +330,13 @@ interface MarkInit {
   from?: 'tell' | 'strike';
   lay?: number;
   unless?: number;
+  ends?: number;
   make(l: Lock): Laid;
 }
 /** A mark's time of harm that is its impact alone: the hazard is live for the one step it lands on (../play `lay`). */
 const IMPACT = 0;
 function mark(m: MarkInit): Mark {
-  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, make: m.make };
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, ends: m.ends ?? 0, make: m.make };
 }
 
 /**
@@ -892,12 +900,30 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: 0,
       marks: [mark({ form: 'shot', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('travel_s')), make: (l) => shotLaid(l.ox, l.oy, l.ux, l.uy, n('travel_L'), n('shot_L')) })],
     });
+    // "Level 6 veteran trim adds Cinder Burst (... an explicit elite-only Orb-3 detonation ... using Warlock's
+    // existing elite `WarningBudget` place): wherever Orb 3 terminates on visible floor (wall or 5.20 L max
+    // range ...), it locks a separately warned 1.00 L radius radial-spoke crimson Landing ring (0.80 s tell, 3
+    // Wind-up / 1 impact / 3 fade effect keys, Graze once over 0.14 s, zero fire pool)" (l.411). A mark of the
+    // third orb's act that follows the orb: laid where the orb's middle ended, on the tick it ended.
+    // PICK (l.411 names two ends, "wall or 5.20 L max range", and not the third, the rider): an Orb 3 that
+    // landed on the rider bursts nothing. To undo: `ends` of the mark (./play.ts `lay`).
+    const t = trimOf(h);
+    const third = orb('tell3_s');
+    if (t) {
+      third.marks = [
+        { ...third.marks[0]!, group: 1 },
+        mark({
+          form: 'disk', cls: trimCls(h, t), from: 'strike', lay: ticks(n('travel_s')), ends: 1, tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')),
+          make: (l) => { const d = l.far ?? n('travel_L'); return { shape: disk(l.ox + l.ux * d, l.oy + l.uy * d, t.n('trimRadius_L')), motion: STAND }; },
+        }),
+      ];
+    }
     add({
-      heading: h, line: 402, form: 'shot', forms: 'shots x3, one after another',
+      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', ...(t ? { trim: t.name } : {}),
       // l.405: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
-      waits: ['the Level 6 Cinder Burst (l.411)'],
-      acts: [orb('tell_s'), orb('tell2_s'), orb('tell3_s')],
+      waits: t ? [TRIM_WAY_OUT] : [],
+      acts: [orb('tell_s'), orb('tell2_s'), third],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (inRange(h, look) ? look.lock() : null),
     });

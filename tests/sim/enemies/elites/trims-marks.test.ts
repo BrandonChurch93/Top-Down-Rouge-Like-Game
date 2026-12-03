@@ -39,10 +39,11 @@ function line(s: AnyShape): { from: Vec; len: number; wide: number } {
 
 /**
  * One run of a card: the elite at the ground's origin, the rider at `rider`. `each` runs after every tick.
- * A place is under a mark when the rider's own circle there would touch the mark's live shape.
+ * A place is under a mark when the rider's own circle there would touch the mark's live shape. With `takes`
+ * the rider's own module takes the hits of the hazards he stands in.
  */
-function watch(heading: string, veteran: boolean, rider: Vec, places: Vec[], each?: (bed: EliteBed) => void): Watch {
-  const bed = makeEliteBed(eliteOf(heading), false, veteran);
+function watch(heading: string, veteran: boolean, rider: Vec, places: Vec[], each?: (bed: EliteBed) => void, takes = false): Watch {
+  const bed = makeEliteBed(eliteOf(heading), takes, veteran);
   const hurt = bed.data.number('rider_hurt_radius_L');
   bed.rider(rider.x, rider.y);
   const touched = new Map<number, boolean[]>();
@@ -497,5 +498,124 @@ describe('Closing Rim Echo: the veteran trim of Fairy Ring Snare, Armillary Coun
     expect(harms(seen).map((l) => l.form)).toEqual(['disk']);
     expect(over(1).length).toBe(0);
     expect(over(2).length).toBe(0);
+  });
+});
+
+// "Level 6 veteran trim adds Cinder Burst (... an explicit elite-only Orb-3 detonation ... using Warlock's
+// existing elite `WarningBudget` place): wherever Orb 3 terminates on visible floor (wall or 5.20 L max range
+// ...), it locks a separately warned 1.00 L radius radial-spoke crimson Landing ring (0.80 s tell, 3 Wind-up /
+// 1 impact / 3 fade effect keys, Graze once over 0.14 s, zero fire pool)" (l.411).
+describe('Cinder Burst: the veteran trim of Tri-Orb Barrage, Brimstone Warlock (ENEMIES-elites.md l.411)', () => {
+  const h = 'Tri-Orb Barrage, Brimstone Warlock';
+  const n: N = (key) => eliteNumber(h, key);
+  const t: N = (key) => eliteTrimNumber(eliteOf(h), key);
+  const d = half(n('rangeFrom_L') + n('range_L'));
+  const rider: Vec = { x: d, y: 0 };
+  // Off every orb's line, and off the ring where the third orb ends.
+  const aside: Vec = { x: 0, y: d };
+  const shots = (seen: Seen): Mark[] => seen.laid.filter((l) => l.form === 'shot');
+  const rings = (seen: Seen): Mark[] => seen.laid.filter((l) => l.form === 'disk');
+  /** He stands on the third orb's lock and steps off its line while it is warned: the orb flies its length. */
+  const stepsOff = (bed: EliteBed): void => { if (bed.bag().act === 2) bed.rider(aside.x, aside.y); };
+  /** Where a shot's middle is `far` L along its warned line. */
+  const at = (s: AnyShape, far: number): Vec => {
+    if (s.kind !== 'capsule') throw new Error(`A ${s.kind} is no line`);
+    const { from, len } = line(s);
+    return { x: from.x + (s.x1 - s.x0) / len * far, y: from.y + (s.y1 - s.y0) / len * far };
+  };
+  const places = (): Vec[] => [
+    // Where the third orb ends at its length; inside the ring's rim; clear of the rim.
+    { x: n('travel_L'), y: 0 },
+    { x: n('travel_L'), y: half(t('trimRadius_L')) },
+    { x: n('travel_L'), y: t('trimRadius_L') + t('trimRadius_L') },
+  ];
+
+  it('it reads: the third orb bears one more mark, a ring that follows the orb to its end with the trim\'s own times and class', () => {
+    const { plain, card, ticks } = reads(h);
+    expect(card.acts.length).toBe(plain.acts.length);
+    expect(card.acts.map((a) => a.marks.length)).toEqual(plain.acts.map((a, i) => a.marks.length + (i === plain.acts.length - 1 ? 1 : 0)));
+    expect(card.acts.map((a) => [a.tell, a.strike])).toEqual(plain.acts.map((a) => [a.tell, a.strike]));
+    const [orb, burst] = card.acts[card.acts.length - 1]!.marks as [Card['acts'][number]['marks'][number], Card['acts'][number]['marks'][number]];
+    expect(orb.form).toBe('shot');
+    expect(burst.form).toBe('disk');
+    expect(burst.ends).toBe(orb.group);
+    expect(orb.group).toBeGreaterThan(0);
+    expect(burst.cls).toBe(eliteTrimClass(eliteOf(h)));
+    expect(burst.from).toBe('strike');
+    expect(burst.lay).toBe(ticks(n('travel_s')));
+    expect(burst.tell).toBe(ticks(t('trimTell_s')));
+    expect(burst.live).toBe(ticks(t('trimStrike_s')));
+  });
+
+  it('a veteran\'s third orb flies its length, and a ring is warned where its middle ended and pulses once: inside hurts, clear of the rim is safe', () => {
+    const { bed, seen, over, shape } = watch(h, true, rider, places(), stepsOff);
+    const ticks = (s: number): number => bed.ctx.ticks(s);
+    expect(shots(seen).length).toBe(reads(h).card.acts.length);
+    expect(rings(seen).length).toBe(1);
+    const third = shots(seen)[shots(seen).length - 1]!;
+    const burst = rings(seen)[0]!;
+    expect(line(shape(third)).len).toBeCloseTo(n('travel_L'));
+    expect(burst.cls).toBe(eliteTrimClass(eliteOf(h)));
+    expect(burst.harm).toBe(true);
+    expect(burst.at, 'laid as the orb ends').toBe(third.liveAt + ticks(n('travel_s')));
+    expect(burst.liveAt - burst.at).toBe(ticks(t('trimTell_s')));
+    expect(burst.endAt - burst.liveAt).toBe(ticks(t('trimStrike_s')));
+    const end = at(shape(third), n('travel_L'));
+    const ring = shape(burst);
+    expect(ring.kind).toBe('circle');
+    if (ring.kind !== 'circle') return;
+    expect(ring.x).toBeCloseTo(end.x);
+    expect(ring.y).toBeCloseTo(end.y);
+    expect(ring.r).toBe(t('trimRadius_L'));
+    expect(over(0)).toContain(burst);
+    expect(over(1)).toContain(burst);
+    expect(over(2)).not.toContain(burst);
+    // "using Warlock's existing elite `WarningBudget` place": one place, held until the ring has pulsed.
+    expect(bed.places.took.length).toBe(1);
+    expect(bed.places.gave.length).toBe(1);
+    expect(bed.places.gave[0]!).toBeGreaterThanOrEqual(burst.liveAt);
+    // His Recovery is the card's, counted from the third orb's launch (l.408): the ring's keys are the effect's.
+    expect(seen.end - third.liveAt).toBe(ticks(n('recovery_s')));
+  });
+
+  it('a wall on the third orb\'s line: the ring is warned where the orb\'s disk met the wall, on the tick the orb ended', () => {
+    // A wall as wide as the orb on the middle of the line the third orb will fly.
+    const mid: Vec = { x: half(n('travel_L')), y: 0 };
+    const { bed, seen, shape } = watch(h, true, rider, [], (b) => {
+      stepsOff(b);
+      if (b.bag().act === 2 && (b.state.field.solids ?? []).length === 0) b.state.field.solids = [{ id: 0, class: 'wall', shape: { kind: 'circle', x: mid.x, y: mid.y, r: half(n('shot_L')) } }];
+    });
+    const third = shots(seen)[shots(seen).length - 1]!;
+    const burst = rings(seen)[0]!;
+    expect(rings(seen).length).toBe(1);
+    // The orb's middle stops a disk short of the wall's middle: its own half and the wall's.
+    const far = half(n('travel_L')) - n('shot_L');
+    const end = at(shape(third), far);
+    const ring = shape(burst);
+    if (ring.kind !== 'circle') throw new Error('the burst is a round');
+    expect(ring.x).toBeCloseTo(end.x);
+    expect(ring.y).toBeCloseTo(end.y);
+    expect(ring.r).toBe(t('trimRadius_L'));
+    expect(burst.at, 'before the orb\'s own time is out').toBeLessThan(third.liveAt + bed.ctx.ticks(n('travel_s')));
+    expect(burst.at).toBeGreaterThan(third.liveAt);
+    expect(burst.liveAt - burst.at).toBe(bed.ctx.ticks(t('trimTell_s')));
+  });
+
+  it('a third orb that lands on the rider bursts nothing, and the place is given back', () => {
+    const { bed, seen } = watch(h, true, rider, [], undefined, true);
+    expect(shots(seen).length).toBe(reads(h).card.acts.length);
+    const third = shots(seen)[shots(seen).length - 1]!;
+    expect(bed.hits.some((hit) => hit.tick >= third.liveAt), 'the third orb lands').toBe(true);
+    expect(rings(seen).length).toBe(0);
+    expect(bed.places.took.length).toBe(1);
+    expect(bed.places.gave.length).toBe(1);
+  });
+
+  it('below the level the data names, three orbs and no ring', () => {
+    const { seen, over } = watch(h, false, rider, places(), stepsOff);
+    expect(shots(seen).length).toBe(reads(h).plain.acts.length);
+    expect(rings(seen).length).toBe(0);
+    // Inside where the ring would lie and off the orb's line: nothing hurts there.
+    expect(over(1).length).toBe(0);
   });
 });

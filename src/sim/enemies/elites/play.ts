@@ -332,6 +332,9 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
   // termination with NO Stage 2 split" (l.286).
   if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
+  // A mark that follows a shot to its end on the floor (l.411, "wherever Orb 3 terminates on visible floor
+  // (wall or 5.20 L max range ...)") is not laid when the shot landed on the rider.
+  if (m.ends > 0 && bag.landed.includes(`${cast}:${m.ends}`)) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
   // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
@@ -438,6 +441,18 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
 /** The marks that are due, the phases, the shapes that move and the groups that land once. */
 function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
   const tick = state.clock.tick;
+  // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
+  const stand: Rec[] = [];
+  for (const rec of bag.hz) {
+    const h = hazardOf(state, rec.id);
+    if (!h || h.phase === 'spent') {
+      if (tick < rec.end && rec.g > 0 && !bag.landed.includes(`${rec.cast}:${rec.g}`)) bag.landed.push(`${rec.cast}:${rec.g}`);
+      continue;
+    }
+    stand.push(rec);
+  }
+  bag.hz = stand;
+  // The marks that are due, after what landed is known: a mark that waits on a shot's end reads it (`lay`).
   if (bag.later.length > 0) {
     const due = bag.later.filter((l) => l.at <= tick);
     bag.later = bag.later.filter((l) => l.at > tick);
@@ -446,16 +461,7 @@ function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards
       lay(state, ctx, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
-  // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
-  const kept: Rec[] = [];
-  for (const rec of bag.hz) {
-    const h = hazardOf(state, rec.id);
-    if (!h || h.phase === 'spent') {
-      if (tick < rec.end && rec.g > 0 && !bag.landed.includes(`${rec.cast}:${rec.g}`)) bag.landed.push(`${rec.cast}:${rec.g}`);
-      continue;
-    }
-    kept.push(rec);
-  }
+  const kept = bag.hz;
   bag.hz = [];
   for (const rec of kept) {
     const h = hazardOf(state, rec.id)!;
@@ -517,7 +523,7 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
     const s = card.summon;
     bag.spots = births(s, lookAt(state, e, bag, -1), lock);
     for (const p of bag.spots) {
-      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
+      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
   }
   // An act that lays nothing on its first tick still tells.
@@ -1272,6 +1278,15 @@ export const elites: Hand = {
           if (bag) {
             bag.hz = bag.hz.filter((r) => r.id !== h.id);
             if (g > 0 && !bag.landed.includes(stoppedKey(h.own['cast'] as number, g))) bag.landed.push(stoppedKey(h.own['cast'] as number, g));
+            // A mark that follows this shot to its end is laid where the wall ended it, and now (./cards.ts `Mark.ends`).
+            if (g > 0 && by) {
+              const cards = cardsFor(state, ctx, by);
+              for (const l of bag.later) {
+                if (l.cast !== h.own['cast'] || cards[l.card]?.acts[l.act]?.marks[l.mark]?.ends !== g) continue;
+                l.at = tick;
+                l.lock = { ...l.lock, far: open };
+              }
+            }
           }
           continue;
         }
