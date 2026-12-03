@@ -2,13 +2,12 @@
 // l.139 to l.145): one describe a line of its card, Sees, Happens, Can do, Never, and the stronger form's
 // line. Every expected number is read from the data by its name, never from the signature's file.
 //
-// Two ways: the signature's seams asked as the role asks them (and `clapper`, `rung` as the role will ask
-// them: it does not yet, the seams are asked of its owner), to prove each answer; and the Captain's whole
+// Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Captain's whole
 // loop run through the role (the last describe), with the clapper struck by the test, to prove they play.
 //
-// Two things the plan and the data do not name yet are handed in here (the signature's WAITS): the stands'
-// distance from the wall and the clapper's size. Their stand-ins are lengths read from the data, of no
-// meaning but that they are lengths: when the data names them the hand-in goes.
+// One thing the plan does not name yet is handed in here (the signature's WAITS): the clapper's size. Its
+// stand-in is a length read from the data, of no meaning but that it is a length: when the plan names the
+// clapper's size the hand-in goes.
 import { describe, expect, it } from 'vitest';
 import type { Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
@@ -27,8 +26,10 @@ type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number
 const LAND = emptyBankClapper().land;
 const DATA = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-ins (see the head). */
-const GIVEN: Required<ClapperGiven> = { insetL: n('bellcaptain.clapper.range_L'), clapperL: n('bellcaptain.clapper.range_L') / 2 };
+/** The stand-in (see the head). */
+const GIVEN: Required<ClapperGiven> = { clapperL: n('bellcaptain.clapper.range_L') / 2 };
+/** How far inside the ring wall each stand sits (LA3 l.140), by its name. */
+const INSET = n('bellcaptain.bank.inset_L');
 /** More ticks than any loop of the role runs: read from the role's own fixture, the fight's whole clock. */
 const LIMIT = DATA.stepHz * DATA.stepHz;
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
@@ -43,7 +44,7 @@ function captain(given: ClapperGiven = GIVEN, strong = false, toRoar = true) {
   if (toRoar) untilPhase(f, 'recovery', 'roar');
   const bag = warlordOwn(f.fight);
   const seams = sign.seams;
-  const banks = bankPlaces(f.fight, GIVEN.insetL);
+  const banks = bankPlaces(f.ctx, f.fight);
   return {
     f,
     sign,
@@ -83,7 +84,7 @@ describe('Empty-Bank Clapper: its place', () => {
     expect(JSON.parse(JSON.stringify(c.f.fight.own[EMPTY_BANK_CLAPPER_KEY]))).toEqual(c.f.fight.own[EMPTY_BANK_CLAPPER_KEY]);
   });
 
-  it('with no stand distance handed in it is off whole: no toll, no clapper, no hit counts', () => {
+  it('with no size handed in it is off whole: no toll, no clapper, no hit counts', () => {
     const c = captain({});
     expect(c.beat(c.afterRoar())).toBeNull();
     expect(c.clapper()).toBeNull();
@@ -93,15 +94,14 @@ describe('Empty-Bank Clapper: its place', () => {
   });
 
   it.todo('the clapper\'s size as a target by its own name: the card gives none (LA3 l.140 to l.142; asked of the lead for the manager): handed in until it is named');
-  it.todo('the stands sit bellcaptain.bank.inset_L inside the wall: the name is on the card (LA3 l.140) and in BALANCE.md, not in src/data yet (asked of the data agent)');
 });
 
 describe('Empty-Bank Clapper: Sees (l.140)', () => {
   it('the two stands sit the handed distance inside opposite sides of the ring', () => {
     const c = captain();
     const ring = c.f.fight.ring!;
-    for (const bank of c.banks) expect(far(bank, ring)).toBeCloseTo(ring.r - GIVEN.insetL, 12);
-    expect(far(c.chosen, c.empty)).toBeCloseTo((ring.r - GIVEN.insetL) + (ring.r - GIVEN.insetL), 12);
+    for (const bank of c.banks) expect(far(bank, ring)).toBeCloseTo(ring.r - INSET, 12);
+    expect(far(c.chosen, c.empty)).toBeCloseTo((ring.r - INSET) + (ring.r - INSET), 12);
   });
 
   it('after W2: a neutral line from the Captain to the first stand, for bellcaptain.bank.tell_s; he faces it', () => {
@@ -205,7 +205,7 @@ describe('Empty-Bank Clapper: Can do (l.142)', () => {
     ridesInto(c, 1);
     c.rung();
     expect(c.clapper()!.takes).toBe(false);
-    expect(captain({ insetL: GIVEN.insetL }).clapper()).toBeNull();
+    expect(captain({}).clapper()).toBeNull();
   });
 
   it('with no living guard both banks would be empty: no toll', () => {
@@ -375,13 +375,6 @@ describe('Empty-Bank Clapper, through the role', () => {
     expect(clapperOwn(c.f.fight).tolls).toBe(1);
   });
 
-  it('with no size handed in the role keeps no clapper', () => {
-    const c = captain({ insetL: GIVEN.insetL });
-    toToll(c);
-    until(c.f, () => clapperOwn(c.f.fight).window > c.f.state.clock.tick, 'the window');
-    expect(c.bag.clapper).toBeLessThan(0);
-  });
-
   it('once a loop, and again after the next loop\'s W2', () => {
     const c = captain();
     toToll(c);
@@ -393,14 +386,17 @@ describe('Empty-Bank Clapper, through the role', () => {
     expect(c.bag.loop).toBe(loop + 1);
   });
 
-  it('with no stand distance handed in the loop is the plain kit\'s', () => {
+  it('with no size handed in the loop is the plain kit\'s, and the role keeps no clapper', () => {
     const key = (p: { phase: string; attack: string; ticks: number }) => `${p.attack}/${p.phase}/${p.ticks}`;
     const plain: F = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND);
     plain.answer = () => true;
     rideTo(plain, { x: plain.fight.ring!.x, y: plain.fight.ring!.y });
     const off = captain({}, false, false);
     const a = phaseLog(plain, () => warlordOwn(plain.fight).loop >= 1).map(key);
-    const b = phaseLog(off.f, () => off.bag.loop >= 1).map(key);
+    const b = phaseLog(off.f, () => {
+      expect(off.bag.clapper).toBeLessThan(0);
+      return off.bag.loop >= 1;
+    }).map(key);
     expect(b).toEqual(a);
   });
 

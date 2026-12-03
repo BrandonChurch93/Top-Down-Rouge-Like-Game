@@ -36,18 +36,18 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
 // WAITS:
-// - `bellcaptain.bank.inset_L` (l.140; BALANCE.md names it) is not in src/data: asked of the data agent.
-//   Until it is, the stands' distance from the wall is handed in (`given.insetL`); with none handed in the
-//   signature is off whole: no toll, no clapper.
 // - The clapper's size as a target: the card gives none (l.140 to l.142; asked of the lead for the manager).
-//   Until it is named its body is handed in (`given.clapperL`); with none handed in `clapper` answers null.
+//   Until it is named its body is handed in (`given.clapperL`).
+//   PICK (l.141 "the empty stand's clapper is neutral and targetable", l.143 "A hit cannot count ... without
+//   the neutral open sign": a toll whose clapper has no body would show a thing to strike that nothing can
+//   strike): with no size handed in the signature is off whole: no toll, no clapper, no hit counts.
 // - The guards' walk to the indicated bank, harmless, their attacks held until the signature ends (l.141,
 //   l.145): the beat names the bank (`guardsTo`) and the role keeps it and the hold's clock in its bag;
 //   nothing is written on a guard yet (the role's own WAITS, warlord.ts: CONTRACT 3 and after).
 // - "if the clapper cannot be reached during the window from a clear route" (l.142): the contract measures
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
-import type { BossFight, Json, Shape, Vec } from '../contract/index';
+import type { BossFight, Ctx, Json, Shape, Vec } from '../contract/index';
 import { angleTo, laySignOwn, signOwn, tellSeconds } from './role';
 import type { BeatEnd, Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -74,22 +74,20 @@ export function clapperOwn(fight: BossFight): ClapperOwn {
   return signOwn<ClapperOwn>(fight, EMPTY_BANK_CLAPPER_KEY);
 }
 
-/** What the plan and the data do not name yet, handed in until they do (see WAITS). */
+/** What the plan does not name yet, handed in until it does (see WAITS). */
 export type ClapperGiven = {
-  /** `bellcaptain.bank.inset_L`: how far inside the ring wall each stand sits, in L. */
-  insetL?: number;
   /** The clapper's radius as a target, in L. */
   clapperL?: number;
 };
 
 /**
- * The two stands' places.
+ * The two stands' places, each `bellcaptain.bank.inset_L` inside the ring wall (l.140).
  * PICK (l.140 "opposite sides of the ring" names no sides): the two ends of the ring's level line, the first
  * to the right of its middle, the second to the left.
  */
-export function bankPlaces(fight: BossFight, insetL: number): [Vec, Vec] {
+export function bankPlaces(ctx: Ctx, fight: BossFight): [Vec, Vec] {
   const ring = fight.ring!;
-  const out = ring.r - insetL;
+  const out = ring.r - ctx.data.number('bellcaptain.bank.inset_L');
   return [
     { x: ring.x + out, y: ring.y },
     { x: ring.x - out, y: ring.y },
@@ -98,7 +96,6 @@ export function bankPlaces(fight: BossFight, insetL: number): [Vec, Vec] {
 
 /** Empty-Bank Clapper, for the Warlord's role: `warlord(frame, [emptyBankClapper(given)])`. */
 export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSeams> {
-  const inset = given.insetL ?? null;
   const size = given.clapperL ?? null;
   return {
     land: 3,
@@ -130,7 +127,7 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
        * the approach circle before the window ends.
        */
       beat(state, ctx, fight, body, joint) {
-        if (inset === null || joint.next !== 'rest') return null;
+        if (size === null || joint.next !== 'rest') return null;
         const own = clapperOwn(fight);
         const bag = warlordOwn(fight);
         if (joint.last === 'roar') {
@@ -139,7 +136,7 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
           own.window = -1;
           own.rung = false;
         } else if (joint.last !== EMPTY_BANK_CLAPPER || own.loop !== bag.loop) return null;
-        const banks = bankPlaces(fight, inset);
+        const banks = bankPlaces(ctx, fight);
         if (own.rung || own.tolls >= banks.length) return null;
         if (!bag.guards.some((g) => state.enemies.some((e) => e.id === g.id && !e.gone && e.hp > 0))) return null;
         const tellS = ctx.data.number('bellcaptain.bank.tell_s');
@@ -189,10 +186,10 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
       },
 
       /** The clapper as a target (l.141 "targetable for ..."): at the empty bank, while its window is open. */
-      clapper(state, _ctx, fight) {
-        if (inset === null || size === null) return null;
+      clapper(state, ctx, fight) {
+        if (size === null) return null;
         const own = clapperOwn(fight);
-        const banks = bankPlaces(fight, inset);
+        const banks = bankPlaces(ctx, fight);
         return { at: banks[banks.length - 1]!, radiusL: size, takes: !own.rung && state.clock.tick < own.window };
       },
 
@@ -204,8 +201,8 @@ export function emptyBankClapper(given: ClapperGiven = {}): Signature<WarlordSea
        */
       rung(state, ctx, fight) {
         const own = clapperOwn(fight);
-        if (inset === null || own.rung || state.clock.tick >= own.window) return false;
-        const banks = bankPlaces(fight, inset);
+        if (size === null || own.rung || state.clock.tick >= own.window) return false;
+        const banks = bankPlaces(ctx, fight);
         const empty = banks[banks.length - 1]!;
         const away = hypot(state.rider.pos.x - empty.x, state.rider.pos.y - empty.y);
         if (away > ctx.data.number('bellcaptain.clapper.range_L')) return false;

@@ -36,20 +36,13 @@
 //   end by the Hart);
 // - the Hart's side is the side of the row's line on which the ring's centre lies;
 // - a link is legal for a rider on the outer side when a clear disk `way_out_clear_L` across fits round that
-//   end within his reach in the tell (the card's 2.4 L).
+//   end within his reach in the tell (`hart.bramble.reach_L`).
 // The signature keeps the inside end and the gap's place in its state (`end`, `gap`): where l.167's pale
 // arrow is to be drawn, from the end's disc to the gap. It draws nothing itself and sends no sound.
 //
-// NOT YET:
-// - The card's 2.4 L (l.168) and 0.58 L (l.168, l.170) have no name in src/data on this tree (DV16 names
-//   them `hart.bramble.reach_L` and `hart.bramble.clear_L`; read by name once DV16 is on main). Until then
-//   both are handed in (`given`): with no reach handed in a rider on the outer side makes no link, the
-//   reading that can never shut him in; with no clear handed in a disc under the knight's body makes no
-//   link and the 0.58 L beyond it is off.
-//
 // WAITS:
-// - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`); the contract's
-//   solids are the field's alone (CONTRACT 2), so the wall stops nobody until CONTRACT 3 (runner.ts).
+// - A ring as a solid to both riders (l.168): the role keeps the wall in its bag (`solids`) and lays no
+//   barrier of the contract yet, so the wall stops nobody until the role does (runner.ts, its own WAITS).
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { firstHit, placeFree, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
@@ -71,14 +64,6 @@ export type CutoffOwn = {
   end: { x: number; y: number } | null;
   /** The middle of the clear disk that fits round that end, the gap; null where none fits. */
   gap: { x: number; y: number } | null;
-};
-
-/** What the card writes with no name in the data on this tree (NOT YET, above). */
-export type CutoffGiven = {
-  /** The rider's reach in the tell (l.168 "(2.4 L)"), in L. */
-  reachL?: number;
-  /** How far from his body's edge no disc is laid (l.168, l.170 "within 0.58 L"), in L. */
-  clearL?: number;
 };
 
 export function cutoffOwn(fight: BossFight): CutoffOwn {
@@ -140,7 +125,7 @@ function gapOf(state: State, ctx: Ctx, fight: BossFight, hart: Vec, rings: { x: 
 }
 
 /** Bramble Cutoff, for the Runner's role: `runner(frame, [brambleCutoff()])`. */
-export function brambleCutoff(given: CutoffGiven = {}): Signature<RunnerSeams> {
+export function brambleCutoff(): Signature<RunnerSeams> {
   return {
     land: 2,
     role: 'Runner',
@@ -178,13 +163,12 @@ export function brambleCutoff(given: CutoffGiven = {}): Signature<RunnerSeams> {
         const round = gapOf(state, ctx, fight, body.pos, rings);
         if (sideOf(first, body.pos, rider) !== inside) {
           // The first case (l.168): the gap within his reach in the tell.
-          const reach = given.reachL ?? null;
-          if (reach === null || !round.gap) return null;
-          if (dist(rider, round.gap) > reach) return null;
+          if (!round.gap) return null;
+          if (dist(rider, round.gap) > ctx.data.number('hart.bramble.reach_L')) return null;
           if (firstHit(solidsOf(state), rider.x, rider.y, round.gap.x, round.gap.y, knight)) return null;
         }
         // No disc under the knight, or within the card's clear of his body's edge (l.168, l.170).
-        const clear = given.clearL ?? 0;
+        const clear = ctx.data.number('hart.bramble.clear_L');
         if (rings.some((r) => dist(r, rider) < r.r + knight + clear)) return null;
         const life = ctx.data.number('hart.bramble.life_s');
         own.from = state.clock.tick + ctx.ticks(tellS);
