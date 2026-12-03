@@ -5,7 +5,7 @@
 // painter lays frames, the scene's own sink draws them. The page reads no clock. On `window.effectsDev`:
 //   load(base)     the door and the effects; the run's land entered;
 //   paint(on)      the effects' lines in or out of the register (out: the scene's stand-ins show);
-//   set(blood, brightnessPct)   the player's two settings, as the app would say them;
+//   set(blood, brightnessPct, quality?)   the player's settings, as the app would say them;
 //   startRun, rideTo, show, png, deaths   the run and its picture;
 //   strip(...)     one death, one hit or one guarded hit alone on a flat ground, over a painted body where
 //                  asked, drawn by the same painters through a sink of the page's own: one figure a moment.
@@ -124,7 +124,7 @@ const effectsDev = {
     unregister('spark', GUARD, ANY);
     for (const look of RING_LOOKS) unregister('ring', look, ANY);
   },
-  set(blood: boolean, brightnessPct: number): { blood: boolean; brightness: number } { setEffects(blood, brightnessPct); return effects(); },
+  set(blood: boolean, brightnessPct: number, quality?: string): { blood: boolean; brightness: number; dust?: number } { setEffects(blood, brightnessPct, quality); return effects(); },
   /**
    * `fieldAspect`: the width over the height of the window whose field the rules play in (where enemies enter
    * and leave); absent: this window's own. One run shown in several windows is played in one field, as the

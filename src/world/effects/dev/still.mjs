@@ -13,7 +13,7 @@
 //   node src/world/effects/dev/still.mjs --rings           the field's small lights (a gem, a pickup, a chest, a heal, a level,
 //                                                          a revive), a row a look, moment by moment, bright and half bright
 //   --find 600,7200      rides from the first tick to the second and says the ticks with the most deaths in the view
-//   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
+//   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50      --quality low
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
 //                        the rules refuse a file of another data set by name, and so does this
 //   --field own|wide     the window whose field the rules play in. Default own: each window plays its own run, as
@@ -43,6 +43,7 @@ const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const blood = a.blood !== 'off';
 const brightness = typeof a.brightness === 'string' ? Number(a.brightness) : 100;
+const quality = typeof a.quality === 'string' ? a.quality : 'high';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/effects';
 const PAGE = '/src/world/effects/dev/index.html';
 /** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
@@ -296,14 +297,14 @@ try {
   if (tick > 0) {
     for (const name of names) {
       const w = await open(name);
-      await w.page.evaluate(([b, p]) => window.effectsDev.set(b, p), [blood, brightness]);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
       const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
-        const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}.png`;
+        const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, counts: shot.counts, recent, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }

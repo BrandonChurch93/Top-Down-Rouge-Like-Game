@@ -109,6 +109,22 @@ describe('the spray at the end of a big body\'s death', () => {
     // a small body's puff is the body's own size, not the cap's
     expect(lay({ t: 0, size: unit })[0]!.sx).toBeCloseTo(BIG.puff * LOOK.dustGrow[0], 12);
   });
+  it('keeps every spurt at a lower word of the graphics quality and thins the puffs of dust only', () => {
+    const thin = (dust: number) => (): EffectSettings => ({ blood: true, brightness: 1, dust });
+    let puffs = 0, spurtsKept = 0, all = 0;
+    for (let id = 1; id <= 60; id++) {
+      const whole = lay({ t: 0.9, id }), less = lay({ t: 0.9, id }, thin(0.25));
+      expect(spurts(less), String(id)).toEqual(spurts(whole));
+      for (const l of less) expect(whole).toContainEqual(l);
+      puffs += less.length - spurts(less).length;
+      all += whole.length - spurts(whole).length;
+      spurtsKept += spurts(less).length;
+    }
+    expect(spurtsKept).toBeGreaterThan(0);
+    expect(puffs / all).toBeGreaterThan(0.1);
+    expect(puffs / all).toBeLessThan(0.4);
+    expect(lay({ t: 0.9 }, thin(1))).toEqual(lay({ t: 0.9 }));
+  });
   it('reads nothing but its item, and lays nothing without the pack or without a size', () => {
     const p = bigDeathSpray(every, on, unit, packedUpToL());
     const a = sink(), b = sink();

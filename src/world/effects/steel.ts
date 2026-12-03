@@ -23,6 +23,12 @@ export interface EffectSettings {
   readonly blood: boolean;
   /** `vfx_brightness_pct` as a share from 0 to 1: dims the glow of the player's effects (l.34). */
   readonly brightness: number;
+  /**
+   * `graphics_quality` as the share of the cosmetic dust and the loose embers that is kept (l.41: the word
+   * "scales cosmetic dust, ambient particles and ground decals"); absent keeps all. The spray, the grit, the
+   * splinters and the flash's heart are the blow's own read and are never thinned by it.
+   */
+  readonly dust?: number;
 }
 /**
  * Who says the two settings. The painter hands its sink over: the seam's sink carries the player's `blood`
@@ -124,6 +130,9 @@ export function shareOf(id: number, salt: number): number {
   return (h >>> 0) / 0x100000000;
 }
 
+/** Whether the thing of this id keeps a piece of which only `share` is kept: the same things every time. */
+const kept = (id: number, salt: number, share: number | undefined): boolean => share === undefined || share >= 1 || shareOf(id, salt) < share;
+
 const clamp01 = (v: number): number => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Fast at first, slow at the end: a thing thrown. */
 const thrown = (t: number): number => 1 - (1 - t) * (1 - t);
@@ -164,7 +173,8 @@ function put(
 export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const t = clamp01(item.t);
-    const bright = settings(sink).brightness;
+    const set = settings(sink);
+    const bright = set.brightness;
     const k = LOOK.hitScale;
     const y = item.y - unitL * LOOK.hitLift;
     const rot = shareOf(item.id, 1) * TURN;
@@ -173,6 +183,7 @@ export function hitSpark(book: FrameBook, settings: SettingsOf, unitL: number): 
     // the embers fly on the way the blow went (R15: `angle`, the scene's reading of the blow)
     const [ux, uy] = wayOf(item);
     const far = unitL * LOOK.hitThrow * thrown(t);
+    if (!kept(item.id, 7, set.dust)) return;
     put(sink, book, 'embers', item.x + ux * far, y + uy * far, k * mix(LOOK.ringGrow, thrown(t)), shareOf(item.id, 3) < 0.5, rot, fadeAfter(t, LOOK.fadeFrom) * thrown(t) * bright, true);
   };
 }
@@ -229,8 +240,10 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     // 1. the dust at the feet, under everything: thick at first, then wider and thinner
     const dy = item.y + r * LOOK.dustDrop;
     const thick = 1 - clamp01(t / LOOK.fadeFrom);
-    put(sink, book, 'dust-1', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, thick * LOOK.dustAlpha, false);
-    put(sink, book, 'dust-2', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, (1 - thick) * fade * LOOK.dustAlpha, false);
+    if (kept(item.id, 6, set.dust)) {
+      put(sink, book, 'dust-1', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, thick * LOOK.dustAlpha, false);
+      put(sink, book, 'dust-2', item.x, dy, k * mix(LOOK.dustGrow, fly), left, 0, (1 - thick) * fade * LOOK.dustAlpha, false);
+    }
 
     // 2. the splinters, thrown the blow's way and turning a little
     put(sink, book, 'shards', item.x + tx, item.y - r * LOOK.sprayLift * 0.5 + ty, k * mix(LOOK.shardGrow, fly), left,
@@ -270,7 +283,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
     put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
-    if (blood || long) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    if ((blood || long) && kept(item.id, 7, set.dust)) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
   };
 }
 
@@ -312,7 +325,8 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
     if (!(item.size > 0) || !(unitL > 0) || !(upToL > 0)) return;
     const t = clamp01(item.t);
     // a body of stone (its look among `dry`) throws grit, never blood
-    const blood = settings(sink).blood && !(dry?.has(item.look) ?? false);
+    const set = settings(sink);
+    const blood = set.blood && !(dry?.has(item.look) ?? false);
     const side = item.facing === -1 ? -1 : 1;
     const k = item.size / unitL;
     const n = Math.min(BIG.most, Math.max(BIG.fewest, Math.round(k * BIG.each)));
@@ -321,7 +335,7 @@ export function bigDeathSpray(book: FrameBook, settings: SettingsOf, unitL: numb
     // what the pack holds, thinning to nothing
     for (let i = 0; i < n; i++) {
       const start = (i / (n - 1)) * BIG.stagger;
-      if (t < start) continue;
+      if (t < start || !kept(item.id, 50 + i, set.dust)) continue;
       const own = (t - start) / (1 - start);
       const dx = (shareOf(item.id, 20 + i) * 2 - 1) * item.size * BIG.spread;
       put(sink, book, 'dust-2', item.x + side * dx, item.y + item.size * BIG.puffDrop, puff * mix(LOOK.dustGrow, thrown(own)), (i % 2 === 1) !== (side === -1), 0, fadeAfter(own, LOOK.fadeFrom) * LOOK.dustAlpha, false);

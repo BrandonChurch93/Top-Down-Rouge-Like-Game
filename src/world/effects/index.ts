@@ -9,7 +9,9 @@
 import * as world from '../index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
+import { KEEP } from '../floors/look';
 import { greatswordCut } from './greatsword';
 import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, CURSE_PART_SETTING, FIREBALL_PART_SETTING, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust } from './open';
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
@@ -37,7 +39,7 @@ export function packedUpToL(): number {
 
 /** The two settings at their start, as the plan gives them (src/data/settings.json). */
 export function settingsAtStart(): EffectSettings {
-  return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT };
+  return { blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / PER_CENT, dust: dustKept(settingWord('graphics_quality')) };
 }
 
 /** The radius the Greatsword's pieces were bent for: the setting assets-src/fx-greatsword/part.json names. */
@@ -133,21 +135,33 @@ const shareOfPct = (pct: number): number => { const share = pct / PER_CENT; retu
  * kit/REQUESTS.md R14 the sink does (`sink.blood`, `sink.brightnessPct`, src/contracts/world.ts l.179 to
  * l.184): what the sink says is read first, and this is what stands where the sink says nothing.
  */
-export function setEffects(blood: boolean, brightnessPct: number): void {
+export function setEffects(blood: boolean, brightnessPct: number, quality?: string): void {
   // The setting's own range (GAME-PLAN-settings.md l.34) is kept where the player sets it; here only a share.
-  current = { blood, brightness: shareOfPct(brightnessPct) };
+  // The word of `graphics_quality` is the sink's (`sink.quality`); said here it stands where the sink has none.
+  current = { blood, brightness: shareOfPct(brightnessPct), dust: quality !== undefined ? dustKept(quality) : current.dust };
 }
 /**
  * The settings a painter reads for the picture it lays into `sink`: the sink's own word of each (R14), each
  * for itself; where the sink has none, what `setEffects` said last; where nobody said anything, the plan's
  * start (src/data/settings.json).
  */
-export function effects(sink?: Pick<WorldSink, 'blood' | 'brightnessPct'>): EffectSettings {
-  if (!sink || (sink.blood === undefined && sink.brightnessPct === undefined)) return current;
+export function effects(sink?: Pick<WorldSink, 'blood' | 'brightnessPct' | 'quality'>): EffectSettings {
+  if (!sink || (sink.blood === undefined && sink.brightnessPct === undefined && sink.quality === undefined)) return current;
   return {
     blood: sink.blood ?? current.blood,
     brightness: sink.brightnessPct !== undefined ? shareOfPct(sink.brightnessPct) : current.brightness,
+    dust: sink.quality !== undefined ? dustKept(sink.quality) : current.dust,
   };
+}
+
+/**
+ * The share of the cosmetic dust and the loose embers a word of `graphics_quality` keeps
+ * (game-plan/GAME-PLAN-settings.md l.41; the plan names no share). PICK: the shares the floors' painter
+ * picked for the ground's decals (`KEEP`, src/world/floors/look.ts l.50), read from there and typed nowhere
+ * else, so that one word thins the ground and the dust alike; a word nobody knows keeps all.
+ */
+export function dustKept(quality: string): number {
+  return KEEP[quality] ?? 1;
 }
 
 /**

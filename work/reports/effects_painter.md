@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## FX 10: the word of the graphics quality thins the dust and the loose embers
+
+Written 6:08 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 9 (019999d1); no new picture, no take. Not mailed: it goes with FX 9 after the one whole test the lead allows.
+
+- WHAT: `graphics_quality` (game-plan/GAME-PLAN-settings.md l.41: it "scales cosmetic dust, ambient particles and ground decals"; the open item of FX DEATH). `EffectSettings.dust` of `steel.ts` is the share kept; `dustKept(word)` of `index.ts` reads the floors' `KEEP` (`src/world/floors/look.ts` l.50: all, half, a quarter; a PICK of the floors' painter, read and typed nowhere else); `effects(sink)` takes the word from `sink.quality` (contract l.177), else the setting's start; `setEffects(blood, brightnessPct, quality?)` for the dev page.
+- WHAT IS THINNED, by the body's own id (the same bodies every time, a lower word only takes away): the dust at a death's feet, the puffs under a giant's spurts, the loose embers of a hit and of a flash. NEVER thinned: the spray, the grit and its embers with blood off, the splinters, the flash's heart, a hit's heart, the guard's glint, the rings, the weapons.
+- MEASURED in the real level (own ride, seed 20261202, wide, tick 13160, 6 deaths and 15 hits in the last half second): pictures laid 585 at high, 570 at medium, 564 at low. The sheet: `assets-src/fx-steel/proof/Dusk Knight - Steel deaths in a crowd in the real level at graphics quality high medium and low at 100 and 400 percent - 4416x1574.jpg` (`assets-src/fx-steel/quality_proof.py`; `still.mjs --quality low`).
+- What a fresh eye would fault: the three pictures differ little: the grey dust under the pile is gone at medium and low and a few embers with it, the white-orange patch of the hits stands as it did. The weapons' own pieces (the cut, the thrust, the gust) are not thinned by the word; the plan names dust, particles and decals only.
+- TESTS: `steel.test.ts` +1, `big-spray.test.ts` +1. MEASURED here: `npx vitest run tests/world/effects` 6 files, 105 passed, 0 failed; `npx tsc --noEmit` clean; `tests/no-clock.test.ts tests/world/floors` 3 files, 22 passed. Whole test: NOT RUN (held by the lead's word of 5:22 AM MT).
+
 ## FX 9: fault 7, fourth try: the flash on a share of the regular deaths
 
 Written 6:00 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of FX 8 (4db9c5e7); no new picture, no take.

@@ -3,8 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingFlag, settingNumber } from '../../../src/data/index';
+import { settingWord } from '../../../src/data/settings';
+import { KEEP } from '../../../src/world/floors/look';
 import { ANY, lookFor } from '../../../src/world/index';
-import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
+import { DEATH_AND_HIT_LINES, GUARD, PACK, STONE, deathFacts, dustKept, effects, installEffects, packedUpToL, paintedForL, setEffects, settingsAtStart } from '../../../src/world/effects/index';
 import { RING_LOOKS } from '../../../src/world/effects/rings';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { LOOK, PART, guardSpark, hitSpark, shareOf, steelDeath } from '../../../src/world/effects/steel';
@@ -295,15 +297,55 @@ describe('the player\'s two settings on the sink (kit/REQUESTS.md R14)', () => {
   it('reads each from the sink for itself, and what was said last where the sink says nothing', () => {
     const start = settingsAtStart();
     expect(effects({})).toEqual(start);
-    expect(effects({ blood: !start.blood })).toEqual({ blood: !start.blood, brightness: start.brightness });
-    expect(effects({ brightnessPct: 50 })).toEqual({ blood: start.blood, brightness: 0.5 });
-    expect(effects({ blood: false, brightnessPct: 1000 })).toEqual({ blood: false, brightness: 1 });
+    expect(effects({ blood: !start.blood })).toEqual({ ...start, blood: !start.blood });
+    expect(effects({ brightnessPct: 50 })).toEqual({ ...start, brightness: 0.5 });
+    expect(effects({ blood: false, brightnessPct: 1000 })).toEqual({ ...start, blood: false, brightness: 1 });
     expect(effects({ brightnessPct: -5 }).brightness).toBe(0);
     setEffects(false, 25);
-    expect(effects({})).toEqual({ blood: false, brightness: 0.25 });
-    expect(effects({ blood: true })).toEqual({ blood: true, brightness: 0.25 });
+    expect(effects({})).toEqual({ ...start, blood: false, brightness: 0.25 });
+    expect(effects({ blood: true })).toEqual({ ...start, blood: true, brightness: 0.25 });
     setEffects(start.blood, start.brightness * 100);
     expect(effects()).toEqual(start);
+  });
+
+  it('the word of the graphics quality thins the dust and the loose embers only, the same bodies every time (GAME-PLAN-settings.md l.41)', () => {
+    // the shares are the floors' own for the ground's decals: one word thins both alike
+    for (const word of Object.keys(KEEP)) expect(dustKept(word), word).toBe(KEEP[word]);
+    expect(dustKept('a word nobody knows')).toBe(1);
+    expect(dustKept(settingWord('graphics_quality'))).toBe(1);
+    expect(effects({ quality: 'low' }).dust).toBe(KEEP.low);
+    expect(effects({ quality: 'low' }).blood).toBe(settingsAtStart().blood);
+    const ids = Array.from({ length: 400 }, (_, i) => i + 1);
+    const death = steelDeath(every, effects, paintedForL(), deathFacts());
+    const hit = hitSpark(every, effects, paintedForL());
+    const laid = (paint: typeof death, id: number, quality: string, t: number): string[] => {
+      const s = sink();
+      (s.sink as { quality?: string }).quality = quality;
+      paint(item({ id, t, look: 'regular' }), s.sink);
+      return names(s.laid);
+    };
+    const signal = (n: string[]): string[] => n.filter((x) => !x.startsWith('dust') && x !== 'spark-3' && x !== 'embers');
+    let before = ids.length + 1;
+    for (const word of ['high', 'medium', 'low']) {
+      const dusty = ids.filter((id) => laid(death, id, word, 0.5).some((x) => x.startsWith('dust')));
+      expect(dusty.length / ids.length, word).toBeGreaterThan(KEEP[word]! - 0.1);
+      expect(dusty.length / ids.length, word).toBeLessThanOrEqual(1);
+      expect(dusty.length, word).toBeLessThanOrEqual(before);
+      before = dusty.length;
+      expect(ids.filter((id) => laid(death, id, word, 0.5).some((x) => x.startsWith('dust')))).toEqual(dusty);
+      for (const id of ids.slice(0, 40)) {
+        // what a blow is read by stands at every word: the spray, the splinters, the flash's heart, the hit's heart
+        for (const t of [0.05, 0.5]) expect(signal(laid(death, id, word, t)), `${word} ${id} ${t}`).toEqual(signal(laid(death, id, 'high', t)));
+        expect(signal(laid(hit, id, word, 0.3)), `${word} ${id}`).toEqual(signal(laid(hit, id, 'high', 0.3)));
+        // a lower word only takes away: nothing is laid at low that is not laid at high
+        expect(laid(death, id, word, 0.5).length).toBeLessThanOrEqual(laid(death, id, 'high', 0.5).length);
+      }
+    }
+    expect(ids.every((id) => laid(death, id, 'high', 0.5).some((x) => x.startsWith('dust')))).toBe(true);
+    const embers = (word: string): number => ids.filter((id) => laid(hit, id, word, 0.5).includes('embers')).length;
+    expect(embers('high')).toBe(ids.length);
+    expect(embers('low')).toBeLessThan(embers('medium'));
+    expect(embers('medium')).toBeLessThan(embers('high'));
   });
 
   it('a painter lays what its own sink says: one picture with blood, the next without', () => {
@@ -343,9 +385,9 @@ describe('the share of an id', () => {
 
 describe('installEffects', () => {
   it('reads the two settings at the plan\'s start, and takes the player\'s', () => {
-    expect(settingsAtStart()).toEqual({ blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / 100 });
+    expect(settingsAtStart()).toEqual({ blood: settingFlag('blood_effects'), brightness: settingNumber('vfx_brightness_pct') / 100, dust: dustKept(settingWord('graphics_quality')) });
     setEffects(false, 50);
-    expect(effects()).toEqual({ blood: false, brightness: 0.5 });
+    expect(effects()).toEqual({ blood: false, brightness: 0.5, dust: settingsAtStart().dust });
     setEffects(true, 1000);
     expect(effects().brightness).toBe(1);
     const s = settingsAtStart();
