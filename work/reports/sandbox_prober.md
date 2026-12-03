@@ -2,6 +2,48 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 3:30 PM MT: stand-ins a person sees after a ride, MEASURED (the lead's ruling of 3:07 PM MT, O732)
+
+THE SCRATCH (a worktree in /tmp, never pushed): trial t33d 50d5c2e4 + agent/screens 87234d42 + the sheets' WORLD 11
+rev 2 f53d2864 + PACKS fa1570cc, the ledger made anew by its script: 174 pictures; base 118 files 101.3 MB,
+menus 54 files 27.1 MB, LA1 2 files 71.2 MB; peak 172.6 MB of the danger line; `--check` PASS. These are the
+contract agent's numbers, line for line. `npm run build` exit 0.
+THE PROBE (a scratch script, not committed): the built page as a person opens it (the address alone, played by
+the clock, no capture mode), headless Chromium, software WebGL 2, a window of 1280 by 720, the browser's cache
+off from the page's first request. A ride is begun from the Title; after 3 s of it the network is slowed (Chrome's
+own emulation, the speed below); then the presses a person makes: Pause, Leave, End the run, End the run again
+(the Defeat screen stands, the ride still in hand), Main menu. At every frame the page paints, the probe reads
+the screen's name, whether a ride is in hand, the count of textures of the menus' own sizes (the page's own
+count, as in the picture check) and a picture of the canvas; the menus' picture files asked from the server are
+timed from outside.
+WHAT IS PAINTED (seen in the stills): the Defeat screen is whole (it asks no picture of the menus). The Main
+menu's first frame comes about 150 ms after the press and holds NONE of the menus' pictures: the Level select,
+Upgrades, Stable and Codex icons are plain rings, the three small buttons (Store, Stable, Codex) are flat dark
+plates, the gold panel and the tag are their stand-ins. The pictures then come in one after another as their
+files arrive. Stills: /tmp/standin-stills (not committed).
+HOW LONG, from the Main menu's first painted frame until it holds what it holds when settled (5 textures of the
+menus' own sizes for its 8 parts of the menus), cache off, 18 to 19 frames a second on that screen:
+  network                               stand-ins painted for    frames    all 54 files in after
+  not slowed (the machine's own server)  1.0 s                    13        0.9 s
+  10 Mbit/s down, 40 ms latency          5.8 s                    104       5.7 s
+  1.6 Mbit/s down, 150 ms latency        34.6 s                   659       35.6 s
+The kit asks all 54 files of the menus again at once (7,060,924 bytes), not the next screen's first, so the
+time is the whole hold's download. With the cache on, the machine's own server (no caching headers) is asked
+again all the same (1.0 s not slowed; not settled in 30 s at 1.6 Mbit/s). UNKNOWN: the real host's headers
+(vercel.json names none; a static host that answers "ask again each time" costs 54 round trips at each ride's
+end), a real device, a hardware GPU.
+WHICH SCREENS: MEASURED the Main menu after Defeat. By the register (READ, public/assets/ui/kit/register.json of
+f53d2864): every menu screen that asks a picture of the menus shows its stand-ins if it is opened while the
+loading goes on (main_menu 8 parts, stable 13, codex_achievements 16, land_view 8, loadout 7, outfitter 7,
+store 4, world_map 4, and others). Defeat, Victory, Mount won, Pause, Settings, Level up, the chest, the Title
+ask only pictures held in the run: no stand-in there.
+A SECOND FAULT OF THE SAME KIND, READ, not measured: the part `badge` has the hold "menus" and is asked by
+`evolve_fuse_choice` and `fusion`, which src/app/game.ts l.79 names among the screens of the hand inside a ride
+(HAND). While the word is "run" that part is its stand-in for as long as those screens stand. The register's
+word is the kit's painter's.
+THE CURE, not built (src/app/game.ts and src/ui/paint.ts are the screens agents'): see the mail to the lead of
+this hour; my check for it is owed once the page has a word for "the loading look stands".
+
 ## Dec 3, 2026, 3:20 PM MT: the check's waits made conditions under a far limit (the lead's ask of 2:48 PM MT)
 
 WHAT 051f1f71 WAITED: for "loaded again", at most 40 showings (a count), a rest of 250 ms between two. A showing
