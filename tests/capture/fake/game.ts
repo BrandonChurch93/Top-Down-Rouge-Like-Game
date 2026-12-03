@@ -29,6 +29,8 @@ export interface FakeOptions {
 /** What the fake adds to Game: a press by a control's id, for the tests. */
 export interface FakeGame extends Game {
   press(controlId: string): void;
+  /** The control in focus, read and not moved: null until a key or a button was used. */
+  focus(): string | null;
   /** What was called, for the tests: draws, window changes. */
   readonly seen: { draws: { interface: boolean; alpha: number }[]; windows: GameWindowAsk[]; destroyed: boolean };
 }
@@ -55,6 +57,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let nextSeed: number | null = null;
   let focus: string | null = null;
   let focusOn = '';
+  /** A key or a button was used: from then on a picture asks for the focus, as the app's does (src/app/game.ts, paint). */
+  let byFocus = false;
   let queued: InputEvent[] = [];
   let waiting: InputBody[] = [];
   let steer = { x: 0, y: 0 };
@@ -167,6 +171,13 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     }
     return focus;
   }
+  /** What `focused` would answer now, with nothing stored: a reading moves no focus. */
+  function focusRead(): string | null {
+    if (!byFocus) return null;
+    const now = screenNow();
+    const live = focusable();
+    return `${now.id}/${now.moment}` !== focusOn || !live.some((c) => c.id === focus) ? live[0]?.id ?? null : focus;
+  }
   function pressFocused(): void {
     const id = focused();
     if (id !== null) press(id);
@@ -190,6 +201,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
 
   function onKeyDown(e: KeyboardEvent): void {
     if (e.repeat) return;
+    byFocus = true;
     const now = screenNow().id;
     if (now === 'hud') {
       if (e.code === 'Escape' || e.code === 'KeyP') return press('pause');
@@ -255,6 +267,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     const pad = dom?.gamepads().find((p) => p !== null && p.connected) ?? null;
     if (!pad) return;
     const down = pad.buttons.map((b) => b.pressed);
+    if (down.includes(true) || (pad.axes[0] ?? 0) !== 0 || (pad.axes[1] ?? 0) !== 0) byFocus = true;
     const fresh = (i: number): boolean => down[i] === true && padWas[i] !== true;
     const now = screenNow().id;
     if (fresh(PAD.menu) && now === 'hud') press('pause');
@@ -329,6 +342,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       screen = { id, moment: moment ?? (id === 'title' ? 'first_ride' : null) };
       },
     controls,
+    focus: focusRead,
     layout(): LayoutNow {
       const family = !spec.touch ? 'computer' : spec.width > spec.height ? 'ipad' : 'phoneUpright';
       return { family, scale: textPct / 100, capRow: capRow(), widthPx: spec.width, heightPx: spec.height };
@@ -363,6 +377,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     draw(asked = {}) {
       const withInterface = asked.interface ?? true;
       seen.draws.push({ interface: withInterface, alpha: asked.alpha ?? 1 });
+      if (byFocus) focused();
       paint(withInterface);
       return Promise.resolve();
     },

@@ -217,6 +217,19 @@ describe('the window, the text size and the screens', () => {
     expect(calls.layout().scale).toBe(pct / 100);
   });
 
+  it('gives the focus only where the Game gives it, and reads it without moving it', () => {
+    const game = fake();
+    const { focus: _own, ...bare } = game;
+    expect('focus' in gameCalls(bare)).toBe(false);
+    const calls = gameCalls(game);
+    // The fake's focus with no key and no button used yet: none. The call hands on what the Game says.
+    expect(calls.focus?.()).toBe(null);
+    const first = game.controls()[0]!.id;
+    const before = game.screen();
+    expect(gameCalls(Object.assign(bare, { focus: () => first })).focus?.()).toBe(first);
+    expect(game.screen()).toEqual(before);
+  });
+
   it('opens a screen by id and moment, and plays both routes to a run by the controls', () => {
     const calls = gameCalls(fake());
     expect(calls.openScreen('title', 'returning_main')).toEqual({ id: 'title', moment: 'returning_main' });
