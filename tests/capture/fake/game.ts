@@ -53,7 +53,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let screen: ScreenNow = { id: 'title', moment: 'first_ride' };
   let sim: Sim | null = null;
   let nextSeed: number | null = null;
-  let focus = 0;
+  let focus: string | null = null;
   let focusOn = '';
   let queued: InputEvent[] = [];
   let waiting: InputBody[] = [];
@@ -130,7 +130,6 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     queued = [];
     waiting = [];
     sent = { x: 0, y: 0 };
-    focus = 0;
   }
 
   function press(id: string): void {
@@ -150,34 +149,33 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     else if (LEADS[id]) {
       if (RESULTS.includes(screen.id)) sim = null;
       screen = { id: LEADS[id]!, moment: null };
-      focus = 0;
-    }
+      }
   }
 
-  /** The controls a key or a controller can stand on: every one but the Pause button. */
+  /** The controls a key or a controller can stand on: every one that takes a press, but the Pause button. */
   function focusable(): ControlBox[] {
-    return controls().filter((c) => c.id !== 'pause');
+    return controls().filter((c) => c.enabled && c.id !== 'pause');
   }
-  /** The focus starts at the first control of a screen each time another screen, or another hand, shows. */
-  function focusKey(): string {
-    const open = overlay();
-    return `${screenNow().id}/${open !== null && open.kind === 'hand' ? open.handNo : ''}`;
-  }
-  function freshFocus(): void {
-    if (focusOn === focusKey()) return;
-    focusOn = focusKey();
-    focus = 0;
+  /** The focus, as the app keeps it: the first control on a new screen; kept while the screen stands; a move goes round. */
+  function focused(): string | null {
+    const now = screenNow();
+    const key = `${now.id}/${now.moment}`;
+    const live = focusable();
+    if (key !== focusOn || !live.some((c) => c.id === focus)) {
+      focusOn = key;
+      focus = live[0]?.id ?? null;
+    }
+    return focus;
   }
   function pressFocused(): void {
-    freshFocus();
-    const list = focusable();
-    const control = list[Math.min(focus, list.length - 1)];
-    if (control) press(control.id);
+    const id = focused();
+    if (id !== null) press(id);
   }
   function moveFocus(by: number): void {
-    freshFocus();
-    const count = focusable().length;
-    if (count > 0) focus = Math.min(count - 1, Math.max(0, Math.min(focus, count - 1) + by));
+    const live = focusable();
+    const id = focused();
+    if (id === null) return;
+    focus = live[(live.findIndex((c) => c.id === id) + by + live.length) % live.length]!.id;
   }
 
   // ----------------------------------------------------------------------------------------------------
@@ -329,8 +327,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       if (id !== 'title' && !MENU[id]) throw new Error(`The fake has no screen "${id}" to open.`);
       sim = null;
       screen = { id, moment: moment ?? (id === 'title' ? 'first_ride' : null) };
-      focus = 0;
-    },
+      },
     controls,
     layout(): LayoutNow {
       const family = !spec.touch ? 'computer' : spec.width > spec.height ? 'ipad' : 'phoneUpright';

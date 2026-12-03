@@ -5,6 +5,8 @@
 //   --fake                the fake page of tests/capture/fake/ in the place of the built site (until the app is merged)
 //   --windows a,b         some of: wide, ipad, phoneUpright         --inputs a,b    some of: keyboard, touch, controller
 //   --rider <file>        the rider's replay to play (default: the first of out/work/bots/**.json, then replays/*.json)
+//   --hand-rider          a hand-made rider in the place of a rider's replay: the game's rules, steered a new way each
+//                         second, one Pause (for a registry on which the riders of bots/ do not steer yet)
 //   --first-launch all    the first-launch route with every input (default: with one input in each window)
 //   --measure             only measure advance(): a minute of ticks with no picture, and with a picture every N ticks
 //   --json <file>         another place for the record (default out/work/playproof/playproof.json)
@@ -215,16 +217,28 @@ function needControl(controls, id, what) {
 /** The device under test. Each gives press(control, controls), steer(x, y), rest() and a count of its events. */
 function driver(input, { page, cdp }, grid, zonePct) {
   const sent = { events: 0 };
-  const focusSteps = (control, controls) => controls.filter((c) => !SEAM.noFocus.includes(c.id)).findIndex((c) => c.id === control.id);
+  // The focus of the keys and the controller, as the app keeps it (src/app/inputs/intents.ts, Focus): on a
+  // new screen the first control that takes a press; kept while the screen stands; a move goes round.
+  const focus = { key: '', id: null };
+  const focusSteps = (control, controls, screen) => {
+    const live = controls.filter((c) => c.enabled && !SEAM.noFocus.includes(c.id));
+    const key = `${screen.id}/${screen.moment}`;
+    if (key !== focus.key || !live.some((c) => c.id === focus.id)) { focus.key = key; focus.id = live[0]?.id ?? null; }
+    const from = live.findIndex((c) => c.id === focus.id);
+    const to = live.findIndex((c) => c.id === control.id);
+    if (to < 0) return -1;
+    focus.id = control.id;
+    return (to - from + live.length) % live.length;
+  };
 
   if (input === 'keyboard') {
     let held = [];
     const tap = async (code) => { await page.keyboard.press(code); sent.events += 2; };
     return {
       sent,
-      async press(control, controls) {
+      async press(control, controls, screen) {
         if (SEAM.controls.isCard(control.id)) return tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id)));
-        const steps = focusSteps(control, controls);
+        const steps = focusSteps(control, controls, screen);
         if (steps < 0) throw new Error(`The keyboard has no way to the control ${control.id}.`);
         for (let i = 0; i < steps; i++) await tap(SEAM.keys.next);
         return tap(SEAM.keys.confirm);
@@ -286,8 +300,8 @@ function driver(input, { page, cdp }, grid, zonePct) {
   return {
     sent,
     connect: () => page.evaluate(() => window.__proofPad.connect()),
-    async press(control, controls) {
-      const steps = focusSteps(control, controls);
+    async press(control, controls, screen) {
+      const steps = focusSteps(control, controls, screen);
       if (steps < 0) throw new Error(`The controller has no way to the control ${control.id}.`);
       for (let i = 0; i < steps; i++) await button(SEAM.pad.next);
       return button(SEAM.pad.confirm);
@@ -326,11 +340,20 @@ async function playRoute(opened, device, tape, routeName, dir) {
   const route = SEAM.routes[routeName];
   const stills = [];
   const met = [];
+  const laid = new Set();
   const meet = async (screen, clock) => {
     const key = screen.id;
+    laid.add(`${screen.id}/${screen.moment}`);
     if (met.includes(key)) return;
     met.push(key);
     await still(page, dir, `${routeName}-${key}${clock ? `-step${clock.step}` : ''}`, stills);
+  };
+  // The app loads a screen's layout the first time the screen shows, and a picture waits for it: the
+  // controls of a screen not yet drawn on this page are asked for after one picture.
+  const controlsNow = async (screen) => {
+    const key = `${screen.id}/${screen.moment}`;
+    if (!laid.has(key)) { await call(page, 'renderGame'); laid.add(key); }
+    return call(page, 'controls');
   };
 
   // The seed of the rider's run, for the run this route starts from a screen.
@@ -342,18 +365,17 @@ async function playRoute(opened, device, tape, routeName, dir) {
     await meet(screen, null);
     const id = SEAM.lead(screen);
     if (id === null || guard > 12) throw new Error(`The route ${routeName} stands on the screen ${screen.id}${screen.moment ? `/${screen.moment}` : ''} and the proof knows no control that leads on.`);
-    const controls = await call(page, 'controls');
-    const control = controls.find((c) => c.id === id);
-    if (!control) throw new Error(`The screen ${screen.id} gives no control "${id}" (it gives: ${controls.map((c) => c.id).join(', ') || 'none'}).`);
-    await device.press(control, controls);
-    await call(page, 'advance', SEAM.pad.pollSteps);
+    const controls = await controlsNow(screen);
+    await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen);
+    // A press that the page takes only when asked for a step: one step, when nothing moved by itself.
+    const now = await call(page, 'screen');
+    if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null) await call(page, 'advance', 1);
     screen = await call(page, 'screen');
   }
 
   // The run. `clock` is read from the page after every action: the page counts the steps, not the proof.
   let clock = await call(page, 'clock');
   screen = await call(page, 'screen');
-  const startStep = clock.step;
   const bound = tape.steps * 2 + 1;
   let next = 0;
   let picked = 0;
@@ -375,19 +397,18 @@ async function playRoute(opened, device, tape, routeName, dir) {
     }
   };
   const pressHere = async (id) => {
-    const controls = await call(page, 'controls');
-    const control = controls.find((c) => c.id === id);
-    if (!control) throw new Error(`The screen ${screen.id} gives no control "${id}" (it gives: ${controls.map((c) => c.id).join(', ') || 'none'}).`);
+    const controls = await controlsNow(screen);
+    const control = needControl(controls, id, `the screen ${screen.id}`);
     if (!control.enabled) return false;
-    await device.press(control, controls);
+    await device.press(control, controls, screen);
     return true;
   };
 
   while (!SEAM.screens.results.includes(screen.id)) {
     if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
-    if (clock.step - startStep > bound) throw new Error(`No end after ${clock.step} steps, twice the rider's ${tape.steps}.`);
+    if (clock.step > bound) throw new Error(`No end after ${clock.step} steps, twice the rider's ${tape.steps}.`);
     await meet(screen, clock);
-    const step = clock.step - startStep;
+    const step = clock.step;
     if (screen.id === SEAM.screens.hand) {
       // The rider's pick for this hand, at the rider's tick when the page stands before it; the first card
       // as soon as it can be pressed when the rider's run had no such hand.
@@ -396,7 +417,7 @@ async function playRoute(opened, device, tape, routeName, dir) {
       if (pick !== null && pick.tick > step) await advanceUntil(pick.tick - step);
       for (let tries = 0; screen.id === SEAM.screens.hand && clock.handNo === handNo; tries++) {
         if (tries > bound) throw new Error(`The hand ${handNo} takes no pick.`);
-        const cards = (await call(page, 'controls')).filter((c) => SEAM.controls.isCard(c.id)).length;
+        const cards = (await controlsNow(screen)).filter((c) => SEAM.controls.isCard(c.id)).length;
         await pressHere(SEAM.controls.card(Math.min(pick?.position ?? 0, Math.max(0, cards - 1))));
         await advanceUntil(1);
       }
@@ -421,7 +442,7 @@ async function playRoute(opened, device, tape, routeName, dir) {
       // Paused by the tape: Resume at the tape's tick, or now when the tape has none left.
       const resume = tape.timed.slice(next).find((e) => e.type === 'resume') ?? null;
       if (pause !== 'resume' && resume !== null && resume.tick > step) { await advanceUntil(resume.tick - step); continue; }
-      await device.resume(await call(page, 'controls'));
+      await device.resume(await controlsNow(screen));
       await advanceUntil(1);
       steered = false;
       continue;
@@ -432,7 +453,7 @@ async function playRoute(opened, device, tape, routeName, dir) {
       steered = true;
     }
     if (pause === 'pause') {
-      await device.pause(await call(page, 'controls'));
+      await device.pause(await controlsNow(screen));
       await advanceUntil(1);
       continue;
     }
@@ -482,15 +503,25 @@ async function buildFake(rider) {
   return outDir;
 }
 
-/** A hand-made rider for the fake: the fake's modules, steered a new way each second, the middle card of each hand. */
-function fakeRider(rules, modules) {
+/**
+ * A hand-made rider: the rules of a registry (the fake's, or the game's), steered a new way each second, a
+ * card of each hand, Collect on a chest, Fall at a revive prompt, one Pause. It is no rider of bots/: it
+ * gives the devices something to do where those riders do not steer yet. Its numbers are the proof's own.
+ */
+function handRider(rules, modules) {
   const { sim, data } = rules;
   const start = sim.firstRideStart();
-  const run = sim.createSim(start, 7, 'computer', modules(), { data });
+  const run = sim.createSim(start, 7, 'computer', modules ? modules() : sim.buildModules(), { data });
   const hz = data.stepHz;
+  const fights = data.level(start.level).fights;
+  // A bound, so a fault of the rules ends the command: twice the level's last fight and a minute, in steps.
+  const bound = (fights[fights.length - 1].atS * 2 + 60) * hz;
   for (let n = 0; run.state.run.end === null; n++) {
+    if (n > bound) throw new Error(`The hand-made rider came to no end in ${bound} steps.`);
     const inputs = [];
     const open = run.state.run.overlay;
+    if (open !== null && open.kind === 'chest' && n % hz === 0) inputs.push({ type: 'prompt', prompt: 'chestCollect' });
+    if (open !== null && open.kind === 'revive' && n % hz === 0) inputs.push({ type: 'prompt', prompt: 'revive', rise: false });
     if (n % hz === 0) {
       const turn = (n / hz) * 0.7;
       const tilt = n % (7 * hz) === 0 ? 0 : 1;
@@ -530,15 +561,28 @@ function findRider(rules, named) {
 
 // ----------------------------------------------------------------------------------------------------------
 
+/** Closes a page and notes what it did wrong: an outside address asked for, a fault of the page. */
+async function closePage(opened, result) {
+  if (opened.outside.length) { result.pass = false; result.faults.push(`the page asked for ${opened.outside.length} outside address(es): ${opened.outside.slice(0, 3).join(', ')}`); }
+  if (opened.faults.length) { result.pass = false; result.faults.push(...opened.faults.slice(0, 5)); }
+  await opened.close();
+}
+
 /** MEASURE: how long advance() takes for a minute of ticks with no picture, and with a picture every N ticks. */
 async function measure(browser, baseUrl, window, tape, hz, everies) {
   const opened = await openPage(browser, baseUrl, window, 'keyboard');
   try {
     const device = driver('keyboard', opened, 1, 0);
     const run = async (every) => {
-      await call(opened.page, 'openScreen', SEAM.routes.first.screen, SEAM.routes.first.moment);
+      // A fresh run each time: the first-launch route's one press, by the keyboard.
+      await opened.page.reload({ waitUntil: 'load' });
+      await opened.page.evaluate(() => window.showcase.ready);
+      const screen = await call(opened.page, 'openScreen', SEAM.routes.first.screen, SEAM.routes.first.moment);
+      await call(opened.page, 'renderGame');
       const controls = await call(opened.page, 'controls');
-      await device.press(controls.find((c) => c.id === SEAM.lead({ id: SEAM.routes.first.screen, moment: SEAM.routes.first.moment })), controls);
+      await device.press(needControl(controls, SEAM.lead(screen), 'Ride'), controls, screen);
+      if ((await call(opened.page, 'clock')) === null) await call(opened.page, 'advance', 1);
+      if ((await call(opened.page, 'clock')) === null) throw new Error('The measure could not start a run from the Title of a first launch.');
       return opened.page.evaluate(async ([steps, n]) => {
         const t = performance.now();
         let pictures = 0;
@@ -568,7 +612,10 @@ export async function main(a = args()) {
   const lines = [];
   try {
     const modules = fake ? (await rules.load('tests/capture/fake/modules.ts')).buildModules : null;
-    const rider = fake && typeof a.rider !== 'string' ? { path: 'a hand-made rider of the fake (tools/playproof.mjs, fakeRider)', replay: fakeRider(rules, modules) } : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
+    const byHand = (fake && typeof a.rider !== 'string') || Boolean(a['hand-rider']);
+    const rider = byHand
+      ? { path: `a HAND-MADE rider (tools/playproof.mjs, handRider) on ${fake ? 'the fake\'s modules' : 'the game\'s registry'}, no rider of bots/`, replay: handRider(rules, modules) }
+      : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
     const tape = tapeOf(rider.replay);
     const hz = rules.data.stepHz;
     let site;
@@ -587,7 +634,7 @@ export async function main(a = args()) {
         const rows = await measure(browser, server.url, window, tape, hz, everies);
         measured.push({ window: window.name, rows });
         for (const r of rows) {
-          console.log(`playproof: MEASURED ${window.name} ${window.width}x${window.height}: a minute of ticks (${60 * hz} steps) ${r.every === 0 ? 'with no picture' : `with a picture every ${r.every} ticks (${r.pictures} pictures)`}: ${Math.round(r.ms)} ms${r.every === 0 ? '' : `, ${(Math.round((r.ms / r.pictures) * 10) / 10)} ms a picture and its ticks`}`);
+          console.log(`playproof: MEASURED ${window.name} ${window.width}x${window.height}: a minute of ticks (${60 * hz} steps, the run at step ${r.step} after) ${r.every === 0 ? 'with no picture' : `with a picture every ${r.every} ticks (${r.pictures} pictures)`}: ${Math.round(r.ms)} ms${r.every === 0 ? '' : `, ${(Math.round((r.ms / r.pictures) * 10) / 10)} ms a picture and its ticks`}`);
         }
       }
       writeJson(`${OUT}/measure.json`, record({ made: mt(), fake, browser: launched.version, drawing: launched.drawing, measured }));
@@ -605,10 +652,12 @@ export async function main(a = args()) {
         const result = { window: window.name, input, pass: true, routes: [], faults: [] };
         let opened = null;
         try {
-          opened = await openPage(browser, server.url, window, input);
-          const device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
-          if (device.connect) await device.connect();
           for (const routeName of routes) {
+            // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
+            if (opened) await closePage(opened, result);
+            opened = await openPage(browser, server.url, window, input);
+            const device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+            if (device.connect) await device.connect();
             const played = await playRoute(opened, device, tape, routeName, dir);
             const again = headless(rules, played, modules);
             const inputsOf = againstRider(played, rider.replay);
@@ -617,13 +666,11 @@ export async function main(a = args()) {
             result.routes.push({ ...kept, headless: again, compared: inputsOf });
             if (!again.equal || played.end === null) result.pass = false;
           }
-          if (opened.outside.length) { result.pass = false; result.faults.push(`the page asked for ${opened.outside.length} outside address(es): ${opened.outside.slice(0, 3).join(', ')}`); }
-          if (opened.faults.length) { result.pass = false; result.faults.push(...opened.faults.slice(0, 5)); }
         } catch (e) {
           result.pass = false;
           result.faults.push(String(e.message ?? e).split('\n')[0]);
         } finally {
-          if (opened) await opened.close();
+          if (opened) await closePage(opened, result);
         }
         if (!result.pass) failed++;
         results.push(result);
@@ -633,7 +680,7 @@ export async function main(a = args()) {
         console.log(line);
       }
     }
-    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
+    writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
     console.log(`playproof: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
     return failed ? 1 : 0;
   } finally {
