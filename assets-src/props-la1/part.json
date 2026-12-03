@@ -79,6 +79,69 @@
         219.75
       ],
       "from": "original/loot_sheet_t1.png"
+    },
+    {
+      "name": "chest_elite",
+      "file": "chest_elite.png",
+      "anchor": [
+        128.0,
+        171.8
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "chest_boss",
+      "file": "chest_boss.png",
+      "anchor": [
+        151.5,
+        196.6
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "chest_war",
+      "file": "chest_war.png",
+      "anchor": [
+        206.5,
+        171.26
+      ],
+      "from": "original/chest_sheet_t1.png"
+    },
+    {
+      "name": "pickup_food",
+      "file": "pickup_food.png",
+      "anchor": [
+        127.5,
+        158.75
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_horn",
+      "file": "pickup_horn.png",
+      "anchor": [
+        137.0,
+        153.2
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_keg",
+      "file": "pickup_keg.png",
+      "anchor": [
+        87.0,
+        230.8
+      ],
+      "from": "original/pickup_sheet_t1.png"
+    },
+    {
+      "name": "pickup_phial",
+      "file": "pickup_phial.png",
+      "anchor": [
+        86.0,
+        216.44
+      ],
+      "from": "original/pickup_sheet_t1.png"
     }
   ],
   "looks": [
@@ -161,9 +224,83 @@
           "purse"
         ]
       }
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "elite",
+      "sets": {
+        "still": [
+          "chest_elite"
+        ]
+      }
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "boss",
+      "sets": {
+        "still": [
+          "chest_boss"
+        ]
+      }
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "war",
+      "sets": {
+        "still": [
+          "chest_war"
+        ]
+      }
+    },
+    {
+      "kind": "pickup",
+      "look": "food",
+      "form": "*",
+      "sets": {
+        "still": [
+          "pickup_food"
+        ]
+      }
+    },
+    {
+      "kind": "pickup",
+      "look": "horn",
+      "form": "*",
+      "sets": {
+        "still": [
+          "pickup_horn"
+        ]
+      }
+    },
+    {
+      "kind": "pickup",
+      "look": "keg",
+      "form": "*",
+      "sets": {
+        "still": [
+          "pickup_keg"
+        ]
+      }
+    },
+    {
+      "kind": "pickup",
+      "look": "phial",
+      "form": "*",
+      "sets": {
+        "still": [
+          "pickup_phial"
+        ]
+      }
     }
   ],
   "made_by": "assets-src/props-la1/make.py",
+  "danger_window": {
+    "from": "game-plan/GAME-PLAN-settings.md l.121",
+    "most_pct": 0.1
+  },
   "facts": {
     "crate": {
       "original": "original/prop_crate_t1.png",
@@ -293,6 +430,132 @@
         261
       ],
       "longest_side_L": 0.55,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "chest_elite": {
+      "original": "original/chest_sheet_t1.png",
+      "original_sha256": "80faf65267c19d90589b7dc0065b692692a1e835e72fbf06caed7ce4ee222dce",
+      "box_in_the_original": [
+        55,
+        234,
+        466,
+        581
+      ],
+      "scaled_by": 0.611546,
+      "px": [
+        256,
+        217
+      ],
+      "longest_side_L": 0.54,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "chest_boss": {
+      "original": "original/chest_sheet_t1.png",
+      "original_sha256": "80faf65267c19d90589b7dc0065b692692a1e835e72fbf06caed7ce4ee222dce",
+      "box_in_the_original": [
+        608,
+        158,
+        1126,
+        581
+      ],
+      "scaled_by": 0.575079,
+      "px": [
+        302,
+        248
+      ],
+      "longest_side_L": 0.64,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "chest_war": {
+      "original": "original/chest_sheet_t1.png",
+      "original_sha256": "80faf65267c19d90589b7dc0065b692692a1e835e72fbf06caed7ce4ee222dce",
+      "box_in_the_original": [
+        1254,
+        123,
+        2160,
+        603
+      ],
+      "scaled_by": 0.452097,
+      "px": [
+        413,
+        221
+      ],
+      "longest_side_L": 0.88,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "pickup_food": {
+      "original": "original/pickup_sheet_t1.png",
+      "original_sha256": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
+      "box_in_the_original": [
+        46,
+        178,
+        531,
+        581
+      ],
+      "scaled_by": 0.518238,
+      "px": [
+        255,
+        213
+      ],
+      "longest_side_L": 0.54,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "pickup_horn": {
+      "original": "original/pickup_sheet_t1.png",
+      "original_sha256": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
+      "box_in_the_original": [
+        616,
+        223,
+        1158,
+        602
+      ],
+      "scaled_by": 0.498088,
+      "px": [
+        274,
+        193
+      ],
+      "longest_side_L": 0.58,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "pickup_keg": {
+      "original": "original/pickup_sheet_t1.png",
+      "original_sha256": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
+      "box_in_the_original": [
+        1292,
+        78,
+        1651,
+        629
+      ],
+      "scaled_by": 0.473057,
+      "px": [
+        174,
+        264
+      ],
+      "longest_side_L": 0.56,
+      "danger_window_pct_before": 0.0,
+      "danger_window_pct_after": 0.0
+    },
+    "pickup_phial": {
+      "original": "original/pickup_sheet_t1.png",
+      "original_sha256": "0349b5b857f81185a928df5b681d522a8977f240732beed70a1f7e7ba8101c91",
+      "box_in_the_original": [
+        1796,
+        204,
+        2077,
+        598
+      ],
+      "scaled_by": 0.590678,
+      "px": [
+        171,
+        237
+      ],
+      "longest_side_L": 0.5,
       "danger_window_pct_before": 0.0,
       "danger_window_pct_after": 0.0
     }

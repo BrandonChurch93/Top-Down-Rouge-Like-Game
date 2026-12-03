@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """assets-src/props-la1/make.py: the things on the ground of land 1, made from the tool's own files in
-original/: the breakable props (the crate, the food barrel), the three experience gems and the three kinds
-of gold.
+original/: the breakable props (the crate, the food barrel), the three experience gems, the three kinds
+of gold, the three chests and the four pickups.
 
   python3 assets-src/props-la1/make.py            writes the frames, part.json and src/world/floors/things.json
   python3 assets-src/props-la1/make.py --check    writes nothing; exit 0 only when every file is as this
@@ -15,7 +15,7 @@ line of the plan:
     l.131, "a coded shadow"). The props' takes were painted with a shadow to the lower right: it is cut away.
   - every gem wears the plan's dark outer edge, `gem_edge_px` wide on the upright phone, `gem_edge_rgb`
     (src/data/settings.json by name; game-plan/BALANCE.md l.352).
-  - a pixel of a gem or of gold inside the danger window is moved out of it, lightness kept
+  - a pixel of a loose thing inside the danger window is moved out of it, lightness kept
     (game-plan/GAME-PLAN-settings.md l.121 and l.123, point (b): "The remedy is by code").
 No clock and no random number: the same originals give the same bytes. Python 3 with Pillow, numpy, scipy.
 """
@@ -55,24 +55,51 @@ PROPS = [
     ('food_barrel', 'prop_food_barrel_t1.png', 'food'),
 ]
 
-# The loose things: one sheet of the tool, two rows of three, cut by its alpha into its joined shapes.
-LOOT_SHEET = 'loot_sheet_t1.png'
-# A joined shape of the sheet is paint above this alpha of 255, eight sides (as the pack cuts a sheet).
+# The loose things: sheets of the tool, each cut by its alpha into its joined shapes.
+# A joined shape of a sheet is paint above this alpha of 255, eight sides (as the pack cuts a sheet).
 JOINED = 40
 # PICK (mine; no plan or kit line gives a gem's or a coin's size: GAME-PLAN-systems.md l.122 says "size by
 # tier", BALANCE.md l.351 the colours). By ruler on the approved SC1 (148 px a L by its knight): its blue
 # gems stand 0.24 L tall, its coins lie 0.30 L wide; the scene's stand-ins are 0.36, 0.50 and 0.68 L across
 # (src/scenes/level/standin-style.ts l.158). Between the two, so that a gem of the first tier is a little
 # under a regular body (kit: a regular body is about 32 px across at the wide window) and is still found.
-# The frame, its kind and look of the scene (kinds.ts: gemLook, COIN_LOOKS), its longest side in L (before
-# the gem's edge), the share of its own height its ground pivot lies above its lowest paint, whether it hovers.
+# The frame, its kind, look and form of the scene (kinds.ts: gemLook, COIN_LOOKS, PICKUP_LOOKS,
+# CHEST_SOURCES), its longest side in L (before the gem's edge), the share of its own height its ground pivot
+# lies above its lowest paint, whether it hovers.
 LOOT = [
-    ('gem_tier0', 'gem', 'tier0', 0.30, 0.0, True),
-    ('gem_tier1', 'gem', 'tier1', 0.38, 0.0, True),
-    ('gem_tier2', 'gem', 'tier2', 0.46, 0.0, True),
-    ('coin', 'coin', 'coin', 0.30, 0.3, False),
-    ('pouch', 'coin', 'pouch', 0.42, 0.15, False),
-    ('purse', 'coin', 'purse', 0.55, 0.15, False),
+    ('gem_tier0', 'gem', 'tier0', '*', 0.30, 0.0, True),
+    ('gem_tier1', 'gem', 'tier1', '*', 0.38, 0.0, True),
+    ('gem_tier2', 'gem', 'tier2', '*', 0.46, 0.0, True),
+    ('coin', 'coin', 'coin', '*', 0.30, 0.3, False),
+    ('pouch', 'coin', 'pouch', '*', 0.42, 0.15, False),
+    ('purse', 'coin', 'purse', '*', 0.55, 0.15, False),
+]
+# PICK (mine; no plan or kit line gives a chest's size). By ruler on the approved SC1 its chest is 77 px wide
+# and 67 tall, 0.52 by 0.45 L; the scene's stand-in is 1.20 L across (standin-style.ts l.163: 1.5 of the
+# collect radius, each way). The approved picture gives the look (kit/00-README.md l.46): the elite's
+# chest is SC1's chest at SC1's size; the boss's is a little larger and the war chest the largest, so that
+# the three are told apart by size and outline as well as by colour. The pivot: the middle of the chest's
+# foot on the ground, by ruler on the take.
+CHESTS = [
+    ('chest_elite', 'chest', '', 'elite', 0.54, 0.2, False),
+    ('chest_boss', 'chest', '', 'boss', 0.64, 0.2, False),
+    ('chest_war', 'chest', '', 'war', 0.88, 0.22, False),
+]
+# PICK (mine; no plan or kit line gives a pickup's size; SC1 shows none). The stand-in is 0.64 L across
+# (standin-style.ts l.162: 0.8 of the collect radius, each way); a regular body is about 0.40 L, SC1's chest
+# 0.52 L. A pickup is as large as the elite's chest, well over a regular body, so that it is found in a
+# crowd, and all four are of one size class (the longest side differs by the thing's shape).
+PICKUPS = [
+    ('pickup_food', 'pickup', 'food', '*', 0.54, 0.25, False),
+    ('pickup_horn', 'pickup', 'horn', '*', 0.58, 0.2, False),
+    ('pickup_keg', 'pickup', 'keg', '*', 0.56, 0.12, False),
+    ('pickup_phial', 'pickup', 'phial', '*', 0.50, 0.08, False),
+]
+# The sheets: the tool's file, how many rows of things it holds (read in reading order), its things.
+SHEETS = [
+    ('loot_sheet_t1.png', 2, LOOT),
+    ('chest_sheet_t1.png', 1, CHESTS),
+    ('pickup_sheet_t1.png', 1, PICKUPS),
 ]
 
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -193,38 +220,39 @@ def build():
                        'body_px_in_the_original': bx1 - bx0, 'scaled_by': round(factor, 6), 'px': [out.width, out.height]}
         things.append({'kind': 'prop', 'look': look, 'form': '*', 'frame': 'props-la1/' + name, 'wL': round(out.width / PX_PER_L, 4), 'hovers': False})
 
-    # the loose things of the sheet
-    path = os.path.join(HERE, 'original', LOOT_SHEET)
-    sheet = Image.open(path).convert('RGBA')
-    alpha = np.asarray(sheet)[..., 3]
-    lab, n = ndimage.label(alpha > JOINED, structure=np.ones((3, 3)))
-    shapes = [box(lab == i) for i in range(1, n + 1)]
-    assert len(shapes) == len(LOOT), f'the sheet holds {len(shapes)} joined shapes, {len(LOOT)} are named'
-    # reading order: the upper row first, each row from the left
-    shapes.sort(key=lambda b: ((b[1] + b[3]) / 2 > sheet.height / 2, (b[0] + b[2]) / 2))
+    # the loose things of the sheets
     d = danger()
     edge_px = SETTINGS['gem_edge_px']['value'] / phone_px_per_L() * PX_PER_L
     edge_rgb = [int(SETTINGS['gem_edge_rgb']['value'][i:i + 2], 16) for i in (1, 3, 5)]
-    for (name, kind, look, longest_l, foot, hovers), (x0, y0, x1, y1) in zip(LOOT, shapes):
-        pad = 4
-        c = sheet.crop((max(0, x0 - pad), max(0, y0 - pad), min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
-        factor = longest_l * PX_PER_L / max(x1 - x0, y1 - y0)
-        out = scaled(c, factor)
-        before = danger_pct(np.asarray(out), d)
-        out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')
-        after = danger_pct(np.asarray(out), d)
-        assert after <= d['most_pct'], f'{name}: {after:.3f}% of its pixels are still in the danger window'
-        if kind == 'gem': out = edged(out, edge_px, edge_rgb)
-        bx0, by0, bx1, by1 = box(np.asarray(out)[..., 3] > 127)
-        ax, ay = (bx0 + bx1) / 2, by1 - foot * (by1 - by0)
-        files[name + '.png'] = png_bytes(out)
-        frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + LOOT_SHEET})
-        looks.append({'kind': kind, 'look': look, 'form': '*', 'sets': {'still': [name]}})
-        facts[name] = {'original': 'original/' + LOOT_SHEET, 'original_sha256': sha(open(path, 'rb').read()),
-                       'box_in_the_original': [x0, y0, x1, y1], 'scaled_by': round(factor, 6), 'px': [out.width, out.height],
-                       'longest_side_L': longest_l, 'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
-        if kind == 'gem': facts[name]['edge_px_of_this_file'] = round(edge_px, 3)
-        things.append({'kind': kind, 'look': look, 'form': '*', 'frame': 'props-la1/' + name, 'wL': round((bx1 - bx0) / PX_PER_L, 4), 'hovers': hovers})
+    for sheet_file, rows, named in SHEETS:
+        path = os.path.join(HERE, 'original', sheet_file)
+        sheet = Image.open(path).convert('RGBA')
+        alpha = np.asarray(sheet)[..., 3]
+        lab, n = ndimage.label(alpha > JOINED, structure=np.ones((3, 3)))
+        shapes = [box(lab == i) for i in range(1, n + 1)]
+        assert len(shapes) == len(named), f'{sheet_file} holds {len(shapes)} joined shapes, {len(named)} are named'
+        # reading order: the upper row first, each row from the left
+        shapes.sort(key=lambda b: (int((b[1] + b[3]) / 2 * rows / sheet.height), (b[0] + b[2]) / 2))
+        for (name, kind, look, form, longest_l, foot, hovers), (x0, y0, x1, y1) in zip(named, shapes):
+            pad = 4
+            c = sheet.crop((max(0, x0 - pad), max(0, y0 - pad), min(sheet.width, x1 + pad), min(sheet.height, y1 + pad)))
+            factor = longest_l * PX_PER_L / max(x1 - x0, y1 - y0)
+            out = scaled(c, factor)
+            before = danger_pct(np.asarray(out), d)
+            out = Image.fromarray(out_of_danger(np.asarray(out), d), 'RGBA')
+            after = danger_pct(np.asarray(out), d)
+            assert after <= d['most_pct'], f'{name}: {after:.3f}% of its pixels are still in the danger window'
+            if kind == 'gem': out = edged(out, edge_px, edge_rgb)
+            bx0, by0, bx1, by1 = box(np.asarray(out)[..., 3] > 127)
+            ax, ay = (bx0 + bx1) / 2, by1 - foot * (by1 - by0)
+            files[name + '.png'] = png_bytes(out)
+            frames.append({'name': name, 'file': name + '.png', 'anchor': [round(ax, 2), round(ay, 2)], 'from': 'original/' + sheet_file})
+            looks.append({'kind': kind, 'look': look, 'form': form, 'sets': {'still': [name]}})
+            facts[name] = {'original': 'original/' + sheet_file, 'original_sha256': sha(open(path, 'rb').read()),
+                           'box_in_the_original': [x0, y0, x1, y1], 'scaled_by': round(factor, 6), 'px': [out.width, out.height],
+                           'longest_side_L': longest_l, 'danger_window_pct_before': round(before, 3), 'danger_window_pct_after': round(after, 3)}
+            if kind == 'gem': facts[name]['edge_px_of_this_file'] = round(edge_px, 3)
+            things.append({'kind': kind, 'look': look, 'form': form, 'frame': 'props-la1/' + name, 'wL': round((bx1 - bx0) / PX_PER_L, 4), 'hovers': hovers})
 
     part = {
         'part': 'props-la1',
@@ -234,6 +262,8 @@ def build():
         'frames': frames,
         'looks': looks,
         'made_by': 'assets-src/props-la1/make.py',
+        # the plan's line of the danger window the loose things are held to, and its most share of a body's pixels
+        'danger_window': {'from': d['line'], 'most_pct': d['most_pct']},
         'facts': facts,
     }
     files['part.json'] = (json.dumps(part, indent=2) + '\n').encode()
