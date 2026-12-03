@@ -2,6 +2,49 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## RESUME AND ABANDON READ THE ROAD'S VIEW; DV18's classes (Dec 3, 2026, 7:35 AM MT)
+
+On T29 LANDED (the lead, 7:30 AM MT). The branch holds main 7fcf9876 (merge 497c6daa; before it 5e88c7a7 by
+7f27c781) and G's ROAD 5 574f60b7 (merge a97cb5e3, which brings G's ROAD 3 with my banner's fade 154711f6 and
+G's line for it). No merge had a conflict. Rev 43c7ea7a. src/data/MANIFEST.json not moved.
+
+MEASURED on 43c7ea7a's tree, 7:32 to 7:34 AM MT, the quick list (the lead, 7:30 AM MT): `npx vitest run tests/ui
+tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts`: exit 0; 100 files: 100 passed, 0
+failed; 1,253 tests: 1,252 passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0;
+dist/ 2,612 files, 68,601,388 bytes; `face-table-*.js` 86,137 bytes; `game-*.js` 1,865,921 bytes. The whole
+`npm test` was NOT run. Before the merge of 7fcf9876, on edf31a9e's tree, 7:29 to 7:30 AM MT: tests/ui
+tests/app tests/packs: 98 files passed; 1,237 tests: 1,236 passed, 1 skipped.
+
+### edf31a9e: Resume and Abandon lay the view the road hands them (G's ask of 7:27 AM MT; the mapper's O350)
+
+- `src/ui/binders/resume_panel.ts`: `bind` is `show(elements, viewIn<ResumeView>(ctx) ?? shownView())`.
+- `src/ui/binders/abandon_confirm.ts`: `bind` is `show(elements, viewIn<AbandonView>(ctx) ?? shownView(roadOf(elements)))`.
+- A test each: on every file of the folder a handed view (another land, level, clock, wallet, build, kept sum)
+  is what stands, equal to `show` of that view and not the fixture's; with no view handed the fixture stands
+  as before. A run that cannot be read: the wallet is the handed one, the reason's line stays.
+- STATED: the file is the caller's to choose (`resumeMoment(view)`, `abandonMoment(view.road)`); a run that
+  cannot be read laid over a file of a run's values leaves those values as the file holds them (no guard of
+  mine). `ResumeView.named` is still shown by no moment the reducer names (the `tile_name` file shows the item
+  on the cell the lists focused).
+
+### 43c7ea7a: DV18's classes
+
+- `src/ui/binders/codex_bestiary.ts`: `classesOf(id)` is the data's `bestiaryClasses(id)` for all 176 bodies
+  (my road through the rosters and the lords' words is gone; my PICK of the gait under speed is now the
+  data's). MEASURED before the change: for the 104 bodies my road gave words for, the data's three words are
+  the same, in capitals; the other 72 (giants and bosses) had none of mine.
+- `tests/ui/binders/codex_owed.json` `codex_bestiary_holes`: 79 lines become 7, the lords' phase attacks. The
+  picked (21) and owed (3) lists did not move with the classes' plate standing on every page: MEASURED by the
+  same test.
+
+### NOT DONE
+
+- A lord's phase attacks (7; src/data names a lord's attacks with no phase).
+- QUARRELMASTER on the iPad (with the manager).
+- Stills of the page kinds the door does not reach (the lead, 6:34 AM MT: wait for the save's wiring).
+- `tests/ui/stills/grown3.mjs` was not run again on this tree (the kit pack is in the tree now).
+- All carried from the sections below.
+
 ## DV17 IN THE SCREENS, the fades, and stills of the pages the door opens (Dec 3, 2026, 6:27 AM MT)
 
 On T28 LANDED (the lead, 6:11 AM MT). The branch holds main b636686e (merge 09696185) and G's ROAD 2 a5ef701a
