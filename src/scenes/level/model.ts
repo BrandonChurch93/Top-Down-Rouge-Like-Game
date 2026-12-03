@@ -10,7 +10,7 @@ import { hashUnit } from '../../core/rng';
 import { enemyById, ticksOf } from '../../sim/contract/index';
 import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
-  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, hitWords, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
@@ -255,14 +255,17 @@ export class SceneModel {
       case 'enemyHit': {
         // The flash lasts its own length from the hit that began it; a later hit never holds it, and begins
         // the body's next flash only when the rest of kinds.ts (hitFlashMostPerS) has passed.
-        if (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery) this.flashAt.set(e.id, e.tick);
+        // A hit a guard halved shows a shield spark and no flash of the body (game-plan/ENEMIES-behaviours.md
+        // l.163: "Show a shield spark rather than a body hit-flinch on a blocked front hit").
+        const words = hitWords(e);
+        if (!words.guarded && (!this.flashAt.has(e.id) || e.tick - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick);
         const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
         this.add('trace', String(slot < 0 ? 0 : slot), e.tick, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        this.add('spark', '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
+        this.add('spark', words.guarded ? SPARK_GUARD : '', e.tick, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
         this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
-        const big = this.bigHit(state, e.id, slot, e.crit);
+        const big = this.bigHit(state, e.id, slot, e.crit, words.smite);
         if (this.numbered(big)) this.number(state, e.id, e.tick, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
@@ -301,10 +304,11 @@ export class SceneModel {
   }
 
   /** Whether a hit is a big hit, by the one rule of kinds.ts (isBigHit): what the state says of the weapon and of the body. */
-  private bigHit(state: State, enemyId: number, slot: number, crit: boolean): boolean {
+  private bigHit(state: State, enemyId: number, slot: number, crit: boolean, smite: boolean): boolean {
     const body = enemyById(state, enemyId);
     return isBigHit({
       crit,
+      smite,
       weaponForm: slot >= 0 ? state.build.weapons[slot]!.form : null,
       bodyForm: body ? body.form : null,
       fightsBody: state.boss !== null && state.boss.enemyId === enemyId,

@@ -289,6 +289,8 @@ export const BOSS_HIT_FORMS: readonly EnemyForm[] = ['boss', 'giant'];
 /** What the scene knows of a hit: the event's crit, the form of the weapon that dealt it, the body it landed on. */
 export interface HitFacts {
   crit: boolean;
+  /** The hit was a Smite's (the event's `smite`). */
+  smite: boolean;
   /** The form of the weapon in the build ('base', 'evolved', 'fusion'), or null for a hit of no weapon of the build. */
   weaponForm: string | null;
   /** The form of the body hit, or null for a body the state no longer holds. */
@@ -302,15 +304,28 @@ export interface HitFacts {
  * evolved hits and boss hits only"). One set, for two things: the hits that `big_hits` shows and the hits
  * that take the big face are the same (the manager's check of Dec 2, 2026, 10:43 PM MT, B7). A crit; a hit
  * of a weapon past its base form; a boss hit, which is a hit on a boss's, a giant's or a lord's body: a body
- * of the forms above, or the fight's own body whatever its form. PICK (the same line names "Smite hits"
- * too; the event enemyHit does not say a hit was a Smite, and gets its flag with the contract's next
- * revision): until then a Smite hit is big only when it is one of the other three.
+ * of the forms above, or the fight's own body whatever its form. A Smite hit is one the event says is a
+ * Smite's (hitWords).
  */
 export function isBigHit(h: HitFacts): boolean {
-  if (h.crit) return true;
+  if (h.crit || h.smite) return true;
   if (h.weaponForm !== null && h.weaponForm !== 'base') return true;
   return h.fightsBody || (h.bodyForm !== null && BOSS_HIT_FORMS.includes(h.bodyForm));
 }
+
+/**
+ * The two words the contract's second revision adds to the event enemyHit (src/sim/contract/events.ts, the
+ * contract agent's mail of Dec 2, 2026, 11:02 PM MT): `smite`, true for a Smite's hit, and `guarded`, true
+ * for a hit a guard halved. They are read by their names, so that the scene holds with the event as it is
+ * on main today, which has neither, and with the revision; a hit that carries neither is neither.
+ */
+export function hitWords(event: object): { smite: boolean; guarded: boolean } {
+  const words = event as { smite?: unknown; guarded?: unknown };
+  return { smite: words.smite === true, guarded: words.guarded === true };
+}
+
+/** The look of the spark of a hit a guard halved (model.ts and table.ts): the shield's, in place of the plain one. */
+export const SPARK_GUARD = 'guard';
 
 /**
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look

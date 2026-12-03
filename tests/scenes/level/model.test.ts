@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, hitWords, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -170,10 +170,11 @@ describe('the model of a level\'s scene', () => {
     if (expected![0] === 1) expect(numbersFor(plain.id, false)[0]!.flags & (FLAG.big | FLAG.crit)).toBe(0);
     // The hits that `big_hits` shows and the hits that take the big face are one set (GAME-PLAN-settings.md
     // l.38): a crit, an evolved hit, a boss hit. A boss hit is a hit on a boss's, a giant's or a lord's body.
-    const big = (h: Partial<HitFacts>): boolean => isBigHit({ crit: false, weaponForm: 'base', bodyForm: 'regular', fightsBody: false, ...h });
+    const big = (h: Partial<HitFacts>): boolean => isBigHit({ crit: false, smite: false, weaponForm: 'base', bodyForm: 'regular', fightsBody: false, ...h });
     expect(big({})).toBe(false);
     expect(big({ weaponForm: null, bodyForm: null })).toBe(false);
     expect(big({ crit: true })).toBe(true);
+    expect(big({ smite: true })).toBe(true);
     expect(big({ weaponForm: 'evolved' })).toBe(true);
     expect(big({ weaponForm: 'fusion' })).toBe(true);
     expect(big({ fightsBody: true })).toBe(true);
@@ -196,6 +197,14 @@ describe('the model of a level\'s scene', () => {
     expect(shown(plain.id)).toEqual(bigOne);
     dev.state.boss = fightBefore;
     expect(shown(plain.id)).toEqual(plainOne);
+    // A Smite's hit, as the event says it (the contract's second revision; absent, it is none).
+    const smiteHit = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, smite: true, pos: { ...plain.pos } } as SimEvent;
+    expect(hitWords(smiteHit)).toEqual({ smite: true, guarded: false });
+    expect(hitWords({ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos } })).toEqual({ smite: false, guarded: false });
+    const smiteModel = new SceneModel();
+    smiteModel.tick(dev.state, [smiteHit]);
+    const smiteNumbers = copy(smiteModel.list(dev.state, 0)).filter((it) => it.kind === 'number');
+    expect({ numbers: smiteNumbers.length, big: smiteNumbers.length > 0 && (smiteNumbers[0]!.flags & FLAG.big) === FLAG.big }).toEqual(bigOne);
     // A weapon past its base form: its every hit is big.
     const weaponsBefore = dev.state.build.weapons;
     for (const form of ['base', 'evolved', 'fusion'] as const) {
@@ -210,6 +219,20 @@ describe('the model of a level\'s scene', () => {
     const list = copy(model.list(dev.state, 0));
     expect(list.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(FLAG.flash);
     expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
+    expect(list.find((it) => it.kind === 'spark')!.look).not.toBe(SPARK_GUARD);
+
+    // A hit a guard halved: the shield's spark, and no flash of the body (ENEMIES-behaviours.md l.163).
+    const guardedHit = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, guarded: true, pos: { ...plain.pos } } as SimEvent;
+    expect(hitWords(guardedHit)).toEqual({ smite: false, guarded: true });
+    const guardModel = new SceneModel();
+    guardModel.tick(dev.state, [guardedHit]);
+    const guardList = copy(guardModel.list(dev.state, 0));
+    expect(guardList.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(0);
+    expect(guardList.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
+    expect(guardList.find((it) => it.kind === 'spark')!.look).toBe(SPARK_GUARD);
+    // The two sparks are two pictures: the shield's has a ring, the plain one has none.
+    const shapes = (it: DrawItem): string[] => { const out: string[] = []; rowOf(it.kind).parts(it, { add: (shape) => { out.push(shape); } }); return out; };
+    expect(shapes(guardList.find((it) => it.kind === 'spark')!)).not.toEqual(shapes(list.find((it) => it.kind === 'spark')!));
   });
 
   it('runs a tell from the tick the hazard was first seen to the tick it strikes', () => {

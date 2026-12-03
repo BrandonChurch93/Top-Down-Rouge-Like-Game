@@ -62,6 +62,8 @@ export const COLOUR = {
   // Marks of the scene's own.
   weapon: [0xffffff, 0xffe08a, 0xff9d5c, 0x9ad7ff, 0xc9a7ff, 0x9dffb0],
   spark: 0xffffff,
+  /** A shield spark: steel blue, apart from a hit's white and from every danger's red. */
+  sparkGuard: 0x9fd0ff,
   burst: 0xffe9c2,
   numberEdge: 0x1a1208,
   ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, riderHit: 0xff4040, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },

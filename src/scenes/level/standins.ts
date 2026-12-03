@@ -26,9 +26,10 @@ export const STAND_INS: readonly SceneStandIn[] = [
   { id: 'level.prop', what: 'breakable props: a crate with two boards (standard), a barrel with the haunch\'s mark (food)', endsWhen: `the painted breakables of LA1; ${PAINTED}` },
   { id: 'level.weapon.trace', what: 'a weapon\'s hit as the events give it: a short fading line from the rider\'s place to the hit, coloured by the weapon\'s slot. It stands for every weapon\'s swing, shot and area, which the frozen contract gives the scene no way to see', endsWhen: 'the contract gives the scene the weapons\' shots and shapes, and the painted weapon effects exist' },
   { id: 'level.weapon.spark', what: 'a small white cross at the place of each hit on an enemy', endsWhen: `the painted hit effects; ${PAINTED}` },
+  { id: 'level.guard.spark', what: 'a shield spark at a hit a guard halved: a small steel-blue upright cross in a ring, in place of the white cross and of the body\'s flash', endsWhen: `the painted shield spark; ${PAINTED}` },
   { id: 'level.burst', what: 'a ring that opens and fades where an enemy died', endsWhen: `the painted death effects; ${PAINTED}` },
   { id: 'level.ring', what: 'a thin ring that opens and fades at a pickup taken, a chest dropped, and round the rider when he is hit, healed, revived or earns a level', endsWhen: `the painted pickup, hit, heal and level effects; ${PAINTED}` },
-  { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a crit larger and gold', endsWhen: 'the painted digits of the interface kit' },
+  { id: 'level.number', what: 'damage numbers: digits of seven strokes drawn by code (no typeface; the one a stem with a flag and a foot), rising and fading; a big hit (a crit, a Smite hit, an evolved hit, a boss hit) larger and gold, the others smaller and light', endsWhen: 'the painted digits of the interface kit' },
 ];
 
 /** The list as the text of STAND-INS.md, which the lead carries into parts/PARTS.json. */

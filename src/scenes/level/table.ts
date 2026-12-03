@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
+import { FLAG, ITEM_KINDS, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -28,6 +28,11 @@ export interface PartSink {
    * logical view and the pixels of a point). Absent or 0: no floor is held (a list drawn for no screen).
    */
   readonly pointL?: number;
+  /**
+   * The two sizes of a number in the field, in points of the screen, a big hit's and the others', as the app
+   * hands them for the window's family (view.ts, resize). Absent: the scene's own two ratios stand.
+   */
+  readonly numbersPt?: { readonly big: number; readonly plain: number };
 }
 
 let lineFloor = -1;
@@ -571,6 +576,13 @@ function trace(it: DrawItem, s: PartSink): void {
 function spark(it: DrawItem, s: PartSink): void {
   const d = it.size * RATIO.spark * (1 + it.t) * 2;
   const a = 1 - it.t;
+  // A hit a guard halved: the shield's spark, an upright cross in a ring, steel blue (kinds.ts, SPARK_GUARD).
+  if (it.look === SPARK_GUARD) {
+    markLine(s, 'edge', it.x, it.y, d / 2, COLOUR.sparkGuard, a);
+    s.add('box', it.x, it.y, d, d * 0.14, 0, COLOUR.sparkGuard, a);
+    s.add('box', it.x, it.y, d, d * 0.14, HALF_PI, COLOUR.sparkGuard, a);
+    return;
+  }
   s.add('box', it.x, it.y, d, d * 0.14, 0.785, COLOUR.spark, a);
   s.add('box', it.x, it.y, d, d * 0.14, -0.785, COLOUR.spark, a);
 }
@@ -594,7 +606,13 @@ function number(it: DrawItem, s: PartSink): void {
   // A big hit in gold and the larger size, the others light and the smaller (kinds.ts, numberColours).
   const big = (it.flags & FLAG.big) !== 0;
   if (!numberFace) numberFace = numberColours();
-  const tall = Math.max(it.size * (big ? RATIO.digitBig : RATIO.digit) * 2, numberFloorL(s));
+  // The size the app handed for this window, in points of the screen, where it handed one and the picture
+  // is for a screen; else the scene's own ratio of the pickup's reach. Never under the floor.
+  // PICK: the size is the height of a digit of the seven strokes, whole, where a typeface's size is its em
+  // and its digits stand lower; the plan sizes the two roles `mark` and `hud` as type and the digits here
+  // are no typeface (research/round7/compose/dk/README.md l.48 and l.55). It ends with the painted digits.
+  const own = s.numbersPt && s.pointL ? (big ? s.numbersPt.big : s.numbersPt.plain) * s.pointL : it.size * (big ? RATIO.digitBig : RATIO.digit) * 2;
+  const tall = Math.max(own, numberFloorL(s));
   const step = tall * RATIO.digitStep;
   const value = Math.max(0, Math.floor(it.value));
   let count = 1;
@@ -630,7 +648,7 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
-  spark: { standIns: ['level.weapon.spark'], parts: spark },
+  spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
   ring: { standIns: ['level.ring'], parts: ring },
   number: { standIns: ['level.number'], parts: number },
