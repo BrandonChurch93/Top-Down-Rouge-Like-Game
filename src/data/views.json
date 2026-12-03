@@ -7072,6 +7072,19 @@
       "unit": "px",
       "value": 2
     },
+    "giant_cut_in_from_L": {
+      "overridden": true,
+      "raw": "Try from 1.05 to 2.40 L on a clear flank with a safe route",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0
+    },
+    "giant_cut_in_to_L": {
+      "raw": "Try from 1.05 to 2.40 L on a clear flank with a safe route",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 2.4
+    },
     "giant_entry_keys": {
       "raw": "s and a giant's three take",
       "readFromProse": true,
@@ -7083,6 +7096,19 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.75
+    },
+    "giant_ram_from_L": {
+      "overridden": true,
+      "raw": "from 1.65 to 4.50 L with a passable straight path and safe route",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0
+    },
+    "giant_ram_to_L": {
+      "raw": "from 1.65 to 4.50 L with a passable straight path and safe route",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 4.5
     },
     "ground_enemy_feeler_ahead_L": {
       "raw": "forward feeler rays at `1.2 L` ahead, steering toward the clearer side",

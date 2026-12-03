@@ -14628,6 +14628,26 @@
         "line": 144,
         "words": "never under 2 px, written as a width in L"
       },
+      "giant_cut_in_from_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "line": 152,
+        "overridden": {
+          "date": "2026-12-03",
+          "new_value": "0",
+          "overridesLine": 4,
+          "plan_value": "1.05",
+          "reason": "addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: at giant size the inherited rush has no near end; the When of the Giant Cut-in holds from the row's far end down to the touch and nearer (by the plan's numbers the Giant Pack Flanker starts no attack at a rider who stays against its body)",
+          "who_asked": "the manager, addendum 010 of Dec 3, 2026, 7:41 AM MT (rule 3); the lead's mail of Dec 3, 2026, 7:50 AM MT"
+        },
+        "words": "Try from 1.05 to 2.40 L on a clear flank with a safe route"
+      },
+      "giant_cut_in_to_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"Try from <n> to <n> L on a clear flank with a safe route\" (pipeline/views.where.tsv line 116)",
+        "line": 152,
+        "words": "Try from 1.05 to 2.40 L on a clear flank with a safe route"
+      },
       "giant_entry_keys": {
         "file": "game-plan/LEAD-RULINGS.md",
         "how": "the plan's words \"s and a giant's <w> take\" (pipeline/views.where.tsv line 30)",
@@ -14639,6 +14659,26 @@
         "how": "the plan's words \"and a giant's <_> take <n> s\" (pipeline/views.where.tsv line 31)",
         "line": 165,
         "words": "and a giant's three take 0.75 s"
+      },
+      "giant_ram_from_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 1 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "line": 227,
+        "overridden": {
+          "date": "2026-12-03",
+          "new_value": "0",
+          "overridesLine": 5,
+          "plan_value": "1.65",
+          "reason": "addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: at giant size the inherited rush has no near end; the When of the Giant Ram holds from the row's far end down to the touch and nearer (by the plan's numbers the Giant Charger starts no attack at a rider who stays against its body)",
+          "who_asked": "the manager, addendum 010 of Dec 3, 2026, 7:41 AM MT (rule 3); the lead's mail of Dec 3, 2026, 7:50 AM MT"
+        },
+        "words": "from 1.65 to 4.50 L with a passable straight path and safe route"
+      },
+      "giant_ram_to_L": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "how": "number 2 of 2 of the plan's words \"from <n> to <n> L with a passable straight path and safe route\" (pipeline/views.where.tsv line 117)",
+        "line": 227,
+        "words": "from 1.65 to 4.50 L with a passable straight path and safe route"
       },
       "ground_enemy_feeler_ahead_L": {
         "file": "game-plan/BALANCE-feel.md",
