@@ -111,24 +111,29 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     for (const name of PHASE_1_WINDOWS) {
       const px = windowPx(name);
       const dev = demoScene(aspectOf(name));
-      const got: { highlight: boolean | undefined; palette: string | undefined; widthPx: number | undefined; pixelL: number | undefined }[] = [];
-      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, widthPx: s.widthPx, pixelL: s.pixelL }); });
+      const got: { highlight: boolean | undefined; palette: string | undefined; flashing: string | undefined; widthPx: number | undefined; pixelL: number | undefined }[] = [];
+      paint('rider', (_it, s) => { got.push({ highlight: s.highlightAttacks, palette: s.markPalette, flashing: s.flashing, widthPx: s.widthPx, pixelL: s.pixelL }); });
       const scene = new viewModule.LevelView();
       scene.resize(px.width, px.height);
       scene.tick(dev.state, dev.events);
       scene.draw(dev.state, 1);
       const word = settingWord('danger_mark_palette');
+      const flashing = settingWord('flashing');
       scene.setHighlightAttacks(true);
       scene.setMarkPalette(word);
+      scene.setFlashing(flashing);
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(false);
       scene.setMarkPalette(`${word}.other`);
+      scene.setFlashing(`${flashing}.other`);
       scene.draw(dev.state, 1);
       scene.setHighlightAttacks(null);
       scene.setMarkPalette(null);
+      scene.setFlashing(null);
       scene.draw(dev.state, 1);
-      expect(got.map((g) => [g.highlight, g.palette])).toEqual([[undefined, undefined], [true, word], [false, `${word}.other`], [undefined, undefined]]);
+      expect(got.map((g) => [g.highlight, g.palette, g.flashing])).toEqual([[undefined, undefined, undefined], [true, word, flashing], [false, `${word}.other`, `${flashing}.other`], [undefined, undefined, undefined]]);
       expect(() => scene.setMarkPalette('')).toThrow(/danger_mark_palette/);
+      expect(() => scene.setFlashing('')).toThrow(/flashing/);
       // The width is the canvas's own, on every picture, and a pixel of it is the sink's pixel.
       for (const g of got) {
         expect(g.widthPx).toBe(px.width);

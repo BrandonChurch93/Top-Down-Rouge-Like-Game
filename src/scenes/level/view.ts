@@ -111,7 +111,7 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string } = {
+  private readonly sink: { add: PictureSink['add']; wash: NonNullable<PictureSink['wash']>; picture: PictureSink['picture']; pointL: number; pixelL: number; widthPx: number; now: number; numbersPt?: { big: number; plain: number }; quality?: string; blood?: boolean; brightnessPct?: number; highlightAttacks?: boolean; markPalette?: string; flashing?: string } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, 0),
     wash: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1, this.washMark()),
     picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add = false) => this.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add),
@@ -229,6 +229,17 @@ export class LevelView implements LevelScene {
     if (word === null) delete this.sink.markPalette;
     else if (word === '') throw new Error('The palette of the danger marks is a word of the setting danger_mark_palette, got an empty one');
     else this.sink.markPalette = word;
+  }
+
+  /**
+   * The word of the player's `flashing`, for the painters (`sink.flashing`; kit/REQUESTS.md, the marks'
+   * painter's row of update 17); null takes it back. Handed by the one who shows the scene, as the palette
+   * is. Not in the contract of the scene yet.
+   */
+  setFlashing(word: string | null): void {
+    if (word === null) delete this.sink.flashing;
+    else if (word === '') throw new Error('The flashing is a word of the setting flashing, got an empty one');
+    else this.sink.flashing = word;
   }
 
   tick(state: State, events: readonly SimEvent[]): void {

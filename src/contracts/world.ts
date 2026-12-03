@@ -288,6 +288,12 @@ export interface WorldSink {
    */
   readonly highlightAttacks?: boolean;
   readonly markPalette?: string;
+  /**
+   * The word of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as the one who shows the
+   * scene handed it (kit/REQUESTS.md, the marks' painter's row of update 17). Absent: nobody handed one, and
+   * a painter lays what it lays at the setting's own start.
+   */
+  readonly flashing?: string;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */
