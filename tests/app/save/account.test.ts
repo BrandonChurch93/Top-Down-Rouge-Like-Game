@@ -6,7 +6,7 @@ import {
 } from '../../../src/app/save/index';
 import { settings } from '../../../src/data/index';
 import type { Setting } from '../../../src/data/index';
-import { planFile, planNumbers, planRules } from './kit';
+import { addendumReplyS, planFile, planNumbers, planRules, planSource } from './kit';
 
 const rules = planRules();
 
@@ -24,6 +24,21 @@ describe('the save\'s settings are the plan\'s', () => {
     }
     // The line of the test's run says which it was.
     console.log(lacking.length === 0 ? 'save settings: src/data holds every name' : `save settings: src/data lacks ${lacking.join(', ')} (read from the plan's lines in these tests)`);
+  });
+
+  it('take_over_reply_s (kit/addenda/012-sizes-and-lengths.md, rule 5) is read by name: the addendum\'s time where src/data holds it, no time where it does not, and a fault where it is no time', () => {
+    const name = SAVE_SETTING_NAMES.takeOverReply;
+    const held = settings as Record<string, Setting | undefined>;
+    // With the name laid in from the addendum's line where the data lacks it, the reader gives the addendum's time.
+    expect(rules.takeOverReplyS).toBe(addendumReplyS());
+    expect(addendumReplyS()).toBeGreaterThan(0);
+    // The game's own call, on the data as it is.
+    expect(readSaveRules().takeOverReplyS).toBe(held[name] === undefined ? null : addendumReplyS());
+    expect(readSaveRules({ ...planSource(), [name]: undefined }).takeOverReplyS).toBeNull();
+    for (const value of ['soon', -addendumReplyS(), Infinity, null]) {
+      expect(() => readSaveRules({ ...planSource(), [name]: { kind: 'number', raw: String(value), value, parsed: false } as Setting }), String(value)).toThrow(name);
+    }
+    console.log(held[name] === undefined ? `save settings: src/data lacks ${name} (read from the addendum's line in these tests; the game waits as before it)` : `save settings: src/data holds ${name}`);
   });
 
   it('the wrapper of the code is read from export_code_format', () => {
