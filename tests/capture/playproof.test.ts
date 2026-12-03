@@ -1,5 +1,7 @@
 // The parts of tools/playproof.mjs with no browser in them: a rider's replay turned into device actions.
 // The whole proof runs in the machine's Chromium (`node tools/playproof.mjs`), not here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANSWER_KINDS, GATE_PHASES, INPUTS, OUT, SEAM, WINDOWS, answersTaken, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
@@ -8,6 +10,7 @@ import { STEER_GRID, firstRideStart } from '../../src/sim/index';
 import type { InputEvent, ReplayFile } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
 
+const ROOT = join(import.meta.dirname, '..', '..');
 const K = SEAM.keys.steer;
 
 describe('a steering as device actions', () => {
@@ -76,7 +79,7 @@ describe('the windows, the inputs and the seam', () => {
   it('opens both routes of ruling O2 at a moment of Title and leads on to the Loadout', () => {
     expect(Object.keys(SEAM.routes).sort()).toEqual(['first', 'returning']);
     expect(SEAM.lead({ id: 'title', moment: SEAM.routes.first.moment })).not.toBe(SEAM.lead({ id: 'title', moment: SEAM.routes.returning.moment }));
-    for (const id of ['main_menu', 'land_view', 'loadout']) expect(SEAM.lead({ id, moment: null })).toEqual(expect.any(String));
+    for (const id of ['main_menu', 'world_map', 'land_view', 'loadout']) expect(SEAM.lead({ id, moment: null })).toEqual(expect.any(String));
     expect(SEAM.lead({ id: 'hud', moment: null })).toBeNull();
     expect(SEAM.controls.isCard(SEAM.controls.card(1))).toBe(true);
   });
@@ -99,6 +102,13 @@ describe('the gate of a phase (--gate N)', () => {
 
   it('keeps one record a phase beside the stills', () => {
     for (const phase of GATE_PHASES) expect(gateRecord(phase)).toBe(`${OUT}/phase-${phase}.json`);
+  });
+
+  it('knows the phase the Phase 2 gate asks its record of, by the command the gate\'s own file names', () => {
+    const asked = [...readFileSync(join(ROOT, 'tools', 'GATE-2.md'), 'utf8').matchAll(/tools\/playproof\.mjs --gate (\d+)/g)].map((m) => m[1]!);
+    expect(asked.length).toBeGreaterThan(0);
+    for (const phase of asked) expect(GATE_PHASES, phase).toContain(phase);
+    expect(new Set(GATE_PHASES.map(gateRecord)).size).toBe(GATE_PHASES.length);
   });
 });
 

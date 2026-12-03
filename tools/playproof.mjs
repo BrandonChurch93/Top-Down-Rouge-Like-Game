@@ -13,7 +13,7 @@
 //                         tape, and keys or a stick can never follow it to the level's end; this rider can.
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
-//   --gate 1              the Phase 1 gate's record: the nine pairs by the state-reading rider on the built site, the
+//   --gate 1 | 2          the gate's record of that phase (2 as 1, in out/work/playproof/phase-2.json). Phase 1's: the nine pairs by the state-reading rider on the built site, the
 //                         first-launch route of each (--routes both | returning for more), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
 //                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
@@ -48,8 +48,13 @@ import { REPLAY_DIR, checkFile, committedReplays, differenceWords, openRules, re
 export const WINDOWS = ['wide', 'ipad', 'phoneUpright'];
 export const INPUTS = ['keyboard', 'touch', 'controller'];
 export const OUT = 'out/work/playproof';
-/** The gate of a phase (--gate N): the record the gate reads, and the pairs it must hold. Phase 1: the nine. */
-export const GATE_PHASES = ['1'];
+/**
+ * The gate of a phase (--gate N): the record the gate reads, and the pairs it must hold. Phase 1: the nine.
+ * Phase 2: the same nine on the level of the first ride, in a record of its own (the lead's ruling of Dec 3, 2026,
+ * 12:27 AM MT, (2)(b): "the nine pairs on LA1.1 as at Phase 1"; tools/GATE-2.md, the row PLAY). What differs is
+ * the gate's reading, not this proof's: from Phase 2 a call never answered fails the line (tools/gate.mjs).
+ */
+export const GATE_PHASES = ['1', '2'];
 export const gateRecord = (phase) => `${OUT}/phase-${phase}.json`;
 /** The names of the pairs, as --pairs takes them and as the record's `pair` holds them: "<window>-<input>". */
 export const gatePairs = () => WINDOWS.flatMap((w) => INPUTS.map((i) => `${w}-${i}`));
@@ -65,13 +70,15 @@ export const SEAM = {
   url: (window) => `?mode=capture&window=${encodeURIComponent(window)}&scene=game`,
   /** The two routes of ruling O2: the screen and the moment each opens at. */
   routes: {
-    returning: { screen: 'title', moment: 'returning_main', words: 'returning: Title, Main, Level Select, Loadout, level, results' },
+    returning: { screen: 'title', moment: 'returning_main', words: 'returning: Title, Main, Level Select (the World Map where the build opens it, the Land view), Loadout, level, results' },
     first: { screen: 'title', moment: 'first_ride', words: 'first launch: Title, Ride, level, results' },
   },
   /** The control that leads on from a screen with no run. */
   lead(screen) {
     if (screen.id === 'title') return screen.moment === 'first_ride' ? 'menu.title.ride' : 'menu.title.main_menu';
-    return { main_menu: 'level_select', land_view: 'menu.land.start', loadout: 'menu.loadout.ride_out' }[screen.id] ?? null;
+    // world_map: G's word of Dec 3, 2026, 4:14 AM MT (game-plan/SCREENS-menus.md l.576, "Level Select opens World
+    // Map"): from G's next rev the returning route passes the World Map; a build that does not open it never asks.
+    return { main_menu: 'level_select', world_map: 'menu.map.enter', land_view: 'menu.land.start', loadout: 'menu.loadout.ride_out' }[screen.id] ?? null;
   },
   screens: { run: ['hud', 'boss_warning', 'boss_bar'], hand: 'level_up', chest: 'chest', pause: 'pause', results: ['victory', 'defeat'] },
   controls: {

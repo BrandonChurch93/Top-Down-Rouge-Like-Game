@@ -1,6 +1,6 @@
 # capture_replay_builder (agent I): reports, newest on top
 
-## WALK MARK (a composed moment the plan's lists do not name is a marked row of the walk), written Dec 3, 2026, 3:31 AM MT (sandbox clock, TZ=America/Boise date)
+## WALK MARK (a composed moment the plan's lists do not name is a marked row of the walk), written Dec 3, 2026, 3:29 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: screens_helper_2's ask of Dec 3, 3:06 AM MT and the lead's ruling of 3:12 AM MT ("a composed moment neither list names becomes a row of the walk of its own, marked `composed, not in the plan's list` and printed; the test holds that every moment a folder holds is a row of the walk (listed or marked); a listed moment with no folder stays as today; nothing is dropped"). The change is f6d1cb6b; 47ac0ba7 is it merged with main fa0ae7a1 (T22 LANDED). The line was lent to G for WORLD BOOT 2; G wrote nothing and takes these files byte for byte (its mail of 3:16 AM MT).
 
