@@ -189,8 +189,19 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
   return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy };
 }
 
-/** The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`). */
-export function riderPainter(frames: FrameBook): WorldPainter {
+/**
+ * The cape's two looks, kept side by side by name until Brandon has seen them as a pair against KN1-1 (the
+ * lead's ruling of 5:07 AM MT, Dec 3, 2026). `edged`: the cape wears the rig's outline where it is the rig's
+ * outer shape, and the rig passes the plan's number (BALANCE-feel.md l.217; proof/contrast.json). `bare`: the
+ * cape with its own painted dark line only, as KN1-1's, which fails that number where the cape is the contour.
+ * Both are laid from the same keys; nothing is painted anew for either.
+ */
+export type CapeLook = 'edged' | 'bare';
+/** THE ONE LINE: the cape the game lays. Write 'bare' here to turn on the cape without the edge. */
+export const CAPE: CapeLook = 'edged';
+
+/** The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two looks. */
+export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const p = riderPlan();
     const pose = poseAt(item, sink.now ?? 0, p);
@@ -225,8 +236,9 @@ export function riderPainter(frames: FrameBook): WorldPainter {
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
     layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
     // the cape wears the rig's one outline where it is the rig's outer shape (the plan's pass number is measured
-    // on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md l.212)
-    layer(KNIGHT, pose.cape, collar, pose.capeRot, true);
+    // on the whole contour); its edge key holds none where the horse lies under it (BALANCE-feel.md l.212).
+    // The look `bare` lays the cape without it (CapeLook, above)
+    layer(KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged');
     layer(KNIGHT, 'knight', seat, join.lean, true);
     if (flash) {
       one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
@@ -250,10 +262,10 @@ interface Sheets {
  * nothing: its line stands in the register only while the pack's textures stand, and until then the scene
  * lays its stand-in. Answers how many lines were named.
  */
-export function installRider(register: Sheets = world as Sheets): number {
+export function installRider(register: Sheets = world as Sheets, cape: CapeLook = CAPE): number {
   const { paint, frameInfo } = register;
   if (!paint || !frameInfo) return 0;
   const any = register.ANY ?? '*';
-  paint(PACK, 'rider', any, any, riderPainter(frameInfo));
+  paint(PACK, 'rider', any, any, riderPainter(frameInfo, cape));
   return 1;
 }

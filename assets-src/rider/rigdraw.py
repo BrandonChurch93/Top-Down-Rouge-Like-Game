@@ -47,7 +47,8 @@ def layer(canvas, origin, px_per_l, name, at, rot=0.0):
     canvas.paste(Image.fromarray(np.clip(res, 0, 255).astype(np.uint8), 'RGBA'))
 
 
-def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, cape_rot=0.0, edge=True, hang=False):
+def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, cape_rot=0.0, edge=True, hang=False, cape_edge=True):
+    # cape_edge=False is the look `bare` of src/world/rider/index.ts (CapeLook): the cape without the rig's edge
     st = RIG['states'][state]
     def both(name, at, rot=0.0, with_edge=True):
         part, key = name.split('/')
@@ -62,5 +63,5 @@ def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, c
     c, s = math.cos(st['lean']), math.sin(st['lean'])
     cx, cy = RIG['collar']
     collar = (seat[0] + cx * c - cy * s, seat[1] + cx * s + cy * c)
-    both(f'rider/{RIG["capeHang" if hang else "cape"][cape]}', collar, cape_rot)
+    both(f'rider/{RIG["capeHang" if hang else "cape"][cape]}', collar, cape_rot, cape_edge)
     both('rider/knight', seat, st['lean'])
