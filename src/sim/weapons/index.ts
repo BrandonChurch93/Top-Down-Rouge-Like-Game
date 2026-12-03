@@ -1,7 +1,7 @@
 // S3, the weapons (work/PHASE-1-MAP.md, 3.1): the starter into the build, each carried weapon's tick in
 // step 7, the stat order, the recipes. One file a weapon (registry.ts); the shared frame is frame.ts.
 import type { Ctx, Recipe, Slot, State, WeaponsModule } from '../contract/index';
-import { takeKills, tickStatuses } from './frame';
+import { freezeFrom, takeKills, tickStatuses } from './frame';
 import { dotGate, tickMutations } from './mutation';
 import type { Fire } from './frame';
 import { applyRecipe, readyRecipes, updateMutation } from './recipes';
@@ -22,12 +22,11 @@ function fireOf(state: State, ctx: Ctx, slot: Slot): Fire {
 }
 
 /**
- * The shields of the carried weapons: an enemy hit is about to remove rider health; true when a weapon turns
- * it to 0 (the first in slot order that can; it spends its charge).
- * STAND-IN (the frozen contract gives rider.hurt no way to ask): nothing calls this in a run. It becomes
- * `block(state, ctx, hit)` of the WeaponsModule at the contract's one revision (the lead's ruling, 6:44 PM MT).
+ * The shields of the carried weapons (the contract's revision 1): rider.hurt asks after the safety windows
+ * and before armour, so only for a hit that would take health. True when a weapon turns it to nothing: the
+ * first in slot order that can, and it spends what its block spends.
  */
-export function blockHit(state: State, ctx: Ctx): boolean {
+function block(state: State, ctx: Ctx): boolean {
   for (const slot of state.build.weapons) {
     if (weaponOf(slot.item).block?.(fireOf(state, ctx, slot))) return true;
   }
@@ -54,6 +53,16 @@ export const weapons: WeaponsModule = {
   },
 
   rebuild,
+
+  block(state, ctx, _hit) {
+    return block(state, ctx);
+  },
+
+  /** The Stillwater Phial's Freeze on one body: the status bag is the weapons' (frame.ts, freezeFrom). */
+  freeze(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, _source) {
+    const e = state.enemies.find((b) => b.id === enemyId);
+    if (e) freezeFrom({ now: state.clock.tick, ctx }, e, freezeS, hardSlow, hardSlowS);
+  },
 
   readyRecipes,
 

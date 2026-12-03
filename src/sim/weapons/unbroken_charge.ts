@@ -4,7 +4,7 @@
 // block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import type { Json } from '../contract/index';
-import { animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, push, row } from './frame';
+import { animScale, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList, ownNumber, periodS, push, row, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { couchClock } from './knight_lance';
 import { radial, sized } from './shapes';
@@ -50,6 +50,7 @@ function tick(f: Fire): void {
     const near = sized(f, nums('w_lance_couch_length_L').at(-1)!);
     const taken = ownList<number>(f.own, 'hitIds');
     const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
+    strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
     for (const e of inLane) {
       if (taken.length >= most) break;
@@ -69,6 +70,7 @@ function tick(f: Fire): void {
   if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
     const radius = radial(f, row(f, 'wave_radius_L'));
     const taken = ownList<number>(f.own, 'waveIds');
+    strikeProps(f, (b) => inCircle(b, r.pos.x, r.pos.y, radius));
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
       taken.push(e.id);
