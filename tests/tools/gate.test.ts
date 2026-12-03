@@ -192,6 +192,45 @@ describe('npm run gate, M5 read from the records', () => {
     expect(read.text).toContain('2: Second row, rider slow; Third row');
   });
 
+  it('tells the distinct replay files from their copies: the first of each kind is played, in the order given', () => {
+    const sums = [
+      { file: 'a/seed-0.json', sum: H1 },
+      { file: 'a/seed-1.json', sum: H2 },
+      { file: 'b/seed-0.json', sum: H1 },
+      { file: 'c/seed-0.json', sum: H1 },
+    ];
+    expect(gate.distinctReplays(sums)).toEqual({
+      play: ['a/seed-0.json', 'a/seed-1.json'],
+      copies: { 'b/seed-0.json': 'a/seed-0.json', 'c/seed-0.json': 'a/seed-0.json' },
+    });
+    expect(gate.distinctReplays([])).toEqual({ play: [], copies: {} });
+  });
+
+  it('plays each distinct replay once: a copy takes the result of the file played for it, and the line says how many were copies', () => {
+    const m: ReturnType<typeof good> & { copies?: Record<string, string> } = good();
+    const copy = fileOf(rides[2]!);
+    const original = fileOf(rides[0]!);
+    m.copies = { [copy]: original };
+    m.replay.record.results = m.replay.record.results.filter((r) => r.file !== copy);
+    const read = gate.readM5(m);
+    expect(read.state).toBe('PASS');
+    expect(read.text).toContain(`play again exactly ${rides.length} of ${rides.length}`);
+    expect(read.text).toContain(`(${rides.length - 1} distinct files played once; 1 is a copy, byte for byte, of a file played and takes its result)`);
+    // With no copy the line says nothing of copies.
+    expect(gate.readM5(good()).text).not.toContain('distinct');
+    // A copy of a file that does not play again fails with it, by both names.
+    m.replay.record.results.find((r) => r.file === original)!.pass = false;
+    const bad = gate.readM5(m);
+    expect(bad.state).toBe('FAIL');
+    expect(bad.text).toContain(`play again exactly ${rides.length - 2} of ${rides.length}`);
+    expect(bad.text).toContain(`${copy} (a copy of ${original}) does not play again exactly`);
+    // A copy is not excused when its file's result is not in the record at all.
+    const none: ReturnType<typeof good> & { copies?: Record<string, string> } = good();
+    none.copies = { [copy]: 'no/such/file.json' };
+    expect(gate.readM5(none).state).toBe('FAIL');
+    expect(gate.readM5(none).text).toContain(`${copy} (a copy of no/such/file.json) is not in the record of the replay`);
+  });
+
   it('fails on a ride that ended in an error, and on one that reached no end', () => {
     const m = good();
     m.runs[0]!.record.rides[1]!.error = 'a made-up error\nwith a second line';

@@ -60,6 +60,12 @@ export interface Game {
   openScreen(id: string, moment?: string): void;
   /** Every control of the screen showing, with its hit rectangle (LR515, point (f)). */
   controls(): readonly ControlBox[];
+  /**
+   * The id of the control in focus on the screen showing: an id of `controls()`, the one a Confirm lands on. Null where
+   * no control takes a press and where the pointer was the last device. Read only: asking moves nothing (the lead's
+   * ruling of Dec 2, 2026, 11:04 PM MT, so that the play proof reads the focus instead of reckoning it).
+   */
+  focus(): string | null;
   layout(): LayoutNow;
   /** Start a run from outside, past the menus: a replay, or a rider played in the page. */
   startRun(start: RunStart, seed: number, capRow: CapRowName): void;

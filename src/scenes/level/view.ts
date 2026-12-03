@@ -63,7 +63,7 @@ export class LevelView implements LevelScene {
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
   private pxPerPt = 1;
-  private readonly sink: { add: PartSink['add']; pointL: number } = {
+  private readonly sink: { add: PartSink['add']; pointL: number; numbersPt?: { big: number; plain: number } } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
     pointL: 0,
   };
@@ -79,9 +79,18 @@ export class LevelView implements LevelScene {
    * The canvas, in device pixels, and the device pixels of one point of the screen (absent: 1), in which the
    * floors of a mark's line and of a digit are held (game-plan/BALANCE-feel.md l.153).
    */
-  resize(widthPx: number, heightPx: number, pxPerPt = 1): void {
+  /**
+   * The canvas, the pixels of a point of the screen, and the two sizes of a number in the field in points of
+   * the screen for this window's family: a big hit's and the others' (the lead's ruling of Dec 2, 2026,
+   * 11:06 PM MT: the app knows the family and hands the scene the two sizes, read from the data). They do
+   * not grow with Text size. Absent: the scene's own two ratios stand (kinds.ts, numberColours).
+   */
+  resize(widthPx: number, heightPx: number, pxPerPt = 1, fieldNumbersPt?: { big: number; plain: number }): void {
     if (!(widthPx > 0) || !(heightPx > 0)) throw new Error(`The scene's canvas has a size above 0, got ${widthPx} by ${heightPx}`);
     if (!(pxPerPt > 0)) throw new Error(`A point of the screen is more than 0 pixels, got ${pxPerPt}`);
+    if (fieldNumbersPt && (!(fieldNumbersPt.big > 0) || !(fieldNumbersPt.plain > 0))) throw new Error(`A number in the field has a size above 0 points, got ${fieldNumbersPt.big} and ${fieldNumbersPt.plain}`);
+    if (fieldNumbersPt) this.sink.numbersPt = { big: fieldNumbersPt.big, plain: fieldNumbersPt.plain };
+    else delete this.sink.numbersPt;
     // A picture before a cut was laid for the old canvas: it is let go.
     if (this.ghostOf >= 0) this.dropGhost();
     this.pxPerPt = pxPerPt;
@@ -103,6 +112,11 @@ export class LevelView implements LevelScene {
   /** One point of the screen in L at the last picture (0 before the first). */
   pointL(): number {
     return this.sink.pointL;
+  }
+
+  /** The two sizes of a number in the field as the app handed them, in points of the screen; null where it handed none. */
+  fieldNumbersPt(): { big: number; plain: number } | null {
+    return this.sink.numbersPt ? { ...this.sink.numbersPt } : null;
   }
 
   tick(state: State, events: readonly SimEvent[]): void {
