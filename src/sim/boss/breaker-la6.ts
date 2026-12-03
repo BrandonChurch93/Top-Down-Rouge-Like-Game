@@ -23,6 +23,10 @@
 // The picture reads the cracks from this signature's state (fight.own['breaker.la6'].cracks: the lane, the
 // tick it stops burning, the tick it is a plate, and whether it flashes under a told Smash).
 //
+// PICK (game-plan/boss-cards/LA6-ashen-citadel.md l.28 "cools ... into a flat grey basalt step plate" names no
+// end of a plate): a cooled plate stays until a Column Crush shatters it or the fight ends. To undo: a life
+// for a plate here, by a name of the data.
+//
 // WAITS: "Graze once per second inside" (l.28) is the shared clock of lingering ground (ENEMIES-bosses.md
 // l.158 "one Graze at most once a second"), and the data names no such second. Until it does the crack is a
 // hazard that stays with no clock of its own (the contract's Hazard.again absent): the rider's own safety
