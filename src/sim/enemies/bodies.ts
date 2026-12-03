@@ -3,8 +3,9 @@
 //
 // A card the data names measure by measure (the view enemyAttacks: enemyAttackNumber(card, name), the six
 // cards of the first land) is read by those names. Any other card (a later land's, outside Phase 1) holds
-// its numbers only as `measures` in the order the plan writes them, and is read by its field, its unit and
-// its place among the measures of that unit: a PICK (src/data/enemy-cards.json), listed in CARD_READS below.
+// its numbers only as `measures` in the order the plan writes them.
+// PICK (src/data/enemy-cards.json, a card's `measures` hold no name): such a card is read by its field, its
+// unit and its place among the measures of that unit; the readings are listed in CARD_READS below.
 import { enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
 import type { EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
