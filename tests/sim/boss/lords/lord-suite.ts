@@ -92,10 +92,13 @@ export function oneLoop(f: LordFixture): StepLine[] {
 }
 
 export function lordSuite(k: LordCase): void {
-  const order = takeWords(k.section, 'Fight order', '^I: ([^.]+)\\. II: ([^.]+)\\. III: ([^.]+)\\.').map((p) => p.split(', '));
+  const lists = takeWords(k.section, 'Fight order', '^I: ([^.]+)\\. II: ([^.]+)\\. III: ([^.]+)\\.');
+  // "F3 once to set the rim, then F4, F2, F6": a one-time entry card is no slot of the loop (l.40).
+  const order = lists.map((p) => p.replace(/^.*, then /, '').split(', '));
+  const entries = lists.map((p) => (/ once\b.*, then /.test(p) ? p.split(' ')[0]! : null));
   const [, signature] = takeWords(k.section, 'Fight order', 'Plain fallback: (\\w+)\\. Signature: (\\w+)\\.');
   const printed = loopSeconds(k.land);
-  const codes = [...new Set(order.flat())].sort();
+  const codes = [...new Set([...order.flat(), ...entries.filter((e): e is string => e !== null)])].sort();
 
   describe(`the loops of the three phases of ${k.name}`, () => {
     for (const phase of [1, 2, 3]) {
@@ -122,7 +125,7 @@ export function lordSuite(k: LordCase): void {
   describe(`the health and the death of ${k.name}`, () => {
     const shares = takeWords(SHARED_PHASES, 'Phases', '`lord_three_phase_gate_first_share` = ([a-z ]+) and `lord_three_phase_gate_second_share` = ([a-z ]+) of maximum health').map((w) => SHARES[w]!);
     const [deathS] = take(SHARED_PHASES, 'End states', '`lord_death_s` = NUM s');
-    const [mount, picture, land] = takeWords(k.section, 'Death and reward', 'First clear: (.+?) \\((MO[\\d-]+)\\) and ([^.]+)\\.');
+    const [mount, picture, land] = takeWords(k.section, 'Death and reward', 'First clear: ([^(]+?) \\((MO\\d+-\\d+)[^)]*\\),? and ([^.]+)\\.');
 
     it("his health is the plan's: hp_lord by the shared scaling and the land's factor, a notch at each gate", () => {
       const f = lordFixture({ land: k.land });
@@ -156,9 +159,12 @@ export function lordSuite(k: LordCase): void {
       expect(owed).toHaveLength(1);
       expect(owed[0]).toMatchObject({ type: 'lordKilled', tick: at, card: k.name, land: k.land });
       const won = view(f).won!;
-      expect(stable.items[won.mount!]!['Shown name']!.raw).toBe(mount);
-      expect(stable.items[won.mount!]!['Picture']!.raw).toBe(picture);
-      expect(f.data.tables.levels.find((l) => l.number === won.opensLand)!.name).toBe(land);
+      // The plan's line may write a coat after the name ("War Bear, ivory white").
+      expect(mount!.startsWith(stable.items[won.mount!]!['Shown name']!.raw)).toBe(true);
+      expect(stable.items[won.mount!]!['Picture']!.raw.split(' ')[0]).toBe(picture);
+      // "The Archon unlocks completion, not a ninth land" (l.43): the last lord's line names no land.
+      const opened = f.data.tables.levels.find((l) => l.name === land);
+      expect(won.opensLand).toBe(opened ? opened.number : null);
 
       const death = f.ctx.ticks(deathS!);
       ticks(f, death - 1);

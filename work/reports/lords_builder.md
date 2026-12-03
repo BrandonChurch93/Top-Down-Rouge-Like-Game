@@ -3,6 +3,77 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 3, Dec 3, 2026: the Drowned Baron (land 3)
+
+### MANAGER (addendum 008, rule 7: the lords' reading, one line)
+
+A lord's body is read as addendum 008: l.28's shove "releases overlaps without blocking an escape", so a lord's body over the knight does not shut him in; the lords' way-out check today blocks him only by the part of the body his circle is not in (no place inside the body, no path across what is left of it) and takes NO time for coming clear, which rule 3 asks: that time is owed and will be read from J's wayOut and B's shove when t22 lands; the lords build no shove of their own.
+
+### What the rev holds
+
+- `baron.ts` (new): B1 to B6; he calls no helpers. `index.ts` registers him for land 3.
+  - B1 Anchor Fall: the shared stamp, a ring 1.9 L ahead of his front foot, in range from his body's middle.
+  - B2 Bog Gates: a ring of muck round the arena's middle that closes from 5.5 L to 2.0 L, one 70-degree
+    wedge clear on the causeway direction nearest the rider (a tie to the gate side).
+  - B3 Mire Breath: a geyser at the locked rider and one 2.6 L on along his travel line (away from the lord
+    when he stands still); the near one live to 0.25 s, the far one from 0.40 s to the cutoff; Hit once.
+  - B4 Undertow Mooring: two wakes of constant curvature from his flukes (left 55 degrees over 5 L, right
+    35), each laid in 8 straight pieces; one moving front a wake; clipped at the wall; mirrored when the
+    plan's own sides leave no way out.
+  - B5 The Toll Returns: one mark round the drain seal with a 75-degree notch: a wake out to 3.0 L by
+    0.35 s, harmless to 0.62 s, a crest back in to 1.05 s; Crushing once for both beats; the notch nearer
+    the seal than 1.75 L is no way out.
+  - B6 Empty Basin: a T from the seal, stem and crossbar, live whole from the strike's first tick.
+- `frame.ts`: `answerable(c, card)` and `tellSOf` (a card's own try of a placement: B4's mirror, B5's and
+  B6's "nearest legal axis", B3's "drop the second if illegal"); `LordCard.refuge?` (a card's own word on what
+  counts as a way out); `endHazards` exported; the break moves a lord to his stand ONLY where his Fight order
+  says "Reset in the gate-side half" (Vane, l.54). CHANGED BEHAVIOUR: the Warden no longer walks to the gate
+  stand in a break (his line names no reset); his tests are unchanged and green.
+- `numbers.ts`: `LordSection.resets`; `PLACE.SIXTH`.
+- Tests: `baron-fight.test.ts` (8: the suite, no helpers, no reset), `baron-cards.test.ts` (19),
+  `baron-answers.ts` (the rider's answer of each card, shared by the two), `ride-la3-10.test.ts` (8).
+  `ride-suite.ts`: a lord without helpers has no "real helpers" test.
+
+- For the second lords' agent (its mail of 1:44 AM MT, asks 1, 2 and 4; MEASURED faults of my reader):
+  - `LordSection.entry`: a phase's one-time entry card ("II: F3 once to set the rim, then F4, F2, F6", l.377;
+    "G4 once per fight on phase entry", l.555). The frame plays it once when the break ends, at slot -1: a
+    full tell, its strike, its plain recovery (never open, l.40), the rest, then slot 0. A Rise again does
+    not replay it (l.43), in the loop or in its own tell.
+  - The reward line of lands 5 to 8 (a coat after the name, a note after the picture, no land for the last
+    lord): the mount by its picture's first word and the name it begins with; `opensLand` null for land 8.
+  - `Lord.tend?(c)`: every tick of the fight, after a landed strike is noted and before the step's end.
+  - `sections.test.ts` (23): the eight sections against the plan's lines; an entry card played by the frame
+    on a lord of plain cards made in the test.
+  - NOT in this rev: ask 3 (a mark that outlives its strike into the named follow-up, l.33). It comes with
+    the Pharaoh, who has the first of the five (D6 to D4).
+- A fault of my own, found by the whole run and mended before the mail: `baron.ts` called Math.hypot,
+  atan2, sin and cos (tests/engine-math.test.ts: the rules use src/core/math). MEASURED at 14c8122: npm test
+  1 failed (that one), 2,343 passed. 14c8122 is pushed and is NOT a rev to try.
+
+MEASURED, `npx vitest run tests/sim/boss/lords/`: 13 files, 153 passed, 1 skipped, 0 failed (the one skipped
+is LA1.10's real Rammers, D1).
+
+### PICKS added (6, all in `baron.ts`, each with its plan line in the code)
+
+1. The four causeway directions (B2 l.229, B5, B6): the gate's direction and each quarter turn from it,
+   from the arena's middle. The plan names them nowhere.
+2. B2: the wall's inner edge travels the whole shown path (5.5 L to 2.0 L) in the strike's time, the wall
+   0.8 L behind it and never outside the path's start (as a lane's head, l.28).
+3. B3 "Drop the second if illegal": illegal is not whole inside the wall, or no way out with it (l.30).
+4. B5 "the nearest legal axis": the causeway directions, nearest to the rider first; legal is l.30.
+5. B6 "the nearest legal floor axis": the same.
+6. B1 "his planted boot": his front foot (as V1's fan, l.66).
+
+### NOT DONE, NOT PROVEN (new with this rev)
+
+- B4's mirror and the second-nearest axis of B5 and B6 are written and NOT PROVEN by a test: in an open ring
+  the rider always has a way out of the first placement (MEASURED: no test of mine reaches the second), so
+  the path is first walked when solid props stand in a lord's ring (after T21).
+- B4 "sinks at his feet" and the gates' pictures are the picture's; the moments (`bodySinks`, `bodyRises`)
+  wait for `bossBeat` of CONTRACT 3.
+- The curved wake's mark is 8 straight capsules a wake (no curved shape in the contract): the tell's picture
+  is D's `Hazard.mark` to give.
+
 ## Rev 2, Dec 3, 2026: the Warden of the Oaks (land 2), the shared kinds, the suites
 
 ### What the rev holds
