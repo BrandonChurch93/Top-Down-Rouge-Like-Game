@@ -18,8 +18,10 @@
 // the menus are told by the sizes no other picture has. The page shows only what a screen asks, so every moment
 // that has a layout is shown first (window.game.moments(): all in the first window, each screen's first moment
 // in the others); the menus' pictures are then held, are not held in the run, the peak of that page stands
-// under the danger line, and they are held again when the screens are shown after the run. While no pack marks
-// a picture so, the check says it in a NOTE line and proves nothing of the menus.
+// under the danger line, and they are held again when the screens are shown after the run: as many of them as
+// the same showing held before it. The kit loads them again in its own time, so that showing is made again
+// after a rest, a bounded number of times. While no pack marks a picture so, the check says it in a NOTE line
+// and proves nothing of the menus.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
@@ -39,6 +41,10 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
+// The check's own patience for the kit's loading after a ride (no number of the game): how many times the
+// screens are shown, and the rest between two showings.
+const SHOWINGS = 40;
+const REST_MS = 250;
 
 try {
   // The files: every picture of the build stands in the ledger.
@@ -112,7 +118,7 @@ try {
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, all }) => {
+      const w = await second.evaluate(async ({ steps, all, own, tries, restMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
         const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
@@ -131,9 +137,13 @@ try {
           return shown;
         };
         try {
+          const count = (held) => own.reduce((n, size) => n + (held[size] ?? 0), 0);
           g.openScreen('title', 'first_ride');
           await g.draw();
-          const shown = await show(all);
+          // Each screen's first moment first: what the same showing must hold again after the run.
+          let shown = await show(false);
+          const first = snap();
+          if (all) shown = await show(true);
           const stand = snap();
           g.openScreen('title', 'first_ride');
           await g.draw();
@@ -143,18 +153,28 @@ try {
           const run = snap();
           g.openScreen('title', 'first_ride');
           await g.draw(); await g.draw();
-          const shownAgain = await show(false);
-          const again = snap();
-          return { shown, stand, run, shownAgain, again };
+          // The kit loads the menus' pictures again in its own time once the ride is left (src/ui/paint.ts,
+          // `Kit.hold`; a part asked meanwhile is its stand-in, and the page gives no word of the loading's
+          // end): the screens are shown, and shown again after a rest, until the first showing's pictures
+          // stand or the check's patience ends.
+          let shownAgain = 0, again = snap(), showings = 0;
+          while (showings < tries) {
+            shownAgain = await show(false);
+            again = snap();
+            showings += 1;
+            if (count(again.held) >= count(first.held)) break;
+            await new Promise((done) => setTimeout(done, restMs));
+          }
+          return { shown, first, stand, run, shownAgain, again, showings };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0] });
+      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, tries: SHOWINGS, restMs: REST_MS });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
         say(ofMenus(w.stand.held) > 0, `${name}: the menus' pictures are held while the menus stand (${w.shown} moments shown; ${ofMenus(w.stand.held)} textures of the menus' own sizes held, ${mb(w.stand.liveBytes)} MB held in all)`);
         say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run)`);
         say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
-        say(ofMenus(w.again.held) > 0, `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run; ${ofMenus(w.again.held)} textures of the menus' own sizes held)`);
+        say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.showings} time${w.showings === 1 ? '' : 's'}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
       }
     }
     await context.close();
