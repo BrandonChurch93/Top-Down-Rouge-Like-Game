@@ -14,7 +14,7 @@ import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
 import owed from './codex_owed.json';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
-import { SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
+import { BACK, SECTION_CHIPS, TABS as TAB_SCREENS, closed, controlOf, linkOf, press } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
 
@@ -311,3 +311,13 @@ describe('the Armoury\'s reducer', () => {
     }
   });
 });
+
+describe('the road\'s Back on the Armoury (G, Dec 3, 2:23 AM: Back comes to the reducer first)', () => {
+  it('is left to the road, with an entry chosen or none: no window holds a detail without its list', () => {
+    expect(press(a, BACK)).toBeNull();
+    const met = entries().find((id) => isMet(a, id))!;
+    expect(press({ ...a, chosen: met }, BACK)).toBeNull();
+    for (const c of everyFile(SCREEN)) expect(tilesOf(c.file.elements).length, `${c.moment} ${c.family}${c.size}`).toBeGreaterThan(1);
+  });
+});
+

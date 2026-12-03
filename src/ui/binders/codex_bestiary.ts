@@ -252,6 +252,14 @@ export const bind: Binder = (elements) => {
 
 const CHIP = 'chip ';
 const ALL_LANDS = 'menu.codex.filter_all';
+/** The road's own arrow, as a control's id (src/ui/road.ts). */
+export const BACK = 'back';
+/**
+ * The families where a body's page stands alone, with no grid beside it: the two phones, as the lists composed
+ * them (tests/ui/binders/codex_bestiary.test.ts holds this against the carried files).
+ */
+export const PAGED: readonly string[] = ['upright_phone', 'sideways_phone'];
+export const pagedIn = (family: string): boolean => PAGED.includes(family);
 /** The view with no body opened: what the road's Back from a phone's page lays (SCREENS-menus.md l.586). */
 export function closed(view: BestiaryView): BestiaryView {
   const { opened: _opened, ...rest } = view;
@@ -261,8 +269,13 @@ export function closed(view: BestiaryView): BestiaryView {
  * A press on the Bestiary (src/ui/road.ts). A tab; a chip of the land jump row (SCREENS-menus.md l.524: all
  * lands, or one land by its code); the tile of a body met (its page, on the moment `bestiaryMoment` names).
  * Null for a body not met (SCREENS-menus.md l.246, "A lock stays a silhouette until its entry is earned").
+ * The road's Back comes here first (G's mail of Dec 3, 2:23 AM): where a body's page stands alone (`pagedIn`)
+ * Back closes the page and the grid is laid again (SCREENS-menus.md l.586, "Back from a detail restores the same
+ * tab and scroll"); with no page open, or where the page stands beside the grid (`beside`), it is null and the
+ * road leaves the screen.
  */
-export function press(view: BestiaryView, control: string): Step<BestiaryView> | null {
+export function press(view: BestiaryView, control: string, beside = false): Step<BestiaryView> | null {
+  if (control === BACK) return view.opened !== undefined && !beside ? { kind: 'stay', view: closed(view) } : null;
   const tab = tabStep(view, control, screens[0]);
   if (tab !== null) return tab;
   if (control === ALL_LANDS) {

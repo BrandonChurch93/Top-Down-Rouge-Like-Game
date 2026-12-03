@@ -2,6 +2,113 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT 1 (Dec 3, 2026, about 2:55 AM MT): R5 of kit/REQUESTS.md, the kit's parts by their pictures and the face from a committed file
+
+Ordered by the lead (2:21 AM MT; his note of 2:42 AM: the bars are G's, keep PAINT to R5). Holds origin/main
+d3960359 (T21) and origin/agent/screens d287bf4 (WORLD BOOT, with G's cut of a bar's fill to its amount).
+src/data/MANIFEST.json: not moved by me.
+
+### 1. What it holds
+
+- `src/ui/kit-register.ts` (new, mine; no Pixi, plain data and sums):
+  - reads `public/assets/ui/kit/register.json` when the site is built (`import.meta.glob`); with no file the
+    register is `NO_KIT` and every part is the stand-in of compose.ts, as before. Nothing is probed at run time
+    (tests/app/page-check.mjs fails a page on any load refused), and every address is relative (`assets/ui/...`).
+  - `readRegister(raw)`: a row that cannot be drawn (no file of the pack, an outside or absolute address, no
+    size, no kind, a frame with no slice or slice_pt, a plate with no caps) is left out and said in `faults`.
+  - `lay(register, piece, rect)`: how a part is put in its box. A `frame` is nine slices with its top slice
+    `slice_pt` thick (the compose tool's own word and rule; the cut itself is LR479's, read from the row and
+    never worked out here); a `plate` is three slices, its height filling the box and its caps keeping their
+    shape; a `piece` is laid whole. `bleed` lies outside the box. A state with a row of its own (`states`) is
+    drawn by that row. A box smaller than its corners draws them smaller.
+- `src/ui/paint.ts` (lent for PAINT): a rect item that tells its part (`piece`) and whose part has a loaded
+  picture is a `NineSliceSprite` or a `Sprite` in the items' own order; every other shape is drawn as before.
+  `kitOf(register)` loads each picture once, and the display face by `FontFace` from the register's file; the
+  words are in the stand-in face until it has loaded (and for ever with no file). `ScreenPainter(kit?)` takes a
+  kit for a test; the app's `new ScreenPainter()` is unchanged and uses the committed register.
+  Lines touched: the head and the imports; `Kit`, `kitOf`, `committedKit`, `pieceOf` (new, before the class);
+  the constructor (new); `show()` (the key holds the kit's stamp; the two loops became `lay(items)`); `lay()`
+  and `painted()` (new); `word()` (the face, in the pool's label and the style). `shape()`, `drain()`,
+  `destroy()` and `STAND_IN_FACE` are as they were.
+- Tests: `tests/ui/paint-kit.test.ts` (32): the register read whole and with faulty rows; a part with a picture
+  and a part with none, in each of the four windows' pt (rules.json `shapes.<family>.scale`); the frame's corner,
+  the plate's caps, the piece, the bleed, the state; the committed register (no fault; no row whose file is not
+  on disk; `NO_KIT` exactly when the tree has no register.json); and the painter itself in node (PixiJS loaded
+  with a stand-in `navigator`): a registered part is a NineSliceSprite or a Sprite, an unregistered one a
+  Graphics, in the items' order; the stand-in until the picture has loaded.
+- `tests/ui/binders/codex_bars.test.ts` (5): a task's bar of the achievements at nothing done, at a share and
+  done whole, in the four windows, on G's cut (the bars this package's binder fills; the HUD's are G's test).
+- The two Codex reducers answer the road's Back (G, 2:23 AM): the Bestiary closes a body's page where it stands
+  alone (`PAGED`: the two phones, held against the carried files; `press(view, control, beside)`), else null;
+  the Armoury is null (no window holds a detail without its list).
+
+### 2. What is not there yet, and whose it is
+
+- compose.ts (G's) tells the painter no part: an item carries no `piece`. ASKED of G (2:29 AM): the rect item
+  of an element with a `part` gains `piece: { part, state, pt }` (pt = the screen px of one pt at the element:
+  `scale * rules.shapes[lay.family].scale`). Until then every screen is the stand-in, as today, whatever the
+  register holds. The one line is in my mail to Q8 and G.
+- The pack: Q8's (`/root/kit_builder`, branch agent/world-kit; `node pipeline/art/ui_kit.mjs` writes the
+  register and the pictures; KIT 1 STATED for 3:30 AM MT). No file of public/assets is in this rev.
+- Next in the painter (agreed with Q8, 2:40 AM): a hollow frame's floor (`floor`, `floor_inset_pt`,
+  `floor_fill`; the floor's `px_per_pt`), cropped under the frame; then the inner shadow. An element's `icon`
+  by a `piece` row (needs compose to tell it). A plate's run is stretched, not mirrored (Q8 names it a fault of
+  kind in its proof). Every picture is loaded at the site's start, not by screen.
+
+### 3. The register's shape and the pack's place, as agreed
+
+Agreed with Q1 (`/root/sheets_builder`, its mail of 2:36 AM) and Q8 (its mail of 2:37 AM, mine of 2:40 AM):
+
+- Place: `public/assets/ui/kit/<part name>.webp|png`, `public/assets/ui/kit/register.json`,
+  `public/assets/ui/fonts/Vollkorn-wght.ttf` with `Vollkorn-OFL.txt`. Written by Q8's script only. Plain names,
+  no hash; lossless WebP for alpha; no side over 4096 (Q1's rules for the folder). The name `ui` is no pack's.
+- Shape: `{ version, originals: { "<path>": "<sha256>" }, fonts: { display: { family, file, weights } },
+  parts: { "<the layout's part name>": { file, size: [w, h], kind: "frame" | "plate" | "piece",
+  slice: { left, top, right, bottom }, slice_pt, caps: [left, right], bleed?, states?: { "<the layout's state>":
+  "<row>" }, from | made } } }`. `file` is relative to `public/assets/ui/`. A row with `states` carries its
+  default state's file, size and kind. A part made by code (the bar fills, `button.tool.spent`) has no row.
+  `originals`, `from`, `made` are Q1's marks, read by `npm run marks`, not by the painter.
+- Keys Q8 writes that the painter does not read yet: `floor`, `floor_inset_pt`, `floor_fill`,
+  `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `ink`, `by_code`.
+- WARNING of Q1: `npm run art -- --check` on main names a folder of public/assets/ with no pack as a fault
+  until WORLD's next rev; Q1 mends it.
+
+### 4. MEASURED
+
+- A trial end to end with a made-up pack (untracked, deleted after: a frame, a plate, the Vollkorn file of
+  research/round7/compose/fonts/, a register of four rows) and the one line in compose.ts (uncommitted):
+  `npm run build` exit 0, the pack in dist/assets/ui/, 0 outside addresses; `node tests/ui/stills/screens3.mjs
+  abandon_confirm` drew the four windows with the frame's corners whole at one size, the plates' caps round
+  and the words in Vollkorn. Seen by me on the stills; the stills are not committed.
+- PixiJS 8.23.0: `NineSliceSprite.width` is its own unscaled width, so the corners keep the kit's scale by
+  `scale` and the box is filled by `width = box / scale` (read in node_modules, and held by the painter's test).
+- On 10b2f8a (the code of the rev; the commit after it adds this section alone), Dec 3, 2026, 2:42 to 2:50 AM MT:
+  - `npm test` (plan-values --check, tsc --noEmit, vitest): exit 0; 220 files passed, 0 failed; 3,087 tests
+    passed, 0 failed, 34 skipped.
+  - `npx tsc --noEmit`: 0 errors.
+  - `npm run build`: exit 0; dist holds 2,308 files; 0 paths not relative, 0 outside addresses.
+  - Mine alone: tests/ui/paint-kit.test.ts 32 passed; tests/ui/binders/codex_bars.test.ts 5 passed;
+    codex_armoury and codex_bestiary 32 passed; G's tests/ui/bar-amount.test.ts 16 passed.
+- origin/main had moved to d8ad8b5 (SOUND 3) when the run ended: not in this rev; merged in the next.
+
+### 5. FAULTS OF THE COMPOSED FILES (for the manager, by the lead)
+
+Seen on the stills of REV 3 (section 5 there); none is mended by me, the layouts are as composed.
+
+| Screen | Family | Text size | Element | What is seen |
+|---|---|---|---|---|
+| codex_bestiary `land_rule_entry` | sideways phone | 125% | the land's name (box 212 by 24) | two lines; the second lies on the first line of the lore |
+| delete_save (both steps) | upright phone | 100%, 125% | the title and the head rule | the rule runs through the title's second line |
+| codex_bestiary `entry`, `elite_entry`, `lord_entry` | iPad, upright phone, sideways phone (`lord_entry`) | 125%, 150% | `entry panel head word` (67 high, size 32, `scales: false`) and the head rule | the rule runs through the name's second line (Ironclad Captain, Gargoyle Hound, Castellan Vane) |
+| codex_armoury (every moment) | upright phone, sideways phone | 125%, 150% | the four section chips | Relics and Fusions are out of sight to the right; in `sections_scrolled` the chosen chip is not in view |
+| codex_armoury detail | iPad, sideways phone | 100% and up | the recipe box | cut at the detail's foot (a scroll) |
+| codex_achievements `list_scrolled` | sideways phone | 125%, 150% | `chosen task words` (`clip: y`, content 299 and 308 in 245 and 243) | the reward is below the panel's foot (a scroll) |
+| resume_panel `tile_name` | sideways phone | 125%, 150% | the name plate | lies over the end of the land's name |
+| resume_panel `boss_note` | every family | every size | the note | takes the place of the strip's lower row |
+| import_save preview | iPad, sideways phone | 150% | the land's name and its count | on one row, not on one baseline |
+| save_notices `controller_lost_menu` | every family | every size | the notice plate | none is composed |
+| teach_captions `teach_ride` | every family | 150% | the `trail` flourish | an empty box right of the words (a placeholder) |
+
 ## REV 3 (Dec 3, 2026, about 2:20 AM MT): on T21; a reducer a screen; every Codex entry has a page; the stills looked at
 
 Holds origin/main d3960359 (T21, merged with no conflict) and origin/agent/screens e7b19fd. The counts of the

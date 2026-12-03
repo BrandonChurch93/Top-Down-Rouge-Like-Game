@@ -14,7 +14,8 @@ import owed from './codex_owed.json';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
-import { closed, press } from '../../../src/ui/binders/codex_bestiary';
+import { BACK, PAGED, closed, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
+import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
@@ -264,3 +265,32 @@ describe('the Bestiary\'s reducer', () => {
     expect(press(a, SCREEN)).toBeNull();
   });
 });
+
+describe('the road\'s Back on the Bestiary (G, Dec 3, 2:23 AM: Back comes to the reducer first)', () => {
+  const met = a.met[0]!;
+  const open: BestiaryView = { ...a, opened: met };
+
+  it('closes a page that stands alone, and the grid is laid again as it was', () => {
+    expect(press(open, BACK)).toEqual({ kind: 'stay', view: a });
+    expect(press(open, BACK, false)).toEqual({ kind: 'stay', view: a });
+    expect(bestiaryMoment(closed(open).opened ?? null)).toBe(grid);
+  });
+
+  it('is left to the road with no page open, and where the page stands beside the grid', () => {
+    expect(press(a, BACK)).toBeNull();
+    expect(press(a, BACK, true)).toBeNull();
+    expect(press(open, BACK, true)).toBeNull();
+  });
+
+  it('names as paged exactly the families whose carried page holds no grid', () => {
+    expect([...PAGED].sort()).toEqual(FAMILIES.filter(pagedIn).sort());
+    for (const family of FAMILIES) {
+      for (const moment of Object.values(PAGES)) {
+        const inGrid = tilesOf(fileOf(SCREEN, grid, family).elements).length;
+        const onPage = tilesOf(fileOf(SCREEN, moment, family).elements).length;
+        expect(onPage < inGrid, `${moment} ${family}: ${onPage} tiles on the page, ${inGrid} in the grid`).toBe(pagedIn(family));
+      }
+    }
+  });
+});
+
