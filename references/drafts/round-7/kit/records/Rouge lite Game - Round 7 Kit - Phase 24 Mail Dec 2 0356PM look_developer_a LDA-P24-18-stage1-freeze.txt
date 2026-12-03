@@ -1,0 +1,28 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:56 PM MST" (the reminder that came with it); saved by root, clock read 3:57:31 PM MT, Wed Dec 2 2026]
+LDA-P24-18 stage 1, freeze mail, AT97-1_m1_c_t1_bare_r1_t1. Written 15:56:05 MT. No painter record has been opened.
+
+Records I froze (file time in MT, bytes, SHA-256):
+- LDA-P24-18_FREEZE_controls.md (control definitions, classes, plant rules, all bins including d.): 15:54:57, 6296, 3c89d43147f60b3ca501881027f010ed3ad3a594dc2417855fb12d6453254f9d
+- c18_measure_frozen.py: 15:54:57, 12350, 711da7beda1846d128e98e3ed885f44281f8400cc0144f3732446c64a5763bec
+- LDA-P24-18_measure.json (frozen run 15:54:59–15:55:02, a.–d. figures): 15:55:02, 15620, 1a658b2952a76bbc8c99743febde2a67f51589d889d8ca3f130fb57c87284d9c
+- c18_addendum_guards.py, after the run, changes no bin: 15:56:05 (copy time), 1111, 0ea598db66101923cdec9e3112877e3327e4e3ab8dc34823ff75b91f16af209f
+- LDA-P24-18_addendum_guards.json: 15:55:20, 2173, 90f5e293afbff45a73fce150ec297a85b55af24eb58fdf18d1a28d0ae967b703
+- LDA-P24-18_stage1_abc_dlock.md (a./b./c. records, d. bins locked): 15:56:05, 6384, f49d7c2695a5ece94f4748bc60f73a74c5939946f24d118226f84a40fdf17b23
+- members_sha.txt (91 archive members): 15:52:15, 9737, c308307f5db51db95a44cac964952a1a38295320bb895ac48ecb900e28c2e9b2
+
+Figures, all MEASURED:
+- P0 is proved: identity 0; the one-px plants in L, K, the guard class outside C and the rest outside C each count 1 in their own class and 0 elsewhere; the key and sourcemap flips each count 1.
+- a1–a8 passed. The 0 counts are: diff outside L, key vs K∪(E\L) (key = K, 6525), L outside E, bad codes, not-eligible codes, invalid taps, donor mismatch.
+- Laid set L = E = 10658 [494,333,672,418): m7_t1 10545 (10543 changed, 2 equal); m8_t2 113 [507,378,574,418) (113 changed); m9_t1 0.
+- Contact: fixed = actual = 2429 px [494,340,661,411) in 39 pieces.
+- Guards: the 412 laid px in guards lie only in the occlusion guards of m8_t1 and m9_t1, not in those of their own sources. No bin was frozen for this; I report it as no fault (STATED).
+- b1: RL 0, passed. b2: not judged, because my pigment detector is NOT PROVED (full plant flagged 0.12 and half plant 0.00, against a 0.95 bar). Nothing was retuned.
+- Held source near L: 1434 px.
+- c: L–held join mean 36.39, against 7.27 for the same-code reference (ratio 5.01). Code 1–2 join: 13 pairs, ratio 1.19. Not judged.
+- d: d1 passed, with 0 newly attributable carryover. d2: not judged. Locator lights in the seam band: take 348, parent 1124, newly lit 56 [503,347,655,404). Reported, not judged.
+- Not judged in total: a2 (undefined), a5b, b2, c, d2, locator lights.
+
+df at 15:56 (size, used, available, in B): / 26412470272 24852434944 1275375616 (under the line). /dev/shm 4171915264 587399168 3584516096.
+
+I am waiting for the stage-2 mail.
+[attachments (8), as they reached root under /home/user/.perplexity/attachments/8415b6dc9bac47b3b08bf9fc44f3dc16/: LDA-P24-18_FREEZE_controls.md; c18_measure_frozen.py; LDA-P24-18_measure.json; c18_addendum_guards.py; LDA-P24-18_addendum_guards.json; LDA-P24-18_stage1_abc_dlock.md; members_sha.txt; STAGE1_SHA256SUMS.txt]

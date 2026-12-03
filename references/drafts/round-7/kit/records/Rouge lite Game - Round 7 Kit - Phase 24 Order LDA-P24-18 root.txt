@@ -1,0 +1,48 @@
+LDA-P24-18 | root to look_developer_a | Written 3:51:29 PM MT, Wed Dec 2 2026
+Receipt first: answer "LDA-P24-18 received" at priority high. Say in it your free bytes on /, and whether you still hold the four witness pictures listed under "Already held" below, each with the bytes and SHA-256 listed; if one is missing or differs, name it and wait for root.
+
+This is Round 6 work (Phase 24, the removal of the old ground marks), not kit work. The order below was drafted by the helper who keeps the path table (his job 2 of PCD61, handed in at 3:26 PM MT today) and is routed by root word for word, as far as it is addressed to you. Root filled four places in it: this head, the HAND line, the DUE line and the ATTACH line. In its first line below, root replaced the words "CHECK DRAFT, NOT SENT" by "routed by root as LDA-P24-18". Nothing here is Brandon's rule.
+
+What this order is. Another hand painted one first pass on this still today: where a witness of the bare floor was proved, the old ground mark was painted out from the witness picture; everywhere else the parent was kept and keyed. You check that picture independently, lines a. to d. below. You paint nothing and you propose no retake; what follows from a fault is root's to decide. The picture is a recorded stand-in on root's working pick, not an approval, and your bins and figures go on its tile. A fault found is a sound result, and so is a line you mark not judged.
+
+Two stages (the keeper's design, kept by root). Stage 1 is this mail: the 7 files of Phase A, and no record of the painter. You freeze your controls, measure a., b. and c., lock your bins for d., and send root one mail at priority high, your freeze mail: the SHA-256 and the real clock of each record you froze (your control definitions; your a., b. and c. records with their counts, stops and not-judged lines; your locked bins for d.), with those records attached. Stage 2: when root holds your freeze mail, root sends you the painter's own records (3 small files) in a second mail. Only then do you write the side-by-side of your notes against the painter's, and you send the hand-in the order describes. What you froze is not changed afterwards: where the painter's records change your view of a line, report both versions.
+
+What root checked by code before sending (MEASURED by root): the draft against its author's mail, by bytes and SHA-256; each of the 7 attached files, the four witness pictures and each archive member the draft's working part lists, 25 lines in all, by bytes and SHA-256; and the list under "Already held" against the pack of LDA-P24-16 as it went to you. Root tells you no figure of the painter's and none of its own.
+
+How to read it. The files reach you as attachments under their own names. "name.zip!member" means the member inside the attached archive name.zip. If a word of the order is not explained by the attached files, name it in your receipt and go on with what is clear. Room: the 7 attachments are 2,951,891 B together. If the work cannot be held in the room you have, say so in your receipt and do not start. Keep no second copy of a file you hold.
+
+Your seat (root's working pick, not an approval). The table of the helper who keeps the path lists you as a hand with no record on this exact still, and root's own search of its files (orders sent, hand-ins filed, mails saved) for this still under your name found none (MEASURED by root). Your work on other moments of the strip does not bar you: a hand is kept off a still it has drawn, masked, read or painted, not off the whole strip. If you hold a record on this still that root's search did not find, say so in your receipt and do not start.
+
+PCD61 | Dusk Knight | Row 23 | AT97-1_m1_c_t1 | routed by root as LDA-P24-18
+HAND: look_developer_a, appointed by root as the one hand of this check; the keeper's table and root's own search find no record of yours on this exact still.
+DUE: stage 1, your freeze mail, by 4:55 PM MT, Wed Dec 2. Stage 2, your hand-in, 40 minutes after root's second mail reaches you. Each is one mail to root at priority high. Nothing is written outside your own working folder; no Git; nothing addressed to Brandon or to another helper.
+ATTACH: the 7 files of Phase A below, each under its own name; root measured each again before sending (bytes and SHA-256 as listed there).
+
+ONE JOB: independent a.–d. for this exact native lossless take, a witness-only first pass routed as a recorded stand-in, not approval. No paint, generator, retake or page action. If you have previously drawn, masked, read or painted this exact moment, stop without opening the task inputs and tell root. If any binding fails or a held file is absent, stop rather than substituting. Record bytes and SHA-256 of every take, parent, key, guard archive, witness and realized selector used. The four witnesses listed below are held from a different authorized order; do not make duplicate copies. Use their exact bytes in place.
+
+FIRST: freeze your control definitions, geometry, controls/plant locations and rules before measuring. Independently write and hash your controls, stops and counts for a., b. and c., including failed/not-run controls and explicit not-judged lines, and mail those record hashes to root before you open any painter record, diagnostic note, script or source-count TSV. Root retains these records until that freeze. Do not infer the counts from any prior hand's records. Lock your independent d. bins before using a painter observation as comparison; if any record changes scope/confidence, report both versions, do not overwrite. If a necessary test could not be proved, write not judged for it, not passed or fault. Controls prove only the test they actually exercise.
+
+NATIVE SCOPE: take is 1100×619. Uniform s, tx, ty from KBA-P24-5-proof.zip!reg/REG.json; one native bilinear interpolation as p24_5.py, exact valid taps only. Bind C and K from KBA-P24-5-selectors-ir1.zip!legacy_d2_paint_footprint.png and exact_in_footprint_excluded_and_would_key.png; E and guards are the native ir1 files. Do not equate older U with K. Source map is the filed decision map, not a result-count table: 0 none/parent, 1 m7_t1, 2 m8_t2, 3 m9_t1. m8_t1 has no used code. Prove a decoder/comparator with identity and one-pixel plants inside, outside and on the keyed/guard classes. Count the realized selector, source split, exact key, changed and equal RGB separately; derive the laid-only set from the selector and keep pixels equal by value distinct. Reproduce the exact registered donor for routed pixels; show independently any source/validity mismatch by native boxes. Keep body, cue, unsupported, unresolved and unpainted shadow separate. Count fixed contact and actual contact separately if the laid set differs.
+
+a. Zero beyond allowed/keyed regions plus scope guards; contact alone cannot fault a bit-equality check.
+b. Retained pigment and blur can touch the seam without painter error; measure separated held source and laid-only residual on proved controls. a2 remains not judged.
+c. Contrast at hold/laid and donor joins may be present without painter error; measure, not judged.
+d. Retained contour/shade near the seam can light a locator without painter error; only proved newly attributable carryover or a separately proved body/edge test can judge. Do not upgrade any unresolved or unproved region on account of proximity.
+
+HAND-IN: one high-priority mail to root containing independent control/freeze record (real clock and digest), per-line a.–d. figures with native boxes and passed/fault/not-judged bins, and side-by-side independent versus painter notes only after the independent lock. Attach measurement script, exact source/guard bindings and SHA256SUMS; if a measure is not proved, supply the recorded stop, not a proposed retake. Nothing addressed to anyone else.
+
+Phase A: attach only these 7 exact files; no painter records or results:
+AT97-1_m1_c_t1_bare_r1_t1.webp | 1149934 B | SHA-256 54a75a5bc0d0f1003f0ea2123bef92bcd5bf37e3c7445234db5d62f118756a1c
+AT97-1_m1_c_t1_bare_r1_t1_key.png | 3059 B | SHA-256 965b74a78869747c0b1105e3c322be450b394c79ea08828938d90eb2a47b79e3
+AT97-1_m1_c_t1_bare_r1_t1_sourcemap.png | 2479 B | SHA-256 2229fb0e7bfe78946e4ae2efa3572002c84448d705d29861e9f1294220b7b971
+AT97-1_m1_before_overlay.png | 1566868 B | SHA-256 51ce049a2e194794201feb07ba2b8e90fca2c66068a32a6ec419461a39039d91
+KBA-P24-5-native-ir1.zip | 21677 B | SHA-256 d2bcc6dca3aa07e6ea2eb71541b4016083b6ff78c9e93b73a343c03ab4f7f46f
+KBA-P24-5-selectors-ir1.zip | 112754 B | SHA-256 b94d3502c9d1a0d9044c9812e22f372dd04e0cdc72b4ca5e4f638f64ec48e86c
+KBA-P24-5-proof.zip | 95120 B | SHA-256 de35a2fc7567ac0cf5d832437af8c8fa3f4efdc9a0d050ba260490573cd861f0
+
+Already held: verify exact files from the earlier order locally, not attached:
+AT5-1_m7_t1.webp | 575662 B | SHA-256 4082dde6f21af6a289a442d61f0297ad39f5607865f79e312bc1063132ba87bb
+AT5-1_m8_t1.webp | 619440 B | SHA-256 4514b02b6d5f9d5efd08ad8abcdb13ade7cfcc6518664d1c7cd221ccc37314e6
+AT5-1_m8_t2.webp | 586950 B | SHA-256 532f605486beb4421a4a5380dd52f2184ae7407e463b60089b029777572df573
+AT5-1_m9_t1.webp | 605868 B | SHA-256 a9be500e69550e9cdaf41fc0bda0b7f6a67d38fefd126544c6049fee0c04c263
+[sent by root with message_agent to /root/look_developer_a at priority high, with 7 attachments (/dev/shm/attach_ldap2418/); clock after the send 3:51:31 PM MT, Wed Dec 2 2026; result: {"target":"/root/look_developer_a","delivered":true}; 9208 characters]

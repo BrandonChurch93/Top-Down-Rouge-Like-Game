@@ -1,0 +1,27 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:02 AM MST" (the reminder that came with it); saved by root, clock read 8:03:11 AM MT, Wed Dec 2 2026; where the mail reads "&amp;", "&lt;" or "&gt;" it is the ampersand, the less-than or the greater-than sign as the mail reached root]
+PAB75 job 1 hand-in, row 69 AT5-2_m7_t2_bare_r1_t1 (8:02 AM MT). All MEASURED. Rules re-proved on this parent; the changes are stated in the md.
+
+Bins:
+- a. passed: 0 changed px outside fp, 0 in body, 0 in unresolved; 53,769 of 53,779 changed inside fp. 10 fp px equal the parent, single px, all in the moment part; places are in the md. Held box: 0 of its 99 non-fp px changed and all 39 of its fp px changed. On the take it has 28 lane px, all unchanged parent px, against 61 on the parent; reported apart.
+- b. passed on all three proved readers:
+  - lane (a* ≥ 22, b* &lt; a* − 2, runs of 4+): must-fail 42,192 of 46,892 hit; must-pass 0 of 69,408 clean px near the window.
+  - white stroke (L* ≥ 70): must-fail 3,414 hit; must-pass 0.
+  - white tint (62 ≤ L* &lt; 70): must-fail 724 hit; must-pass 0.
+  The take reads 0 of each inside fp, in both the key and moment parts. All lane hits in the ring and window are on unchanged px: no-mask 2, body 22, unresolved 165. Limit: on all clean floor of the frame, flowers and specks read lane 13,308, stroke 170 and tint 184; near the window, 0.
+- d. NOT JUDGED. Novel colour: 0 px. The proved dark-patch reader (planted shadow 182/280, yardsticks 0/0) finds 1 place, [664,542,800,592) 2,243 px, the cast shadow under the leg and claw. The parent is dark too at 79% of it, against 0.00 on the plant. STATED from my eye: the take's dark reaches higher against the leg than the parent's. Whether it is this moment's shadow or one carried from m10 is UNKNOWN; I did not register m10.
+- c. measured, not judged: texture ratio key part 0.60 and moment part 0.79, against yardsticks 0.89–1.11. Top step −6.26, against yardsticks −0.22 to +0.03. Key-border step +1.80 (key RGB 40.1, 39.4, 36.3; moment RGB 38.9, 37.9, 35.0), against yardsticks +0.54 and −1.46.
+
+My counts match yours for every mask and the key.
+
+Files in r6/marks/out/pab75/ (sha256):
+- load75.py dcf0c4aba1cc24fe2cf6ab1aa733f02dce16e39c17f983a730e35d006857f52e
+- job75.py 657bd82839e948d78761031570b3b63c1cd3f85656676cf2e749e5b8fd88cfae
+- PAB75-ROW69.md 0ad1694d4e0b5361d4778613f914245d14be0e49ce5626550c9f229938bb2bde
+- PAB75-ROW69.tsv 87198567471cea72a593f19497829b56e0a6a8f6438d0c43a9560038a6929808
+- PAB75-ROW69-AT5-2_m7_t2_bare_r1_t1-key-part-parent-take-200pct-native-648-483-858-599.png a81d6e3603798fe21ad757db8221cbecc36138a1727c03fdd0aec29852e0492f
+- PAB75-ROW69-AT5-2_m7_t2_bare_r1_t1-right-part-parent-take-200pct-native-836-468-1199-642.png d27a7c8aa6e8d8948c84e5821051705beac8d939b4840c5ed47b5779fb8ca650
+- PAB75-ROW69-AT5-2_m7_t2_bare_r1_t1-d-place1-parent-take-200pct-native-656-534-808-600.png 08ad9d826ac0a9d923fec0109b7392be5e77219a9a437bec9087afd7b9851e46
+- SHA256SUMS-ROW69 1214600ac0872da3e091d82047a060eb4e88d13a577c868626e5f60a29cf7538
+
+160,891 B in the folder. Free disk: 1,498,816,512 B, about 18 MB below 6:09 AM; the drop is not from my files. Job 2 (row 70) is under way.
+[no attachments]

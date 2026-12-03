@@ -1,0 +1,43 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:32 PM MST" (the reminder that came with it); saved by root, clock read 2:33:35 PM MT, Wed Dec 2 2026]
+HBA-P24-16 AT97-1_m2_c_t1, hand-in. Clock 14:32:26 MT. Free disk: / 15,613,952 B and /dev/shm 16,814,080 B. This is a record, not an approval. I did not stop under step 3.
+
+Order of work: controls and lane window [360,300,700,440) frozen at 14:27:54, before the zip was opened at 14:28:51. All inputs match your bytes and shas. I did not open horse_builder_b_round6_M1.tsv during this job. No figure or registration from HBA-P24-15 is used as a proof; everything was re-run on this still.
+
+Hard links (note 1 item 3): after measuring the same SHA-256, the four witness webps in attachment folder 1816e8e6… are now hard links to the copies in 05a4dbfa…, and my /dev/shm working copies are linked the same way. Nothing was deleted.
+
+Results (MEASURED unless marked):
+- Comparer: PASS. The equal pair differs by 0 px. One-px flips in-mask at (652,381) and outside at (10,10) give exactly 1 px each.
+- Eight-px rule: dilate(old_mark) less body, cue, unwitnessed and cannot_tell equals fp_d2, 18,066 px, with 0 px different. d1 also matches. Nothing was erased.
+- Registration: PASS for all four witnesses. Translation is about 0 (m8_t2 +0.275,−0.05). Each had 6 of 6 anchors, residual ≤0.23 and MAE ≤1.21. A planted (+3,−2) was recovered within 0.33 px and fails at the old coordinates. Parent against itself passes. The mirror negative fails on all four.
+- Bare floor: B3 NOT PROVED on its one try. POS2 0.898, NEG_mark 0.482, NEG_shared_shadow 0.475; NEG_body 0.000, NEG_shadow 0.006. STATED: my NEG_mark block was half plain floor in this parent, a flaw found after the run and left recorded. Nothing was tuned, so the support is my eye read, STATED.
+
+The ir1 set (all disjoint, 0 overlaps):
+
+| kind | px | box |
+|---|---|---|
+| body | 29,556 | = d1 |
+| cue | 0 | – |
+| old mark | 15,077 | = dec |
+| fp | 13,869 | [425,333,673,418) |
+| unsupported | 5,397 | [400,333,515,418) |
+| unresolved | 394 | cannot_tell plus 17 px of a possible parent leaf under the lane line |
+
+Eligible px per witness: m7_t1 13,719, m8_t1 3,479, m8_t2 13,761, m9_t1 13,586. On the new selector, 0 fp px would be keyed. On the legacy fp_d2, 4,197 px have no witness.
+
+Main finding (STATED): the left lane, x 400–515, is under the parent's legs and shadow. All four witnesses also have their own pod or shadow there, so none shows bare floor. The one exception is a bottom strip at y≥396, x 425–515. The rest is one place of 4,112 px, [400,333,515,418), which d2 had as paint. If ir1 is painted, a vertical edge at x=515 meets the kept pink lane; that is a look for Brandon.
+
+Places: 3 recorded and 25 small runs logged. A lane-colour hit of 8 px at [406,356,410,360) is, by eye, the pod's glow seam outside the body_d1 edge. It is logged and unchanged.
+
+Contact for DO 5: 4,674 px of old mark stay, in 15 pieces. 269 fp px in 4 pieces touch them, and 8 of the 15 retained pieces are in contact. The risk note was not run.
+
+No paint is authorized on this coverage. Copies are in r6/p24/hba_p24_16/.
+
+Attachments (bytes, sha256):
+- HBA-P24-16-ir1-masks.zip (6 masks and 4 eligibility maps, stored), 17,027 B, 80ce503083754bc1b4ada9655a0fd689d649daa81f8fa6d734e2e977e0b6be79
+- HBA-P24-16 AT97-1_m2_c_t1.md, 12,597 B, 8e069d0340dc8ea45a7219035675693c226edb27e64431ef0efb41bdf7d7cfed
+- HBA-P24-16 AT97-1_m2_c_t1.tsv, 9,457 B, 5904dffd0bc8e34a428f6ca8b5e99add4943da24c93a84c3243dd36a79e28fdf
+- SHA256SUMS, 1,596 B, 86d3d00f556d5186d428e07d03cb43c1a2e3e8b3fea33925943c8e1cedfe075b
+- HBA-P24-16 AT97-1_m2_c_t1 sheet 200.png, 764,171 B, e0c08df9f1445a69d93aaf3009c356b87e71981d3e47366a1db229ea2907cf5a
+- HBA-P24-16 controls.json, 8,733 B, 12196183f614bd920fd7440c1928f30a7e359297599af0052ab38ef2356ad624
+- HBA-P24-16 FREEZE_controls.txt, 2,437 B, b72d4bc865675b0b71c190c6766b6046f47de00f112ef4cdb1d12ba04dbbc2f3
+[attachments (7), as they reached root under /home/user/.perplexity/attachments/7d926a46fd954bb68a58e5c265f9ded7/: HBA-P24-16-ir1-masks.zip; HBA-P24-16 AT97-1_m2_c_t1.md; HBA-P24-16 AT97-1_m2_c_t1.tsv; SHA256SUMS; HBA-P24-16 AT97-1_m2_c_t1 sheet 200.png; HBA-P24-16 controls.json; HBA-P24-16 FREEZE_controls.txt]

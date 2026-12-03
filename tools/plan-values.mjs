@@ -1,6 +1,9 @@
 // Reads the few values of the plan that the Phase 0 scaffold needs, each with the plan file and the
 // line it came from. Nothing here is typed: every value is matched on its line of game-plan/.
-// The lead swaps this for src/data/ when `npm run data` (pipeline/) lands.
+// src/data/ (made by `npm run data`, pipeline/) now holds every named setting, and the test scene
+// reads its named settings from there (src/scenes/test/plan.ts, typed access). This file stays as the
+// second reading of the same plan lines: both commands below fail when a named setting read here
+// differs from src/data/settings.json, or when the two were made from different plan commits.
 //
 //   node tools/plan-values.mjs           writes src/scenes/test/plan-values.json
 //   node tools/plan-values.mjs --check   fails if the committed file differs from the plan
@@ -127,16 +130,50 @@ export function readPlan() {
   };
 }
 
+/** Whether a name of `values` is a named setting of the plan (the row rule's number is not one). */
+export const isNamedSetting = (name) => !name.startsWith('cap_row_');
+
+/**
+ * Every way the values read here differ from src/data/: a named setting that src/data/settings.json
+ * does not hold as one number, or holds with another number, and a plan commit that is not the same.
+ * @param {{ planCommit: string, values: Record<string, { value: number, file: string, line: number }> }} plan
+ * @param {Record<string, { kind: string, value: unknown }>} settings src/data/settings.json
+ * @param {{ planCommit: string }} manifest src/data/MANIFEST.json
+ */
+export function againstData(plan, settings, manifest) {
+  const faults = [];
+  if (manifest.planCommit !== plan.planCommit) faults.push(`the plan commit is ${plan.planCommit} here and ${manifest.planCommit} in src/data/MANIFEST.json`);
+  for (const [name, v] of Object.entries(plan.values)) {
+    if (!isNamedSetting(name)) continue;
+    const s = settings[name];
+    if (!s) faults.push(`${name}: not a setting of src/data/settings.json (${v.file}:${v.line} gives ${v.value})`);
+    else if (s.kind !== 'number' || typeof s.value !== 'number') faults.push(`${name}: not one number in src/data/settings.json (${v.file}:${v.line} gives ${v.value})`);
+    else if (s.value !== v.value) faults.push(`${name}: ${v.value} at ${v.file}:${v.line}, ${s.value} in src/data/settings.json`);
+  }
+  return faults;
+}
+
 const isMain = process.argv[1] && process.argv[1].endsWith('plan-values.mjs');
 if (isMain) {
   const a = args();
-  const text = JSON.stringify(readPlan(), null, 2) + '\n';
+  const plan = readPlan();
+  const text = JSON.stringify(plan, null, 2) + '\n';
+  let settings = null;
+  let manifest = null;
+  try {
+    settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
+    manifest = JSON.parse(readFileSync(at('src/data/MANIFEST.json'), 'utf8'));
+  } catch { fail('src/data/settings.json or src/data/MANIFEST.json cannot be read. Run: npm run data'); }
+  const differ = againstData(plan, settings, manifest);
+  if (differ.length) fail(`the plan lines and src/data/ differ:\n  ${differ.join('\n  ')}`);
+  const named = Object.keys(plan.values).filter(isNamedSetting).length;
   if (a.check) {
     let committed = '';
     try { committed = readFileSync(at(OUT), 'utf8'); } catch { /* missing */ }
     if (committed !== text) fail(`${OUT} differs from the plan. Run: npm run plan`);
     const n = Object.keys(JSON.parse(text).values).length;
     console.log(`plan-values: ${OUT} equals the plan (${n} settings, 4 windows, 5 enemy classes, each with file and line)`);
+    console.log(`plan-values: the ${named} named settings equal src/data/settings.json, and the plan commit equals src/data/MANIFEST.json`);
   } else {
     writeFileSync(at(OUT), text);
     console.log(`plan-values: wrote ${OUT}`);

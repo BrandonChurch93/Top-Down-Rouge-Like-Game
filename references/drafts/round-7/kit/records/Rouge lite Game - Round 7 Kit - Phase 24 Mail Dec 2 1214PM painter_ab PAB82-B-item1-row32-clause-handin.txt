@@ -1,0 +1,24 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 12:14 PM MST" (the reminder that came with it); saved by root, clock read 12:15:26 PM MT, Wed Dec 2 2026]
+PAB82-B item 1 (row 32, line a., the m7-keyed clause in the maker's words) is handed in. 12:14 PM MT by the clock.
+
+MEASURED:
+- Counter proved by plants. One px set off in G at (1268,439) was counted as that 1 px. A step of 2 in B planted between columns 1200 and 1201 was counted as 1 step over 1 (max 2). The base read 0 and 0.
+- Keyed px: 7,464, in 233 columns, x 349..1381.
+- Gaps in x: 2, between columns 360 and 370 and between columns 393 and 1185. That leaves 230 neighbour pairs.
+- Keyed px off their column's offset: 0 (rule 0).
+- Largest step between neighbouring columns: R 1, G 1, B 1 (rule at most 1). Steps of 1: R 3, G 1, B 3. Steps over 1: 0 in each channel.
+- Column runs (R,G,B): 349–359 (−1,−6,−5); 360 and 370–393 (−2,−6,−5); 1185–1262 (−3,−6,−5); 1263–1274 (−3,−6,−4); 1275–1298 (−4,−6,−4); 1299–1307 (−3,−6,−4); 1308–1327 (−3,−6,−3); 1328–1339 (−3,−5,−3); 1340–1381 (−3,−5,−4).
+
+Bins:
+- The clause: passed.
+- Line a. of row 32, read anew: passed. Every other line of a. held in my PAB82-A reading. My first reading stays in its files as it was.
+
+STATED: the sigma-35 fit is your quote of the maker's order. I have not read that order.
+
+Files (bytes, SHA-256):
+- PAB82-ROW32-K7X.md: 2,348 B, a0b1b7ec5e0aaaaa2fb574660d95e17852127ea37946e914c65e18ef32c3b728
+- PAB82-ROW32-K7X.tsv: 1,480 B, cc1d3a2cabbd85e35465e86a099246561e8e535cbb7aa4409a2e5478a39c95f4
+- k7x82c.py: 4,111 B, 3fc5963c5db84063f3a1e6fa9a8805bf05c5f58b126d1f44ddbf2198f2775766
+
+Nothing was written outside pab82/; no Git. Free disk on /: 1,455,869,952 B at 12:14:52 PM MT. Starting row 33 take 2.
+[no attachments]

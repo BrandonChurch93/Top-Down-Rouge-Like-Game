@@ -1,0 +1,441 @@
+// S2 of work/PHASE-1-MAP.md: the rider. Steering to motion and facing, the view's centre, health, hurt
+// through the two safety timers, the armour, its floor and the Crushing cap, step 10 (takeHits), healing
+// and regeneration, death and the revive prompt, and the safety when the rewards close.
+//
+// Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
+// data; nothing of the game is typed here. Another module is reached only through ctx.modules.
+import { STEER_GRID, MODEL_WAY_STREAM, enemyById, stepSeconds } from '../contract/index';
+import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
+import type { SettingName } from '../../data/index';
+import { shapeTouchesRider } from './geometry';
+
+/** The kinds of attack the riders' table tells apart (ruling O10). */
+export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
+export const HIT_KINDS = ['contact', 'tell', 'boss', 'lord'] as const satisfies readonly HitKind[];
+
+/** What the rider counts of each kind of attack that reached him (rider.own.kinds). */
+export interface KindCount {
+  /** Hits that touched him and were asked of `hurt`. */
+  met: number;
+  /** Of those, turned away by a safety window or the contact interval. */
+  turned: number;
+  /** Of those, waived by the riders' "model's way" (only with RunStart.modelWay on). */
+  waived: number;
+  /** Of those, landed. */
+  landed: number;
+}
+
+/**
+ * The rider module's own part of the state (rider.own). Plain data.
+ *  - speedUnits: his speed as a count of steps, whole for a key or a full tilt. Full speed is
+ *    accelTicks x stopTicks units; a tick of speeding up adds stopTicks units and a tick of slowing takes
+ *    accelTicks units, so rider_accel_s and rider_stop_s take exactly their ticks with no rounding slip.
+ *  - dirX, dirY: the last direction ridden, of length 1.
+ *  - riseTick: the world tick of a Rise again whose safety starts with live play (exact-rules G2); -1 when none.
+ *  - kinds: the counts of ruling O10.
+ */
+interface RiderOwn {
+  speedUnits: number;
+  dirX: number;
+  dirY: number;
+  riseTick: number;
+  kinds: Record<HitKind, KindCount>;
+}
+
+function ownOf(state: State): RiderOwn {
+  return state.rider.own as unknown as RiderOwn;
+}
+
+/** The setting that holds the damage of a class in land 1, level 1 (BALANCE.md l.83 to l.86). */
+function classSetting(cls: DamageClass): SettingName {
+  return cls.toLowerCase() as SettingName;
+}
+
+/** The setting that holds the model's share of attacks dodged, by kind (ruling O10). */
+const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', tell: 'dodge_tell', boss: 'dodge_boss', lord: 'dodge_lord' };
+
+/**
+ * The damage of a class on this level before armour: the class's number times the level's and the land's
+ * damage steps (BALANCE-build.md l.41: "Use the enemy-scaled hit value, not unscaled class damage").
+ * PICK (game-plan/BALANCE.md l.93, "Later levels and lands multiply them (section 5)"): the two steps
+ * level_dmg_step and land_dmg_step only. The tuning of lands 4 to 8 and the land rules' share
+ * (wave_dmg_land_mult, boss_hit_land_mult, land_rule_damage_share) are outside Phase 1; an owner that needs
+ * another value writes it as the number `raw` in its hazard's `own` bag, and step 10 uses that instead.
+ */
+export function classDamage(state: State, ctx: Ctx, cls: DamageClass): number {
+  const { land, level } = state.meta.level;
+  return ctx.data.number(classSetting(cls))
+    * (1 + ctx.data.number('level_dmg_step') * (level - 1))
+    * (1 + ctx.data.number('land_dmg_step') * (land - 1));
+}
+
+/**
+ * rider.maxHp follows build.derived.maxHp (BALANCE-build.md l.40): when it rises, current health rises by
+ * the same amount, without overflow; a rider at zero health or under gains nothing (ruling O11).
+ */
+function followMaxHp(state: State): void {
+  const rider = state.rider;
+  const max = state.build.derived.maxHp;
+  if (max === rider.maxHp) return;
+  const delta = max - rider.maxHp;
+  rider.maxHp = max;
+  if (delta > 0 && rider.hp > 0) rider.hp = Math.min(max, rider.hp + delta);
+  else if (rider.hp > max) rider.hp = max;
+}
+
+/** The share of full speed a tilt asks for, from 0 to 1 (BALANCE-feel.md l.261). */
+export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
+  if (tilt <= 0) return 0;
+  const full = ctx.data.number('steer_full_tilt');
+  if (tilt >= full) return 1;
+  // PICK (game-plan/BALANCE-feel.md l.261): the plan gives the two ends (steer_min_speed_ratio just outside
+  // the dead zone, 1 at steer_full_tilt) and the curve's exponent, not the formula between them. Read as
+  // min + (1 - min) x (tilt / full) ^ curve, with the tilt already past the device's dead zone (inputs.ts:
+  // a `steer` input is "the tilt and direction after the device's own settings").
+  const min = ctx.data.number('steer_min_speed_ratio');
+  return min + (1 - min) * Math.pow(tilt / full, ctx.data.number('steer_analog_curve'));
+}
+
+/**
+ * The kind of an attack, as the plan's model tells them apart (game-plan/model/balance_model.py l.488,
+ * l.497): a body's touch, an attack of a lord, of a boss (or of a boss's helper, which the boss module
+ * owns), or a telegraphed attack of the wave.
+ */
+function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
+  if (contact) return 'contact';
+  const maker = from >= 0 ? enemyById(state, from) : undefined;
+  if (maker && maker.hpClass === 'Lord') return 'lord';
+  return (owner ?? maker?.owner) === 'boss' ? 'boss' : 'tell';
+}
+
+/** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
+type Stand = 'small' | 'heavy' | 'solid' | 'none';
+function standOf(form: string, hpClass: string): Stand {
+  if (form === 'giant' || form === 'boss' || hpClass === 'Boss' || hpClass === 'Lord') return 'solid';
+  if (form === 'elite' || form === 'namedElite' || hpClass === 'Heavy' || hpClass === 'Elite') return 'heavy';
+  if (hpClass === 'Fodder' || hpClass === 'Light' || hpClass === 'Medium') return 'small';
+  return 'none';
+}
+
+/**
+ * The mount among bodies (BALANCE-feel.md l.249, l.250), on rider.vel as the steering made it:
+ *  - each small body (Fodder, Light, Medium) his body circle overlaps multiplies his speed by
+ *    rider_small_crowd_mult, never under rider_small_crowd_floor: friction, never a pin;
+ *  - riding into a Heavy or an Elite he slides round its flank at rider_heavy_block_mult of his speed;
+ *  - riding into a giant, a boss or a lord he keeps the part of his speed along its flank, in full.
+ * PICK (BALANCE-feel.md l.250 gives the speeds, not the geometry): a body is met when the rider's body circle
+ * (rider_body_radius_L) reaches its circle and he rides toward it; the slide is along the tangent of the two
+ * circles on the side he steers to (dead on: a quarter turn from the line to its centre, always the same way). The bodies in id order; the yield of
+ * the small ones sideways is the enemies module's. No body is moved here and no place is corrected.
+ */
+function throughBodies(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const body = ctx.data.number('rider_body_radius_L');
+  let small = 0;
+  let heavy = false;
+  let vx = r.vel.x;
+  let vy = r.vel.y;
+  for (const e of state.enemies) {
+    if (e.gone) continue;
+    const stand = standOf(e.form, e.hpClass);
+    if (stand === 'none') continue;
+    const nx = e.pos.x - r.pos.x;
+    const ny = e.pos.y - r.pos.y;
+    const reach = body + e.radius;
+    const dSq = nx * nx + ny * ny;
+    if (dSq > reach * reach) continue;
+    if (stand === 'small') {
+      small += 1;
+      continue;
+    }
+    const d = Math.sqrt(dSq);
+    // Standing in its very centre there is no flank to slide on: he rides out as he steers.
+    if (d === 0) continue;
+    const ux = nx / d;
+    const uy = ny / d;
+    const inward = vx * ux + vy * uy;
+    if (inward <= 0) continue; // riding away from it, or along it
+    let tx = vx - inward * ux;
+    let ty = vy - inward * uy;
+    if (stand === 'solid') {
+      vx = tx;
+      vy = ty;
+      continue;
+    }
+    // A Heavy or an Elite: the whole of his speed turns along the flank, never to nothing.
+    const speed = Math.hypot(vx, vy);
+    let t = Math.hypot(tx, ty);
+    if (t <= speed * Number.EPSILON) {
+      tx = -uy;
+      ty = ux;
+      t = 1;
+    }
+    vx = (tx / t) * speed;
+    vy = (ty / t) * speed;
+    heavy = true;
+  }
+  // PICK (BALANCE-feel.md l.249, l.250 name each speed a minimum): where both rules bear on him the slower
+  // of the two holds and they are not multiplied, so that he never rides under the Heavy slide's speed.
+  let mult = 1;
+  if (small > 0) mult = Math.max(ctx.data.number('rider_small_crowd_floor'), Math.pow(ctx.data.number('rider_small_crowd_mult'), small));
+  if (heavy) mult = Math.min(mult, ctx.data.number('rider_heavy_block_mult'));
+  r.vel.x = vx * mult;
+  r.vel.y = vy * mult;
+}
+
+/** Land one hit through the safety windows, the model's way, the armour, its floor and the Crushing cap. */
+function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitResult {
+  followMaxHp(state);
+  const rider = state.rider;
+  const tick = state.clock.tick;
+  const count = ownOf(state).kinds[kind];
+  // Nothing hurts a fallen rider, a rider under a prompt or a rider whose run is over or cleared.
+  if (rider.hp <= 0 || state.run.phase !== 'live' || state.clock.held === 'cleared') return { landed: false, taken: 0, waived: false };
+  count.met += 1;
+  // A blocked hit, invulnerability or grace returns zero before armour (BALANCE-build.md l.41).
+  // Ruling O13: two rider-wide timers. safetyUntil turns away every hit; contactUntil turns away a body's touch.
+  if (tick < rider.safetyUntil || (hit.contact && tick < rider.contactUntil)) {
+    count.turned += 1;
+    return { landed: false, taken: 0, waived: false };
+  }
+  // Ruling O10: the riders' "model's way". Only with the switch on is the stream drawn at all.
+  // PICK (the ruling names the switch, not the place of the draw): one draw for each hit the timers would
+  // let land; a waived hit takes no health and starts no timer, as in game-plan/model/balance_model.py
+  // l.513 and l.596 (`rng.random() > dodge` before `take`).
+  if (state.meta.start.modelWay && ctx.stream(MODEL_WAY_STREAM).next() < ctx.data.number(DODGE_SETTING[kind])) {
+    count.waived += 1;
+    return { landed: false, taken: 0, waived: true };
+  }
+  // REVISION: weapons.block(state, ctx, hit) here. The contract's one revision adds it (the lead's mail of
+  // Dec 2, 2026, 6:44 PM MT; BALANCE-weapons.md l.573, BALANCE-build.md l.39): a hit it blocks returns
+  // { landed: false, taken: 0, waived: false } from this line. Nothing is spent above it: no health, no
+  // timer, no count of a landed hit, no event; and a hit the timers or the model's way turned away never
+  // reaches it, so a charge is spent only on a hit that would take health.
+  // BALANCE-build.md l.41: after_armour = max(raw x armour_floor_share, raw - armour); a Crushing attack
+  // gives min(after_armour, max_HP x crushing_cap_share).
+  let taken = Math.max(hit.raw * ctx.data.number('armour_floor_share'), hit.raw - state.build.derived.armour);
+  if (hit.class === 'Crushing') taken = Math.min(taken, rider.maxHp * ctx.data.number('crushing_cap_share'));
+  if (taken < 0) taken = 0;
+  // Death is decided by the hit (ruling O11). Health is kept fractional and never shown under zero.
+  rider.hp = Math.max(0, rider.hp - taken);
+  rider.safetyUntil = tick + ctx.ticks(ctx.data.number('safety_after_hit_s'));
+  if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
+  count.landed += 1;
+  state.stats.hitsTaken += 1;
+  const lost = state.stats.lostByMinute;
+  while (lost.length <= state.clock.minute) lost.push(0);
+  lost[state.clock.minute]! += taken;
+  ctx.emit({ type: 'riderHit', class: hit.class, raw: hit.raw, taken, attack: hit.attack, from: hit.from });
+  return { landed: true, taken, waived: false };
+}
+
+/** The count of gate ticks an answer to the revive prompt is refused for. */
+function promptGuard(ctx: Ctx): number {
+  // PICK (game-plan/GAME-PLAN-exact-rules.md l.123, H3: "with fresh input guard"): the plan names no guard
+  // of its own for the revive prompt; the guard of a hand, card_input_delay_s, is used.
+  return ctx.ticks(ctx.data.number('card_input_delay_s'));
+}
+
+export const rider: RiderModule = {
+  /** At tick 0: the rider's start. A run starts at rest at the field's centre, facing right (SYS l.92). */
+  init(state, ctx) {
+    const r = state.rider;
+    r.pos = { x: 0, y: 0 };
+    r.prev = { x: 0, y: 0 };
+    r.vel = { x: 0, y: 0 };
+    r.facing = 1;
+    r.steer = { x: 0, y: 0 };
+    r.safetyUntil = 0;
+    r.contactUntil = 0;
+    // The start's ranks reach the rider through build.derived, which the weapons module makes from the
+    // start's permanent ranks in its own init, after this one (MODULE_NAMES). PICK (src/sim/contract/README.md,
+    // "rider.maxHp follows maxHp"): the rider does not work the stat order a second time; he starts on the
+    // derived stats as they stand and follows them from the first tick on (followMaxHp), so a start with
+    // Health ranks rides at full health of the larger pool.
+    r.maxHp = state.build.derived.maxHp;
+    r.hp = r.maxHp;
+    // The single purchase Revive gives revive_charges; a new save owns none (exact-rules G1; LR21).
+    r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
+    const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
+    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() } };
+    r.own = own as unknown as State['rider']['own'];
+    state.view.x = r.pos.x;
+    state.view.y = r.pos.y;
+  },
+
+  /** Step 1: the steering of this tick, on the grid of STEER_GRID. */
+  steer(state, _ctx, input) {
+    const clamp = (v: number) => Math.max(-STEER_GRID, Math.min(STEER_GRID, Math.round(v)));
+    state.rider.steer.x = clamp(input.x);
+    state.rider.steer.y = clamp(input.y);
+  },
+
+  /** Step 5: steering to speed and facing; rider.prev, rider.pos and the view's centre. */
+  move(state, ctx) {
+    followMaxHp(state);
+    const r = state.rider;
+    const own = ownOf(state);
+    const tx = r.steer.x / STEER_GRID;
+    const ty = r.steer.y / STEER_GRID;
+    const len = Math.hypot(tx, ty);
+    // With no input he stands still (SYS l.91). The heading turns at once (rider_turn_instant, FEEL l.263).
+    if (len > 0) {
+      own.dirX = tx / len;
+      own.dirY = ty / len;
+    }
+    const accelTicks = ctx.ticks(ctx.data.number('rider_accel_s'));
+    const stopTicks = ctx.ticks(ctx.data.number('rider_stop_s'));
+    const fullUnits = accelTicks * stopTicks;
+    const target = speedShareOfTilt(ctx, Math.min(1, len)) * fullUnits;
+    if (own.speedUnits < target) own.speedUnits = Math.min(target, own.speedUnits + stopTicks);
+    else if (own.speedUnits > target) own.speedUnits = Math.max(target, own.speedUnits - accelTicks);
+    // BALANCE-build.md l.39: the mount's speed after its cap, then the input's share.
+    const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
+    r.vel.x = own.dirX * speed;
+    r.vel.y = own.dirY * speed;
+    if (speed > 0 && state.enemies.length > 0) throughBodies(state, ctx);
+    r.prev.x = r.pos.x;
+    r.prev.y = r.pos.y;
+    const dt = stepSeconds();
+    r.pos.x += r.vel.x * dt;
+    r.pos.y += r.vel.y * dt;
+    // The picture flips left or right only when the sideways input passes facing_flip_deadzone; else he
+    // keeps the last facing ridden, also standing still (FEEL l.263; SYS l.92).
+    const flip = ctx.data.number('facing_flip_deadzone');
+    if (tx > flip) r.facing = 1;
+    else if (tx < -flip) r.facing = -1;
+    // PICK (game-plan/BALANCE-feel.md l.398 to l.404): the logical camera rectangle of the rules is centred
+    // on the rider. The lead, the shake and the ring's follow weight are the drawing's.
+    state.view.x = r.pos.x;
+    state.view.y = r.pos.y;
+  },
+
+  /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */
+  takeHits(state, ctx) {
+    followMaxHp(state);
+    const r = state.rider;
+    if (r.hp <= 0 || state.run.phase !== 'live') return;
+    const radius = ctx.data.number('rider_hurt_radius_L');
+    for (const h of state.hazards) {
+      if (h.phase !== 'live') continue;
+      if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
+      const given = h.own['raw'];
+      const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
+      const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
+      // A shot is spent by its first landed hit; a pool stays.
+      if (result.landed && h.once) h.phase = 'spent';
+      if (r.hp <= 0) return;
+    }
+    for (const e of state.enemies) {
+      if (!e.contact || e.gone) continue;
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      const reach = e.radius + radius;
+      if (dx * dx + dy * dy > reach * reach) continue;
+      land(state, ctx, { class: e.contactClass, raw: classDamage(state, ctx, e.contactClass), attack: 'contact', from: e.id, contact: true }, 'contact');
+      if (r.hp <= 0) return;
+    }
+  },
+
+  /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */
+  regen(state, _ctx) {
+    followMaxHp(state);
+    const r = state.rider;
+    if (r.hp <= 0 || r.hp >= r.maxHp) return;
+    const perTick = state.build.derived.regenPerS * stepSeconds();
+    if (perTick > 0) r.hp = Math.min(r.maxHp, r.hp + perTick);
+  },
+
+  /** Step 12: at zero health the revive prompt if a charge is left, else the death moment. */
+  death(state, ctx) {
+    const r = state.rider;
+    if (r.hp > 0 || state.run.phase !== 'live' || state.run.overlay !== null) return;
+    if (r.reviveLeft > 0) {
+      // Exact-rules G1: freeze and show Rise again or Fall. Nothing is settled and no gold is taken.
+      state.run.overlay = { kind: 'revive', inputFrom: state.run.gateTick + promptGuard(ctx) };
+      ctx.emit({ type: 'revivePrompt' });
+      ctx.checkpoint('revivePrompt');
+      return;
+    }
+    ctx.modules.field.endRun(state, ctx, 'death');
+  },
+
+  /** Step 0: an answer to the revive prompt. Back, Cancel and every other input choose nothing (G1). */
+  overlayInput(state, ctx, input: InputEvent) {
+    const overlay = state.run.overlay;
+    if (!overlay || overlay.kind !== 'revive') return;
+    if (input.type !== 'prompt' || input.prompt !== 'revive') return;
+    if (input.tick < overlay.inputFrom) return;
+    const r = state.rider;
+    state.run.overlay = null;
+    if (!input.rise) {
+      ctx.checkpoint('reviveChoice');
+      ctx.modules.field.endRun(state, ctx, 'death');
+      return;
+    }
+    // Exact-rules G2: the rise. One routine; in the showcase its only source is the Revive charge.
+    followMaxHp(state);
+    r.reviveLeft -= 1;
+    r.hp = r.maxHp * ctx.data.number('revive_health');
+    // Every enemy shot in flight and every tell or mark is cleared; a pool keeps its life and cannot hurt
+    // him during the safety.
+    for (const h of state.hazards) if (h.phase === 'tell' || (h.phase === 'live' && h.once)) h.phase = 'spent';
+    // Near enemies are pushed back. PICK (exact-rules G2, "reduced by the push rules in BALANCE-build.md
+    // ... limited to legal space"): the contract names no push of the enemies module, so the rider moves the
+    // bodies the enemies module owns by the full revive_push_distance_l, straight away from him; a boss's
+    // body is not moved (it takes its rest pose, which is the boss module's).
+    const pushRadius = ctx.data.number('revive_push_radius_l');
+    const pushBy = ctx.data.number('revive_push_distance_l');
+    for (const e of state.enemies) {
+      if (e.gone || e.owner !== 'enemies') continue;
+      const dx = e.pos.x - r.pos.x;
+      const dy = e.pos.y - r.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d > pushRadius) continue;
+      const ux = d > 0 ? dx / d : r.facing;
+      const uy = d > 0 ? dy / d : 0;
+      e.pos.x += ux * pushBy;
+      e.pos.y += uy * pushBy;
+      e.prev.x = e.pos.x;
+      e.prev.y = e.pos.y;
+    }
+    // The safety starts with live play, after any pending card or touched chest (G2): the loop then calls
+    // rewardsClosed. It is also set here, so that it stands whichever way the gate closes.
+    ownOf(state).riseTick = state.clock.tick;
+    r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(ctx.data.number('revive_safety_s')));
+    ctx.emit({ type: 'revived' });
+    ctx.checkpoint('reviveChoice');
+  },
+
+  /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */
+  hurt(state, ctx, hit) {
+    return land(state, ctx, hit, kindOf(state, hit.contact, hit.from, null));
+  },
+
+  /** For the field and the cards: heal by an amount; none at zero health or under (ruling O11). */
+  heal(state, ctx, amount, source) {
+    followMaxHp(state);
+    const r = state.rider;
+    if (r.hp <= 0 || amount <= 0) return 0;
+    const healed = Math.min(amount, r.maxHp - r.hp);
+    if (healed <= 0) return 0;
+    r.hp += healed;
+    ctx.emit({ type: 'riderHealed', amount: healed, source });
+    return healed;
+  },
+
+  /**
+   * For the loop: the reward overlays have closed and live play goes on. One new overlay_safety_s
+   * (exact-rules D8, J24; LR60); after a Rise again the longer revive_safety_s. The loop does not call this
+   * after Pause, so Pause gives none.
+   */
+  rewardsClosed(state, ctx) {
+    const r = state.rider;
+    const own = ownOf(state);
+    // No world tick runs under an overlay, so a rise whose prompt (and any reward after it) has just closed
+    // carries this tick.
+    const seconds = own.riseTick === state.clock.tick ? ctx.data.number('revive_safety_s') : ctx.data.number('overlay_safety_s');
+    own.riseTick = -1;
+    r.safetyUntil = Math.max(r.safetyUntil, state.clock.tick + ctx.ticks(seconds));
+  },
+};

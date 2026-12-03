@@ -14,6 +14,8 @@ import { readLevels } from './levels.mjs';
 import { readCatalogue } from './catalogue.mjs';
 import { readEnemyCards, behavioursOf } from './cards.mjs';
 import { readViews } from './views.mjs';
+import { readKitCards, nameEnemyCards } from './kitcards.mjs';
+import { readRelics } from './relics.mjs';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -141,6 +143,14 @@ export function buildData(root, opt = {}) {
   const viewsWhere = 'pipeline/views.where.tsv';
   const views = readViews(firstRun.byPath, planDir, settings, settingsProv, { path: viewsWhere, text: fs.readFileSync(path.join(root, viewsWhere), 'utf8') });
 
+  // The kit cards of the bosses file as fields, and the named measures of the enemy cards.
+  const kitCards = readKitCards(firstRun.byPath, planDir, 'ENEMIES-bosses.md', settings);
+  for (const n of kitCards.notParsed) notParsed.push(n);
+  const relics = readRelics(planTables, 'GAME-PLAN-systems', settings);
+  for (const n of relics.notParsed) notParsed.push(n);
+  const cardMeasures = nameEnemyCards(enemyCards.values, enemyCards.provenance);
+  for (const n of cardMeasures.notParsed) notParsed.push(n);
+
   // 7. The composed screen lists and the interface kit's list: JSON of the planning, carried as it stands.
   const ui = {};
   const uiFiles = [
@@ -208,6 +218,12 @@ export function buildData(root, opt = {}) {
   put('provenance/weapons.json', catalogue.weapons.provenance);
   put('enemy-cards.json', enemyCards.values);
   put('provenance/enemy-cards.json', enemyCards.provenance);
+  put('relics.json', relics.values);
+  put('provenance/relics.json', relics.provenance);
+  put('kit-cards.json', kitCards.values);
+  put('provenance/kit-cards.json', kitCards.provenance);
+  put('enemy-card-measures.json', cardMeasures.values);
+  put('provenance/enemy-card-measures.json', cardMeasures.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -253,6 +269,9 @@ export function buildData(root, opt = {}) {
     enemyCards: enemyCards.counts,
     uiFiles: Object.keys(ui).length,
     views: views.counts,
+    kitCards: kitCards.counts,
+    relics: relics.counts,
+    enemyCardMeasures: cardMeasures.counts,
     textsWithAnOutsideAddressDropped: Object.values(addresses).reduce((n, l) => n + l.length, 0),
   };
 
@@ -274,7 +293,7 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json and index.ts: sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  files['index.ts'] = makeIndexTs({ views: views.values, settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  files['index.ts'] = makeIndexTs({ views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
   manifest.indexTsSha256 = sha256(files['index.ts']);
   files['MANIFEST.json'] = stableJson(manifest);
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };

@@ -1,0 +1,22 @@
+part	item	value	label
+clock	start (after my own counts were written)	Wed Dec  2 14:09:02 MST 2026	MEASURED
+seam	laid px (fp, not key) 8-adjacent to old mark outside fp / to old mark on the key / to either	1491 [769,482,1455,574) / 303 / 1766	MEASURED
+seam	laid px 8-adjacent to old mark outside fp under UF / under unresolved	1491 / 0	MEASURED
+seam	fp px 8-adjacent to old mark outside fp (the fixed seam, laid or not)	1786	MEASURED
+painter table	AT22-4_m1_t1_bare_r1_t1_source.tsv	59047 B sha256 9b8d91cc880d4c717758c35f73cc34d3d2e1438fea5311031e81211ee5431b7e	MEASURED
+painter routing	primary runs: px / box / px of it in fp / on my key	20585 / [537,474,1465,583) / 20585 / 0	MEASURED (read from their table)
+painter routing	supplemental-only runs: px / box / px of it in fp / on my key	29606 / [861,474,1439,583) / 29606 / 0	MEASURED (read from their table)
+painter routing	parent-keyed runs: px / box / px of it in fp / on my key	810 / [535,476,919,577) / 810 / 810	MEASURED (read from their table)
+painter routing	shared px between their classes; fp px in none	0; 0	MEASURED
+painter routing	their parent-keyed equals my key px for px	True	MEASURED
+check	primary px where the take equals m3_t2 at (0,0)	20585 of 20585	MEASURED
+check	supplemental px where the take equals m3_t1 at source(x-1,y) / at (0,0)	29606 / 1813 of 29606	MEASURED
+check	laid px equal to neither m3_t2 (0,0) nor m3_t1 (x-1,y)	0 -	MEASURED
+c join (their routing)	join bands, 4 px each side: primary side 233 [1421,476,1442,581) / supplemental side 239 [1417,475,1439,581); pieces 2	MEASURED
+c join (their routing)	step L* sigma-1 supplemental band minus primary band / mean RGB each, take	{'step': 0.37, 'px': (239, 233), 'rgb': ([154.3, 166.9, 192.6], [151.2, 166.2, 191.5])}	MEASURED
+c join (their routing)	join piece [1430,475,1442,504): step supplemental minus primary / RGB, take	{'step': 2.61, 'px': (116, 110), 'rgb': ([157.7, 170.4, 196.4], [147.2, 163.2, 188.7])}	MEASURED
+c join (their routing)	join piece [1417,552,1431,581): step supplemental minus primary / RGB, take	{'step': -1.69, 'px': (123, 123), 'rgb': ([151.2, 163.6, 188.9], [154.8, 168.8, 194.0])}	MEASURED
+c join (their routing)	yardstick 1 (dx +1 dy +142): bands moved onto parent floor, step / RGB	{'step': 4.16, 'px': (239, 233), 'rgb': ([161.0, 176.1, 201.6], [148.0, 164.5, 190.9])}	MEASURED
+c join (their routing)	yardstick 2 (dx +17 dy -194): bands moved onto parent floor, step / RGB	{'step': -2.22, 'px': (239, 233), 'rgb': ([171.1, 185.1, 211.8], [178.2, 192.2, 218.6])}	MEASURED
+c join (their routing)	join columns (x min..max) by row band: rows 474-506 / rows 549-583	[1430,475,1442,504) / [1417,552,1431,581)	MEASURED
+clock	end	Wed Dec  2 14:09:03 MST 2026	MEASURED

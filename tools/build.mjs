@@ -1,7 +1,7 @@
 // npm run build: the whole static site into dist/, from the repo's own packages alone.
 // Relative paths, no server code, nothing from another site.
 import { spawnSync } from 'node:child_process';
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { at } from './lib.mjs';
 
@@ -20,7 +20,20 @@ run('tsc', process.execPath, [at('node_modules', 'typescript', 'bin', 'tsc'), '-
 // 3. The site. Vite validates config/showcase.json when it starts and stops on a fault.
 run('vite build', process.execPath, [at('node_modules', 'vite', 'bin', 'vite.js'), 'build']);
 
-// 4. What was made: its size, and every outside address found in it.
+// 4. The committed replays, so the frame interface can load one by its name (replays/<name>.json, a relative
+// path). Only replays/*.json: the folder holds what a proof or a film needs and nothing else.
+const replayNames = existsSync(at('replays')) ? readdirSync(at('replays')).filter((n) => n.endsWith('.json')).sort() : [];
+let replayBytes = 0;
+if (replayNames.length) {
+  mkdirSync(at('dist', 'replays'), { recursive: true });
+  for (const name of replayNames) {
+    copyFileSync(at('replays', name), at('dist', 'replays', name));
+    replayBytes += statSync(at('replays', name)).size;
+  }
+}
+console.log(`build: dist/replays/ holds ${replayNames.length} replays, ${replayBytes} bytes${replayNames.length ? '' : ' (replays/ holds none yet)'}`);
+
+// 5. What was made: its size, and every outside address found in it.
 export function walk(dir) {
   const out = [];
   for (const name of readdirSync(dir)) {

@@ -1,0 +1,8 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:24 PM MST" (the reminder that came with it); saved by root, clock read 3:25:04 PM MT, Wed Dec 2 2026]
+PCD61 JOB 1 HAND-IN at about 15:24 MST, r6/marks/out/pcd61/. MEASURED: E 7443 [540,333,673,418) and K 6216 partition the unchanged earlier C=13659; K=6070 unresolved +146 geometry-blocked; no overlap of E with old body/cue/unsupported/unresolved. Fixed seam 1045 px, nine pieces. Verified seven masks, their comparisons, and the filed control figures without rerunning RAC-1. LDA only positive candidate by current strict scoped screen; painter_ab separate audit facts coming Job 2. Nine-attachment draft, not sent. SHA256SUMS-JOB1 verified 4/4.
+SHA256SUMS-JOB1 351 B 48abed0530e80e61f973a7e845079282689e69e8d5563b6d056504c01eaa87c7
+MAP-READ-25B-AT97-1_m3_c_t1.md 14822 B 2022e433ee15fc57b3c9183422bc05edb57ee1284af659f3c39af8fe9890c23f
+PAINT-ORDER-25-AT97-1_m3_c_t1.txt 7586 B 6ceed589155f5ff92ac3683e2a36fd856c3aacffb3450ae5a99628f323e9b513
+HANDS-25B.tsv 4230 B 9cb3ad0cf7064ae5504701c69a848e25e96b6d37d3c536df20177e5e0e824901
+job1.py 14220 B df43693dad4c09602b6837c4ef412900f2560769b747acd22620dd8c084b77e2
+[no attachments]

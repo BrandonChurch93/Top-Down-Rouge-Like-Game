@@ -12,6 +12,35 @@ import weaponsJson from './weapons.json';
 import bossCardsJson from './boss-cards.json';
 import enemyCardsJson from './enemy-cards.json';
 import viewsJson from './views.json';
+import kitCardsJson from './kit-cards.json';
+import enemyCardMeasuresJson from './enemy-card-measures.json';
+import relicsJson from './relics.json';
+import planTable0Json from './plan-tables/BALANCE-build.json';
+import planTable1Json from './plan-tables/BALANCE-feel.json';
+import planTable2Json from './plan-tables/BALANCE-weapons.json';
+import planTable3Json from './plan-tables/BALANCE.json';
+import planTable4Json from './plan-tables/ENEMIES-animation.json';
+import planTable5Json from './plan-tables/ENEMIES-behaviours.json';
+import planTable6Json from './plan-tables/ENEMIES-bosses.json';
+import planTable7Json from './plan-tables/ENEMIES-elites.json';
+import planTable8Json from './plan-tables/ENEMIES-lords.json';
+import planTable9Json from './plan-tables/ENEMIES-rosters.json';
+import planTable10Json from './plan-tables/GAME-PLAN-catalogue.json';
+import planTable11Json from './plan-tables/GAME-PLAN-exact-rules.json';
+import planTable12Json from './plan-tables/GAME-PLAN-settings.json';
+import planTable13Json from './plan-tables/GAME-PLAN-systems.json';
+import planTable14Json from './plan-tables/PACKS.json';
+import planTable15Json from './plan-tables/SCREENS-menus.json';
+import planTable16Json from './plan-tables/SCREENS-run.json';
+import planTable17Json from './plan-tables/STORES.json';
+import planTable18Json from './plan-tables/boss-cards--LA1-borderland-keep.json';
+import planTable19Json from './plan-tables/boss-cards--LA2-blackwood-weald.json';
+import planTable20Json from './plan-tables/boss-cards--LA3-blighted-mire.json';
+import planTable21Json from './plan-tables/boss-cards--LA4-scorched-wastes.json';
+import planTable22Json from './plan-tables/boss-cards--LA5-frostpeak-pass.json';
+import planTable23Json from './plan-tables/boss-cards--LA6-ashen-citadel.json';
+import planTable24Json from './plan-tables/boss-cards--LA7-gloaming-glade.json';
+import planTable25Json from './plan-tables/boss-cards--LA8-dawnreach-terrace.json';
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =
@@ -3501,6 +3530,33 @@ export const fusions = (weaponsJson as unknown as { fusions: Record<string, Fusi
 // The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
 export interface TimesByLevels { label: string; levels: number[]; times_s: number[]; marked: Record<string, number> }
 export interface TimesByLength { label: string; levelLength_s: number; times_s: number[] }
+/** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
+export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
+export type ProseValueName =
+  | "CaptainRallyTargets"
+  | "GuardMultiplier"
+  | "WarningBudget"
+  | "boss_warning_field_clears_at_s"
+  | "cut_in_range_L"
+  | "cut_ins_active_max"
+  | "flank_near_L"
+  | "flanker_lead_cap_L"
+  | "flanker_lead_time_s"
+  | "flanker_side_offset_L"
+  | "lesson_beat_s"
+  | "stampede_lane_wide_L"
+  | "swarmer_hooks_in_progress_max"
+  | "swarmer_hooks_in_progress_max_from_land"
+  | "travelling_band_thick_L";
+export interface CountByRoster { setting: SettingName; count: number; whereTheRosterNamesIt: number }
+export type WeaponKindName =
+  | "wk_burst"
+  | "wk_chain"
+  | "wk_field"
+  | "wk_line"
+  | "wk_orbit"
+  | "wk_single"
+  | "wk_sweep";
 export type CardWeightWord =
   | "new weapon"
   | "other relic"
@@ -3514,6 +3570,14 @@ export interface Views {
   cardWeights: { setting: SettingName; order: CardWeightWord[]; weights: Record<CardWeightWord, number>; inBrackets: Partial<Record<CardWeightWord, { words: string; weight: number }>> };
   gamblersBonesChestShift: { setting: SettingName; perRank: { points: number; fromItems: number; toItems: number }[]; example: { rank: number; odds: number[] } };
   frameStallPause: { value_s: number; raw: string; readFromProse: boolean };
+  landRuleDamageShare: { setting: SettingName; byLand: number[]; onLevels: { times: number; word: string; from: number; to: number } };
+  pricePerRank: { setting: SettingName; weights: number[]; note: string };
+  warChestOdds: { setting: SettingName; odds: { items: number; percent: number; share: number }[] };
+  splitterChildren: CountByRoster;
+  summonerRaiseCount: CountByRoster;
+  testUpgradeSet: { setting: SettingName; options: { word: string; ranks?: number }[] };
+  weaponKindBudgets: { header: string[]; order: WeaponKindName[]; kinds: Record<WeaponKindName, { setting: WeaponKindName; row: string; cells: Record<string, number> }> };
+  prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
 
@@ -3543,6 +3607,175 @@ export const cardWeights = views.cardWeights;
 export const gamblersBonesChestShift = views.gamblersBonesChestShift;
 /** The frame stall after which the page pauses, in seconds. Read from the plan's prose: no setting holds it. */
 export function frameStallPauseS(): number { return views.frameStallPause.value_s; }
+
+/** land_rule_damage_share: the share of a land (1 is the first) on a level; the part the text names on its named levels. */
+export function landRuleDamageShare(land: number, level: number): number {
+  const v = views.landRuleDamageShare, share = v.byLand[land - 1];
+  if (share === undefined) throw new Error('the setting ' + v.setting + ' holds no share for land ' + land);
+  return level >= v.onLevels.from && level <= v.onLevels.to ? share * v.onLevels.times : share;
+}
+/** price_per_rank: the weight of each rank, in the order of the ranks. */
+export function pricePerRankWeights(): number[] { return [...views.pricePerRank.weights]; }
+/** war_chest_odds: the items of a war chest and the odds of each as a share of the whole. */
+export function warChestOdds(): { items: number; share: number }[] { return views.warChestOdds.odds.map((o) => ({ items: o.items, share: o.share })); }
+/** splitter_children: the count, or the count the text gives where the roster names it. */
+export function splitterChildren(rosterNamesIt: boolean): number { return rosterNamesIt ? views.splitterChildren.whereTheRosterNamesIt : views.splitterChildren.count; }
+/** summoner_raise_count: the count, or the count the text gives where the roster names it. */
+export function summonerRaiseCount(rosterNamesIt: boolean): number { return rosterNamesIt ? views.summonerRaiseCount.whereTheRosterNamesIt : views.summonerRaiseCount.count; }
+/** test_upgrade_set: the words of the choice, and the ranks of each where the text names them. */
+export const testUpgradeSet = views.testUpgradeSet.options;
+/** wk_<kind>: the budget of a weapon kind, each cell of its row by the table's header. */
+export function weaponKindBudget(name: WeaponKindName): Record<string, number> { return { ...views.weaponKindBudgets.kinds[name].cells }; }
+/** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
+export function proseNumber(name: ProseValueName): number {
+  const v = views.prose[name].value;
+  if (v === undefined) throw new Error('the words of ' + name + ' hold several numbers: use proseNumbers');
+  return v;
+}
+/** The numbers of a value of the plan's prose, in the order of the plan's words (one number gives a list of one). */
+export function proseNumbers(name: ProseValueName): number[] {
+  const p = views.prose[name];
+  return p.values ? [...p.values] : [p.value as number];
+}
+
+// The kit cards of the bosses file (Card B1 and the rest): one field a bullet, in the plan's own words.
+/** A measure named by the plan's words beside it (radius_L, thick_L, from_L, duration_s ...). unclear: names the words give two numbers. */
+export interface NamedMeasures { named: Record<string, number>; unclear: string[] }
+export interface KitCardField extends CardField, NamedMeasures { duration_s?: number; note?: string }
+export type KitCardCode =
+  | "B1"
+  | "B2"
+  | "B3"
+  | "B4"
+  | "Bo1"
+  | "Bo2"
+  | "Bo3"
+  | "Bo4"
+  | "G1"
+  | "G2"
+  | "G3"
+  | "G4"
+  | "M1"
+  | "M2"
+  | "M3"
+  | "M4"
+  | "R1"
+  | "R2"
+  | "R3"
+  | "R4"
+  | "S1"
+  | "S2"
+  | "S3"
+  | "S4"
+  | "W1"
+  | "W2"
+  | "W3"
+  | "W4";
+export interface KitCard { code: KitCardCode; name: string; who: string; after?: string; fieldOrder: string[]; fields: Record<string, KitCardField> }
+export const kitCards = (kitCardsJson as unknown as { cards: Record<KitCardCode, KitCard> }).cards;
+/** A kit card by its code. */
+export function kitCard(code: KitCardCode): KitCard { return kitCards[code]; }
+/** The time a kit card's field names in its label ("Strike, 0.15 s"), in seconds. Throws if the label names none. */
+export function kitCardDurationS(code: KitCardCode, field: string): number {
+  const d = kitCards[code].fields[field]?.duration_s;
+  if (d === undefined) throw new Error('the card ' + code + ' names no time in the label of ' + field);
+  return d;
+}
+/** A named measure of a kit card's field. Throws if the plan's words do not name it, or name two numbers by it. */
+export function kitCardNumber(code: KitCardCode, field: string, name: string): number {
+  const v = kitCards[code].fields[field]?.named[name];
+  if (v === undefined) throw new Error('the card ' + code + ' names no ' + name + ' in ' + field);
+  return v;
+}
+/** The named measures of the enemy cards, by the card's heading and the field's label (beside enemyCards' measures). */
+export const enemyCardMeasures = enemyCardMeasuresJson as unknown as Record<string, Record<string, NamedMeasures>>;
+/** A named measure of an enemy card's field. Throws if the plan's words do not name it, or name two numbers by it. */
+export function enemyCardNumber(heading: string, field: string, name: string): number {
+  const v = enemyCardMeasures[heading]?.[field]?.named[name];
+  if (v === undefined) throw new Error('the card ' + heading + ' names no ' + name + ' in ' + field);
+  return v;
+}
+
+// The relics, keyed by their setting names, in the order of the plan's table.
+export type RelicId =
+  | "relic_barding"
+  | "relic_fletching"
+  | "relic_gamblers_bones"
+  | "relic_gilded_spurs"
+  | "relic_grimoire"
+  | "relic_hourglass"
+  | "relic_lodestone"
+  | "relic_quiver"
+  | "relic_reliquary"
+  | "relic_scholars_crown"
+  | "relic_trolls_heart"
+  | "relic_whetstone";
+export interface Relic { setting: RelicId; name: string; cells: Record<string, string> }
+export interface Relics { file: string; section: string[]; header: string[]; order: RelicId[]; items: Record<RelicId, Relic> }
+export const relics = relicsJson as unknown as Relics;
+export function relic(id: RelicId): Relic { return relics.items[id]; }
+
+// The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
+export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
+export interface PlanTableFile { file: string; tables: PlanFileTable[] }
+export type PlanTableName =
+  | "BALANCE"
+  | "BALANCE-build"
+  | "BALANCE-feel"
+  | "BALANCE-weapons"
+  | "ENEMIES-animation"
+  | "ENEMIES-behaviours"
+  | "ENEMIES-bosses"
+  | "ENEMIES-elites"
+  | "ENEMIES-lords"
+  | "ENEMIES-rosters"
+  | "GAME-PLAN-catalogue"
+  | "GAME-PLAN-exact-rules"
+  | "GAME-PLAN-settings"
+  | "GAME-PLAN-systems"
+  | "PACKS"
+  | "SCREENS-menus"
+  | "SCREENS-run"
+  | "STORES"
+  | "boss-cards--LA1-borderland-keep"
+  | "boss-cards--LA2-blackwood-weald"
+  | "boss-cards--LA3-blighted-mire"
+  | "boss-cards--LA4-scorched-wastes"
+  | "boss-cards--LA5-frostpeak-pass"
+  | "boss-cards--LA6-ashen-citadel"
+  | "boss-cards--LA7-gloaming-glade"
+  | "boss-cards--LA8-dawnreach-terrace";
+const planTableFiles = {
+  "BALANCE-build": planTable0Json,
+  "BALANCE-feel": planTable1Json,
+  "BALANCE-weapons": planTable2Json,
+  "BALANCE": planTable3Json,
+  "ENEMIES-animation": planTable4Json,
+  "ENEMIES-behaviours": planTable5Json,
+  "ENEMIES-bosses": planTable6Json,
+  "ENEMIES-elites": planTable7Json,
+  "ENEMIES-lords": planTable8Json,
+  "ENEMIES-rosters": planTable9Json,
+  "GAME-PLAN-catalogue": planTable10Json,
+  "GAME-PLAN-exact-rules": planTable11Json,
+  "GAME-PLAN-settings": planTable12Json,
+  "GAME-PLAN-systems": planTable13Json,
+  "PACKS": planTable14Json,
+  "SCREENS-menus": planTable15Json,
+  "SCREENS-run": planTable16Json,
+  "STORES": planTable17Json,
+  "boss-cards--LA1-borderland-keep": planTable18Json,
+  "boss-cards--LA2-blackwood-weald": planTable19Json,
+  "boss-cards--LA3-blighted-mire": planTable20Json,
+  "boss-cards--LA4-scorched-wastes": planTable21Json,
+  "boss-cards--LA5-frostpeak-pass": planTable22Json,
+  "boss-cards--LA6-ashen-citadel": planTable23Json,
+  "boss-cards--LA7-gloaming-glade": planTable24Json,
+  "boss-cards--LA8-dawnreach-terrace": planTable25Json,
+} as unknown as Record<PlanTableName, PlanTableFile>;
+export const planTableNames = Object.keys(planTableFiles) as PlanTableName[];
+/** Every table of one plan file, by the file's name without its ending (boss cards: "boss-cards--<file>"). */
+export function planTable(name: PlanTableName): PlanTableFile { return planTableFiles[name]; }
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

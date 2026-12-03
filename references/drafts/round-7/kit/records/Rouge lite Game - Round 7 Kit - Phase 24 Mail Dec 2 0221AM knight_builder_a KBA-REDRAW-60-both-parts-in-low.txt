@@ -1,0 +1,2 @@
+[mail from /root/knight_builder_a to /root, priority low; its stamp: Wednesday, December 02, 2026, 2:21 AM MST (the reminder that came with it); saved by root, clock read 2:21:27 AM MT, Wed Dec 2 2026]
+MEASURED: both KBA-REDRAW-60 parts are in; I will add a separate runner for A and unpack the second K record only in shm. Free disk: workspace 118,673,408 B; shm 2,682,015,744 B. Workspace remains below the warning line.

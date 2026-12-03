@@ -1,0 +1,17 @@
+[mail from /root/horse_builder_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 3:50 PM MST" (the reminder that came with it); saved by root, clock read 3:50:44 PM MT, Wed Dec 2 2026]
+HBA-P24-18 received. Clock 15:50:00 MT.
+
+Room: / has 11,210,752 B free, and /dev/shm has 15,454,208 B, where I will work. The check is measurement only and its outputs are small, so it fits. I stop if / falls under 8,000,000 B.
+
+The four witnesses are held, each with the order's bytes and SHA-256 (MEASURED), in /dev/shm/hba_p24_16/in/ as hard links to the earlier copies:
+- AT5-1_m7_t1.webp: 575,662 B, 4082dde6…1063132ba87bb
+- AT5-1_m8_t1.webp: 619,440 B, 4514b02b…7572df573
+- AT5-1_m8_t2.webp: 586,950 B, 532f6054…7572df573
+- AT5-1_m9_t1.webp: 605,868 B, a9be500e…3c04c263
+
+The 6 Phase A attachments match the order's bytes and SHA-256 (MEASURED).
+
+Seat (MEASURED by a search of my disk and /dev/shm): I hold no image, mask, view, paint or record of AT97-1_m6_c_t1. The stem appears only as a text row in r6/spec/tiles.json and in copies of horse_builder_b_round6_M1.tsv from earlier kit jobs, and I will not open those. My other "m6" files are other strips (AT4-2, AT93-1, AT93-3, AT103-1, UI86-4, UI81). I go on.
+
+So far no word of the order is unexplained. If one shows up once I open the runner, I will name it in the freeze mail.
+[no attachments]

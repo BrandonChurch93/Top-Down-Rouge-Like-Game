@@ -1,0 +1,41 @@
+[mail from /root/look_developer_a to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:15 PM MST" (the reminder that came with it); saved by root, clock read 4:18:22 PM MT, Wed Dec 2 2026]
+LDA-P24-19 Stage 1 seal: AT21-3_m2_t1, row 37, box [1023,443,1559,562). Sealed 16:15:10 MT. This is Planner's Point 5 as root adopted it; it is not an approval. No Stage 2 work until you acknowledge the seal.
+
+Freeze and inputs (MEASURED):
+- STAGE1-FREEZE.tsv is 1db8dfce…f09e47. The run was 16:13:20, the check 16:14:36.
+- Both inputs match their binding: webp 617526 B 70e8919b…dec4, d1 2929 B 12784f9d…7559.
+- d1 is unchanged. The scripts read only these 2 files, and the check also reads my 5 written PNGs.
+
+Selectors (L 0/255, native, MEASURED):
+- BODY-CONFIRMED 0cd3a63d…7dc5: 31619 px [1023,443,1431,529), equal to d1 in the box.
+- LIQUID-FULL 118057ac…5d97: 18332 px [990,325,1562,551), 25 pieces. Of these, 6069 lie outside the box, 5597 above y443 and 2542 over the body.
+- OLD-CERTAIN 49d56aba…c467: 284 px [1034,452,1478,532), 6 pieces.
+- HOLD-MIXED 8335eba2…e123: 464 px [1023,443,1479,534), 17 pieces.
+- FLOOR-IN-BOX f31207e6…7c: 21591 px.
+
+Partition: in the box, liquid comes first. Body minus liquid 29182 + liquid 12263 + old 284 + hold 464 + floor 21591 = 63784, the whole box. Re-read from the written files, each box px is in exactly one class, and nothing outside the box is in the 5-way partition. OLD has 0 px touching body or liquid. All MEASURED.
+
+Danger test: D = (R−G) − (G−B), certain at D ≥ 24, faint at 12 ≤ D &lt; 24. Proved with 2 must-pass and 4 must-fail controls; all held (MEASURED). I set the thresholds after seeing the distributions, before the run.
+
+Liquid: a trace, not a proved detector. It is hand envelopes drawn by eye combined with an olive colour test (STATED in the tsv).
+
+OLD pieces (MEASURED):
+- Right cap: 216 px [1432,518,1478,532).
+- Lower rail: 43 px [1034,527,1054,531), plus 2 px [1136,528,1138,529).
+- 3 small pieces near the pool: 8, 10 and 5 px. Seen: they belong to a red L-shape at [1448,439,1467,457), which is not one of the three named parts. It still shows the danger colour, so I classed it by rule c.
+
+HOLD by reason (MEASURED):
+- 167 px: certain red within 2 px of liquid (the rim).
+- 199 px: faint tint within 2 px of liquid.
+- 98 px: faint tint near certain red only. This is old mark against floor, not liquid, so it is an unsettled class and stays held.
+
+Seen in the box: the wash between the rails does not show; it is under body or liquid, or left of x1023. Most of the lower rail in the box lies under the liquid stream, so it is liquid.
+
+Danger continuing outside the box, not added (MEASURED): left rail and wash [560,500,1023,532) 4720 px; above the box [1448,439,1465,443) 27 px; right 0; below 0.
+
+Body: seen to match the flank, belly, mouth disc, teeth and ink. No change is filed and there is no material conflict. Seen, not measured: d1 may reach about 5 px below the disc near [1335,522,1400,529). That only protects more.
+
+Question, one line: the 98 faint px near certain red only — (a) keep them in HOLD-MIXED, or (b) move them to FLOOR. My pick is (a), and I am treating it as the working pick.
+
+df at 16:15 (size, used, available, in B): / 26412470272 24852484096 1274699776 (under the line); /dev/shm 4171915264 598036480 3573878784. Unwitnessed: none. stamp.py has never been run. A count is not an approval.
+[attachments (10), as they reached root under /home/user/.perplexity/attachments/6a5f9a70598947e5b52ddcb4ea2a0866/: BODY-CONFIRMED.png; LIQUID-FULL.png; OLD-CERTAIN.png; HOLD-MIXED.png; FLOOR-IN-BOX.png; STAGE1-FREEZE.tsv; LDA-P24-19_stage1_scripts.zip; STAGE1-stats.json; STAGE1-check.json; SHA256SUMS]

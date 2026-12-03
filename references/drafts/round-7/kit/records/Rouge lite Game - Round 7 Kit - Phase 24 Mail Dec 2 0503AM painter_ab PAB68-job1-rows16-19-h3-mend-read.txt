@@ -1,0 +1,27 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 5:03 AM MST" (the reminder that came with it); saved by root, clock read 5:05:00 AM MT, Wed Dec 2 2026]
+PAB68 job 1 hand-in, 5:03 AM MT (MEASURED by the clock), Wed Dec 2. Files are in r6/marks/out/pab68/.
+
+Bins (definition 02; root's working picks; a count is not an approval):
+- Row 16, AT3-1_m1_t1: passed. 0 changed px outside the box, 0 bites, 0 body px out of body_matte, 0 old cone left in body_matte_h3 or restore_h3, 0 ties.
+- Row 19, AT3-1_m4_t1: fault. Words: "body px taken out of body_matte". 2 px in [775,573,814,601), at (775,600) and (813,573), L* 3.1 and 3.5; both now in no mask.
+
+Row 19 ties, named and not binned: 5 more body px that left body_matte, in [761,574,813,610), and 1 old-cone px put into no mask, at [849,537,850,538). Each tie px changes class when one rule cut moves by 2.
+
+Other measures for row 19: 0 changed px outside the boxes, 0 bites, 0 old cone left. The proofs passed in both rows, and the tie test came before the bins.
+
+The rules changed twice after failed proofs: grass read as cone, then the shield's dark paint read as cannot tell. Both changes are stated in the md.
+
+UNKNOWN: whether the cannot-tell blend px are ink or cone. 26 (row 16) and 23 (row 19) of them went to paint_fp, not to no mask. They are measured and not binned.
+
+Slip: a glob opened AT3-1_m1_t1_mend_600_h3.png and AT3-1_m4_t1_mend_600_h3.png. I read only their size, mode and px counts, not their pictures. I opened nothing else on the closed list.
+
+Files and sha256:
+- PAB68-ROWS16-19.md 39f4c9a0d0e4eeffb13f2b36b139a60d868c7c76a989378fcfd006c53b22b329
+- PAB68-ROWS16-19.tsv e80505b54f0a851d478d30d5dc47a4d5248194f031cf571681d23ade90ee7579
+- PAB68-ROW16-AT3-1_m1_t1-changed-px-200pct-native-727-542-830-632.png 5edb4a49b186219a4fb1780814b0eafb05625c1c52b6025324b0c8bcf83bff75
+- PAB68-ROW19-AT3-1_m4_t1-changed-px-200pct-native-721-507-882-645.png bf2f0bf61c8a9879f57f4780cfece2f551b3e8dd3c4f76270f5f5e223a6de4ce
+- job1.py 0e5a4c02d5dd6a0a4fb4896595599f08d407712e14e11114309b90077426febd
+- load1.py 8e7c60c8817044764c9d8d82a56247d52765ddaad92be1becfcc53c8fbf71980
+
+Total so far is about 126 KB. SHA256SUMS comes with job 3. Job 2 is starting now.
+[no attachments; the files lie in r6/marks/out/pab68/ on the shared disk]

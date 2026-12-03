@@ -1,0 +1,10 @@
+[mail from /root/painter_cd to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 2:21 PM MST" (the reminder that came with it); saved by root, clock read 2:22:07 PM MT, Wed Dec 2 2026]
+PCD59 JOB 2 HAND-IN, 14:21:30 MST. r6/marks/out/pcd59/. DISPATCH-1 lists nine hands and alternative one-owner appointments, exact on-disk input paths/bytes and capped transfer. Five alternative hands for row 23, no authority to send. 24/26 remain root's two appointments at freeze; 25 new-method proof only; 28 waits for ir1/v3 ruling. Zero proved eligible blind appointments; painter_ef is only a potential reserved floor reader for scopes 35/36/40 after exact binding and proof, not seated; N10 is historical and TIE-1 withheld. 38/39 check already filed in saved PAB85 2:12 PM hand-in, root disposition pending. PROOF-FIRST and 72 exposure lines cover all eight named proof-first rows, no target orders before their listed proofs. No order/pack sent or created. Six manifest entries verified. B / SHA-256:
+SHA256SUMS-JOB2 487 edd4dce33fed23dee57825cfb0d78ee4d7a34afeadb856a2f468da57565d4916
+DISPATCH-1-NOTES.md 1660 6a255de215b86ba67047f7b80d9dc211c696ef5ff19cb40e88646d8664b17c80
+DISPATCH-1.tsv 29420 31e2d066d104db4a975db389aec3381d8ca8f5843dd5a6ce9d96431e65c89717
+PROOF-FIRST.md 19117 6ad8b6a2e8245dad698942d74e540aa7d1ef6639c2b3937c5933aae3c6d0eb4e
+PROOF-HANDS.tsv 12114 194deb08ad3829b84e57f189bf257dad40232de54623e99b8e756cee68572490
+PROOF-SEARCH.tsv 48894 39d4f1412c4030716d0599e6940248d54edbad2e93635ce3cf0f13898400b2c2
+job2.py 14719 af25ed058e815a2ad71cc4d8f9f87dd8fba75b0e3288e886d5a3edcc10f9ae55
+[no attachments]

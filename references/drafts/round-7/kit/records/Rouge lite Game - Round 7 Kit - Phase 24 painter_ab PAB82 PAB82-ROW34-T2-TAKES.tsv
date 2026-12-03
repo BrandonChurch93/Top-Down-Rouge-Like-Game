@@ -1,0 +1,16 @@
+part	item	value	label
+takes	second file: take 2 is take 1 (same file)	AT4-3_m3_t1_bare_r2_t1.webp	MEASURED
+takes	third file take 2 vs take 1: px changed; box; places	6; [354,467,363,478); 6 px in 3 places; [354,476,356,478) 3; [362,467,363,469) 2; [358,474,359,475) 1	MEASURED
+takes	third file: changed px outside FAR|REST / in FAR / in REST	0 / 0 / 6	MEASURED
+takes	third file: changed px equal to the first pass bit for bit / not	6 / 0	MEASURED
+takes	key K7 take 2 vs take 1: px take 1 / take 2 / added / removed	8021 / 8021 / 0 px in 0 places; - / 0 px in 0 places; -	MEASURED
+takes	key KC take 2 vs take 1: px take 1 / take 2 / added / removed	187 / 181 / 0 px in 0 places; - / 6 px in 3 places; [354,476,356,478) 3; [362,467,363,469) 2; [358,474,359,475) 1	MEASURED
+takes	key KL take 2 vs take 1: px take 1 / take 2 / added / removed	0 / 6 / 6 px in 3 places; [354,476,356,478) 3; [362,467,363,469) 2; [358,474,359,475) 1 / 0 px in 0 places; -	MEASURED
+takes	outline locator (not proved): px on the dark parent outline within 4 px of the matte, in the masks	11	MEASURED
+takes	outline px now keyed K7 (take 2); mean L* parent / third take 1 / third take 2	0 px in 0 places; -; [None, None, None]	MEASURED
+takes	outline px now keyed KC (take 2); mean L* parent / third take 1 / third take 2	5 px in 3 places; [361,468,364,471) 3; [359,473,360,474) 1; [356,477,357,478) 1; [22.2, 24.0, 24.0]	MEASURED
+takes	outline px now keyed KL (take 2); mean L* parent / third take 1 / third take 2	6 px in 3 places; [354,476,356,478) 3; [362,467,363,469) 2; [358,474,359,475) 1; [8.7, 9.2, 8.7]	MEASURED
+takes	laid px (K7|KC) still on the outline in take 2	5 px in 3 places; [361,468,364,471) 3; [359,473,360,474) 1; [356,477,357,478) 1	MEASURED
+takes	px put back in the third file (changed take 1 -> take 2 and equal to the first pass): total / on the outline / not on the outline	6 / 6 / 0 px in 0 places; -	MEASURED
+takes	outline px not put back and not left in take 1 (still laid)	5 px in 3 places; [361,468,364,471) 3; [359,473,360,474) 1; [356,477,357,478) 1	MEASURED
+takes	laid outline px (x, y, key, parent L*, third take 2 L*)	[(363, 468, 'KC', 22, 32), (362, 469, 'KC', 24, 27), (361, 470, 'KC', 20, 25), (359, 473, 'KC', 24, 21), (356, 477, 'KC', 22, 16)]	MEASURED

@@ -1,0 +1,14 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: Wednesday, December 02, 2026, 2:32 AM MST (the reminder that came with it); saved by root, clock read 2:33:56 AM MT, Wed Dec 2 2026; where the mail reads "&gt;" it is the greater-than sign as the mail reached root]
+PAB-REDRAW-40 Job 2 (edge test): done, 2:33 AM MT. Count frozen before I saw Planner's list.
+- Count (MEASURED, solid = alpha &gt; 0): 66 outer lines caught on 54 of the 258 pictures. By class: alike 42, half-clear fringe 22, dark on bright 2.
+- The 2 dark-on-bright lines are redraw/plaque.land.plaque.png top (16 runs, 93 vs 1,858; F083) and redraw/card.frame.cosmetic.frame_1.png left.
+- Second line in, for information only: 13 caught on 9 pieces.
+- Mend 2 cross-check: 17 of the caught outer lines are among Mend 2's 64 "S between K" lines, and 4 of the caught second lines are.
+- The test was proved first on made-up lines: 3 runs at half the next line is caught; 1 run is not caught; 3 runs holding 0.9 is not caught.
+- The 4 RGB pictures have no alpha, so every px counts as solid and none of their lines is caught. They are named in the .md.
+- Other readings of solid, for information only: alpha &gt;= 128 gives 57 lines on 49 pieces; alpha = 255 gives 79 lines on 61 pieces.
+- The class rule was set before the run. A line is half-clear fringe if its solid px have mean alpha under 128. Otherwise it is dark on bright or bright on dark if its mean luma is 40 or more under or over the px directly inward, and alike if not.
+- Files in r6/kit/out/pab68/: EDGE-LINES.tsv (ecb5c5a3…), EDGE-LINES.md (f8a86d83…), EDGE-LINES-ALL.tsv (all 2,064 lines), EDGE-LINES-SOLID-READINGS.tsv, edge1.json, edge1.py, edge1b.py, edge1_views.py, edge1_views.txt, mkedge_md.py and SHA256SUMS (4cd5c907…). Nothing was mended.
+- Views in /dev/shm/pab_edge1/: 66 line_8x PNGs and 54 piece_1to1 JPEGs (q88, to fit). The red bar outside each piece marks the caught side.
+- /dev/shm now has only 651,264 B free.
+- Still standing from Job 1: the DRYRUN fails only on free disk (1,427 MiB against the 1,450 floor).
