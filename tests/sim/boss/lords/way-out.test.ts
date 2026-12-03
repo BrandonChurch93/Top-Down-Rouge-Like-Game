@@ -6,7 +6,7 @@ import type { Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
-import { enter, lordFixture, rideTo } from './helpers';
+import { enter, hazards, lordFixture, own, rideTo, tick, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
 
 function bed(): { f: LordFixture; c: CardCtx; mid: Vec } {
@@ -96,11 +96,72 @@ describe('the way out of a lord\'s card', () => {
     expect(wayOut(c, [mark], straight * 2)).toBe(true);
   });
 
-  it('a knight who stands inside the lord\'s body is not shut in by it', () => {
+  // The lord's body stands whole in the check, as the boss's does on main d3960359 (addendum 007, rule 1; the
+  // lead's word of Dec 3, 2026, 2:28 AM MT). Addendum 008's rule 3 (the time to come clear of a body he lies
+  // over, read from the shove's own way) is OWED until B SHOVE is on main: the two tests below hold what the
+  // check does until then.
+  it('in the open, a knight whose circle lies over the lord\'s body is carried out of it by the ride and has his way out (no time is counted for it yet: OWED)', () => {
     const { f, c, mid } = bed();
     stand(c, { x: mid.x, y: mid.y });
     rideTo(f, { x: mid.x + c.body.radius / 2, y: mid.y });
     const mark: Shape = { kind: 'circle', x: mid.x, y: mid.y, r: c.body.radius };
     expect(wayOut(c, [mark], c.lord.cards[c.lord.section.fallback]!.tellS)).toBe(true);
+  });
+
+  it('a knight pinned on the ring\'s wall under the lord\'s body has no way out, at eight places of the wall; a rider\'s width along the wall, clear of the body, he has', () => {
+    for (let k = 0; k < 8; k++) {
+      const { f, c, mid } = bed();
+      const r = c.fight.ring!.r;
+      const riderR = f.data.number('rider_body_radius_L');
+      const a = (k * Math.PI) / 4;
+      const on = (turn: number, inside: number): Vec => ({ x: mid.x + Math.cos(a + turn) * (r - inside), y: mid.y + Math.sin(a + turn) * (r - inside) });
+      stand(c, on(0, c.body.radius));
+      rideTo(f, on(0, riderR));
+      expect(Math.hypot(c.body.pos.x - f.state.rider.pos.x, c.body.pos.y - f.state.rider.pos.y)).toBeLessThan(c.body.radius + riderR);
+      const tellS = c.lord.cards[c.lord.section.fallback]!.tellS;
+      // No mark at all: the body and the wall alone shut him in.
+      expect(wayOut(c, [], tellS)).toBe(false);
+      expect(wayOut(c, [], tellS * 4)).toBe(false);
+      // Along the wall to where his circle is clear of the body and a rider's width more: the same ground counts.
+      const clearTurn = 2 * Math.asin((c.body.radius + 2 * riderR) / (2 * (r - riderR)));
+      rideTo(f, on(clearTurn, riderR));
+      expect(Math.hypot(c.body.pos.x - f.state.rider.pos.x, c.body.pos.y - f.state.rider.pos.y)).toBeGreaterThan(c.body.radius + riderR);
+      expect(wayOut(c, [], tellS)).toBe(true);
+    }
+  });
+
+  it('in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
+    const f = lordFixture();
+    const body = enter(f);
+    untilStep(f, 'recovery');
+    const ring = f.state.boss!.ring!;
+    const riderR = f.data.number('rider_body_radius_L');
+    const on = (turn: number, inside: number): Vec => ({ x: ring.x + Math.cos(turn) * (ring.r - inside), y: ring.y + Math.sin(turn) * (ring.r - inside) });
+    const hold = (lordAt: Vec, knightAt: Vec): void => {
+      body.pos = { ...lordAt };
+      body.prev = { ...lordAt };
+      rideTo(f, knightAt);
+      tick(f);
+    };
+    // The length of the test: ten of the fallback's own tell, strike and recovery, read from his card.
+    const plain = lordOf(f.ctx, f.land).cards[lordOf(f.ctx, f.land).section.fallback]!;
+    const long = f.ctx.ticks((plain.tellS + plain.recoveryS) * 10);
+    let recoveries = 0;
+    let was = own(f).step;
+    for (let i = 0; i < long; i++) {
+      hold(on(0, body.radius), on(0, riderR));
+      expect(['tell', 'strike']).not.toContain(own(f).step);
+      expect(hazards(f).length).toBe(0);
+      if (own(f).step === 'recovery' && own(f).fallback && was !== 'recovery') recoveries += 1;
+      was = own(f).step;
+    }
+    expect(recoveries).toBeGreaterThanOrEqual(2);
+    // Clear of the body, a quarter of the wall on: the lord, still held at his place, tells an attack again.
+    let told = false;
+    for (let i = 0; i < long && !told; i++) {
+      hold(on(0, body.radius), on(Math.PI / 2, ring.r / 2));
+      told = own(f).step === 'tell';
+    }
+    expect(told).toBe(true);
   });
 });
