@@ -1,0 +1,89 @@
+// S3 of work/PHASE-1-MAP.md, 3.8, for the Knight's Lance: the `One target` and `Crowd` columns of the plan's
+// check for ranks 1 to 5 and the evolved row, the jab's pierce, the couch. Every expected number is read
+// from the data or from the plan's check.
+import { describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { checkRows, checkTolerance, crowdReads, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
+import type { CheckRow, WeaponFixture } from './helper';
+
+const ID = 'knight_lance';
+const rows = checkRows(ID);
+const cooldown = (r: CheckRow) => rowSetting('w_lance_cooldown_s', r);
+
+/**
+ * The share of attacks the check takes as couched: exp(-couch time / the model's time), read from the
+ * script's own line (check_weapons.py, ev_lance): a model assumption, UNKNOWN until play (WPN l.223).
+ */
+function couchedShare(r: CheckRow): number {
+  const m = /u, ub = math\.exp\(-x\["couch_s"\] \/ ([\d.]+)\)/.exec(readPlan('model/check_weapons.py'));
+  if (!m) throw new Error('check_weapons.py: ev_lance gives no couched share');
+  return Math.exp(-rowSetting('w_lance_couch_s', r) / Number(m[1]));
+}
+
+/** `n` foes down the lane, all inside the jab's reach. */
+function lane(fx: WeaponFixture, r: CheckRow, n: number): void {
+  const reach = rowSetting('w_lance_jab_length_L', r);
+  for (let i = 0; i < n; i++) still(fx, ((i + 1) * reach) / (n + 1), 0);
+}
+
+/** The check's blend: the knight standing (every attack a jab) and riding straight (every attack couched). */
+function blended(r: CheckRow, n: number): number {
+  const jab = weaponFixture(ID, r.rank, r.form);
+  lane(jab, r, n);
+  const couched = weaponFixture(ID, r.rank, r.form);
+  lane(couched, r, n);
+  const u = couchedShare(r);
+  return (1 - u) * settled(jab, cooldown(r)) + u * settled(couched, cooldown(r), rideStraight);
+}
+
+describe('the Knight\'s Lance against the plan\'s check (check_weapons.py)', () => {
+  for (const r of rows) {
+    it(`${r.label}: a still target takes the One target column, ${r.one}`, () => {
+      expect(Math.abs(blended(r, 1) - r.one)).toBeLessThanOrEqual(r.unit);
+    });
+    it(`${r.label}: a crowd takes the Crowd column, ${r.crowd}`, () => {
+      expect(crowdReads(r, (n) => blended(r, n)).off).toBeLessThanOrEqual(checkTolerance());
+    });
+  }
+});
+
+describe('the Knight\'s Lance: jab and couch', () => {
+  const r = rows[0]!;
+  it('a jab hits the first foe in its lane and w_lance_jab_pierce more, nearest first', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const most = 1 + settingNumber('w_lance_jab_pierce');
+    lane(fx, r, most + 1);
+    run(fx, fx.ctx.ticks(cooldown(r)));
+    expect(fx.hits.map((h) => h.enemyId)).toEqual(fx.state.enemies.slice(0, most).map((e) => e.id));
+    expect(fx.hits.every((h) => h.amount === rowSetting('w_lance_jab_damage', r))).toBe(true);
+  });
+
+  it('riding straight for the couch time makes the next attack a couched thrust that hits every foe in its lane', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    lane(fx, r, 1 + settingNumber('w_lance_jab_pierce') + 1);
+    run(fx, fx.ctx.ticks(cooldown(r)), rideStraight);
+    const before = fx.hits.length;
+    run(fx, fx.ctx.ticks(cooldown(r)), rideStraight);
+    const thrust = fx.hits.slice(before);
+    expect(thrust.length).toBe(fx.state.enemies.length);
+    expect(thrust.every((h) => h.amount === rowSetting('w_lance_couch_damage', r))).toBe(true);
+  });
+
+  it('a knight who stands never couches', () => {
+    const fx = weaponFixture(ID, r.rank, r.form);
+    lane(fx, r, 1);
+    run(fx, fx.ctx.ticks(cooldown(r)) * settingNumber('rank_cap'));
+    expect(fx.hits.every((h) => h.amount === rowSetting('w_lance_jab_damage', r))).toBe(true);
+  });
+
+  it('Smite on couched hits from the rank the row says, on a big body only', () => {
+    for (const row of rows) {
+      const fx = weaponFixture(ID, row.rank, row.form);
+      const big = still(fx, rowSetting('w_lance_jab_length_L', row) / 2, 0, 'elite');
+      run(fx, fx.ctx.ticks(cooldown(row)) * 2, rideStraight);
+      const couched = fx.hits.filter((h) => h.enemyId === big.id).at(-1)!.amount;
+      const smite = rowSetting('w_lance_couch_smite', row) as unknown as boolean;
+      expect(couched).toBeCloseTo(rowSetting('w_lance_couch_damage', row) * (smite ? 1 + settingNumber('status_smite_bonus') : 1));
+    }
+  });
+});
