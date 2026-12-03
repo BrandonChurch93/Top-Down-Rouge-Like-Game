@@ -62,6 +62,7 @@ export type ProseValueName =
   | "pickup_pull_ramp_after_s"
   | "pickup_pull_ramp_speed_L_s"
   | "pickup_pull_ramps_to_L_s"
+  | "plinth_turn_deg_per_s"
   | "reduce_motion_HitFlash_tint_s"
   | "reduce_motion_boss_camera_crossfade_s"
   | "reduce_motion_camera_lead_s"

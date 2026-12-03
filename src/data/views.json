@@ -1105,6 +1105,12 @@
       "unit": "L/s",
       "value": 16
     },
+    "plinth_turn_deg_per_s": {
+      "raw": "Smooth 90 deg/s continuous turn on drag or stick hold",
+      "readFromProse": true,
+      "unit": "degree/s",
+      "value": 90
+    },
     "reduce_motion_HitFlash_tint_s": {
       "raw": "enemy `HitFlash` becomes a gentle 0.05 s opacity tint with no bright pulse",
       "readFromProse": true,

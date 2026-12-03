@@ -309,3 +309,20 @@ describe('what Reduce Motion changes, from the third column of the plan\'s list'
     for (const n of ['reduce_motion_mark_step1_pct', 'reduce_motion_mark_step2_pct', 'reduce_motion_mark_step3_pct'] as const) expect(views.prose[n].unit).toBe(settings.screen_shake_pct.unit);
   });
 });
+
+describe('the plinth of the Store and the Outfitter, from the plan\'s list', () => {
+  it('gives the smooth turn in degrees a second from the Normal column, in the row of the snap', () => {
+    const provenance = viewsProvenance.prose.values as Record<string, { file: string; line: number; words: string }>;
+    const table = planTable('GAME-PLAN-settings').tables.find((t) => t.header.some((h) => h.startsWith('With Reduce Motion')))!;
+    const normal = table.header.findIndex((h) => h.startsWith('Normal'));
+    const reduced = table.header.findIndex((h) => h.startsWith('With Reduce Motion'));
+    const row = table.rows.filter((r) => r[normal]!.includes(provenance.plinth_turn_deg_per_s!.words));
+    expect(row.length).toBe(1);
+    expect(row[0]![reduced]!.includes(provenance.reduce_motion_plinth_snap_deg!.words)).toBe(true);
+    expect(provenance.plinth_turn_deg_per_s!.line).toBe(provenance.reduce_motion_plinth_snap_deg!.line);
+    expect(numbersOf(provenance.plinth_turn_deg_per_s!.words)).toEqual([proseNumber('plinth_turn_deg_per_s')]);
+    expect(views.prose.plinth_turn_deg_per_s.unit).toBe(`${views.prose.reduce_motion_plinth_snap_deg.unit}/s`);
+    // a whole number of snaps in a second of the smooth turn
+    expect(proseNumber('plinth_turn_deg_per_s') % proseNumber('reduce_motion_plinth_snap_deg')).toBe(0);
+  });
+});
