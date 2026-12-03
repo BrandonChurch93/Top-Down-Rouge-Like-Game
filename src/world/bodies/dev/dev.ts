@@ -5,6 +5,7 @@
 // draws them. The page reads no clock. On `window.bodiesDev`:
 //   startRun, rideTo, show, png   the run and its picture;
 //   rideToAct     on to a painted body that plays its attack card whole, as the rules say it (Enemy.act);
+//   ride(mode)    how the page's rider rides: 'round' or 'meet' (towards an elite, so that it plays its card);
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
 //   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
@@ -136,6 +137,15 @@ scene.resize(width, height);
 let run: Sim | null = null;
 /** The page's rider: seconds for one turn of his round. His way of riding, no number of the game. */
 const ROUND_S = 9;
+/**
+ * How the page's rider rides. 'round': the slow round, always (no elite of LA1.1 catches him: MEASURED on trial
+ * t29b, seed 20261202, the elite Boar Raider born at tick 10800 walked after him to the run's end and never
+ * began its card). 'meet': the same round until an elite of a painted body lives, then towards it while it
+ * moves and still while it attacks, so that its card is played in the level. Both read the state alone, so a
+ * run started again with the same seed and the same word is the same run.
+ */
+let rider: 'round' | 'meet' = 'round';
+function ride(mode: 'round' | 'meet'): void { rider = mode; }
 
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
@@ -151,6 +161,15 @@ function inputs(state: State, hz: number): InputBody[] {
     if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
     if (overlay.cards.length === 0) return [{ type: 'skip' }];
     return [{ type: 'pick', position: 0 }];
+  }
+  // The meeting rider: towards the first living elite of a painted body while it moves, still while it attacks.
+  if (rider === 'meet') {
+    const el = state.enemies.find((e) => !e.gone && BODIES.some((b) => b.elite && b.id === e.body && b.forms.includes(e.form)));
+    if (el) {
+      if (el.act && el.act.state !== 'move') return [{ type: 'steer', x: 0, y: 0 }];
+      const dx = el.pos.x - state.rider.pos.x, dy = el.pos.y - state.rider.pos.y, d = Math.hypot(dx, dy) || 1;
+      return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
+    }
   }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
   // `+ 0` so that no minus zero goes into an input.
@@ -248,7 +267,7 @@ const chains = new Map<number, { card: string; stages: Stage[]; framed: boolean 
 
 /** Read the attacks under way after a step of the rules. A new tell after a recovery of the same card is the card's next cut. */
 function follow(st: State): void {
-  const v = st.view, clear = Math.min(v.w, v.h) / 8;
+  const v = st.view;
   const live = new Set<number>();
   for (const e of st.enemies) {
     const act = e.act;
@@ -256,7 +275,8 @@ function follow(st: State): void {
     live.add(e.id);
     let c = chains.get(e.id);
     if (!c || c.card !== act.card) { c = { card: act.card, stages: [], framed: true }; chains.set(e.id, c); }
-    if (!(Math.abs(e.pos.x - v.x) < v.w * 0.35 && Math.abs(e.pos.y - v.y) < v.h * 0.35 && Math.hypot(e.pos.x - v.x, e.pos.y - v.y) > clear)) c.framed = false;
+    // an attack is played at the rider, so the middle of the view is not kept clear here (rideToDeath keeps it)
+    if (!(Math.abs(e.pos.x - v.x) < v.w * 0.35 && Math.abs(e.pos.y - v.y) < v.h * 0.35)) c.framed = false;
     const last = c.stages[c.stages.length - 1];
     if (last && last.state === act.state && last.since === act.since) { last.until = act.until; continue; }
     c.stages.push({ state: act.state, since: act.since, until: act.until, cut: last ? last.cut + (act.state === 'tell' ? 1 : 0) : 0 });
@@ -269,13 +289,15 @@ function follow(st: State): void {
  * played its attack card through `cuts` cuts, each a tell, a strike and a recovery, as the rules say them
  * (Enemy.act), standing well inside the view on every tick of it (rideToDeath's framing); at most `seconds`
  * more of the rules' clock. Nothing is drawn on the way. What was found, on the last tick of its last
- * recovery, or null; `seen`: how many attacks of painted bodies ended on the way, by their count of cuts.
+ * recovery, or `found: null` with where the ride stopped; `seen`: how many attacks of painted bodies ended on
+ * the way, by their count of cuts; `missed`: how many of the asked kind stood out of the frame or were not whole.
  */
-function rideToAct(seconds: number, cuts: number, part?: string): { tick: number; id: number; look: string; form: string; part: string; card: string; stages: Stage[]; seen: Record<string, number> } | null {
+function rideToAct(seconds: number, cuts: number, part?: string): { found: { tick: number; id: number; look: string; form: string; part: string; card: string; stages: Stage[] } | null; tick: number; end: string | null; seen: Record<string, number>; missed: { outOfFrame: number; notWhole: number } } {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
   const seen: Record<string, number> = {};
+  const missed = { outOfFrame: 0, notWhole: 0 };
   while (sim.state.clock.tick < until && sim.state.run.end === null) {
     const report = sim.step(inputs(sim.state, hz));
     scene.tick(sim.state, report.events);
@@ -290,10 +312,13 @@ function rideToAct(seconds: number, cuts: number, part?: string): { tick: number
       seen[`${b.part}: ${last.cut + 1}`] = (seen[`${b.part}: ${last.cut + 1}`] ?? 0) + 1;
       // whole: every cut a tell, a strike and a recovery, in that order
       const whole = c.stages.length === 3 * cuts && c.stages.every((g, i) => g.state === (['tell', 'strike', 'recover'] as const)[i % 3] && g.cut === Math.floor(i / 3));
-      if (whole && c.framed && (part === undefined || b.part === part)) return { tick: now, id, look: e.body, form: e.form, part: b.part, card: c.card, stages: c.stages.map((g) => ({ ...g })), seen };
+      if (part !== undefined && b.part !== part) continue;
+      if (!whole) { if (last.cut + 1 >= cuts) missed.notWhole++; continue; }
+      if (!c.framed) { missed.outOfFrame++; continue; }
+      return { found: { tick: now, id, look: e.body, form: e.form, part: b.part, card: c.card, stages: c.stages.map((g) => ({ ...g })) }, tick: now, end: null, seen, missed };
     }
   }
-  return null;
+  return { found: null, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String((sim.state.run.end as { kind?: unknown }).kind ?? 'ended'), seen, missed };
 }
 
 /** Where one body was handed to the painter at the last picture: its place in L and in px from the canvas' corner. */
@@ -393,7 +418,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 }
 
 const bodiesDev = {
-  load, paint, laid, strip, startRun, rideTo, rideToDeath, rideToAct, where, show, png,
+  load, paint, laid, strip, startRun, ride, rideTo, rideToDeath, rideToAct, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

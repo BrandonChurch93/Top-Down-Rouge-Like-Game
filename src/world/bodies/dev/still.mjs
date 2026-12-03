@@ -23,6 +23,8 @@
 //                          first of them with the painter off (act-<window>-<n>-<state>.png, ACT.json)
 //   --cuts 2               with --act: how many cuts the card must play (1 where none is given; a pair's is 2)
 //   --part, --within       with --act as with --death
+//   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
+//                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -89,7 +91,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s]) => window.bodiesDev.startRun('computer', s), [seed]);
+    await page.evaluate(([s, m]) => { window.bodiesDev.ride(m); window.bodiesDev.startRun('computer', s); }, [seed, a.meet === undefined ? 'round' : 'meet']);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -132,9 +134,11 @@ try {
       const cuts = typeof a.cuts === 'string' ? Number(a.cuts) : 1;
       const start = await page.evaluate(([sec]) => { const got = window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); return got; }, [from]);
       const hz = Math.round(start.tick / start.clockS);
-      const found = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToAct(w, n, p ?? undefined), [within, cuts, only]);
-      if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from}`); await context.close(); continue; }
-      console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; attacks of painted bodies that ended on the way, by part and cuts: ${Object.entries(found.seen).map(([k, n]) => `${k} x${n}`).join(', ')}`);
+      const rode = await page.evaluate(([w, n, p]) => window.bodiesDev.rideToAct(w, n, p ?? undefined), [within, cuts, only]);
+      const found = rode.found;
+      const onTheWay = `attacks of painted bodies that ended on the way, by part and cut: ${Object.entries(rode.seen).map(([k, n]) => `${k} x${n}`).join(', ') || 'none'}; of the kind asked, out of the frame ${rode.missed.outOfFrame}, not whole ${rode.missed.notWhole}`;
+      if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
+      console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
       // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
       await page.evaluate(([s]) => { window.bodiesDev.startRun('computer', s); window.bodiesDev.paint('on'); }, [seed]);
       const moments = found.stages.flatMap((g) => {
