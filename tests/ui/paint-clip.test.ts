@@ -35,11 +35,13 @@ describe('the painter and a part in sight (Item.clip)', () => {
     pixi = await import('pixi.js');
     paint = await import('../../src/ui/paint');
     kit = { register: NO_KIT, texture: () => undefined, face: () => paint.STAND_IN_FACE, stamp: () => 0, ready: Promise.resolve(), faults: () => [] };
-    // Node has no canvas to measure a word on: the word is made and laid unmeasured; its mask is what is read here.
+    // Node has no canvas to measure a word on: the word is made and laid unmeasured (a word with an icon beside it
+    // is asked its size: it is told its room's); its mask is what is read here.
     Painter = class extends paint.ScreenPainter {
       protected override word(item: Item & { kind: 'text' }) {
         const made = new pixi.Text({ text: item.text });
         made.label = item.text;
+        Object.defineProperties(made, { width: { value: item.rect.width }, height: { value: item.rect.height } });
         return made;
       }
     };
