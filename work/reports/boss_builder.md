@@ -1,6 +1,6 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J HELD: J POSE and Bellside Sinkhole, built and not on this branch yet (Dec 3, 2026, 4:31 AM MT)
+## J HELD: J POSE and Bellside Sinkhole, built and not on this branch yet (Dec 3, 2026, 4:30 AM MT)
 
 Both are built over CONTRACT 3 (EnemyAct, BossFight.pose and role, Hazard.card, bossEscaped, ringFell,
 field.raise and lower, Barrier), which origin/main does not hold: main is 4db6db71 (1f6cef35 and records). They
@@ -9,7 +9,7 @@ onto this branch when the lead's mail says the trial landed. Nothing below is on
 
 - J POSE (the lead's order R19, 4:03 AM MT): fight.role, fight.pose, Enemy.act, fight.ringShown and
   ringShownOff, Hazard.card, the events bossEscaped and ringFell.
-- Bellside Sinkhole, land 3 (LA3-drowned-fen.md l.31 to l.36): breaker-la3.ts, four new seams of the Breaker
+- Bellside Sinkhole, land 3 (LA3-blighted-mire.md l.31 to l.36): breaker-la3.ts, four new seams of the Breaker
   (locked, struck, recovering, over), 15 tests.
 - MEASURED in the scratch tree, on the two together: `npx tsc --noEmit -p .` exit 0; `npx vitest run
   tests/sim/boss`: 72 files, 70 passed, 2 failed; 1,046 passed, 2 failed, 10 skipped, 16 todo. The two red
