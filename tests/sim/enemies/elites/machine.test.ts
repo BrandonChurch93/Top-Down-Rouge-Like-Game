@@ -1,0 +1,219 @@
+// The machine of the elites' hand (src/sim/enemies/elites/play.ts) apart from any one card: which bodies it
+// plays, the host's refusal, a held tick, the leaving, a rush cut at a solid, a group that lands once, a
+// summoner's cap. The places and the times are the cards' own numbers, read by their keys.
+import { describe, expect, it } from 'vitest';
+import { makeHandBed } from '../handbed';
+import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { half, idByName, makeEliteBed, runOut, start } from './bed';
+
+const num = (heading: string) => (key: string): number => eliteNumber(heading, key);
+
+describe('the elites\' hand', () => {
+  it('holds two cards for each of the sixteen named elites, and plays those bodies only', () => {
+    const bed = makeHandBed([elites]);
+    const cards = eliteCards((s) => bed.ctx.ticks(s), bed.data.stepHz);
+    const names = [...new Set(cards.map((c) => c.elite))];
+    for (const name of names) {
+      expect(cards.filter((c) => c.elite === name).length, name).toBe(cards.length / names.length);
+      const e = bed.put(idByName(name).land, name, 'namedElite', { x: 0, y: 0 });
+      expect(elites.plays(e), name).toBe(true);
+      // The same body as a regular of the waves is the module's own.
+      e.form = 'regular';
+      expect(elites.plays(e), name).toBe(false);
+    }
+    // Every card names its form and its plan line; no two cards share a heading.
+    expect(new Set(cards.map((c) => c.heading)).size).toBe(cards.length);
+    for (const c of cards) {
+      expect(c.form.length, c.heading).toBeGreaterThan(0);
+      expect(c.line, c.heading).toBeGreaterThan(0);
+      expect(c.acts.length, c.heading).toBeGreaterThan(0);
+    }
+  });
+
+  it('starts no card while the host refuses (the arrival grace, the screen, the land\'s warning budget)', () => {
+    const heading = 'Heavy Cleave, Ironclad Captain';
+    const bed = makeEliteBed('Ironclad Captain');
+    bed.rider(half(num(heading)('range_L')), 0);
+    bed.may = false;
+    bed.step(bed.ctx.ticks(num(heading)('tell_s')));
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.hazards().length).toBe(0);
+    expect(bed.keys().st).toBe('move');
+    bed.may = true;
+    bed.step();
+    expect(bed.bag().card).toBeGreaterThanOrEqual(0);
+  });
+
+  it('a held tick moves every clock of the card by one: the tell, the marks laid later, the cooldown', () => {
+    const heading = 'Glacial Cleave, Frost Giant Jarl';
+    const n = num(heading);
+    const run = (held: number): ReturnType<typeof runOut> => {
+      const bed = makeEliteBed('Frost Giant Jarl');
+      bed.rider(half(n('range_L')), 0);
+      const at = start(bed, heading);
+      // The body is stunned from the tell's second tick.
+      bed.e.stunUntil = bed.state.clock.tick + 1 + held;
+      const seen = runOut(bed, at);
+      expect(bed.bag().cds[at]).toBe(seen.end + bed.cards[at]!.cooldown);
+      return seen;
+    };
+    const plain = run(0);
+    const held = bedTicks(n('tell_s'));
+    const late = run(held);
+    expect(late.end - plain.end).toBe(held);
+    expect(late.laid.map((l) => l.form)).toEqual(plain.laid.map((l) => l.form));
+    expect(late.laid.map((l) => l.liveAt - held)).toEqual(plain.laid.map((l) => l.liveAt));
+    expect(late.laid.map((l) => l.endAt - held)).toEqual(plain.laid.map((l) => l.endAt));
+  });
+
+  it('a shot already loosed flies on while its caster is held; the caster\'s own clocks wait (l.20)', () => {
+    const heading = 'Crystal Hail Fan, Blizzard Caller';
+    const n = num(heading);
+    const bed = makeEliteBed('Blizzard Caller');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    bed.step(bed.cards[at]!.acts[0]!.tell);
+    const shots = bed.hazards();
+    expect(shots.length).toBeGreaterThan(1);
+    expect(shots.every((h) => h.phase === 'live')).toBe(true);
+    const ends = shots.map((h) => h.endAt);
+    const until = bed.bag().until;
+    // Held for the whole flight: the far half of the centre line is reached all the same, at the shots' own end.
+    const flight = bed.ctx.ticks(n('travel_s'));
+    bed.e.stunUntil = bed.state.clock.tick + flight + 1;
+    let far = false;
+    bed.step(flight, () => {
+      if (bed.touched({ x: n('travel_L') - half(n('shot_L')), y: 0 })) far = true;
+    });
+    expect(far).toBe(true);
+    expect(shots.map((h) => h.endAt)).toEqual(ends);
+    expect(bed.hazards().length).toBe(0);
+    expect(bed.bag().until).toBe(until + flight);
+    expect(bed.keys().st).toBe('strike');
+  });
+
+  it('a body that leaves in its tell spends its marks, drops the attack and keeps what is left of each cooldown', () => {
+    const heading = 'Judgement Halberd-Cross, Judicator of the Gate';
+    const n = num(heading);
+    const bed = makeEliteBed('Judicator of the Gate');
+    bed.rider(half(n('range_L')), half(n('range_L')));
+    const at = start(bed, heading);
+    const other = at === 0 ? 1 : 0;
+    const left = bed.cards[other]!.cooldown;
+    bed.bag().cds[other] = bed.state.clock.tick + left;
+    const marks = bed.hazards();
+    expect(marks.length).toBeGreaterThan(1);
+    elites.leave(bed.state, bed.ctx, bed.e);
+    expect(marks.every((h) => h.phase === 'spent')).toBe(true);
+    expect(bed.bag().card).toBe(-1);
+    expect(bed.bag().later.length).toBe(0);
+    expect(bed.keys().st).toBe('move');
+    expect(bed.keys().hz).toBe(-1);
+    expect(bed.bag().left[other]).toBe(left);
+    expect(bed.bag().left[at]).toBe(0);
+    // Away, the remainder does not run; it counts again from the first tick the host lets the body start.
+    bed.rider(n('range_L') + n('range_L') + n('range_L'), 0);
+    bed.may = false;
+    bed.step(left);
+    expect(bed.bag().left[other]).toBe(left);
+    bed.may = true;
+    bed.step();
+    expect(bed.bag().cds[other]).toBe(bed.state.clock.tick + left);
+    expect(bed.bag().cds[at]).toBe(bed.state.clock.tick);
+    expect(bed.bag().left.length).toBe(0);
+  });
+
+  it('a solid cuts a rush: the body stops there and the lane past it never hurts', () => {
+    const heading = 'Acid Stampede, Bile-Belly Troll';
+    const n = num(heading);
+    const bed = makeEliteBed('Bile-Belly Troll');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    bed.wall = half(n('reach_L'));
+    const at = start(bed, heading);
+    const far = { x: n('reach_L'), y: 0 };
+    let hurtFar = false;
+    let hurtNear = false;
+    const seen = runOut(bed, at, () => {
+      if (bed.touched(far)) hurtFar = true;
+      if (bed.touched({ x: half(bed.wall!), y: 0 })) hurtNear = true;
+    });
+    expect(bed.e.pos.x).toBeCloseTo(bed.wall);
+    expect(hurtNear).toBe(true);
+    expect(hurtFar).toBe(false);
+    // The strike keeps its time and the recovery follows it: a cut rush is no shorter card.
+    expect(seen.stages['strike']).toBe(bed.cards[at]!.acts[0]!.strike);
+    expect(seen.stages['recover']).toBe(bed.cards[at]!.recovery);
+  });
+
+  it('a summoner raises no more than its live cap: with the cap full its call does not begin', () => {
+    const heading = 'Kennel Call, Houndmaster';
+    const n = num(heading);
+    const bed = makeEliteBed('Houndmaster');
+    bed.rider(half(n('rangeFrom_L') + n('range_L')), 0);
+    const at = start(bed, heading);
+    runOut(bed, at);
+    expect(bed.children.length).toBe(n('batch'));
+    // Calls while children live fill the cap and no further; then the call waits for a child to fall.
+    for (let calls = 0; bed.children.length < n('liveAdds'); calls++) {
+      expect(calls).toBeLessThan(n('liveAdds'));
+      runOut(bed, start(bed, heading));
+    }
+    expect(bed.children.length).toBe(n('liveAdds'));
+    bed.bag().cds[at] = 0;
+    bed.step();
+    expect(bed.bag().card).toBe(-1);
+    bed.children[0]!.gone = true;
+    bed.step();
+    bed.step();
+    expect(bed.bag().card).toBe(at);
+    // One place was free: one site is marked.
+    expect(bed.hazards().length).toBe(1);
+  });
+});
+
+describe('a group of marks lands once (the rider is the rider\'s own module and takes what touches him)', () => {
+  const play = (heading: string, at: (n: (key: string) => number) => { x: number; y: number }): { bed: ReturnType<typeof makeEliteBed>; seen: ReturnType<typeof runOut> } => {
+    const name = heading.slice(heading.indexOf(',') + 1).trim();
+    const bed = makeEliteBed(name, true);
+    const p = at(num(heading));
+    bed.rider(p.x, p.y);
+    const seen = runOut(bed, start(bed, heading));
+    return { bed, seen };
+  };
+
+  it('Crossed Hex-Wands: the two shots cross on the rider and deal one Hit between them', () => {
+    const { bed, seen } = play('Crossed Hex-Wands, Elder Briar Witch', (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }));
+    expect(seen.laid.length).toBe(bed.cards[0]!.acts[0]!.marks.length);
+    expect(bed.hits.map((h) => h.class)).toEqual(['Hit']);
+  });
+
+  it('Judgement Halberd-Cross: a rider where two arms overlap takes one Heavy', () => {
+    const { bed } = play('Judgement Halberd-Cross, Judicator of the Gate', (n) => ({ x: half(half(n('laneWidth_L'))), y: half(half(n('laneWidth_L'))) }));
+    expect(bed.hits.map((h) => h.class)).toEqual(['Heavy']);
+  });
+
+  it('Sunburst Split-Orb: the orb that lands on the rider does not split', () => {
+    const { bed, seen } = play('Sunburst Split-Orb, Sun-Priestess', (n) => ({ x: n('rangeFrom_L'), y: 0 }));
+    expect(bed.hits.map((h) => h.class)).toEqual(['Hit']);
+    expect(seen.laid.map((l) => l.form)).toEqual(['shot']);
+  });
+
+  it('Glacial Cleave: the core and the wave are one Heavy between them', () => {
+    const { bed, seen } = play('Glacial Cleave, Frost Giant Jarl', (n) => ({ x: n('ahead_L'), y: 0 }));
+    expect(seen.laid.filter((l) => l.group === 1).length).toBeGreaterThan(1);
+    expect(bed.hits.filter((h) => h.class === 'Heavy').length).toBe(1);
+  });
+
+  it('Tri-Orb Barrage: each orb is its own Hit, and the rider\'s safety time is the rider\'s', () => {
+    const heading = 'Tri-Orb Barrage, Brimstone Warlock';
+    const { bed, seen } = play(heading, (n) => ({ x: half(n('rangeFrom_L') + n('range_L')), y: 0 }));
+    // No group joins the three: an orb is spent by the hit it lands, and one the safety time turns away flies on.
+    expect(seen.laid.every((l) => l.group === 0)).toBe(true);
+    expect(bed.hits.length).toBeGreaterThanOrEqual(1);
+    expect(bed.hits.every((h) => h.class === 'Hit' && h.attack === heading.split(',')[0])).toBe(true);
+  });
+});
+
+function bedTicks(seconds: number): number {
+  return makeEliteBed('Frost Giant Jarl').ctx.ticks(seconds);
+}

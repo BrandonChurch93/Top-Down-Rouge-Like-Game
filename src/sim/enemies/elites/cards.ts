@@ -1,0 +1,717 @@
+// The sixteen named elites' 32 attack cards (game-plan/ENEMIES-elites.md l.32 to l.560), each written heading
+// by heading with the form the plan gives it: none is guessed from the count of its times. A card is a row of
+// acts (a tell, a strike), each act a list of marks: what it lays on the ground, when the mark turns live and
+// how its shape moves. ./play.ts runs a card; ./reads.ts reads its numbers; no number of the game is typed
+// here (the turns below are the words left, right, behind and the four cardinal ways, not numbers of a card).
+//
+// What today's contract (revision 2) cannot carry is named in each card's `waits` and waits for CONTRACT 3:
+// see ELITE_WAITS. Each card is built as far as today's four shapes and a `once` hazard carry it.
+import { atan2, cos, hypot, sin } from '../../../core/math';
+import { proseNumber } from '../../../data/index';
+import type { DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
+import { eliteClass, eliteHas, eliteNumber } from './reads';
+
+/** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
+export type Form =
+  | 'rally' | 'summon' | 'cone' | 'lash' | 'rush' | 'strip' | 'disk' | 'donut' | 'shot' | 'band' | 'arc' | 'mark';
+
+/** What a card is locked on at its tell's first tick: where the body stands, its bearing, the rider's place and the rider's own bearing. */
+export interface Lock {
+  ox: number; oy: number;
+  ux: number; uy: number;
+  ax: number; ay: number;
+  vx: number; vy: number;
+}
+
+/** How a live mark's shape moves from tick to tick. Kept in `Hazard.own.m`. */
+export type Motion =
+  | { k: 'stand' }
+  /** The body's own sweep of the tick: a rush. */
+  | { k: 'body'; r: number }
+  /** A head that runs `len` L from (x, y) along (ux, uy) while the mark is live; `back` L of it trails. A shot, a lash. */
+  | { k: 'sweep'; x: number; y: number; ux: number; uy: number; len: number; r: number; back: number }
+  /** A band `thick` L deep whose outer edge grows from r0 to r1 while the mark is live. */
+  | { k: 'grow'; x: number; y: number; r0: number; r1: number; thick: number };
+
+export interface Laid { shape: Shape; motion: Motion }
+
+/** One mark of an act. Times in ticks. `cls` null: a neutral mark that never hurts. */
+export interface Mark {
+  form: Form;
+  cls: DamageClass | null;
+  /** Marks of one cast with the same group above 0 land once between them ("one Hit total"). */
+  group: number;
+  /** The mark is laid `lay` ticks after the act's tell begins, or after its strike begins. */
+  from: 'tell' | 'strike';
+  lay: number;
+  /** It warns for `tell` ticks, then is live for `live`. */
+  tell: number;
+  live: number;
+  /** It is not laid when a mark of this group of the cast has landed. */
+  unless: number;
+  make(l: Lock): Laid;
+}
+
+export interface Act {
+  tell: number;
+  strike: number;
+  /** L the body travels along the lock in the strike; 0: it stands. */
+  rush: number;
+  marks: Mark[];
+}
+
+/** What a card's "When" reads. */
+export interface Look {
+  state: State;
+  e: Enemy;
+  /** The distance to the rider, centre to centre. */
+  d: number;
+  /** True while the body's card of that place is on its cooldown. */
+  cool(card: number): boolean;
+  /** The card whose recovery ended on this tick, or -1. */
+  fresh: number;
+  /** The regulars inside `r` L of the body, nearest first. */
+  regulars(r: number): Enemy[];
+  /** The children of this body that live. */
+  adds: number;
+  lock(): Lock;
+}
+
+export interface Summon {
+  /** The child's name in the catalogue, in the elite's own land. */
+  child: string;
+  spots(l: Lock): Vec[];
+  clear: number;
+  batch: number;
+  cap: number;
+  markR: number;
+}
+
+export interface Rally {
+  reach: number;
+  targets: number;
+  ticks: number;
+  speedOnly: boolean;
+}
+
+export interface Card {
+  heading: string;
+  /** The attack's name: the heading before the comma, as the module's own cards carry it. */
+  name: string;
+  elite: string;
+  /** The line of the card's heading in game-plan/ENEMIES-elites.md. */
+  line: number;
+  form: Form;
+  /** Every form the card holds, in words, for the list of the 32. */
+  forms: string;
+  /** What of the card waits for CONTRACT 3 or for a name of the data. */
+  waits: string[];
+  acts: Act[];
+  /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
+  rest: number;
+  recovery: number;
+  from: 'end' | 'start';
+  cooldown: number;
+  /** The guard is down in this card's recovery (the Captain l.55, the Scarab-Guard l.255, the Judicator l.522). */
+  open: boolean;
+  when(look: Look): Lock | null;
+  /** The check before a next act; null ends the chain. */
+  again(look: Look): Lock | null;
+  /** A link into the body's other card when the strike ends and the rider is within `within` L. */
+  chain: { to: number; rest: number; within: number } | null;
+  summon: Summon | null;
+  rally: Rally | null;
+}
+
+const PI = Math.PI;
+/** Degrees to radians: a unit, not a number of the game. */
+export function radians(deg: number): number {
+  return (deg * PI) / 180;
+}
+
+/** A unit vector turned by an angle. */
+function turn(ux: number, uy: number, a: number): Vec {
+  const c = cos(a);
+  const s = sin(a);
+  return { x: ux * c - uy * s, y: ux * s + uy * c };
+}
+
+/**
+ * The words of the cards' sites as turns of the bearing: ahead, left, right, behind, forward-left.
+ * PICK (ENEMIES-elites.md l.74 "to left, right and forward-left of his boots": the plan gives no sign): left
+ * is the bearing turned against atan2's sense, so on a ground whose y runs down the screen it is the body's
+ * own left. To undo: swap LEFT and RIGHT.
+ */
+const AHEAD = 0;
+const LEFT = -PI / 2;
+const RIGHT = PI / 2;
+const BEHIND = PI;
+const FORWARD_LEFT = -PI / 4;
+
+function unit(x: number, y: number, fx: number, fy: number): Vec {
+  const d = hypot(x, y);
+  return d > 0 ? { x: x / d, y: y / d } : { x: fx, y: fy };
+}
+
+// The shapes. PICK (as the module's own lane, src/sim/enemies/index.ts startTell): a lane, a strip and a shot's
+// path are capsules on their centre line, half the width as the radius, so the round ends reach half a width
+// past both ends. To undo: change `lane`.
+function lane(x: number, y: number, ux: number, uy: number, len: number, wide: number): Shape {
+  return { kind: 'capsule', x0: x, y0: y, x1: x + ux * len, y1: y + uy * len, r: wide / 2 };
+}
+function disk(x: number, y: number, r: number): Shape {
+  return { kind: 'circle', x, y, r };
+}
+function cone(x: number, y: number, ux: number, uy: number, r: number, wholeDeg: number): Shape {
+  return { kind: 'sector', x, y, rInner: 0, rOuter: r, dir: atan2(uy, ux), halfAngle: radians(wholeDeg) / 2 };
+}
+
+const STAND: Motion = { k: 'stand' };
+
+interface MarkInit {
+  form: Form;
+  cls: DamageClass | null;
+  tell: number;
+  live: number;
+  group?: number;
+  from?: 'tell' | 'strike';
+  lay?: number;
+  unless?: number;
+  make(l: Lock): Laid;
+}
+function mark(m: MarkInit): Mark {
+  return { form: m.form, cls: m.cls, group: m.group ?? 0, from: m.from ?? 'tell', lay: m.lay ?? 0, tell: m.tell, live: m.live, unless: m.unless ?? 0, make: m.make };
+}
+
+/**
+ * A shot: a disk `across` L wide that flies `len` L from a point along a line. Its tell is the whole line.
+ * PICK (l.142 "0.20 L Hit disk", l.285 "0.34 L disk", l.340 "0.18 L diameter": one card of the shots says
+ * diameter, the others say disk alone): every shot's size is read as its diameter. To undo: change `across / 2`.
+ * PICK (the contract holds three hazard forms and no shot that travels, CONTRACT 3): a shot in flight is the
+ * capsule from where it was to where it is on this tick, as the module's Skirmisher flies its Bolt.
+ */
+function shotLaid(x: number, y: number, ux: number, uy: number, len: number, across: number): Laid {
+  return { shape: lane(x, y, ux, uy, len, across), motion: { k: 'sweep', x, y, ux, uy, len, r: across / 2, back: 0 } };
+}
+
+interface CardInit {
+  heading: string;
+  line: number;
+  form: Form;
+  forms: string;
+  waits?: string[];
+  acts: Act[];
+  rest?: number;
+  from?: 'end' | 'start';
+  open?: boolean;
+  when(look: Look): Lock | null;
+  again?(look: Look): Lock | null;
+  chain?: { to: number; rest: number; within: number };
+  summon?: Summon;
+  rally?: Rally;
+}
+
+/** The ticks of a number of seconds: ctx.ticks. */
+export type Ticks = (seconds: number) => number;
+
+function build(ticks: Ticks): Card[] {
+  const cards: Card[] = [];
+  const add = (c: CardInit): void => {
+    const comma = c.heading.indexOf(',');
+    cards.push({
+      heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
+      form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
+      recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), open: c.open ?? false,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null,
+    });
+  };
+  /** The class of a card's strike; throws when the plan names none where the card needs one. */
+  const cls = (heading: string, nth = 0): DamageClass => {
+    const c = eliteClass(heading, nth);
+    if (!c) throw new Error(`The card "${heading}" names no damage class ${nth}`);
+    return c;
+  };
+  /** The rider inside the card's range (rangeFrom_L to range_L; from the body's centre when it names no near edge). */
+  const inRange = (h: string, look: Look): boolean => {
+    const from = eliteHas(h, 'rangeFrom_L') ? eliteNumber(h, 'rangeFrom_L') : 0;
+    return look.d >= from && look.d <= eliteNumber(h, 'range_L');
+  };
+
+  // The forms shared by more than one card.
+
+  /** A cone at the body's feet. */
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[]): void => {
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line, form: 'cone', forms: 'cone', waits, open,
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
+      }],
+      when: (look) => (inRange(h, look) && (other < 0 || look.cool(other)) ? look.lock() : null),
+    });
+  };
+
+  /** A rush: the body travels the lane in the strike and its own sweep of the tick is the hurt. */
+  const rushAct = (h: string, tellKey: string): Act => {
+    const n = (k: string): number => eliteNumber(h, k);
+    return {
+      tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: n('reach_L'),
+      marks: [mark({
+        form: 'rush', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('strike_s')),
+        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'body', r: n('laneWidth_L') / 2 } }),
+      })],
+    };
+  };
+
+  /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
+  const rallyCard = (h: string, line: number, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[]): void => {
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line, form: 'rally', forms, waits,
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+      }],
+      rally: { reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly },
+      when: (look) => (look.regulars(n('range_L')).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
+    });
+  };
+
+  /** A summon: a neutral circle a child for the tell, the births at the strike's first tick. */
+  const summonOf = (h: string, child: string, turns: readonly number[]): Summon => {
+    const n = (k: string): number => eliteNumber(h, k);
+    return {
+      child, clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      spots: (l) => turns.map((a) => { const u = turn(l.ux, l.uy, a); return { x: l.ox + u.x * n('spot_L'), y: l.oy + u.y * n('spot_L') }; }),
+    };
+  };
+  const summonCard = (h: string, line: number, child: string, turns: readonly number[], waits: string[]): void => {
+    const n = (k: string): number => eliteNumber(h, k);
+    const summon = summonOf(h, child, turns);
+    add({
+      heading: h, line, form: 'summon', forms: 'summon', waits,
+      acts: [{ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: [] }],
+      summon,
+      when: (look) => {
+        if (!inRange(h, look)) return null;
+        const l = look.lock();
+        return births(summon, look, l).length > 0 ? l : null;
+      },
+    });
+  };
+  const CHILD_WAITS = ['a child form (Fodder, ChildGrace, zero experience, gold and chest; l.24): CONTRACT 3, the births go through host.spawnChild'];
+
+  // 1. Ironclad Captain (l.32). Both cards are read by name from the view.
+  {
+    const h = 'Shield-Wall Rally, Ironclad Captain';
+    rallyCard(h, 40, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
+      ['the link on the bodies it reaches (l.44): host.link, the module keeps it until CONTRACT 3', 'the link snaps in Heavy Cleave\'s Recovery (l.44)']);
+    coneCard('Heavy Cleave, Ironclad Captain', 51, -1, true, ['the Level 6 Backhand (l.57): the data names no veteran trim']);
+  }
+
+  // 2. Houndmaster (l.64).
+  summonCard('Kennel Call, Houndmaster', 72, 'Gargoyle Hound', [LEFT, RIGHT, FORWARD_LEFT], [...CHILD_WAITS, 'Run speed and the Pack Flanker pursuit of the hounds (l.78)']);
+  {
+    const h = 'Chain-Collar Lash, Houndmaster';
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line: 83, form: 'lash', forms: 'lash (a lane, the feet planted, the head sweeps)', waits: ['the lane clipped at solid masonry (l.87)', 'the Level 6 Cross-Snap (l.89)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({
+          form: 'lash', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')),
+          make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L') } }),
+        })],
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+  }
+
+  // 3. Alpha Dire Wolf (l.98).
+  {
+    const h = 'Triple Briar Lunge, Alpha Dire Wolf';
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line: 106, form: 'rush', forms: 'rush x3, linked', rest: ticks(n('pivot_s')),
+      waits: ['the Briar Snag at the last stop (l.110): a slow patch on the rider, CONTRACT 3', 'the EscapeGap and clear-lane checks before each lunge (l.108)', 'the Level 6 fourth lunge (l.112)'],
+      acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s')],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+      again: (look) => (look.d <= n('again_L') ? look.lock() : null),
+    });
+    const s = 'Pack Snarl, Alpha Dire Wolf';
+    rallyCard(s, 117, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.121): host.link']);
+  }
+
+  // 4. Elder Briar Witch (l.130).
+  {
+    const h = 'Crossed Hex-Wands, Elder Briar Witch';
+    const n = (k: string): number => eliteNumber(h, k);
+    const wand = (side: number) => (l: Lock): Laid => {
+      const s = turn(l.ux, l.uy, side);
+      const x = l.ox + s.x * n('side_L');
+      const y = l.oy + s.y * n('side_L');
+      const u = unit(l.ax - x, l.ay - y, l.ux, l.uy);
+      return shotLaid(x, y, u.x, u.y, n('travel_L'), n('shot_L'));
+    };
+    add({
+      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging',
+      waits: ['the Hex-Cross Root Glyph at the crossing (l.142): a slow patch on the rider, CONTRACT 3', 'a shot clipped at a boundary wall only (LR71)', 'the Level 6 Double-X (l.144)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: wand(side) })),
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    // PICK (l.151 "0.95 L ahead of her bramble skirt (centre, 50 degrees left, 50 degrees right)"): the three
+    // sites lie spot_L from her centre on the bearing and spot_deg to each side of it.
+    const c = 'Briar Ring Call, Elder Briar Witch';
+    const side = radians(eliteNumber(c, 'spot_deg'));
+    summonCard(c, 149, 'Briar Thrall', [AHEAD, -side, side], CHILD_WAITS);
+  }
+
+  // 5. Bile-Belly Troll (l.164).
+  {
+    const h = 'Acid Stampede, Bile-Belly Troll';
+    add({
+      heading: h, line: 172, form: 'rush', forms: 'rush + pool', waits: ['the Troll Bile Pools of the wake (l.176): a pool that stays and lands once an overlap, CONTRACT 3'],
+      acts: [rushAct(h, 'tell_s')],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    const b = 'Belly Belch, Bile-Belly Troll';
+    const n = (k: string): number => eliteNumber(b, k);
+    add({
+      heading: b, line: 183, form: 'disk', forms: 'disk at the feet', waits: ['the disk clipped at walls (l.187)', 'the Level 6 bile wedge (l.189)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'disk', cls: cls(b), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+      }],
+      // l.185: within range_L as the Stampede's Recovery ends, or inside near_L while the Stampede cools.
+      when: (look) => ((look.fresh === 0 && look.d <= n('range_L')) || (look.cool(0) && look.d <= n('near_L')) ? look.lock() : null),
+    });
+  }
+
+  // 6. Coven Mire-Witch (l.196).
+  {
+    const h = 'Drowned Toll, Coven Mire-Witch';
+    const n = (k: string): number => eliteNumber(h, k);
+    // PICK (l.206 "around her raft at 1.05 L": the plan names no bearings): left, right and behind her.
+    const summon = summonOf(h, 'Bog Drowned', [LEFT, RIGHT, BEHIND]);
+    add({
+      heading: h, line: 204, form: 'summon', forms: 'summon + rally', waits: [...CHILD_WAITS, 'the link on the bodies it reaches (l.208): host.link'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
+      }],
+      summon,
+      rally: { reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false },
+      when: (look) => {
+        if (look.d > n('range_L')) return null;
+        const l = look.lock();
+        return births(summon, look, l).length > 0 || look.regulars(n('reach_L')).length > 0 ? l : null;
+      },
+    });
+    const g = 'Mire Grasp, Coven Mire-Witch';
+    const m = (k: string): number => eliteNumber(g, k);
+    const ring = (ahead: string, tell: string): Mark => mark({
+      form: 'disk', cls: cls(g), tell: ticks(m(tell)), live: ticks(m('strike_s')),
+      make: (l) => ({ shape: disk(l.ax + l.vx * m(ahead), l.ay + l.vy * m(ahead), m('reach_L')), motion: STAND }),
+    });
+    add({
+      heading: g, line: 215, form: 'disk', forms: 'disk x2, remote, staggered',
+      waits: ['the rings clamped to clear ground with the EscapeGap (l.217)', 'the Level 6 third ring (l.221)'],
+      // The strike runs from the first ring's beat to the end of the second's (l.219).
+      acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('tell2_s')) - ticks(m('tell_s')) + ticks(m('strike_s')), rush: 0, marks: [ring('ahead_L', 'tell_s'), ring('ahead2_L', 'tell2_s')] }],
+      when: (look) => (inRange(g, look) ? look.lock() : null),
+    });
+  }
+
+  // 7. Obsidian Scarab-Guard (l.230).
+  {
+    const h = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
+    add({
+      heading: h, line: 238, form: 'rush', forms: 'rush + Sand Ridge', waits: ['the Sand Ridge at the stop (l.242): a solid an enemy raises and that leaves, CONTRACT 3', 'the Level 6 Turnback Lance (l.244)'],
+      acts: [rushAct(h, 'tell_s')],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    const f = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
+    const n = (k: string): number => eliteNumber(f, k);
+    add({
+      heading: f, line: 249, form: 'strip', forms: 'strip + Sand Ridge', open: true, waits: ['the Sand Ridge past the tip (l.253): CONTRACT 3'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: STAND }) })],
+      }],
+      when: (look) => (inRange(f, look) && look.cool(0) ? look.lock() : null),
+    });
+  }
+
+  // 8. Sun-Priestess (l.262).
+  {
+    const s = 'Solar Standard, Sun-Priestess';
+    rallyCard(s, 270, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
+      ['the zone that stays where the staff stands, with links that break as a regular leaves it (l.274): CONTRACT 3; today the link is laid once, at the strike']);
+    const h = 'Sunburst Split-Orb, Sun-Priestess';
+    const n = (k: string): number => eliteNumber(h, k);
+    const split = (side: number): Mark => mark({
+      form: 'shot', cls: cls(h, 1), group: 2, unless: 1, from: 'strike', lay: ticks(n('travel_s')), tell: ticks(n('pause_s')), live: ticks(n('split_s')),
+      make: (l) => { const u = turn(l.ux, l.uy, side); return shotLaid(l.ox + l.ux * n('travel_L'), l.oy + l.uy * n('travel_L'), u.x, u.y, n('split_L'), n('splitShot_L')); },
+    });
+    add({
+      heading: h, line: 281, form: 'shot', forms: 'shot, then a split pair',
+      waits: ['the orb stopped by a boundary wall or a Sand Ridge, and the split\'s re-probe of clear floor (l.285)', 'the Level 6 four-way split (l.287)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [
+          mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => shotLaid(l.ox, l.oy, l.ux, l.uy, n('travel_L'), n('shot_L')) }),
+          split(LEFT), split(RIGHT),
+        ],
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+  }
+
+  // 9. Frost Giant Jarl (l.296).
+  {
+    const h = 'Glacial Cleave, Frost Giant Jarl';
+    const n = (k: string): number => eliteNumber(h, k);
+    const spot = (l: Lock): Vec => ({ x: l.ox + l.ux * n('ahead_L'), y: l.oy + l.uy * n('ahead_L') });
+    // PICK (l.308 "three lines at 0 and 35 degrees to each side": the plan names no start): the splinters leave
+    // the axe's strike spot along the cleave's bearing.
+    const splinter = (a: number): Mark => mark({
+      form: 'shot', cls: cls(h, 1), group: 2, from: 'strike', lay: ticks(n('strike_s')), tell: ticks(n('splinterTell_s')), live: ticks(n('splinter_s')),
+      make: (l) => { const p = spot(l); const u = turn(l.ux, l.uy, a); return shotLaid(p.x, p.y, u.x, u.y, n('splinter_L'), n('splinterShot_L')); },
+    });
+    const side = radians(n('splinter_deg'));
+    add({
+      heading: h, line: 304, form: 'band', forms: 'shockwave (a core disk, then a band that grows) + shots x3',
+      waits: ['the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.308)', 'the Level 6 wider fan (l.310)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [
+          mark({ form: 'disk', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('wave_s')), make: (l) => { const p = spot(l); return { shape: disk(p.x, p.y, n('core_L')), motion: STAND }; } }),
+          mark({
+            form: 'band', cls: cls(h), group: 1, tell: ticks(n('tell_s')) + ticks(n('wave_s')), live: ticks(n('grow_s')),
+            make: (l) => { const p = spot(l); return { shape: { kind: 'ring', x: p.x, y: p.y, rInner: n('core_L'), rOuter: n('reach_L') }, motion: { k: 'grow', x: p.x, y: p.y, r0: n('core_L'), r1: n('reach_L'), thick: n('thick_L') } }; },
+          }),
+          splinter(AHEAD), splinter(-side), splinter(side),
+        ],
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    coneCard('Frost-Wake Drag, Frost Giant Jarl', 315, 0, false, []);
+  }
+
+  // 10. Blizzard Caller (l.328).
+  {
+    const h = 'Crystal Hail Fan, Blizzard Caller';
+    const n = (k: string): number => eliteNumber(h, k);
+    // The rays of the fan: the whole span at equal steps (l.338), so span / step + 1 of them, the middle one on the rider.
+    const rays = Math.round(n('span_deg') / n('step_deg')) + 1;
+    const turns = Array.from({ length: rays }, (_, i) => radians(i * n('step_deg') - n('span_deg') / 2));
+    add({
+      heading: h, line: 336, form: 'shot', forms: `shots x${rays}, a fan`, waits: ['a shot clipped at a boundary wall only (LR71)', 'the Level 6 twin wave (l.342)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: turns.map((a) => mark({ form: 'shot', cls: cls(h), group: 1, tell: ticks(n('tell_s')), live: ticks(n('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, n('travel_L'), n('shot_L')); } })),
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    summonCard('Drift Summon, Blizzard Caller', 347, 'Frost Draugr', [LEFT, RIGHT, FORWARD_LEFT], CHILD_WAITS);
+  }
+
+  // 11. Dread Champion (l.362).
+  {
+    const h = 'Twin-Blade Rush, Dread Champion';
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line: 370, form: 'rush', forms: 'rush, links into X-Cleave Finish', waits: [],
+      acts: [rushAct(h, 'tell_s')],
+      chain: { to: 1, rest: ticks(n('pivot_s')), within: n('link_L') },
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    const x = 'X-Cleave Finish, Dread Champion';
+    const m = (k: string): number => eliteNumber(x, k);
+    const blade = (sign: number): Mark => mark({
+      form: 'cone', cls: cls(x), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')),
+      // Each cone runs from near_deg to far_deg off the centre line (l.383): its middle is half their sum.
+      make: (l) => { const u = turn(l.ux, l.uy, sign * radians((m('near_deg') + m('far_deg')) / 2)); return { shape: cone(l.ox, l.oy, u.x, u.y, m('reach_L'), m('cone_deg')), motion: STAND }; },
+    });
+    add({
+      heading: x, line: 381, form: 'cone', forms: 'cone x2, one to each side', waits: ['the Level 6 Ashen Finality on death (l.389): a hazard that outlives its body, CONTRACT 3'],
+      acts: [{ tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0, marks: [blade(-1), blade(1)] }],
+      when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
+    });
+  }
+
+  // 12. Brimstone Warlock (l.394).
+  {
+    const h = 'Tri-Orb Barrage, Brimstone Warlock';
+    const n = (k: string): number => eliteNumber(h, k);
+    const orb = (tellKey: string): Act => ({
+      tell: ticks(n(tellKey)), strike: ticks(n('strike_s')), rush: 0,
+      marks: [mark({ form: 'shot', cls: cls(h), tell: ticks(n(tellKey)), live: ticks(n('travel_s')), make: (l) => shotLaid(l.ox, l.oy, l.ux, l.uy, n('travel_L'), n('shot_L')) })],
+    });
+    add({
+      heading: h, line: 402, form: 'shot', forms: 'shots x3, one after another',
+      // l.404: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
+      rest: ticks(n('gap_s')), from: 'start',
+      waits: ['a shot clipped at walls (l.406)', 'the Level 6 Cinder Burst (l.410)'],
+      acts: [orb('tell_s'), orb('tell2_s'), orb('tell3_s')],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+      again: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    // PICK (l.415 "1.10 L around his hovering robes": the plan names no bearings): left, right and behind him.
+    summonCard('Cinder Muster, Brimstone Warlock', 413, 'Ash Thrall', [LEFT, RIGHT, BEHIND], CHILD_WAITS);
+  }
+
+  // 13. Huntsman of the Glade (l.428).
+  {
+    const h = 'Glamour Spear-Vault, Huntsman of the Glade';
+    add({
+      heading: h, line: 437, form: 'rush', forms: 'rush + Fae Glamour copy', waits: ['the Fae Glamour copy and step (l.439 to l.441): a copy of a body, CONTRACT 3'],
+      acts: [rushAct(h, 'tell_s')],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    const o = 'Chain-Snare Orbit, Huntsman of the Glade';
+    const n = (k: string): number => eliteNumber(o, k);
+    add({
+      heading: o, line: 448, form: 'donut', forms: 'donut (a ring, the inside safe)', waits: ['the ring clipped at a boundary wall only (LR71)', 'the Level 6 Inward Chain Snap (l.454)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'donut', cls: cls(o), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
+      }],
+      when: (look) => (look.d <= n('range_L') && look.cool(0) ? look.lock() : null),
+    });
+  }
+
+  // 14. Armillary Countess (l.461).
+  {
+    const h = 'Fairy Ring Snare, Armillary Countess';
+    const n = (k: string): number => eliteNumber(h, k);
+    // PICK (l.472 "containing the clamped count of neutral inner spawn spots": the plan names no places): the
+    // disk's centre and, to each side of it, the place where a spawn circle touches the disk's rim from inside.
+    const summon: Summon = {
+      child: 'Redcap Cutthroat', clear: n('clear_L'), batch: n('batch'), cap: n('liveAdds'), markR: n('mark_L'),
+      spots: (l) => [AHEAD, LEFT, RIGHT].map((a, i) => {
+        const u = turn(l.ux, l.uy, a);
+        const off = i === 0 ? 0 : n('reach_L') - n('mark_L');
+        return { x: l.ox + l.ux * n('ahead_L') + u.x * off, y: l.oy + l.uy * n('ahead_L') + u.y * off };
+      }),
+    };
+    add({
+      heading: h, line: 470, form: 'disk', forms: 'disk + summon', waits: [...CHILD_WAITS, 'the Level 6 Closing Rim Echo (l.476)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        marks: [mark({ form: 'disk', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: disk(l.ox + l.ux * n('ahead_L'), l.oy + l.uy * n('ahead_L'), n('reach_L')), motion: STAND }) })],
+      }],
+      summon,
+      when: (look) => {
+        if (!inRange(h, look)) return null;
+        const l = look.lock();
+        return births(summon, look, l).length > 0 ? l : null;
+      },
+    });
+    const v = 'Armillary Ring-Volley, Armillary Countess';
+    const m = (k: string): number => eliteNumber(v, k);
+    const turns = [-m('outer_deg'), -m('inner_deg'), m('inner_deg'), m('outer_deg')].map(radians);
+    add({
+      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', waits: ['a shot clipped at a boundary wall only (LR71)'],
+      acts: [{
+        tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
+        marks: turns.map((a) => mark({ form: 'shot', cls: cls(v), group: 1, tell: ticks(m('tell_s')), live: ticks(m('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, m('travel_L'), m('shot_L')); } })),
+      }],
+      when: (look) => (inRange(v, look) ? look.lock() : null),
+    });
+  }
+
+  // 15. Judicator of the Gate (l.496).
+  {
+    const h = 'Cardinal Bastion March, Judicator of the Gate';
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line: 505, form: 'rush', forms: 'rush on a cardinal axis', waits: [],
+      acts: [rushAct(h, 'tell_s')],
+      // l.507: in range and within axis_L of one of the four cardinal axes from his boots; the march runs down that axis.
+      when: (look) => {
+        if (!inRange(h, look)) return null;
+        const l = look.lock();
+        const rx = l.ax - l.ox;
+        const ry = l.ay - l.oy;
+        let best: Vec | null = null;
+        let far = 0;
+        for (const a of CARDINALS) {
+          const along = rx * a.x + ry * a.y;
+          const off = Math.abs(rx * a.y - ry * a.x);
+          if (along > far && off <= n('axis_L')) { best = a; far = along; }
+        }
+        return best ? { ...l, ux: best.x, uy: best.y } : null;
+      },
+    });
+    const c = 'Judgement Halberd-Cross, Judicator of the Gate';
+    const m = (k: string): number => eliteNumber(c, k);
+    add({
+      heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: ['the arms clipped at a boundary wall only (LR71)', 'the Level 6 diagonal star (l.524)'],
+      acts: [{
+        tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
+        marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')), motion: STAND }) })),
+      }],
+      when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
+    });
+  }
+
+  // 16. Chime Caller (l.529).
+  {
+    const h = 'Resonant Chime-Staff, Chime Caller';
+    const n = (k: string): number => eliteNumber(h, k);
+    add({
+      heading: h, line: 538, form: 'arc', forms: 'arc from a planted prop',
+      waits: ['the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery', 'the arc clipped at a boundary wall only (LR71)', 'the Level 6 echo (l.546)'],
+      acts: [{
+        tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
+        // The arc is the whole turn less the notch that opens on the rider (l.540): it is centred on the staff and faces away from him.
+        marks: [mark({ form: 'arc', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox + l.ux * n('plant_L'), l.oy + l.uy * n('plant_L'), -l.ux, -l.uy, n('reach_L'), n('arc_deg')), motion: STAND }) })],
+      }],
+      when: (look) => (inRange(h, look) ? look.lock() : null),
+    });
+    const c = 'Harmonic Cadence, Chime Caller';
+    rallyCard(c, 549, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.553): host.link', 'the refresh at refresh_s and the staff held (l.551, l.553)']);
+  }
+
+  return cards;
+}
+
+/** The four cardinal ways of the ground (l.507, l.518). */
+const CARDINALS: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
+
+/**
+ * The births of a summon on this lock: the sites far enough from the rider, clamped to the batch and to what
+ * the cap of live children leaves (l.24: min(batch, LiveAdds - live, valid sites)).
+ */
+export function births(s: Summon, look: Look, l: Lock): Vec[] {
+  const room = Math.min(s.batch, s.cap - look.adds);
+  const out: Vec[] = [];
+  for (const p of s.spots(l)) {
+    if (out.length >= room) break;
+    if (hypot(p.x - l.ax, p.y - l.ay) >= s.clear) out.push(p);
+  }
+  return out;
+}
+
+const built = new Map<number, Card[]>();
+
+/** The 32 cards, in the plan's order, with their times in ticks of a step rate. */
+export function eliteCards(ticks: Ticks, stepHz: number): Card[] {
+  let cards = built.get(stepHz);
+  if (!cards) {
+    cards = build(ticks);
+    built.set(stepHz, cards);
+  }
+  return cards;
+}
+
+/** The cards of one elite by his name, in the plan's order. */
+export function cardsOfElite(ticks: Ticks, stepHz: number, elite: string): Card[] {
+  return eliteCards(ticks, stepHz).filter((c) => c.elite === elite);
+}
