@@ -40,11 +40,29 @@ interface RiderOwn {
   dirX: number;
   dirY: number;
   riseTick: number;
+  /** The post-hit grace: before this tick no enemy body binds his motion (BALANCE-feel.md l.251). */
+  graceUntil: number;
   kinds: Record<HitKind, KindCount>;
 }
 
 function ownOf(state: State): RiderOwn {
   return state.rider.own as unknown as RiderOwn;
+}
+
+/**
+ * True while the post-hit grace runs: the knight phases freely through enemy bodies, "so he can always
+ * escape a surround" (game-plan/BALANCE-feel.md l.251). The manager's reading of Dec 2, 2026, 8:05 PM MT:
+ * while it runs neither the slowing of l.249 nor the slides of l.250 binds him. Enemy bodies only: the
+ * ring's wall holds him as ever (holdInRing reads no timer). For the riders and the screens.
+ *
+ * The grace is the safety a landed hit starts, tick for tick: it is on at the move of every tick at which
+ * no hit can land yet, and off at the move of the tick at which he can be hurt again.
+ * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it. The safety of a
+ * Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and frees
+ * him of no body.
+ */
+export function phasing(state: State): boolean {
+  return state.clock.tick < ownOf(state).graceUntil;
 }
 
 /** The setting that holds the damage of a class in land 1, level 1 (BALANCE.md l.83 to l.86). */
@@ -221,6 +239,8 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   // Death is decided by the hit (ruling O11). Health is kept fractional and never shown under zero.
   rider.hp = Math.max(0, rider.hp - taken);
   rider.safetyUntil = tick + ctx.ticks(ctx.data.number('safety_after_hit_s'));
+  // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
+  ownOf(state).graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
   count.landed += 1;
   state.stats.hitsTaken += 1;
@@ -291,7 +311,7 @@ export const rider: RiderModule = {
     // The single purchase Revive gives revive_charges; a new save owns none (exact-rules G1; LR21).
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
-    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() } };
+    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() } };
     r.own = own as unknown as State['rider']['own'];
     state.view.x = r.pos.x;
     state.view.y = r.pos.y;
@@ -327,7 +347,8 @@ export const rider: RiderModule = {
     const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
-    if (speed > 0 && state.enemies.length > 0) throughBodies(state, ctx);
+    // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
+    if (speed > 0 && state.enemies.length > 0 && !phasing(state)) throughBodies(state, ctx);
     r.prev.x = r.pos.x;
     r.prev.y = r.pos.y;
     const dt = stepSeconds();
