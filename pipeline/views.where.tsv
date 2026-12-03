@@ -97,3 +97,5 @@ w_snares_ring_L_evolved	BALANCE-weapons.md	| snares |<cells>Evolved: four snares
 w_snares_ring_deg_evolved	BALANCE-weapons.md	| snares |<cells>round the knight at <list> and <n> deg from the facing	
 w_snares_pull_s_evolved	BALANCE-weapons.md	| `w_snares_pull_L_evolved` |<cells>pull distance over <n> s toward the jaw	
 w_mire_place_gap_radii	BALANCE-weapons.md	| `w_mire_place_rule` | next densest spot at least <n> x radius from the others	
+tell_key_curve_x1, tell_key_curve_y1, tell_key_curve_x2, tell_key_curve_y2	ENEMIES-animation.md	Between keys each moving layer travels with `ease-in-out`, cubic-bezier(<n>, <n>, <n>, <n>)	
+tell_last_key_curve_x1, tell_last_key_curve_y1, tell_last_key_curve_x2, tell_last_key_curve_y2	ENEMIES-animation.md	the travel into the last key uses `ease-out`, cubic-bezier(<n>, <n>, <n>, <n>)	
