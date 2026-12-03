@@ -16,14 +16,13 @@
 import { cos } from '../../../core/math';
 import { attackCard, proseNumber } from '../../../data/index';
 import type { BossFigure, Ctx, Shape, Vec } from '../../contract/index';
-import { bodyIdOf } from '../kit';
 import { callCard, classOf, nameOf } from './cards';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, sinkProps, spend, wayOut } from './frame';
-import type { CardCtx, Lord, LordCard, LordHelpers } from './frame';
+import type { CardCtx, Lord, LordCard } from './frame';
 import type { LordProp } from './seam';
 import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall } from './geometry';
 import { QUARTER, base, curveOf, say, tellSeconds } from './late';
-import { PLACE, countWord, measure, named, words } from './numbers';
+import { PLACE, countWord, lordHelpers, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
 export const QUEEN_LAND = 7;
@@ -580,39 +579,14 @@ function lastCourt(code: string, heading: string): LordCard {
   };
 }
 
-/** "Two base Gloam Hounds at most. G4 calls them once. Post-call rest: 1.55 s" (l.558). */
-function queenHelpers(ctx: Ctx, section: LordSection): LordHelpers {
-  const line = words(section.heading, 'Helpers');
-  const found = /^(\w+) base (.+?) at most\./.exec(line);
-  if (!found) throw new Error(`${section.name}'s Helpers line names no base regular and no count at most`);
-  // The line names the pack ("Gloam Hounds"); the catalogue names one of it: the land's base regular is the
-  // one whose shown name the pack's is the plural of.
-  const pack = found[2]!;
-  const stem = (s: string): string => s.replace(/s$/, '');
-  let name: string | null = null;
-  for (const group of Object.values(ctx.data.tables.catalogue)) {
-    for (const id of group.order) {
-      const shown = group.items[id]!['Shown name']?.raw;
-      if (name !== null || !shown || stem(shown) !== stem(pack)) continue;
-      try {
-        bodyIdOf(ctx.data, section.land, shown);
-        name = shown;
-      } catch {
-        // Not a body of this land.
-      }
-    }
-  }
-  if (name === null) throw new Error(`${section.name}'s helpers, "${pack}", are no body of land ${section.land} in the catalogue`);
-  // "Post-call rest: 1.55 s": the line's first time.
-  return { name, cap: countWord(found[1]!.toLowerCase()), postCallRestS: measure(section.heading, 'Helpers', 's', PLACE.FIRST) };
-}
-
 export function queen(ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const g4 = h['G4']!;
   return {
     section,
-    helpers: queenHelpers(ctx, section),
+    // "Two base Gloam Hounds at most. G4 calls them once. Post-call rest" (l.558), from the data's view of her
+    // fight (numbers.ts, lordHelpers: the body by its id, the most alive at once, the rest after a call).
+    helpers: lordHelpers(ctx.data, section.land),
     cards: {
       G1: thornCourtesy('G1', h['G1']!),
       G2: mirrorCourt('G2', h['G2']!),
