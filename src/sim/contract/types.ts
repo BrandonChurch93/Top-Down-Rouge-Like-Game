@@ -660,6 +660,35 @@ export interface BoxShape {
 export type AnyShape = Shape | BoxShape;
 
 /**
+ * Contract 3C (the lead's order of Dec 3, 2026, 11:02 AM MT; the manager's BUILD-30, 3; the boss's wish of
+ * 9:24 AM MT; boss-cards/LA7-gloaming-glade.md l.53 "clipped at the stone ... and left unfilled behind it,
+ * in a strip", l.54 "the band passes on both sides of the stone and the strip behind it stays safe"): a
+ * shape with a hole. `of` is the whole shape, as it would hurt with no hole; `hole` is a box cut out of it.
+ * It is no member of AnyShape, on purpose: a reader of an AnyShape is not handed one, so no reader meets a
+ * hole it was not written for. It rides in HazardShape, and tsc sends every reader of a HazardShape to look.
+ * The one rule of what it touches is touchesHoled of shapes.ts, worded there. Make one with shapeHoled.
+ * PICK (LA7-gloaming-glade.md l.53, the only hole of the plan is a straight strip): the hole is a box and
+ * `of` is no holed shape, so a shape holds one hole. To undo: widen `hole`, and the one test of shapes.ts.
+ * PICK (types.ts, BoxShape: "one habit and no field renamed"): the word of the kind is 'holed' and the two
+ * fields are whole shapes of the contract, so a reader's own test of an AnyShape reads `of` as it stands.
+ * To undo: the two names here and in shapes.ts.
+ */
+export interface HoledShape {
+  kind: 'holed';
+  of: AnyShape;
+  hole: BoxShape;
+}
+
+/**
+ * Contract 3C: every shape a hazard may come to carry, the holed one among them. Laid BESIDE AnyShape and
+ * read by nothing yet: `Hazard.shape` stays an AnyShape until every reader of it that is not the
+ * contract's takes this type (the way the box went: contract 3 laid it, 3B flipped the field). A reader
+ * that takes a HazardShape answers the hole in one of two ways, both by name: it tests the hole
+ * (touchesHoled, bodyInBox), or it says that it fills it (wholeOf). There is no third way that compiles.
+ */
+export type HazardShape = AnyShape | HoledShape;
+
+/**
  * Contract 3 (H7; ENEMIES-behaviours.md l.81, l.82, l.493; ENEMIES-bosses.md l.465): the printed footprint
  * of a hazard, apart from the shape that hurts. `kind` 'none' says no mark at all (a regular's card, LR467
  * (1)); the other words name the footprint's family. `shape` is what is drawn. `from` is the tick it shows

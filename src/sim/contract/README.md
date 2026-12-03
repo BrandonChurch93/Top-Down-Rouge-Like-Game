@@ -579,3 +579,38 @@ Its first caller is the boss, for a gem's place "moved straight toward the ring'
 `WEAPON_BEATS` gains one name, `'volley'`: the tick The Wild Hunt's two arrows leave. The Hunt has two attacks and each tells its own start (`game-plan/SOUND.md` l.318, l.350, l.351, l.1775, l.1807): a falcon's dive sends `'fire'` on the tick it begins (W044, the dive's cue for all three weapons of its row), the arrows send `'volley'` (W076, the Hunt's alone), and a dive that lands sends `'land'` (W077) as before. One PICK, marked in `events.ts`: the dive keeps `'fire'` and the arrows take the new name, so no row of the sound's table moves but W076.
 
 Owed by their owners on this cut: C's senders, three lines on the tree 3B was cut on (the sound agent's measure of Dec 3, 2026, mailed by the lead at 10:41 AM MT: on a scratch ride the Hunt's 846 `'fire'` are all sent at the arrows' cycle start, none on a tick arrows left, and no dive's start sends anything): `'volley'` on the tick the arrows are loosed (`src/sim/weapons/the_wild_hunt.ts`, where `loosed` turns true, not the cycle's start); `'fire'` on the tick a falcon begins its dive (`src/sim/weapons/storm_falcons.ts` l.231; the `quiet` switch of l.58 to l.65 and its PICK go, and the Hunt's `quiet: true`); and the arrows' cycle start sends no beat (`cycle(..., null)`). And the sound's table (`tests/sound/gen/pairing-gen.ts`, `W076: 'volley'`), with the manager's test: on a ride with the Wild Hunt W044 is asked for at a dive's start and at no pair of arrows, W076 the other way round, with a red control.
+
+### CONTRACT 3C: a shape with a hole (Dec 3, 2026; on CONTRACT 3B `3619d19e`, main `2b954df4`)
+
+The lead's order of 11:02 AM MT, the manager's BUILD-30, 3 ("no reader can skip the hole in silence"), and the boss's wish of 9:24 AM MT. The plan has one hole: the Standing Stone's strip in the Breaker's Quake (`game-plan/boss-cards/LA7-gloaming-glade.md` l.53 "clipped at the stone ... and left unfilled behind it, in a strip `boggart.lee_width_L` = 2.1 L wide", l.54 "the band passes on both sides of the stone and the strip behind it stays safe"). Until a hazard may carry it, the boss lays the band in pieces that share a `group` and the scene narrows a lane: both are stand-ins, named as such by their owners.
+
+This cut lays the type and its rule and flips nothing. It breaks nobody: no line of any other folder changes meaning, and tsc holds what it held.
+
+| What | Where |
+|---|---|
+| `HoledShape { kind: 'holed', of: AnyShape, hole: BoxShape }`: the whole shape and the box cut out of it. No member of `AnyShape`, on purpose | `types.ts` |
+| `HazardShape = AnyShape \| HoledShape`: what `Hazard.shape` will be. Read by nothing yet | `types.ts` |
+| `shapeHoled(of, hole)`, `isHoled(shape)` | `shapes.ts` |
+| `bodyInBox(box, x, y, r)`: a round body wholly inside a box, its rim on an edge counting as inside | `shapes.ts` |
+| `touchesHoled(shape, x, y, r, touches)`: THE RULE, laid over the reader's own test of the whole shape | `shapes.ts` |
+| `wholeOf(shape)`: the whole shape, the hole filled | `shapes.ts` |
+
+THE RULE. A round body touches a shape with a hole when it touches the whole shape and does not lie wholly inside the hole. The body is the reader's own (the rider's hurt circle, `rider_hurt_radius_L`, for the hit; `LEAD-RULINGS.md` LR333: the hit is a touch of that circle on the shape that hurts), at the place it holds on this tick. So a body with any part of it over the strip's edge and on the band is hit, and the floor that is seen clear is narrower than the hole by the painted outset on each side (l.53: a strip 2.1 L wide shows 1.16 L of clear floor, `mark_paint_outset_L` taken off each side by the painter, as on every mark).
+
+How a reader looks. A reader handed a `HazardShape` cannot pass it to a line written for an `AnyShape`: tsc refuses it (`tests/sim/contract/contract3c.test.ts` holds that with `@ts-expect-error`). Two ways compile, and each is said by name:
+
+1. It tests the hole: `isHoled(shape) ? touchesHoled(shape, x, y, r, (whole) => ownTest(whole)) : ownTest(shape)`. The rider's hit, a gate rider's danger, an enemy that must not stand in a band.
+2. It fills the hole: `wholeOf(shape)`. For a reach, a bound, a cull, or a reader that takes the hole for no shelter. Filling is wrong toward danger only: it never shows or counts a safe place that is not one. `rg "wholeOf\(" src bots` is the list of the readers that fill.
+
+The painter is the third kind of reader and has no rule here: the whole shape is drawn as its family is, and the hole's two long edges are drawn with a thin ivory line, never the danger colour (l.53); where the painted outset closes a hole narrower than twice the outset the footprint is painted closed (`LEAD-RULINGS.md` LR490 (12)). A printed footprint (`HazardMark.shape`) stays an `AnyShape` in this cut; whether the mark carries the hole or the painter reads it from the hazard's shape is asked of the scene and the boss with the flip.
+
+PICKS of this cut, each marked where it stands:
+
+| # | The pick | To undo |
+|---|---|---|
+| 1 | The hole is a box, and a shape holds one hole (`of` is no holed shape): the plan's only hole is a straight strip | widen `hole` in `types.ts`, and the one test of `shapes.ts` |
+| 2 | The kind's word is `'holed'`; the fields are `of` and `hole`, both whole shapes of the contract | the names in `types.ts` and `shapes.ts` |
+| 3 | The test is "touches the whole and is not wholly inside the hole", not the true cut of two shapes. It differs only for a body across an edge of the hole where the whole shape lies inside the hole alone (an end of the strip), and there it says a hit: it never spares a body the true cut would hit (held on a grid of places by the test) | `touchesHoled` alone |
+| 4 | A box of no length holds no body | one `if` of `bodyInBox` |
+
+THE FLIP (`Hazard.shape: HazardShape`) is not in this cut. It rides the cut where a probe of it prints no line that is another owner's. MEASURED on this tree with the one word flipped, Dec 3, 2026, 11:17 AM MT (`npx tsc --noEmit -p .`): 459 lines in 63 files, one of them the scene's line of 3B. By folder: `src/sim/boss/lords` 6 lines in 6 files, `src/sim/boss` 3 in 3, `src/sim/rider` 4 in 3, `src/sim/enemies/elites` 5 in 1, `src/sim/enemies` 4 in 3, `src/scenes` 3 in 2, `bots` 1 in 1: 26 lines of code. The other 433 are tests (`tests/sim/boss/lords` 272 in 15, `tests/sim/boss` 136 in 18, the enemies' 16 in 7, the rider's 4, the scene's 2, the riders' 2, mine 1), nearly all one test file's own helper typed `AnyShape` and handed `h.shape` many times: widening the helper's one parameter, or one `wholeOf`, cures a file. The 26 lines of code are the readers' list.

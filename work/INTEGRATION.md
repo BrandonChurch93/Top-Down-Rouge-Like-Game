@@ -647,3 +647,11 @@ What each owner turns on this cut, for t33 (STATED from the trees named):
 - J: the gem's place through `field.freePlaceAlong?.()`. D: grounded movement against a standing ridge; a hit no weapon dealt may write a null weapon.
 
 For the cut after (CONTRACT 3C, then 4): the shape with a hole as a new member of the shapes in two steps (the type and its one rule first, the flip when the probe prints 0 owed lines); the list of CONTRACT 4 above; the weapon-touchable copy of a body; C's finding of 10:18 AM MT on the cost of `src/sim/contract/solids.ts` in a crowd (13.6 s of 56.3 s of a profiled ride).
+
+## Contract 3C: a shape with a hole, laid beside AnyShape (`agent/integration`, on CONTRACT 3B `3619d19e`; Dec 3, 2026, 11:18 AM MT)
+
+The lead's order of 11:02 AM MT. `HoledShape { kind: 'holed', of, hole }` and `HazardShape = AnyShape | HoledShape` in `src/sim/contract/types.ts`; the rule and its helpers in the new `src/sim/contract/shapes.ts` (`shapeHoled`, `isHoled`, `bodyInBox`, `touchesHoled`, `wholeOf`). Nothing reads it and no field is flipped: no other folder's line changes. The README section "CONTRACT 3C: a shape with a hole" holds the rule, the two ways a reader answers the hole, four PICKS and the measure of the flip (459 tsc lines in 63 files, 26 of them code).
+
+Tests: `tests/sim/contract/contract3c.test.ts` (10): the type refuses a reader written for an AnyShape; a holed shape is plain data; a body wholly inside a box, turned and laid backwards; the rule with the real rider's own test of a shape (`src/sim/rider/geometry.ts`), with a red control (the hole laid elsewhere); a spared body has no point on the band outside the strip, on a grid of places. Red by hand, MEASURED: with the body's radius left out of `bodyInBox` 3 of the 10 fail; with the hole left out of `touchesHoled` 2 fail.
+
+Asked of the boss (its readers are the Quake's pieces and the LA7 Breaker's tick): a word on the form before the flip.
