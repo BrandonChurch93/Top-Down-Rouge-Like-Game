@@ -1,0 +1,348 @@
+// Lost in the Dust, the signature of the Deathshead Moth (game-plan/boss-cards/LA7-gloaming-glade.md l.136 to
+// l.142, its Dust Ball l.132): one describe a line of its card, Sees, Happens, Can do, Never. Every expected
+// number is read from the data by its name, never from the role's kit or the signature's file.
+//
+// The role asks at every seam of the signature (`begin`, `tick`, `landed`, `before`), and the tests ride the
+// role's own Dust Ball to its burst and on to the Swoop that follows it. Where a test needs a cloud at a
+// place of its own it lays one on the signature's state, as `landed` lays it.
+//
+// Every number of this signature has its name in the data: no stand-in is used.
+import { describe, expect, it } from 'vitest';
+import { kitCardNumber } from '../../../src/data/index';
+import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import type { SkylordKit } from '../../../src/sim/boss/skylord';
+import { LOST_IN_THE_DUST_KEY, dustOwn, lostInTheDust } from '../../../src/sim/boss/skylord-la7';
+import type { Cloud } from '../../../src/sim/boss/skylord-la7';
+import { NEAR, at, rideTo, standing, tick, until, untilPhase } from './role-helpers';
+import type { RoleFixture } from './role-helpers';
+import { landFixture } from './signs-b-helpers';
+
+type F = RoleFixture<SkylordKit>;
+type P = { x: number; y: number };
+
+const LAND = 7;
+const S = lostInTheDust().seams;
+
+/** The Deathshead Moth: the Skylord's role with the Glade's signature. */
+const moth = (strong = false): F => landFixture((frame) => skylord(frame, [lostInTheDust()]), LAND, 'Skylord', strong);
+/** The role with no signature handed in. */
+const plain = (strong = false): F => landFixture(skylord, LAND, 'Skylord', strong);
+const own = (f: F) => skylordOwn(f.fight);
+const dust = (f: F) => dustOwn(f.fight);
+const n = (f: F, name: string) => f.data.number(name as Parameters<F['data']['number']>[0]);
+const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
+const ringOfBall = () => kitCardNumber('S2', 'Tell', 'radius_L');
+/** Outside every cloud of the test: beyond the cloud's edge by the knight's own body. */
+const outOf = (f: F, c: P) => at(c, Math.atan2(f.fight.ring!.y - c.y, f.fight.ring!.x - c.x), ringOfBall() + n(f, 'rider_body_radius_L'));
+
+/** The role's own Dust Ball is told: the ring of its tell. */
+function told(f: F): { x: number; y: number; r: number } {
+  untilPhase(f, 'tell', 'drop');
+  const ring = standing(f)[0]!.shape;
+  if (ring.kind !== 'circle') throw new Error('the Dust Ball tells no ring');
+  return { x: ring.x, y: ring.y, r: ring.r };
+}
+
+/** The role's own Dust Ball bursts: the cloud it leaves, on the tick it burst. */
+function burst(f: F): Cloud {
+  untilPhase(f, 'flight');
+  return dust(f).clouds[dust(f).clouds.length - 1]!;
+}
+
+/** The knight stands at a place until the Moth has flown to the ring wall and the next attack is on, or a search. */
+function swoopDue(f: F, where: P): void {
+  rideTo(f, where);
+  until(f, () => own(f).phase !== 'flight', 'the end of the flight to the wall');
+}
+
+/** Runs the search out: the ticks it stood open. */
+function searched(f: F): number {
+  until(f, () => f.fight.open, 'the Moth lands and searches');
+  return until(f, () => !f.fight.open, 'the search ends');
+}
+
+describe('Lost in the Dust, the Dust Ball (LA7 l.132)', () => {
+  it('no block lies where a Dust Ball burst; the role with no signature leaves its block there', () => {
+    const f = moth();
+    expect(f.fight.own[LOST_IN_THE_DUST_KEY]).toEqual({ clouds: [], burst: null, lost: null, searched: -1 });
+    burst(f);
+    expect(own(f).blocks).toEqual([]);
+    expect(own(f).fallen).toBe(1);
+    const p = plain();
+    untilPhase(p, 'flight');
+    expect(p.fight.own[LOST_IN_THE_DUST_KEY]).toBeUndefined();
+    expect(own(p).blocks).toHaveLength(1);
+  });
+
+  it('no block lies through the whole loop, and through the stronger form\'s', () => {
+    for (const strong of [false, true]) {
+      const f = moth(strong);
+      until(f, () => {
+        expect(own(f).blocks).toEqual([]);
+        return own(f).loop >= 1;
+      }, 'the second loop');
+    }
+  });
+});
+
+describe('Lost in the Dust, Sees (LA7 l.137)', () => {
+  it('a cloud hangs where the ring was, the ring\'s size, for deathshead.cloud_life_s from the burst', () => {
+    const f = moth();
+    const ring = told(f);
+    const cloud = burst(f);
+    expect(dust(f).clouds).toHaveLength(1);
+    expect({ x: cloud.x, y: cloud.y, r: cloud.r }).toEqual(ring);
+    expect(cloud.r).toBe(ringOfBall());
+    expect(cloud.until - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'deathshead.cloud_life_s')));
+    expect(dust(f).burst).toEqual({ loop: 0, step: 0 });
+  });
+
+  it('the cloud drifts away when its time has run, and not a tick sooner', () => {
+    const f = moth();
+    const cloud = burst(f);
+    rideTo(f, outOf(f, cloud));
+    until(f, () => f.state.clock.tick >= cloud.until - 1, 'the cloud\'s last tick');
+    expect(dust(f).clouds.map((c) => c.id)).toEqual([cloud.id]);
+    tick(f);
+    expect(dust(f).clouds).toEqual([]);
+  });
+
+  it('the Moth flies off to the ring wall for its rest (the role\'s flight after its Block Drop)', () => {
+    const f = moth();
+    burst(f);
+    expect(own(f).phase).toBe('flight');
+  });
+
+  it('the cloud never hurts: it is no hazard of the fight, and the signature\'s state is plain data', () => {
+    const f = moth();
+    const cloud = burst(f);
+    expect(standing(f)).toEqual([]);
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    until(f, () => f.fight.open, 'the search');
+    expect(standing(f)).toEqual([]);
+    expect(JSON.parse(JSON.stringify(f.fight.own[LOST_IN_THE_DUST_KEY]))).toEqual(f.fight.own[LOST_IN_THE_DUST_KEY]);
+  });
+});
+
+describe('Lost in the Dust, Happens (LA7 l.138)', () => {
+  it('the knight inside the cloud when the Swoop\'s tell would start: the Moth lands at the cloud\'s edge nearest it and searches, open, for deathshead.lost_open_s', () => {
+    const f = moth();
+    const cloud = burst(f);
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    until(f, () => own(f).phase !== 'flight', 'the end of the flight');
+    expect(own(f).phase).toBe('beat');
+    expect(own(f).attack).toBe('');
+    expect(standing(f)).toEqual([]);
+    expect(dust(f).lost).toEqual({ cloud: cloud.id });
+    // The edge nearest it: on the line from the cloud's middle to where the Moth was when it lost him.
+    const from = { ...f.body.prev };
+    const toward = Math.atan2(from.y - cloud.y, from.x - cloud.x);
+    const edge = at(cloud, toward, cloud.r);
+    until(f, () => f.fight.open, 'the Moth lands');
+    expect(far(f.body.pos, edge)).toBeLessThan(NEAR);
+    expect(far(f.body.pos, cloud)).toBeCloseTo(cloud.r, 9);
+    const open = until(f, () => !f.fight.open, 'the search ends');
+    expect(open).toBe(f.ctx.ticks(n(f, 'deathshead.lost_open_s')));
+  });
+
+  it('then the Swoop starts with its full tell, and the cloud is fanned away', () => {
+    const f = moth();
+    const p = plain();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    searched(f);
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('swoop');
+    expect(standing(f)).toHaveLength(1);
+    const tellOf = (g: F) => {
+      untilPhase(g, 'tell', 'swoop');
+      return until(g, () => own(g).phase !== 'tell', 'the Swoop\'s strike');
+    };
+    expect(tellOf(f)).toBe(tellOf(p));
+    expect(dust(f).clouds).toEqual([]);
+    expect(dust(f).lost).toBeNull();
+  });
+
+  it('the cloud the Moth is lost at hangs past its time, until the search is over', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    until(f, () => f.state.clock.tick > cloud.until, 'the cloud\'s time has run');
+    expect(own(f).phase).toBe('beat');
+    expect(f.fight.open).toBe(true);
+    expect(dust(f).clouds.map((c) => c.id)).toEqual([cloud.id]);
+    until(f, () => own(f).phase !== 'beat', 'the search is over');
+    tick(f);
+    expect(dust(f).clouds).toEqual([]);
+  });
+
+  it('the knight outside the cloud then: no search, the Swoop is told at once', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, outOf(f, cloud));
+    expect(own(f).phase).toBe('tell');
+    expect(own(f).attack).toBe('swoop');
+    expect(dust(f).lost).toBeNull();
+    expect(dust(f).searched).toBe(-1);
+    expect(f.fight.open).toBe(false);
+  });
+
+  it('inside is the knight\'s middle on the cloud or its edge: a hair inside the edge he is lost, a hair beyond it he is found', () => {
+    for (const [off, lost] of [[-NEAR, true], [NEAR, false]] as const) {
+      const f = moth();
+      const cloud = burst(f);
+      swoopDue(f, at(cloud, Math.PI / 3, cloud.r + off));
+      expect(own(f).phase).toBe(lost ? 'beat' : 'tell');
+    }
+  });
+
+  it('a cloud that drifted away before the Swoop\'s tell would start hides nobody', () => {
+    const f = moth();
+    const cloud = burst(f);
+    cloud.until = f.state.clock.tick + 1;
+    swoopDue(f, { x: cloud.x, y: cloud.y });
+    expect(own(f).phase).toBe('tell');
+    expect(dust(f).clouds).toEqual([]);
+  });
+
+  it('a cloud whose nearest edge lies beyond the ring wall: it lands on that line, a body\'s radius inside the wall', () => {
+    const f = moth();
+    const cloud = burst(f);
+    const ring = f.fight.ring!;
+    // The cloud hangs against the wall, on the side the Moth has flown to.
+    untilPhase(f, 'flight');
+    const side = Math.atan2(f.body.pos.y - ring.y, f.body.pos.x - ring.x);
+    const moved = at(ring, side, ring.r - cloud.r / 2);
+    cloud.x = moved.x;
+    cloud.y = moved.y;
+    f.body.pos = at(ring, side, ring.r - f.body.radius);
+    f.body.prev = { ...f.body.pos };
+    own(f).step = 1;
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    const got = S.before!(f.state, f.ctx, f.fight, f.body, 'swoop');
+    if (!got || !('at' in got)) throw new Error('not lost');
+    expect(far(got.at, ring)).toBeCloseTo(ring.r - f.body.radius, 9);
+    expect(far(got.at, cloud)).toBeLessThan(cloud.r);
+    expect(Math.atan2(got.at.y - cloud.y, got.at.x - cloud.x)).toBeCloseTo(side, 9);
+    expect(got.openS).toBe(n(f, 'deathshead.lost_open_s'));
+  });
+});
+
+describe('Lost in the Dust, Can do (LA7 l.139)', () => {
+  it('dodge out of the Dust Ball\'s ring, then ride back into the cloud while the Moth is at the wall: the flight leaves the time for it at the knight\'s speed', () => {
+    const f = moth();
+    const ring = told(f);
+    const outside = at(ring, 0, ring.r + n(f, 'rider_body_radius_L'));
+    rideTo(f, outside);
+    untilPhase(f, 'flight');
+    // He rides back in, a stride a tick, toward the cloud's middle.
+    const stride = n(f, 'knight_ride_speed_L_s') / f.ctx.ticks(1);
+    let rode = 0;
+    until(f, () => {
+      if (own(f).phase !== 'flight') return true;
+      rode = Math.min(rode + stride, far(outside, ring));
+      rideTo(f, at(outside, Math.PI, rode));
+      return false;
+    }, 'the end of the flight');
+    expect(rode).toBeGreaterThan(n(f, 'rider_body_radius_L'));
+    expect(own(f).phase).toBe('beat');
+    expect(searched(f)).toBe(f.ctx.ticks(n(f, 'deathshead.lost_open_s')));
+  });
+});
+
+describe('Lost in the Dust, Never (LA7 l.140)', () => {
+  it('the cloud never moves, and nothing of the knight is touched while he stands in it', () => {
+    const f = moth();
+    const cloud = burst(f);
+    const where = { x: cloud.x, y: cloud.y, r: cloud.r, until: cloud.until };
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    rideTo(f, { x: cloud.x, y: cloud.y });
+    const knight = JSON.stringify(f.state.rider);
+    until(f, () => {
+      const c = dust(f).clouds[0];
+      if (c) expect({ x: c.x, y: c.y, r: c.r, until: c.until }).toEqual(where);
+      return !c;
+    }, 'the cloud is gone');
+    expect(JSON.stringify(f.state.rider)).toBe(knight);
+  });
+
+  it('only the Swoop that follows a Dust Ball can be lost: not the loop\'s second Swoop, with a cloud about the knight', () => {
+    const f = moth();
+    const cloud = burst(f);
+    swoopDue(f, outOf(f, cloud));
+    untilPhase(f, 'tell', 'call');
+    // A cloud hangs about the knight when the second Swoop's tell would start.
+    until(f, () => {
+      dust(f).clouds = [{ id: cloud.id, x: f.state.rider.pos.x, y: f.state.rider.pos.y, r: cloud.r, until: f.state.clock.tick + f.ctx.ticks(n(f, 'deathshead.cloud_life_s')) }];
+      return own(f).attack === 'swoop';
+    }, 'the second Swoop');
+    expect(own(f).step).toBe(3);
+    expect(own(f).phase).toBe('tell');
+    expect(dust(f).searched).toBe(-1);
+  });
+
+  it('nor the Cross Swoop, nor the Dust Ball itself, nor a Swoop no Dust Ball burst before', () => {
+    const f = moth(true);
+    const cloud = burst(f);
+    const about = () => { dust(f).clouds = [{ ...cloud, x: f.state.rider.pos.x, y: f.state.rider.pos.y, until: f.state.clock.tick + 1 }]; };
+    const ask = (attack: 'drop' | 'swoop' | 'call' | 'cross', step: number) => {
+      own(f).step = step;
+      about();
+      return S.before!(f.state, f.ctx, f.fight, f.body, attack);
+    };
+    expect(ask('cross', 1)).toBeNull();
+    expect(ask('call', 1)).toBeNull();
+    expect(ask('drop', 1)).toBeNull();
+    // The Swoop at the place after the Dust Ball's is lost; at another place of the loop, or in another loop, it is not.
+    expect(ask('swoop', 3)).toBeNull();
+    dust(f).burst = { loop: own(f).loop + 1, step: 0 };
+    expect(ask('swoop', 1)).toBeNull();
+    dust(f).burst = null;
+    expect(ask('swoop', 1)).toBeNull();
+    dust(f).burst = { loop: own(f).loop, step: 0 };
+    expect(ask('swoop', 1)).not.toBeNull();
+  });
+
+  it.todo('any mark inside the cloud is drawn on top of the haze (l.140): the picture\'s');
+});
+
+describe('Lost in the Dust, the stronger form (LA7 l.142)', () => {
+  it('a lost Moth searches once per loop, in both forms: a second Swoop asked in the loop of a search is not lost; the next loop\'s is', () => {
+    for (const strong of [false, true]) {
+      const f = moth(strong);
+      const cloud = burst(f);
+      swoopDue(f, { x: cloud.x, y: cloud.y });
+      expect(searched(f)).toBe(f.ctx.ticks(n(f, 'deathshead.lost_open_s')));
+      expect(dust(f).searched).toBe(0);
+      // Asked again in the same loop, with a cloud about the knight and the Dust Ball just before it.
+      dust(f).clouds = [{ ...cloud, x: f.state.rider.pos.x, y: f.state.rider.pos.y, until: f.state.clock.tick + 1 }];
+      expect(S.before!(f.state, f.ctx, f.fight, f.body, 'swoop')).toBeNull();
+      dust(f).searched = -1;
+      expect(S.before!(f.state, f.ctx, f.fight, f.body, 'swoop')).not.toBeNull();
+      dust(f).searched = 0;
+      dust(f).lost = null;
+      dust(f).clouds = [];
+      // The next loop's Dust Ball: he waits in its cloud again.
+      until(f, () => own(f).loop === 1 && own(f).phase === 'flight', 'the next loop\'s Dust Ball');
+      const next = dust(f).clouds[dust(f).clouds.length - 1]!;
+      swoopDue(f, { x: next.x, y: next.y });
+      expect(own(f).phase).toBe('beat');
+      expect(searched(f)).toBe(f.ctx.ticks(n(f, 'deathshead.lost_open_s')));
+      expect(dust(f).searched).toBe(1);
+    }
+  });
+
+  it('the stronger form\'s loop holds the Cross Swoop after the second Swoop, and the search is before the first Swoop alone', () => {
+    const f = moth(true);
+    const seen: string[] = [];
+    until(f, () => {
+      if (own(f).loop >= 1) return true;
+      const cloud = dust(f).clouds[0];
+      if (cloud) rideTo(f, { x: cloud.x, y: cloud.y });
+      const now = own(f).phase === 'beat' ? 'search' : own(f).phase === 'tell' ? own(f).attack : '';
+      if (now && seen[seen.length - 1] !== now) seen.push(now);
+      return false;
+    }, 'the loop\'s end');
+    expect(seen).toEqual(['drop', 'search', 'swoop', 'call', 'swoop', 'cross']);
+  });
+});
