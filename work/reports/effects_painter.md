@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## The three glints, a sheet before the rev (written 4:37 PM MT, Dec 3, 2026)
+
+Ordered by the lead at 1:52 PM MT ("(iii) the three glints (gem, pickup, chest), a sheet first"); the pick ruled at 12:32 PM MT: "a glint with a halo over the field is glow on the floor". NOT A REV: no file of `src/` or `tests/` is in this commit; the redraw stands uncommitted on a never-pushed scratch (818b66ba + `rings.ts`) until the lead answers. No picture was generated.
+
+- THE REDRAW (PICKS, shares of the item's size, of the life, counts; `RINGS` of `src/world/effects/rings.ts` on the scratch): a gem taken = three of the gem's blue glint laid small (0.7 of the item across) that rise; a pickup taken = six gold motes (0.75) that rise higher; a chest dropped = the starburst 1.5 of the item across (before 3.6), lifted 0.4 onto the chest, not growing, gone by 0.7 of the life, with eight gold motes that rise. Every piece is cut by script from the kept original `assets-src/fx-rings/original/t1_rings.png` (generated, `gpt_image_2_6_flare`).
+- THE SHEET: `assets-src/fx-rings/proof/Dusk Knight - A gem and a pickup taken and a chest dropped redrawn inside LR290 before and now wide 100 and 400 percent not in a rev - 2400x8302.png`, made by `assets-src/fx-rings/glints_proof.py` (its head names the runs). The real level at the wide window, the stored ride `replays/la1-1-none-seed-3.json` (the page's own ride drops no chest: MEASURED by `--find 300,11700`, 54 gems, 1 pickup, 0 chests in the view; the stored ride: 512 gems, 10 pickups, 1 chest to tick 10500): a gem of tick 487, a pickup of tick 5115, a chest of tick 10051, each before and now at the ticks +1, +2, +4, +7, +10, +14, +19 at 100 percent and +2, +4, +7 at 400 percent; and the page of the painters alone, before and now.
+- What a fresh eye would fault (on the sheet, no number): the twinkles and flecks are about 14 and 10 px and lost in a crowd; a pickup is no longer told from a gem by its size and its gold is lost among the blue of gems taken at the same ticks; the flecks rise onto the horse's legs; each twinkle keeps a soft halo of its own; the chest's starburst is hidden among the sparks of the death that dropped it and the chest is a stand-in of boxes.
+- CORRECTION of the section below: it was written at 4:29 PM MT by the clock, not 4:30 PM.
+- QUESTION (my pick): the frame `fx-rings/pickup` (the gold glint) is laid by nothing after the redraw: drop it from `part.json` in the rev (the pack loses a frame; the piece and its original stay in the source).
+
 ## After FX 18: the whole run, and the lines asked by the manager's BUILD-32B (written 4:30 PM MT, Dec 3, 2026)
 
 No file of `src/`, `tests/` or of a part differs from FX 18 8bb40996: this commit holds this section and one measuring script, `assets-src/fx-trail/told.py`. No picture was generated.
