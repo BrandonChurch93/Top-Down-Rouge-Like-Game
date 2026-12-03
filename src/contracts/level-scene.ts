@@ -37,6 +37,13 @@ export interface LevelScene {
    * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture depends on.
    */
   draw(state: State, alpha: number): void;
+  /**
+   * Reduce motion on or off, the scene's own side of the player's option (game-plan/BALANCE-feel.md, l.178;
+   * game-plan/GAME-PLAN-settings.md, l.95 to l.97): what the scene itself moves (the zoom's ease to a ring and back, drawn
+   * as a cut; the shake; the flashes). The rules' side is `optionOn(state, data, 'reduceMotion')` of the contract of the
+   * rules; the app sets both from the one value of Settings. Off until it is called.
+   */
+  setReduceMotion(on: boolean): void;
   setDiagnostic(name: SceneDiagnostic): void;
   /** The stand-ins in use, for `info()` of the frame interface. */
   standIns(): readonly SceneStandIn[];
