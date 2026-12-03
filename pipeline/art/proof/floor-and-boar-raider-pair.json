@@ -13,7 +13,7 @@
       "ready": false,
       "pictures": 0,
       "parts": 319,
-      "standIns": 21,
+      "standIns": 22,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
@@ -59,10 +59,10 @@
     }
   },
   "after": {
-    "parts": 192,
+    "parts": 194,
     "pool": 319,
     "dynamicShapes": 9,
-    "pictures": 152,
+    "pictures": 154,
     "standIns": 11,
     "looks": {
       "enemy_la1_boar_raider": {
@@ -79,8 +79,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - floor and Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 4982230,
-      "sha256": "ccd863810a842c236b72a5e5b2d5f73d3eaabad9c5a440d60182aff0c4196ce3"
+      "bytes": 4982509,
+      "sha256": "5fbb40034c0a9950b3d25ef5712cab5794d15cebddca25f9d8dbf769b9dc2578"
     }
   },
   "outside": 0,

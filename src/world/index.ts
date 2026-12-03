@@ -13,8 +13,14 @@
 // The app's one door is `install()` (kit/REQUESTS.md, R8): it names every painter of src/world/ and gives the
 // land's `enter` and `leave`. Nothing else of this folder is called by the app.
 import type { Texture } from 'pixi.js';
-import type { LookFor, WorldFlags, WorldKind, WorldPainter } from '../contracts/world';
+import type { LookFor, WorldKind, WorldPainter } from '../contracts/world';
 import type { State } from '../sim/contract/index';
+// The words first: a painter's file is read while this one is still being read (each of them imports this
+// file, and this file imports each of them), so a word a painter uses as its file is read (`ANY` in a table
+// of rows) must already stand. `ANY` and `FLAG` lie in ./sheets/words, which imports nothing of the painters,
+// and are given on here, before the first painter's import (tests/world/sheets/door.test.ts holds it so).
+export { ANY, FLAG } from './sheets/words';
+import { ANY } from './sheets/words';
 import { ASSETS, PACKS, canLoad, loadPack, type LoadedPack } from './sheets/load';
 import { installBig } from './bodies/big/index';
 import { installBodies } from './bodies/index';
@@ -27,11 +33,6 @@ import { drop, heldBy, hold, lookPainter } from './sheets/pack';
 export { frameInfo, lay, scaleFor } from './sheets/pack';
 export type { FrameInfo, PackJson, PackLook } from './sheets/pack';
 
-/** In `register`, in the place of a look or of a form: every one of them. An exact line wins over it. */
-export const ANY = '*';
-
-/** The bits of an item's `flags`, the same as the scene's own (both typed by the contract). */
-export const FLAG: WorldFlags = { flash: 1, stunned: 2, slowed: 4, untargetable: 8, carriesGold: 16, open: 32, crit: 64, set: 128, down: 256, big: 512, leaving: 1024 };
 
 const painters = new Map<string, Map<string, Map<string, WorldPainter>>>();
 let lines = 0;
