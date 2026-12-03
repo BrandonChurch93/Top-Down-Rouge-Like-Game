@@ -2,6 +2,19 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 4 (the kept close icon as a piece; the kit lacks no name)
+
+Holds main b636686e (T28). By the lead's mail of Dec 3, 2026, 6:36 AM MT. No take was made: the count stands at 5 made; kept 2 (`icon.guide_arrow` take 1, `icon.close` take 2).
+
+- `pieces/make.py` makes `pieces/icon.close.png` (75 x 75 RGBA) from the untouched take 2: inside whole, cut, reduced once until its line is the part of the square that the kit's `icon.banish`'s line is of the banish (both measured by the script, none typed), laid in a clear square. The arrow's piece came out byte for byte as before (MEASURED: git shows no change of it).
+- MEASURED on the piece: the X 49 of 75 px, so 24.8 px at the layout's 38 px; made for a line of 3.8 px there, the banish's; the run through the crossing 11 px of 75, the banish's 10 to 11 of 72.
+- `binds.json` binds `icon.close`; the register: 59 parts on 52 pictures, 3 by code, 0 lacking, 56 files, 8,733,919 bytes (MEASURED, the script's line). The script's line of `--take` now says how many rows are the record's and how many are bound (60 and 3).
+- Tests: the take test holds both bound pieces; one new test holds the close piece's shape and line without Python. `tests/world/kit`: 20 passed.
+- ASSETS.md: one row at the end for the kept take 2, its prompt cell saying word for word what is held and what is lost, as the lead ordered. RECIPE.md, The kept close icon, says the same and the rule from now: the words of a call are written there before the call.
+- The sheet: `assets-src/ui-kit/proof/Dusk Knight - kit icons, the kept arrow and the kept close icon beside the kit's icons at the game's size - 5676x1328.png`. The sheets of KIT FIELD and KIT 3 stay beside it as the lead saw them.
+
+Not done: the licence frame's `from` (waits for R49 on main, the lead's word); the painted stills not drawn again on this rev.
+
 ## KIT 3 (the kept arrow as a piece; three more takes of the close icon, offered)
 
 Holds main b636686e (T28), merged, not rebased. By the lead's mail of Dec 3, 2026, 5:40 AM MT.

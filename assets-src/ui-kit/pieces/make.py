@@ -11,8 +11,12 @@ set whole: the tool leaves the inside of a shape at an alpha of 250 to 254 (MEAS
 a pixel that near whole is made whole, so no ground shows through a solid icon; (3) cut to its drawn box;
 (4) reduced once, whole, to the kit's icon size (Lanczos, on colour times alpha, so no dark fringe);
 (5) where the piece is `square`, laid in the middle of a clear square of that size.
+Where a piece is held to the line of one of the kit's icons (`line_of`), step (4) reduces it further, so that
+its line is as wide a part of the square as that icon's line is of the icon's own height: laid at the height
+the layout gives the icon, the two lines are then equally wide, and the piece carries the clear margin itself
+(the layout is not touched). Both lines are measured here, on the files (`line`); neither is typed.
 A piece is bound to its name in binds.json only after the lead has seen its take.
-Needs Pillow. Reads no clock and no random number.
+Needs Pillow; a piece with `line_of` needs numpy and scipy too. Reads no clock and no random number.
 """
 import io, os, sys
 from PIL import Image
@@ -38,7 +42,25 @@ PIECES = {
     # the arrow is that measure across its longer way and keeps its box when turned. It is the size the lead saw
     # the take at and kept (proof/, the icons' sheet of KIT FIELD).
     'icon.guide_arrow.png': {'take': 'original/takes/icon_guide_arrow_t1.png', 'quarter_turns': 1, 'square': True},
+    # The close mark of the Level up screen's gold button, where the kit's icon.banish stands too
+    # (src/ui/layouts/level_up/hand_pick_banish_computer.json: `icon.close` and `icon.banish`, both `icon_h` 38 on
+    # `button.small.gold`). The lead's word of Dec 3, 2026, 6:36 AM MT: "take 2 laid smaller, as a piece with a
+    # clear margin so the layout's 38 px gives the banish's line; layout untouched".
+    'icon.close.png': {'take': 'original/takes/icon_close_t2.png', 'square': True, 'line_of': 'original/redraw/icon.banish.png'},
 }
+
+
+def line(im):
+    """The width of a picture's line as a part of its drawn height: twice the middle value of the distance to
+    the edge along the ridge of the drawn shape (the points no neighbour is deeper than). Drawn: more than half
+    there."""
+    import numpy as np
+    from scipy import ndimage
+    a = np.array(im.convert('RGBA').getchannel('A')) > 127
+    ys = np.where(a)[0]
+    deep = ndimage.distance_transform_edt(a)
+    ridge = (deep == ndimage.maximum_filter(deep, size=3)) & a & (deep > 1)
+    return 2 * float(np.median(deep[ridge])) / (int(ys.max()) - int(ys.min()) + 1)
 
 
 def make(spec):
@@ -48,6 +70,7 @@ def make(spec):
     im.putalpha(a)
     im = im.crop(a.point(lambda v: 255 if v > DRAWN else 0).getbbox())
     k = ICON / (max(im.size) if spec.get('square') else im.height)
+    if spec.get('line_of'): k *= line(Image.open(os.path.join(SRC, spec['line_of']))) / line(im)
     size = (max(1, round(im.width * k)), max(1, round(im.height * k)))
     im = im.convert('RGBa').resize(size, Image.LANCZOS).convert('RGBA')
     if spec.get('square'):
@@ -75,4 +98,4 @@ def main():
     sys.exit(1 if faults else 0)
 
 
-main()
+if __name__ == '__main__': main()
