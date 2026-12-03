@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, Solid, State, Vec } from './types';
+import type { Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -78,7 +78,17 @@ export interface EnemyHit {
   enemyId: number;
   /** The damage after the build's stat order; the enemies and the boss apply what is theirs (an open boss). */
   amount: number;
+  /**
+   * The weapon that dealt it. Contract 3 (H13; ENEMIES-behaviours.md l.283, l.305): a hit no weapon of the
+   * rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'` and is credited to no weapon; the
+   * event enemyHit then carries `source: 'enemy'` too.
+   * PICK (work/CONTRACT-3-ASKS.md, H13; the kit's rule 4): this field stays a DataId in this cut and the
+   * hit's sender writes the body's own data id in it: a null here breaks two tests of the weapons
+   * (tests/sim/weapons/burn.test.ts l.47, tests/sim/weapons/mutation.test.ts l.98), and a null in the event
+   * breaks the sound's reader (src/sound/signals.ts l.100). When the three take a null, one line here makes it `DataId | null`. To undo: nothing.
+   */
   weapon: DataId;
+  source?: 'enemy';
   crit: boolean;
   /**
    * Contract 2: true when Smite acted on this hit: the weapon's row marks it and the body is one Smite acts
@@ -129,6 +139,16 @@ export interface SpawnRequest {
   hp: number | null;
   /** The slot of the minute plan or of the elite list it fills; -1 when none. */
   slot: number;
+  /**
+   * Contract 3 (E1; ENEMIES-behaviours.md l.117): the way the body rides in from its edge, a unit vector.
+   * The director writes it; the enemies read it at the spawn. Absent = none, as before.
+   */
+  heading?: Vec;
+  /**
+   * Contract 3 (E2; ENEMIES-behaviours.md l.343, l.366, l.369): the id of the body that summoned this one;
+   * the enemies copy it to Enemy.parent. Absent = none.
+   */
+  parent?: number;
 }
 
 /** How a body leaves the field without being killed. */
@@ -147,6 +167,31 @@ export type GroundThing =
   | { kind: 'gem'; pos: Vec; xp: number }
   | { kind: 'coin'; pos: Vec; gold: number; line: string }
   | { kind: 'pickup'; pos: Vec; pickup: string; amount: number };
+
+/**
+ * Contract 3 (R12; kit/addenda/008-a-boss-over-the-knight.md, rules 1 to 4): the way the soft shove takes a
+ * knight who does not steer out of a body. `x`, `y` a unit vector; `at` the place his circle is first clear
+ * of the body; `far` the length of that way in L.
+ */
+export interface ShoveWay {
+  x: number;
+  y: number;
+  at: Vec;
+  far: number;
+}
+
+/**
+ * Contract 3 (S1): what field.raise is told of a barrier. `shape` as a solid's; `until` the tick the field
+ * takes it off (in step 15); `owner`, `ownerId`, `passUntilClear` and `stopsShots` as Barrier has them.
+ */
+export interface BarrierAsk {
+  shape: SolidShape;
+  until: Tick;
+  owner: Barrier['owner'];
+  ownerId?: number;
+  passUntilClear?: boolean;
+  stopsShots?: boolean;
+}
 
 /** A recipe that is ready (an evolution or a fusion a chest may offer). */
 export interface Recipe {
@@ -174,6 +219,9 @@ export interface RiderModule {
   /**
    * Step 10: enemy damage to the rider. Tests every live hazard (the swept test for a capsule) and every
    * enemy with `contact` against the rider and lands what touches through `hurt`.
+   * Contract 3, words (H12; ENEMIES-lords.md l.34): a landed hit of a lord holds the rider safe from every
+   * damaging source for lord_hit_grace_s in place of safety_after_hit_s; the rider reads the setting when
+   * the hit's owner is a lord (a body of form 'boss' with hpClass 'Lord').
    */
   takeHits(state: State, ctx: Ctx): void;
   /** Step 11: healing and regeneration. A rider at zero health or under takes none (ruling O11). */
@@ -197,6 +245,22 @@ export interface RiderModule {
    * none leaves the view where step 5 left it.
    */
   settleCamera?(state: State, ctx: Ctx): void;
+  /**
+   * Contract 3 (R2; STORES.md l.184, l.621, l.630, l.645, l.655; exact-rules G2), for the app's doorway and
+   * the rider's own prompt: the one rise routine, told what pays it. The rise is the same for both:
+   * 'revive' takes one of rider.reviveLeft; 'extraTry' sets run.extraTryUsed true before the rise and leaves
+   * reviveLeft. It adds one to stats.rises, writes rider.reviveSafetyUntil and sends `revived` with the
+   * source. Optional until the rider fills it.
+   */
+  rise?(state: State, ctx: Ctx, source: RiseSource): void;
+  /**
+   * Contract 3 (R12; kit/addenda/008-a-boss-over-the-knight.md, rule 3), for the boss's way-out check: the
+   * way the soft shove takes a knight at `from` (his own place where not given) who does not steer, out of
+   * `body`. null where he is over the body and neither side is free; `far` 0 and `at` equal to `from` where
+   * he is not over it. It reads the state and writes nothing, and draws no random number. Optional: a rider
+   * that has none is read guarded, `ctx.modules.rider.shoveWay?.(...)`.
+   */
+  shoveWay?(state: State, ctx: Ctx, body: Enemy, from?: Vec): ShoveWay | null;
 }
 
 /** S9, src/sim/field/: the things on the ground, collection, gold credit, settlement, the results receipt. */
@@ -258,6 +322,29 @@ export interface FieldModule {
    * radius inside, so that no body is born in a solid or against one (ENEMIES-behaviours.md l.29).
    */
   freePlace?(state: State, ctx: Ctx, pos: Vec, radius: number): Vec;
+  /**
+   * Contract 3 (S1; ENEMIES-behaviours.md l.510, l.562, l.564; ENEMIES-elites.md l.242, l.253;
+   * ENEMIES-bosses.md l.444; ENEMIES-lords.md l.87), for the enemies, the boss and the director: lay a solid
+   * for a time, which blocks and never hurts (a Barrier of state.field.barriers), and give its id. At the
+   * raise the field moves the gems, coins, pickups and props under it to the nearest free place, and with
+   * `passUntilClear` notes who overlaps it (Barrier.passing). The field takes it off at `until` in step 15.
+   * solidsOf(state) and field.solidsNear give the laid solids and the live barriers alike.
+   */
+  raise?(state: State, ctx: Ctx, ask: BarrierAsk): number;
+  /** Contract 3 (S1): take a barrier off before its `until` (a drum broken). True when there was one of that id. */
+  lower?(state: State, ctx: Ctx, id: number): boolean;
+  /**
+   * Contract 3 (kit/addenda/009-a-lords-ring.md, rules 2, 4 and 7; the lead's mail of Dec 3, 2026, 3:08 AM MT;
+   * B's frame), for the lords' frame alone, at the tick a lord's ring locks, with the ring's centre (x, y)
+   * and its outer edge `r`, in L: every solid prop of the level of which any part lies inside that circle
+   * stops blocking for the rest of the level. The field keeps each cleared id with this tick in its own bag
+   * (so a save and a replay hold it), stamps `Solid.clearedAt` on the entries of state.field.solids each
+   * time it writes the window, and leaves the cleared out of field.solidsNear; solidsOf(state) leaves them
+   * out too. It gives back what it cleared in this call, in id order, each with its `clearedAt`. A prop
+   * whole outside the circle stays; a barrier, a wall, a pillar and a gate are no props of this rule. With
+   * the frame's switch off it is not called.
+   */
+  clearSolids?(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[];
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */
@@ -385,6 +472,13 @@ export interface CardsModule {
   legalRanks(state: State, ctx: Ctx): DataId[];
   /** For the chests: give an item (a new one at rank 1, or one rank more); then weapons.rebuild. */
   grant(state: State, ctx: Ctx, item: DataId): void;
+  /**
+   * Contract 3 (C1; exact-rules F4), for the field: called once in beginClear, right after it sets
+   * run.phase 'settling' and before it settles a gem. The cards empty xp.handQueue in it and do nothing
+   * else. It stands in place of the chests' call cards.gainXp(state, ctx, 0, 'clear'). Optional until the
+   * cards fill it.
+   */
+  atClear?(state: State, ctx: Ctx): void;
 }
 
 /** S8, src/sim/chests/: chest count, recipes, the choice, the rank preview, Collect, the unopened chest at Clear. */

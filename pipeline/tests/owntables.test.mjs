@@ -9,6 +9,7 @@ import { ROOT, CONFIG, loadData, recordText } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
 import { readOwnTables, TableError, slugOf } from '../lib/owntables.mjs';
 import { readProseSettings, ProseSettingError } from '../lib/prosesettings.mjs';
+import { NUMBER_WORDS } from '../lib/views.mjs';
 import { readSettingOccurrences } from '../lib/settings.mjs';
 
 const planDir = path.dirname(CONFIG.plan.door);
@@ -147,25 +148,51 @@ test('own tables: a table that is gone, a row that joins nothing, a row left wit
 test('settings of the plan\'s words: each stands on its plan line in the words quoted, with the number and the unit of those words; words that move, a number typed or a name the plan has stop the build', () => {
   const where = 'pipeline/settings.prose.tsv', whereTxt = fs.readFileSync(path.join(ROOT, where), 'utf8');
   const rows = whereTxt.trimEnd().split('\n').slice(1).map((l) => l.split('\t'));
+  // every Markdown file of the plan, the cards in its folders among them (a row may name one of those)
+  const mdFiles = fs.readdirSync(path.join(ROOT, planDir), { recursive: true }).map((f) => String(f).split(path.sep).join('/')).filter((f) => f.endsWith('.md'));
+  const byPath = () => new Map(mdFiles.map((f) => [`${planDir}/${f}`, parseMd(recordText(`${planDir}/${f}`))]));
   assert.ok(rows.length > 0);
   const fromProse = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'prose');
   assert.deepEqual(fromProse.sort(), rows.map((r) => r[0]).sort());
+  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0;
   for (const [name, file, pattern, why] of rows) {
     const s = settings[name], p = settingsProv[name];
     assert.equal(p.file, `${planDir}/${file}`);
     const l = line(p.file, p.line);
     assert.ok(l.includes(p.words), name);
-    const [before, after] = pattern.split('<n>');
-    assert.ok(p.words.startsWith(before) && p.words.endsWith(after), name);
-    const number = p.words.slice(before.length, p.words.length - after.length);
-    assert.equal(s.value, Number(number.replace(/,/g, '')), name);
-    assert.equal(s.kind, 'number'); assert.equal(s.parsed, true);
+    // <n>: a number in figures; <w>: a number the plan writes as a word (the provenance says so)
+    // <c>: a colour as the plan writes it; <any>: another number of the same words, which the row does not read
+    const mark = ['<n>', '<w>', '<c>'].filter((m) => pattern.includes(m));
+    assert.equal(mark.length, 1, name);
+    const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>';
+    assert.equal(p.numberInAWord === true, inAWord, name);
+    const [before, after] = pattern.split(mark[0]);
+    const esc = (t) => t.split('<any>').map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:[\\d,]*\\d(?:\\.\\d+)?)');
+    const got = new RegExp(`^${esc(before)}(.+?)${esc(after)}$`).exec(p.words);
+    assert.ok(got, name);
+    const number = got[1];
+    if (pattern.includes('<any>')) others++;
+    if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
+    else if (inAWord) { assert.equal(s.value, { ...NUMBER_WORDS, zero: 0 }[number.toLowerCase()], name); assert.equal(s.raw, number, name); inWords++; }
+    else assert.equal(s.value, Number(number.replace(/,/g, '')), name);
+    if (!colour) assert.equal(s.kind, 'number');
+    assert.equal(s.parsed, true);
     assert.ok(s.raw.startsWith(number), name);
     if (s.unitInValue) assert.ok(after.startsWith(` ${s.unitInValue}`), name);
-    assert.ok(why.startsWith('PICK: ') && p.nameIsAPick === why, name);
-    // the plan itself names no such setting: no line of the plan holds the name in code marks
-    for (const f of fs.readdirSync(path.join(ROOT, planDir)).filter((x) => x.endsWith('.md'))) assert.ok(!recordText(`${planDir}/${f}`).includes('`' + name + '`'), `${name} in ${f}`);
+    if (why.startsWith('PICK: ')) {
+      assert.equal(p.nameIsAPick, why, name);
+      // the plan itself names no such setting: no line of the plan holds the name in code marks
+      for (const f of mdFiles) assert.ok(!recordText(`${planDir}/${f}`).includes('`' + name + '`'), `${name} in ${f}`);
+      picks++;
+    } else {
+      // the name is the plan's own: the line the number stands on holds it in code marks
+      assert.equal(p.nameIsThePlans, why, name);
+      assert.ok(l.includes('`' + name + '`'), name);
+      plans++;
+    }
   }
+  assert.equal(picks + plans, rows.length);
+  console.log(`settings of the plan's words: ${rows.length} (${picks} names a PICK, ${plans} names the plan's own; ${inWords} numbers in a word, ${colours} colours, ${others} rows that pass another number of the same words)`);
   const plan = byPath();
   const without = Object.fromEntries(Object.entries(settings).filter(([n]) => !fromProse.includes(n)));
   const read = (text, st = without, pl = plan) => readProseSettings(pl, planDir, st, { path: where, text });
@@ -177,6 +204,22 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   const moved = byPath(); const f = `${planDir}/${file}`;
   moved.set(f, parseMd(recordText(f).replace(pattern.split('<n>')[0], 'The words were changed ')));
   assert.throws(() => read(whereTxt, without, moved), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  // a row that gives no PICK for a name the plan's line does not hold in code marks
+  const pick = rows.find((r) => r[3].startsWith('PICK: '));
+  assert.throws(() => read(whereTxt.replace(pick.join('\t'), [pick[0], pick[1], pick[2], pick[3].replace('PICK: ', '')].join('\t'))), (e) => e instanceof ProseSettingError && /must be the plan's own/.test(e.message));
+  // a number in a word where the row asks for figures, and figures where it asks for a word
+  const word = rows.find((r) => !r[2].includes('<n>'));
+  assert.ok(word, 'a row with <w>');
+  assert.throws(() => read(whereTxt.replace(word.join('\t'), [word[0], word[1], word[2].replace('<w>', '<n>'), word[3]].join('\t'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  assert.throws(() => read(whereTxt.replace(pick.join('\t'), [pick[0], pick[1], pick[2].replace('<n>', '<w>'), pick[3]].join('\t'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  // a colour where the row asks for figures, two places of a value in one row, and a number typed beside <any>
+  const colour = rows.find((r) => r[2].includes('<c>')), other = rows.find((r) => r[2].includes('<any>') && r[2].includes('<n>'));
+  assert.ok(colour && other, 'a row with <c> and a row with <any>');
+  const swap = (r, words) => whereTxt.replace(r.join('\t'), [r[0], r[1], words, r[3]].join('\t'));
+  assert.throws(() => read(swap(colour, colour[2].replace('<c>', '<n>'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
+  assert.throws(() => read(swap(other, other[2].replace('<any>', '<n>'))), (e) => e instanceof ProseSettingError && /one <n> \(figures\)/.test(e.message));
+  assert.throws(() => read(swap(colour, `${colour[2]} <n>`)), (e) => e instanceof ProseSettingError && /places of a value/.test(e.message));
+  assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));
 });
 
 test('settings: a sentence that gives its value in code marks is read as the same sentence without them, and adds no setting whose value is not one plain number', () => {

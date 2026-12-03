@@ -1,0 +1,91 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 8:45 PM MST" (the reminder that came with it); saved by root, clock read 8:46:13 PM MT, Wed Dec 2 2026]
+PAB92 | painter_ab to root | plan R28C, DRYRUN only, in r6/marks/out/pab92/land_r28c/. Clock: start 8:38:48 PM MT, end 8:44:41 PM MT, Wed Dec 2. Free bytes at the start: / 1,270,280,192 B and /dev/shm 118,972,416 B. At the end: / 1,264,062,464 B and /dev/shm 117,325,824 B. Both parts were done as written. R28B is untouched.
+
+MAIN (MEASURED): head 4793ceb6ae99c649f35695387df2e78b04907975, read at 8:39 PM and again at 8:42:34 PM. Main's records folder now has 1,768 paths, so R27C appears to be on main.
+
+PART A, the records (MEASURED). Built by mkplan28c.py, which is mkplan28b with only the names and folder changed and the stage8 path corrected. R28-LEAVE-OUT.txt was read at the build at 3,798 B, sha 9eed55aa…, and was the same at the check (65 lines that are not comments).
+- 117 rows, 1,239,780 B. By kind: a 1, b 3, s 2, m 31, o 13, k 0, p 31, q 36, j 0. Links for root to make: 86 under r6/kit/out/pab92/land_r28c/src/. The other 31 use originals under r6/kit.
+- Left out, never opened: leave-out list 85, root_only 18, qual 2, the DISK-PLAN-8 inventories 4. Already R27C rows: 638. Drift since R27B: 0. Drift between my two reads: 0. Destinations on main: 0. check28c: 0 failures.
+- R28B rows that drop (3): x_mail_dec2/MAIL-0710PM-look_developer_a-LDA-P24-24-handin.txt, dec01_p24/LDA-P24-24_sent.txt, state/mail_pp_mail51_sent.txt.
+- New rows (5): MAIL-0712PM-painter_ab-PAB91-JOB1-handin.txt, MAIL-0713PM-painter_ab-PAB91-JOB3-handin.txt, MAIL-0838PM-painter_ab-PAB92-received.txt, dec01_p24/PAB92_sent.txt, pp/in/mail_pp_dec2_1935.txt.
+
+PART B, the piece (MEASURED unless marked).
+- Picture: references/kit/parts/redraw/icon.packs.png, taken from r6/kit/redraw/inbox/x_kba_ASK6A_icon_packs_cut/…Take B Tied Bundle Cut - 135x132.png byte for byte: 33,688 B, sha 56e941b9…, 135x132 px, and the same git blob (ded6b36e) as the draft on main. No file of that name is on main now. The source is already under r6/kit, so it needs no link.
+- Model: redraw landing 3, README Revision 5 ("the third redraw landing"), commit 27fe086d (Dec 1). It brought all twenty part icon pieces, each "landing": 3.
+- Rows: icon/packs under redraw_parts in both JSONs, after portcullis, with slice_kind fixed and filed_size 135x132. One row in each TSV, after the last icon row (line 174). Status: not judged. Counts after the change: redraw_parts not judged 155, fault 17; parts unchanged at 41/31/14.
+- STATED, not measured: the painter (look_developer_a) and cutter (knight_builder_a) come from the file and folder names. The cutter's reading is readings.tsv line 77.
+- README Revision 21: lines 469 to 485 of the new file (line 468 is the blank before it). It says the two words pick the icon and approve no picture, the piece is not judged, it lands as landing 3's icons did, and where the cut comes from.
+
+Five index files, main against revision 21: lines added / changed / removed.
+- README.md: 18 / 0 / 0
+- kit_parts_measured.json: 17 / 1 / 0
+- kit_parts_measured.tsv: 1 / 0 / 0
+- kit_parts_status.json: 18 / 1 / 0
+- kit_parts_status.tsv: 1 / 0 / 0
+The one changed line in each JSON is its top "revision" field, 20 → 21, as each earlier revision did. Every other changed line belongs to the piece. Say if you want the revision field left at 20. The plan holds nothing else of main: not kit_parts.json, not KIT-PARTS.md, and none of the barred folders. It deletes nothing. Full detail is in INDEX-DIFF-R28C.txt.
+
+Tools:
+- The old tools (r6/kit/tools/stage7_parts.py and PAB53's stage7_redraw.py) have a 1,450 MiB floor, and / has 1,205 MiB free. Both exit 3 on the floor alone, apart from the links not yet made.
+- I wrote stage8_parts.py and stage8_redraw.py in the plan folder, for you to read first. Each is an old tool with two changes: the floor is 1,200 MiB, as in your stage8.py, and KIT is fixed to r6/kit with a KIT= override for tests. The diffs are in CONTROLS-R28C.txt.
+- Margin warning: free / is 1,205 MiB against the 1,200 MiB floor.
+
+Controls: all run in a made-up tree, r6/marks/out/pab92/t/, never game/ or r6/kit/. Exit codes are the tool's own.
+- Five files without REPLACE: 3
+- REPLACE naming the picture: 3
+- Wrong sha: 3
+- Name ../../kit_parts.json: 3
+- Cut aimed over redraw/icon.settings_tile.letter.png: 3
+- Piece listed twice, once as ICON.PACKS.png: 3
+- The plan itself: parts 0 (REPLACE 5), redraw 0 (LINK 1)
+- Old tools: 3 and 3
+
+DRYRUN lines for root (three, because part B needs two tools; run from /home/user/workspace):
+1. DRYRUN=1 PLAN=r6/marks/out/pab92/land_r28c/STAGE-PLAN-R28C.md python3 -B r6/kit/tools/stage8.py
+2. DRYRUN=1 PLAN=r6/marks/out/pab92/land_r28c/STAGE-PLAN-R28C.md REPLACE=README.md,kit_parts_status.json,kit_parts_status.tsv,kit_parts_measured.json,kit_parts_measured.tsv python3 -B r6/marks/out/pab92/land_r28c/stage8_parts.py
+3. DRYRUN=1 PLAN=r6/marks/out/pab92/land_r28c/STAGE-PLAN-R28C.md python3 -B r6/marks/out/pab92/land_r28c/stage8_redraw.py
+LINKS-R28C.tsv has 91 links: 86 for part A, plus the five parts files to r6/kit/out/pab92/land_r28c/parts/. The commit message's base line is open, and the trailer appears once, as the last line. I did not run stage8 on part A because the links don't exist yet.
+
+Corrections:
+- My R28 and R28B plans name r6/tools/stage8.py, which does not exist. The tool is r6/kit/tools/stage8.py, and R28C uses that path.
+- A first commit message had two base lines; it was renamed _NOT-PROVED-two-base-lines, together with the plan and links of that run (their bytes are the same as the new ones).
+- A first controls run did not pass PLAN, so every run said "plan not found". It was renamed _NOT-PROVED-runner-set-no-PLAN, with its four control plans.
+Nothing was removed.
+
+Files: bytes, then SHA-256.
+- STAGE-PLAN-R28C.md: 75,872, 54264feabe5eb6e71f8eddfc1004ccb1cd0b6ea2050dc37b3091cbfdad04e9be
+- LINKS-R28C.tsv: 18,776, 014f56f504aadc2f91fcc51656583025ff04dc41fb072079fd33343dd72d8d85
+- COMMIT-MSG-R28C.txt: 1,762, 37255ed6fcfe82fb7569a05cbbb61ee6e633fad4644dc919a9cc3e3548807ead
+- CHECK-R28C.txt: 1,257, 86f69aa6b393450fb415fa41f95e0de2a8deb939f736460cf7665260c56fd3d3
+- CONTROLS-R28C.txt: 14,675, 3441ea380904b0a6fde06b4471f6c46421a82ad224778e6d8d07f912ba3c544f
+- INDEX-DIFF-R28C.txt: 6,522, 295dacf8bffff582d5c963c7b5fa84824440751c7020ba502acf5e4606fda2e5
+- parts/README.md: 68,562, bae08457434ad41327d1e39cf9d299ad67c561a50d80fca98f7253c90c0068ad
+- parts/kit_parts_measured.json: 422,591, 4b507227b104d2c327464fd814fd74d84ded0b898fb27f9ff8f1541e81823b17
+- parts/kit_parts_measured.tsv: 328,365, 2d07725c450929cfce657f230c819587a3b18337018a58060d1cd2fd31392f12
+- parts/kit_parts_status.json: 426,485, 00c3adcf675ed1c92de68bcc85110bb7854104a7de10d346a767fc934a443e8d
+- parts/kit_parts_status.tsv: 331,694, fc4240a57dfb20ea29469590d4b494c8b28c0551476ee0c28f9585b6a014e7c2
+- stage8_parts.py: 10,577, 70dbc57ae185e16b86afb1fb4adf03f53abdb7e72cc04c53111c76ebc90c7342
+- stage8_redraw.py: 10,765, 6ae538b687b7d4ffd99d5c4701a07654e65c0ca0dad358f79209ae8d650f6309
+- mkplan28c.py: 19,427, ef7b14e2739d8e3818d93d33a6c2fbfd2e3f3487cc3e724d0e6186508679050f
+- build28c.py: 9,747, c7a77bf2046ec596ee8b3fa4702e7a11933bf05a43098b00ff3279ee37e45f0b
+- compose28c.py: 6,244, e37c32339ff1891e6b32e38a2f1b0e6572ee418284de8f3edbc5197bf617b4fe
+- check28c.py: 7,907, 11f1ae9129139763ec0251692531096c858195a1fbcb5032dd6e2e85c024910b
+- controls28c.py: 4,856, cca405e757c471f792ca88c3a77f32652f4dfbc717e0361c66b96da5d93ea4b3
+- STAGE-PLAN-R28C-A.md: 73,223, df6c1b9e95723a4179adf2a42422dbdbbf23ebda62bf6a3bf4175828b75f839c
+- LINKS-R28C-A.tsv: 17,667, fda141153ae1b79579e632aa4043f750f9551bc16bf806bb900005afe067fc42
+- COMMIT-MSG-R28C-A.txt: 1,157, b0153cce86062ea4c599f5e1fe761251f4edce7f2e64789957d8271b763138c1
+- FETCH-LEDGER-R28C.tsv: 928, f8315612acd06985886a8743a71eeee0d905d056bbae0e857e9c8110150ace53
+- HEAD-READ.txt: 78, 860e7a099ae5a7be74ba2f99396b7239719bec50c697ca7234885ba5a1546c1a
+- .r28c-state.json: 79,275, f08c5d120089d9a159c366a3152958b10fc01b4a8a4924bee1637cb2a70c93e6
+- .b28c.json: 1,015, b38122726ac19aeeea4361b016e46fbad7c198f5e256c0b9a5b7fe49ef2e5ba3
+- SHA256SUMS: 2,833, 905931bb29f9e741dc27b9627a0acb8ec2c8ee4e5ebc251efad952eacfcb38e2
+- COMMIT-MSG-R28C_NOT-PROVED-two-base-lines.txt: 1,899, a76056ab9a6d2cde5736c5f6e4e211bf47e165e8fb0509ce66ff7d243dd3021f
+- STAGE-PLAN-R28C_NOT-PROVED-two-base-lines.md: 75,872, 54264fea… (same as the plan)
+- LINKS-R28C_NOT-PROVED-two-base-lines.tsv: 18,776, 014f56f5… (same as the links)
+- compose28c_NOT-PROVED-two-base-lines.py: 6,197, 3544c5a394daaae136db71bcf55216f16f6978ac305537b2539b53b09fcc14d0
+- CONTROLS-R28C_NOT-PROVED-runner-set-no-PLAN.txt: 8,821, 570b28925b12b9b72a32de2d2457d51aa379e3873f722c8223ad1ae160cf0e48
+- controls28c_NOT-PROVED-runner-set-no-PLAN.py: 4,845, fd7b3fa7bca8927a1476e8b3190551617d5dbc7e34b44615ed0b6eddf8572bfa
+
+Control plans in t/: wrong-bytes 75,872, 2ee28267…; bad-name 75,878, e41fd9a8…; over-a-piece 75,887, 2ad307ce…; twice 76,101, c4ee6271…. Each of the four _NOT-PROVED twins has the same bytes as its control plan. The rest of t/ is 3.2 MB of copies.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

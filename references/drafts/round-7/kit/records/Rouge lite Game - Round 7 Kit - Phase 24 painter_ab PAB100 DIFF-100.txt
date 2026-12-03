@@ -1,0 +1,82 @@
+--- ../pab98/page19_patch.py	2026-12-03 07:49:31.487989818 +0000
++++ page19_patch2.py	2026-12-03 08:33:21.807989818 +0000
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3 -B
+-"""page19_patch.py | PAB98 with PAB99 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
++"""page19_patch2.py | PAB98 with PAB99 and PAB100 | lands PAGE-PLAN-24.tsv on build 18's data6.js.
+ 
+ Standard library only. Run with python3 -B.
+ Every check runs before anything is written. A failed check stops the run,
+@@ -138,6 +138,14 @@
+             tree[c[0]] = (int(c[1]), c[2])
+         tree_total = len(tree)
+         ok('tree read', f'{tree_total} files')
++        # PAB100 point 2: the files key must be the number of files TREE lists.
++        fk = before.get('files')
++        if ('files' not in before or type(fk) is not int
++                or fk != tree_total):
++            raise Stop('check files key: data file files key is '
++                       + ('missing' if 'files' not in before else repr(fk))
++                       + f', TREE lists {tree_total} files')
++        ok('files key equals TREE', f'files {fk}, TREE {tree_total}')
+ 
+         # ---- tiles index
+         tiles = {}
+@@ -442,6 +450,7 @@
+                        f'sentence "{CLOSING}": ' +
+                        (', '.join(gained_tiles) if gained_tiles else 'none'))
+         after['updated'] = a.updated
++        after['files'] = total_after  # PAB100 point 1
+         if rows:
+             after['groundMarks']['stills']['6'] = {'done': cnt['done'],
+                                                    'left': cnt['left']}
+@@ -456,8 +465,9 @@
+         changes.append('legend: ' + ('entry "Not judged" added last' if legend_added
+                                      else 'unchanged (no line gained, or it '
+                                      'has "Not judged" already)'))
+-        changes.append(f'files key: left at {before.get("files")!r} '
+-                       f'(see RUN-98.md); page files after the build: {total_after}')
++        changes.append(f'files key: {before["files"]} -> {after["files"]} '
++                       f'(TREE {tree_total} plus {len(adds)} new names in '
++                       f'ADD-19.tsv)')
+ 
+         # ---- after-checks
+         named = {tid for _, tid, _, _, _ in plan} | {tid for _, tid, _ in items}
+@@ -466,7 +476,10 @@
+                 raise Stop(f'check untouched tiles: tile {tid} changed')
+         if len(before['tiles']) != len(after['tiles']):
+             raise Stop('check untouched tiles: tile count changed')
+-        allowed = {'updated', 'legend', 'groundMarks', 'tiles', 'tellKeys'}
++        if after['files'] != tree_total + len(adds):
++            raise Stop('check files key: after is not TREE plus ADD-19')
++        allowed = {'updated', 'legend', 'groundMarks', 'tiles', 'tellKeys',
++                   'files'}
+         for key in set(before) | set(after):
+             if key not in allowed and before.get(key) != after.get(key):
+                 raise Stop(f'check nothing else changes: key {key} changed')
+@@ -490,6 +503,8 @@
+             'done': cnt['done'], 'left': cnt['left'],
+             'not_counted': cnt['not counted'], 'legend_entry_added': legend_added,
+             'root_items': len(items),
++            'files_key_before': before['files'],
++            'files_key_after': after['files'],
+             'counts_written': bool(rows),
+             'data_equal_to_input': out_raw == data_raw}
+         return write_all(a, out_raw, adds, changes, checks, counts,
+@@ -517,13 +532,15 @@
+     with open(os.path.join(a.out, 'CHANGES-19.md'), 'x', encoding='utf-8',
+               newline='\n') as f:
+         f.write('\n'.join(changes) + '\n')
+-    rec = {'tool': 'page19_patch.py (PAB98 with PAB99)',
++    rec = {'tool': 'page19_patch2.py (PAB98 with PAB99 and PAB100)',
+            'inputs': {'data': a.data, 'data_sha256': data_sha, 'tree': a.tree,
+                       'table': a.table, 'root_lines': a.root_lines,
+                       'items': a.items,
+                       'updated': a.updated},
+            'checks': checks, 'counts': counts,
+            'page_files_after_build': total_after,
++           'files_key': {'before': counts['files_key_before'],
++                         'after': counts['files_key_after']},
+            'data6_js_out': {'bytes': len(out_raw),
+                             'sha256': hashlib.sha256(out_raw).hexdigest()},
+            'note': "Root's working picks; not Brandon's rule, not an approval."}

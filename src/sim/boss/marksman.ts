@@ -1,0 +1,978 @@
+// The Marksman (game-plan/ENEMIES-bosses.md section 2.2, l.300 to l.354): the kit's loop of M1 Fan Volley,
+// M2 Tracking Burst, the trigger M3 Fall Back and, on the stronger form, M4 Bolt Wall. "It is the one boss the
+// rider has to chase" (l.304): it keeps its distance, backing off at Run and circling sideways at Walk, and
+// never closes in. Helpers: none.
+//
+// It stands on the seam of role.ts: one object, its state under the one key `marksman` of fight.own, plain
+// data. The frame keeps the warning, the ring, the body, the damage and the death. A land's signature changes
+// it only through MarksmanSeams (below) and the seams every role has (beat.ts).
+//
+// No number of the game is typed here: every one is read by its name (the settings marksman.*, the kit cards
+// M1 to M4). Counts and lengths the data holds in a card's words and does not name yet are read off those
+// words (cardCount, cardMeasure, cardWords of role.ts) and WAIT for a name of the data agent.
+//
+// THE CLOCKS. A bolt's line is a hazard on its own clock (`shots` of the bag): it locks, it flies when its
+// tell ends (its hazard is then the piece of the line the bolt flies through on the tick, l.156), it is
+// spent when its strike ends, whatever the Marksman does meanwhile ("A mark and its strike
+// never come apart", l.161). The caltrops of a Fall Back lie on their own clock too (`patches`).
+//
+// WAITS:
+// - The weapon point of the body card (l.153 "a shot leaves from the weapon point the body card names (the
+//   bow ...)"): the data names none. Until it does the bolts leave the edge of its body on its line of aim.
+// - Lingering ground's one shared clock (l.157 "one Graze at most once a second"): the caltrops are hazards
+//   that stay (`once` false); the rider's own safety after a hit is all that spaces their touches yet.
+// - A solid on a bolt's line or on the leap's way (l.154 "a mark that would pass ... a solid block is drawn
+//   only up to it"): the role clips at the ring wall only; the frame's solids are not in its reach yet.
+// - A line of a shape that is no straight one (LA7's arc): a line of this role is one or several capsules.
+import { asin } from '../../core/math';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
+import { CLOCKWISE, addHazard } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { beats, beatsOwn } from './beat';
+import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
+import { rad } from './kit';
+import { angleTo, cardCount, cardMeasure, cardWords, dist, fleeStep, held, holdInRing, layOwn, namedOrNull, ownOf, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toRingWall, unitOf } from './role';
+import type { Frame, LoopOwn, Role, RoleKit, Signature } from './role';
+
+/** The key of fight.own this role keeps its state under. */
+export const MARKSMAN_KEY = 'marksman';
+
+/** Its attacks, by the word a joint and a seam name them: M1, M2, M4, and the trigger M3. */
+export type MarksmanAttack = 'fan' | 'burst' | 'wall' | 'fallback';
+/** The attacks that are lines of bolts. */
+export type MarksmanVolley = 'fan' | 'burst' | 'wall';
+
+export type MarksmanPhase = 'start' | 'tell' | 'strike' | 'recovery' | 'rest' | 'opening' | 'beat';
+
+/** A bolt's line: from the bow to where it ends, in world space. */
+export interface Bolt {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+/** A bolt whose strike is over, as a signature is told of it. */
+export interface Flown extends Bolt {
+  attack: MarksmanVolley;
+  /** Its number among the lines of its attack, from 0, in the order they locked. */
+  nth: number;
+  /** True when it hit the knight. */
+  hit: boolean;
+}
+
+/** A Fall Back that has locked. */
+export interface Leap {
+  from: Vec;
+  to: Vec;
+  rings: { x: number; y: number; r: number }[];
+  tellS: number;
+}
+
+/**
+ * The seams of the Marksman, besides those every role has (BeatSeams: begin, tick, beat, beatTick, hit).
+ * Every seam is optional; null or no answer is "as the plain kit". The words of its loop, as a joint names
+ * them: `fan`, `burst`, `wall`, `fallback` (asked when the Fall Back would begin), `rest`, `opening`.
+ */
+export interface MarksmanSeams extends BeatSeams {
+  /**
+   * Asked each time an attack of the loop would begin, and again after each stand it answered. With a place
+   * the Marksman comes there at Walk and stands for the seconds, open while they are more than none, and
+   * the attack is asked for again; with `skip` the attack is left out and what follows it follows.
+   */
+  before?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley): { at: Vec | null; openS: number } | { skip: true } | null;
+  /**
+   * Asked when lines would lock, before their way-out check: the five of a Fan Volley, each line of a
+   * Tracking Burst (`nth` its number, from 0), the ten of a Bolt Wall. The answer's lines stand in the place
+   * of the kit's (a shorter line, a line on another bearing, a bent line as several); `also` are marks that
+   * lock, tell and strike with them and are checked with them (a class null is a neutral mark, no hazard);
+   * `delayS` is how long after the tell's end each line flies, a number a line.
+   */
+  lines?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): { lines: Bolt[]; also?: BeatMark[]; delayS?: number[] } | null;
+  /** Told when lines have locked (they passed the check): as they stand, `nth` the number of the first. */
+  locked?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanVolley, nth: number, lines: Bolt[]): void;
+  /** Told when a line's strike is over. The answer is ground laid beside the loop (beat.ts). */
+  flown?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, bolt: Flown): Ground | null;
+  /**
+   * Asked on every tick but those of the walk in, an opening, a beat and the leap of a Fall Back. An answer
+   * breaks off what it does: lines and rings not yet live are cleared, lines that fly finish (l.160), it
+   * stands open for the seconds, and what follows the attack follows the stand.
+   */
+  staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number } | null;
+  /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
+  recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack): { openS: number } | null;
+  /** The length of the Fall Back's leap in the place of the card's, in L. */
+  retreatL?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
+  /** Told when a Fall Back has locked: where it leaps from and to, and its rings. */
+  leaps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): void;
+}
+
+interface Card {
+  name: string;
+  tellS: number;
+  recoveryS: number;
+}
+
+export interface MarksmanKit extends RoleKit {
+  ringR: number;
+  /** The land's rest between two attacks and the opening at the loop's end. */
+  restS: number;
+  openingS: number;
+  /** Its Walk and its Run, in L a second, and how far it keeps from the rider (l.304). */
+  walkLs: number;
+  runLs: number;
+  keepL: number;
+  helperCap: number;
+  fan: Card & { class: DamageClass; whenL: number; count: number; fan: number; wideL: number; strikeS: number };
+  burst: Card & { class: DamageClass; count: number; gapS: number; wideL: number; strikeS: number };
+  fallback: Card & { class: DamageClass; withinL: number; count: number; radiusL: number; spacingL: number; leapL: number; insideL: number; leapS: number; lifeS: number };
+  wall: Card & { class: DamageClass; slots: number; gapSlots: number; riderSlot: number; over: number; fan: number; gapL: number; fitL: number; wideL: number; strikeS: number };
+}
+
+const cache = new WeakMap<SimData, Map<number, MarksmanKit>>();
+
+/** The Marksman's kit in a land (the rest between attacks is the land's: boss_rest_by_land_s). */
+export function marksmanKit(data: SimData, land: number): MarksmanKit {
+  let byLand = cache.get(data);
+  if (!byLand) {
+    byLand = new Map();
+    cache.set(data, byLand);
+  }
+  const kept = byLand.get(land);
+  if (kept) return kept;
+  const rest = data.numbers('boss_rest_by_land_s')[land - 1];
+  if (rest === undefined) throw new Error(`boss_rest_by_land_s holds no rest for land ${land}`);
+  const ride = data.number('knight_ride_speed_L_s');
+  const kit: MarksmanKit = {
+    entryS: proseNumber('boss_entry_s'),
+    bodyR: data.number('enemy_boss_body_radius_L'),
+    hurtR: data.number('enemy_boss_hurt_radius_L'),
+    openBonus: data.number('open_bonus_boss'),
+    ringR: data.number('boss_arena_radius_L'),
+    restS: rest,
+    openingS: data.number('boss_opening_s'),
+    walkLs: data.number('speed_walk') * ride,
+    runLs: data.number('speed_run') * ride,
+    keepL: data.number('marksman.keep_L'),
+    helperCap: bossHelperCap('Marksman'),
+    fan: {
+      name: kitCard('M1').name,
+      // Card M1, Strike (l.317): "Each bolt that touches the knight is a Hit".
+      class: 'Hit',
+      // "the rider is 2.5 L or more away" (l.314): the card's one length; WAITS for a name.
+      whenL: cardMeasure('M1', 'When', 'L'),
+      count: cardCount('M1', 'Tell', /^(\w+) Bolt lines/),
+      // "in a fan of 40 degrees" (l.315): the setting where the data names it, else the card's one angle.
+      fan: rad(namedOrNull(data, 'marksman.fan.angle_deg') ?? cardMeasure('M1', 'Tell', 'degree')),
+      wideL: kitCardNumber('M1', 'Tell', 'wide_L'),
+      tellS: data.number('marksman.fan.tell_s'),
+      strikeS: kitCardDurationS('M1', 'Strike'),
+      recoveryS: kitCardDurationS('M1', 'Recovery'),
+    },
+    burst: {
+      name: kitCard('M2').name,
+      // Card M2, Strike (l.327): "Hit each".
+      class: 'Hit',
+      count: cardCount('M2', 'Tell', /^(\w+) single Bolt lines/),
+      gapS: data.number('marksman.burst.gap_s'),
+      wideL: kitCardNumber('M2', 'Strike', 'wide_L'),
+      tellS: data.number('marksman.burst.tell_s'),
+      strikeS: kitCardNumber('M2', 'Strike', 'time_s'),
+      recoveryS: kitCardDurationS('M2', 'Recovery'),
+    },
+    fallback: {
+      name: kitCard('M3').name,
+      // Card M3, Strike (l.338): "Each ring touched is a Graze".
+      class: 'Graze',
+      withinL: kitCardNumber('M3', 'When', 'within_L'),
+      count: cardCount('M3', 'Tell', /^(\w+) Landing rings/),
+      radiusL: kitCardNumber('M3', 'Tell', 'radius_L'),
+      // "the next three 1.4 L apart toward the rider", "Its landing spot is 3 L straight away from the
+      // rider, moved along the wall to stay 1 L inside it" (l.336): the card's words; WAIT for names.
+      spacingL: cardWords('M3', 'Tell', /([\d.]+) L apart/),
+      leapL: cardWords('M3', 'Tell', /landing spot is ([\d.]+) L/),
+      insideL: cardWords('M3', 'Tell', /stay ([\d.]+) L inside/),
+      leapS: kitCardNumber('M3', 'Strike', 'in_s'),
+      lifeS: kitCardNumber('M3', 'Strike', 'for_s'),
+      tellS: data.number('marksman.fallback.tell_s'),
+      recoveryS: kitCardDurationS('M3', 'Recovery'),
+    },
+    wall: {
+      name: kitCard('M4').name,
+      // Card M4, Strike (l.350): "ten bolts fly together. Hit."
+      class: 'Hit',
+      slots: data.number('marksman.wall.slots'),
+      // "Two neighbouring slots are left empty as the one gap", "the line in slot 6 is aimed at the rider"
+      // (l.349): the card's words; WAIT for names.
+      gapSlots: cardCount('M4', 'Tell', /(\w+) neighbouring slots/),
+      riderSlot: cardWords('M4', 'Tell', /line in slot (\d+) is aimed at the rider/),
+      over: data.number('marksman.wall.gap_lines_over'),
+      fan: rad(data.number('marksman.wall.fan_deg')),
+      gapL: data.number('marksman.wall.gap_L'),
+      fitL: data.number('marksman.wall.gap_fit_min_range_L'),
+      wideL: kitCardNumber('M4', 'Tell', 'wide_L'),
+      tellS: data.number('marksman.wall.tell_s'),
+      strikeS: kitCardDurationS('M4', 'Strike'),
+      recoveryS: kitCardDurationS('M4', 'Recovery'),
+    },
+  };
+  byLand.set(land, kit);
+  return kit;
+}
+
+/** A line of bolts on its own clock. */
+export type Shot = Bolt & {
+  /** Its hazard. */
+  id: number;
+  attack: MarksmanVolley;
+  nth: number;
+  liveAt: Tick;
+  endAt: Tick;
+};
+
+export type MarksmanOwn = LoopOwn & BeatsOwn & {
+  phase: MarksmanPhase;
+  strong: boolean;
+  /** The lines that have locked and whose strike is not over. */
+  shots: Shot[];
+  /** A signature's marks that locked with lines: their hazards, and the neutral ones for the drawing. */
+  also: { id: number; liveAt: Tick; endAt: Tick }[];
+  neutral: Shape[];
+  /** The caltrops that lie or are about to (card M3): each patch's hazard, the tick it is live, the tick it ends. */
+  patches: { id: number; liveAt: Tick; endAt: Tick }[];
+  /** A Tracking Burst under way: the tick it began, the lines shown, whether a failed check cancelled the rest, and the tick its last shown line ends. */
+  burst: { began: Tick; shown: number; cancelled: boolean; ends: Tick };
+  /** The gap of the Bolt Wall as it locked: its side (-1 the bow's left, 1 its right), how many lines over from the rider, and how far the lines beyond it swung out, in radians. */
+  gap: { side: number; over: number; swing: number };
+  /** A Fall Back: whether this loop had its one, whether a failed check keeps it out of this rest, where the leap goes from and to. */
+  fellBack: boolean;
+  noFall: boolean;
+  leap: { x0: number; y0: number; x1: number; y1: number };
+  /** Its ride while it rests: where it heads, the side it circles to, whether its last stride was along the wall. */
+  head: number;
+  turn: number;
+  wall: boolean;
+};
+
+export function marksmanOwn(fight: BossFight): MarksmanOwn {
+  return ownOf<MarksmanOwn>(fight, MARKSMAN_KEY);
+}
+
+/** Its loop (l.308; the stronger form's l.346 "slotted between Tracking Burst and the second Fan Volley"). */
+function orderOf(own: MarksmanOwn): MarksmanVolley[] {
+  return own.strong ? ['fan', 'burst', 'wall', 'fan'] : ['fan', 'burst', 'fan'];
+}
+
+const capsule = (b: Bolt, wideL: number): Shape => ({ kind: 'capsule', x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1, r: wideL / 2 });
+
+/** The Marksman, on the frame's hand. */
+export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[] = []): Role<MarksmanKit> {
+  function kitFor(state: State, ctx: Ctx): MarksmanKit {
+    return marksmanKit(ctx.data, state.meta.level.land);
+  }
+
+  /** The seams of the land's signature; null in a land whose signature was not handed in. */
+  function seamsFor(state: State): MarksmanSeams | null {
+    return seamsOf(signs, 'Marksman', state.meta.level.land);
+  }
+
+  function phase(state: State, ctx: Ctx, own: MarksmanOwn, name: MarksmanPhase, seconds: number): void {
+    own.phase = name;
+    own.from = state.clock.tick;
+    own.until = state.clock.tick + ctx.ticks(seconds);
+  }
+
+  /** A tell begins. */
+  function tell(state: State, ctx: Ctx, fight: BossFight, own: MarksmanOwn, attack: MarksmanAttack, tellS: number): Tick {
+    own.attack = attack;
+    bt.count(fight, attack);
+    phase(state, ctx, own, 'tell', tellS);
+    return own.until;
+  }
+
+  /**
+   * The bow's mouth for an aim.
+   * PICK (l.153 "a shot leaves from the weapon point the body card names (the bow, the hand, the mouth)";
+   * the body card's point WAITS for the data): the bolts leave the edge of its body on its line of aim.
+   */
+  function mouth(body: Enemy, aim: number): Vec {
+    const u = unitOf(aim);
+    return { x: body.pos.x + u.x * body.hurtRadius + 0, y: body.pos.y + u.y * body.hurtRadius + 0 };
+  }
+
+  /** A line from a place along an aim to the ring wall (l.154). */
+  function toWall(fight: BossFight, from: Vec, aim: number): Bolt {
+    const u = unitOf(aim);
+    const length = toRingWall(fight.ring!, from, aim);
+    return { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0 };
+  }
+
+  /**
+   * Lines lock: the signature may change them, the way-out check runs on all that locks together (LR29;
+   * l.144), and each line is a hazard on its own clock. Gives false when the check finds no way out:
+   * nothing was laid.
+   */
+  function lock(
+    state: State, ctx: Ctx, fight: BossFight, body: Enemy,
+    card: { name: string; class: DamageClass; wideL: number; strikeS: number },
+    attack: MarksmanVolley, nth: number, kitLines: Bolt[], tellS: number,
+  ): boolean {
+    const own = marksmanOwn(fight);
+    const seams = seamsFor(state);
+    const changed = seams?.lines?.(state, ctx, fight, body, attack, nth, kitLines) ?? null;
+    const lines = changed?.lines ?? kitLines;
+    const also = changed?.also ?? [];
+    const marks: Shape[] = lines.map((l) => capsule(l, card.wideL));
+    for (const m of also) if (m.class !== null) marks.push(m.shape);
+    if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
+    const liveAt = state.clock.tick + ctx.ticks(tellS);
+    const strike = Math.max(1, ctx.ticks(card.strikeS));
+    const raw = frame.raw(state, ctx, card.class);
+    lines.forEach((l, k) => {
+      const from = liveAt + ctx.ticks(changed?.delayS?.[k] ?? 0);
+      // A shot is spent by its first landed hit (l.156 "A volley is one attack: it can hit the knight once").
+      const hazard = addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: card.name, class: card.class, phase: 'tell', shape: capsule(l, card.wideL),
+        liveAt: from, endAt: from + strike, once: true, raw, own: {},
+      });
+      own.shots.push({ id: hazard.id, attack, nth: nth + k, x0: l.x0, y0: l.y0, x1: l.x1, y1: l.y1, liveAt: from, endAt: from + strike });
+    });
+    for (const m of also) {
+      if (m.class === null) {
+        own.neutral.push(m.shape);
+        continue;
+      }
+      const hazard = addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: card.name, class: m.class, phase: 'tell', shape: m.shape,
+        liveAt, endAt: liveAt + strike, once: m.once ?? false, raw: frame.raw(state, ctx, m.class), own: {},
+      });
+      own.also.push({ id: hazard.id, liveAt, endAt: liveAt + strike });
+    }
+    seams?.locked?.(state, ctx, fight, body, attack, nth, lines);
+    return true;
+  }
+
+  /** The tick the last of an attack's lines ends. */
+  function lastEnd(own: MarksmanOwn, attack: MarksmanVolley): Tick {
+    let end = 0;
+    for (const s of own.shots) if (s.attack === attack && s.endAt > end) end = s.endAt;
+    return end;
+  }
+
+  /** The clocks of the lines, of a signature's marks and of the caltrops: live when the tell ends, spent when the strike does. */
+  function clocks(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = marksmanOwn(fight);
+    const tick = state.clock.tick;
+    const seams = seamsFor(state);
+    if (own.shots.length > 0) {
+      const over: Shot[] = [];
+      for (const s of own.shots) {
+        const hazard = state.hazards.find((h) => h.id === s.id);
+        if (tick >= s.endAt) {
+          over.push(s);
+          // A shot that landed is spent by the rider's hand before its strike ends.
+          const hit = !hazard || hazard.phase === 'spent';
+          if (hazard) hazard.phase = 'spent';
+          const ground = seams?.flown?.(state, ctx, fight, body, { attack: s.attack, nth: s.nth, x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, hit }) ?? null;
+          if (ground) bt.ground(state, ctx, fight, body, ground);
+        } else if (tick >= s.liveAt && hazard && hazard.phase !== 'spent') {
+          hazard.phase = 'live';
+          // "a shot covers its whole line in the card's strike time" (l.156): it hurts where it is on this
+          // tick, the part of its line it flew through since the last (as the Runner's knives).
+          const length = dist({ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 });
+          if (length > 0 && hazard.shape.kind === 'capsule') {
+            const span = Math.max(1, s.endAt - s.liveAt);
+            const a = (length * (tick - s.liveAt)) / span;
+            const b = (length * Math.min(span, tick - s.liveAt + 1)) / span;
+            const ux = (s.x1 - s.x0) / length;
+            const uy = (s.y1 - s.y0) / length;
+            hazard.shape = { kind: 'capsule', x0: s.x0 + ux * a + 0, y0: s.y0 + uy * a + 0, x1: s.x0 + ux * b + 0, y1: s.y0 + uy * b + 0, r: hazard.shape.r };
+          }
+        }
+      }
+      if (over.length > 0) own.shots = own.shots.filter((s) => !over.includes(s));
+    }
+    for (const list of [own.also, own.patches]) {
+      for (const p of list) {
+        const hazard = state.hazards.find((h) => h.id === p.id);
+        if (!hazard) continue;
+        if (tick >= p.endAt) hazard.phase = 'spent';
+        else if (tick >= p.liveAt && hazard.phase === 'tell') hazard.phase = 'live';
+      }
+    }
+    if (own.also.some((p) => tick >= p.endAt)) own.also = own.also.filter((p) => tick < p.endAt);
+    if (own.patches.some((p) => tick >= p.endAt)) own.patches = own.patches.filter((p) => tick < p.endAt);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The tells
+
+  /**
+   * Card M1, Fan Volley (l.312 to l.321): the card's count of Bolt lines in a fan of the card's angle aimed
+   * at the rider, from the bow to the ring wall, locked together and checked as one mark ("The gaps between
+   * the lines are too tight to count as a way out", l.320; LR471 (3) point 1).
+   * PICK (l.315 "a fan of 40 degrees aimed at the rider" names no reading of the angle; as the Runner's
+   * Knife Flick): the angle is the whole fan, from its first line to its last, and its middle is on the rider.
+   */
+  function startFan(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const c = kit.fan;
+    const aim = angleTo(body.pos, state.rider.pos, own.aim);
+    const from = mouth(body, aim);
+    const lines: Bolt[] = [];
+    for (let k = 0; k < c.count; k++) lines.push(toWall(fight, from, aim + (c.count > 1 ? k / (c.count - 1) - 1 / 2 : 0) * c.fan));
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    // No way out of the fan (l.144): the plain attack is played in its place.
+    if (!lock(state, ctx, fight, body, c, 'fan', 0, lines, tellS)) return plainInstead(state, ctx, fight, body);
+    own.aim = aim + 0;
+    tell(state, ctx, fight, own, 'fan', tellS);
+  }
+
+  /**
+   * A line of the Tracking Burst shows: "each aimed where the rider is at the moment it appears and fired
+   * 0.9 s after it appears", "from where the bow was when that line appeared" (l.325, l.327). Each line has
+   * its own way-out check when it shows (l.158). Gives false when the check fails.
+   */
+  function showLine(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const c = kit.burst;
+    const aim = angleTo(body.pos, state.rider.pos, own.aim);
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    if (!lock(state, ctx, fight, body, c, 'burst', own.burst.shown, [toWall(fight, mouth(body, aim), aim)], tellS)) return false;
+    // "the bow turns to each new aim" (l.326).
+    own.aim = aim + 0;
+    own.burst.shown += 1;
+    own.burst.ends = lastEnd(own, 'burst');
+    return true;
+  }
+
+  /**
+   * Card M2, Tracking Burst (l.323 to l.330), the Marksman's plain attack (l.145): the card's count of
+   * single Bolt lines, shown one after another. `failed` says what follows when the first line's check finds
+   * no way out: the rest (l.145).
+   */
+  function startBurst(state: State, ctx: Ctx, fight: BossFight, body: Enemy, failed: () => void): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    own.burst = { began: state.clock.tick, shown: 0, cancelled: false, ends: 0 };
+    if (!showLine(state, ctx, fight, body)) return failed();
+    tell(state, ctx, fight, own, 'burst', tellSeconds(ctx.data, own, kit.burst.tellS));
+  }
+
+  /** The later lines of a Tracking Burst show on their ticks; one that fails its check cancels itself and those after it (l.158). */
+  function burstOn(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const b = own.burst;
+    if (own.attack !== 'burst' || (own.phase !== 'tell' && own.phase !== 'strike') || b.cancelled || b.shown >= kit.burst.count) return;
+    if (state.clock.tick < b.began + ctx.ticks(b.shown * kit.burst.gapS)) return;
+    if (showLine(state, ctx, fight, body)) {
+      if (own.phase === 'strike') own.until = Math.max(own.until, b.ends);
+      return;
+    }
+    b.cancelled = true;
+    // "it and the ones after it are cancelled and the recovery starts" (l.158): when the lines that
+    // locked have flown.
+    if (own.phase === 'strike') own.until = Math.max(state.clock.tick, b.ends);
+  }
+
+  /**
+   * The lines of a Bolt Wall for a gap on a side (-1 the bow's left, 1 its right) and a count of lines over
+   * from the rider (l.349): the fan's slots evenly spaced from its first to its last, the rider's slot on
+   * the rider, the slots of the gap empty. "The gap is at least 2.1 L clear at the rider's distance ... when
+   * the rider is nearer the two lines beyond the gap swing outward until it is, no farther than the fit for a
+   * rider at 2.5 L". The clear width between two lines at a distance from the bow is the chord between them
+   * less a line's width: by it two slots give the card's width from the card's 4.17 L.
+   * PICK (the same line names no rule of the swing of the two): the lines beyond the gap swing by one angle
+   * and keep their spacing.
+   */
+  function wallLines(fight: BossFight, kit: MarksmanKit, from: Vec, aim: number, away: number, side: number, over: number): { lines: Bolt[]; swing: number } {
+    const w = kit.wall;
+    const spacing = w.slots > 1 ? w.fan / (w.slots - 1) : 0;
+    const first = w.riderSlot + over + 1;
+    const last = first + w.gapSlots - 1;
+    const range = Math.max(away, w.fitL);
+    const needs = 2 * asin(Math.min(1, (w.gapL + w.wideL) / (2 * range)));
+    const swing = Math.max(0, needs - (w.gapSlots + 1) * spacing);
+    const lines: Bolt[] = [];
+    for (let slot = 1; slot <= w.slots; slot++) {
+      if (slot >= first && slot <= last) continue;
+      lines.push(toWall(fight, from, aim + side * ((slot - w.riderSlot) * spacing + (slot > last ? swing : 0))));
+    }
+    return { lines, swing };
+  }
+
+  /**
+   * Card M4, Bolt Wall (l.346 to l.353), the stronger form's: the gap "to his left as the bow sees him in
+   * odd loops and to his right in even ones". "If the way-out check finds no counted part of the gap in
+   * reach ... the gap is tried on the other side, then one line over on each side, and if none passes the
+   * attack is swapped" (l.349; LR471 (4)).
+   * PICK (l.349 "to his left as the bow sees him" names no reading): the bow's own left hand as it faces
+   * the rider; the loops are counted from one, so the fight's first loop is an odd one.
+   */
+  function startWall(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const c = kit.wall;
+    const rider = state.rider.pos;
+    const aim = angleTo(body.pos, rider, own.aim);
+    const from = mouth(body, aim);
+    const away = dist(from, rider);
+    // The left of a facing is a turn against the clock (contract, ground.ts, leftOf).
+    const side = own.loop % 2 === 0 ? -CLOCKWISE : CLOCKWISE;
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    for (const over of [c.over, c.over - 1]) {
+      for (const s of [side, -side]) {
+        const wall = wallLines(fight, kit, from, aim, away, s, over);
+        if (!lock(state, ctx, fight, body, c, 'wall', 0, wall.lines, tellS)) continue;
+        own.aim = aim + 0;
+        own.gap = { side: s, over, swing: wall.swing + 0 };
+        tell(state, ctx, fight, own, 'wall', tellS);
+        return;
+      }
+    }
+    plainInstead(state, ctx, fight, body);
+  }
+
+  /** The plain attack in the place of an attack with no way out (l.144), or the rest if it has none either (l.145). */
+  function plainInstead(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    startBurst(state, ctx, fight, body, () => restNow(state, ctx, fight, body));
+  }
+
+  /** True when the Fall Back's When holds: "the rider comes within 2.5 L; at most once per loop" (l.335). */
+  function mayFall(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean {
+    const own = marksmanOwn(fight);
+    return !own.fellBack && !own.noFall && dist(body.pos, state.rider.pos) <= kitFor(state, ctx).fallback.withinL;
+  }
+
+  /**
+   * Card M3, Fall Back (l.333 to l.342), the trigger: the card's count of Landing rings in a row, the first
+   * on its feet and the others toward the rider, and its landing spot straight away from him. Gives false
+   * when it is not played: the check found no way out of its rings.
+   * PICK (l.336 "moved along the wall to stay 1 L inside it" names no rule of the move): where the spot
+   * straight away would lie nearer the wall than that, the spot is the place that far inside the wall which
+   * is the leap's length from the Marksman, on the side of the spot straight away: the leap keeps its
+   * length and its time (l.338 "it leaps back 3 L in 0.4 s").
+   * PICK (l.144 swaps an attack with no way out for the plain attack, and names no fate of a trigger that
+   * stands in a rest's place): the Fall Back is not played and the rest is; it is not tried again in that rest.
+   */
+  function startFallback(state: State, ctx: Ctx, fight: BossFight, body: Enemy): boolean {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const ring = fight.ring!;
+    const rider = state.rider.pos;
+    const seams = seamsFor(state);
+    const c = kit.fallback;
+    if (bt.joint(state, ctx, fight, body, 'fallback')) return true;
+    const toward = angleTo(body.pos, rider, own.aim);
+    const u = unitOf(toward);
+    const marks: Shape[] = [];
+    for (let k = 0; k < c.count; k++) {
+      const at = { x: body.pos.x + u.x * k * c.spacingL + 0, y: body.pos.y + u.y * k * c.spacingL + 0 };
+      if (dist(at, ring) <= ring.r) marks.push({ kind: 'circle', x: at.x, y: at.y, r: c.radiusL });
+    }
+    const tellS = tellSeconds(ctx.data, own, c.tellS);
+    if (marks.length === 0 || !frame.wayOut(state, ctx, fight, rider, tellS, marks)) {
+      own.noFall = true;
+      return false;
+    }
+    // The landing spot.
+    const leapL = seams?.retreatL?.(state, ctx, fight, body) ?? c.leapL;
+    let to = { x: body.pos.x - u.x * leapL, y: body.pos.y - u.y * leapL };
+    const most = ring.r - c.insideL;
+    if (dist(to, ring) > most) {
+      // Where the circle of the leap's length about the Marksman meets the circle that far inside the wall.
+      const out = dist(body.pos, ring);
+      if (out > 0 && out + leapL >= most && out + most >= leapL && leapL + most >= out) {
+        const nx = (body.pos.x - ring.x) / out;
+        const ny = (body.pos.y - ring.y) / out;
+        // Along the line from the ring's middle through the Marksman, and across it.
+        const along = (most * most - leapL * leapL - out * out) / (2 * out);
+        const across = Math.sqrt(Math.max(0, leapL * leapL - along * along));
+        const a = { x: body.pos.x + nx * along + -ny * across, y: body.pos.y + ny * along + nx * across };
+        const b = { x: body.pos.x + nx * along - -ny * across, y: body.pos.y + ny * along - nx * across };
+        to = dist(a, to) <= dist(b, to) ? a : b;
+      } else {
+        const far = dist(to, ring);
+        to = { x: ring.x + ((to.x - ring.x) / far) * most, y: ring.y + ((to.y - ring.y) / far) * most };
+      }
+    }
+    own.aim = toward + 0;
+    own.leap = { x0: body.pos.x + 0, y0: body.pos.y + 0, x1: to.x + 0, y1: to.y + 0 };
+    own.fellBack = true;
+    const liveAt = tell(state, ctx, fight, own, 'fallback', tellS);
+    const endAt = liveAt + Math.max(1, ctx.ticks(c.lifeS));
+    const raw = frame.raw(state, ctx, c.class);
+    for (const shape of marks) {
+      const hazard = addHazard(state, { ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape, liveAt, endAt, once: false, raw, own: {} });
+      own.patches.push({ id: hazard.id, liveAt, endAt });
+    }
+    seams?.leaps?.(state, ctx, fight, body, {
+      from: { x: own.leap.x0, y: own.leap.y0 }, to: { x: own.leap.x1, y: own.leap.y1 },
+      rings: marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 })), tellS,
+    });
+    return true;
+  }
+
+  /**
+   * The land's rest (l.135). The joint `rest` is asked first; then the trigger: "Fall Back, once per loop,
+   * in place of the next rest, when the rider comes within 2.5 L" (l.308).
+   */
+  function restNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = marksmanOwn(fight);
+    own.attack = '';
+    own.noFall = false;
+    if (bt.joint(state, ctx, fight, body, 'rest')) return;
+    if (mayFall(state, ctx, fight, body) && startFallback(state, ctx, fight, body)) return;
+    phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The signature's beats and stands (beat.ts)
+
+  const bt = beats({
+    frame,
+    bag: marksmanOwn,
+    seams: seamsFor,
+    go(state, ctx, fight, body, next, instead) {
+      const own = marksmanOwn(fight);
+      switch (next) {
+        case 'rest':
+          if (!instead) return restNow(state, ctx, fight, body);
+          return beginStep(state, ctx, fight, body, own.step + 1);
+        case 'opening':
+          if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
+          return newLoop(state, ctx, fight, body);
+        case 'fallback':
+          // What follows a Fall Back is the loop's next place: it took the rest's place (l.339).
+          if (instead) return beginStep(state, ctx, fight, body, own.step + 1);
+          if (startFallback(state, ctx, fight, body)) return;
+          own.attack = '';
+          return phase(state, ctx, own, 'rest', kitFor(state, ctx).restS);
+        default:
+          // An attack of the loop, by its name.
+          if (!instead) return beginStep(state, ctx, fight, body, Math.max(0, own.step));
+          return after(state, ctx, fight, body);
+      }
+    },
+    cut(state, ctx, fight) {
+      const own = marksmanOwn(fight);
+      const tick = state.clock.tick;
+      const word = own.phase === 'opening' ? 'opening' : own.phase === 'rest' || own.attack === '' ? 'rest' : own.attack;
+      // "its marks not yet live are cleared; marks already striking finish" (l.160).
+      const unlit = new Set<number>();
+      for (const s of own.shots) if (tick < s.liveAt) unlit.add(s.id);
+      for (const p of own.also) if (tick < p.liveAt) unlit.add(p.id);
+      for (const p of own.patches) if (tick < p.liveAt) unlit.add(p.id);
+      if (unlit.size > 0) {
+        for (const h of state.hazards) if (unlit.has(h.id)) h.phase = 'spent';
+        own.shots = own.shots.filter((s) => !unlit.has(s.id));
+        own.also = own.also.filter((p) => !unlit.has(p.id));
+        own.patches = own.patches.filter((p) => !unlit.has(p.id));
+      }
+      own.neutral = [];
+      own.burst.cancelled = true;
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      return word;
+    },
+    busy(_state, fight) {
+      const own = marksmanOwn(fight);
+      return own.phase === 'start' || own.phase === 'tell' || own.phase === 'strike';
+    },
+    // To a stand's place it walks: its own gait where it does not back off (l.304).
+    stride: (state, ctx, fight, body) => ((marksmanOwn(fight).pace ?? kitFor(state, ctx).walkLs) * body.slowMult) / ctx.data.stepHz,
+    helpers(state, ctx, fight, body, behaviour, count) {
+      // "Helpers: none" (l.304): the cap leaves room for none of the kit's; a signature's come in at the
+      // ring wall behind it, under the cap.
+      const kit = kitFor(state, ctx);
+      const ring = fight.ring!;
+      let live = 0;
+      for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
+      const u = unitOf(angleTo(state.rider.pos, body.pos, marksmanOwn(fight).aim));
+      for (let room = Math.min(count, kit.helperCap - live); room > 0; room--) {
+        frame.helper(state, ctx, fight, behaviour, { x: ring.x + u.x * ring.r, y: ring.y + u.y * ring.r });
+      }
+    },
+  });
+
+  // -------------------------------------------------------------------------------------------------
+  // The loop
+
+  function newLoop(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = marksmanOwn(fight);
+    own.loop += 1;
+    bt.fresh(fight);
+    own.fellBack = false;
+    beginStep(state, ctx, fight, body, 0);
+  }
+
+  function beginStep(state: State, ctx: Ctx, fight: BossFight, body: Enemy, step: number): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const order = orderOf(own);
+    own.step = step;
+    if (step >= order.length) {
+      // The loop's end: the Reload, on one knee, open (l.310).
+      own.attack = '';
+      if (bt.joint(state, ctx, fight, body, 'opening')) return;
+      phase(state, ctx, own, 'opening', kit.openingS);
+      setOpen(state, ctx, fight, true, own.until);
+      return;
+    }
+    const attack = order[step]!;
+    if (bt.joint(state, ctx, fight, body, attack)) return;
+    const first = seamsFor(state)?.before?.(state, ctx, fight, body, attack) ?? null;
+    if (first) {
+      if ('skip' in first) return after(state, ctx, fight, body);
+      return bt.stand(state, ctx, fight, body, first.openS, first.at, attack, false);
+    }
+    switch (attack) {
+      case 'fan':
+        // "When: the rider is 2.5 L or more away" (l.314).
+        // PICK (the card names no fate of a Fan Volley whose When does not hold): the plain attack, whose
+        // When is "any range" (l.324), is played in its place, as for an attack with no way out (l.144).
+        if (dist(body.pos, state.rider.pos) < kit.fan.whenL) return plainInstead(state, ctx, fight, body);
+        return startFan(state, ctx, fight, body);
+      case 'burst':
+        return startBurst(state, ctx, fight, body, () => restNow(state, ctx, fight, body));
+      case 'wall':
+        return startWall(state, ctx, fight, body);
+    }
+  }
+
+  /** What follows an attack: the land's rest, or after the loop's last attack the opening (l.308). */
+  function after(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = marksmanOwn(fight);
+    own.attack = '';
+    if (own.step + 1 >= orderOf(own).length) return beginStep(state, ctx, fight, body, own.step + 1);
+    restNow(state, ctx, fight, body);
+  }
+
+  /** An attack's recovery begins; the land's signature may have it stand open in its place. */
+  function recover(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack, seconds: number, open: boolean): void {
+    const own = marksmanOwn(fight);
+    own.neutral = [];
+    const stand = seamsFor(state)?.recovers?.(state, ctx, fight, body, attack) ?? null;
+    if (stand) return bt.stand(state, ctx, fight, body, stand.openS, null, attack, true);
+    phase(state, ctx, own, 'recovery', seconds);
+    // "Open for this recovery" (card M4, l.351).
+    if (open) setOpen(state, ctx, fight, true, own.until);
+  }
+
+  /** The phase ends: what follows it. */
+  function next(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const tick = state.clock.tick;
+    switch (own.phase) {
+      case 'start':
+        return beginStep(state, ctx, fight, body, 0);
+      case 'tell':
+        own.phase = 'strike';
+        own.from = tick;
+        switch (own.attack) {
+          case 'fan':
+          case 'wall':
+            own.until = Math.max(tick, lastEnd(own, own.attack));
+            return;
+          case 'burst': {
+            // The strike lasts until the last line has flown: those to come show on their own ticks.
+            const b = own.burst;
+            const c = kit.burst;
+            const left = b.cancelled ? 0 : c.count - b.shown;
+            const last = left > 0
+              ? b.began + ctx.ticks((c.count - 1) * c.gapS) + ctx.ticks(tellSeconds(ctx.data, own, c.tellS)) + Math.max(1, ctx.ticks(c.strikeS))
+              : b.ends;
+            own.until = Math.max(tick, last);
+            return;
+          }
+          default:
+            // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
+            own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS));
+            return;
+        }
+      case 'strike':
+        switch (own.attack) {
+          case 'fan': return recover(state, ctx, fight, body, 'fan', kit.fan.recoveryS, false);
+          case 'burst': return recover(state, ctx, fight, body, 'burst', kit.burst.recoveryS, false);
+          case 'wall': return recover(state, ctx, fight, body, 'wall', kit.wall.recoveryS, true);
+          default:
+            body.pos.x = own.leap.x1;
+            body.pos.y = own.leap.y1;
+            return recover(state, ctx, fight, body, 'fallback', kit.fallback.recoveryS, false);
+        }
+      case 'recovery':
+        if (fight.open) setOpen(state, ctx, fight, false, tick);
+        // "then the loop continues" (card M3, l.339): the Fall Back took the rest's place.
+        if (own.attack === 'fallback') return beginStep(state, ctx, fight, body, own.step + 1);
+        return after(state, ctx, fight, body);
+      case 'rest':
+        return beginStep(state, ctx, fight, body, own.step + 1);
+      case 'opening':
+        setOpen(state, ctx, fight, false, tick);
+        return newLoop(state, ctx, fight, body);
+      default:
+        return;
+    }
+  }
+
+  /**
+   * What the body does this tick.
+   * PICK (l.304 "keeps 4 to 5 L from the rider ... backing off at Run and circling sideways at Walk" names
+   * no time of its moving; l.152 locks a mark from where the boss stands, l.135 "The boss stands or walks at
+   * Walk and does not attack" names the rest as the time a boss walks, and its cards stand it still: "the
+   * cloak stops moving" (l.316), "drops to one knee" (l.310)): it moves in its rests and in the leap of its
+   * Fall Back only.
+   * Nearer than the kept length (marksman.keep_L) it backs off at Run, by the fleeing stride every role
+   * shares (role.ts, fleeStep), no farther than the kept length; else it circles at Walk. It never closes in.
+   * PICK (the same line names no side of the circling): the side it keeps in its bag; where the ring wall
+   * is in its way it goes along the wall, and it turns about when the wall stops its stride.
+   */
+  function act(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const kit = kitFor(state, ctx);
+    const own = marksmanOwn(fight);
+    const tick = state.clock.tick;
+    const ring = fight.ring!;
+    if (own.phase === 'strike' && own.attack === 'fallback') {
+      // A travel move at the card's pace, the leap's length in the leap's time (l.338); it does not hurt.
+      const share = Math.min(1, (tick - own.from + 1) / Math.max(1, own.until - own.from));
+      body.pos.x = own.leap.x0 + (own.leap.x1 - own.leap.x0) * share + 0;
+      body.pos.y = own.leap.y0 + (own.leap.y1 - own.leap.y0) * share + 0;
+    } else if (own.phase === 'rest') {
+      const rider = state.rider.pos;
+      const away = dist(body.pos, rider);
+      own.aim = angleTo(body.pos, rider, own.aim) + 0;
+      if (away < kit.keepL) {
+        const stride = Math.min(((own.pace ?? kit.runLs) * body.slowMult) / ctx.data.stepHz, kit.keepL - away);
+        const to = fleeStep(ring, body.radius, rider, { x: body.pos.x, y: body.pos.y, head: own.head, turn: own.turn, wall: own.wall }, stride);
+        body.pos.x = to.x;
+        body.pos.y = to.y;
+        own.head = to.head;
+        own.turn = to.turn;
+        own.wall = to.wall;
+      } else if (away > 0) {
+        const stride = ((own.pace ?? kit.walkLs) * body.slowMult) / ctx.data.stepHz;
+        const most = ring.r - body.radius;
+        const sx = -(body.pos.y - rider.y) / away;
+        const sy = (body.pos.x - rider.x) / away;
+        // A stride to a side, held inside the wall.
+        const stepTo = (turn: number): Vec => {
+          const to = { x: body.pos.x + sx * turn * stride, y: body.pos.y + sy * turn * stride };
+          const out = dist(to, ring);
+          return out > most && out > 0 ? { x: ring.x + ((to.x - ring.x) / out) * most, y: ring.y + ((to.y - ring.y) / out) * most } : to;
+        };
+        let to = stepTo(own.turn);
+        if (dist(to, body.pos) < stride / 2) {
+          own.turn = -own.turn;
+          to = stepTo(own.turn);
+        }
+        body.pos.x = to.x + 0;
+        body.pos.y = to.y + 0;
+        own.wall = false;
+      }
+    }
+    holdInRing(ring, body);
+  }
+
+  return {
+    role: 'Marksman',
+    key: MARKSMAN_KEY,
+    kitOf: marksmanKit,
+    ringR: (data) => data.number('boss_arena_radius_L'),
+    bodySize: (data, land) => {
+      const kit = marksmanKit(data, land);
+      return { bodyR: kit.bodyR, hurtR: kit.hurtR };
+    },
+
+    begin(state, ctx, fight, body) {
+      layOwn<MarksmanOwn>(fight, MARKSMAN_KEY, {
+        phase: 'start',
+        attack: '',
+        step: 0,
+        loop: 0,
+        from: state.clock.tick,
+        until: 0,
+        aim: 0,
+        rose: false,
+        unheld: 0,
+        strong: strongerForm(state, ctx, fight),
+        shots: [],
+        also: [],
+        neutral: [],
+        patches: [],
+        burst: { began: 0, shown: 0, cancelled: false, ends: 0 },
+        gap: { side: 0, over: 0, swing: 0 },
+        fellBack: false,
+        noFall: false,
+        leap: { x0: body.pos.x, y0: body.pos.y, x1: body.pos.x, y1: body.pos.y },
+        head: 0,
+        turn: 1,
+        wall: false,
+        ...beatsOwn(),
+      });
+      seamsFor(state)?.begin?.(state, ctx, fight, body);
+    },
+
+    move(state, ctx, fight, body) {
+      const own = marksmanOwn(fight);
+      const tick = state.clock.tick;
+      stepBody(ctx, body, () => {
+        bt.pre(state, ctx, fight, body);
+        clocks(state, ctx, fight, body);
+        // A Freeze holds its rest, its recovery and its opening, and no tell and no strike (LR67).
+        const part = own.inter?.part;
+        if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;
+        // The land's signature may stagger it; the leap of a Fall Back is never broken.
+        if (own.phase !== 'start' && own.phase !== 'opening' && own.phase !== 'beat' && !(own.phase === 'strike' && own.attack === 'fallback')) {
+          const stagger = seamsFor(state)?.staggers?.(state, ctx, fight, body) ?? null;
+          if (stagger) bt.stand(state, ctx, fight, body, stagger.openS, null, bt.cut(state, ctx, fight, body), true);
+        }
+        if (own.phase === 'beat') bt.step(state, ctx, fight, body);
+        else if (tick >= own.until) next(state, ctx, fight, body);
+        burstOn(state, ctx, fight, body);
+        // "Triggers come before rests and never cut a tell short" (l.162).
+        // PICK (l.308 "in place of the next rest, when the rider comes within 2.5 L" names no moment of the
+        // rest): asked when a rest would begin and on every tick of a rest; a Fall Back that begins in a
+        // rest takes the place of what is left of it.
+        if (own.phase === 'rest' && mayFall(state, ctx, fight, body)) startFallback(state, ctx, fight, body);
+        act(state, ctx, fight, body);
+      });
+    },
+
+    /**
+     * A Rise again (LR34; l.196): its marks are spent, an opening closes, it rests for the seconds given and
+     * starts its loop again from the first attack, with plain tells.
+     */
+    rest(state, ctx, fight, body, seconds) {
+      const own = marksmanOwn(fight);
+      const tick = state.clock.tick;
+      if (own.phase === 'start') return;
+      for (const h of state.hazards) if (h.owner === 'boss' && h.ownerId === body.id) h.phase = 'spent';
+      own.shots = [];
+      own.also = [];
+      own.neutral = [];
+      own.patches = [];
+      own.burst.cancelled = true;
+      own.fellBack = false;
+      own.noFall = false;
+      if (fight.open) setOpen(state, ctx, fight, false, tick);
+      bt.clear(state, fight);
+      own.attack = '';
+      phase(state, ctx, own, 'rest', seconds);
+      // The place before the loop's first: the rest's end begins the place after it.
+      own.step = -1;
+      own.rose = true;
+      body.vel.x = 0;
+      body.vel.y = 0;
+    },
+
+    /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */
+    hit(state, ctx, fight, body, dealt) {
+      const own = marksmanOwn(fight);
+      if (own.phase === 'start') return;
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+    },
+  };
+}

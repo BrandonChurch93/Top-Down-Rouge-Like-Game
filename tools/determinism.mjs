@@ -30,7 +30,7 @@ async function replaysTwice() {
   const results = [];
   let failed = 0;
   if (files.length === 0) {
-    console.log('determinism: NONE  replays/ holds no committed replay: no replay was played twice, so M4 is not proven here.');
+    console.log('determinism: NONE  replays/ and judged/ hold no committed replay: no replay was played twice, so M4 is not proven here.');
     return { results, failed };
   }
   const plays = [];

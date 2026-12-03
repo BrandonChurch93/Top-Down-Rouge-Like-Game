@@ -1,5 +1,218 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J BOSSES P2, code 29481467 on main fa0ae7a1 (Dec 3, 2026, 3:36 AM MT)
+
+Branch agent/boss. It holds origin/main fa0ae7a1 (T22; the merge 401f451) and origin/agent/boss-2 4e5128c1
+(J2's ROLE Marksman, over ROLE Warlord 09be63f; the merge 8d310ede), so it lands with J2's revs or after
+them. Built to the lead's order of 3:11 AM MT ("BOSSES P2 with J2's asks of 09be63f: the frame's hand for a
+part, role.hit, role.died"). Code: 474feaae (the frame), c935443e (the Marksman), 29481467 (two comments).
+Tests: tests/sim/boss/roles.test.ts and roles-wayout.test.ts (new); the fixture of helpers.ts takes a level.
+
+### What it holds
+
+- THE FRAME PLAYS A ROLE (src/sim/boss/index.ts, `roleOf`, `roleFor`; src/sim/boss/roles.ts, `rolesOn`): a
+  fight whose row names the Skylord, the Warlord, the Runner or the Marksman no longer throws at its warning.
+  The frame keeps what is its own for every boss (the warning, the clearing, the ring's lock and its shown
+  spot, the body's health by `bossHealth`, the stats, the death's pay) and hands the fight to the role through
+  role.ts: the ring's radius is `role.ringR` (the Runner's own), the body's two radii `role.bodySize`, the
+  entry `role.kitOf(...).entryS`; `role.begin` on the tick of the lock; the body stands through the entry
+  (LR108) and `role.move` is called on every tick from the entry's end (BossOwn.kind 'role', phase 'role').
+  The Bombardier is not built and still throws, by the fight's name.
+- THE FRAME'S HAND (`FRAME`, exported for the tests): `wayOut` is the one way-out check of this file (the
+  wall, the props, the boss's body, the way out of the body of addendum 008) on a role's list of shapes;
+  `raw` is `rawOf`; `helper` is `helperOn`, the place and the health of `callHelpers`, now one function.
+- THE CHECK ON A ROLE'S SHAPES (`shapeMark`, `shapesMark`, `bandMark`, `pieceMark`): a circle, a ring, a
+  capsule, a sector from its middle and a sector with an inner radius; several shapes are one mark (a place
+  counts when it counts for each; every crossing of two of their edges is a corner of the whole). A list of
+  no shape answers by the solids alone.
+- A PART (J2's ask 1 and 2; role.ts `isPart`): `boss.damage` on a part of the fight lowers its health by
+  min(hp, amount), emits enemyHit, takes no opening bonus, never calls enemies.kill and never removes it,
+  answers killed false, then tells the role (`role.hit(part, dealt)`). The boss's own body takes the role
+  kit's `openBonus` when open, and `role.hit(body, dealt)` when it lives after the hit.
+- THE DEATH (J2's ask 3): `role.died` is called before what the boss made is cleared; a part still standing
+  is faded by the frame (enemies.remove 'faded', a departure with no credit); marks spent, helpers faded
+  (`clearMade`). The pay, the pile, the chest and the last boss's clearing are as before.
+- THE RISE AGAIN: `boss.rest` hands the seconds to `role.rest` (the role keeps its marks, its opening, its
+  loop) and marks BossOwn.rose.
+- THE RUNNER THAT GOT AWAY (`gotAway`, `leave`; ENEMIES-bosses.md l.543; BALANCE.md l.407; LR32): on the tick
+  the role's bag says `escaped`, the frame takes the body off with no kill (enemies.remove 'faded', no
+  credit, no bossKilled), fades its helpers and parts, spends its marks, lays the gems, pays no chest and no
+  pile, resumes the director, frees the clock, lists the fight as done, asks the checkpoint `runnerExit`.
+- THE RUNNER THAT IS CAUGHT (l.544; BALANCE.md l.406): its chest is dropped with the source `war` (what it
+  holds and its gold are the chests'); the payment and the pile are a middle boss's (l.399).
+
+### MEASURED
+
+- Whole run on 29481467 (worktree /tmp/wedge/tree): `npm test` exit 0: 243 files (242 passed, 1 skipped);
+  3,378 passed, 0 failed, 51 skipped, 8 todo. `npm run build` exit 0. `npx tsc --noEmit -p .` exit 0.
+- `npx vitest run tests/sim/boss`: 30 files passed; 422 passed, 10 skipped, 8 todo.
+- tests/sim/boss/roles.test.ts, 26 passed. For each of the four roles, plain and stronger (8 fights, the
+  data's first of each): the ring, the body, the radii, the health and the bag at the lock; the body stands
+  for the entry's ticks with the role's bag untouched; then, tick for tick, the role in the real frame is in
+  the same phase, attack, step and loop as the same role alone on J2's test frame (role-helpers.ts), over
+  runner.escape_s + boss_warning_s of ticks. The Warlord's standard through boss.damage (half its bar with the
+  fight open: dealt plain; more than it has: what it had, not gone, no kill, no removal, toppled on that
+  tick); the open body's bonus; the death of a middle Warlord and of a last one; the Rise again; the Runner
+  that got away, plain and stronger; the Runner caught.
+- tests/sim/boss/roles-wayout.test.ts, 8 passed: 896 cases (7 kinds of mark, 4 riders, 4 tells, 8 sizes), the
+  exact answer held between two trials of places on a net round the rider. The line it prints: a circle 53
+  yes, 61 no, 14 between; a ring 73, 38, 17; a capsule 47, 61, 20; two capsules with an aisle 75, 12, 41; a
+  sector from its middle 65, 54, 9; a piece of a ring 75, 24, 29; several shapes 84, 25, 19. No case
+  decided by a trial was answered the other way.
+- The fights of the data by what plays them (`npx tsx /tmp/p2/count.ts`, a one-off script, not in the repo):
+  224 fights; 24 giants; 40 Breakers; 11 of a role with its land's signature (the Skylord, the Warlord and the
+  Runner of land 1); 109 of a built role with no signature of its land (they play the role's plain kit: the 4
+  Marksman fights of land 1, and every Skylord, Warlord, Runner and Marksman of lands 2 to 8); 32 Bombardier
+  (throw); 8 with no role and no giant (the lords').
+- `node tools/picks.mjs --check` on this tree: red ("481 picks in 132 files"); work/PICKS.md is the lead's.
+- J DEEP (mailed 3:15 AM MT; scratch 4324bbc + BED 22B, /tmp/wedge/keep/zz-deep.test.ts, seeds 20261202 and
+  20261203): the middle-steering rider first gets inside the giant by his own step in the grace after a hit
+  (BALANCE-feel.md l.251): the Hook hits him at 0.960 L on tick 18294; from 18295 he rides in 0.0667 L a tick
+  to 0.027 L with the giant standing; from 18324 the shove moves him out 0.05 L a tick. Not rerun on fa0ae7a1.
+
+### PICKS (3 new, all in src/sim/boss/index.ts, at `leave`)
+
+1. The escape's gems (l.543 names their worth, "nothing flies to the knight", and neither how many nor
+   where): one gem of the whole worth (runner.escape_payout_levels of his level-ups as they stand on that
+   tick) laid at the ring's middle through field.place. To undo: pay at once through cards.gainXp.
+2. The marks of a Runner that got away are spent on the tick it leaves, as at a death (the line names the
+   coins only).
+3. stats.bossKillTicks takes -1 for a fight whose boss got away, so it stays in step with bossStartTicks.
+
+### STATED, not run
+
+- The role's own play in its ring is J2's and is tested by J2's files; this rev reads none of a role's
+  numbers but entryS, bodyR, hurtR, openBonus and ringR.
+- A caught Runner's war chest holds war_chest_gold and its odds by the chests' module (source `war`); only
+  the source handed over is tested here.
+
+### NOT DONE
+
+- The event `bossEscaped`, the Runner's gate on the ring, a part's form `part`, BossFight.phase and role: they
+  are CONTRACT 3's (A's 83b27c6f on origin/agent/contract-3, not on main). Today a part has the form 'event'
+  (role.ts PART_FORM) and an escape tells no event. A's ask (tests/sim/boss/helpers.ts `inside` takes
+  `AnyShape`) waits for the same landing: main exports no AnyShape.
+- The Skylord's blocks and the Runner's neutral solids are not solids of the frame's way-out check.
+- The Marksman's asks: the shared Graze clock of lingering ground, a solid on a bolt's line.
+- No ride of a whole level with a role's fight in it (the bed rides LA1.1: a giant and the Breaker); no
+  picture of a role was looked at.
+- The Breakers of lands 2 to 8, the giants G2 to G4, the Bombardier, `ringFell`, D's M9 convention on the
+  inherited moves, 007 rule 5 and 008 rule 8.
+
+## J OVER eb016f9, on main d8ad8b5b as 4324bbc (Dec 3, 2026, 3:08 AM MT)
+
+Branch agent/boss, over J STEER 851aa70. It holds origin/main d8ad8b5b (BATCH 1; the merge 4324bbc, no
+conflict) and origin/agent/rider-field 788eb66 (B CAMERA, B SHOVE: the merge dca61af, taken on the lead's word
+of 2:38 AM MT; agent/boss lands only with B's two revs). Built to kit/addenda/008-a-boss-over-the-knight.md and the lead's order of 1:36 AM MT. Code:
+88532da (the check) and 2590427 (the lords' finding); tests: tests/sim/boss/over.test.ts, over-ride.test.ts
+(new), one test of wayout.test.ts, and the fixture of helpers.ts.
+
+### What it holds
+
+- RULE 3 (`wayOutOf` in src/sim/boss/index.ts): at the moment a tell locks, a knight whose circle lies over
+  the body of the boss or the giant is let out of it by the shove's own way for a knight who does not steer.
+  That way is ONE function, B's `rider.shoveWay` (B SHOVE 5759c04), read as `ctx.modules.rider.shoveWay` and
+  copied nowhere. The ticks of the way (its length over the no-upgrades stride, rounded up) are taken from the
+  reach of l.144; from the place where his circle is first clear the check runs as addendum 007 rule 1 has it:
+  no place inside the body, no path across it. It does not hang on B's switch (STATED by B: shoveWay does not).
+- RULE 4: `shoveWay` answers null (neither side free), or the ride out leaves no reach: the check fails, the
+  role's plain attack, and the rest where that fails too (l.145). Nothing moves him, nothing teleports.
+- RULE 7: one function for every boss and every giant; the Herald is not touched (it is no BossFight of mine).
+- `BossOwn.way` (`WayOut`, exported): what the last check found, the place his circle is first clear with the
+  ticks counted, and the place that counts. Plain data; the tests ride it.
+- THE LORDS' FINDING (mail of 2:41 AM MT, the lead's of 2:42 AM MT): "a knight who lies over the body IN THE
+  OPEN is counted clear with no time taken, because the check's ride puts him out of the body in one step".
+  DOES IT HOLD FOR A BOSS: with `rider.shoveWay` there (every game since B SHOVE) it does NOT: the check never
+  starts from a place over the body, and every told lock over the body counted 1 tick or more (MEASURED
+  below). Without `shoveWay` (the guarded read, for a rider's module of before CONTRACT 3) it DID hold on
+  88532da, and I showed it: on open ground the Ogre told an attack at a knight half the reach deep with no
+  time taken. Mended in 2590427: with no `shoveWay` a knight over the body has no way the check may count, and
+  the check fails. The test that shows it is the fourth of over.test.ts (it fails with the old line back).
+
+### A RULE CHANGED, AND THE TESTS THAT MOVED WITH IT
+
+- T21's test of l.145 (pace.test.ts, "a knight pinned against the wall by the boss's body is told no attack
+  and the boss rests ...") was rewritten into the two cases by addendum 008 rules 3 and 4 (in 88532da,
+  over.test.ts): he can ride out, an attack is told and can be escaped; he cannot, the rest.
+- wayout.test.ts, "the rider's pivot has to get to the nearest point of the disk, not to its centre": the
+  place it asks from lies inside the giant's body (the cry is told round the giant itself). By addendum 008
+  rule 3 the ride out of the body is counted in whole ticks and taken from the reach, so the distance from
+  which the cry is told moved outward by less than one stride. The test now works that distance out from the
+  rule and asks both sides of it as before. It was not loosened: the cry is told from fewer places than
+  before, not more.
+- helpers.ts: the fixture without the real rider now carries the real rider's `shoveWay` (one function, read,
+  not copied), so that a check with the knight over the body is the game's check in every test. Six tests that
+  put the knight over the body in the open passed before only by the one-step ride the lords found; they pass
+  now on the real way with no word of theirs changed.
+- No other test was loosened.
+
+### PICKS (1, src/sim/boss/index.ts, over `wayOut`)
+
+- Rule 3, "How the time is reckoned is the Builder's pick": the length of the way out over the no-upgrades
+  stride of a tick, rounded up to whole ticks. To undo: take the bare length.
+
+### MANAGER (addendum 008 rule 8)
+
+(b), on the bed (MEASURED at 2590427 by a scratch logger over tests/sim/integration/bed.ts, eight rides, the
+Computer window, LA1.1; a lock is a tell laid or a rest taken in an attack's place):
+- The no-upgrades riders on the test seeds (the every-tick rider, the two away riders; seeds 20261202 and
+  20261203; all six died in the first fight, the giant's): 154 locks, 1 with the knight over the body; that 1
+  told an attack (a Hook); 0 ended in a rest; the longest run of rests one after another 0.
+- A rider who steers at the boss's middle from the ring's lock on (the every-tick rider until then), the same
+  on both seeds: the giant, 63 locks, 62 with the knight over the body; all 62 told an attack (61 Hooks, 1
+  Warcry); 0 ended in a rest; the longest run of rests 0. The Ogre after it: 2 locks and 1 lock, 0 over the
+  body; he died there to the Charge and the Smash.
+- WHICHEVER WAY THEY SPEAK, this one speaks against the game: that rider lay 0.36 to 0.38 L from the giant's
+  middle (the bodies touch at 0.96 L) for 10,161 of the fight's 10,275 ticks, was hit by the giant twice (the
+  first Hook, told from 2.1 L before he was there, and the one Warcry), by none of the 60 Hooks told at him
+  while he lay in its body, and killed the giant at tick 28455. The Hook's fan starts at the giant's front, so
+  the ground under the giant is clear of damage (STATED, hookFan). How he first comes to lie that deep:
+  UNKNOWN, not traced; the boss's own walk stops where the two bodies meet (STATED, `walk`), and a rider who
+  only steers at the middle from outside is held at the body's edge (MEASURED on the fixture: 0.960 L).
+(b), on the fixture (MEASURED, over-ride.test.ts, 36,000 ticks a fight, nothing kills the boss):
+- the giant: 210 locks, 0 with the knight over the body (he is held at its edge); all 210 told an attack.
+- the Ogre (its Charge runs over him): 165 locks, 161 with the knight over the body; all 161 told an attack;
+  0 ended in a rest; the longest run of rests 0.
+(c) The hits in the test of rule 6: 0. From 160 locks of the grid (the giant and the Ogre over a knight at
+eight places of the wall, five places along it, at the wall and off it) and 56 locks of the fights of the
+rider who steers at the middle, each ridden by the check's way: on the counted place before the strike every
+time, never in the strike's mark; clear of the body in at most 75% of the ticks the check counted.
+
+### MEASURED
+
+- Own clone, 4324bbc (eb016f9 + origin/main d8ad8b5b), worktree /tmp/wedge/tree, `npm test`: exit 1; 231
+  files (228 passed, 2 failed, 1 skipped); 3,117 passed, 2 failed, 43 skipped. The two reds are one test of the
+  bed, in tests/sim/integration/run-wide.test.ts and run-wide-block.test.ts (seed 20261202): "from the ease's
+  end to the fight's end the whole outer ring lies inside the HUD-clear rectangle", tick 18090. It is the bed's
+  known red: with B CAMERA in, the bed's ring.ts must read the shown ring, and that line is A's (BED 22B).
+  `npm run build`: exit 0, 702 files. `npx tsc --noEmit -p .`: exit 0.
+- THE SAME TREE WITH A's BED 22B (scratch, never pushed: 4324bbc merged with origin/agent/integration
+  6c4ab40b, no conflict), worktree /tmp/wedge/tree2, `npm test`: exit 0; 232 files (231 passed, 1 skipped);
+  3,127 passed, 0 failed, 43 skipped. `npm run build`: exit 0, 702 files. `npx tsc --noEmit -p .`: exit 0.
+- `npx vitest run tests/sim/boss` at 4324bbc: 19 files, 171 passed, 2 skipped.
+- The bite of the lords' finding: with the old line back (`if (shoveWay && boss ...`) the fourth test of
+  over.test.ts fails ("expected [ 'rest', 'opening' ] to include 'tell'"): the Ogre told an attack at a knight
+  over its body on open ground, the check run from his own place.
+- The bite of rule 4 on the real shove (over-ride.test.ts, the second test): in the nook `rider.shoveWay` is
+  null, no mark is laid over two rests and he is where he stood; with one prop gone the tell comes.
+- The eight rides of rule 8 (b) were run at 2590427, before the merge of d8ad8b5b; not run again on it.
+
+### ADDENDUM 009 (the lead's two mails of 3:06 and 3:08 AM MT), STATED, not run
+
+- RINGSPOT's slide is never taken by a lord's ring (rule 1): `lockSpot` is private to src/sim/boss/index.ts
+  and called only by `boss.warning` and `boss.move`; a fight whose row is a lord's throws in `boss.warning`
+  before it (`kindOf` is null), and the lords' module (origin/agent/lords, src/sim/boss/lords/index.ts) sends
+  a lord's row to its own `lordWarning`, which lays the ring at the rider's point (frame.ts l.413).
+- No reader of mine reads `state.field.solids` bare. `lockSpot` reads `field.solidsNear` (and `solidsOf(state)`
+  where the field has none); the way-out check (`wayOutOf`), the Charge's lane (`startTell`) and the walk
+  (`walk`) read `solidsOf(state)`.
+
+### NOT DONE
+
+- CONTRACT 3 (`RiderModule.shoveWay` in the contract): A's; until then the read is guarded.
+- Addendum 007 rule 5 (the walled fields), rule 8 (the Runner's ring, a lord's ring): as before.
+- BOSSES P2 (the frame for J2's roles, the Breakers of lands 2 to 8, the giants G2 to G4): after t22.
+
 ## J STEER 02ac195, on main d3960359 as e4e80b6 (Dec 3, 2026, 2:35 AM MT)
 
 Branch agent/boss, over J RINGSPOT 667d43f and J OVER's first half 88532da. e4e80b6 is the merge of origin/main
