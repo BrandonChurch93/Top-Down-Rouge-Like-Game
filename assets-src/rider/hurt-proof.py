@@ -14,6 +14,11 @@ A fourth word, <label>, after <hit> keeps a second set apart (out/work/rider/hur
 of another tree, a scratch never pushed, whose strips were moved into out/work/rider/strip/ of this one. The
 sheet of a label is told what the tree and the ride are by TREES below, and its name carries them.
 
+The label `reduce` is the sheet of the two forms of the outline, on a scratch whose scene says Reduce Motion to the
+painter (R63) and whose sheets name the bit: `on` holds the strip of `proof.mjs --reduce on` (Reduce Motion as the
+app sets it: the steady form), `off` the strip of `proof.mjs --reduce rules` (the same ride, the scene not told: the
+form of full motion). Its name is `Dusk Knight - Hurt outline in Reduce Motion beside full motion, ...`.
+
 `keep` cuts the middle of each picture of out/work/rider/strip/ (the camera keeps him there) into
 out/work/rider/hurt/h<hit>/<on|off>/ (never committed). `sheet` writes
 proof/Dusk Knight - Hurt outline beside the flash as it was, own ride of la1-1-none-seed-0 hit at step <hit> - <W>x<H>.png:
@@ -50,9 +55,14 @@ TREES = {
                   'Scratch, never pushed: RIDER 10 e45d47be with SCENE 29 rev 4 bd06a9a4. The committed replay la1-1-none-seed-0, same data set.',
                   'while the flash stands (now the plan\'s length) the pale line still reads as a fatter flash.'),
 }
+TREES['reduce'] = ('own ride of la1-1-none-seed-0 with Reduce Motion on',
+                   'Scratch, never pushed: RIDER 11 a062a613 with SCENE 29 rev 4b f484d3a5 and WORLD 8 bc9c8a4d. My own ride: the inputs of replay la1-1-none-seed-0 with the option Reduce Motion before them, same data set.',
+                   'the steady line stands at full strength to its last tick and is gone at once; in the flash it reads as a fatter flash.')
 hit = int(sys.argv[2])
 label = sys.argv[3] if len(sys.argv) > 3 else ''
 tree_name, tree_words, fault = TREES[label]
+two_forms = label == 'reduce'
+HEAD = 'Hurt outline in Reduce Motion beside full motion' if two_forms else 'Hurt outline beside the flash as it was'
 folder = f'h{hit}-{label}' if label else f'h{hit}'
 def cut(which, step, w, h, lift=0):
     im = Image.open(os.path.join(ROOT, f'out/work/rider/hurt/{folder}/{which}/{step:05d}.png'))
@@ -72,20 +82,29 @@ font = ImageFont.truetype(FONT, 15)
 def bar(y, words):
     if d.textlength(words, font=font) > W - 16: sys.exit(f'these words are wider than the sheet: {words}')
     d.text((8, y + BAR // 2), words, font=font, fill=(232, 230, 222), anchor='lm')
-bar(0, f'AS IT WAS: the flash alone. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} ticks a second). 100 percent of the wide window.' + (f' {tree_words}' if not label else ''))
-bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end.' + (f' A FRESH EYE WOULD FAULT: {fault}' if fault else ''))
+recoil = round(settings['rider_hit_recoil_s']['value'] * hz)      # how long full motion throws him
+early = round(recoil / 2) if two_forms else 1                      # the upper pair of the large pictures
+if two_forms:
+    bar(0, f'FULL MOTION (the same ride, the scene not told of the option: this sheet\'s device). The outline widest on the hit and drawn in; he is thrown for {recoil} ticks. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} a second).')
+    bar(BAR + CH, f'REDUCE MOTION, as the app sets it: one width from first tick to last, he is not thrown; gone on tick {safety}. A FRESH EYE WOULD FAULT: {fault}')
+else:
+  bar(0, f'AS IT WAS: the flash alone. Ticks after the hit: {", ".join(str(t) for t in ticks)} ({hz} ticks a second). 100 percent of the wide window.' + (f' {tree_words}' if not label else ''))
+  bar(BAR + CH, f'WITH THE HURT\'S OUTLINE: widest on the tick of the hit, drawn in as the safety runs out, gone on tick {safety}, the safety\'s end.' + (f' A FRESH EYE WOULD FAULT: {fault}' if fault else ''))
 for i, t in enumerate(ticks):
     sheet.paste(cut('off', hit + t, CW, CH), (i * CW, BAR))
     sheet.paste(cut('on', hit + t, CW, CH), (i * CW, BAR + CH + BAR))
 late = safety - 1
-big = [('off', 1), ('on', 1), ('off', late), ('on', late)]
-bar(BAR + CH + BAR + CH, f'{BIG}00 percent. Left as it was, right with the outline. Upper pair: tick {big[0][1]}, in the flash. Lower pair: tick {big[2][1]}, the outline at its thinnest.')
+big = [('off', early), ('on', early), ('off', late), ('on', late)]
+if two_forms:
+    bar(BAR + CH + BAR + CH, f'{BIG}00 percent of the wide window. Left full motion, right Reduce Motion. Upper pair: tick {early}, he is thrown on the left and stands in his place on the right. Lower pair: tick {late}, full motion\'s line at its thinnest.')
+else:
+    bar(BAR + CH + BAR + CH, f'{BIG}00 percent. Left as it was, right with the outline. Upper pair: tick {big[0][1]}, in the flash. Lower pair: tick {big[2][1]}, the outline at its thinnest.')
 if label: bar(H - BAR, tree_words)
 for i, (which, t) in enumerate(big):
     im = cut(which, hit + t, BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST)
     sheet.paste(im, ((i % ACROSS) * BW * BIG, BAR + CH + BAR + CH + BAR + (i // ACROSS) * BH * BIG))
-name = f'Dusk Knight - Hurt outline beside the flash as it was, {tree_name} hit at step {hit} - {sheet.width}x{sheet.height}.png'
-for old in glob.glob(os.path.join(HERE, 'proof', f'Dusk Knight - Hurt outline beside the flash as it was, {tree_name} hit at step {hit} - *.png')):
+name = f'Dusk Knight - {HEAD}, {tree_name} hit at step {hit} - {sheet.width}x{sheet.height}.png'
+for old in glob.glob(os.path.join(HERE, 'proof', f'Dusk Knight - {HEAD}, {tree_name} hit at step {hit} - *.png')):
     os.remove(old)
 sheet.save(os.path.join(HERE, 'proof', name))
 print(name)
