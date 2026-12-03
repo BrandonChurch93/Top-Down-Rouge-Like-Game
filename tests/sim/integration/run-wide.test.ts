@@ -58,5 +58,19 @@ bedSuite({
       expect(ring.firstCut).toBe('');
       expect(ring.cutTicks).toBe(0);
     });
+
+    // The lead's bound of Dec 3, 2026, 2:28 AM MT (kit/addenda/007-a-ring-and-the-solids.md, rule 6): the
+    // drawn ring is never cut; the wall may be out of view only while the drawn ring glides to it.
+    it('the locked wall is cut only while the drawn ring stands off it, and by no more than the gap left on that tick', () => {
+      const ring = run().facts.ring;
+      expect(ring.wallCutAtRest).toBe(0);
+      expect(ring.wallCutPastGap).toBe(0);
+    });
+
+    it('after a lock the drawn ring closes on the wall: the gap between them never grows', () => {
+      const ring = run().facts.ring;
+      expect(ring.firstGapGrew).toBe('');
+      expect(ring.gapGrewTicks).toBe(0);
+    });
   },
 });
