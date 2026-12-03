@@ -13934,6 +13934,29 @@
     "how": "four sentences of the lords' file, each found by its own words: the two gates' shares, the keys of a gate, the keys of the death, the base rest by land",
     "line": 38
   },
+  "picks": {
+    "file": "pipeline/picks.where.tsv",
+    "how": "a word laid by an order, with its source beside it and marked PICK, by its row of pipeline/picks.where.tsv; no line of the plan gives it; the words of the plan it completes are found on their one line each",
+    "line": 2,
+    "values": {
+      "elite_boar_raider_weapon_hand": {
+        "file": "pipeline/picks.where.tsv",
+        "line": 2,
+        "plan": [
+          {
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "line": 93,
+            "words": "toward the side on which the first swing finished; never track after lock"
+          },
+          {
+            "file": "game-plan/ENEMIES-behaviours.md",
+            "line": 82,
+            "words": "drags from the weapon side to the far edge"
+          }
+        ]
+      }
+    }
+  },
   "pricePerRank": {
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: the weights of the ranks in order, after the word weights",

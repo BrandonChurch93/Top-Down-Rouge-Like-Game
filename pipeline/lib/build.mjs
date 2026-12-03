@@ -28,6 +28,7 @@ import { readBestiaryWords, BestiaryWordError } from './bestiarywords.mjs';
 import { readBestiaryClasses, BestiaryClassError } from './bestiaryclasses.mjs';
 import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
+import { readPicks, PickError } from './picks.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -375,6 +376,19 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
     return r;
   })();
+  // The values no line of the plan gives, each laid by an order with its source beside it (views.picks).
+  const picks = (() => {
+    const picksWhere = 'pipeline/picks.where.tsv';
+    let r;
+    try {
+      r = readPicks({ path: picksWhere, text: fs.readFileSync(path.join(root, picksWhere), 'utf8') }, firstRun.byPath, new Set([...Object.keys(settings), ...Object.keys(views.values.prose ?? {})]));
+    } catch (e) { if (e instanceof PickError) throw new BuildError(e.message); throw e; }
+    views.values.picks = r.value;
+    views.provenance.picks = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -648,5 +662,6 @@ export function buildData(root, opt = {}) {
   counts.bestiaryClasses = bestiaryClasses.counts;
   counts.runnerLands = runnerLands.counts;
   counts.unlocks = unlocks.counts;
+  counts.picks = picks.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

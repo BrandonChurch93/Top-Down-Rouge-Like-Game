@@ -6220,6 +6220,17 @@
       }
     }
   },
+  "picks": {
+    "order": [
+      "elite_boar_raider_weapon_hand"
+    ],
+    "values": {
+      "elite_boar_raider_weapon_hand": {
+        "source": "PICK: the hand that holds the weapon when the elite Boar Raider faces the picture's right (the lead's order of Dec 3, 2026, 6:14 AM MT; the word is his pick, the name is the data agent's). Source: the bodies' painter's eye on EN27, Dec 3, 2026; not measured; the manager's BUILD-26 point 7. The keys are mirrored by code with the facing, so the second fan of the Raking Pair turns to the far side from this hand, turned over with the facing.",
+        "value": "right"
+      }
+    }
+  },
   "pricePerRank": {
     "note": "they add up to 15, as base x rank did",
     "setting": "price_per_rank",

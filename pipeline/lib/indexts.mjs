@@ -197,6 +197,8 @@ export interface BestiaryEntryClasses { health: string; damage: string; speed: s
 /** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
 /** What opens an entry of the store or a mount: the words of the plan's cell and their parts. A part the words do not give is null. */
 export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
+/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
+export interface PickValue { value: string; source: string }
 /** The charge a single purchase gives: the setting's name and its number. */
 export interface SingleCharge { chargeSetting: string; charges: number }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
@@ -267,6 +269,7 @@ export interface Views {
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
+  picks: { order: string[]; values: Record<string, PickValue> };
   unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
@@ -369,6 +372,12 @@ export function bestiaryClasses(id: string): BestiaryEntryClasses {
   const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
   return e;
+}
+/** The word of a value no line of the plan gives, laid by an order, by its name (elite_boar_raider_weapon_hand). Throws for a name the picks do not hold. */
+export function pickWord(name: string): string {
+  const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
+  if (e === undefined) throw new Error('the picks hold no value named ' + name);
+  return e.value;
 }
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {
