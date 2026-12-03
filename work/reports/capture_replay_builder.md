@@ -1,5 +1,38 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## JUDGED 5 for t32, JUDGED T31, and the answer on the hashes, written Dec 3, 2026, 10:12 AM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mails of 9:49 AM MT (record the judged rides on trial/t31 8aea6fc6 "exactly as for t30"), 9:54 AM MT (JUDGED 5 a61325d5 not listed as it stood; way (a) or (b); the hashes "FIRST after the t31 rides") and 10:02 AM MT (way (a): yes).
+
+### What it holds, a line a thing
+1. JUDGED T31 ef68ebf5, on branch agent/capture-t31 (parent exactly trial/t31 8aea6fc6): config/showcase.json, judged/README.md and the three judged replays, set by t31's own setter (`node tools/judged.mjs --set sample,game`). Files alone; the lead takes them by path.
+2. JUDGED 5 for t32, 1f063778 on agent/capture: one commit on a61325d5 that sets those five files byte-equal to ef68ebf5's and takes judged/la1-1-none-seed-20261202-phone-sideways.json out (it is of T30's data, d48a39fef7d1, and would be refused on T31's). The rev then carries JUDGED 5's code (the plan, the four rules, `screen:<id>`, `--set all`) and its tests, and the judged list stands at 10 of 70 until the eight views are set again by path on the next trial's tree (STATED by the lead: on trial/t32).
+3. THE ANSWER ON THE HASHES: it is (1). A checkpoint's hash is of the run's state, and the state carries the replay's `buildCommit` (Contract 3, P2: src/contracts/game.ts l.72 to 73, "`buildCommit` is the commit the run's state carries (meta.buildCommit, a part of the state hash)"; src/sim/contract/state.ts l.92 lays it into `meta`; the recorder and the replay both hand the file's own word to `createSim`: tools/lib/judged-ride.mjs l.57 and l.161, tools/lib/replay-run.mjs l.137). So two recordings of one ride on two commits hold two sets of hashes, and each file is held against the hashes its own `buildCommit` makes. The replay does hold every stored hash against the one it makes: no hole.
+
+### MEASURED on this machine
+- `node tools/judged.mjs --set sample,game` on a tree that is exactly trial/t31 8aea6fc6, 9:50 to 9:58 AM MT: exit 0, "PASS 2 units set from 3 rides", the data set d48a39fef7d1 to 9572e63225dc, seed 20261202, rider none, LA1.1. phoneUpright clear at step 44,786 (746.4 s), 117 checkpoints (on t30: 44,694 and 120); wide 45,712 (761.9 s), 116; ipad 43,765 (729.4 s), 117 (both as on t30). The end of every window's ride: the screen Victory.
+- The views that moved: sample still1 667.617 to 671.933 (step 40,316; 130 enemies in the view), still4 403.383 to 446.417 (step 26,785; the middle of the first chest's reveal). The others stood: sample still2 731.817, still3 652.633, clip 0; game still1 the screen title/first_ride, still2 9.783, still3 309.383, still4 729.417 (ipad, Victory), clip 0.
+- Keep a way out, as the hands told it (the enemies' hands that tell are in t31): phoneUpright 517 starts asked: 516 begun, 1 cancelled, 0 begun with no way out; 1 delayed first. wide 570 asked: 570 begun, 0, 0; 0 delayed. ipad 537 asked: 537 begun, 0, 0; 0 delayed. Begun with no way out is 0 on all three, the count that is asked.
+- On ef68ebf5: `node tools/judged.mjs --check` exit 0, "PASS 9 views of the config found again at their seconds in their replays". `npm run replay`: 10:00 to 10:12 AM MT (niced), exit 1, "FAIL 3 of 6": my three PASS (ipad 43,765 steps, 117 checkpoints, clear at tick 43,097, end hash e6c65b14f05c365a; phone-upright 44,786 steps, 117 checkpoints, clear at tick 44,118, end hash 0c5636ae26115222; wide 45,712 steps, 116 checkpoints, clear at tick 45,082, end hash 6cd3a301193436f8; each equal at every checkpoint, twice, and at 30, 60 and 120 pictures a second: 15 pass lines); the three of replays/ (H's, of T30's data d48a39fef7d1) are refused on this tree and wait for the riders' by-path files.
+- The hashes, each a play of `node tools/replay.mjs <file>` on agent/capture's tree (T30's data), 10:00 to 10:03 AM MT, from the ipad replay of f960b92c (buildCommit 1827c42b, 117 checkpoints):
+  - A, one digit of one stored hash altered (checkpoint 61, 9bfe6d2a0a594a58 to 0bfe6d2a0a594a58): exit 1, "FAIL checkpoints: checkpoint 61 of 117: recorded livePlay at step 24479 ... hash 0bfe6d2a0a594a58, played ... hash 9bfe6d2a0a594a58".
+  - B, one digit of the last stored hash (the end's) altered: exit 1, "FAIL checkpoints: checkpoint 117 of 117: recorded end at step 43765 ... hash 0c536418aadac18b, played end ... hash 9c536418aadac18b".
+  - C, `buildCommit` alone changed to the other recording's (1034539d), the stored hashes untouched: exit 1 at checkpoint 1 of 117 (step 0): recorded a07bec254d4cb22b, played 9aef68d9e15d0ca8, which is the first hash of the other recording; its end hash is 9b8d7911ce4fc1ac, the other recording's.
+  - D, `buildCommit` and the 117 checkpoints of the other recording put into the file: exit 0, "117 of 117 checkpoints equal, the end equal".
+  - Unaltered, both files pass on one tree (9:46 and 9:48 AM MT), each with its own end hash.
+- JUDGED 5 for t32 (1f063778): `git diff --cached --quiet ef68ebf5 -- config/showcase.json judged` said nothing before the commit (byte-equal). A LOCAL merge with trial/t31 8aea6fc6 (in a scratch tree, never pushed) is clean, data 9572e63225dc; on it: `npx tsc --noEmit -p .` exit 0; `npx vitest run` of tests/capture, tests/config.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts and the readers of judged/ and replays/ (tests/bots/replays.test.ts, tests/bots/run.test.ts, tests/tools/gate.test.ts, tests/tools/gate2.test.ts): 19 files passed, 333 tests passed, 69.28 s; `node tools/judged.mjs --check` (JUDGED 5's code on T31's files): exit 0, PASS 9 views; `npm run -s view -- --list`: 10 of 70 views set (14 units, 2 whole).
+- The whole `npm test` and the build were not run on 1f063778 or on the local merge; the last whole run is a23cd3a4's (below), whose code this rev's is.
+
+### UNKNOWN
+- Whether a replay should stay good across a commit that moves nothing of the game: as the contract stands it does, since the file carries its own `buildCommit`; only a new recording changes the hashes.
+
+### PICKS
+43 marks in 13 files, as in JUDGED 5 below; none new.
+
+### NOT DONE
+- The eight views of JUDGED 5 on T31's data: by path on the next trial's tree, as the lead said.
+- Mine to do before the next whole run on this clone: the lead's lines that fetch the planning's layouts at once (tests/ui/carry.test.ts).
+
 ## JUDGED 5 (the eight views that waited on the capture alone: rider still 1, arsenal still 4, the run's screens stills 1 to 4, the menus' stills 1 and 3), written Dec 3, 2026, 9:51 AM MT (sandbox clock, TZ=America/Boise date)
 
 Orders: the lead's mail of Dec 3, 8:01 AM MT ("I: the 8 rows are JUDGED 5, your pick"; "merge main only after I broadcast T30 LANDED"); the lead's mails of 8:30 AM MT (the rides renewed on trial/t30 1827c42b, files alone), 8:54 AM MT ("hand JUDGED 5 as ONE sha for t32 by 10:00 AM MT") and 9:13 AM MT (T30 LANDED, main d2f4fe5b). The rev tested is a23cd3a4 for the whole test, 441e9a8d for the build and the named tests (holds main 261d92f5).
