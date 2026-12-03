@@ -2,6 +2,84 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 1:14 PM MT: the two holds of the picture ledger (the lead's order of 12:03 PM MT)
+
+RULED by the lead (not a pick): the kit's pictures are held in two holds; the ledger's peak is the base and the
+heaviest of (the menus, each land), read from the pack's field and from no typed list.
+The field, agreed by mail with the kit's painter (12:05 PM MT) and the sheets' painter (12:10 PM MT): `hold`,
+values "run" and "menus", on each picture's row of `sheets[]` of a pack.json under public/ (the kit's:
+public/assets/ui/pack.json; the world packs carry none, common stays the base, a land's sheets stay its land's).
+
+What the rev holds (the code is 8e55a9de; d975e516 holds main 470a8a74, T32, and row 8 made current on it):
+- src/app/doorways/picture-memory.mjs (+ .d.mts): `holdsOf` reads `sheets[].hold` of every pack.json under
+  public/; `groupOf` (a land's code in the path wins; "menus" without a land is the group `menus`; else the
+  base); `sum`: groups base, menus, each land; peak = base + the heaviest of the menus and each land. Faults: a
+  word that is no hold; a picture marked menus and counted with a land or the base; "run" on a land's sheet; a
+  picture grouped menus without the field. A picture without the field counts as before.
+  The count the page keeps (`window.__pictureMemory`) now also holds `held`: the sizes of the textures held now.
+- pipeline/PICTURE-MEMORY.tsv, made by the script: a `# sum menus` line; today 55 pictures, base 53 files
+  55.6 MB, menus 0, LA1 2 files 71.2 MB, peak 126.8 MB of the plan's danger line. Nothing moved (no pack names
+  the hold on main).
+- tests/doorways/picture-memory.test.ts (M12.8): 8 tests, 2 new: the peak by the two holds read from a pack's
+  field (a made folder of pictures and a pack.json), and the red control (a picture marked menus and counted
+  beside a land goes red; so does every hold that is no hold).
+- tests/doorways/picture-memory-check.mjs: the same proof in a browser for the menus as for a land, on a second
+  page of each window, by the page's own count. FOUND while proving it: the page shows only what a screen asks,
+  so the Title alone holds no picture of the menus (my first lines asked the Title and were wrong). The check
+  now shows every moment that has a layout (`window.game.moments()`, no list typed: all of them in the first
+  window, each screen's first moment in the others), counts the menus' textures by the sizes no other picture
+  has, rides the run (none may be held), holds the peak of that page under the danger line, and shows the
+  screens again (held again). While no pack marks a picture menus it prints one NOTE line and proves nothing
+  of the menus.
+- src/app/doorways/seams.json row 8: the two holds, what is measured, what is NOT DONE.
+
+MEASURED on a scratch tree of the kit's painter's KIT 7 (agent/world-kit 596cad74, /tmp only, packed there by
+`npm run kit`, never merged, removed after), 12:35 to 12:42 PM MT, my ledger and my check copied in:
+- the ledger: 174 pictures; base 101.4 MB, menus 54 pictures 27.1 MB, LA1 71.2 MB; peak 172.6 MB (the base
+  and LA1), PASS. The kit's painter's own sum (its mail of 12:31 PM MT): 172.6 MB in a run, 54 pictures and
+  27.1 MB of menus. Equal. The 8 ledger tests pass there.
+- the check: 38 PASS, 4 FAIL, exit 1. Held while the menus stand: PASS (wide 226 moments shown, 40 textures
+  of the menus' own sizes, 119.1 MB held in all; iPad 45 moments, 35; upright phone 44, 27; sideways 44, 30).
+  Released when the land is loaded: FAIL in the four windows (the same 40, 35, 27, 30 textures held in the
+  run), as it must be: no loader releases by hold (src/ui/paint.ts, the screens agent's). The page's own peak
+  with the menus shown and the land then loaded: 204.6, 202.0, 189.5, 191.9 MB (under the danger line). So the
+  page today holds every picture it has shown: more than the ledger's peak of 172.6 MB on that tree.
+- so: once the kit's packed pictures are on main, `npm run seams` is red on M12.8 until the loader releases
+  the menus' hold. The kit's rev and the loader land together, or the gate is red between them.
+An earlier probe (12:09 PM MT, this tree, two Title pictures of the kit marked menus by hand, put back after):
+the ledger moved them (menus 2 pictures, 1.4 MB), the first lines held on the Title PASS and released FAIL.
+
+MEASURED on d975e516 (4 cores, runs niced, one at a time), 12:51 PM to 1:13 PM MT:
+- whole `npm test` on d975e516, 12:54 to 1:13 PM MT: exit 0; 620 files, 620 passed, 0 failed; 9,567 tests:
+  9,506 passed, 0 failed, 1 expected fail, 46 skipped, 14 todo; 1,144.5 s. No red.
+- tsc exit 0; tests/packs + tests/doorways + tests/engine-math + tests/no-clock: 14 files, 87 passed, 0 failed
+  (the 15 files and 95 tests of 9:17 AM MT held tests/core/context.test.ts too); `npm run build` exit 0, 2,911
+  files, 77,475,610 bytes; `npm run packs` PASS, 52 of 52 in 8 files; `picture-memory.mjs --check` PASS (70
+  pictures; base 68 files 68.3 MB, menus 0, LA1 2 files 71.2 MB; peak 139.6 MB of the danger line, the trial
+  t32's figure); `touch-wordings.mjs --check` current.
+- `npm run seams` on c5d07021 (the merge of T32; d975e516 adds seams.json's row 8 only), 12:52 PM MT: PASS, 6
+  of 6 commands, 0 failed, 0 not built, 61.4 s: hostcheck (M12.1, M12.2); my lost-context check (M12.7) exit
+  0, 17 PASS lines, 0 FAIL (wide: the picture after the return is the twin's byte for byte, sha256
+  0ecf102ad089 both; played: steps 363 to 695, 3 of 3 checkpoints equal); V1's context-page-check (M12.7);
+  my picture-memory check (M12.8) exit 0, 25 PASS lines, 0 FAIL, 1 NOTE (no pack names the hold; the page's
+  count peaks at 91.0 MB wide, 93.1 MB iPad; LA1's 2 sheets, 71.2 MB, loaded, released to the byte, loaded
+  again); the save's hidden-page check (M12.12); touch-wordings (M12.16).
+- An earlier whole run, on fdf5bac2 (main d6a3d888, before the check's second page), 12:13 to 12:33 PM MT: 595
+  files, 593 passed, 2 failed; 9,133 passed, 2 failed, 46 skipped, 15 todo. Both reds were timeouts of files
+  that are not mine, under the load of the whole run: tests/ui/carry.test.ts "the carry writes nothing under
+  pipeline/compose/ ..." (120 s) and tests/ui/piece.test.ts "a part's item carries the layout's unit ..."
+  (5 s). Run alone on the same sha both files passed (10 passed, 2 skipped). Neither came back in the whole
+  run on d975e516. A second whole run, on bbef4c50, was stopped after 5 minutes when T32 landed.
+- Merges: main 5f905426 at bbef4c50 (no conflict); main 470a8a74 (T32) at c5d07021, one conflict,
+  pipeline/PICTURE-MEMORY.tsv, made again by its script on the merged tree; the trailer on both.
+
+NOT DONE: the menus' release in a browser on main (waits for the kit's packed pictures and the loader's
+release by hold); tests of the wired door (G's createDoorways is on main); seam 8's peak on the measurement's
+results screen (the tools agent's page); the seams of T32 are measured above.
+UNKNOWN: whether a land is still loaded under Mount won (the screens agent's fact; core frees the land only
+when no run stands); a second land beside the first (one land's sheets ship); a phone.
+PICKS: 14, unchanged; none new (the holds are RULED).
+
 ## Dec 3, 2026, 9:17 AM MT: on T30 (main d2f4fe5b); seams.json row 7 made current (for T32)
 
 Main d2f4fe5b merged at db252cc4, 9:13 AM MT, no conflict, the trailer on the merge. PACKS b3ed1a1c is in T31's
