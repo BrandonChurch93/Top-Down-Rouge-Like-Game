@@ -31,19 +31,19 @@
    "arrival-2",
    "arrival-3"
   ],
-  "t1_windup.png": [
+  "t2_windup.png": [
    "cal",
    "windup-1",
    "windup-2",
    "windup-3"
   ],
-  "t1_strike.png": [
+  "t2_strike.png": [
    "cal",
    "strike-1",
    "strike-2",
    "strike-3"
   ],
-  "t2_recovery.png": [
+  "t3_recovery.png": [
    "cal",
    "recovery-1",
    "recovery-2",

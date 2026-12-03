@@ -10,6 +10,9 @@
 //   --out out/work/x      another folder under out/ for what it writes
 //   --probe 30,45,60      only says, for each second named, how many of each painted body stand in the view, which way
 //                         they move and how many elites are in the view
+//   --death 200            instead of the stills: ride to that second, then on to the first painted body that lies
+//                          dying well inside the view, and take its three keys as they play in the level, the
+//                          painter on, and the first of them with the painter off (death-<window>-<n>.png, DEATH.json)
 //   --clip 5              also the frames of that many seconds at the wide window, Hook on (out/work/bodies/clip/)
 // The page is served by the pinned Vite from the source, with no build: nothing here is in dist/.
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
@@ -53,6 +56,7 @@ const base = `http://127.0.0.1:${server.httpServer.address().port}`;
 const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
 let failed = false;
 const facts = [];
+const deaths = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -81,6 +85,27 @@ try {
         const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
         console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}`);
       }
+      await context.close();
+      continue;
+    }
+    if (typeof a.death === 'string') {
+      const from = Number(a.death);
+      await page.evaluate(([sec]) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, [from]);
+      // the three keys of a death: a sixth, a half and five sixths of its clip
+      const first = await page.evaluate(() => window.bodiesDev.rideToDeath(90, 1 / 6));
+      if (!first) { failed = true; console.error(`bodies still: ${name}: no painted body died well inside the view within 90 s of second ${from}`); await context.close(); continue; }
+      const hz = Math.round(first.tick / first.clockS);
+      const third = first.of / 3;
+      for (let k = 0; k < 3; k++) {
+        const tick = first.tick + Math.round(k * third);
+        for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
+          const shot = await page.evaluate(([t, h, m, id]) => { window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(m); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, laid, at: window.bodiesDev.where(id) }; }, [tick, hz, mode, first.id]);
+          const file = `${OUT}/death-${name}-${k + 1}-${mode}.${STILL_KIND}`;
+          deaths.push({ file, window: name, width, height, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
+        }
+      }
+      console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${[0, 1, 2].map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
     }
@@ -143,7 +168,8 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+  if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
+  else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   console.log(`bodies still: ${version}, ${drawing}`);
 } finally {
   await browser.close();
