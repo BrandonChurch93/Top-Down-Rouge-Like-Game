@@ -4,7 +4,8 @@
 // The pairing names what starts it; this maker reads each start line and gives the end that answers it, the
 // same way for every loop that starts the same way. The few a rule cannot tell stand in the tables below,
 // each with its line of game-plan/SOUND.md. No end is typed into ends.json by hand.
-import { musicList } from '../../../src/data/index';
+import { kitCard, musicList } from '../../../src/data/index';
+import type { KitCardCode } from '../../../src/data/index';
 import { LOOP_CUES } from '../../../src/sound/loops';
 import { pairing } from '../../../src/sound/pairing';
 import { ANY, KEY_JOIN } from '../../../src/sound/triggers';
@@ -26,6 +27,16 @@ const TAKEN_BY: Readonly<Record<string, string>> = { B038: 'B045', B384: 'B391' 
 // The boss's moments that last, and end before the body does (SOUND.md l.897, B314, and l.951, B368: "ground effect
 // that stays"). The other two loops of a moment (B045, B391) are the Dread form's body: they end with it.
 const LASTING: readonly string[] = ['B314', 'B368'];
+
+// The word a lasting thing's hazard carries, where its owner has said it: `hazardEnded` tells the hazard's attack and
+// never a cue id (the first boss agent's mail of Dec 3, 2026, 1:36 PM MT). B368 is "ground effect that stays (M3)"
+// (SOUND.md l.951): its patches are the Landing rings of the kit's card M3, under the card's own name (the second
+// boss agent's mail of Dec 3, 2026, 1:50 PM MT, read from src/sim/boss/marksman.ts and not yet measured in a fight);
+// the name is the data's, read here. B314 keeps its cue id until its owner (the second signs agent) says its word.
+// PICK (SOUND.md l.951 names one patch and no count): all the patches of one Fall Back end on one tick and the first
+// of them ends the loop; whether two Fall Backs' patches ever lie at once is UNKNOWN (the second boss agent measures
+// it when he builds the sends), and if they do the first set's end stops a loop the second still asks for.
+const LASTS_AS: Readonly<Record<string, KitCardCode>> = { B368: 'M3' };
 
 // The Loose Drum's roll (SOUND.md l.941, B358: "release or travel of Loose Drum") ends where the drum breaks: on the
 // Titan (l.942, B359: "A rolling marble drum strikes stone shins ... then the drum bursts") or on the ring, a body or
@@ -94,7 +105,7 @@ function endsOfLine(cue: string, start: Pair): Pair[] {
     // body? }`), or at the moment that ends it (ENDED_BY); the lord's vortex turns "for as long as the Pharaoh lives"
     // (l.1345).
     case 'bossBeat': return [
-      ...(LASTING.includes(cue) ? [pair('hazardEnded.owner', start.key)] : []),
+      ...(LASTING.includes(cue) ? [cue in LASTS_AS ? pair('hazardEnded.owner', first, kitCard(LASTS_AS[cue]!).name) : pair('hazardEnded.owner', start.key)] : []),
       ...(ENDED_BY[cue] ?? []).map((moment) => pair('bossBeat', first, moment)),
       ...(WHILE_THE_LORD_LIVES.includes(cue) ? [pair('lordKilled', ANY)] : []),
       pair('lastGone.body', first), RUN_ENDS,
