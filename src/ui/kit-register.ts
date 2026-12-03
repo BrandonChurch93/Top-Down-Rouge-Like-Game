@@ -4,6 +4,7 @@
 // A part the register does not name is drawn as the stand-in of compose.ts, as before. Nothing is asked of
 // the disk at run time: the register is read when the site is built, so with no register.json the built site
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
+import styles from '../data/ui/styles.json';
 import { glyphRuns } from './icon-strokes';
 import type { Rect } from './window-rule';
 
@@ -247,13 +248,31 @@ export type Laid =
 const STAND_IN: Laid = { kind: 'stand_in' };
 const NO_BLEED: Sides = { left: 0, top: 0, right: 0, bottom: 0 };
 
-/** The row that draws a part in a state: the state's own row where the register names one, else the part's. */
+/** The states the styles make on a part's own picture by a glow or a filter, or leave as it is (src/data/ui/styles.json `states`; src/ui/state-look.ts). */
+const STYLE_STATES: Record<string, unknown> = styles.states;
+const ofStyles = (state: string): boolean => Object.hasOwn(STYLE_STATES, state) && isObject(STYLE_STATES[state]);
+
+/**
+ * The row that draws a part in a state, or null: the stand-in face is drawn.
+ *  no state: the part's own row.
+ *  a state the part's row names a picture for: that picture's row; null where the register has no such row.
+ *  a state of the styles (`focused`, `disabled`, ...): the part's own row, which the painter draws in the
+ *    state's look (the lead's ruling of Dec 3, 2026, 9:21 AM MT, point 2).
+ *  any other state: null. The part's own picture is the picture of another state of it (a strip asked in
+ *    gold where the kit has painted iron only), and a word made for the state asked would stand on it (the
+ *    lead's ruling of Dec 3, 2026, 1:31 PM MT: "rowOf's stand-in face: YES"; 8:56 AM MT: "NO fallback in
+ *    rowOf [...] the plain plate is the honest sign that a piece is missing").
+ */
 export function rowOf(register: KitRegister, piece: Piece): { name: string; row: KitPart } | null {
   const row = register.parts[piece.part];
   if (row === undefined) return null;
-  const to = piece.state !== undefined ? row.states?.[piece.state] : undefined;
-  const other = to !== undefined ? register.parts[to] : undefined;
-  return to !== undefined && other !== undefined ? { name: to, row: other } : { name: piece.part, row };
+  if (piece.state === undefined) return { name: piece.part, row };
+  if (row.states !== undefined && Object.hasOwn(row.states, piece.state)) {
+    const to = row.states[piece.state]!;
+    const other = register.parts[to];
+    return other !== undefined ? { name: to, row: other } : null;
+  }
+  return ofStyles(piece.state) ? { name: piece.part, row } : null;
 }
 
 /** How the part of an element is drawn in its box: by its picture where the register has one, else as the stand-in. */
