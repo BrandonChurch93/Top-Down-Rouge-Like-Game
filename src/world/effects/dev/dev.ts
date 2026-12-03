@@ -98,9 +98,14 @@ const effectsDev = {
     unregister('spark', GUARD, ANY);
   },
   set(blood: boolean, brightnessPct: number): { blood: boolean; brightness: number } { setEffects(blood, brightnessPct); return effects(); },
-  startRun(rowName: string, seed: number): { w: number; h: number } {
+  /**
+   * `fieldAspect`: the width over the height of the window whose field the rules play in (where enemies enter
+   * and leave); absent: this window's own. One run shown in several windows is played in one field, as the
+   * capture's `npm run view` shows one replay in the four windows; the drawing is this window's.
+   */
+  startRun(rowName: string, seed: number, fieldAspect?: number): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(rowName)) throw new Error(`There is no cap row "${rowName}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
-    run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, rowName as CapRowName, buildModules());
+    run = createSim({ ...firstRideStart(), view: viewOf(fieldAspect ?? width / height) }, seed, rowName as CapRowName, buildModules());
     replayInputs = null;
     scene.reset();
     seen = [];

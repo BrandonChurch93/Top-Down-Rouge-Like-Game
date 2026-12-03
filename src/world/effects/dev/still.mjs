@@ -9,6 +9,10 @@
 //   --windows wide,ipad  only the windows named      --seed 20261202      --blood off      --brightness 50
 //   --replay replays/la1-1-none-seed-0.json   the run of that committed replay in place of the page's own rider;
 //                        the rules refuse a file of another data set by name, and so does this
+//   --field own|wide     the window whose field the rules play in. Default own: each window plays its own run, as
+//                        the game does there (the field of view is a rule: another window, another run), so a tick
+//                        is found for each window. A named window: one run in every window asked, drawn larger or
+//                        smaller than the game draws it there (the scene fills the canvas with the rules' view)
 //   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
 //   --out out/work/x     another folder under out/
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
@@ -16,7 +20,7 @@
 // machine's own Chromium through playwright-core, headless. FACTS.json: each file's sha256 and what it holds.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -34,6 +38,9 @@ const blood = a.blood !== 'off';
 const brightness = typeof a.brightness === 'string' ? Number(a.brightness) : 100;
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/effects';
 const PAGE = '/src/world/effects/dev/index.html';
+/** The window whose field the rules play in, for every window asked: one run in the four windows. `--field own`: each window's own. */
+const field = typeof a.field !== 'string' || a.field === 'own' ? null : cfg.windows[a.field];
+if (typeof a.field === 'string' && a.field !== 'own' && (!field || typeof field !== 'object')) { console.error(`effects still: there is no window "${a.field}" in config/showcase.json`); process.exit(1); }
 /** The ground of the strips: the page's own flat colour (the median of FX7-1's grass, as the bodies' strips have it). */
 const GROUND = typeof a.ground === 'string' ? parseInt(a.ground, 16) : 0x626e24;
 /** The moments of a strip, as shares of the effect's life: the page's own choice of what to show. */
@@ -74,7 +81,7 @@ async function open(name) {
   if (replay) {
     const refused = await page.evaluate(([f]) => { try { window.effectsDev.startReplay(f); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay]);
     if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
-  } else await page.evaluate(([s]) => window.effectsDev.startRun('computer', s), [seed]);
+  } else await page.evaluate(([s, f]) => window.effectsDev.startRun('computer', s, f), [seed, field ? field.width / field.height : null]);
   const loaded = await page.evaluate(([b]) => window.effectsDev.load(b), [`/${OUT}/assets/`]);
   if (!loaded.effects) { failed = true; console.error(`effects still: ${name}: the effects' painters do not stand (${JSON.stringify(loaded)})`); }
   return { context, page, outside, errors, width, height, loaded };
@@ -109,21 +116,32 @@ try {
   }
   if (typeof a.find === 'string') {
     const [from, to] = a.find.split(',').map(Number);
-    const w = await open('wide');
-    await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
-    await w.page.evaluate(() => window.effectsDev.deaths());
-    const per = [];
-    const STEP = 30;
-    for (let t = from + STEP; t <= to; t += STEP) {
-      const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, d: window.effectsDev.deaths() }; }, [t]);
-      const kills = got.d.filter((d) => d.type === 'kill' && d.inView).length;
-      per.push({ tick: t, kills, hits: got.d.filter((d) => d.type === 'hit' && d.inView).length, guarded: got.d.filter((d) => d.guarded).length, enemies: got.g.enemies, end: got.g.end });
-      if (got.g.end !== 'reached') break;
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.deaths());
+      const kills = [];
+      let last = { end: 'reached', tick: from, hz: 0 };
+      const STEP = 600;
+      for (let t = from + STEP; t <= to && last.end === 'reached'; t += STEP) {
+        const got = await w.page.evaluate(([x]) => { const g = window.effectsDev.rideToTick(x); return { g, d: window.effectsDev.deaths() }; }, [t]);
+        last = got.g;
+        // a place of the window as it was when the list was asked: near enough for a search (the still says what it shows)
+        for (const d of got.d) if (d.type === 'kill' && d.inView) kills.push(d.tick);
+      }
+      // the tick with the most deaths in the `--young` ticks before it (the search's own window, default 12)
+      const young = typeof a.young === 'string' ? Number(a.young) : 12, lifeTicks = young * 2;
+      const best = [];
+      for (let t = from; t <= last.tick; t++) {
+        const n = kills.filter((k) => k < t && k >= t - young).length;
+        if (n > 0) best.push({ tick: t, n });
+      }
+      best.sort((x, y) => y.n - x.n || x.tick - y.tick);
+      const said = [];
+      for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
+      console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
+      await w.context.close();
     }
-    per.sort((x, y) => y.kills - x.kills);
-    console.log(`effects still: the half seconds with the most deaths in the view, of ${from} to ${to}:`);
-    for (const p of per.slice(0, 12)) console.log(`  to tick ${p.tick}: deaths ${p.kills}, hits ${p.hits}, guarded ${p.guarded}, bodies ${p.enemies} (${p.end})`);
-    await w.context.close();
   }
   if (tick > 0) {
     for (const name of names) {
@@ -156,7 +174,14 @@ try {
       await w.context.close();
     }
   }
-  writeFileSync(at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`), JSON.stringify({ browser: version, drawing, seed, replay: typeof a.replay === 'string' ? a.replay : null, stills: facts }, null, 2) + '\n');
+  // one FACTS file a tick: a later run of the same tick (another window, blood off) adds to it; a file made again replaces its line
+  const factsFile = at(`${OUT}/FACTS${a.strips ? '-strips' : tick > 0 ? `-t${tick}` : ''}.json`);
+  let before = [];
+  if (existsSync(factsFile)) {
+    const old = JSON.parse(readFileSync(factsFile, 'utf8'));
+    if (old.seed === seed && (old.replay ?? null) === (typeof a.replay === 'string' ? a.replay : null)) before = old.stills.filter((o) => !facts.some((n) => (n.file ?? n.clip) === (o.file ?? o.clip)));
+  }
+  writeFileSync(factsFile, JSON.stringify({ browser: version, drawing, seed, field: typeof a.field === 'string' ? a.field : 'own', replay: typeof a.replay === 'string' ? a.replay : null, stills: [...before, ...facts] }, null, 2) + '\n');
   console.log(`effects still: ${version}, ${drawing}`);
 } finally {
   await browser.close();
