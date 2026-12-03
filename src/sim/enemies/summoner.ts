@@ -184,6 +184,9 @@ function bear(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): vo
 }
 
 export const summoner: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (ctx: Ctx, e: Enemy): string => summonerCard(ctx, e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

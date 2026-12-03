@@ -87,6 +87,9 @@ function lockSweep(state: State, ctx: Ctx, host: Host, flock: Enemy[], sweep: nu
 }
 
 export const crowSweep: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (): string => SWEEP,
+
   plays(e: Enemy): boolean {
     return e.owner === 'enemies' && e.role === ROLE;
   },

@@ -57,6 +57,8 @@ function need(card: EnemyCard, key: keyof typeof CARD_READS): number {
 export interface CardDef {
   /** The attack's name on its card (the heading before the comma). */
   name: string;
+  /** The card's whole heading, the key the data's tables of the cards are read by (Enemy.act.card). */
+  heading: string;
   /** A cone that stands (Hook, Shield Shove) or a lane the body travels (Cut-in). */
   kind: 'cone' | 'lane';
   class: DamageClass;
@@ -132,7 +134,7 @@ function namedCardDef(heading: EnemyAttackCard, regular: boolean): CardDef {
   const kind = kindOf(heading);
   const pair = n('cuts') > 1;
   return {
-    name: heading.split(',')[0]!.trim(), kind,
+    name: heading.split(',')[0]!.trim(), heading, kind,
     class: classOf(enemyAttack(heading).strikeClass) ?? 'Graze',
     rangeL: n('range_L'), minL: has('rangeFrom_L') ? n('rangeFrom_L') : 0,
     cooldownS: n('cooldown_s'), tellS: n('tell_s'), strikeS: n('strike_s'), recoveryS: n('recovery_s'),
@@ -168,7 +170,7 @@ function placedCardDef(card: EnemyCard, role: string, regular: boolean): CardDef
   // The Pack Flanker's lane cards keep the Cut-in's least range (ENEMIES-behaviours.md l.129, l.141).
   const minL = kind === 'lane' && role === 'Pack Flanker' ? planNumber('cut_in_min_range_L') : 0;
   return {
-    name, kind,
+    name, heading: card.heading, kind,
     class: word,
     rangeL: need(card, 'rangeL'), minL,
     cooldownS: timeOf(card.heading, 'cooldown_s'), tellS: timeOf(card.heading, 'tell_s'), strikeS: timeOf(card.heading, 'strike_s'), recoveryS: timeOf(card.heading, 'recovery_s'),

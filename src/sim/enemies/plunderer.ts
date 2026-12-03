@@ -95,6 +95,9 @@ export function fleeWay(view: State['view'], pos: Vec, rider: Vec, held: boolean
 }
 
 export const plunderer: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (): string => KICK,
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

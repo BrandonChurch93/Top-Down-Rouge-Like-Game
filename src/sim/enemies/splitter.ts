@@ -112,6 +112,9 @@ function boxOf(e: Enemy, heading: string): { kind: 'capsule'; x0: number; y0: nu
 }
 
 export const splitter: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

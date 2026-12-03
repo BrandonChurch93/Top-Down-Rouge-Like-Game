@@ -97,6 +97,9 @@ function arm(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): voi
 }
 
 export const sapper: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (_ctx: Ctx, e: Enemy): string => headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

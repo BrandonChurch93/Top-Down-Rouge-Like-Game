@@ -214,6 +214,9 @@ function poolsFollow(state: State, ctx: Ctx): void {
 }
 
 export const skirmisher: Hand = {
+  // The card under way, for the module's copy into Enemy.act (contract 3, E15).
+  card: (ctx: Ctx, e: Enemy): string => isToad(ctx, e) ? ACID : headingOf(e),
+
   plays(e: Enemy): boolean {
     return e.role === ROLE && tierOf(e) !== null;
   },

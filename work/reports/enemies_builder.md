@@ -1,5 +1,58 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 5:26 AM MT. ENEMIES ACT: a regular's body says what its card does (on ENEMIES 2 120d3fa2, main 4d7e88cd)
+
+The lead's order of 5:17 AM MT, on the manager's BUILD-24, point 1: a regular's strike with `No ground
+mark` came with nothing drawn before it, because nothing under src/sim/enemies wrote `Enemy.act`.
+
+**What it holds**
+
+- `Enemy.act` (contract 3, E15) is written for every attack card of a regular's body, the module's own
+  cards and my ten hands' (Banner, Charger, Splitter, Flier, Burrower, Sapper, Crow, Plunderer, Summoner,
+  Skirmisher and its Toad): `state` tell, strike or recover; `since` the tick the stage began; `until` the
+  tick it ends (it moves with a held body, as the stage's own end does); `card`; `dir` the locked bearing
+  (the facing for a card that locks none). It is there from the tell's first tick and absent when the body
+  moves. `setAct` in src/sim/enemies/index.ts, called once a tick for each body after every body has
+  thought, beside `setPose`.
+- `Hand.card?(ctx, e)` in frame.ts, optional: the heading of the card under way. A hand without it (the
+  second hand, the elites') is left alone: it writes its own bodies' act.
+- `Hazard.card` on the hazard of the attack under way (the body's `hz`), when it has none: the same word.
+- Nothing changes in when a mark is laid.
+
+**The test** (tests/sim/enemies/act.test.ts, 10 tests)
+
+- The cards of src/data/enemy-cards.json whose Tell opens `No ground mark`: MEASURED 7. Hook, Swarmer;
+  Cut-in, Pack Flanker; Shield Shove, Heavy Shieldbearer; Single Bolt, Skirmisher; Acid Glob and Puddle,
+  LA3 Venom Toad; Shell Snap, Splitter; Back Kick, Plunderer. For each, a regular of the rosters that plays
+  it, in the real module: act is absent, then says 'tell' on every tick of the card's own tell (since,
+  until and card checked on each tick), the strike is live on the tick the tell ends and on none before
+  it (equal for all seven), then strike, recover, and absent again.
+- A held body: `until` moves a tick for each tick held, `since` stands.
+- A ride of LA1.1, seed 20261202, to the first elite's time, real director and enemies: every Hook and
+  every Cut-in that goes live is on a body whose act said 'tell' of that card for the whole tell on the
+  ticks before; both names occur.
+- MEASURED the mutation: with the one call `setAct(...)` taken out, 9 of the 10 tests fail (the one that
+  stands only reads the data); put back, 10 pass.
+
+**MEASURED** on this rev's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/enemies
+tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`: 57 files passed, 696 tests passed,
+0 failed. The whole `npm test` and `npm run build` are NOT run on this rev, by the order.
+
+**PICK** (1 new; 70 lines in 16 files): `act.card` and `Hazard.card` are the card's heading, as the
+data's views are keyed (types.ts l.781 to l.785, H8, leaves the form of the code to the data, and the
+data names no shorter code). To undo: one line in `setAct`.
+
+**NOT DONE**
+
+- A named elite's cards: the second hand's (D2, told by the lead). A fight's body: J's.
+- A Burrower under ground and a Flier aloft are poses (`Enemy.pose`), not stages of a card: no act there
+  beyond the card's own tell, strike and recover.
+- `eliteWithdrawn.pos`: in the rev after this one; J names the fifth field in the same list (J's mail of
+  5:23 AM: until J's rev lies with it, tests/sim/boss/elites-t0.test.ts l.135 and l.183 are red on mine).
+- The rest of my CONTRACT 3 row: attackBeat, enemyBeat, hazardEnded, form 'child', facing, tellAt,
+  Hazard.mark, box, landRuleMet. D2's tether finding (a tethered Sun-Priestess carried past its tether by
+  my separation): my pick, an optional `Hand.settle?` after separation, not built.
+
 ## Dec 3, 2026, 5:15 AM MT. ENEMIES 2: the stand-ins are out, on DV16 (holds main 4d7e88cd)
 
 MEASURED on this rev's tree (094b59bd; this rev adds this report alone): `npm test` (the plan-values

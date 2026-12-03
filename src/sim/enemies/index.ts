@@ -131,6 +131,35 @@ function setPose(state: State, e: Enemy, def: BodyDef, hand: Hand | undefined): 
   else delete e.pose;
 }
 
+/**
+ * Contract 3, E15 (kit/REQUESTS.md, R7; ENEMIES-behaviours.md l.81, "The wind-up is the warning"): what the
+ * body's attack card does now, copied once a tick after every body has thought, from the tell's first tick:
+ * the stage, the tick it began, the tick it ends (the shifted one for a held body), the card and the locked
+ * bearing. Absent while the body moves. A card that lays no mark in its tell is drawn by this alone.
+ * The second hand writes its own bodies' (a hand with no `card`).
+ * PICK (src/sim/contract/types.ts l.781 to l.785, H8: "an enemy card's own code. The form of the code is the
+ * data's to name"; the data keys an enemy's card by its heading and names no shorter code): `card` is the
+ * card's heading, as views.enemyAttacks and views.behaviourAttacks are keyed, and the hazard of the attack
+ * under way carries the same word in Hazard.card. To undo: one line here.
+ */
+function setAct(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  if (hand && !hand.card) return;
+  const ai = aiOf(e);
+  if (ai.st === 'move') {
+    delete e.act;
+    return;
+  }
+  const card = hand?.card ? hand.card(ctx, e) : def.cards[ai.card]!.heading;
+  const was = e.act;
+  const since = was && was.state === ai.st && was.card === card ? was.since : state.clock.tick;
+  // A hand that locks no bearing (a Rally) leaves the keys at nought: the way the body faces then. The sum
+  // with nought makes a plain zero of either zero.
+  const locked = ai.dx !== 0 || ai.dy !== 0;
+  e.act = { state: ai.st, since, until: ai.until, card, dir: { x: (locked ? ai.dx : ai.fx) + 0, y: (locked ? ai.dy : ai.fy) + 0 } };
+  const h = hazardOf(state, ai);
+  if (h && h.card === undefined) h.card = card;
+}
+
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
   return ai.hz < 0 ? undefined : state.hazards.find((h) => h.id === ai.hz);
 }
@@ -949,7 +978,9 @@ export const enemies: EnemiesModule = {
       const solids = solidsFor(state, def);
       if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
       plainZeros(e);
-      setPose(state, e, def, handOf(e));
+      const hand = handOf(e);
+      setPose(state, e, def, hand);
+      setAct(state, ctx, e, def, hand);
     }
   },
 
