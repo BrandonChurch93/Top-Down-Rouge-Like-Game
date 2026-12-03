@@ -27,6 +27,8 @@ import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, snagsWhereSh
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
+import { onPost, outward, postOf } from './post';
+import type { Post } from './post';
 import { inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
@@ -1073,10 +1075,68 @@ function runLane(ctx: Ctx, e: Enemy, solids: readonly Solid[]): void {
   e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, e.vel.x * dt, e.vel.y * dt);
 }
 
+/**
+ * A guard between its attacks (LA8-dawnreach-terrace.md l.170): "called guards do not run at the rider.
+ * They take posts"; they "walk to their posts at their normal gait; a guard whose post lies within 2 L of
+ * the knight waits where it is until the post is clear". On its post it stands and faces outward (l.171).
+ * PICK (l.170 does not say when a walk has reached its post): the tick the post lies within one tick of
+ * the body's stride and the way to it is free, the body is set on the post's very point; a body the crowd,
+ * a push or its own card moved off it walks back the same way. To undo: `reach` below.
+ * PICK (l.170 names no facing for a guard that walks or waits): walking, it faces the way it walks;
+ * waiting, it faces as it did. To undo: the two lines that write `ai.fx`.
+ */
+function toPost(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly Solid[], post: Post): void {
+  const ai = aiOf(e);
+  const dt = 1 / ctx.data.stepHz;
+  e.vel = { x: 0, y: 0 };
+  if (onPost(e, post)) {
+    ai.fx = post.face.x;
+    ai.fy = post.face.y;
+    return;
+  }
+  const d = dist(e.pos, post);
+  const reach = speedOf(state, ctx, e, def) * dt;
+  const was = e.pos;
+  if (d <= reach) {
+    // The last step: onto the point itself where nothing stands in the way (the post is clear of solids by
+    // the addendum's rule 2); the knight near the post does not stop a step this short.
+    if (clipShare(state, e, { x: post.x - was.x, y: post.y - was.y }, solids) < 1) return;
+    e.pos = { x: post.x, y: post.y };
+    ai.fx = post.face.x;
+    ai.fy = post.face.y;
+  } else {
+    // "waits where it is until the post is clear".
+    if (!post.clear) return;
+    const way = wayRound(solids, e, ai, post, (post.x - was.x) / d, (post.y - was.y) / d, d);
+    e.pos = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
+    ai.fx = way.x;
+    ai.fy = way.y;
+  }
+  e.vel = { x: (e.pos.x - was.x) / dt, y: (e.pos.y - was.y) / dt };
+}
+
+/**
+ * True when a guard may begin a card where it stands (LA8-dawnreach-terrace.md l.170, "A guard starts no
+ * tell while walking to a post"; l.171, "guards on their posts ... use their own attacks only outward"); a
+ * body with no post always may.
+ * PICK (l.170 speaks of a guard that walks, not of one that waits off its post): a guard that is not on its
+ * post begins no tell, walking or waiting; "a tell already running when the square re-forms finishes where
+ * it was locked" (l.170) is the card under way, which this does not touch. To undo: `onPost` here.
+ */
+function postLets(e: Enemy, dx: number, dy: number): boolean {
+  const post = postOf(e);
+  return !post || (onPost(e, post) && outward(post, dx, dy));
+}
+
 /** Pursuit at the body's gait: the motion of a body between its attacks. */
 function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly Solid[]): void {
   const ai = aiOf(e);
   const dt = 1 / ctx.data.stepHz;
+  const post = postOf(e);
+  if (post) {
+    toPost(state, ctx, e, def, solids, post);
+    return;
+  }
   const to = goal(state, e, def);
   const d = dist(e.pos, to);
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
@@ -1261,6 +1321,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       }
       const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
+      // A guard of a square: from its post, and outward alone (./post.ts).
+      if (!postLets(e, dir.x, dir.y)) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
@@ -1334,6 +1396,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
   const host: Host = {
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
+      // A guard of a square (./post.ts): a hand's card begins on its post alone, while the knight is on the
+      // outward side of it (the hand locks its own bearing after: the knight's side stands for it).
+      if (!postLets(e, state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y)) return false;
       // The second hand before it asks `place`: its card begins only while a place of the land is free, and
       // its body holds one by its stage (holdsPlace). Every other hand asks `place` itself.
       if (!byStage(e)) return true;
@@ -1552,6 +1617,11 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
     ai.wait = len > most ? 1 : 0;
     // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
     if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
+    // PICK (LA8-dawnreach-terrace.md l.170 to l.173 name no crowd round a post): a guard that stands on its
+    // post is anchored there, as a body in a card is, so that the square holds its shape; the bodies round
+    // it give way. To undo: this line.
+    const post = postOf(e);
+    if (post && onPost(e, post)) continue;
     const k = Math.min(len, most) / len;
     e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
   }
@@ -1709,7 +1779,10 @@ export const enemies: EnemiesModule = {
       // A part leaves with its holder alone (contract 3A3), never by the far removal.
       if (e.owner !== 'enemies' || e.gone || isPart(e)) continue;
       const ai = aiOf(e);
-      if (ai.st !== 'move' || pastEdge(state, e.pos, e.radius) <= margin) {
+      // PICK (ENEMIES-behaviours.md l.29 removes a body the riding knight left behind; the Hierarch's card
+      // names no guard that leaves): a guard that has a post is not left behind, however far past the edge
+      // its post lies, and its count does not run. To undo: `postOf(e) !== undefined` here.
+      if (ai.st !== 'move' || postOf(e) !== undefined || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }
