@@ -189,7 +189,10 @@ describe('BUILD-26 point 2c: a solid ends the travel and starts Recovery, with n
     expect(at).toBeCloseTo(reachOf(heading));
   });
 
-  it.each(LANES)('$heading: at a solid it stops on its line, its hit is spent, and its Recovery runs from the stop', ({ form, heading }) => {
+  // A prop of the field, and a Sand Ridge that stands (ENEMIES-behaviours.md l.564: "Grounded Rams and other
+  // ground rushes stop at first contact and use their normal clipped recovery, without a ricochet,
+  // shockwave or ridge chain"): a barrier of the field (contract 3, S1), read with the solids.
+  it.each(LANES.flatMap((lane) => [{ ...lane, as: 'solid' }, { ...lane, as: 'ridge that stands' }]))('$heading: at a $as it stops on its line, its hit is spent, and its Recovery runs from the stop', ({ form, heading, as }) => {
     const bed = makeBed();
     const e = hound(bed, form);
     const tell = ticksOf(bed, heading, 'tell_s');
@@ -201,7 +204,8 @@ describe('BUILD-26 point 2c: a solid ends the travel and starts Recovery, with n
     const lock = ride(bed, e, (l, first) => {
       if (first) {
         solid = propOn(l, heading);
-        bed.state.field.solids = [solid];
+        if (as === 'solid') bed.state.field.solids = [solid];
+        else bed.state.field.barriers = [{ ...solid, class: 'barrier', until: Number.MAX_SAFE_INTEGER, owner: 'enemies', stopsShots: true }];
         return;
       }
       const tick = bed.state.clock.tick;

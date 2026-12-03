@@ -10547,6 +10547,17 @@
     "source": "table",
     "tableLine": 441
   },
+  "rider_rear_hoof_back_L": {
+    "file": "kit/addenda/013-the-rear-hoof-point.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 3
+    }
+  },
   "rider_small_crowd_floor": {
     "columns": {
       "Differs by shape?": "No",

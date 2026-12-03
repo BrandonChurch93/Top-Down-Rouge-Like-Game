@@ -130,8 +130,8 @@ describe('the way out of a lord\'s card', () => {
     }
   });
 
-  // Two cards leave a gap of exactly boss_safe_gap_L "with no margin" (l.297, l.363): the one place a clear
-  // disk fits in it stands at exactly the distance it must keep.
+  // Two cards leave a gap of exactly boss_safe_gap_L "with no margin" (D7, l.363; D1's seam, l.298): the one
+  // place a clear disk fits in it stands at exactly the distance it must keep.
   it('a place that touches the distance it must keep from a mark counts, at every heading; one a hair nearer does not', () => {
     const HEADINGS = 96;
     const HAIR = 1e-6;

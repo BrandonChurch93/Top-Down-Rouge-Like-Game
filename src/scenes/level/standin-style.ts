@@ -75,7 +75,7 @@ export const COLOUR = {
   sparkGuard: 0x9fd0ff,
   burst: 0xffe9c2,
   numberEdge: 0x1a1208,
-  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, riderHit: 0xff4040, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
+  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
 } as const;
 
 export const ALPHA = {
@@ -100,7 +100,6 @@ export const ALPHA = {
 
 /** How long a mark of the scene's own stays, in seconds of the rules' clock. */
 export const LIFE_S = {
-  riderFlash: 0.2,
   trace: 0.1,
   spark: 0.15,
   burst: 0.3,
@@ -223,6 +222,13 @@ export const GROUND_TILE_L = 4;
  * them to hold a line at the floor of the screen (kinds.ts, lineFloorPt).
  */
 export const LINE_SHARE = { edge: 0.14, edgeThin: 0.05, arena: 0.015 } as const;
+
+/**
+ * The broken line of a solid's mark (kinds.ts, WARNING_SOLID): each straight side and each arc of the
+ * shape's edge is laid as this many pieces, each this share of its place long, so that no line closes
+ * into a loop. The stand-in's look.
+ */
+export const BRACKET = { pieces: 3, share: 0.5 } as const;
 
 /** How far over a body's middle its health bar lies, for a body of the radius `r` (in L); a named elite's lies higher, over its banner. */
 export function healthBarLift(named: boolean, r: number): number {
