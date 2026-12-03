@@ -414,6 +414,20 @@ describe('the places of the things the knight must reach are free of the solids'
       }
     });
 
+    it(`freePlaceAlong about a ${cls} solid with a way of no length: the place comes back as it is, a new point, in the solid or free of it`, () => {
+      const f = fixture(SEEDS[0]);
+      const s = oneOf(f, cls).shape;
+      for (const [ox, oy] of WAYS) {
+        for (const from of [{ x: s.x + (ox * s.r) / (1 + 1), y: s.y + (oy * s.r) / (1 + 1) }, { x: s.x, y: s.y }, { x: s.x + ox * (s.r + LONG.length + CLEAR), y: s.y + oy * (s.r + LONG.length + CLEAR) }]) {
+          const kept = { ...from };
+          const to = freePlaceAlong(f.state, f.ctx, from, SMALL_R, 0, 0);
+          expect(to).toEqual(kept);
+          expect(to).not.toBe(from);
+          expect(from).toEqual(kept);
+        }
+      }
+    });
+
     it(`a gem, a coin and a pickup put on a ${cls} solid lie where he can ride to them; put on free ground they lie where they were put`, () => {
       const f = fixture(SEEDS[0]);
       const s = oneOf(f, cls).shape;
