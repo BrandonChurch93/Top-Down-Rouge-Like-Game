@@ -83,6 +83,22 @@ export interface WorldItem {
   readonly value: number;
   /** Bits of `WorldFlags`. */
   readonly flags: number;
+  /**
+   * The moment of a body (kind enemy), so that a painter can pick its key by the rules' ticks and keep no
+   * memory. Each is absent where the scene does not know it, and on every other kind.
+   * `speed`: how fast the rules move it, in L a second; 0 where it stands.
+   * `since`: the tick it first came on screen (Enemy.onScreenTick); absent while it has not.
+   * `hitAt`: the tick of its last hit that no guard halved; absent where it was never hit.
+   * `deadAt`: the tick it died. A body with a `deadAt` is a dead one: the scene lists it, where a painter
+   * answers for it, at the place it died for the longest death of the plan's clip table
+   * (game-plan/ENEMIES-behaviours.md, the table `Clip`, the row `Death`), with the look, form, facing, `since`
+   * and `hitAt` it had and `speed` 0. A painter draws nothing of it once its own death is spent. The scene
+   * lays no mark of its own over a dead body.
+   */
+  readonly speed?: number | undefined;
+  readonly since?: number | undefined;
+  readonly hitAt?: number | undefined;
+  readonly deadAt?: number | undefined;
 }
 
 /**
@@ -105,11 +121,15 @@ export interface WorldSink {
   /**
    * A picture: one frame of a sheet, by its name in the register of src/world/ (`frame(name)`).
    * `x`, `y`: where the frame's anchor lies, in L. `sx`, `sy`: the width and the height the whole frame is
-   * drawn at, in L, whatever its pixels (a negative `sx` mirrors it left to right). `rot` in radians.
-   * `tint` 0xRRGGBB, 0xffffff for none. `ax`, `ay`: the anchor as shares of the frame from its top left;
-   * absent, the middle (0.5, 0.5). A frame the register does not hold is not drawn.
+   * drawn at, in L, whatever its pixels; the whole frame is the texture as the register gives it, trimmed or
+   * not. A negative `sx` mirrors it left to right, a negative `sy` top to bottom, both about the anchor.
+   * `rot` in radians, about the anchor. `tint` 0xRRGGBB, 0xffffff for none. `ax`, `ay`: the anchor as
+   * shares of the frame from its top left, not held inside 0 to 1 (a trimmed frame's foot may lie outside
+   * it); absent, the texture's own (`Texture.defaultAnchor`), and the middle where it has none.
+   * `add`: true lays it added to what lies under it (a white flash, where a tint can only darken); absent
+   * or false, laid over. A frame the register does not hold is not drawn.
    */
-  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number): void;
+  picture(frame: string, x: number, y: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean): void;
   /**
    * The moment of this picture in ticks of the rules: the state's tick plus the share between two ticks.
    * What a painter moves (a stride, a breath), it moves by this. Absent: 0 (a list drawn for no run).
@@ -119,6 +139,11 @@ export interface WorldSink {
   readonly pointL?: number;
   /** The two heights of a number in the field, in points of the screen. Absent: the scene's own. */
   readonly numbersPt?: { readonly big: number; readonly plain: number };
+  /**
+   * The word of the player's graphics quality (the setting `graphics_quality`), as the one who shows the
+   * scene handed it. Absent: nobody handed one, and a painter lays what it lays at the setting's own start.
+   */
+  readonly quality?: string;
 }
 
 /** Lays the parts of one thing. The same shape as a row of the scene's draw table. */

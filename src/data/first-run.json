@@ -263,6 +263,7 @@
   },
   "enemies": {
     "settings": [
+      "ClearancePad",
       "EscapeGap",
       "LandRule.LingeringBileCap",
       "arrival_grace_s",

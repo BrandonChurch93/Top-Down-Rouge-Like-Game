@@ -1,0 +1,121 @@
+// The judged list (tools/lib/judged-list.mjs; `npm run view -- --list`): a row a view of every unit that has
+// views, from units.<id>.views of config/showcase.json, with who a view waits on while it has no value, and
+// the count of the views set. No browser, no ride: a view's replay is a made-up one here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { COLUMNS, NOT_SET, SETTER, countLine, judgedRows, judgedText, rowCells, viewWord } from '../../tools/lib/judged-list.mjs';
+import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
+
+const ROOT = join(import.meta.dirname, '../..');
+type View = Record<string, unknown> | null;
+type Config = { windows: Record<string, { name?: string; width: number; height: number }>; units: Record<string, { views: Record<string, View>; viewsNote?: string }> };
+const real = (): Config => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8')) as Config;
+const windows = configWindows(real()) as Record<string, { width: number; height: number }>;
+const names = Object.keys(windows);
+const [firstWindow] = names as [string];
+
+/** A replay recorded in a window's own shape, of a seed and a level; no rules are run on it. */
+const replayIn = (window: string, seed: number, level: string) => ({ seed, start: { level, view: { w: windows[window]!.width, h: windows[window]!.height } }, inputs: [], steps: 0, checkpoints: [] });
+/** A config of one unit, cut from the real one so that the windows are the game's. */
+function oneUnit(views: Record<string, View>, viewsNote?: string): Config {
+  return { windows: real().windows, units: { trial: { views, ...(viewsNote === undefined ? {} : { viewsNote }) } } };
+}
+
+describe('the judged list of the config as it stands', () => {
+  const cfg = real();
+  const list = judgedRows(cfg, { windows, files: [] });
+
+  it('holds a row for every view of every unit that has one, in the config\'s order, and none for a unit with no view given', () => {
+    const withViews = Object.entries(cfg.units).filter(([, u]) => Object.values(u.views ?? {}).some((v) => v !== null));
+    expect(list.units).toEqual(withViews.map(([id]) => id));
+    expect(list.views).toBe(withViews.reduce((n, [, u]) => n + Object.keys(u.views).length, 0));
+    expect(list.rows.map((r) => `${r.unit}.${r.view}`)).toEqual(withViews.flatMap(([id, u]) => Object.keys(u.views).map((v) => `${id}.${v}`)));
+    const empty = Object.entries(cfg.units).filter(([, u]) => Object.values(u.views ?? {}).every((v) => v === null)).map(([id]) => id);
+    expect(list.waiting.map((w) => w.unit)).toEqual(empty);
+    for (const w of list.waiting) expect(w.note).toBe(cfg.units[w.unit]!.viewsNote);
+  });
+
+  it('says in plain words what every view shows, and names who a view without a value waits on', () => {
+    for (const row of list.rows) {
+      const view = cfg.units[row.unit]!.views[row.view]!;
+      expect(row.shows, `${row.unit}.${row.view}`).toBe(view.shows);
+      expect(row.shows.length).toBeGreaterThan(0);
+      const lacks = viewLacks({ name: row.view, kind: kindOf(row.view), view }, names);
+      if (lacks.length > 0) {
+        expect(row.set).toBe(false);
+        // The config names the owner of every view it has no value for yet.
+        expect(typeof view.waitsOn, `${row.unit}.${row.view} names who it waits on`).toBe('string');
+        expect(row.state).toBe(`${NOT_SET}${String(view.waitsOn)}`);
+      } else expect(view.waitsOn, `${row.unit}.${row.view} is set and waits on nobody`).toBeUndefined();
+    }
+  });
+
+  it('counts the views set in one line, and prints a table of as many lines as views', () => {
+    expect(list.set).toBe(list.rows.filter((r) => r.set).length);
+    expect(countLine(list)).toContain(`${list.set} of ${list.views} views set (${list.units.length} units, ${list.unitsWhole.length} whole`);
+    const text = judgedText(list, cfg);
+    const tableLines = text.split('\n').filter((l) => l.startsWith('| '));
+    expect(tableLines[0]).toBe(`| ${COLUMNS.join(' | ')} |`);
+    expect(tableLines.length).toBe(list.views + 1);
+    // Every line of the table has the same count of cells: a bar inside a cell would break it.
+    for (const l of tableLines) expect(l.split(' | ').length, l).toBe(COLUMNS.length);
+    expect(text).toContain(countLine(list));
+    for (const w of list.waiting) expect(text).toContain(`\`${w.unit}\`: ${w.views} views, ${w.note}`);
+  });
+});
+
+describe('a view of the judged list', () => {
+  const level = 'L-trial';
+  const still = { window: firstWindow, shows: 'the first window: a crowd', seed: 3, level, second: 12.5 };
+  const clip = { window: firstWindow, shows: 'a ride', seed: 3, level, second: 2, lengthSeconds: 4, replay: 'r.json' };
+  const found = { path: 'r.json', replay: replayIn(firstWindow, 3, level) };
+
+  it('is named as the kit names it', () => {
+    expect(viewWord('still1')).toBe('still 1');
+    expect(viewWord('clip')).toBe('clip');
+  });
+
+  it('is set when it lacks nothing and its replay is found; the row holds seed, level, second, window and the replay\'s path', () => {
+    const list = judgedRows(oneUnit({ still1: still, clip }), { windows, find: () => found });
+    expect(list.set).toBe(list.views);
+    expect(list.unitsWhole).toEqual(['trial']);
+    const [row, clipRow] = list.rows as [typeof list.rows[number], typeof list.rows[number]];
+    expect(row).toMatchObject({ unit: 'trial', view: 'still1', kind: 'still', seed: still.seed, level, second: still.second, window: firstWindow, replay: found.path, set: true });
+    const cells = rowCells(row);
+    expect(cells).toEqual(['`trial`', 'still 1', still.shows, String(still.seed), level, String(still.second), `${real().windows[firstWindow]!.name} (\`${firstWindow}\`)`, `\`${found.path}\``]);
+    expect(rowCells(clipRow)[COLUMNS.indexOf('Second')]).toBe(`${clip.second}, for ${clip.lengthSeconds} s`);
+  });
+
+  it('waits on the one who sets the views when the config names nobody, and on the config\'s word when it names one', () => {
+    const list = judgedRows(oneUnit({ still1: { ...still, seed: null }, still2: { ...still, second: null, waitsOn: 'the bosses' } }), { windows, files: [] });
+    expect(list.set).toBe(0);
+    expect(list.rows.map((r) => r.state)).toEqual([`${NOT_SET}${SETTER}`, `${NOT_SET}the bosses`]);
+    expect(rowCells(list.rows[1]!).at(-1)).toBe(`${NOT_SET}the bosses`);
+    // A row that is not set shows no seed, level or second, even where the config holds one of them.
+    expect(rowCells(list.rows[1]!).slice(COLUMNS.indexOf('Seed'), COLUMNS.indexOf('Window'))).toEqual(['', '', '']);
+  });
+
+  it('is not counted when its replay is missing or the rules have outgrown it, and the row says which', () => {
+    const missing = judgedRows(oneUnit({ still1: still }), { windows, files: [] });
+    expect(missing.set).toBe(0);
+    expect(missing.rows[0]!.state).toMatch(/^NO REPLAY: no replay of replays\//);
+    const outgrown = judgedRows(oneUnit({ still1: still }), { windows, find: () => found, refused: () => 'another data set' });
+    expect(outgrown.set).toBe(0);
+    expect(outgrown.rows[0]!.state).toBe('r.json: OUTGROWN, to be recorded again (another data set)');
+    expect(outgrown.unitsWhole).toEqual([]);
+  });
+
+  it('may be a screen opened as the walk opens it: set, with no seed, level, second or replay', () => {
+    const list = judgedRows(oneUnit({ still1: { window: firstWindow, shows: 'Main', screen: 'main_menu', moment: 'saved' } }), { windows, files: [] });
+    expect(list.set).toBe(1);
+    expect(list.rows[0]).toMatchObject({ screen: 'main_menu', moment: 'saved', seed: null, replay: null, set: true });
+    expect(rowCells(list.rows[0]!).at(-1)).toBe('no replay: the screen main_menu, moment saved, opened as the walk opens it');
+  });
+
+  it('prints the unit\'s note under the table, where a replay recorded again is said', () => {
+    const cfg = oneUnit({ still1: still }, 'recorded again after the data moved');
+    const text = judgedText(judgedRows(cfg, { windows, find: () => found }), cfg);
+    expect(text).toContain('- `trial`: recorded again after the data moved');
+  });
+});
