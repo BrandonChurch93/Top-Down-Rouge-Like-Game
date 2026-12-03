@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import type { Item } from '../../src/ui/compose';
+import { glyphStrokes } from '../../src/ui/icon-strokes';
 import { codeOf, COMMITTED, dashesOf, NO_KIT, rampBands, rampRows, readRegister, REGISTER_FILE, type Dashed, type KitRegister, type Ramp } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
 import type { Rect } from '../../src/ui/window-rule';
@@ -100,6 +101,16 @@ describe('the register\'s parts drawn by code (by_code)', () => {
             const bands = rampBands(row, box);
             expect(bands.length, name).toBeGreaterThan(0);
             near(bands.reduce((sum, band) => sum + band.rect.height, 0), box.height);
+          } else if (row.kind === 'glyph') {
+            // An icon by strokes (tests/ui/paint-glyph.test.ts): its runs stand inside the box, each a line of some width.
+            const strokes = glyphStrokes(row, box);
+            expect(strokes, name).not.toBeNull();
+            expect(strokes!.length, name).toBeGreaterThan(0);
+            for (const stroke of strokes!) {
+              expect(stroke.width, name).toBeGreaterThan(0);
+              expect(stroke.points.length, name).toBeGreaterThan(1);
+              for (const [x, y] of stroke.points) expect(x >= box.x && x <= box.x + box.width && y >= box.y && y <= box.y + box.height, name).toBe(true);
+            }
           } else {
             const dashes = dashesOf(row, pt, box)!;
             expect(dashes.lines.length, name).toBeGreaterThan(0);
