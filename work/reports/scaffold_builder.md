@@ -2,7 +2,7 @@
 
 ## J3, SIGNS B: land 7, the Gloaming Glade, branch `agent/signs-b`, Dec 3, 2026
 
-Written Dec 3, 2026, 3:22 AM MT. The branch holds main fa0ae7a1 (T22 LANDED) and `agent/boss-2` 7c8ded3.
+Written Dec 3, 2026, 3:30 AM MT. The branch holds main fa0ae7a1 (T22 LANDED) and `agent/boss-2` 4e5128c.
 The counts of the whole tree are in the mail `SIGNS B LA7 <rev>`. Card:
 `game-plan/boss-cards/LA7-gloaming-glade.md`.
 
@@ -15,8 +15,8 @@ The counts of the whole tree are in the mail `SIGNS B LA7 <rev>`. Card:
 ### MEASURED
 
 - `npx vitest run tests/sim/boss/{skylord,warlord,runner}-la7.test.ts`: 61 passed, 0 failed, 5 todo.
-- The mutation check of point 9, on the tree before the two merges (the three sources are not changed by
-  them): 26 changes of `skylord-la7.ts`, 26 caught; 22 of `warlord-la7.ts`, 22 caught; 27 of `runner-la7.ts`,
+- The mutation check of point 9, run again on the tree that holds fa0ae7a1 and J2's Runner on DV15 (it
+  bursts and lets its helpers loose now): 26 changes of `skylord-la7.ts`, 26 caught; 22 of `warlord-la7.ts`, 22 caught; 27 of `runner-la7.ts`,
   27 caught. The first run caught 21 of 25, 19 of 21 and 22 of 29. Of those 13 left alive, 5 sat on guards that could not
   change an answer (the guards are gone from the sources); 8 were holes of the tests, and each has its test
   now: the cloud's place off the floor's axes, the lost cloud fanned away and not a tick sooner, a Rise
@@ -137,7 +137,7 @@ plan's number with no edit. The value's own tests are `named(...)`: todo now, te
   slab's target size is the manager's to name (the lead's mail of 2:30 AM MT). No size is typed; the test
   hands in a body that stands in the slab.
 - "never triggers Cinder Fall when any called guard dies" (l.135): the enemies' and the frame's, CONTRACT 3.
-- (Set right Dec 3, 3:22 AM MT.) The land table's Overrides (l.100 to l.103, l.126 to l.129, l.152 to
+- (Set right Dec 3, 3:30 AM MT.) The land table's Overrides (l.100 to l.103, l.126 to l.129, l.152 to
   l.155) write one thing, the puddles' life (l.152), and it rides the seam `patchLifeS`: nothing is left.
 - The Marshal walks only by `warlord.keep_L`, which the data does not name: in the tests he stands.
 
