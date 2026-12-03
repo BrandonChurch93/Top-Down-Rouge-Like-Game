@@ -1,0 +1,23 @@
+// The roles of the kit that the frame of src/sim/boss/index.ts plays through the seam of role.ts: the
+// Skylord, the Warlord and the Runner (the bosses' second hand), each with its land's signatures. The frame
+// hands in its own hand (Frame: the way-out check, the damage of a class, a helper on its mark) and reads
+// here which role a row of the level's fights names. A role not listed here is not built yet: the frame
+// throws for its fight, as it did for every role before.
+//
+// No number of the game is typed here.
+import type { Frame, Role, RoleName } from './role';
+import { runner } from './runner';
+import { headOff } from './runner-la1';
+import { skylord } from './skylord';
+import { stoneOnStone } from './skylord-la1';
+import { warlord } from './warlord';
+import { strikeTheStandard } from './warlord-la1';
+
+/** The roles built, by the word the level's row gives them, on a frame's hand. */
+export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
+  return {
+    Skylord: skylord(frame, [stoneOnStone()]),
+    Warlord: warlord(frame, [strikeTheStandard()]),
+    Runner: runner(frame, [headOff()]),
+  };
+}

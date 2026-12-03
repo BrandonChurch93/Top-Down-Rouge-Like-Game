@@ -12,6 +12,9 @@ import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
+import { isPart } from './role';
+import type { Frame, Role, RoleName } from './role';
+import { rolesOn } from './roles';
 
 /** The attacks of the two loops, by a code name. */
 export type AttackName = 'hook' | 'warcry' | 'charge' | 'smash' | 'quake';
@@ -32,7 +35,9 @@ export type BossPhase =
   /** The Ogre's Wall Stun (breaker.wall_stun_s): open. */
   | 'wallStun'
   /** The Ogre's Wrong Foot (ogre.wrongfoot_open_s): open. */
-  | 'wrongFoot';
+  | 'wrongFoot'
+  /** A role of the kit plays its own loop (role.ts): its phases are in its own bag, under its key. */
+  | 'role';
 
 /** The boss module's own bag of state.boss (plain data). */
 export type BossOwn = {
@@ -358,7 +363,9 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
 
   const levelId = state.meta.start.level;
   const row = ctx.data.level(levelId).fights[fight.fight]!;
-  const size = own.kind === 'giant' ? kit.giant : kit.breaker;
+  const role = roleOf(row.row);
+  const land = ctx.data.level(levelId).land;
+  const size = role ? { ...role.bodySize(ctx.data, land), entryS: role.kitOf(ctx.data, land).entryS } : own.kind === 'giant' ? kit.giant : kit.breaker;
   const hp = bossHealth(ctx.data, levelId, fight.fight);
   // It stands just inside the wall, on the side its marker showed. Where the ring is centred on the rider that
   // is the ring's radius less its body from him, farther than boss_entry_min_L; where the ring slid toward the
@@ -400,6 +407,8 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   own.face = atan2(0, -own.side);
   own.phase = 'entry';
   own.until = state.clock.tick + ctx.ticks(size.entryS);
+  // A role lays its own bag on the tick its body stands in the ring (role.ts, `begin`).
+  if (role) role.begin(state, ctx, fight, body);
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -880,6 +889,99 @@ function laneMark(lane: Shape & { kind: 'capsule' }): (fromDamage: number) => Ke
 }
 
 /**
+ * A band round a point (a ring of the contract's shapes: the Skylord's shriek, a patch): the centre of a clear
+ * disk keeps outside its outer edge grown by the distance or, where the band's hole is wider than that,
+ * inside its inner edge drawn in by it.
+ */
+function bandMark(band: Shape & { kind: 'ring' }): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const out: Circle = { x: band.x, y: band.y, r: band.rOuter + fromDamage };
+    const hole = band.rInner - fromDamage;
+    const edges: Edge[] = [out];
+    const inner: Circle | null = hole > 0 ? { x: band.x, y: band.y, r: hole } : null;
+    if (inner) edges.push(inner);
+    return { edges, corners: [], counts: (p) => beyond(out, p) || (inner !== null && within(inner, p)) };
+  };
+}
+
+/**
+ * A piece of a band (a sector whose inner edge is not its point): as the fan, with the inner arc drawn in by
+ * the distance where the hole is wider than it, and a round corner at each of its four ends.
+ */
+function pieceMark(piece: Shape & { kind: 'sector' }): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const o = { x: piece.x, y: piece.y };
+    const e1 = unitOf(piece.dir - piece.halfAngle);
+    const e2 = unitOf(piece.dir + piece.halfAngle);
+    const d = unitOf(piece.dir);
+    const side = unitOf(piece.halfAngle);
+    const edges: Edge[] = [{ x: o.x, y: o.y, r: piece.rOuter + fromDamage }];
+    if (piece.rInner - fromDamage > 0) edges.push({ x: o.x, y: o.y, r: piece.rInner - fromDamage });
+    for (const e of [e1, e2]) {
+      for (const r of [piece.rInner, piece.rOuter]) edges.push({ x: o.x + e.x * r, y: o.y + e.y * r, r: fromDamage });
+    }
+    edges.push({ p: { x: o.x + e1.y * fromDamage, y: o.y - e1.x * fromDamage }, e: e1 }, { p: { x: o.x - e2.y * fromDamage, y: o.y + e2.x * fromDamage }, e: e2 });
+    return {
+      edges,
+      corners: [],
+      counts: (p) => {
+        // The place as the piece sees it: along its middle line, and off it to either side.
+        const vx = p.x - o.x;
+        const vy = p.y - o.y;
+        const along = vx * d.x + vy * d.y;
+        const off = Math.abs(vy * d.x - vx * d.y);
+        let away: number;
+        if (side.x * off - side.y * along <= 0) {
+          const far = hypot(along, off);
+          away = Math.max(0, far - piece.rOuter, piece.rInner - far);
+        } else {
+          const t = Math.min(piece.rOuter, Math.max(piece.rInner, along * side.x + off * side.y));
+          away = hypot(along - side.x * t, off - side.y * t);
+        }
+        return away >= fromDamage - EDGE;
+      },
+    };
+  };
+}
+
+/** The mark of one shape of the contract, as the way-out check reads it. */
+function shapeMark(shape: Shape): (fromDamage: number) => Kept {
+  switch (shape.kind) {
+    case 'circle':
+      return roundMark({ x: shape.x, y: shape.y, r: shape.r });
+    case 'capsule':
+      return laneMark(shape);
+    case 'ring':
+      return bandMark(shape);
+    case 'sector':
+      return shape.rInner > 0 ? pieceMark(shape) : fanMark(shape);
+  }
+}
+
+/**
+ * Several shapes that lock together and are checked as one mark (role.ts, Frame.wayOut: the two sides of the
+ * Muster Line's aisle, the knives of one flick; LR471 (3) point 2): a place counts when it counts for each.
+ * The nearest place that counts may stand where the edges of two of them meet, or where two edges of one
+ * meet at an angle (the two sides of a fan wider than a half turn): every crossing of two of the edges is a
+ * corner of the whole.
+ */
+function shapesMark(shapes: readonly Shape[]): (fromDamage: number) => Kept {
+  return (fromDamage) => {
+    const each = shapes.map((shape) => shapeMark(shape)(fromDamage));
+    const edges: Edge[] = [];
+    const corners: Vec[] = [];
+    for (const kept of each) {
+      edges.push(...kept.edges);
+      corners.push(...kept.corners);
+    }
+    if (shapes.length > 1 || shapes.some((shape) => shape.kind === 'sector')) {
+      for (let i = 0; i < edges.length; i++) for (let k = i + 1; k < edges.length; k++) corners.push(...edgesCross(edges[i]!, edges[k]!));
+    }
+    return { edges, corners, counts: (p) => each.every((kept) => kept.counts(p)) };
+  };
+}
+
+/**
  * Where the Quake's gap goes (card B3, l.280; LR29): its middle sits gap_offset round from the line between
  * the Ogre and the rider, on the left in odd loops (the first, the third) and the right in even ones. If that
  * gap is out of the rider's reach or off the floor it turns toward the rider, a step at a time, until it is in
@@ -1138,29 +1240,39 @@ function afterAttack(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, skip
 function callHelpers(state: State, ctx: Ctx, fight: BossFight): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
-  const level = ctx.data.level(state.meta.start.level);
-  const row = level.fights[fight.fight]!.row;
-  const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
+  const row = ctx.data.level(state.meta.start.level).fights[fight.fight]!.row;
   // The giant calls its own regular kind: the land's body of the behaviour it is the giant of.
-  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === row.giantOf?.[0]);
-  if (!body) return;
-  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
-  const helper = bodyIdOf(ctx.data, level.land, body.name);
+  const behaviour = row.giantOf?.[0];
+  if (behaviour === undefined) return;
   let live = 0;
   for (const e of state.enemies) if (e.form === 'helper' && !e.gone) live += 1;
   let room = kit.giant.helperCap - live;
+  for (const mark of own.marks) {
+    if (room <= 0) break;
+    if (helperOn(state, ctx, fight, behaviour, mark)) room -= 1;
+  }
+}
+
+/**
+ * A helper of the land's regular body of a behaviour, put where its entry mark lets it enter (entryOf). Null
+ * when the land has no body of that behaviour, or no place of the wall is far enough from the rider. The cap
+ * is the caller's: the giant's own (callHelpers), a role's (role.ts, Frame.helper).
+ */
+function helperOn(state: State, ctx: Ctx, fight: BossFight, behaviour: string, mark: Vec): Enemy | null {
+  const kit = kitFor(state, ctx);
+  const level = ctx.data.level(state.meta.start.level);
+  const land = ctx.data.tables.rosters.find((l) => l.number === level.land);
+  const body = land?.bodies.find((b) => b.fields['Behaviour']?.raw === behaviour);
+  if (!body) return null;
+  const pos = entryOf(fight, kit, mark, state.rider.pos);
+  if (!pos) return null;
   // PICK (ENEMIES-bosses.md l.105 "at their own strength tier for that level" names no setting): the growth of
   // the clock, the level and the land (BALANCE.md l.236 to l.240), as the director gives a regular arriving now.
   const n = ctx.data.number;
   const clock = 1 + n('hp_clock_growth') * (state.clock.wave / ctx.ticks(level.lengthS));
   const hpMult = clock * (1 + n('level_hp_step') * (level.level - 1)) * (1 + n('land_hp_step') * (level.land - 1));
-  for (const mark of own.marks) {
-    if (room <= 0) break;
-    const pos = entryOf(fight, kit, mark, state.rider.pos);
-    if (!pos) continue;
-    ctx.modules.enemies.spawn(state, ctx, { body: helper, form: 'helper', pos, hpMult, hp: null, slot: -1 });
-    room -= 1;
-  }
+  // A SpawnRequest names the body by its id in the data, not by the name the roster shows.
+  return ctx.modules.enemies.spawn(state, ctx, { body: bodyIdOf(ctx.data, level.land, body.name), form: 'helper', pos, hpMult, hp: null, slot: -1 });
 }
 
 /**
@@ -1446,6 +1558,23 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
   const own = bossOwn(fight);
   const tick = state.clock.tick;
+  // A role of the kit plays its own loop from the tick the entry ends (role.ts): its move keeps the body's
+  // step, its own freeze (held) and its own phases, in its own bag. Until then the body stands where it
+  // entered, as a giant's and the Breaker's.
+  const role = roleFor(state, ctx, fight);
+  if (role) {
+    if (own.phase === 'entry' && tick < own.until) {
+      boss.prev.x = boss.pos.x;
+      boss.prev.y = boss.pos.y;
+      boss.vel.x = 0;
+      boss.vel.y = 0;
+      return;
+    }
+    own.phase = 'role';
+    role.move(state, ctx, fight, boss);
+    if (gotAway(fight, role)) leave(state, ctx, fight, boss);
+    return;
+  }
   boss.prev.x = boss.pos.x;
   boss.prev.y = boss.pos.y;
 
@@ -1513,6 +1642,79 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
 // ---------------------------------------------------------------------------------------------------
 // The death
 
+/** The role of the Runner, as the level's row names it: a word of the data, no number. */
+const RUNNER: RoleName = 'Runner';
+
+/**
+ * What the boss made leaves the field with it: its parts fade with no kill and no reward (the role fades its
+ * own in `died`; one it left standing is faded here), every mark and strike of the boss is spent on this
+ * tick, and its helpers fade: no kill, no on-kill effect (ENEMIES-bosses.md l.111, l.543).
+ */
+function clearMade(state: State, ctx: Ctx, fight: BossFight, parts: readonly Enemy[]): void {
+  for (const part of parts) {
+    if (!part.gone) {
+      part.targetable = false;
+      ctx.modules.enemies.remove(state, ctx, part.id, 'faded');
+    }
+    departs(state, part, false, null);
+  }
+  for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
+  bossOwn(fight).hazard = -1;
+  for (const e of [...state.enemies]) {
+    if (e.form !== 'helper' || e.gone) continue;
+    ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
+    departs(state, e, false, null);
+  }
+}
+
+/**
+ * True when a role says its body got away: the word `escaped` of its bag, which the Runner sets on the tick
+ * it stands in its gate (runner.ts, "The Runner that got away"; the seam as its role words it).
+ */
+function gotAway(fight: BossFight, role: Role): boolean {
+  const bag = fight.own[role.key];
+  return typeof bag === 'object' && bag !== null && !Array.isArray(bag) && bag['escaped'] === true;
+}
+
+/**
+ * The boss got away (the Runner through its gate; ENEMIES-bosses.md l.543; BALANCE.md l.407; LR32): "it rides
+ * through the gate and is gone. Its helpers fade with no reward. The ring breaks into experience gems worth
+ * half a middle boss's payment (runner.escape_payout_levels) ... The escape itself pays no chest and no gold
+ * pile ... Coins it spilled ... still on the ground when it leaves stay there ... The waves and clock resume,
+ * and the level goes on." No kill is counted and none is told; the body leaves with no credit.
+ * PICK (l.543 "The ring breaks into experience gems worth half a middle boss's payment ... and nothing flies
+ * to the knight" names the worth and neither how many gems nor where they lie): one gem of the whole worth,
+ * laid on the ground at the ring's middle through field.place, for him to ride over; so many of the rider's
+ * level-ups as they stand on this tick. To undo: pay it at once through cards.gainXp, as a death pays.
+ * PICK (the same line names what becomes of the coins and not of the marks it laid): every mark of the boss
+ * is spent on the tick it leaves, as at a death.
+ * PICK (src/sim/contract/types.ts, RunStats "the tick each boss's fight began and the tick it died, in fight
+ * order"): a fight whose boss got away writes -1 where its death would stand, so the two lists stay in step.
+ * OWED (CONTRACT 3, the event `bossEscaped`, the mapper's answer of Dec 3, 2026, 12:47 AM MT): the contract of
+ * today has no event for it; the fight ends with the checkpoint `runnerExit` and state.boss gone.
+ */
+function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
+  const tick = state.clock.tick;
+  if (fight.open) setOpen(state, ctx, fight, false, tick);
+  fight.stage = 'dead';
+  state.stats.bossKillTicks.push(GOT_AWAY);
+  state.fightsDone.push(fight.fight);
+  clearMade(state, ctx, fight, partsOf(state, fight));
+  const ring = fight.ring;
+  const worth = ctx.data.number('runner.escape_payout_levels') * ctx.modules.cards.xpForNextLevel(state, ctx);
+  ctx.modules.field.place(state, ctx, { kind: 'gem', pos: ring ? { x: ring.x, y: ring.y } : { x: boss.pos.x, y: boss.pos.y }, xp: worth });
+  boss.targetable = false;
+  ctx.modules.enemies.remove(state, ctx, boss.id, 'faded');
+  departs(state, boss, false, null);
+  ctx.modules.director.resume(state, ctx);
+  state.clock.held = 'none';
+  state.boss = null;
+  ctx.checkpoint('runnerExit');
+}
+
+/** What stands in the list of the bosses' deaths for a fight whose boss got away: no tick (as the stats' other ticks that did not happen). */
+const GOT_AWAY: Tick = -1;
+
 function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit): void {
   const tick = state.clock.tick;
   const n = ctx.data.number;
@@ -1523,14 +1725,13 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   // The last kill wins before any enemy damage still pending (exact-rules F1, J7): the clock is marked first
   // and every mark and strike of the boss is spent on this tick.
   if (fight.last) state.clock.held = 'cleared';
-  for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
-  bossOwn(fight).hazard = -1;
-  // Its helpers fade with it: no kill, no on-kill effect (ENEMIES-bosses.md l.111).
-  for (const e of [...state.enemies]) {
-    if (e.form !== 'helper' || e.gone) continue;
-    ctx.modules.enemies.remove(state, ctx, e.id, 'faded');
-    departs(state, e, false, null);
-  }
+  // A role is told on the tick its body dies, before what the boss made is cleared (role.ts, `died`). A part
+  // of the boss goes with it, with no kill and no reward: the role fades its own, and one it left standing
+  // is faded here.
+  const role = roleFor(state, ctx, fight);
+  const parts = partsOf(state, fight);
+  role?.died?.(state, ctx, fight, boss);
+  clearMade(state, ctx, fight, parts);
 
   // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
   const levels = fight.last ? n('last_boss_payout_levels') : n('boss_payout_levels');
@@ -1565,7 +1766,11 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   // ChestsModule.drop "for the enemies and the boss", against EnemiesModule.kill "its drop, its chest"): this
   // module drops the chest itself through chests.drop, and enemies.kill counts the kill and tells it. Should
   // enemies.kill come to drop a chest for a body of the boss's, this one line goes.
-  ctx.modules.chests.drop(state, ctx, { x: boss.pos.x, y: boss.pos.y }, 'boss');
+  // A caught Runner's is its war chest (ENEMIES-bosses.md l.544; BALANCE.md l.406 "the middle boss's chest as
+  // usual, plus ... war_chest_gold"; the contract's ChestSource `war`): what it holds is the chests'. Its
+  // pile above is every boss's at its death (BALANCE.md l.399; l.407 keeps "no chest and no gold pile" for
+  // the one that got away).
+  ctx.modules.chests.drop(state, ctx, { x: boss.pos.x, y: boss.pos.y }, role?.role === RUNNER ? 'war' : 'boss');
   ctx.modules.enemies.kill(state, ctx, boss.id, hit.weapon);
   departs(state, boss, true, hit.weapon);
   ctx.modules.director.resume(state, ctx);
@@ -1573,6 +1778,40 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   state.boss = null;
   ctx.emit({ type: 'bossKilled', fight: fight.fight, card: fight.card, last: false });
   ctx.checkpoint('bossDeath');
+}
+
+// ---------------------------------------------------------------------------------------------------
+// The roles of the kit (role.ts)
+
+/**
+ * The frame's hand, as a role holds it (role.ts, Frame): the one way-out check of this file on the shapes of
+ * a role's mark, the damage of a class on this level, a helper on its entry mark. A role's check is the
+ * giant's and the Breaker's own: the same solids (the wall, the props of solidsOf, the boss's body), the same
+ * way out of the body for a knight who lies over it, and what it found stands in the bag (BossOwn.way).
+ */
+export const FRAME: Frame = {
+  wayOut: (state, ctx, fight, rider, tellS, marks) => wayOut(state, ctx, fight, kitFor(state, ctx), rider, tellS, shapesMark(marks)),
+  raw: (state, ctx, cls) => rawOf(state, ctx, cls),
+  helper: (state, ctx, fight, behaviour, mark) => helperOn(state, ctx, fight, behaviour, mark),
+};
+
+const ROLES: Partial<Record<RoleName, Role>> = rolesOn(FRAME);
+
+/** The role of the kit a row of the level's fights names, where it is built; null for a giant, the Breaker and a role not built yet. */
+function roleOf(row: { giantOf?: string[]; role?: string }): Role | null {
+  if (row.giantOf !== undefined || row.role === undefined) return null;
+  return (ROLES as Record<string, Role | undefined>)[row.role] ?? null;
+}
+
+/** The role of a fight under way; null for a giant's and the Breaker's. */
+function roleFor(state: State, ctx: Ctx, fight: BossFight): Role | null {
+  if (bossOwn(fight).kind !== 'role') return null;
+  return roleOf(ctx.data.level(state.meta.start.level).fights[fight.fight]!.row);
+}
+
+/** The parts of this fight's boss that stand on the field (role.ts, isPart). */
+function partsOf(state: State, fight: BossFight): Enemy[] {
+  return state.enemies.filter((e) => !e.gone && isPart(fight, e));
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -1590,13 +1829,16 @@ export const boss: BossModule = {
     const level = ctx.data.level(state.meta.start.level);
     const row = level.fights[index];
     if (!row) return;
-    const kind = kindOf(row.row);
-    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight of Phase 1: the boss module holds the Giant Swarmer and the Breaker`);
+    const role = roleOf(row.row);
+    const kind = role ? 'role' : kindOf(row.row);
+    if (kind === null) throw new Error(`The fight "${row.card}" of ${level.id} is no fight the boss module holds: it holds the Giant Swarmer, the Breaker, the Skylord, the Warlord and the Runner`);
     const kit = kitFor(state, ctx);
     const tick = state.clock.tick;
     // The waves stop and the clock parks at the first frame of the warning (ENEMIES-bosses.md l.57).
     state.clock.held = 'warning';
-    const spot = lockSpot(state, ctx, kit.ringR);
+    // The ring's radius is the role's own where a role plays the fight (role.ts, Role.ringR).
+    const ringR = role ? role.ringR(ctx.data) : kit.ringR;
+    const spot = lockSpot(state, ctx, ringR);
     const own: BossOwn = {
       kind,
       // The clearing of the ordinary bodies, the shots and the marks is done at the plan's moment, 1.0 s into
@@ -1642,7 +1884,7 @@ export const boss: BossModule = {
       warningUntil: tick + ctx.ticks(kit.warningS),
       // Through the warning the rules' ring is where it would lock on this tick (l.78; addendum 007, rule 6);
       // what is drawn faint is own.ringShown.
-      ring: { x: spot.x, y: spot.y, r: kit.ringR, locked: false },
+      ring: { x: spot.x, y: spot.y, r: ringR, locked: false },
       open: false,
       openUntil: 0,
       own,
@@ -1684,8 +1926,17 @@ export const boss: BossModule = {
   damage(state, ctx, enemy, hit): EnemyHitResult {
     const fight = state.boss;
     if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
+    if (fight && fight.stage === 'fight' && isPart(fight, enemy)) {
+      // A part of the boss (role.ts, "A boss's part"; the mapper's B15): the hit lowers its health and never
+      // removes it, with no opening bonus (the bonus is the open boss's, l.142); its role reads what it lost.
+      const dealt = Math.min(enemy.hp, hit.amount);
+      enemy.hp -= dealt;
+      emitHit(ctx, enemy, hit, dealt);
+      roleFor(state, ctx, fight)?.hit?.(state, ctx, fight, enemy, dealt);
+      return { dealt, killed: false };
+    }
     if (!fight || fight.stage !== 'fight' || enemy.id !== fight.enemyId) {
-      // A body of the boss's that is not the boss of a fight under way: Phase 1 has none. It takes the hit plain.
+      // A body of the boss's that is neither the boss of a fight under way nor a part of it: the game has none. It takes the hit plain.
       const dealt = Math.min(enemy.hp, hit.amount);
       enemy.hp -= dealt;
       emitHit(ctx, enemy, hit, dealt);
@@ -1696,10 +1947,14 @@ export const boss: BossModule = {
     const kit = kitFor(state, ctx);
     const own = bossOwn(fight);
     // An open boss takes the opening bonus (BALANCE.md l.1029; ENEMIES-bosses.md l.142).
-    const bonus = fight.open ? (own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus) : 0;
+    const role = roleFor(state, ctx, fight);
+    const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
+    const bonus = fight.open ? openBonus : 0;
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus));
     enemy.hp -= dealt;
     emitHit(ctx, enemy, hit, dealt);
+    // A role reads a hit that lowered its body's health and left it alive (role.ts, `hit`).
+    if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
     // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the
     // weapons, from the health they take off it (the contract's revision 1, line 13): no count is kept here.
     if (enemy.hp > 0) return { dealt, killed: false };
@@ -1727,6 +1982,13 @@ export const boss: BossModule = {
     if (!body || body.gone) return;
     const own = bossOwn(fight);
     if (own.phase === 'entry') return;
+    // A role keeps its own rest (role.ts, `rest`): its marks, its opening and its loop are its own.
+    const role = roleFor(state, ctx, fight);
+    if (role) {
+      own.rose = true;
+      role.rest(state, ctx, fight, body, seconds);
+      return;
+    }
     const tick = state.clock.tick;
     for (const h of state.hazards) if (h.owner === 'boss') h.phase = 'spent';
     own.hazard = -1;
