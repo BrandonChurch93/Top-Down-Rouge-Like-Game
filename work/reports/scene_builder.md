@@ -3,6 +3,180 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 5: no hazard with an effect under a danger look (the look `neutral`); the holy line with the ground looks (R69); BUILD-24's strikes on main's built page; the four owed (written Dec 3, 11:47 AM MT)
+
+Branch `agent/scene-29`. `src/data/MANIFEST.json` not moved by me. Code commit 1136d635; then the merge of
+origin/main d6a3d888 (six files under `kit/` alone: MEASURED, `git diff 1136d635 110dfdf3 --stat`), 110dfdf3;
+then this report. A PAIR with the marks' painter's MARKS 14 (the lead's ruling of 11:34 AM MT).
+
+### A correction of rev 4's report, first
+
+The line of the rev 4 section below that says the elites' marks with effect none moved from `hazard` to
+`warning` is FALSE: the elites write them with raw 0 where the class is null (`src/sim/elites/play.ts` l.388,
+READ), so they were warnings already. What rev 4's rule moved: the Sapper's Dead Fuse (`src/sim/enemies/sapper.ts`
+l.185 to l.187, raw > 0) and the Skirmisher's reserve (`skirmisher.ts` l.81 to l.83, radius 0, never live).
+Mailed to the lead at 11:22 AM MT.
+
+### What rev 5 holds
+
+1. `WARNING_NEUTRAL = 'neutral'` (kinds.ts), a look of the row `warning`. A hazard with an effect that is no
+   solid is listed under it, with its geometry in `shape` and that geometry's fields as a hazard's item has
+   them (as `solid`). An event's warning (no effect, raw 0) keeps its shape's look. `WARNING_LOOKS` is now
+   the four shapes, `entry`, `solid`, `neutral`. `WARNING_DANGER_LOOKS` names the looks of the row that a
+   painter paints in a danger family (the four shapes). `isPlainNeutral(h)`.
+2. The stand-in draws `neutral` as it draws `solid` (the shape's edge in pieces, pale, no fill): the two are
+   told apart by the marks' painter. Agreed with the marks' painter by mail (11:42 AM MT, its word: every
+   field stands; it paints the rim in separated pieces, graphite and off-white, no fill, steady).
+3. The test the lead ordered, `tests/scenes/level/neutral-hazard.test.ts`, "lists no hazard with an effect
+   under a danger look ...": every effect (none, slow, solid) x every class x tell and live x five shapes
+   (a box among them) x three raws. RED CONTROL in the same test: the judge says danger of the same shape
+   with no effect (hurting, and as an event's warning), and of an effect's item put back under its shape's
+   look as main had it. MEASURED beside it: with the model's new branch switched off (one line, put back
+   after) the file is 3 failed, 3 passed, the first red "none circle Graze tell raw undefined: warning
+   circle: expected true to be false".
+4. R69: `mutation_holy` is in `GROUND_SHAPE_LOOKS`: listed under the bodies and the knight.
+5. `dev/dev.ts`: the dev ride's count of warnings reads `isNeutralHazard`.
+
+### MEASURED (Dec 3, on 1136d635's code; the merge after it moved kit text alone)
+
+- `npx tsc --noEmit -p .` on 110dfdf3: exit 0 (11:45 AM MT).
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts tests/world/marks
+  tests/world/effects/rings.test.ts tests/world/sheets/door.test.ts` on 110dfdf3 (11:46 AM MT): 42 files,
+  398 passed, 4 failed, 0 skipped. The scene's own folders with no-clock and engine-math alone: 36 files, 247
+  passed, 0 failed (11:38 AM MT, before R69's one word; the 42-file run holds them all again).
+  THE FOUR REDS are the other parts' tests, the same four as rev 4b, each cured by a rev of its owner:
+  `tests/world/marks/marks.test.ts` "the row warning: the scene names its looks" (no case `solid` on main;
+  with MARKS 13 no case `neutral` until MARKS 14), "the row ring riderHit ... 0 cases", "a look nobody knows
+  never throws ..."; `tests/world/sheets/door.test.ts` "gives every flag a bit of its own" (reduceMotion,
+  WORLD 8).
+- `npm run build` on 1136d635: exit 0 (11:41 AM MT).
+- No whole `npm test` (the lead's word of 6:55 AM MT).
+- PICKS of the scene's folders: 73 (`node tools/picks.mjs`, then `rg -c`; the file put back). One new:
+  `src/scenes/level/kinds.ts`, WARNING_NEUTRAL: a slow hazard rides under `neutral` until its maker writes a
+  look for it.
+
+### What rev 5 does NOT change on a page: the pixels wait for MARKS 14 (MEASURED)
+
+The built page of 1136d635 with main's marks' painter, the same state as main's page (LA1.3, seed 20261202,
+rider all kept alive, wide, tick 3894, state hash 32d5ce00a447ef2e): the three Dead Fuses are still crimson
+danger circles. Pixels that differ from main 34a176cf's page: all inside the box 865,485 to 1010,528 (at the
+knight). Why (READ, `src/world/marks/paint.ts` l.133 to l.141): the marks' painter of main draws a look it
+has no case for as "a plain circle of the mark's size ... painted as the danger mark it may be". The same for
+the Captain's Shield-Wall Rally (LA1.1, tick 5480): rev 4b's page and rev 5's page differ in 0 pixels.
+Stills, each looked at:
+- `out/work/scene/p5/cmp/la13-tick3894-main-mine-diff-200.png` (dd415d9395ff): main left, rev 4b middle,
+  the difference right. Three overlapping crimson circles with dark rims, alike on both; in their boxes 0
+  of 84,681, 0 of 85,264, 0 of 84,972 pixels differ.
+- THE TWO STILLS OF THE RALLY, and a third:
+  `out/work/scene/p5/rev5/rally-la11-tick5480-main34a176cf-left-4b-f484d3a5-middle-rev5-1136d635-right-100pct.png`
+  (4d9295aab00e). SEEN in each: the Captain, gold outline, sword raised, in a crimson circle 3 L in radius
+  with a dark and pale double rim and a second double rim inside it (the front of the tell, nearly out), a
+  red wash over grass and paving. A danger mark in every sense; nothing neutral or bone-gold. The three
+  alike; main against the others differs in 499 pixels of the crop, at the knight's side.
+
+### BUILD-24's open point: the strikes on main 34a176cf's built page
+
+All on `dist/` built from main 34a176cf in a worktree (`/tmp/main-wt`), the wide window, the rider kept
+alive. Two ways, each said:
+(a) THE PAGE RIDE, every third picture drawn and checked as in the ride of 10:19: `node
+out/work/scene/p5/strikes.mjs wide 3 still none 5 28000` (LA1.1, seed 5, the no-upgrades rider, never
+steering). Started 11:18 AM MT; at this writing 18,000 of 28,403 steps, 5,880 pictures drawn, 0 faults, 0
+page errors. NOT DONE at this writing: its end, with the event Gargoyle Hound's Cut-in (tick 27571 in node);
+it follows as a report-only rev.
+(b) THE PROBE: the ride made in node by the real rules, played by the page from its replay, the page set to
+the tick (`out/work/scene/p5/shots.mjs`).
+
+| Body | Way | Level, seed, rider | Tell from, strike at | Still at 400 percent (sha256, first 12) |
+|---|---|---|---|---|
+| elite Boar Raider, Raking Pair | (a) | LA1.1, 5, none | 10964, 11010 | `p5/34a176cf/crops/p5-wide-tick11001-tell_..._Raking_Pair_elite_Swarmer-400pct.png` (a7849b31f6a5); strike `...tick11010-strike_...` (f84d7ecd9f4d) |
+| elite Boar Raider, Raking Pair | (b) | LA1.3, 20261202, all (the elites agent's ride: its ticks 5780 and 5826, id 302, the same here) | 5780, 5826 | 200 percent: `p5/elite/la13-elite-boar-tick5815-200pct.png` (2d131520073b), `...tick5826...` (901788ad0690) |
+| event Boar Raider, Hook | (a) | LA1.1, 5, none | 14880, 14922 | `...tick14914-tell_..._event_Hook_Swarmer-400pct.png` (a679845f7ddb); strike `...tick14922-strike_...` (191e116e1674) |
+| helper Boar Raider, Hook (one of 12 helpers of the Giant's War Cry) | (b) | LA1.1, 20261202, none, never steering | 18803, 18845 | `p5/helper/...tick18830-tell-helper-Hook-400pct.png` (737a2f04e795); strike (b2a1e1aea252); four ticks at 200 percent (4cf1d555daa6) |
+| event Gargoyle Hound, Cut-in | (a) | LA1.1, 5, none | strike 27571 in node | NOT DONE at this writing |
+
+(All under `out/work/scene/`, git-ignored.) WHAT I SEE, faults included:
+- Elite, LA1.1 tick 11001 (tell): the elite Boar Raider, large, gold outline, under the knight's horse (the
+  horse's legs lie over his head). Round him a danger cone with a dark and a pale rim, rounded, pointing up
+  at the knight; a hit spark on his leg. A regular Boar Raider below. The tell is seen: the mark, and the
+  body's raised arm at the top right, half under the horse. Tick 11010 (strike): the mark is gone (the
+  hazard is spent on its tick), the elite leans into the swing, the horse's legs are white (the knight's
+  hit flash), a round blue spark with a grey ring lies over the elite's head (the guard spark), blood spots,
+  a hound in white flash. FAULT seen: at the strike nothing on the floor says where it lands; the cone is
+  shown for the tell alone.
+- Elite, LA1.3 tick 5815 (tell): the elite Boar Raider with gold outline, cleaver raised, a pale-rimmed
+  crimson capsule mark at his feet toward the lower right, half under him; behind, two large crimson circles
+  (a Lit Fuse and its like); three brown discs with a white arrowhead are stand-ins of bodies with no sheet.
+  Tick 5826 (strike): the mark is a pink line alone, the elite swings, the knight stands over him.
+- Event Boar Raider, tick 14914 (tell): a Boar Raider under the flail's chain, at the horse's hind legs,
+  arm up; NO mark on the floor (a regular's card, LR467 (1)). Small and half hidden: the chain and the
+  knight lie over him. Tick 14922 (strike): a pink cone with a pale rim appears under him for the strike's
+  ticks, the knight is white (hit), a grey ring lies at the knight's feet (main's floor ring at his hit;
+  rev 4 takes it away). SEEN, a question for the enemies' side: a regular's strike paints a danger cone for
+  its six live ticks though it had none in its tell (the hazard carries no `mark`; `mark.kind` 'none' would
+  hide it, `src/scenes/level/footprint.ts` l.49 to l.57).
+- Helper, tick 18830 (tell): the helper Boar Raider stands at the horse's tail, a small pale cleaver raised
+  at the upper left; the horse's rump and the cape cover half of him; the Giant at the right edge; no mark.
+  Tick 18845 (strike): the knight a white shape, a grey ring at his feet, the helper bent forward at his
+  left. Nothing tells a helper from a regular in the picture (same sheet, no outline of its own).
+- Tick 18700, the same ride: the Giant's War Cry live, a wide crimson ring round the knight and the Giant.
+
+### The four owed of 11:02
+
+1. A Boar Raider in its tell beside a walker at 400 percent, the stand-in's edge alone: DONE on rev 4b's
+   page, and corrected. The circle of my still of tick 3062 is the Censer's, the effects' painter's paint
+   (below), no stand-in. A stand-in's edge shows only for a shape with no painter: in the ride (LA1.1, seed
+   20261202, rider all) those are `mutation_holy` (a box, 142 shape-ticks to tick 30000), `mutation_frost`
+   (a sector, first at tick 19655) and `mutation_storm` (a circle, first at tick 24283) (MEASURED in node, `out/work/scene/p5/find-standin.mjs`). Tick 4532:
+   `p5/owed1/la11-seed20261202-all-tick4532-main34a176cf-400pct.png` (a27f2c2f39a6) and
+   `...-scene-f484d3a5-400pct.png` (ff06f09b6867); 22,149 of 52,800 pixels of the crop differ. SEEN on
+   main: a flat mint wash over the bar, the Boar Raider in its tell (cleaver up) and the horse's legs pale
+   green under it. SEEN on rev 4b: no wash, a mint line round each of the two bars, the Boar Raider and the
+   horse's legs in full colour; a second Boar Raider and a Hound walk at the right, the same in both. FAULTS
+   of rev 4b's: the line is bright and about 2 px wide and crosses the horse's legs; where the two bars meet
+   at the knight the two lines lie side by side as one fat band.
+   With rev 5 (R69) the holy bars are ground looks: `p5/rev5/la11-seed20261202-all-tick4532-rev5-1136d635-400pct.png`
+   (9a0119956efe). SEEN: the mint wash lies on the grass, the Boar Raider in its tell and the horse's legs
+   stand over it in full colour; no line.
+2. The pixels of the marks with effect none on a built page: answered above (unchanged until MARKS 14).
+3. BUILD-30 3(b)'s test: NOT DONE. The contract's CONTRACT 3C a14f166a (HoledShape, HazardShape, wholeOf,
+   touchesHoled) is on `agent/integration`, not on main, and flips no field. STATED, the scene's readers of
+   `Hazard.shape` that will each be named and tested: `model.ts` l.1346 (the item's geometry: the painter of
+   the tell), `model.ts` l.1367 with `footprint.ts` keptLane (the lane's cut), `footprint.ts` l.42 (isShot),
+   `dev/ride.ts` l.57 (the dev ride's fleeing).
+4. Which test goes red if the two lists part: told at 11:10 (the marks' `marks.test.ts`, and now its
+   `looks.test.ts`, STATED by the marks' painter).
+
+### The grass inside the weapon's circle warmer than outside: whose paint (MEASURED)
+
+The effects' painter's Censer (`src/world/effects/weapons.ts` l.179, READ). At LA1.1, seed 20261202, rider
+all, tick 3062 the state holds one weapon's shape: `censer`, base, live, a circle of 1.8125 L at the knight;
+on the page that is centre 958,567 px, radius 145 px. Mean colour of main's page inside (0.6 to 0.95 of the
+radius) 182,147,61; on the rim (0.97 to 1.03) 209,171,67; outside (1.1 to 1.4) 156,131,57. Rev 4b's and rev
+5's pages: 182,147,61; 206,169,67; 156,131,57.
+
+### Addendum 013
+
+The scene reads `rider_body_radius_L` (kinds.ts, riderRadius): the entry mark's size and the lengths of the
+scene's tests. It reads no hoof point and places no trail: the trail is a shape of the rules.
+
+### NOT DONE
+
+- R70 (the ground looks as one layer at the cap): not in this rev. A question below.
+- The page ride's end and the event Gargoyle Hound's still; the helpers' own page ride (the probe alone).
+- BUILD-30 3(b)'s test (above). The narrow type of RING_LOOKS (waits for the effects' test).
+- The marks' painter's three asks of 11:42 on `coming` (the heads under the top bar; the interface's elite
+  plate over the cue at the bottom and side edges; `size2` = the top of his health mark): not in this rev.
+
+### QUESTIONS, each with my pick
+
+1. R70. I find no setting of 0.35 for it in `src/data` or the plan's settings (searched: `rg "0\.35"
+   game-plan/GAME-PLAN-settings.md`, two rows, neither it). One layer wants the view to draw the ground
+   looks into a group flattened once: my pick, each ground item laid at its own strength over the cap and
+   the group shown at the cap, so that one look alone is as it is today and two over each other never pass
+   the cap. I need the cap's name in the data.
+2. A regular's strike paints a danger cone for its live ticks (seen above). My pick: the enemies' side
+   says `mark.kind` 'none' on a card with no mark, and the scene already hides it.
+
 ## SCENE 29 rev 4b: main 34a176cf merged (it holds T31's 2b954df4); what goes red where the scene's lists and the painters' part (written Dec 3, 11:10 AM MT)
 
 Branch `agent/scene-29`, for t33. `src/data/MANIFEST.json` not moved by me. The merge commit is 7103cd7e;
@@ -121,6 +295,7 @@ WHAT IT HOLDS
      (c) `solid` is read as a word, since the contract of this branch's base has `none` and `slow` only.
    - A change of what is listed today: the elites' marks made with `effect: 'none'` and no class
      (src/sim/enemies/elites/play.ts l.356) were `hazard` items and are `warning` items now, look = shape.
+     [CORRECTED Dec 3, 11:22 AM MT: FALSE. They were warnings already (raw 0). See rev 5's section, top.]
      On the built page both rows are the marks' painter's and both go to its `paintDanger` (STATED from
      src/world/marks/paint.ts on main), so the pixels should not differ; NOT MEASURED on a built page.
    - HONEST LIMIT: on the built page the row `warning` is the marks' painter's, and it paints an event's
