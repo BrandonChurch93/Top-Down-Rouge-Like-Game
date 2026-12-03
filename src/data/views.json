@@ -1017,6 +1017,63 @@
       "recipe relic": 2
     }
   },
+  "courtyardPillars": {
+    "centre": {
+      "x_L": 0,
+      "y_L": 0
+    },
+    "ofSetting": "courtyard_pillar_count",
+    "order": [
+      "inner",
+      "outer"
+    ],
+    "rings": {
+      "inner": {
+        "count": 4,
+        "offset_L": 7.5,
+        "points": [
+          {
+            "x_L": -7.5,
+            "y_L": 7.5
+          },
+          {
+            "x_L": 7.5,
+            "y_L": 7.5
+          },
+          {
+            "x_L": 7.5,
+            "y_L": -7.5
+          },
+          {
+            "x_L": -7.5,
+            "y_L": -7.5
+          }
+        ]
+      },
+      "outer": {
+        "count": 4,
+        "offset_L": 12.5,
+        "points": [
+          {
+            "x_L": -12.5,
+            "y_L": 12.5
+          },
+          {
+            "x_L": 12.5,
+            "y_L": 12.5
+          },
+          {
+            "x_L": 12.5,
+            "y_L": -12.5
+          },
+          {
+            "x_L": -12.5,
+            "y_L": -12.5
+          }
+        ]
+      }
+    }
+  },
   "dropChances": {
     "items": [
       {

@@ -286,10 +286,10 @@
     "uiFiles": 6,
     "views": {
       "proseValues": 120,
-      "views": 27
+      "views": 28
     }
   },
-  "dataSetHash": "7196b21c4cdee2091fe1486f545ec9edcd79d53d4b07e3ed65d2fa26762d5361",
+  "dataSetHash": "56ff0749458b65576ea143ce3506e0de84f086f91ae44b54f81e231ec8ec5578",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "b9c90a821dbc70a4d4caa5fbacc8d72597c6f6d8353b60676456f6f93a5ef80f",
@@ -349,7 +349,7 @@
     "provenance/tables.json": "3ef15ff5a74738db813cf7f3a4ee2250429b2148155053c24783cdfe55c29b05",
     "provenance/text.json": "d39957f10b3dcd88ef49f06e210109532ecbc56965d908d8a4b7e197a374795e",
     "provenance/ui.json": "5eaf33cb37307df09810ce460936d237b04f3451279be8d9a3cfee48b83147ed",
-    "provenance/views.json": "9cfb886b6ca123d881162e06982afe50adcb96d0376eb5a076bb7a0d1c464ca5",
+    "provenance/views.json": "2f7bfc210c9564e2eb1d181160ccda2e77123062611c07ce43f3b5e7ac09f59f",
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
@@ -365,7 +365,7 @@
     "ui/screens_menus.json": "1ec89e8b3972facb66aa68aec73fb4aca6fb661b289ef119e73b706491a9d35a",
     "ui/screens_run.json": "41c4eee25d261fbb41d2f6183e71307869176ca30f9c1373269380c5e30aa334",
     "ui/styles.json": "f28076c3d7e9a49ec9cb784273313fcbe13253981f75eacea31897d2337696d1",
-    "views.json": "3a94d70000b5992105164d1d7b4e0964516f7eaceca5fcf7174a48dce3878ad0",
+    "views.json": "0b3af0df44efe55d23f267855ea0fe79c9b3132f337bc5c4bbc0b918db565edf",
     "weapons.json": "d5b19685b8a351d2f8d2fb8c1bca12e4c798415137c372464a01a0cf207ff7c7"
   },
   "indexTsSha256": "91c13c10b38521179a9da2bb2b9dee64ad9d2d48ce8816dbc81d670a431532bd",
@@ -383,7 +383,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "385b856b495a04c2712a516e91de313277a505ac8bc4f4e32c8c7c2f4ccfd884",
+  "provenanceHash": "0809710841026e64415965f2842109496e1f9beffe83af8ca31151b239734043",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -697,7 +697,7 @@
     "tables.ts": "99ae27ed6efa78dafeecbcb279bfb9eda8884b8f00d436cc6b05c8cad6b188ab",
     "text.ts": "05aa46ee807ce4f72409ad36687297dcdeafc3a6e3bfa61a25049f0e84d9a3ab",
     "types.ts": "7cf87026f0e6101703e08e792cf10de3d3e95682bf515e25b4eb3a44551b319f",
-    "views.ts": "c40cdc77b1421a5375ce0444ff518e6f329fd7278eb56a90f271f3fb924c8a47",
+    "views.ts": "1849d18e46692e5cad13bc98bb10fb2db7fa1eca9648d3b38b5ecd4f2ef90321",
     "weapons.ts": "25af2340f599810ff6f57c1db6767c77b75d7e4d450bce30005e6f60d6877915"
   }
 }

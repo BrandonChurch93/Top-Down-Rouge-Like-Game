@@ -17,6 +17,7 @@ import { readViews, readBossHelperCaps } from './views.mjs';
 import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readKitNumbers, KitNumberError } from './kitnumbers.mjs';
+import { readCourtyardPillars, CourtyardError } from './courtyard.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -178,6 +179,13 @@ export function buildData(root, opt = {}) {
     views.values.bossHelperCaps = helperCaps.value;
     views.provenance.bossHelperCaps = helperCaps.provenance;
     views.counts.views++;
+    // The two rings of the Walled Courtyard's pinned pillars: the plan's one line, a view of its own.
+    try {
+      const pillars = readCourtyardPillars(firstRun.byPath, settings, settingsProv);
+      views.values.courtyardPillars = pillars.value;
+      views.provenance.courtyardPillars = pillars.provenance;
+      views.counts.views++;
+    } catch (e) { if (e instanceof CourtyardError) throw new BuildError(e.message); throw e; }
     views.names = Object.keys(views.values).sort(cmp);
   }
 

@@ -184,6 +184,12 @@ export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
 export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
 export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
+/** A ring of the Walled Courtyard's pinned pillars, by the plan's word. */
+export type CourtyardPillarRing =${union([...views.courtyardPillars.order])};
+/** A point of the Walled Courtyard, in L from its centre, as the plan writes its pairs. */
+export interface CourtyardPoint { x_L: number; y_L: number }
+/** One ring of pillars: how many, how far each stands from the centre along x and along y, and its points in the plan's order. */
+export interface CourtyardRing { count: number; offset_L: number; points: CourtyardPoint[] }
 export type KitNumberCard =${union([...views.kitNumbers.order])};
 /** The keys of the kit cards' numbers: the field's label, a point, the name (_L in L, _deg in degrees; a name without a unit is a count). */
 export type KitNumberKey =${union([...views.kitNumbers.names])};
@@ -220,6 +226,7 @@ export interface Views {
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
+  courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -288,6 +295,14 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
 /** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
 export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** One ring of the Walled Courtyard's pinned pillars (the plan's words: inner, outer). Throws for a ring the plan's line does not name. */
+export function courtyardPillarRing(ring: string): CourtyardRing {
+  const r = (views.courtyardPillars.rings as Record<string, CourtyardRing | undefined>)[ring];
+  if (r === undefined) throw new Error('the plan names no ring of the Walled Courtyard pillars called ' + ring);
+  return r;
+}
+/** Every pinned pillar of the Walled Courtyard, ring by ring in the plan's order: as many as courtyard_pillar_count. */
+export function courtyardPillars(): CourtyardPoint[] { return views.courtyardPillars.order.flatMap((ring) => views.courtyardPillars.rings[ring].points); }
 /** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
 export function bossHelperCap(role: string): number {
   const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];

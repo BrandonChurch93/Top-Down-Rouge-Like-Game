@@ -28,7 +28,7 @@ const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROO
 const flat = (rows) => rows.flatMap((r) => r.times_s);
 // The views readViews makes: every view but the ones made over the enemy cards (lib/attacks.mjs), the boss cards,
 // the text file's rows and the type roles (lib/extras.mjs; their tests are in extras.test.mjs).
-const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, kitNumbers: _kitNumbers, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
+const { enemyAttacks: attacks, eliteAttacks: _eliteAttacks, behaviourAttacks: _behaviourAttacks, kitNumbers: _kitNumbers, courtyardPillars: _courtyardPillars, bossHelperCaps: helperCaps, relicCardLines: _cardLines, fieldNumberSizes: _numberSizes, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());

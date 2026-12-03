@@ -3219,6 +3219,16 @@
     "how": "the setting's text, cut at the commas outside brackets: the words, then the weight",
     "line": 999
   },
+  "courtyardPillars": {
+    "agreesWith": {
+      "file": "game-plan/BALANCE-feel.md",
+      "line": 539,
+      "setting": "courtyard_pillar_count"
+    },
+    "file": "game-plan/BALANCE-feel.md",
+    "how": "the one line of the plan that names `courtyard_pillar_count = <n>` and lists the two diagonal rings as \"<ring> <n> at <points> and <ring> <n> at <points>\": a ring's name is the plan's word, its points are the plan's pairs in the plan's order, its offset is the one distance every point of it stands from the centre along x and along y; the counts of the two rings are the setting's number",
+    "line": 305
+  },
   "dropChances": {
     "file": "game-plan/BALANCE-build.md",
     "how": "the sentence of the roll (pipeline/views.where.tsv); each item again in its row of the table of the pickups, where its share of the marked carriers stands",
