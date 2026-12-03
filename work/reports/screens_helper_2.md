@@ -6,6 +6,31 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### FINDING, the tabs' equal widths (Dec 3, 2026, 4:29 PM MT): the line the lead asked for (his mail stamped 4:28 PM MT)
+
+MEASURED now with a copy of the composer whose `compose.py` and `dk/` equal main f7c9f80a's (`cmp`, `diff -rq`),
+the two tabs KEYBOARD and CONTROLLER on the upright phone, labels 102.0 and 124.5 wide at 18 pt, the same at
+100%, 125% and 150%:
+
+- The widget, `research/round7/compose/dk/tabs2.py` l.106 (`tab_reach`), l.210 (`_lay_equal`), l.226
+  (`_lay_words`): an equal width holds where the widest label and `tab_reach` at each side fit. `tab_reach` is
+  17.67 there (the report above said "about 17.3": that is the rivets' reach its docstring names, before the
+  one screen pixel it adds). In 323 pt the equal width is 157.5 and 124.5 + 2 x 17.67 = 159.8, so it lays the
+  tabs by their words: 146.5 and 168.5.
+- The lint, `research/round7/compose/compose.py` l.2348 to l.2351 with `rules.json` l.549 (`tab_label_room_pt`
+  16): equal widths are asked where the widest label and 16 at each side fit the equal width and a half point:
+  124.5 + 32 = 156.5, not more than 158.0, so it asks 157.5 and 157.5 and says MISS, `tab widths in one row`.
+- So the two disagree wherever the equal width less the widest label lies from 31.5 to 35.3 (here 33.0).
+- Touched: the build's Remap keys on the upright phone alone, the four moments that hold the tabs
+  (`capture_pad`, `controller_caps`, `controller_caps_playstation`, `controller_caps_nintendo`, each
+  `_not_approved`), three sizes, 12 files. There the tabs' box is taken 2 pt in at each side (319: equal width
+  155.5, 156.5 is more than 156.0, so the lint asks none; the widget lays 144.5 and 166.5). No other file of
+  mine holds the sentence (`rg`, 12 of 54). The planning's files: STATED lint PASS, so none shows the MISS;
+  not scanned by me for a row inside the band.
+- Changed: neither file.
+
+---
+
 ### REMAP PHONES 1 (Dec 3, 2026, 4:23 PM MT): Remap keys on the two phones, the phone Controls group with REMAP KEYS, the forced Screen shake row under a controller
 
 Asked by G (his mail stamped 2:27 PM MT), taken by the lead (mails stamped 2:42 and 2:45 PM MT: BUILD-33A 6 (c),
