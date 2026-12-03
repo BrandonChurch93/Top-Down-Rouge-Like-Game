@@ -107,9 +107,8 @@ function reachSpots(knight: Vec, reach: number, step: number): Vec[] {
 }
 
 describe("the ring's slide off the solid props at its lock (ENEMIES-bosses.md l.78, l.165; LR71; the lead's pick of Dec 3, 2026, 12:13 AM MT)", () => {
-  // The lead's ruling of Dec 3, 2026, 12:56 AM MT: the switch is off for t21 and on again with t22 (the spot
-  // offered through the warning). The tests that ask for the slide in a fight run only with the switch on;
-  // with it off the one below runs in their place. The tests of ringSpot itself run either way.
+  // The switch is on since t22 (addendum 007, rule 2). The tests that ask for the slide in a fight run only
+  // with the switch on; with it off the one below runs in their place. The tests of ringSpot itself run either way.
   const slides = it.runIf(RING_SLIDES_OFF_PROPS);
   const stays = it.runIf(!RING_SLIDES_OFF_PROPS);
 
@@ -264,7 +263,9 @@ describe("the ring's slide off the solid props at its lock (ENEMIES-bosses.md l.
     until(f, () => f.state.boss!.stage === 'fight', 'the fight starts');
     const ring = f.state.boss!.ring!;
     expect(f.state.field.solids ?? []).toEqual([]);
-    expect(asked).toEqual([{ pos: knight, reach: 2 * r - keep }]);
+    // Asked on every tick of the warning (the would-be spot, addendum 007 rule 6), each time round the knight.
+    expect(asked.length).toBe(f.ctx.ticks(f.data.number('boss_warning_s')) + 1);
+    for (const a of asked) expect(a).toEqual({ pos: knight, reach: 2 * r - keep });
     expect({ x: ring.x, y: ring.y }).toEqual(ringSpot(solids, knight, r, clear, keep));
     expect(away(ring, knight)).toBeGreaterThan(0);
   });
