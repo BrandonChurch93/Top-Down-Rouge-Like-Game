@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { AnyShape, EnemyHit, Hazard, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
-import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, hazard, inside, own, radians, rideTo, tick, tickWithWall, until, untilPhase } from './helpers';
+import { NEAR, TEST_WEAPON, at, bossBody, bossFixture, enter, events, hazard, inside, own, radians, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SHOVE = 'Giant Shield Shove, inherited giant Heavy Shieldbearer move';
@@ -219,7 +219,11 @@ describe('the Giant Shield Shove', () => {
 });
 
 describe('the Bulwark Slam (card G4)', () => {
-  it('is tried with the rider within its range; beyond it the giant walks on and tries on every tick', () => {
+  // Addendum 010, rule 4 (kit/addenda/010-a-giant-against-its-body.md): the place of the added attack is no
+  // slot. The Slam starts on its first tick where its When holds; beyond its range the Shove, whose range is
+  // the nearer, cannot start either, and the land's rest stands in the place.
+  it('starts on the first tick of its place with the rider within its range; beyond it the land\'s rest stands in the place', () => {
+    expect(shove('When', 'within_L')).toBeLessThan(g4('When', 'within_L'));
     for (const [away, tells] of [[g4('When', 'within_L') - NEAR, true], [g4('When', 'within_L') + NEAR, false]] as const) {
       const f = heavy();
       const ring = f.state.boss!.ring!;
@@ -227,15 +231,17 @@ describe('the Bulwark Slam (card G4)', () => {
       place(f, { x: ring.x - away / 2, y: ring.y });
       rideTo(f, { x: ring.x + away / 2, y: ring.y });
       tick(f);
-      expect(own(f).attack, `at ${away} L`).toBe('bulwark');
-      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'approach');
+      expect(own(f).attack, `at ${away} L`).toBe(tells ? 'bulwark' : '');
+      expect(own(f).phase, `at ${away} L`).toBe(tells ? 'tell' : 'rest');
+      expect(own(f).step).toBe(2);
       if (tells) continue;
-      // The slot is open: it walks at him, and starts on the first tick he is near enough.
-      expect(bossBody(f).pos.x).toBeGreaterThan(ring.x - away / 2);
       expect(unspent(f)).toEqual([]);
-      rideTo(f, at(bossBody(f).pos, 0, bothRange()));
-      tick(f);
-      expect(own(f).phase).toBe('tell');
+      // He rides into its range in the rest: nothing is told, and the opening follows the rest.
+      until(f, () => {
+        rideTo(f, at(bossBody(f).pos, 0, bothRange()));
+        return own(f).phase !== 'rest';
+      }, 'the end of the rest');
+      expect(own(f).phase).toBe('opening');
     }
   });
 
@@ -422,10 +428,16 @@ describe('the Bulwark Slam (card G4)', () => {
     expect([own(f).phase, own(f).attack]).toEqual(['tell', 'shove']);
   });
 
-  it('a place that closes with nothing started is passed: it stays open for as long as the whole attack lasts, and the opening follows', () => {
+  // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4: "On the first tick of
+  // that place the added attack starts if its card's When holds. If it does not, the giant's inherited move is
+  // told in that place ... Where the inherited move cannot start on that tick either ... the land's rest stands
+  // in the place, and then the opening." The Shove's range is the nearer of the two (the test says so), so a
+  // rider beyond the Slam's is beyond both.
+  it('a rider beyond the Slam\'s range and the Shove\'s: the place is not passed, the land\'s rest stands in it and the opening follows', () => {
     const f = heavy();
     const T = (s: number) => f.ctx.ticks(s);
-    const slot = T(g4('Tell', 'filling_s')) + T(g4('Strike', 'duration_s')) + T(kitCardDurationS('G4', 'Recovery'));
+    expect(shove('When', 'within_L')).toBeLessThan(g4('When', 'within_L'));
+    const rest = T(f.data.numbers('boss_rest_by_land_s')[f.state.meta.level.land - 1]!);
     beforePlace(f, 2);
     const log: [string, string, number][] = [];
     let was = '';
@@ -438,7 +450,8 @@ describe('the Bulwark Slam (card G4)', () => {
       was = key;
       return o.loop === 1;
     }, 'the next loop');
-    expect(log.slice(1, 3)).toEqual([['approach', 'bulwark', slot], ['opening', 'bulwark', T(f.data.number('boss_opening_s'))]]);
+    // While the rest stands in the place the bag names no attack; the opening names the place's plain attack.
+    expect(log.slice(1, 3)).toEqual([['rest', '', rest], ['opening', 'shove', T(f.data.number('boss_opening_s'))]]);
     expect(unspent(f)).toEqual([]);
   });
 });
@@ -497,17 +510,30 @@ const hugs: Steer = (f) => {
 /** The place of the added attack in a giant's loop, counted from nothing (l.614: the third attack). */
 const SLAM_PLACE = 2;
 
+/**
+ * He stays against its body as `hugs`, and leaves each told mark by the way the way-out check counted for it
+ * (BossOwn.way, the latest check's place): at full speed to that place, and on it until the strike is over.
+ */
+const sidesteps: Steer = (f) => {
+  const o = own(f);
+  if ((o.phase !== 'tell' && o.phase !== 'strike') || !o.way) return hugs(f);
+  const r = f.state.rider.pos;
+  const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+  const to = o.way.place;
+  return Math.hypot(to.x - r.x, to.y - r.y) > stride ? unit(to.x - r.x, to.y - r.y) : { x: 0, y: 0 };
+};
+
 /** Ride the span; what the giant did in it. */
-function reading(steer: Steer): { loops: number; openings: number; shoves: number; slams: number; swapped: number; passed: number; rests: number } {
+function reading(steer: Steer): { loops: number; openings: number; shoves: number; slams: number; swapped: number; passed: number; rests: number; hits: number } {
   const f = heavy(true);
   const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
-  const got = { loops: 0, openings: 0, shoves: 0, slams: 0, swapped: 0, passed: 0, rests: 0 };
+  const got = { loops: 0, openings: 0, shoves: 0, slams: 0, swapped: 0, passed: 0, rests: 0, hits: 0 };
   let before = '';
   for (let i = 0, span = f.ctx.ticks(ADDENDUM_SPAN_S); i < span; i++) {
     const way = steer(f);
     const r = f.state.rider.pos;
     rideTo(f, { x: r.x + way.x * stride, y: r.y + way.y * stride });
-    tickWithWall(f);
+    tickWithHits(f);
     const o = own(f);
     const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
     if (now !== before) {
@@ -522,17 +548,22 @@ function reading(steer: Steer): { loops: number; openings: number; shoves: numbe
     before = now;
   }
   got.loops = own(f).loop;
+  got.hits = events(f, 'riderHit').length;
   return got;
 }
 
-describe('addendum 005, rule 6: the rider who stays out of the range of the Bulwark Slam for 300 s', () => {
-  it('he who only rides away meets the loop: an opening in every loop', () => {
+// Addendum 010, rule 8 (kit/addenda/010-a-giant-against-its-body.md), the third measure: "on the Giant Heavy as
+// it is built today, the hits landed in 300 s on the rider who stays against its front." The hits are the real
+// rider's (step 10, rider.takeHits), kept alive by the test. The rider who only rides away is read beside him.
+describe('addendum 010, rule 8: 300 s against the Giant Heavy', () => {
+  it('he who only rides away meets the loop: an opening in every loop, and no place of the Slam is passed', () => {
     const got = reading(kites);
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.slams + got.swapped + got.passed + got.rests).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G4 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    expect(got.passed).toBe(0);
+    expect(got.slams + got.swapped + got.rests).toBeGreaterThanOrEqual(got.loops);
+    console.log(`READING G4 kiter ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 
   it('he who stays against its body is within both ranges: an opening in every loop', () => {
@@ -542,7 +573,19 @@ describe('addendum 005, rule 6: the rider who stays out of the range of the Bulw
     expect(got.loops).toBeGreaterThan(0);
     expect(got.openings).toBeGreaterThanOrEqual(got.loops);
     expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
-    expect(got.slams + got.swapped + got.passed + got.rests).toBeGreaterThanOrEqual(got.loops);
-    if (process.env['PACE_READING']) console.log(`READING G4 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+    expect(got.passed).toBe(0);
+    expect(got.slams + got.swapped + got.rests).toBeGreaterThanOrEqual(got.loops);
+    console.log(`READING G4 hugger ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
+  });
+
+  it('he who stays against its body and leaves each told mark by the check\'s way: the marks are told at him all the same, and the opening comes in every loop', () => {
+    const got = reading(sidesteps);
+    expect(got.loops).toBeGreaterThan(0);
+    expect(got.openings).toBeGreaterThanOrEqual(got.loops);
+    expect(got.openings).toBeLessThanOrEqual(got.loops + 1);
+    expect(got.passed).toBe(0);
+    // No mark lands on him: the way the check counted is ridden in the tell's time.
+    expect(got.hits).toBe(0);
+    console.log(`READING G4 sidestepper ${ADDENDUM_SPAN_S} s: ${JSON.stringify(got)}`);
   });
 });

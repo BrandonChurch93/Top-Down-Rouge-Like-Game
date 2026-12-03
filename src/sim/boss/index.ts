@@ -1088,9 +1088,10 @@ function quakeGap(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, kit: Ki
  * place the rest and then the opening. A giant's inherited slot never comes here (hookHolds).
  * While the rest stands in an attack's place the bag names no attack (own.attack is ''): by that the rest's
  * end knows it (nextPhase).
- * PICK (the same ruling names a named boss and a giant's inherited slot, not a giant's added attack): a giant
- * whose added attack was swapped for its plain attack, which fails the check too, rests in the attack's place
- * and then opens, as a named boss does at its loop's last place.
+ * A giant whose added attack was swapped for its plain attack, which fails the check too, rests in the attack's
+ * place and then opens, as a named boss does at its loop's last place: the manager's addendum 010, rule 4
+ * ("the land's rest stands in the place, and then the opening"), which sends a giant the same way where the
+ * When of its added attack does not hold and its inherited move cannot start either (beginStep).
  */
 function restInstead(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
@@ -1153,7 +1154,8 @@ function hookHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: 
 
 /**
  * The When of the Bulwark Slam (card G4, ENEMIES-bosses.md l.658 "the rider is within 4 L").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function bulwarkHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) <= kitFor(state, ctx).giant.bulwark.withinL;
@@ -1312,7 +1314,13 @@ function cutAim(state: State, kit: Kit, own: BossOwn, boss: Enemy): number {
  * has a run (lungeFrom), and the way-out check holds for it (l.39, Keep a way out). A check that fails in an
  * inherited slot is a When that does not hold (the manager's ruling of Dec 2, 2026, 10:43 PM MT, Part 1
  * point 3), as for the Giant Hook.
- * PICK (the cards, When): the range is measured from centre to centre, as the Giant Hook's is.
+ * The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 1: "At giant size the
+ * inherited rush has no near end. The When of the Giant Cut-in and the When of the Giant Ram hold from the
+ * row's far end down to the touch and nearer. Nothing else of the two rows changes". So the rows' near ends
+ * (`fromL` of the kit, the plan's 1.05 and 1.65 L) are read by nothing here; rule 3 lays the two as named
+ * overrides of the data, which is the data's to do, and with them the value read would be no near end too.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  * PICK (l.227 "a passable straight path"; no line says how long): as the Cut-in's clear flank, a run of at
  * least one tick of the lunge; the lane is then as long as the wall and the solids leave it.
  */
@@ -1322,7 +1330,7 @@ function lungeHolds(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move:
   const c = move === 'cutin' ? kit.giant.cutin : kit.giant.ram;
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
-  if (away < c.fromL || away > c.toL) return false;
+  if (away > c.toL) return false;
   const l = lungeFrom(state, ctx, fight, boss, c, boss.pos, lungeAim(state, kit, own, boss, move));
   return l !== null && wayOut(state, ctx, fight, kit, rider, tellOf(kit, own, c), laneMark(lungeTold(c, l)));
 }
@@ -1343,7 +1351,8 @@ function isLunge(attack: AttackName | ''): attack is 'cutin' | 'pounce' | 'ram' 
 
 /**
  * The When of the Wall Breaker (card G3, ENEMIES-bosses.md l.647 "the rider is 3 L or more away").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function wallBreakerHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   return dist(state.rider.pos, boss.pos) >= kitFor(state, ctx).giant.wallbreaker.fromL;
@@ -1381,7 +1390,8 @@ function layEndRing(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, told:
 
 /**
  * The When of the Pounce Chain (card G2, ENEMIES-bosses.md l.637 "the rider is 2 to 6 L away").
- * PICK (the card, When): the range is measured from centre to centre.
+ * The range is measured from centre to centre (addendum 010, rule 6: "A When's range is measured from the
+ * giant's middle to the rider's middle").
  */
 function pounceHolds(state: State, ctx: Ctx, boss: Enemy): boolean {
   const p = kitFor(state, ctx).giant.pounce;
@@ -1405,18 +1415,13 @@ function tries(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, move: Atta
 }
 
 /**
- * How long a slot of a giant's loop stays open (addendum 005, rule 1): "for as long as its own move lasts:
- * the tell, the strike and the recovery ... at their plain values". For the Pounce Chain that is the first
- * lane's tell, every lunge, the crouch between two, and the recovery (card G2, Timeline: 2.1 s, and 1.0 s).
+ * How long an inherited slot of a giant's loop stays open (addendum 005, rule 1): "for as long as its own
+ * move lasts: the tell, the strike and the recovery ... at their plain values". The place of the added attack
+ * is no slot (addendum 010, rule 4; beginStep).
  */
 function slotTicks(ctx: Ctx, kit: Kit, move: AttackName): number {
   const card = attackOf(kit, move);
-  const strike = Math.max(1, ctx.ticks(card.strikeS ?? 0));
-  const p = kit.giant.pounce;
-  const strikes = move === 'pounce' ? p.lanes * strike + (p.lanes - 1) * ctx.ticks(p.crouchS)
-    : move === 'wallbreaker' ? strike + ctx.ticks(kit.giant.wallbreaker.ringS)
-    : strike;
-  return ctx.ticks(card.tellS) + strikes + ctx.ticks(card.recoveryS);
+  return ctx.ticks(card.tellS) + Math.max(1, ctx.ticks(card.strikeS ?? 0)) + ctx.ticks(card.recoveryS);
 }
 
 /**
@@ -1717,17 +1722,22 @@ function beginStep(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, step: 
     // (ENEMIES-behaviours.md l.103 "Try if rider is within 2.13 L in front ...; otherwise continue regular
     // giant approach"; l.152, the Giant Cut-in, the same words).
     if (tries(state, ctx, fight, boss, move)) return;
+    // The manager's addendum 010 (kit/addenda/010-a-giant-against-its-body.md), rule 4, which closes rule 6
+    // of addendum 005: "On the first tick of that place the added attack starts if its card's When holds. If
+    // it does not, the giant's inherited move is told in that place, with its own full tell, and the opening
+    // follows as written ... The place is not passed. Where the inherited move cannot start on that tick
+    // either, the place goes as main 7fcf9876 already sends a giant whose swapped plain attack fails the
+    // check: the land's rest stands in the place, and then the opening." The inherited move starts as it
+    // does in its own slot, where its whole When holds on this tick (its range, its run and the way-out check
+    // for the mark that would lock).
+    if (step === LAST_STEP) {
+      if (tries(state, ctx, fight, boss, plainOf(own))) return;
+      return restInstead(state, ctx, fight);
+    }
     // The manager's addendum 005 (kit/addenda/005-a-giants-loop.md), rules 1 to 3 and 5: an inherited slot is
     // a length of the loop and not a wait. It stays open for as long as its own move lasts, the tell, the
     // strike and the recovery of the inherited card at their plain values; while it is open the giant walks
     // at the rider and tries on every tick; a slot that closes with no move started is passed.
-    // PICK (addendum 005, rule 6 "Not ruled here: a giant's added attack whose When names a range. G2 has 2
-    // to 6 L, G3 has 3 L or more ... Build each as its card writes it"; cards G2 and G3, ENEMIES-bosses.md
-    // l.637 and l.647, write the When and not what the loop does where it fails; card G4, l.658, the same):
-    // the place of the Pounce Chain, of the Wall Breaker and of the Bulwark Slam is a slot as rules 1 to 3 make an inherited one. It is open for as long as
-    // the whole attack lasts at its plain values, the giant walks at the rider and tries on every tick, and a
-    // place that closes with no attack started is passed: the opening follows, so the loop comes round. To undo: make the place wait (drop the slot's end) or play the plain
-    // attack in it (one line here).
     own.phase = 'approach';
     own.attack = move;
     own.from = state.clock.tick;

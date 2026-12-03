@@ -171,9 +171,10 @@ function giantCutIn(): Kit['giant']['cutin'] {
 /**
  * How many lanes a Pounce Chain tells (ENEMIES-bosses.md l.638 "three Charge lanes"; l.641 "lane 1 shows ...
  * lane 2 shows ... lane 3 shows").
- * PICK (the card writes the count as a word, and the data's card G2 names no measure of it): the lanes are
- * counted where the card's Timeline says each one shows, and it throws where the Timeline names none or does
- * not count them from 1 on. A STAND-IN: asked of the pipeline as a name of the data on Dec 3, 2026; this read
+ * The card writes the count as a word, and the data's card G2 names no measure of it: the lanes are counted
+ * where the card's Timeline says each one shows (the manager's addendum 010, rule 6: "the card's word `three`
+ * ... counted from the Timeline's `lane 1`, `lane 2` and `lane 3` (line 641), until the data names it"), and
+ * it throws where the Timeline names none or does not count them from 1 on. A STAND-IN: asked of the pipeline as a name of the data on Dec 3, 2026; this read
  * goes when the name lands.
  */
 function pounceLanes(): number {
