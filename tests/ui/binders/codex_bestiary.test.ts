@@ -176,7 +176,16 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(by(PAGES.lord).length + by(PAGES.elite).length + by(PAGES.rule).length + by(PAGES.body).length).toBe(bodyIds().length);
   });
 
-  // A test a page kind: every body on every file is a long walk, and one test of the whole of it runs near the runner's limit.
+  /**
+   * PICK (G, Dec 3, 4:27 AM MT: "a patience by name on that one test"; as CHECK_MS of
+   * tests/ui/carry-screen.test.ts): the walk of each body over every file of its page. As one test it took,
+   * MEASURED alone, three runs, Dec 3, 4:29 AM MT, a sandbox of four cores: 4,000 ms, 4,130 ms, 4,061 ms; G in
+   * trial t25: 4,112 ms alone, 9,230 ms beside five other folders, where it failed by vitest's own clock of
+   * 5,000 ms with no assertion failing. Here it is a test a page kind and window besides, each with the same
+   * patience by name; vitest's own time-out is not touched.
+   */
+  const EVERY_BODY_MS = 30_000;
+
   it.each(kinds)('shows each body on every file of its moment %s in the window %s: its name, its land, its pictures, its words of the data', (moment, shape) => {
     for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
       const sample = entryIn(fileOf(SCREEN, moment).elements)!;
@@ -211,7 +220,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         if (tiles.length > 0) expect(entryIn(elements), at).toBe(id);
       }
     }
-  });
+  }, EVERY_BODY_MS);
 
   it('refuses a body on a file of another moment, and a body the account has not met', () => {
     const file = fileOf(SCREEN, PAGES.body);
