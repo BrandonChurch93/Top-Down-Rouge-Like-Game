@@ -1,0 +1,1048 @@
+{
+ "screen": "Outfitter, locked_look_lord_not_approved",
+ "screen_id": "outfitter",
+ "shape": "sideways_phone",
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "Back",
+   "box": [
+    59.0,
+    14.0,
+    48.0,
+    48.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.back",
+   "icon_h": 24.0
+  },
+  {
+   "name": "wallet",
+   "box": [
+    690.0,
+    21.0,
+    103.0,
+    34.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 18.0,
+   "gap": 4.0,
+   "pad": [
+    14.5,
+    14.5
+   ],
+   "style": "number_gold",
+   "size": 18,
+   "scales": true,
+   "text": "1,297",
+   "free": true
+  },
+  {
+   "name": "screen title plate",
+   "box": [
+    306.5,
+    12.0,
+    239.0,
+    56.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "screen title word",
+   "box": [
+    324.5,
+    21.0,
+    203.0,
+    32.0
+   ],
+   "style": "title",
+   "size": 32.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "menu.outfitter.title"
+  },
+  {
+   "name": "screen title rule",
+   "box": [
+    346.0,
+    48.0,
+    160.0,
+    8.0
+   ],
+   "children": [
+    {
+     "name": "screen title rule left",
+     "box": [
+      0.0,
+      3.5,
+      72.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+    },
+    {
+     "name": "screen title rule right",
+     "box": [
+      88.0,
+      3.5,
+      72.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+    },
+    {
+     "name": "screen title rule diamond",
+     "box": [
+      76.0,
+      0.0,
+      8.0,
+      8.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    59.0,
+    76.0,
+    734.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab ARMOUR",
+     "box": [
+      0.0,
+      0.0,
+      127.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_armour",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (b): one row of 5, each tab as wide as its word asks (the same room beside each label); every label 18 pt on one line; 22.1 pt or more beside every label; rows allowed: 1"
+    },
+    {
+     "name": "tab DYES",
+     "box": [
+      135.5,
+      0.0,
+      91.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_dyes"
+    },
+    {
+     "name": "tab BANNERS",
+     "box": [
+      235.0,
+      0.0,
+      131.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_banners"
+    },
+    {
+     "name": "tab CARD FRAMES",
+     "box": [
+      374.5,
+      0.0,
+      177.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_card_frames"
+    },
+    {
+     "name": "tab HORSE CLOTH",
+     "box": [
+      559.5,
+      0.0,
+      174.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.store.tab_horse_cloth"
+    }
+   ]
+  },
+  {
+   "name": "card preview",
+   "box": [
+    59.0,
+    136.0,
+    343.0,
+    233.0
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "plinth",
+   "box": [
+    147.5,
+    268.5,
+    165.5,
+    40.0
+   ],
+   "part": "plinth"
+  },
+  {
+   "name": "preview art armour_borderland_keep",
+   "box": [
+    141.5,
+    143.0,
+    177.5,
+    138.0
+   ],
+   "picture": "art/cache/armour_borderland_keep.webp",
+   "fit": "contain"
+  },
+  {
+   "name": "Turn left",
+   "box": [
+    67.0,
+    263.5,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "icon": "icon.turn_left",
+   "icon_h": 26.0,
+   "part": "button.iconbox"
+  },
+  {
+   "name": "Turn right",
+   "box": [
+    342.0,
+    263.5,
+    52.0,
+    52.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "children": [
+    {
+     "name": "Turn right arrow",
+     "box": [
+      15.0,
+      13.0,
+      22.0,
+      26.0
+     ],
+     "part": "icon.turn_left",
+     "flip": "h"
+    }
+   ]
+  },
+  {
+   "name": "card nameplate",
+   "box": [
+    67.0,
+    319.5,
+    327.0,
+    41.5
+   ],
+   "part": "card.frame.dark"
+  },
+  {
+   "name": "look name",
+   "box": [
+    75.0,
+    327.5,
+    311.0,
+    25.5
+   ],
+   "style": "item_name",
+   "size": 21,
+   "scales": true,
+   "lines": 2,
+   "name_id": "armour_borderland_keep"
+  },
+  {
+   "name": "foot bar",
+   "box": [
+    412.0,
+    299.0,
+    381.0,
+    70.0
+   ],
+   "part": "plate.row"
+  },
+  {
+   "name": "foot bar line 1",
+   "box": [
+    422.0,
+    314.5,
+    361.0,
+    19.5
+   ],
+   "style": "small",
+   "size": 16,
+   "scales": true,
+   "lines": 2,
+   "icon": "icon.padlock",
+   "icon_h": 15.0,
+   "gap": 4.0,
+   "text_key": "menu.store.lock_lord",
+   "vars": {
+    "lord": "Castellan Vane"
+   }
+  },
+  {
+   "name": "foot bar line 2",
+   "box": [
+    422.0,
+    334.0,
+    361.0,
+    19.5
+   ],
+   "style": "small_dim",
+   "size": 16,
+   "scales": true,
+   "text_key": "menu.map.lock_place",
+   "vars": {
+    "land": "Borderland Keep"
+   }
+  },
+  {
+   "name": "looks frame",
+   "box": [
+    412.0,
+    136.0,
+    381.0,
+    155.0
+   ],
+   "part": "box.block"
+  },
+  {
+   "name": "looks",
+   "clip": "y",
+   "box": [
+    420.0,
+    141.0,
+    365.0,
+    145.0
+   ],
+   "content_h": 284.0,
+   "children": [
+    {
+     "name": "tile look Knight's Plate",
+     "box": [
+      0.0,
+      7.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "look Knight's Plate picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/knight.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "worn tick badge",
+     "box": [
+      45.0,
+      7.0,
+      19.0,
+      19.0
+     ],
+     "part": "badge",
+     "state": "iron",
+     "icon": "icon.tick",
+     "icon_h": 11.0,
+     "note": "STAND-IN: `badge` (iron face) drawn square with `icon.tick` stands in for a tick badge; the kit has none. OWED by the kit: a square tick badge without rivets"
+    },
+    {
+     "name": "tile look Borderland Keep",
+     "box": [
+      72.0,
+      7.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.chosen",
+     "effect": "glow_gold_soft",
+     "note": "STAND-IN for `well.art.locked` on a tile both chosen and locked (the kit has no piece for the two together; the chosen tile is drawn): the thing is drawn in full colour and the padlock is laid by code at its foot (G2R-13 point 30; K)",
+     "children": [
+      {
+       "name": "look Borderland Keep picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_borderland_keep.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Borderland Keep padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Blackwood Weald",
+     "box": [
+      144.0,
+      7.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Blackwood Weald picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_blackwood_weald.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Blackwood Weald padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Blighted Mire",
+     "box": [
+      216.0,
+      7.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Blighted Mire picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_blighted_mire.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Blighted Mire padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Scorched Wastes",
+     "box": [
+      288.0,
+      7.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Scorched Wastes picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_scorched_wastes.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Scorched Wastes padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Frostpeak Pass",
+     "box": [
+      0.0,
+      76.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Frostpeak Pass picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_frostpeak_pass.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Frostpeak Pass padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Ashen Citadel",
+     "box": [
+      72.0,
+      76.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Ashen Citadel picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_ashen_citadel.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Ashen Citadel padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Fae Court",
+     "box": [
+      144.0,
+      76.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Fae Court picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_fae_court.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Fae Court padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Winged Lancer",
+     "box": [
+      216.0,
+      76.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Winged Lancer picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_winged_lancer.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Winged Lancer padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Tourney Champion",
+     "box": [
+      288.0,
+      76.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art",
+     "children": [
+      {
+       "name": "look Tourney Champion picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_tourney_champion.webp",
+       "fit": "contain"
+      }
+     ]
+    },
+    {
+     "name": "tile look Lion Knight",
+     "box": [
+      0.0,
+      146.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Lion Knight picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_lion_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Lion Knight padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Raven Knight",
+     "box": [
+      72.0,
+      146.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Raven Knight picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_raven_knight.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Raven Knight padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Old Legion",
+     "box": [
+      144.0,
+      146.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Old Legion picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_old_legion.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Old Legion padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Winged Helm",
+     "box": [
+      216.0,
+      146.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Winged Helm picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_winged_helm.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Winged Helm padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Crown of Swords",
+     "box": [
+      288.0,
+      146.0,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Crown of Swords picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_crown_of_swords.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Crown of Swords padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Crowned Marshal",
+     "box": [
+      0.0,
+      215.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Crowned Marshal picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_crowned_marshal.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Crowned Marshal padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Dragonslayer",
+     "box": [
+      72.0,
+      215.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Dragonslayer picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_dragonslayer.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Dragonslayer padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Sunward Paladin",
+     "box": [
+      144.0,
+      215.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Sunward Paladin picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_sunward_paladin.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Sunward Paladin padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "tile look Gravewarden",
+     "box": [
+      216.0,
+      215.5,
+      64.0,
+      61.5
+     ],
+     "role": "row",
+     "part": "well.art.locked",
+     "children": [
+      {
+       "name": "look Gravewarden picture",
+       "box": [
+        5.5,
+        5.5,
+        53.0,
+        50.5
+       ],
+       "picture": "art/cache/armour_gravewarden.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "look Gravewarden padlock",
+       "box": [
+        26.0,
+        44.0,
+        12.0,
+        12.0
+       ],
+       "icon": "icon.padlock",
+       "icon_h": 12.0
+      }
+     ]
+    },
+    {
+     "name": "ring room under the last row",
+     "box": [
+      0.0,
+      277.0,
+      353.0,
+      7.0
+     ]
+    }
+   ]
+  }
+ ]
+}

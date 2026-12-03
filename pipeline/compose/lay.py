@@ -14,6 +14,8 @@ written only with --render, by a copy of the composer outside the repo.
 The painted art: the planning's art/artlib.py (on main since 5e88c7a7) cuts each piece out of the repo's git
 objects at the revision its index names (a partial clone fetches each picture as it is asked for).
 --prove counts apart the files that are equal but for the root a path is named from (ROOTS below).
+A file laid names the kit's row for an icon, never the row's picture: where the planning's module names the file
+(references/kit/parts/...), the row the file is a piece of is written (kit_parts.json); a file no row owns is an ERROR.
 Exit code: 0 all laid (or all equal, the root of a path aside); 1 a file differs, a lint MISS or a library MISS;
 2 a layout not built.
 """
@@ -31,6 +33,33 @@ ROOTS = (KIT_AT, '/home/user/workspace/r6_drafts/', '/home/user/workspace/tdr/')
 def _rootless(b):
     for r in ROOTS: b = b.replace(r.encode('utf-8'), b'')
     return b
+
+
+KIT_PARTS = 'references/kit/parts/'       # where the kit's pictures stand in the repo, the root of a path aside
+
+
+def _kit_rows():
+    """{the name of a picture of the kit without its ending: the id of the row it is a piece of}, from the
+    repo's references/kit/kit_parts.json: a picture is named <row> or <row>.<piece>."""
+    parts = json.load(open(os.path.join(REPO, 'references', 'kit', 'kit_parts.json'), encoding='utf-8'))['parts']
+    rows = {p['id']: p['id'] for p in parts}
+    for p in parts:
+        for q in p.get('pieces', []): rows.setdefault(f'{p["id"]}.{q["piece"]}', p['id'])
+    return rows
+
+
+def _name_rows(node, rows, lost):
+    """A layout names the kit's row, never the row's picture: an `icon` that is a file of the kit's parts takes
+    the id of the row the file is a piece of. A file no row owns goes to `lost` and stays as it is."""
+    if isinstance(node, list):
+        for v in node: _name_rows(v, rows, lost)
+    elif isinstance(node, dict):
+        icon = node.get('icon')
+        if isinstance(icon, str) and KIT_PARTS in icon:
+            row = rows.get(os.path.splitext(os.path.basename(icon))[0])
+            if row is None: lost.append(icon)
+            else: node['icon'] = row
+        for v in node.values(): _name_rows(v, rows, lost)
 
 
 def _inside(path, root):
@@ -129,6 +158,7 @@ def main(argv=None):
     if a.moment: moments = [m for m in moments if m['id'] in a.moment]
     outdir = os.path.join(a.out, name); os.makedirs(outdir, exist_ok=True)
     code, files, same, rooted, differ, absent = 0, {sc: [] for sc in TAGS}, 0, [], [], 0
+    rows = _kit_rows()
     for sc, tag in TAGS.items():
         for m in moments:
             if 'text_scale' in m and m['text_scale'] != sc: continue
@@ -144,7 +174,11 @@ def main(argv=None):
                 for mi in lay.pop('_misses', []): print(f'MISS  {name} {m["id"]} {sn}{tag}: {mi}'); code = max(code, 1)
                 for o in chrome.OWED: print(f'OWED  {name} {m["id"]} {sn}{tag}: {o}'); code = max(code, 1)
                 del chrome.OWED[:]
-                fn = f'{m["id"]}_{sn}{tag}.json'; text = json.dumps(lay, indent=1, ensure_ascii=False)
+                fn = f'{m["id"]}_{sn}{tag}.json'
+                if not a.prove:        # the planning's own files stand as they are: --prove compares them byte for byte
+                    lost = []; _name_rows(lay, rows, lost)
+                    for f in lost: print(f'ERROR {name} {m["id"]} {sn}{tag}: the icon {f} is a picture of the kit that no row of kit_parts.json owns'); code = 2
+                text = json.dumps(lay, indent=1, ensure_ascii=False)
                 if a.prove:
                     r = subprocess.run(['git', '-C', REPO, 'show', f'{a.ref}:{PLANNING}/layouts/{name}/{fn}'.replace(os.sep, '/')], capture_output=True)
                     if r.returncode: absent += 1

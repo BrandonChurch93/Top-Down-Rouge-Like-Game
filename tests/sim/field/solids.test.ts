@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, pushOut, solidGap, solidsOf, solidsReach, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { BossFight, Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
+import type { BossFight, FieldModule, Fixture, Solid, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { PICKUP, field } from '../../../src/sim/field/index';
 import { BRIDGE, heldIn, wallsOf } from '../../../src/sim/field/maps';
 import { OPEN_FIELD, cellId, cellSide, freePlace, freePlaceAlong, longSize, mapShape, solidsNear, wayClear } from '../../../src/sim/field/solids';
@@ -411,6 +411,38 @@ describe('the places of the things the knight must reach are free of the solids'
         }
         const free = { x: s.x + ux * (s.r + LONG.length + CLEAR), y: s.y + uy * (s.r + LONG.length + CLEAR) };
         expect(freePlaceAlong(f.state, f.ctx, free, SMALL_R, ux, uy)).toEqual(free);
+      }
+    });
+
+    it(`the field module's freePlaceAlong is that function (contract 3B, FieldModule.freePlaceAlong): about a ${cls} solid the module's call gives the function's place, a new point`, () => {
+      expect(field.freePlaceAlong).toBe(freePlaceAlong);
+      const viaContract: FieldModule = field;
+      const f = fixture(SEEDS[0]);
+      const s = oneOf(f, cls).shape;
+      for (const [wx, wy] of WAYS) {
+        const len = Math.sqrt(wx * wx + wy * wy);
+        const from = { x: s.x + (wx * s.r) / (1 + 1), y: s.y + (wy * s.r) / (1 + 1) };
+        const kept = { ...from };
+        const to = viaContract.freePlaceAlong!(f.state, f.ctx, from, SMALL_R, wx / len, wy / len);
+        expect(to).toEqual(freePlaceAlong(f.state, f.ctx, from, SMALL_R, wx / len, wy / len));
+        expect(to).not.toBe(from);
+        expect(from).toEqual(kept);
+        expect(solidGap(s, to.x, to.y, SMALL_R)).toBeCloseTo(CLEAR, 9);
+        expect(viaContract.freePlaceAlong!(f.state, f.ctx, from, SMALL_R, 0, 0)).toEqual(from);
+      }
+    });
+
+    it(`freePlaceAlong about a ${cls} solid with a way of no length: the place comes back as it is, a new point, in the solid or free of it`, () => {
+      const f = fixture(SEEDS[0]);
+      const s = oneOf(f, cls).shape;
+      for (const [ox, oy] of WAYS) {
+        for (const from of [{ x: s.x + (ox * s.r) / (1 + 1), y: s.y + (oy * s.r) / (1 + 1) }, { x: s.x, y: s.y }, { x: s.x + ox * (s.r + LONG.length + CLEAR), y: s.y + oy * (s.r + LONG.length + CLEAR) }]) {
+          const kept = { ...from };
+          const to = freePlaceAlong(f.state, f.ctx, from, SMALL_R, 0, 0);
+          expect(to).toEqual(kept);
+          expect(to).not.toBe(from);
+          expect(from).toEqual(kept);
+        }
       }
     });
 
