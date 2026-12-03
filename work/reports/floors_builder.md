@@ -2,6 +2,33 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:27 AM MT, Dec 3: LOOT 2 (the floor's frame time, one layer against two; the loot's second pass); holds main 1f6cef3
+
+Ordered by the lead at 4:06 AM MT, points 2 and 3.
+
+### The frame time of the level with the base in one layer and in two (MEASURED here; a phone itself is UNKNOWN)
+
+`node tests/world/floors/dev/floor-time.mjs --n 60 --rounds 3` (new; a dev page of my folder, nothing of the game changes). The upright phone's window 1179x2556, seed 20261202, the scene's demo fixture through the seam at 30.00 s of its clock, the same tick for every reading, 29 bodies. One whole picture is the scene's draw, the renderer's render and the wait until the card has finished (gl.finish and one pixel read back). 180 pictures a way; the first round of each is not counted. Headless Chromium 159.0.8154.6 with the software renderer (SwiftShader), on the build machine of two cores, while trial t26 ran on the same machine (4:17 AM MT).
+
+| the ground | middle of the pictures | 95 of 100 under | parts drawn | pictures bound |
+|---|---|---|---|---|
+| the stand-in ground (no painted floor) | 103.7 ms | 121.9 ms | 305 | 0 |
+| the painted floor, the base in two layers (as it stands) | 295.1 ms | 355.8 ms | 153 | 110 |
+| the painted floor, the base in one layer | 211.6 ms | 253.0 ms | 147 | 104 |
+
+- The second layer of the base costs about 83.5 ms a picture here (295.1 less 211.6), 28 of 100 of the painted floor's picture. The whole painted floor costs about 108 ms over the stand-in with one layer and about 191 ms with two.
+- What this is and is not: a software renderer fills every pixel on the processor, so the numbers are a measure of pixels filled (the window is 3.0 million pixels and each layer of the base covers all of it), not of a phone's card. It says the second layer is the dearest single thing of the floor; it does not say what a phone does. A phone's frame time is UNKNOWN and stays under NOT DONE.
+- The readings are written to `out/work/floors/time/TIME.json` (not committed; `out/` is ignored).
+- It bears on pass 3: a base that repeats by itself in one layer saves that cost.
+
+### The loot's second pass (no take)
+
+- WITHDRAWN: my fault "the coin is a stack of four where SC1 shows single coins". MEASURED on SC1: it shows gold as piles of about four coins at five places and no single coin; `coin.png` is SC1's pile in count, size and finish.
+- MOOT: the red gem (the gems are PA3's by the manager's ruling).
+- MENDED by script: the gems' longest side now counts the plan's dark edge (`assets-src/props-la1/make.py`); the first tier was 0.39 L tall in its file, 1.6 times SC1's gem, and is now 0.30 L with its edge, its paint 0.24 L as SC1's by ruler; the second and the third follow (0.38, 0.46 L with the edge). The three gem files, `part.json` and `src/world/floors/things.json` are made anew by `make.py`; the original is untouched.
+- Proof: `assets-src/props-la1/proof/Dusk Knight - Loot LA1 gems beside PA3 and gold beside its reference and SC1 at game size - 4024x2608.jpg` (a new row: SC1 as it is beside the made files laid on it at SC1's pixels a L, 300%; the game-size rows made anew). It takes the place of the GEMS block's `... - 4024x1858.jpg` (the same sheet, one row less), which leaves the folder.
+- Fresh eye: the gems' edge is far heavier than SC1's own gems' thin outline (the plan's edge, BALANCE.md l.352; kept); faces cleaner than SC1's; the first tier small at the wide window.
+
 ## 4:14 AM MT, Dec 3: FLOOR LAND (the ground's painter answers for land 1 alone); holds main 1f6cef3
 
 F's fault (mail of 4:02 AM MT, SCENE 17 of agent/scene 5a7c428f, not on main) and the lead's order of 4:06 AM MT: from SCENE 17 on the ground's item carries the code of the land its level lies in as its look ('LA1' to 'LA8'; '' where no level stands behind it), and the scene drops a land's stand-in ground when a painter answers for that code. The floor was named for every ground (`ANY`), so LA1's painted ground would have lain under LA2 to LA8.
