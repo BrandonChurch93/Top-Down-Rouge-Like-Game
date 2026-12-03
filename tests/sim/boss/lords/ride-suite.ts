@@ -119,7 +119,8 @@ const outer = lordKit(data, LAND).ringR + proseNumber('boss_arena_band_L');
 /** The solid props of which a part lies inside the outer edge of the locked ring: by the state's list, and by the field's own look round the ring. */
 function insideRing(state: State, ctx: Ctx, field: Modules['field'], look = true): number {
   const ring = state.boss!.ring!;
-  const inside = (s: { shape: Parameters<typeof solidGap>[0] }): boolean => solidGap(s.shape, ring.x, ring.y) < outer;
+  // Addendum 009 speaks of the level's props; a barrier is a lord's own card standing in his ring (V3's pikes) and no prop: left out.
+  const inside = (s: { shape: Parameters<typeof solidGap>[0]; class: string }): boolean => s.class !== 'barrier' && solidGap(s.shape, ring.x, ring.y) < outer;
   return solidsOf(state).filter(inside).length + (look ? field.solidsNear?.(state, ctx, ring, outer + outer).filter(inside).length ?? 0 : 0);
 }
 
