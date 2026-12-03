@@ -1,5 +1,24 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## ADDENDUM 012, rules 5 and 6: under way, held on this machine, Dec 3, 2026
+
+Written Dec 3, 2026, 10:01 AM MT. `agent/signs-b` holds main f9595466 (addendum 012; merge c3aaff7f, no
+conflict, trailer on the merge; pushed 9:47 AM MT). No file of mine changed by that merge.
+
+- STATED (the lead's mails of 9:30 and 9:45 AM MT): rules 5 and 6 are mine (src/app/save/claim.ts), built
+  and measured on a local branch over DV22 (0012a75e, the data's `take_over_reply_s`) and pushed after DV22
+  is on main, for t33.
+- PICK (the 30-minute push rule against the 9:45 word "pushed after DV22 is on main"): the later word
+  stands. The code of rules 5 and 6 is committed on this machine only until main holds DV22; what is pushed
+  meanwhile is this report. Why: the later word is the narrower one, and a pushed head of mine is then never
+  read as a rev that waits on data main lacks. The cost: up to two hours of work stand on one machine.
+- MEASURED so far, on this machine (not yet a rev): a Take over that waits `take_over_reply_s` by the page's
+  own timer and then takes the claim by the browser's `steal`; in Chromium 159.0.8154.6 the old tab, when it
+  runs again, reads the storage as it stood before in the task that hears the asking (its checkpoint given
+  then was written over the new writer's profile, seen in tests/app/save/page-check.mjs) and in the task that
+  tells of the taking. Mended by one answer of the browser (`navigator.locks.query()`) before the page
+  answers the asking and before it reads the store again. The whole account comes with the rev.
+
 ## SIGNS B 3B LINE on main d2f4fe5b (T30): merged, Dec 3, 2026
 
 Written Dec 3, 2026, 9:17 AM MT. `agent/signs-b` = `agent/saves`: 80ad6885 merged with main d2f4fe5b (merge
