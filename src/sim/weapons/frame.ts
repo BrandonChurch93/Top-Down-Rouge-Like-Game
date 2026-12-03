@@ -728,9 +728,15 @@ function alive(e: Enemy): boolean {
   return !e.gone && e.hp > 0;
 }
 
-/** True for a giant or a boss: the hard bodies of the recipient table. */
+/**
+ * True for a giant or a boss: the hard bodies of the recipient table. A boss's part is the boss's (B15).
+ * Contract 3A3 (src/sim/contract/types.ts, EnemyForm 'part': "A reader that sorts by form reads `owner`
+ * beside it"; its pick: "an enemies' part is aimed at and hit like the elite that holds it"): a part whose
+ * owner is 'enemies' (the Chime Caller's planted Chime-Staff) is no hard body; it is big, as an elite is
+ * (isBig), and so takes a control, a push and a place in a crowd as an elite does.
+ */
 function hardBody(e: Enemy): boolean {
-  return e.form === 'giant' || e.form === 'boss' || e.form === 'part';
+  return e.form === 'giant' || e.form === 'boss' || (e.form === 'part' && e.owner === 'boss');
 }
 
 /** The statuses the event statusLaid names: what a Fire or a Clock must carry to say who laid one. */

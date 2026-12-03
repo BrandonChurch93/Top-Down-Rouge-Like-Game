@@ -117,9 +117,11 @@ describe('Double-X Volley: the veteran trim of Crossed Hex-Wands, Elder Briar Wi
   it('a veteran plays it: two fresh bolts from the wider origins cross on the rider where he is now, one hit between them, then the trim\'s recovery', () => {
     const { bed, seen, over, shape } = watch(h, true, first, places(), moveTo(second));
     const ticks = (s: number): number => bed.ctx.ticks(s);
-    expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'shot', 'shot']);
-    const own = seen.laid.slice(0, 2);
-    const trim = seen.laid.slice(2);
+    // "No second Hex-Cross Root Glyph" (l.147): the first cast's one, and none of the trim's.
+    expect(seen.laid.map((l) => l.form)).toEqual(['shot', 'shot', 'patch', 'shot', 'shot']);
+    const bolts = seen.laid.filter((l) => l.form === 'shot');
+    const own = bolts.slice(0, 2);
+    const trim = bolts.slice(2);
     const release = own[0]!.liveAt + ticks(n('strike_s'));
     for (const l of trim) {
       expect(l.cls).toBe(eliteTrimClass(eliteOf(h)));
@@ -154,14 +156,14 @@ describe('Double-X Volley: the veteran trim of Crossed Hex-Wands, Elder Briar Wi
 
   it('a veteran does not play it when the rider is gone past the line\'s reach: the card\'s own recovery', () => {
     const { bed, seen } = watch(h, true, first, places(), moveTo(out));
-    expect(seen.laid.length).toBe(2);
+    expect(seen.laid.filter((l) => l.form === 'shot').length).toBe(2);
     expect(seen.end - (seen.laid[0]!.liveAt + bed.ctx.ticks(n('strike_s')))).toBe(bed.ctx.ticks(n('recovery_s')));
   });
 
   it('below the level the data names, the same ride lays the card\'s own two bolts and no more', () => {
     const { bed, seen } = watch(h, false, first, places(), moveTo(second));
     expect(bed.state.meta.level.level).toBeLessThan(bed.data.number('elite_veteran_from_level'));
-    expect(seen.laid.length).toBe(2);
+    expect(seen.laid.filter((l) => l.form === 'shot').length).toBe(2);
     expect(seen.end - (seen.laid[0]!.liveAt + bed.ctx.ticks(n('strike_s')))).toBe(bed.ctx.ticks(n('recovery_s')));
   });
 });

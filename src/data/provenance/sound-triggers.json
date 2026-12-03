@@ -352,7 +352,10 @@
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
       "how": "a land rule: \"land rule, <attack>: <words>\"",
-      "line": 1318
+      "line": 1318,
+      "whereLines": [
+        339
+      ]
     },
     "A060": {
       "field": "name",
@@ -378,8 +381,8 @@
       "how": "read by hand from the row's words",
       "line": 1322,
       "whereLines": [
-        233,
-        234
+        236,
+        237
       ]
     },
     "A064": {
@@ -388,7 +391,7 @@
       "how": "read by hand from the row's words",
       "line": 1323,
       "whereLines": [
-        235
+        238
       ]
     },
     "A065": {
@@ -397,7 +400,7 @@
       "how": "read by hand from the row's words",
       "line": 1324,
       "whereLines": [
-        236
+        239
       ]
     },
     "B001": {
@@ -462,7 +465,7 @@
       "how": "read by hand from the row's words",
       "line": 314,
       "whereLines": [
-        136
+        139
       ]
     },
     "B003": {
@@ -518,7 +521,7 @@
       "how": "read by hand from the row's words",
       "line": 316,
       "whereLines": [
-        137
+        140
       ]
     },
     "B005": {
@@ -527,7 +530,7 @@
       "how": "read by hand from the row's words",
       "line": 317,
       "whereLines": [
-        138
+        141
       ]
     },
     "B006": {
@@ -536,7 +539,7 @@
       "how": "read by hand from the row's words",
       "line": 318,
       "whereLines": [
-        139
+        142
       ]
     },
     "B007": {
@@ -545,7 +548,7 @@
       "how": "read by hand from the row's words",
       "line": 319,
       "whereLines": [
-        140
+        143
       ]
     },
     "B008": {
@@ -554,7 +557,7 @@
       "how": "read by hand from the row's words",
       "line": 320,
       "whereLines": [
-        141
+        144
       ]
     },
     "B009": {
@@ -620,7 +623,7 @@
     "B019": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 331
     },
     "B020": {
@@ -638,7 +641,7 @@
     "B022": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 334
     },
     "B023": {
@@ -668,7 +671,7 @@
     "B027": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 339
     },
     "B028": {
@@ -680,7 +683,7 @@
     "B029": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 341
     },
     "B030": {
@@ -722,13 +725,13 @@
     "B036": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 348
     },
     "B037": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 349
     },
     "B038": {
@@ -746,7 +749,7 @@
     "B040": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 352
     },
     "B041": {
@@ -830,7 +833,7 @@
     "B054": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 366
     },
     "B055": {
@@ -860,7 +863,7 @@
     "B059": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 371
     },
     "B060": {
@@ -878,19 +881,19 @@
     "B062": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 374
     },
     "B063": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 375
     },
     "B064": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 376
     },
     "B065": {
@@ -908,7 +911,7 @@
     "B067": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 379
     },
     "B068": {
@@ -926,13 +929,13 @@
     "B070": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 382
     },
     "B071": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 383
     },
     "B072": {
@@ -962,13 +965,13 @@
     "B076": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 388
     },
     "B077": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 389
     },
     "B078": {
@@ -998,7 +1001,7 @@
     "B082": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 394
     },
     "B083": {
@@ -1034,7 +1037,7 @@
     "B088": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 400
     },
     "B089": {
@@ -1058,7 +1061,7 @@
     "B092": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 404
     },
     "B093": {
@@ -1082,7 +1085,7 @@
     "B096": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 408
     },
     "B097": {
@@ -1130,7 +1133,7 @@
     "B104": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 416
     },
     "B105": {
@@ -1154,7 +1157,7 @@
     "B108": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 420
     },
     "B109": {
@@ -1178,7 +1181,7 @@
     "B112": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 424
     },
     "B113": {
@@ -1232,7 +1235,7 @@
     "B121": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 433
     },
     "B122": {
@@ -1262,7 +1265,7 @@
     "B126": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 438
     },
     "B127": {
@@ -1364,7 +1367,7 @@
     "B143": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 455
     },
     "B144": {
@@ -1442,7 +1445,7 @@
     "B156": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 468
     },
     "B157": {
@@ -1460,7 +1463,7 @@
     "B159": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 471
     },
     "B160": {
@@ -1472,7 +1475,7 @@
     "B161": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 473
     },
     "B162": {
@@ -1514,7 +1517,7 @@
     "B168": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 480
     },
     "B169": {
@@ -1532,7 +1535,7 @@
     "B171": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 483
     },
     "B172": {
@@ -1562,7 +1565,7 @@
     "B176": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 488
     },
     "B177": {
@@ -1736,7 +1739,7 @@
     "B205": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 517
     },
     "B206": {
@@ -1760,7 +1763,7 @@
     "B209": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 521
     },
     "B210": {
@@ -1796,7 +1799,7 @@
     "B215": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 527
     },
     "B216": {
@@ -1868,7 +1871,7 @@
     "B227": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 539
     },
     "B228": {
@@ -2000,13 +2003,13 @@
     "B249": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 561
     },
     "B250": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 562
     },
     "B251": {
@@ -2024,7 +2027,7 @@
     "B253": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 565
     },
     "B254": {
@@ -2168,13 +2171,13 @@
     "B277": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 589
     },
     "B278": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 590
     },
     "B279": {
@@ -2198,7 +2201,7 @@
     "B282": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 594
     },
     "B283": {
@@ -2234,7 +2237,7 @@
     "B288": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 600
     },
     "B289": {
@@ -2252,7 +2255,7 @@
     "B291": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 603
     },
     "B292": {
@@ -2312,7 +2315,7 @@
     "B301": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 613
     },
     "B302": {
@@ -2354,13 +2357,13 @@
     "B308": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 620
     },
     "B309": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 621
     },
     "B310": {
@@ -2384,7 +2387,7 @@
     "B313": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 625
     },
     "B314": {
@@ -2474,7 +2477,7 @@
     "B328": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 640
     },
     "B329": {
@@ -2498,7 +2501,7 @@
     "B332": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 644
     },
     "B333": {
@@ -2534,7 +2537,7 @@
     "B338": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 650
     },
     "B339": {
@@ -2558,7 +2561,7 @@
     "B342": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 654
     },
     "B343": {
@@ -2576,13 +2579,13 @@
     "B345": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 657
     },
     "B346": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 658
     },
     "B347": {
@@ -2606,7 +2609,7 @@
     "B350": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 662
     },
     "B351": {
@@ -2642,7 +2645,7 @@
     "B356": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 668
     },
     "B357": {
@@ -2696,19 +2699,19 @@
     "B365": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 677
     },
     "B366": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 678
     },
     "B367": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 679
     },
     "B368": {
@@ -2750,13 +2753,13 @@
     "B374": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 686
     },
     "B375": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 687
     },
     "B376": {
@@ -2936,7 +2939,7 @@
     "B405": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 717
     },
     "B406": {
@@ -2978,7 +2981,7 @@
     "B412": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 724
     },
     "B413": {
@@ -3002,13 +3005,13 @@
     "B416": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 728
     },
     "B417": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 729
     },
     "B418": {
@@ -3038,13 +3041,13 @@
     "B422": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 734
     },
     "B423": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 735
     },
     "B424": {
@@ -3383,6 +3386,16 @@
         2331,
         2332,
         2333
+      ],
+      "notOwned": [
+        "enemy_la1_giant_boar_raider|Scimitar Reave|strike",
+        "enemy_la5_giant_frost_draugr|Scimitar Reave|strike",
+        "enemy_la6_giant_ash_thrall|Scimitar Reave|strike",
+        "enemy_la7_giant_redcap_cutthroat|Scimitar Reave|strike",
+        "enemy_la8_giant_marble_acolyte|Scimitar Reave|strike",
+        "enemy_la4_sand_khan_of_the_jackals|Giant Hook|strike",
+        "enemy_la6_marshal_of_ruin|Giant Hook|strike",
+        "enemy_la8_hierarch_of_the_host|Giant Hook|strike"
       ]
     },
     "B452": {
@@ -3394,6 +3407,12 @@
         2335,
         2336,
         2337
+      ],
+      "notOwned": [
+        "enemy_la3_giant_mire_troll|Giant Hook|strike",
+        "enemy_la7_hollow_herald|Giant Hook|strike",
+        "enemy_la2_giant_briar_thrall|Giant Shield Shove|strike",
+        "enemy_la7_hollow_herald|Giant Shield Shove|strike"
       ]
     },
     "B453": {
@@ -3812,7 +3831,7 @@
     "B521": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 830
     },
     "B522": {
@@ -3950,7 +3969,7 @@
     "B547": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 853
     },
     "B548": {
@@ -4077,7 +4096,10 @@
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
       "how": "the strike of the attacks named",
-      "line": 874
+      "line": 874,
+      "notOwned": [
+        "enemy_la5_mammoth_bull|Giant Hook|strike"
+      ]
     },
     "B573": {
       "field": "plays_when",
@@ -4148,7 +4170,7 @@
     "B584": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 886
     },
     "B585": {
@@ -4262,7 +4284,7 @@
     "B603": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 905
     },
     "B604": {
@@ -4431,7 +4453,7 @@
     "B630": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 932
     },
     "B631": {
@@ -4479,13 +4501,13 @@
     "B638": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 940
     },
     "B639": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 941
     },
     "B640": {
@@ -4521,7 +4543,7 @@
     "B645": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 947
     },
     "B646": {
@@ -4671,7 +4693,7 @@
     "B670": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card named inside the words",
+      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
       "line": 972
     },
     "B671": {
@@ -4916,6 +4938,17 @@
         2695,
         2696,
         2697
+      ],
+      "notOwned": [
+        "enemy_la2_reliquary_hart|Breaker Charge|strike",
+        "enemy_la3_toadback_smuggler|Breaker Charge|strike",
+        "enemy_la5_draugr_sled_robber|Breaker Charge|strike",
+        "enemy_la6_ashen_tithe_rider|Breaker Charge|strike",
+        "enemy_la4_giant_dune_scorpion|Wheel and Gore|strike",
+        "enemy_la5_avalanche_ettin|Wheel and Gore|strike",
+        "enemy_la6_basalt_behemoth|Wheel and Gore|strike",
+        "enemy_la7_briar_boggart|Wheel and Gore|strike",
+        "enemy_la8_gold_seam_titan|Wheel and Gore|strike"
       ]
     },
     "B698": {
@@ -4941,6 +4974,12 @@
         2656,
         2657,
         2658
+      ],
+      "notOwned": [
+        "enemy_la4_jackal_sun_archer|Knife Flick|strike",
+        "enemy_la5_frostbow_draugr|Knife Flick|strike",
+        "enemy_la6_ruin_arbalester|Knife Flick|strike",
+        "enemy_la8_arbiter_of_rays|Knife Flick|strike"
       ]
     },
     "B700": {
@@ -4968,6 +5007,16 @@
         2669,
         2670,
         2671
+      ],
+      "notOwned": [
+        "enemy_la2_briar_huntmistress|Caltrop Spill|strike",
+        "enemy_la3_fen_hydra_spawn|Caltrop Spill|strike",
+        "enemy_la4_jackal_sun_archer|Caltrop Spill|strike",
+        "enemy_la2_reliquary_hart|Fall Back|strike",
+        "enemy_la3_toadback_smuggler|Fall Back|strike",
+        "enemy_la5_draugr_sled_robber|Fall Back|strike",
+        "enemy_la7_hob_horse_thief|Fall Back|strike",
+        "enemy_la8_treasury_chariot|Fall Back|strike"
       ]
     },
     "B702": {
@@ -4995,6 +5044,13 @@
         2682,
         2683,
         2684
+      ],
+      "notOwned": [
+        "enemy_la3_toadback_smuggler|Scimitar Reave|strike",
+        "enemy_la5_draugr_sled_robber|Scimitar Reave|strike",
+        "enemy_la6_ashen_tithe_rider|Scimitar Reave|strike",
+        "enemy_la7_hob_horse_thief|Scimitar Reave|strike",
+        "enemy_la7_hollow_herald|Cart Fishtail|strike"
       ]
     },
     "B704": {
@@ -5035,7 +5091,7 @@
       "how": "read by hand from the row's words",
       "line": 1009,
       "whereLines": [
-        142
+        145
       ]
     },
     "D002": {
@@ -5044,7 +5100,7 @@
       "how": "read by hand from the row's words",
       "line": 1010,
       "whereLines": [
-        143
+        146
       ]
     },
     "D003": {
@@ -5085,7 +5141,7 @@
       "how": "read by hand from the row's words",
       "line": 1014,
       "whereLines": [
-        144
+        147
       ]
     },
     "D007": {
@@ -5094,7 +5150,7 @@
       "how": "read by hand from the row's words",
       "line": 1015,
       "whereLines": [
-        145
+        148
       ]
     },
     "D008": {
@@ -5523,7 +5579,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1086,
       "whereLines": [
-        333
+        336
       ]
     },
     "D079": {
@@ -5598,7 +5654,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1098,
       "whereLines": [
-        334
+        337
       ]
     },
     "D091": {
@@ -6542,7 +6598,7 @@
       "how": "read by hand from the row's words",
       "line": 153,
       "whereLines": [
-        124
+        127
       ]
     },
     "E028": {
@@ -6591,7 +6647,7 @@
       "how": "read by hand from the row's words",
       "line": 157,
       "whereLines": [
-        125
+        128
       ]
     },
     "E032": {
@@ -6621,7 +6677,7 @@
       "how": "read by hand from the row's words",
       "line": 160,
       "whereLines": [
-        126
+        129
       ]
     },
     "E035": {
@@ -6940,7 +6996,7 @@
     "E064": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an attack of a behaviour card: \"<attack>, <beat>: <bodies>\"",
+      "how": "a beat of an attack of a behaviour card: \"<attack>, <beat>: <bodies>\", the attack by the whole name of its card's heading, which begins with the row's words",
       "line": 190,
       "mapLines": [
         1260
@@ -6949,7 +7005,7 @@
     "E065": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an attack of a behaviour card: \"<attack>, <beat>: <bodies>\"",
+      "how": "a beat of an attack of a behaviour card: \"<attack>, <beat>: <bodies>\", the attack by the whole name of its card's heading, which begins with the row's words",
       "line": 191,
       "mapLines": [
         1262
@@ -7328,7 +7384,7 @@
         1462
       ],
       "whereLines": [
-        335
+        338
       ]
     },
     "E097": {
@@ -7430,8 +7486,8 @@
       "how": "read by hand from the row's words",
       "line": 234,
       "whereLines": [
-        127,
-        128
+        130,
+        131
       ]
     },
     "L004": {
@@ -7440,7 +7496,7 @@
       "how": "read by hand from the row's words",
       "line": 235,
       "whereLines": [
-        129
+        132
       ]
     },
     "L005": {
@@ -7449,8 +7505,8 @@
       "how": "read by hand from the row's words",
       "line": 236,
       "whereLines": [
-        130,
-        131
+        133,
+        134
       ]
     },
     "L006": {
@@ -7459,8 +7515,8 @@
       "how": "read by hand from the row's words",
       "line": 237,
       "whereLines": [
-        132,
-        133
+        135,
+        136
       ]
     },
     "L007": {
@@ -7469,7 +7525,7 @@
       "how": "read by hand from the row's words",
       "line": 238,
       "whereLines": [
-        134
+        137
       ]
     },
     "L008": {
@@ -7619,13 +7675,13 @@
     "L032": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\"",
+      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\", the attack by the name of its card's heading, which ends with the row's words",
       "line": 263
     },
     "L033": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\"",
+      "how": "a beat of an elite's attack: \"<elite> (<land>, <picture>): <attack>, <beat>\", the attack by the name of its card's heading, which ends with the row's words",
       "line": 264
     },
     "L034": {
@@ -7880,7 +7936,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 306,
       "whereLines": [
-        328
+        331
       ]
     },
     "L076": {
@@ -7889,7 +7945,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 307,
       "whereLines": [
-        329
+        332
       ]
     },
     "L077": {
@@ -7904,7 +7960,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 309,
       "whereLines": [
-        330
+        333
       ]
     },
     "L079": {
@@ -7913,7 +7969,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 310,
       "whereLines": [
-        331
+        334
       ]
     },
     "L080": {
@@ -7922,7 +7978,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 311,
       "whereLines": [
-        332
+        335
       ]
     },
     "L081": {
@@ -7931,7 +7987,7 @@
       "how": "read by hand from the row's words",
       "line": 312,
       "whereLines": [
-        135
+        138
       ]
     },
     "M001": {
@@ -7973,7 +8029,7 @@
       "how": "read by hand from the row's words",
       "line": 5,
       "whereLines": [
-        111
+        114
       ]
     },
     "M005": {
@@ -7982,7 +8038,7 @@
       "how": "read by hand from the row's words",
       "line": 6,
       "whereLines": [
-        112
+        115
       ]
     },
     "M006": {
@@ -7991,7 +8047,7 @@
       "how": "read by hand from the row's words",
       "line": 7,
       "whereLines": [
-        113
+        116
       ]
     },
     "M007": {
@@ -8000,7 +8056,7 @@
       "how": "read by hand from the row's words",
       "line": 8,
       "whereLines": [
-        114
+        117
       ]
     },
     "M008": {
@@ -8009,7 +8065,7 @@
       "how": "read by hand from the row's words",
       "line": 9,
       "whereLines": [
-        115
+        118
       ]
     },
     "M009": {
@@ -8018,7 +8074,7 @@
       "how": "read by hand from the row's words",
       "line": 10,
       "whereLines": [
-        116
+        119
       ]
     },
     "M010": {
@@ -8027,7 +8083,7 @@
       "how": "read by hand from the row's words",
       "line": 11,
       "whereLines": [
-        117
+        120
       ]
     },
     "M011": {
@@ -8036,7 +8092,7 @@
       "how": "read by hand from the row's words",
       "line": 12,
       "whereLines": [
-        118
+        121
       ]
     },
     "M012": {
@@ -8045,8 +8101,8 @@
       "how": "read by hand from the row's words",
       "line": 13,
       "whereLines": [
-        119,
-        120
+        122,
+        123
       ]
     },
     "M013": {
@@ -8055,7 +8111,7 @@
       "how": "read by hand from the row's words",
       "line": 14,
       "whereLines": [
-        121
+        124
       ]
     },
     "M014": {
@@ -8118,7 +8174,7 @@
       "how": "read by hand from the row's words",
       "line": 1179,
       "whereLines": [
-        146
+        149
       ]
     },
     "P002": {
@@ -8127,7 +8183,7 @@
       "how": "read by hand from the row's words",
       "line": 1180,
       "whereLines": [
-        147
+        150
       ]
     },
     "P003": {
@@ -8136,9 +8192,9 @@
       "how": "read by hand from the row's words",
       "line": 1181,
       "whereLines": [
-        148,
-        149,
-        150
+        151,
+        152,
+        153
       ]
     },
     "P004": {
@@ -8147,8 +8203,8 @@
       "how": "read by hand from the row's words",
       "line": 1182,
       "whereLines": [
-        151,
-        152
+        154,
+        155
       ]
     },
     "P005": {
@@ -8157,8 +8213,8 @@
       "how": "read by hand from the row's words",
       "line": 1183,
       "whereLines": [
-        153,
-        154
+        156,
+        157
       ]
     },
     "P006": {
@@ -8167,7 +8223,7 @@
       "how": "read by hand from the row's words",
       "line": 1184,
       "whereLines": [
-        155
+        158
       ]
     },
     "P007": {
@@ -8176,7 +8232,7 @@
       "how": "read by hand from the row's words",
       "line": 1185,
       "whereLines": [
-        156
+        159
       ]
     },
     "P008": {
@@ -8185,7 +8241,7 @@
       "how": "read by hand from the row's words",
       "line": 1186,
       "whereLines": [
-        157
+        160
       ]
     },
     "P009": {
@@ -8194,7 +8250,7 @@
       "how": "read by hand from the row's words",
       "line": 1187,
       "whereLines": [
-        158
+        161
       ]
     },
     "P010": {
@@ -8203,7 +8259,7 @@
       "how": "read by hand from the row's words",
       "line": 1188,
       "whereLines": [
-        159
+        162
       ]
     },
     "P011": {
@@ -8212,7 +8268,7 @@
       "how": "read by hand from the row's words",
       "line": 1189,
       "whereLines": [
-        160
+        163
       ]
     },
     "P012": {
@@ -8221,7 +8277,7 @@
       "how": "read by hand from the row's words",
       "line": 1190,
       "whereLines": [
-        161
+        164
       ]
     },
     "P013": {
@@ -8230,7 +8286,7 @@
       "how": "read by hand from the row's words",
       "line": 1191,
       "whereLines": [
-        162
+        165
       ]
     },
     "P014": {
@@ -8239,7 +8295,7 @@
       "how": "read by hand from the row's words",
       "line": 1192,
       "whereLines": [
-        163
+        166
       ]
     },
     "R001": {
@@ -8248,7 +8304,7 @@
       "how": "read by hand from the row's words",
       "line": 1228,
       "whereLines": [
-        199
+        202
       ]
     },
     "R002": {
@@ -8257,7 +8313,7 @@
       "how": "read by hand from the row's words",
       "line": 1229,
       "whereLines": [
-        200
+        203
       ]
     },
     "R003": {
@@ -8266,7 +8322,7 @@
       "how": "read by hand from the row's words",
       "line": 1230,
       "whereLines": [
-        201
+        204
       ]
     },
     "R004": {
@@ -8275,7 +8331,7 @@
       "how": "read by hand from the row's words",
       "line": 1231,
       "whereLines": [
-        202
+        205
       ]
     },
     "R005": {
@@ -8284,7 +8340,7 @@
       "how": "read by hand from the row's words",
       "line": 1232,
       "whereLines": [
-        203
+        206
       ]
     },
     "R006": {
@@ -8293,7 +8349,7 @@
       "how": "read by hand from the row's words",
       "line": 1233,
       "whereLines": [
-        204
+        207
       ]
     },
     "R007": {
@@ -8302,7 +8358,7 @@
       "how": "read by hand from the row's words",
       "line": 1234,
       "whereLines": [
-        205
+        208
       ]
     },
     "R008": {
@@ -8311,7 +8367,7 @@
       "how": "read by hand from the row's words",
       "line": 1235,
       "whereLines": [
-        206
+        209
       ]
     },
     "R009": {
@@ -8320,8 +8376,8 @@
       "how": "read by hand from the row's words",
       "line": 1236,
       "whereLines": [
-        207,
-        208
+        210,
+        211
       ]
     },
     "R010": {
@@ -8330,7 +8386,7 @@
       "how": "read by hand from the row's words",
       "line": 1237,
       "whereLines": [
-        209
+        212
       ]
     },
     "R011": {
@@ -8339,7 +8395,7 @@
       "how": "read by hand from the row's words",
       "line": 1238,
       "whereLines": [
-        210
+        213
       ]
     },
     "R012": {
@@ -8348,7 +8404,7 @@
       "how": "read by hand from the row's words",
       "line": 1239,
       "whereLines": [
-        211
+        214
       ]
     },
     "R013": {
@@ -8357,7 +8413,7 @@
       "how": "read by hand from the row's words",
       "line": 1240,
       "whereLines": [
-        212
+        215
       ]
     },
     "R014": {
@@ -8366,7 +8422,7 @@
       "how": "read by hand from the row's words",
       "line": 1241,
       "whereLines": [
-        213
+        216
       ]
     },
     "R015": {
@@ -8375,7 +8431,7 @@
       "how": "read by hand from the row's words",
       "line": 1242,
       "whereLines": [
-        214
+        217
       ]
     },
     "R016": {
@@ -8384,7 +8440,7 @@
       "how": "read by hand from the row's words",
       "line": 1243,
       "whereLines": [
-        215
+        218
       ]
     },
     "R017": {
@@ -8393,7 +8449,7 @@
       "how": "read by hand from the row's words",
       "line": 1244,
       "whereLines": [
-        216
+        219
       ]
     },
     "R018": {
@@ -8402,7 +8458,7 @@
       "how": "read by hand from the row's words",
       "line": 1245,
       "whereLines": [
-        217
+        220
       ]
     },
     "R019": {
@@ -8411,7 +8467,7 @@
       "how": "read by hand from the row's words",
       "line": 1246,
       "whereLines": [
-        218
+        221
       ]
     },
     "R020": {
@@ -8420,7 +8476,7 @@
       "how": "read by hand from the row's words",
       "line": 1247,
       "whereLines": [
-        219
+        222
       ]
     },
     "R021": {
@@ -8429,7 +8485,7 @@
       "how": "read by hand from the row's words",
       "line": 1248,
       "whereLines": [
-        220
+        223
       ]
     },
     "R022": {
@@ -8438,7 +8494,7 @@
       "how": "read by hand from the row's words",
       "line": 1249,
       "whereLines": [
-        221
+        224
       ]
     },
     "R023": {
@@ -8447,8 +8503,8 @@
       "how": "read by hand from the row's words",
       "line": 1250,
       "whereLines": [
-        222,
-        223
+        225,
+        226
       ]
     },
     "R024": {
@@ -8457,7 +8513,7 @@
       "how": "read by hand from the row's words",
       "line": 1251,
       "whereLines": [
-        224
+        227
       ]
     },
     "R025": {
@@ -8466,7 +8522,7 @@
       "how": "read by hand from the row's words",
       "line": 1252,
       "whereLines": [
-        225
+        228
       ]
     },
     "R026": {
@@ -8475,7 +8531,7 @@
       "how": "read by hand from the row's words",
       "line": 1253,
       "whereLines": [
-        226
+        229
       ]
     },
     "R027": {
@@ -8484,7 +8540,7 @@
       "how": "read by hand from the row's words",
       "line": 1254,
       "whereLines": [
-        227
+        230
       ]
     },
     "R028": {
@@ -8493,7 +8549,7 @@
       "how": "read by hand from the row's words",
       "line": 1255,
       "whereLines": [
-        228
+        231
       ]
     },
     "R029": {
@@ -8502,7 +8558,7 @@
       "how": "read by hand from the row's words",
       "line": 1256,
       "whereLines": [
-        229
+        232
       ]
     },
     "R030": {
@@ -8511,7 +8567,7 @@
       "how": "read by hand from the row's words",
       "line": 1257,
       "whereLines": [
-        230
+        233
       ]
     },
     "R031": {
@@ -8520,7 +8576,7 @@
       "how": "read by hand from the row's words",
       "line": 1258,
       "whereLines": [
-        231
+        234
       ]
     },
     "R032": {
@@ -8529,7 +8585,7 @@
       "how": "read by hand from the row's words",
       "line": 1259,
       "whereLines": [
-        232
+        235
       ]
     },
     "S001": {
@@ -8634,7 +8690,7 @@
       "how": "read by hand from the row's words",
       "line": 1341,
       "whereLines": [
-        237
+        240
       ]
     },
     "S018": {
@@ -8643,7 +8699,7 @@
       "how": "read by hand from the row's words",
       "line": 1342,
       "whereLines": [
-        238
+        241
       ]
     },
     "S019": {
@@ -8652,7 +8708,7 @@
       "how": "read by hand from the row's words",
       "line": 1343,
       "whereLines": [
-        239
+        242
       ]
     },
     "S020": {
@@ -8661,7 +8717,7 @@
       "how": "read by hand from the row's words",
       "line": 1344,
       "whereLines": [
-        240
+        243
       ]
     },
     "S021": {
@@ -8676,7 +8732,7 @@
       "how": "read by hand from the row's words",
       "line": 1346,
       "whereLines": [
-        241
+        244
       ]
     },
     "S023": {
@@ -8685,7 +8741,7 @@
       "how": "read by hand from the row's words",
       "line": 1347,
       "whereLines": [
-        242
+        245
       ]
     },
     "S024": {
@@ -8694,7 +8750,7 @@
       "how": "read by hand from the row's words",
       "line": 1348,
       "whereLines": [
-        243
+        246
       ]
     },
     "S025": {
@@ -8703,7 +8759,7 @@
       "how": "read by hand from the row's words",
       "line": 1349,
       "whereLines": [
-        244
+        247
       ]
     },
     "S026": {
@@ -8712,7 +8768,7 @@
       "how": "read by hand from the row's words",
       "line": 1350,
       "whereLines": [
-        245
+        248
       ]
     },
     "S027": {
@@ -8721,8 +8777,8 @@
       "how": "read by hand from the row's words",
       "line": 1351,
       "whereLines": [
-        246,
-        247
+        249,
+        250
       ]
     },
     "S028": {
@@ -8731,7 +8787,7 @@
       "how": "read by hand from the row's words",
       "line": 1352,
       "whereLines": [
-        248
+        251
       ]
     },
     "S029": {
@@ -8740,7 +8796,7 @@
       "how": "read by hand from the row's words",
       "line": 1353,
       "whereLines": [
-        249
+        252
       ]
     },
     "S030": {
@@ -8749,7 +8805,7 @@
       "how": "read by hand from the row's words",
       "line": 1354,
       "whereLines": [
-        250
+        253
       ]
     },
     "S031": {
@@ -8758,7 +8814,7 @@
       "how": "read by hand from the row's words",
       "line": 1355,
       "whereLines": [
-        251
+        254
       ]
     },
     "S032": {
@@ -8767,7 +8823,7 @@
       "how": "read by hand from the row's words",
       "line": 1356,
       "whereLines": [
-        252
+        255
       ]
     },
     "S033": {
@@ -8776,7 +8832,7 @@
       "how": "read by hand from the row's words",
       "line": 1357,
       "whereLines": [
-        253
+        256
       ]
     },
     "U001": {
@@ -8785,7 +8841,7 @@
       "how": "read by hand from the row's words",
       "line": 1193,
       "whereLines": [
-        164
+        167
       ]
     },
     "U002": {
@@ -8794,7 +8850,7 @@
       "how": "read by hand from the row's words",
       "line": 1194,
       "whereLines": [
-        165
+        168
       ]
     },
     "U003": {
@@ -8803,7 +8859,7 @@
       "how": "read by hand from the row's words",
       "line": 1195,
       "whereLines": [
-        166
+        169
       ]
     },
     "U004": {
@@ -8812,7 +8868,7 @@
       "how": "read by hand from the row's words",
       "line": 1196,
       "whereLines": [
-        167
+        170
       ]
     },
     "U005": {
@@ -8821,7 +8877,7 @@
       "how": "read by hand from the row's words",
       "line": 1197,
       "whereLines": [
-        168
+        171
       ]
     },
     "U006": {
@@ -8830,7 +8886,7 @@
       "how": "read by hand from the row's words",
       "line": 1198,
       "whereLines": [
-        169
+        172
       ]
     },
     "U007": {
@@ -8839,7 +8895,7 @@
       "how": "read by hand from the row's words",
       "line": 1199,
       "whereLines": [
-        170
+        173
       ]
     },
     "U008": {
@@ -8848,7 +8904,7 @@
       "how": "read by hand from the row's words",
       "line": 1200,
       "whereLines": [
-        171
+        174
       ]
     },
     "U009": {
@@ -8857,7 +8913,7 @@
       "how": "read by hand from the row's words",
       "line": 1201,
       "whereLines": [
-        172
+        175
       ]
     },
     "U010": {
@@ -8866,7 +8922,7 @@
       "how": "read by hand from the row's words",
       "line": 1202,
       "whereLines": [
-        173
+        176
       ]
     },
     "U011": {
@@ -8875,7 +8931,7 @@
       "how": "read by hand from the row's words",
       "line": 1203,
       "whereLines": [
-        174
+        177
       ]
     },
     "U012": {
@@ -8884,7 +8940,7 @@
       "how": "read by hand from the row's words",
       "line": 1204,
       "whereLines": [
-        175
+        178
       ]
     },
     "U013": {
@@ -8893,7 +8949,7 @@
       "how": "read by hand from the row's words",
       "line": 1205,
       "whereLines": [
-        176
+        179
       ]
     },
     "U014": {
@@ -8902,7 +8958,7 @@
       "how": "read by hand from the row's words",
       "line": 1206,
       "whereLines": [
-        177
+        180
       ]
     },
     "U015": {
@@ -8911,7 +8967,7 @@
       "how": "read by hand from the row's words",
       "line": 1207,
       "whereLines": [
-        178
+        181
       ]
     },
     "U016": {
@@ -8920,7 +8976,7 @@
       "how": "read by hand from the row's words",
       "line": 1208,
       "whereLines": [
-        179
+        182
       ]
     },
     "U017": {
@@ -8929,7 +8985,7 @@
       "how": "read by hand from the row's words",
       "line": 1209,
       "whereLines": [
-        180
+        183
       ]
     },
     "U018": {
@@ -8938,7 +8994,7 @@
       "how": "read by hand from the row's words",
       "line": 1210,
       "whereLines": [
-        181
+        184
       ]
     },
     "U019": {
@@ -8947,7 +9003,7 @@
       "how": "read by hand from the row's words",
       "line": 1211,
       "whereLines": [
-        182
+        185
       ]
     },
     "U020": {
@@ -8956,7 +9012,7 @@
       "how": "read by hand from the row's words",
       "line": 1212,
       "whereLines": [
-        183
+        186
       ]
     },
     "U021": {
@@ -8965,7 +9021,7 @@
       "how": "read by hand from the row's words",
       "line": 1213,
       "whereLines": [
-        184
+        187
       ]
     },
     "U022": {
@@ -8974,7 +9030,7 @@
       "how": "read by hand from the row's words",
       "line": 1214,
       "whereLines": [
-        185
+        188
       ]
     },
     "U023": {
@@ -8983,7 +9039,7 @@
       "how": "read by hand from the row's words",
       "line": 1215,
       "whereLines": [
-        186
+        189
       ]
     },
     "U024": {
@@ -8992,7 +9048,7 @@
       "how": "read by hand from the row's words",
       "line": 1216,
       "whereLines": [
-        187
+        190
       ]
     },
     "U025": {
@@ -9001,7 +9057,7 @@
       "how": "read by hand from the row's words",
       "line": 1217,
       "whereLines": [
-        188
+        191
       ]
     },
     "U026": {
@@ -9010,7 +9066,7 @@
       "how": "read by hand from the row's words",
       "line": 1218,
       "whereLines": [
-        189
+        192
       ]
     },
     "U027": {
@@ -9019,7 +9075,7 @@
       "how": "read by hand from the row's words",
       "line": 1219,
       "whereLines": [
-        190
+        193
       ]
     },
     "U028": {
@@ -9028,7 +9084,7 @@
       "how": "read by hand from the row's words",
       "line": 1220,
       "whereLines": [
-        191
+        194
       ]
     },
     "U029": {
@@ -9037,7 +9093,7 @@
       "how": "read by hand from the row's words",
       "line": 1221,
       "whereLines": [
-        192
+        195
       ]
     },
     "U030": {
@@ -9046,7 +9102,7 @@
       "how": "read by hand from the row's words",
       "line": 1222,
       "whereLines": [
-        193
+        196
       ]
     },
     "U031": {
@@ -9055,7 +9111,7 @@
       "how": "read by hand from the row's words",
       "line": 1223,
       "whereLines": [
-        194
+        197
       ]
     },
     "U032": {
@@ -9064,7 +9120,7 @@
       "how": "read by hand from the row's words",
       "line": 1224,
       "whereLines": [
-        195
+        198
       ]
     },
     "U033": {
@@ -9073,7 +9129,7 @@
       "how": "read by hand from the row's words",
       "line": 1225,
       "whereLines": [
-        196
+        199
       ]
     },
     "U034": {
@@ -9082,7 +9138,7 @@
       "how": "read by hand from the row's words",
       "line": 1226,
       "whereLines": [
-        197
+        200
       ]
     },
     "U035": {
@@ -9091,7 +9147,7 @@
       "how": "read by hand from the row's words",
       "line": 1227,
       "whereLines": [
-        198
+        201
       ]
     },
     "W001": {
@@ -9103,7 +9159,7 @@
         3
       ],
       "whereLines": [
-        255
+        258
       ]
     },
     "W002": {
@@ -9115,7 +9171,7 @@
         5
       ],
       "whereLines": [
-        256
+        259
       ]
     },
     "W003": {
@@ -9127,7 +9183,7 @@
         7
       ],
       "whereLines": [
-        257
+        260
       ]
     },
     "W004": {
@@ -9141,7 +9197,7 @@
         11
       ],
       "whereLines": [
-        258
+        261
       ]
     },
     "W005": {
@@ -9153,7 +9209,7 @@
         13
       ],
       "whereLines": [
-        259
+        262
       ]
     },
     "W006": {
@@ -9165,7 +9221,7 @@
         15
       ],
       "whereLines": [
-        260
+        263
       ]
     },
     "W007": {
@@ -9177,7 +9233,7 @@
         17
       ],
       "whereLines": [
-        261
+        264
       ]
     },
     "W008": {
@@ -9191,7 +9247,7 @@
         21
       ],
       "whereLines": [
-        319
+        322
       ]
     },
     "W009": {
@@ -9203,7 +9259,7 @@
         23
       ],
       "whereLines": [
-        262
+        265
       ]
     },
     "W010": {
@@ -9215,7 +9271,7 @@
         25
       ],
       "whereLines": [
-        263
+        266
       ]
     },
     "W011": {
@@ -9227,7 +9283,7 @@
         27
       ],
       "whereLines": [
-        264
+        267
       ]
     },
     "W012": {
@@ -9241,7 +9297,7 @@
         31
       ],
       "whereLines": [
-        265
+        268
       ]
     },
     "W013": {
@@ -9254,7 +9310,7 @@
         34
       ],
       "whereLines": [
-        266
+        269
       ]
     },
     "W014": {
@@ -9266,7 +9322,7 @@
         36
       ],
       "whereLines": [
-        267
+        270
       ]
     },
     "W015": {
@@ -9279,7 +9335,7 @@
         39
       ],
       "whereLines": [
-        268
+        271
       ]
     },
     "W016": {
@@ -9291,7 +9347,7 @@
         41
       ],
       "whereLines": [
-        269
+        272
       ]
     },
     "W017": {
@@ -9304,7 +9360,7 @@
         44
       ],
       "whereLines": [
-        270
+        273
       ]
     },
     "W018": {
@@ -9316,7 +9372,7 @@
         46
       ],
       "whereLines": [
-        271
+        274
       ]
     },
     "W019": {
@@ -9328,7 +9384,7 @@
         48
       ],
       "whereLines": [
-        272
+        275
       ]
     },
     "W020": {
@@ -9340,7 +9396,7 @@
         50
       ],
       "whereLines": [
-        273
+        276
       ]
     },
     "W021": {
@@ -9352,7 +9408,7 @@
         52
       ],
       "whereLines": [
-        274
+        277
       ]
     },
     "W022": {
@@ -9365,7 +9421,7 @@
         55
       ],
       "whereLines": [
-        275
+        278
       ]
     },
     "W023": {
@@ -9378,7 +9434,7 @@
         58
       ],
       "whereLines": [
-        276
+        279
       ]
     },
     "W024": {
@@ -9390,7 +9446,7 @@
         60
       ],
       "whereLines": [
-        277
+        280
       ]
     },
     "W025": {
@@ -9403,7 +9459,7 @@
         63
       ],
       "whereLines": [
-        278
+        281
       ]
     },
     "W026": {
@@ -9417,7 +9473,7 @@
         67
       ],
       "whereLines": [
-        279
+        282
       ]
     },
     "W027": {
@@ -9430,7 +9486,7 @@
         70
       ],
       "whereLines": [
-        280
+        283
       ]
     },
     "W028": {
@@ -9442,7 +9498,7 @@
         72
       ],
       "whereLines": [
-        281
+        284
       ]
     },
     "W029": {
@@ -9456,7 +9512,7 @@
         76
       ],
       "whereLines": [
-        282
+        285
       ]
     },
     "W030": {
@@ -9469,7 +9525,7 @@
         79
       ],
       "whereLines": [
-        283
+        286
       ]
     },
     "W031": {
@@ -9483,7 +9539,7 @@
         83
       ],
       "whereLines": [
-        284
+        287
       ]
     },
     "W032": {
@@ -9495,7 +9551,7 @@
         85
       ],
       "whereLines": [
-        285
+        288
       ]
     },
     "W033": {
@@ -9507,7 +9563,7 @@
         87
       ],
       "whereLines": [
-        286
+        289
       ]
     },
     "W034": {
@@ -9519,7 +9575,7 @@
         89
       ],
       "whereLines": [
-        287
+        290
       ]
     },
     "W035": {
@@ -9532,7 +9588,7 @@
         92
       ],
       "whereLines": [
-        288
+        291
       ]
     },
     "W036": {
@@ -9544,7 +9600,7 @@
         94
       ],
       "whereLines": [
-        289
+        292
       ]
     },
     "W037": {
@@ -9557,7 +9613,7 @@
         97
       ],
       "whereLines": [
-        290
+        293
       ]
     },
     "W038": {
@@ -9569,7 +9625,7 @@
         99
       ],
       "whereLines": [
-        291
+        294
       ]
     },
     "W039": {
@@ -9582,7 +9638,7 @@
         102
       ],
       "whereLines": [
-        292
+        295
       ]
     },
     "W040": {
@@ -9595,7 +9651,7 @@
         105
       ],
       "whereLines": [
-        293
+        296
       ]
     },
     "W041": {
@@ -9607,7 +9663,7 @@
         107
       ],
       "whereLines": [
-        294
+        297
       ]
     },
     "W042": {
@@ -9621,7 +9677,7 @@
         111
       ],
       "whereLines": [
-        295
+        298
       ]
     },
     "W043": {
@@ -9635,7 +9691,7 @@
         115
       ],
       "whereLines": [
-        320
+        323
       ]
     },
     "W044": {
@@ -9649,7 +9705,7 @@
         119
       ],
       "whereLines": [
-        296
+        299
       ]
     },
     "W045": {
@@ -9662,7 +9718,7 @@
         122
       ],
       "whereLines": [
-        297
+        300
       ]
     },
     "W046": {
@@ -9674,7 +9730,7 @@
         124
       ],
       "whereLines": [
-        298
+        301
       ]
     },
     "W047": {
@@ -9688,7 +9744,7 @@
         128
       ],
       "whereLines": [
-        321
+        324
       ]
     },
     "W048": {
@@ -9701,7 +9757,7 @@
         131
       ],
       "whereLines": [
-        299
+        302
       ]
     },
     "W049": {
@@ -9722,7 +9778,7 @@
         135
       ],
       "whereLines": [
-        300
+        303
       ]
     },
     "W051": {
@@ -9735,7 +9791,7 @@
         138
       ],
       "whereLines": [
-        301
+        304
       ]
     },
     "W052": {
@@ -9748,7 +9804,7 @@
         141
       ],
       "whereLines": [
-        302
+        305
       ]
     },
     "W053": {
@@ -9760,7 +9816,7 @@
         143
       ],
       "whereLines": [
-        303
+        306
       ]
     },
     "W054": {
@@ -9773,7 +9829,7 @@
         146
       ],
       "whereLines": [
-        304
+        307
       ]
     },
     "W055": {
@@ -9786,7 +9842,7 @@
         149
       ],
       "whereLines": [
-        305
+        308
       ]
     },
     "W056": {
@@ -9798,7 +9854,7 @@
         151
       ],
       "whereLines": [
-        306
+        309
       ]
     },
     "W057": {
@@ -9810,7 +9866,7 @@
         153
       ],
       "whereLines": [
-        307
+        310
       ]
     },
     "W058": {
@@ -9823,7 +9879,7 @@
         156
       ],
       "whereLines": [
-        308
+        311
       ]
     },
     "W059": {
@@ -9836,7 +9892,7 @@
         159
       ],
       "whereLines": [
-        309
+        312
       ]
     },
     "W060": {
@@ -9848,7 +9904,7 @@
         161
       ],
       "whereLines": [
-        310
+        313
       ]
     },
     "W061": {
@@ -9896,7 +9952,7 @@
       "how": "read by hand from the row's words",
       "line": 87,
       "whereLines": [
-        122
+        125
       ]
     },
     "W065": {
@@ -9905,7 +9961,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 88,
       "whereLines": [
-        322
+        325
       ]
     },
     "W066": {
@@ -9914,7 +9970,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 89,
       "whereLines": [
-        323
+        326
       ]
     },
     "W067": {
@@ -9923,7 +9979,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 90,
       "whereLines": [
-        324
+        327
       ]
     },
     "W068": {
@@ -9932,7 +9988,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 91,
       "whereLines": [
-        325
+        328
       ]
     },
     "W069": {
@@ -9941,7 +9997,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 92,
       "whereLines": [
-        326
+        329
       ]
     },
     "W070": {
@@ -9950,7 +10006,7 @@
       "how": "read by hand from the row's words",
       "line": 93,
       "whereLines": [
-        123
+        126
       ]
     },
     "W071": {
@@ -9959,7 +10015,7 @@
       "how": "a status a hit lays (read by hand)",
       "line": 94,
       "whereLines": [
-        327
+        330
       ]
     },
     "W072": {
@@ -9971,7 +10027,7 @@
         261
       ],
       "whereLines": [
-        311
+        314
       ]
     },
     "W073": {
@@ -9983,7 +10039,7 @@
         263
       ],
       "whereLines": [
-        312
+        315
       ]
     },
     "W074": {
@@ -9995,7 +10051,7 @@
         265
       ],
       "whereLines": [
-        313
+        316
       ]
     },
     "W075": {
@@ -10007,7 +10063,7 @@
         267
       ],
       "whereLines": [
-        314
+        317
       ]
     },
     "W076": {
@@ -10019,7 +10075,7 @@
         269
       ],
       "whereLines": [
-        315
+        318
       ]
     },
     "W077": {
@@ -10031,7 +10087,7 @@
         271
       ],
       "whereLines": [
-        316
+        319
       ]
     },
     "W078": {
@@ -10043,7 +10099,7 @@
         273
       ],
       "whereLines": [
-        317
+        320
       ]
     },
     "W079": {
@@ -10055,7 +10111,7 @@
         275
       ],
       "whereLines": [
-        318
+        321
       ]
     },
     "X001": {
@@ -10190,7 +10246,7 @@
       "how": "read by hand from the row's words",
       "line": 124,
       "whereLines": [
-        254
+        257
       ]
     },
     "X023": {
@@ -10207,6 +10263,164 @@
     }
   },
   "map": "game-plan/sound/coverage.tsv",
+  "notOwned": [
+    {
+      "cue": "B451",
+      "key": "enemy_la1_giant_boar_raider|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la5_giant_frost_draugr|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la6_giant_ash_thrall|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la7_giant_redcap_cutthroat|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la8_giant_marble_acolyte|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la4_sand_khan_of_the_jackals|Giant Hook|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la6_marshal_of_ruin|Giant Hook|strike"
+    },
+    {
+      "cue": "B451",
+      "key": "enemy_la8_hierarch_of_the_host|Giant Hook|strike"
+    },
+    {
+      "cue": "B452",
+      "key": "enemy_la3_giant_mire_troll|Giant Hook|strike"
+    },
+    {
+      "cue": "B452",
+      "key": "enemy_la7_hollow_herald|Giant Hook|strike"
+    },
+    {
+      "cue": "B452",
+      "key": "enemy_la2_giant_briar_thrall|Giant Shield Shove|strike"
+    },
+    {
+      "cue": "B452",
+      "key": "enemy_la7_hollow_herald|Giant Shield Shove|strike"
+    },
+    {
+      "cue": "B572",
+      "key": "enemy_la5_mammoth_bull|Giant Hook|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la2_reliquary_hart|Breaker Charge|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la3_toadback_smuggler|Breaker Charge|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la5_draugr_sled_robber|Breaker Charge|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la6_ashen_tithe_rider|Breaker Charge|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la4_giant_dune_scorpion|Wheel and Gore|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la5_avalanche_ettin|Wheel and Gore|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la6_basalt_behemoth|Wheel and Gore|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la7_briar_boggart|Wheel and Gore|strike"
+    },
+    {
+      "cue": "B697",
+      "key": "enemy_la8_gold_seam_titan|Wheel and Gore|strike"
+    },
+    {
+      "cue": "B699",
+      "key": "enemy_la4_jackal_sun_archer|Knife Flick|strike"
+    },
+    {
+      "cue": "B699",
+      "key": "enemy_la5_frostbow_draugr|Knife Flick|strike"
+    },
+    {
+      "cue": "B699",
+      "key": "enemy_la6_ruin_arbalester|Knife Flick|strike"
+    },
+    {
+      "cue": "B699",
+      "key": "enemy_la8_arbiter_of_rays|Knife Flick|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la2_briar_huntmistress|Caltrop Spill|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la3_fen_hydra_spawn|Caltrop Spill|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la4_jackal_sun_archer|Caltrop Spill|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la2_reliquary_hart|Fall Back|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la3_toadback_smuggler|Fall Back|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la5_draugr_sled_robber|Fall Back|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la7_hob_horse_thief|Fall Back|strike"
+    },
+    {
+      "cue": "B701",
+      "key": "enemy_la8_treasury_chariot|Fall Back|strike"
+    },
+    {
+      "cue": "B703",
+      "key": "enemy_la3_toadback_smuggler|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B703",
+      "key": "enemy_la5_draugr_sled_robber|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B703",
+      "key": "enemy_la6_ashen_tithe_rider|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B703",
+      "key": "enemy_la7_hob_horse_thief|Scimitar Reave|strike"
+    },
+    {
+      "cue": "B703",
+      "key": "enemy_la7_hollow_herald|Cart Fishtail|strike"
+    }
+  ],
   "triggers": {
     "app.bestiaryReveal": {
       "file": "pipeline/sound-triggers.where.tsv",
