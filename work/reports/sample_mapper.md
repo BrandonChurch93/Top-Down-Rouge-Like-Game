@@ -6,6 +6,223 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 5, Dec 3, 2026, 12:32 PM MT: the carriers' answer kept by the body's id (my rules slowed a first-level ride)
+
+On rev 4 (de990ce6) and a merge of origin/main d6a3d888 (merge e6182caf; the code's commit 1bd5880d).
+`src/data/MANIFEST.json` not moved by me. D's files untouched.
+
+WHY: the lead asked a whole `npm test` on rev 4's tree (11:34 AM MT). MEASURED on de990ce6, niced, 11:35
+to 11:55 AM MT: 603 files, 602 passed, 1 failed; tests 9,336 passed, 1 failed, 46 skipped, 15 todo; build
+exit 0. The red one: `tests/sim/weapons/iron_bulwark.real.test.ts`, "owned at rank 1 from the start",
+timed out at its own limit of 72 s (it ran 76.7 s). No file of mine, and a fault of mine all the same:
+`glamour.ts` asked `landrule.carries` of every body on every tick on every land (its `tick`, its `step`
+and its `start`), and `carries` finds a body's name by `rosterBody`, a walk of the catalogue and the
+rosters. MEASURED by a loop of calls: 532 ns a call. Rev 2's glamour.ts (01b12cf3, in t32) held the
+same three lines.
+
+### What changed (four files of mine)
+
+- `src/sim/enemies/glamour.ts`, `carriesGlamour`: the owner and the form are tested on every call, as
+  `carries` tests them; the name's answer is kept by the body's id in a WeakMap by the data, as
+  `bodies.ts` and `lords/numbers.ts` keep theirs. MEASURED: 28 ns a call. Nothing of a run stands in it.
+- `src/sim/enemies/formation.ts`, `gridPart`: the same for a body's part in the grid.
+- `tests/sim/enemies/glamour.test.ts` (one test more): the kept answer beside `landrule.carries`' own for
+  every carrier and a body of the first Ride under each owner and form, there and back.
+- `tests/sim/enemies/formation.test.ts` (37 tests, one more): the kept part for each of the three bodies
+  and a body of LA1 under each owner and form, there and back.
+- No behaviour of either rule changes. No PICK is new.
+
+### MEASURED (this sandbox, niced; the whole run on e6182caf, 12:12 to 12:30 PM MT)
+
+- `npm test` whole (plan-values, tsc, vitest): exit 0. 603 files, 603 passed, 0 failed; tests 9,339
+  passed, 0 failed, 46 skipped, 15 todo (the skipped and the todo are in others' files: integration,
+  boss, world, cards; none in mine). 1,076.6 s (rev 4's whole run: 1,218.5 s).
+- `npm run build`: exit 0 (dist 2,782 files).
+- In that whole run, the weapons' rank 1 rides: iron_bulwark.real 62.5 s (rev 4: 76.7 s, red),
+  censer.real 57.2 s (rev 4: 70.4 s), frost_horn.real 50.6 s (rev 4: 62.0 s). Their limit is 72 s.
+- That one ride alone on the quiet machine (`iron_bulwark.real.test.ts -t "rank 1"`), in the dev copy:
+  rev 4: 67.6 s (the clone) and 69.6 s. Rev 5: 62.8 s, 65.0 s, 63.3 s. My two rules out of `rules.ts`'s
+  list (D's two left): 59.7 s, 62.9 s. No rule at all: 60.9 s, 61.0 s. The runs differ by about 2 s from
+  one to the next, so what is left of my two rules' cost (about 2 s by the means) is near the noise.
+- Rule-offs of the new lines: 11 of 11 red (`/tmp/memo_mut.py`, in the dev copy: no test of the owner
+  and the form; the owner not tested; an elite refused; the answer always yes, always no; one answer
+  for every body; and five of gridPart's). The 73 of rev 4 were not run again: no line of theirs moved.
+
+### NOT DONE, and what is not mine
+
+- With no land rule at all that ride takes about 61 s alone against its 72 s. In my whole run of 5:22
+  AM MT, on an older tree, the same rides took 34.6 to 41.0 s. UNKNOWN which revs the rest of the time
+  came with: not traced by me. The limit is the weapons' agent's; the lead has asked it.
+- What is left of the rules' cost on a land that holds none of their bodies is four calls a body a tick
+  (the frame's `rulesTick`, `rulesStep`, `rulesStart`, `rulesMarch`). A list of rules by land would end
+  it; the frame is D's, and I ask nothing of it now.
+- The mapper's O608 (its mail of 12:25 PM MT: "65 to 85% of Acolyte file requests enter as files",
+  ENEMIES-behaviours.md l.533): YES, I take the count. The rule decides which files march (taken or
+  denied), so the share is the rule's to count: files the director sent against files the rule marched,
+  on LA8's levels with the real director. Not counted in this rev; it is the next rev's.
+- The mapper's O504 (the Winter Sovereign's fight with the rider held across the ring did not end in
+  60,000 ticks): mine, unchanged, UNKNOWN still.
+- The lords' citations (the first lords' agent's note of 11:31 AM MT on my four lords' files): read by
+  a script and by eye against game-plan/ENEMIES-lords.md; 26 lines of comments stand on a wrong plan
+  line or quote words the line does not hold (sovereign.ts 18, archon.ts 3, monarch.ts 1,
+  sovereign-cards.test.ts 2, queen-fight.test.ts 1, march-late.test.ts 1). The mend is comments alone
+  and is the lords' next rev (agent/lords-2), not this branch's.
+
+## LAND RULES 7-8 rev 4, Dec 3, 2026, 11:25 AM MT: the file's word is the director's (never written by the rule); the two sides played together
+
+On rev 3b (f960b374) and a merge of ENEMIES 15 (d154ab8d, at agent/enemies 2776eaeb; merge c5d51ced).
+`src/data/MANIFEST.json` not moved by me. D's files untouched.
+
+WHY: rev 3 and 3b deleted `ai.file` from a body's bag when the rule denied its file or let it go. With
+ENEMIES 15 merged, three of D's tests in `tests/sim/director/file.test.ts` were red (MEASURED in the dev
+copy, 11:17 AM MT: its l.148, l.179, l.238): they read the word after the step. The fault was mine: the
+word is the director's. Rev 3b alone, without ENEMIES 15, is green as measured; 3b with ENEMIES 15 is not.
+
+### What changed (two files of mine)
+
+- `src/sim/enemies/formation.ts`: the rule reads `ai.file` and never writes or deletes it. A body it let
+  go, or refused, is known by the rule's own note (`ai.formation.file`: new, march, free) and is never
+  looked at again; `marchingIn(e)` is -1 for it. A file that was denied stays denied when a place of the
+  cap frees later (its bodies chase by then); a body a marching file refused stays refused whatever
+  becomes of the file. Nothing else of rev 3 changed: the march, the releases, the bracket, the cap.
+- `tests/sim/enemies/formation.test.ts`: 36 tests (34 of rev 3, their looks at the word turned round:
+  the word stays; two new). New: the two sides name one key; and THE TWO SIDES TOGETHER: on the first
+  level of LA8 the real director (ENEMIES 15) sends its first file and the real module marches it from
+  its birth tick, straight down the director's bearing at the gait's stride, the card's gap kept, into
+  view body by body under a neutral bracket that stands until the last body's grace is over, to a
+  release whole and unhurt near the rider or level with him, each word as the director wrote it.
+  Stronger: a denied file stays denied after the cap frees; a refused body is no file of its own; a
+  body let go is never marched again.
+
+### MEASURED (this sandbox, the clone at this rev's tree, niced, 11:22 to 11:25 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 101 files, 1,621 passed, 0 failed, 0 skipped (D's
+  file.test.ts among them). The M9 line: with a ground mark 26 (the list's 26), without 9 (the list's 9).
+- `npm run build`: exit 0 (dist: 2,782 files).
+- Rule-offs, in the dev copy of this tree: 73 of 73 red (rev 1's 23; 50 of the file). 71 were red in
+  the list's one run; two stayed green there ("denied not noted free", "newcomer refused not noted"),
+  two tests were made stronger for them, and both were then red (run alone). Among the 73: the sent key
+  differs from the read key (D's file.ts changed in the dev copy alone), the read key differs from the
+  sent key, and "the rule writes the word away" against formation.test.ts and against D's file.test.ts.
+- A probe of 120 s of waves on LA8.1 and LA8.10 with the real director (dev copy, not kept as a test):
+  every file the rule took was marched from its birth tick, came into view body by body and was let
+  go; no body of a file left the field by the far removal. On LA8.1 the cap was 1, on LA8.10 it was 3.
+- No whole `npm test` of mine beside trial t32: the trial in a fresh clone is the judge.
+
+### PICKS: none new (rev 3's four stand). NOT BUILT: as in rev 3, but for its first line (the sending is built, D's).
+
+## LAND RULES 7-8 rev 3b, Dec 3, 2026, 11:09 AM MT: rev 3 on main's T31 and ENEMIES 14b (merges alone, no file of mine changed but this one)
+
+By the lead's mail of 11:02 AM MT: rev 3 (2aa2e9ba) merged with origin/main (34a176cf, which holds
+T31's 2b954df4; merge ece9d702) and with ENEMIES 14b (b1c9b170; merge af50af12). `src/data/MANIFEST.json`
+not moved by me: it is origin/main's, byte for byte (MEASURED, `git diff --quiet origin/main HEAD`).
+One conflict, in this file: main held the copy of LORD 5-8 8; this branch's copy is kept whole, and
+every line of main's copy stands in it (MEASURED, a line-by-line look: 0 lines of main's missing).
+No file of the rule changed: formation.ts, glamour.ts, their tests and M9 rows and land-calls.test.ts
+are as in rev 3 (MEASURED, `git diff --name-only 2aa2e9ba HEAD` on those seven paths: none).
+
+### MEASURED (this sandbox, the clone at af50af12, niced, 11:06 to 11:09 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 100 files, 1,607 passed, 0 failed, 0 skipped. The M9 line:
+  with a ground mark 26 (the list's 26), without 9 (the list's 9), 35 cards played, 0 not built.
+- `npm run build`: exit 0 (dist: 2,782 files).
+- The rule-offs were not run again on this tree: the 68 of rev 3 stand as measured on rev 2's tree.
+- No whole `npm test` of mine beside trial t32: the trial in a fresh clone is the judge.
+- NOT DONE, as in rev 3: no test plays a file the real director sent (ENEMIES 15 was not on origin at
+  11:05 AM MT).
+
+## LAND RULES 7-8 rev 3, Dec 3, 2026, 10:45 AM MT: Geometric Formation (LA8), the Acolytes' file: its march, its release, its bracket
+
+Branch agent/land-rules-78, on rev 2 (01b12cf3) and a merge of ENEMIES 14 (d14b3d24, merge 73b8e38d).
+`src/data/MANIFEST.json` not moved by me. No line of mine in the frame's files and none in the frame's
+tests: the rule answers three more of the calls the frame's owner placed (ENEMIES 13: `tick`, `march`,
+`died`). By the lead's ruling (mail of 10:16 AM MT) the sending of a file is the director's, D's, in a
+rev of its own (ENEMIES 15); it was not pushed when this rev was made (origin/agent/enemies at d14b3d24,
+MEASURED 10:43 AM MT), so every file of this rev's tests is written by the test, as D said it will
+write it: `e.ai.file = { id, x, y }` at a body's birth (D's mail, 10:30 AM MT: STATED).
+
+### What it holds
+
+- `src/sim/enemies/formation.ts`: beside the Cantor's and the Lancer's axis of rev 1, the file.
+  THE WORD: `e.ai.file = { id, x, y }` (FILE_KEY), read with a guard of its types and no cast; a word
+  that is not whole is no word. TAKEN on the first tick the rule sees a file's bodies (`tick`): Marble
+  Acolytes all, no more than the card's count (l.605, "up to three bodies per file", by its word), one
+  bearing that is a floor axis, a place of `LandRule.GeometricFormationCap` free (l.605, "counts each
+  active file"; the rule's own count, `formationInPlay`, now holds the marching files beside the axis
+  bolts and rams), and in a lesson no other file marching. A file that is not taken loses its word at
+  once and its bodies chase as ever (l.609). A body that joins a marching file is taken while the count
+  holds and it is an Acolyte of the file's bearing, else it is let go alone. THE MARCH (`march`): the
+  card's gait by its word (l.608, "Column marches at Walk"), straight down the bearing under the solids'
+  rule (Host.step), turned to it; no card begins and the touch stands as the module wrote it (l.606, "no
+  inside-lane attack"; l.608, "individual Graze touch only, no group hit"). LET GO, the whole file
+  (l.608): a member within the release length of the rider, centre to centre; a member's health lower
+  than the rule last saw, or a member killed (`died`); a member's march stopped short by a solid; and
+  the file's first body level with the rider along the bearing (a PICK, below). Let go, each body loses
+  its word and is the module's own from its next thought (l.609, "no body pause or bonus damage"). THE
+  BRACKET (l.606): one hazard that hurts nothing (`effect: 'none'`, the neutral class, never live), a
+  capsule from the file's first centre to its last, of a body's radius, moved with the file, from the
+  tick after a member is first in view until every member's arrival grace is over (`out: 'faded'`), or
+  until the file is let go (`out`: near, hit, blocked, past, denied).
+- `tests/sim/enemies/formation.test.ts`: 34 tests (18 of rev 1, two of them changed for the Acolyte's
+  part and the note's two new words; 16 of the file) in the real module, every number read from the
+  data: the three measures by the card's sentences; the march (straight, the gait's stride, the spacing
+  kept, facing, velocity, no card, a body with no word chases); the touch after the grace; the bracket
+  (a tick after first view, neutral, never live, its shape tick by tick, faded at the grace's end, none
+  after; held to the last body's grace for a file that comes into view body by body); each release
+  (near and not before, level with the rider, a hit, a death, a hit after a mend, a blocked footing);
+  the cap (files counted, none beyond it, a taught Cantor's plain aim with the cap full of files); one
+  file in a lesson and the cap's count after; no file of too many bodies, of another body, of two kinds,
+  of two bearings, off the axes; a joining body (taken, another body, another bearing, beyond the
+  count); a word that is not whole; an Acolyte asked for an aim gets the plain one.
+- `tests/sim/enemies/formation.m9.ts`: the row now plays the card whole: the Lancer's lane of rev 1,
+  then a file of the card's count marches through its arrival grace in the real module and its bracket
+  is counted with the neutral cues; the row throws if the file did not march straight or laid no
+  bracket. D's m9.test.ts is unchanged.
+
+### PICKS (4 new, each marked in `src/sim/enemies/formation.ts` with its plan line; 9 in the file)
+
+1. The release length is read as the first length of the card's Strike, by place (l.608; the table's
+   l.734 names it `column_release_L`, a name the data holds nowhere). To undo: the place in `fileRelease`.
+2. "first a single open file" (l.605) names no time: one file marches at a time while a lesson's beat
+   runs; after it, as many as the cap holds. To undo: the lesson's line in `tick`.
+3. A file whose first body is level with the rider along its bearing, or past him, is let go (l.608
+   names three releases and none for a file whose row misses the rider by more than the release length:
+   it would march off the field holding its place of the cap). To undo: the line of 'past' in `tick`.
+4. The bracket's shape: the plan gives it no measure (l.606); it is the capsule from the first centre
+   to the last, of a body's radius. To undo: the shape in `tick`.
+
+The hit is known by a fall of the member's health since the rule last looked (l.608): the PICK of Fae
+Glamour's l.597 (rev 2), used again, not counted twice.
+
+### NOT BUILT, by name
+
+- The sending of a file (l.605, "the waves' rostered column budget"; how many files a wave sends, where,
+  the spacing at birth): the director's, D's ENEMIES 15. No test here plays a file the real director
+  sent: UNKNOWN until that rev is pushed. If a file of mine must change for it, a rev 4 follows.
+- The bracket's picture ("broken ivory", "opens then fades", l.606, l.609) and any sound: the picture's
+  side; the sim gives the hazard, its shape each tick and the word of its end (`own.out`).
+- The bracket stands from the tick after a member's first tick in view: the module notes a body's first
+  tick in view as that body's own tick begins, after the rules' look.
+- A body pulled back to the ring by the module's far rule keeps marching if its file still marches: the
+  plan names no rule for it.
+- Of rev 1, unchanged: "clear" for the Cantor's ray (no solid stops a shot in the state).
+
+### MEASURED (this sandbox, the clone at this rev's tree, niced, 10:41 to 10:44 AM MT)
+
+- `node tools/plan-values.mjs --check`: exit 0. `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/data/modules.test.ts tests/tools`: 99 files, 1,569 passed, 0 failed, 0 skipped. The M9 line:
+  with a ground mark 26 (the list's 26), without 9 (the list's 9).
+- `npm run build`: exit 0 (dist: 2,708 files).
+- Rule-offs, in the dev copy of this tree's three files on rev 2's tree (before the merge of ENEMIES
+  14): 68 of 68 red (the 23 of rev 1 again, 45 of the file), among them "rule off, the M9 row", "tick
+  off, the M9 row", "march off, the M9 row" and "bracket off, the M9 row" against m9.test.ts.
+- No whole `npm test` of mine beside a trial (the lead's word): the trial in a fresh clone is the judge.
+
 ## LAND RULES 7-8 rev 2, Dec 3, 2026, 10:29 AM MT: Fae Glamour (LA7), the copy, the step to it and the parent's tell from there
 
 Branch agent/land-rules-78, on rev 1 (9ef5e25d). `src/data/MANIFEST.json` not moved by me. No line of
