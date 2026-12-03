@@ -1,5 +1,73 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## The stand-in: a kit card in whose place a signature's beat plays is still told and struck (Dec 3, 2026, 3:20 PM MT)
+
+Revs: 9b08f66f on branch agent/boss-set (= THE SET d1bb9a35 + this one commit, for t34 on the lead's word),
+merged into agent/boss as ba8b5781. src/data/MANIFEST.json is not moved.
+
+**The red** (the contract agent, 3:04 PM MT; the lead, 3:07 PM MT): with the set on trial/t33d's tip and SOUND
+15, tests/sound/owed.test.ts found two lines of the LA5 Crag Wyvern Matriarch silent that were not on the owed
+list: B571 `attackBeat enemy_la5_crag_wyvern_matriarch|Rookery Call|strike` and B686 `...|Rookery Call|tell`.
+
+**The cause**, MEASURED (a temp test, not kept: a land-5 Skylord fight through `bossFixture`, 3,600 ticks): the
+boss's hazards carried `Block Drop|S2`, `Swoop|S1` and `Interruptible Frost Breath` with no card; none carried
+`Rookery Call`; Enemy.act held `move` and no card through the breath. skylord-la5.ts lays its beat `instead`
+of the joint `call` (LA5-frostpeak-pass.md l.106: the cone in the place of S3's ring), under the signature's
+name. My sender says a mark by the name its hazard carries and a bare card by Enemy.act, so the kit's name was
+never said. It is the lead's case (1): no ride of the sound's test ended early. The Fliers were still called.
+
+**The plan's words** (src/data/sound.json): B686 "tell of S3 Rookery Call on every member card"; B571 "strike
+of S3 Glacial Breath and Call, with the breath, only when the breath is not interrupted: the call that brings
+up to 3 Crag Wyverns"; B230 "warning (tell) of Interruptible Frost Breath". All three are owed at once.
+
+**The cure** (src/sim/boss/index.ts `stoodFor`, `playingOf`; beats.ts `Playing.standIn`, `kitCodeOf`,
+`sayAct`): while a role's beat laid `instead` of an attack of the kit runs, the sender is told the kit card it
+stands for (the kit's own name of the attack the joint named, and its code), and says it as a card that lays
+no mark: `tell` on the beat's first tick with `liveAt` the tick the beat's strike begins; `strike` and
+`recovery` on the first tick of the beat's recovery, the tick its helpers are called. A beat that is cut (it
+ends in a stand) says no strike. Events only: no rule, no pixel and no field of state is moved; the sender's
+memory is the one it had.
+
+- PICK (index.ts, `stoodFor`; sound.json B571; LA5-frostpeak-pass.md l.107): the card's strike is said where
+  the breath ran through, at its end, never at its first tick. To undo: say `strike` for the beat's part
+  `strike`.
+- WAITS: the card is found by reading the role's kit under the joint's word (`kit.call.name`). A firm word of
+  role.ts for it is asked of the roles' agent (low).
+
+**Test** tests/sim/boss/stand-in.test.ts (new, 18 tests): every Skylord of the eight lands, in both forms, with
+the table of roles wired, tells and strikes every attack of its kit within two loops; the Matriarch's Call is
+told on the tick and for the tick of the breath's tell, once, and struck on the tick the bodies of the fight
+grow by her Fliers; a breath cut from her back strikes no Call and brings no Flier.
+
+MEASURED:
+- `npx vitest run tests/sim/boss/stand-in.test.ts` on d1bb9a35 + the cure, and on the tip: 18 passed.
+- Red control, `if (stood) return stood;` turned off in index.ts: 4 failed (land 5 in both forms, both tick
+  tests), 14 passed. Put back.
+- On the never-pushed scratch f2f382f1 (50d5c2e4 + SOUND 4eaa7c81 + 9b08f66f): the Matriarch's eight rides of
+  tests/sound/bosses.ts (a temp test, not kept) say the Call's tell 11/11/11/1 (LA5.4: standing, chasing,
+  sweeping, the kill) and 8/8/8/1 (LA5.8), its strike 11/11/11/0 and 8/8/8/0.
+- Same scratch, 3:13 to 3:16 PM MT, `nice -n 15 npx vitest run tests/sound tests/sim/boss`: 136 files, 135
+  passed, 1 failed; 2,376 tests passed, 1 failed, 10 skipped, 10 todo; `npx tsc --noEmit -p .` 0. The one red:
+  owed.test.ts "no listed line sounds". On that base the list of 4eaa7c81 (805 lines) was made before any
+  sender of the bosses; it is not the list of the contract agent's scratch. With the list lowered by the
+  test's own write on the scratch (`SOUND_OWED_WRITE=1`, 603 lines fall, not committed, put back): owed.test.ts
+  6 passed, B571 and B686 not on the list.
+- 6e92c075 (the tip before the cure), whole run 2:51 to 3:10 PM MT: 627 files passed, 0 failed; 9,639 tests
+  passed, 47 skipped, 14 todo, 1 expected fail; tsc 0; build 0 (dist: 2,911 files).
+
+NOT MEASURED when this was written: the whole `npm test` and build on 50d5c2e4 + 9b08f66f (running since 3:18
+PM MT) and on ba8b5781; owed.test.ts on the contract agent's scratch of the lead's list.
+
+NOT DONE: the Warlord's and the Runner's kits are not ridden by the new test. STATED by grep of `instead: true`:
+the two other beats laid `instead` stand at `perch` (skylord-la2.ts) and at `rest` (runner-la4.ts), no kit
+card's place.
+
+OPEN, the lead's to rule: the sound agent's SOUND 16 (agent/sound bd77458e) cures the same red by keying B571
+and B686 to `Interruptible Frost Breath`. STATED, not run: under that keying a breath cut in its 0.4 s has
+already said its strike. Both cures together do no harm: the Call's events then ask nothing.
+
+A stamp I did not read off the clock: none in this section.
+
 ## J MOMENTS, the table of roles, the ring at a map wall, M9's floor tick by tick (Dec 3, 2026, 2:37 PM MT)
 
 Branch agent/boss. The revs, oldest first: e35d1d55 (J MOMENTS), f9a64d05 (the handed-in rev of MOMENTS: the
@@ -11,11 +79,15 @@ src/data/MANIFEST.json is not moved by any of them.
 ### What is handed in and what is not
 
 - f9a64d05: HANDED IN at 2:33 PM MT, taken by the lead at 2:35 PM MT for t34 in 2cbabb62's place.
-- d1bb9a35 (the set): NOT handed. Its whole npm test runs on a never-pushed scratch (fa71f132 = trial/t33d's
-  tip 50d5c2e4 + d1bb9a35) since 2:32 PM MT. It is handed only when that run is green.
-- 6e430767: NOT handed; no whole run of its own yet.
-- The ring at a map wall: built, not committed (see below); it turns one test of the roles' red by the
-  rule's own third line, and rides as a set of two with that test's mend.
+- d1bb9a35 (the set): HANDED IN at 2:52 PM MT, taken by the lead at 2:52 PM MT as ONE SET for t34 in
+  f9a64d05's place. MEASURED 2:32 to 2:51 PM MT, `nice -n 15 npm test` on the never-pushed scratch fa71f132
+  (trial/t33d's tip 50d5c2e4 + d1bb9a35): 662 files passed, 0 failed; 10,251 tests passed, 0 failed, 47
+  skipped, 14 todo, 1 expected fail; plan-values 0; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,302
+  files). NOT MEASURED: d1bb9a35 alone on main; the scratch does not hold the stores' 97ec33d5.
+- 6e92c075 (the tip then): NOT handed. It is the set + 6e430767 (M9's floor tick by tick) + 8b35da13 (the
+  ring at a map wall) + 1b9d1555 (three citations) + the merge of the roles' mend of runner-ring.test.ts
+  (agent/boss-2-ring 5b75b1c5). Its whole run on main goes since 2:51 PM MT; it rides the trial after t34
+  (the lead, 2:52 PM MT).
 
 ### J MOMENTS (f9a64d05)
 
@@ -98,7 +170,7 @@ hurt on which a piece of its cast stood in its tell), and the test expects none 
 - NOT HELD by it: a mark that is one hazard and no group (its tell and its strike are one shape of one
   hazard; the floor reads groups).
 
-### The ring at a map wall (built, NOT committed; the lead's order (2) of 1:58 PM MT)
+### The ring at a map wall (8b35da13, with the roles' mend 5b75b1c5 merged in 6e92c075; the lead's order (2) of 1:58 PM MT)
 
 The plan's line: kit/addenda/007-a-ring-and-the-solids.md, rule 5 (l.22 to l.26), on ENEMIES-bosses.md l.78.
 `ringSpot(solids, knight, r, clear, keep, ground?)` of src/sim/boss/index.ts takes the map's walls
@@ -126,7 +198,28 @@ holds him; the 2 L after those.
   (the 2 L yields where the wall leaves no spot with it), and the test's file is the roles'. Mailed to the
   roles' agent between 2:33 and 2:36 PM MT (my mail's stamp said 2:40 PM: a guessed stamp, my fault) with the four lines of
   the mend. The rev rides with that mend, as one set of two.
-- NOT MEASURED: any whole run with it.
+- THE MEND, the roles' (agent/boss-2-ring 5b75b1c5, one file, merged in 6e92c075). STATED by its mail of
+  2:42 PM MT: 96 of 96 Runner locks give the lock's own spot (36 with no wall, 52 where the walls give the
+  keep-inside, 8 where they leave none); the sweep 2,797 places, 418 at such a wall. MEASURED by me on
+  6e92c075's files: runner-ring.test.ts and ringspot-walls.test.ts, 2 files, 14 passed; tsc 0.
+- At a map wall lockSpot asks the field for the props within `2 * r - min(keep, bodyR)` of the knight: the
+  reach there is the radius less his body's.
+- The Skylord's perch beyond a courtyard's wall is the roles' cure in their own files (their line of 2:52 PM
+  MT): it reads state.field.bounds and nothing of the ring's lock.
+
+### BUILD-32 (the manager, 2:35 PM MT; the lead's mail of 2:39 PM MT): what is mine of it
+
+- 1 (c): the Origin line is ENEMIES-bosses.md l.153. Mended in three comments of src/sim/boss/index.ts
+  (1b9d1555). A fourth stands in skylord-la5.ts l.75, the first cards agent's (one line sent).
+- 2 (g), the plain-kit count. Fights by role MEASURED from the data (a one-off test file, not in the repo):
+  224 fights = 24 giants, 40 Breakers, 32 Skylord, 32 Warlord, 24 Runner, 32 Marksman, 32 Bombardier, 8
+  lords. The table STATED from roles.ts. On main 3717e06c: 141 fights play a role's plain kit and no
+  signature (77 of Skylord, Warlord, Runner in lands 2 to 8; 32 Marksman; 32 Bombardier). The morning's 109
+  did not count the Bombardier, which was not built then. With bbbb4408: 137. With the set d1bb9a35: 64,
+  all of them the Marksman's and the Bombardier's, of which the folder holds no signature file.
+- 1 (f): the boss hands a helper to enemies.spawn with form 'helper' and plays nothing of it; src/sim/boss
+  holds nothing of the attack budget. STATED: src/sim/enemies/hand.ts l.60 and l.184 hand a helper the
+  regular's cards. Whether those take places of the ceiling is the enemies' agent's to say.
 
 ## J BEATS: the one sender of attackBeat, hazardEnded and bossBeat for the middle bosses (Dec 3, 2026, 1:39 PM MT)
 
