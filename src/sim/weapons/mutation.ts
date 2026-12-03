@@ -14,8 +14,8 @@
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, Json, JsonObject, Slot, State } from '../contract/index';
-import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn, mutationId } from './frame';
-import type { Control, DotGate, Fire, Kill } from './frame';
+import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, guardFacts, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn, mutationId } from './frame';
+import type { Control, DotGate, Fire, HitOptions, Kill, SentHit } from './frame';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
@@ -131,13 +131,20 @@ function record(m: Books, own: JsonObject, dealt: number): void {
   ownList<[number, number]>(m.all, 'ledger').push([m.now, dealt]);
 }
 
-/** A direct mutation hit: table health x P, under the line's and the build's ledgers; no crit of its own. */
-function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, smite = false): void {
+/**
+ * A direct mutation hit: table health x P, under the line's and the build's ledgers; no crit of its own.
+ * `guard` is what a guard reads of it (frame.ts, guardFacts): the lead's pick of Dec 2, 2026, 10:47 PM MT, "a
+ * mutation's hit carries the origin and the kind of its own body if it has one, else none".
+ */
+function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, guard: Pick<HitOptions, 'from' | 'area'>, smite = false): void {
   let amount = hp * m.pw.P;
-  if (smite && isBig(e)) amount *= 1 + num('status_smite_bonus');
+  const smote = smite && isBig(e);
+  if (smote) amount *= 1 + num('status_smite_bonus');
   amount = Math.min(amount * (1 + rotOn(m.state, e)), left(m, line, own));
   if (amount <= 0) return;
-  const result = m.ctx.modules.enemies.damage(m.state, m.ctx, { enemyId: e.id, amount, weapon: mutationId(line), crit: false });
+  const sent: SentHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
+  if (smote) sent.smite = true;
+  const result = m.ctx.modules.enemies.damage(m.state, m.ctx, sent);
   credit(m.state, mutationId(line), result.dealt);
   record(m, own, result.dealt);
 }
@@ -218,7 +225,8 @@ function steel(m: M, stage: number, own: JsonObject): void {
   if (riding || stage >= 2) {
     for (const e of touching(m)) {
       if (!rearmed(m, e, 'mutSteel', rearm!)) continue;
-      if (stage >= 2) strike(m, 'steel', own, e, contactHp);
+      // For a guard: the mount's own body touches, a direct hit from the knight's place.
+      if (stage >= 2) strike(m, 'steel', own, e, contactHp, { from: m.state.rider.pos });
       if (riding) addBleed(f, e, bleedBasis! * m.pw.P, num('status_bleed_s'), stacks);
     }
   }
@@ -262,7 +270,8 @@ function fire(m: M, stage: number, own: JsonObject): void {
       if (was) delete e.status['mutFireIn'];
       continue;
     }
-    if (due && m.pw.P > 0) strike(m, 'fire', own, e, inside.hp / m.pw.P);
+    // For a guard: the trail is a field on the ground, an area hit from the piece's newer end.
+    if (due && m.pw.P > 0) strike(m, 'fire', own, e, inside.hp / m.pw.P, { from: { x: inside.x1, y: inside.y1 }, area: true });
     // Burn on the first entry, or on an entry after the rearm; standing on the trail does not renew it.
     if (!was) {
       e.status['mutFireIn'] = true;
@@ -292,7 +301,10 @@ function storm(m: M, stage: number, own: JsonObject): void {
   if (!every(m, own, 'arcAt', period!)) return;
   const first = nearestFirst(foes(m.state), at, radius! * m.pw.G)[0];
   if (!first) return;
-  strike(m, 'storm', own, first, hp!);
+  // PICK (the lead's pick of Dec 2, 2026, 10:47 PM MT, "its own body if it has one"; BALANCE-build.md l.154,
+  // "jump radius from last foe"): the arc leaps from the mount, a direct hit from the knight's place, and
+  // each jump from the foe it leaves.
+  strike(m, 'storm', own, first, hp!, { from: at });
   if (stage < 3) return;
   const [jumps, jumpRadius, jumpHp] = tuple('storm', 3);
   const visited = [first.id];
@@ -301,7 +313,7 @@ function storm(m: M, stage: number, own: JsonObject): void {
     const next = nearestFirst(foes(m.state).filter((e) => !visited.includes(e.id)), last.pos, jumpRadius! * m.pw.G)[0];
     if (!next) break;
     visited.push(next.id);
-    strike(m, 'storm', own, next, jumpHp!);
+    strike(m, 'storm', own, next, jumpHp!, { from: last.pos });
     last = next;
   }
 }
@@ -359,7 +371,9 @@ function holy(m: M, stage: number, own: JsonObject): void {
     if (every(m, own, 'gloryAt', period!)) {
       // The strongest visible bodies (aim_strongest_rule): the big ones first, then the most health left.
       const order = aimable(m.state).sort((a, b) => Number(isBig(b)) - Number(isBig(a)) || b.hp - a.hp || a.id - b.id);
-      for (const e of order.slice(0, most)) strike(m, 'holy', own, e, hp!, true);
+      // For a guard: a flash on the chosen bodies, with no body of its own and no place on the ground: a
+      // direct hit that passes.
+      for (const e of order.slice(0, most)) strike(m, 'holy', own, e, hp!, { from: null }, true);
     }
   }
 }

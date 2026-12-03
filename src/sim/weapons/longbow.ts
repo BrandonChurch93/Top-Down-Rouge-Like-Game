@@ -76,7 +76,12 @@ function tick(f: Fire): void {
       a.taken.push(e.id);
       a.hits -= 1;
       const big = rowHas(f, 'big_bonus') && isBig(e) ? 1 + row(f, 'big_bonus') : 1;
-      hit(f, e, row(f, 'damage'), { local: a.share * big });
+      // For a guard: a direct hit from the arrow's place; it pierces when its pierce count is 1 or more,
+      // whatever gave it (the row's or Fletching's: the lead's pick of Dec 2, 2026, 10:47 PM MT).
+      // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying ... body's place at the hit"):
+      // of the arrow's path this tick, the place it came from (the tick's start), so an arrow that has
+      // flown through a body in one tick still comes from the side it flew in from.
+      hit(f, e, row(f, 'damage'), { local: a.share * big, from, pierces: row(f, 'pierce') + f.d.extraPierce > 0 });
       const chill = rowHas(f, 'chill_stacks') ? row(f, 'chill_stacks') : 0;
       if (chill > 0) addChill(f, e, chill);
       if (rowFlag(f, 'freeze')) freeze(f, e);
