@@ -3,9 +3,9 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## SCENE 21: R48, a circle's second place is the knight's shown place (written Dec 3, 6:02 AM MT)
+## SCENE 21: R48, a circle's second place is the knight's shown place (written Dec 3, 6:01 AM MT)
 
-Branch `agent/scene-21`, on SCENE 20 225fdae8: one commit and this report's own. Outside my folders:
+Branch `agent/scene-21`, on SCENE 20 225fdae8: one commit (c95b3543) and a second that mends this report's words. Outside my folders:
 nothing. `src/data/MANIFEST.json` not moved. Main is not merged in (my tree holds 4d7e88cd; R48's row was
 read from origin/main 69ba195c, `git show origin/main:kit/REQUESTS.md`, l.64).
 
