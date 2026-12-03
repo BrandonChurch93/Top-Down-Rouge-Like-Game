@@ -306,3 +306,29 @@ The clear's gold is 70.8 once on both seeds (chest_gold_at_end = gold.chestGoldA
 What this changes in the list "Not done" above: item 1, the giant is now killed by the kiter (the boss's death checkpoint is reached once) but no run kills the last boss, so the Clear, the boss's chest and the gold pile are still not ridden; item 6, WEAPONS 4 has gone through the bed.
 
 UNKNOWN: which of the merged heads moved the `straight` run's hash while its printed facts stayed the same (not looked into). Not through the bed yet: B CAMERA (not pushed at 8:30 PM), C's heads after 09a156d.
+
+## The camera and the wall in whole runs (the lead's job of 8:36 PM MT; A's limit moved to 9:15 PM)
+
+Heads in: main 4793ceb, B `agent/rider-field` 9d89f6e (B CAMERA), C `agent/weapons` 3d5a028 (Weapons 5: the radial cap on `state.view.base`, the contract's own `pushShare`; Weapons 6: the prose numbers by the data's views), D `agent/enemies` 23a0a1b (D CLIP; the stand-in type `PushShareCall` out), E e1eda4f, J 4b332a1. Greens on the way: a91fb37 (main 4793ceb + C a3ccb2d: 121 files, 1613 passed, 20 skipped), 549a944 (+ B CAMERA: 122 files, 1643 passed, 20 skipped).
+
+MEASURED, 8:46 to 8:49 PM, on the tree of the commit that holds this section: `npm test` exit 0, 125 files, 1679 passed, 28 skipped (173 s); `npm run build` exit 0, dist/ 647 files, 12,260,472 bytes, 0 outside addresses, 0 paths that are not relative. The owed list of the engine-math ban is empty.
+
+New in the bed:
+
+- `tests/sim/integration/ring.ts`: a watch of every ring fight of every run, printed as the line "the ring:". The camera: from a tick after the ease's ticks (`boss_camera_ease_s`) while a fight stands with its ring, the zoom and how far the whole outer ring (the ring's radius and the band, the rider module's `RING_BAND_L` until the data's view `boss_arena_band_L` is on main) lies inside the HUD-clear rectangle. The wall: every push that waits on a body (`SharedStatus.push`), read at the end of each call and, through the bed's spy, as soon as `enemies.push` gives back (the Rise again's push is asked and applied inside one call); for a push on a body inside a locked wall whose whole length would end past it, where the body stands after its owner's next move, against the point where the push's line meets the wall (the bed's own sum).
+- `tests/sim/integration/run-wide.test.ts`: the kiter, seed 20261202, on the first window of the plan's table (BALANCE-feel.md l.55: Computer 16:9, the top HUD share 12%) built by `viewOf(aspect, data, share)`. PICK: "the wide window" is read as that row; the sideways phone is not ridden in a whole run.
+- `tests/sim/integration/run-wall.test.ts`: the rider `far`, seed 20261203, with the revive bought.
+
+What the runs gave (MEASURED in that `npm test`):
+
+| run | end | the ring | end hash (checkpoints) |
+| --- | --- | --- | --- |
+| the kiter on Computer 16:9 with its strip, 20261202 | death at tick 25882, in the first fight (from tick 18180): 14 openings, 13 loops of 8.6 to 9.75 s; one hand | 7793 ticks after the ease: the zoom 1.0774410774410774 at every one (the table's 1.08x), the outer ring inside the HUD-clear rectangle at every one, by 0 L at the least; cut in 0 ticks | 1e517dc723f61cc8 (46) |
+| `far` with the revive, 20261203 | death at tick 23469 after one Rise again in the fight; 9 openings | 1 push waited while the ring was locked (the Rise again's, on a helper inside the wall); its whole length would have ended past the wall; a tick later the helper stood 0 L from the point where its line meets the wall, not past it | 7523e48f2eaab9ac (42) |
+| the five runs of before | as at 549a944 | on the fixture's square window the zoom stays 1 and the outer ring is inside by 2.6 L at the least; no push waited in a locked ring | the kiter 040b159fb4afbd43 (89), `far` abb5e45e0559e392 (38), `straight` f7463936f5fb9be6 (35), scripted eab148c08c3a09da (37), scripted + purchases e87273d611665749 (44): the same as at 549a944, so Weapons 6 and D's 23a0a1b moved no run |
+
+Read with care:
+
+1. The wall is met by one push in one run, and it is the Rise again's. No weapon's push waited on any body while a ring was locked, in any run: the kiter's pushes waited 1178 times in the field and 0 times in his two fights (10806 ticks, 94 helpers killed there), the scripted + purchases run's 175 times and 0. UNKNOWN why (the helpers may die of the hit that would push them; not looked into). So a weapon's push at the wall is tested by D's own tests only.
+2. On the wide window the kiter gets one hand of cards and dies in the first fight; on the square window he gets five and kills the giant. His seventh opening there began with no helper standing (5 6 6 6 6 5 0 6 5 6 5 5 6 6). `run-wide` does not hold rule 7 of addendum 005 to that run; whether the helpers were killed before the opening or not called is UNKNOWN.
+3. "From the ease's end" is read as from one tick after `ticksOf(boss_camera_ease_s)` ticks of the fight in the state, so that the reading does not hang on which of the rider and the boss comes first in the tick.
