@@ -164,7 +164,8 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
         const sample = entryIn(file.elements);
         const view: BestiaryView = { ...a, met: bodiesOf(land), land, ...(sample === null ? {} : { opened: bodiesOf(land).find((id) => fitsLand(id, land))! }) };
         const tiles = tilesOf(laid(file, view));
-        if (lines(tiles) !== lines(theirs)) continue;
+        // A page that took fewer columns for its names is the plan's (codex_bestiary_plan.test.ts), not this rule's.
+        if (tiles[0]!.tile.box![W] !== mine[0]!.tile.box![W] || lines(tiles) !== lines(theirs)) continue;
         held += 1;
         const open = theirs.find((t) => !isDark(t.tile))!.tile;
         for (const { tile } of tiles) {
@@ -181,7 +182,7 @@ describe('the land pages of the Bestiary (research/round7/compose/screens/codex_
     console.log(`bestiary: the names' rule held against the composed page of two lines ${held} times`);
   });
 
-  it('OWED: the names that do not fit their tile with every body of the land met, by name (a word wider than the tile: the lists take fewer columns there)', () => {
+  it('OWED: the names that do not fit their tile with every body of the land met, by name (a word wider than the tile at the fewest columns of the plan: the lists lay the wide tile there)', () => {
     const found: string[] = [];
     for (const { file, moment, family, size } of landFiles) {
       const sample = entryIn(file.elements);

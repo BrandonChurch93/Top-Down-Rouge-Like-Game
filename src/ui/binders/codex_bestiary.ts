@@ -6,7 +6,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { hasWords, nameOf } from '../words';
-import { growHead, growOwnWords, needOf, ownNeeds } from '../own-words';
+import { growHead, growOwnWords, needOf, ownNeeds, saidBy, wordWidth } from '../own-words';
 import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
@@ -389,24 +389,180 @@ function dress(tile: LayoutElement, id: string, met: boolean, sample: LayoutElem
     return child;
   });
 }
+// ---------------------------------------------------------------------------------------------------------
+// THE LISTS' PAGE PLAN (research/round7/compose/list/screens/codex_bestiary.py `page_plan`: "The grid's own
+// columns where every name holds; else fewer"; dk/tiles.py `tile_grid`, the name under the picture; dk/box.py
+// `across`). The lists lay a land's page for the names of the bodies their fixture has met; a view that has met
+// more may bring a name the page's tiles do not hold. The page then takes fewer columns, as the lists take them,
+// down to the lists' two. Every measure is read off the file's own tiles: the row's width and gap, the tile's
+// shape (the kit's well), how far the rim reaches in, the air between a picture and its name, the padlock's
+// share of the tile. STATED: the kit's own numbers are in no file of src/data, so the shape, the rim and the
+// padlock of a tile of another width are true to the half unit, not to the hair (tests/ui/binders/
+// codex_bestiary_plan.test.ts says how many stand on the lists' own boxes).
+// NOT BUILT: the lists' next step, wide tiles with the name at the picture's right (two columns, then one).
+
+/** The lists' least columns of tiles with the name under the picture (codex_bestiary.py `page_plan`, `range(first, 1, -1)`). */
+const LEAST_COLUMNS = 2;
+/** The composed boxes stand on halves of a unit (dk/box.py `r05`). */
+const HALVES = 2;
+const HAIR = 1e-3;
+/** dk/box.py `r05`: to the nearest half, a quarter going to the even half (the lists' own rounding, Python's `round`). */
+function toHalf(v: number): number {
+  const n = v * HALVES;
+  const near = Math.round(n);
+  return (Math.abs(n - Math.floor(n) - 1 / HALVES) < HAIR && near % HALVES !== 0 ? near - 1 : near) / HALVES;
+}
+const upToHalf = (v: number): number => Math.ceil(v * HALVES - HAIR) / HALVES;
+const downToHalf = (v: number): number => Math.floor(v * HALVES + HAIR) / HALVES;
+/** How far off the file's own measure the row's width, and under its narrowest gap the row's gap, are looked for: in halves of a unit. */
+const WIDTH_STEPS = [0, 1, -1, 2, -2];
+const GAP_STEPS = [0, 1, 2, 3];
+
+const nameIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
+const pictureIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.picture !== undefined);
+const PADLOCK_END = ' padlock';
+const lockIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name.endsWith(PADLOCK_END));
+/** A tile whose name stands under its picture (or that has no name): not the lists' wide tile, the name at the picture's right. */
+function nameUnder(tile: LayoutElement): boolean {
+  const [name, picture] = [nameIn(tile), pictureIn(tile)];
+  return name === undefined || picture === undefined || name.box![Y]! >= picture.box![Y]! + picture.box![H]!;
+}
+
+/** dk/box.py `across`: `cols` cells across `width` with `gap` between, each on the halves; the tile is the narrowest cell wide, in the middle of its cell. */
+function across(width: number, cols: number, gap: number): { wide: number; lefts: number[] } {
+  const each_ = (width - gap * (cols - 1)) / cols;
+  const cells = Array.from({ length: cols }, (_, i) => {
+    const from = upToHalf(i * (each_ + gap));
+    return { from, wide: Math.max(0, downToHalf(i * (each_ + gap) + each_) - from) };
+  });
+  const wide = Math.min(...cells.map((c) => c.wide));
+  return { wide, lefts: cells.map((c) => toHalf(c.from + (c.wide - wide) / HALVES)) };
+}
+
+/** A land's grid as its file composed it: what `tileAt` lays a tile of another count of columns from. */
+export interface TileGrid { cols: number; left: number; top: number; width: number; gap: number; rowGap: number; wide: number; high: number; inset: number; air: number; lock: number | null }
+/** A tile of a grid at a count of columns: its size, the tiles' left edges in a row, the picture's inset, and the padlock's side. */
+export interface TilePlan { cols: number; wide: number; high: number; lefts: number[]; inset: number; lock: number | null }
+
+/** Read a land's grid off its tiles; null where the tiles are no grid of pictures with names under them, or the row cannot be read. */
+export function gridOf(tiles: readonly LayoutElement[]): TileGrid | null {
+  const first = tiles[0];
+  if (first === undefined || first.box === undefined || !tiles.every((t) => t.box !== undefined && nameUnder(t))) return null;
+  const [left, top, wide, high] = first.box as [number, number, number, number];
+  const row = tiles.filter((t) => t.box![Y] === top);
+  const cols = row.length;
+  if (cols < LEAST_COLUMNS || !tiles.every((t) => t.box![W] === wide && t.box![H] === high)) return null;
+  const [named_, dark] = [tiles.find((t) => nameIn(t) !== undefined && pictureIn(t) !== undefined), tiles.find((t) => lockIn(t) !== undefined)];
+  if (named_ === undefined) return null;
+  const [name, picture] = [nameIn(named_)!, pictureIn(named_)!];
+  const inset = picture.box![X]!;
+  const air = name.box![Y]! - (picture.box![Y]! + picture.box![H]!);
+  const lefts = row.map((t) => t.box![X]! - left);
+  const span = lefts[cols - 1]! + wide;
+  const under = tiles[cols];
+  const rowGap = under === undefined ? null : under.box![Y]! - top - high;
+  const narrowest = Math.min(...lefts.slice(1).map((x, i) => x - lefts[i]! - wide));
+  const gaps = [...(rowGap === null ? [] : [rowGap]), ...GAP_STEPS.map((k) => narrowest - k / HALVES)].filter((g) => g >= 0);
+  for (const gap of gaps) for (const step of WIDTH_STEPS) {
+    const width = span + step / HALVES;
+    const laid = across(width, cols, gap);
+    if (laid.wide === wide && laid.lefts.every((x, i) => x === lefts[i])) {
+      const lock = dark === undefined ? null : lockIn(dark)!.box![H]! / Math.min(wide, high);
+      return { cols, left, top, width, gap, rowGap: rowGap ?? gap, wide, high, inset, air, lock };
+    }
+  }
+  return null;
+}
+
+/**
+ * A tile of the grid at `cols` columns, as the lists lay one (dk/tiles.py `tile_h`, `tile_in`, `lock_h`): the
+ * kit's well's shape, the rim's reach and half the small pad up to the half unit, the padlock its share of the
+ * tile's short side. At the file's own columns it is the file's tile.
+ */
+export function tileAt(grid: TileGrid, cols: number): TilePlan {
+  const { wide, lefts } = across(grid.width, cols, grid.gap);
+  const high = toHalf(wide * grid.high / grid.wide);
+  // The file's inset is its rim's reach and the air, up to the half unit: the reach is taken at the middle of the half it was rounded over.
+  const reach = (grid.inset - grid.air - 1 / (HALVES * HALVES)) / grid.wide;
+  const inset = upToHalf(reach * wide + grid.air);
+  return { cols, wide, high, lefts, inset, lock: grid.lock === null ? null : toHalf(grid.lock * Math.min(wide, high)) };
+}
+
+/** The most lines a tile's name may take: the file's, and more at a larger Text size where the name grows with it (dk/tiles.py `name_cap`). */
+const nameCap = (name: LayoutElement, room: Room): number => (name.scales === true ? Math.ceil((name.lines ?? 1) * room.text_scale) : name.lines ?? 1);
+/** dk/measure.py `_breaks`, for a name: a line may end at a space and after a hyphen. */
+const pieces = (said: string): string[] => said.split(/ |(?<=-)/).filter((piece) => piece !== '');
+
+/**
+ * Whether the names hold in a tile (dk/tiles.py `tile_grid`, the name under the picture): no word of a name is
+ * wider than the picture, no name takes more lines than it may, and the picture keeps half or more of the room
+ * inside the rim (its height is no less than its words' and the air's). The names' height, where they hold.
+ */
+function namesHold(names: readonly LayoutElement[], plan: TilePlan, air: number, room: Room): number | null {
+  const textW = plan.wide - plan.inset * HALVES;
+  if (textW <= 0) return null;
+  let tall = 0;
+  for (const name of names) {
+    const probe: LayoutElement = { ...name, box: [0, 0, textW, 0] };
+    const need = needOf(probe, room);
+    if (need === null) return null;
+    if (need.lines > nameCap(name, room)) return null;
+    for (const piece of pieces(saidBy(name))) if ((wordWidth(name, room, piece) ?? 0) > textW + HAIR) return null;
+    tall = Math.max(tall, need.height);
+  }
+  const picture = plan.high - plan.inset * HALVES - tall - air;
+  return picture + HAIR >= tall + air ? tall : null;
+}
+
+/**
+ * Lay a land's page in fewer columns where a name of the view does not hold in the file's (see above). The
+ * tiles keep their order, the rows their gap; each tile's picture, name and padlock stand as the lists stand
+ * them in a tile of that size. Returns the columns the page stands in, or null where it stays as composed
+ * (no grid to read, or no count of columns down to the lists' two holds every name).
+ */
+export function planTiles(elements: LayoutElement[], room: Room): number | null {
+  const tiles = tilesOf(elements).map((t) => t.tile);
+  const grid = gridOf(tiles);
+  const names = tiles.map(nameIn).filter((n): n is LayoutElement => n !== undefined);
+  if (grid === null || names.length === 0) return null;
+  if (!tiles.every((t) => kids(t).every((k) => k === nameIn(t) || k === pictureIn(t) || k === lockIn(t)))) return null;
+  for (let cols = grid.cols; cols >= LEAST_COLUMNS; cols--) {
+    const plan = tileAt(grid, cols);
+    const tall = namesHold(names, plan, grid.air, room);
+    if (tall === null) continue;
+    if (cols === grid.cols) return cols;
+    const textW = plan.wide - plan.inset * HALVES;
+    const picH = plan.high - plan.inset * HALVES - tall - grid.air;
+    tiles.forEach((tile, i) => {
+      tile.box = [grid.left + plan.lefts[i % cols]!, grid.top + Math.floor(i / cols) * (plan.high + grid.rowGap), plan.wide, plan.high];
+      const [name, picture, lock] = [nameIn(tile), pictureIn(tile), lockIn(tile)];
+      if (picture !== undefined) picture.box = [plan.inset, plan.inset, textW, picH];
+      if (name !== undefined) name.box = [plan.inset, plan.inset + picH + grid.air, textW, tall];
+      if (lock !== undefined && plan.lock !== null) {
+        lock.box = [upToHalf((plan.wide - plan.lock) / HALVES), plan.inset + picH - plan.lock, plan.lock, plan.lock];
+        if (lock.icon_h !== undefined) lock.icon_h = plan.lock;
+      }
+    });
+    return cols;
+  }
+  return null;
+}
+
 /**
  * The names under the pictures of a land's page take the lines the longest of them needs, on every tile alike,
  * as the lists lay them (the composed pages: the tiles of the page with a name of two lines against those of
  * the page with names of one): the name's box grows upward, the picture gives the height, and what stands at
  * the picture's foot (a padlock) goes up with it. A name that needs fewer lines than the file composed keeps its box.
  * PICK (the lead's mail of Dec 3, 2026, 5:07 AM MT, point 4; game-plan/GAME-PLAN-text.md l.34, "never smaller
- * type"): a name of more lines than the lists' two takes them, as a body's name in the head of its page does.
+ * type"): a name of more lines than the lists' two takes them, as a body's name in the head of its page does,
+ * where no count of columns holds it (`planTiles`).
  */
 function settleNames(elements: LayoutElement[], room: Room): void {
   const tiles = tilesOf(elements);
   const needs = tiles.flatMap(({ tile }) => kids(tile).filter((k) => k.name_id !== undefined)).map((el) => ({ el, need: needOf(el, room) }));
   if (needs.length === 0) return;
   // Where the lists gave way to wide tiles, the name at its picture's right, the tiles stay as composed.
-  const under = (tile: LayoutElement): boolean => {
-    const [name, picture] = [kids(tile).find((k) => k.name_id !== undefined), kids(tile).find((k) => k.picture !== undefined)];
-    return name === undefined || picture === undefined || name.box![Y]! >= picture.box![Y]! + picture.box![H]!;
-  };
-  if (!tiles.every(({ tile }) => under(tile))) return;
+  if (!tiles.every(({ tile }) => nameUnder(tile))) return;
   const by = Math.max(...needs.map(({ el, need }) => (need === null ? 0 : need.height - el.box![H]!)));
   if (by <= 0) return;
   const lines = Math.max(...needs.map(({ need }) => need?.lines ?? 1));
@@ -484,7 +640,7 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
     if (worn === null) throw new Error(`The Bestiary's land page holds no sample tile ${met ? 'of a body met' : 'of a body not met'} to show "${id}" by.`);
     dress(tile, id, met, worn, tile === from && entry !== sample);
   }
-  if (was !== null && room !== undefined) settleNames(elements, room);
+  if (was !== null && room !== undefined) { planTiles(elements, room); settleNames(elements, room); }
   for (const { tile, id } of was !== null ? [] : tiles) {
     const met = view.met.includes(id);
     if (met !== isDark(tile)) continue;
