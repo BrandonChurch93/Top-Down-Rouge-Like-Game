@@ -3,8 +3,9 @@
 // The lines are the data's view (src/data/sound-triggers.json, made by pipeline/data.mjs from the plan; DV15):
 // `soundTriggers.cues`, in the data's cue order. Over it lie the cues that are ahead of the view: a line the
 // sound has mailed to the data as a row and the view does not hold yet (src/sound/pairing-ahead.json, made by
-// tests/sound/gen/pairing-gen.ts and held to it by tests/sound/pairing.test.ts; never mended by hand). The file
-// empties as the view takes the rows, and nothing that calls cuesOf() changes.
+// tests/sound/gen/pairing-gen.ts and held to it by tests/sound/pairing.test.ts; never mended by hand). When the
+// view takes a row, the file's line for that cue says what the view says and is ahead of nothing: nothing that
+// calls cuesOf() changes, no test goes red on the day the view moves, and the next making of the file drops it.
 import { soundTriggers } from '../data/index';
 import aheadJson from './pairing-ahead.json';
 import { readerOf } from './match';
@@ -16,12 +17,21 @@ type Lines = Readonly<Record<string, readonly Pair[]>>;
 const view = soundTriggers.cues as unknown as Lines;
 const ahead = aheadJson as unknown as Lines;
 
-/** The cues whose lines are the sound's own, ahead of the data's view. */
-export const CUES_AHEAD: readonly string[] = Object.keys(ahead);
+const same = (a: readonly Pair[], b: readonly Pair[] | undefined): boolean =>
+  b !== undefined && a.length === b.length && a.every((pair, i) => pair.trigger === b[i]!.trigger && pair.key === b[i]!.key);
+
+/** The cues of the file, in its order. */
+const HELD: readonly string[] = Object.keys(ahead);
+
+/** The cues whose lines are the sound's own, ahead of the data's view: those of the file the view does not hold yet. */
+export const CUES_AHEAD: readonly string[] = /* @__PURE__ */ HELD.filter((cue) => !same(ahead[cue]!, view[cue]));
+
+/** The cues of the file the view holds by now, line for line: the next making of the file drops them. */
+export const CUES_CAUGHT_UP: readonly string[] = /* @__PURE__ */ HELD.filter((cue) => same(ahead[cue]!, view[cue]));
 
 /** Cue id to its lines, in the data's cue order. */
 export const pairing: Lines = /* @__PURE__ */ (() => {
-  for (const cue of CUES_AHEAD) if (view[cue] === undefined) throw new Error(`The pairing is ahead on ${cue}, a cue the data's view does not hold`);
+  for (const cue of HELD) if (view[cue] === undefined) throw new Error(`The pairing is ahead on ${cue}, a cue the data's view does not hold`);
   return Object.fromEntries(Object.keys(view).map((cue) => [cue, ahead[cue] ?? view[cue]!]));
 })();
 
