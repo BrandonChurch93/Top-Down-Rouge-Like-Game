@@ -198,3 +198,32 @@ test('field number sizes: in a clone that does not hold the type roles\' file th
   if (fs.existsSync(path.join(ROOT, file))) assert.doesNotThrow(() => buildData(ROOT, { git: false }));
   else assert.throws(() => buildData(ROOT, { git: false }), (e) => e instanceof BuildError && e.message.includes(`git sparse-checkout add /${file}`) && e.message.includes('--no-git'));
 });
+
+test('the Heavy Shieldbearer\'s guard: the arc and the multiplier stand in the body\'s own words under its heading, the arc in degrees beside the plan\'s name in code marks; the tougher tier\'s arc stands on a card of that body', () => {
+  const ARC = 'GuardArc', MULT = 'GuardMultiplier';
+  const names = Object.keys(views.prose).filter((n) => n.endsWith(`_${ARC}_deg`));
+  assert.ok(names.length > 1);
+  const base = names.find((n) => prov.prose.values[n].line === prov.prose.values[MULT].line && prov.prose.values[n].file === prov.prose.values[MULT].file);
+  assert.ok(base, 'an arc on the multiplier\'s line');
+  const file = prov.prose.values[base].file, lines = recordText(file).split('\n');
+  // the heading above the multiplier's line: the body the names are called after
+  let h = prov.prose.values[base].line - 1;
+  while (h > 0 && !/^#{1,3} /.test(lines[h - 1])) h--;
+  const body = lines[h - 1].replace(/^#+ /, ''), stem = body.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  let end = lines.findIndex((l, i) => i >= h && /^#{1,3} /.test(l));
+  if (end < 0) end = lines.length;
+  for (const n of names) {
+    const v = views.prose[n], at = prov.prose.values[n];
+    assert.ok(n.startsWith(`${stem}_`), n);
+    assert.equal(at.file, file, n);
+    assert.ok(at.line > h && at.line <= end, `${n} stands under "${body}"`);
+    assert.equal(v.unit, 'degree', n);
+    assert.ok(v.raw.includes(`\`${ARC}\``) && lines[at.line - 1].includes(v.raw), n);
+    assert.deepEqual(numbers(v.raw), [v.value], n);
+    assert.ok(v.value > 0 && v.value < 360, n);
+  }
+  assert.ok(views.prose[MULT].raw.includes(`\`${MULT}\``) && views.prose[MULT].value > 0 && views.prose[MULT].value < 1);
+  // the other arc stands on a line of a card of that body (a bullet), not in the body's own words
+  const other = names.filter((n) => n !== base);
+  for (const n of other) assert.ok(lines[prov.prose.values[n].line - 1].startsWith('- **'), n);
+});

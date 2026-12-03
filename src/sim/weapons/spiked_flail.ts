@@ -4,15 +4,15 @@
 // (weapon_rehit_gate_s). Every hit renews Rot; the evolved form's heavier Rot replaces the ordinary.
 // Attack speed shortens the circle; Area scales chain and ball.
 import { cos, sin } from '../../core/math';
-import { stepSeconds } from '../contract/index';
+import { CLOCKWISE, stepSeconds } from '../contract/index';
 import type { Json, JsonObject } from '../contract/index';
-import { addRot, facingAngle, foes, has, hit, inCapsule, LEFT, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
+import { addRot, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
 
-/** The ball's turn in one tick, clockwise: against the knight's left. */
+/** The ball's turn in one tick, clockwise as the player sees it (BALANCE-weapons.md l.126). */
 export function flailStep(f: Fire, periodRow: number): number {
-  return (-LEFT * TURN * stepSeconds()) / periodS(f, periodRow);
+  return (CLOCKWISE * TURN * stepSeconds()) / periodS(f, periodRow);
 }
 
 /**
@@ -37,7 +37,10 @@ export function swing(f: Fire, periodRow: number, balls: number, chain: number, 
     for (const e of foes(f.state)) {
       if (gate[e.id] !== undefined || !inCapsule(e, x0, y0, x1, y1, ballRadius)) continue;
       gate[e.id] = f.now + gateTicks;
-      const result = hit(f, e, damage);
+      // For a guard: a direct hit from the ball's place, no pierce.
+      // PICK (the manager's ruling of Dec 2, 2026, Part 1 point 1, "the flying or turning body's place at the
+      // hit"): of the ball's path this tick, the place it came from (the tick's start), as the arrow's.
+      const result = hit(f, e, damage, { from: { x: x0, y: y0 } });
       onHit(e, result.basis, x1, y1);
     }
   }
