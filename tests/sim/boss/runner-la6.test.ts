@@ -8,8 +8,9 @@
 // does (`step`). Where a test needs a trail at a place and a tick of its own it asks `cooled` as the role
 // does (`harden`): once a puddle, the coin laid at its middle and counted in the role's gold.
 //
-// Two numbers of l.159 have no name in the data yet (asked of the data agent, its DV16): the fixture stands
-// another number of the data in for each (signs-b-helpers.ts), so the rule is proved and not the value.
+// Two numbers of l.159 had no name in the data until its DV16 (main 4d7e88cd). On a data set that names
+// one, the test of its own value runs; on one that does not, the fixture stands another number of the data
+// in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { kitCardNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
