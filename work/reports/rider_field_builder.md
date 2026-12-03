@@ -2,7 +2,11 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 6:28 AM MT: B HITS 5be4f38b (on the merge of main b636686e, 7a32d98b), and a red of B BARRIERS in a lord's ride
+## Dec 3, 2026, 6:28 AM MT: B M12.17: the rise's proof is titled for the gate
+
+V1's mail of 6:25 AM MT (passed on by H): the gate finds a seam's tests by a title that begins "M12.<n>:" (tools/lib/gate2.mjs l.44). The two groups of `tests/sim/rider/rise.test.ts` that prove seam 17 (STORES.md l.184: the run's extra try from day one; one routine that takes its source, the same rise by each) now begin `M12.17:`. No test's body moved. MEASURED: `npx vitest run tests/sim/rider/rise.test.ts`: 1 file, 7 passed; tsc exit 0. Not run: the gate.
+
+## Dec 3, 2026, 6:27 AM MT: B HITS 5be4f38b (on the merge of main b636686e, 7a32d98b), and a red of B BARRIERS in a lord's ride
 
 ### B HITS: two hits on one tick are taken by class (the manager's mail BUILD-26, Dec 3, 2026, 5:55 AM MT, point 5)
 
