@@ -4,12 +4,15 @@
 import { frameStallPauseS } from '../data/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, viewOf } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf, viewOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
+import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
+import { atRest, momentOf as fusionMoment, onward, press as pressReveal } from '../ui/binders/fusion';
 import { freshRunUi, runScreen } from '../ui/flow';
 import { layoutMoments } from '../ui/layouts';
-import type { RunUi, ScreenNow } from '../ui/flow';
+import type { ScreenNow } from '../ui/flow';
+import type { RunUiFacts } from '../ui/run-moments';
 import { hudTopShare } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
@@ -32,7 +35,7 @@ import type { Bindings } from '../ui/binders/remap_keys';
 import type { Deed, Step } from '../ui/road';
 import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
-import { choiceAt, settingRow } from '../ui/settings-rows';
+import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
 import { NEXT } from '../ui/binders/results';
 import { landCode } from './save/index';
@@ -102,6 +105,11 @@ export interface Core {
   setReduceMotion(word: MotionWord): void;
   setQuickChests(on: boolean): void;
   setDeviceReduceMotion(on: boolean): void;
+  /**
+   * The word of `flashing` the scene's painters are told: the player's own, but the row's middle choice
+   * (reduced) while Reduce Motion is active and the player's is not the last (off).
+   */
+  flashing(): string;
   /** `buildCommit` (contract 3, P2): the commit this run's state carries; where not given, the app's own. */
   startRun(start: RunStart, seed: number, capRow: CapRowName, buildCommit?: string): void;
   seedNextRun(seed: number): void;
@@ -110,6 +118,24 @@ export interface Core {
   setPlayback(on: boolean): void;
   /** An input of a device, for the next step. */
   press(body: InputBody): void;
+  /**
+   * The page goes out of sight (kit/addenda/015 rule 1; game-plan/GAME-PLAN-exact-rules.md l.195, I6: "When
+   * visibility goes to background, save and pause live play every time"): the rules are given `background` and
+   * take one step in this same call, so the Pause stands and its checkpoint is made before the call ends,
+   * whatever `pause_on_focus_loss` says. Given back: the rules' saved state and the checkpoint's reason, for the
+   * save's `leave`, the one write of it (that step's checkpoint is not also handed to the save's `checkpoint`).
+   * Null where there is nothing to keep: no ride, an ended ride, a replay playing, a ride that is not the
+   * profile's, or no save. The Pause is made in every case in which a ride is under way. Told twice with no
+   * step between (the document and the window both tell a page's end), the second telling steps nothing and
+   * gives back the first's answer.
+   */
+  away(): { state: State; why: string } | null;
+  /**
+   * The page is still seen and lost the focus, or a frame stalled (l.195, I6: "For ordinary focus loss while
+   * still visible, `Pause on focus loss` controls whether live play pauses"): the rules are given `focusLost`
+   * for the next step where the player's own switch is on, and nothing where it is off.
+   */
+  focusLost(): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
@@ -120,13 +146,24 @@ export interface Core {
   act(control: string, along?: number): Taken;
   /** The view the road holds of the screen showing, for its binder (BindContext.view); undefined where the road holds none. */
   view(): unknown;
+  /**
+   * True for a control of the menu showing whose press this page refuses as its save stands: a page that reads
+   * only (another page writes the profile) starts no ride and changes nothing of the profile, and the Settings'
+   * Export has nothing to hand over where there is no save or the page reads only (game-plan/
+   * GAME-PLAN-exact-rules.md l.129, H6: "starting, resuming, buying, importing, exporting new progress or
+   * deleting is disabled there"). The composer draws it dead (ComposeOptions.shut): no control looks live and
+   * does nothing. One rule for every menu: the press is asked of the screen's own reducer, dry.
+   */
+  shut(control: string): boolean;
+  /** How the save stands (its own word; none without a save): what `shut` answers by, so a screen is composed again when it changes. */
+  saveStands(): string | null;
   /** The controller that steered went away, or came back (SETTINGS l.311). */
   setControllerLost(lost: boolean): void;
   /** One call of step() of the rules; false outside a run and after its end. */
   step(): boolean;
   /** The page's own loop: one picture's worth of steps by the accumulator. Returns the alpha of the drawing. */
   frame(frameS: number): number;
-  ui(): RunUi;
+  ui(): RunUiFacts;
   state(): State | null;
   /** The things of the owned packs the ride on hand began with (PACKS.md l.169); none with `packs` off or no ride from a screen. */
   packThings(): readonly string[];
@@ -157,6 +194,12 @@ const DELETE_ALL = 'delete_all';
 const ONE_RIDE = 1;
 /** The save's word for a page that reads only: another page writes the profile (src/app/save/saves.ts, SaveStatus). */
 const ELSEWHERE = 'elsewhere';
+/** The Settings' own Export, by its control (GAME-PLAN-text.md `menu.settings.export`; game-plan/SCREENS-menus.md l.577). */
+const SETTINGS_EXPORT = 'menu.settings.export';
+/** The rules' input of a page out of sight, and the reason of its checkpoint (src/sim/contract/inputs.ts; exact-rules l.121, H2). */
+const BACKGROUND = 'background';
+/** The player's setting that governs a focus lost while the page is still seen (GAME-PLAN-settings.md l.56). */
+const PAUSE_ON_FOCUS_LOSS = 'pause_on_focus_loss';
 /** The save's word for a Take over asked of this page (src/app/save/saves.ts, ClaimEvent), and the rules' word for Pause's checkpoint. */
 const ASKED = 'asked';
 const PAUSED = 'pause';
@@ -187,7 +230,12 @@ export function createCore(options: CoreOptions): Core {
   let lay = layoutWindow(win);
   let sim: Sim | null = null;
   let last: { start: RunStart; capRow: CapRowName } | null = null;
-  let ui = freshRunUi();
+  let ui: RunUiFacts = freshRunUi();
+  /**
+   * The settings of the lengths of a reveal's moments that pass by themselves, in their order (kit/addenda/012
+   * rule 9); the moment after the last of them is the card at rest.
+   */
+  const REVEAL_MOMENTS = ['transformation.moment_1_s', 'transformation.moment_2_s', 'transformation.moment_3_s'] as const;
   let menu: ScreenNow = at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
   /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
@@ -215,6 +263,10 @@ export function createCore(options: CoreOptions): Core {
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
   /** A Skip pressed on a chest's reveal that the rules have not taken yet. */
   let skipOwed = false;
+  /** While the step of `away` runs: where its checkpoint's reason is kept, in place of the save's `checkpoint`. */
+  let leaving: { why: string | null } | null = null;
+  /** What `away` gave last, until the rules step again by any other road. */
+  let wentAway: { state: State; why: string } | null = null;
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -552,6 +604,16 @@ export function createCore(options: CoreOptions): Core {
     calmWas = calm;
   }
   calmFlashing();
+  /**
+   * The word of `flashing` for the scene (the lead's order of Dec 3, 2026, 12:10 PM MT; game-plan/GAME-PLAN-settings.md
+   * l.36, l.96; agreed with the scene agent, 12:14 PM MT: "the player's own of on/reduced/off, but reduced while
+   * Reduce Motion is active and the player's is not off"). The words are the row's own choices, in the plan's order.
+   */
+  function flashingWord(): string {
+    const own = String(store.setting(FLASHING)), row = settingRow(FLASHING);
+    if (row === null || row.kind !== 'choice' || !optionsNow().reduceMotion) return own;
+    return choiceAt(row, own) === 0 ? row.choices[1]! : own;
+  }
   /** One value of the Settings set: the Text size by its own road (a run that stands is told), the others in the store. */
   function setSetting(name: string, value: string | number): void {
     if (name === TEXT_SIZE) core.setTextSize(Number(value)); else store.setSetting(name, value);
@@ -706,11 +768,79 @@ export function createCore(options: CoreOptions): Core {
         if (control === 'run.chest.not_now') return send({ type: 'prompt', prompt: 'chestChoice', choice: null });
         return 'none';
       }
+      // The reveal of the change the chest made (kit/addenda/012 rule 9; SCREENS-run.md l.633, l.677): Skip lands
+      // on the card at rest and CONTINUE there leaves it. Neither is an input of the rules (exact-rules D7:
+      // "Continue from the reveal is visual only"), and nothing else is taken while it stands: it never collects.
+      const reveal = revealNow(state);
+      if (reveal !== null) {
+        const next = pressReveal(reveal, control);
+        if (next === reveal) return 'none';
+        ui.reveal = next;
+        ui.revealLeft = 0;
+        return 'screen';
+      }
       if (control === 'run.chest.collect') return send({ type: 'prompt', prompt: 'chestCollect' });
       if (control === 'run.chest.redraw') return redrawDim(state, overlay) === null ? send({ type: 'prompt', prompt: 'chestRedraw' }) : 'none';
       return 'none';
     }
     return 'none';
+  }
+
+  /** The reveal that shows now: the one the app holds, while its screen is the one that stands (src/ui/flow.ts). */
+  function revealNow(state: State): NonNullable<RunUiFacts['reveal']> | null {
+    const reveal = ui.reveal ?? null;
+    return reveal !== null && (fusionMoment(state, ui) ?? evolutionMoment(state, ui)) !== null ? reveal : null;
+  }
+
+  /**
+   * The reveal of an evolution and of a fusion, a step on (kit/addenda/012 rule 9). It starts at the step that
+   * takes the choice of a change; Moments 1, 2 and 3 pass by themselves, each for its setting's length, counted
+   * in the steps of the page's loop as the death moment is (the step a moment begins in is its first); Moment 4
+   * stands. While Pause or a lost controller stands over it the count stands too.
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.59, D7: "Quick Chests omits reveal motion and pauses directly at
+   * the required recipe choice, then summary"): with Quick Chests on no reveal of a change starts; the summary
+   * stands at once.
+   */
+  function revealStep(state: State, events: readonly SimEvent[]): void {
+    for (const event of events) {
+      if (event.type !== 'chestChoice' || event.choice === null || optionOn(state, data, 'quickChests') || madeChange(state) === null) continue;
+      ui.reveal = { chestId: event.id, step: 0 };
+      ui.revealLeft = ticksOf(data.number(REVEAL_MOMENTS[0]));
+    }
+    const reveal = ui.reveal ?? null;
+    if (reveal === null) return;
+    const open = state.run.overlay;
+    // The chest is collected or gone: its reveal goes with it.
+    if (open === null || open.kind !== 'chest' || open.chestId !== reveal.chestId) { ui.reveal = null; ui.revealLeft = 0; return; }
+    if (atRest(reveal) || revealNow(state) === null) return;
+    ui.revealLeft = (ui.revealLeft ?? 0) - 1;
+    if (ui.revealLeft > 0) return;
+    const next = onward(reveal);
+    const length = REVEAL_MOMENTS[next.step];
+    ui.reveal = next;
+    ui.revealLeft = atRest(next) || length === undefined ? 0 : ticksOf(data.number(length));
+  }
+
+  /** The ends of a slider's groove, as shares of it: none and all. */
+  const GROOVE_ENDS = [0, 1] as const;
+  /** Core.shut. Nothing is changed by the asking: a reducer's answer is a step, and no step is taken here. */
+  function shut(control: string): boolean {
+    if (fixed !== null || (sim !== null && !aside)) return false;
+    if (menu.id === SETTINGS) {
+      if (control === SETTINGS_EXPORT) return saves === null || readsOnly();
+      if (!readsOnly()) return false;
+      if (NOT_IN_RUN.includes(control)) return true;
+      // A row of the list: any press on it that would set a value (a slider is pressed along its groove).
+      const view = settingsView();
+      return [undefined, ...GROOVE_ENDS].some((along) => { const step = pressSetting(view, control, along); return step !== null && step.kind === 'deed' && step.deed.type === SET; });
+    }
+    if (!readsOnly()) return false;
+    const road = ROADS[menu.id];
+    if (road === undefined) return false;
+    const step = road.press(menuView ?? seen(menu.id, road, undefined), control, where(menu.id));
+    if (step === null || step.kind !== 'deed') return false;
+    if (step.deed.type === DEED.ride || step.deed.type === DELETE_ALL) return true;
+    return step.deed.type !== RESET_KEYS && change(account(), step.deed) !== null;
   }
 
   function actInMenu(control: string, along?: number): Taken {
@@ -721,7 +851,13 @@ export function createCore(options: CoreOptions): Core {
       if (moment !== null) { menu = at(SETTINGS, moment); return 'screen'; }
       // A row that opens a screen: Remap keys, Import, Delete, the Credits. Import and Delete take no press over a paused run.
       const opens = SETTINGS_OPENS[control];
-      if (opens !== undefined) return aside && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      if (opens !== undefined) return (aside || readsOnly()) && NOT_IN_RUN.includes(control) ? 'none' : openTo(opens, undefined, true, undefined);
+      // Export, the Settings' own: the code of the account as the page holds it, handed over as the banner's is
+      // (exact-rules l.131, H7: "Settings says what is available and can export the in-memory account snapshot";
+      // l.133, H8). A page that reads only exports nothing (l.129, H6), and a page with no save has no code.
+      if (control === SETTINGS_EXPORT) return saves !== null && !readsOnly() && offered({ type: NOTICE_DEED.exportCode }) ? 'screen' : 'none';
+      // A page that reads only shows the settings and changes none (l.129, H6: "can view the last saved menu and settings read-only").
+      if (readsOnly()) return 'none';
       // A row of the list: its binder answers the press with the one value to set, and the screen stays.
       const step = pressSetting(settingsView(), control, along);
       if (step === null || step.kind !== 'deed' || step.deed.type !== SET) return 'none';
@@ -758,8 +894,12 @@ export function createCore(options: CoreOptions): Core {
   function step(): boolean {
     if (sim === null) return false;
     const state = sim.state;
-    // The run has ended: the results stand and the rules take no more steps.
-    if (state.run.end !== null) return false;
+    // The run has ended: the results stand and the rules take no more steps. The death moment is counted by the
+    // steps the loop would have taken (kit/addenda/012 rule 4): one a call, as the gate counts one a step.
+    if (state.run.end !== null) {
+      if ((ui.deathMomentLeft ?? 0) > 0) ui.deathMomentLeft = ui.deathMomentLeft! - 1;
+      return false;
+    }
     if (relay !== null) {
       if (relay.stepsLeft <= 0) { const spec = relay.spec; relay = null; applyWindow(spec); } else relay.stepsLeft -= 1;
     }
@@ -799,17 +939,57 @@ export function createCore(options: CoreOptions): Core {
     const report = sim.step(bodies);
     // The save keeps the rules' last checkpoint (exact-rules l.121, H2), and settles the ride at its end (l.127, H5).
     const ended = report.events.some((event) => event.type === 'runEnded');
-    if (saves !== null && ours && !ended) {
-      for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+    if (leaving !== null) {
+      // The step of a page going out of sight: its checkpoint is `leave`'s to write, in that task (away).
+      for (const event of report.events) if (event.type === 'checkpoint') leaving.why = event.why;
+    } else {
+      wentAway = null;
+      if (saves !== null && ours && !ended) {
+        for (const event of report.events) if (event.type === 'checkpoint') void saves.checkpoint(sim.saved(), event.why);
+      }
     }
     for (const event of report.events) {
       sounds.event(event);
-      if (event.type === 'runEnded') { settle(state); afterEnd(event.route); }
+      if (event.type === 'runEnded') {
+        settle(state);
+        afterEnd(event.route);
+        // The death moment (kit/addenda/012 rule 4) lasts `death_moment_s` from the tick of the lethal hit with no
+        // revive left or of the press of Fall: this step is its first tick, so the steps still to pass are one fewer.
+        if (event.route === 'death' && sim !== null) ui.deathMomentLeft = Math.max(0, ticksOf(data.number('death_moment_s')) - 1);
+      }
     }
     if (sim !== null && state.run.overlay !== hadOverlay) ui.handMode = 'pick';
+    if (sim !== null) revealStep(state, report.events);
     cues.note(state, report.events);
     core.onStep?.(state, report.events);
     return true;
+  }
+
+  function away(): { state: State; why: string } | null {
+    if (sim === null || sim.state.run.end !== null || playback) return null;
+    if (wentAway !== null) return wentAway;
+    // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
+    steering = { x: 0, y: 0 };
+    held.push({ type: BACKGROUND });
+    const kept: { why: string | null } = { why: null };
+    leaving = kept;
+    try { step(); } finally { leaving = null; }
+    // The step ended the ride (its last tick): it is settled by its own road, and there is no ride to keep.
+    if (sim === null || sim.state.run.end !== null || saves === null || !ours) return null;
+    wentAway = { state: sim.saved(), why: kept.why ?? BACKGROUND };
+    return wentAway;
+  }
+
+  /**
+   * PICK (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "`Pause on focus loss` controls whether live play
+   * pauses"; GAME-PLAN-settings.md l.56): the switch that governs is the player's own (the Settings' row), asked
+   * here; the loop reads the data's start value alone (the contract's c453fd49: "do not press `focusLost` when
+   * his switch is off"). Undone by handing the loop the player's value as an option.
+   */
+  function focusLost(): void {
+    if (sim === null || sim.state.run.end !== null || playback) return;
+    if (String(store.setting(PAUSE_ON_FOCUS_LOSS)) !== flagWords()[0]) return;
+    held.push({ type: 'focusLost' });
   }
 
   /** The ended ride's one receipt: the wallet, the level cleared and no ride under way, in one commit (exact-rules l.127, H5). */
@@ -903,12 +1083,17 @@ export function createCore(options: CoreOptions): Core {
     setReduceMotion(word) { store.setReduceMotionWord(word); calmFlashing(); },
     setQuickChests(on) { store.setQuickChests(on); },
     setDeviceReduceMotion(on) { deviceCalm = on; calmFlashing(); },
+    flashing: () => flashingWord(),
     startRun(start, seed, capRow, buildCommit) { begin(start, seed, capRow, buildCommit); },
     seedNextRun(seed) { oneSeed = seed; },
     queueInputs(inputs) { queued.push(...inputs.map((i) => ({ ...i }))); },
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
+    away,
+    focusLost,
     steer(x, y) { steering = { x, y }; },
+    shut: (control) => shut(control),
+    saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
       if (fixed !== null) return 'none';
       if (playback && sim !== null) return 'none';
@@ -923,7 +1108,9 @@ export function createCore(options: CoreOptions): Core {
       if (sim === null) return 0;
       const f = frame(carry, frameS, rules);
       carry = f.carry;
-      if (f.stalled) held.push({ type: 'background' });
+      // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
+      // player's switch, and the checkpoint `pause`. The page out of sight is `away`'s, not this.
+      if (f.stalled) focusLost();
       // A stalled frame runs no tick; its Pause is taken by one step so that the screen shows it.
       const ticks = f.stalled ? 1 : f.ticks;
       for (let i = 0; i < ticks && sim !== null; i++) step();
