@@ -788,3 +788,19 @@ Two seams found on the way, neither in a file of mine:
 - `tests/ui/compose-dead.test.ts` (DEAD 1, `1b5b0b92`, on main with T32), the one red of the run above: `Error: not a PNG file` (`tools/lib/png.mjs` l.40, from the test's l.59). The test gives every committed plate of `PAINTED_DEAD` (`src/ui/compose.ts` l.221) to `decodePng`; WORLD 9 carries the kit written anew (`4bbe318b`), whose `public/assets/ui/kit/register.json` l.664-665 commits `button.disabled.run970` as a `.webp`. MEASURED: `470a8a74` alone, that file 4 passed; `470a8a74` + `13f452fb` alone, 1 failed and 3 passed. Not cured as of this writing; the owners are the screens' and the kit's.
 
 NOT DONE: the set is not green whole until the second seam is cured; no ride (`npm run bots`, the play proof) was run.
+
+## The solids' helper makes no object where a solid is far (`agent/integration`, on main `470a8a74`; Dec 3, 2026, 1:41 PM MT)
+
+The weapons' agent's finding of 12:18 PM MT (the Iron Bulwark's rank 1 ride spends a fifth of its time in `src/sim/contract/solids.ts`, called from the enemies' step). No rule and no answer moves: the same sums in the same order, written so that a solid a body is clear of costs no object. `fromSpine` (new, not exported) gives outFrom's distance alone; `moveRound` asks pushOut's own test first; `enterBox` and `enterShape` make no list. The contract's README has the section.
+
+Files: `src/sim/contract/solids.ts`, `src/sim/contract/README.md`, `tests/sim/contract/solids-slow.ts` (new: the helper as main `470a8a74` had it, word for word), `tests/sim/contract/solids-same.test.ts` (new, 3 tests). No PICK.
+
+MEASURED on this tree, Dec 3, 2026, 1:25 to 1:41 PM MT:
+- `npx tsc --noEmit -p .`: 4 lines, the four of the section above; none new.
+- `tests/sim/contract/solids-same.test.ts`: for each of the bed's two seeds 1,920 cases on 12 fields of 16 solids, every exported function asked of both files, every number compared by its eight bytes: unlike 0 and 0. (Seed 20261202: paths that hit 717, began inside 514, went clear 689; steps slid 301, kept 1,619.)
+- Red by hand on `solids.ts`, each put back: the on-spine zero dropped, 2 fail; `moveRound` asking without the body's radius, 2 fail; the box's second axis by the first's half, 2 fail; the far round end dropped, 2 fail; the box's second still axis taking its edge, 2 fail. One was NOT caught: the box's first still axis taking its edge (0 fail): there the round end gives the same entry, so I hold it for the same answer and not for a hole, and say so.
+- The eight rides of the bed with the old file and with the new, on this one tree: `npx vitest run tests/sim/integration` with the old file (17 files, 220 passed, 29 skipped, 249 s), then the run below with the new: the eight ends' hashes and the two settlings' hashes are the same ten, line for line.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`: 41 files, 534 passed, 0 failed, 29 skipped, 226 s. After the README's words: the six tests that read the README with `tests/sim/contract`, engine-math and no-clock: 22 files, 532 passed.
+- What it gives, one run each, alone, on the scratch merge of the section above (`48b7e0c3`), the weapons' agent's own command (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1"` under `--cpu-prof`): `solids.ts`'s own time 15.50 s before, 11.15 s after; the whole profile 73.2 s before, 66.6 s after. My machine is slower than the one the finding was measured on (28.4 s there).
+
+NOT DONE: no whole `npm test`, no build on this rev; no committed replay played. A further cut (a test of boxes before the sums, so that a far solid costs a few compares) is not made: it would rest on an argument about rounding and not on the same sums, and is the lead's to order.

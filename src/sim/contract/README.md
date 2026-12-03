@@ -682,3 +682,13 @@ The plan: `game-plan/GAME-PLAN-exact-rules.md` l.195 (I6: "When visibility goes 
 - One PICK (`src/sim/loop/sim.ts`, at `focusLost`; exact-rules l.195, I6 "always clear stale input" names no hand): the loop moves no stick at either input; the page clears the stale input with a `steer` at rest.
 - No new checkpoint word, no new key of the state, no line of the hash: a recorded run holds the input by its name and plays again equal (`tests/sim/loop/background.test.ts`).
 - With the plan's data (the switch on) `background` does to the letter what it did: no replay that holds one moves. A page that gave `background` for a stalled frame gives `focusLost` from now on, and then the checkpoint of that call is `pause`, not `background`.
+
+### The solids' helper makes no object where a solid is far (Dec 3, 2026; on main `470a8a74`; the weapons' agent's measure of 12:18 PM MT)
+
+No rule moves and no answer moves: `src/sim/contract/solids.ts` does the same sums in the same order and gives the same numbers to the last bit. What changed is how it is written. `outFrom` made an object for every solid asked, `enterBox` a list of two lists for its axes, `enterShape` an object and a list; the ways round ask them for every solid of the window at every step of every ground body, and nearly every answer is "far". Now:
+
+- `fromSpine` (not exported) gives outFrom's distance alone; `solidGap`, `pushOut`, `solidTouch`, `slideStep` and `enterShape` ask it first and ask `outFrom` for the way out only when the body is pushed.
+- `moveRound` asks pushOut's own test first and leaves the place as it is for a solid the body is clear of.
+- `enterBox` writes its two axes out; `enterShape` keeps its frame in plain numbers; `firstHit` and `moveRound` walk the list by its index.
+
+How it is held: `tests/sim/contract/solids-slow.ts` is the helper as main `470a8a74` had it, word for word, and `tests/sim/contract/solids-same.test.ts` asks every exported function of both with the same cases and compares the eight bytes of every number. A change of a solid's rule is made in both files in one rev.
