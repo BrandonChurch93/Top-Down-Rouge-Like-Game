@@ -3,13 +3,13 @@
 import { catalogue, enemyCards, proseNumber, settingNumber, settingNumbers, settingWord } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
+import type { AnyShape, DamageClass, EnemyForm, SolidClass, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
   'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider',
-  'shot', 'trace', 'spark', 'burst', 'ring', 'number',
+  'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
 
@@ -94,6 +94,8 @@ export interface DrawItem {
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
+  /** kind shape: the kind of its geometry (src/contracts/world.ts, WorldItem.shape; kit/REQUESTS.md R24). */
+  shape: string | undefined;
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
 }
@@ -102,7 +104,7 @@ export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, lordRing: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, lordRing: undefined,
   };
 }
 
@@ -272,6 +274,18 @@ export function veteranFromLevel(): number {
   }
   return veteranFrom;
 }
+
+/** The kinds of geometry of a weapon's shape (src/sim/contract/types.ts, AnyShape), and its phases (WeaponShape.phase). */
+export const WEAPON_SHAPES = ['circle', 'capsule', 'sector', 'ring', 'box'] as const satisfies readonly AnyShape['kind'][];
+export const WEAPON_SHAPE_PHASES = ['tell', 'armed', 'live'] as const satisfies readonly WeaponShape['phase'][];
+
+/**
+ * How long the scene lists a weapon's shape on after it left the rules' list, in seconds of the rules' clock.
+ * PICK (kit/REQUESTS.md R24, "kept a short named time after `until`", names no length, and no setting of
+ * the plan does): 0.1 s, the life of the scene's own trace of a hit, which stood for a weapon's swing until
+ * the shapes came. A number of the scene's drawing, not of the game: no rule reads it.
+ */
+export const SHAPE_KEPT_S = 0.1;
 
 /**
  * The role word of a lord's fight (src/sim/contract/types.ts, BossFight.role: "a lord fills 'lord'"; the

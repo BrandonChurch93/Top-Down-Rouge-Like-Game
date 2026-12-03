@@ -5,7 +5,7 @@
 import { hashUnit } from '../../../core/rng';
 import { proseNumber, settingNumber, settingNumbers } from '../../../data/index';
 import type { SettingName } from '../../../data/index';
-import { addEnemy, addHazard, capRowOf, makeFixture, solidCapsule, solidCircle, takeId, viewOf } from '../../../sim/contract/index';
+import { addEnemy, addHazard, capRowOf, leftOf, makeFixture, solidCapsule, solidCircle, takeId, ticksOf, viewOf } from '../../../sim/contract/index';
 import type { CapRowName, DamageClass, Enemy, EnemyForm, Shape, SimEvent, State } from '../../../sim/contract/index';
 
 /** The bodies of Phase 1 (work/PHASE-1-MAP.md, 1.3), by their ids of the bestiary, each with its role, class and form. */
@@ -174,6 +174,16 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
   const crowd = state.enemies.filter((e) => e.form === 'regular');
   const events: SimEvent[] = [];
   const weapon = state.meta.start.loadout.starter;
+  // A weapon's shape (CONTRACT 3, state.shapes; kit/REQUESTS.md R24): the Greatsword's first cut as the plan
+  // sizes it at its first rank, on the knight's left (game-plan/BALANCE-weapons.md l.124), half way through its hit.
+  const arc = (settingNumbers('w_greatsword_arc_deg')[0]! * Math.PI) / 180;
+  const overlap = (settingNumber('w_greatsword_overlap_deg') * Math.PI) / 180;
+  const face = state.rider.facing === 1 ? 0 : Math.PI;
+  const cutSpan = ticksOf(settingNumber('w_greatsword_hit_s'));
+  state.shapes = [{
+    id: 1, slot: 0, weapon, form: 'base', from: tick - Math.floor(cutSpan / 2), until: tick + Math.ceil(cutSpan / 2), phase: 'live',
+    shape: { kind: 'sector', x: state.rider.pos.x, y: state.rider.pos.y, rInner: 0, rOuter: settingNumbers('w_greatsword_radius_L')[0]!, dir: face + Math.sign(leftOf(0)) * (arc / 2 - overlap / 2), halfAngle: arc / 2 },
+  }];
   const late: SimEvent[] = [];
   crowd.slice(7, 13).forEach((e, i) => (i < 3 ? events : late).push({ type: 'enemyHit', tick, id: e.id, weapon, amount: settingNumber('hp_fodder') * (i + 1), crit: i % 2 === 0, pos: { ...e.pos } }));
   events.push({ type: 'enemyHit', tick, id: boss.id, weapon, amount: settingNumber('hp_elite'), crit: false, pos: { ...boss.pos } });

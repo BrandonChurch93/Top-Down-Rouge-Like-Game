@@ -275,7 +275,8 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     for (const e of state.enemies) { delete e.act; }
     delete fight.pose;
     delete fight.enemyIds;
-    for (const it of model.list(state, 0)) expect([it.kind, it.state, it.stateSince, it.until, it.card]).toEqual([it.kind, undefined, undefined, undefined, undefined]);
+    // (A weapon's shape says its own phase and ticks by the same names: weapon-shapes.test.ts.)
+    for (const it of model.list(state, 0)) if (it.kind !== 'shape') expect([it.kind, it.state, it.stateSince, it.until, it.card]).toEqual([it.kind, undefined, undefined, undefined, undefined]);
     // A body's own act: its four words, as the rules write them.
     const tick = state.clock.tick;
     const span = ticksOf(settingNumber('arrival_grace_s'));
@@ -296,6 +297,7 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     expect(itemOf(boss.id).state).toBe(boss.act.state);
     expect(itemOf(other.id).state).toBe(other.act.state);
     // The health mark and the rider carry none of it.
-    for (const it of model.list(state, 0)) if (it.kind !== 'enemy') expect([it.kind, it.state, it.card]).toEqual([it.kind, undefined, undefined]);
+    for (const it of model.list(state, 0)) if (it.kind !== 'enemy' && it.kind !== 'shape') expect([it.kind, it.state, it.card]).toEqual([it.kind, undefined, undefined]);
+    for (const it of model.list(state, 0)) expect([it.kind, it.card]).toEqual([it.kind, it.kind === 'enemy' ? it.card : undefined]);
   });
 });

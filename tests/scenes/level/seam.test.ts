@@ -187,6 +187,9 @@ describe('the picture seam of a level\'s scene', () => {
     paint('trace', '', '', none);
     expect(left()).toContain('level.weapon.trace');
     paint('trace', ANY, ANY, none);
+    // The trace's stand-in is the weapon's shape's too (R24): it is dropped when both rows are painted whole.
+    expect(left()).toContain('level.weapon.trace');
+    paint('shape', ANY, ANY, none);
     expect(left()).not.toContain('level.weapon.trace');
     // Taken back: the whole list again.
     for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);

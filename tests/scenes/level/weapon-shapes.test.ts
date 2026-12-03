@@ -1,0 +1,251 @@
+// The knight's weapons' shapes as items of their own kind (kit/REQUESTS.md R24): the scene lists each of the
+// rules' `state.shapes` (src/sim/contract/types.ts, WeaponShape) with its geometry, its weapon, its share of
+// life and the sense of a sector's sweep, between two ticks as the knight it follows is, and keeps one that
+// left the list on for the scene's short time. Every number is read from the data, from the state or from
+// the contract's own words of the ground (leftOf, rightOf, CLOCKWISE); a place is the test's own.
+import { afterEach, describe, expect, it } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { CLOCKWISE, leftOf, rightOf, shapeBox, ticksOf } from '../../../src/sim/contract/index';
+import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
+import type { WorldItem } from '../../../src/contracts/world';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES } from '../../../src/scenes/level/kinds';
+import type { DrawItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import { DRAW_TABLE, layItem, rowOf } from '../../../src/scenes/level/table';
+import { ANY, register, unregister } from '../../../src/world/index';
+import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
+
+let painted: string | null = null;
+afterEach(() => {
+  if (painted !== null) unregister('shape', painted, ANY);
+  painted = null;
+});
+
+const ALPHAS = [0, 0.25, 0.5, 1];
+const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
+
+/** A shape of the starter weapon in slot 0, live for a span of the data, of a geometry of the test's. */
+function laid(state: State, id: number, shape: AnyShape, over: Partial<WeaponShape> = {}): WeaponShape {
+  const tick = state.clock.tick;
+  const span = ticksOf(settingNumber('arrival_grace_s'));
+  const sh: WeaponShape = { id, slot: 0, weapon: state.meta.start.loadout.starter, form: 'base', from: tick, until: tick + span, phase: 'live', shape, ...over };
+  state.shapes.push(sh);
+  return sh;
+}
+const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] => copy(model.list(state, alpha)).filter((it) => it.kind === 'shape');
+const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
+
+describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
+  it('lists each shape of the rules\' list with its geometry, its weapon and its ticks, over the shots and under the scene\'s own marks', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const state = dev.state;
+      const model = new SceneModel();
+      // No shape in the state: none in the list.
+      state.shapes = [];
+      model.tick(state, dev.events);
+      expect(shapesOf(model, state, 0)).toEqual([]);
+      const at = state.rider.pos;
+      const r = settingNumber('rider_body_radius_L');
+      const quarter = rightOf(0) - 0;
+      const made: WeaponShape[] = [
+        laid(state, 1, { kind: 'circle', x: at.x, y: at.y, r }),
+        laid(state, 2, { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + r * 3, y1: at.y - r, r: r / 2 }, { phase: 'tell', flight: true }),
+        laid(state, 3, { kind: 'sector', x: at.x, y: at.y, rInner: r / 2, rOuter: r * 2, dir: quarter / 2, halfAngle: quarter / 3 }, { form: 'evolved', slot: 1 }),
+        laid(state, 4, { kind: 'ring', x: at.x, y: at.y, rInner: r, rOuter: r * 2 }, { phase: 'armed', slot: -1, weapon: 'mutation_test_line' }),
+        laid(state, 5, shapeBox(at.x + r, at.y, r * 2, -r, r / 2), { form: 'fusion' }),
+      ];
+      expect(made.map((m) => m.shape.kind).sort()).toEqual([...WEAPON_SHAPES].sort());
+      expect(new Set(made.map((m) => m.phase))).toEqual(new Set(WEAPON_SHAPE_PHASES));
+      model.tick(state, []);
+      const list = copy(model.list(state, 0));
+      const items = list.filter((it) => it.kind === 'shape');
+      // In the rules' own order, each with its weapon, its form, its slot, its phase and its two ticks.
+      expect(items.map((it) => it.id)).toEqual(made.map((m) => m.id));
+      for (const [i, sh] of made.entries()) {
+        const it = items[i]!;
+        expect([it.look, it.form, it.value, it.shape, it.state, it.stateSince, it.until]).toEqual([sh.weapon, sh.form, sh.slot, sh.shape.kind, sh.phase, sh.from, sh.until]);
+        expect([it.endAt, it.liveAt, it.t]).toEqual([undefined, undefined, 0]);
+        const s = sh.shape;
+        if (s.kind === 'circle') expect([it.x, it.y, it.size, it.size2, it.arc]).toEqual([s.x, s.y, s.r, 0, 0]);
+        if (s.kind === 'capsule') expect([it.x, it.y, it.x2, it.y2, it.size]).toEqual([s.x0, s.y0, s.x1, s.y1, s.r]);
+        if (s.kind === 'sector') expect([it.x, it.y, it.size, it.size2, it.angle, it.arc]).toEqual([s.x, s.y, s.rOuter, s.rInner, s.dir, s.halfAngle]);
+        if (s.kind === 'ring') expect([it.x, it.y, it.size, it.size2]).toEqual([s.x, s.y, s.rOuter, s.rInner]);
+        if (s.kind === 'box') {
+          expect([it.x, it.y, it.x2, it.y2, it.size]).toEqual([s.x, s.y, s.x + s.hx, s.y + s.hy, s.w]);
+          expect(Math.cos(it.angle) * Math.hypot(s.hx, s.hy)).toBeCloseTo(s.hx, 12);
+          expect(Math.sin(it.angle) * Math.hypot(s.hx, s.hy)).toBeCloseTo(s.hy, 12);
+        }
+      }
+      // Over the bodies, the knight and the shots; under every mark of the scene's own.
+      const first = list.findIndex((it) => it.kind === 'shape');
+      const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'shape');
+      for (const [i, it] of list.entries()) {
+        if (['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'enemy', 'health', 'rider', 'shot'].includes(it.kind)) expect(i, it.kind).toBeLessThan(first);
+        if (['trace', 'spark', 'burst', 'ring', 'number'].includes(it.kind)) expect(i, it.kind).toBeGreaterThan(last);
+      }
+      // The share of its life runs by the rules' ticks, between two ticks too, and stops at 1.
+      const sh = made[0]!;
+      const span = sh.until - sh.from;
+      for (let n = 1; n <= span + 1; n++) {
+        state.clock.tick++;
+        model.tick(state, []);
+        for (const alpha of ALPHAS) expect(shapesOf(model, state, alpha)[0]!.t).toBeCloseTo(Math.min(1, (n + alpha) / span), 12);
+      }
+      // A state the model was never ticked with is listed as it stands.
+      expect(shapesOf(new SceneModel(), state, 0).map((it) => [it.id, it.shape])).toEqual(made.map((m) => [m.id, m.shape.kind]));
+    }
+  });
+
+  it('tells the sense of a sector\'s sweep by its middle beside the knight\'s facing: a cut on his left turns with the clock, the mirror against it, a whole round with it', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const at = state.rider.pos;
+    const r = settingNumber('rider_body_radius_L');
+    const quarter = Math.abs(rightOf(0));
+    const half = quarter * 2;
+    // The sense a painter reads on `facing`: 1 is a turn the player sees as clockwise.
+    const withClock = CLOCKWISE === 1 ? 1 : -1;
+    for (const facing of [1, -1] as const) {
+      state.rider.facing = facing;
+      const face = facingAngle(state);
+      const share = quarter / 3;
+      // The middle of a cut on his left lies between his facing and his left hand; its mirror on his right.
+      const left = face + (leftOf(face) - face) * (share / quarter);
+      const right = face + (rightOf(face) - face) * (share / quarter);
+      state.shapes = [];
+      const sector = (dir: number, halfAngle: number): AnyShape => ({ kind: 'sector', x: at.x, y: at.y, rInner: 0, rOuter: r * 3, dir, halfAngle });
+      laid(state, 1, sector(left, share * 2));
+      laid(state, 2, sector(right, share * 2));
+      laid(state, 3, sector(face + half, half));
+      laid(state, 4, sector(face, share));
+      laid(state, 5, { kind: 'circle', x: at.x, y: at.y, r });
+      // The same whether the scene was ticked with the state or sees it as it stands.
+      const ticked = new SceneModel();
+      ticked.tick(state, []);
+      for (const model of [ticked, new SceneModel()]) {
+        expect(shapesOf(model, state, 0).map((it) => it.facing)).toEqual([withClock, -withClock, withClock, withClock, 1]);
+      }
+      // A cut keeps its sense when the knight turns under it after it was laid and it left the list.
+      state.clock.tick++;
+      state.shapes = [];
+      state.rider.facing = facing === 1 ? -1 : 1;
+      ticked.tick(state, []);
+      expect(shapesOf(ticked, state, 0).map((it) => it.facing)).toEqual([withClock, -withClock, withClock, withClock, 1]);
+    }
+  });
+
+  it('lays a shape that follows the knight between two ticks as he is, and keeps one that left the list for the scene\'s short time', () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const model = new SceneModel();
+    const rider = state.rider;
+    const r = settingNumber('rider_body_radius_L');
+    const stride = settingNumber('knight_ride_speed_L_s') / settingNumber('sim_step_hz');
+    state.shapes = [];
+    const cut = laid(state, 1, { kind: 'sector', x: rider.pos.x, y: rider.pos.y, rInner: 0, rOuter: r * 3, dir: 0, halfAngle: 1 });
+    const lane = laid(state, 2, { kind: 'capsule', x0: rider.pos.x, y0: rider.pos.y, x1: rider.pos.x + r * 4, y1: rider.pos.y, r });
+    model.tick(state, dev.events);
+    // Its first tick: it lies where the rules hold it.
+    for (const alpha of ALPHAS) expect(shapesOf(model, state, alpha).map((it) => [it.x, it.y])).toEqual([[rider.pos.x, rider.pos.y], [rider.pos.x, rider.pos.y]]);
+    let lastTick = state.clock.tick;
+    for (let n = 0; n < 3; n++) {
+      state.clock.tick++;
+      rider.prev = { ...rider.pos };
+      rider.pos = { x: rider.pos.x + stride, y: rider.pos.y - stride / (n + 2) };
+      // The rules write the list whole on each tick: new objects with the same ids, centred on the knight.
+      state.shapes = [
+        { ...cut, shape: { ...cut.shape, x: rider.pos.x, y: rider.pos.y } as AnyShape },
+        { ...lane, shape: { kind: 'capsule', x0: rider.pos.x, y0: rider.pos.y, x1: rider.pos.x + r * 4, y1: rider.pos.y, r } },
+      ];
+      model.tick(state, []);
+      lastTick = state.clock.tick;
+      for (const alpha of ALPHAS) {
+        const list = copy(model.list(state, alpha));
+        const knight = list.find((it) => it.kind === 'rider')!;
+        const [a, b] = list.filter((it) => it.kind === 'shape') as [DrawItem, DrawItem];
+        expect(knight.x).toBeCloseTo(lerp(rider.prev.x, rider.pos.x, alpha), 12);
+        // The cut's centre and the lane's near end are the knight's place in this picture; the far end keeps its reach.
+        for (const it of [a, b]) {
+          expect(it.x).toBeCloseTo(knight.x, 12);
+          expect(it.y).toBeCloseTo(knight.y, 12);
+        }
+        expect(b.x2 - b.x).toBeCloseTo(r * 4, 12);
+        expect(b.y2 - b.y).toBeCloseTo(0, 12);
+      }
+    }
+    // The lane leaves the rules' list: it is listed on where it last lay, ended at its last tick, its share whole.
+    const kept = ticksOf(SHAPE_KEPT_S);
+    expect(kept).toBeGreaterThan(0);
+    const where = { x: rider.pos.x, y: rider.pos.y };
+    state.shapes = [state.shapes[0]!];
+    for (let n = 1; n <= kept; n++) {
+      state.clock.tick++;
+      model.tick(state, []);
+      for (const alpha of ALPHAS) {
+        const items = shapesOf(model, state, alpha);
+        expect(items.map((it) => it.id)).toEqual([cut.id, lane.id]);
+        expect([items[0]!.endAt, items[1]!.endAt]).toEqual([undefined, lastTick]);
+        expect(items[1]).toMatchObject({ x: where.x, y: where.y, x2: where.x + r * 4, y2: where.y, size: r, t: 1, shape: 'capsule', look: lane.weapon, form: lane.form, value: lane.slot, state: lane.phase, stateSince: lane.from, until: lane.until });
+      }
+    }
+    // Past the scene's short time it is gone; the one still in the list stands.
+    state.clock.tick++;
+    model.tick(state, []);
+    expect(shapesOf(model, state, 0).map((it) => it.id)).toEqual([cut.id]);
+    // A reset forgets the kept ones.
+    state.shapes = [];
+    state.clock.tick++;
+    model.tick(state, []);
+    expect(shapesOf(model, state, 0).map((it) => it.id)).toEqual([cut.id]);
+    model.reset();
+    expect(shapesOf(model, state, 0)).toEqual([]);
+  });
+
+  it('draws every geometry by the stand-in of a weapon\'s swing, fainter before it is live and once it ended, and hands a painter of the weapon the item', () => {
+    expect(DRAW_TABLE.shape.standIns).toEqual(DRAW_TABLE.trace.standIns);
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const at = state.rider.pos;
+    const r = settingNumber('rider_body_radius_L');
+    state.shapes = [];
+    laid(state, 1, { kind: 'circle', x: at.x, y: at.y, r });
+    laid(state, 2, { kind: 'capsule', x0: at.x, y0: at.y, x1: at.x + r * 3, y1: at.y, r: r / 2 });
+    laid(state, 3, { kind: 'sector', x: at.x, y: at.y, rInner: r, rOuter: r * 2, dir: 0, halfAngle: 1 });
+    laid(state, 4, { kind: 'ring', x: at.x, y: at.y, rInner: r, rOuter: r * 2 });
+    const box = laid(state, 5, shapeBox(at.x, at.y, r * 2, 0, r / 2));
+    const model = new SceneModel();
+    model.tick(state, []);
+    const items = shapesOf(model, state, 0);
+    const shapesLaid = items.map((it) => { const rec = recorder(); expect(layItem(it, rec.sink)).toBe(false); return rec.parts; });
+    expect(shapesLaid.map((parts) => parts.map((p) => p.shape))).toEqual([['discBig'], ['box', 'half', 'half'], ['sector'], ['annulus'], ['box']]);
+    // The sector and the ring carry their numbers; the box is its whole length by its whole width, turned its way.
+    expect(shapesLaid[2]![0]).toMatchObject({ x: at.x, y: at.y, sx: r * 2, sy: r * 2, rot: 0, p0: 1, p1: r / (r * 2) });
+    expect(shapesLaid[3]![0]).toMatchObject({ sx: r * 2, p0: r / (r * 2) });
+    const b = box.shape as Extract<AnyShape, { kind: 'box' }>;
+    expect(shapesLaid[4]![0]).toMatchObject({ x: b.x, y: b.y, sx: 2 * Math.hypot(b.hx, b.hy), sy: 2 * b.w, rot: 0 });
+    // Fainter before it is live, and once it left the list.
+    const live = shapesLaid[0]![0]!.alpha;
+    for (const phase of WEAPON_SHAPE_PHASES) {
+      const rec = recorder();
+      layItem({ ...items[0]!, state: phase }, rec.sink);
+      if (phase === 'live') expect(rec.parts[0]!.alpha).toBe(live);
+      else expect(rec.parts[0]!.alpha).toBeLessThan(live);
+    }
+    const ended = recorder();
+    layItem({ ...items[0]!, endAt: state.clock.tick }, ended.sink);
+    expect(ended.parts[0]!.alpha).toBeLessThan(live);
+    // A geometry the scene has no row for is refused by name.
+    expect(() => rowOf('shape').parts({ ...items[0]!, shape: 'no_such_shape' }, recorder().sink)).toThrow(/no_such_shape/);
+    // A painter named for the weapon is handed the item, and the stand-in lays nothing of it.
+    const weapon = state.meta.start.loadout.starter;
+    const got: WorldItem[] = [];
+    register('shape', weapon, ANY, (it) => { got.push({ ...it }); });
+    painted = weapon;
+    const rec = recorder();
+    expect(layItem(items[2]!, rec.sink)).toBe(true);
+    expect(rec.parts).toEqual([]);
+    expect(got).toEqual([items[2]]);
+  });
+});

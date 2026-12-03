@@ -7,11 +7,11 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { enemyById, parseLevelId, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State } from '../../sim/contract/index';
+import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepSeconds, ticksOf } from '../../sim/contract/index';
+import type { BossFight, Enemy, EnemyForm, Hazard, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
-  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, LORD_ROLE, MARK_DRAW_ORDER, WARNING_ENTRY,
+  pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, WARNING_ENTRY,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -129,6 +129,12 @@ export class SceneModel {
   private riderTurnedBefore = -1;
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
+  /**
+   * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
+   * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
+   */
+  private readonly shapesSeen = new Map<number, SeenShape>();
+  private readonly shapeKept = ticksOf(SHAPE_KEPT_S);
   /** The hazards seen live: one that turns live is new to it. */
   private readonly hazardLive = new Set<number>();
 
@@ -232,6 +238,7 @@ export class SceneModel {
     this.cutAt = -1;
     this.zoomStood = true;
     this.hazardSeen.clear();
+    this.shapesSeen.clear();
     this.hazardLive.clear();
     this.traumaNow = 0;
     this.traumaBefore = 0;
@@ -362,6 +369,32 @@ export class SceneModel {
     for (const fx of this.effects) if (now - fx.born < fx.life) this.effects[kept++] = fx;
     this.effects.length = kept;
     for (const [id, at] of this.flashAt) if (now - at >= this.flashEvery) this.flashAt.delete(id);
+
+    // The weapon's shapes (R24): each kept as it lay at this tick, with its move since the tick before; one
+    // that left the list is kept on for the scene's short time and then forgotten.
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      let seen = this.shapesSeen.get(sh.id);
+      const follows = seen !== undefined && seen.tick === now - 1;
+      const again = seen !== undefined && seen.tick === now;
+      if (!seen) {
+        seen = { tick: now, dx: 0, dy: 0, sense: 1, item: blankItem() };
+        this.shapesSeen.set(sh.id, seen);
+      }
+      const it = seen.item;
+      const px = it.x;
+      const py = it.y;
+      shapeInto(it, sh);
+      seen.sense = sweepSense(sh, state.rider.facing);
+      if (follows) {
+        seen.dx = it.x - px;
+        seen.dy = it.y - py;
+      } else if (!again) {
+        seen.dx = 0;
+        seen.dy = 0;
+      }
+      seen.tick = now;
+    }
+    for (const [id, seen] of this.shapesSeen) if (seen.tick > now || now - seen.tick > this.shapeKept) this.shapesSeen.delete(id);
 
     // Where each hazard's tell began: the tick it was first seen. One that left is forgotten.
     const hazards = state.hazards;
@@ -683,7 +716,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.endAt = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined;
     this.out.push(it);
     return it;
   }
@@ -1006,6 +1039,42 @@ export class SceneModel {
     // Shots over the rider.
     for (const h of state.hazards) if (h.phase !== 'spent' && isShot(h)) this.hazard(h, now, a, true);
 
+    // The knight's weapons' shapes (R24), over the shots: those of the rules' list in its order (slot order),
+    // then those that left it, kept on for the scene's short time.
+    // PICK (no line of the plan orders a weapon's shape among the bodies; game-plan/BALANCE-feel.md l.326:
+    // a solid never blocks "player weapons"): over the bodies, the knight and the shots, so that none hides
+    // where a weapon hits; under the scene's own marks of a hit.
+    for (const sh of state.shapes ?? NO_SHAPES) {
+      const seen = this.shapesSeen.get(sh.id);
+      const kept = seen !== undefined && seen.tick === now;
+      const it = this.item('shape', sh.id, 0, 0, 0);
+      shapeInto(it, sh);
+      if (kept) {
+        // Between two ticks, as the knight it follows is: back by the share of its last move not yet shown.
+        const back = 1 - a;
+        it.x -= seen.dx * back;
+        it.y -= seen.dy * back;
+        it.x2 -= seen.dx * back;
+        it.y2 -= seen.dy * back;
+        it.facing = seen.sense;
+      } else {
+        it.facing = sweepSense(sh, rider.facing);
+      }
+      const span = sh.until - sh.from;
+      it.t = span > 0 ? clamp01((now + a - sh.from) / span) : 1;
+    }
+    for (const [id, seen] of this.shapesSeen) {
+      if (seen.tick >= now) continue;
+      const from = seen.item;
+      const it = this.item('shape', id, from.x, from.y, from.size);
+      it.x2 = from.x2; it.y2 = from.y2; it.size2 = from.size2; it.angle = from.angle; it.arc = from.arc;
+      it.look = from.look; it.form = from.form; it.value = from.value; it.shape = from.shape;
+      it.state = from.state; it.stateSince = from.stateSince; it.until = from.until;
+      it.facing = seen.sense;
+      it.t = 1;
+      it.endAt = seen.tick;
+    }
+
     // The scene's own marks, in the order they began; the numbers last, on top of all.
     for (const fx of this.effects) if (fx.kind !== 'number') this.effect(fx, now, a, rx, ry);
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, now, a, rx, ry);
@@ -1138,6 +1207,72 @@ function blowAngle(state: State, x: number, y: number): number {
 }
 
 const NO_SOLIDS: readonly Solid[] = [];
+const NO_SHAPES: readonly WeaponShape[] = [];
+
+/** A weapon's shape as the scene last saw it in the rules' list (model.ts, shapesSeen). */
+interface SeenShape { tick: number; dx: number; dy: number; sense: 1 | -1; item: DrawItem }
+
+/**
+ * A weapon's shape of the rules laid into an item, as the rules hold it at their tick (src/contracts/world.ts,
+ * WorldItem.shape, says which field carries what). The item's kind, id, `t`, `facing` and `endAt` are the caller's.
+ */
+function shapeInto(it: DrawItem, sh: WeaponShape): void {
+  const s = sh.shape;
+  it.look = sh.weapon;
+  it.form = sh.form;
+  it.value = sh.slot;
+  it.shape = s.kind;
+  it.state = sh.phase;
+  it.stateSince = sh.from;
+  it.until = sh.until;
+  it.size2 = 0;
+  it.angle = 0;
+  it.arc = 0;
+  switch (s.kind) {
+    case 'circle':
+      it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.r;
+      break;
+    case 'capsule':
+      it.x = s.x0; it.y = s.y0; it.x2 = s.x1; it.y2 = s.y1; it.size = s.r;
+      break;
+    case 'sector':
+      it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.rOuter; it.size2 = s.rInner; it.angle = s.dir; it.arc = s.halfAngle;
+      break;
+    case 'ring':
+      it.x = s.x; it.y = s.y; it.x2 = s.x; it.y2 = s.y; it.size = s.rOuter; it.size2 = s.rInner;
+      break;
+    case 'box':
+      it.x = s.x; it.y = s.y; it.x2 = s.x + s.hx; it.y2 = s.y + s.hy; it.size = s.w; it.angle = Math.atan2(s.hy, s.hx);
+      break;
+    default:
+      throw new Error(`The scene has no row for the weapon's shape "${(s as { kind: string }).kind}" (shape ${sh.id} of ${sh.weapon})`);
+  }
+}
+
+/**
+ * The sense of a sector's sweep: 1 = clockwise as the player sees it, -1 = against the clock; 1 for every
+ * other shape. The rules give a shape no field for it (kit/REQUESTS.md R24): the plan names it
+ * (game-plan/BALANCE-weapons.md l.124: cut 1, on the left side, sweeps from the left of the facing to the
+ * right; cut 2 mirrors it; the evolved third cut is a full circle turning clockwise), so a sector whose
+ * middle lies to the knight's left of his facing sweeps to his right, with the clock, and one whose middle
+ * lies to his right sweeps against it.
+ * PICK (the same line; a sector's middle may lie on the facing itself, as the whole round's does where its
+ * owner writes it so): a sector that is the whole round, and one whose middle is neither to the left nor to
+ * the right, turn clockwise, the one sense the plan names for a round.
+ */
+function sweepSense(sh: WeaponShape, facing: 1 | -1): 1 | -1 {
+  const s = sh.shape;
+  if (s.kind !== 'sector' || s.halfAngle >= Math.PI) return 1;
+  const face = facing === 1 ? 0 : Math.PI;
+  // The side of the middle: the sine of its turn from the facing, in the sense of the left.
+  const side = Math.sin(s.dir - face) * Math.sign(leftOf(0));
+  // To the left: side > 0. A sweep from the left to the right turns the way of the right: with the clock.
+  if (side > SIDE_EPS) return CLOCKWISE === 1 ? 1 : -1;
+  if (side < -SIDE_EPS) return CLOCKWISE === 1 ? -1 : 1;
+  return 1;
+}
+/** Under this sine a sector's middle is on the facing or straight behind it: a rounding of an angle, not a side. */
+const SIDE_EPS = 1e-9;
 
 /**
  * The tick a solid was cleared by a lord's ring, or undefined for one that stands: the field stamps

@@ -14,7 +14,7 @@ import type { Texture } from 'pixi.js';
 /** The kinds of things a level's scene lists, in the order of their layers from the ground up. */
 export type WorldKind =
   | 'ground' | 'solid' | 'prop' | 'arena' | 'warning' | 'hazard' | 'gem' | 'coin' | 'pickup' | 'chest' | 'enemy' | 'health' | 'rider'
-  | 'shot' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+  | 'shot' | 'shape' | 'trace' | 'spark' | 'burst' | 'ring' | 'number';
 
 /**
  * The yes or no facts of a thing, as bits of `WorldItem.flags`. The values live twice, in the scene and in
@@ -162,13 +162,36 @@ export interface WorldItem {
    * the body's own `act.state` ('move', 'tell', 'strike', 'recover'). `stateSince` and `until`: the first
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
-   * on every other kind. Whether a tell is the card's first is the painter's to reckon (`until` less
+   * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
+   * and `until`. Whether a tell is the card's first is the painter's to reckon (`until` less
    * `stateSince` beside the card's tell).
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
   readonly until?: number | undefined;
   readonly card?: string | undefined;
+  /**
+   * kind shape (kit/REQUESTS.md R24): one of the rules' `state.shapes`, the place a weapon of the knight's
+   * hits now (src/sim/contract/types.ts, WeaponShape), over the bodies, the knight and the shots.
+   * `id` the shape's own; `look` the weapon's id of the data (`mutation_<line>` for a mutation's);
+   * `form` the weapon's form (base, evolved, fusion); `value` the weapon's slot (-1 for a mutation's).
+   * `shape` the kind of its geometry, and by it: circle: `x`, `y`, `size` = r. sector: `x`, `y`, `size` the
+   * outer radius, `size2` the inner, `angle` its middle, `arc` its half angle. ring: `x`, `y`, `size`,
+   * `size2`. capsule: `x`, `y` and `x2`, `y2` its two ends, `size` = r. box: `x`, `y` its middle, `x2`, `y2`
+   * the middle of one short side (the middle plus its half length), `size` its half width, `angle` the way
+   * of its long side.
+   * `t` = (now less `from`) over (`until` less `from`), 0 to 1, between two ticks; `state` its phase (tell,
+   * armed, live); `stateSince` = `from` and `until` = `until`, the rules' ticks.
+   * `facing`: the sense of a sector's sweep, 1 = clockwise as the player sees it, -1 = against the clock
+   * (game-plan/BALANCE-weapons.md l.124: a cut on the knight's left sweeps from his left to his right, the
+   * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
+   * knight's facing of the same tick; 1 on every other shape.
+   * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S), with `endAt`
+   * the last tick it was in the list and `t` 1: a painter fades it by `sink.now` less `endAt`. `endAt` is
+   * absent while it is in the list. `liveAt` is absent.
+   */
+  readonly shape?: string | undefined;
   /**
    * ground alone: a lord's ring while it is locked (the fight's `role` is the lord's and its ring is locked,
    * until the fight is dead): its middle as the ring is drawn in this picture (the shown spot, the `arena`

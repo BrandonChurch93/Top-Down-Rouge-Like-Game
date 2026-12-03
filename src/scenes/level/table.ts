@@ -554,6 +554,37 @@ function shot(it: DrawItem, s: PartSink): void {
   s.add('disc', it.x, it.y, it.size, it.size, 0, COLOUR.shot, 1);
 }
 
+/**
+ * A weapon's shape of the rules (kit/REQUESTS.md R24), by its geometry: the place the weapon hits, washed
+ * faint in the colour of its slot (the trace's own), and half as strong before it is live and once it left
+ * the rules' list. It is the stand-in of every weapon's swing, shot and area.
+ */
+function weaponShape(it: DrawItem, s: PartSink): void {
+  const n = COLOUR.weapon.length;
+  const colour = COLOUR.weapon[((Math.trunc(it.value) % n) + n) % n]!;
+  const alpha = ALPHA.tellFill * (it.state === 'live' && it.endAt === undefined ? 1 : 0.5);
+  const r = it.size;
+  switch (it.shape) {
+    case 'circle':
+      s.add('discBig', it.x, it.y, r, r, 0, colour, alpha);
+      break;
+    case 'capsule':
+      capsule(s, it.x, it.y, it.x2, it.y2, r, colour, alpha);
+      break;
+    case 'sector':
+      s.add('sector', it.x, it.y, r, r, it.angle, colour, alpha, it.arc, r > 0 ? it.size2 / r : 0);
+      break;
+    case 'ring':
+      s.add('annulus', it.x, it.y, r, r, 0, colour, alpha, r > 0 ? it.size2 / r : 0);
+      break;
+    case 'box':
+      s.add('box', it.x, it.y, 2 * Math.hypot(it.x2 - it.x, it.y2 - it.y), 2 * r, it.angle, colour, alpha);
+      break;
+    default:
+      throw new Error(`The scene has no row for the weapon's shape "${String(it.shape)}" (shape ${it.id})`);
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Things on the ground
 
@@ -803,6 +834,8 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
+  // A weapon's shape shares the trace's stand-in: the two are the one stand-in of a weapon's swing.
+  shape: { standIns: ['level.weapon.trace'], parts: weaponShape },
   trace: { standIns: ['level.weapon.trace'], parts: trace },
   spark: { standIns: ['level.weapon.spark', 'level.guard.spark'], parts: spark },
   burst: { standIns: ['level.burst'], parts: burst },
