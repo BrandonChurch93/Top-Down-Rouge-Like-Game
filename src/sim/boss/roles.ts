@@ -1,6 +1,9 @@
 // The roles of the kit that the frame of src/sim/boss/index.ts plays through the seam of role.ts: the
-// Skylord, the Warlord and the Runner, each with its land 1 signature, and the Marksman and the Bombardier
-// with their plain kits (the bosses' second hand). The frame hands in its own hand (Frame: the way-out
+// Skylord, the Warlord and the Runner, each with its land 1 signature, the Warlord with its land 8 signature
+// too (Break the Square, handed alone ahead of the others on the lead's ruling of Dec 3, 2026, 2:14 PM MT;
+// tests/sim/boss/roles-square.test.ts is red without it), and the Marksman and the Bombardier with their
+// plain kits (the bosses' second hand). The signatures of lands 2 to 8 that are not handed here are in no
+// ride yet: they ride as one set with their test. The frame hands in its own hand (Frame: the way-out
 // check, the damage of a class, a helper on its mark) and reads here which role a row of the level's fights
 // names. A role not listed here is not built: the frame throws for its fight.
 //
@@ -23,12 +26,13 @@ import { skylord } from './skylord';
 import { stoneOnStone } from './skylord-la1';
 import { warlord } from './warlord';
 import { strikeTheStandard } from './warlord-la1';
+import { breakTheSquare } from './warlord-la8';
 
 /** The roles built, by the word the level's row gives them, on a frame's hand. */
 export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
   return {
     Skylord: skylord(frame, [stoneOnStone()]),
-    Warlord: warlord(frame, [strikeTheStandard()]),
+    Warlord: warlord(frame, [strikeTheStandard(), breakTheSquare()]),
     Runner: runner(frame, [headOff()]),
     Marksman: marksman(frame),
     Bombardier: bombardier(frame),
