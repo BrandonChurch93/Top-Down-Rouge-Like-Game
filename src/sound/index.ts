@@ -4,6 +4,7 @@
 export * from './triggers';
 export * from './pairing';
 export * from './ends';
+export * from './lines';
 export * from './signals';
 export * from './count';
 export * from './loops';

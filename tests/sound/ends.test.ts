@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANY, CUE_IDS, LOOP_CUES, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, movesOf, pairing, sourcesOf } from '../../src/sound/index';
+import { ANY, CUE_IDS, LOOP_CUES, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
@@ -58,6 +58,21 @@ describe('what ends each loop of the sound list', () => {
           expect(counter.ended()[cue]).toBe(1);
         }
       }
+    }
+  });
+
+  it('the lines the app and the scene must send name every cue only they fire, and a test of theirs can hold their code to the list', () => {
+    for (const source of ['app', 'scene'] as const) {
+      const lines = linesFrom(source);
+      const only = CUE_IDS.filter((cue) => sourcesOf(cue).every((of) => of === source));
+      const fired = new Set(lines.flatMap((line) => line.fires));
+      expect(only.filter((cue) => !fired.has(cue)), source).toEqual([]);
+      expect(unsent(source, [])).toEqual(lines);
+      // Sent with a word of the test's own where the line says `*`.
+      const sent: Signal[] = lines.map((line) => ({ trigger: line.trigger, key: line.key.split('|').map((part) => (part === ANY ? 'any word' : part)).join('|') }));
+      expect(unsent(source, sent)).toEqual([]);
+      expect(unsent(source, sent.slice(1))).toEqual([lines[0]]);
+      console.log(`lines of ${source}: ${lines.length}; cues only ${source} fires: ${only.length}; cues they fire in all: ${fired.size}; loops they end: ${new Set(lines.flatMap((line) => line.ends)).size}`);
     }
   });
 
