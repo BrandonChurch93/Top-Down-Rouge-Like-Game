@@ -74,13 +74,16 @@ const chest = (r: Roc): P => ({ x: downdraftOwn(r.f.fight).x, y: downdraftOwn(r.
 const bearing = (r: Roc) => Math.atan2(r.f.state.rider.pos.y - r.f.body.pos.y, r.f.state.rider.pos.x - r.f.body.pos.x);
 /**
  * The clear approach of l.131 by the test's own geometry: from the chest at this bearing the ring wall is no
- * nearer than greatroc.gust_clear_L, and no round solid lies on the line that far.
+ * nearer than greatroc.gust_clear_L, nor a wall of the map, and no round solid lies on the line that far.
  */
 function clearAt(r: Roc, dir: number): boolean {
   const ring = r.f.fight.ring!;
   const tip = at(r.f.body.pos, dir, r.f.body.radius);
   const end = at(tip, dir, CLEAR);
   if (far(end, ring) > ring.r) return false;
+  // A wall of the map (contract 3, S3: state.field.bounds), where the ring lies across one.
+  const b = r.f.state.field.bounds ?? null;
+  if (b !== null && ((b.x0 !== null && end.x < b.x0) || (b.x1 !== null && end.x > b.x1) || (b.y0 !== null && end.y < b.y0) || (b.y1 !== null && end.y > b.y1))) return false;
   return solidsOf(r.f.state).every((s) => s.shape.kind !== 'circle' || fromLine(s.shape, tip, end) > s.shape.r);
 }
 /** The bearing nearest his that has the clear approach, a step at a time to either side; null when none has. */
@@ -246,6 +249,24 @@ describe('Buck the Downdraft: Never (l.131)', () => {
       // The wall is the same to either side here: of two bearings as near, the one counted first (its PICK).
       expect(clearAt(r, his - turn)).toBe(true);
       expect(turn).toBeGreaterThan(0);
+    }
+  });
+
+  it('nor into a wall of the map (LA4 l.131 \'a wall\'; a Walled Courtyard\'s wall where the ring lies across it): with the map\'s wall on the rider\'s bearing nearer its chest than greatroc.gust_clear_L it turns to the nearest clear bearing; a hair beyond it, and it blows straight at him', () => {
+    for (const [share, turned] of [[1 - NEAR, true], [1 + NEAR, false]] as const) {
+      const r = roc();
+      const ring = r.f.fight.ring!;
+      r.f.body.pos.x = ring.x;
+      r.f.body.pos.y = ring.y;
+      // The map's wall to its right, far inside the ring's own: the ring wall is clear on every bearing.
+      r.f.state.field.bounds = { x0: null, x1: ring.x + r.f.body.radius + CLEAR * share, y0: null, y1: null };
+      rideTo(r.f, at(ring, 0, r.f.body.radius));
+      const his = bearing(r);
+      expect(far(at(at(ring, his, r.f.body.radius), his, CLEAR), ring)).toBeLessThan(ring.r);
+      expect(clearAt(r, his), `at ${share} of the clear approach`).toBe(!turned);
+      const cone = shownAt(r, his, `at ${share} of the clear approach`);
+      // The red control is what was built before: the ring's wall alone was asked, and the cone blew into the map's.
+      expect(Math.abs(off(cone.dir, his)) > 0, `at ${share} of the clear approach`).toBe(turned);
     }
   });
 

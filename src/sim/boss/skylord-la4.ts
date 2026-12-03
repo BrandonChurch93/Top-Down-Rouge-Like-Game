@@ -36,7 +36,7 @@ import { PI, atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Enemy, Json, Shape, State, Vec } from '../contract/index';
 import { rad } from './kit';
-import { angleTo, laySignOwn, signOwn, toRingWall, unitOf } from './role';
+import { angleTo, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
 import type { Beat, Signature } from './role';
 import { skylordKit, skylordOwn } from './skylord';
 import type { SkylordSeams } from './skylord';
@@ -71,8 +71,10 @@ export function downdraftOwn(fight: BossFight): DowndraftOwn {
 /**
  * Never (l.131): "never aims the Sand Downdraft straight into a wall or pillar with less than 2.0 L of clear
  * approach". The chest at a bearing, where that bearing has the clear approach; null where it has not.
- * PICK (l.131 names no measure of "straight into"): along the cone's middle line from the chest, the ring
- * wall no nearer than `greatroc.gust_clear_L` and no solid on the line that far.
+ * PICK (l.131 names no measure of "straight into"): along the cone's middle line from the chest, the first
+ * wall no nearer than `greatroc.gust_clear_L` and no solid on the line that far. The first wall is the
+ * ring's, or a wall of the map where the ring lies across one (a Walled Courtyard, a Bridge: the role's
+ * `toFirstWall`, contract 3, S3; l.131 says "a wall" and names neither).
  * PICK (l.131 "a wall or pillar" names no list): every solid the contract gives (solidsOf: the field's solids
  * and its barriers, the Skylord's fallen blocks among them, which the role raises).
  * PICK (l.128 "directly ahead of its chest" names no point): the chest is the point of its body's edge on
@@ -81,7 +83,7 @@ export function downdraftOwn(fight: BossFight): DowndraftOwn {
 function chestAt(state: State, fight: BossFight, body: Enemy, face: number, clearL: number): Vec | null {
   const u = unitOf(face);
   const chest: Vec = { x: body.pos.x + u.x * body.radius + 0, y: body.pos.y + u.y * body.radius + 0 };
-  if (toRingWall(fight.ring!, chest, face) < clearL) return null;
+  if (toFirstWall(state.field.bounds ?? null, fight.ring!, chest, face) < clearL) return null;
   if (firstHit(solidsOf(state), chest.x, chest.y, chest.x + u.x * clearL, chest.y + u.y * clearL)) return null;
   return chest;
 }
