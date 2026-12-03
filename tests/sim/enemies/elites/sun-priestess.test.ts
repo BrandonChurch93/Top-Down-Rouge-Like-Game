@@ -76,6 +76,20 @@ describe('Sun-Priestess (ENEMIES-elites.md l.262)', () => {
     bed.step();
     expect(linkedNow()).toBe(n('targets'));
     expect(ofCrowd()).toBe(before + 1);
+    // A linked body that walks out of the zone is let go, it alone, and its place is filled; back in, it is
+    // a body that comes in ("links break if a regular leaves 3.20 L", l.275).
+    const walker = crowd.find((c) => bed.links.some((l) => l.targets.includes(c.id)))!;
+    const home = { ...walker.pos };
+    walker.pos = { x: 0, y: -(n('reach_L') + n('reach_L')) };
+    expect(bed.unlinks).toEqual([]);
+    bed.step();
+    expect(bed.unlinks).toEqual([{ by: bed.e.id, tick: bed.state.clock.tick, targets: [walker.id] }]);
+    expect(ofCrowd()).toBe(crowd.length);
+    crowd.find((c) => c !== walker)!.gone = true;
+    walker.pos = home;
+    bed.step();
+    expect(bed.unlinks.length).toBe(1);
+    expect(bed.links[bed.links.length - 1]!.targets).toEqual([walker.id]);
     // Held, she still has her zone: a place that opens is filled.
     const heldBed = lay();
     heldBed.e.stunUntil = heldBed.state.clock.tick + heldBed.ctx.ticks(n('strike_s'));

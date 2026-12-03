@@ -2,6 +2,101 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 5 (Dec 3, 2026, 3:06 AM MT), branch agent/elites
+
+On top of rev 4 (below). Holds main d8ad8b5b (BATCH 1 LANDED, with DV15) and agent/enemies 9deb46a (the hands
+wired into the module by the enemies agent). No conflict in any of the three merges (main d3960359, enemies
+9deb46a, main d8ad8b5b).
+
+### What changed (each with its test)
+
+- A linked body that walks out of the Solar Standard's zone is let go, it alone, and its place is filled; back
+  in, it is a body that comes in ("links break if a regular leaves 3.20 L", l.275). It asks the frame's
+  `Host.unlink(by, targets)`, which the enemies agent added at my question. `sun-priestess.test.ts`.
+- Belly Belch hurts on its impact step alone ("on exact impact frame", "No damage after S1 beat", l.188); the
+  body stands out the whole strike as before. A PICK (below). `bile-belly-troll.test.ts`, a second test.
+- NEW FILE `tests/sim/enemies/elites/module.test.ts`: the sixteen in the REAL enemies module (the enemies'
+  own bed, tests/sim/enemies/driver.ts), not my bed. Each elite is set down at the far edge of its longest
+  card's range from a rider who stands, for its two cooldowns together: it plays, none throws, every hazard
+  of the body is the elites' hand's and of its own cards, and each of its cards that is no rally is laid.
+  The five cards with a rally (Shield-Wall Rally, Pack Snarl, Drowned Toll, Solar Standard, Harmonic Cadence),
+  with a regular set by the caster: the cue is laid and the regular is linked by the module's own record
+  (`ai.rallyUntil`). So all 32 cards are laid in the real module; this is the answer to the map's measure on
+  main 7d93ec3 (4 threw, 16 read as a Rally).
+- The bed's `unlink` takes the targets and ends the bed's record of their link, as the module does.
+- The table of reads is OUT of reads.ts (314 lines of reads, 107 of them stand-ins by place or by words on
+  main before DV15): every number is asked by name of `views.enemyAttacks` (the Captain's two cards) or
+  `views.eliteAttacks` (the other 30, DV15). Twelve numbers the view does not hold, the leading box of the six
+  rushes, are read by the measure's own name in the card's field (`enemyCardNumber(heading, 'Strike',
+  'wide_L' / 'deep_L')`; `namedReads()` lists them; mailed to the data agent at 2:00 and 2:58 AM MT). A
+  card's first class is the view's `strikeClass`; a second class is the data's `strikeClasses` (Glacial
+  Cleave). ONE stand-in is left, a class and no number: Sunburst Split-Orb's second class ("Graze once for
+  the pair", l.286), which the data does not name; `standIns()` lists it; mailed to the data agent.
+  NEW FILE `tests/sim/enemies/elites/reads.test.ts` (4 tests).
+
+### MEASURED
+
+- At c288a2a (the merge of main d3960359 alone): `npm test` exit 0, 218 files passed, 0 failed, 2818 tests
+  passed, 0 failed, 34 skipped; tsc clean; `npm run build` exit 0, dist 698 files. Mailed the lead as ON T21.
+- At 9a16848 (holds agent/enemies 9deb46a too), in the foreground in this clone, 2:45 to 2:52 AM MT: `npm
+  test` exit 0, vitest 220 files passed, 0 failed; 2849 tests passed, 0 failed, 34 skipped; tsc clean.
+- 43a762a changes module.test.ts alone (one more expectation). At 43a762a: `npx tsc --noEmit` exit 0; `npx
+  vitest run tests/sim/enemies/elites` 18 files, 75 tests passed (53 of the sixteen files and the machine,
+  22 of module.test.ts); `npm run build` exit 0. The whole `npm test` was NOT run again at 43a762a.
+- At ffd1a40 (holds main d8ad8b5b; the table of reads out), in the foreground in this clone, 2:57 to 3:04 AM
+  MT: `npm test` exit 0, vitest 256 files passed, 0 failed; 3276 tests passed, 0 failed, 33 skipped; tsc
+  clean; `npm run build` exit 0, dist 702 files. My folder: 19 files, 79 tests (16 elites' files 35, the
+  machine 18, module 22, reads 4).
+- By script on d8ad8b5b: each of the 314 reads of the old table against src/data/views.json: 302 are in
+  `views.eliteAttacks` under the same key, 12 are not (the box rows).
+- src/data/MANIFEST.json: moved by the merges of main (t21, batch 1) alone; not by me.
+
+- Rules turned off, the folder run, the file restored: the zone's unlink off, 1 test fails; the let-go body
+  kept in the zone's count, 1 fails; Belly Belch live for the whole strike, 1 fails; the two `host.link`
+  calls of a rally and a zone off, the 5 rally tests of module.test.ts fail.
+- By a throwaway test (not kept) in the real module, a standing rider, 20 s, the elite set down at 1, 2, 3
+  and 5 L: none of the 16 throws at any distance. At 1 L and 2 L these lay NO card in 20 s: Houndmaster,
+  Alpha Dire Wolf, Elder Briar Witch, Bile-Belly Troll, Obsidian Scarab-Guard, Sun-Priestess, Dread Champion,
+  Huntsman of the Glade, Armillary Countess (at 3 L too), Judicator of the Gate, Chime Caller, and at 1 L
+  Coven Mire-Witch, Blizzard Caller, Brimstone Warlock. The cause, MEASURED on the Houndmaster at 2 L: in the
+  arrival's grace the module's pursuit walks the body to the rider (distance 0.00 by tick 41), which is inside
+  the least range of its cards (l.83 "within 1.20 to 3.40 L"), and it stays there. For the rushing elites this
+  is the plan's own range and the body's touch hurts. For five it is a hole of this hand: the plan has them
+  hold a band and my hand does not (next section).
+
+### NOT BUILT, found in this rev: the bands the plan gives five elites to hold
+
+The Class words of the elite, not of a card: Houndmaster "Retreats along `RitualBand` 2.60 to 4.40 L when both
+moves are on cooldown" (l.67); Elder Briar Witch "Holds `RitualBand` 3.00 to 4.80 L" (l.133); Sun-Priestess
+"Holds 2.80 to 4.60 L range while staying near her planted standard" (l.265, and "within 2.50 L of the
+staff", l.275); Blizzard Caller "Holds `RitualBand` 3.00 to 5.00 L; retreats at Slow if rider closes inside
+2.00 L" (l.331); Armillary Countess "Holds `RitualBand` 3.20 to 5.00 L" (l.465). Today each walks at the
+rider as any body does. The data holds these lines (src/data/enemy-cards.json, the elite's section, field
+"Class words") but names none of their numbers. Asked of the enemies agent with my pick: I build them in this
+hand (think moves the body by `host.step` at `host.stride` and says busy, as its Summoner's hand holds its
+band); and of the data agent: the names.
+
+### PICKS (20: cards.ts 10, play.ts 10). Against rev 4's list of 19:
+
+- NEW 20 (cards.ts, Belly Belch). "S1 bursts ... on exact impact frame", "No damage after S1 beat" (l.188);
+  the plan names no length of a beat: the S1 beat is the strike's first step, so the disk hurts on that step
+  and on none after. To undo: `live: ticks(n('strike_s'))` on the card's mark. The same words "on exact
+  impact frame" stand on Heavy Cleave (l.56) and Horn-Toss Fissure (l.254) WITHOUT "No damage after": those
+  two still hurt for the whole strike (the old PICK of play.ts).
+
+### NOT DONE
+
+- The five bands (above).
+- Level 6 veteran trims: the data does not name them (STATED by the data agent, 1:54 AM MT).
+- The twelve box numbers and Sunburst Split-Orb's second class in the data's view (asked of the data agent).
+- CONTRACT 3: children out of a rally and the child form, pools, slow patches (and the beats `glyph`, `snag`
+  that go with them; `cadence` I send once the beat is in the contract), Sand Ridge, the Chime-Staff prop,
+  the Fae Glamour copy, Ashen Finality.
+- The Chime-Staff and the Glamour copy are things a weapon must strike and their cards give no target size
+  (the lead's mail of 2:30 AM MT): not built yet, so nothing is sized; when built, with a body handed in by
+  the test and a mail to the lead.
+- Wall clipping of the shapes (LR71); the `EscapeGap` route check ("safe route" of the When lines).
+
 ## ELITES rev 4 (Dec 3, 2026, 2:03 AM MT), branch agent/elites
 
 On top of rev 3 (below). The table of the 32 cards in rev 2's section stands, but for two lines of "Waits":

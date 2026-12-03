@@ -25,7 +25,7 @@ export interface EliteBed extends Fixture {
   host: Host;
   links: Link[];
   /** Every unlink the hand asked of the host. */
-  unlinks: { by: number; tick: number }[];
+  unlinks: { by: number; tick: number; targets?: number[] }[];
   children: Enemy[];
   /** What the host answers to mayStart. */
   may: boolean;
@@ -100,7 +100,12 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
         // The module's own record of a link (src/sim/enemies/hand.ts `linked` reads it).
         for (const t of targets) t.ai['rallyUntil'] = until;
       },
-      unlink: (by) => void bed.unlinks.push({ by: by.id, tick: state.clock.tick }),
+      unlink: (by, targets) => {
+        if (!targets) return void bed.unlinks.push({ by: by.id, tick: state.clock.tick });
+        bed.unlinks.push({ by: by.id, tick: state.clock.tick, targets: targets.map((t) => t.id) });
+        // The module's record of a link ends with it.
+        for (const t of targets) delete t.ai['rallyUntil'];
+      },
       spawnChild: (id, pos) => {
         const child = body(id, 'helper', pos.x, pos.y, radius);
         children.push(child);
