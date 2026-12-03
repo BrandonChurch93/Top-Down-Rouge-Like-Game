@@ -363,8 +363,11 @@ export class SceneModel {
       place.radius = e.radius;
       place.body = e.body;
       place.form = e.form;
-      const toward = e.vel.x !== 0 ? e.vel.x : state.rider.pos.x - e.pos.x;
-      place.facing = toward < 0 ? -1 : 1;
+      // The side the body is drawn with at this tick (bodies.ts: the way its owner tells, else the way it
+      // moves, by the dead zone and the hold), so that a going elite that leaves upward or downward keeps
+      // the side it was last seen with.
+      const side = this.moments.facingOf(e.id, now);
+      place.facing = side !== 0 ? side : facingAtFirst(e, state.rider.pos.x);
     }
     for (const [id, place] of this.elitePlace) if (place.tick !== now) this.elitePlace.delete(id);
 
@@ -981,8 +984,9 @@ export class SceneModel {
       const it = this.item('enemy', e.id, x, y, e.radius);
       it.look = bodyLook(e.body).id;
       it.form = e.form;
-      // PICK (src/sim/contract/types.ts l.335 on: an enemy holds a speed and no facing, where the rider holds
-      // one at l.230): a body faces the way it moves; one that stands faces the rider.
+      // A body faces the way its owner tells (Enemy.facing, src/sim/contract/types.ts l.541 to l.545).
+      // PICK (the same lines, "Absent = not told: a reader takes the way it moves"; no line says what a body
+      // that stands and is not told faces): not told, it faces the way it moves; one that stands faces the rider.
       // It turns by bodies.ts (a dead zone and a hold, counted in ticks); a state the scene was not ticked
       // with is looked at as it stands.
       const side = this.moments.facingOf(e.id, now);
