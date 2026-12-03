@@ -277,6 +277,29 @@ export type RunnerOwn = LoopOwn & BeatsOwn & {
   /** True while it stands open because its signature made it shy; and the place of the loop it takes up after. */
   shied: boolean;
   resume: number;
+  /**
+   * The ring a land's signature laid at the end of this Wheel and Gore's lane (RunnerSeams.landing): its
+   * hazard's id, the tick it goes live (the charge's arrival), the tick it ends, and the neutral marks kept
+   * for the picture. Null with no such ring: none was asked, there was no way out of lane and ring together,
+   * or the opening after the charge has ended.
+   */
+  landing: { id: number; liveAt: Tick; endAt: Tick; neutral: Shape[] } | null;
+};
+
+/** The lane of a Wheel and Gore as it locked: from the front edge of its body to the lane's end. */
+export type GoreLane = { x0: number; y0: number; x1: number; y1: number };
+
+/** A ring at the end of a Wheel and Gore's lane, as a land's signature gives it (RunnerSeams.landing). */
+export type LandingMark = {
+  /** The hazard's `attack`. */
+  name: string;
+  class: DamageClass;
+  /** The ring, locked with the lane. */
+  ring: Shape;
+  /** How long the ring hurts from the charge's arrival, in seconds. */
+  lifeS: number;
+  /** Marks of no class beside it: no hazard, kept in the bag's `landing` for the picture. */
+  neutral: Shape[];
 };
 
 export function runnerOwn(fight: BossFight): RunnerOwn {
@@ -335,6 +358,20 @@ export interface RunnerSeams extends BeatSeams {
   shies?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; coins: number } | null;
   /** A tick on which it does not flee: it stands in a tell or an opening, charges, or rides for the gate. */
   halt?(state: State, ctx: Ctx, fight: BossFight): void;
+  /**
+   * Asked at the lock of a Wheel and Gore whose lane has a way out, with the lane: a ring at the lane's end
+   * (LA3-blighted-mire.md l.168, l.169). The role lays it as a hazard of its own beside the lane: told from
+   * the lock through the lane's tell and its travel, live from the tick the charge arrives for `lifeS`,
+   * spent by its first landed hit. Lane and ring are checked for a way out as one mark; with none the lane
+   * is laid alone and no ring (`laid` says which). A rider the lane hit in this charge is not hit by the
+   * ring. It is not asked where the lane itself has no way out (the Knife Flick is played in its place).
+   */
+  landing?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, lane: GoreLane): LandingMark | null;
+  /**
+   * Told on the tick `landing` answered: true, the ring is laid (the bag's `landing` holds it); false,
+   * there was no way out of lane and ring together and the lane is laid alone.
+   */
+  laid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ring: boolean): void;
 }
 
 // The Runner's flight is role.ts's fleeStep: one stride away from the rider, along the ring wall where the wall
@@ -428,8 +465,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
 
   /**
    * Card R1, Caltrop Spill (l.553 to l.562): the card's count of Landing rings in a line behind it, rim to
-   * rim (runner.caltrop.spacing_L from centre to centre), locked where it stands; the run goes on. A ring
-   * whose middle lies beyond the ring wall is not laid (l.154).
+   * rim (runner.caltrop.spacing_L from centre to centre), locked where it stands; the run goes on.
+   * HIS RULING (the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, on l.154): "the wall stands; ... a ring
+   * that lies across the ring's wall is laid up to the wall and is solid, not dropped whole." So a ring is
+   * laid while any of it lies inside the wall, a danger ring as a ring its signature makes solid, and a ring
+   * that lies wholly beyond the wall is not laid. Its shape is the whole circle: what of it lies beyond the
+   * wall nobody reaches, and the picture draws a mark only up to the wall (l.154).
    * PICK (l.556 "in a line behind it" names no start): the first ring's rim touches the back edge of its body.
    */
   function startCaltrop(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
@@ -443,7 +484,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     for (let k = 0; k < c.count; k++) {
       const away = c.radiusL + k * c.spacingL;
       const at = { x: from.x - u.x * away + 0, y: from.y - u.y * away + 0 };
-      if (dist(at, ring) <= ring.r) marks.push({ kind: 'circle', x: at.x, y: at.y, r: c.radiusL });
+      if (dist(at, ring) < ring.r + c.radiusL) marks.push({ kind: 'circle', x: at.x, y: at.y, r: c.radiusL });
     }
     const tellS = tellSeconds(ctx.data, own, c.tellS);
     const seams = seamsFor(state);
@@ -613,6 +654,12 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     };
     const tellS = tellSeconds(ctx.data, own, g.tellS);
     if (!frame.wayOut(state, ctx, fight, rider, tellS, [mark])) return plainInstead(state, ctx, fight, body);
+    // The land's signature may lay a ring at the lane's end (RunnerSeams.landing): lane and ring are one
+    // mark for the way-out check, and with no way out of both the lane is laid alone.
+    const seams = seamsFor(state);
+    const landing = seams?.landing?.(state, ctx, fight, body, { x0: lane.x0, y0: lane.y0, x1: lane.x1, y1: lane.y1 }) ?? null;
+    const ringed = landing !== null && frame.wayOut(state, ctx, fight, rider, tellS, [mark, landing.ring]);
+    if (landing) seams?.laid?.(state, ctx, fight, body, ringed);
     own.aim = aim + 0;
     own.head = own.aim;
     own.lane = lane;
@@ -621,10 +668,48 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     // "Its travel time is the clipped length divided by the card's pace" (l.154): the card's lane in
     // runner.gore.travel_s, a shorter lane in its share of that.
     const endAt = liveAt + Math.max(1, ctx.ticks((g.travelS * length) / g.longL));
+    /**
+     * PICK (LA3-blighted-mire.md l.169 "That impact cannot catch the rider a second time after a lane hit"
+     * names no way to know of the lane's hit): on a charge with a ring at its end the lane is spent by its
+     * first landed hit (`once`), and a lane found spent when the charge arrives says the lane hit him. The
+     * plain charge's lane is as it was.
+     */
     const hazard = addHazard(state, {
-      ownerId: body.id, owner: 'boss', attack: g.name, class: g.class, phase: 'tell', shape: mark, liveAt, endAt, once: false, raw: frame.raw(state, ctx, g.class), own: {},
+      ownerId: body.id, owner: 'boss', attack: g.name, class: g.class, phase: 'tell', shape: mark, liveAt, endAt, once: ringed, raw: frame.raw(state, ctx, g.class), own: {},
     });
     own.hazards = [hazard.id];
+    own.landing = null;
+    if (landing && ringed) {
+      const end = addHazard(state, {
+        ownerId: body.id, owner: 'boss', attack: landing.name, class: landing.class, phase: 'tell', shape: landing.ring,
+        liveAt: endAt, endAt: endAt + Math.max(1, ctx.ticks(landing.lifeS)), once: true, raw: frame.raw(state, ctx, landing.class), own: {},
+      });
+      own.landing = { id: end.id, liveAt: end.liveAt, endAt: end.endAt, neutral: landing.neutral };
+    }
+  }
+
+  /**
+   * The ring at the end of a Wheel and Gore's lane, on its own clock (the hazard is none of the attack's
+   * `hazards`: the charge's end does not spend it). On the tick the charge arrives it goes live, and it is
+   * spent when its time has run. It is spent with no hurt where the lane hit the rider in this charge
+   * (LA3-blighted-mire.md l.169; the lane's hazard is found spent, or gone).
+   * PICK (LA3-blighted-mire.md l.171 "Omit the end ring and special opening if ... escape has begun" names
+   * no ring that was warned before the escape time ran out): a ring whose charge arrives with the escape
+   * begun is spent with no hurt; it rides for the gate from its lane's end.
+   * It is asked on every tick before the phase's end, so the lane is read before the charge's end spends it.
+   */
+  function landingClock(state: State, own: RunnerOwn): void {
+    const landing = own.landing;
+    if (!landing) return;
+    const tick = state.clock.tick;
+    const ring = state.hazards.find((h) => h.id === landing.id);
+    if (!ring || ring.phase === 'spent') return;
+    if (ring.phase === 'tell' && tick >= landing.liveAt) {
+      const lane = state.hazards.find((h) => h.id === own.hazards[0]);
+      const laneHit = own.attack !== 'gore' || !lane || lane.phase === 'spent';
+      ring.phase = laneHit || own.leaving ? 'spent' : 'live';
+    }
+    if (ring.phase === 'live' && tick >= landing.endAt) ring.phase = 'spent';
   }
 
   /**
@@ -796,6 +881,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         return beginStep(state, ctx, fight, body, own.step + 1);
       case 'opening':
         setOpen(state, ctx, fight, false, tick);
+        own.landing = null;
         if (own.shied) {
           // The opening of a shy is no loop's end: the loop goes on from its place.
           own.shied = false;
@@ -979,6 +1065,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         resume: 0,
         solids: [],
         tipped: false,
+        landing: null,
         ...beatsOwn(),
       });
       seamsFor(state)?.begin?.(state, ctx, fight, body);
@@ -1003,6 +1090,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
           own.patches = own.patches.filter((p) => tick < p.until);
         }
         if (own.solids.some((r) => tick >= r.until)) own.solids = own.solids.filter((r) => tick < r.until);
+        landingClock(state, own);
         if (own.phase === 'gone') return;
         // The escape clock (l.542): it runs on every live tick on which the Runner can be hit (LR63).
         if (own.phase !== 'start' && body.targetable) own.lived += 1;
@@ -1054,6 +1142,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
       own.solids = [];
       own.knives = [];
       own.tipped = false;
+      own.landing = null;
       bt.clear(state, fight);
       own.rose = true;
       if (own.phase === 'gate' || own.phase === 'gone') return;
