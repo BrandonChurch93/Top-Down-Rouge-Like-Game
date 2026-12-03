@@ -11,6 +11,11 @@
 //   --moment tell:hook:0.5          the moment of the stills: the first time the fight stands in that phase with
 //                                      that attack, and how far through it (a share from 0 to 1)
 //   --nth 1                         the second time the fight stands so (0, the first, where none is given)
+//   --nth seen                      the first time the fight stands so with the whole body inside all four windows
+//                                      of config/showcase.json and under the screen's top strip with the boss's
+//                                      bar (src/ui/hud-top.ts, hudTopShareOf), reckoned once, from the rules' view
+//                                      and each window's pixels, as the stills are; where there is none, the time it is
+//                                      inside the most windows, and the windows it misses are said
 //   --windows wide,ipad             only the windows named
 //   --probe 20                      only says the fight's phases, tick by tick, for that many seconds from the warning
 //   --clip 5 --lead 1               also the frames of that many seconds at the wide window, from `lead` seconds
@@ -31,6 +36,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../../tools/browser.mjs';
+import { openTs } from '../../../../../tools/load-ts.mjs';
 
 const a = args();
 const cfg = config();
@@ -41,7 +47,40 @@ const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants';
 const PAGE = '/src/world/bodies/big/dev/index.html';
 const REPLAY = typeof a.replay === 'string' ? a.replay : 'la1-1-none-seed-0';
 const FIGHT = typeof a.fight === 'string' ? Number(a.fight) : 0;
-const NTH = typeof a.nth === 'string' ? Number(a.nth) : 0;
+const SEEN = a.nth === 'seen';
+let NTH = typeof a.nth === 'string' && !SEEN ? Number(a.nth) : 0;
+/** `--nth seen`: at most this many times of the moment are looked at. */
+const SEEN_MOST = 8;
+/** `--nth seen`: the room a body takes about its feet, in its drawn lengths: to each side, above (a raised club), below. */
+const SEEN_BOX = { side: 0.75, up: 1.5, down: 0.25 };
+/**
+ * `--nth seen`: where the knight stands over a body, in the body's drawn lengths: his feet this far to a side of
+ * the body's at most and from the body's feet to this far below them (who stands lower is drawn later, over the other).
+ */
+const SEEN_RIDER = { side: 0.75, below: 1 };
+/** Whether the knight stands over the body, by the rules' places. */
+const coveredOf = (f, L) => !!f.rider && Math.abs(f.rider.x - f.body.x) <= SEEN_RIDER.side * L && f.rider.y - f.body.y >= 0 && f.rider.y - f.body.y <= SEEN_RIDER.below * L;
+/**
+ * Whether a body of drawn length `L` standing at the rules' place stands whole inside a window, the view cut to
+ * the window as the game cuts it, and under the screen's top strip (`top`: the share of the window's height it covers).
+ */
+function insideOf(f, L, width, height, top) {
+  const pxPerL = Math.max(width / f.view.w, height / f.view.h);
+  const halfW = width / pxPerL / 2, halfH = height / pxPerL / 2;
+  const dx = f.body.x - f.view.x, dy = f.body.y - f.view.y;
+  return dx - SEEN_BOX.side * L >= -halfW && dx + SEEN_BOX.side * L <= halfW && dy - SEEN_BOX.up * L >= -halfH + top * 2 * halfH && dy + SEEN_BOX.down * L <= halfH;
+}
+/** The share of each window's height the screen's top strip covers, the boss's bar with it, by the app's own function at the first Text size. */
+const TOP = Object.fromEntries(ALL.map((n) => [n, 0]));
+if (SEEN) {
+  const ts = await openTs();
+  try {
+    const hudTop = await ts.load('src/ui/hud-top.ts'), rule = await ts.load('src/ui/window-rule.ts');
+    for (const n of ALL) TOP[n] = hudTop.hudTopShareOf(rule.referenceWindow(n, { width: cfg.windows[n].width, height: cfg.windows[n].height }), rule.textScales()[0] * 100);
+  } finally { await ts.close(); }
+}
+let picked = !SEEN;
+let seenSaid = null;
 const [M_PHASE, M_ATTACK, M_SHARE] = (typeof a.moment === 'string' ? a.moment : 'tell:hook:0.5').split(':');
 const clipS = typeof a.clip === 'string' ? Number(a.clip) : 0;
 const leadS = typeof a.lead === 'string' ? Number(a.lead) : 1;
@@ -144,6 +183,35 @@ try {
     }
     // the moment asked: the first tick of the phase, then on by its share
     const inPhase = `f !== null && f.stage === 'fight' && f.phase === '${M_PHASE}' && (('${M_ATTACK}' === '') || f.attack === '${M_ATTACK}')`;
+    if (!picked) {
+      // --nth seen: look at the first times the fight stands so, in this page, then go back to the fight's first step
+      picked = true;
+      if (!(ELITE && M_PHASE === 'move')) {
+        const rows = [];
+        for (let k = 0; k < SEEN_MOST; k++) {
+          if (k > 0) await until(page, info.steps, new Function('f', `return !(${inPhase})`));
+          const b = await until(page, info.steps, new Function('f', `return ${inPhase}`));
+          if (b === null || !b.body) break;
+          const part = (await page.evaluate(([id]) => window.bigDev.pick(id), [b.body.id])).part;
+          const L = JSON.parse(readFileSync(at(`assets-src/${part}/part.json`), 'utf8')).size.L;
+          const g = await until(page, info.steps, new Function('f', `return f === null || f.tick >= ${b.tick + Math.floor((b.until - b.tick) * Number(M_SHARE ?? 0.5))}`));
+          if (g === null || !g.body) break;
+          const misses = ALL.filter((n) => !insideOf(g, L, cfg.windows[n].width, cfg.windows[n].height, TOP[n]));
+          const covered = coveredOf(g, L);
+          rows.push({ nth: k, step: g.step, tick: g.tick, attack: g.attack, misses, covered });
+          console.log(`big still: seen: time ${k} of ${M_PHASE} ${M_ATTACK || `(${g.attack})`}: step ${g.step}, tick ${g.tick}, the body ${(g.body.x - g.view.x).toFixed(2)}, ${(g.body.y - g.view.y).toFixed(2)} L from the view's middle: ${misses.length === 0 ? 'inside all windows' : `not whole inside ${misses.join(', ')}`}${g.rider ? `; the knight ${(g.rider.x - g.body.x).toFixed(2)}, ${(g.rider.y - g.body.y).toFixed(2)} L from its feet${covered ? ', over it' : ''}` : ''}`);
+          if (misses.length === 0 && !covered) break;
+        }
+        if (rows.length === 0) { failed = true; console.error(`big still: seen: the fight never stands in ${M_PHASE} ${M_ATTACK}`); await context.close(); continue; }
+        // the fewest windows missed; among those, one the knight does not stand over; among those, the first
+        const worth = (r) => r.misses.length * 2 + (r.covered ? 1 : 0);
+        const best = rows.reduce((p, r) => (worth(r) < worth(p) ? r : p));
+        NTH = best.nth;
+        seenSaid = { nth: best.nth, misses: best.misses, covered: best.covered, looked: rows };
+        console.log(`big still: seen: time ${NTH} is taken${best.misses.length ? `; the body is not whole inside ${best.misses.join(', ')} at any of the ${rows.length} times looked at` : ''}${best.covered ? '; the knight stands over it at each of them that is as good' : ''}`);
+        await page.evaluate(([s]) => window.showcase.toTick(s), [warning.step]);
+      }
+    }
     // the Nth time the fight stands so (--nth, from 0): past each earlier one first
     let begun = null;
     for (let k = 0; k <= NTH; k++) {
@@ -210,7 +278,7 @@ try {
   }
   if (probeS <= 0) {
     const pack = JSON.parse(readFileSync(at(`${PACK_DIR}/la1/pack.json`), 'utf8'));
-    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
+    writeFileSync(at(`${OUT}/FACTS-${TAG}.json`), JSON.stringify({ browser: version, drawing, replay: REPLAY, pack: PACK_DIR, fight: ELITE ? null : FIGHT, elite: ELITE || null, moment: [M_PHASE, M_ATTACK, M_SHARE], nth: NTH, seen: seenSaid, topStrip: SEEN ? TOP : null, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');
   }
   console.log(`big still: ${version}, ${drawing}`);
 } finally {
