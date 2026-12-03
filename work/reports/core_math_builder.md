@@ -1,5 +1,57 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 9 (on T29; every attack name of the pairing is a name the data holds), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 7fcf9876 (T29, which holds SOUND 7 and DV18), merged at 7:31 AM MT (9ad108eb).
+Changed since SOUND 8 (5c31be9e): `tests/sound/gen/pairing-gen.ts`, `tests/sound/pairing.test.ts`, and the remade
+`src/sound/pairing-ahead.json`. src/data/MANIFEST.json not moved by me. ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed (the 26 lines of SOUND 8's "found on the way", and the data's answer of 6:40 AM MT)
+
+The maker now names an attack as its card does, read from the data, in 24 cues:
+
+- E064, E065: `Acid Glob and Puddle` (was `Acid Glob`). The card is "Acid Glob and Puddle, LA3 Venom Toad"; the
+  rules send the heading up to its comma (STATED: src/sim/enemies/skirmisher.ts l.22, l.80). Rule: where no
+  behaviour card has the row's words as its whole name and one card alone begins with them, it is that card.
+- B114: `Briar Snags` (was `Briar Snag`), by the same rule; the giant carries its land's rule (ENEMIES-bosses.md l.612).
+- B134: `False Moorings` (was `gas pocket of the signature False Moorings`): a signature by its name.
+- A giant's inherited move carries its card's name, `Giant Hook`, `Giant Cut-in`, `Giant Shield Shove`, `Giant Ram`
+  (the four cards "Giant ..., inherited giant ... move" of ENEMIES-behaviours.md; STATED: src/sim/boss/kit.ts l.117
+  `name: 'Giant Hook'`; the other three are not built by their owner yet). A row may say it short ("the inherited
+  Cut-in", "an inherited Hook or Shield Shove"): B421, B610, B663, B676 were keyed by the regular's card (`Ram`,
+  `Hook`, `Shield Shove`), which no giant sends; B452 was `Hook or Shield Shove`, now two lines a body. Rows that name
+  a kit card and an inherited move had the kit card alone; they have both now: B117, B208, B210, B245, B248, B249,
+  B272, B273, B276, B277, B451, B572. A PROPOSAL of a row is not built (B241, B244, B344 stay as they were).
+- B127, B128, B554 ("the tell of every spit ...: five together in the M1 tell, ... M2 ..., M4"): PICK, in the maker:
+  a row that names no attack before its colon and names kit cards after it sounds at that beat of each of those cards
+  (Fan Volley, Tracking Burst, Bolt Wall; Keg Lob, Powder Ring, Great Barrel). They named no attack at all before.
+- New proof, tests/sound/pairing.test.ts: every line at `attackBeat` names an attack the data holds (a card's heading
+  up to its comma without a lord's code, a kit card, a boss's own attack, a boss's signature).
+- `pairing-ahead.json`: 61 cues ahead of the view on main (DV18): SOUND 8's 37 and these 24.
+
+### MEASURED on the tree of this head (7:36 to 7:40 AM MT), focused
+
+- `npx tsc --noEmit`: exit 0, no line.
+- `npx vitest run tests/sound tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 81 tests passed, 0 failed.
+  Printed: 1,356 cues; 61 ahead; 963 lines of attackBeat in 618 cues, 0 name no attack of the data; 1,275 cues of the
+  rules, 81 waiting (app 61, scene 20); the rides on T29's rules: 2,697 events, 35 cues; 4,588 events, 43 cues; no
+  loop left sounding. (The pairing test alone after the last comment: 7 passed.)
+- `npm run build`: exit 0; dist 2,536 files, 67,977,185 bytes (T29: 67,974,752; the 2,433 more are the ahead file).
+- The whole `npm test` on this head: NOT run.
+- In the ride of the first level no `attackBeat`, `hazardEnded` or `weaponFired` is sent yet (MEASURED by a scratch
+  test, deleted: the event types of the every-tick ride). So the names above are proved against the data, not
+  against a beat the rules sent. UNKNOWN until the owners' flips: whether each owner sends the card's name.
+
+### PICKS: 27 marked in src/sound and tests/sound (26 of SOUND 8 and B127/B128/B554's)
+
+### NOT DONE
+
+- The proof does not catch a giant keyed by its regular's card name (`Hook` is a card too); the maker no longer makes one.
+- The data's offer of 6:40 AM MT (a view of the bosses' signature names by enemy id): not needed for the keys
+  (they are read from levels.json already); answered so.
+- As in SOUND 8: `hazardEnded.body` optional; 81 cues wait on app and scene; ends.ts and triggers.ts do not read the
+  data's views yet.
+
 ## SOUND 8 (on T28; two finds of the elites' owner taken into the maker), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main b636686e (T28, which holds SOUND 6; SOUND 7 is in the trial t29). One change since
