@@ -3,6 +3,91 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## GOAL IN REACH (Dec 3, 2026, 3:26 PM MT): the standing rider of LA4.9 seed 8, its cause and its two lines (ed42b3dcd)
+
+The cards agent's finding (the lead's mail of 2:09 PM): LA4.9, seed 8, the kept-alive rider reaches no end in
+288,000 steps. Its scratch tree, never pushed: origin/agent/signs-a 9e5969e1 merged with my 9967ae66c, and in
+src/sim/boss/roles.ts the Roc's downdraft wired by hand (two lines). The ride: the levels' ride of
+`--levels LA4.9 --windows wide --seeds 9 --part 8/9`, through a createSim that reads the state on every step
+(out/work/probe-la49.mjs, a probe outside the tracked tree).
+
+WHAT THE RIDE SHOWS (MEASURED 2:16 PM):
+- It throws at 288,000 calls of step(), in fight 2 ("Sand-Khan of the Jackals", a Warlord by the plain kit):
+  warned at tick 40,721, the ring locked at tick 40,901, centre (1.16, 9.14), r 6.
+- The Warlord stands at (-4.24, 9.04) on all 820 samples (one every 5 s) from tick 41,100 to 286,800; its
+  health 9,481 to 1,958 of 10,952. It is targetable and in the view the whole time.
+- The rider's goal is, on 820 of 820 samples, one horn (pickup id 19) at (5.80, 6.31), 5.43 L from the ring's
+  centre. His steering is (0, 0) on 749 of 820. He is a median 1.32 L from the horn (least 0.75), 4.40 L from
+  the centre (never past 4.75), 9.29 L from the Warlord (least 5.41). His health: least 58 of 150.
+- His hits on the Warlord in that fight: fireball 1,720 (2,461 health), blight_curse 174 (2,688), longbow 52
+  (1,800), thunder_bell 49 (1,277), greatsword 51 (123), mutation_fire 19 (530).
+- The second boss agent's reading (its mail of 2:37 PM, STATED): the Warlord's standing is the plan's
+  (ENEMIES-bosses.md l.477, "hangs back at Slow, keeping 5 L away"); nothing to cure in the role.
+
+THE CAUSE, in two parts, both the rider's (bots/policy.ts), both come in with my pickup mend 9967ae66c (before
+it a food, a horn, a keg and a phial stopped being a goal at the gems' reach of 2.25 L):
+1. steerOf judged each heading by the place one whole look ahead on (speed 4.6 x 0.5 s = 2.30 L). A goal nearer
+   than half that has no heading whose far place is nearer it than where he stands, so he stands. MEASURED
+   2:43 PM in a bare scene (a new state, no body, one horn at 1, 2, 3, 5 and 8 L on a line off the grid, the
+   steering of 20 thinks a second for 20 s): he stops 0.84 L short of the horn every time and never takes it.
+   In LA1.1 the crowd moves him and he takes them all the same (the section below: pickups taken by kind are
+   unchanged by the touch); in a ring with a boss that hangs back nothing moves him.
+2. Inside a locked ring placeCost charges 1000 for a place past the wall's line (r - body 0.36 = 5.64), and
+   goalOf held every thing inside that line reachable. A thing nearer the line than the look ahead less its
+   reach has no heading that wins. MEASURED in the test's scene with line 1 in and line 2 out: he ends 9.35 L
+   from the boss, beside the horn.
+
+THE TWO LINES (ed42b3dcd, bots/policy.ts; 2 PICKs):
+- steerOf: a thing to take (a chest, a pickup, a gem, a coin: goalOf gives its own place) that lies nearer than
+  the look ahead is judged by the place that far along the heading. A goal a look ahead off or farther, and a
+  goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before: a
+  first version that judged every near goal so made him ride onto the nearest body, and the test
+  "does not count a body that cannot touch" went red; it stays as it was.
+- goalOf: inside a locked ring a loose thing is a goal only if its distance to the centre is under
+  r - body - max(0, look ahead - the reach it is taken at). Such a thing waits till the ring opens; with
+  nothing else loose he rides round the boss, as he always did.
+- tests/bots/policy.test.ts, two tests: "rides onto a food, a horn, a keg or a phial that lies alone, however
+  near" (red without line 1) and "in a locked ring holds no loose thing as his goal that his look ahead cannot
+  come to, and rides round the boss" (red without line 2, by the goal and, with that assertion taken out, by
+  the ride: 9.35 L against a bound of 8.72). MEASURED: `npx vitest run tests/bots/policy.test.ts` 33 passed;
+  each line taken out in turn gives the failures named.
+
+MEASURED ON LA4.9 (the cards agent's scratch, the kept-alive rider, the wide window, 20 seeds, two halves by
+`--part`, out/work/la49-20.mjs), before | with the two lines:
+- rides that clear: 19 | 20; thrown at the guard: 1 (seed 8) | 0.
+- seed 8: thrown at 288,000 steps | clear at step 43,684, 3 fights won.
+- the Warlord's fight, ticks from the lock to the kill: least 1,234, median 2,103, most 7,867 (19 fights) |
+  least 1,194, median 1,927, most 3,297 (20 fights).
+- line 2 alone as one scratch line (2:39 PM): seed 8 clear at step 43,601; line 1 alone (2:46 PM): seed 8
+  clear at step 43,980 (another ride from its first pickup on, so it does not show line 2 unneeded; the
+  test's scene does).
+- riders `all` and `expected` on seed 8, before: death at step 27,207 (1 fight won) and at step 6,804 (0 won).
+  Neither reaches the Warlord; the steering is one code for every rider (the kept-alive rider differs by
+  RunStart.keptAlive alone).
+
+MEASURED ON LA1.1 (agent/riders ed42b3dcd = main 470a8a74 + the mends + the two lines, data 4e0298f7cd44,
+`node bots/run.mjs --level LA1.1 --seeds 20`, 2:53 to 3:24 PM, exit 0, "PASS 60 of 60 rides reached an end
+without error"), against the same tree without the lines (the smite probe's ends of 2:35 PM):
+- rides moved (steps or end): 60 of 60.
+- deaths: none 3 (seeds 3, 11, 18) | 2 (seeds 3, 16); expected the same; all 0 | 0.
+- The table on the landed main follows with the hand-in.
+
+THE SMITE (the lead's ask of 1:58 PM; mailed to the effects' painter 2:39 PM). MEASURED on trial/t33d 50d5c2e4:
+la1-1-all-seed-0: 54 smites, the Censer at rank 3 first at step 12,318 (tick 11,997); la1-1-none-seed-0: 51,
+first at step 26,088 (tick 25,665), the Lance's one at step 40,367 (tick 39,660) on the boss; la1-1-none-seed-3:
+none. Over the gate's 20 seeds (on agent/riders 3e8b23ede): 32 of 40 rides hold a smite, 937 hits (censer 760,
+mutation_holy 160, knight_lance 16, unbroken_charge 1).
+
+THE STORED RIDES ON t33d (the lead's order of 2:18 PM): agent/riders-t33d 65bfea227, one commit on 50d5c2e4,
+replays/ alone. none seed 0: 41,603 steps, clear at tick 40,896, c9c2d40c593917be; none seed 3: 11,133 steps,
+death at tick 10,913, 3a5898dfcba7b1be; all seed 0: 39,003 steps, clear at tick 38,072, f9f1b827e1cc2fc8.
+MEASURED `npm run replay` on that tree: FAIL 3 of 7 (the four of judged/ refused on the old data); with the
+capture agent's 922c415b judged/ beside them (2:53 PM): "PASS 7 of 7 replays equal at every checkpoint and at
+the end, and at 30, 60, 120 pictures a second", exit 0.
+
+A TIME I TYPED AND DID NOT READ: my first mail to the painter was headed 2:44 PM; it left at 2:39 PM. Corrected
+to it by a second mail.
+
 ## WHERE THE HITS FALL (Dec 3, 2026, 2:02 PM MT): the 1 to 3 deaths are inside the spread of 20 seeds
 
 The further measure owed (my mail of 1:33 PM; the lead's line of 1:58 PM). MEASURED in the scratch tree at
