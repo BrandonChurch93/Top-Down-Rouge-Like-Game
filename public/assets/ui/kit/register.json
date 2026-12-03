@@ -4428,7 +4428,8 @@
         "chest",
         "victory",
         "defeat",
-        "pause"
+        "pause",
+        "main_menu"
       ],
       "hold": "run"
     },
