@@ -418,13 +418,10 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
       const b = bounds[i]!(p);
       return { x: p.x - b.x * b.room, y: p.y - b.y * b.room };
     };
-    const rider = c.state.rider.pos;
-    // A place further from him than the disk is wide is no place near him (a corner far round a solid).
-    const near = (q: Vec): Vec | null => (dist(q, rider) <= c.kit.wayOutClearL ? q : null);
-    let p: Vec = { x: rider.x, y: rider.y };
+    let p: Vec = { x: c.state.rider.pos.x, y: c.state.rider.pos.y };
     for (let n = 0; n < POINT_TRIES; n++) {
       const first = tight(p);
-      if (first < 0) return near(p);
+      if (first < 0) return p;
       // Straight off the one thing it is too near, the shortest way.
       p = off(p, first);
       const second = tight(p, first);
@@ -440,7 +437,7 @@ function pillarsOfTheLastDoor(code: string, heading: string): LordCard {
         p = { x: p.x - (a.room * b.y - b.room * a.y) / cross, y: p.y - (b.room * a.x - a.room * b.x) / cross };
       }
     }
-    return tight(p) < 0 ? near(p) : null;
+    return tight(p) < 0 ? p : null;
   };
   return {
     ...base(code, heading),

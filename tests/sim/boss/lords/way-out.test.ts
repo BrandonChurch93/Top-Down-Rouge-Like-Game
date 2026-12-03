@@ -130,6 +130,46 @@ describe('the way out of a lord\'s card', () => {
     }
   });
 
+  // Two cards leave a gap of exactly boss_safe_gap_L "with no margin" (l.297, l.363): the one place a clear
+  // disk fits in it stands at exactly the distance it must keep.
+  it('a place that touches the distance it must keep from a mark counts, at every heading; one a hair nearer does not', () => {
+    const HEADINGS = 96;
+    const HAIR = 1e-6;
+    for (let k = 0; k < HEADINGS; k++) {
+      const { f, c, mid } = bed();
+      const r = c.fight.ring!.r;
+      stand(c, { x: mid.x, y: mid.y - r / 2 });
+      const here = { x: mid.x + k / HEADINGS, y: mid.y + r / 4 + k / (3 * HEADINGS) };
+      rideTo(f, here);
+      const a = (2 * Math.PI * k) / HEADINGS;
+      const size = c.kit.safeGapL;
+      const markAt = (away: number): Shape => ({ kind: 'circle', x: here.x + Math.cos(a) * away, y: here.y + Math.sin(a) * away, r: size });
+      const onlyHere = (p: Vec): boolean => p.x === here.x && p.y === here.y;
+      expect(wayOut(c, [markAt(size + c.kit.safeGapL / 2)], c.kit.reachMarginS, onlyHere)).toBe(true);
+      expect(wayOut(c, [markAt(size + c.kit.safeGapL / 2 - HAIR)], c.kit.reachMarginS, onlyHere)).toBe(false);
+    }
+  });
+
+  it('a place the card names is tried as his own place is: counted by the same measure, within his reach, with a way to it', () => {
+    const { f, c, mid } = bed();
+    const r = c.fight.ring!.r;
+    stand(c, { x: mid.x, y: mid.y - r / 2 });
+    rideTo(f, { x: mid.x - r / 4, y: mid.y + r / 4 });
+    // A mark over all the ring but a hole where the clear disk fits at one place only, off the check's grid.
+    const hole = { x: mid.x + r / 4 + c.kit.wayOutClearL / 7, y: mid.y + r / 4 + c.kit.wayOutClearL / 11 };
+    const mark = allBut(c, hole, c.kit.safeGapL / 2);
+    const need = (Math.hypot(hole.x - f.state.rider.pos.x, hole.y - f.state.rider.pos.y) - c.kit.wayOutClearL / 2) / c.kit.rideLs + c.kit.reachMarginS;
+    expect(wayOut(c, [mark], need * 2)).toBe(false);
+    expect(wayOut(c, [mark], need * 2, undefined, [hole])).toBe(true);
+    // Farther than the tell lets him ride: no.
+    expect(wayOut(c, [mark], need * 0.9, undefined, [hole])).toBe(false);
+    // A place a mark covers: no.
+    expect(wayOut(c, [mark], need * 2, undefined, [{ x: hole.x + c.kit.wayOutClearL / 2, y: hole.y }])).toBe(false);
+    // The lord's body on it: no.
+    stand(c, hole);
+    expect(wayOut(c, [mark], need * 2, undefined, [hole])).toBe(false);
+  });
+
   it('in a fight, a knight held on the wall under the lord is told no attack for as long as he stays (the harmless recovery of l.30), and is told one again when he is clear', () => {
     const f = lordFixture();
     const body = enter(f);
