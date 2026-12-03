@@ -10,7 +10,10 @@
 import { cos, hypot, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
-import { TURN, addShock, aimable, animScale, byNearThenOld, dist, facingAngle, foes, hit, inCircle, isBig, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
+import {
+  addShock, aimable, animScale, beat, byNearThenOld, dist, facingAngle, foes, hit, inCircle, isBig, num, ownList,
+  ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps, TURN,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -32,6 +35,8 @@ interface Dive extends JsonObject {
   damage: number; step: number; radius: number; shock: boolean; bolt: number; boltRadius: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added the falcon, and its round. */
   share: number; extra: boolean; round: number;
+  /** The tick the dive began: the shape's start for the scene. */
+  born: Tick;
 }
 
 /**
@@ -50,6 +55,14 @@ export interface Flock {
   bolt: number; boltRadius: number;
   /** Told on the tick a dive strikes, when its target still stands. */
   struck?: (target: Enemy) => void;
+  /**
+   * True for a weapon whose beat `fire` is another attack's (The Wild Hunt's arrows): its dives then send no
+   * beat of their start.
+   * PICK (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/SOUND.md l.318, l.350): the list has one name
+   * for an attack's start, and the Hunt has two attacks (its arrows on their cooldown, its falcons' dives):
+   * `fire` is the arrows', and the Hunt's dive is told by its `land` alone.
+   */
+  quiet?: boolean;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.targetable;
@@ -77,7 +90,7 @@ function choose(f: Fire, round: number, aimed: [number, number][]): Enemy | unde
  * speed): for the rules a falcon waits at its even share of the circle, counted from the facing; the turning
  * is the picture's. A dive leaves from that place.
  */
-function perch(f: Fire, d: Dive): Vec {
+function perch(f: Fire, d: Pick<Dive, 'falcon' | 'count'>): Vec {
   const at = f.state.rider.pos;
   const a = facingAngle(f.state) + (d.falcon * TURN) / d.count;
   return { x: at.x + num('w_falcons_orbit_L') * cos(a), y: at.y + num('w_falcons_orbit_L') * sin(a) };
@@ -114,6 +127,8 @@ function advance(f: Fire, d: Dive, quiver: [number, number][], struckTarget: Flo
     d.y = d.ty;
     d.until = f.now + d.live;
     first = true;
+    // The beat `land` (game-plan/SOUND.md l.319, l.320, l.351): the dive lands on its target.
+    beat(f, 'land', d);
     if (struckTarget && standing(t)) struckTarget(t);
   }
   // PICK (BALANCE-weapons.md l.137, "strikes for 0.08 s, then returns", gives the return no time): the falcon
@@ -164,6 +179,10 @@ export function flock(f: Fire, spec: Flock): void {
   const periodSeconds = periodS(f, spec.diveS);
   const period = f.ctx.ticks(periodSeconds);
   const dives = ownList<Dive>(f.own, 'dives');
+  // The beat `summon` (game-plan/SOUND.md l.316, "The weapon is taken, or a rank adds a falcon ... a new
+  // bird joins the circle"): one for each bird the flock has gained since it was last counted, at its perch.
+  for (let i = ownNumber(f.own, 'birds', 0); i < count; i++) beat(f, 'summon', perch(f, { falcon: i, count }));
+  f.own['birds'] = count;
   // One clock for the flock: a round is one dive of every falcon, the falcon k of count leaving k / count of
   // the dive cooldown into it (l.137, "spread evenly across the dive cooldown"), so each falcon dives once a
   // cooldown. PICK (BALANCE-weapons.md l.71): the first round starts on the first tick the weapon is carried.
@@ -199,17 +218,26 @@ export function flock(f: Fire, spec: Flock): void {
       until: -1, fromX: 0, fromY: 0, taken: [],
       damage: spec.damage, step: num('w_falcons_dive_speed_L_s') * stepSeconds(), radius: sized(f, num('w_falcons_strike_radius_L')),
       shock: spec.shock, bolt: bolts ? spec.bolt : 0, boltRadius: bolts ? spec.boltRadius : 0,
-      share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round,
+      share: extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra, round, born: f.now,
     });
     aimed.push([round, target.id]);
     // A dive is an attack of the weapon: counted and timed as the frame's cycle counts one.
     f.own['attackNo'] = ownNumber(f.own, 'attackNo', 0) + 1;
     f.own['startAt'] = f.now;
+    // The beat `fire` (game-plan/SOUND.md l.318, "A falcon dives"): the start of a dive.
+    if (!spec.quiet) beat(f, 'fire', f.state.rider.pos);
     turn();
   }
   // Quiver's hits on one foe in one round: pairs of round and foe, kept while a dive of that round may fly.
   const quiver = ownList<[number, number]>(f.own, 'quiver').filter((q) => q[0] >= round - 1);
-  f.own['dives'] = dives.filter((d) => advance(f, d, quiver, spec.struck)) as Json;
+  const kept = dives.filter((d) => advance(f, d, quiver, spec.struck));
+  // For the scene (contract 3, W1): a dive, a tell while the bird rises, a shot in flight, then its strike.
+  for (const d of kept) {
+    show(f, `dive${d.falcon}@${d.born}`, { kind: 'circle', x: d.x, y: d.y, r: d.radius }, {
+      from: d.born, until: d.until < 0 ? f.now : d.until - 1, phase: f.now < d.flyAt ? 'tell' : 'live', flight: d.until < 0 && f.now >= d.flyAt,
+    });
+  }
+  f.own['dives'] = kept as Json;
   f.own['quiver'] = quiver;
   f.own['aimed'] = aimed;
   f.own['roundAt'] = roundAt;

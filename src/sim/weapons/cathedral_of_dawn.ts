@@ -8,18 +8,23 @@
 // scales the smoke's radius, and the beams' width and length, the length never past w_ray_length_cap_L;
 // Projectile count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe of each
 // tick and each flash.
+import { cos, sin } from '../../core/math';
+import { shapeBox } from '../contract/index';
 import type { JsonObject } from '../contract/index';
-import { cycle, DEG, facingAngle, foes, hit, inCircle, LEFT, num, row, strikeProps } from './frame';
+import { cycle, DEG, facingAngle, foes, hit, inCircle, LEFT, num, row, show, strikeProps } from './frame';
 import type { Body, Fire, WeaponDef } from './frame';
 import { inBeam } from './saints_ray';
 import { radial, sized } from './shapes';
 
 /** The smoke's tick: every foe inside the circle once, in stable id order, as the Censer's. */
 function smoke(f: Fire): void {
-  if (!cycle(f, row(f, 'tick_s'))) return;
   const at = f.state.rider.pos;
   // A rider-centred radial: Area scales it under the radial cap (BALANCE-build.md l.36), as shapes.ts has it.
   const radius = radial(f, row(f, 'smoke_radius_L'));
+  // For the scene (contract 3, W1): the smoke stands round the knight all the time the fusion is carried.
+  show(f, 'smoke', { kind: 'circle', x: at.x, y: at.y, r: radius }, { from: f.slot.since, until: f.now });
+  // The smoke's tick is no named moment (game-plan/SOUND.md l.352 names the star's flash alone): no beat.
+  if (!cycle(f, row(f, 'tick_s'), true, null)) return;
   const damage = row(f, 'smoke_damage');
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id)) {
@@ -51,6 +56,11 @@ function star(f: Fire): void {
     return false;
   };
   strikeProps(f, crossed);
+  // For the scene (contract 3, W1): the beams of this flash, each from the knight to its end, on its one tick.
+  for (let b = 0; b < beams; b++) {
+    const angle = facing + LEFT * b * step;
+    show(f, `beam${b}@${f.now}`, shapeBox(at.x, at.y, at.x + cos(angle) * length, at.y + sin(angle) * length, half), { from: f.now, until: f.now });
+  }
   // PICK (BALANCE-weapons.md l.1129, "for 12 damage on each foe they cross"): a foe that two beams cross,
   // near the knight where they meet, is hit once a flash.
   // Stable id order. For a guard, as the Ray's pass (saints_ray.ts): a direct hit from the beams' root, the

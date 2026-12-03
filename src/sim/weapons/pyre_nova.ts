@@ -5,7 +5,7 @@
 // Area scales the ring's last radius up to w_pyre_radius_cap_L; attack speed shortens the cooldown; Projectile
 // count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe of each ring.
 import type { Json, JsonObject, Tick } from '../contract/index';
-import { addBurn, animScale, cycle, foes, hit, inRing, num, ownList, periodS, push, row, rowHas, strikeProps } from './frame';
+import { addBurn, animScale, beat, cycle, foes, hit, inRing, num, ownList, periodS, push, row, rowHas, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { planWord } from './plan_words';
 import { radial } from './shapes';
@@ -44,9 +44,14 @@ function tick(f: Fire): void {
   const damage = row(f, 'damage');
   const reach = row(f, 'push_L');
   for (const r of rings) {
+    // The beat `second` (game-plan/SOUND.md l.292, "a second ring starts 0.50 s after the first"): sent on
+    // the tick a ring after the first starts; the first ring's start is the attack's `fire`.
+    if (r.no > 0 && f.now === r.at) beat(f, 'second', at);
     const into = f.now - (r.at + from);
     if (into < 0 || into >= span) continue;
     const { inner, outer } = bandAt(last, into, span);
+    // For the scene (contract 3, W1): the ring's band as it stands on this tick, for the ring's whole growth.
+    show(f, `ring${r.no}@${r.at}`, { kind: 'ring', x: at.x, y: at.y, rInner: inner, rOuter: outer }, { from: r.at + from, until: r.at + from + span - 1 });
     strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
     for (const e of foes(f.state)) {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;

@@ -2,6 +2,61 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 4 (Dec 3, 2026, 4:51 AM MT): main 4d7e88cd (T26) merged, and CONTRACT 3 for the weapons (beats, statuses laid and shown, shapes, build.own, the rear hoof, parts, a barrier that stops shots)
+
+The rev is the commit that adds this section. It stands on main 4d7e88cd (T26; CONTRACT 3 is on it), merged in aa07a1de, never rebased. The whole `npm test` and the build were run on this commit itself after it was made, so their numbers, and the two numbers of the evolved Iron Snares' ride, are in the mail WEAPONS 4 and not here (a report cannot hold the measure of its own commit). MEASURED before the commit, on this tree: `npx tsc --noEmit` prints nothing; `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 41 files passed, 1258 tests passed, 0 failed (4:51 AM MT).
+
+The row "C, weapons" of src/sim/contract/README.md l.453, a thing a line:
+- `state.shapes`: done (the list of what is not shown is under NOT DONE).
+- `build.own`: done.
+- `weaponFired`, `statusLaid`: done.
+- `enemyHit.shockSpent`: NOT DONE, and not mine to do alone (fault 15).
+- `Enemy.shown`: done.
+- A null `weapon` in the two tests of pick 10: done. tests/sim/weapons/burn.test.ts l.26 (the type the line 47 fills) and tests/sim/weapons/mutation.test.ts l.98 take a null. MEASURED: with `weapon: DataId | null` typed by hand into src/sim/contract/modules.ts l.90 and events.ts l.65 (then put back; `git diff --stat -- src/sim/contract` prints nothing), `npx tsc --noEmit` named those two lines and src/sound/signals.ts l.100 before the change; after it the two lines of mine compile under both types. No assertion changed: a hit whose weapon is null is no line's hit, as before.
+- `Barrier.stopsShots`: done for the Longbow; the Glaive, the Stones and The Wild Hunt's arrows are the helper's next (NOT DONE).
+
+What it holds (all in src/sim/weapons and tests/sim/weapons; no rule of damage changed, MEASURED by the weapons' own tests of before, which pass unchanged but for tests/sim/weapons/mutation.test.ts, whose two reads of the lines' ledger now read `state.build.own`, same assertions):
+- The event `weaponFired` (W3), sent through one function of the frame (`beat`): slot index (-1 for a line), the slot's item id (`mutation_<line>` for a line), the slot's form (`base` for a line), the beat, the place, and `last` on `end` alone.
+  - `fire`: every weapon whose attack starts on its cooldown's clock, from the frame's `cycle`; the Storm Falcons' dive; the Bulwark's wave after a block; the Comet Flail's hurled fireball; a line's effect going off (once a tick for a contact or a scan that acts).
+  - No `fire` by design: the Censer (its beat is `burn`, once on a tick of the circle that burns a foe), the Cathedral's smoke (its star's flash is `fire`), the Lance and the Unbroken Charge on a couched attack (`couchedThrust` in its place, `couched` on the first tick the couch is full), the Spiked Flail (`pass`, a ball crossing the facing), The Wild Hunt's dives (its `fire` is the arrows').
+  - The others: Fireball `land`; Hatchets `burst`; Lance Sunder `burst`; Pyre `second`; Bulwark `block`, `ready`; Snares `snap`, `end`, the Maw's `pull`, `bite`; Bell `land`, `jump`; Blight `jump`, Pestilence `burst`; Mire `end`; Frostfire `shatter`; Ray `end`; Glaive `catch`; Stones `bounce`, `end`; Falcons `summon`, `land`; Stormward `snap`, `end`, `jump`; Unbroken Charge `land`, `block`.
+- The event `statusLaid` (W4) and `Enemy.shown` (E14), both written once a tick at the end of step 7: `shown` in the order of SHOWN_STATUSES, absent when a body shows nothing; `statusLaid` once for a body and a status on the tick the body starts to show it, under the first that laid it. A giant, a boss or a part that takes a hard body's slow for a root or a Freeze is told no `root` and no `freeze`, and shows `slow`.
+- `state.shapes` (W1), written whole at the end of step 7 in the order said (weapons in slot order, then the lines). A shape keeps its id for its whole life; the ids are kept in `state.build.own` (`shapeIds`, `shapeNext`). Shown: Greatsword cut sectors; Lance lane and Sunder circle; Flail and Comet balls; Fireball blast (tell, live); Hatchets and Longbow in flight, hatchet burst; Pyre rings; Horn sector; Bulwark wave; Snares (tell, armed, live); Bell bolts; Mire pools (tell, live); Censer and Cathedral smoke, Cathedral beams; Frostfire rings; Ray beams; Glaive, Stones and dives in flight; Stormward bolts; Unbroken wave; the Fire line's trail, the Steel pulse, the Frost breath.
+- `state.build.own` (W2): the lines' ledgers moved there from the slot they were kept in.
+- `Rider.rearHoof` (O16): the Fire line's trail is laid from it, from the knight's place when it is absent.
+- EnemyForm `part` is read as the boss's (big, counted by steps, a hard body); `child` is a small foe for the lines.
+- `Barrier.stopsShots`: a Longbow arrow ends at the near edge of a barrier that stops shots; what stood before the edge is hit, nothing past it.
+- tests/sim/weapons/contract3.test.ts, 227 tests, no typed number: every weapon at its first rank and its evolved row and every fusion (beats are the contract's and carry the slot's item, index and form; shape ids, starts and kinds hold for a life and no id comes back; the tick lies inside a shape's own life; a status is told laid on the tick a body starts to show it and on no other; the shown order), `fire` counted against the slot's own count of attacks, and the cases of each weapon and each line.
+
+The run hash moves by design (STATED: the contract hashes `state.shapes` when it is not empty and `build.own` when it holds a key; the slots gain the keys `named`, `couchTold`, `born`, `n`, `cast`, `birds`).
+
+PICKS added in this rev (11; the marks are in the code, each with its file and line):
+1. frame.ts, statusLaid: sent once for a body and a status at the end of step 7 of the tick the body starts to show it. A Shock spent and laid again inside one tick is told once; Chill's stacks that a Freeze takes on the tick they are laid are told as the Freeze alone. (Found by the new test: before it, a Doom Bell sent `shock` three times on one body in one tick.)
+2. frame.ts, `smite` is shown on the tick a hit took the bonus, and on that tick only (BALANCE-build.md l.89).
+3. frame.ts, `slow` is shown while slowMult is under the whole, whatever slows the body.
+4. frame.ts, shotStop: of the weapons' shots the Longbow's arrows alone are straight floor-level shots (ENEMIES-behaviours.md l.564).
+5. frame.ts, shotStop: the shot ends where its own circle first touches the barrier.
+6. censer.ts: `burn` once on a tick of the circle that burns a foe, none on a tick that burns none (SOUND.md l.322).
+7. fireball.ts: `land` once a tick, however many blasts land on it (SOUND.md l.287, l.288).
+8. knight_lance.ts (and unbroken_charge.ts): `couchedThrust` in place of `fire`, never both (SOUND.md l.277, l.279).
+9. mutation.ts: a `child` is a small foe (BALANCE-build.md l.157).
+10. storm_falcons.ts: The Wild Hunt's dives send no beat of their start; `fire` is its arrows' (SOUND.md l.318, l.350).
+11. unbroken_charge.ts: `land` once for an attack that hits, on the tick the wave is called (SOUND.md l.346).
+
+Faults of the contract and the plan found in this work:
+- 15. `shockSpent` cannot be told by the weapons: the request EnemyHit (src/sim/contract/modules.ts, l.77 to l.100 on main 4d7e88cd) has no field for it, and the weapons never send the event enemyHit (events.ts l.65 has the field; whoever lands the hit sends it, as with `smite`). Mailed to A (4:23 AM MT). One line mends it: `shockSpent?: true` on the request, copied by enemies.damage and boss.damage as `smite` is. The weapons know it at the hit (frame.ts, the charge taken off the body) and will set it the rev after. No stand-in is possible on my side.
+- 16. WEAPON_BEATS has one name for an attack's start, and The Wild Hunt has two attacks (its arrows, SOUND.md l.350; its falcons' dives, l.318). My pick is PICK 10; a name of its own for the dive would undo it.
+- 17. The events carry the slot's item id (the base id in both forms; `form` says evolved) and `mutation_<line>` for a line. SOUND.md's table of cues (l.1771 on) keys by the evolved ids (`evolved_wyrd_stones`) and by a stage's name for a line. The reader of the sound must map by item and form; nothing in the weapons can send the evolved id without another table.
+- 18. A Freeze laid by another step than step 7 (the Phial, `weapons.freeze`) is told laid at the next end of step 7: the same tick when the field's step is before step 7, the tick after when it is later.
+
+NOT DONE:
+- `shockSpent` (fault 15).
+- A barrier that stops shots and the Rime Glaive, the Rune Stones, The Wild Hunt's arrows (the helper's picks, mailed to me 4:53 AM MT: the glaive turns back at the near edge, a stone turns as at the box's edge, an arrow ends): the helper's next rev on top of this one.
+- Terrain: no weapon reads the level's solids. Only a barrier that stops shots ends an arrow. OWED O19 is CONTRACT 4's by the asks' own line (work/CONTRACT-3-ASKS.md l.293).
+- Shapes not shown: the Blight Curse's threads (a strike on a body has no shape of its own), the Lance's and the Bulwark's tells before the hit, The Wild Hunt's arrows, the Unbroken Charge's lane, the Comet's hurled fireball in flight, the Holy and Blight lines, the Storm line's arc.
+- The Censer's heal ledger (O21, not owed).
+- No bots ride and no play proof (not asked).
+
 ## WEAPONS 2 (Dec 3, 2026, 3:34 AM MT): the loosened test put back, two fixed cases added
 
 The rev is the commit that adds this section. Its code and tests are those of 49bd35d9 (the section below) with two files of tests changed. The whole `npm test` and the build were run on this commit itself after it was made, so their numbers are in the mail WEAPONS 2 and not here (a report cannot hold the measure of its own commit).

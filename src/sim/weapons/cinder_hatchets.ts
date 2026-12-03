@@ -7,7 +7,10 @@
 import { cos, sin } from '../../core/math';
 import { stepSeconds } from '../contract/index';
 import type { Json, Vec } from '../contract/index';
-import { addBurn, animScale, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, inCircle, LEFT, num, ownList, ownNumber, periodS, row, rowFlag, rowHas, strikeProps } from './frame';
+import {
+  addBurn, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, inCircle, LEFT, nameOf,
+  num, ownList, ownNumber, periodS, row, rowFlag, rowHas, show, strikeProps,
+} from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
 
@@ -21,6 +24,8 @@ interface Hatchet {
   lastX: number; lastY: number;
   /** The share of the row's hit it deals (1, or Quiver's), whether Quiver added it, and its volley. */
   share: number; extra: boolean; shot: number;
+  /** The tick it left, and its own number for the scene (frame.ts, nameOf). */
+  born: number; n: number;
 }
 
 /**
@@ -51,6 +56,7 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
     hatchets.push({
       x: at.x, y: at.y, dx: cos(a), dy: sin(a), left: num('w_hatchets_range_L'), hits: 1 + row(f, 'pierce') + f.d.extraPierce, taken: [],
       lastX: at.x, lastY: at.y, share: h.extra ? f.d.more['quiverHitShare'] ?? 1 : 1, extra: h.extra, shot: ownNumber(f.own, 'attackNo', 0),
+      born: f.now, n: nameOf(f),
     });
   }
 }
@@ -68,6 +74,9 @@ function loose(f: Fire, hatchets: Hatchet[]): void {
 function burst(f: Fire, h: Hatchet): void {
   const at: Vec = { x: h.lastX, y: h.lastY };
   const radius = sized(f, row(f, 'burst_radius_L'));
+  // The beat `burst` (game-plan/SOUND.md l.290): a hatchet that has hit a foe bursts where it ends.
+  beat(f, 'burst', at);
+  show(f, `burst${h.n}`, { kind: 'circle', x: at.x, y: at.y, r: radius }, { from: f.now, until: f.now });
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
     // For a guard: a burst, an area hit from the burst's centre.
@@ -98,6 +107,8 @@ function tick(f: Fire): void {
     h.x += h.dx * go;
     h.y += h.dy * go;
     h.left -= go;
+    // For the scene (contract 3, W1): the hatchet in flight, from where it was to where it is on this tick.
+    show(f, `hatchet${h.n}`, { kind: 'capsule', x0: from.x, y0: from.y, x1: h.x, y1: h.y, r: radius }, { from: h.born, until: f.now, flight: true });
     const met = foes(f.state).filter((e) => !h.taken.includes(e.id) && inCapsule(e, from.x, from.y, h.x, h.y, radius)).sort(byNearThenOld(from));
     // A prop in the hatchet's path breaks and spends none of its hits (frame.ts, strikeProps).
     strikeProps(f, (b) => inCapsule(b, from.x, from.y, h.x, h.y, radius));
