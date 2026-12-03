@@ -1688,10 +1688,12 @@ function gotAway(fight: BossFight, role: Role): boolean {
  * level-ups as they stand on this tick. To undo: pay it at once through cards.gainXp, as a death pays.
  * PICK (the same line names what becomes of the coins and not of the marks it laid): every mark of the boss
  * is spent on the tick it leaves, as at a death.
- * PICK (src/sim/contract/types.ts, RunStats "the tick each boss's fight began and the tick it died, in fight
- * order"): a fight whose boss got away writes -1 where its death would stand, so the two lists stay in step.
- * OWED (CONTRACT 3, the event `bossEscaped`, the mapper's answer of Dec 3, 2026, 12:47 AM MT): the contract of
- * today has no event for it; the fight ends with the checkpoint `runnerExit` and state.boss gone.
+ * PICK (src/sim/contract/types.ts, Stats "the tick each boss's fight began and the tick it died, in fight
+ * order", and "-1 until it happens" of its other ticks): a fight whose boss got away writes -1 where its
+ * death would stand, so the two lists stay in step.
+ * OWED (CONTRACT 3, the event `bossEscaped`; A's word of Dec 3, 2026, 3:26 AM MT: named on
+ * origin/agent/contract-3, not on main): the contract of today has no event for it; the fight ends with the
+ * checkpoint `runnerExit` and state.boss gone.
  */
 function leave(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const tick = state.clock.tick;
