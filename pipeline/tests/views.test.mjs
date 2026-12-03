@@ -7,6 +7,7 @@ import path from 'node:path';
 import { ROOT, CONFIG, loadData, numbersIn } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
 import { readViews, ViewError } from '../lib/views.mjs';
+import { readEnemyAttacks } from '../lib/attacks.mjs';
 import { dropAddresses } from '../lib/util.mjs';
 
 const views = loadData('views.json');
@@ -17,6 +18,8 @@ const levels = loadData('levels.json');
 const planLine = (file, n) => fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')[n - 1];
 const readPlan = (dir, byPath) => { for (const f of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) { if (f.isDirectory()) readPlan(`${dir}/${f.name}`, byPath); else if (f.name.endsWith('.md')) byPath.set(`${dir}/${f.name}`, parseMd(fs.readFileSync(path.join(ROOT, dir, f.name), 'utf8'))); } };
 const flat = (rows) => rows.flatMap((r) => r.times_s);
+// The views readViews makes: every view but the one made over the enemy cards (lib/attacks.mjs).
+const { enemyAttacks: attacks, ...viewsOfThePlan } = views;
 
 test('views: every view has its plan file and line; a view of a setting stands on the setting\'s own line', () => {
   assert.deepEqual(Object.keys(views).sort(), Object.keys(prov).sort());
@@ -108,7 +111,7 @@ test('views: the build fails when the words a pointer names are gone from the pl
   const wherePath = 'pipeline/views.where.tsv';
   const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
   const run = (where, s = settings) => readViews(byPath, planDir, s, settingsProv, { path: wherePath, text: where });
-  assert.deepEqual(run(text).values, views);
+  assert.deepEqual(run(text).values, viewsOfThePlan);
   const lines = text.split('\n');
   const cells = lines[1].split('\t');
   assert.throws(() => run([lines[0], [cells[0], cells[1], `${cells[2]} (words that are not there)`].join('\t'), ...lines.slice(2)].join('\n')), ViewError);
@@ -250,7 +253,11 @@ test('views: the tactical roll, the touch stick, the level of the boss chest and
   assert.ok(tl.includes(`\`${t.ofSetting} = ${settings[t.ofSetting].value}\``));
   for (const w of t.order) for (const [k, v] of Object.entries(t.sizes[w])) assert.ok(numbersIn(tl).includes(v), `${w} ${k}`);
   const b = views.bossChestOddsFromLevel;
-  assert.deepEqual({ file: prov.bossChestOddsFromLevel.file, line: prov.bossChestOddsFromLevel.line }, { file: settingsProv[b.ofSetting].file, line: settingsProv[b.ofSetting].line });
+  const bp = prov.bossChestOddsFromLevel, bl = planLine(bp.file, bp.line);
+  assert.ok(bl.includes(`\`${b.ofSetting}\``) && bl.includes(`From level ${b.level} of a land`), `${bp.file}:${bp.line}`);
+  assert.deepEqual(bp.agreesWith, { file: settingsProv[b.ofSetting].file, line: settingsProv[b.ofSetting].line });
+  assert.notDeepEqual({ file: bp.file, line: bp.line }, bp.agreesWith);
+  assert.ok(planLine(bp.agreesWith.file, bp.agreesWith.line).includes(`from level ${b.level} `));
   const a = views.attackSpeeds, ap = prov.attackSpeeds;
   for (const name of a.order) {
     const cells = planLine(ap.file, ap.rows[name]).split('|').slice(1, -1).map((c) => c.trim());
@@ -271,9 +278,107 @@ test('views: two places of the plan that a row says agree must hold the same val
   const wherePath = 'pipeline/views.where.tsv';
   const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
   const run = () => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text });
-  assert.deepEqual(run().values, views);
+  assert.deepEqual(run().values, viewsOfThePlan);
   const md = byPath.get(p.file), raw = views.prose[name].raw;
   const changed = raw.replace(/\d+(?:\.\d+)?/, (n) => String(Number(n) + 1));
   byPath.set(p.file, parseMd(md.lines.join('\n').replace(raw, changed)));
   assert.throws(run, /differ in the plan/);
+});
+
+test('views: the level of the boss chest is read from the prose beside the setting\'s name; the build fails when that line and the cell of the setting\'s row give different levels', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const run = () => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text });
+  const b = views.bossChestOddsFromLevel, p = prov.bossChestOddsFromLevel;
+  assert.equal(run().values.bossChestOddsFromLevel.level, b.level);
+  const words = `From level ${b.level} of a land`;
+  {
+    const md = byPath.get(p.file), line = md.lines[p.line - 1];
+    const withLine = (to) => parseMd(md.lines.map((l, i) => (i === p.line - 1 ? to : l)).join('\n'));
+    assert.ok(line.includes(words));
+    byPath.set(p.file, withLine(line.replace(words, `From level ${b.level + 1} of a land`)));
+    assert.throws(run, /the two lines of boss_chest_odds_from_level\d+ differ/);
+    byPath.set(p.file, withLine(line.replace(words, 'From the middle of a land')));
+    assert.throws(run, /lines of the plan name boss_chest_odds_from_level\d+ and say/);
+    byPath.set(p.file, md);
+  }
+  const cell = byPath.get(p.agreesWith.file), cellText = cell.lines.join('\n'), row = cell.lines[p.agreesWith.line - 1];
+  byPath.set(p.agreesWith.file, parseMd(cellText.replace(row, row.replace(`from level ${b.level} `, `from level ${b.level + 1} `))));
+  assert.throws(run, /differ/);
+});
+
+test('views: the prices of the armour sets are the rungs of the setting\'s ladder, as many as its note says, and in order of size the prices of the catalogue\'s sets; a price that differs fails the build', () => {
+  const a = views.armourSetPrices, p = prov.armourSetPrices;
+  const rungs = [];
+  for (let x = a.from; x <= a.to; x += a.by) rungs.push(x);
+  assert.deepEqual(a.prices, [...rungs.slice(0, -1), ...new Array(a.lastCount).fill(a.lastPrice)]);
+  assert.deepEqual([a.from, a.to, a.by, a.lastPrice], numbersIn(a.raw.replace(/,(?=\d{3})/g, '')));
+  assert.ok(planLine(p.file, p.line).includes(`| ${a.prices.length} gold sets. |`));
+  assert.deepEqual(a.order.map((id) => a.sets[id]).sort((x, y) => x - y), a.prices);
+  for (const id of a.order) {
+    const cells = planLine(p.catalogue.file, p.catalogue.rows[id]).split('|').slice(1, -1).map((c) => c.trim());
+    assert.equal(cells[0], id);
+    assert.equal(Number(cells[cells.length - 1].replace(/,/g, '')), a.sets[id], id);
+  }
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const run = () => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text });
+  assert.deepEqual(run().values.armourSetPrices, a);
+  const md = byPath.get(p.catalogue.file), id = a.order[0], row = md.lines[p.catalogue.rows[id] - 1];
+  const cells = row.split('|');
+  cells[cells.length - 2] = ` ${a.sets[id] + a.by} `;
+  byPath.set(p.catalogue.file, parseMd(md.lines.join('\n').replace(row, cells.join('|'))));
+  assert.throws(run, /are not the prices of the sets/);
+  byPath.set(p.catalogue.file, md);
+  const b = byPath.get(p.file), bRow = b.lines[p.line - 1];
+  byPath.set(p.file, parseMd(b.lines.join('\n').replace(bRow, bRow.replace(`| ${a.prices.length} gold sets. |`, `| ${a.prices.length + 1} gold sets. |`))));
+  assert.throws(run, /gold sets/);
+});
+
+test('enemy attacks: every card gives the names its row lists, each a number of the plan line its record names; the where file types no number; changed words fail the build by name', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const cards = loadData('enemy-cards.json'), cardsProv = loadData('provenance/enemy-cards.json');
+  const wherePath = 'pipeline/attacks.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+  const run = (c = cards, t = text) => readEnemyAttacks(c, cardsProv, planDir, settings, settingsProv, { path: wherePath, text: t });
+  assert.deepEqual(run().value, attacks);
+  assert.deepEqual(run().provenance, prov.enemyAttacks);
+  const rows = text.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t'));
+  for (const r of rows.filter((x) => x[0] === 'words')) assert.ok(!/\d/.test(r[3].replace(/`[^`]*`/g, '')), r[3]);
+  const listed = Object.fromEntries(rows.filter((x) => x[0] === 'card').map((x) => [x[1], x[3].split(', ')]));
+  assert.deepEqual(Object.keys(listed), attacks.order);
+  const wordsOfNumbers = { one: 1, two: 2, three: 3 };
+  for (const h of attacks.order) {
+    const card = attacks.cards[h], p = prov.enemyAttacks.cards[h];
+    assert.ok(planLine(p.file, p.line).endsWith(h), h);
+    const got = [...Object.keys(card.numbers).filter((n) => n !== 'cuts' || listed[h].includes('cuts')), ...(card.strikeClass ? ['strikeClass'] : [])];
+    assert.deepEqual(got.sort(), [...listed[h]].sort(), h);
+    for (const [name, value] of Object.entries(card.numbers)) {
+      const at = p.names[name], line = planLine(at.file, at.line);
+      assert.ok(line.startsWith(`- **${at.field}**: `), `${h} ${name}`);
+      if (name !== 'cuts') assert.ok(numbersIn(line).includes(value), `${h} ${name}`);
+      else if (listed[h].includes('cuts')) assert.equal(wordsOfNumbers[line.slice(`- **${at.field}**: `.length).split(' ')[0].toLowerCase()], value, h);
+      else assert.equal(value, planLine(p.file, p.line) && 1 * fs.readFileSync(path.join(ROOT, p.file), 'utf8').split('\n').slice(p.line, at.line).filter((l) => l.startsWith('- **Tell**: ')).length, h);
+    }
+    if (card.strikeClass) assert.ok(attacks.classes.includes(card.strikeClass) && Object.hasOwn(settings, card.strikeClass.toLowerCase()) && planLine(p.names.strikeClass.file, p.names.strikeClass.line).split('. ')[0].includes(card.strikeClass), h);
+  }
+  // the words of one field changed: the build stops and names the card and what it no longer gives
+  const h = attacks.order[0], i = cards.cards.findIndex((c) => c.heading === h);
+  const changed = structuredClone(cards);
+  changed.cards[i].fields.Recovery.raw = `About ${changed.cards[i].fields.Recovery.raw}`;
+  assert.throws(() => run(changed), new RegExp(`the card "${h}" .* no longer gives recovery_s`));
+  // a name the card's row does not list, and a card that is not in the plan
+  const lines = text.split('\n');
+  const at = lines.findIndex((l) => l.startsWith(`card\t${h}\t`));
+  const less = [...lines]; less[at] = less[at].replace(', recovery_s', '');
+  assert.throws(() => run(cards, less.join('\n')), /gives recovery_s, which its row does not list/);
+  const gone = [...lines]; gone[at] = gone[at].replace(h, `${h} of no plan`);
+  assert.throws(() => run(cards, gone.join('\n')), /holds no card/);
+  assert.throws(() => run(cards, `${text}words\trange_L\tWhen\tAt most 9 L\n`), /the words hold a number/);
 });

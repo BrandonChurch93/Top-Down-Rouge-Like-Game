@@ -6,6 +6,8 @@ import { join } from 'node:path';
 import { settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { makeFixture, SimCtx, stubModules } from '../../../src/sim/contract/index';
+import { buildModules } from '../../../src/sim/index';
+import type { Ctx, Modules, Sim, SimEvent } from '../../../src/sim/index';
 import type { DataId, Fixture, FixtureOptions, HandOverlay, ChestOverlay, InputEvent, Recipe, Slot, State } from '../../../src/sim/contract/index';
 import { cards } from '../../../src/sim/cards/index';
 import { RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
@@ -116,4 +118,22 @@ export function openQueued(r: Fixture, cost: number = r.ctx.modules.cards.xpForN
 export function resume<T extends Fixture>(r: T): T {
   const state = JSON.parse(JSON.stringify(r.state)) as State;
   return { ...r, state, ctx: new SimCtx(state, r.data, r.modules) };
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Rides under the loop with the registry of the game (the real rider and field beside the cards and the chests).
+
+export type Script = Record<number, (state: State, ctx: Ctx) => void>;
+/** The registry of the game with an enemies module that plays a script by the world's tick. */
+export function scripted(script: Script, init: (state: State, ctx: Ctx) => void = () => {}): Modules {
+  const base = buildModules();
+  return { ...base, enemies: { ...base.enemies, init, move(state, ctx) { script[state.clock.tick]?.(state, ctx); } } };
+}
+
+/** Step, collecting the events; the open overlay's guard is waited out before `answer` gives its input. */
+export function run(sim: Sim, steps: number, events: SimEvent[], answer: (sim: Sim) => Parameters<Sim['step']>[0] = () => []): void {
+  for (let i = 0; i < steps && sim.state.run.end === null; i++) {
+    const overlay = sim.state.run.overlay;
+    events.push(...sim.step(overlay !== null && sim.state.run.gateTick >= overlay.inputFrom ? answer(sim) : []).events);
+  }
 }
