@@ -26,7 +26,7 @@ import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
-import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import type { WorldItem, WorldKind, WorldPainter, WorldSink } from '../../../contracts/world';
 import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
@@ -35,6 +35,7 @@ import { GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, d
 import { guardSpark, hitSpark, steelDeath } from '../steel';
 import { MUTATION_FIRE, trailFire } from '../mutations';
 import { RING_LOOKS } from '../rings';
+import { STATUS_KIND, STATUS_LOOKS } from '../status';
 import type { RingLook } from '../rings';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -103,6 +104,16 @@ function inputs(state: State, hz: number): InputBody[] {
 let replayInputs: Map<number, InputBody[]> | null = null;
 let played = 0;
 
+/** The ids of the bodies shown to the scene as held (`stunHere`), for a still alone; none in a ride. */
+let held: number[] = [];
+/** The state the scene is shown: the rules' own, or, for a still of `stunHere`, a copy with those bodies held past now. */
+function shownState(): State {
+  const st = need().state;
+  if (!held.length) return st;
+  const now = st.clock.tick;
+  return { ...st, enemies: st.enemies.map((e) => (held.includes(e.id) ? { ...e, stunUntil: now + 1 } : e)) } as State;
+}
+
 function need(): Sim {
   if (!run) throw new Error('No run is started: call effectsDev.startRun first');
   return run;
@@ -155,6 +166,7 @@ const effectsDev = {
     unregister('spark', '', ANY);
     unregister('spark', GUARD, ANY);
     for (const look of RING_LOOKS) unregister('ring', look, ANY);
+    for (const look of STATUS_LOOKS) unregister(STATUS_KIND as WorldKind, look, ANY);
   },
   set(blood: boolean, brightnessPct: number, quality?: string): { blood: boolean; brightness: number; dust?: number } { setEffects(blood, brightnessPct, quality); return effects(); },
   /**
@@ -279,6 +291,20 @@ const effectsDev = {
     scene.tick({ ...st, shapes: [...(st.shapes ?? []), ...shapes] } as unknown as State, []);
     return laid;
   },
+  /**
+   * For a still of the mark of a stunned body where no ride of the page freezes one: the `n` living bodies
+   * in the window nearest the knight are SHOWN to the scene as held for this tick, in a copy of the state
+   * (the rules' `stunUntil` set past now in the copy alone, as a Freeze writes it, src/sim/weapons/frame.ts
+   * l.970); the state of the rules is not written. `show` then draws that copy; 0 ends it. Answers the ids.
+   */
+  stunHere(n: number): number[] {
+    const st = need().state, v = st.view, at = st.rider.pos;
+    const k = Math.max(width / v.w, height / v.h);
+    const inWindow = (e: { pos: { x: number; y: number } }): boolean => Math.abs((e.pos.x - v.x) * k) < width / 2 && Math.abs((e.pos.y - v.y) * k) < height / 2;
+    held = [...st.enemies].filter((e) => (e as unknown as { hp: number }).hp > 0 && inWindow(e))
+      .sort((a, b) => Math.hypot(a.pos.x - at.x, a.pos.y - at.y) - Math.hypot(b.pos.x - at.x, b.pos.y - at.y)).slice(0, n).map((e) => e.id);
+    return held;
+  },
   /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
   weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
   /**
@@ -363,6 +389,18 @@ const effectsDev = {
     }
     return out;
   },
+  /** The things of one kind in the picture last shown that lie in this window, counted by look (the model's own list, read only): where a still of a mark is to be taken. */
+  listed(kind: string): Record<string, number> {
+    const v = need().state.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: Record<string, number> = {};
+    for (const it of (scene as unknown as { model: { out: WorldItem[] } }).model.out) {
+      if (it.kind !== kind) continue;
+      const px = width / 2 + (it.x - v.x) * k, py = height / 2 + (it.y - v.y) * k;
+      if (px >= 0 && px < width && py >= 0 && py < height) out[it.look] = (out[it.look] ?? 0) + 1;
+    }
+    return out;
+  },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
   want(list: string[]): string[] { wants = [...list]; return wants; },
   /** The weapons' shapes that began since the run's start, and what the knight carries now: weapon, form, rank. */
@@ -384,20 +422,20 @@ const effectsDev = {
    * The bodies in this window now, each with its place as a point of the window, its radius in pixels and the
    * statuses the rules say it shows (Enemy.shown of Contract 3): for the status marks' reference and proof.
    */
-  bodies(): { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] {
-    const st = need().state, v = st.view;
+  bodies(): { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[]; marks: string[] }[] {
+    const st = shownState(), v = st.view;
     const k = Math.max(width / v.w, height / v.h);
-    const out: { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[] }[] = [];
+    const out: { id: number; body: string; form: string; px: number; py: number; rPx: number; shown: string[]; marks: string[] }[] = [];
     for (const e of st.enemies) {
       const px = width / 2 + (e.pos.x - v.x) * k, py = height / 2 + (e.pos.y - v.y) * k;
       if (px < 0 || px >= width || py < 0 || py >= height) continue;
-      out.push({ id: e.id, body: String(e.body), form: e.form, px: Math.round(px), py: Math.round(py), rPx: Math.round(e.radius * k * 10) / 10, shown: [...(e.shown ?? [])] });
+      out.push({ id: e.id, body: String(e.body), form: e.form, px: Math.round(px), py: Math.round(py), rPx: Math.round(e.radius * k * 10) / 10, shown: [...(e.shown ?? [])], marks: [...(e.slowMult < 1 ? ['slowed'] : []), ...(e.stunUntil > st.clock.tick ? ['stunned'] : []), ...(e.carriesGold ? ['gold'] : [])] });
     }
     return out;
   },
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
-    scene.draw(need().state, alpha);
+    scene.draw(shownState(), alpha);
     stage.renderer.render(top);
     finish(stage);
     // The scene's own list of the stand-ins it can still lay (table.ts, standInIdsLeft), by id; and, of the

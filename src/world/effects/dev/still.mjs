@@ -44,6 +44,7 @@ const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
 const want = typeof a.want === 'string' ? a.want.split(',') : [];
 const pulseAt = typeof a.pulse === 'string' ? Number(a.pulse) : 0;
 const flash = typeof a.flash === 'string' ? a.flash.split(',') : [];
+const stun = typeof a.stun === 'string' ? Number(a.stun) : 0;
 /** --weave 13000: from that tick the page's rider weaves across his own way (dev.ts, weave): another ride from then on, said in the facts. */
 const weaveAt = typeof a.weave === 'string' ? Number(a.weave) : -1;
 const more = typeof a.more === 'string' ? a.more.split(',').map(Number).filter((t) => t > tick).sort((x, y) => x - y) : [];
@@ -288,6 +289,19 @@ try {
       await w.context.close();
     }
   }
+  if (typeof a.count === 'string') {
+    // --count status,600,13800,60: rides the first window's run and says, every 60 ticks, the things of the kind in the window by look (dev.ts, listed)
+    const [kind, from, to, step] = a.count.split(',');
+    const w = await open(names[0]);
+    let last = { end: 'reached', tick: Number(from) };
+    for (let t = Number(from); t <= Number(to) && last.end === 'reached'; t += Number(step)) {
+      const got = await w.page.evaluate(([x, k]) => { const g = window.effectsDev.rideToTick(x); window.effectsDev.show(0); return { g, n: window.effectsDev.listed(k) }; }, [t, kind]);
+      last = got.g;
+      if (Object.keys(got.n).length) console.log(`effects still: ${kind} at tick ${got.g.tick}: ${Object.entries(got.n).map(([l, n]) => `${l} ${n}`).join(', ')}`);
+    }
+    console.log(`effects still: ridden to tick ${last.tick} (${last.end})`);
+    await w.context.close();
+  }
   if (typeof a.read === 'string') {
     // --read 600,13800,30: rides the wide window's run and writes, every 30 ticks, what the ground effects' painters lay (dev.ts, groundLaid) into <out>/ground.json
     const [from, to, step] = a.read.split(',').map(Number);
@@ -347,14 +361,16 @@ try {
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
       const recent = seen.filter((d) => d.tick > tick - got.hz / 2);
+      // --stun 2: the two living bodies of the window nearest the knight are shown to the scene as held, in a copy of the state (dev.ts, stunHere): said in the still's facts; the stills of --more show the rules' own state again
+      const stunned = stun > 0 ? { ids: await w.page.evaluate(([n]) => window.effectsDev.stunHere(n), [stun]), by: 'the dev page, in a copy of the state: not of a ride' } : null;
       const bodies = await w.page.evaluate(() => window.effectsDev.bodies());
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, want, ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
-      await w.page.evaluate(() => window.effectsDev.paint(true));
+      await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
       if (a.whole) {
         // --whole: THE CONTROL of the trail's cap: the same tick with every stamp of the trail laid whole, and the reading of both (dev.ts, trailWhole, trailRead)
         const shot = await w.page.evaluate(() => { window.effectsDev.trailWhole(true); window.effectsDev.show(0); const url = window.effectsDev.png(0); window.effectsDev.trailWhole(false); window.effectsDev.show(0); return { url, read: window.effectsDev.trailRead() }; });

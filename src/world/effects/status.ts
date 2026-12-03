@@ -37,8 +37,6 @@ const APART = 0.6180339887;
 // PICKS of the look, every one a share (of the body's radius, of the mark's size, of a turn, of an alpha) or
 // a colour: no length, speed or time of the game stands here.
 export const STATUS = {
-  /** A body the rider cannot hit now is drawn fainter by the scene; its marks go with it. */
-  untargetable: 0.4,
   /**
    * The ring of a slowed body: its painted rim lies at `line` of the body's radius (the scene's stand-in
    * lays its ring at 1.15; a painted body stands wider than its circle), frost's pale blue (approved CO3:
@@ -53,13 +51,13 @@ export const STATUS = {
    * tip to tip, of the mark's size; `above`: the middle of the mark over the body's place, in its radius
    * (a painted body's head stands higher than its circle); the star at the back of the ring is the fainter.
    */
-  stunned: { count: 3, orbit: 0.62, flat: 0.3, star: 0.44, above: 1.9, back: 0.55 },
+  stunned: { count: 3, orbit: 0.5, flat: 0.3, star: 0.6, above: 1.9, back: 0.55 },
   /**
    * The glint of a body that carries gold (game-plan/BALANCE.md l.224: "carries a coin and shows a glint"):
    * from tip to tip in the body's radius, a little before its middle the way it looks (`ahead`) and over it
    * (`up`); it twinkles once in `beatsATwinkle` beats between `low` and the whole, never out.
    */
-  gold: { across: 1.6, ahead: 0.2, up: 0.1, beatsATwinkle: 2, low: 0.55 },
+  gold: { across: 2, ahead: 0.2, up: 0.1, beatsATwinkle: 2, low: 0.55 },
 } as const;
 
 /** The numbers of the data the marks need, read by name in index.ts. */
@@ -72,6 +70,8 @@ export interface StatusFacts {
   readonly beatTicks: number;
   /** The radius the wave's rim was laid for (the setting assets-src/fx-bulwark/part.json names, open.ts BULWARK_PART_SETTING). */
   readonly waveRadiusL: number;
+  /** The share a body the rider cannot hit now is drawn at (`edge_contour_alpha_pct` as a share: the bodies' painter fades the body by it, src/world/bodies/regular.ts l.140). */
+  readonly untargetableShare: number;
 }
 
 /** A body's own share of a turn, from its id: two bodies side by side do not move as one. */
@@ -85,8 +85,9 @@ function beats(sink: WorldSink, facts: StatusFacts): number {
   return facts.beatTicks > 0 ? (sink.now ?? 0) / facts.beatTicks : 0;
 }
 
-function faint(item: WorldItem): number {
-  return (item.flags & UNTARGETABLE) !== 0 ? STATUS.untargetable : 1;
+/** A body the rider cannot hit now is drawn fainter by its painter; its marks go with it, by the same share of the data. */
+function faint(item: WorldItem, facts: StatusFacts): number {
+  return (item.flags & UNTARGETABLE) !== 0 ? facts.untargetableShare : 1;
 }
 
 /** The size of the overhead mark in this picture: the plan's size, and never under its floor on the screen. */
@@ -100,7 +101,7 @@ function slowed(item: WorldItem, sink: WorldSink, f: FrameFacts, facts: StatusFa
   if (!(facts.waveRadiusL > 0)) return;
   const k = (item.size * p.line) / facts.waveRadiusL;
   const rot = -(beats(sink, facts) / p.beatsATurn + own(item)) * TURN;
-  const a = faint(item);
+  const a = faint(item, facts);
   sink.picture(STATUS_PIECES.slowed, item.x, item.y, f.wL * k, f.hL * k, rot, p.tint, a * p.body, f.ax, f.ay, false);
   sink.picture(STATUS_PIECES.slowed, item.x, item.y, f.wL * k, f.hL * k, rot, p.tint, a * p.glow, f.ax, f.ay, true);
 }
@@ -112,7 +113,7 @@ function stunned(item: WorldItem, sink: WorldSink, f: FrameFacts, facts: StatusF
   const k = (icon * p.star) / f.wL;
   const cy = item.y - item.size * p.above;
   const at = (beats(sink, facts) + own(item)) * TURN;
-  const a = faint(item);
+  const a = faint(item, facts);
   for (let i = 0; i < p.count; i++) {
     const angle = at + (i / p.count) * TURN;
     const depth = Math.sin(angle);
@@ -127,7 +128,7 @@ function gold(item: WorldItem, sink: WorldSink, f: FrameFacts, facts: StatusFact
   const wave = (1 + Math.cos((beats(sink, facts) / p.beatsATwinkle + own(item)) * TURN)) / 2;
   const lit = p.low + (1 - p.low) * wave;
   const k = ((item.size * p.across) / f.wL) * lit;
-  sink.picture(STATUS_PIECES.gold, item.x + item.facing * item.size * p.ahead, item.y - item.size * p.up, f.wL * k, f.hL * k, 0, WHITE, faint(item) * lit, f.ax, f.ay, true);
+  sink.picture(STATUS_PIECES.gold, item.x + item.facing * item.size * p.ahead, item.y - item.size * p.up, f.wL * k, f.hL * k, 0, WHITE, faint(item, facts) * lit, f.ax, f.ay, true);
 }
 
 /**

@@ -42,6 +42,9 @@ const paint = (look: StatusLook, facts: StatusFacts = FACTS): WorldPainter => st
 describe('the marks and the data', () => {
   it('reads the overhead mark\'s size, its floor, the beat and the wave\'s radius by name', () => {
     expect(FACTS.iconL).toBe(proseNumber('status_icon_L'));
+    expect(FACTS.untargetableShare).toBe(settingNumber('edge_contour_alpha_pct') / 100);
+    expect(FACTS.untargetableShare).toBeGreaterThan(0);
+    expect(FACTS.untargetableShare).toBeLessThan(1);
     expect(FACTS.iconMinPt).toBe(settingNumber('status_icon_min_pt'));
     expect(FACTS.beatTicks).toBe(ticksOf(settingNumber('status_freeze_s')));
     expect(FACTS.waveRadiusL).toBe(settingNumber(BULWARK_PART_SETTING));
@@ -168,7 +171,7 @@ describe('every mark', () => {
     for (const look of STATUS_LOOKS) {
       const whole = run(paint(look), item({ size: R }), 9), faint = run(paint(look), item({ size: R, flags: FLAG.untargetable }), 9);
       expect(faint).toHaveLength(whole.length);
-      for (let i = 0; i < whole.length; i++) expect(faint[i]!.alpha).toBeCloseTo(whole[i]!.alpha * STATUS.untargetable, 12);
+      for (let i = 0; i < whole.length; i++) expect(faint[i]!.alpha).toBeCloseTo(whole[i]!.alpha * FACTS.untargetableShare, 12);
     }
   });
   it('lays nothing for a body of no size, where the pack holds no frame, and, the ring, where the wave\'s radius is not known', () => {

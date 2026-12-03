@@ -276,7 +276,7 @@ export function mutationLines(book: FrameBook): ShapeLine[] {
  * stands still, `status_freeze_s`, by name: the stars over it go round once while it lasts.
  */
 export function statusFacts(): StatusFacts {
-  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING) };
+  return { iconL: proseNumber('status_icon_L'), iconMinPt: settingNumber('status_icon_min_pt'), beatTicks: ticksOf(settingNumber('status_freeze_s')), waveRadiusL: settingNumber(BULWARK_PART_SETTING), untargetableShare: settingNumber('edge_contour_alpha_pct') / PER_CENT };
 }
 /** The painter of one of the three marks of a body (the scene's kind `status`, kit/REQUESTS.md R62). */
 export function statusPainter(look: StatusLook, book: FrameBook): WorldPainter {
