@@ -36,7 +36,7 @@ import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
 import { choicesOf } from './store';
-import { WorldBoot } from './world';
+import { failedPacks, WorldBoot } from './world';
 import type { TakesQuality, WorldReport } from './world';
 
 /** What the app adds to the contract's Game for its own page and its own checks. */
@@ -480,6 +480,7 @@ export const createGame: CreateGame = (options): AppGame => {
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
         ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.chest-lines', what: 'A row of the chest shows its item, kind and rank; what the rank changes is not shown there. On a card of the hand the mount\'s line ("Your mount gains ...") is not shown.', endsWhen: 'The chest rows take the lines of src/ui/card-lines.ts; the rules tell the mount\'s next stage for a card not yet picked.' },
+        ...failedPacks(world.report()),
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),

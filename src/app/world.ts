@@ -29,6 +29,15 @@ export interface TakesQuality { setQuality?(word: string | null): void }
 /** What the door did, for the page's check and a log. */
 export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; faults: readonly string[] }
 
+/**
+ * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
+ * failed pack is no fault of the run: the door answers false, the level begins at once on its stand-ins, and
+ * the player is told nothing (the plan names no words for it); the fault is named here and in `report().faults`.
+ */
+export function failedPacks(report: WorldReport): { id: string; what: string; endsWhen: string }[] {
+  return report.faults.map((fault) => ({ id: 'world.pack', what: `A pack of the painted world did not load, and what it paints is drawn as its stand-in: ${fault}`, endsWhen: 'The pack loads from the built site.' }));
+}
+
 export class WorldBoot {
   private readonly door: WorldDoor;
   private level: string | null = null;
