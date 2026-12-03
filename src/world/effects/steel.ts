@@ -67,6 +67,12 @@ export const LOOK = {
   flashAlpha: 0.85,
   /** A death's embers are thin: they are laid added, and five deaths' embers lie over one another. */
   emberAlpha: 0.75,
+  /** The share of the regular deaths that carry the flash and its embers, chosen by the body's own id: where
+   *  several fall on one tick in one place, every flash on every body made one white-orange patch over the
+   *  falling bodies (the lead's fault 7; approved FX4-2 moment 2 has no flash, FX4-3 shows each body whole).
+   *  The spray, the grit, the splinters and the dust are on every death. An elite's and a big body's blow is
+   *  always lit. */
+  flashShare: 0.5,
   hitGrow: [0.75, 1.15],
   ringGrow: [0.7, 1.25],
   /** A death's embers: thin streaks that fly far and are seen through (FX4-2_m1 and _m2: they reach a body's height beyond the body). */
@@ -216,6 +222,7 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     const fade = fadeAfter(t, LOOK.fadeFrom);
     const elite = ELITES.has(item.form);
     const long = BIG_FORMS.has(item.form);
+    const lit = elite || long || shareOf(item.id, 5) < LOOK.flashShare;
     // what the blow throws: off the body, on the far side of the knight
     const tx = ux * r * LOOK.throwBy * fly, ty = uy * r * LOOK.throwBy * fly;
 
@@ -258,10 +265,12 @@ export function steelDeath(book: FrameBook, settings: SettingsOf, unitL: number,
     }
 
     // 4. the flash of the blow, on top: the heart for the first part of the death, then its embers flying the
-    //    blow's way
+    //    blow's way. Of the regular deaths a share only, by the body's id (LOOK.flashShare); and where grit and
+    //    its embers stand in the spray's place the flash's own embers are not laid over them.
+    if (!lit) return;
     const flash = 1 - clamp01(t / LOOK.flashEnds);
     put(sink, book, 'spark-1', item.x, sy, k * mix(LOOK.flashGrow, clamp01(t / LOOK.flashEnds)), left, lean, flash * LOOK.flashAlpha * brightness, true);
-    put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
+    if (blood || long) put(sink, book, 'spark-3', item.x + tx, sy + ty, k * mix(LOOK.farGrow, fly), left, lean, (1 - flash) * fadeBetween(t, LOOK.emberFade, LOOK.emberGone) * LOOK.emberAlpha * brightness, true);
   };
 }
 

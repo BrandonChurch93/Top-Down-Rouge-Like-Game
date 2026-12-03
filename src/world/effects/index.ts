@@ -154,7 +154,8 @@ export function effects(sink?: Pick<WorldSink, 'blood' | 'brightnessPct'>): Effe
  * The bodies of stone: they throw grit, never blood, whatever the setting (kit/REQUESTS.md R16 gives a burst
  * its body's id of the data).
  * PICK (game-plan/ENEMIES-rosters.md l.52 "grey carved-stone hound", l.38 the Giant Gargoyle Hound's "mossy
- * stone body", l.100 the Rookery Gargoyle's "grey stone winged beast"; the plan names no field for what a body
+ * stone body", l.100 the Rookery Gargoyle's "grey stone winged beast"; game-plan/ENEMIES-bosses.md l.695 the
+ * Battlement Gargoyle, "a winged moss-stone gargoyle"; the plan names no field for what a body
  * is made of, and the bodies' painter asked grit for the hound, Dec 3, 2026, 3:08 AM MT): the gargoyles of the
  * land of the look sample, by their ids of the data.
  */

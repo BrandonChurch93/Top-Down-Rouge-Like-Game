@@ -24,6 +24,9 @@ function sink(now = 0): { laid: Laid[]; sink: WorldSink } {
 }
 const every: FrameBook = () => ({ wL: 1, hL: 1, ax: 0.5, ay: 0.5 });
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'burst', id: 7, x: 3, y: 4, x2: 0, y2: 0, size: paintedForL(), size2: 0, angle: 0, arc: 0, facing: 1, look: 'regular', form: '', t: 0, value: 0, flags: 0, ...over } as WorldItem);
+/** The first body ids whose death carries the flash and whose does not (LOOK.flashShare, by the id). */
+const LIT = Array.from({ length: 64 }, (_, i) => i + 1).find((id) => shareOf(id, 5) < LOOK.flashShare)!;
+const DARK = Array.from({ length: 64 }, (_, i) => i + 1).find((id) => shareOf(id, 5) >= LOOK.flashShare)!;
 const on = (): EffectSettings => ({ blood: true, brightness: 1 });
 const off = (): EffectSettings => ({ blood: false, brightness: 1 });
 const names = (l: Laid[]): string[] => l.map((x) => x.frame.slice(PART.length + 1));
@@ -72,7 +75,7 @@ describe('the death of a body by Steel', () => {
       if (n.length) expect(n[0]!.startsWith('dust')).toBe(true);
     }
     const first = sink();
-    death(on)(item({ t: 0 }), first.sink);
+    death(on)(item({ t: 0, id: LIT }), first.sink);
     expect(names(first.laid).at(-1)).toBe('spark-1');
   });
 
@@ -162,9 +165,9 @@ describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
 
   it('throws the spray to the side the blow went, and what flies off the body the blow\'s way', () => {
     const right = sink(), left = sink(), still = sink();
-    death(item({ t: 0.5, angle: 0 }), right.sink);
-    death(item({ t: 0.5, angle: Math.PI }), left.sink);
-    death(item({ t: 0, angle: 0 }), still.sink);
+    death(item({ t: 0.5, angle: 0, id: LIT }), right.sink);
+    death(item({ t: 0.5, angle: Math.PI, id: LIT }), left.sink);
+    death(item({ t: 0, angle: 0, id: LIT }), still.sink);
     expect(main(right.laid).sx).toBeGreaterThan(0);
     expect(main(left.laid).sx).toBeLessThan(0);
     const at = (l: Laid[], piece: string): Laid => l.find((x) => x.frame.endsWith(piece))!;
@@ -178,6 +181,31 @@ describe('what a death reads of its item (kit/REQUESTS.md R15, R16)', () => {
     expect(at(right.laid, 'dust-2').x).toBe(3);
     // no farther than the look says, in radii of the body
     expect(at(right.laid, 'spark-3').x - 3).toBeLessThanOrEqual(paintedForL() * LOOK.throwBy);
+  });
+
+  it('lights a share of the regular deaths by the body\'s id, an elite\'s and a big body\'s always, and never lays two sets of embers', () => {
+    const light = (over: Partial<WorldItem>): string[] => { const s = sink(); death(item({ t: 0.1, ...over }), s.sink); return s.laid.map((l) => l.frame.slice(PART.length + 1)).filter((n) => n.startsWith('spark')); };
+    expect(light({ id: LIT })).toEqual(['spark-1', 'spark-3']);
+    expect(light({ id: DARK })).toEqual([]);
+    // the spray, the splinters and the dust are on every death
+    const dark = sink();
+    death(item({ t: 0.1, id: DARK }), dark.sink);
+    for (const piece of ['dust-1', 'shards', 'blood-1']) expect(dark.laid.some((l) => l.frame.endsWith(piece)), piece).toBe(true);
+    // about the look's share of many ids, the same ids every time
+    const ids = Array.from({ length: 400 }, (_, i) => i + 1);
+    const lit = ids.filter((id) => light({ id }).length > 0);
+    expect(lit.length / ids.length).toBeGreaterThan(LOOK.flashShare - 0.1);
+    expect(lit.length / ids.length).toBeLessThan(LOOK.flashShare + 0.1);
+    expect(ids.filter((id) => light({ id }).length > 0)).toEqual(lit);
+    for (const form of ['elite', 'namedElite', 'giant']) expect(light({ id: DARK, form }), form).toContain('spark-1');
+    // a body of stone: grit and its embers in the spray's place; where the flash is laid, its own embers are not laid over them
+    const stone = [...deathFacts().dry!][0]!;
+    for (const id of [LIT, DARK]) {
+      const s = sink();
+      death(item({ t: 0.5, id, look: stone }), s.sink);
+      const n = s.laid.map((l) => l.frame.slice(PART.length + 1));
+      expect(n.filter((x) => x === 'embers' || x === 'spark-3'), String(id)).toEqual(['embers']);
+    }
   });
 
   it('stands the spray up for a blow up the screen and lays it flat for a blow down it', () => {
