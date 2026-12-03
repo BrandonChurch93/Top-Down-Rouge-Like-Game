@@ -97,9 +97,17 @@ function idOf(name: string, land: string): DataId {
   throw new Error(`The catalogue holds no body "${name}" in ${land}`);
 }
 
-function cardsFor(ctx: Ctx, e: Enemy): Card[] {
+/**
+ * "Starting on Level 6 of each land, named elites appear in veteran trim" (ENEMIES-elites.md l.24): the level's
+ * number within its land against the data's `elite_veteran_from_level`.
+ */
+export function veteranAt(state: State, ctx: Ctx): boolean {
+  return state.meta.level.level >= ctx.data.number('elite_veteran_from_level');
+}
+
+function cardsFor(state: State, ctx: Ctx, e: Enemy): Card[] {
   const body = bodyOf(e.body);
-  return body ? cardsOfElite((s) => ctx.ticks(s), ctx.data.stepHz, body.name) : [];
+  return body ? cardsOfElite((s) => ctx.ticks(s), ctx.data.stepHz, body.name, veteranAt(state, ctx)) : [];
 }
 
 /** The elites this hand holds: the names after the comma of its 32 headings. Read with any step rate. */
@@ -778,7 +786,8 @@ function recover(ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, from
   }
   bag.st = 'recover';
   bare(ctx, e, card.name, 'recovery');
-  bag.until = from + card.recovery;
+  // A veteran trim's act names its own recovery (l.60 "an extended 0.90 s unguarded Recovery").
+  bag.until = from + (card.acts[bag.act]?.recovery ?? card.recovery);
   bag.guard = card.open ? 'down' : 'up';
   k.st = 'recover';
   k.until = bag.until;
@@ -994,7 +1003,7 @@ function givePlace(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Car
 }
 
 function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
-  const cards = cardsFor(ctx, e);
+  const cards = cardsFor(state, ctx, e);
   if (cards.length === 0) return 'free';
   const bag = bagOf(e, cards.length);
   const k = keys(e);
@@ -1027,14 +1036,15 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       const from = card.from === 'start' ? bag.start : tick;
       const look = lookAt(state, e, bag, -1);
       e.vel = { x: 0, y: 0 };
-      const more = bag.act + 1 < card.acts.length && card.again(look) !== null;
+      const next = card.acts[bag.act + 1];
+      const more = next !== undefined && bag.lock !== null && (next.gate ? next.gate(look, bag.lock) : card.again(look)) !== null;
       // What the card leaves along its wake, once its last strike is done.
       if (!more && card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
       if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
       if (more) {
         // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
         bag.st = 'pivot';
-        bag.until = from + card.rest;
+        bag.until = from + (next.rest ?? card.rest);
         k.st = 'recover';
         k.until = bag.until;
       } else if (card.chain && look.d <= card.chain.within) {
@@ -1046,9 +1056,17 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     }
     if (bag.st === 'pivot' && tick >= bag.until) {
       // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
-      const lock = card.again(lookAt(state, e, bag, -1));
-      if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
-      else recover(ctx, e, host, bag, card, tick);
+      const next = card.acts[bag.act + 1]!;
+      const look = lookAt(state, e, bag, -1);
+      const lock = next.gate ? (bag.lock ? next.gate(look, bag.lock) : null) : card.again(look);
+      if (lock && clearLane(e, host, next, lock)) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      else {
+        // What the card leaves once its last strike is done was put off for the act that does not come
+        // ("If Turnback Lance does not trigger, the single Sand Ridge attempts at the first rush's stop as usual", l.247).
+        if (card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
+        if (card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+        recover(ctx, e, host, bag, card, tick);
+      }
     } else if (bag.st === 'chain' && tick >= bag.until) {
       bag.first = bag.card;
       beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lockOn(state, e));
@@ -1122,7 +1140,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
  * of the card hold it as `card`. To undo: one name here and in `lay`.
  */
 function show(state: State, ctx: Ctx, e: Enemy): void {
-  const cards = cardsFor(ctx, e);
+  const cards = cardsFor(state, ctx, e);
   const bag = cards.length > 0 ? bagOf(e, cards.length) : null;
   const card = bag && bag.card >= 0 ? cards[bag.card] : undefined;
   if (!bag || !card || !bag.lock || bag.st === 'idle') {
@@ -1157,7 +1175,7 @@ export const elites: Hand = {
   },
 
   hold(state: State, ctx: Ctx, e: Enemy): void {
-    const cards = cardsFor(ctx, e);
+    const cards = cardsFor(state, ctx, e);
     if (cards.length === 0) return;
     const bag = bagOf(e, cards.length);
     const tick = state.clock.tick;
@@ -1199,7 +1217,7 @@ export const elites: Hand = {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
       if (bag && bag.zone && !e.gone) tendZone(state, e, host, bag);
       // A held body does not think: its place is given back here when its last shot in flight is gone.
-      if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(ctx, e));
+      if (bag && bag.place && !e.gone && state.clock.tick < e.stunUntil) givePlace(state, e, host, bag, cardsFor(state, ctx, e));
     }
     const flying = new Map<string, number>();
     const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
@@ -1244,7 +1262,7 @@ export const elites: Hand = {
   },
 
   leave(state: State, ctx: Ctx, e: Enemy): void {
-    const cards = cardsFor(ctx, e);
+    const cards = cardsFor(state, ctx, e);
     if (cards.length === 0) return;
     const bag = bagOf(e, cards.length);
     const tick = state.clock.tick;

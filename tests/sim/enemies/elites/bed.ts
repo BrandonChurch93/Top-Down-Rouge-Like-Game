@@ -129,9 +129,14 @@ export function idByName(name: string): { id: DataId; land: string } {
  * tick, src/sim/rider/index.ts takeHits), so that a `once` hazard is spent by the hit it lands and his safety
  * time turns away the next. Without it the rider is a place alone and nothing is ever taken.
  */
-export function makeEliteBed(elite: string, takes = false): EliteBed {
+/**
+ * `veteran`: the bed's level is the first on which the elites wear their veteran trim (ENEMIES-elites.md l.24),
+ * by the data's own name of it, and `cards` are the veteran's.
+ */
+export function makeEliteBed(elite: string, takes = false, veteran = false): EliteBed {
   const f = takes ? makeFixture({ modules: { rider: riderModule } }) : makeFixture();
   const { state, ctx, data } = f;
+  if (veteran) state.meta.level = { ...state.meta.level, level: data.number('elite_veteran_from_level') };
   const links: Link[] = [];
   const children: Enemy[] = [];
   const body = (id: DataId, form: Enemy['form'], x: number, y: number, radius: number): Enemy => addEnemy(state, {
@@ -154,7 +159,7 @@ export function makeEliteBed(elite: string, takes = false): EliteBed {
       elites.leave(state, ctx, e);
       bed.held = false;
     },
-    cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite),
+    cards: cardsOfElite((s) => ctx.ticks(s), data.stepHz, elite, veteran),
     host: {
       mayStart: () => bed.may,
       // The land's shared count, as the module's owner worded the seam (Dec 3, 2026, 5:42 AM MT): `place` is

@@ -9,7 +9,8 @@
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { proseNumber } from '../../../data/index';
 import type { DamageClass, Enemy, Shape, State, Vec } from '../../contract/index';
-import { eliteClass, eliteHas, eliteNumber } from './reads';
+import { eliteClass, eliteHas, eliteNumber, eliteTrimOf } from './reads';
+import type { Trim } from './reads';
 
 /** The form of a card or of a mark, as this folder names it to the data agent (DATA2). */
 export type Form =
@@ -72,6 +73,15 @@ export interface Act {
   /** L the body travels along the lock in the strike; 0: it stands. */
   rush: number;
   marks: Mark[];
+  /**
+   * An act a veteran trim adds after the card's own (l.24): the check before it, in place of the card's
+   * `again`, with the lock of the act before it.
+   */
+  gate?(look: Look, was: Lock): Lock | null;
+  /** The pause before it, in place of the card's `rest`. */
+  rest?: number;
+  /** The card's recovery when this act is the last it played, in place of the card's own. */
+  recovery?: number;
 }
 
 /** What a card's "When" reads. */
@@ -229,6 +239,8 @@ export interface Card {
   rally: Rally | null;
   pool: Pool | null;
   ridge: Ridge | null;
+  /** The plan's name of the veteran trim this card plays (l.24), on a veteran's card; null on a plain elite's and on a card that bears none. */
+  trim: string | null;
 }
 
 const PI = Math.PI;
@@ -347,12 +359,17 @@ interface CardInit {
   rally?: Rally;
   pool?: Pool;
   ridge?: Ridge;
+  trim?: string;
 }
 
 /** The ticks of a number of seconds: ctx.ticks. */
 export type Ticks = (seconds: number) => number;
 
-function build(ticks: Ticks): Card[] {
+/**
+ * `veteran`: the cards of a veteran (l.24, "Starting on Level 6 of each land, named elites appear in veteran
+ * trim"): each elite's one trim on the one card that bears it. The headings and their order are the same.
+ */
+function build(ticks: Ticks, veteran: boolean): Card[] {
   const cards: Card[] = [];
   const add = (c: CardInit): void => {
     const comma = c.heading.indexOf(',');
@@ -361,8 +378,15 @@ function build(ticks: Ticks): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, ridge: c.ridge ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, ridge: c.ridge ?? null, trim: c.trim ?? null,
     });
+  };
+  /** The trim a card bears, on a veteran's card alone. */
+  const trimOf = (h: string): Trim | null => (veteran ? eliteTrimOf(h) : null);
+  /** The class a trim's Changes name; throws where a trim that needs one names none. */
+  const trimCls = (h: string, t: Trim): DamageClass => {
+    if (!t.cls) throw new Error(`The veteran trim of "${h}" names no damage class`);
+    return t.cls;
   };
   /** The class of a card's strike; throws when the plan names none where the card needs one. */
   const cls = (heading: string, nth = 0): DamageClass => {
@@ -376,17 +400,20 @@ function build(ticks: Ticks): Card[] {
     return look.d >= from && look.d <= eliteNumber(h, 'range_L');
   };
 
+  /** What every trim that names a "safe route" or the `EscapeGap` still waits on: the rider and field owner's one way out. */
+  const TRIM_WAY_OUT = 'the way out before the veteran trim (ENEMIES-behaviours.md l.39): the rider\'s wayOut, not built yet';
+
   // The forms shared by more than one card.
 
   /** A cone at the body's feet. */
-  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false): void => {
+  const coneCard = (h: string, line: number, other: number, open: boolean, waits: string[], snaps = false, more: Act[] = [], trim?: string): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
-      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps,
+      heading: h, line, form: 'cone', forms: 'cone', waits, open, snaps, ...(trim === undefined ? {} : { trim }),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'cone', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('cone_deg')), motion: STAND }) })],
-      }],
+      }, ...more],
       when: (look) => (inRange(h, look) && (other < 0 || look.cool(other)) ? look.lock() : null),
     });
   };
@@ -450,7 +477,19 @@ function build(ticks: Ticks): Card[] {
     const h = 'Shield-Wall Rally, Ironclad Captain';
     rallyCard(h, 40, WALKERS, proseNumber('CaptainRallyTargets'), eliteNumber(h, 'CaptainRallyDuration_s'), false, -1, 'rally',
       ['the link on the bodies it reaches (l.45): host.link, the module keeps it and the push cap it is handed'], false, '', proseNumber('CaptainBraceKnockback'));
-    coneCard('Heavy Cleave, Ironclad Captain', 51, -1, true, ['the Level 6 Backhand (l.60): the data names no veteran trim'], true);
+    // "Level 6 veteran trim adds Backhand Follow-Through: if the rider remains inside 1.90 L at the end of S4 and
+    // a safe route holds, Captain skips straight to a fresh 0.80 s tell ..., then sweeps a narrower 1.90 L,
+    // 70-degree Cone (Hit once, 0.14 s, 4 Strike keys) before entering an extended 0.90 s unguarded Recovery" (l.60).
+    // PICK (l.60 says "a fresh 0.80 s tell" and not where the narrower cone points): a fresh tell locks anew on
+    // the rider, as every tell of this hand does. To undo: `gate` returns `was`.
+    const hc = 'Heavy Cleave, Ironclad Captain';
+    const t = trimOf(hc);
+    const backhand: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(t.n('trimStrike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
+      marks: [mark({ form: 'cone', cls: trimCls(hc, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: cone(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimCone_deg')), motion: STAND }) })],
+    }] : [];
+    coneCard(hc, 51, -1, true, [TRIM_WAY_OUT], true, backhand, t?.name);
   }
 
   // 2. Houndmaster (l.64).
@@ -458,15 +497,37 @@ function build(ticks: Ticks): Card[] {
   {
     const h = 'Chain-Collar Lash, Houndmaster';
     const n = (k: string): number => eliteNumber(h, k);
+    // "Level 6 veteran trim adds Cross-Snap: after S4, if the rider is within 3.20 L and safe route holds, he
+    // locks a second 3.20 L by 0.55 L lane angled 30 degrees toward the rider's side on a fresh 0.78 s tell (4
+    // Wind-up keys, 4 Strike keys, Hit once), followed by a 0.65 s Recovery" (l.92).
+    // PICK (l.92 names no strike time and no head for the second lane): the card's own strike time and the
+    // card's own head depth. To undo: the two reads of `n` in the trim's act.
+    // PICK (l.92 "toward the rider's side"; a rider who stands on the first lane's own line has no side): the
+    // lane turns to the body's left then. To undo: `side`.
+    const t = trimOf(h);
+    const snap: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look, was) => {
+        if (look.d > t.n('trimWithin_L')) return null;
+        const l = look.lock();
+        const side = was.ux * (l.ay - l.oy) - was.uy * (l.ax - l.ox) > 0 ? 1 : -1;
+        const u = turn(was.ux, was.uy, side * radians(t.n('trimAngle_deg')));
+        return { ...l, ux: u.x, uy: u.y };
+      },
+      marks: [mark({
+        form: 'lash', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
+        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L'), r: t.n('trimLaneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
+      })],
+    }] : [];
     add({
-      heading: h, line: 83, form: 'lash', forms: 'lash (a lane, the feet planted, the head sweeps)', waits: ['the Level 6 Cross-Snap (l.92)'], sight: true,
+      heading: h, line: 83, form: 'lash', forms: 'lash (a lane, the feet planted, the head sweeps)', waits: [TRIM_WAY_OUT], sight: true, ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({
           form: 'lash', cls: cls(h), tell: ticks(n('tell_s')), live: ticks(n('strike_s')),
           make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: { k: 'sweep', x: l.ox, y: l.oy, ux: l.ux, uy: l.uy, len: n('reach_L'), r: n('laneWidth_L') / 2, back: n('headDeep_L'), clip: true } }),
         })],
-      }],
+      }, ...snap],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
   }
@@ -475,10 +536,25 @@ function build(ticks: Ticks): Card[] {
   {
     const h = 'Triple Briar Lunge, Alpha Dire Wolf';
     const n = (k: string): number => eliteNumber(h, k);
+    // "Level 6 veteran trim adds Fourth Snapping Lunge (LR54): after lunge 3's 0.30 s pivot settle, if the rider
+    // remains within 3.00 L with a clear lane and safe `EscapeGap` 2.1 L ..., Alpha chains a fourth 2.40 L by
+    // 0.65 L FX6-2 lunge on a fresh 0.82 s tell (4 Wind-up keys, 4 Strike keys, Heavy once) ... before entering
+    // the 0.75 s final Recovery" (l.115).
+    // PICK (l.115 names no strike time and no leading box for the fourth lunge): the card's own strike time and
+    // the card's own box, as its three lunges. To undo: the reads of `n` in the trim's act.
+    const t = trimOf(h);
+    const fourth: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(n('strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimSettle_s')), recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
+      marks: [mark({
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(n('strike_s')),
+        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: n('boxWide_L') / 2, lead: n('boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+      })],
+    }] : [];
     add({
-      heading: h, line: 106, form: 'rush', forms: 'rush x3, linked', rest: ticks(n('pivot_s')),
-      waits: ['the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3', 'the EscapeGap check before each lunge (l.108)', 'the Level 6 fourth lunge (l.115)'],
-      acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s')],
+      heading: h, line: 106, form: 'rush', forms: 'rush x3, linked', rest: ticks(n('pivot_s')), ...(t ? { trim: t.name } : {}),
+      waits: ['the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3', 'the EscapeGap check before each lunge (l.108)', TRIM_WAY_OUT],
+      acts: [rushAct(h, 'tell_s'), rushAct(h, 'tell2_s'), rushAct(h, 'tell3_s'), ...fourth],
       when: (look) => (inRange(h, look) ? look.lock() : null),
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
@@ -595,9 +671,26 @@ function build(ticks: Ticks): Card[] {
       toSolid: eliteNumber(card, 'ridgeToSolid_L'), toDamage: eliteNumber(card, 'ridgeToDamage_L'),
     });
     const h = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
+    // "Level 6 veteran trim adds Turnback Lance (LR54): after S4 (evaluating before raising a Sand Ridge), if the
+    // rider is inside 2.60 L with a clear return lane and safe route, Scarab-Guard defers the Sand Ridge, pivots
+    // during a 0.30 s turn, locks a fresh 0.90 s FX6-3 lane (2.40 L by 0.90 L, 4 Wind-up keys, 4 Strike keys,
+    // Heavy once), and attempts the single exact LA4 Sand Ridge strictly at that final completed rush's stop ...
+    // before its 0.78 s Recovery. If Turnback Lance does not trigger, the single Sand Ridge attempts at the
+    // first rush's stop as usual" (l.247). The ridge is the card's: ./play.ts seeds it once no further act follows.
+    // PICK (l.247 names no strike time and no leading box for the return lane): the card's own. To undo: the
+    // reads of `eliteNumber(h, ...)` in the trim's act.
+    const t = trimOf(h);
+    const turnback: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(eliteNumber(h, 'strike_s')), rush: t.n('trimReach_L'), rest: ticks(t.n('trimTurn_s')), recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
+      marks: [mark({
+        form: 'rush', cls: trimCls(h, t), tell: ticks(t.n('trimTell_s')), live: ticks(eliteNumber(h, 'strike_s')),
+        make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, t.n('trimReach_L'), t.n('trimLaneWidth_L')), motion: { k: 'body', r: eliteNumber(h, 'boxWide_L') / 2, lead: eliteNumber(h, 'boxDeep_L'), ox: l.ox, oy: l.oy, ux: l.ux, uy: l.uy, len: t.n('trimReach_L') } }),
+      })],
+    }] : [];
     add({
-      heading: h, line: 238, form: 'rush', forms: 'rush + Sand Ridge', waits: [...RIDGE_WAITS, 'the Level 6 Turnback Lance (l.247)'],
-      acts: [rushAct(h, 'tell_s')],
+      heading: h, line: 238, form: 'rush', forms: 'rush + Sand Ridge', waits: [...RIDGE_WAITS, TRIM_WAY_OUT], ...(t ? { trim: t.name } : {}),
+      acts: [rushAct(h, 'tell_s'), ...turnback],
       // "near face midpoint placed `enemy_elite_body_radius_L + 0.05 L` = 0.48 L forward of stopped feet" (l.243).
       ridge: ridgeOf(h, null),
       when: (look) => (inRange(h, look) ? look.lock() : null),
@@ -745,12 +838,23 @@ function build(ticks: Ticks): Card[] {
     });
     const o = 'Chain-Snare Orbit, Huntsman of the Glade';
     const n = (k: string): number => eliteNumber(o, k);
+    // "Level 6 veteran trim adds Inward Chain Snap (LR54): after S4, if the rider remains inside the 2.10 L
+    // hollow centre and a clean outward exit past 1.60 L passes `EscapeGap` 2.1 L ..., Huntsman reels both iron
+    // chains inward on a fresh 0.85 s tell (4 Wind-up keys, 4 Strike keys, 0.16 s Hit once) sealing a solid
+    // 1.60 L radius crimson Landing ring around his boots while ground beyond 1.60 L goes completely safe,
+    // before entering his 0.70 s Recovery" (l.457). The hollow centre is the card's own `inner_L`.
+    const t = trimOf(o);
+    const inward: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(t.n('trimStrike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= n('inner_L') ? look.lock() : null),
+      marks: [mark({ form: 'disk', cls: trimCls(o, t), tell: ticks(t.n('trimTell_s')), live: ticks(t.n('trimStrike_s')), make: (l) => ({ shape: disk(l.ox, l.oy, t.n('trimRadius_L')), motion: STAND }) })],
+    }] : [];
     add({
-      heading: o, line: 448, form: 'donut', forms: 'donut (a ring, the inside safe)', waits: ['the ring clipped at a boundary wall only (LR71)', 'the Level 6 Inward Chain Snap (l.457)'],
+      heading: o, line: 448, form: 'donut', forms: 'donut (a ring, the inside safe)', waits: ['the ring clipped at a boundary wall only (LR71)', TRIM_WAY_OUT], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'donut', cls: cls(o), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: { kind: 'ring', x: l.ox, y: l.oy, rInner: n('inner_L'), rOuter: n('reach_L') }, motion: STAND }) })],
-      }],
+      }, ...inward],
       when: (look) => (look.d <= n('range_L') && look.cool(0) ? look.lock() : null),
     });
   }
@@ -820,12 +924,27 @@ function build(ticks: Ticks): Card[] {
     });
     const c = 'Judgement Halberd-Cross, Judicator of the Gate';
     const m = (k: string): number => eliteNumber(c, k);
+    // "Level 6 veteran trim adds 45-Degree Star-Turn (LR53, LR54): after S4, if rider stays inside 2.60 L and
+    // safe route holds, Judicator twists the buried halberd 45 degrees clockwise to project a fresh 0.95 s tell
+    // (4 Wind-up keys) on the four diagonal arms (NE/SE/SW/NW, 2.40 L by 0.60 L each, Hit once, 4 Strike keys)
+    // before his 0.85 s unguarded Recovery" (l.525). The four arms are the four cardinal ways turned by the
+    // trim's angle: a turn of the four by it either way lays the same four diagonals.
+    // PICK (l.525 names no strike time for the star): the card's own. To undo: `m('strike_s')` in the trim's act.
+    const t = trimOf(c);
+    const star: Act[] = t ? [{
+      tell: ticks(t.n('trimTell_s')), strike: ticks(m('strike_s')), rush: 0, rest: 0, recovery: ticks(t.n('trimRecovery_s')),
+      gate: (look) => (look.d <= t.n('trimWithin_L') ? look.lock() : null),
+      marks: CARDINALS.map((a) => {
+        const u = turn(a.x, a.y, radians(t.n('trimTurn_deg')));
+        return mark({ form: 'strip', cls: trimCls(c, t), group: 1, tell: ticks(t.n('trimTell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, u.x, u.y, t.n('trimReach_L'), t.n('trimLaneWidth_L')) });
+      }),
+    }] : [];
     add({
-      heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: ['the Level 6 diagonal star (l.525)'],
+      heading: c, line: 516, form: 'strip', forms: 'strip x4, a cardinal cross', open: true, waits: [TRIM_WAY_OUT], ...(t ? { trim: t.name } : {}),
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: CARDINALS.map((a) => mark({ form: 'strip', cls: cls(c), group: 1, tell: ticks(m('tell_s')), live: ticks(m('strike_s')), make: (l) => strip(l.ox, l.oy, a.x, a.y, m('reach_L'), m('laneWidth_L')) })),
-      }],
+      }, ...star],
       when: (look) => (look.d <= m('range_L') && look.cool(0) ? look.lock() : null),
     });
   }
@@ -868,19 +987,20 @@ export function births(s: Summon, look: Look, l: Lock): Vec[] {
   return out;
 }
 
-const built = new Map<number, Card[]>();
+const built = new Map<string, Card[]>();
 
-/** The 32 cards, in the plan's order, with their times in ticks of a step rate. */
-export function eliteCards(ticks: Ticks, stepHz: number): Card[] {
-  let cards = built.get(stepHz);
+/** The 32 cards, in the plan's order, with their times in ticks of a step rate; `veteran`: with the trims (l.24). */
+export function eliteCards(ticks: Ticks, stepHz: number, veteran = false): Card[] {
+  const key = `${stepHz}:${veteran ? 'veteran' : 'plain'}`;
+  let cards = built.get(key);
   if (!cards) {
-    cards = build(ticks);
-    built.set(stepHz, cards);
+    cards = build(ticks, veteran);
+    built.set(key, cards);
   }
   return cards;
 }
 
-/** The cards of one elite by his name, in the plan's order. */
-export function cardsOfElite(ticks: Ticks, stepHz: number, elite: string): Card[] {
-  return eliteCards(ticks, stepHz).filter((c) => c.elite === elite);
+/** The cards of one elite by his name, in the plan's order; a veteran's hold the same headings at the same places. */
+export function cardsOfElite(ticks: Ticks, stepHz: number, elite: string, veteran = false): Card[] {
+  return eliteCards(ticks, stepHz, veteran).filter((c) => c.elite === elite);
 }
