@@ -15,7 +15,7 @@
         "hz": 60,
         "sameData": false,
         "fileData": "c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca",
-        "treeData": "eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327",
+        "treeData": "23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759",
         "field": "the replay's",
         "viewW": 24,
         "viewH": 13.5
@@ -67,8 +67,8 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 wide screen - 1920x1080.png",
-      "bytes": 4910150,
-      "sha256": "870734661a86c8e5d61b2934ed356f976f3dd1c0b15bd9892bdc73130528bcb6",
+      "bytes": 4910016,
+      "sha256": "fb8388a5478d834cde8e4ae13dcb73a458d391b9d3265716dc392b08e85b8616",
       "outside": 0,
       "errors": []
     },
@@ -82,7 +82,7 @@
         "hz": 60,
         "sameData": false,
         "fileData": "c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca",
-        "treeData": "eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327",
+        "treeData": "23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759",
         "field": "the window's own (viewOf)",
         "viewW": 20.784609690826528,
         "viewH": 15.588457268119896
@@ -134,8 +134,8 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 iPad - 2048x1536.png",
-      "bytes": 7388198,
-      "sha256": "53a16b1a03f6c45274e32fa98c6f1576c2758825b8974954a097aa40291758ad",
+      "bytes": 7388076,
+      "sha256": "e498aa0a6938afd444f3ded847be9d4ff42a95faabe235a83f8fc5253102ecaf",
       "outside": 0,
       "errors": []
     },
@@ -149,7 +149,7 @@
         "hz": 60,
         "sameData": false,
         "fileData": "c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca",
-        "treeData": "eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327",
+        "treeData": "23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759",
         "field": "the window's own (viewOf)",
         "viewW": 12.22500324030027,
         "viewH": 26.503060459887607
@@ -216,7 +216,7 @@
         "hz": 60,
         "sameData": false,
         "fileData": "c6ca5081b43739614d89011daf667217bf81792c9690eccb1d619acd19847fca",
-        "treeData": "eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327",
+        "treeData": "23fe4078319ca5f808d78398e78d513b157c22af9e9904b367e1c79d63b4c759",
         "field": "the window's own (viewOf)",
         "viewW": 26.50306045988761,
         "viewH": 12.225003240300271
@@ -276,8 +276,8 @@
   },
   "clip": {
     "file": "assets-src/rider/proof/Dusk Knight - Rider gallop turn and hit, own ride of la1-1-none-seed-0 steps 331 to 630 - 1920x1080.mp4",
-    "bytes": 9811240,
-    "sha256": "006fc87c33aa3d70bf6f63e9a6398bf77f687be59aed4e157e31c69119e1af3e",
+    "bytes": 9803743,
+    "sha256": "3fd22752119fa4f98999822d595fd0aae6151dfbd8d98c25d7eb8713f702ef35",
     "pictures": 300,
     "fps": 60,
     "from": 331,
