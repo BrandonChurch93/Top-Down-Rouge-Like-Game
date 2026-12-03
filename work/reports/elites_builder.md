@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES rev 6 (Dec 3, 2026, 3:36 AM MT), branch agent/elites
+## ELITES rev 6 (Dec 3, 2026, 3:32 AM MT), branch agent/elites
 
 On top of rev 5 (below). Holds main fa0ae7a1 (T22 LANDED, with addendum 009) and agent/enemies 5e8c2e2. No
 conflict in any of the three merges (enemies 5e8c2e2, main 83c5599, main fa0ae7a1).
