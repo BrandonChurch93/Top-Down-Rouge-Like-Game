@@ -15,6 +15,10 @@
 //     stands in the ring's middle, and two who ride into its way while it runs and stand there.
 //     What its body does at him is read off the ticks: whether its way turned, whether a stride of its run
 //     fell short of Run with no wall and no prop at its end, whether it came out past him.
+//  4. THE BUILD'S CHILL in the real loop (the lead's order of Dec 3, 2026, 8:36 AM MT: "whether the build's
+//     Chill reaches a running Bombardier in a real fight is UNKNOWN: measure it when a weapon with Chill
+//     can be put in a role ride, one line"): the Frost Horn laid into the build at its first rank and at
+//     the rank cap, a rider who rides to its side and turns the horn at it.
 //  3. WHAT DOES KEEP IT INSIDE in the role alone: the share of its speed (Enemy.slowMult, the weapons'
 //     slow) at which it is first caught, from a barrel set at the ring's middle and from one set where the
 //     data's band puts it against a rider in the middle.
@@ -27,6 +31,7 @@ import { describe, expect, it } from 'vitest';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId, State } from '../../../src/sim/index';
 import { levels } from '../../../src/data/index';
+import { settingNumber } from '../../../src/data/settings';
 import type { Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
@@ -198,7 +203,10 @@ for (const land of levels) {
 /** Without the switch: the first such fight of each land. */
 const PLAYED = ALL ? FIGHTS : FIGHTS.filter((x, i) => FIGHTS.findIndex((y) => y.id.split('.')[0] === x.id.split('.')[0]) === i);
 
-type Real = 'stands in the ring\'s middle' | 'rides into its way and stands against its front' | 'rides into its way and stands there, half his body off its line';
+type Real = 'stands in the ring\'s middle' | 'rides into its way and stands against its front' | 'rides into its way and stands there, half his body off its line'
+  | 'rides to its side and turns the Frost Horn at it';
+/** The weapon of measure 4: its data id (a name of the data, no number of the game). */
+const HORN = 'frost_horn';
 const REAL: Real[] = ['stands in the ring\'s middle', 'rides into its way and stands against its front', 'rides into its way and stands there, half his body off its line'];
 
 /**
@@ -231,6 +239,14 @@ class RunRider implements BedRider {
       return [{ type: 'steer', x: Math.round((dx / d) * STEER_GRID) + 0, y: Math.round((dy / d) * STEER_GRID) + 0 }];
     };
     const own = bombardierOwn(fight);
+    if (this.way === 'rides to its side and turns the Frost Horn at it') {
+      // The horn's cone lies on his facing, left or right: he rides to its side at its own height, on the
+      // side he is on, and from there straight at it, so that he faces it.
+      const side = me.x <= body.pos.x ? -1 : 1;
+      const beside = { x: body.pos.x + side * (body.radius + RIDER_R), y: body.pos.y };
+      if (far(me, beside) > RIDE_LS / data.stepHz) return to(beside);
+      return [{ type: 'steer', x: -side * STEER_GRID, y: 0 }];
+    }
     if (this.way === 'stands in the ring\'s middle' || own.phase !== 'tell' || own.attack !== 'barrel') return to(fight.ring);
     let way = own.way;
     if (way === null) {
@@ -264,14 +280,24 @@ interface Tally {
   off: number[];
   /** The rider's hits of the whole fight by its body or its marks, by the attack's name. */
   hits: Record<string, number>;
+  /** The runs counted, and of them those in which a slow lay on it on some tick; the least share of its speed in each of those. */
+  runs: number;
+  slowed: number;
+  share: number[];
 }
 
-const tally = (): Tally => ({ fights: 0, unended: 0, set: 0, burst: 0, caught: 0, clear: [], met: 0, metTicks: 0, turned: 0, short: 0, passed: 0, moved: [], off: [], hits: {} });
+const tally = (): Tally => ({ fights: 0, unended: 0, set: 0, burst: 0, caught: 0, clear: [], met: 0, metTicks: 0, turned: 0, short: 0, passed: 0, moved: [], off: [], hits: {}, runs: 0, slowed: 0, share: [] });
 
-function rideReal(level: { id: LevelId; fight: number }, seed: number, way: Real, t: Tally): void {
+function rideReal(level: { id: LevelId; fight: number }, seed: number, way: Real, t: Tally, hornRank = 0): void {
   const row = data.level(level.id);
-  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, seed, 'computer', buildModules());
+  const modules = buildModules();
+  const sim = createSim({ ...firstRideStart(data), level: level.id, firstRun: false }, seed, 'computer', modules);
   const state = sim.state;
+  if (hornRank > 0) {
+    // Measure 4: the weapon laid into the build as a card lays it, and the build made again by the weapons.
+    state.build.weapons.push({ item: HORN, rank: hornRank, form: 'base', since: state.clock.tick, own: {} });
+    modules.weapons.rebuild(state, sim.ctx);
+  }
   state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < level.fight);
   state.clock.wave = sim.ctx.ticks(row.fights[level.fight]!.atS) - 1;
   const rider = new RunRider(seed, way);
@@ -279,7 +305,7 @@ function rideReal(level: { id: LevelId; fight: number }, seed: number, way: Real
   const runLs = data.number('speed_run') * RIDE_LS;
   const w = watcher();
   /** The run under way: its way as first chosen, and what was seen of it. */
-  let run: { way: number; met: number; turned: boolean; short: boolean; moved: number; off: number; id: number } | null = null;
+  let run: { way: number; met: number; turned: boolean; short: boolean; moved: number; off: number; id: number; share: number } | null = null;
   t.fights += 1;
   let began = false;
   for (let i = 0; i < cap && state.run.end === null && w.count.clear.length < BARRELS; i += 1) {
@@ -306,7 +332,8 @@ function rideReal(level: { id: LevelId; fight: number }, seed: number, way: Real
     for (const e of events) if (e.type === 'riderHit' && e.from === body.id) t.hits[e.attack] = (t.hits[e.attack] ?? 0) + 1;
     const running = own.phase === 'tell' && own.attack === 'barrel' && own.way !== null && barrel !== undefined && !barrel.lit;
     if (running && was !== null) {
-      if (run === null || run.id !== barrel.id) run = { way: own.way!, met: 0, turned: false, short: false, moved: 0, off: 0, id: barrel.id };
+      if (run === null || run.id !== barrel.id) run = { way: own.way!, met: 0, turned: false, short: false, moved: 0, off: 0, id: barrel.id, share: 1 };
+      run.share = Math.min(run.share, body.slowMult);
       const touch = far(state.rider.pos, body.pos) <= body.radius + RIDER_R + HAIR || far(me, was) <= body.radius + RIDER_R + HAIR;
       if (touch) {
         run.met += 1;
@@ -322,6 +349,11 @@ function rideReal(level: { id: LevelId; fight: number }, seed: number, way: Real
       if (stride < (runLs * body.slowMult) / data.stepHz - HAIR && !atWall) run.short = true;
     }
     if (run !== null && barrel !== undefined && barrel.lit && barrel.id === run.id) {
+      t.runs += 1;
+      if (run.share < 1) {
+        t.slowed += 1;
+        t.share.push(run.share);
+      }
       if (run.met > 0) {
         t.met += 1;
         t.metTicks += run.met;
@@ -362,6 +394,22 @@ describe('the run of the Great Barrel, measured in the real loop (BUILD-28, 3b: 
       expect(t.short, way).toBe(0);
       // "The words `if possible` make its own blast the rider's prize and not the barrel's habit" (3a).
       if (way === 'stands in the ring\'s middle') expect(t.caught, way).toBe(0);
+    }
+  }, 900_000);
+
+  it(`the build's Chill on a running Bombardier: the Frost Horn at its first rank and at the rank cap and the same rider without it, ${SEEDS} seeds a fight`, () => {
+    const way: Real = 'rides to its side and turns the Frost Horn at it';
+    // Rank 0: the same rider with no horn in his build, the measure's own check of what his place alone does.
+    for (const rank of [0, 1, settingNumber('rank_cap')]) {
+      const t = tally();
+      for (const level of PLAYED) for (let seed = 1; seed <= SEEDS; seed += 1) rideReal(level, seed, way, t, rank);
+      const pc = (x: number): string => `${(x * 100).toFixed(1)} percent`;
+      console.log(`BARREL RUN, the build's Chill in the real loop (${PLAYED.map((l) => l.id).join(', ')}; ${SEEDS} seeds a fight), the rider who ${way}, ${rank === 0 ? 'no horn in his build' : `the horn at rank ${rank}`}: ${t.fights} fights, ${t.set} Great Barrels set, ${t.burst} burst`
+        + `; a slow lay on it in ${t.slowed} of ${t.runs} runs, and in those it was left at the least ${t.share.length === 0 ? 'none' : pc(Math.min(...t.share))} and in the middle run ${t.share.length === 0 ? 'none' : pc([...t.share].sort((a, b) => a - b)[Math.floor(t.share.length / 2)]!)} of its speed`
+        + `; it was caught by its own blast in ${t.caught} of ${t.burst}; nearest, its hurt circle stood ${least(t.clear)} L clear of the ring at the burst`);
+      expect(t.unended, `rank ${rank}`).toBe(0);
+      // Its way holds under a slow as without one.
+      expect(t.turned, `rank ${rank}`).toBe(0);
     }
   }, 900_000);
 });

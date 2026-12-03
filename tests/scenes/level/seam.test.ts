@@ -4,14 +4,17 @@
 // what is drawn. The painters and the texture here are the test's own: no sheet is loaded, nothing is shipped.
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container, Texture } from 'pixi.js';
-import type { WorldPainter } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import type { WorldKind, WorldPainter } from '../../../src/contracts/world';
+import { dataTableIds, fusions, settingNumber, settingNumbers, weapons } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, blankItem, bodyIds } from '../../../src/scenes/level/kinds';
+import { DAMAGE_CLASSES, ELITE_FORMS, ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, RING_GOING, RING_LOOKS, SOLID_CLASSES, SPARK_GUARD, blankItem, bodyIds, landBodies } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { FIRST_LAND, LAND_FLOORS, landCodeOf } from '../../../src/scenes/level/lands';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { STAND_INS } from '../../../src/scenes/level/standins';
-import { DRAW_TABLE, casesOf, layItem, painterOf, rowOf, standInIdsLeft, wholeKindPainted } from '../../../src/scenes/level/table';
+import { DRAW_TABLE, KEPT_OVER, casesOf, layItem, painterOf, rowOf, standInCases, standInIdsLeft, standInsWhy, wholeKindPainted } from '../../../src/scenes/level/table';
+import { parseLevelId } from '../../../src/sim/contract/index';
+import { mutationId } from '../../../src/sim/weapons/mutation';
 import { WASH_TURN } from '../../../src/scenes/level/wash';
 import { ANY, FLAG as WORLD_FLAG, frame, lookFor, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder, windowPx } from './run';
@@ -163,21 +166,31 @@ describe('the picture seam of a level\'s scene', () => {
     const left = (): string[] => [...standInIdsLeft()].sort();
     const without = (...ids: string[]): string[] => all.filter((id) => !ids.includes(id));
     // Every row's ids are stand-ins of the list, and every case of a kind is one the row can draw.
-    for (const kind of ITEM_KINDS) expect(casesOf(kind).length).toBeGreaterThan(0);
-    expect(casesOf('enemy').length).toBe(bodyIds().length * ENEMY_FORMS.length);
+    for (const kind of ITEM_KINDS) expect(casesOf(kind).length, kind).toBeGreaterThan(0);
+    // A body is asked for in the forms it can show, every one a form the row draws; every body is asked for.
+    const bodies = landBodies();
+    expect(bodies.map((b) => b.id).sort()).toEqual(bodyIds().sort());
+    for (const b of bodies) {
+      expect(b.forms.length, b.id).toBeGreaterThan(0);
+      for (const form of b.forms) expect(ENEMY_FORMS as readonly string[], `${b.id} ${form}`).toContain(form);
+    }
+    expect(casesOf('enemy').length).toBe(bodies.reduce((n, b) => n + b.forms.length, 0));
     // One body painted: the enemy row still lays stand-ins for the others, so nothing is dropped.
     paint('enemy', BOAR, ANY, none);
     expect(wholeKindPainted('enemy')).toBe(false);
     expect(left()).toEqual(all);
-    // Every body in every form: the body and the form's mark are gone; what the scene keeps over a body stays.
+    // Every body in every form: the body and the form's mark are gone; what the scene keeps over a body stays,
+    // and the going of an elite stays for its cue (a look of the row `ring`).
     paint('enemy', ANY, ANY, none);
     expect(wholeKindPainted('enemy')).toBe(true);
     expect(left()).toEqual(without('level.enemy', 'level.enemy.form'));
     for (const id of DRAW_TABLE.enemy.over!.standIns) expect(left()).toContain(id);
+    expect(standInsWhy().get(DRAW_TABLE.enemy.over!.standIns[0]!)).toEqual([KEPT_OVER]);
     // A kind with looks: all but one painted keeps its id; the last one drops it.
     const looks = [...PICKUP_LOOKS];
     for (const look of looks.slice(1)) paint('pickup', look, '', none);
     expect(left()).toContain('level.pickup');
+    expect(standInsWhy().get('level.pickup')).toEqual([`pickup ${looks[0]!}/`]);
     paint('pickup', looks[0]!, '', none);
     expect(left()).not.toContain('level.pickup');
     // The ground, by every look and form (the floors' way) and the rider by his own.
@@ -185,17 +198,98 @@ describe('the picture seam of a level\'s scene', () => {
     paint('rider', '', '', none);
     expect(left()).not.toContain('level.ground');
     expect(left()).not.toContain('level.rider');
-    // A kind whose looks are no list of the data is dropped only by a painter of every look and form.
-    paint('trace', '', '', none);
-    expect(left()).toContain('level.weapon.trace');
-    paint('trace', ANY, ANY, none);
     // The trace's stand-in is the weapon's shape's too (R24): it is dropped when both rows are painted whole.
+    paint('trace', ANY, ANY, none);
     expect(left()).toContain('level.weapon.trace');
     paint('shape', ANY, ANY, none);
     expect(left()).not.toContain('level.weapon.trace');
     // Taken back: the whole list again.
     for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
     expect(left()).toEqual(all);
+  });
+
+  it('lets every stand-in leave by painters named look by look, with none of every look: each id goes with its last case and comes back with it', () => {
+    const none: WorldPainter = () => {};
+    const kept = new Set(ITEM_KINDS.flatMap((kind) => DRAW_TABLE[kind].over?.standIns ?? []));
+    for (const land of [undefined, FIRST_LAND]) {
+      const cases = standInCases(land);
+      expect([...cases.keys()].sort()).toEqual(STAND_INS.map((s) => s.id).sort());
+      // No case is one only a painter of every look could answer: each is a kind, a look and a form of the table.
+      for (const [id, list] of cases) for (const [kind, look, form] of list) {
+        expect(casesOf(kind, land).some(([l, f]) => l === look && f === form), `${id}: ${kind} ${look}/${form}`).toBe(true);
+        expect(DRAW_TABLE[kind].standIns, `${id}: ${kind}`).toContain(id);
+      }
+      // With nothing named, every stand-in the land can show is left; another land's floor is not.
+      const shown = [...cases].filter(([, list]) => list.length > 0).map(([id]) => id).sort();
+      expect([...standInIdsLeft(land)].sort()).toEqual(shown);
+      if (land === undefined) expect(shown).toEqual(STAND_INS.map((s) => s.id).sort());
+      else for (const floor of LAND_FLOORS) expect(shown, floor.standIn).not.toContain(floor.standIn);
+      // Each case named by its own look and form, never ANY: the list empties but for what the scene keeps over a painted thing.
+      for (const list of cases.values()) for (const [kind, look, form] of list) paint(kind as WorldKind, look, form, none);
+      expect([...standInIdsLeft(land)].sort()).toEqual(shown.filter((id) => kept.has(id)));
+      for (const [id, why] of standInsWhy(land)) expect(why, id).toEqual([KEPT_OVER]);
+      // One case taken back: exactly the stand-ins it is laid with come back, each for that case alone.
+      for (const [id, list] of cases) {
+        if (list.length === 0) continue;
+        const [kind, look, form] = list[list.length - 1]!;
+        unregister(kind as WorldKind, look, form);
+        const back = [...cases].filter(([, l]) => l.some(([k, lo, f]) => k === kind && lo === look && f === form)).map(([i]) => i);
+        expect(back, id).toContain(id);
+        expect([...standInIdsLeft(land)].sort(), `${id} without ${kind} ${look}/${form}`).toEqual(shown.filter((i) => kept.has(i) || back.includes(i)));
+        expect(standInsWhy(land).get(id)).toContain(`${kind} ${look}/${form}`);
+        paint(kind as WorldKind, look, form, none);
+      }
+      for (const [kind, look, form] of lines.splice(0)) unregister(kind, look, form);
+    }
+  });
+
+  it('asks every kind for looks the model writes and a painter can name: the weapons of the data, the slots, the sparks, the rings, the bodies', () => {
+    const looksOf = (kind: ItemKind): string[] => [...new Set(casesOf(kind).map(([look]) => look))].sort();
+    const formsOf = (kind: ItemKind): string[] => [...new Set(casesOf(kind).map(([, form]) => form))].sort();
+    const lines = dataTableIds('mutations').map((line) => mutationId(line));
+    expect(looksOf('shape')).toEqual([...Object.keys(weapons), ...Object.keys(fusions), ...lines].sort());
+    expect(formsOf('shape')).toEqual(['base', 'evolved', 'fusion']);
+    for (const [look, form] of casesOf('shape')) expect(form === 'fusion', `${look} ${form}`).toBe(Object.hasOwn(fusions, look));
+    for (const line of lines) expect(casesOf('shape').filter(([look]) => look === line).map(([, form]) => form)).toEqual(['base']);
+    expect(looksOf('trace')).toEqual(Array.from({ length: settingNumbers('slot_counts')[0]! }, (_, slot) => String(slot)));
+    expect(looksOf('spark')).toEqual(['', SPARK_GUARD].sort());
+    expect(looksOf('ring')).toEqual([...RING_LOOKS, RING_GOING].sort());
+    expect(casesOf('ring').filter(([look]) => look === RING_GOING).map(([, form]) => form)).toEqual([...ELITE_FORMS]);
+    expect(casesOf('number')).toEqual([['', '']]);
+    expect(looksOf('burst')).toEqual(bodyIds().sort());
+    // A shot's look is a hazard's of its shape, so a painter of the hazards' rows can name it.
+    const hazards = looksOf('hazard');
+    for (const look of looksOf('shot')) expect(hazards, look).toContain(look);
+    expect(looksOf('shot').length).toBe(DAMAGE_CLASSES.length);
+  });
+
+  it('narrows the list to the land in hand: the bodies, the floor and the solids of the land, and no other land\'s', () => {
+    const lands = [FIRST_LAND, ...LAND_FLOORS.map((f) => f.land)];
+    expect(new Set(landBodies().map((b) => b.land))).toEqual(new Set(lands));
+    for (const land of lands) {
+      const own = landBodies(land);
+      expect(own.length, land).toBeGreaterThan(0);
+      for (const kind of ['enemy', 'burst', 'health'] as const) {
+        for (const [look] of casesOf(kind, land)) expect(own.some((b) => b.id === look), `${land} ${kind} ${look}`).toBe(true);
+      }
+      expect(casesOf('enemy', land)).toEqual(casesOf('burst', land));
+      expect(casesOf('ground', land)).toEqual([[land, '']]);
+      // A land in hand shows the classes the rules list; the table's own class of a pillar is asked for with no land alone.
+      expect(casesOf('solid', land).map(([cls]) => cls)).toEqual(SOLID_CLASSES.filter((cls) => cls !== 'pillar'));
+    }
+    expect(casesOf('solid').map(([cls]) => cls)).toEqual([...SOLID_CLASSES]);
+    // The scene's own list follows the level it lists: none before the first, the land's after it.
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const scene = new viewModule.LevelView();
+    expect(scene.standIns()).toBe(STAND_INS);
+    const px = windowPx(PHASE_1_WINDOWS[0]);
+    scene.resize(px.width, px.height);
+    scene.tick(dev.state, dev.events);
+    scene.draw(dev.state, 0);
+    const land = landCodeOf(parseLevelId(dev.state.meta.start.level).land);
+    expect(scene.standIns().map((s) => s.id).sort()).toEqual([...standInIdsLeft(land)].sort());
+    expect(scene.standIns().length).toBeLessThan(STAND_INS.length);
+    scene.destroy();
   });
 
   it('draws a picture part as a pooled sprite in the order the parts were laid, and nothing of it once the painter is gone', () => {
@@ -215,7 +309,8 @@ describe('the picture seam of a level\'s scene', () => {
     // Nothing registered: no sprite is ever made.
     expect(world(scene).children.every((c) => c instanceof pixi.Graphics || c.label === WASH_TURN)).toBe(true);
     expect(scene.counts().pictures).toBe(0);
-    expect(scene.standIns()).toBe(STAND_INS);
+    // Nothing registered: every stand-in the land in hand can show, and no other land's floor.
+    expect(scene.standIns().map((x) => x.id)).toEqual(STAND_INS.map((x) => x.id).filter((id) => !LAND_FLOORS.some((f) => f.standIn === id)));
 
     const nows: number[] = [];
     paint('enemy', BOAR, ANY, (it, s) => { nows.push(s.now ?? -1); testBody(it, s); });

@@ -9,10 +9,12 @@ import { CLOCKWISE, leftOf, rightOf, shapeBox, ticksOf } from '../../../src/sim/
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES, isGroundShape } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { DRAW_TABLE, layItem, rowOf } from '../../../src/scenes/level/table';
+import { censer } from '../../../src/sim/weapons/censer';
+import { mutationId } from '../../../src/sim/weapons/mutation';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 
@@ -37,6 +39,57 @@ const shapesOf = (model: SceneModel, state: State, alpha: number): DrawItem[] =>
 const facingAngle = (state: State): number => (state.rider.facing === 1 ? 0 : Math.PI);
 
 describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
+  it('lists a shape that lies on the ground under the bodies, a body on a trail over it; every other shape over them (R60)', () => {
+    // The two looks are the rules' own ids: the fire line of the mutations and the Censer.
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), censer.id].sort());
+    const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
+    const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
+    for (const name of PHASE_1_WINDOWS) {
+      const dev = demoScene(aspectOf(name));
+      const state = dev.state;
+      const model = new SceneModel();
+      const rider = state.rider;
+      const r = settingNumber('rider_body_radius_L');
+      state.shapes = [];
+      // A body stands on the trail: the trail's capsule runs through its place.
+      const body = state.enemies.find((e) => !e.gone)!;
+      const trail = laid(state, 1, { kind: 'capsule', x0: body.pos.x - r * 2, y0: body.pos.y, x1: body.pos.x + r * 2, y1: body.pos.y, r }, { weapon: mutationId('fire'), slot: -1 });
+      const smoke = laid(state, 2, { kind: 'circle', x: rider.pos.x, y: rider.pos.y, r: r * 3 }, { weapon: censer.id });
+      const cut = laid(state, 3, { kind: 'sector', x: rider.pos.x, y: rider.pos.y, rInner: 0, rOuter: r * 2, dir: 0, halfAngle: 1 });
+      expect([isGroundShape(trail.weapon), isGroundShape(smoke.weapon), isGroundShape(cut.weapon)]).toEqual([true, true, false]);
+      model.tick(state, dev.events);
+      const check = (): void => {
+        for (const alpha of ALPHAS) {
+          const list = copy(model.list(state, alpha));
+          const at = (id: number): number => list.findIndex((it) => it.kind === 'shape' && it.id === id);
+          const onBody = list.findIndex((it) => it.kind === 'enemy' && it.id === body.id && it.deadAt === undefined);
+          expect(onBody).toBeGreaterThanOrEqual(0);
+          // The body on the trail is listed after the trail: it is laid over it.
+          expect(at(trail.id)).toBeGreaterThanOrEqual(0);
+          expect(at(trail.id)).toBeLessThan(onBody);
+          // The two of the ground keep the rules' order between them.
+          expect(at(trail.id)).toBeLessThan(at(smoke.id));
+          const kinds = new Set(list.map((it) => it.kind));
+          for (const kind of ['hazard', 'enemy', 'rider']) expect(kinds.has(kind as DrawItem['kind']), kind).toBe(true);
+          for (const [i, it] of list.entries()) {
+            if (UNDER.includes(it.kind)) expect(i, it.kind).toBeLessThan(at(trail.id));
+            if (OVER.includes(it.kind)) {
+              expect(i, it.kind).toBeGreaterThan(at(smoke.id));
+              // Every other shape stays over the bodies, the knight and the shots.
+              expect(i, it.kind).toBeLessThan(at(cut.id));
+            }
+          }
+        }
+      };
+      check();
+      // Gone from the rules' list and kept on for the scene's short time: each still in its own layer.
+      state.shapes = [];
+      state.clock.tick++;
+      model.tick(state, []);
+      check();
+    }
+  });
+
   it('gives a circle the knight\'s shown place of the same picture as its second place (R48), between two ticks and on a kept one; every other shape keeps its own', () => {
     for (const name of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(name));

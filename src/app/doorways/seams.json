@@ -1,6 +1,6 @@
 {
  "_note": "The 17 lines of game-plan/STORES.md section 4, each with the path of its proof (M12 of kit/07-QUALITY-BAR.md). The plan's line is named by its number in the file and its opening words, read from the plan and never retyped whole. `proof` null: no proof was found by this package on main at the rev below; the owner brings it. The gate's own ledger is tools/store-seams.tsv (the tools agent's); owners are as that ledger names them. A seam proved by a test carries `M12.<n>:` in the test's title.",
- "read_at": "main 5ab2c5e (STORES.md), agent/gate 09c263a (the ledger)",
+ "read_at": "main 5ab2c5e (STORES.md), agent/gate 09c263a (the ledger); rows 7 and 8 made current on main d2f4fe5b",
  "seams": [
   {
    "n": 1,
@@ -68,9 +68,11 @@
    "plan_line": 174,
    "opens": "WebGL 2 is the base",
    "owner": "the scaffold agent in src/core/, with K1",
-   "state": "MEASURED green on the showcase build in headless Chromium (software WebGL 2), driven and played: the loss is forced in the middle of a run, the run goes on at its twin's state, the picture after the return is the twin's byte for byte. Limits: the pictures are the stand-ins (no sheet file ships yet); the page's answer to the loss is pixi.js's own, src/app/game.ts holds no listener of its own; UNKNOWN on a phone",
+   "state": "MEASURED green on main d2f4fe5b's showcase build, Dec 3, 2026, 9:15 AM MT, headless Chromium (software WebGL 2), driven and played: the loss is forced in the middle of a run, the run goes on at its twin's state while the context is gone and after, and the picture after the return is the twin's byte for byte, drawn from the painted sheets (17 PASS lines). Played by the clock: after the return the steps advance and the run's own record, played again headless (tools/lib/replay-run.mjs), meets every checkpoint and ends at the page's state, whatever screen the run stands on. The stage knows its context (src/core/context.ts, the scaffold agent's: Stage.context.lost(), losses(), onChange) and at the return forgets the renderer's bound pictures (renderer.resetState(), src/core/renderer.ts): without it pixi.js 8 left the texture units from the sixteenth on unbound and a batch of more pictures stayed black (MEASURED red on main 7fcf9876, green from d2f4fe5b). Limits: UNKNOWN on a phone",
    "proof": [
-    "node tests/doorways/lost-context-check.mjs (a command on the built page; last line `lost-context: PASS`)"
+    "node tests/doorways/lost-context-check.mjs (a command on the built page, the game's own run through a loss; last line `lost-context: PASS`)",
+    "node tests/core/context-page-check.mjs (the scaffold agent's command on the built page, the stage's watch on the Phase 0 test scene; last line `context page-check: ALL PASS`)",
+    "tests/core/context.test.ts (the watch on a stand-in canvas)"
    ]
   },
   {
