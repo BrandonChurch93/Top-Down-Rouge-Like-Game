@@ -3,9 +3,64 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29: the answers owed by the lead's mail of 1:52 PM MT, in full (written Dec 3, 2:30 PM MT by my clock; the code of rev 9 is dc5147cc, this section a commit of the report alone after it)
+
+(1) THE DARK ROUNDED SQUARE UNDER THE CAPTAIN'S FEET. STATED by reading, not run: it is not the scene's.
+No row of the draw table lays a dark rounded square. It is the app's HUD cue of an elite that went off at
+the boss's warning (`withdrawCues`, src/ui/edge-marker.ts l.328, called from src/app/game.ts l.270;
+src/app/elite-cue.ts), pinned on the border he left by. Whether it is meant to lie there is the app's
+builder's to say.
+
+(3) R12, WHERE THE BAR IS LIFTED TO TODAY. Over a painted body the bar's middle lies
+`drawnHeightL(r) + r*RATIO.hpTall + (r*RATIO.hpTall*RATIO.hpBackTall)/2` over the body's place
+(src/scenes/level/bodies.ts l.56 to l.63): the lower side of its dark back one fill-height above the drawn
+length of the body's class in game-plan/BALANCE-feel.md l.233 to l.242 (an Elite 1.35 L, l.239). The class
+is picked by the least body radius of the table that is not under the body's own, the tallest row of it
+(PICK, bodies.ts l.32). That a bar lies over a body at all is a PICK (bodies.ts l.52: the plan's lines on a
+health bar are the HUD's). Over a stand-in: `healthBarLift` (standin-style.ts l.242). A number starts at the
+mark's top. SEEN in the giants' painter's two stills of 1:59 PM MT: the Boar Raider giant's raised cleaver
+and the Ogre's raised club stand above the class's drawn length, and the bar lies on them. The lift does
+not know a pose's raised arm: a NEED (the painter's drawn top for the pose). My pick: leave the lift until
+a painter can say its drawn top.
+
+(4) THE CENSER. One still: out/work/scene/attach/rev8-censer-before-rev6-and-at-rev8-wide-100-and-300pct.png,
+sha256 e180db26668262869fb4cee2bdd16f9923594153e746abb9a63cb85cf47e9ce8, 1312 by 1066. Top row: rev 8 with
+rev 6's one line undone (the `add` picture laid on the world's own layer); bottom row: rev 8. Left the wide
+window at 100 percent, right at 300. One state in both rows: LA1.1, MY OWN RIDE (seed 20261202, "all"),
+tick 3062, state hash 1e3c387ba2957e3b. Rev 5's own shots are of another state (the main moved under the
+ride), so the "before" is rev 8 with the one line undone, not rev 5's tree. LOOKED AT: before, the gold
+glow and the thin ring line are clearly brighter; at rev 8 both are fainter; the ring line is a thin closed
+gold circle in both; the knight and the bodies are the same in both.
+DOES LR290 (2) REACH THE KNIGHT'S OWN GROUND? By the plan's lines: LR290 (2) (game-plan/LEAD-RULINGS.md
+l.377) speaks of "a harmless cue", LR162's marks, and no line calls a weapon's effect a cue; a weapon's
+effect has its own rules (game-plan/BALANCE-weapons.md l.1208 to l.1212: brightness held down in a mark,
+`weapon_ground_alpha_max`, never the danger colour). But LR290 (1) is said without a limit: "Danger alone
+owns ... a closed loop ... and glow on the floor", and BALANCE-weapons.md l.803 calls the Censer "A circle
+of holy smoke". MY PICK: yes in (1)'s sense. The Censer is drawn as smoke, a thing, with no closed ring
+line and no picture that adds light. That is the effects' painter's sheet; the scene's cap stays and the
+undo is not needed.
+
+(5a) WHAT THE SCENE ASKS OF A CHILD AND OF A PART. Nothing more than of any body: an item of kind `enemy`,
+`look` its body's id (a boss's part carries its boss's id: src/sim/boss/role.ts, addPart, l.915), `form`
+the rules' word; the painter is the one `lookFor('enemy', id, form)` names, else the stand-in's regular body
+with no form mark. No health mark for either (FORMS_WITH_HEALTH, kinds.ts l.443: elite, namedElite, giant,
+boss). QUESTION: should a part that is a target show its health? My pick: leave. STATED: no rule of today
+gives a body the form `child` (spawnChild gives `regular` or `helper`, src/sim/enemies/index.ts l.1369);
+parts come from src/sim/boss/warlord.ts (l.978 the standard, l.1037 the clapper). MEASURED: the pairs the
+rides showed are in rev 9's section above; no `child` and no `part` among them.
+
+(5b) WHICH TEST ASKS FOR THE PLAN'S OTHER FORMS (LR65). A veteran elite: tests/scenes/level/seam-18.test.ts
+l.166 (R46, FLAG.veteran). A boss's pose: seam-18.test.ts l.284 (R7, R19, the fight's pose). A tougher
+form, a stronger boss form and a lord's phases: NO test of the scene asks for them, and WorldItem has no
+field for them (BossFight.phase and phases are in the rules' contract): a NEED. My pick: a field on the
+item when the contract's owner cuts it.
+
+(6) THE REVIVE'S DASHES. Settled with the effects' painter (its word of 1:58 PM MT): a second item, kind
+`ring`, look `reviveFloor`, under every body; in rev 9.
+
 ## SCENE 29 rev 9: the swing (R72), a revive's floor paint, the harmless rings broken, the table of forms held by a test (BUILD-33, 3), a flash that ends where the world stands and at a rise (written Dec 3, 2:26 PM MT by my clock)
 
-Branch `agent/scene-29`. One commit on rev 8 05e31912, with this report. Built on the main of rev 8
+Branch `agent/scene-29`. One commit on rev 8 05e31912 (dc5147cc), with this report. Built on the main of rev 8
 (470a8a74, T32; origin/main 3717e06c is not merged: t33d rides on it); `src/data/MANIFEST.json` not moved.
 Ordered by the lead's mail of 1:52 PM MT and the effects' painter's word of 1:58 PM MT.
 
