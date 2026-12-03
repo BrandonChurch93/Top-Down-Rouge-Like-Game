@@ -7,8 +7,8 @@ Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/
 The lead's ruling of 12:14 PM MT, step 1: on every string of the carried layouts, the lines the record's own
 tool gives beside the lines the page gives today; how many break otherwise, and on which screens.
 
-MEASURED on 8152164a5 (12:17 to 12:20 PM MT; the two commands are in the head of
-`tests/ui/breaks/record-lines.py`):
+MEASURED with the files 8152164a5 holds (both runs ended by 12:21 PM MT, this machine's clock; the two
+commands are in the head of `tests/ui/breaks/record-lines.py`):
 
 - 3,093 files; 77,480 elements with words; 56,347 words drawn by the page (G's own count), every one of them
   answered to by an element (0 not), 3,700 of them on two lines or more.
