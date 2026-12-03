@@ -3,6 +3,50 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## T32 LANDED merged into both branches (no rev, no mail), Dec 3, 2026, 1:05 PM MT
+
+The order: the lead's mail of 12:48 PM MT ("T32 LANDED: origin/main 470a8a74 ... Merge it into your branch
+(never rebase) and build on it"). No line of mine changed in either merge; both merges were clean.
+
+agent/lords e7bf5c7f = LORD 18 c6ee604c + origin/main 470a8a74. GREEN, MEASURED, niced:
+- `npx tsc --noEmit -p .`: no error.
+- `npx vitest run tests/sim/boss/lords tests/sim/contract tests/sim/integration tests/engine-math.test.ts
+  tests/no-clock.test.ts`: 71 files passed, 1,069 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts`:
+  62 files passed, 646 passed, 0 failed.
+- `npm run build`: exit 0.
+
+agent/landrule-ridges f3c71df7 = Sand Ridges 3 64aea08d + origin/main 470a8a74. RED AT tsc AND AT THE BUILD,
+on a file that is not mine, and green in every test I ran. MEASURED, niced:
+- `npx tsc --noEmit -p .`: 2 errors, both in tests/sim/boss/warlord-ride.ts (182,19) and (187,146), TS2345
+  `string | null` to `string`. The cause, read: CONTRACT 3B 3619d19e (in this branch, in t33, not on main)
+  makes the event enemyHit's `weapon` `DataId | null` (src/sim/contract/events.ts l.74); the second boss
+  agent's ride that landed with T32 (c96595ff) keeps the weapons of a hit in a `Set<DataId>`. So 3B on main
+  470a8a74 is red at tsc whoever carries it; agent/integration 442ea9d0 holds the same two lines (read, not
+  run).
+- The mend is the second boss agent's own: J2 RIDE NULL WEAPON 2a21a346 (12:54 PM MT, on agent/boss-2).
+  MEASURED on a scratch merge of f3c71df7 with 2a21a346, not committed, the worktree removed: clean, tsc no
+  error. 2a21a346 is no ancestor of 8d4ff261, 83b421e6, ccc28a11, 15d3bdbe or 01ee6803 of t33's list
+  (`git merge-base --is-ancestor`, each); of the other fifteen UNKNOWN.
+- `npx vitest run tests/sim/enemies tests/sim/boss/lords tests/sim/contract tests/sim/integration
+  tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 184 files passed,
+  2,971 passed, 29 skipped, 0 failed.
+- `npx vitest run tests/bots tests/capture tests/sim/loop tests/scenes/level tests/data/modules.test.ts`:
+  65 files passed, 673 passed, 0 failed.
+- `npm run build`: exit 1, "build: FAIL at tsc", the same two errors and no other.
+This tip is handed to nobody: Sand Ridges 3 is 64aea08d, as t33 lists it. The tip goes green when 2a21a346
+(or 3B's owner's word on that file) is on main; I merge main again on that LANDED mail and measure then.
+
+CONTRACT R74 ON Sand Ridges 3, ahead of its landing (the lead, 12:29 PM MT: "when it lands, its count on
+your rev is yours to read and mail"). MEASURED 12:30 PM MT on a scratch merge of 64aea08d with R74 cd5e18b9
+(agent/integration), not committed, the worktree removed:
+- a scratch copy of tests/sim/enemies/sand-ridges.test.ts with R74's `solidFaults` called after every
+  `bed.step` of every test: 43 tests passed; hazards of effect solid seen 71, stood live 51, live with no
+  barrier under it 0; 6,044 steps. tests/sim/integration/solid-to-be.test.ts: 9 passed.
+- tsc on that scratch tree: 1 error, not mine: tests/world/marks/footprints.test.ts(13,126) TS2739 (the mark
+  kinds aura, bracket, spark and spot, which that branch's contract adds, are missing in the world's test).
+The count on the landed tree is still owed when R74 lands.
+
 ## LAND RULE Sand Ridges 3 (LA4), branch agent/landrule-ridges, Dec 3, 2026, 12:26 PM MT
 
 THE REV: this file's own commit, on 90ef2dab (the code), which stands on Sand Ridges 2 5c8630ba and holds
