@@ -209,13 +209,25 @@ function hasAlternative(state: State, ctx: Ctx, n: number): boolean {
   return room > n;
 }
 
+/**
+ * The radius a chest is placed with (the contract's FieldModule.freePlace: "the thing's own for a chest").
+ * PICK (game-plan/BALANCE-feel.md l.193 names chests among the direct floor pickups, touched at
+ * pickup_collect_radius_L, and no line of the plan gives a chest a body): a chest is placed as a point, as the
+ * field places its own floor pickups, so it stands clear of every solid by the field's pad alone.
+ */
+export const CHEST_PLACE_RADIUS = 0;
+
 function drop(state: State, ctx: Ctx, pos: { x: number; y: number }, source: GroundChest['source']): GroundChest {
   const id = takeId(state, 'chest');
   // Exact-rules D1: at drop, roll and keep the baseline count and the gold basis.
   const roll = ctx.draw<DropRoll>('chestDrop', id, 0, (stream) => rollDrop(state, stream, source));
-  const chest: GroundChest = { id, pos: { ...pos }, source, baseGold: baseGoldOf(roll, source), opened: false, touched: false };
+  // Contract 2 (the solids of the Open Field, BALANCE-feel.md l.310 to l.332): whoever puts a thing on the
+  // ground asks the field for the nearest place clear of every solid, so that no chest lies in a solid where
+  // the knight cannot touch it. A field with no solids, or with none near, gives the place back as it is.
+  const at = ctx.modules.field.freePlace?.(state, ctx, { ...pos }, CHEST_PLACE_RADIUS) ?? pos;
+  const chest: GroundChest = { id, pos: { x: at.x, y: at.y }, source, baseGold: baseGoldOf(roll, source), opened: false, touched: false };
   state.field.chests.push(chest);
-  ctx.emit({ type: 'chestDropped', id, source, pos: { ...pos } });
+  ctx.emit({ type: 'chestDropped', id, source, pos: { ...chest.pos } });
   return chest;
 }
 
@@ -242,8 +254,10 @@ function open(state: State, ctx: Ctx, chestId: number): void {
   // Exact-rules D7: the reveal plays first, from the first chest too; Quick Chests opens at the decision.
   // Quick Chests is the player's option as it stands at this touch (GAME-PLAN-settings.md l.18: every setting
   // takes effect without restarting a run): what the start gave (RunStart.options) or the last input `options`,
-  // and the data's default quick_chests only when the run gave none. Read once, here: a chest already open
-  // keeps the stage it opened on, a change holds from the next chest on.
+  // and the data's default quick_chests only when the run gave none.
+  // PICK (GAME-PLAN-settings.md l.18 says "immediately" and exact-rules D7 l.59 names no chest already open): the
+  // option is read once, here, so a chest already open keeps the stage it opened on and a change holds from the
+  // next chest on (the lead's order of Dec 2, 2026, 8:51 PM MT, point 13).
   const reveal = !optionOn(state, ctx.data, 'quickChests');
   state.run.overlay = {
     kind: 'chest', chestId, stage: reveal ? 'reveal' : decisionOf(recipes.length), count,
