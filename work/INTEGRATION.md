@@ -272,3 +272,13 @@ Not done, for whoever takes the bed next:
 5. D's `PushShareCall` and C's own type of `pushShare` stand in until main holds the contract's line; then one line each drops them.
 6. C's WEAPONS 4 (a giant's kill effects by health steps, the lead's ruling of 8:05 PM) and anything pushed after 8:10 PM did not go through the bed.
 7. The pinned rider meets no Warcry Rally: the lead ruled that nothing changes (the plan's l.144); the bed prints it and does not test it.
+
+## The camera at a ring: the contract's lines (the lead's job of 8:17 PM MT; `work/CAMERA.md`)
+
+A's limit moved to 8:50 PM. Written on top of ff7dca8 with main 1138d3cd merged: the input `view` and `ViewSize` carry `hudTop`; `State.view` is `{ x, y, w, h, zoom, base: { w, h, hudTop } }` (`viewAtStart`, `ZOOM_NONE`, `setViewBase` in `src/sim/contract/state.ts`); the loop writes the base, and w and h as the base's times the zoom that stands; `viewOf(aspect, data, hudTopShare = 0)`; the hash's rule 6 (a camera at rest is hashed as if its zoom and base were not there). See the last section of `src/sim/contract/README.md`. The bed now prints the end's hash of each run.
+
+MEASURED, 8:20 to 8:23 PM: the bed's five runs give the same end hash and the same count of checkpoints on the tree of ff7dca8 (`npx vitest run tests/sim/integration`) and on the tree with the camera's lines (`npm test`): the scripted steer 52ce940dec9ce99c (37), scripted + purchases e897a487ece6d82d (43), the kiter 9d0db7c588a3bd3a (44), `far` 681f34238c971bcf (39), `straight` c1430743878c2295 (35). `npm test` exit 0, 118 files, 1582 passed, 20 skipped; `npm run build` exit 0, 0 outside addresses.
+
+PICKS: a share of 0 gives no `hudTop` in `viewOf` (so `{ w, h }` stays what other tests compare with); the hash leaves a camera at rest out (so no recorded hash moves until a camera moves); the loop keeps writing w and h (the lead's correction to the file's words).
+
+Owed by others after it: B's rule in the rider's step 5 (B CAMERA), C's radial cap reading `state.view.base`, G's `hudTop` from the app, H's riders' start, I's replays recorded again.

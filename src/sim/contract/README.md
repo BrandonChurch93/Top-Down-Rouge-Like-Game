@@ -27,7 +27,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `sharedStatus`, `noteDeparture`, `gateClosed` |
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
-| `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect)` |
+| `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
 
 ## What a module is
 
@@ -50,7 +50,7 @@ Every function takes `(state, ctx, ...)`. A step function changes the state in p
 | # | Step | The loop calls |
 |---|---|---|
 | 0 | gate | `cards.overlayInput` (a hand), `chests.overlayInput` (a chest), `rider.overlayInput` (the revive prompt); Pause, its prompts and the freeze are the loop's |
-| 1 | inputs | `rider.steer` for each `steer`; `view` is written to `state.view` by the loop |
+| 1 | inputs | `rider.steer` for each `steer`; `view` is written to `state.view.base` by the loop, and `view.w`, `view.h` as the base's times the zoom that stands |
 | 2 | clocks | the loop: `clock.tick`, `clock.wave` (held while `clock.held` is not `none`, or a warning waits in `due.bossWarning`), `clock.minute` |
 | 3 | schedule | the loop writes `state.due`; `field.quarter` for each quarter mark reached |
 | 4 | director | `director.spawn` (reads `due.elites`, `due.minuteChanged`) |
@@ -106,11 +106,11 @@ Each module writes its own part and reads the others. What the contract does not
 | Part | Written by |
 |---|---|
 | `meta` | nobody after `makeState` |
-| `clock` (but `held`), `due` (but the clearing of `bossWarning`), `run.pause`, `run.frozen`, `run.gateTick`, `view.w`, `view.h`, `rng`, `log` | the loop |
+| `clock` (but `held`), `due` (but the clearing of `bossWarning`), `run.pause`, `run.frozen`, `run.gateTick`, `view.base`, `view.w` and `view.h` when the window changes, `rng`, `log` | the loop |
 | `clock.held`, `boss`, `fightsDone` | boss |
 | `run.overlay` | its owner: cards (`hand`), chests (`chest`), rider (`revive`) |
 | `run.phase`, `run.settleUntil`, `run.end`, `gold`, `field` (but the chests' fields) | field |
-| `rider`, `view.x`, `view.y`, `stats.hitsTaken`, `stats.lostByMinute` | rider |
+| `rider`, `view.x`, `view.y`, `view.zoom` and with it `view.w`, `view.h` on every tick (the camera at a ring), `stats.hitsTaken`, `stats.lostByMinute` | rider |
 | `build.weapons[].own`, `build.derived`, `build.mutation`, `enemy.status`, `enemy.slowMult`, `enemy.stunUntil`, `stats.damageByWeapon`, `stats.firstEvolutionTick` | weapons |
 | `build.weapons`, `build.relics` (the slots and ranks), `build.banished`, `build.closed`, `charges` (but `redraw`), `xp`, `draws.levelUp`, `stats.cards`, `stats.firstCardTick`, `stats.levelByMinute` | cards |
 | `field.chests`, `charges.redraw`, `draws.chestDrop`, `draws.rankAssign`, `draws.redraw`, `stats.chests`, `stats.firstChestTick` | chests (the field sets a chest's `touched` and pushes its id to `field.touchedChests`) |
@@ -205,3 +205,17 @@ What each owner fills (nothing breaks until he does: the call is skipped):
 | D, enemies | `push`; `noteDeparture` in `kill` (credit true), in `remove` and the far removal (credit false); `helper: e.form === 'helper'` on his `enemyKilled`; `Hazard.raw` on every hazard he makes; `enemyKilled.credit` as (10) says |
 | J, boss | `rest` as (14) says; `noteDeparture` for a body of his own that dies (credit true) and for helpers removed with their boss (credit false); `Hazard.raw` on his hazards; his `own.killProcs` goes away (13); the `runnerExit` checkpoint is the Runner's owner's |
 | E, cards and chests | `HandOverlay.landedAt` at the opening of a hand; the `reveal` stage of a chest and its Skip; the odds of a `war` chest (`warChestOdds()`); `payUnopened` credits nothing itself (16) |
+
+## The camera at a ring (Dec 2, 2026, after revision 1; `work/CAMERA.md`)
+
+The lead's line on the manager's point 3 of 8:05 PM MT. Additive: at zoom 1 with no top HUD strip no run moves and no hash moves (the bed's five runs give the hashes they gave before it).
+
+| What | Where |
+|---|---|
+| The input `view` is `{ type: 'view'; w; h; hudTop? }` in thousandths of L at 1.00x; `ViewSize` (so `RunStart.view`) is `{ w; h; hudTop? }` in L at 1.00x. `hudTop` is the height of the top HUD strip as it stands in a ring fight; absent is 0 | `inputs.ts`, `types.ts` |
+| `State.view` is `{ x, y, w, h, zoom, base: { w, h, hudTop } }`. `base` is the window at 1.00x; `x, y, w, h` are the centre and the sides of the rectangle really shown, `w = base.w x zoom`, `h = base.h x zoom`; `zoom` is `ZOOM_NONE` (1) at the start and outside a ring fight | `types.ts`, `state.ts` (`viewAtStart`, `ZOOM_NONE`) |
+| The loop writes `base` from the start and from the input `view`, and with it `w` and `h` as the base's times the zoom that stands (`setViewBase`), so nothing is stale before the rider's step. The rider's step 5 writes `x, y, w, h, zoom` on every tick | `state.ts`, `src/sim/loop/sim.ts` |
+| `viewOf(aspect, data, hudTopShare = 0)`: `hudTop = share x h`. PICK: a share of 0 gives no `hudTop` (absent is 0), so a view made without a share is what it was | `fixture.ts` |
+| The hash, rule 6: a zoom of `ZOOM_NONE`, and a base that is the view's own `w` and `h` with no strip, are hashed as if not there; anything else is hashed whole. PICK: this keeps every hash of a run in which no camera moves | `hash.ts` |
+
+Who reads what: every reader of `state.view` (spawning, the far despawn, the start of an attack, the clearing of LR33, a weapon's aim) stays as it is and reads the rectangle shown. One reader wants the window and not the zoom: a weapon's radial cap reads `state.view.base` (C). The app sends `hudTop` at the start and in every input `view` (G); the riders start from the window's view with its `hudTop` (H).
