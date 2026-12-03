@@ -49,3 +49,11 @@ mutation_ranked_stage_rank, mutation_ranked_stage	BALANCE-build.md	take a matchi
 w_bell_chain_jump_later_s	BALANCE-weapons.md	| bell |<cells>Evolved chain jumps land <n> s later.	setting:w_curse_jump_gap_s
 mutation_carried_stage	BALANCE-build.md	Carry one matching weapon to show stage <n>,	
 mutation_final_stage	BALANCE-build.md	fuse matching parent element(s) for stage <n>.	
+boss_arena_band_wide_L	ENEMIES-bosses.md	a band <n> L wide with the dark border on both edges	
+boss_arena_band_L	BALANCE-feel.md	plus a `<n> L` outer stake/wall band on each side	boss_arena_band_wide_L
+boss_arena_outer_radius_times, boss_arena_outer_plus_L	BALANCE-feel.md	(`outer = <n> * radius + <n> L`)	
+edge_marker_inset_sides_bottom_L, edge_marker_inset_below_top_hud_L	BALANCE-feel.md	an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip	
+camera_ring_centre_weight, camera_ring_knight_min_edge_L	BALANCE-feel.md	knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge	
+boss_arena_wall_rises_s	ENEMIES-bosses.md	a low wall of the land's own material rises in <n> s at the end of the warning	
+boss_arena_band_fades_s	ENEMIES-bosses.md	and the band fades in <n> s.	
+boss_arena_warning_band_strength_share	ENEMIES-bosses.md	the band at a <w> of its strength	
