@@ -84,13 +84,19 @@ describe('the painter shows a fill only inside its track\'s well', () => {
   type Kid = { constructor: unknown; label: string; x: number; y: number; width: number; height: number; scale: { x: number }; leftWidth: number; rightWidth: number; mask: unknown; children: Kid[] };
   const kids = (painter: { root: unknown }): Kid[] => (painter.root as Kid).children;
 
-  it('the fill lies in a holder whose mask is the well\'s shape, laid on the track\'s own box with the track\'s ends', () => {
+  it('the fill lies in a holder masked by the alpha of the well\'s shape, laid on the track\'s own box with the track\'s ends', () => {
     const painter = shown([fill(TRACK)]);
     const [holder] = kids(painter);
     expect(kids(painter).length).toBe(1);
     expect(holder).toBeInstanceOf(paint.Shaped);
     const shape = (holder as unknown as InstanceType<Paint['Shaped']>).shape as unknown as Kid;
-    expect(holder!.mask).toBe(shape);
+    // The shape masks by its own alpha, asked by name: through `mask` Pixi would mask a shape laid in slices by its box.
+    const by = (holder as unknown as InstanceType<Paint['Shaped']>).by;
+    expect(by).toBeInstanceOf(pixi.AlphaMask);
+    expect(by.mask).toBe(shape);
+    expect(by.renderMaskToTexture).toBe(true);
+    expect((holder as unknown as { effects: unknown[] }).effects).toEqual([by]);
+    expect(holder!.mask ?? null).toBeNull();
     expect(holder!.children.map((kid) => [kid.constructor, kid.label])).toEqual([[pixi.Graphics, FILL], [pixi.NineSliceSprite, `${TRACK}:well`]]);
     expect(asked).toContain(addressOf(SHAPE_FILE));
     const laid = wellShape(MADE, track(TRACK), BOX)!;

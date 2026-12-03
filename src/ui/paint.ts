@@ -22,7 +22,7 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
+import { AlphaMask, Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
@@ -234,13 +234,21 @@ export class Cut extends Container {
   }
 }
 
-/** What is drawn of a fill is shown only inside a shape: the well of its track. The shape is the holder's mask and its last child. */
+/**
+ * What is drawn of a fill is shown only inside a shape: the well of its track. The shape is the holder's last child
+ * and masks it by its own alpha (`by`). The mask is asked by its name and not through `mask`: Pixi masks by alpha
+ * only where the mask is a Sprite (`AlphaMask.test`) and by the drawn boxes of anything else, so a shape laid in
+ * slices, as its track is, would show the fill in its whole box. SEEN so on the experience bar with the kit's own
+ * shape, Dec 3, 2026: the fill's left end stood square across the well's pointed end.
+ */
 export class Shaped extends Container {
+  readonly by: AlphaMask;
   constructor(readonly shape: Container, drawn: readonly Container[]) {
     super();
     for (const one of drawn) this.addChild(one);
     this.addChild(shape);
-    this.mask = shape;
+    this.by = new AlphaMask({ mask: shape });
+    this.addEffect(this.by);
   }
 }
 
