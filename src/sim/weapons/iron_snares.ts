@@ -10,7 +10,7 @@ import { cos, sin } from '../../core/math';
 import type { Json, JsonObject, Tick, Vec } from '../contract/index';
 import { addBleed, animScale, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, num, ownList, ownNumber, periodS, push, root, row, rowHas, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
-import { planWord } from './plan_words';
+import { planWord, planWords } from './plan_words';
 import { sized } from './shapes';
 
 export interface Snare extends JsonObject {
@@ -31,8 +31,10 @@ function places(f: Fire): Vec[] {
     // "Evolved: four snares at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing" (l.134):
     // the row's count of jaws, evenly round the knight from the first angle; Area scales the ring (l.626).
     const ring = sized(f, planWord('w_snares_ring_L_evolved'));
+    const degs = planWords('w_snares_ring_deg_evolved');
     for (let i = 0; i < count; i++) {
-      const a = facing + LEFT * (planWord('w_snares_ring_first_deg_evolved') * DEG + (i * TURN) / count);
+      // The plan's own angles in their written order; a jaw past the list stands evenly on from the first.
+      const a = facing + LEFT * (degs[i] ?? degs[0]! + (i * TURN) / count / DEG) * DEG;
       out.push({ x: at.x + cos(a) * ring, y: at.y + sin(a) * ring });
     }
     return out;
@@ -76,18 +78,19 @@ function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
 }
 
 /**
- * The Maw's pull as a jaw springs: every foe within the pull radius of the jaw, toward it, no further than
- * the jaw itself; by class through the frame's push (l.622).
- * PICK (BALANCE-weapons.md l.622, "pull distance over 0.40 s toward the jaw"): the pull is asked whole on
- * the tick the jaw springs, as every push of the frame is one displacement (SharedStatus.push); the 0.40 s
- * stands in the plan's words alone and in no setting and no kept table, so it is not read (asked of the
- * data as the view w_snares_pull_s_evolved).
+ * The Maw's pull, from the tick a jaw springs: every foe within the pull radius of the jaw, toward it, no
+ * further than the jaw itself; by class through the frame's push (l.622, "pull distance over 0.40 s toward
+ * the jaw"; the time is the data's view w_snares_pull_s_evolved).
+ * PICK (BALANCE-weapons.md l.622 names the distance and the time, and not who is pulled once the pull has
+ * begun): the distance is asked in equal steps, one on each tick of the time, of every foe that stands
+ * within the pull radius on that tick.
  */
-function pull(f: Fire, s: Snare): void {
+function pull(f: Fire, s: Snare, ticks: number): void {
   const at: Vec = { x: s.x, y: s.y };
   const reach = num('w_snares_pull_radius_L_evolved');
+  const step = num('w_snares_pull_L_evolved') / ticks;
   for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, reach)).sort(byNearThenOld(at))) {
-    push(f, e, at, -Math.min(num('w_snares_pull_L_evolved'), dist(e.pos, at)));
+    push(f, e, at, -Math.min(step, dist(e.pos, at)));
   }
 }
 
@@ -123,6 +126,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
   const live = f.ctx.ticks(num('w_snares_hit_s'));
   const gap = maw ? f.ctx.ticks(num('w_snares_bite_gap_s_evolved')) : 0;
   const trigger = num('w_snares_trigger_radius_L');
+  const pullTicks = maw ? f.ctx.ticks(planWord('w_snares_pull_s_evolved')) : 0;
   const kept: Snare[] = [];
   for (const s of snares) {
     if (s.sprungAt < 0) {
@@ -133,8 +137,10 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
         continue;
       }
       s.sprungAt = f.now;
-      if (maw) pull(f, s);
+      if (maw) pull(f, s, pullTicks);
       sprung?.(s);
+    } else if (maw && f.now - s.sprungAt < pullTicks) {
+      pull(f, s, pullTicks);
     }
     // PICK (BALANCE-weapons.md l.623, "time between the three bites", names no time of the first): the
     // first bite begins on the tick the jaw springs, each later one a gap after the one before.
@@ -144,7 +150,7 @@ export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number,
       s.hit = [];
     }
     if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
-    if (s.bites < bites || into < (bites - 1) * gap + live - 1) kept.push(s);
+    if (s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1) kept.push(s);
   }
   return kept;
 }
