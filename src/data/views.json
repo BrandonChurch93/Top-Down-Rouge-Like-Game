@@ -784,6 +784,18 @@
       "unit": "",
       "value": 0.5
     },
+    "HitFlash_lasts_s": {
+      "raw": "`HitFlash` lasts 0.05 s; no global freeze",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
+    "HitFlash_s": {
+      "raw": "enemies play 0.05 s `HitFlash` and recoil",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
     "WarningBudget": {
       "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",
       "readFromProse": true,
@@ -883,6 +895,42 @@
       "unit": "L",
       "value": 3
     },
+    "camera_shake_boss_slam_max_L": {
+      "raw": "boss slams and crushes apply `0.20 to 0.28 L`",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.28
+    },
+    "camera_shake_boss_slam_min_L": {
+      "raw": "boss slams and crushes apply `0.20 to 0.28 L`",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.2
+    },
+    "camera_shake_light_hit_max_L": {
+      "raw": "Light weapon hits apply `0.03 to 0.05 L`",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.05
+    },
+    "camera_shake_light_hit_min_L": {
+      "raw": "Light weapon hits apply `0.03 to 0.05 L`",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.03
+    },
+    "camera_shake_rider_hit_L": {
+      "raw": "rider hit applies `0.14 L`",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.14
+    },
+    "camera_shake_trauma_max": {
+      "raw": "trauma clamped at `1.0` so stacked weapon procs never blur danger marks",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
     "cut_in_range_L": {
       "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
       "readFromProse": true,
@@ -948,6 +996,18 @@
       "readFromProse": true,
       "unit": "L",
       "value": 0.85
+    },
+    "flash_hit_pulse_s": {
+      "raw": "0.05 s local warm-white hit pulse",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.05
+    },
+    "flash_vignette_pulse_max_per_s": {
+      "raw": "boss warning edge vignette pulse (up to 1/s)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "giant_entry_keys": {
       "raw": "s and a giant's three take",
