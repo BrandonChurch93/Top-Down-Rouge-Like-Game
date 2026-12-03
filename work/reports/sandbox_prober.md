@@ -2,6 +2,25 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 3:59 AM MT: the wiring's answers; a pack thing in a save
+
+No rev mailed: PACKS dfeb0609 stands in trial t24; the next mail is the merge of T24.
+- G (3:26 AM MT, STATED): it wires the doorways' calls in src/app and src/ui (boot, the door on Main, the pages,
+  the notices, the run and the Store, the phone) once agent/packs is on main, after the lead's order for it. The
+  Save group's restore row is drawn by screens_helper_2 from `restoreRow(where)`; G hands the press on.
+- V1 (3:27 AM MT, MEASURED by V1 on agent/saves 00daab4): the save's load holds an id only against the
+  catalogue (`knownIds`, src/app/save/account.ts), owned or not, and keeps the choice; nothing of the save
+  lays or draws the restore row. An id outside the groups it reads makes the whole account read as invalid.
+  Held on my side by a new test, `tests/packs/save-ids.test.ts` (2 tests, MEASURED passed): every thing of
+  `pack-list.json` and of `sample-list.json` is an id `knownIds()` holds as a weapon, a mount or a cosmetic;
+  a pack that gives a thing of another group turns it red with the group's name, which then goes to V1.
+  MEASURED today: all 20 things of the sample list stand in "Store and Outfitter / <kind>" (the four weapons
+  also in "Armoury and build IDs"); the real list is empty.
+- G2 (3:58 AM MT, STATED, on agent/screens-2, not yet on main): `previewPlaces()` and `previewOn(elements)` of
+  src/ui/binders/store.ts name the place of each Store tab's preview: the weapons' tab in the medallion, the
+  five look tabs on the plinth. That is my pick Q2 as built in src/packs/bind.ts. NOT DONE: a test that holds
+  bind.ts's rule against `previewPlaces()`; it is written when that file is on main.
+
 ## Dec 3, 2026, 3:22 AM MT: PACKS on t22, holds fa0ae7a1
 
 Main fa0ae7a merged at cf374df with no conflict; no file of mine moved. MEASURED on cf374df: `npm test` exit 0;
