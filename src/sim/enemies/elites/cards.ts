@@ -141,6 +141,45 @@ export interface Rally {
   refresh: number;
 }
 
+/**
+ * The pools a rush leaves along its wake once it is done (the Troll Bile Pools, l.177). Lengths in L, times
+ * in ticks. `cap` pools of the card may be pending or live at once below the level `laterFrom` of a land,
+ * `capLater` from it on.
+ */
+export interface Pool {
+  cls: DamageClass;
+  /** The trail spots lie this far apart along the wake, from its start. */
+  spot: number;
+  r: number;
+  tell: number;
+  live: number;
+  /** The ticks after a pool's end before its footprint may hold another (`LandRule.SiteRest`). */
+  rest: number;
+  cap: number;
+  capLater: number;
+  laterFrom: number;
+}
+
+/**
+ * The Sand Ridge a card attempts once its last strike is done (l.243, l.254; ENEMIES-behaviours.md l.560 to
+ * l.566): a solid for a time, across the locked bearing. Lengths in L, times in ticks.
+ */
+export interface Ridge {
+  /** From the anchor to the middle of the ridge's near face, along the lock. */
+  ahead: number;
+  /** The anchor: the far tip of the card's strip, this far from the lock's origin; null: the body's stopped feet. */
+  tip: number | null;
+  /** Its length across the bearing and its depth along it. */
+  long: number;
+  deep: number;
+  tell: number;
+  solid: number;
+  rest: number;
+  /** The way out round a tip: the least gap to another solid and to a damage shape. */
+  toSolid: number;
+  toDamage: number;
+}
+
 export interface Card {
   heading: string;
   /** The attack's name: the heading before the comma, as the module's own cards carry it. */
@@ -177,6 +216,8 @@ export interface Card {
   chain: { to: number; rest: number; within: number } | null;
   summon: Summon | null;
   rally: Rally | null;
+  pool: Pool | null;
+  ridge: Ridge | null;
 }
 
 const PI = Math.PI;
@@ -270,6 +311,8 @@ interface CardInit {
   chain?: { to: number; rest: number; within: number };
   summon?: Summon;
   rally?: Rally;
+  pool?: Pool;
+  ridge?: Ridge;
 }
 
 /** The ticks of a number of seconds: ctx.ticks. */
@@ -284,7 +327,7 @@ function build(ticks: Ticks): Card[] {
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
       cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false,
-      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null,
+      when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, ridge: c.ridge ?? null,
     });
   };
   /** The class of a card's strike; throws when the plan names none where the card needs one. */
@@ -440,8 +483,19 @@ function build(ticks: Ticks): Card[] {
   {
     const h = 'Acid Stampede, Bile-Belly Troll';
     add({
-      heading: h, line: 172, form: 'rush', forms: 'rush + pool', waits: ['the Troll Bile Pools of the wake (l.177): a pool that stays and lands once an overlap, CONTRACT 3'],
+      heading: h, line: 172, form: 'rush', forms: 'rush + pools of the wake',
+      waits: [
+        'the pool lands once an overlap when the rider reads Hazard.again (CONTRACT 3, H3); until then again as soon as his safety is over',
+        'the pool\'s way out at poolEscapeGap_L and its warning place (l.177)', 'the harmless splash at a spot that is skipped (l.177)',
+      ],
       acts: [rushAct(h, 'tell_s')],
+      // "Troll Bile Pools ... each legal pool locks a fixed 1.00 L diameter ... 0.74 s tell ... live 2.50 s, Graze
+      // once per rider overlap ... obeying `LandRule.SiteRest` 1.50 s" (l.177). The class is the card's second.
+      pool: {
+        cls: cls(h, 1), spot: eliteNumber(h, 'poolTrailSpot_L'), r: eliteNumber(h, 'poolDiameter_L') / 2,
+        tell: ticks(eliteNumber(h, 'poolTell_s')), live: ticks(eliteNumber(h, 'poolLive_s')), rest: ticks(eliteNumber(h, 'poolSiteRest_s')),
+        cap: eliteNumber(h, 'poolCap'), capLater: eliteNumber(h, 'poolCapLater'), laterFrom: eliteNumber(h, 'poolCapLaterFromLevel'),
+      },
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const b = 'Belly Belch, Bile-Belly Troll';
@@ -497,16 +551,29 @@ function build(ticks: Ticks): Card[] {
 
   // 7. Obsidian Scarab-Guard (l.230).
   {
+    const RIDGE_WAITS = [
+      'the Sand Ridge is solid once the field holds raise (CONTRACT 3, S1; the rider and field owner\'s rev B BARRIERS); until then its bracket alone',
+      'the cap of one on Levels 1 to 3 (l.243: no key names it)', 'the whole route round the ridge and the doorways (ENEMIES-behaviours.md l.562, l.564)',
+    ];
+    const ridgeOf = (card: string, tip: number | null): Ridge => ({
+      ahead: eliteNumber(card, 'ridgeAhead_L'), tip, long: eliteNumber(card, 'ridgeLong_L'), deep: eliteNumber(card, 'ridgeDeep_L'),
+      tell: ticks(eliteNumber(card, 'ridgeTell_s')), solid: ticks(eliteNumber(card, 'ridgeSolid_s')), rest: ticks(eliteNumber(card, 'ridgeSiteRest_s')),
+      toSolid: eliteNumber(card, 'ridgeToSolid_L'), toDamage: eliteNumber(card, 'ridgeToDamage_L'),
+    });
     const h = 'Obsidian Lance-Charge, Obsidian Scarab-Guard';
     add({
-      heading: h, line: 238, form: 'rush', forms: 'rush + Sand Ridge', waits: ['the Sand Ridge at the stop (l.243): a solid an enemy raises and that leaves, CONTRACT 3', 'the Level 6 Turnback Lance (l.247)'],
+      heading: h, line: 238, form: 'rush', forms: 'rush + Sand Ridge', waits: [...RIDGE_WAITS, 'the Level 6 Turnback Lance (l.247)'],
       acts: [rushAct(h, 'tell_s')],
+      // "near face midpoint placed `enemy_elite_body_radius_L + 0.05 L` = 0.48 L forward of stopped feet" (l.243).
+      ridge: ridgeOf(h, null),
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const f = 'Horn-Toss Fissure, Obsidian Scarab-Guard';
     const n = (k: string): number => eliteNumber(f, k);
     add({
-      heading: f, line: 249, form: 'strip', forms: 'strip + Sand Ridge', open: true, waits: ['the Sand Ridge past the tip (l.254): CONTRACT 3'],
+      heading: f, line: 249, form: 'strip', forms: 'strip + Sand Ridge', open: true, waits: RIDGE_WAITS,
+      // "near face midpoint placed 0.10 L forward of the far 2.60 L tip" (l.254).
+      ridge: ridgeOf(f, n('reach_L')),
       acts: [{
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'strip', cls: cls(f), tell: ticks(n('tell_s')), live: ticks(n('strike_s')), make: (l) => ({ shape: lane(l.ox, l.oy, l.ux, l.uy, n('reach_L'), n('laneWidth_L')), motion: STAND }) })],

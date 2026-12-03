@@ -9,12 +9,12 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { hypot } from '../../../core/math';
 import { catalogue } from '../../../data/index';
-import { addHazard, enemyById, firstHit, sharedStatus, solidsOf } from '../../contract/index';
-import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, State, Vec } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
+import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host } from '../frame';
-import { bearing, dist, faceRider, linked } from '../hand';
+import { bearing, dist, faceRider, linked, shapeTouches } from '../hand';
 import { births, cardsOfElite } from './cards';
-import type { Act, Card, Lock, Look, Mark, Motion, Whom } from './cards';
+import type { Act, Card, Lock, Look, Mark, Motion, Pool, Ridge, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
 import type { EliteBand } from './reads';
 
@@ -60,9 +60,13 @@ export interface EliteBag {
   zone: Zone | null;
   /** Between cards: he is backing off from the rider (keepBand), until he is clear again. */
   back: boolean;
+  /** The footprints of what this body left on the ground (a pool), each until the tick its site has rested. */
+  sites?: Site[];
   /** The body holds a place of the land's shared count (`takePlace`, `givePlace`). */
   place: boolean;
 }
+
+interface Site { x: number; y: number; r: number; until: number }
 
 /** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
 interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null; gaits: string[] | null; ownLand: boolean }
@@ -205,12 +209,76 @@ function loosed(h: Hazard): boolean {
  * split rays finish" (l.287), "Wait until all shards leave play before next cast" (l.342): no card begins while
  * a thing its last cast laid is in play.
  * PICK (the three lines say "next cast" on the card's own Recovery): the next cast of that card; the body's
- * other card is not held by it.
+ * other card is not held by it. What a card left on the ground to stay (a pool) is the land's and holds none.
  */
 function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): boolean {
   if (bag.later.some((l) => l.card === at)) return true;
-  return state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.own['elite'] === true && h.attack === card.name && h.phase !== 'spent');
+  return state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.own['elite'] === true && h.own['stays'] !== true && h.attack === card.name && h.phase !== 'spent');
 }
+
+/** The key under which a shot that a wall stopped is kept beside the groups that landed (`EliteBag.landed`). */
+/**
+ * The middle of a shape: where its beat is heard.
+ * PICK (the contract: "`pos` at 'strike' is where the strike lands, not where the body stands", events.ts,
+ * attackBeat; no card names a point of its mark): the middle of the mark as it lies on that tick, for a lane
+ * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
+ */
+function placeOf(s: Hazard['shape']): Vec {
+  if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
+  if (s.kind === 'sector') {
+    const r = (s.rInner + s.rOuter) / 2;
+    return { x: s.x + Math.cos(s.dir) * r, y: s.y + Math.sin(s.dir) * r };
+  }
+  return { x: s.x, y: s.y };
+}
+
+/**
+ * CONTRACT 3, V1 (events.ts, attackBeat; SOUND.md, the cues L008 to L071 of src/data/sound-triggers.json, each
+ * keyed by the body, the card's name and the beat): the beats of this hand's cards, one event a hazard. The
+ * module sends none for a body this hand plays (its owner's word of Dec 3, 2026, 5:01 AM MT).
+ * 'tell' on the tick a hazard is laid, with the tick it goes live; 'strike' on the tick it goes live or the
+ * shot leaves; 'recovery' when the recovery starts. A mark that hurts nothing carries the class 'none' and
+ * sends no strike of its own; an act none of whose marks hurts (a call, a rally) sends its tell and its
+ * strike once with the hazard -1, from where the body stands.
+ */
+function told(ctx: Ctx, e: Enemy, h: Hazard): void {
+  ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: h.attack, class: h.own['harm'] === true ? h.class : 'none', beat: 'tell', pos: placeOf(h.shape), liveAt: h.liveAt });
+}
+
+function struck(ctx: Ctx, h: Hazard): void {
+  h.own['beat'] = true;
+  ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: h.id, body: h.own['body'] as DataId, attack: h.attack, class: h.class, beat: 'strike', pos: placeOf(h.shape) });
+}
+
+/** A hazard of this hand that hurts, is live and has sent no strike yet. */
+function strikes(h: Hazard): boolean {
+  return h.own['elite'] === true && h.own['harm'] === true && h.own['beat'] !== true && h.phase === 'live';
+}
+
+function bare(ctx: Ctx, e: Enemy, attack: string, beat: 'tell' | 'strike' | 'recovery', liveAt?: number): void {
+  ctx.emit({ type: 'attackBeat', id: e.id, hazard: -1, body: e.body, attack, class: 'none', beat, pos: { x: e.pos.x, y: e.pos.y }, ...(liveAt === undefined ? {} : { liveAt }) });
+}
+
+/**
+ * "Rally, strike: the boon takes hold on the pack" (SOUND.md l.473; its list at l.1905 names the four rally
+ * cards of the named elites): the cue E086 of src/data/sound-triggers.json is keyed by the body, this name
+ * and the beat 'strike'. Sent beside the card's own strike on the tick its links take hold on a body.
+ */
+const RALLY = 'Rally';
+
+/**
+ * The land's rule a ridge is (ENEMIES-behaviours.md l.558, "#### Sand Ridges, ..."; SOUND.md l.1613, "Sand
+ * Ridges: a ridge starts"): the cue A058 of src/data/sound-triggers.json is keyed by any body, this name and
+ * the beat 'tell'. The ridge's beats go under this name, not the card's, whose tell and strike are its own
+ * lane's ("soft dry rattle, distinct from the parent attack", l.561).
+ * PICK (the contract: `attack` is "the name Hazard.attack holds", events.ts; the bracket's hazard holds the
+ * card's name, "for the mark and the results", types.ts l.723): the beat carries the rule's name and the hazard
+ * keeps the card's. To undo: the two `attack` words in seedRidge and packRidges.
+ * PICK (the same reason: "Troll Bile Pools (separately named from regular ... `Lingering Bile` per LR52)",
+ * ENEMIES-elites.md l.177; SOUND.md names no cue of the Troll's pool): a pool sends no beat; under the
+ * card's name it would sound the card's tell and strike a second time. To undo: `told` in seedPools.
+ */
+const RIDGES = 'Sand Ridges';
 
 /**
  * What ends a danger mark and a shot of the elites (l.20): "danger marks and projectiles clip strictly at
@@ -238,7 +306,7 @@ function stoppedKey(cast: number, group: number): string {
 }
 
 /** Lay one mark of a card as a hazard in its tell. */
-function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
+function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
   // termination with NO Stage 2 split" (l.286).
   if (m.unless > 0 && (bag.landed.includes(`${cast}:${m.unless}`) || bag.landed.includes(stoppedKey(cast, m.unless)))) return;
@@ -277,7 +345,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   const h = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
-    own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
+    own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject, body: e.body },
     // CONTRACT 3, H6: the tick its tell began.
     tellAt: tick,
     // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
@@ -292,6 +360,7 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
     h.group = (mate ? hazardOf(state, mate.id)?.group : undefined) ?? h.id;
   }
   bag.hz.push({ id: h.id, g: m.group, cast, end: endAt });
+  told(ctx, e, h);
   const k = keys(e);
   if (toKeys && k.hz === -1) k.hz = h.id;
 }
@@ -329,14 +398,14 @@ function moved(state: State, m: Motion, at: number, n: number, e: Enemy | null, 
 }
 
 /** The marks that are due, the phases, the shapes that move and the groups that land once. */
-function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
+function tend(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): void {
   const tick = state.clock.tick;
   if (bag.later.length > 0) {
     const due = bag.later.filter((l) => l.at <= tick);
     bag.later = bag.later.filter((l) => l.at > tick);
     for (const l of due) {
       const card = cards[l.card]!;
-      lay(state, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
+      lay(state, ctx, e, host, bag, card, card.acts[l.act]!.marks[l.mark]!, l.lock, l.cast, false, flockOf(card.acts[l.act]!.marks, l.mark));
     }
   }
   // A mark that went before its end has landed (the rider spends a `once` hazard on a landed hit): its group lands once.
@@ -367,6 +436,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
         h.phase = 'spent';
         continue;
       }
+      if (strikes(h)) struck(ctx, h);
       const shape = moved(state, m, tick - h.liveAt, h.endAt - h.liveAt, e, host);
       if (shape) h.shape = shape;
     }
@@ -378,7 +448,7 @@ function tend(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[]):
 }
 
 /** The first tick of an act: the lock, the module's keys, the marks. */
-function beginAct(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[], at: number, lock: Lock): void {
+function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[], at: number, lock: Lock): void {
   const tick = state.clock.tick;
   const card = cards[bag.card]!;
   const act = card.acts[at]!;
@@ -397,9 +467,10 @@ function beginAct(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card
   k.fy = lock.uy;
   k.hz = -1;
   e.vel = { x: 0, y: 0 };
+  const before = bag.hz.length;
   act.marks.forEach((m, i) => {
     const when = tick + (m.from === 'strike' ? act.tell : 0) + m.lay;
-    if (when <= tick) lay(state, e, host, bag, card, m, lock, bag.cast, true, flockOf(act.marks, i));
+    if (when <= tick) lay(state, ctx, e, host, bag, card, m, lock, bag.cast, true, flockOf(act.marks, i));
     else bag.later.push({ at: when, card: bag.card, act: at, mark: i, cast: bag.cast, lock });
   });
   // A summon marks its sites with a neutral circle each for the tell (l.75).
@@ -408,35 +479,46 @@ function beginAct(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card
     const s = card.summon;
     bag.spots = births(s, lookAt(state, e, bag, -1), lock);
     for (const p of bag.spots) {
-      lay(state, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
+      lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
   }
+  // An act that lays nothing on its first tick still tells.
+  if (bag.hz.length === before) bare(ctx, e, card.name, 'tell', bag.until);
 }
 
-function beginCard(state: State, e: Enemy, host: Host, bag: EliteBag, cards: Card[], at: number, lock: Lock): void {
+function beginCard(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[], at: number, lock: Lock): void {
   bag.card = at;
   bag.cast += 1;
-  beginAct(state, e, host, bag, cards, 0, lock);
+  beginAct(state, ctx, e, host, bag, cards, 0, lock);
 }
 
 /** The strike's first tick: the births and the links. */
-function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card): void {
+function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card): void {
   const tick = state.clock.tick;
   if (card.summon) {
     const body = bodyOf(e.body);
+    let called = false;
     if (body) {
       const child = idOf(card.summon.child, body.land);
       for (const p of bag.spots) {
         const born = host.spawnChild(child, p, e);
-        if (born) bag.adds.push(born.id);
+        if (born) {
+          bag.adds.push(born.id);
+          called = true;
+        }
       }
     }
     bag.spots = [];
+    // CONTRACT 3, V2: "elite summon: adds arrive on neutral circles" (SOUND.md l.504), once a call that bore a body.
+    if (called) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'summon' });
   }
   if (card.rally) {
     const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach, card.rally.who).slice(0, card.rally.targets);
     const until = tick + card.rally.ticks;
-    if (targets.length > 0) host.link(e, targets, until, card.rally.speedOnly);
+    if (targets.length > 0) {
+      host.link(e, targets, until, card.rally.speedOnly);
+      bare(ctx, e, RALLY, 'strike');
+    }
     bag.rallied = targets.map((o) => o.id);
     bag.rallyUntil = until;
     bag.refreshAt = targets.length > 0 && card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
@@ -482,12 +564,16 @@ function tendZone(state: State, e: Enemy, host: Host, bag: EliteBag): void {
  * that spent it (no new links, no stacking, per `Marching Rally`)" (l.554): the bodies this rally linked that
  * live and are linked still are linked again to the same tick, as the War Banner's hand refreshes its own.
  */
-function refresh(state: State, e: Enemy, host: Host, bag: EliteBag): void {
+function refresh(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag): void {
   if (bag.refreshAt < 0 || state.clock.tick < bag.refreshAt) return;
   bag.refreshAt = -1;
   if (state.clock.tick >= bag.rallyUntil) return;
   const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
-  if (live.length > 0) host.link(e, live, bag.rallyUntil, false);
+  if (live.length === 0) return;
+  host.link(e, live, bag.rallyUntil, false);
+  // CONTRACT 3, V2: 'cadence', "once a cast, on the tick of its refresh pulse (l.554)" (events.ts, ENEMY_BEATS;
+  // SOUND.md l.577: "every 1.50 s while the rally holds"): sent when the pulse finds a link to refresh.
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'cadence' });
 }
 
 /** The links this body laid are ended: none is left to refresh. */
@@ -520,7 +606,156 @@ function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   return host.way(e, lock.ux * act.rush, lock.uy * act.rush) >= 1;
 }
 
-function recover(e: Enemy, host: Host, bag: EliteBag, card: Card, from: number): void {
+/** The pools of a card in play, pending or live, whoever laid them (l.177: the cap is "across all Troll moves"). */
+function poolsInPlay(state: State, card: Card): number {
+  let n = 0;
+  for (const h of state.hazards) if (h.own['pool'] === card.name && h.phase !== 'spent') n += 1;
+  return n;
+}
+
+/**
+ * A footprint that may hold a new thing of the land (ENEMIES-behaviours.md l.519, l.523): on no solid, on no
+ * pending or live thing that stays, and on no site of this body that still rests.
+ * PICK (l.519 "may not overlap another pending or live rule footprint": the state names no rule footprint):
+ * a hazard that stays after its body (`own.stays`, the module's word of ../frame.ts) is one. To undo: the
+ * second line below.
+ * PICK (l.523 `LandRule.SiteRest`: the state keeps nothing of a hazard that ended): the sites rest in the bag
+ * of the body that laid them, and go with it.
+ */
+function siteFree(state: State, ctx: Ctx, bag: EliteBag, p: Vec, r: number): boolean {
+  const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
+  if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
+  if (state.hazards.some((h) => h.phase !== 'spent' && h.own['stays'] === true && shapeTouches(h.shape, p, r))) return false;
+  return !(bag.sites ?? []).some((s) => state.clock.tick < s.until && dist(s, p) < s.r + r);
+}
+
+/**
+ * The Troll Bile Pools of a rush that is done (l.177): "Along his completed wake, samples candidate trail
+ * spots at 1.50 L and his final stop endpoint (prioritising the final stop first on Levels 1 to 3)". The wake
+ * is the way the body went ("using actual clipped travel", ENEMIES-behaviours.md l.519), so a rush cut at a
+ * solid leaves a shorter one. A pool is a hazard of its own that stays after its Troll (`own.stays`), not a
+ * mark of the cast: a freeze of the Troll does not hold it.
+ * PICK (l.177 names the stop first on Levels 1 to 3 and no order from Level 4 on): from the level the cap
+ * grows at, the spots in the wake's order and the stop last. To undo: `order` below.
+ * CONTRACT 3, H3: `again: 'overlap'` is "Graze once per rider overlap"; H6: `tellAt`.
+ */
+function seedPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, pool: Pool, lock: Lock): void {
+  const tick = state.clock.tick;
+  const stop = { x: e.pos.x, y: e.pos.y };
+  const len = Math.max(0, (stop.x - lock.ox) * lock.ux + (stop.y - lock.oy) * lock.uy);
+  const spots: Vec[] = [];
+  for (let d = pool.spot; d < len; d += pool.spot) spots.push({ x: stop.x - lock.ux * (len - d), y: stop.y - lock.uy * (len - d) });
+  const later = state.meta.level.level >= pool.laterFrom;
+  const order = later ? [...spots, stop] : [stop, ...spots];
+  const cap = later ? pool.capLater : pool.cap;
+  bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
+  for (const p of order) {
+    if (poolsInPlay(state, card) >= cap) return;
+    if (!siteFree(state, ctx, bag, p, pool.r)) continue;
+    const liveAt = tick + pool.tell;
+    const endAt = liveAt + pool.live;
+    addHazard(state, {
+      ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: pool.cls, phase: 'tell', shape: { kind: 'circle', x: p.x, y: p.y, r: pool.r },
+      liveAt, endAt, once: false, raw: host.raw(pool.cls), again: 'overlap', tellAt: tick,
+      own: { elite: true, form: 'pool', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, pool: card.name, stays: true },
+    });
+    bag.sites.push({ x: p.x, y: p.y, r: pool.r, until: endAt + pool.rest });
+  }
+}
+
+/** What a ridge's bracket carries to the tick it packs: the solid to raise and the ticks it stands. */
+interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number; solid: number }
+
+/** The ridges of the land in play: the brackets that are warned and the barriers the enemies raised that stand. */
+function ridgesInPlay(state: State): number {
+  let n = 0;
+  for (const h of state.hazards) if (h.own['ridge'] !== undefined && h.phase !== 'spent') n += 1;
+  for (const b of state.field.barriers ?? []) if (b.owner === 'enemies') n += 1;
+  return n;
+}
+
+/**
+ * The Sand Ridge a card attempts as its last strike ends (l.243, l.254; ENEMIES-behaviours.md l.562): across
+ * the locked bearing, its near face `ahead` L forward of the stopped feet or of the strip's far tip. It is
+ * warned by a neutral bracket for its tell, a hazard that never hurts and stays after its body; at the
+ * tell's end `packRidges` raises the solid. Omitted cleanly when the cap or the placement fails.
+ *  - "If a Ram ended on a solid, do not spawn behind or through it": a rush that was cut leaves none.
+ *  - "the whole shape and both tips on visible, open floor, clear of current marks and solids": no solid and
+ *    no mark that is pending or live under any part of it; its site has rested (`siteFree`).
+ *  - "at least one route around a tip at the way-out width: 1.63 L between the tip and a damage shape, 1.16 L
+ *    between the tip and another solid": one tip at least is that far from every solid and every mark that hurts.
+ * PICK (l.562 words the open floor and names no test of it): the ridge is tested as the circles of its depth
+ * along its spine, a depth's half apart, each by the field's `freePlace`; a tip's way out is the field's
+ * answer for a body as wide as the gap, set beyond the tip. To undo: `spine` and `wayOut` below.
+ * PICK (`LandRule.SandRidgesCap`, "across regulars and elites": the state names no ridge): a barrier the
+ * enemies own is a ridge, and so is a bracket of this hand. To undo: `ridgesInPlay`.
+ */
+function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
+  if (bag.halt !== 0) return;
+  if (ridgesInPlay(state) >= ctx.data.number('LandRule.SandRidgesCap')) return;
+  const tick = state.clock.tick;
+  const from = ridge.tip === null ? { x: e.pos.x, y: e.pos.y } : { x: lock.ox + lock.ux * ridge.tip, y: lock.oy + lock.uy * ridge.tip };
+  const r = ridge.deep / 2;
+  const mid = { x: from.x + lock.ux * (ridge.ahead + r), y: from.y + lock.uy * (ridge.ahead + r) };
+  // Across the bearing: the spine's half, so that the whole length is `long` with its round ends.
+  const half = ridge.long / 2 - r;
+  const hx = -lock.uy * half;
+  const hy = lock.ux * half;
+  const spine: Vec[] = [];
+  for (let d = -half; d < half; d += r) spine.push({ x: mid.x - lock.uy * d, y: mid.y + lock.ux * d });
+  const tips: Vec[] = [{ x: mid.x - hx, y: mid.y - hy }, { x: mid.x + hx, y: mid.y + hy }];
+  spine.push(tips[1]!);
+  bag.sites = (bag.sites ?? []).filter((s) => tick < s.until);
+  const marks = state.hazards.filter((h) => h.phase !== 'spent');
+  for (const p of spine) {
+    if (!siteFree(state, ctx, bag, p, r)) return;
+    if (marks.some((h) => shapeTouches(h.shape, p, r))) return;
+  }
+  const wayOut = (tip: Vec, sign: number): boolean => {
+    const solid = { x: tip.x + sign * -lock.uy * (r + ridge.toSolid / 2), y: tip.y + sign * lock.ux * (r + ridge.toSolid / 2) };
+    const free = ctx.modules.field.freePlace?.(state, ctx, solid, ridge.toSolid / 2);
+    if (free !== undefined && (free.x !== solid.x || free.y !== solid.y)) return false;
+    return !marks.some((h) => h.effect === undefined && h.own['harm'] !== false && shapeTouches(h.shape, tip, r + ridge.toDamage));
+  };
+  if (!wayOut(tips[0]!, -1) && !wayOut(tips[1]!, 1)) return;
+  const at = tick + ridge.tell;
+  const packed: Packed = { x: mid.x, y: mid.y, hx, hy, r, solid: ridge.solid };
+  const h = addHazard(state, {
+    ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
+    shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
+    liveAt: at, endAt: at, once: true, raw: 0, effect: 'none', tellAt: tick,
+    own: { elite: true, form: 'ridge', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body },
+  });
+  ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
+  // The site rests from the solid's end, whether or not it packs.
+  bag.sites.push({ x: mid.x, y: mid.y, r: ridge.long / 2, until: at + ridge.solid + ridge.rest });
+}
+
+/**
+ * The brackets whose tell is over, once a tick: "At tell end recheck no rider or ground body overlaps ... If
+ * either fails, go straight to harmless crumble; do not delay or displace anything. Otherwise ... its exact
+ * footprint is solid" (ENEMIES-behaviours.md l.564). The solid is the field's (CONTRACT 3, S1, `raise`): it
+ * stops the shots at its near edge ("Straight floor-level projectiles from either side ... terminate at the
+ * near edge") and is taken off by the field at its `until`. A field that holds no `raise` raises nothing.
+ */
+function packRidges(state: State, ctx: Ctx): void {
+  const tick = state.clock.tick;
+  for (const h of state.hazards) {
+    const packed = h.own['ridge'] as Packed | null | undefined;
+    if (!packed || tick < h.liveAt) continue;
+    h.own['ridge'] = null;
+    const shape: SolidShape = { kind: 'capsule', x: packed.x, y: packed.y, hx: packed.hx, hy: packed.hy, r: packed.r };
+    const rider = state.rider.pos;
+    if (solidGap(shape, rider.x, rider.y, ctx.data.number('rider_body_radius_L')) < 0) continue;
+    if (state.enemies.some((o) => !o.gone && (o.pose ?? 'ground') === 'ground' && solidGap(shape, o.pos.x, o.pos.y, o.radius) < 0)) continue;
+    if (ctx.modules.field.raise === undefined) continue;
+    ctx.modules.field.raise(state, ctx, { shape, until: tick + packed.solid, owner: 'enemies', ownerId: h.ownerId, stopsShots: true });
+    // "S1 packs into a continuous low crest" (l.563): the ridge's strike, on the tick it is solid.
+    ctx.emit({ type: 'attackBeat', id: h.ownerId, hazard: h.id, body: h.own['body'] as DataId, attack: RIDGES, class: 'none', beat: 'strike', pos: { x: packed.x, y: packed.y } });
+  }
+}
+
+function recover(ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, from: number): void {
   const k = keys(e);
   // "Active Shield-Wall Rally links snap immediately" (l.57, Heavy Cleave's Recovery).
   if (card.snaps) {
@@ -528,6 +763,7 @@ function recover(e: Enemy, host: Host, bag: EliteBag, card: Card, from: number):
     forget(bag);
   }
   bag.st = 'recover';
+  bare(ctx, e, card.name, 'recovery');
   bag.until = from + card.recovery;
   bag.guard = card.open ? 'down' : 'up';
   k.st = 'recover';
@@ -727,15 +963,20 @@ function takePlace(e: Enemy, host: Host, bag: EliteBag): boolean {
  * tell or live; a mark of it that hurts waits to be laid; the act is in its tell (a rally and a summon are
  * announced to the strike's first tick, when the links are on and the births are made: "Non-damaging buffs
  * count while announced, not while their links sit on screen", "active spawn cue"); a further act or a chained
- * card may follow ("including linked attacks"). What a card leaves to the land (`own.stays`) holds no place.
+ * card may follow ("including linked attacks"). What a card leaves to the land (`own.stays`: a pool, a ridge)
+ * holds the place while it is warned and none once it lies (ENEMIES-elites.md l.174, Acid Stampede: "Reserves
+ * one elite warning place through final trail puddle resolution"; from then the pool is under its own cap).
+ * PICK (l.174, "resolution" is not worded further): a puddle is resolved on the tick its warning ends and it
+ * lies live; its seconds on the ground hold no place. To undo: the `stays` test of this function.
  */
 function canHurt(state: State, e: Enemy, bag: EliteBag, cards: Card[]): boolean {
-  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.own['harm'] === true && h.own['stays'] !== true)) return true;
+  if (state.hazards.some((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase !== 'spent' && h.own['elite'] === true && h.own['harm'] === true && (h.own['stays'] !== true || h.phase === 'tell'))) return true;
   if (bag.later.some((l) => cards[l.card]?.acts[l.act]?.marks[l.mark]?.cls != null)) return true;
   const card = bag.card >= 0 ? cards[bag.card] : undefined;
   if (!card) return false;
   if (bag.st === 'tell' || bag.st === 'pivot' || bag.st === 'chain') return true;
-  return bag.st === 'strike' && (bag.act + 1 < card.acts.length || card.chain !== undefined && card.chain !== null);
+  // A rush that leaves puddles lays them on the tick it is done: until then they are still to come (l.174).
+  return bag.st === 'strike' && (bag.act + 1 < card.acts.length || card.chain !== undefined && card.chain !== null || card.pool !== null);
 }
 
 /** Give the body's place back on the first tick nothing of its card can hurt. */
@@ -760,7 +1001,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
     bag.cds = bag.left.map((left) => tick + left);
     bag.left = [];
   }
-  refresh(state, e, host, bag);
+  refresh(state, ctx, e, host, bag);
   let fresh = -1;
   if (bag.card >= 0) {
     const card = cards[bag.card]!;
@@ -771,13 +1012,19 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       bag.until = tick + act.strike;
       k.st = 'strike';
       k.until = bag.until;
-      strikeBegins(state, e, host, bag, card);
+      strikeBegins(state, ctx, e, host, bag, card);
+      // An act none of whose marks hurts strikes with no hazard (a call's births, a rally's links).
+      if (!act.marks.some((m) => m.cls !== null)) bare(ctx, e, card.name, 'strike');
     }
     if (bag.st === 'strike' && tick >= bag.until) {
       const from = card.from === 'start' ? bag.start : tick;
       const look = lookAt(state, e, bag, -1);
       e.vel = { x: 0, y: 0 };
-      if (bag.act + 1 < card.acts.length && card.again(look)) {
+      const more = bag.act + 1 < card.acts.length && card.again(look) !== null;
+      // What the card leaves along its wake, once its last strike is done.
+      if (!more && card.pool && bag.lock) seedPools(state, ctx, e, host, bag, card, card.pool, bag.lock);
+      if (!more && card.ridge && bag.lock) seedRidge(state, ctx, e, bag, card, card.ridge, bag.lock);
+      if (more) {
         // A pivot before the next act of the card (l.112: "brief pivot settle between lunges").
         bag.st = 'pivot';
         bag.until = from + card.rest;
@@ -788,16 +1035,16 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
         bag.until = from + card.chain.rest;
         k.st = 'recover';
         k.until = bag.until;
-      } else recover(e, host, bag, card, from);
+      } else recover(ctx, e, host, bag, card, from);
     }
     if (bag.st === 'pivot' && tick >= bag.until) {
       // "Before lunge 2 and lunge 3, re-check range ..., clear lane ...; abort chain early if any check fails" (l.108).
       const lock = card.again(lookAt(state, e, bag, -1));
-      if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, e, host, bag, cards, bag.act + 1, lock);
-      else recover(e, host, bag, card, tick);
+      if (lock && clearLane(e, host, card.acts[bag.act + 1]!, lock)) beginAct(state, ctx, e, host, bag, cards, bag.act + 1, lock);
+      else recover(ctx, e, host, bag, card, tick);
     } else if (bag.st === 'chain' && tick >= bag.until) {
       bag.first = bag.card;
-      beginCard(state, e, host, bag, cards, card.chain!.to, lockOn(state, e));
+      beginCard(state, ctx, e, host, bag, cards, card.chain!.to, lockOn(state, e));
     } else if (bag.st === 'recover' && tick >= bag.until) {
       // "`Cooldown` 7.50 s after zone expires" (l.272): a card whose effect stays counts its cooldown from the
       // later of its recovery's end and the effect's end.
@@ -823,7 +1070,7 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
           if (h && h.own['form'] === 'rush') h.phase = 'spent';
         }
         k.hz = -1;
-        recover(e, host, bag, cards[bag.card]!, tick);
+        recover(ctx, e, host, bag, cards[bag.card]!, tick);
       } else if (now.rush > 0 && bag.halt === 0 && bag.lock) {
         // A rush carries the body the lane's length in the strike's ticks (l.177 "fixed strike travel, not a gait").
         const step = now.rush / now.strike;
@@ -846,11 +1093,11 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
       if (!takePlace(e, host, bag)) break;
-      beginCard(state, e, host, bag, cards, at, lock);
+      beginCard(state, ctx, e, host, bag, cards, at, lock);
       break;
     }
   }
-  tend(state, e, host, bag, cards);
+  tend(state, ctx, e, host, bag, cards);
   if (bag.halt === 2) bag.halt = 1;
   givePlace(state, e, host, bag, cards);
   return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
@@ -920,11 +1167,13 @@ export const elites: Hand = {
       if (h && loosed(h)) continue;
       rec.end += 1;
       // The module shifts the hazard of its key `hz` itself (../frame.ts, CardKeys).
-      if (rec.id === first) continue;
-      if (h && h.phase !== 'spent') {
+      if (rec.id !== first && h && h.phase !== 'spent') {
         h.liveAt += 1;
         h.endAt += 1;
       }
+      // "Its marks in place until thaw" (l.20): a mark the module's pass set live on the very tick the hold
+      // began waits as a mark again; it strikes, and sends its strike, at the thaw.
+      if (h && h.phase === 'live' && tick < h.liveAt) h.phase = 'tell';
     }
     show(state, ctx, e);
   },
@@ -935,6 +1184,7 @@ export const elites: Hand = {
    * (l.143 "capped at one Hit total", l.341 "Hit once maximum", l.486 "capped at one Hit maximum"): when one of a flock is gone before its end, the rest go.
    */
   tick(state: State, ctx: Ctx, host: Host): void {
+    packRidges(state, ctx);
     // The planted zones, whether their bodies think on this tick or are held.
     for (const e of state.enemies) {
       const bag = e.ai['elite'] as unknown as EliteBag | undefined;
@@ -946,6 +1196,8 @@ export const elites: Hand = {
     const key = (h: Hazard): string => `${h.ownerId}:${String(h.own['cast'])}:${String(h.own['g'])}`;
     for (const h of state.hazards) if (loosed(h)) flying.set(key(h), (flying.get(key(h)) ?? 0) + 1);
     const tick = state.clock.tick;
+    // The strike of what no body tends: a shot on the tick it leaves, whether its caster thinks or is held.
+    for (const h of state.hazards) if (strikes(h) && loosed(h)) struck(ctx, h);
     for (const h of state.hazards) {
       if (!loosed(h)) continue;
       const flock = h.own['flock'] as number;
