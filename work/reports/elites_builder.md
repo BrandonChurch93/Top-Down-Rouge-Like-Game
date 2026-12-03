@@ -2,6 +2,135 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 3 (Dec 3, 2026, 5:31 AM MT), branch agent/elites, code rev 8f16950b
+
+By the lead's order of 5:17 AM MT (the manager's BUILD-24, point 2, and its point 1 on `Enemy.act`). It
+stands on 3f2f71cb, which is ELITES 2 a6102335 and one commit more (section 4). It holds main 4d7e88cd and
+no rev of the enemies' owner newer than ELITES 2 held; DV17 is not in it (not on main).
+
+### 1. The five rallies link the gait and the land their When lines name
+
+- `Whom` (src/sim/enemies/elites/cards.ts): the gaits a line names (the roster's class words, or none named)
+  and whether the body is of the caster's own land. Each rally holds its own as `rally.who`:
+  Shield-Wall Rally l.42 "walking regular": Walk, any land. Pack Snarl l.119 "walking or running Weald
+  regular": Walk or Run, own land. Solar Standard l.272 "walking desert regular": Walk, own land (its planted
+  zone, l.275, takes in the same bodies and no other). Harmonic Cadence l.551 "walking LA8 statue regular":
+  Walk, own land. Drowned Toll l.206: its gate is "at least one unlinked mire regular" (own land, no gait
+  named) and whom it links is "up to 5 eligible walking regulars" (Walk, no land named), each as written.
+- The gait is the roster's word, by the body's land and name (`rosterGait`, src/sim/enemies/elites/reads.ts:
+  `Stats.classes.speed`, or `.gait` where the roster writes it so); the land is the catalogue's `Land` of the
+  body. This is the word the module's body def is made of (src/sim/enemies/bodies.ts, `gait`); the hand
+  reads it of the data and not of bodies.ts because the owner's rule gives a hand the frame, the contract,
+  the data, core and hand.ts, nothing else of the folder.
+- The pick "a body's gait and land are not read" is out of play.ts. What is left of that comment is the
+  narrower pick it also held: a Burrower is left out wherever it is (l.42 leaves out "Burrowers
+  underground"; the state on main holds no word for under the ground). "children" wait on the child form.
+- NEW PICK (cards.ts, Pack Snarl): l.119 names three bodies in brackets, "(Briar Thrall, Dire Wolf,
+  Briarling)"; they are read as examples and the gait and the land decide (the Briarling is a child).
+- NEW PICK (cards.ts, Harmonic Cadence): "statue regular" (l.551); no field of the roster names a body a
+  statue (ENEMIES-rosters.md l.900: "every living statue on the terrace"), so every regular of LA8 is one.
+- Tests, tests/sim/enemies/elites/rallies.test.ts (31). In the real module on LA1.1: the roster names the
+  Gargoyle Hound `Run` and the Boar Raider `Walk`; with Hounds alone beside the Captain the Rally is never
+  laid and no Hound is linked; with a Boar Raider and a Hound beside him the Rally is laid, the Boar Raider
+  is linked and the Hound is not. In the hand's bed, each of the five with every body its line names (it
+  begins and links it), every body it does not (alone, the card does not begin: a runner, a slow body, a
+  walker or a runner of another land) and all of them together (the named ones are linked and no other).
+  The Toll: no regular and no clear spot, it does not begin; a walker of another land does not open it; a
+  walking mire regular opens it and is linked; a running mire regular opens it and is not linked.
+- THE CONTROL (MEASURED): with the gait's read taken out of `eligibleNear`, 16 of the 31 fail, the two LA1.1
+  tests of the real module among them; with the land's read taken out, 9 of the 31 fail. The file was put
+  back after each (`cmp`).
+- The tests that set a regular beside an elite now set a walker of the elite's own land (`bed.regular`,
+  `walkerOf` in bed.ts; module.test.ts and soak.test.ts): before, they set the elite's own body, or the
+  first taught body of LA1.1, which four of the five rallies no longer link (MEASURED: 16 tests red until
+  the tests were mended; no rule of the game was changed to make them green).
+
+### 2. Enemy.act (CONTRACT 3, E15)
+
+- The hand writes `e.act` for a body it plays, after its think and after its hold (`show`, play.ts): 'tell'
+  from the tell's first tick, 'strike', 'recover' (a pivot between two acts and the rest before a chained
+  card are 'recover'; the next act reads 'tell' again with the same card; the chained card reads its own
+  heading from its tell). `since` is the first tick of the state, `until` the tick it ends (it moves a tick
+  a held tick, as the keys' `until` does), `dir` the act's locked bearing. Between cards, and after `leave`,
+  the body holds no `act` ("absent = 'move'").
+- NEW PICK (play.ts, `show`): `card` is the card's heading ("Heavy Cleave, Ironclad Captain"), the key the
+  data's tables of the elites' cards are read by; the data names no code for an elite's card (`code?` of
+  src/data/attack-cards.ts is held by the kit's cards alone). Every hazard of the hand now holds the same
+  heading as `Hazard.card`, so that "`card` is the code Hazard.card holds" is true of them. No file of
+  origin/main under src reads a hazard's `card`, and none under src/scene, src/app or src/sound reads `.act`
+  (MEASURED by git grep this stretch).
+- Tests. bed.ts `actHolds`, asked on every tick of every bed of the folder: the act's state and `until` are
+  the keys', its card the card under way, the tick lies in it, `dir` is a unit vector, and every hazard of
+  the body holds its own card's heading. bed.ts `prove`, in each of the 32 cards' own tests: on the tell's
+  first tick the act is the tell, since that tick, until the tell's end, with the heading and the lock.
+  tests/sim/enemies/elites/act.test.ts (6): Triple Briar Lunge reads tell, strike, recover three times with
+  one card; Twin-Blade Rush reads into X-Cleave Finish; a held body keeps state and `since` and its `until`
+  moves; a body that leaves holds none; in the real module on LA1.1 the Captain and the Houndmaster each
+  read every card of theirs as 'tell' on the tell's first tick, no mark of a card lies before the act has
+  read that card, and after the module's whole tick the act is as the hand wrote it.
+- THE CONTROLS (MEASURED, on act.test.ts, ironclad-captain.test.ts and machine.test.ts, 28 tests): no write
+  after the think, 27 fail; no write after the hold, 3 fail; the act kept in `leave`, 1 fails; no
+  `Hazard.card`, 27 fail; `since` written anew each tick, 3 fail. The file was put back (`cmp`).
+- For the owner: the contract says "Its owner copies it once a tick, after every body has thought". If the
+  module's ENEMIES ACT writes `act` for every body of owner 'enemies' it would write over this; the hand
+  plays the bodies for which `elites.plays(e)` is true.
+
+### 3. The elites' cards of LA1.1 and their ground marks through the tell (MEASURED in the bed)
+
+None of the four lays nothing: each holds at least one hazard in its tell on every tick of the tell.
+
+| Card | Tell, ticks | On the tell's first tick | Least marks on a tell tick | Of them harmful |
+|---|---|---|---|---|
+| Shield-Wall Rally, Ironclad Captain (l.40) | 54 | 1 neutral circle (the rally's reach) | 1 | 0 |
+| Heavy Cleave, Ironclad Captain (l.51) | 57 | 1 cone, Heavy | 1 | 1 |
+| Kennel Call, Houndmaster (l.72) | 69 | 3 neutral circles (a spawn site each) | 3 | 0 |
+| Chain-Collar Lash, Houndmaster (l.83) | 51 | 1 lane (a capsule), Hit | 1 | 1 |
+
+The two that lay no danger mark are the two whose cards say "No red danger mark" (src/data/attack-cards.json:
+`groundMark.lays` false for both; `noDamage` true for the Rally); neither hurts the rider in this hand. Their
+neutral mark is, by an old pick of this hand, a hazard that ends on the tick its tell does (class Graze, raw
+0, `own.harm` false), so what the scene draws for it is the scene's reading of that hazard. The Hounds a
+Kennel Call bears are the module's bodies, and their strikes the module's cards. The Rally's row was
+measured with a walking regular beside the Captain; Kennel Call's with all three sites clear.
+
+### 4. What 3f2f71cb adds over ELITES 2 a6102335
+
+One commit: shots and strips end at a boundary wall, and a shot ends at a solid laid for a time that stops
+shots; a stopped orb splits into nothing. cards.ts, play.ts and the new tests/sim/enemies/elites/walls.test.ts
+(19). One PICK (`openTo`, play.ts: a lane or a shot ends where its centre line first meets the wall, by the
+contract's `firstHit` with radius 0). The cards' `waits` on wall clipping went out with it. Its focused
+proofs, MEASURED on 3f2f71cb before this rev: tsc clean; tests/sim/enemies 44 files, 504 passed, 0 failed.
+Its rule-offs (11 by my note of that hour, each red with its rule off) were run on the local branch it was
+written on, before the cherry-pick; I did not run them again on 3f2f71cb.
+
+### MEASURED on this rev (5:29 AM MT, the tree of 8f16950b)
+
+- `npx tsc --noEmit`: exit 0.
+- `npx vitest run tests/sim/enemies`: 46 files passed, 0 failed; 541 tests passed, 0 failed.
+- By the order: no whole `npm test` and no `npm run build` on this rev. Both are UNKNOWN for it. The last
+  whole run is ELITES 2's (b43e9106).
+
+### PICKS: 30 (cards.ts 12, play.ts 18)
+
+27 before (26 of ELITES 2 and `openTo`). In: Pack Snarl's brackets, the statue, the act's card code. The
+gait-and-land pick is narrowed to the Burrower, as said above, and stays one pick.
+
+### NOT DONE
+
+- On a local branch, waiting on DV17 on main: Troll Bile Pools, Sand Ridge. Unfinished there: `attackBeat`,
+  `enemyBeat`.
+- Ashen Finality (`Hand.died`), Briar Snag and Root Glyph (the rider reads `effect` 'slow' in B C3 HAZARD
+  4485be55, STATED by B, not on main), the Level 6 trims, the Chime-Staff, the Glamour copy, the child form
+  (the owner's), the EscapeGap.
+- A Burrower above the ground in a rally: waits on `Enemy.pose` (the owner's 76c40c8b, not on main).
+
+### QUESTIONS, each with my pick
+
+1. The Chime-Staff's form and owner (the contract's 'part' is "owner 'boss'", types.ts l.449; the owner of
+   the frame sent me to the lead). Pick: form 'part' with owner 'enemies', planted by an optional
+   `host.plant?.()` of the frame.
+2. The act's `card` for an elite: the heading. Pick as built; one name to change when the data names a code.
+
 ## ELITES 2 (Dec 3, 2026, 4:57 AM MT), branch agent/elites
 
 On top of rev 7 and the STATE note (both below). Holds main 4d7e88cd (T26: CONTRACT 3, DV16) and no newer rev of the enemies' owner than 5e8c2e2 (its head 1076f827 is not mailed to me and is not merged). The two
