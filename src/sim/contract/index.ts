@@ -11,6 +11,8 @@ export * from './modules';
 export * from './data';
 export * from './hash';
 export * from './state';
+export * from './solids';
+export * from './ground';
 export * from './ctx';
 export * from './stubs';
 export * from './fixture';

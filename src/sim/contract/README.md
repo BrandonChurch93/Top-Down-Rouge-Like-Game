@@ -8,6 +8,8 @@ Everything in this folder, once the lead has merged it. A change goes through th
 
 A module imports only `src/sim/contract/index` (types with `import type`), `src/data/index` and `src/core/rng`.
 
+**Contract 2 (Dec 2, 2026) is a DRAFT** on the branch `agent/contract-2`, for the lead's reading before anyone builds on it: the solid props and their one helper, the y line, the Smite flag of a hit, the Fire death of a leaving. Its section is the last of this page. It is additive and moves no run: the list of solids is empty until the field fills it.
+
 **Revision 1 (Dec 2, 2026) is in.** It is the one revision the lead gathered from every builder's asks and from the integration bed. What it added, and what each owner fills, is the last section of this page. It is additive: a module merged before it builds and runs as it did.
 
 ## The files
@@ -28,6 +30,8 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
+| `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
+| `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 
 ## What a module is
 
@@ -109,7 +113,7 @@ Each module writes its own part and reads the others. What the contract does not
 | `clock` (but `held`), `due` (but the clearing of `bossWarning`), `run.pause`, `run.frozen`, `run.gateTick`, `view.base`, `view.w` and `view.h` when the window changes, `rng`, `log` | the loop |
 | `clock.held`, `boss`, `fightsDone` | boss |
 | `run.overlay` | its owner: cards (`hand`), chests (`chest`), rider (`revive`) |
-| `run.phase`, `run.settleUntil`, `run.end`, `gold`, `field` (but the chests' fields) | field |
+| `run.phase`, `run.settleUntil`, `run.end`, `gold`, `field` (but the chests' fields), `field.solids` (contract 2: the field alone) | field |
 | `rider`, `view.x`, `view.y`, `view.zoom` and with it `view.w`, `view.h` on every tick (the camera at a ring), `stats.hitsTaken`, `stats.lostByMinute` | rider |
 | `build.weapons[].own`, `build.derived`, `build.mutation`, `enemy.status`, `enemy.slowMult`, `enemy.stunUntil`, `stats.damageByWeapon`, `stats.firstEvolutionTick` | weapons |
 | `build.weapons`, `build.relics` (the slots and ranks), `build.banished`, `build.closed`, `charges` (but `redraw`), `xp`, `draws.levelUp`, `stats.cards`, `stats.firstCardTick`, `stats.levelByMinute` | cards |
@@ -236,4 +240,91 @@ Reduce motion and Quick Chests reach the rules as logged input, at the start and
 PICKS: the shape is the lead's own offer; the input is taken at the gate and not in step 1 (Settings opens from Pause, where no world tick runs); `reduce_motion = auto` (the device's own setting, `BALANCE-feel.md` l.467) is not on in the rules, which read no machine: the app reads the device and gives what it found in `RunStart.options` or by the input.
 
 Who reads it (theirs, not written here): the rider's camera (`optionOn(state, ctx.data, 'reduceMotion')`: the lead is 0 under it, `BALANCE-feel.md` l.173 and l.178); the chests (`optionOn(state, ctx.data, 'quickChests')` in place of `settingFlag('quick_chests')`, `src/sim/chests/index.ts` l.245); the app sends the input and fills the start; capture and replay carry both in the file as they carry every start and input.
+
+## Contract 2 (Dec 2, 2026; DRAFT for the lead's reading; the lead's order of 9:45 PM MT)
+
+Additive, as revision 1 was: each new field is optional and each new call is an optional member. No behaviour moves and no hash moves: no module writes a solid yet, and an empty list is hashed as if it were not there. Tests: `tests/sim/contract/solids.test.ts`, `tests/sim/contract/contract2.test.ts`.
+
+| # | What | Where |
+|---|---|---|
+| a | `Solid { id, class, shape }`, `SolidClass` (`small`, `medium`, `long`), `SolidShape` (a circle `x, y, r`; a capsule `x, y, half, r, angle`); `State.field.solids?: Solid[]`; `solidsOf(state)`, the one reader | `types.ts`, `state.ts` |
+| b | The one shared helper, pure functions over that list | `solids.ts` |
+| c | `FieldModule.solidsWindow?(state, ctx)`; `solidsReach(data)`; the hash, rule 8 | `modules.ts`, `solids.ts`, `hash.ts`, `src/sim/loop/sim.ts` |
+| d | Which way y grows: `planPoint(x, y)`, `CLOCKWISE`, `leftOf(facing)`, `rightOf(facing)` | `ground.ts` |
+| e | `EnemyHit.smite?: boolean` and with it the event `enemyHit.smite?` | `modules.ts`, `events.ts` |
+| f | `SharedStatus.burning?`, `Departure.burning?` (filled by `noteDeparture`), the event `enemyKilled.burning?` | `types.ts`, `state.ts`, `events.ts` |
+| g | Nothing: the zoom's goal is not on the contract (below) | - |
+
+### The solids (`game-plan/BALANCE-feel.md` l.316 to l.332)
+
+**What a solid is.** One solid prop of the level: a whole-number `id`, its class and its shape in L on the state's ground. A Small and a Medium solid are circles (`prop_small_radius_L`, `prop_medium_radius_L`); a Long solid is a capsule. A ground decal is no solid and is never in the list. A solid has no health and never leaves; the breakable props of `state.field.props` are another thing and stop no body.
+
+**Who is stopped (l.326).** Ground bodies only: the knight, ground enemies and bosses. Never a shot, a danger mark, a weapon of the player or a flier. Solids stay where they are when a ring forms. The record holds no flag for this: every interior prop has the same three (`blocks_ground_bodies`, not fliers, not shots and marks), so the rule is this paragraph. A body's owner knows its fliers and asks nothing for them; a push is applied by the body's owner (`SharedStatus.push`), so the owner clips it.
+
+**The capsule.** `{ kind: 'capsule', x, y, half, r, angle }`: a spine of `half` each way from the centre along `angle` (radians, `atan2(y, x)` of the spine's direction), thickened by `r` all round. Its whole length is `2 x half + 2 x r`, its depth `2 x r`. PICK (`BALANCE-feel.md` l.321, "`2.60 L` long x `1.00 L` deep", does not say whether the round ends lie inside the length): `solidCapsule(x, y, length, depth, angle)` takes the length as the whole length, the round ends included. To undo: that one function.
+
+**The list is a window.** The Open Field has no edge, so the solids of a level are a pure function of the level's seed and the place, and `state.field.solids` holds only those near the view: every solid any part of which lies in the rectangle shown (`state.view` `x, y, w, h`) grown on each side by `solidsReach(data)`, in id order. PICK: the reach is `despawn_far_margin_L` (`BALANCE-feel.md` l.400): an ordinary body that far past the edge leaves, and a spawn of `spawn_ring_margin_L` past the edge is inside it. What stands outside the window is not known to a reader: an elite that waits farther out walks as if the ground were clear there. No list grows without end, and a replay holds: the same place gives the same solids on every tick, the field draws from no kept stream for them and reads no clock.
+
+**The id.** The solid's own for the whole level: the same solid has the same id every time it comes into the window, and no two solids of a level share one. It is the field's, a function of the place (of the cell, if the field places by cells), never `takeId`.
+
+**Who writes it, and in which step.** The field alone, by its `solidsWindow(state, ctx)`, which makes the list again for the view as it stands. The field calls it itself in `init` (the list at tick 0), in `cleanUp` (step 15: after the camera's step 5 of that tick, so the list that the scene draws and that the next tick's steps 4 to 7 read is in step with the view) and in `settle` (the camera eases on in the settling). The loop calls `field.solidsWindow?.()` in one place: when it takes an input `view`, at the gate, under an overlay and in Pause too, where no step of the field runs. PICK (the order did not name the step): step 15 and not step 3, because the view moves in step 5.
+
+**The one helper (`solids.ts`).** Pure functions; core/math only; they write nothing. Hand them `solidsOf(state)`.
+
+| Function | Gives | For |
+|---|---|---|
+| `solidGap(shape, x, y, r = 0)` | the distance from a circle to a solid: edge to edge, 0 touching, under 0 by the depth of an overlap | everyone |
+| `solidNormal(shape, x, y)` | the unit vector out of the solid at a place | the enemies' way round, separation |
+| `pushOut(shape, x, y, r, clear = 0)` | the nearest place where the circle is clear of the solid by `clear`; the place itself when it is | separation, a spawn nudged off a solid, a body found inside one |
+| `slideStep(shape, x, y, r, dx, dy)` | the tangent slide past one solid (l.330): the step really taken; the part into the solid is taken off, the whole part along its edge is kept; a clear end gives the step back bit for bit | the knight, ground enemies |
+| `moveRound(solids, x, y, r, dx, dy)` | the place after a whole step slid past every solid, in the list's order | the knight's `move`, the enemies' `move`, the boss's `move` |
+| `placeFree(solids, x, y, r, clear = 0)` | is this place free for a circle of radius `r` | spawns, a chest's or a pickup's place, the boss's entry, the riders |
+| `nearestSolid(solids, x, y, r = 0)` | the nearest solid and its gap, or null | the way round, the riders |
+| `firstHit(solids, x0, y0, x1, y1, r = 0)` | the first solid a circle of radius `r` meets on a straight path: the solid, the share of the path `t`, the place, the way out there; null when clear | the feelers of l.331 (`r` 0), a push or a charge longer than a step, the boss's way out (l.326), a Breaker's charge that ends on a pillar |
+
+`slideStep` and `moveRound` test the step's end, so they are for a step no longer than a solid is thick; a longer move asks `firstHit` first. `moveRound` makes one pass: by `prop_min_gap_L` no body of the game reaches two solids at once. A centre that lies on a spine itself is pushed out square to the spine, always to the same side: a tie-break, the same on every machine.
+
+**The placement's shape (the field's; offered to B, not built here).** Cells of a square grid; a cell's solid, its class, its place inside the cell and a Long solid's angle come from a stream made from the level's seed and the cell's two whole numbers (a stream of its own for each cell, never a kept stream), so a cell asked twice gives the same solid; the id is made from the cell's two numbers; the window is the cells that the reach touches. The plan gives the density (`prop_density_per_100L2`), the least gap (`prop_min_gap_L`) and the clear start (`prop_start_clear_L`); it does not give the cell's side, the shares of the three classes or a Long solid's angles: those are B's picks, to the lead with the lines read.
+
+### Which way y grows (`ground.ts`)
+
+- **The state.** x grows to the right of the screen and y grows DOWN the screen. The scene draws the state as it stands, with no flip (`src/scenes/level/view.ts` l.97), and the camera's lines already read it so (`src/sim/rider/index.ts` l.166). An angle is `atan2(y, x)`: 0 along +x, a quarter turn along +y, which is down the screen.
+- **The plan.** y grows north, up the screen (`BALANCE-feel.md` l.307: `G1` North at `(0, +18)`).
+- **How the two map.** By the sign of y alone: `planPoint(x, y)` gives `{ x, y: -y }` and is its own inverse. Every point the plan gives in L (a gate, a pillar of the courtyard, a place of a boss card) goes through it; `G1` North stands at `(0, -18)` in the state, at the top of the screen.
+- **`clockwise`, `left`, `right`.** As the player sees them on the screen. A turn the player sees as clockwise is one in which the state's angle grows: `CLOCKWISE` is `+1`. The left of a facing, as the player sees the body from above (the knight's own left hand, `BALANCE-weapons.md` l.121), is `leftOf(facing)`, a quarter turn against the clock; `rightOf(facing)` a quarter turn with it. Facing north, the left is the west and the left of the screen.
+
+STATED, read and not run, for the owners (nothing is mended here): the boss's Quake reads it so already (`src/sim/boss/index.ts` l.517). The weapons' frame holds `LEFT = 1` with the words "If the scene draws y down the screen, flip this one sign" (`src/sim/weapons/frame.ts` l.22 to l.27): by this page the sign is `-CLOCKWISE`, so the Flail and the Greatsword's first cut turn the other way than the plan says until C flips it. That flip moves ridden runs: it lands after the gate.
+
+### The Smite flag and the Fire death
+
+- `EnemyHit.smite?: boolean`: true when Smite acted on this hit: the weapon's row marks it and the body is one Smite acts on (`BALANCE-build.md` l.45 and l.89), so the bonus is in `amount`. The weapons set it; whoever lands the hit (`enemies.damage`, `boss.damage`) copies it to the event `enemyHit.smite?`; the scene gives such a hit a number of its own (`GAME-PLAN-settings.md` l.38). PICK: a hit that the row marks on a body Smite does not act on is no Smite hit (l.89: "Normal hits on ordinary foes").
+- `Departure.burning?: boolean` and the event `enemyKilled.burning?`: "An enemy that dies burning uses the Fire death, no matter which eligible source dealt the last hit" (`BALANCE-build.md` l.92). The weapons keep `SharedStatus.burning` true while a Burn stands on a body and delete the key when none does; `noteDeparture` reads it and writes `burning: true` on the record, and no key when the body did not burn (so a record of today is what it was); the sender of `enemyKilled` copies it from the record that `noteDeparture` gives back.
+
+### The zoom's goal
+
+Not on the contract. With Reduce motion the zoom's step at a ring is the rules' own (the rider builds it): `state.view.zoom` is then the zoom that stands, the scene draws the view as the state holds it, and no reader needs where an ease is going.
+
+### What each owner fills (nothing breaks until he does)
+
+| Owner | His |
+|---|---|
+| B, field | `solidsWindow` and the placement; `state.field.solids`; a chest, a pickup and a breakable prop placed on free ground (`placeFree`) |
+| B, rider | the knight's step through `moveRound` (l.330); Reduce motion's step of the zoom |
+| C, weapons | `EnemyHit.smite`; `SharedStatus.burning`; `LEFT` by `CLOCKWISE`; a weapon's push is clipped by the body's owner, not by the weapon |
+| D, enemies | ground bodies through `moveRound` and the two feelers with `firstHit` (l.331); separation and an applied push kept out of a solid; a spawn on free ground; fliers ask nothing; `smite` copied to `enemyHit`, `burning` to `enemyKilled` |
+| D, director | a spawn place that is free (`placeFree`), or the enemies nudge it (`pushOut`): one of the two, the lead's word |
+| J, boss | the boss's body through `moveRound`; the way out's path with `firstHit` (l.326: an attack's only safe gap never hides behind a solid); a Breaker's charge that meets a solid; `smite` and `burning` on its own events |
+| F, scene | draws `solidsOf(state)` by id and class; the Smite number; the Fire death |
+| H, riders | steer round solids with `nearestSolid` and `firstHit` |
+
+### The picks of contract 2
+
+1. The capsule's length holds its round ends (`solids.ts`, `solidCapsule`; `BALANCE-feel.md` l.321).
+2. The window reaches `despawn_far_margin_L` past the view (`solids.ts`, `SOLIDS_REACH_SETTING`; l.400).
+3. The field writes the window in step 15, in `init` and in `settle`; the loop calls it at an input `view` (`modules.ts`, `solidsWindow`).
+4. The hash, rule 8: an absent or an empty list of solids is not hashed (`hash.ts`).
+5. No flag for a flier on a body: the owner knows its own.
+6. `left` and `right` of a facing are the body's own hands as the player sees it from above, not the sides of the screen (`ground.ts`; `BALANCE-weapons.md` l.121).
+7. A Smite hit is one on which Smite acted (`modules.ts`, `EnemyHit.smite`; `BALANCE-build.md` l.89).
+8. `burning` reaches the record through one shared status key that the weapons keep (`types.ts`, `SharedStatus.burning`), and is written only when true.
 

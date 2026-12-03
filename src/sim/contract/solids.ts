@@ -1,0 +1,237 @@
+// Contract 2: the solid props (game-plan/BALANCE-feel.md l.316 to l.332) and the one shared helper for all
+// who must not pass through one: the knight's slide, the enemies' way round, separation, pushes, spawns, the
+// boss's way out, the riders. Pure functions over the list of the state (solidsOf(state)); nothing here
+// writes the state, draws a random number or reads a clock. core/math only.
+//
+// Who is stopped (l.326): ground bodies only: the knight, ground enemies and bosses. Never a shot, a danger
+// mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
+// PICK (l.326 names fliers; the contract's Enemy holds no word for one): no flag for a flier is added to a
+// body. Only its owner moves it, and a push is applied by its owner, so nobody else has to know.
+//
+// One reading runs through the file: every solid is a spine thickened by a radius. A circle's spine is a
+// point; a capsule's is the stretch of `half` each way from its centre along `angle`.
+import { cos, hypot, sin } from '../../core/math';
+import type { SimData } from './data';
+import type { Solid, SolidShape, Vec } from './types';
+
+/**
+ * The setting that says how far past the view's edge the window of state.field.solids reaches.
+ * PICK (BALANCE-feel.md l.400, the far removal): an ordinary body that lies despawn_far_margin_L past the
+ * edge leaves, so no ordinary ground body stands for long where the window does not reach, and a spawn of
+ * spawn_ring_margin_L past the edge is inside it. To undo: name another setting here.
+ */
+export const SOLIDS_REACH_SETTING = 'despawn_far_margin_L';
+
+/** How far past each side of the view's rectangle the window of state.field.solids reaches, in L. */
+export function solidsReach(data: SimData): number {
+  return data.number(SOLIDS_REACH_SETTING);
+}
+
+/** A circle solid's shape. */
+export function solidCircle(x: number, y: number, r: number): SolidShape {
+  return { kind: 'circle', x, y, r };
+}
+
+/**
+ * A capsule solid's shape from the plan's two sizes (l.321, "2.60 L long x 1.00 L deep").
+ * PICK (l.321 gives a capsule by its length and its depth and does not say whether the round ends lie
+ * inside the length): `length` is the whole length, the round ends included, so the spine's half-length is
+ * (length - depth) / 2 and the radius depth / 2. To undo: change this one function.
+ */
+export function solidCapsule(x: number, y: number, length: number, depth: number, angle: number): SolidShape {
+  if (!(depth > 0) || !(length >= depth)) throw new Error(`A capsule of length ${length} and depth ${depth} is no capsule`);
+  return { kind: 'capsule', x, y, half: (length - depth) / 2, r: depth / 2, angle };
+}
+
+/** The spine of a shape: its centre, the unit vector along it and its half-length (0 for a circle). */
+interface Spine {
+  x: number; y: number; ux: number; uy: number; half: number; r: number;
+}
+
+function spineOf(shape: SolidShape): Spine {
+  if (shape.kind === 'circle') return { x: shape.x, y: shape.y, ux: 1, uy: 0, half: 0, r: shape.r };
+  return { x: shape.x, y: shape.y, ux: cos(shape.angle), uy: sin(shape.angle), half: shape.half, r: shape.r };
+}
+
+/** The point of the spine nearest to (x, y). */
+function nearestOnSpine(s: Spine, x: number, y: number): Vec {
+  const along = (x - s.x) * s.ux + (y - s.y) * s.uy;
+  const t = along < -s.half ? -s.half : along > s.half ? s.half : along;
+  return { x: s.x + s.ux * t, y: s.y + s.uy * t };
+}
+
+/** The unit vector from the spine out to (x, y), and how far (x, y) is from the spine. */
+function outFrom(s: Spine, x: number, y: number): { nx: number; ny: number; d: number } {
+  const q = nearestOnSpine(s, x, y);
+  const dx = x - q.x;
+  const dy = y - q.y;
+  const d = hypot(dx, dy);
+  // A point on the spine itself has no way out of its own: it goes square to the spine, to the side
+  // (-uy, ux). A tie-break, the same on every machine; no body of the game starts there.
+  if (d === 0) return { nx: -s.uy, ny: s.ux, d: 0 };
+  return { nx: dx / d, ny: dy / d, d };
+}
+
+/**
+ * The distance from a circle to a solid: from the edge of a circle of radius `r` at (x, y) to the solid's
+ * edge, in L. Zero when they touch, under zero by the depth when they overlap. With `r` 0: a point.
+ */
+export function solidGap(shape: SolidShape, x: number, y: number, r = 0): number {
+  const s = spineOf(shape);
+  return outFrom(s, x, y).d - s.r - r;
+}
+
+/** The unit vector that points from the solid out to (x, y): the way a body there is pushed out. */
+export function solidNormal(shape: SolidShape, x: number, y: number): Vec {
+  const o = outFrom(spineOf(shape), x, y);
+  return { x: o.nx, y: o.ny };
+}
+
+/**
+ * The push-out: where a circle of radius `r` at (x, y) stands once it is clear of the solid by `clear` L (0:
+ * it touches). The place itself when it is clear already. It moves straight out from the solid, by the
+ * shortest way.
+ */
+export function pushOut(shape: SolidShape, x: number, y: number, r: number, clear = 0): Vec {
+  const s = spineOf(shape);
+  const o = outFrom(s, x, y);
+  const short = clear - (o.d - s.r - r);
+  if (!(short > 0)) return { x, y };
+  return { x: x + o.nx * short, y: y + o.ny * short };
+}
+
+/**
+ * The tangent slide past one solid (l.330): the step a circle of radius `r` at (x, y) really takes when it
+ * wants the step (dx, dy). When the step's end is clear it is the step. When the end lies in the solid the
+ * part of the step that goes into the solid is taken off and the whole part along the solid's edge is kept:
+ * the end is pushed straight out, so the body glides round and loses none of its speed along the edge.
+ * For a step no longer than the solid is thick; a longer move (a push, a charge) asks firstHit first.
+ */
+export function slideStep(shape: SolidShape, x: number, y: number, r: number, dx: number, dy: number): Vec {
+  const s = spineOf(shape);
+  const o = outFrom(s, x + dx, y + dy);
+  const short = 0 - (o.d - s.r - r);
+  // A clear end gives the step back bit for bit, so a body that meets nothing moves as it did without solids.
+  if (!(short > 0)) return { x: dx, y: dy };
+  return { x: dx + o.nx * short, y: dy + o.ny * short };
+}
+
+/**
+ * The whole step of a ground body among the solids: where a circle of radius `r` at (x, y) stands after the
+ * step (dx, dy), slid past every solid it would enter, in the list's order (id order). One pass: by
+ * prop_min_gap_L no body of the game reaches two solids at once.
+ */
+export function moveRound(solids: readonly Solid[], x: number, y: number, r: number, dx: number, dy: number): Vec {
+  let at: Vec = { x: x + dx, y: y + dy };
+  for (const solid of solids) at = pushOut(solid.shape, at.x, at.y, r);
+  return at;
+}
+
+/** Is this place free for a circle of radius `r`: clear of every solid by `clear` L or more (0: it may touch). */
+export function placeFree(solids: readonly Solid[], x: number, y: number, r: number, clear = 0): boolean {
+  for (const solid of solids) if (solidGap(solid.shape, x, y, r) < clear) return false;
+  return true;
+}
+
+/** The solid nearest to a circle of radius `r` at (x, y) and its gap; null when the list is empty. On a tie the first in the list. */
+export function nearestSolid(solids: readonly Solid[], x: number, y: number, r = 0): { solid: Solid; gap: number } | null {
+  let best: { solid: Solid; gap: number } | null = null;
+  for (const solid of solids) {
+    const gap = solidGap(solid.shape, x, y, r);
+    if (best === null || gap < best.gap) best = { solid, gap };
+  }
+  return best;
+}
+
+/** Where a path first meets a solid. */
+export interface SolidHit {
+  solid: Solid;
+  /** The share of the path gone when it meets the solid, 0 to 1 (0: it starts inside). */
+  t: number;
+  /** Where the circle's centre is then. */
+  x: number;
+  y: number;
+  /** The unit vector out of the solid there. */
+  nx: number;
+  ny: number;
+}
+
+/** The share of the path p + t d (t from 0 to 1) at which it enters the circle of radius R about (cx, cy); -1 when it does not. */
+function enterCircle(px: number, py: number, dx: number, dy: number, cx: number, cy: number, R: number): number {
+  const ox = px - cx;
+  const oy = py - cy;
+  const a = dx * dx + dy * dy;
+  const b = ox * dx + oy * dy;
+  const c = ox * ox + oy * oy - R * R;
+  // Going away or along the edge, or no path at all: no entry.
+  if (!(a > 0) || !(b < 0)) return -1;
+  const disc = b * b - a * c;
+  if (!(disc > 0)) return -1;
+  const t = (-b - Math.sqrt(disc)) / a;
+  return t >= 0 && t <= 1 ? t : -1;
+}
+
+/** The same for the box of half-sides (hx, hy) about the origin; -1 when it does not enter. */
+function enterBox(px: number, py: number, dx: number, dy: number, hx: number, hy: number): number {
+  let enter = 0;
+  let leave = 1;
+  const axes: [number, number, number][] = [[px, dx, hx], [py, dy, hy]];
+  for (const [p, d, h] of axes) {
+    if (d === 0) {
+      if (p <= -h || p >= h) return -1;
+      continue;
+    }
+    const t0 = (-h - p) / d;
+    const t1 = (h - p) / d;
+    const lo = t0 < t1 ? t0 : t1;
+    const hi = t0 < t1 ? t1 : t0;
+    if (lo > enter) enter = lo;
+    if (hi < leave) leave = hi;
+  }
+  return enter < leave ? enter : -1;
+}
+
+/** The share of the path at which a circle of radius `r` first meets one solid; -1 when it does not. */
+function enterShape(shape: SolidShape, x0: number, y0: number, x1: number, y1: number, r: number): number {
+  const s = spineOf(shape);
+  const R = s.r + r;
+  if (outFrom(s, x0, y0).d < R) return 0;
+  // In the solid's own frame: the spine lies along the first axis, from -half to +half.
+  const px = (x0 - s.x) * s.ux + (y0 - s.y) * s.uy;
+  const py = (y0 - s.y) * s.ux - (x0 - s.x) * s.uy;
+  const dx = (x1 - x0) * s.ux + (y1 - y0) * s.uy;
+  const dy = (y1 - y0) * s.ux - (x1 - x0) * s.uy;
+  // The thickened spine is two round ends and the box between them; the first entry into any is the first
+  // entry into the whole.
+  let first = enterCircle(px, py, dx, dy, s.half, 0, R);
+  if (s.half > 0) {
+    for (const t of [enterCircle(px, py, dx, dy, -s.half, 0, R), enterBox(px, py, dx, dy, s.half, R)]) {
+      if (t >= 0 && (first < 0 || t < first)) first = t;
+    }
+  }
+  return first;
+}
+
+/**
+ * The first hit of a segment: where a circle of radius `r` (0: a point, a feeler ray of l.331) that goes
+ * straight from (x0, y0) to (x1, y1) first meets a solid; null when the way is clear. A path that starts
+ * inside a solid meets it at once (t 0); one that passes clear of an edge, or starts clear and goes away,
+ * does not meet it. A path that runs exactly along an edge is at the mercy of the rounding: who needs a
+ * margin asks with it in `r`. On a tie the first in the list.
+ */
+export function firstHit(solids: readonly Solid[], x0: number, y0: number, x1: number, y1: number, r = 0): SolidHit | null {
+  let best: Solid | null = null;
+  let bestT = -1;
+  for (const solid of solids) {
+    const t = enterShape(solid.shape, x0, y0, x1, y1, r);
+    if (t >= 0 && (best === null || t < bestT)) {
+      best = solid;
+      bestT = t;
+    }
+  }
+  if (best === null) return null;
+  const x = x0 + (x1 - x0) * bestT;
+  const y = y0 + (y1 - y0) * bestT;
+  const n = solidNormal(best.shape, x, y);
+  return { solid: best, t: bestT, x, y, nx: n.x, ny: n.y };
+}

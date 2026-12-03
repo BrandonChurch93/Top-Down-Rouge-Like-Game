@@ -434,6 +434,14 @@ export interface SharedStatus {
   push?: PushAsk;
   /** A root lasts until this tick. The weapons write it, with slowMult 0 while it lasts. */
   rootUntil?: Tick;
+  /**
+   * Contract 2: true while a Burn stands on the body; the key is absent when none does. The weapons write it
+   * with their own Burn; noteDeparture reads it for Departure.burning (BALANCE-build.md l.92).
+   * PICK (kit/PROGRESS.md, open item 46, asks for `burning` on the Departure and names no way to it): one
+   * shared key that the weapons keep, because the Burn stands in their own bag and whoever takes a body off
+   * (the enemies, the boss) cannot read that.
+   */
+  burning?: boolean;
 }
 
 /**
@@ -490,6 +498,12 @@ export interface Departure {
   weapon: DataId | null;
   /** Where it stood. */
   pos: Vec;
+  /**
+   * Contract 2: true when a Burn stood on the body as it left: "An enemy that dies burning uses the Fire
+   * death, no matter which eligible source dealt the last hit" (BALANCE-build.md l.92). noteDeparture fills
+   * it from SharedStatus.burning; the key is absent when the body did not burn.
+   */
+  burning?: boolean;
 }
 
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
@@ -574,12 +588,48 @@ export interface Prop {
   radius: number;
 }
 
+/**
+ * Contract 2: the three footprint classes of a solid prop (game-plan/BALANCE-feel.md l.316 to l.321). A
+ * ground decal is no solid and is never in the list.
+ */
+export type SolidClass = 'small' | 'medium' | 'long';
+
+/**
+ * Contract 2: the shape of a solid, in L, on the state's ground (y grows down the screen: README.md, "Which
+ * way y grows"). A circle is a centre and a radius. A capsule is a spine of half-length `half` each way from
+ * its centre along `angle` (radians, atan2(y, x) of the spine's direction), thickened by `r` all round: its
+ * whole length is 2 x half + 2 x r and its depth 2 x r. Make one with solidCircle and solidCapsule of
+ * solids.ts.
+ */
+export type SolidShape =
+  | { kind: 'circle'; x: number; y: number; r: number }
+  | { kind: 'capsule'; x: number; y: number; half: number; r: number; angle: number };
+
+/**
+ * Contract 2: one solid prop of the level (BALANCE-feel.md l.316 to l.332). It stops ground bodies only: the
+ * knight, ground enemies and bosses. It never stops a shot, a danger mark, a weapon of the player or a
+ * flier (l.326), and it stays where it is when a ring forms. It has no health and never leaves.
+ * `id` is a whole number that is the solid's own for the whole level: the same solid has the same id every
+ * time it comes into the window, and no two solids of a level share one. It is the field's (a function of
+ * the level's seed and the place) and is never taken with takeId.
+ */
+export interface Solid {
+  id: number;
+  class: SolidClass;
+  shape: SolidShape;
+}
+
 export interface Field {
   gems: Gem[];
   coins: Coin[];
   pickups: Pickup[];
   chests: GroundChest[];
   props: Prop[];
+  /**
+   * Contract 2: the solid props near the view, in id order: the window of README.md, "The solids". The field
+   * alone writes it. Absent until the field fills it: read it with solidsOf(state) of state.ts, never bare.
+   */
+  solids?: Solid[];
   /** Ids of touched chests waiting to open, oldest first. */
   touchedChests: number[];
   /** The field module's own: the food clock, the prop clock. */

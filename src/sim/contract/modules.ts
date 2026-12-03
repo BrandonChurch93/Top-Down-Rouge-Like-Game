@@ -70,6 +70,14 @@ export interface EnemyHit {
   amount: number;
   weapon: DataId;
   crit: boolean;
+  /**
+   * Contract 2: true when Smite acted on this hit: the weapon's row marks it and the body is one Smite acts
+   * on (BALANCE-build.md l.45 and l.89), so the bonus is in `amount`. The weapons set it; whoever lands the
+   * hit (enemies.damage, boss.damage) copies it to the event enemyHit. Absent when Smite did not act.
+   * PICK (BALANCE-build.md l.89, "Normal hits on ordinary foes"; GAME-PLAN-settings.md l.38, "Smite hits"):
+   * a hit that the row marks on a body Smite does not act on is no Smite hit and carries no flag.
+   */
+  smite?: boolean;
 }
 
 export interface EnemyHitResult {
@@ -189,6 +197,18 @@ export interface FieldModule {
    * gives true; false when there is no such prop. `by` is the weapon's data id.
    */
   hitProp?(state: State, ctx: Ctx, propId: number, by: DataId): boolean;
+  /**
+   * Contract 2: make state.field.solids again for the view as it stands (README.md, "The solids"): every
+   * solid of the level any part of which lies in the view's rectangle grown by solidsReach(data) on each
+   * side, in id order. A pure function of the level's seed and the place: it draws from no kept stream and
+   * reads no clock, so the same place gives the same solids on every tick and in every replay. The field
+   * calls it itself in init, in cleanUp (step 15) and in settle; the loop calls it when it takes an input
+   * `view` at the gate, where no step of the field runs.
+   * PICK (the lead's order of Dec 2, 2026, 9:45 PM MT asks in which step and names none): step 15 and not
+   * step 3, because the view moves in step 5: the list the scene draws and the next tick reads is then in
+   * step with the view. To undo: the field calls it elsewhere; the contract holds no other line on it.
+   */
+  solidsWindow?(state: State, ctx: Ctx): void;
 }
 
 /** S3, src/sim/weapons/: timers, aim, hit shapes, hits, statuses, the stat order, evolved forms, fusions, mutation. */
