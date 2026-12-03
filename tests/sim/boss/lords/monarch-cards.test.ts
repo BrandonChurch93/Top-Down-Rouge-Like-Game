@@ -3,7 +3,9 @@
 // the plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside,
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that monarch.ts names.
 import { describe, expect, it } from 'vitest';
+import { addHazard } from '../../../../src/sim/contract/index';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import { inShape } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, ticks, toPhase, until, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
@@ -59,6 +61,50 @@ function centres(f: LordFixture, r: number): Vec[] {
   });
 }
 const near = (list: Vec[], p: Vec): boolean => list.some((q) => away(q, p) < NEAR);
+
+/** The fineness of a search for room and of a turn of a pair: of the test, no number of the game. */
+const GRID = 96;
+const TURN_STEPS = 32;
+/** A mark turned about the ring's middle. */
+function turned(f: LordFixture, shape: Shape, by: number): Shape {
+  const ring = ringOf(f);
+  const s = shape as Shape & { kind: 'sector' };
+  const p = at(ring, Math.atan2(s.y - ring.y, s.x - ring.x) + by, away(s, ring));
+  return { ...s, x: p.x, y: p.y, dir: s.dir + by };
+}
+/** True when some place inside the wall is boss_safe_gap_L / 2 clear of every one of the shapes (l.30), by a fine grid. */
+function room(f: LordFixture, shapes: Shape[]): boolean {
+  const ring = ringOf(f);
+  const k = kit(f);
+  for (let i = 0; i <= GRID; i++) {
+    for (let j = 0; j < GRID; j++) {
+      const p = at(ring, (2 * Math.PI * j) / GRID, ((ring.r - k.wayOutClearL / 2) * i) / GRID);
+      if (shapes.every((s) => !inShape(s, p, k.safeGapL / 2))) return true;
+    }
+  }
+  return false;
+}
+/**
+ * A mark kept from an earlier card, by the test's hand (no card of this lord keeps one into this slot): the
+ * frame counts it with the card's own at the lock (l.33).
+ */
+function keepMark(f: LordFixture, shape: Shape): Shape {
+  const tick = f.state.clock.tick;
+  const until = tick + f.ctx.ticks(kit(f).approachS) * GRID;
+  const h = addHazard(f.state, { ownerId: lordBody(f).id, owner: 'boss', attack: 'kept by the test', class: 'Hit', phase: 'live', shape, liveAt: tick, endAt: until, once: true, raw: 0, own: { card: 'test' } });
+  own(f).held.push({ id: h.id, card: 'test', until });
+  return shape;
+}
+/** The pairs a card tries in its order: on the rider's bearing, the second to the other side, then the pair turned by 32nds, the nearer turn first. */
+function pairsOf(first: number, apart: number): [number, number][] {
+  const pairs: [number, number][] = [[first, first + apart], [first, first - apart]];
+  for (let i = 1; i <= TURN_STEPS / 2; i++) {
+    for (const s of [1, -1]) pairs.push([first + (s * 2 * Math.PI * i) / TURN_STEPS, first + (s * 2 * Math.PI * i) / TURN_STEPS + apart]);
+  }
+  return pairs;
+}
+/** The difference of two angles, from 0 to half a turn. */
+const turnBetween = (a: number, b: number): number => Math.abs(((((a - b) % (2 * Math.PI)) + 3 * Math.PI) % (2 * Math.PI)) - Math.PI);
 
 describe('A1 Furnace Lance', () => {
   const [far, coneDeg, coneR] = take(A1, 'When', 'set the end to NUM L or the first rim stop\\. Mark a NUM-degree rear cone at the predicted stop, radius NUM L');
@@ -758,6 +804,36 @@ describe('A7 Last Draught', () => {
     const hits = hitsOf(f, 'Last Draught');
     expect(hits).toHaveLength(1);
     expect(hits[0]).toMatchObject({ class: 'Crushing', from: lordBody(f).id });
+  });
+
+  it('a pair that leaves no room on the rider\'s bearing is turned as one pair to the nearest turn that does', () => {
+    const f = monarch();
+    enter(f);
+    toPhase(f, 3);
+    const ring = ringOf(f);
+    // The rider stands across the ring from the lord, so that the lord's body is no part of the question.
+    const body = lordBody(f);
+    const bearing = Math.atan2(body.pos.y - ring.y, body.pos.x - ring.x) + Math.PI;
+    const spot = on(f, bearing, (rim! + hub!) / 2);
+    until(f, () => { rideTo(f, spot); return own(f).step === 'rest' && own(f).slot === 2; }, 'the rest before A7');
+    // By the test's hand a kept mark fills the ring but one wedge on the rider's bearing, too narrow for a
+    // place beside a funnel that lies on it.
+    const wedge = radians(apart!) / 3;
+    const kept = keepMark(f, { kind: 'sector', x: ring.x, y: ring.y, rInner: 0, rOuter: ring.r, dir: bearing + Math.PI, halfAngle: Math.PI - wedge / 2 });
+    untilStep(f, 'tell', 'A7');
+    expect(own(f)).toMatchObject({ card: 'A7', fallback: false });
+    const first = part(f, 'first')!;
+    const second = part(f, 'second')!;
+    const pairs = pairsOf(bearing, radians(apart!));
+    const picked = pairs.findIndex((pair) => turnBetween(pair[0], first.own['axis'] as number) < BESIDE / 2 && turnBetween(pair[1], second.own['axis'] as number) < BESIDE / 2);
+    // Not the pair on the rider's bearing, nor its mirror: a turned pair, still 125 degrees apart.
+    expect(picked).toBeGreaterThan(1);
+    expect(room(f, [kept, first.shape, second.shape])).toBe(true);
+    // No pair before it in the order left room.
+    for (const pair of pairs.slice(0, picked)) {
+      const shapes = [turned(f, first.shape, pair[0] - (first.own['axis'] as number)), turned(f, second.shape, pair[1] - (second.own['axis'] as number))];
+      expect(room(f, [kept, ...shapes])).toBe(false);
+    }
   });
 
   it('the rider who rides the bend between the mouths into the dry hub is not hurt', () => {

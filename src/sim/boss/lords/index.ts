@@ -11,6 +11,7 @@ import { BARON_LAND, baron } from './baron';
 import { isLordFight, lordDamage, lordMove, lordRest, lordWarning, registerLord } from './frame';
 import { MONARCH_LAND, monarch } from './monarch';
 import { PHARAOH_LAND, pharaoh } from './pharaoh';
+import { QUEEN_LAND, queen } from './queen';
 import { SOVEREIGN_LAND, sovereign } from './sovereign';
 import { VANE_LAND, vane } from './vane';
 import { WARDEN_LAND, warden } from './warden';
@@ -21,6 +22,7 @@ registerLord(BARON_LAND, baron);
 registerLord(PHARAOH_LAND, pharaoh);
 registerLord(SOVEREIGN_LAND, sovereign);
 registerLord(MONARCH_LAND, monarch);
+registerLord(QUEEN_LAND, queen);
 
 export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
 export type { Lord, LordCard, LordOwn, LordStep } from './frame';
