@@ -1,5 +1,59 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J T21 f45fa88 (Dec 3, 2026, 1:24 AM MT)
+
+Branch agent/boss. One rev for the three things of the lead's ruling of 12:56 AM MT, as changed by his
+rulings of 1:02 and 1:09 AM MT and the manager's addendum 007 (kit/addenda/007-a-ring-and-the-solids.md).
+Holds origin/main b9888f8. Over J WEDGE 6424912 it moves src/sim/boss/index.ts and, in tests/sim/boss/,
+helpers.ts, pace.test.ts, ringspot.test.ts, warning.test.ts; it adds tests/sim/boss/elites-t0.test.ts.
+
+### What it holds
+
+- THE SLIDE OFF FOR T21: `export const RING_SLIDES_OFF_PROPS = false` (src/sim/boss/index.ts l.198). The
+  two tests that ask for the slide in a fight run only with the switch on (`it.runIf`, not deleted, not
+  weakened: they show as skipped); with it off one test runs in their place (the ring locks round the knight
+  where he is, a prop at its wall or not, nothing moved, and the spot the slide would take is another one).
+  The eight tests of `ringSpot` itself run either way. (a), the boss's body as a block, stays in.
+- RED 1 (tests/sim/boss/pace.test.ts, "two openings a loop or more"; 3 Smash recoveries asked, 2 got, on
+  6424912 + B's 191d7c17). MEASURED whose: with the switch off, still red; with the body left out of the
+  way-out check, green: it is (a) with B's soft shove. The shove carries the test's still rider to the wall
+  and the wall holds him inside the Ogre's body; from inside it no way out is found, so neither the Smash
+  nor the plain attack starts and the Ogre rests (ENEMIES-bosses.md l.145, which addendum 007 rule 1 keeps
+  as written). The mend is B's patch, taken as it came: the test's rider keeps within reach / 2 on the Ogre's
+  side toward the ring's middle (`staysCloseInside`); the test's question is asked as before.
+- THE FINDING AS A TEST OF ITS OWN (pace.test.ts, the lead's order of 1:09 AM MT): "a knight pinned against
+  the wall by the boss's body is told no attack and the boss rests; once a ride along the wall has carried
+  him clear the next attack is told". Eight places round the wall; pinned for four rests and an opening: no
+  tell is laid, a rest is taken in an attack's place twice or more, the loop still ends in its opening;
+  carried clear by way_out_clear_L, a tell is laid within a rest and an opening. MEASURED bite: with the body
+  left out of the check it fails (`expected [ 'rest', 'opening' ] to include 'tell'`).
+- J ELITES T0, as the section below (55e7a0b), unchanged.
+
+### MEASURED
+
+- On f45fa88 (holds origin/main b9888f8): `npm test` exit 0, 163 files passed, 0 failed; 2223 tests
+  passed, 0 failed, 34 skipped; `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0.
+- On 7f07fc5 (this rev less the last commit, the pinned knight's test, and less main's b9888f8) merged with
+  A's bed 8fe4a90 (scratch merge 5fc908b): `npm test` exit 0, 183 files passed, 0 failed; 2586 tests passed,
+  0 failed, 34 skipped, 1 todo. Both of A's reds are green there (pace.test.ts; the bed's ring test of
+  run-wide-block.test.ts, with the slide off).
+- On f45fa88 merged with A's bed 8fe4a90 (scratch merge ea7d9e0): `npx vitest run tests/sim/boss` 15 files passed, 156 tests
+  passed, 0 failed, 2 skipped (the two that ask for the slide). The whole `npm test` there was still running
+  when this was written: NOT MEASURED here; A builds BED 21B on it.
+
+### Built and taken back (not in this rev)
+
+- da40c70 held a mend of my own in wayOut (a knight who stands in the boss's body is blocked only by the part
+  of it he is not in), with a test that bit. The lead's ruling of 1:02 AM MT put the mend to t22 and the
+  manager's addendum 007, rule 1, took it back: l.145 holds as written. It is out again since 42426d4; the
+  block and its test are kept outside the repo in case the manager's answer on the shove brings it back.
+
+### NOT DONE
+
+- t22: J RINGSPOT (the would-be spot in `state.boss.ring.x/y` through the warning, the glide's number), the
+  switch on again, J STEER (two witnesses: the Ogre held 429.5 s by Medium solid 6584 on my ride; A's ride,
+  held 401.7 s by solid 9194), rule 5 of the addendum (the walled fields), the measures of rule 9.
+
 ## J ELITES T0 55e7a0b (Dec 3, 2026, 12:57 AM MT)
 
 Branch agent/boss. 55e7a0b = cff5394 (the work, over J WEDGE 6424912) + a merge of origin/main 89d4251.
