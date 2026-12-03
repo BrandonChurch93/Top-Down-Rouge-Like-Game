@@ -2,6 +2,38 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## STATE (Dec 3, 2026, 4:20 AM MT), between rev 7 and ELITES 2; no rev, nothing mailed
+
+- On this branch since rev 7: one test file, tests/sim/enemies/elites/soak.test.ts (32 tests), and no line
+  of the rules. Each of the sixteen in the real module against a rider who rides a circle of its longest
+  range at `knight_ride_speed_L_s`, two regulars beside it, for twice its two cooldowns: every place is a
+  number on every tick, every hazard of the body is one of its two cards', BOTH its cards are laid (32 of
+  32), no card holds the body as long as its two cooldowns together, and the same seed gives the same
+  state hash second for second; then the same ride with the body frozen on the first tick of its first
+  tell for its longest tell: nothing breaks, it lays a mark after the thaw, the same seed gives the same
+  hashes, and they are not those of the ride with no freeze.
+  MEASURED 4:19 AM MT on this tree (main fa0ae7a1, enemies 5e8c2e2): tsc clean; my folder 21 files, 170
+  tests passed, 0 failed. The whole `npm test` was NOT run on it (the lead's word of 4:17 AM MT: the trial
+  has the machine); it runs with ELITES 2.
+- ELITES 2 stands ready on a local tree that is not pushed, because it reads DV16's views and main does
+  not hold DV16 until T26 lands: the reads ask `views.eliteBodies`, `strikeClasses`, `boxWide_L`,
+  `boxDeep_L` and no card's words or measures by place (`namedReads` and `standIns` are gone), and the
+  Sun-Priestess keeps within `tether_L` of her planted standard while its zone stands (l.265, l.275,
+  l.276; PICK 24: at the tether's end she stands). MEASURED 3:50 AM MT on agent/elites 9870815 + data-views
+  d79eb59 (a local merge, never pushed): tsc clean; my folder 20 files, 145 tests passed; each of the
+  tether's rules off in turn fails 1 to 4 tests.
+- Found, not mine, MEASURED in the real module on that tree: a regular that walks into her from behind
+  carries her past the tether by the module's separation (4.24 L from the staff against 2.50 L) while her
+  own step is back toward the staff. It goes to the enemies' owner with ELITES 2.
+- Asked of the data agent at 3:53 AM MT for its next rev, by card and line: the measures of the Troll Bile
+  Pool (l.177), the Briar Snag (l.111), the Hex-Cross Root Glyph (l.143), the Sand Ridge (l.243, l.254),
+  Ashen Finality (l.390) and the Fae Glamour (l.439, l.440): none is named in the data on d79eb59, so none
+  of the six can be built without a typed number.
+- READ on origin/trial/t24 (reading only): the rider there reads none of CONTRACT 3's `Hazard.effect`,
+  `again`, `group` (no hit of the three words under src/sim/rider). A slow patch laid live today would hurt,
+  and a pool would land once a safety window, until the rider reads them: the slow patches and the pool's
+  "once per rider overlap" wait on that rev of the rider's as well as on the names.
+
 ## ELITES rev 7 (Dec 3, 2026, 3:44 AM MT), branch agent/elites
 
 On top of rev 6 (below). Holds main fa0ae7a1 and agent/enemies 5e8c2e2, as rev 6. The two questions of rev
