@@ -6,7 +6,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
-### A NOT DONE taken back (Dec 3, 2026, 8:14 AM MT): the 6 Outfitter `focus_tab_grid` files
+### A NOT DONE taken back (Dec 3, 2026, 8:07 AM MT): the 6 Outfitter `focus_tab_grid` files
 
 SCREEN ROAD 4 named as NOT DONE: "6 Outfitter `focus_tab_grid` ipad/sideways files keep the picture when
 turned". Read again before composing a turned moment for them:
@@ -22,7 +22,7 @@ turned". Read again before composing a turned moment for them:
 - What stays true: the binder, handed one of those 6 files by a test, keeps the picture when turned (their
   plinth is in another box than the stand-in's). That is held by `tests/ui/binders/outfitter.test.ts`.
 
-### MAIN MOMENTS 1 (Dec 3, 2026, 8:08 AM MT): a lock tip and VIEW VICTORY beside each banner
+### MAIN MOMENTS 1 (Dec 3, 2026, 8:06 AM MT): a lock tip and VIEW VICTORY beside each banner
 
 Asked by the lead (7:50 AM MT): "the two NOT LAID moments of Main, composed as not approved". Holds G's carry
 2602db37 (CHEVRONS 1 6cbad24e + my f17594e7 + the carry of the six).
@@ -55,7 +55,7 @@ Asked by the lead (7:50 AM MT): "the two NOT LAID moments of Main, composed as n
 - NOT DONE: a lock tip beside VIEW VICTORY (VIEW VICTORY is shown, the tip is not) and a lock tip or VIEW VICTORY
   beside the Resume card are not composed; the planning's module lays neither.
 
-### COMPOSER 5 (Dec 3, 2026, 7:55 AM MT): the gate over the other 35 modules, counts only
+### COMPOSER 5 (Dec 3, 2026, 7:52 AM MT): the gate over the other 35 modules, counts only
 
 - MEASURED, `lay.py <module> --prove`, one module at a time, three Text sizes, four shapes: 35 modules,
   2256 of the planning's files rebuilt: 1764 byte-equal, 432 equal but for the root of a path, 60 differ,
