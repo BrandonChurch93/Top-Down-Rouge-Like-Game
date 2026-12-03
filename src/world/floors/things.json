@@ -1,0 +1,78 @@
+{
+  "made_by": "assets-src/props-la1/make.py",
+  "pack": "la1",
+  "shadow": {
+    "from": "game-plan/BALANCE-feel.md l.216",
+    "rgb": "#101112",
+    "wL": 0.75,
+    "hL": 0.24,
+    "alphaPct": 35.0,
+    "featherL": 0.052
+  },
+  "things": [
+    {
+      "kind": "prop",
+      "look": "standard",
+      "form": "*",
+      "frame": "props-la1/crate",
+      "wL": 1.1086,
+      "hovers": false
+    },
+    {
+      "kind": "prop",
+      "look": "food",
+      "form": "*",
+      "frame": "props-la1/food_barrel",
+      "wL": 1.1086,
+      "hovers": false
+    },
+    {
+      "kind": "gem",
+      "look": "tier0",
+      "form": "*",
+      "frame": "props-la1/gem_tier0",
+      "wL": 0.2105,
+      "hovers": true
+    },
+    {
+      "kind": "gem",
+      "look": "tier1",
+      "form": "*",
+      "frame": "props-la1/gem_tier1",
+      "wL": 0.4383,
+      "hovers": true
+    },
+    {
+      "kind": "gem",
+      "look": "tier2",
+      "form": "*",
+      "frame": "props-la1/gem_tier2",
+      "wL": 0.4941,
+      "hovers": true
+    },
+    {
+      "kind": "coin",
+      "look": "coin",
+      "form": "*",
+      "frame": "props-la1/coin",
+      "wL": 0.2986,
+      "hovers": false
+    },
+    {
+      "kind": "coin",
+      "look": "pouch",
+      "form": "*",
+      "frame": "props-la1/pouch",
+      "wL": 0.3459,
+      "hovers": false
+    },
+    {
+      "kind": "coin",
+      "look": "purse",
+      "form": "*",
+      "frame": "props-la1/purse",
+      "wL": 0.5328,
+      "hovers": false
+    }
+  ]
+}

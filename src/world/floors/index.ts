@@ -5,6 +5,7 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { settingWord } from '../../data/settings';
 import { ANY, paint, register, unregister } from '../index';
 import { PACK, TILE_L, UNDER, floor } from './layout';
+import { paintThings } from './things';
 
 const WHITE = 0xffffff;
 
@@ -21,11 +22,14 @@ export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): voi
 };
 
 /**
- * Name the floor's painter for every ground, for as long as the pack that holds its frames stands (`paint` of
- * src/world/index.ts: the line enters the register when the pack is entered and leaves it with the pack).
+ * Name the floor's painter for every ground and the painters of the things on it, for as long as the pack
+ * that holds their frames stands (`paint` of src/world/index.ts: a line enters the register when the pack is
+ * entered and leaves it with the pack). The one call the app's install function owes to the floors.
  */
 export function paintFloors(): void {
   paint(PACK, 'ground', ANY, ANY, paintGround);
+  // the things that lie on it (things.ts): the props, the gems, the gold
+  paintThings();
 }
 
 /** Name it outright, with no pack (a test, a dev page that brings its own textures). */
