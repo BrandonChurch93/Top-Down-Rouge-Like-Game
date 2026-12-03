@@ -349,7 +349,7 @@ export function runnerOwn(fight: BossFight): RunnerOwn {
  * PICK (l.550 writes a rest between every two attacks and l.587 names none for the slotted card): the land's
  * rest follows the Cart Fishtail as it follows the Knife Flick.
  */
-function orderOf(own: RunnerOwn): RunnerAttack[] {
+export function orderOf(own: RunnerOwn): RunnerAttack[] {
   return own.strong ? ['caltrop', 'flick', 'cart', 'gore'] : ['caltrop', 'flick', 'gore'];
 }
 

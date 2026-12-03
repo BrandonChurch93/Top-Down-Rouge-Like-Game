@@ -38,6 +38,144 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## FOX TRAIL: the rider on the trail ahead of the Fox at R3's place, measured (the lead's word of 2:30 AM MT; Dec 3, 2026, 7:00 AM MT)
+
+On ROLES SOLIDS 6e6a1a49 (main b636686e). No role's rule changed: the rev holds one new test file,
+`tests/sim/boss/fox-trail.test.ts`, and one word of `src/sim/boss/runner.ts` (`orderOf` is exported, so the
+measure reads the loop's place by name).
+
+THE ANSWER (MEASURED, `FOX_TRAIL=all npx vitest run tests/sim/boss/fox-trail.test.ts`, 6:54 AM MT, 33 s; 4 tests
+passed; every line of the run in /tmp/fox-all.log of my sandbox, printed again by the same command):
+- The rides: the 3 levels of land 1 that hold a Runner (LA1.3, LA1.6, LA1.7), 10 seeds a level, the real
+  loop with every real module, 8 riders, 240 fights. Every fight ended; the Fox got away in all 240 (no
+  rider of these kills it; the rider's health is filled on every tick so that each fight is ridden out).
+- The bed's three riders (the kiter, `straight`, `far`; 90 fights): the loop never came to R3's place and
+  the Fox never shied. They do not ride at a Runner, so they say nothing of the question.
+- The measure's five riders, who ride at it (150 fights): the chaser (steers at its body), the header
+  (steers at the trail's far end, l.177), the planter (steers at the trail's nearest place and stands on
+  it), and the header and the planter who leave the lane of a Wheel and Gore.
+  - The loop came to R3's place 486 times (110, 77, 110, 80, 109). The Wheel and Gore was told on the very
+    tick the loop came there in 486 of 486: the Fox fled 0 ticks at R3's place waiting for R3's When. A
+    rider who rides at it is within 4 L when the rest before R3 ends.
+  - THE RIDER STOOD ON THE TRAIL AHEAD OF IT AT R3'S PLACE 4 TIMES OF 486 (header 1, header who leaves 1,
+    planter who leaves 2; 2.64, 2.91, 3.32 and 3.55 L along the trail from its middle: each within R3's
+    4 L, and none within the Head Off's range as the signature reckons it: it was asked on that tick,
+    before the card, and did not shy). HOW IT ENDED: the Wheel and Gore, all 4 times; no shy, no
+    coin. The lane hit the one who stood (1 of 1) and missed the three who left the lane (0 of 3).
+  - It shied at R3's place 0 times of its 251 shies (21, 113, 7, 105, 5). The shies by the loop's place:
+    Knife Flick's 175, a rest 41, Caltrop Spill's 32, Cart Fishtail's 3, Wheel and Gore's 0.
+  - The Wheel and Gore's lane, all 486: it hit the three riders who do not leave it 292 times of 297 (110
+    of 110, 75 of 77, 107 of 110) and the two who leave it 0 times of 189 (0 of 80, 0 of 109).
+  - While it stood open from a shy: 0 hits by its body, 0 by a mark laid after it shied (asserted: the
+    test fails on one); 15 hits by caltrops it had laid before it shied (a planted rider standing in them:
+    card R1's ground, l.559, lies on for its time); 196 hits by others (its helpers and the wave: `contact`
+    and `Cut-in`, none of them the Runner's).
+
+WHY (MEASURED by three tests of the role alone, the loop set at R3's place by the test's hand; the numbers
+read from the data by name): R3's When is 4 L from its middle (ENEMIES-bosses.md l.575). The Head Off
+reaches 2.66 L along the trail from its middle (its hurt radius 0.8 L, `fox.headoff_range_L` 1.5 L in front
+of its body, the rider's body 0.36 L). The trail of `fox.path_preview_s` is 4.80 L long. So:
+1. A rider on the trail within the Head Off's range on the tick: it shies (the signature is asked before
+   the card), open for `runner.opening_s`, the coins spilled. The loop is taken up at R3's place (note 12
+   of RUNNER, below), and a rider who has stayed is within R3's When: the Wheel and Gore's tell begins on
+   the tick the opening ends, its lane toward him, live no sooner than `runner.gore.tell_s`. Mutation: with
+   the shy not asked at R3's place this test fails.
+2. A rider on the trail beyond the Head Off's range and within 4 L: the Wheel and Gore, no shy, no coin; the
+   trail is gone on the tick it plants its feet (l.579).
+3. A rider planted on the trail beyond 4 L, waiting (l.177 "Plant the horse on the trail and wait"): the
+   Runner rides its trail to him and comes into R3's range (3.99 L when it planted its feet) before the
+   Head Off's (2.66 L). The Wheel and Gore, never the shy.
+So at R3's place the Head Off can happen only on a tick the rider gets from beyond 4 L to within 2.66 L on
+the trail at once, which no ride does; in play it happens at the places of the Caltrop Spill and the Knife
+Flick (their Whens ask the rider behind it, l.555 and l.565, so a rider ahead starts neither) and in the
+rests. At R3's place the rider who heads it off gets the Wheel and Gore: its tell, its lane to leave, and
+after it the loop's own opening (l.583), with no spray of coins.
+
+QUESTION FOR THE LEAD, with my pick. LA1 l.178 "the trail is never a lie: the Runner follows it unless it
+shies" against l.575 "When: the rider is within 4 L": at R3's place the Fox leaves its trail to plant its
+feet, though it has not shied. Built as the cards read, each by its own line (l.136 "a fixed order of
+attacks"; the trail is gone on the tick it plants its feet, my pick of note 11 of RUNNER). The other way,
+R3 held back while the rider is on the trail ahead so that the shy comes first, changes card R3's When and
+is the manager's. Nothing is built for it.
+
+A READING the test rests on, said so that it can be overruled: l.178 "heading it off never hurts the rider"
+is asserted of the shy itself (its body does not hurt, and it lays no mark while it stands open). Caltrops
+laid before the shy lie on and graze a rider who stands in them.
+
+The measure's hands, said plainly: no rider here is a player's. The header and the planter stand still on
+the trail; the two who leave the lane ride square to it, toward the ring's middle, from the tick of the
+tell. A first cut of that rider chose his side anew every tick, stood still on the line where the side
+flips, and was hit 34 times of 79: the rider's fault, mended in the test, no fault of the lane.
+
+The lines of the run (MEASURED, 6:54 AM MT; the three bed riders' lines are all noughts and are left out):
+```
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider chaser: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 110 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 110 times, in a shy 0 times, in the ride for the gate 0 times; of the 110 Wheel and
+Gores begun, 0 began with the rider on the trail ahead (0.00 L along it from its middle at the median, 0.00 L
+at the least) and the lane hit him in 0 of those; the lane hit the rider in 110 of all; SHIES: 21 (by the
+loop's place: a rest 7, caltrop 11, flick 3); after a shy at R3's place a Wheel and Gore came next 0 times (0
+ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0
+times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 1, Cart Fishtail 1, Cut-in 13, Knife
+Flick 5, Wheel and Gore 110, contact 143; while it stood open from a shy: hits by its body or a mark laid
+after it shied 0, by a mark it laid before 0, by others 42
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider header: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 77 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 77 times, in a shy 0 times, in the ride for the gate 0 times; of the 77 Wheel and
+Gores begun, 1 began with the rider on the trail ahead (2.91 L along it from its middle at the median, 2.91 L
+at the least) and the lane hit him in 1 of those; the lane hit the rider in 75 of all; SHIES: 113 (by the
+loop's place: a rest 11, caltrop 21, flick 81); after a shy at R3's place a Wheel and Gore came next 0 times
+(0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0
+times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 1, Cart Fishtail 1, Cut-in 27, Knife
+Flick 2, Wheel and Gore 75, contact 138; while it stood open from a shy: hits by its body or a mark laid after
+it shied 0, by a mark it laid before 0, by others 88
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider planter: 30 fights; the Fox got
+away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it 110 times and fled
+there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks; a stay there
+ended in a Wheel and Gore 110 times, in a shy 0 times, in the ride for the gate 0 times; of the 110 Wheel and
+Gores begun, 0 began with the rider on the trail ahead (0.00 L along it from its middle at the median, 0.00 L
+at the least) and the lane hit him in 0 of those; the lane hit the rider in 107 of all; SHIES: 7 (by the
+loop's place: a rest 5, flick 2); after a shy at R3's place a Wheel and Gore came next 0 times (0 ticks after
+the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another shy 0 times, the
+fight's end 0 times; the rider's hits by attack: Caltrop Spill 18, Cart Fishtail 1, Cut-in 75, Knife Flick 4,
+Wheel and Gore 107, contact 142; while it stood open from a shy: hits by its body or a mark laid after it
+shied 0, by a mark it laid before 9, by others 1
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider header who leaves the lane: 30
+fights; the Fox got away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it
+80 times and fled there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those ticks;
+a stay there ended in a Wheel and Gore 80 times, in a shy 0 times, in the ride for the gate 0 times; of the 80
+Wheel and Gores begun, 1 began with the rider on the trail ahead (2.64 L along it from its middle at the
+median, 2.64 L at the least) and the lane hit him in 0 of those; the lane hit the rider in 0 of all; SHIES:
+105 (by the loop's place: a rest 14, cart 3, flick 88); after a shy at R3's place a Wheel and Gore came next 0
+times (0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another
+shy 0 times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 2, Cart Fishtail 1, Cut-in 28,
+Knife Flick 4, contact 92; while it stood open from a shy: hits by its body or a mark laid after it shied 0,
+by a mark it laid before 1, by others 65
+FOX TRAIL (LA1.3, LA1.6, LA1.7; 10 seeds a level; the real loop), the rider planter who leaves the lane: 30
+fights; the Fox got away at 30, was killed at 0, the fight did not end at 0; R3'S PLACE: the loop came to it
+109 times and fled there 0 ticks waiting for R3's When, the rider on the trail ahead of it in 0 of those
+ticks; a stay there ended in a Wheel and Gore 109 times, in a shy 0 times, in the ride for the gate 0 times;
+of the 109 Wheel and Gores begun, 2 began with the rider on the trail ahead (3.55 L along it from its middle
+at the median, 3.32 L at the least) and the lane hit him in 0 of those; the lane hit the rider in 0 of all;
+SHIES: 5 (by the loop's place: a rest 4, flick 1); after a shy at R3's place a Wheel and Gore came next 0
+times (0 ticks after the opening's end at the median, 0 at the most; its lane hit the rider 0 times), another
+shy 0 times, the fight's end 0 times; the rider's hits by attack: Caltrop Spill 10, Cart Fishtail 1, Cut-in
+11, Knife Flick 3, contact 45; while it stood open from a shy: hits by its body or a mark laid after it shied
+0, by a mark it laid before 5, by others 0
+FOX TRAIL, R3's place by the numbers of the data: R3's When 4 L from its middle; the Head Off reaches 2.66 L
+along the trail from its middle (its hurt radius 0.8 L, fox.headoff_range_L 1.5 L, the rider's body 0.36 L);
+the trail of fox.path_preview_s is 4.80 L long; a rider planted 3.99 L ahead when it planted its feet
+```
+
+MEASURED on this rev (the lead's rule of 6:45 AM MT: no whole npm test by an agent while a trial runs; t29b
+runs): `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` equal;
+`npx vitest run tests/sim/boss` 95 files passed, 0 failed; 1,678 tests: 1,650 passed, 0 failed, 10 skipped,
+18 todo (61 s, 6:57 AM MT); `npm run build` exit 0, dist 703 files. The whole `npm test`: NOT RUN on this rev
+(the rule above); its last whole run is on cdcdefe6 (ROLES SOLIDS, below), and since then one test file is
+new and one function of runner.ts is exported.
+
 ## ROLES SOLIDS: a role's ground body asks the solid props and the walls of a map (Dec 3, 2026, 6:30 AM MT)
 
 THE WHOLE RUN on cdcdefe6 (Dec 3, 2026, 6:29 to 6:39 AM MT), MEASURED: `npm test` exit 0 (plan-values
@@ -250,9 +388,7 @@ QUESTIONS for the manager's rule, each with my pick:
   that would not face a wall, gates at the left and the right on a Bridge, is the manager's to make and
   breaks LR277's word.
 
-STILL OWED BY ME: the Fox's trail (the lead's word of 2:30 AM MT: how often the test riders stood on the
-trail ahead of it at R3's place, and how that ended). A ridden fight of the Fox exists on this tree; the far
-rider of this measure never brings R3 into reach, so it says nothing of it. A rider who chases is needed.
+The Fox's trail, owed here, is measured: FOX TRAIL, at the top.
 
 ## ROLES C3 r2: the bag's card, the Runner's gates and bar, the hazards' words (Dec 3, 2026, 5:21 AM MT)
 
