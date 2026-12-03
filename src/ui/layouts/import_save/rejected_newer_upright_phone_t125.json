@@ -1,0 +1,724 @@
+{
+ "screen": "Import save, rejected_newer",
+ "screen_id": "import_save",
+ "shape": "upright_phone",
+ "proposals": [
+  "Import is two panels over the dimmed Settings Save group, with CANCEL and no X, not two pages with a header. Why: GAME-PLAN-settings.md line 247 names the Import preview a modal that traps focus, and Round 6 painted it so.",
+  "The room of the longest refusal line is kept under the box in every entry picture. Why: the buttons do not jump when a code is refused.",
+  "With keys or a controller the entry view opens with the box in focus, as it stands after a refusal (P2-44). Why: a paste lands in the box at once, and the ring is in one place in every entry picture."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 1179 x 2556 px",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    16.0,
+    92.0,
+    361.0,
+    683.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      34.0,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      75.0,
+      -22.0,
+      211.0,
+      55.5
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        124.0,
+        31.0,
+        87.0,
+        24.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        78.0,
+        0.0,
+        55.5,
+        55.5
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          14.5,
+          14.0,
+          26.5,
+          28.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      81.0,
+      38.0,
+      199.0,
+      40.0
+     ],
+     "style": "title",
+     "size": 40.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    },
+    {
+     "name": "Settings panel head rule",
+     "box": [
+      80.5,
+      72.0,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "Settings panel head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Settings panel head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Settings panel head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    35.0,
+    182.0,
+    323.0,
+    112.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      102.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (d): 2 rows of 3 tabs, each row filling the width, the columns lined up, each as wide as its widest word asks; every label 15 pt on up to two lines (LR244 (2)); 19.2 pt or more beside every label; rows allowed: 2"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      110.0,
+      0.0,
+      112.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      230.5,
+      0.0,
+      92.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      0.0,
+      60.0,
+      102.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      110.0,
+      60.0,
+      112.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      230.5,
+      60.0,
+      92.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "lines": 2,
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "save rows",
+   "clip": "y",
+   "box": [
+    35.0,
+    306.0,
+    323.0,
+    450.0
+   ],
+   "content_h": 450.0,
+   "children": [
+    {
+     "name": "Save status block",
+     "box": [
+      0.0,
+      0.0,
+      311.0,
+      132.0
+     ],
+     "children": [
+      {
+       "name": "Save status",
+       "box": [
+        0.0,
+        0.0,
+        311.0,
+        64.0
+       ],
+       "children": [
+        {
+         "name": "Save status 1",
+         "box": [
+          0.0,
+          0.0,
+          311.0,
+          64.0
+         ],
+         "role": "read",
+         "part": "plate.row",
+         "children": [
+          {
+           "name": "Save status 1 label",
+           "box": [
+            12.0,
+            8.0,
+            105.0,
+            48.0
+           ],
+           "style": "small",
+           "size": 16,
+           "scales": true,
+           "align": "left",
+           "lines": 2,
+           "text_key": "menu.settings.save_status"
+          },
+          {
+           "name": "Save status 1 line",
+           "box": [
+            125.0,
+            8.0,
+            1.0,
+            48.0
+           ],
+           "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+          },
+          {
+           "name": "Save status 1 value",
+           "box": [
+            134.0,
+            8.0,
+            165.0,
+            48.0
+           ],
+           "style": "number",
+           "size": 16,
+           "scales": true,
+           "lines": 2,
+           "text_key": "menu.settings.save_ok"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Save status line 1",
+       "box": [
+        0.0,
+        68.0,
+        311.0,
+        21.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.save_version",
+       "vars": {
+        "version": 1
+       }
+      },
+      {
+       "name": "Save status line 2",
+       "box": [
+        0.0,
+        89.0,
+        311.0,
+        42.0
+       ],
+       "style": "small_bold",
+       "size": 14,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.save_scope"
+      }
+     ]
+    },
+    {
+     "name": "EXPORT SAVE CODE",
+     "box": [
+      0.0,
+      140.0,
+      311.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.export"
+    },
+    {
+     "name": "IMPORT SAVE CODE",
+     "box": [
+      0.0,
+      200.0,
+      311.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.import"
+    },
+    {
+     "name": "DELETE SAVE",
+     "box": [
+      0.0,
+      260.0,
+      311.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.delete"
+    },
+    {
+     "name": "CREDITS",
+     "box": [
+      0.0,
+      320.0,
+      311.0,
+      52.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 23.5,
+     "scales": false,
+     "text_key": "menu.settings.credits"
+    }
+   ]
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "import entry",
+   "box": [
+    16.0,
+    258.0,
+    361.0,
+    385.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "import entry head crest",
+     "box": [
+      72.0,
+      -23.0,
+      216.5,
+      57.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "import entry head crest sprig left",
+       "box": [
+        0.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "import entry head crest sprig right",
+       "box": [
+        127.0,
+        32.0,
+        89.5,
+        25.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "import entry head crest seal",
+       "box": [
+        80.0,
+        0.0,
+        57.0,
+        57.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "import entry head crest seal star",
+         "box": [
+          15.0,
+          14.0,
+          27.5,
+          28.5
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "import entry head word",
+     "box": [
+      71.0,
+      39.0,
+      219.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.save.import_title"
+    },
+    {
+     "name": "import entry head rule",
+     "box": [
+      80.5,
+      65.5,
+      200.0,
+      8.0
+     ],
+     "children": [
+      {
+       "name": "import entry head rule left",
+       "box": [
+        0.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "import entry head rule right",
+       "box": [
+        108.0,
+        3.5,
+        92.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "import entry head rule diamond",
+       "box": [
+        96.0,
+        0.0,
+        8.0,
+        8.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "PROMPT CUTS 1: CREDITS"
+  },
+  {
+   "name": "paste box",
+   "box": [
+    35.0,
+    340.0,
+    323.0,
+    112.0
+   ],
+   "role": "field",
+   "part": "field.text",
+   "state": "error",
+   "children": [
+    {
+     "name": "paste box words",
+     "box": [
+      12.0,
+      9.0,
+      299.0,
+      94.0
+     ],
+     "style": "small",
+     "align": "left",
+     "valign": "top",
+     "lines": 4,
+     "pad": 0,
+     "size": 16,
+     "scales": true,
+     "text": "DK1.eyJ4IjoxfQ.bda3d084",
+     "free": true
+    }
+   ],
+   "note": "screen-reader name: menu.save.import_paste"
+  },
+  {
+   "name": "refusal line",
+   "box": [
+    35.0,
+    460.0,
+    323.0,
+    96.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "refusal line icon",
+     "box": [
+      14.0,
+      34.0,
+      32.5,
+      28.0
+     ],
+     "icon": "icon.warning",
+     "icon_h": 28.0,
+     "icon_color": "#e8a23a"
+    },
+    {
+     "name": "refusal line words",
+     "box": [
+      54.5,
+      0.0,
+      254.0,
+      96.0
+     ],
+     "style": "small_bold",
+     "size": 16,
+     "scales": true,
+     "align": "left",
+     "lines": 4,
+     "break": "sentence",
+     "text_key": "menu.save.import_newer"
+    }
+   ]
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    35.0,
+    568.0,
+    157.5,
+    56.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 18.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    200.5,
+    568.0,
+    157.5,
+    56.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 19.5,
+   "scales": false,
+   "text_key": "menu.common.continue"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (rule FX): the code in the box is a stand-in of the right form."
+ ]
+}

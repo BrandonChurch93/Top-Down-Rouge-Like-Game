@@ -1,0 +1,99 @@
+// The app's one door to the painted world (kit/REQUESTS.md R8, WORLD BOOT). At boot the app calls the ONE
+// install function of src/world/index.ts; at a level's start the land's enter, before the scene is shown; at its
+// end the land's leave. The app edits nothing of src/world/. With no pack on disk (and under Node) every answer
+// is false and the scene draws its stand-ins, as before there was a door.
+//
+// The shape is the one the owner of src/world/index.ts mailed (Q1, Dec 3, 2026): `install(base?)` gives a door
+// with `ready`, `enter(level)`, `leave(level)` and `faults()`; enter never rejects; twice is one load.
+import * as world from '../world/index';
+
+export interface WorldDoor {
+  readonly ready: Promise<boolean>;
+  /** true: the land's pictures stand. false: no pack for that land, a failed load, or Node. */
+  enter(level: string): Promise<boolean>;
+  leave(level: string): void;
+  /** One line a failed load; empty where all stands. */
+  faults(): readonly string[];
+}
+export type Install = (base?: string) => WorldDoor;
+
+/** No painted world: every answer is false, nothing is loaded and the scene draws its stand-ins. */
+export const noWorld: Install = () => ({ ready: Promise.resolve(false), enter: () => Promise.resolve(false), leave: () => {}, faults: () => [] });
+
+/** The install of src/world/index.ts where it exports one; none until then, with no edit here when it comes. */
+export const installOfWorld = (): Install => (world as { install?: Install }).install ?? noWorld;
+
+/** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
+export interface TakesQuality { setQuality?(word: string | null): void }
+
+/** What the door did, for the page's check and a log. */
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; faults: readonly string[] }
+
+/**
+ * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
+ * failed pack is no fault of the run: the door answers false, the level begins at once on its stand-ins, and
+ * the player is told nothing (the plan names no words for it); the fault is named here and in `report().faults`.
+ */
+export function failedPacks(report: WorldReport): { id: string; what: string; endsWhen: string }[] {
+  return report.faults.map((fault) => ({ id: 'world.pack', what: `A pack of the painted world did not load, and what it paints is drawn as its stand-in: ${fault}`, endsWhen: 'The pack loads from the built site.' }));
+}
+
+export class WorldBoot {
+  private readonly door: WorldDoor;
+  private level: string | null = null;
+  private waiting: Promise<boolean> | null = null;
+  private stands = false;
+  private told: string | null = null;
+  /** The land asked for has answered. */
+  private entered = false;
+
+  /** Boot: the one install, once. */
+  constructor(install: Install = installOfWorld()) { this.door = install(); }
+
+  /**
+   * A level begins. The same level again (Retry, Restart) keeps its pictures; another level leaves the one
+   * before first. The promise answers when the scene may be shown: true painted, false on stand-ins.
+   */
+  begin(level: string): Promise<boolean> {
+    if (this.level === level && this.waiting !== null) return this.waiting;
+    if (this.level !== null) this.door.leave(this.level);
+    this.level = level;
+    this.stands = false;
+    const mine: Promise<boolean> = this.door.enter(level).then((painted) => {
+      // An answer that comes after the level was left, or after another began, is no answer for what shows.
+      if (this.waiting !== mine) return false;
+      this.stands = painted;
+      this.entered = true;
+      return painted;
+    });
+    this.entered = false;
+    this.waiting = mine;
+    return mine;
+  }
+
+  /** The level ended and no other stands: its pictures are freed. Safe where nothing was entered. */
+  end(): void {
+    if (this.level === null) return;
+    this.door.leave(this.level);
+    this.level = null;
+    this.waiting = null;
+    this.stands = false;
+    this.entered = false;
+  }
+
+  /** The level whose land is entered or asked for; null between levels. */
+  at(): string | null { return this.level; }
+  /** True from a level's begin until its land has answered: the scene is not shown yet. */
+  entering(): boolean { return this.level !== null && !this.entered; }
+  /** True while the land's pictures stand. */
+  painted(): boolean { return this.stands; }
+
+  /** The player's graphics quality, told to the scene at boot and at each change of the option, and not between. */
+  quality(scene: TakesQuality, word: string): void {
+    if (word === this.told) return;
+    this.told = word;
+    scene.setQuality?.(word);
+  }
+
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, faults: this.door.faults() }; }
+}
