@@ -92,6 +92,8 @@ export interface Rally {
   targets: number;
   ticks: number;
   speedOnly: boolean;
+  /** Ticks after the strike's first tick to the one refresh of the links (l.554); 0 when the card has none. */
+  refresh: number;
 }
 
 export interface Card {
@@ -279,7 +281,7 @@ function build(ticks: Ticks): Card[] {
   };
 
   /** A rally: a neutral ring for the tell, the link at the strike's first tick. */
-  const rallyCard = (h: string, line: number, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false): void => {
+  const rallyCard = (h: string, line: number, targets: number, seconds: number, speedOnly: boolean, other: number, forms: string, waits: string[], zone = false, refreshKey = ''): void => {
     const n = (k: string): number => eliteNumber(h, k);
     add({
       heading: h, line, form: 'rally', forms, waits, stays: zone ? ticks(seconds) : 0,
@@ -287,7 +289,7 @@ function build(ticks: Ticks): Card[] {
         tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0,
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
-      rally: { reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly },
+      rally: { reach: n('reach_L'), targets, ticks: ticks(seconds), speedOnly, refresh: refreshKey ? ticks(n(refreshKey)) : 0 },
       when: (look) => (look.regulars(n('range_L')).length > 0 && (other < 0 || look.cool(other)) ? look.lock() : null),
     });
   };
@@ -418,7 +420,7 @@ function build(ticks: Ticks): Card[] {
         marks: [mark({ form: 'mark', cls: null, tell: ticks(n('tell_s')), live: 0, make: (l) => ({ shape: disk(l.ox, l.oy, n('reach_L')), motion: STAND }) })],
       }],
       summon,
-      rally: { reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false },
+      rally: { reach: n('reach_L'), targets: n('targets'), ticks: ticks(n('duration_s')), speedOnly: false, refresh: 0 },
       when: (look) => {
         if (look.d > n('range_L')) return null;
         const l = look.lock();
@@ -464,7 +466,7 @@ function build(ticks: Ticks): Card[] {
   {
     const s = 'Solar Standard, Sun-Priestess';
     rallyCard(s, 270, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
-      ['the zone that stays where the staff stands, with links that break as a regular leaves it (l.275): CONTRACT 3; today the link is laid once, at the strike'], true);
+      ['the links that break as a regular leaves the zone (l.275): the Host ends every link of a body or none', 'her step free of the planted staff (l.275): the module moves her'], true);
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
     const split = (side: number): Mark => mark({
@@ -689,7 +691,7 @@ function build(ticks: Ticks): Card[] {
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
     const c = 'Harmonic Cadence, Chime Caller';
-    rallyCard(c, 549, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link', 'the refresh at refresh_s and the staff held (l.551, l.554)']);
+    rallyCard(c, 549, eliteNumber(c, 'targets'), eliteNumber(c, 'duration_s'), false, -1, 'rally', ['the link on the bodies it reaches (l.554): host.link', 'the staff held (l.551) and the refresh a broken staff cancels (l.554): the Chime-Staff prop, CONTRACT 3'], false, 'refresh_s');
   }
 
   return cards;
