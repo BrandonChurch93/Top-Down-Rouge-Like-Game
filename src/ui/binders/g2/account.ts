@@ -50,8 +50,8 @@ export function clearedOf(account: Kept): Record<number, number> {
 }
 
 /**
- * The land last ridden, by its number, or null where no run is settled. HOLE of the account: it names no
- * land last ridden (game-plan/SCREENS-menus.md l.499 puts the knight there); until it does, the newest
+ * The land last ridden, by its number, or null where no run is settled. PICK (game-plan/SCREENS-menus.md
+ * l.499 puts the knight on the land last ridden; the account names none, a HOLE of it): the newest
  * receipt's level is read, the receipts taken in the order they are kept.
  */
 export function lastLand(account: Kept): number | null {

@@ -273,11 +273,13 @@ export function viewOf(account: Kept, was?: StableView): StableView {
 }
 
 /**
- * A press. A tile puts its mount in the stall, won or not (a mount not won tells what opens it). A line's row
- * previews its next stage, from none through its last and to none again, and the legend tells that line.
- * EQUIP asks the account to ride the mount in the stall and stays; it takes no press unless that mount is won
- * and not ridden. An arrow of the horse cloth asks the account to wear the cloth before or after the one
- * worn, among those the view may wear and round their ends; where there is no other the cloth worn stays.
+ * A press. A tile puts its mount in the stall, won or not (a mount not won tells what opens it). EQUIP asks
+ * the account to ride the mount in the stall and stays; it takes no press unless that mount is won and not
+ * ridden. PICKS (game-plan/SCREENS-menus.md l.584, "Stable opens previews and equips", LR441, which names no
+ * order of the previews and no walk of the cloths): a line's row previews its next stage, from none through
+ * its last and to none again, and the legend tells that line; an arrow of the horse cloth asks the account to
+ * wear the cloth before or after the one worn, among those the view may wear and round their ends, and where
+ * there is no other the cloth worn stays.
  */
 export function press(view: StableView, control: string): Step<StableView> | null {
   if (control === EQUIP) {

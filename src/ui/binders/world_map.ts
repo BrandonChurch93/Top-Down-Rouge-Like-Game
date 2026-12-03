@@ -355,8 +355,9 @@ export function viewOf(account: Kept, was?: MapView): MapView {
 
 /**
  * A press. A land's plaque or flag picks the land, open or not (a locked land tells what opens it,
- * GAME-PLAN-exact-rules.md l.145, I3), and the fog's lifting, once seen, is over; ENTER opens the Land view
- * of the land picked, `with` its code, and takes no press on a land not open.
+ * GAME-PLAN-exact-rules.md l.145, I3); ENTER opens the Land view of the land picked, `with` its code, and
+ * takes no press on a land not open. PICK (GAME-PLAN-exact-rules.md l.89, F6: the map opens "with the fog
+ * lifting", and names no end of it): the lifting is over at the first land picked.
  */
 export function press(view: MapView, control: string): Step<MapView> | null {
   if (control === ENTER) {
