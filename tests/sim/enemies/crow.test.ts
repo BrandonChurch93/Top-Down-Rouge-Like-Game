@@ -37,10 +37,10 @@ const band = (bed: HandBed): Hazard => bed.state.hazards.find((h) => h.own['hand
 
 describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
   it('reads its measures by name', () => {
-    for (const name of ['laneWidth_L', 'travelReach_L', 'travelTime_s', 'bandDepth_L', 'recovery_s', 'limitPerBlock']) {
+    for (const name of ['laneWidth_L', 'travelReach_L', 'travelTime_s', 'frontDepth_L', 'recovery_s', 'limitPerBlock']) {
       expect(num(SWEEP, name), name).toBeGreaterThan(0);
     }
-    expect(num(SWEEP, 'bandDepth_L')).toBeLessThan(num(SWEEP, 'laneWidth_L'));
+    expect(num(SWEEP, 'frontDepth_L')).toBeLessThan(num(SWEEP, 'laneWidth_L'));
     expect(num(SWEEP, 'laneWidth_L')).toBeLessThan(num(SWEEP, 'travelReach_L'));
     expect(classOf(SWEEP)).toBe('Graze');
     expect(marked(SWEEP, true)).toBe(true);
@@ -98,7 +98,7 @@ describe('Crow Sweep, Carrion Crow-Swarm event only', () => {
     bed.step();
     const lane = band(bed);
     const perTick = sweepSpeed() / data.stepHz;
-    const half = num(SWEEP, 'bandDepth_L') / 2;
+    const half = num(SWEEP, 'frontDepth_L') / 2;
     const wide = num(SWEEP, 'laneWidth_L') / 2;
     bed.step(lane.liveAt - state.clock.tick - 1);
     expect(band(bed).phase).toBe('tell');
