@@ -2,6 +2,134 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 2 (Dec 3, 2026, about 1:30 AM MT), branch agent/elites
+
+A review of every card against the plan's whole text (rev 1 was written from fields cut short in my notes).
+
+### A fault of rev 1, mended
+
+- The plan lines. MEASURED: rev 1 cited a card's fields by lines that were wrong by one to three (a card's lines
+  are heading, blank, When, Tell, Wind-up, Strike, Recovery, Frames, Rider answer, Changes; I had counted
+  without Wind-up, Frames and Rider answer), and three shared rules by the wrong line (the withdrawal is l.19,
+  not l.16; the LiveAdds clamp is l.21, not l.24; l.20 was right). Every `l.N` in the folder and its tests was
+  checked by a script against game-plan/ENEMIES-elites.md of origin/main: where a comment quotes the plan, the
+  quote stands on the cited line; where it does not, I read the line. Five quotes were not the plan's own
+  words and are now. The 32 heading lines and the 16 elite lines were right. The lines in the section of rev 1
+  below are NOT mended (that section is history); this section's table and list are the checked ones.
+
+### What changed in the play (each with its test in `machine.test.ts` or the elite's file)
+
+- A travelling card asks the host for a clear lane before it locks, and before each linked lunge (l.108
+  "clear straight lane ... abort chain early if any check fails"): `host.way` of the whole travel must be 1.
+- No card begins while a thing its last cast laid is in play (l.144, l.287, l.342).
+- Solar Standard's cooldown counts from the zone's end (l.272 "after zone expires").
+- Heavy Cleave: the Captain's links end as its recovery begins (l.57), by `host.unlink`.
+- A root in a rush (the contract's `sharedStatus(e).rootUntil`) halts the body where it stands, spends the
+  lane and ends the card into its whole recovery, with no linked act after it (l.20).
+
+### MEASURED
+
+At e198dc0 (1ccdbff with origin/main b9888f8 and origin/agent/enemies fa36e80 merged in), all in the
+foreground in this clone, 1:29 to 1:33 AM MT:
+
+- `npm test`: exit 0. plan-values --check passed, tsc --noEmit clean, vitest 194 files passed, 0 failed;
+  2495 tests passed, 0 failed, 31 skipped.
+- `npx vitest run tests/sim/enemies/elites`: 17 files, 47 tests passed (32 card tests, 15 of the machine).
+- `npm run build`: exit 0 (dist/ holds 698 files).
+- src/data/MANIFEST.json: not moved by me.
+
+A failing test was pushed and is mended. MEASURED: df8b7eb (pushed 1:25 AM) held the root test in a form that
+failed (the whole `npm test` at df8b7eb: 1 file failed, 1 test failed, 2469 passed, 31 skipped). The fault was
+the test's, not the hand's: it counted the body's hazards before the tick's end drops the spent one. 1ccdbff
+counts the hazards in play. The test was then checked against the rule turned off (it fails, as it must) and
+on (it passes). Nobody had merged df8b7eb (MEASURED: `git branch -r --contains df8b7eb` named my branch only).
+
+The other checks by a rule turned off: the wait for a card's own shots (the test fails with the guard off).
+The clear-lane, Solar Standard and Heavy Cleave tests were NOT checked that way.
+
+### The 32 cards and their forms (plan lines checked)
+
+| # | Card (ENEMIES-elites.md line) | Form | Class | Ground mark | Waits |
+|---|---|---|---|---|---|
+| 1 | Shield-Wall Rally, Ironclad Captain (l.40) | rally | none | neutral | the link on the bodies it reaches (l.45): host.link, the module keeps it until CONTRACT 3 |
+| 2 | Heavy Cleave, Ironclad Captain (l.51) | cone | Heavy | danger | the Level 6 Backhand (l.60): the data names no veteran trim |
+| 3 | Kennel Call, Houndmaster (l.72) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; Run speed and the Pack Flanker pursuit of the hounds (l.77) |
+| 4 | Chain-Collar Lash, Houndmaster (l.83) | lash (a lane, the feet planted, the head sweeps) | Hit | danger | the lane clipped at solid masonry (l.88); the Level 6 Cross-Snap (l.92) |
+| 5 | Triple Briar Lunge, Alpha Dire Wolf (l.106) | rush x3, linked | Heavy | danger | the Briar Snag at the last stop (l.111): a slow patch on the rider, CONTRACT 3; the EscapeGap check before each lunge (l.108); the Level 6 fourth lunge (l.115) |
+| 6 | Pack Snarl, Alpha Dire Wolf (l.117) | rally, speed only | none | neutral | the link on the bodies it reaches (l.122): host.link |
+| 7 | Crossed Hex-Wands, Elder Briar Witch (l.138) | shots x2, converging | Hit | danger | the Hex-Cross Root Glyph at the crossing (l.143): a slow patch on the rider, CONTRACT 3; a shot clipped at a boundary wall only (LR71); the Level 6 Double-X (l.147) |
+| 8 | Briar Ring Call, Elder Briar Witch (l.149) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 9 | Acid Stampede, Bile-Belly Troll (l.172) | rush + pool | Heavy | danger | the Troll Bile Pools of the wake (l.177): a pool that stays and lands once an overlap, CONTRACT 3 |
+| 10 | Belly Belch, Bile-Belly Troll (l.183) | disk at the feet | Heavy | danger | the disk clipped at walls (l.188); the Level 6 bile wedge (l.192) |
+| 11 | Drowned Toll, Coven Mire-Witch (l.204) | summon + rally | none | neutral | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; the link on the bodies it reaches (l.209): host.link |
+| 12 | Mire Grasp, Coven Mire-Witch (l.215) | disk x2, remote, staggered | Hit | danger | the rings clamped to clear ground with the EscapeGap (l.218); the Level 6 third ring (l.224) |
+| 13 | Obsidian Lance-Charge, Obsidian Scarab-Guard (l.238) | rush + Sand Ridge | Heavy | danger | the Sand Ridge at the stop (l.243): a solid an enemy raises and that leaves, CONTRACT 3; the Level 6 Turnback Lance (l.247) |
+| 14 | Horn-Toss Fissure, Obsidian Scarab-Guard (l.249) | strip + Sand Ridge | Heavy | danger | the Sand Ridge past the tip (l.254): CONTRACT 3 |
+| 15 | Solar Standard, Sun-Priestess (l.270) | rally, a zone that stays | none | neutral | the zone that stays where the staff stands, with links that break as a regular leaves it (l.275): CONTRACT 3; today the link is laid once, at the strike |
+| 16 | Sunburst Split-Orb, Sun-Priestess (l.281) | shot, then a split pair | Hit, Graze | danger | the orb stopped by a boundary wall or a Sand Ridge, and the split's re-probe of clear floor (l.286); the Level 6 four-way split (l.290) |
+| 17 | Glacial Cleave, Frost Giant Jarl (l.304) | shockwave (a core disk, then a band that grows) + shots x3 | Heavy, Graze | danger | the splinters under LandRule.ShatterShardsCap and the EscapeGap (l.309); the Level 6 wider fan (l.313) |
+| 18 | Frost-Wake Drag, Frost Giant Jarl (l.315) | cone | Heavy | danger | nothing |
+| 19 | Crystal Hail Fan, Blizzard Caller (l.336) | shots x5, a fan | Hit | danger | a shot clipped at a boundary wall only (LR71); the Level 6 twin wave (l.345) |
+| 20 | Drift Summon, Blizzard Caller (l.347) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 21 | Twin-Blade Rush, Dread Champion (l.370) | rush, links into X-Cleave Finish | Heavy | danger | nothing |
+| 22 | X-Cleave Finish, Dread Champion (l.381) | cone x2, one to each side | Heavy | danger | the Level 6 Ashen Finality on death (l.390): a hazard that outlives its body, CONTRACT 3 |
+| 23 | Tri-Orb Barrage, Brimstone Warlock (l.402) | shots x3, one after another | Hit | danger | a shot clipped at walls (l.407); the Level 6 Cinder Burst (l.411) |
+| 24 | Cinder Muster, Brimstone Warlock (l.413) | summon | none | neutral, a circle a child | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild |
+| 25 | Glamour Spear-Vault, Huntsman of the Glade (l.437) | rush + Fae Glamour copy | Heavy | danger | the Fae Glamour copy and step (l.439 to l.441): a copy of a body, CONTRACT 3 |
+| 26 | Chain-Snare Orbit, Huntsman of the Glade (l.448) | donut (a ring, the inside safe) | Hit | danger | the ring clipped at a boundary wall only (LR71); the Level 6 Inward Chain Snap (l.457) |
+| 27 | Fairy Ring Snare, Armillary Countess (l.470) | disk + summon | Graze | danger | a child form (Fodder, ChildGrace, zero experience, gold and chest; l.21): CONTRACT 3, the births go through host.spawnChild; the Level 6 Closing Rim Echo (l.479) |
+| 28 | Armillary Ring-Volley, Armillary Countess (l.481) | shots x4, two pairs round an open arch | Hit | danger | a shot clipped at a boundary wall only (LR71) |
+| 29 | Cardinal Bastion March, Judicator of the Gate (l.505) | rush on a cardinal axis | Heavy | danger | nothing |
+| 30 | Judgement Halberd-Cross, Judicator of the Gate (l.516) | strip x4, a cardinal cross | Heavy | danger | the arms clipped at a boundary wall only (LR71); the Level 6 diagonal star (l.525) |
+| 31 | Resonant Chime-Staff, Chime Caller (l.538) | arc from a planted prop | Hit | danger | the planted Chime-Staff (l.540 to l.544): a prop an enemy plants, targetable, breakable, not solid, CONTRACT 3; with it the broken outcome and its Recovery; the arc clipped at a boundary wall only (LR71); the Level 6 echo (l.547) |
+| 32 | Harmonic Cadence, Chime Caller (l.549) | rally | none | neutral | the link on the bodies it reaches (l.554): host.link; the refresh at refresh_s and the staff held (l.551, l.554) |
+
+### PICKS (16, all in `src/sim/enemies/elites/`; plan lines are of game-plan/ENEMIES-elites.md)
+
+cards.ts:
+1. Left and right of a facing (l.74): the plan gives no sign.
+2. A lane, a strip and a shot's path are capsules with round ends, as the module's own lane.
+3. A shot's size is its diameter (l.143, l.286, l.341: one card says diameter, the others disk alone).
+4. A shot in flight is the capsule from where it was to where it is (the contract holds no shot that travels).
+5. Briar Ring Call's three sites (l.151).
+6. Drowned Toll's sites: left, right and behind (l.206).
+7. The splinters leave the axe's strike spot (l.309 "from his buried axe blade"; the spot is the Tell's, l.307).
+8. Cinder Muster's sites: left, right and behind (l.415).
+9. Fairy Ring Snare's inner sites (l.472).
+
+play.ts:
+10. The hand's state is one bag under `enemy.ai.elite` (agreed with D).
+11. The rider's "last facing bearing" (l.218) is the ground's x on his facing side.
+12. An "eligible regular" (l.42, l.119, l.206, l.272, l.551) is a body of form regular the enemies own; its
+    gait, its land and whether it is linked already are not read (question 1 below).
+13. "Next cast" (l.144, l.287, l.342) is the next cast of that card; the body's other card is not held. NEW.
+14. A neutral mark is a hazard that ends on the tick its tell does (the contract holds no mark of no harm).
+15. A mark with no time of its own hurts for the whole strike.
+16. A rush a solid cut stands out the rest of the strike, then recovers (l.111 names the halt only).
+
+### NOT DONE (what changed against rev 1's list)
+
+- Done since rev 1: the clear-lane check, the root on a travelling strike, the link that snaps in Heavy
+  Cleave's Recovery.
+- Still not done: the Level 6 trims; the rally's zone, refresh and "unlinked" (question 1); the child form;
+  pools, slow patches, the Sand Ridge, the Chime-Staff prop and its broken outcome, the Fae Glamour copy,
+  Ashen Finality (CONTRACT 3); clipping at boundary walls (LR71); the EscapeGap; `Hand.died`; the leading
+  hurtbox of a rush (the plan's "wide by deep" box at the body's front: the hand sweeps the body's own lane
+  width, a capsule); Belly Belch's "No damage after S1 beat" (PICK 15 hurts for the strike's 0.16 s).
+- Not wired: `src/sim/enemies/index.ts` is D's and waits for T21 LANDED.
+
+### Questions (to D), each with my pick
+
+1. "Unlinked" (l.42, l.206, l.272, l.551): a rally's When wants a regular that is not linked yet. The link's
+   record is in the module's bag and the frame's Host has no read of it. My pick: `host.linked(e): boolean`
+   on the frame when D next moves it; until then a rally may begin with linked bodies alone in reach (it
+   links them again for a fresh time, no stacking).
+   STATED by the code on agent/enemies fa36e80: the War Banner keeps its own record (`o.ai['rally']`, read
+   by `linkedTo` in banner.ts) beside the module's `rallyUntil`; a hand may not import banner.ts by D's rule,
+   and a body linked by a Captain through `host.link` is not in the Banner's record, nor the other way round.
+2. Does the module end a body's links when it leaves (l.19: a withdrawal "cancels ... rally link")? The
+   frame's `leave` has no host to unlink by. My pick: the module does, in the place it calls `leave`.
+
 ## ELITES rev 1 (Dec 3, 2026, about 1:05 AM MT), branch agent/elites
 
 ### What it holds
