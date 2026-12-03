@@ -2,6 +2,50 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV26 (the ends of three bosses' lasting loops; the targets of the land rules), written Dec 3, 2026, 3:00 PM MT
+
+Two asks in one move of the data set. Branch agent/data-views: DV25 f8693a64, a merge of origin/main 3717e06c (de6718bf), commit 48488ac6, and this report.
+
+### What it holds
+
+- The ends of three loops of a boss's moment, as their senders say them (asked by the sound's owner, 1:49 PM MT; the lead's ruling of 1:58 PM MT). The kind `lasting` of pipeline/sound-ends.where.tsv, which gave `hazardEnded.owner` with the cue's id (a key no sender says), is no kind any more. Three kinds take its place (pipeline/lib/soundends.mjs):
+  `lastsAs` (value a kit card's code, which must stand in round marks in the loop's own row of game-plan/SOUND.md): B368 ends at `hazardEnded.owner enemy_la8_arbiter_of_rays|Fall Back`; "Fall Back" is the name of the kit card M3 in src/data/kit-cards.json, read, never typed (SOUND.md l.951, "ground effect that stays (M3)").
+  `endedBy` (value another cue of the list, on that cue's own row, of the same body; a loop may have several): B358 ends at `bossBeat enemy_la8_gold_seam_titan|B359` and `...|B666` (SOUND.md l.941, l.942, l.1239).
+  `endedByMoment` (value a short name that is no cue): B314 ends at `bossBeat enemy_la7_deaths_head_moth|cloudGone` (SOUND.md l.897; game-plan/boss-cards/LA7-gloaming-glade.md l.137, l.138).
+  Each of the three still ends at `lastGone.body <body>` and at `runEnded *`, in that order.
+- `views.landRuleTargets`, accessor `landRuleTarget(rule)` (asked by the lead, 2:23 PM MT, on the manager's BUILD-34 point 1 (b)): what the table under "Land rule caps and frequency (D36)" (game-plan/ENEMIES-behaviours.md l.521 to l.535) gives beside each cap, for all seven rows: `cap` (the setting's name), `shares` (percent as written), `starts` (a minute); `levels` 4 to 10 (l.523, held against the table's second column, l.525); `lowLevels` 1 to 3 with cap 1 (l.523, "a cap of one"); `review.acolyteFirstHookShare` 25 to 45, `review.droughtS` 30, `review.sampleLevels` 4, 7, 10 (l.535). Reader pipeline/lib/landruletargets.mjs; no where file (the words read are the reader's patterns, and no number stands in them).
+- What moves: sound-ends.json and its provenance (three loops; counts.lines 242, counts.byHand 14, byTrigger bossBeat 4, hazardEnded.owner 1), views.json, provenance/views.json, views.ts (one view, one accessor, three types added), MANIFEST.json. No name is renamed, no entry already there changes shape or kind, settings.json does not move.
+- Tests new or longer: pipeline/tests/soundends.test.mjs (+1), pipeline/tests/landruletargets.test.mjs (3), tests/data/sound-ends.test.ts (+1), tests/data/land-rule-targets.test.ts (3). pipeline/README.md: two sections.
+
+### Decisions (what, why, file and line)
+
+- Three kinds of row and not three special cases in code. Why: the manager's rule (a view names its file, its line and how it was read, and stops by name). Each kind checks its own ground: the card's code in the plan's row; the ending cue's own row and body; a moment's name that is no cue. pipeline/lib/soundends.mjs, the block after the row checks.
+- PICK listed in pipeline/lib/soundends.mjs (the head comment): the short name `cloudGone` is no word of the plan. It is the sound owner's pick (agent/sound, tests/sound/gen/ends-gen.ts, ENDED_BY), ruled yes by the lead; it stands in pipeline/sound-ends.where.tsv l.10 and in no setting.
+- The land rule targets are a view for all seven rows, not the Formation's alone. Why: one table, one reading; the other six rows read by the same two patterns with no special case. The row is not by level (the table has one span, levels 4 to 10), so nothing is laid by level.
+- A share stays in percent (65, not 0.65) and a span keeps both ends. Why: the lead's word, "as the plan's words give them ... no number is derived by you".
+- `cap` is the setting's name and not its number. Why: the number has one home (settings.json); the reader holds the cell's number against it and stops when they differ.
+- `lowLevels.cap` reads the word "one" by a list of count words in the reader, the same list the readers of the lord fights and of the elite numbers have (zero to twelve; the place in the list is the number). No digit is typed for it.
+
+### MEASURED
+
+- On 48488ac6 (holds origin/main 3717e06c): npm run data exit 0, 1,240 settings read, 0 differ, pipeline tests 154 pass, 0 fail; npm run data:check equals a fresh build, 99 files; plan-values --check exit 0; tsc --noEmit exit 0; npm run build exit 0; npm run hostcheck PASS.
+- On 48488ac6, the quick list (tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui, engine-math, no-clock): 392 files, 391 passed, 1 failed; 6,040 passed, 2 failed, 14 skipped, 10 todo. The red: tests/sound/pairing.test.ts, 2 tests ("every cue ahead of the data's view is in the file, and the file holds no line the maker does not make"; "is the data's view with the cues ahead laid over, line for line"). It is DV25's W076 on main without SOUND 12 339def73, not this rev's change.
+- The view against the sound's own file: the 83 loops of src/data/sound-ends.json equal src/sound/ends.json of agent/sound 4eaa7c81, line for line and in order (0 differ).
+- On a never-pushed scratch 3e6a66a3 = origin trial/t33d 50d5c2e4 + 48488ac6 (no conflict; it holds SOUND 12): npm run data:check 99 files equal; tsc --noEmit exit 0; the whole npm test (niced, alone, 1,076 s) exit 0: 659 files, 659 passed, 0 failed; 10,139 passed, 0 failed, 1 expected fail, 47 skipped, 14 todo. No line of the log reads FAIL.
+
+### Data set
+
+sha256 `850ac3a4f170e9b4bd8e73bedb85cc22447df74d179d658750e03bb2f0265e71` (DV25: `040f25b8...`).
+
+### A fault of mine
+
+- My mail of 2:26 PM MT named the accessor of the cap as setting('LandRule.GeometricFormationCap'). There is no such export: it is settingNumber('LandRule.GeometricFormationCap'). Corrected in the mail of this rev.
+
+### NOT DONE
+
+- src/ui/line-break-rules.json into src/data by my maker: after LINE BREAKS 1bae0a6e2 is on main (the lead's ruling, 1:58 PM MT).
+- As before: the other schema defaults (lines, pad, gap; not asked); `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table.
+
 ## DV25 (a word's default line height; the child of a roster body; W076 on the volley), written Dec 3, 2026, 1:22 PM MT
 
 Three asks in one move of the data set. Branch agent/data-views: DV24 f1ed3a93 (its final head holds main d6a3d888; the block below says ba580d08, written before two kit-only merges), commit fb7d5dcb, a merge of origin/main 470a8a74 (T32 landed; merged, never rebased) and commit 43769785, then this report. src/data/MANIFEST.json MOVES: data set sha256 `040f25b820e066256872aed506f3ed199db74207dc086d6632a2e13f2a326d42` (DV24: c7e1bc39).
