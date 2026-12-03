@@ -19,7 +19,7 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { shotsEnded } from './skirmisher';
+import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
@@ -1725,6 +1725,8 @@ export const enemies: EnemiesModule = {
     book = openBook(state, ctx);
     try {
       const tick = state.clock.tick;
+      // A shot a step that is not this module's spent since the last clean-up, before any of this move's ends.
+      shotsNoted(state, 'other');
       for (const h of state.hazards) {
         if (h.owner !== 'enemies') continue;
         if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
@@ -1776,6 +1778,8 @@ export const enemies: EnemiesModule = {
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
+      // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
+      shotsNoted(state, 'move');
     } finally {
       book = null;
     }
@@ -1829,6 +1833,8 @@ export const enemies: EnemiesModule = {
     if (state.hazards.some((h) => h.own['snag'] === true && h.phase === 'spent')) snagsWhereShotsEnd(state, ctx, hostOf(state, ctx));
     // The land rules of the list: a Skirmisher's shot that ended on this tick, before the spent leave.
     if (anyRuleEnds()) shotsEnded(state, ctx, hostOf(state, ctx));
+    // The word of a shot's end (hazardEnded), before the spent leave.
+    shotsOver(state, ctx);
     stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
