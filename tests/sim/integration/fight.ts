@@ -35,7 +35,9 @@ export function giantFight(run: () => BedRun, rally: boolean): void {
   // A Rally that finds the cap full calls nobody, so the bed does not ask for a call in every loop: it asks
   // that the Rally's helpers stand at the start of every opening.
   it.runIf(whole && rally)('addendum 005, rule 7: the Rally\'s helpers stand at the start of every opening', () => {
-    const standing = run().facts.boss.helpersAtOpen;
+    // The openings of the giant's own fight, the first: a later fight is another boss's.
+    const giants = opens(run()).length;
+    const standing = run().facts.boss.helpersAtOpen.slice(0, giants);
     expect(standing.length).toBeGreaterThan(0);
     expect(run().facts.boss.rallyTicks.length).toBeGreaterThan(0);
     for (const n of standing) expect(n).toBeGreaterThan(0);

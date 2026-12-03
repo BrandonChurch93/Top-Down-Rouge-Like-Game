@@ -10,7 +10,7 @@ import { radial } from './shapes';
 
 /**
  * The window of cut `i` (from 0) in seconds from the attack's start, at its authored length.
- * PICK (BALANCE-weapons.md l.125): the times of the second and third cut are written only in the prose of
+ * PICK (BALANCE-weapons.md l.124): the times of the second and third cut are written only in the prose of
  * the timing table (0.40 to 0.55 s; 0.70 to 0.95 s) and are no setting; no number is read out of prose
  * (ruling O9). Each cut here is the wind-up then the hit span, one after the other, from the three settings
  * w_greatsword_windup_s, _hit_s: the second cut falls on the same ticks as the prose's; the circle a little

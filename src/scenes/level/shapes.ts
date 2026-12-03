@@ -5,6 +5,7 @@
 // STAND-IN: these shapes end with the stand-in art (STAND-INS.md).
 import { GraphicsContext } from 'pixi.js';
 import { STATIC_SHAPES } from './table';
+import { LINE_SHARE, RATIO } from './standin-style';
 import type { DynamicShape, StaticShape } from './table';
 
 const WHITE = 0xffffff;
@@ -50,7 +51,7 @@ function dashesOf(ctx: GraphicsContext, inner: number, outer: number, dashes: nu
 
 // A digit in a box 1 tall and 0.5 wide, of seven strokes: a top, b upper right, c lower right, d bottom,
 // e lower left, f upper left, g middle.
-const STROKE = 0.13;
+const STROKE = RATIO.digitStroke;
 const SEGMENTS: Record<string, [number, number, number, number]> = {
   a: [-0.25, -0.5, 0.5, STROKE],
   b: [0.25 - STROKE, -0.5, STROKE, 0.5],
@@ -63,6 +64,14 @@ const SEGMENTS: Record<string, [number, number, number, number]> = {
 const DIGIT_STROKES = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
 
 function digit(ctx: GraphicsContext, n: number): void {
+  if (n === 1) {
+    // A one is no bare bar (two of them side by side read as two bars): a stem in the middle, a flag that
+    // falls from its top to the left, and a foot.
+    ctx.rect(-STROKE / 2, -0.5, STROKE, 1).fill(WHITE);
+    ctx.poly([-STROKE / 2, -0.5, -STROKE / 2, -0.5 + STROKE * 1.5, -0.25, -0.2, -0.25, -0.2 - STROKE * 1.5]).fill(WHITE);
+    ctx.rect(-0.22, 0.5 - STROKE, 0.44, STROKE).fill(WHITE);
+    return;
+  }
   for (const seg of DIGIT_STROKES[n]!) {
     const [x, y, w, h] = SEGMENTS[seg]!;
     ctx.rect(x, y, w, h).fill(WHITE);
@@ -99,11 +108,10 @@ const BUILD: Record<StaticShape, (ctx: GraphicsContext) => void> = {
   discBig: (ctx) => { ctx.poly(round(72)).fill(WHITE); },
   // Half a disc, its flat side on the y axis and its round side toward +x: the end of a capsule.
   half: (ctx) => { ctx.poly(band(0, 1, -Math.PI / 2, Math.PI / 2, 20).slice(0, -2)).fill(WHITE); },
-  edge: (ctx) => ringOf(ctx, 0.86, 1, 4, 12),
-  edgeThin: (ctx) => ringOf(ctx, 0.95, 1, 4, 14),
+  edge: (ctx) => ringOf(ctx, 1 - LINE_SHARE.edge, 1, 4, 12),
+  edgeThin: (ctx) => ringOf(ctx, 1 - LINE_SHARE.edgeThin, 1, 4, 14),
   dash: (ctx) => dashesOf(ctx, 0.88, 1, 10, 3),
-  arena: (ctx) => ringOf(ctx, 0.985, 1, 8, 16),
-  arenaDash: (ctx) => dashesOf(ctx, 0.985, 1, 40, 3),
+  arena: (ctx) => ringOf(ctx, 1 - LINE_SHARE.arena, 1, 8, 16),
   box: (ctx) => { ctx.rect(-0.5, -0.5, 1, 1).fill(WHITE); },
   tri: (ctx) => { ctx.poly([0.5, 0, -0.5, -0.5, -0.5, 0.5]).fill(WHITE); },
   diamond: (ctx) => { ctx.poly([0, -0.5, 0.36, 0, 0, 0.5, -0.36, 0]).fill(WHITE); },

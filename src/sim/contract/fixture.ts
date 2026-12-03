@@ -14,9 +14,13 @@ import type { CapRowName, RunStart, State, ViewSize } from './types';
  * The logical camera rectangle of a window, in L: every window shows view_area_L2 of ground
  * (game-plan/BALANCE-feel.md, section 1), so the width is the root of the area times the aspect.
  */
-export function viewOf(aspect: number, data: SimData = buildData()): ViewSize {
+export function viewOf(aspect: number, data: SimData = buildData(), hudTopShare = 0): ViewSize {
   const w = Math.sqrt(data.number('view_area_L2') * aspect);
-  return { w, h: w / aspect };
+  const h = w / aspect;
+  // The camera at a ring (work/CAMERA.md): the top HUD strip is a share of the window's height. PICK
+  // (work/CAMERA.md, The contract's lines, "absent is 0"): no share gives no hudTop, so a view made before
+  // the camera's lines is the same thing as one made after them.
+  return hudTopShare === 0 ? { w, h } : { w, h, hudTop: hudTopShare * h };
 }
 
 /**

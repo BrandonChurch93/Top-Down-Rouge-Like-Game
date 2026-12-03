@@ -1,0 +1,163 @@
+// The floors of the screen at the camera's largest zoom (work/CAMERA.md): a mark's line is never thinner
+// than the plan's least border, a damage number's digit never shorter than the floor the scene picked, and
+// a boss's ring reads in its warning (the band alone, at a third of its strength, no wall) and locked (the
+// band whole, with the wall). Every expected number is read from the data or from the plan's own values.
+import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import planValues from '../../../src/scenes/test/plan-values.json';
+import { FLAG, blankItem, hazardLook, lineFloorPt, numberFloorPt, pickupSize } from '../../../src/scenes/level/kinds';
+import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
+import { ALPHA, LINE_SHARE, RATIO } from '../../../src/scenes/level/standin-style';
+import { rowOf } from '../../../src/scenes/level/table';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { recorder } from './run';
+import type { Part } from './run';
+
+interface PlanWindow { widthPx: number; heightPx: number; deviceScale: number; pxPerL: number; visibleWidthL: number; visibleHeightL: number }
+const WINDOWS = planValues.windows as unknown as Record<string, PlanWindow>;
+const NAMES = Object.keys(WINDOWS);
+
+/** The widest the camera opens in a window: the plan's cap, and none on the upright phone. */
+function largestZoom(w: PlanWindow): number {
+  return w.heightPx > w.widthPx ? settingNumber('boss_camera_phone_portrait_max_zoom_out') : settingNumber('boss_camera_max_zoom_out');
+}
+
+/** One point of the screen in L, at a window and a zoom: what the view hands the table. */
+function pointL(w: PlanWindow, zoom: number): number {
+  return w.deviceScale / (w.pxPerL / zoom);
+}
+
+function item(kind: ItemKind, more: Partial<DrawItem>): DrawItem {
+  return { ...blankItem(), kind, size: 1, ...more };
+}
+
+function partsOf(it: DrawItem, point: number): Part[] {
+  const rec = recorder();
+  rowOf(it.kind).parts(it, point > 0 ? { add: rec.sink.add, pointL: point } : rec.sink);
+  return rec.parts;
+}
+
+/** The width in L of a ring part's line. */
+function lineOf(p: Part): number {
+  if (p.shape === 'annulus') return p.sx * (1 - p.p0);
+  if (p.shape === 'edge' || p.shape === 'edgeThin' || p.shape === 'arena') return p.sx * LINE_SHARE[p.shape];
+  throw new Error(`"${p.shape}" is not a ring's line`);
+}
+
+/** The sizes of marks the rules lay: a fodder's body, a pickup, a rider's reach of a few L, a boss's ring. */
+type ViewModule = typeof import('../../../src/scenes/level/view');
+let viewModule: ViewModule;
+
+// PixiJS only wants a `navigator` to be imported under Node (as in view.test.ts): nothing here draws.
+beforeAll(async () => {
+  vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
+  viewModule = await import('../../../src/scenes/level/view');
+});
+
+const RADII = [
+  settingNumber('enemy_fodder_body_radius_L'),
+  settingNumber('enemy_fodder_body_radius_L') * 2,
+  settingNumber('boss_arena_radius_L') / 4,
+  settingNumber('boss_arena_radius_L'),
+];
+
+describe('the floors of the screen at the camera\'s largest zoom', () => {
+  it('reads four windows of the plan, and the cap of the zoom is above 1 somewhere', () => {
+    expect(NAMES.length).toBeGreaterThan(0);
+    expect(NAMES.some((n) => largestZoom(WINDOWS[n]!) > 1)).toBe(true);
+    for (const n of NAMES) expect(pointL(WINDOWS[n]!, 1)).toBeGreaterThan(0);
+  });
+
+  it('holds the line of every mark at the plan\'s least border, in each window, at zoom 1 and at the largest', () => {
+    for (const n of NAMES) {
+      const w = WINDOWS[n]!;
+      for (const zoom of [1, largestZoom(w)]) {
+        const point = pointL(w, zoom);
+        const floor = lineFloorPt() * point;
+        for (const r of RADII) {
+          const marks: [string, DrawItem, (p: Part) => boolean][] = [
+            ['a hit circle', item('hazard', { look: hazardLook('circle', 'Hit'), form: 'tell', t: 0.5, size: r }), (p) => p.sx === r && p.shape !== 'discBig' && p.shape !== 'disc'],
+            ['a warning circle', item('warning', { look: 'circle', form: 'tell', t: 0.5, size: r }), (p) => p.sx === r && p.shape !== 'discBig' && p.shape !== 'disc'],
+            ['a locked wall', item('arena', { flags: FLAG.set, size: r }), (p) => p.sx === r],
+          ];
+          for (const [what, it0, isLine] of marks) {
+            const lines = partsOf(it0, point).filter(isLine);
+            expect(lines.length, `${what} of ${r} L has a line (${n}, zoom ${zoom})`).toBeGreaterThan(0);
+            for (const p of lines) expect(lineOf(p), `${what} of ${r} L in ${n} at zoom ${zoom}: its line`).toBeGreaterThanOrEqual(floor - 1e-9);
+          }
+          // A warning lane: its two edge lines are boxes as long as the lane.
+          const lane = partsOf(item('warning', { look: 'capsule', form: 'tell', t: 0.5, x: 0, y: 0, x2: 0, y2: r * 8, size: r }), point).filter((p) => p.shape === 'box' && p.sx === r * 8 && p.alpha === ALPHA.warningEdge);
+          expect(lane.length).toBe(2);
+          for (const p of lane) expect(p.sy, `a warning lane of ${r} L in ${n} at zoom ${zoom}`).toBeGreaterThanOrEqual(floor - 1e-9);
+        }
+      }
+    }
+  });
+
+  it('keeps the shape\'s own line where it is wide enough, and draws the same picture when no screen is told', () => {
+    const big = item('warning', { look: 'circle', form: 'tell', t: 0.5, size: settingNumber('boss_arena_radius_L') });
+    const w = WINDOWS[NAMES[0]!]!;
+    expect(partsOf(big, pointL(w, largestZoom(w)))).toEqual(partsOf(big, 0));
+    expect(partsOf(big, 0).map((p) => p.shape)).toContain('edge');
+  });
+
+  it('holds a damage number\'s digit at its floor, and its stroke at the least border', () => {
+    for (const n of NAMES) {
+      const w = WINDOWS[n]!;
+      const point = pointL(w, largestZoom(w));
+      for (const flags of [0, FLAG.crit]) {
+        const parts = partsOf(item('number', { value: 18, size: pickupSize(), flags }), point);
+        expect(parts.length).toBeGreaterThan(0);
+        for (const p of parts) {
+          expect(p.sy, `a digit's height in ${n}`).toBeGreaterThanOrEqual(numberFloorPt() * point - 1e-9);
+          expect(p.sy * RATIO.digitStroke, `a digit's stroke in ${n}`).toBeGreaterThanOrEqual(lineFloorPt() * point - 1e-9);
+        }
+      }
+    }
+  });
+
+  it('draws a boss\'s ring in its warning as the band alone at a third of its strength, and locked as the band whole with the wall', () => {
+    const r = settingNumber('boss_arena_radius_L');
+    for (const n of NAMES) {
+      const w = WINDOWS[n]!;
+      const point = pointL(w, largestZoom(w));
+      const warning = partsOf(item('arena', { size: r, form: 'warning' }), point);
+      const locked = partsOf(item('arena', { size: r, form: 'fight', flags: FLAG.set }), point);
+      expect(warning.length, 'the warning draws the band and nothing else').toBe(1);
+      const band = warning[0]!;
+      expect(band.shape).toBe('annulus');
+      expect(band.sx).toBeGreaterThan(r);
+      expect(band.sx * band.p0, 'the band lies outside the ring: no wall inside it').toBeLessThanOrEqual(r);
+      expect(band.sx * band.p0).toBeGreaterThan(r - lineFloorPt() * point);
+      const whole = locked.find((p) => p.shape === 'annulus' && p.sx === band.sx)!;
+      expect(whole, 'the locked ring has the same band').toBeDefined();
+      expect(band.alpha).toBeCloseTo(whole.alpha / 3, 12);
+      expect(whole.alpha).toBe(ALPHA.arenaBand);
+      expect(locked.filter((p) => p.sx === r).length, 'the locked ring has its wall').toBe(1);
+      expect(warning.filter((p) => p.sx === r).length, 'the warning has no wall').toBe(0);
+      // The band is wide enough to read: several times the least border.
+      expect(band.sx - r).toBeGreaterThanOrEqual(lineFloorPt() * point * RATIO.arenaBand - 1e-9);
+    }
+  });
+
+  it('the view hands the table a point of the screen from its canvas, its camera and the pixels of a point', () => {
+    for (const n of NAMES) {
+      const w = WINDOWS[n]!;
+      const zoom = largestZoom(w);
+      const dev = demoScene(w.widthPx / w.heightPx);
+      dev.state.view.w = w.visibleWidthL * zoom;
+      dev.state.view.h = w.visibleHeightL * zoom;
+      const view = new viewModule.LevelView();
+      view.resize(w.widthPx, w.heightPx);
+      view.setPointScale(w.deviceScale);
+      view.tick(dev.state, dev.events);
+      view.draw(dev.state, 1);
+      const k = Math.max(w.widthPx / dev.state.view.w, w.heightPx / dev.state.view.h);
+      expect(view.pointL()).toBeCloseTo(w.deviceScale / k, 12);
+      // The plan's own scale, to its printed figure.
+      expect(Math.abs(k * zoom - w.pxPerL)).toBeLessThan(0.1);
+      view.destroy();
+    }
+    expect(() => new viewModule.LevelView().setPointScale(0)).toThrow(/point/);
+  });
+});

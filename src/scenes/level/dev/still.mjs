@@ -9,7 +9,7 @@
 // The browser is the machine's own Chromium through playwright-core, headless, as tools/still.mjs has it.
 // The PNGs go to out/work/scene/ (git ignores it).
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -68,9 +68,11 @@ try {
   // HELPERS_AFTER_S seconds after its helpers entered. The script's own patience, not numbers of the game.
   const RALLY_BEFORE_S = 0.25;
   const HELPERS_AFTER_S = 1;
-  const STOPS = [['0m30', 'clock', 30], ['2m00', 'clock', 120], ['ring', 'ring', RING_AFTER_S], ['rally', 'rally', RALLY_BEFORE_S], ['helpers', 'helpers', HELPERS_AFTER_S]];
-  // Seed 2 by default: with it the dev rider lives to the ring in all four windows (with seed 1 he dies at 4:31 in phoneSideways).
-  const seed = typeof a.seed === 'string' ? Number(a.seed) : 2;
+  // An event's ground mark (the ring of an event, the ambush's landing mark): MARK_BEFORE_S seconds before its tell ends.
+  const MARK_BEFORE_S = 0.5;
+  const STOPS = [['0m30', 'clock', 30], ['2m00', 'clock', 120], ['event-ring', 'eventRing', MARK_BEFORE_S], ['ring', 'ring', RING_AFTER_S], ['rally', 'rally', RALLY_BEFORE_S], ['helpers', 'helpers', HELPERS_AFTER_S], ['ambush', 'ambush', MARK_BEFORE_S]];
+  // Seed 1 by default: with it the dev rider lives through every stop in all four windows (on main 0d2aa0e2; with seed 2 he dies in the giant's fight, before the ambush).
+  const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
   const row = typeof a.row === 'string' ? a.row : 'computer';
   const facts = [];
   for (const name of a.run ? names : []) {
@@ -86,7 +88,7 @@ try {
       writeFileSync(at(file), bytes);
       const sha256 = createHash('sha256').update(bytes).digest('hex');
       facts.push({ file, window: name, width, height, view: started.view, row, seed, stop: label, ...got, parts: counts.parts, sha256 });
-      console.log(`scene run: ${file}  ${width}x${height}  ${got.end} at ${got.clockS.toFixed(2)} s of the clock (step ${got.steps}): bodies ${got.enemies}, hazards ${got.hazards} (warnings ${got.warnings}, the boss's ${got.bossHazards}), gems ${got.gems}, helpers ${got.helpers}, health ${Math.round(got.hp)}, boss ${got.boss}, ring locked ${got.ringLocked}, overlay ${got.overlay}, run end ${got.runEnd}; parts ${counts.parts}; ridden in ${Math.round(ms(at0))} ms  sha256 ${sha256}`);
+      console.log(`scene run: ${file}  ${width}x${height}  ${got.end} at ${got.clockS.toFixed(2)} s of the clock (step ${got.steps}): bodies ${got.enemies}, hazards ${got.hazards} (warnings ${got.warnings}, the boss's ${got.bossHazards}), gems ${got.gems}, helpers ${got.helpers} (radius ${got.helperRadius} L, body ${got.helperBody}), health ${Math.round(got.hp)}, boss ${got.boss}, ring locked ${got.ringLocked}, overlay ${got.overlay}, run end ${got.runEnd}; parts ${counts.parts}; ridden in ${Math.round(ms(at0))} ms  sha256 ${sha256}`);
       if (got.end !== 'reached') { failed = true; console.error(`scene run: ${name}: the stop ${label} was not reached (${got.end})`); break; }
     }
     if (p.errors.length) { failed = true; console.error(`scene run: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
@@ -95,7 +97,44 @@ try {
   }
   if (a.run) writeFileSync(at(`${OUT}/run-stills.json`), JSON.stringify(facts, null, 2) + '\n');
 
-  for (const name of a.run ? [] : names) {
+  // The camera at a ring (work/CAMERA.md): the view of the rules grown to the plan's largest zoom by the dev
+  // page, at the plan's own windows and pixels of a point (src/scenes/test/plan-values.json), in the boss's
+  // warning (the faint ring) and in the fight (the wall). What the floors of the screen come to is written
+  // beside the stills.
+  if (a.camera) {
+    const plan = JSON.parse(readFileSync(at('src/scenes/test/plan-values.json'), 'utf8'));
+    const settings = JSON.parse(readFileSync(at('src/data/settings.json'), 'utf8'));
+    const number = (key) => { const v = settings[key]?.value; if (typeof v !== 'number') throw new Error(`src/data/settings.json has no number "${key}"`); return v; };
+    const ring = number('boss_arena_radius_L');
+    const fodder = number('enemy_fodder_body_radius_L');
+    const facts = [];
+    for (const name of typeof a.windows === 'string' ? a.windows.split(',') : Object.keys(plan.windows)) {
+      const w = plan.windows[name];
+      const cap = number(w.heightPx > w.widthPx ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
+      const p = await open(w.widthPx, w.heightPx);
+      await p.page.evaluate(([r, s, d]) => { window.sceneDev.startRun(r, s); window.sceneDev.pointScale(d); }, ['computer', typeof a.seed === 'string' ? Number(a.seed) : 1, w.deviceScale]);
+      for (const [label, stop, seconds] of [['warning', 'bossWarning', 1], ['wall', 'ring', 4]]) {
+        const got = await p.page.evaluate(([st, sec]) => window.sceneDev.rideTo(st, sec), [stop, seconds]);
+        if (got.end !== 'reached') { failed = true; console.error(`scene camera: ${name}: the stop ${label} was not reached (${got.end})`); break; }
+        for (const zoom of cap > 1 ? [1, cap] : [1]) {
+          const view = await p.page.evaluate((z) => window.sceneDev.zoom(z), zoom);
+          const bytes = pngBytes(await p.page.evaluate(() => window.sceneDev.png(0.5, 'none')));
+          const floors = await p.page.evaluate(([d, radii]) => window.sceneDev.floors(d, radii), [w.deviceScale, [fodder, ring]]);
+          const file = `${OUT}/camera-${name}-${label}-x${zoom}.png`;
+          writeFileSync(at(file), bytes);
+          facts.push({ file, window: name, widthPx: w.widthPx, heightPx: w.heightPx, pxPerPt: w.deviceScale, zoom, ...view, stop: label, boss: got.boss, ringLocked: got.ringLocked, clockS: got.clockS, floors, sha256: createHash('sha256').update(bytes).digest('hex') });
+          console.log(`scene camera: ${file}  ${w.widthPx}x${w.heightPx}  zoom ${zoom}: ${view.pxPerL.toFixed(2)} px a L, view ${view.viewW} x ${view.viewH} L; boss ${got.boss}, ring locked ${got.ringLocked}, at ${got.clockS.toFixed(2)} s`);
+        }
+        await p.page.evaluate(() => window.sceneDev.zoom(1));
+      }
+      if (p.errors.length) { failed = true; console.error(`scene camera: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
+      console.log(`scene camera: ${name}: requests to another site: ${p.outside.length}`);
+      await p.close();
+    }
+    writeFileSync(at(`${OUT}/camera-floors.json`), JSON.stringify(facts, null, 2) + '\n');
+  }
+
+  for (const name of a.run || a.camera ? [] : names) {
     const { width, height } = cfg.windows[name];
     const p = await open(width, height);
     const loaded = await p.page.evaluate(() => window.sceneDev.load('demo', 'computer', 8));

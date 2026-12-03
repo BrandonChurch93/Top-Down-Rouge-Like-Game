@@ -47,8 +47,10 @@ export class LevelView implements LevelScene {
   private height = 0;
   private diagnostic: SceneDiagnostic = 'none';
   private destroyed = false;
-  private readonly sink: PartSink = {
+  private pxPerPt = 1;
+  private readonly sink: { add: PartSink['add']; pointL: number } = {
     add: (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => this.part(shape, x, y, sx, sy, rot, colour, alpha, p0, p1),
+    pointL: 0,
   };
 
   constructor() {
@@ -63,6 +65,22 @@ export class LevelView implements LevelScene {
     this.drawFrame();
   }
 
+  /**
+   * The pixels of the canvas in one point of the screen (1 on a computer, 2 on the iPad, 3 on the phone:
+   * game-plan/BALANCE-feel.md l.57 to l.60). PICK (src/contracts/level-scene.ts, resize: the contract gives
+   * the scene the canvas in device pixels and no word for a point): until the contract carries it, a point
+   * is one pixel, the weakest floor, and a caller that knows better says so here. A need of the contract.
+   */
+  setPointScale(pxPerPt: number): void {
+    if (!(pxPerPt > 0)) throw new Error(`A point of the screen is more than 0 pixels, got ${pxPerPt}`);
+    this.pxPerPt = pxPerPt;
+  }
+
+  /** One point of the screen in L at the last picture (0 before the first). */
+  pointL(): number {
+    return this.sink.pointL;
+  }
+
   tick(state: State, events: readonly SimEvent[]): void {
     this.model.tick(state, events);
   }
@@ -74,6 +92,8 @@ export class LevelView implements LevelScene {
     // The logical view fills the canvas with no bar: where the two shapes differ the larger scale holds.
     const k = Math.max(this.width / cam.w, this.height / cam.h);
     this.world.scale.set(k);
+    // One point of the screen in L at this picture: the floors of a mark's line and of a digit hold in it.
+    this.sink.pointL = this.pxPerPt / k;
     this.world.position.set(this.width / 2 - cam.x * k, this.height / 2 - cam.y * k);
 
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT) this.dropDynamicShapes();

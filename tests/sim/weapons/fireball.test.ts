@@ -62,6 +62,27 @@ describe('the Fireball: aim, push, Burn', () => {
     expect(lone.status['push']).toBeUndefined();
   });
 
+  for (const form of ['boss', 'giant'] as const) {
+    it(`a lone ${form} counts as boss_crowd_count foes (ENEMIES-bosses.md l.176, and l.601 for a giant): the blast goes to it past a nearer group of one fewer, and to the nearer group of as many`, () => {
+      const count = settingNumber('boss_crowd_count');
+      for (const n of [count - 1, count]) {
+        const fx = weaponFixture(ID, r.rank, r.form);
+        const big = still(fx, -reach / 2, 0, form);
+        const near = Array.from({ length: n }, () => still(fx, reach / 4, 0));
+        run(fx, fx.ctx.ticks(cooldown(r)));
+        const struck = new Set(fx.hits.map((h) => h.enemyId));
+        expect(struck).toEqual(new Set(n < count ? [big.id] : near.map((e) => e.id)));
+      }
+      // The same body as a regular counts as one: the group of one fewer takes the blast.
+      const fx = weaponFixture(ID, r.rank, r.form);
+      const small = still(fx, -reach / 2, 0);
+      const near = Array.from({ length: count - 1 }, () => still(fx, reach / 4, 0));
+      run(fx, fx.ctx.ticks(cooldown(r)));
+      expect(new Set(fx.hits.map((h) => h.enemyId))).toEqual(new Set(near.map((e) => e.id)));
+      expect(fx.hits.some((h) => h.enemyId === small.id)).toBe(false);
+    });
+  }
+
   it('a blast asks the row\'s push away from its centre, and none of a giant', () => {
     const fx = weaponFixture(ID, r.rank, r.form);
     const foe = still(fx, reach / 2, 0);

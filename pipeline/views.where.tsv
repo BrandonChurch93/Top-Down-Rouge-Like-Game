@@ -36,3 +36,24 @@ named_elite_push_share_planted	BALANCE-build.md	| Named elite |<cells>; <n> x in
 other_elite_push_share_most	BALANCE-build.md	| Other elite |<cells>| At most <n> x,	setting:elite_push_root_share
 other_elite_push_share_planted	BALANCE-build.md	| Other elite |<cells>, <n> x during a planted tell or strike |	
 breaker.quake.gap_turn_step_deg	ENEMIES-bosses.md	the gap turns toward the rider in <n> degree steps until it is in reach	
+w_greatsword_cut1_arc_minus_deg, w_greatsword_cut1_to_right_deg	BALANCE-weapons.md	| greatsword |<cells>sweeps from (arc minus <n>) deg left of facing to <n> deg right	
+w_greatsword_cut1_hit_from_s, w_greatsword_cut1_hit_to_s	BALANCE-weapons.md	| greatsword |<cells>deg right, hit from <n> to <n> s;	
+w_greatsword_cut2_hit_from_s, w_greatsword_cut2_hit_to_s	BALANCE-weapons.md	| greatsword |<cells>mirrors it, hit from <n> to <n> s.	
+w_greatsword_cut3_hit_from_s, w_greatsword_cut3_hit_to_s, w_greatsword_cut3_end_s	BALANCE-weapons.md	| greatsword |<cells>turning clockwise, hit from <n> to <n> s, end <n> s.	
+w_lance_jab_hit_from_s, w_lance_jab_hit_to_s	BALANCE-weapons.md	| lance |<cells>Jab: a straight lane on the facing, hit from <n> to <n> s.	
+w_lance_couched_windup_s, w_lance_couched_hit_from_s, w_lance_couched_hit_to_s, w_lance_couched_end_s	BALANCE-weapons.md	| lance |<cells>Couched thrust: wind-up <n> s, hit from <n> to <n> s, end <n> s.	
+w_lance_far_past_L_evolved	BALANCE-weapons.md	(share): Sunderlance's line past <n> L from the knight	
+w_bulwark_wave_from_L, w_bulwark_wave_grows_from_s, w_bulwark_wave_grows_to_s	BALANCE-weapons.md	| bulwark |<cells>The wave grows from <n> L to its radius between <n> and <n> s;	
+f_unbroken_couched_lane_L, f_unbroken_far_past_L	BALANCE-weapons.md	Couched lane <n> L, half damage past <n> L, pierce all.	
+mutation_ranked_stage_rank, mutation_ranked_stage	BALANCE-build.md	take a matching weapon to rank <n> for stage <n>,	
+w_bell_chain_jump_later_s	BALANCE-weapons.md	| bell |<cells>Evolved chain jumps land <n> s later.	setting:w_curse_jump_gap_s
+mutation_carried_stage	BALANCE-build.md	Carry one matching weapon to show stage <n>,	
+mutation_final_stage	BALANCE-build.md	fuse matching parent element(s) for stage <n>.	
+boss_arena_band_wide_L	ENEMIES-bosses.md	a band <n> L wide with the dark border on both edges	
+boss_arena_band_L	BALANCE-feel.md	plus a `<n> L` outer stake/wall band on each side	boss_arena_band_wide_L
+boss_arena_outer_radius_times, boss_arena_outer_plus_L	BALANCE-feel.md	(`outer = <n> * radius + <n> L`)	
+edge_marker_inset_sides_bottom_L, edge_marker_inset_below_top_hud_L	BALANCE-feel.md	an inner rectangle inset `<n> L` from left, right, and bottom edges and `<n> L` below the bottom of the top HUD strip	
+camera_ring_centre_weight, camera_ring_knight_min_edge_L	BALANCE-feel.md	knight position, `<n>` ring centre, never letting the knight get closer than `<n> L` to the edge	
+boss_arena_wall_rises_s	ENEMIES-bosses.md	a low wall of the land's own material rises in <n> s at the end of the warning	
+boss_arena_band_fades_s	ENEMIES-bosses.md	and the band fades in <n> s.	
+boss_arena_warning_band_strength_share	ENEMIES-bosses.md	the band at a <w> of its strength	

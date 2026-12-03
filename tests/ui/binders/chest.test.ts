@@ -156,26 +156,27 @@ describe('the binder of the chest', () => {
     expect(after).toEqual(want);
   });
 
-  it('shows the gold paid where no rank can be given as its own row, credited as Collect credits it', () => {
+  it('shows the gold paid where no rank can be given as the note under the cards, credited as Collect credits it', () => {
     // One carried item, one rank under rank_cap: the first place takes the rank, the others pay gold.
     const sim = open({ build: grant(THREE.slice(0, FIRST), CAP - FIRST) });
     const overlay = chestOf(sim.state)!;
     expect(overlay.places.map((p) => p.kind)).toContain('gold');
     const elements = filesNow(sim).map((file) => bindNow(sim, file));
+    const chestState = structuredClone(sim.state);
     sim.step([{ type: 'prompt', prompt: 'chestCollect' }]);
     const lines = sim.state.gold.lines;
     const want = [
       [relicName(THREE[0]!), words('run.chest.rank_change', { from: CAP - FIRST, to: CAP })].sort(),
       [words('run.chest.overflow', { amount: count(lines['chest_overflow_gold']!) })],
     ];
-    let whole = 0;
+    // The flow gives the composed file of the overflow: the item's row as a card, the gold paid as the note under the cards.
+    expect(runScreen(chestState, freshRunUi()).moment).toBe('chest_overflow');
     for (const bound of elements) {
-      const rows = rowsShown(bound);
-      expect(rows).toEqual(want.slice(0, rows.length));
-      if (rows.length === want.length) whole += 1;
-      expect(byKey(bound, 'run.chest.gold').map(shown)).toEqual([words('run.chest.gold', { amount: count(lines['chest_gold']!) })]);
+      expect(rowsShown(bound)).toEqual(want.slice(0, FIRST));
+      expect(byKey(bound, 'run.chest.overflow').map(shown)).toEqual(want[FIRST]);
+      // The gold block is the whole of what Collect credits: the chest's line and the overflow's (the composed chest_overflow).
+      expect(byKey(bound, 'run.chest.gold').map(shown)).toEqual([words('run.chest.gold', { amount: count(lines['chest_gold']! + lines['chest_overflow_gold']!) })]);
     }
-    expect(whole).toBeGreaterThan(0);
   });
 
   it('shows a chosen change as the first row, by the result\'s name and the word of its kind', () => {
@@ -236,10 +237,10 @@ describe('the binder of the chest', () => {
     const overlay = chestOf(sim.state)!;
     expect(sim.state.charges.redraw).toBeGreaterThan(0);
     expect(redrawDim(sim.state, overlay)).toBe(REDRAW_DIM_NONE);
-    // Every place is the one item's: one row, from the rank carried to the rank after all of them.
-    const row = [relicName(THREE[0]!), words('run.chest.rank_change', { from: FIRST, to: FIRST + overlay.places.length })].sort();
+    // Every place is the one item's: one row for each position (LEAD-RULINGS.md l.653, LR494 (2)(e)), each from the rank before it.
+    const want = overlay.places.map((_, at) => [relicName(THREE[0]!), words('run.chest.rank_change', { from: FIRST + at, to: FIRST + at + FIRST })].sort());
     expect(overlay.places.length).toBeGreaterThan(FIRST);
-    for (const file of filesNow(sim)) expect(rowsShown(bindNow(sim, file))).toEqual([row]);
+    for (const file of filesNow(sim)) expect(rowsShown(bindNow(sim, file))).toEqual(want);
     let reasons = 0;
     for (const file of allFiles('chest')) {
       const elements = bindNow(sim, file);

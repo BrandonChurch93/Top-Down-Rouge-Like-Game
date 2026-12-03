@@ -272,3 +272,37 @@ Not done, for whoever takes the bed next:
 5. D's `PushShareCall` and C's own type of `pushShare` stand in until main holds the contract's line; then one line each drops them.
 6. C's WEAPONS 4 (a giant's kill effects by health steps, the lead's ruling of 8:05 PM) and anything pushed after 8:10 PM did not go through the bed.
 7. The pinned rider meets no Warcry Rally: the lead ruled that nothing changes (the plan's l.144); the bed prints it and does not test it.
+
+## The camera at a ring: the contract's lines (the lead's job of 8:17 PM MT; `work/CAMERA.md`)
+
+A's limit moved to 8:50 PM. Written on top of ff7dca8 with main 1138d3cd merged: the input `view` and `ViewSize` carry `hudTop`; `State.view` is `{ x, y, w, h, zoom, base: { w, h, hudTop } }` (`viewAtStart`, `ZOOM_NONE`, `setViewBase` in `src/sim/contract/state.ts`); the loop writes the base, and w and h as the base's times the zoom that stands; `viewOf(aspect, data, hudTopShare = 0)`; the hash's rule 6 (a camera at rest is hashed as if its zoom and base were not there). See the last section of `src/sim/contract/README.md`. The bed now prints the end's hash of each run.
+
+MEASURED, 8:20 to 8:23 PM: the bed's five runs give the same end hash and the same count of checkpoints on the tree of ff7dca8 (`npx vitest run tests/sim/integration`) and on the tree with the camera's lines (`npm test`): the scripted steer 52ce940dec9ce99c (37), scripted + purchases e897a487ece6d82d (43), the kiter 9d0db7c588a3bd3a (44), `far` 681f34238c971bcf (39), `straight` c1430743878c2295 (35). `npm test` exit 0, 118 files, 1582 passed, 20 skipped; `npm run build` exit 0, 0 outside addresses.
+
+PICKS: a share of 0 gives no `hudTop` in `viewOf` (so `{ w, h }` stays what other tests compare with); the hash leaves a camera at rest out (so no recorded hash moves until a camera moves); the loop keeps writing w and h (the lead's correction to the file's words).
+
+Owed by others after it: B's rule in the rider's step 5 (B CAMERA), C's radial cap reading `state.view.base`, G's `hudTop` from the app, H's riders' start, I's replays recorded again.
+
+## The green after the camera's lines: B's grace, D's clip, WEAPONS 4 (8:30 PM MT)
+
+Merged on top of cf21509: main 9d3a1c8, B `agent/rider-field` 571f236 (the grace after a hit), J `agent/boss` 4b332a1 (its tests no longer say where the view's centre stands), C `agent/weapons` 09a156d (WEAPONS 4: a giant's kill effects by health steps), E `agent/cards-chests` e1eda4f (fixtures of an open chest), D `agent/enemies` b96d121 (D CLIP: a push is clipped along its own line at the wall of a locked ring). All merged without a conflict; the owed list of the engine-math ban is unchanged and empty.
+
+MEASURED, 8:26 to 8:29 PM, on the tree of the commit that holds this section: `npm test` exit 0, 121 files, 1606 passed, 20 skipped (155 s); `npm run build` exit 0, dist/ 647 files, 12,251,899 bytes, 0 outside addresses, 0 paths that are not relative.
+
+One mend of the bed's own, in `tests/sim/integration/fight.ts`: the test of addendum 005's rule 7 (the Rally's helpers stand at the start of every opening) reads the openings of the first fight only. It went red in the trial because the kiter now kills the giant and reaches the last fight, whose boss calls no helpers.
+
+The five runs, MEASURED in that `npm test` (the hashes moved from cf21509's because the rules moved, not the camera: no run zooms yet):
+
+| run | seed | end | facts | end hash (checkpoints) | at cf21509 |
+| --- | --- | --- | --- | --- | --- |
+| scripted steer | 20261202 | death, tick 16962 | 260 kills, no boss met | 17bfc4e5602794ad (37) | 52ce940dec9ce99c (37) |
+| scripted + purchases | 20261203 | death, tick 19732 | 307 kills, 12 helpers; 2 openings; revived once | de92bd2226ea0b0d (44) | e897a487ece6d82d (43) |
+| a new steer every tick (the kiter) | 20261202 | death, tick 46985 | KILLS the giant: the first fight from tick 18180 to 26795, 16 openings, 15 loops of 8.6 to 9.97 s (mean 8.92 s), 4 or 5 helpers at each opening, most 6 at once; 1480 kills, 94 helpers; 5 hands; the last fight from tick 44975, 5 openings, no helper; killed by Giant Hook 2, Breaker Charge (Heavy) 1, Quake Stomp 2 | 3524c01992b78a3b (90) | 9d0db7c588a3bd3a (44) |
+| `far` | 20261203 | death, tick 21704 | 6 openings, loops of 8.6 s, 6 helpers at each opening; 21 helpers killed | 6c77610fd06aca37 (38) | 681f34238c971bcf (39) |
+| `straight` | 20261203 | death, tick 19984 | 3 openings, no Rally, 10 Giant Hooks | b6d155cf636b59e1 (35) | c1430743878c2295 (35) |
+
+The clear's gold is 70.8 once on both seeds (chest_gold_at_end = gold.chestGoldAtEnd = collected). Every run: 0 faults of the bed's watch; `enemyKilled` without credit 0.
+
+What this changes in the list "Not done" above: item 1, the giant is now killed by the kiter (the boss's death checkpoint is reached once) but no run kills the last boss, so the Clear, the boss's chest and the gold pile are still not ridden; item 6, WEAPONS 4 has gone through the bed.
+
+UNKNOWN: which of the merged heads moved the `straight` run's hash while its printed facts stayed the same (not looked into). Not through the bed yet: B CAMERA (not pushed at 8:30 PM), C's heads after 09a156d.

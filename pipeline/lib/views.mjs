@@ -14,7 +14,7 @@ const INT = /^\d+$/;
 const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * S_PER_MIN + Number(m[2]) : null; };
 const NUM = '\\d+(?:\\.\\d+)?';
 /** Numbers the plan writes as words. */
-const NUMBER_WORDS = { half: 1 / 2, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+export const NUMBER_WORDS = { half: 1 / 2, third: 1 / 3, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const ITEM = `[A-Za-z][A-Za-z ]*? ${NUM}%`;
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -293,29 +293,52 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     }
     const kinds = [...pattern.matchAll(PLACE)].map((m) => m[0]);
     if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w>, <list> or <items%>)`);
-    const source = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
       .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`)
       .replace(/<items%>/g, `(${ITEM}(?:, ${ITEM})+)`)
-      .replace(/<_>/g, '[a-z]+').replace(/<cells>/g, '.*?');
+      .replace(/<_>/g, '[a-z]+');
+    // <cells>: any words of the same line between; the words after the last of them are the plan's words quoted
+    const cut = pattern.lastIndexOf('<cells>');
+    const source = cut < 0 ? esc(pattern) : `${pattern.slice(0, cut).split('<cells>').map(esc).join('.*?')}.*?(?<tail>${esc(pattern.slice(cut + '<cells>'.length))})`;
+    if (cut >= 0 && PLACE.test(pattern.slice(0, cut))) throw new ViewError(`${at}: a number stands before <cells>; the numbers read stand after it`);
+    PLACE.lastIndex = 0;
     const re = new RegExp(source, 'g');
     const hits = [];
     md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
     if (hits.length !== 1) throw new ViewError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
+    const hit = hits[0].m, words = hit.groups?.tail ?? hit[0];
+    const group = (i) => hit[i + 1 + (cut < 0 ? 0 : 1)]; // the tail of the words is the first group where <cells> stands
+    // the unit of a place: the one the words give right after it, or after the next place where only "to" or "and" stands between
+    const tails = pattern.split(PLACE).slice(1);
+    const unitAt = (i) => /^\)? ?(L\/s|degree|deg|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(tails[i])?.[1]?.replace(/^deg$/, 'degree') ?? (i + 1 < tails.length && /^ (to|and) $/.test(tails[i]) ? unitAt(i + 1) : '');
+    const names = view.split(', ');
+    if (names.length > 1) {
+      // several names for the numbers of one sentence, in the order of the words
+      if (kinds.some((k) => k !== '<n>' && k !== '<w>') || kinds.length !== names.length) throw new ViewError(`${at}: ${names.length} names for ${kinds.length} numbers of the words (each <n> or <w>)`);
+      if (agreesWith) throw new ViewError(`${at}: a row of several names says no agrees_with`);
+      names.forEach((name, i) => {
+        if (Object.hasOwn(prose, name)) throw new ViewError(`${at}: the view ${name} stands twice`);
+        const t = group(i);
+        prose[name] = { unit: unitAt(i), raw: hit[0], readFromProse: true, value: kinds[i] === '<n>' ? Number(t) : NUMBER_WORDS[t] };
+        proseProv[name] = { file, line: hits[0].line, how: `number ${i + 1} of ${names.length} of the plan's words "${pattern}" (${where.path} line ${r.line})`, words };
+      });
+      continue;
+    }
     if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
     const unit = /<(?:n|list)> ?(L\/s|degree|ms|mm|pt|px|s|L|%)(?![A-Za-z])/.exec(pattern)?.[1] ?? '';
-    const rec = { unit, raw: hits[0].m[0], readFromProse: true };
+    const rec = { unit, raw: hit[0], readFromProse: true };
     if (kinds.includes('<items%>')) {
       if (kinds.length !== 1) throw new ViewError(`${at}: <items%> stands alone in its words`);
-      rec.items = hits[0].m[1].split(', ').map((item) => { const m = new RegExp(`^(.*) (${NUM})%$`).exec(item); return { words: m[1], percent: Number(m[2]) }; });
+      rec.items = group(0).split(', ').map((item) => { const m = new RegExp(`^(.*) (${NUM})%$`).exec(item); return { words: m[1], percent: Number(m[2]) }; });
     } else {
       const numbers = kinds.flatMap((k, i) => {
-        const t = hits[0].m[i + 1];
+        const t = group(i);
         return k === '<n>' ? [Number(t)] : k === '<w>' ? [NUMBER_WORDS[t]] : t.split(', ').map(Number);
       });
       if (kinds.length === 1 && kinds[0] !== '<list>') rec.value = numbers[0]; else rec.values = numbers;
     }
     prose[view] = rec;
-    proseProv[view] = { file, line: hits[0].line, how: `the plan's words "${pattern}" (${where.path} line ${r.line})` };
+    proseProv[view] = { file, line: hits[0].line, how: `the plan's words "${pattern}" (${where.path} line ${r.line})`, words };
     if (agreesWith) agrees.push({ view, agreesWith, at });
   }
   // A value the plan writes in two places: the row names the other; the two must be the same or the build fails.
