@@ -22,7 +22,8 @@
     891
    ],
    "scale": 1.34873,
-   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2",
+   "openGapPx": 1245
   },
   "cape-2": {
    "sheet": "assets-src/rider/original/t1_rider.png",
@@ -33,7 +34,8 @@
     422
    ],
    "scale": 1.34873,
-   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2",
+   "openGapPx": 1269
   },
   "cape-3": {
    "sheet": "assets-src/rider/original/t1_rider.png",
@@ -44,7 +46,8 @@
     892
    ],
    "scale": 1.34873,
-   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+   "sheetSha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2",
+   "openGapPx": 1302
   },
   "cape-hang-1": {
    "sheet": "assets-src/rider/original/t3_cape.png",
@@ -55,7 +58,8 @@
     702
    ],
    "scale": 1.26686,
-   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
+   "openGapPx": 1178
   },
   "cape-hang-2": {
    "sheet": "assets-src/rider/original/t3_cape.png",
@@ -66,7 +70,8 @@
     695
    ],
    "scale": 1.26686,
-   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
+   "openGapPx": 1152
   },
   "cape-hang-3": {
    "sheet": "assets-src/rider/original/t3_cape.png",
@@ -77,7 +82,8 @@
     699
    ],
    "scale": 1.26686,
-   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+   "sheetSha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789",
+   "openGapPx": 1030
   }
  }
 }

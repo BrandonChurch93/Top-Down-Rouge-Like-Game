@@ -57,6 +57,8 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const body = regularBody(b.id, b.part, b.elite === true);
   const real = regularPainter(body, frameInfo);
   const bare = regularPainter(body, bareFrames);
+  /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
+  const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   const hook = clipsOf(bodyOfPlan(b.id)).attacks.values().next().value!;
   /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
   const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
@@ -67,7 +69,7 @@ function pageBody(b: (typeof PAINTED)[number]) {
     return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
   };
   const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-  return { ...b, elite: b.elite === true, body, real, bare, hook, cycle, hooking };
+  return { ...b, elite: b.elite === true, body, real, bare, veteran, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
 /** A body by its part, or by its id (the regular, which stands first). */
@@ -277,8 +279,9 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * Draw the moments in a row at `px` pixels a L, enlarged `zoom` times (nearest pixel, so the game's own pixels
  * show), on a ground of one colour. Gives the PNG's data address and its size.
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id): Promise<{ url: string; width: number; height: number; frames: string[] }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false): Promise<{ url: string; width: number; height: number; frames: string[] }> {
   const b = bodyOf(id);
+  if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
   const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
@@ -291,8 +294,10 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    const sink: WorldSink = {
+    const sink: WorldSink & { pixelL: number } = {
       now,
+      // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
+      pixelL: 1 / px,
       add: () => { /* a painted body lays no shape */ },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);
@@ -309,7 +314,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
       },
     };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: flash ? 1 : 0, ...at } as WorldItem;
-    b.real(item, sink);
+    (veteran ? b.veteran! : b.real)(item, sink);
   });
   app.renderer.render(app.stage);
   if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames };
@@ -326,7 +331,7 @@ const bodiesDev = {
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
-    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks },
+    clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts] },
   })),
   /** How many times each body's painter was asked since the last call of this. */
   asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.part, asked.get(b.part) ?? 0])); asked.clear(); return n; },

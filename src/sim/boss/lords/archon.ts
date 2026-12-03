@@ -14,7 +14,7 @@ import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, unitOf, wrap } from './geometry';
-import { QUARTER, base, firstLegal, tellSeconds } from './late';
+import { QUARTER, base, firstLegal, say, tellSeconds } from './late';
 import { PLACE, countWord, measure, named, words } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -109,6 +109,8 @@ function justiciarPoint(code: string, heading: string): LordCard {
     },
     strike(c, t, of) {
       const stride = (c.own.mem['step'] as number) / of;
+      // His own step begins (contract 3, V3); none where the wall or the rider's body leaves him no step.
+      if (t === 0 && stride > 0) say(c, 'lordSteps');
       const u = unitOf(c.own.aim);
       c.body.pos.x += u.x * stride;
       c.body.pos.y += u.y * stride;
@@ -427,6 +429,8 @@ function firstLight(code: string, heading: string): LordCard {
         return;
       }
       if (t === one) {
+        // "a harmless ... handover" (l.722) begins (contract 3, V3).
+        say(c, 'handover');
         for (const h of parts(c, 'first')) spend(c, h);
         c.own.props = c.own.props.filter((p) => !(p.card === code && p.kind === PREVIEW));
         // "the first pair has struck": the later pair is a mark from here, warned through the whole

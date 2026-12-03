@@ -3,8 +3,8 @@
 // walled top and bottom"; l.330: "Riding diagonally into a pillar or wall preserves the full tangential
 // velocity component so the mount glides past without snagging"; l.251: the hit grace "skips enemy bodies
 // only, never terrain walls"; kit/addenda/008-a-boss-over-the-knight.md: the shove's way round a body at a
-// wall). The walls are the field's (src/sim/field/maps.ts), read through its own call until the contract
-// carries them. Every expected number is read from the data or computed from it; none is typed.
+// wall). The walls are the field's (src/sim/field/maps.ts), read from state.field.bounds, which the field writes at
+// init (Contract 3, S3). Every expected number is read from the data or computed from it; none is typed.
 import { describe, expect, it } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
@@ -12,7 +12,7 @@ import type { Enemy, Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { OPEN_FIELD } from '../../../src/sim/field/solids';
-import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
+import { SHOVE_GOES_ROUND, SOLID_INSIDE, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
 import { BED_SEEDS } from '../integration/bed';
 
@@ -207,7 +207,9 @@ describe('a body over him at a wall of the map: the shove goes along the wall (a
     }
   });
 
-  it('with a steer along the wall the shove goes his way, whichever side is the shorter', () => {
+  it('with a steer along the wall the shove goes his way; a thumb that points back under the body turns no shove: he is out the shorter way and stays out while he steers so (with the switch off: his way, whichever side is the shorter)', () => {
+    let his = 0;
+    let back = 0;
     for (const way of [1, -1]) {
       for (const off of [0, HAND, -HAND]) {
         const { f, e } = pinned(DEPTHS[1]!, off);
@@ -219,9 +221,23 @@ describe('a body over him at a wall of the map: the shove goes along the wall (a
           expect(ticks).toBeLessThanOrEqual(CHORD + 1);
           expect(f.state.rider.pos.x).toBeGreaterThanOrEqual(-COURT_MOST);
         }
-        expect(Math.sign(f.state.rider.pos.y)).toBe(way);
+        // The body's middle is his thumb's way along the wall (the manager's mail BUILD-23, Dec 3, 2026,
+        // 4:34 AM MT, point 2: "a thumb that points back under the body does not turn the shove").
+        if (SOLID_INSIDE && Math.sign(off) === way) {
+          expect(Math.sign(f.state.rider.pos.y - e.pos.y)).toBe(-way);
+          for (let i = 0; i < CHORD; i++) {
+            tick(f);
+            expect(away(f, e)).toBeGreaterThanOrEqual(REACH - NEAR);
+          }
+          back += 1;
+        } else {
+          expect(Math.sign(f.state.rider.pos.y)).toBe(way);
+          his += 1;
+        }
       }
     }
+    expect(his).toBeGreaterThan(back);
+    expect(back > 0).toBe(SOLID_INSIDE);
     expect(PART).toBeLessThan(1);
   });
 

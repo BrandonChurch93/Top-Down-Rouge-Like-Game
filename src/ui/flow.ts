@@ -2,7 +2,13 @@
 // function of the state of the rules and of the few things only the app knows.
 import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
+import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
+import { momentOf as foundBanner } from './binders/found_banner';
+import { momentOf as fusionReveal } from './binders/fusion';
+import { momentOf as landRule } from './binders/land_rules';
+import { momentOf as postRevive } from './binders/post_revive';
+import { momentOf as revivePrompt } from './binders/revive_prompt';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -19,12 +25,18 @@ export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', c
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
 
+/**
+ * The screens of live play: the HUD, and each screen that is the HUD with a thing of its own over it. The
+ * rider is steered on them and Pause is theirs.
+ */
+export const LIVE_SCREENS: readonly string[] = ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'];
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
   if (run.end !== null) {
     if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : 'victory_first_clear');
-    const ring = state.boss !== null && state.boss.stage === 'fight' && state.boss.ring !== null;
+    const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
   }
   if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
@@ -37,6 +49,9 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     }
   }
   const overlay = run.overlay;
+  // The FALLEN prompt: the rules' overlay of a revive (src/ui/binders/revive_prompt.ts).
+  const fallen = revivePrompt(state, ui);
+  if (fallen !== null) return at('revive_prompt', fallen);
   if (overlay !== null && overlay.kind === 'hand') {
     if (overlay.banishAsk !== null) {
       const card = overlay.cards[overlay.banishAsk];
@@ -60,6 +75,9 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
       const first = overlay.choices[0];
       return at('evolve_fuse_choice', first !== undefined && first in fusions ? 'choice_one_fusion' : 'choice_one_evolution');
     }
+    // The reveal of a fusion the chest made stands over its summary while the app holds one (RunFacts.reveal; src/ui/binders/fusion.ts).
+    const reveal = fusionReveal(state, ui);
+    if (reveal !== null) return at('fusion', reveal);
     // A chest of the most places, and one that pays gold for a rank it cannot give, have their own composed files.
     const form = summaryForm(state, overlay);
     if (form === 'five') return at('chest', 'chest_war_chest');
@@ -71,8 +89,19 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     return at('chest', one ? 'chest_summary_one' : 'chest_summary_redraw_1');
   }
   if (state.boss !== null && state.boss.stage === 'warning') return at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
-  if (state.boss !== null && state.boss.stage === 'fight') return at('boss_bar', 'bar_giant');
+  // The bar stands through a lord's break and his death as through the fight (src/ui/bind.ts, bossStands).
+  // PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys): the fight's bar stays,
+  // empty with his health, until the stage is `dead`; then the clear's bar below.
+  if (bossStands(state)) return at('boss_bar', 'bar_giant');
   if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', 'bar_level_clear');
+  // Over the plain HUD, in the order of package G3 (work/reports/screens_helper_3.md): the safety after a revive,
+  // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.
+  const safety = postRevive(state, ui);
+  if (safety !== null) return at('post_revive', safety);
+  const found = foundBanner(state, ui);
+  if (found !== null) return at('found_banner', found);
+  const rule = landRule(state, ui);
+  if (rule !== null) return at('land_rules', rule);
   if (state.xp.handQueue.length > 0) return at('hud', 'hud_levelups_waiting');
   return at('hud', 'hud_wave');
 }

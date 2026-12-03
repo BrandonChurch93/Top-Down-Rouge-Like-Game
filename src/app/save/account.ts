@@ -12,8 +12,9 @@
 // purchases by id), `receipts` (once paid, by run id), `pending` (earned presentations not yet seen),
 // `first_ride` (the First Ride's flags, exact-rules l.143, I2) and `rides` (how many rides this profile
 // has begun: the next run's id and seed are drawn from it, so a page opened again never gives the same
-// run twice). The ids of `ranks` and `purchases` are checked for their form only, until the data carries
-// the table of permanent upgrades.
+// run twice). The ids of `ranks` and `purchases` are those of src/data's tables `upgrades` and
+// `upgradeSingles` (game-plan/BALANCE.md, "Permanent upgrades"), and a rank is no more than the row has
+// prices (SAVES 4; before the data carried the tables they were checked for their form only).
 //
 // SAVES 2 (Dec 3, 2026: the holes the menu screens found, work/reports/screens_helper_2.md on
 // agent/screens-2). Three keys more, each of which may be left out of a code, and a shape for `pending`:
@@ -44,7 +45,7 @@
 //   no event of a ride.
 // The saved ride is no key of the account: it is its own record (H1 "at most one active run"; the export
 // holds the account only, GAME-PLAN-settings.md l.340). Whether one is saved: `Saves.hasRun()`.
-import { catalogue, levels, strings } from '../../data/index';
+import { catalogue, dataTable, dataTableIds, levels, strings } from '../../data/index';
 import { copy, isObject } from './json';
 import type { Json } from './json';
 import type { SaveRules } from './numbers';
@@ -129,6 +130,10 @@ export interface KnownIds {
   cosmetics: Map<string, Set<string>>;
   bestiary: Set<string>;
   deeds: Set<string>;
+  /** The permanent upgrades, each with how many ranks it has. */
+  upgrades: Map<string, number>;
+  /** The single purchases. */
+  singles: Set<string>;
 }
 
 let ids: KnownIds | null = null;
@@ -158,6 +163,13 @@ export function knownIds(): KnownIds {
       for (const id of group(name)) bestiary.add(id);
     }
   }
+  // An upgrade has as many ranks as its row has prices: the one cell of the row that is a list.
+  const upgrades = new Map<string, number>();
+  for (const id of dataTableIds('upgrades')) {
+    const lists = Object.values(dataTable('upgrades').rows[id].cells).filter((c) => c.kind === 'list' && Array.isArray(c.value));
+    if (lists.length !== 1) throw new Error(`The row ${id} of the table upgrades holds ${lists.length} lists, and the save reads its ranks from the one list of prices.`);
+    upgrades.set(id, (lists[0]!.value as unknown[]).length);
+  }
   ids = {
     lands,
     levels: all,
@@ -167,6 +179,8 @@ export function knownIds(): KnownIds {
     cosmetics,
     bestiary,
     deeds: new Set(group(GROUP.deeds)),
+    upgrades,
+    singles: new Set<string>(dataTableIds('upgradeSingles')),
   };
   return ids;
 }
@@ -338,8 +352,19 @@ function keyChecks(rules: SaveRules, known: KnownIds): Record<string, { required
         achievements: (x) => mapFault('records.achievements', x, (id) => known.deeds.has(id), isAmount),
       }),
     },
-    ranks: { required: false, fault: (v) => mapFault('ranks', v, isName, isCount) },
-    purchases: { required: false, fault: (v) => listFault('purchases', v, isName) },
+    ranks: {
+      required: false,
+      fault(v) {
+        if (!isObject(v)) return 'ranks is not an object';
+        for (const [id, rank] of Object.entries(v)) {
+          const most = known.upgrades.get(id);
+          if (most === undefined) return `ranks names the unknown upgrade ${JSON.stringify(id)}`;
+          if (!isCount(rank) || rank > most) return `ranks holds ${JSON.stringify(rank)} for ${id}, which has ${most} ranks`;
+        }
+        return null;
+      },
+    },
+    purchases: { required: false, fault: (v) => listFault('purchases', v, (id) => known.singles.has(id)) },
     receipts: {
       required: false,
       fault(v) {

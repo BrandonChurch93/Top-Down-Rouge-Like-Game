@@ -1,0 +1,103 @@
+{
+  "note": "Written by `python3 pipeline/art/ui_kit.field.py`; never by hand. What a painter of the field needs beside the pack: every length is a share, none a size of the game. The pictures are the frames `ui-kit/<name>` of the pack `common`.",
+  "unit": {
+    "px": 60.714286,
+    "setting": "enemy_giant_body_radius_L",
+    "why": "px pixels of these pictures stand for a body's radius: the groove's height over RATIO.hpTall (src/scenes/level/standin-style.ts). A digit's em is the same count of pixels."
+  },
+  "number": {
+    "frames": [
+      "ui-kit/digit_0",
+      "ui-kit/digit_1",
+      "ui-kit/digit_2",
+      "ui-kit/digit_3",
+      "ui-kit/digit_4",
+      "ui-kit/digit_5",
+      "ui-kit/digit_6",
+      "ui-kit/digit_7",
+      "ui-kit/digit_8",
+      "ui-kit/digit_9"
+    ],
+    "lay": "each digit at scaleFor(the part ui-kit, the number's size in L) of src/world/sheets/pack.ts: the size is the em, as the type table gives it (research/round7/compose/dk/README.md l.48 `mark`, l.55 `hud`). The anchor is the cell's middle; the step from digit to digit is `step_of_em` of the size. The face is white: tint it; the edge is dark and stays dark under a tint.",
+    "face": {
+      "file": "fonts/Vollkorn-wght.ttf",
+      "weight": 700,
+      "features": [
+        "lnum",
+        "tnum"
+      ]
+    },
+    "em_px": 60.714286,
+    "cell_px": [
+      42,
+      56
+    ],
+    "cell_wide_over_tall": 0.75,
+    "digit_tall_of_cell": 0.745536,
+    "digit_tall_of_em": 0.687647,
+    "step_of_em": 0.549996,
+    "step_of_digit_tall": 0.799823,
+    "cell_tall_of_em": 0.922353,
+    "edge_of_digit_tall": 0.06,
+    "edge_px": 2.505,
+    "edge_colour": "#1a1208",
+    "over_and_under_px": [
+      2.875,
+      0.5
+    ]
+  },
+  "health": {
+    "frames": {
+      "track": "ui-kit/health_track",
+      "fill": "ui-kit/health_fill",
+      "rim": "ui-kit/health_rim"
+    },
+    "lay": "at scaleFor(the part ui-kit, the body's radius), the bar's middle on the anchor: the track; then the fill, its anchor (the middle of its left end) on the groove's left end and its width times the share left; then the rim over both. The fill is two flat bands, so a width of its own changes no pixel of its look.",
+    "track_px": [
+      166,
+      30
+    ],
+    "groove_px": [
+      146,
+      17
+    ],
+    "groove_inset_of_track": {
+      "left": 0.060241,
+      "top": 0.2,
+      "right": 0.060241,
+      "bottom": 0.233333
+    },
+    "track_over_groove": {
+      "wide": 1.136986,
+      "tall": 1.764706
+    },
+    "groove_of_radius": {
+      "wide": 2.404706,
+      "tall": 0.28
+    },
+    "stand_in": {
+      "wide": 2.4,
+      "tall": 0.28
+    },
+    "fill": {
+      "top": "#E00C08",
+      "bottom": "#B00806"
+    },
+    "cut_from": "original/redraw/bar.groove.track.track.png"
+  },
+  "files": {
+    "field/digit_0.png": "9b3a4a6c7a71bc82c8dabf8bfed66159dc1262264e15acfd13850d5e96c9a37a",
+    "field/digit_1.png": "666d2180b56ecf14f4d70c633adc3edeeeb2ef569ad94fc6535bf340c7a04822",
+    "field/digit_2.png": "cd96ecfad42c1559ee42dca17475e5b756da7ca9d1c3a3a712562e626ee56bb7",
+    "field/digit_3.png": "044389ffff2b2f12cae8a50aa692fe28570ed6a08ce43f632faf75a7883243ed",
+    "field/digit_4.png": "5fc2b9109e065ca401bd8bf4e5771ef80d0aa61cc6c481fdfa69948c6fd8298b",
+    "field/digit_5.png": "a00bd52ac3b770f5887c5a6fee562eee5b7fae67e1116e45c39d4570b28070dc",
+    "field/digit_6.png": "d1efaf4799fd6d282979368f163bf4daf1e7d2824dae8867dc00dbeba72884d1",
+    "field/digit_7.png": "47b884e313b12ff53b4b91af4331caf26c8264923fbc347f5a7a3a1f532bc9c7",
+    "field/digit_8.png": "b576fa1baea97c0f72ed9d0486d2f1a22d882904d52f8675a7150a81d7ee6b74",
+    "field/digit_9.png": "f1240190ff8761bf6316968e80034e3fa07ac68fade75803de45da0b00bee928",
+    "field/health_fill.png": "ad63c7b8b3788ddb50a0d2186d59f901550ee86e818cc3ed1ee41bd9c69e89f2",
+    "field/health_rim.png": "562d4a16ea93167687366bd6fbdb83ce8bbca089f978b55f08ca9c0ba5e43635",
+    "field/health_track.png": "1a1ef29a724a6f1be49bd9140fab1c227878e2bc2313678c163122985dcf9ef0"
+  }
+}

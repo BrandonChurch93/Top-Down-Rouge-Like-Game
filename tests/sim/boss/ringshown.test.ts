@@ -159,6 +159,57 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
     }
   });
 
+  slides('near a prop the shown spot of the contract and that of the fight\'s own bag are the same numbers on every tick of the warning (the lead\'s order of Dec 3, 2026, 4:38 AM MT)', () => {
+    for (const late of [false, true]) {
+      const f = bossFixture();
+      const { r } = widths(f);
+      const last = f.ctx.ticks(f.data.number('boss_warning_s'));
+      // A prop at the wall from the warning's first tick, and a second that comes to stand partway through
+      // it or on its last tick but one: the spot is off the knight from the start and glides twice.
+      const p = f.state.rider.pos;
+      f.state.field.solids = [medium(f, { x: p.x + r, y: p.y })];
+      warn(f, 0);
+      const same = (): void => {
+        const fight = f.state.boss!;
+        expect(fight.ringShown).toEqual(own(f).ringShown);
+        expect(fight.ringShownOff).toEqual(own(f).ringShownOff);
+        // Each its own plain pair: a reader that keeps one is not moved by the other's next tick.
+        expect(fight.ringShown).not.toBe(own(f).ringShown);
+        expect(fight.ringShownOff).not.toBe(own(f).ringShownOff);
+      };
+      // The tick the fight is made, before any step.
+      same();
+      const jumpAt = late ? last - 1 : Math.floor(last / 3);
+      let warned = 0;
+      let off = 0;
+      let moved = 0;
+      let before = { ...f.state.boss!.ringShownOff! };
+      while (f.state.boss!.stage === 'warning') {
+        warned += 1;
+        if (warned === jumpAt) {
+          const k = f.state.rider.pos;
+          f.state.field.solids = [...f.state.field.solids, medium(f, { x: k.x, y: k.y + r }, 2)];
+        }
+        ride(f, Math.PI / 2);
+        same();
+        const now = f.state.boss!.ringShownOff!;
+        if (away(now, { x: 0, y: 0 }) > NEAR) off += 1;
+        if (away(now, before) > NEAR) moved += 1;
+        before = { ...now };
+      }
+      // The warning ran its whole length, the prop did move the spot off the knight, and the spot glided.
+      expect(warned).toBe(last);
+      expect(off).toBeGreaterThan(0);
+      expect(moved).toBeGreaterThan(0);
+      // And on through the glide that the lock leaves, until the spot rests on the locked centre.
+      for (let i = 0; i < last; i++) {
+        ride(f, Math.PI / 2);
+        same();
+      }
+      expect(f.state.boss!.ringShownOff).toEqual({ x: 0, y: 0 });
+    }
+  });
+
   it('the shown spot is plain data and stands from the tick the ring first stands', () => {
     const f = bossFixture();
     warn(f, 1);

@@ -32,7 +32,7 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
 import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { endScreen, recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
+import { endScreen, keptAlive, recordRide, replayName, traceOf, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
@@ -325,7 +325,12 @@ async function check() {
         try {
           if (!traces.has(view.replay)) {
             if (!existsSync(at(view.replay))) throw new Error(`${view.replay} is missing`);
-            traces.set(view.replay, traceOf(rules, readJson(view.replay)));
+            const file = readJson(view.replay);
+            // PICK (src/sim/contract/types.ts l.111 to l.112, "off by default and absent in every run started from a
+            // screen", names no judged view): a judged view shows a run as a screen starts it, so a replay that says
+            // `keptAlive` in its start is no judged view. The setter never asks for the switch.
+            if (keptAlive(file)) throw new Error(`${view.replay} is a test's ride with the knight kept alive (start.keptAlive), and no run started from a screen is one`);
+            traces.set(view.replay, traceOf(rules, file));
           }
           const played = traces.get(view.replay);
           const found = findMoment(rule, played.trace);

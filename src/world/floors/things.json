@@ -39,7 +39,7 @@
       "look": "tier0",
       "form": "*",
       "frame": "props-la1/gem_tier0",
-      "wL": 0.22,
+      "wL": 0.1864,
       "hovers": true
     },
     {
@@ -47,7 +47,7 @@
       "look": "tier1",
       "form": "*",
       "frame": "props-la1/gem_tier1",
-      "wL": 0.4217,
+      "wL": 0.3636,
       "hovers": true
     },
     {
@@ -55,7 +55,7 @@
       "look": "tier2",
       "form": "*",
       "frame": "props-la1/gem_tier2",
-      "wL": 0.5225,
+      "wL": 0.4583,
       "hovers": true
     },
     {
