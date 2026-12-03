@@ -14,7 +14,7 @@ import type { Block, Lane, SkylordKit } from '../../../src/sim/boss/skylord';
 import { KEEP_THE_HEAD_KEY, diameter, headOwn, keepTheHead } from '../../../src/sim/boss/skylord-la8';
 import { inside, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture } from './signs-b-helpers';
+import { landFixture, turns } from './signs-b-helpers';
 
 type F = RoleFixture<SkylordKit>;
 type P = { x: number; y: number };
@@ -182,7 +182,7 @@ describe('Keep the Head, Sees: the watch hand (LA8 l.141)', () => {
       rideTo(f, offLanes(f));
       nextDive(f);
       let dives = 0;
-      while (own(f).loop < 3) {
+      for (const go = turns(f); go() && own(f).loop < 3; ) {
         until(f, () => own(f).phase !== 'tell' && own(f).phase !== 'strike', 'the dive is over');
         tick(f);
         let hand: number | null = keep(f).hand;

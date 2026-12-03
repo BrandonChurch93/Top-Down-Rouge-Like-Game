@@ -19,7 +19,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { bannerAuraOwn, emptyTheBanner, EMBER_RIFT, EMPTY_THE_BANNER_KEY } from '../../../src/sim/boss/warlord-la6';
 import { at, NEAR, rideTo, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, unnamed, withStandIns } from './signs-b-helpers';
+import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<WarlordKit>;
 
@@ -327,7 +327,7 @@ describe('Empty the Banner, Happens (LA6 l.133)', () => {
     run(f, all(), inPhase(f, 'strike'), 'a strike');
     const struck = own(f).attack;
     let ran = 0;
-    while (own(f).phase === 'strike') {
+    for (const go = turns(f); go() && own(f).phase === 'strike'; ) {
       step(f, 0);
       ran += 1;
       if (own(f).phase === 'strike') expect(f.fight.open).toBe(false);
@@ -391,7 +391,7 @@ describe('Empty the Banner, Can do (LA6 l.134)', () => {
     const open = f.fight.openUntil - f.state.clock.tick;
     const stride = n(f, 'knight_ride_speed_L_s') / f.data.stepHz;
     let rode = 0;
-    while (far(f.state.rider.pos, f.body.pos) > f.body.radius + n(f, 'rider_body_radius_L')) {
+    for (const go = turns(f); go() && far(f.state.rider.pos, f.body.pos) > f.body.radius + n(f, 'rider_body_radius_L'); ) {
       const to = Math.atan2(f.body.pos.y - f.state.rider.pos.y, f.body.pos.x - f.state.rider.pos.x);
       rideTo(f, at(f.state.rider.pos, to, stride));
       step(f, 0);

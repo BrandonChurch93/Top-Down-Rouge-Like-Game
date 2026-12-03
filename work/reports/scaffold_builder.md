@@ -1,5 +1,28 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## J3, SIGNS B: the change of land 8 that never ended, and the tests' own loops, Dec 3, 2026
+
+Written Dec 3, 2026, 4:56 AM MT, on main 4d7e88cd (T26 LANDED, merged as ae0a3e50). The lead's mail of 4:49 AM
+MT: "say which change it is and whether a test of yours would hang on it in the whole run (a hang is a
+red)".
+
+- THE CHANGE: in `aimOf` of `src/sim/boss/runner-la8.ts` the compass turned the other way (`leftOf` for
+  `rightOf`). The half turn then comes out below nought, and the source's own `lean` (an angle brought to
+  between two half turns) took a turn off for ever. It hung in the source, inside one tick: MEASURED, the
+  test file was stopped after 150 s with no test ended. No bound of a test stops that.
+- THE MEND, source: `lean` counts the whole turns once and takes them off once; it has no loop. MEASURED
+  with the same change put in again: the file ends red in 3 s, 39 failed, 13 passed. The source of the
+  nine signatures holds no other `while` and no `for (;;)` (MEASURED by search).
+- A check of the new line by five changes: four caught; the fifth (`Math.round` of the turns) differs only
+  for an angle of a half turn to the last bit, where it gives the half turn against the clock for the
+  half turn with it: the same heading under another number.
+- THE MEND, tests: twelve loops of my test files had no bound of their own (five in `runner-la8.test.ts`,
+  three in `warlord-la8.test.ts`, two in `warlord-la6.test.ts`, one each in `skylord-la8.test.ts` and
+  `runner-la6.test.ts`). Each now turns under `turns(f)` of `tests/sim/boss/signs-b-helpers.ts`, which
+  throws after as many turns as a level has ticks (the limit of `until` in helpers.ts). No assertion is
+  changed, loosened or removed; the loops' own conditions stand as they were.
+- MEASURED on the tree with DV16 (now on main): `runner-la8.test.ts` 52 passed, no todo.
+
 ## SAVES 3: the doors of Main, and SAVES 2 on one history, branches `agent/saves` and `agent/signs-b`, Dec 3, 2026
 
 Written Dec 3, 2026, 4:49 AM MT. The lead's mails of 3:45 AM MT (SAVES 2 00daab49 dropped from trial t24: its

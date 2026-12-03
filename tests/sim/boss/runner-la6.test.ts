@@ -19,7 +19,7 @@ import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { moltenTrail, moltenTrailOwn, MOLTEN_TRAIL_KEY } from '../../../src/sim/boss/runner-la6';
 import { at, events, rideTo, standing } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, unnamed, withStandIns } from './signs-b-helpers';
+import { landFixture, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<RunnerKit>;
 
@@ -425,7 +425,7 @@ describe('Molten Trail and Greed Turn, Never (LA6 l.161)', () => {
     fleeing(f);
     spillTold(f, false);
     let told = 0;
-    while (own(f).phase === 'tell') {
+    for (const go = turns(f); go() && own(f).phase === 'tell'; ) {
       expect(standing(f).every((h) => h.phase === 'tell')).toBe(true);
       step(f, false);
       told += 1;

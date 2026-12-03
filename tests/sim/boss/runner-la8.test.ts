@@ -16,7 +16,7 @@ import { RAILS_KEY, rails, railsOwn } from '../../../src/sim/boss/runner-la8';
 import type { Leg } from '../../../src/sim/boss/runner-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, unnamed, withStandIns } from './signs-b-helpers';
+import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<RunnerKit>;
 type P = { x: number; y: number };
@@ -191,7 +191,7 @@ describe('Rails, Sees (LA8 l.198): the chariot drives only on the rails', () => 
     tick(f);
     let before = { ...f.body.pos };
     tick(f);
-    while (!rl(f).on) {
+    for (const go = turns(f); go() && !rl(f).on; ) {
       expect(far(before, f.body.pos)).toBeCloseTo(walk(f), 9);
       before = { ...f.body.pos };
       tick(f);
@@ -493,7 +493,7 @@ describe('Rails, Sees (LA8 l.198): the glint', () => {
   it('at a steady Run the glint is lit chariot.glint_s before the junction, to the tick', () => {
     const f = onRails(chariot());
     // The first whole leg it rides with no burst from the glint to the junction.
-    for (;;) {
+    for (const go = turns(f); go(); ) {
       until(f, () => rl(f).glint === null && rl(f).leg!.rail === 'outer', 'a leg of the outer circle with no glint yet');
       until(f, () => rl(f).glint !== null, 'the glint is lit');
       const leg = structuredClone(rl(f).leg);
@@ -573,7 +573,7 @@ describe('Rails, Sees (LA8 l.198): the glint', () => {
 
   named(GLINT, 'the plan\'s own number stands by its name: the glint is lit chariot.glint_s before the junction', () => {
     const f = onRails(chariot(false, real));
-    for (;;) {
+    for (const go = turns(f); go(); ) {
       until(f, () => rl(f).glint === null && rl(f).leg!.rail === 'outer', 'a leg of the outer circle with no glint yet');
       until(f, () => rl(f).glint !== null, 'the glint is lit');
       const leg = structuredClone(rl(f).leg);
@@ -609,7 +609,7 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
   it('on the inner rail it slows to Walk', () => {
     const f = onInner(chariot());
     let strides = 0;
-    while (rl(f).leg!.rail === 'inner') {
+    for (const go = turns(f); go() && rl(f).leg!.rail === 'inner'; ) {
       const before = { ...f.body.pos };
       expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBe(n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s'));
       tick(f);
@@ -632,7 +632,7 @@ describe('Rails, Happens (LA8 l.199): the inner rail', () => {
     // The stride that brought it onto the inner rail is ridden; from the next tick it is tipped.
     let open = 0;
     let on = 0;
-    for (;;) {
+    for (const go = turns(f); go(); ) {
       const was = rl(f).leg!.rail === 'inner';
       tick(f);
       if (!was) break;

@@ -17,7 +17,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn } from '../../../src/sim/boss/warlord-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, unnamed, withStandIns } from './signs-b-helpers';
+import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<WarlordKit>;
 type P = { x: number; y: number };
@@ -117,7 +117,7 @@ function comeIn(f: F, side: number, along = 0): void {
 
 /** Ride on inward, a stride a tick, to a length from the Hierarch's middle; the last stride is the one that reaches it. */
 function rideIn(f: F, to: number): void {
-  for (;;) {
+  for (const go = turns(f); go(); ) {
     const p = f.state.rider.pos;
     const d = far(p, f.body.pos);
     if (d <= to) return;
@@ -528,7 +528,7 @@ describe('Break the Square, Happens (LA8 l.171): the square is broken', () => {
     stand(f, by(f, E, stride(f) / 2));
     tick(f);
     const edge = by(f, E, n(f, 'hierarch.inside_L') - half(f));
-    while (far(f.state.rider.pos, edge) > stride(f)) {
+    for (const go = turns(f); go() && far(f.state.rider.pos, edge) > stride(f); ) {
       const p = f.state.rider.pos;
       rideTo(f, { x: p.x - OUT[E]!.x * stride(f), y: p.y - OUT[E]!.y * stride(f) });
       tick(f);
@@ -796,7 +796,7 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     for (const strong of [false, true]) {
       const f = hierarch(strong);
       const p = plain(strong);
-      while (own(f).loop < 2) {
+      for (const go = turns(f); go() && own(f).loop < 2; ) {
         const at = outside(f, Math.floor(f.state.clock.tick / ROUND) % 4);
         stand(f, at);
         stand(p, at);

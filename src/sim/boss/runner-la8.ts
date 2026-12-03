@@ -112,11 +112,11 @@ function alongOf(point: number): Vec {
 
 /** An angle brought to between a half turn against the clock and a half turn with it. */
 function lean(angle: number): number {
-  let a = angle;
   const halfTurn = aimOf(POINTS / 2) - aimOf(0);
-  while (a > halfTurn) a -= halfTurn + halfTurn;
-  while (a <= -halfTurn) a += halfTurn + halfTurn;
-  return a;
+  const turn = halfTurn + halfTurn;
+  // The whole turns are counted once and taken off once: no loop that a number out of all bounds, or a
+  // compass that turned the other way, could keep turning (a rule that never ends is no red test: it hangs).
+  return angle - turn * Math.ceil((angle - halfTurn) / turn);
 }
 
 /** The radius of a leg's circle. */

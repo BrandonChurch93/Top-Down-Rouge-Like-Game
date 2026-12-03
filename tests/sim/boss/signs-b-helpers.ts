@@ -130,3 +130,18 @@ export function landFixture<K extends RoleKit>(make: (frame: Frame) => Role<K>, 
   role.begin(state, ctx, state.boss, body);
   return out;
 }
+
+/**
+ * The guard of a test's own loop: it answers true, and throws once the loop has turned more often than a
+ * level has ticks. A limit of the test, no number of the game (as `until` of helpers.ts has it): a fault
+ * that never brings a loop to its end is a red test, never a run that hangs.
+ */
+export function turns(f: { ctx: { ticks(s: number): number }; data: { number(name: never): number } }): () => boolean {
+  const limit = f.ctx.ticks(f.data.number('level_length_s' as never));
+  let turned = 0;
+  return () => {
+    turned += 1;
+    if (turned > limit) throw new Error('a loop of the test never came to its end');
+    return true;
+  };
+}
