@@ -47,7 +47,7 @@
    "plan_line": 172,
    "opens": "The build setting `packs` is off in the showcase build",
    "owner": "K1 (this folder)",
-   "state": "MEASURED red: the test stands and finds the plan table of PACKS.md and one placeholder of the text file in the build (work/reports/sandbox_prober.md, QUESTION 3); every other part of it holds",
+   "state": "MEASURED green on main d8ad8b5 (DV15 moved the plan table of PACKS.md and the pack placeholder out of the files the game's bundle imports): the showcase build holds no PACKS door, no restore row and no purchase code",
    "proof": [
     "tests/packs/off-build.test.ts (M12.5, packs_off_build_holds_no_purchase_code)",
     "src/packs/build/build.mjs (the build with the setting named, and its module list)"
@@ -78,7 +78,7 @@
    "plan_line": 175,
    "opens": "Sprite sheets are 4096 px a side at most, loaded per land and released",
    "owner": "K1 with the measurement page (tools, npm run probe)",
-   "state": "MEASURED, part: the ledger is written and current (0 picture files ship today); on the built page the count of textures peaks at 3.0 MB at most over the four judged windows (the stand-ins), the widest texture 2048 px. NOT proved: sheets loaded per land and released (no sheet ships yet, 0 textures released in a run); the peak on the measurement's results screen (the tools agent's page; the count is offered as window.__pictureMemory)",
+   "state": "MEASURED, part: the ledger is written and current (2 sheets ship: the base's 128 by 32 px and LA1's 512 by 500 px; peak the base and LA1, 1.0 MB of the plan's danger line); on the built page the count of textures peaks at 3.0 MB at most over the four judged windows, the widest texture 2048 px. NOT proved: sheets loaded per land and released (the page does not load the two sheets in the measured scene yet; 0 textures released in a run); the peak on the measurement's results screen (the tools agent's page; the count is offered as window.__pictureMemory)",
    "proof": [
     "pipeline/PICTURE-MEMORY.tsv (the ledger, made by node src/app/doorways/picture-memory.mjs)",
     "tests/doorways/picture-memory.test.ts (M12.8)",
@@ -126,7 +126,7 @@
    "plan_line": 180,
    "opens": "Rights",
    "owner": "the lead's ASSETS.md; the test is K1's; the one reader of the ledger is the tools agent's (tools/marks.mjs)",
-   "state": "MEASURED green today because nothing ships: no picture, sound or font file lies under public/ or src/. The join of a shipped sheet to its originals' rows is the reader's call `rightsOf`, not on main yet; the account and the plan stand in no file of the repo (the lead, Dec 3, 1:46 AM MT)",
+   "state": "MEASURED green on real files since main d8ad8b5: 2 pictures ship; LA1's sheet has 8 originals, each with its row in ASSETS.md, by the one reader (tools/marks.mjs, rightsOf); the base's sheet is one part made by code and owes no original. No sound and no font file ships, so no sound's row and no licence file is owed yet. The account and the plan stand in no file of the repo (the lead, Dec 3, 1:46 AM MT)",
    "proof": [
     "tests/doorways/rights.test.ts (M12.13)"
    ]

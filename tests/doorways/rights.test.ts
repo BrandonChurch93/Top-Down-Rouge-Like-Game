@@ -1,6 +1,8 @@
-// The rights of what ships (game-plan/STORES.md section 4, l.180). Green today because nothing ships: the
-// showcase build holds no picture, no sound and no font file, so no row and no licence file is owed yet. The
-// test is what catches the first sheet, sound or font that is laid without its row or its licence.
+// The rights of what ships (game-plan/STORES.md section 4, l.180). Since the first sheets were packed into
+// public/ (main d8ad8b5) the test reads real files: each sheet's originals by its pack.json, each original's
+// row in ASSETS.md, by the one reader of the ledger (tools/marks.mjs, `rightsOf`). No sound and no font file
+// ships yet, so no sound's row and no licence file is owed yet; the test is what catches the first sheet,
+// sound or font that is laid without its row or its licence.
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,7 +12,7 @@ import { ENDINGS, LICENCE_NAME, READER, licenceBeside, owed, readLedger, shipped
 const none: LedgerRead = { pictures: [], sounds: [] };
 
 describe('the rights of what ships (game-plan/STORES.md section 4)', () => {
-  // Green today, since nothing ships.
+  // Green on real sheets since main d8ad8b5; of sounds and fonts none ships yet.
   it('M12.13: every picture, sound and font that ships has its row in the ledger, and every font its licence file beside it', async () => {
     const files = shipped();
     const faults = owed(files, await readLedger(files));

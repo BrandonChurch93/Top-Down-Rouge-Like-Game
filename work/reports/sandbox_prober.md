@@ -2,6 +2,46 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 3:12 AM MT: PACKS green, holds d8ad8b5b (batch 1, DV15)
+
+Branch `agent/packs`, main d8ad8b5 merged at 7eb455a with no conflict. `src/data/MANIFEST.json` was not moved by me.
+
+### MEASURED on the head of this entry's commit's parent, 15be0c8 (the commit of this entry moves comments, seams.json and this file only)
+
+- `npm test`: exit 0; 232 files, 232 passed; 3128 tests, 3095 passed, 0 failed, 33 skipped; tsc exit 0 inside it.
+  `npm run build`: exit 0.
+- `npm run packs` (main's own `tools/packs.mjs`): PASS; 43 tests in 5 files, 43 passed, 0 failed, 0 did not run.
+- M13: each of the 29 names of PACKS.md section 12 stands as a whole word in the title of a test that passed,
+  on the showcase build (`npx vitest run tests/packs tests/doorways`, 60 passed) and on the proof build
+  (`out/work/packs/vitest.json`).
+- M12.5 green: DV15 took the plan table of PACKS.md and the pack placeholder out of the bundle's files.
+- Two tests were red right after the merge and are mended in 15be0c8, each for a true change of main:
+  1. M12.8: the ledger was not current, for two sheets ship now (`public/assets/common/common-0.webp`, 128 by
+     32 px; `public/assets/la1/la1-0.webp`, 512 by 500 px). Made again: the base and LA1 peak at 1.0 MB.
+  2. `packs_owned_is_not_in_the_save`: its search of `src/app/save/` (on main now) took the save's own verb
+     `pack` (it packs a record into text, `record.ts` l.20) for a pack. The search now asks for the packs by
+     their names: the word `packs`, the folder, the seam's file, `PurchaseService`, the key of the record of
+     what is owned, and every pack id of the two lists. 0 hits in the save's files. Not asked: the word
+     `purchases`, which in the account save is what gold bought in the game's own Store (GAME-PLAN-settings.md l.340).
+- M12.13 on real files: 2 pictures ship; LA1's sheet has 8 originals, each with its row in ASSETS.md (rows
+  l.65 to l.73 by the reader `rightsOf` of `tools/marks.mjs`); the base's sheet is the part `body-common`,
+  made by code, and owes no original. 0 owed.
+- The three browser checks on this tree: `lost-context: PASS`, `picture-memory: PASS` (the build's 2 picture
+  files stand in the ledger; the page still makes 10 textures and releases 0: the measured scene does not
+  load the two sheets yet), `preview: PASS`.
+
+### The 17 lines of STORES.md section 4 (M12): `src/app/doorways/seams.json`, a row a line with the path of its proof
+
+Mine and green: 4, 5, 7, 13, 16. Mine and part: 8 (the ledger and the count; not the per-land release, not the
+results screen). G's, stated by G: 10, 11. The ledger's (tools): 1, 2, 6. No proof named to me: 3, 9, 12, 14,
+15, 17 (the save, the sound, the hidden page, the icon, the stores' captures, the extra try: other owners).
+
+### NOT DONE
+
+- The wiring in files that exist: the door on Main and the notices on a screen outside the pack pages (G),
+  the restore row (the save, G), the run's hooks of the phone's doorway.
+- Seam 8's two halves above. The keys' legend and a preview under a notice. The plinth's turning drawn.
+
 ## Dec 3, 2026, 2:16 AM MT: on t21; M12.16 written (not a finished rev: M12.5 is red until DV15 is on main)
 
 Branch `agent/packs`, on main d396035 (t21, merged at 903c861, no conflict). `src/data/MANIFEST.json` was not moved by me.
