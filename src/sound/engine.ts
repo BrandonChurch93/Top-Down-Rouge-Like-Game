@@ -178,6 +178,11 @@ export class SoundEngine {
    * loops.ts) is held: it has one voice, a firing while it sounds starts no second one, and under a cover it
    * runs on unheard below the silent master, so that the sound is back whole when the cover is off.
    */
+  // PICK (game-plan/SOUND.md l.15 says a loop "is made to repeat without a gap", and the cue rows name the time
+  // a loop sounds, e.g. l.414; the plan says not what a second asking does while it sounds, nor what a cover
+  // does to either kind): one voice a loop, a second asking makes none (the lead's order of Dec 3, 1:04 AM
+  // MT); a loop asked for before the tap or its buffer is remembered; under a cover a loop runs on unheard and
+  // a cue played once is dropped.
   fire(cue: string): boolean {
     if (isLoop(cue)) {
       this.loops.ask(cue);
@@ -187,7 +192,11 @@ export class SoundEngine {
     return this.voice(cue, false) !== null;
   }
 
-  /** A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops. */
+  /**
+   * A loop ends (the horde is gone, the weapon is laid down, the screen is left): its voice stops.
+   * NOT DONE: nothing calls this yet. What ends each loop is in its row's own words (SOUND.md l.248 "it stops
+   * when input stops"); the pairing of today names only what starts a cue.
+   */
   stop(cue: string): void {
     this.loops.end(cue);
   }

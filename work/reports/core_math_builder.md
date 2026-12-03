@@ -1,5 +1,77 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 2 (BUILD-19 and the loop rule), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, main f878077 merged in (a merge, no rebase). New files, and files of mine that are not on main
+(`src/sound/engine.ts`, `count.ts`, `index.ts`, the tests); `src/sound/cues.ts` and `src/app/core.ts` are untouched
+(that swap waits for T21 LANDED). src/data/MANIFEST.json did not move. ElevenLabs: 0 calls; no sound file.
+
+### MEASURED on 4ded049 (Dec 3, 1:38 AM MT)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 168 files passed, 0 failed; 2,248 tests passed, 0 failed, 33 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 13,674,818 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sound`: 3 files, 35 tests passed (pairing 4, engine 19, count 12).
+- The commit after 4ded049 adds this section and two comments in `src/sound/engine.ts` (a PICK, a NOT DONE); its own measure stands in the mail that names it.
+
+### 1. A loop that already sounds (the lead, 1:04 AM)
+
+- `src/sound/loops.ts` (new): `isLoop(cue)` reads the data's column `loop` (83 loops in src/data/sound.json: B 26, S 17, A 16, E 9, W 6, M 4, X 3, D 1, R 1), `LOOP_CUES`, and `Loops`: the loops asked for and the one voice of each.
+- `src/sound/engine.ts`: `fire(cue)` of a loop asks for it and gives it one voice; a firing while it sounds starts no second one. `stop(cue)` ends it; `sounding(cue)` says if it has its voice. The voice has `loop` set.
+- The test on the engine's own graph: tests/sound/engine.test.ts, `a loop that already sounds` (8 tests). Among them: 1,000 firings of E027 make one voice in the graph; the rules' own asking (made events of `enemySpawned.form` through `SoundCounter`) counts every asking and the graph holds one voice; a cue played once has a voice for each firing; a stop and a new firing start it once more.
+- The count does not change (Q2): a loop is counted at every event that starts it.
+- PICK 16 (SOUND.md l.15, l.414; src/sound/engine.ts at `fire`): one voice a loop; an asking before the tap or before the cue has a buffer is remembered and gets its voice when it can sound; under a cover a loop runs on unheard below the silent master and is back with the sound; a cue played once is dropped under a cover (its moment is past).
+- NOT DONE: nothing calls `stop(cue)`. The pairing names what starts a cue; what ends each of the 83 loops is in its row's own words (SOUND.md l.248 `it stops when input stops`) and most ends wait on CONTRACT 3 (a body gone from the field, the rider at rest). Until then a loop that started sounds to the run's end; with no buffer today nothing is heard of it.
+- NOT DONE: the loop points of SOUND.md l.215 (`between two loop points that a build script measures`), and `only the playing music track is held decoded`: both wait for files.
+
+### 2. The reader for H, and the list held at 1,356 (BUILD-19)
+
+- The list of every cue my code may fire from a ride: `CUES_OF_TODAY` (353). All the heard things: `CUE_IDS` (1,356).
+- The counter a headless ride reads: `new SoundCounter(start)`, `begin()`, `event(e)`, `counts()`; or `cueCounts(events, start)`. One counter a ride.
+- New: `reachOf(counts)` in `src/sound/count.ts` gives `{ fired, notReached, outside }`: what fired, what of the 353 the rides did not reach (to be named), what fired outside the list (must be empty).
+- Held at 1,356 with the music once: tests/sound/count.test.ts, `the heard things are the cues of the sound list, each once, and every music line is one of them, counted once` (MEASURED: passes; 1,356 ids, no id twice, all 24 music ids among them).
+- Mailed to /root/riders_builder at 1:35 AM MT.
+
+### 3. The cues no ride can reach headless, and what fires them
+
+A ride sends only the events of the rules. 81 cues have no trigger among them today and none in CONTRACT 3: the
+app's 61 and the scene's 20. MEASURED: counted from src/sound/pairing.json. STATED: the words under "What fires
+it" are my reading of each cue's `plays_when`. The app's are reached by the walk of the screens (I's
+`npm run walk`), once `src/app/core.ts` counts through `SoundCounter.signal` (after T21 LANDED); the scene's by
+the scene, when a prop that sounds is in view (S2 of the map).
+
+| Trigger | What fires it | Cues | The cues (key) |
+|---|---|---|---|
+| `scene.propInView` | a prop of the scene that sounds is in view (key: the cue itself, a PICK) | 20 | A009, A010, A011, A012, A013, A014, A015, A016, A017, A018, A019, A020, A021, A022, A023, A024, A025, A026, A027, A028 |
+| `app.screen` | a screen is shown (key: the screen) | 11 | A063 (title), A063 (main), A064 (upgrades), A065 (stable), S024 (victory), S026 (defeat), S027 (title), S028 (map), S029 (store), S032 (ending), S033 (credits) |
+| `app.mountWon` | a mount is won (key: the mount, or any) | 11 | M014 (mount_destrier), M015 (mount_giant_boar), M016 (mount_war_wolf), M017 (mount_aurochs), M018 (mount_sabre_cat), M019 (mount_war_bear), M020 (mount_wingless_drake), M021 (mount_ninth), M022 (mount_gryphon), S030 (*), U033 (*) |
+| `app.stablePick` | a mount is chosen in the stable (key: the mount) | 9 | M014 (mount_destrier), M015 (mount_giant_boar), M016 (mount_war_wolf), M017 (mount_aurochs), M018 (mount_sabre_cat), M019 (mount_war_bear), M020 (mount_wingless_drake), M021 (mount_ninth), M022 (mount_gryphon) |
+| `app.bestiaryReveal` | the bestiary shows a new entry | 1 | R001 |
+| `app.weaponRevealed` | a weapon is shown for the first time | 1 | R003 |
+| `app.chestShow` | a beat of the chest reward screen (key: the beat) | 8 | R004 (skip), R005 (ready), R014 (lid), R015 (rise), R016 (lock), R019 (peakThree), R020 (peakFive), R021 (summary) |
+| `app.readyMark` | the ready mark comes up on a card | 1 | R006 |
+| `app.goldCount` | the gold counts up (key: in the run, at the end) | 2 | R017 (run), R018 (end) |
+| `app.evolveShow` | a beat of the evolution show (key: the beat) | 2 | R024 (beam), R025 (card) |
+| `app.resultsLine` | a line of the results screen (key: the line) | 3 | R030 (won), R031 (stat), R032 (goldLost) |
+| `app.landOpens` | a land opens on the map | 2 | S031, U034 |
+| `app.pause` | the pause is opened | 1 | U001 |
+| `app.resume` | the pause is left | 1 | U002 |
+| `app.notice` | a notice is shown | 1 | U003 |
+| `app.focusMove` | the focus moves | 1 | U008 |
+| `app.press` | a control is pressed (key: its kind) | 9 | U009 (gold), U010 (iron), U011 (tab), U012 (toggleOn), U013 (toggleOff), U014 (slider), U015 (back), U017 (locked), U027 (plinth) |
+| `app.panelOpens` | a panel opens | 1 | U016 |
+| `app.saveFailed` | a save failed | 1 | U018 |
+| `app.taskDone` | a task is done | 1 | U019 |
+| `app.destructiveConfirm` | a destructive act is confirmed | 1 | U020 |
+| `app.purchase` | a purchase of the Store or the upgrades (key: its kind) | 4 | U021 (buy), U022 (upgrade), U023 (refund), U035 (pack) |
+| `app.equip` | a thing is put on (key: its kind) | 3 | U024 (look), U025 (starter), U026 (mount) |
+| `app.newMark` | a new mark is shown | 1 | U028 |
+| `app.codex` | the codex (key: opened, an entry) | 2 | U029 (open), U030 (entry) |
+| `app.select` | a land or a level is chosen on the map | 2 | U031 (land), U032 (level) |
+
+- M014 to M022 (the mount's voice) are in the table and in the 353 both: a ride reaches them only at a death on that mount (`runEnded.mount`), the screens at `app.mountWon` and `app.stablePick`.
+- STATED, to be measured by H's table: a rider who lives never reaches the cues of a death: M013, S025, M014 to M022 (`runEnded`, death), U006 (`revivePrompt`), R027 (`revived`). `reachOf(counts).notReached` names them and every other cue of the 353 the 80 rides do not reach.
+- The other 922 that wait have a stand-in trigger of CONTRACT 3 (the list in the section below); no ride reaches them until A cuts it.
+
 ## SOUND, wave 0 (S1 of work/PHASE-2-MAP.md), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, from main 7d93ec3d. New files only; `src/sound/cues.ts` is untouched. Nothing outside
