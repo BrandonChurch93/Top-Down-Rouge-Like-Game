@@ -80,7 +80,8 @@ def main():
     for sub in ('keys', 'edge', 'flash'):
         shutil.rmtree(os.path.join(HERE, sub), ignore_errors=True)
     for n in sorted(os.listdir(os.path.join(HERE, 'original'))) if os.path.isdir(os.path.join(HERE, 'original')) else []:
-        if 'original/' + n not in kept:
+        # not-kept/ holds the takes no key is cut from: it stays as it is
+        if 'original/' + n not in kept and not os.path.isdir(os.path.join(HERE, 'original', n)):
             os.remove(os.path.join(HERE, 'original', n))
     own_clips = {clip_of(k) for names in own['sheets'].values() for k in names if k not in ('cal', 'unused')}
     spec = json.load(open(os.path.join(REG, 'keys.json')))

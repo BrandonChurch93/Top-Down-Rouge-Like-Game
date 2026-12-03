@@ -1,0 +1,83 @@
+{
+  "sheet": "original/t1_rings.png",
+  "sha256": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50",
+  "canvas": 512,
+  "unitPx": 36,
+  "reach": 3.5,
+  "radiusPx": 126.0,
+  "lineRadiusPainted": {
+    "heal": 127,
+    "level": 126
+  },
+  "share": {
+    "heal": 0.9921259842519685,
+    "level": 1.0,
+    "burst": 1.0,
+    "gem": 0.5,
+    "pickup": 0.5
+  },
+  "sizePx": {
+    "gem": [
+      124,
+      122
+    ],
+    "pickup": [
+      126,
+      123
+    ],
+    "burst": [
+      346,
+      364
+    ],
+    "heal": [
+      333,
+      326
+    ],
+    "level": [
+      368,
+      361
+    ]
+  },
+  "pieces": {
+    "gem": {
+      "paintBox": [
+        195,
+        197,
+        317,
+        316
+      ]
+    },
+    "pickup": {
+      "paintBox": [
+        194,
+        197,
+        319,
+        318
+      ]
+    },
+    "burst": {
+      "paintBox": [
+        80,
+        70,
+        426,
+        434
+      ]
+    },
+    "heal": {
+      "paintBox": [
+        90,
+        93,
+        423,
+        419
+      ]
+    },
+    "level": {
+      "paintBox": [
+        72,
+        76,
+        440,
+        437
+      ]
+    }
+  }
+}

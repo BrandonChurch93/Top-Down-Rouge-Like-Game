@@ -26,6 +26,8 @@ interface Seen {
   phase: 'tell' | 'live';
   liveAt: number;
   shape: Shape;
+  /** True while its mark is a preview (types.ts, HazardMark.preview). */
+  preview: boolean;
 }
 
 /** The lord's hazards that stand, read from the state's list alone. */
@@ -34,7 +36,7 @@ function standing(f: LordFixture): Map<number, Seen> {
   const id = f.state.boss!.enemyId;
   for (const h of f.state.hazards) {
     if (h.owner !== 'boss' || h.ownerId !== id || h.phase === 'spent') continue;
-    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape });
+    out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true });
   }
   return out;
 }
@@ -106,9 +108,11 @@ function fight(land: number, rider: boolean): Fought {
       const at = middle(h.shape);
       const line = (beat: string): string => `${id}|${h.attack}|${h.cls}|${beat}|${at.x.toFixed(9)}|${at.y.toFixed(9)}`;
       if (!old) {
-        expectBeats.push(line(h.phase === 'tell' ? 'tell' : 'strike'));
+        expectBeats.push(line(h.phase === 'tell' ? (h.preview ? 'preview' : 'tell') : 'strike'));
         liveAtOf.set(id, h.liveAt);
       } else if (old.phase === 'tell' && h.phase === 'live') expectBeats.push(line('strike'));
+      // events.ts: 'tell' for a mark that was a preview "when its fill starts".
+      else if (old.preview && !h.preview && h.phase === 'tell') expectBeats.push(line('tell'));
       if (h.phase === 'live' && (!old || old.phase === 'tell') && !struckOnce.has(id)) {
         struckOnce.add(id);
         r.struck += 1;

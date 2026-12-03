@@ -219,6 +219,8 @@ export function take(root = ROOT, rev = 'origin/main') {
       bytes = readFileSync(join(dir0, b.piece));
       row.original = b.piece;
       row.take = b.take;
+      // The take is the marked original the shipped file is traced to (tools/marks.mjs, rule 3): its sha256 is held beside the piece's.
+      row.take_sha256 = sha256(readFileSync(join(dir0, b.take)));
     } else throw new Error(`${BINDS}: ${bound} names neither a file of the kit (source) nor a piece and its take`);
     row.size = sizeOf(bytes, row.original);
     row.sha256 = sha256(bytes);
@@ -240,7 +242,7 @@ export function take(root = ROOT, rev = 'origin/main') {
   for (const e of existsSync(join(dir, 'original')) ? readdirSync(join(dir, 'original')) : []) if (e !== TAKES) rmSync(join(dir, 'original', e), { recursive: true, force: true });
   for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
   writeFileSync(join(dir, 'kit.json'), json(kit));
-  return { rows: Object.keys(rows).length, files: files.size };
+  return { rows: Object.keys(rows).length, bound: Object.keys(binds).length, files: files.size };
 }
 
 /**
@@ -272,9 +274,15 @@ export function build(root = ROOT) {
       const size = sizeOf(bytes, from);
       if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
       files.set(out, bytes);
-      originals[from] = row.sha256;
+      if (row.take) {
+        // A piece made from a kept take: the original is the tool's file as it came, not the piece.
+        const takePath = join(root, SRC, row.take);
+        if (!existsSync(takePath)) faults.push(`${name}: its take ${SRC}/${row.take} is not there`);
+        else if (sha256(readFileSync(takePath)) !== row.take_sha256) faults.push(`${name}: ${SRC}/${row.take} is not the file kit.json holds (sha256)`);
+        originals[`${SRC}/${row.take}`] = row.take_sha256;
+      } else originals[from] = row.sha256;
     }
-    return { file: out, from };
+    return { file: out, from: row.take ? `${SRC}/${row.take}` : from };
   };
 
   /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
@@ -410,7 +418,7 @@ export function build(root = ROOT) {
     if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = kit.rows[name].size;
-    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[name].original}`] };
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
@@ -469,7 +477,7 @@ function main(argv) {
   const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
   if (has('--take')) {
     const t = take(ROOT, value('--rev') ?? 'origin/main');
-    console.log(`ui kit: took ${t.rows} rows of ${RECORD} and ${t.files} files into ${SRC}/`);
+    console.log(`ui kit: took ${t.rows} rows (${t.rows - t.bound} of ${RECORD}, ${t.bound} bound by ${BINDS}) and ${t.files} files into ${SRC}/`);
   }
   const made = has('--check') ? check(ROOT) : has('--list') ? build(ROOT) : write(ROOT); // the list alone writes nothing and asks nothing of the folder
   if (has('--list')) console.log(listOf(made.register));
