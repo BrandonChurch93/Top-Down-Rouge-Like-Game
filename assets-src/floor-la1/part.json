@@ -149,28 +149,28 @@
       "name": "solid_pillar_a",
       "file": "solid_pillar_a.png",
       "anchor": [
-        72.54,
-        145.91
+        66.55,
+        128.2
       ],
-      "from": "original/solid_pillar_sheet_t1.png"
+      "from": "original/solid_pillar_sheet_t2.png"
     },
     {
       "name": "solid_pillar_b",
       "file": "solid_pillar_b.png",
       "anchor": [
-        72.69,
-        150.11
+        65.03,
+        117.31
       ],
-      "from": "original/solid_pillar_sheet_t1.png"
+      "from": "original/solid_pillar_sheet_t2.png"
     },
     {
       "name": "solid_pillar_c",
       "file": "solid_pillar_c.png",
       "anchor": [
-        73.56,
-        134.45
+        64.22,
+        77.22
       ],
-      "from": "original/solid_pillar_sheet_t1.png"
+      "from": "original/solid_pillar_sheet_t2.png"
     },
     {
       "name": "solid_long_a",

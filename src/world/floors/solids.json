@@ -145,39 +145,39 @@
       "class": "pillar",
       "setting": "prop_small_radius_L",
       "bodyL": 1.1,
-      "source_px_per_L": 236.364,
+      "source_px_per_L": 310.909,
       "px": [
-        145,
-        184
+        130,
+        162
       ],
-      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t1.png",
-      "original_sha256": "931aea4d203e72f92643096fa7c78062fbfca9a90a713332a99d0a5c7805ef91"
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
     },
     {
       "frame": "floor-la1/solid_pillar_b",
       "class": "pillar",
       "setting": "prop_small_radius_L",
       "bodyL": 1.1,
-      "source_px_per_L": 229.091,
+      "source_px_per_L": 309.091,
       "px": [
-        143,
-        189
+        128,
+        151
       ],
-      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t1.png",
-      "original_sha256": "931aea4d203e72f92643096fa7c78062fbfca9a90a713332a99d0a5c7805ef91"
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
     },
     {
       "frame": "floor-la1/solid_pillar_c",
       "class": "pillar",
       "setting": "prop_small_radius_L",
       "bodyL": 1.1,
-      "source_px_per_L": 239.091,
+      "source_px_per_L": 314.545,
       "px": [
-        145,
-        171
+        126,
+        110
       ],
-      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t1.png",
-      "original_sha256": "931aea4d203e72f92643096fa7c78062fbfca9a90a713332a99d0a5c7805ef91"
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
     }
   ]
 }
