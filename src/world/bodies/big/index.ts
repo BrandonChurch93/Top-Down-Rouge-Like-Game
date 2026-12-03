@@ -1,4 +1,5 @@
-// The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider. Two doors, one list:
+// The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider and the Siege-Breaker Ogre.
+// Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
 //                 loads nothing.
@@ -7,6 +8,7 @@ import { frameInfo, paint } from '../../index';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { GIANT_BOAR_PART, giantBody } from './giant';
+import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
 import { partKeys } from './plan';
@@ -18,10 +20,18 @@ function giantOnce(): BigBody {
   return giant;
 }
 
+let ogre: BigBody | null = null;
+function ogreOnce(): BigBody {
+  ogre ??= ogreBody(OGRE_PART);
+  return ogre;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
+const OGRE = partKeys(OGRE_PART);
 
 export const BODIES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
+  { pack: OGRE.pack, look: OGRE.look, form: OGRE.form, painter: (frames: FrameBook) => bigPainter(ogreOnce(), frames) },
 ];
 
 /** Name the big bodies' painters in the register. Answers how many lines were named. */
@@ -31,7 +41,8 @@ export function installBig(): number {
 }
 
 export { giantBody, GIANT_BOAR_PART } from './giant';
+export { ogreBody, OGRE_PART } from './ogre';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';
 export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
-export type { BigMoment, BigPose, BigClips, BigAttack } from './big';
+export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip } from './big';

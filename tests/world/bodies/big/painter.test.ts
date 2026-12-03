@@ -125,8 +125,8 @@ describe('the painter of a big painted body', () => {
 
 describe('the two doors of the big bodies', () => {
   it('hangs each line on its pack, look and form', () => {
-    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant']]);
-    expect(typeof BODIES[0]!.painter(every)).toBe('function');
+    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss']]);
+    for (const line of BODIES) expect(typeof line.painter(every)).toBe('function');
   });
   it('installBig names its lines and is safe to call twice', () => {
     expect(installBig()).toBe(BODIES.length);

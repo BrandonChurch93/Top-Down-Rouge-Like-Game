@@ -133,3 +133,22 @@ export function giantShadowShare(id: string): number {
   const regularL = drawnLengthL(regularOfGiant(id).className);
   return (Math.min(1, regularL / edgeAndShadow().shadowWL) * drawnLengthL('Giant')) / regularL;
 }
+
+/**
+ * Poses a second of a boss's walk. PICK (game-plan/ENEMIES-animation.md l.34, the row Boss: code-driven "As
+ * regular"; no line gives a boss's walk a rate of its own): the regular's rate at the gait Walk, the gait the
+ * rules walk a boss at (src/sim/boss/kit.ts, walkLs, read from `speed_walk`).
+ */
+export function bossMovePoseRate(): number {
+  return regularClipTable().movePoseRate.Walk;
+}
+
+/**
+ * The share of the shared shadow's frame a boss wears. PICK (the same row Boss, "As regular"; game-plan/
+ * BALANCE-feel.md l.222 gives the one shadow of every enemy): as wide as the body is drawn, as
+ * /root/bodies_builder's painter lays a regular's (its drawn length over the shadow's width) and as a giant of
+ * the same drawn length wears it; never smaller than the frame.
+ */
+export function bossShadowShare(): number {
+  return Math.max(1, drawnLengthL('Boss') / edgeAndShadow().shadowWL);
+}

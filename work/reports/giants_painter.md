@@ -1,5 +1,52 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, OGRE (the Siege-Breaker Ogre painted and moving in LA1.1; holds main 1f6cef35; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 4:26 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+
+### What the rev holds, over GIANT 2 d477f413
+
+- `assets-src/body-la1-siege-breaker-ogre/`: the Ogre's part. 19 sheets of the tool in `original/`, bytes untouched; 50 keys cut from 17 of them, each with its outline pair and its flash (150 frames); `part.json`, `keys.json`, `marks.json`, `RECIPE.md`, the scripts, `proof/`. 19 rows at the end of table Pictures of `ASSETS.md`.
+- The keys, by the Ogre's card (`game-plan/boss-cards/LA1-borderland-keep.md` l.18 to l.44): move 4, entry 4, rest 3, opening 1, flinch 3, Breaker Charge 4 + 2 + 3, Overhead Smash 3 + 1 + 3, Quake Stomp 3 + 1 + 3, Wrong Foot 5, Wall Stun 4, death 3.
+- `src/world/bodies/big/ogre.ts`: the Ogre's clips, timed by the rules' kit of a Breaker, every time read by name.
+  - The Charge's strike: the travel key for the run, the impact key while the run covers its last `boss_leading_edge_L`; the clip ends on the tick the run ends, however short the lane.
+  - The states of his own: Wall Stun (four keys even over `breaker.wall_stun_s`) and Wrong Foot (three quick keys, the knee held, the push up as the opening ends).
+- `big.ts`: a body may name clips of its own by the state's word (`BigClips.own`); a state with such a clip and an end plays it to the tick it ends, else the opening's key stands. `cards.ts`: what the giant and the Ogre share of a card's attack. `plan.ts`: the boss's walk rate and shadow share, read from the plan's rows.
+- `index.ts`: BODIES holds two lines (the giant, the Ogre); `installBig()` names both. A part of a boss carries the boss's own body id: the Ogre has no part of his own (whole keys).
+- The dev page and `still.mjs`: any big body by its fight; the Ogre's own states.
+- Tests: `tests/world/bodies/big/ogre.test.ts` (new, 11), the Ogre added to `keys.test.ts` and `painter.test.ts`.
+
+### MEASURED
+
+- Takes: 19 made, 17 sheets in use, all `gpt_image_2_6_flare` named in the call (each file's `caBX` says `gpt-image-2.6-flare`). A piece: move 1 of 12, entry 1, rest 1, opening 2, flinch 1, Charge tell 1, Charge strike 1, Charge recovery 2, Smash tell and strike 1, Smash recovery 1, Quake tell and strike 1, Quake recovery 1, Wrong Foot 2 sheets of 1 take each, Wall Stun 3, death 1. The giant's count stands at 24.
+- The level: a ride of this tree (rider none, seed 0; not the committed replay, which waits on the ride of the next trial). The warning of 10:00 stands at step 38638; the still is the first Overhead Smash's tell at step 39181, tick 38635, 11 ticks before the strike, the same tick in the four windows. In this ride every Charge ends in a Wall Stun. The Ogre's standing length is drawn 126 px in the wide window (68.16 px a L); the club at the top of the Smash stands above that.
+- The clip: 300 steps from step 39060; the Smash's tell from frame 59, strike from 131, recovery 140 to 212, then the rest and the Quake Stomp's tell from 260.
+- The ground under him is the scene's stand-in: my dev page enters the packs of the bodies only.
+- Tests, tsc, build: in the mail of this rev.
+
+### What a fresh eye would fault (kinds of `kit/FAULTS.md`; no number)
+
+- one key against the next: the club is longer and thinner where it is swung high (`wallstun-1`, `wallstun-4`, `wrongfoot-3`, `smash-tell-2`) and shorter where it stands on its head (the opening, the Smash's recovery, the kneel); the head and body a little larger in `charge-recovery-1` and `charge-strike-1`.
+- does not match the approved picture: the skin is paler where the club stands on the ground (`open-1`, `smash-recovery-2`, `wallstun-3`, `wrongfoot-4`) than at rest; the keys were not laid against EN4-1 at 400 percent one by one.
+- muddy or soft: the walk, the entry and the Quake Stomp's tell are enlarged from their sheets (1.13, 1.06, 1.11 times).
+- motion that stutters or floats: the Charge's run is one travel key (he slides); the Wall Stun's and the kneel's held keys breathe by code only.
+- a thing that moves with the wrong thing: the bent stakes of `entry-1` travel with the body for that key's time.
+- a thing the picture leaves out: dust, steam, chips, splinters, the three birds of dust and the death's spray are in no key (effects); the head does not turn and the chains do not sway (no layers).
+- reads at game size: the health mark and the hit number lie across his head and the raised club in every still (R12).
+
+### OPEN
+
+- FALLBACK (kit/03): whole painted keys with squash and tilt by code. The three tries of layers were the giant's; none was made on the Ogre (the lead's word of 3:10 AM MT lets the fallback stand). The club, the chains and the head are not painted apart.
+- R19: the scene's item does not carry the fight's state, so in the game today the Ogre walks through his attacks; the stills marked `as the rules say` are the dev page's. STATED by /root/scene_builder (4:03 AM MT): it comes in SCENE 18 with `state`, `since`, `until`, `card`; `first` is to be reckoned from until less since against the card's tell. Not done here: `bigMomentOf` reads `first` from the item.
+- R20 (a dead boss stays listed; STATED in SCENE 17, not on main), R21 (the death's three times in the data), R12.
+- The death's spray: STATED by /root/effects_painter (4:24 AM MT), `bigDeathSpray` is on agent/world-effects 2d8c845a, not on main. Not called here; to be called from `painter.ts` after the last death key once it is on main.
+
+### NOT DONE
+
+- The Ironclad Captain. A proof from a committed replay.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANT 2 (the Giant Boar Raider's keys, round 2; holds main 1f6cef35; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 3:53 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says.
