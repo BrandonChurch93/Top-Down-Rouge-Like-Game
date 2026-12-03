@@ -67,8 +67,8 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 wide screen - 1920x1080.png",
-      "bytes": 3951812,
-      "sha256": "b611be864ae786427f88737b66f9c89632569260e7cb9374e69274f8c9ad67bc",
+      "bytes": 3951231,
+      "sha256": "84754a4281a74d43cff97488e2347bc451952e041483205c0ef1d2c6146664ed",
       "outside": 0,
       "errors": []
     },
@@ -134,8 +134,8 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 iPad - 2048x1536.png",
-      "bytes": 5909871,
-      "sha256": "9ac4c2cd13678129ca3a60da63f57cdc149d89b293b4581f4192784d43931f2c",
+      "bytes": 5909740,
+      "sha256": "1bf36f0edb756825ca752e3236a2144b7eafe6219a7406e0d8d65b46bb80c265",
       "outside": 0,
       "errors": []
     },
@@ -201,8 +201,8 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 upright phone - 1179x2556.png",
-      "bytes": 5516477,
-      "sha256": "5ec0667d9c374ab70f6661c5f71c79bfb08a55311315288bfeb8aa75d3b9447a",
+      "bytes": 5516238,
+      "sha256": "6facdcbc5b2a1d505003c848458b82199f9710dfb55b9b3fd2ce8ccdc959cba7",
       "outside": 0,
       "errors": []
     },
@@ -268,16 +268,16 @@
       ],
       "riderStandInLaid": false,
       "file": "assets-src/rider/proof/Dusk Knight - Rider in the level, own ride of la1-1-none-seed-0 step 1900 sideways phone - 2556x1179.png",
-      "bytes": 5497552,
-      "sha256": "44397d873b9fc0220c27443d98ac1e3a94d5a202631f5ed9c543063907552488",
+      "bytes": 5497497,
+      "sha256": "e48e806fca05fe44ab00400da9f9e7f85f416350bc3b3a09264d185907f2916b",
       "outside": 0,
       "errors": []
     }
   },
   "clip": {
     "file": "assets-src/rider/proof/Dusk Knight - Rider gallop turn and hit, own ride of la1-1-none-seed-0 steps 331 to 630 - 1920x1080.mp4",
-    "bytes": 5361615,
-    "sha256": "9e37f3b7f501e1446618ad70dd71d40cb3cfaca37f03d990b01f1ecc2ca6ae4e",
+    "bytes": 5367611,
+    "sha256": "0c36a9babacfefb2e477acbfb82b8d8d30cf48465628db7ef16b49d7d9477add",
     "pictures": 300,
     "fps": 60,
     "from": 331,

@@ -70,7 +70,7 @@ def cell(w, h, px, state, pivot, edge=False, ground=False, mirror=False, **k):
         shadow(c, pivot, px)
     halted = state.startswith('halt')
     turn = rigdraw.RIG['haltTurn']
-    rigdraw.rig(c, pivot, px, state, edge=edge, tail_rot=turn['tail'] if halted else 0, cape_rot=turn['cape'] if halted else 0, **k)
+    rigdraw.rig(c, pivot, px, state, edge=edge, tail_rot=turn['tail'] if halted else 0, hang=halted, **k)
     return c.transpose(Image.FLIP_LEFT_RIGHT) if mirror else c
 
 
@@ -78,7 +78,7 @@ def main():
     fig, kn_px = approved()
     mo = Image.open(os.path.join(ROOT, 'assets-src/mount-destrier/passed-in/MO1-1-crop.png')).convert('RGBA')
     states = rigdraw.RIG['gallop'] + rigdraw.RIG['halt']
-    keys = [dict(mane=i % 3 if i < 3 else (4 - i) % 3 if i < 6 else 0, tail=(1, 2, 1, 0, 1, 2, 1, 1)[i], cape=(1, 1, 2, 2, 1, 0, 1, 1)[i]) for i in range(8)]
+    keys = [dict(mane=i % 3 if i < 3 else (4 - i) % 3 if i < 6 else 0, tail=(1, 2, 1, 0, 1, 2, 1, 1)[i], cape=(1, 1, 2, 2, 1, 0, 0, 1)[i]) for i in range(8)]
     W, H1 = 3600, 660
     rows = []
     # row 1
@@ -100,7 +100,7 @@ def main():
     # row 3: the loose layers
     H3 = 300
     r = Image.new('RGBA', (W, H3), GROUND)
-    loose = [f'mount-destrier/horse-{states[0]}'] + [f'mount-destrier/{k}' for k in rigdraw.RIG['mane'] + rigdraw.RIG['tail']] + ['rider/knight'] + [f'rider/{k}' for k in rigdraw.RIG['cape']]
+    loose = [f'mount-destrier/horse-{states[0]}'] + [f'mount-destrier/{k}' for k in rigdraw.RIG['mane'] + rigdraw.RIG['tail']] + ['rider/knight'] + [f'rider/{k}' for k in rigdraw.RIG['cape'] + rigdraw.RIG['capeHang']]
     x = 20
     for name in loose:
         path, _, own = rigdraw._frames[name]

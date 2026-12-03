@@ -1,10 +1,11 @@
 // The painted rider: the knight on the Destrier, laid in layers in the place of the scene's stand-in
 // (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt), the mane and the
-// tail (three each), the knight's upper body with his lance (one), the cape (three); kit/03 l.96,
-// game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules and by the rider's
-// speed, mirrors and squashes the turn (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L`
-// over `rider_hit_recoil_s`), and lays the contact shadow and the outline pair (LR323, LR113, LR114;
-// game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow).
+// tail (three each), the knight's upper body with his lance (one), the cape streaming (three) and hanging
+// (three); kit/03 l.96, game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules
+// and by the rider's speed, lifts and leans the knight with the horse's stride, mirrors and squashes the turn
+// (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L` over `rider_hit_recoil_s`), and lays the
+// contact shadow and the outline pair (LR323, LR113, LR114; game-plan/BALANCE-feel.md, Mounted rider edge and
+// contact shadow).
 //
 // It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
 // Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
@@ -24,17 +25,20 @@ export const KNIGHT = 'rider';
 /** The contact shadow every body stands on (assets-src/body-common/, made by code). */
 export const SHADOW_FRAME = 'body-common/shadow';
 
-interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number }
+/** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
-  mane: string[]; tail: string[]; cape: string[]; collar: number[];
-  haltTurn: { tail: number; cape: number; swing: number };
+  mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
+  haltTurn: { tail: number; swing: number };
 };
 
 const WHITE = 0xffffff;
 const PER_CENT = 100;
 /** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
 const TURN = Math.PI * 2;
+/** The middle of a tick, as a share of it: where the turn's width is read, so that no tick lays a width of nothing. */
+const MID_TICK = 0.5;
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -103,6 +107,7 @@ export interface RiderPose {
   state: string;
   mane: string;
   tail: string;
+  /** The cape's key: one of the streaming three at a gallop, one of the hanging three at a halt. */
   cape: string;
   /** The turn of the tail and of the cape about their roots, for a rider looking right. */
   tailRot: number;
@@ -125,11 +130,12 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
     state = RIG.halt[Math.floor(step) % RIG.halt.length]!;
     mane = RIG.mane[0]!;
     tail = RIG.tail[pingPong(step, RIG.tail.length)]!;
-    cape = RIG.cape[pingPong(step + 1, RIG.cape.length)]!;
-    // the tail and the cape hang, and swing a little by the tick, so a halt is never a still picture
+    cape = RIG.capeHang[pingPong(step + 1, RIG.capeHang.length)]!;
+    // the tail is turned down and the cape is the painted hanging one; both swing a little by the tick, so a
+    // halt is never a still picture
     const swing = down ? 0 : Math.sin(seconds * p.haltRate / RIG.halt.length * TURN) * RIG.haltTurn.swing;
     tailRot = RIG.haltTurn.tail + swing;
-    capeRot = RIG.haltTurn.cape - swing;
+    capeRot = -swing;
   } else {
     const step = seconds * p.gallopRate;
     state = RIG.gallop[Math.floor(step) % RIG.gallop.length]!;
@@ -137,10 +143,12 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan())
     tail = RIG.tail[pingPong(step + 1, RIG.tail.length)]!;
     cape = RIG.cape[pingPong(step / 2, RIG.cape.length)]!;
   }
-  // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`
+  // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`.
+  // It is read at the middle of the tick, so the steps stand evenly either side of nothing and no tick lays a
+  // rider of no width (a blank tick in the middle of the turn is a flicker).
   let width: number = item.facing;
   if (m.since !== undefined && p.flipTicks > 0) {
-    const t = (now - m.since) / p.flipTicks;
+    const t = (now - m.since + MID_TICK) / p.flipTicks;
     if (t >= 0 && t < 1) width = item.facing * (2 * t - 1);
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
@@ -182,20 +190,24 @@ export function riderPainter(frames: FrameBook): WorldPainter {
       one(`${part}/${key}`, at, rot);
       if (edged) one(`${part}/edge-${key}`, at, rot);
     };
-    const collar = [join.seat[0]! + RIG.collar[0]!, join.seat[1]! + RIG.collar[1]!];
+    // the knight rides the stride: lifted out of the saddle by the key's `rise`, leaning by its `lean` about
+    // his seat; the cape hangs from his collar, which leans with him
+    const seat = [join.seat[0]!, join.seat[1]! - join.rise];
+    const cos = Math.cos(join.lean), sin = Math.sin(join.lean);
+    const collar = [seat[0]! + RIG.collar[0]! * cos - RIG.collar[1]! * sin, seat[1]! + RIG.collar[0]! * sin + RIG.collar[1]! * cos];
     const here = [0, 0];
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
     layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
     // the cape casts no outline (game-plan/BALANCE-feel.md l.212)
     layer(KNIGHT, pose.cape, collar, pose.capeRot, false);
-    layer(KNIGHT, 'knight', join.seat, 0, true);
+    layer(KNIGHT, 'knight', seat, join.lean, true);
     if (flash) {
       one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
       one(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
       one(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
       one(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-      one(`${KNIGHT}/flash-knight`, join.seat, 0);
+      one(`${KNIGHT}/flash-knight`, seat, join.lean);
     }
   };
 }

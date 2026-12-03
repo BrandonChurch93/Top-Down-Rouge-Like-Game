@@ -8,7 +8,7 @@ Reads   assets-src/rider/rig-marks.json (the painter's marks, in pixels of each 
         assets-src/mount-destrier/original/*.png, assets-src/rider/original/*.png (never written)
         src/world/bodies/plan-lines.json (the outline pair's widths and colours, read from game-plan/)
 Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys), mane (3), tail (3)
-        assets-src/rider/keys/           knight with lance (1), cape (3)
+        assets-src/rider/keys/           knight with lance (1), cape streaming (3), cape hanging (3)
         <part>/edge/<key>.png            the dark edge and the ivory companion of a layer (LR323); no cape
                                          (game-plan/BALANCE-feel.md l.212: no outline from the cape)
         <part>/flash/<key>.png           the key's own shape in white, for the hit
@@ -101,6 +101,9 @@ def scaled(im, factor):
     return out
 
 
+GAPS = {}   # by the edge's file: how many pixels of narrow gap were left open
+
+
 def band(s, lo, hi):
     return np.clip(s - lo + 0.5, 0, 1) * np.clip(hi - s + 0.5, 0, 1)
 
@@ -127,7 +130,18 @@ def edge_of(im, px_per_l, hide=None):
     fine = np.clip(ndimage.uniform_filter(fine, size=wide) * 2 - 0.5, 0, 1)   # one soft change along the edge, no speckle
     cd = cd * (1 - fine) + band(s, 0, inside) * fine
     ci = ci * (1 - fine) + band(s, -outside, 0) * fine
+    # a narrow gap stays open (game-plan/BALANCE-feel.md l.214: background bracketed by foreground within two
+    # pixels of clearance at the reference scale is not filled). Two pixels there are the dark edge's own nominal
+    # width by the same line, so the clearance is read from edge_dark_L and no number is typed. Bracketed = what
+    # a disc of that clearance cannot enter from outside (a closing): there the edge lays nothing outside the paint.
+    clear = value('edge_dark_L') * px_per_l
+    grown = ndimage.distance_transform_edt(~m) <= clear / 2
+    gap = (ndimage.distance_transform_edt(grown) > clear / 2) & ~m
+    cd, ci = np.where(gap, 0, cd), np.where(gap, 0, ci)
+    edge_of.gap = int(gap.sum())
     total = np.clip(cd + ci, 0, 1)
+    if (total[gap] > 0).any():
+        raise SystemExit('the edge fills a narrow gap')
     if hide is not None:
         total = total * (1 - np.clip(hide, 0, 1))
     out = np.zeros_like(im)
@@ -192,13 +206,13 @@ def main():
         ys, xs = np.nonzero(own & red)
         cloth = np.array([xs.mean(), ys.mean()])             # the saddle cloth's middle: the body's fixed point
         my, mx = np.nonzero(own)
-        top = my.min()
-        ear = np.array([mx[my == top].mean(), top])
-        info[name] = dict(i=i, box=box, cloth=cloth, ear=ear, own=own, w=box[1].stop - box[1].start, drop=my.max() - cloth[1])
+        info[name] = dict(i=i, box=box, cloth=cloth, own=own, w=box[1].stop - box[1].start, drop=my.max() - cloth[1])
     mk = info[hm['markKey']]
     horse_px = mk['w']                                       # the standing horse, rump to muzzle: 1 L
+    # the poll (the crest behind the ears) is marked on every key: with the neck stretched low at a gallop no
+    # rule of the shape finds the ears
+    polls = {k: np.array(v, float) for k, v in hm['polls'].items()}
     off = {k: np.array(hm[k], float) - mk['cloth'] for k in ('pivot', 'seat', 'withers')}
-    poll_from_ear = np.array(hm['poll'], float) - mk['ear']
     # the dock: the rump's hindmost point above the cloth's middle, as far inward as the mark stands on the mark key
     def rump(inf):
         my, mx = np.nonzero(inf['own'])
@@ -209,6 +223,8 @@ def main():
     dock_from_rump = np.array(hm['dock'], float) - rump(mk)
 
     gallop = [k for k in hm['keys'] if k.startswith('gallop')]
+    touch = set(hm.get('touch', {}).get('keys', []))
+    ride = MARKS['knight'].get('ride', {})
     reach_down = max(info[k]['drop'] for k in gallop)
     pad_h = math.ceil(value('edge_dark_outside_max_L') * horse_px) + 4
     mount_frames, mount_index, rig_states = [], {}, {}
@@ -217,9 +233,12 @@ def main():
         inf = info[name]
         im, (x0, y0) = cut(him, lab, (inf['i'], inf['box']), pad_h)
         pivot = inf['cloth'] + off['pivot']
-        if name in gallop:
-            # at a gallop the body rides lower than it stands: the hoof that reaches furthest down in the six
-            # keys touches the ground where the standing horse's lowest hoof does
+        if name in touch or name not in gallop:
+            # a key that stands on a hoof: its own lowest hoof touches the ground where the standing horse's
+            # does, so the body sinks on the stride's low keys and the horse never stands above its shadow
+            pivot = pivot + (0, inf['drop'] - mk['drop'])
+        elif name in gallop:
+            # a key in the air: the body rides where it does on the key that reaches furthest down of the six
             pivot = pivot + (0, reach_down - mk['drop'])
         loc = lambda p: [round(float(p[0] - x0), 2), round(float(p[1] - y0), 2)]
         save(im, MOUNT, 'keys', f'horse-{name}.png')
@@ -227,8 +246,13 @@ def main():
         mount_frames.append((f'horse-{name}', loc(pivot), hm['sheet']))
         mount_index[f'horse-{name}'] = dict(sheet=hm['sheet'], box=[int(inf['box'][1].start), int(inf['box'][0].start), int(inf['box'][1].stop), int(inf['box'][0].stop)], scale=1)
         L = lambda p: [round(float(v), 4) for v in (np.array(p, float) - pivot) / horse_px]
-        withers, poll, dock = inf['cloth'] + off['withers'], inf['ear'] + poll_from_ear, rump(inf) + dock_from_rump
-        rig_states[name] = dict(seat=L(inf['cloth'] + off['seat']), withers=L(withers), poll=L(poll), dock=L(dock))
+        withers, poll, dock = inf['cloth'] + off['withers'], polls[name], rump(inf) + dock_from_rump
+        rise, lean = ride.get('keys', {}).get(name, [0, 0])
+        rig_states[name] = dict(seat=L(inf['cloth'] + off['seat']), withers=L(withers), poll=L(poll), dock=L(dock),
+                                rise=rise, lean=round(lean + (ride.get('lean', 0) if name in gallop else 0), 4),
+                                # how far below the rider's place the key's lowest hoof stands (above it: less)
+                                hoof=round(float(inf['cloth'][1] + inf['drop'] - pivot[1]) / horse_px, 4),
+                                touch=name in touch or name not in gallop)
         docks[name] = dock - (x0, y0)
         horse_alpha[name] = (im[..., 3].astype(float) / 255, np.array(loc(pivot)))
 
@@ -238,7 +262,7 @@ def main():
     mlab, mfound = pieces(mim)
     if len(mfound) != len(mm['keys']):
         raise SystemExit(f"{mm['sheet']}: {len(mfound)} shapes, {len(mm['keys'])} keys named")
-    crest = np.array(hm['poll'], float) - np.array(hm['withers'], float)
+    crest = polls[hm['markKey']] - np.array(hm['withers'], float)
     crest_px = float(np.hypot(*crest))
     first, _ = cut(mim, mlab, mfound[0], 4)
     lo, hi, thick, d, n = axis_of(first)
@@ -264,7 +288,7 @@ def main():
         hy = hp[1] + st['poll'][1] * horse_px + s * px + c * py
         hide = sample(ha, hx, hy)
         save(im, MOUNT, 'keys', f'{name}.png')
-        save(edge_of(im, horse_px, hide), MOUNT, 'edge', f'{name}.png')
+        save(edge_of(im, horse_px, hide), MOUNT, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
         save(flash_of(im), MOUNT, 'flash', f'{name}.png')
         mount_frames.append((name, [round(float(anchor[0]), 2), round(float(anchor[1]), 2)], mm['sheet']))
         b = piece[1]
@@ -290,7 +314,7 @@ def main():
         stub = xs > right - tm['rootInset'] * (right - xs.min())
         anchor = [float(right - tm['rootInset'] * (right - xs.min()) / 2), float(ys[stub].mean())]
         save(im, MOUNT, 'keys', f'{name}.png')
-        save(edge_of(im, horse_px), MOUNT, 'edge', f'{name}.png')
+        save(edge_of(im, horse_px), MOUNT, 'edge', f'{name}.png'); GAPS[f'{name}.png'] = edge_of.gap
         save(flash_of(im), MOUNT, 'flash', f'{name}.png')
         roots.append(float(np.ptp(ys[stub])))
         mount_frames.append((name, [round(anchor[0], 2), round(anchor[1], 2)], tm['sheet']))
@@ -303,7 +327,7 @@ def main():
         im, _, _ = horse_cut[name]
         yy, xx = np.mgrid[0:im.shape[0], 0:im.shape[1]].astype(float)
         far = np.hypot(xx - docks[name][0], yy - docks[name][1])
-        save(edge_of(im, horse_px, np.clip(reach - far + 0.5, 0, 1)), MOUNT, 'edge', f'horse-{name}.png')
+        save(edge_of(im, horse_px, np.clip(reach - far + 0.5, 0, 1)), MOUNT, 'edge', f'horse-{name}.png'); GAPS[f'horse-{name}.png'] = edge_of.gap
         save(flash_of(im), MOUNT, 'flash', f'horse-{name}.png')
 
     # ---- the knight with his lance: the tool's own pixels
@@ -326,7 +350,7 @@ def main():
         got = sample(ha, hx, hy)
         under = got if under is None else np.minimum(under, got)
     save(kimg, RIDER, 'keys', 'knight.png')
-    save(edge_of(kimg, knight_px, under), RIDER, 'edge', 'knight.png')
+    save(edge_of(kimg, knight_px, under), RIDER, 'edge', 'knight.png'); GAPS['knight.png'] = edge_of.gap
     save(flash_of(kimg), RIDER, 'flash', 'knight.png')
     rider_frames = [('knight', [round(float(seat[0]), 2), round(float(seat[1]), 2)], km['sheet'])]
     b = knight[1]
@@ -356,6 +380,31 @@ def main():
         b = piece[1]
         rider_index[name] = dict(sheet=cm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(cape_factor, 5))
 
+    # ---- the cape at a halt: painted hanging, scaled so that it is as long from its clasp as the level cape
+    gm = MARKS['capeHang']
+    gim = sheet(gm['sheet'])
+    glab, gfound = pieces(gim)
+    if len(gfound) != len(gm['keys']):
+        raise SystemExit(f"{gm['sheet']}: {len(gfound)} capes, {len(gm['keys'])} keys named")
+    def clasp(im):
+        ys, xs = np.nonzero(im[..., 3] > SOLID)
+        at = np.argmax(xs - ys)                                # the shape's upper right end
+        reach = np.hypot(xs - xs[at], ys - ys[at])
+        near = reach < gm['claspShare'] * reach.max()
+        return np.array([xs[near].mean(), ys[near].mean()]), reach.max()
+    first, _ = cut(gim, glab, gfound[gm['order'][0]], 4)
+    hang_factor = cape_l * knight_px / clasp(first)[1]
+    for name, at in zip(gm['keys'], gm['order']):
+        piece = gfound[at]
+        raw, _ = cut(gim, glab, piece, 4)
+        im = np.pad(scaled(raw, hang_factor), ((4, 4), (4, 4), (0, 0)))
+        anchor, _ = clasp(im)
+        save(im, RIDER, 'keys', f'{name}.png')
+        save(flash_of(im), RIDER, 'flash', f'{name}.png')
+        rider_frames.append((name, [round(float(anchor[0]), 2), round(float(anchor[1]), 2)], gm['sheet']))
+        b = piece[1]
+        rider_index[name] = dict(sheet=gm['sheet'], box=[int(b[1].start), int(b[0].start), int(b[1].stop), int(b[0].stop)], scale=round(hang_factor, 5))
+
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
     write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames],
@@ -365,8 +414,8 @@ def main():
     rig = dict(
         note='MADE BY assets-src/rider/build-rig.py from the pictures and rig-marks.json. Never edit by hand. Places in L from the rider\'s place on the ground, x toward the muzzle, y down the screen; turns in radians, clockwise on the screen.',
         gallop=[k for k in hm['keys'] if k.startswith('gallop')], halt=[k for k in hm['keys'] if k.startswith('halt')],
-        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], collar=collar_l,
-        haltTurn=dict(tail=MARKS['halt']['tailTurn'], cape=MARKS['halt']['capeTurn'], swing=MARKS['halt']['swing']),
+        states=rig_states, mane=mm['keys'], tail=tm['keys'], cape=cm['keys'], capeHang=gm['keys'], collar=collar_l,
+        haltTurn=dict(tail=MARKS['halt']['tailTurn'], swing=MARKS['halt']['swing']),
     )
     with open(os.path.join(ROOT, 'src/world/rider/rig.json'), 'w') as f:
         json.dump(rig, f, indent=1)
@@ -382,6 +431,8 @@ def write_part(folder, part, px, frames, index, with_edge, pick):
         src = os.path.relpath(os.path.join(ROOT, sheet_rel), folder).replace(os.sep, '/')
         digest = sha(os.path.join(ROOT, sheet_rel))
         index[name]['sheetSha256'] = digest
+        if name in with_edge:
+            index[name]['openGapPx'] = GAPS[f'{name}.png']
         for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
             if sub == 'edge' and name not in with_edge:
                 continue

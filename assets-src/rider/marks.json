@@ -36,6 +36,30 @@
   "assets-src/rider/flash/cape-3.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+  },
+  "assets-src/rider/keys/cape-hang-1.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/flash/cape-hang-1.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/keys/cape-hang-2.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/flash/cape-hang-2.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/keys/cape-hang-3.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/flash/cape-hang-3.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
   }
  }
 }

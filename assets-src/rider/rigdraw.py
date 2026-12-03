@@ -47,7 +47,7 @@ def layer(canvas, origin, px_per_l, name, at, rot=0.0):
     canvas.paste(Image.fromarray(np.clip(res, 0, 255).astype(np.uint8), 'RGBA'))
 
 
-def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, cape_rot=0.0, edge=True, knight_at=(0, 0)):
+def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, cape_rot=0.0, edge=True, hang=False):
     st = RIG['states'][state]
     def both(name, at, rot=0.0, with_edge=True):
         part, key = name.split('/')
@@ -57,6 +57,10 @@ def rig(canvas, origin, px_per_l, state, mane=0, tail=0, cape=0, tail_rot=0.0, c
     both(f'mount-destrier/{RIG["tail"][tail]}', st['dock'], tail_rot)
     both(f'mount-destrier/horse-{state}', (0, 0))
     both(f'mount-destrier/{RIG["mane"][mane]}', st['poll'], st['maneRot'])
-    seat = (st['seat'][0] + knight_at[0], st['seat'][1] + knight_at[1])
-    both(f'rider/{RIG["cape"][cape]}', (seat[0] + RIG['collar'][0], seat[1] + RIG['collar'][1]), cape_rot, with_edge=False)
-    both('rider/knight', seat)
+    # the knight rides the stride: lifted out of the saddle by `rise`, leaning by `lean` about his seat
+    seat = (st['seat'][0], st['seat'][1] - st['rise'])
+    c, s = math.cos(st['lean']), math.sin(st['lean'])
+    cx, cy = RIG['collar']
+    collar = (seat[0] + cx * c - cy * s, seat[1] + cx * s + cy * c)
+    both(f'rider/{RIG["capeHang" if hang else "cape"][cape]}', collar, cape_rot, with_edge=False)
+    both('rider/knight', seat, st['lean'])

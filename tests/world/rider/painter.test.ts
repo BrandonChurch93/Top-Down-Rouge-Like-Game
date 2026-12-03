@@ -75,7 +75,9 @@ describe('the painter of the knight on the Destrier', () => {
       const p = poseAt(item({ speed: 0 }), now);
       expect(rig.halt).toContain(p.state);
       expect(p.tailRot).not.toBe(0);
-      expect(p.capeRot).not.toBe(0);
+      // the cape is the painted hanging one, never the streaming one turned down
+      expect(rig.capeHang).toContain(p.cape);
+      expect(Math.abs(p.capeRot)).toBeLessThanOrEqual(rig.haltTurn.swing);
       expect(paint({ speed: 0 }, now + still)).not.toEqual(paint({ speed: 0 }, now));
     }
   });
@@ -98,16 +100,66 @@ describe('the painter of the knight on the Destrier', () => {
     });
   });
 
-  it('turns by a squash flip over facing_flip_s: the width runs from the old facing through nothing to the new', () => {
+  it('turns by a squash flip over facing_flip_s: the width runs from the old facing through nothing to the new, and no tick lays a rider of no width', () => {
     const ticks = settingNumber('facing_flip_s') * hz;
-    const at = (t: number) => poseAt(item({ facing: -1, since: 200 }), 200 + t * ticks).width;
-    expect(at(0)).toBeCloseTo(1, 9);
-    expect(at(0.5)).toBeCloseTo(0, 9);
-    expect(at(0.75)).toBeCloseTo(-0.5, 9);
-    expect(at(1)).toBe(-1);
-    expect(at(5)).toBe(-1);
-    // the horse's width follows
-    expect(paint({ facing: -1, since: 200 }, 200 + 0.75 * ticks)[3]!.sx).toBeCloseTo(-0.5, 9);
+    const at = (tick: number) => poseAt(item({ facing: -1, since: 200 }), 200 + tick).width;
+    const widths = Array.from({ length: ticks }, (_, i) => at(i));
+    // read at the middle of each tick: the steps are even, and stand evenly either side of nothing
+    widths.forEach((w, i) => expect(w).toBeCloseTo(1 - (2 * i + 1) / ticks, 9));
+    expect(widths[0]!).toBeGreaterThan(0);
+    expect(widths[ticks - 1]!).toBeLessThan(0);
+    for (const w of widths) expect(Math.abs(w)).toBeGreaterThan(0);
+    const steps = [1, ...widths, -1].slice(1).map((w, i) => [1, ...widths, -1][i]! - w);
+    // no step of the turn is larger than another, but the half steps at its two ends
+    expect(Math.max(...steps)).toBeCloseTo(2 / ticks, 9);
+    expect(at(-1)).toBe(-1);
+    expect(at(ticks)).toBe(-1);
+    expect(at(5 * ticks)).toBe(-1);
+    // the horse's width follows, and every layer is laid at every tick of the turn
+    for (let i = 0; i < ticks; i += 1) {
+      const laid = paint({ facing: -1, since: 200 }, 200 + i);
+      expect(laid.length).toBe(paint({ facing: -1 }, 200 + i).length);
+      expect(laid[3]!.sx).toBeCloseTo(widths[i]!, 9);
+    }
+  });
+
+  it('flips at once where the scene gives no tick of the turn (Reduce motion, R18): the full width of the new facing on the first tick, the same layers, no squash', () => {
+    const ticks = settingNumber('facing_flip_s') * hz;
+    for (let i = 0; i <= ticks; i += 1) {
+      expect(poseAt(item({ facing: -1 }), 200 + i).width).toBe(-1);
+      expect(poseAt(item({ facing: 1 }), 200 + i).width).toBe(1);
+      const turned = paint({ facing: -1 }, 200 + i);
+      const same = paint({ facing: 1 }, 200 + i);
+      expect(turned.map((l) => l.frame)).toEqual(same.map((l) => l.frame));
+      turned.forEach((l, k) => {
+        if (l.frame !== SHADOW_FRAME) expect(l.sx).toBeCloseTo(-same[k]!.sx, 9);
+      });
+    }
+  });
+
+  it('lifts and leans the knight with the stride: he does not sit the same on every key of the gallop, and the cape hangs from his collar', () => {
+    const states = rig.states as Record<string, { seat: number[]; rise: number; lean: number }>;
+    const seats = new Set<string>(), leans = new Set<number>();
+    for (let now = 0; now < hz * 2; now += 1) {
+      const pose = poseAt(item({}), now);
+      const join = states[pose.state]!;
+      const laid = paint({}, now);
+      const knight = laid.find((l) => l.frame === `${KNIGHT}/knight`)!;
+      expect(knight.x).toBeCloseTo(3 + join.seat[0]!, 9);
+      expect(knight.y).toBeCloseTo(4 + join.seat[1]! - join.rise, 9);
+      expect(knight.rot).toBeCloseTo(join.lean, 9);
+      expect(laid.find((l) => l.frame === `${KNIGHT}/edge-knight`)!.rot).toBeCloseTo(join.lean, 9);
+      const cape = laid.find((l) => l.frame === `${KNIGHT}/${pose.cape}`)!;
+      const far = Math.hypot(rig.collar[0]!, rig.collar[1]!);
+      expect(Math.hypot(cape.x - knight.x, cape.y - knight.y)).toBeCloseTo(far, 9);
+      seats.add((knight.y - 4).toFixed(4));
+      leans.add(knight.rot);
+    }
+    // at least the two keys a stride asks: a high seat and a low one, a lean forward and a lean back from it
+    expect(seats.size).toBeGreaterThanOrEqual(2);
+    expect(leans.size).toBeGreaterThanOrEqual(2);
+    // at a halt he sits upright and still in the saddle
+    for (const k of rig.halt) expect([states[k]!.rise, states[k]!.lean]).toEqual([0, 0]);
   });
 
   it('is thrown rider_hit_recoil_L away from the hit and is back after rider_hit_recoil_s; the shadow stays', () => {

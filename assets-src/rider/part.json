@@ -87,6 +87,60 @@
         53.12
       ],
       "from": "original/t1_rider.png"
+    },
+    {
+      "name": "cape-hang-1",
+      "file": "keys/cape-hang-1.png",
+      "anchor": [
+        541.43,
+        34.61
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "flash-cape-hang-1",
+      "file": "flash/cape-hang-1.png",
+      "anchor": [
+        541.43,
+        34.61
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "cape-hang-2",
+      "file": "keys/cape-hang-2.png",
+      "anchor": [
+        530.82,
+        34.16
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "flash-cape-hang-2",
+      "file": "flash/cape-hang-2.png",
+      "anchor": [
+        530.82,
+        34.16
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "cape-hang-3",
+      "file": "keys/cape-hang-3.png",
+      "anchor": [
+        383.16,
+        32.22
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "flash-cape-hang-3",
+      "file": "flash/cape-hang-3.png",
+      "anchor": [
+        383.16,
+        32.22
+      ],
+      "from": "original/t3_cape.png"
     }
   ]
 }
