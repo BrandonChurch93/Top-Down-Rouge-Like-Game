@@ -3,6 +3,142 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 19: a regular's and an elite's wind-up by code (BUILD-24 point 1); the solid class `pillar` (written Dec 3, 5:37 AM MT)
+
+Branch `agent/scene-19`, made from SCENE 18 15d20b30 (main 4d7e88cd under it). Three commits: 55117cd4,
+245772cc, 26365063, and this report's own after them. Outside my folders: nothing (`src/contracts/world.ts`
+not touched in this rev). `src/data/MANIFEST.json` not moved. Nothing of `src/world/`, `src/sim/`,
+`src/scenes/test/`, `tools/`, `pipeline/`, `work/PICKS.md`.
+
+### Which cure
+
+The state on the scene's item, with a wind-up by code on the stand-in. The scene reads `Enemy.act` (state,
+since, until, dir) of a living regular, elite or named elite and draws the stand-in wound up through the
+tell and let go at the strike. The rules' side is D's ENEMIES ACT (origin/agent/enemies 7adb2899, which
+holds 300ef162 "Enemy.act for every attack card of a regular's body").
+
+- MEASURED: on this branch alone (main 4d7e88cd's rules) no regular's `act` is written, so a run of it shows
+  no wind-up. With D's rev merged over this branch in a scratch tree (never pushed, deleted), a run shows it:
+  the stills below say "acts by rules".
+- STATED: a run of main shows the wind-up once SCENE 19 and D's ENEMIES ACT are both on main. NOT MEASURED on
+  any main.
+
+### What it holds
+
+- (a) The wind-up (kinds.ts `windShare`, `WIND_UP_FORMS`; model.ts; table.ts `enemy`; standin-style.ts
+  `RATIO.wind*`). Through a tell: the body is drawn back along the locked aim by 0.7 of its radius and
+  swells by 0.3, reached at 0.8 of the tell and held to its end; its shadow, its form's mark and its slow
+  ring keep the place the rules hold. A striking part, a point in the body's accent colour on a dark rim,
+  grows ahead of the body along the aim. At the strike's first tick the body is let go, 0.6 of its radius
+  ahead of its place, and comes back to it by the strike's end. Recovery and walking lay the same parts as
+  before. Between two ticks the wind-up moves with the picture's own share. A giant and a boss lay none; a
+  painted body lays none over itself (the painter's keys answer there).
+- A body that winds up or strikes is laid after every body that does not (one sort key), so the pack in
+  front of it does not hide it.
+- (b) `tests/scenes/level/wind-up.test.ts`, 4 tests: `windShare`; an item at `tell` lays other parts than
+  the same item at `move`, for a regular and an elite, drawn back for exactly
+  `ticksOf(enemyAttackNumber('Hook, Swarmer', 'tell_s'))` ticks (42 at 60 Hz, read, not typed), the shadow
+  where the rules hold it, let go at the strike, recovery equal to walking; the order; none on a giant or a
+  boss nor over a painted body.
+- (c) The stills, below.
+- (d) Nothing changes in when a mark is laid: the warning, hazard and ring rows and the model's passes over
+  them are not touched by this rev (STATED from the diff: `git diff 15d20b30..26365063 --stat` names
+  kinds.ts, model.ts, table.ts, standin-style.ts, standins.ts, STAND-INS.md, dev/, and two test files;
+  MEASURED: the 158 tests of SCENE 18 pass beside the 4 new and one more of the solids; no other test file moved).
+- `pillar`: `SOLID_CLASSES` and `SOLID_ROW` take the contract's class `pillar`, drawn as `small` (the same
+  parts, the same stand-in id). tests/scenes/level/solids.test.ts holds it. The demo scene's solid 4 is a pillar.
+- Dev only (src/scenes/level/dev/): `rideTo('windUp', seconds)`, `sceneDev.windUpOf(body)`, a stand-in of
+  `Enemy.act` written from the rules' own bag only where the rules write none (the dev page alone; the
+  scene never reads the bag), and `dev/wind-still.mjs`.
+
+### MEASURED
+
+- `npx vitest run tests/scenes/level tests/no-clock.test.ts` on 26365063: 24 files passed, 0 failed; 163
+  tests passed, 0 failed, 0 skipped (SCENE 18: 23 files, 158).
+- `npx tsc --noEmit`: no line.
+- No whole `npm test` and no `npm run build` on this rev, as the order says: NOT RUN.
+- `node pipeline/parts.mjs --check`: PASS (run at 245772cc; no stand-in id moved since; `level.enemy` gained words).
+- The same tests on the scratch tree (this branch + origin/agent/enemies 7adb2899): 24 files, 163 passed;
+  tsc no line.
+- Controls, each one line broken, red by the named test, the file restored (`cmp`): 9. No wind on the item
+  (2 red); the wind not between two ticks; a giant winds too; no hold after 0.8 (2 red); not let go at the
+  strike (2 red); the order without the wind key; `pillar` not as small; the item's place not given back
+  after the draw; no shadow (1 red).
+
+### The stills (out/work/scene/wind/, not in the repo; FACTS.json beside them holds every sha256)
+
+Made by `node src/scenes/level/dev/wind-still.mjs --windows wide,ipad,phoneUpright,phoneSideways` on the
+scratch tree, the real level, acts by the rules. In each: a Boar Raider (regular), 34 of 42 ticks into its
+Hook's tell, hazards of that body 0, and one Boar Raider walking. Console errors 0, outside addresses 0.
+Whole window at 100 percent and a cut-out at 400.
+
+| window | px a L, radius | sha256 100 (first 16) | sha256 400 (first 16) |
+|---|---|---|---|
+| wide 1920x1080 | 80.0, 16.0 px | 2b6836c72d569a5b | a8455053f0023fe2 |
+| ipad 2048x1536 | 98.5, 19.7 px | c757670989b46099 | 35a8bf5a1f165674 |
+| phoneUpright 1179x2556 | 96.4, 19.3 px | d10edf7956266890 | 173e4c7ce9bb237d |
+| phoneSideways 2556x1179 | 96.4, 19.3 px | af54efadbe28bc51 | 076afa9738634f69 |
+
+The same eight stills made on this branch alone, with the dev page's stand-in acts (out/work/scene/wind-dev/,
+"acts by dev"), are byte for byte the same files (MEASURED: `cmp`, 8 of 8): D's acts and the dev stand-in
+give this Raider the same tell.
+
+What I see, faults included:
+
+- wide: the winding Raider stands at the pack's edge, left of the knight, plainly larger than the two
+  walking Raiders in the pack. FAULT: its striking part cannot be told apart: the knight's weapon ring, a
+  pale streak and a white X lie over it. A Gargoyle Hound just above it winds up too, and its pale point on
+  a dark rim, aimed down at the knight, is plain at 400 and readable at 100.
+- ipad: the winding Raider stands behind the knight, larger than the walking one below it. FAULT: its
+  striking part, aimed at the knight, lies under the knight and his mount; only a pale sliver shows at the
+  mount's shoulder. At 100 percent nothing but a red body behind the knight is seen.
+- phoneUpright: the cream point on its dark rim is plain on the Raider's front at 400 and readable at 100
+  as a small pale wedge; a weapon X crosses the body, not the point.
+- phoneSideways: the point is plain, laid over the hound in front of it (the order key's work; before it the
+  hound hid half of it); readable at 100.
+- In every still the draw-back shows only as a larger body standing off its shadow: a still cannot show
+  the travel. NOT MEASURED: how it reads in motion.
+- So the order's "(a) reads in all four windows": in these four moments the striking part reads in two
+  (the phones) and is covered in two (wide by the knight's weapon effects, ipad by the knight himself). The
+  swollen body is seen in all four, but only against a walking one beside it.
+
+### PICKS (54 rows of work/PICKS.md name my folders; SCENE 18: 50)
+
+New in this rev, each a comment with the plan's file and line:
+
+1. `WIND_REACHED_SHARE = 0.8` (kinds.ts; ENEMIES-animation.md l.47): the plan settles the number, the data
+   does not hold it on this main. A constant until the data's view carries it.
+2. The travel into the wound-up pose: plain ease-out 1 - (1 - u)^2 (kinds.ts; ENEMIES-animation.md l.49
+   names a cubic, DV17 names `tell_last_key_curve_*`, not on this main).
+3. The look: drawn back, swollen, a striking part of the accent colour (table.ts; ENEMIES-animation.md l.29,
+   l.50; the lead's pick of 5:17). The plan's squash of 8% and tilt of 8 degrees are not drawn on a stand-in.
+4. A winding or striking body laid over the bodies that do neither (model.ts; ENEMIES-behaviours.md l.81).
+5. The forms that wind up by code: regular, elite, namedElite (kinds.ts; the lead's order).
+   `pillar` as small is the lead's own ruling (BALANCE-feel.md l.305), no pick of mine.
+
+### Faults and needs
+
+- The striking part can lie under the knight and under his weapons' effects (above). See the question.
+- Through a tell the stand-in is drawn up to 0.7 of its radius off the place where it is hurt; the shadow
+  keeps that place.
+- `act.dir` is not on the WorldItem, so a painter of src/world/ cannot aim a painted wind-up by it: a need,
+  if a painter asks.
+- Data: the 0.8 share and the tell's curve, from DV17, for picks 1 and 2.
+- The rules: D's ENEMIES ACT on main; without it this rev draws nothing new in a run.
+
+### NOT DONE
+
+- No whole `npm test`, no build, no ride (the order).
+- R28's wash cap and the sink word `wash`; `mark_draw_order` and `mark_overlap_paint` read from the data
+  (DV18 c56a8316 is not on main); R36's look `going` on kind `ring`; `veteran` without `?` (WORLD 4);
+  Enemy.facing (O59, after D's fill); `propsInView` (WORLD 3); the picture of the faint ring near a prop.
+
+### QUESTION, with my pick
+
+The striking part hidden by the knight: lay it as an item of its own after the rider and under the shots and
+the knight's weapons' shapes (R24 keeps those on top), for a regular and an elite. My pick: yes, as SCENE 20,
+about 25 minutes; the weapon effects that cross it last a few ticks, the knight's cover lasts the whole tell.
+
 ## SCENE 18: the ring at the shown spot; R24, R38, R39, R29, R27, R28 (order), R30, R22, R46, R47, R7/R19; the ground's lord ring; CONTRACT 3's lines (written Dec 3, 5:10 AM MT)
 
 Branch `agent/scene-18` (`agent/scene` and `agent/seam-pictures` stay at SCENE 17 5a7c428f, which trial t27
