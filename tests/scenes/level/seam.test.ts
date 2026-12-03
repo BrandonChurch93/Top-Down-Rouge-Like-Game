@@ -5,6 +5,7 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container, Texture } from 'pixi.js';
 import type { WorldPainter } from '../../../src/contracts/world';
+import { settingNumber } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { ENEMY_FORMS, FLAG, ITEM_KINDS, PICKUP_LOOKS, blankItem, bodyIds } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
@@ -251,6 +252,44 @@ describe('the picture seam of a level\'s scene', () => {
     expect(again.map((c) => ({ x: c.position.x, y: c.position.y, sx: c.scale.x, sy: c.scale.y, rot: c.rotation, tint: c.tint, alpha: c.alpha }))).toEqual(plain);
     expect(scene.counts().pictures).toBe(0);
     scene.destroy();
+  });
+
+  it('hands a painter a device pixel in L (R11) and the player\'s blood and brightness (R14), each as the contract words it', () => {
+    for (const name of PHASE_1_WINDOWS) {
+      const px = windowPx(name);
+      const dev = demoScene(aspectOf(name));
+      const got: { pixelL: number | undefined; pointL: number | undefined; blood: boolean | undefined; brightnessPct: number | undefined }[] = [];
+      paint('rider', ANY, ANY, (_it, s) => { got.push({ pixelL: s.pixelL, pointL: s.pointL, blood: s.blood, brightnessPct: s.brightnessPct }); });
+      const scene = new viewModule.LevelView();
+      // Before a picture there is no pixel.
+      expect(scene.pixelL()).toBe(0);
+      const points = settingNumber('danger_border_min_pt') + 1;
+      scene.resize(px.width, px.height, points);
+      scene.tick(dev.state, dev.events);
+      scene.draw(dev.state, 1);
+      const full = settingNumber('vfx_brightness_pct');
+      scene.setBlood(false);
+      scene.setBrightness(full / points);
+      scene.draw(dev.state, 1);
+      scene.setBlood(true);
+      scene.setBrightness(0);
+      scene.draw(dev.state, 1);
+      scene.setBlood(null);
+      scene.setBrightness(null);
+      scene.draw(dev.state, 1);
+      const k = Math.max(px.width / dev.state.view.w, px.height / dev.state.view.h);
+      expect(got.map((g) => [g.blood, g.brightnessPct])).toEqual([[undefined, undefined], [false, full / points], [true, 0], [undefined, undefined]]);
+      for (const g of got) {
+        // The canvas's own pixel over the view; a point is so many of them, so a line of a whole number of
+        // device pixels can be laid at any pixels of a point.
+        expect(g.pixelL).toBeCloseTo(1 / k, 12);
+        expect(g.pointL! / g.pixelL!).toBeCloseTo(points, 9);
+      }
+      expect(scene.pixelL()).toBe(got[3]!.pixelL);
+      // A brightness under nothing is refused by name.
+      expect(() => scene.setBrightness(-full)).toThrow(/brightness/);
+      scene.destroy();
+    }
   });
 
   it('lays a picture added, mirrored both ways, by the texture\'s own anchor where none is given, and hands the quality word', () => {
