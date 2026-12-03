@@ -1,7 +1,109 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes).
+
+## MARKS 14 (Dec 3, 2026, 11:34 AM to 12:12 PM MT): the tan bracket that reads as a bracket; the look `neutral`; three faults of the cue `coming`
+
+The lead's order of 11:34 AM MT (and of 12:03 PM: the pair of the scene's rev 5); the scene's field list (mails of
+11:38 and 11:49 AM MT), agreed by my mail of 11:42 AM.
+Code sha a5b800cd; with main d6a3d888 merged (docs only) e8e84c73, which is what was measured. Takes: 0 made, 0 kept.
+
+WHAT IT HOLDS
+- The solid's bracket is TAN with the cue's graphite edge (numbers.ts, SOLID.tan; PICK 19): the lead's ruling
+  (1), the plan's word at game-plan/ENEMIES-behaviours.md l.562. The plan names no colour value and no table
+  of src/data carries a tan: the value is the fixture's (research/round6/tools/mark_paint.py l.69, the
+  palette `neutral`).
+- The bracket's FORM on a box or lane (PICK 18): at each end of the ridge one square bracket, its whole back
+  across the end and an arm along each long side, the arm's length a share of the thickness (BRACKET.along);
+  the middle of both long sides stays bare, so the outline is never closed. MARKS 13's four corner pieces
+  (the fixture's, mark_paint.py l.519) read as dashes at 1.50 L by 0.45 L (the lead's ruling (2)); two
+  brackets, `[   ]`, are the form I offer. The dark is laid first for all pieces, then the tan, so no edge
+  of one piece cuts the tan of another. The line is never wider than the room: its dark is held to a share
+  of its width (CueLine, `dark`). Circle, ring and wedge keep MARKS 13's forms, in tan.
+- The look `neutral` of the row `warning` (paint.ts, NEUTRAL_LOOK; index.ts exports it): a hazard with an
+  effect that is not solid (the lead's ruling (3): no hazard with an effect is painted as a danger mark).
+  Fields as the scene builds them (its mail of 11:38 AM MT): `shape` = circle, capsule, sector, ring, the
+  geometry as a solid's, never a gap (a neutral ring is the whole ring whatever `arc` says). Painted with
+  nothing of the danger family: no crimson, no wash, no fill, no front, no pulse, steady with `t`. Its paint
+  is the cue's own two tones (graphite outer, off-white inner: GAME-PLAN-settings.md l.120), in separated
+  pieces: a circle or ring in arcs, a wedge in pieces that never meet, a lane as four dashes (one in the
+  middle of each half of each long side, the ends bare; no back, so it is not the solid's bracket).
+  One look for every such hazard: the item cannot say which neutral mark it is (R71, the contract's).
+- tests/world/marks/looks.test.ts: the marks may be ahead of the scene by `solid` and by `neutral` only where
+  the scene neither names the word (WARNING_SOLID, WARNING_NEUTRAL) nor lists the look; where it names it
+  the two lists are held equal. New RED CONTROL: a scene's list with `neutral` against marks without the
+  case throws. The broken-rim tests run for both looks (solid in tan, neutral in off-white); each asks that
+  no danger colour, no fill and no change with `t` is drawn, with its red control (a danger look fails the
+  same check), and that the guard caught nothing.
+
+MEASURED (each on the sha named)
+- e8e84c73, my machine, whole `nice -n 15 npm test`, 11:45 AM to 12:02 PM MT: plan-values --check passed; tsc
+  exit 0; vitest 596 files passed of 596, 0 failed; 9,203 tests passed, 0 failed, 46 skipped, 15 todo;
+  exit 0; 1,004 s.
+- e8e84c73: `npm run build` exit 0, dist/ 2,782 files, 73,304,305 bytes. `npm run mark-floor -- --check`
+  exit 0: LA1 3.84:1, 98.6%; LA2 3.39:1, 100.0%; LA8 6.27:1, 100.0% (10th percentile at least 3; pale edge
+  within 12 px at least 95%); 3 pairs, 3 passed, 0 faults. `npm run marks` (today the ledger of pictures)
+  exit 0: 229 pictures read, 229 named by a row, 58 files under public/assets/ traced, 0 faults.
+- Scratch merge 330387ca of e8e84c73 with agent/scene-29 42a1bf34 (rev 5: a261e413 and its report; local,
+  never pushed): tsc exit 0; `vitest run tests/world/marks tests/scenes tests/world tests/capture
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 84 files, 83 passed, 1 failed; 1,049 tests passed,
+  1 failed, 4 skipped, 1 todo. THE ONE RED, by name: tests/world/sheets/door.test.ts > the door of the
+  painted world > gives every flag a bit of its own, the veteran's with them (kit/REQUESTS.md R46): the
+  scene's FLAG has `reduceMotion`, main's door has not. Not my folder; STATED by the sheets' painter (his
+  mail of 11:57 AM MT): WORLD 8 bc9c8a4d holds it. The marks' own five files are green there, with the two
+  lists held equal (the scene names WARNING_NEUTRAL, so nothing is set aside).
+- The real level on that scratch merge: my ride of 11:29 AM MT replays with its checkpoints met; at step 5580
+  the Captain's Shield-Wall Rally (hazard 19, effect none, raw 0, circle) is four off-white arcs with the
+  graphite edge, no crimson, no fill. LOOKED AT by me at 100 and 300 percent.
+
+PROOF (assets-src/marks/proof/, each with its line in MADE.txt)
+- solid tan bracket ... on the land 8 floor at 100 percent - 1591x434.png, and on land 2
+- solid tan bracket ... level and askew on the land 8 floor at 400 percent - 920x1320.png, and on land 2
+- look neutral on every shape on the land 8 floor at 100 percent - 1591x434.png, and on land 2
+- LA1.1 own ride on e8e84c73 with scene 42a1bf34 step 5580 Shield-Wall Rally look neutral - 1920x1080.png,
+  and its cut at 300 percent - 1560x1380.png
+- six of the cue `coming` on the real level (own ride on 55e5a373 with scene f484d3a5): steps 5524, 5534,
+  11578, 21142 and three cuts at 300 percent
+
+WHAT A FRESH EYE WOULD FAULT (no number: the comparison sets do not exist; kinds of kit/FAULTS.md)
+- The bracket: level, the two pieces read as `[ ]`. ASKEW at 45 degrees each piece reads as a chevron, an
+  arrow head pointing outward, and the plan says "No arrows" (l.562): the worst of it. On land 8 the
+  graphite edge, as wide as the tan, dominates and the tan is a thin brown stripe; on land 2 the tan carries
+  and the graphite sinks into the dark floor. Heavy for its size (the line is over a quarter of the ridge's
+  thickness). Flat hard-edged code paint, no grain of the approved marks. Neither floor is land 4.
+- The look neutral: flat paint; the same arcs as the entry mark's, so the two can be mistaken; one look for
+  the Dead Fuse (plan: "neutral broken spark") and the Rally (plan: "Broken warm bone-gold circle ... notched
+  shield-rim ticks"): neither is its plan's own look. On the real level the Rally's arcs are 6 L across,
+  heavy lines over the field, laid over props and bodies' feet.
+- The cue `coming`: (a) through the top edge the heads lie under the app's top bar in the wide, iPad and
+  phone-sideways windows (phone-upright shows it); (b) the interface's elite edge marker stands at the same
+  place and lies over the gold cue at the bottom and side edges; (c) once he is in and coming upward the
+  heads lie over his health mark.
+
+PICKS: 19 in all; new: PICK 18 (numbers.ts, BRACKET: the whole back across each end, two brackets, not the
+fixture's four corner pieces of mark_paint.py l.519; the lead's ruling of 11:34 AM MT (2); ENEMIES-behaviours.md
+l.562, l.563); PICK 19 (numbers.ts, SOLID.tan: mark_paint.py l.69; ENEMIES-behaviours.md l.562 says tan and no
+value; no table of src/data has one).
+
+NOT DONE
+- The four looks of R71 (spark, aura, spot, bracket: the lead's mail of 12:03 PM MT): after the contract's
+  rev, one sheet at play size on the built page, before any goes in a pack. `neutral` is the stand-in until.
+- A still of the game with the solid's bracket: no maker of the rules writes the effect solid.
+- The whole proof on main after T31 (the round line, the Clamp box, the Fissure strip on real cards).
+- The three faults of `coming` are the scene's and the interface's to cure (QUESTIONS); (c) needs `size2`
+  on the item, which the scene agent carries in his next rev.
+
+QUESTIONS (each with my pick)
+1. The bracket askew reads as an arrow head. My pick: keep the two brackets, and shorten the arms to the
+   line's own width when the ridge is not level, so the piece is a bar with two stubs; or the R71 look
+   `bracket` settles it. I have not drawn it.
+2. `coming` through the top edge lies under the top bar. My pick: the scene holds y2 clear of the top
+   strip (the app tells the scene its height).
+3. The interface's elite marker lies over the gold cue. My pick: the interface hides its elite marker
+   while that elite's cue is listed.
+4. The heads over his health mark. My pick: `size2` on the coming item = the top of his health mark; I lay
+   the first head beyond it.
 
 ## MARKS 13 (Dec 3, 2026, 11:04 to 11:30 AM MT): the solid's bracket, the ring of a hit let go, the test of the two lists
 
