@@ -97,7 +97,7 @@ elif mode == 'fall':
     def cut(age, w, h):
         im = Image.open(os.path.join(folder, f'{age:05d}.png')).convert('RGB')
         return im.crop((cx - LEFT - w // 2, cy - LIFT - h // 2, cx - LEFT + w // 2, cy - LIFT + h // 2))
-    bar(d, W, 0, f'THE FALL, A WORKING PICTURE: the horse rears, the knight is thrown and lies. Ticks since the end: {", ".join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.')
+    bar(d, W, 0, f'THE FALL{" WITH REDUCE MOTION ON (it plays the same)" if fact.get("reduce") == "on" else ", A WORKING PICTURE"}: the horse rears, the knight is thrown and lies. Ticks since the end: {", ".join(str(a) for a in ages)} of the {death} of death_moment_s ({hz} a second). The world stands still.')
     for i, age in enumerate(ages):
         sheet.paste(cut(age, CW, CH), ((i % ACROSS) * CW, BAR + (i // ACROSS) * CH))
     y = BAR + CH * down
@@ -107,6 +107,7 @@ elif mode == 'fall':
         sheet.paste(cut(age, BW, BH).resize((BW * BIG, BH * BIG), Image.LANCZOS), (gap + i * (BW * BIG + gap), y + BAR))
     bar(d, W, H - BAR, tree_words)
     how = f"ended by death at step {fact['step']}" if fact.get('endRoute') == 'death' else f'stood still at step {at}'
+    if fact.get('reduce') == 'on': how = 'with Reduce Motion on ' + how
     save(sheet, f'Knight falls in the death moment, a working picture, own ride of la1-1-none-seed-0 {how}')
 elif mode == 'revive':
     # the revive prompt and the rise by the rules: out/work/rider/revive/ of `proof.mjs --revive <step>`

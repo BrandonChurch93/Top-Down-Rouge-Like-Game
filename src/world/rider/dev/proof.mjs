@@ -260,7 +260,7 @@ try {
         past = age; rider = got.rider; stood = got.stood;
         writeFileSync(at(`${dir}/${String(age).padStart(5, '0')}.${a.film ? 'jpg' : 'png'}`), a.film ? Buffer.from(got.url.slice(got.url.indexOf(',') + 1), 'base64') : pngBytes(got.url));
       }
-      writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, ownRide: `the replay's inputs, the stick let go for good at step ${from}`, step: end.step, endRoute: end.end, hpAtEnd: end.hp, worldTickAtLast: stood.tick, gateTickAtLast: stood.gateTick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
+      writeFileSync(at(`${dir}/fall.json`), JSON.stringify({ replay, ownRide: `the replay's inputs, the stick let go for good at step ${from}`, step: end.step, reduce: a.reduce ?? null, endRoute: end.end, hpAtEnd: end.hp, worldTickAtLast: stood.tick, gateTickAtLast: stood.gateTick, deathTicks: ticks, hz: loaded.hz, ages, width, height, rider, treeData: loaded.treeData, sameData: loaded.sameData }, null, 2) + '\n');
       if (a.film) {
         const mp4 = `${OUT}/Dusk Knight - Knight falls in the death moment, a working picture, own ride of ${name} ended by death at step ${end.step} - ${width}x${height}.mp4`;
         const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-i', at(`${dir}/%05d.jpg`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });

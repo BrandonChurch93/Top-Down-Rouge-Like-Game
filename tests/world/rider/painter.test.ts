@@ -602,13 +602,10 @@ describe('the painter of the knight on the Destrier', () => {
       expect({ ...l, frame: own.frame, tint: own.tint, alpha: own.alpha, add: own.add }).toEqual(own);
       expect([l.tint, l.alpha, l.add]).toEqual([a.gold, rig.look.auraSheen, true]);
     }
-    // with a hit's outline too: the aura first, then the outline's two lines, then him
+    // with a hit told too (the hit that felled him): the aura alone, no line of a hit over it
     const both = paint(risen({ hitAt: 300, endAt: 300 + life }), now);
-    const golds = both.map((l, i) => (l.tint === a.gold && i <= ring.length ? i : -1)).filter((i) => i >= 0);
-    const lines = both.map((l, i) => (l.tint === h.dark || l.tint === h.pale ? i : -1)).filter((i) => i >= 0);
-    expect(golds).toHaveLength(ring.length);
-    expect(lines).toHaveLength(names.length * lays * 2);
-    expect(Math.max(...golds)).toBeLessThan(Math.min(...lines));
+    expect(both.filter((l) => l.tint === a.gold && l.add).length).toBe(ring.length + sheen.length);
+    expect(both.filter((l) => l.tint === h.dark || l.tint === h.pale)).toEqual([]);
     // when the safety has ended, and with no rise: the rig as it is
     expect(paint(risen(), 300 + life)).toEqual(paint({ speed: 0 }, 300 + life));
     expect(paint({ speed: 0, stateSince: 300, until: 300 + life }, now)).toEqual(plain);
@@ -738,6 +735,22 @@ describe('the painter of the knight on the Destrier', () => {
     }
     // a living rider outside a rise: as before
     expect(white(paint({ flags: FLAG.flash }, 300)).length).toBe(5);
+  });
+
+  it('lays no outline of a hit through the safety of a rise: the aura is that safety\'s picture, and the hit is the one that felled him (seen on a rise by the rules: a white line of a hit round a rising knight)', () => {
+    const safety = settingNumber('safety_after_hit_s') * hz;
+    // felled on tick 299, risen on tick 300: the hit's own safety would still run
+    expect(hurtWidth(momentOf(item({ hitAt: 299 })), 300, plan.hurt)).toBeGreaterThan(0);
+    for (const now of [300, 301, 299 + safety - 1, 300 + life - 1]) {
+      const pose = poseAt(item(risen({ hitAt: 299 })), now);
+      expect(pose.aura).toBeGreaterThan(0);
+      expect(pose.hurt).toBe(0);
+    }
+    // once the hit's throw is over, the picture is the one of a rise with no hit told
+    const calm = 299 + settingNumber('safety_after_hit_s') * hz - 1;
+    expect(paint(risen({ hitAt: 299 }), calm)).toEqual(paint(risen(), calm));
+    // the rise's safety over: a hit is outlined as ever
+    expect(poseAt(item(risen({ hitAt: 300 + life })), 300 + life).hurt).toBe(plan.hurt.peakL);
   });
 
   it('draws the rider at no health still and faint', () => {
