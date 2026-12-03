@@ -5,9 +5,13 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { TURN } from '../../../src/sim/weapons/frame';
-import { blockHit } from '../../../src/sim/weapons/index';
+import { weapons } from '../../../src/sim/weapons/index';
 import { checkRows, checkTolerance, crowdReads, fusionRow, liftMarks, readPlan, rideStraight, rowSetting, run, settled, still, weaponFixture } from './helper';
+import type { RiderHit } from '../../../src/sim/contract/index';
 import type { WeaponFixture } from './helper';
+
+/** A hit that would take health: its class and its damage are of no weight to a shield (any one enemy hit). */
+const blow = (fx: WeaponFixture): RiderHit => ({ class: 'Hit', raw: fx.state.rider.maxHp, attack: 'contact', from: -1, contact: true });
 
 describe('Unbroken Charge against the plan\'s check (check_weapons.py)', () => {
   const ID = 'unbroken_charge';
@@ -84,17 +88,17 @@ describe('Unbroken Charge against the plan\'s check (check_weapons.py)', () => {
     expect(fx.hits.some((h) => h.enemyId === far.id && h.amount === couch * settingNumber('f_unbroken_far_share'))).toBe(true);
   });
 
-  it('STAND-IN of the contract (nothing calls it in a run): the shield blocks one hit every f_unbroken_block_every_s while couched, none standing', () => {
+  it('weapons.block (the contract\'s revision 1): the shield blocks one hit every f_unbroken_block_every_s while couched, none standing', () => {
     const standingKnight = weaponFixture(ID, r.rank, r.form);
     run(standingKnight, standingKnight.ctx.ticks(cooldown));
-    expect(blockHit(standingKnight.state, standingKnight.ctx)).toBe(false);
+    expect(weapons.block?.(standingKnight.state, standingKnight.ctx, blow(standingKnight))).toBe(false);
 
     const fx = weaponFixture(ID, r.rank, r.form);
     run(fx, fx.ctx.ticks(settingNumber('f_unbroken_couch_s')) + 1, rideStraight);
-    expect(blockHit(fx.state, fx.ctx)).toBe(true);
-    expect(blockHit(fx.state, fx.ctx)).toBe(false);
+    expect(weapons.block?.(fx.state, fx.ctx, blow(fx))).toBe(true);
+    expect(weapons.block?.(fx.state, fx.ctx, blow(fx))).toBe(false);
     run(fx, fx.ctx.ticks(settingNumber('f_unbroken_block_every_s')), rideStraight);
-    expect(blockHit(fx.state, fx.ctx)).toBe(true);
+    expect(weapons.block?.(fx.state, fx.ctx, blow(fx))).toBe(true);
   });
 });
 

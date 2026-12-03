@@ -1,11 +1,12 @@
 // S8 of work/PHASE-1-MAP.md: the chests (game-plan/GAME-PLAN-exact-rules.md, section D; GAME-PLAN-systems.md,
 // section 6). A chest's count and base gold are rolled and kept at its drop (draw chestDrop by the chest's id);
 // its rank places are drawn at opening (rankAssign by the chest's id and the place); a Redraw draws again
-// (redraw by the chest's id and the redraw's number). Nothing takes effect before Collect.
+// (redraw by the chest's id and the redraw's number). Nothing takes effect before Collect. A chest opens at its
+// reveal (D7), which a press ends; the war chest of a caught Runner has its own odds and gold (D1).
 //
 // The chests never read the cards' folder: legality is ctx.modules.cards.legalRanks, a rank is
 // ctx.modules.cards.grant, a recipe is ctx.modules.weapons.readyRecipes and applyRecipe.
-import { gamblersBonesChestShift, settingNumber, settingNumbers, settings } from '../../data/index';
+import { bossChestOddsFromLevel, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { Stream } from '../../core/rng';
 import { takeId } from '../contract/index';
@@ -26,6 +27,10 @@ const CLEAR_SOURCE = 'clear';
  */
 const REDRAW_TRIES = 4096;
 
+/** The source of a caught Runner's chest, and the role of the fight that drops it, as the levels of the data name it. */
+const WAR = 'war';
+const RUNNER_ROLE = 'Runner';
+
 /** What the drop stores: the baseline count of places and its place in the odds (the same place in chest_gold). */
 type DropRoll = { count: number; index: number };
 
@@ -40,13 +45,11 @@ function oddsOf(name: SettingName): { count: number; points: number }[] {
  * The odds of a chest at its drop (exact-rules D1): chest_odds for an elite and an early middle boss,
  * boss_chest_odds_from_level5 for a later middle boss; Gambler's Bones moves points from the one-place chest
  * to the three-place and the five-place, so many points for each rank, under luck_chest_shift_cap (BALANCE-build.md l.60).
- * PICK (BALANCE.md l.1002): the level from which a middle boss uses its own odds is no setting of its own; it is
- * read from the end of the setting's name.
+ * The level from which a middle boss uses its own odds is the data's view bossChestOddsFromLevel()
+ * (ENEMIES-bosses.md l.184; the lead's ruling of Dec 2, 2026, 7:31 PM MT).
  */
 export function dropOdds(state: State, source: GroundChest['source']): { count: number; points: number }[] {
-  const from = /from_level(\d+)$/.exec(BOSS_ODDS);
-  if (!from) throw new Error(`The setting ${BOSS_ODDS} names no level`);
-  const odds = oddsOf(source === 'boss' && state.meta.level.level >= Number(from[1]) ? BOSS_ODDS : 'chest_odds');
+  const odds = oddsOf(source === 'boss' && state.meta.level.level >= bossChestOddsFromLevel() ? BOSS_ODDS : 'chest_odds');
   const bones = state.build.relics.find((slot) => slot.item === BONES);
   if (!bones) return odds;
   // The points each rank moves, by the data's view of gamblers_bones_chest_shift: from the chest of fromItems places to that of toItems.
@@ -68,14 +71,53 @@ export function dropOdds(state: State, source: GroundChest['source']): { count: 
   return out;
 }
 
+/**
+ * True on a level whose Runner is the stronger one (exact-rules D1: "The stronger Runner always uses
+ * runner.dread_chest").
+ * PICK (the contract's ChestSource says `war` and not which Runner was caught): read from the level ridden, by
+ * the data's levels: a level whose Runner fight is in its stronger form. A level holds one Runner at most.
+ */
+export function dreadRunner(state: State): boolean {
+  const land = levels.find((l) => l.number === state.meta.level.land);
+  const level = land?.levels.find((l) => l.level === state.meta.level.level);
+  return level?.fights.some((fight) => fight.role === RUNNER_ROLE && fight.strongerForm) ?? false;
+}
+
+/**
+ * The odds of a war chest (exact-rules D1; BALANCE.md l.406): war_chest_odds, three places or five and never
+ * one; the stronger Runner's always runner.dread_chest. Gambler's Bones cannot move this roll.
+ */
+export function warOdds(state: State): { count: number; points: number }[] {
+  if (dreadRunner(state)) return [{ count: settingNumber('runner.dread_chest'), points: 1 }];
+  return warChestOdds().map((o) => ({ count: o.items, points: o.share }));
+}
+
+/** The place of a count of places in chest_odds, which is its place in chest_gold. */
+function goldIndex(count: number): number {
+  const index = oddsOf('chest_odds').findIndex((o) => o.count === count);
+  if (index < 0) throw new Error(`chest_odds holds no chest of ${count} places, so chest_gold names no gold for it`);
+  return index;
+}
+
 function rollDrop(state: State, stream: Stream, source: GroundChest['source']): DropRoll {
-  const odds = dropOdds(state, source);
+  const war = source === WAR;
+  const odds = war ? warOdds(state) : dropOdds(state, source);
   let x = stream.next() * odds.reduce((sum, o) => sum + o.points, 0);
+  let at = odds.length - 1;
   for (let index = 0; index < odds.length; index++) {
     x -= odds[index]!.points;
-    if (x < 0) return { count: odds[index]!.count, index };
+    if (x < 0) { at = index; break; }
   }
-  return { count: odds[odds.length - 1]!.count, index: odds.length - 1 };
+  // A war chest's count is one of chest_odds' own counts: its gold basis is that count's place in chest_gold.
+  return { count: odds[at]!.count, index: war ? goldIndex(odds[at]!.count) : at };
+}
+
+/**
+ * The gold a chest stores at its drop (exact-rules D1): chest_gold by its count; a war chest adds war_chest_gold
+ * to it ("add war_chest_gold to the base gold of any war chest").
+ */
+function baseGoldOf(roll: DropRoll, source: GroundChest['source']): number {
+  return settingNumbers('chest_gold')[roll.index]! + (source === WAR ? settingNumber('war_chest_gold') : 0);
 }
 
 function chestOf(state: State): ChestOverlay | null {
@@ -171,10 +213,15 @@ function drop(state: State, ctx: Ctx, pos: { x: number; y: number }, source: Gro
   const id = takeId(state, 'chest');
   // Exact-rules D1: at drop, roll and keep the baseline count and the gold basis.
   const roll = ctx.draw<DropRoll>('chestDrop', id, 0, (stream) => rollDrop(state, stream, source));
-  const chest: GroundChest = { id, pos: { ...pos }, source, baseGold: settingNumbers('chest_gold')[roll.index]!, opened: false, touched: false };
+  const chest: GroundChest = { id, pos: { ...pos }, source, baseGold: baseGoldOf(roll, source), opened: false, touched: false };
   state.field.chests.push(chest);
   ctx.emit({ type: 'chestDropped', id, source, pos: { ...pos } });
   return chest;
+}
+
+/** The stage of a chest's first decision: the choice when a recipe is ready, else the summary (exact-rules D3, D7). */
+function decisionOf(choices: number): 'choice' | 'summary' {
+  return choices > 0 ? 'choice' : 'summary';
 }
 
 function open(state: State, ctx: Ctx, chestId: number): void {
@@ -192,8 +239,12 @@ function open(state: State, ctx: Ctx, chestId: number): void {
   if (state.stats.firstChestTick < 0) state.stats.firstChestTick = state.clock.tick;
   // Exact-rules D3: every ready recipe is read once, on touch; each is a choice, with Not now, even when only one is ready.
   const recipes = ctx.modules.weapons.readyRecipes(state, ctx);
+  // Exact-rules D7: the reveal plays first, from the first chest too; Quick Chests opens at the decision.
+  // PICK (D7; the start of a run holds no option of the player): Quick Chests is read from the data's own
+  // setting quick_chests, the option's default, until the start carries the player's choice.
+  const reveal = !settingFlag('quick_chests');
   state.run.overlay = {
-    kind: 'chest', chestId, stage: recipes.length > 0 ? 'choice' : 'summary', count,
+    kind: 'chest', chestId, stage: reveal ? 'reveal' : decisionOf(recipes.length), count,
     choices: recipes.map((r) => r.into),
     places: recipes.length > 0 ? [] : preview(state, ctx, chestId, count, null),
     redraws: 0, inputFrom: guard(state, ctx),
@@ -262,15 +313,24 @@ function collect(state: State, ctx: Ctx, overlay: ChestOverlay): void {
 function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
   const overlay = chestOf(state);
   if (!overlay) return;
-  if (input.type === 'skip') {
-    // Exact-rules D7, LR358: Skip never picks a change, redraws or collects, and the press that skips is used up.
-    // PICK (the contract's ChestOverlay holds no reveal stage): the reveal is the screen's; in the rules a Skip
-    // only starts the guard anew, as "advancing a chest decision" does.
+  const early = state.run.gateTick < overlay.inputFrom;
+  if (overlay.stage === 'reveal') {
+    // Exact-rules D7, LR358: the reveal ends at a press, which goes on to the choice when a recipe is ready and
+    // else to the summary. It never picks a change, redraws or collects, and the press is used up: the decision
+    // it comes to arms only after card_input_delay_s. "Continue from the reveal is visual only."
+    // PICK (D7: "a tap anywhere on the reveal also skips, as do Space, Enter, a click and controller A"; no
+    // input of the contract is named for it): the press is the input `skip` or `confirm`, or any answer of a
+    // chest's prompt, which here does nothing but skip. No setting names a length of the reveal, so in the rules
+    // it ends at the press alone: the screen sends `skip` when its own motion is over.
+    if (input.type !== 'skip' && input.type !== 'confirm' && input.type !== 'prompt') return;
+    if (input.type === 'prompt' && input.prompt !== 'chestChoice' && input.prompt !== 'chestRedraw' && input.prompt !== 'chestCollect') return;
+    if (early) return;
+    overlay.stage = decisionOf(overlay.choices.length);
     overlay.inputFrom = guard(state, ctx);
     return;
   }
+  // On a choice and on the summary only the buttons act (D7): a Skip there does nothing.
   if (input.type !== 'prompt') return;
-  const early = state.run.gateTick < overlay.inputFrom;
   if (overlay.stage === 'choice') {
     if (input.prompt !== 'chestChoice') return;
     // LR359: on the evolve or fuse choice only, a press inside the delay is ignored and starts the delay again.
@@ -286,8 +346,9 @@ function overlayInput(state: State, ctx: Ctx, input: InputEvent): void {
 
 /**
  * Exact-rules D9: at the final clear a chest never opened pays its stored base gold, once.
- * PICK (the contract says "Gives the gold paid" and the gold is the field's part of the state): this gives the
- * sum and marks each chest so that it is never paid twice; the field, which calls it, credits what it gives.
+ * The contract's revision 1 (16): this gives the RAW sum and credits nothing itself; it marks each chest so that
+ * it is never paid twice. The field, which calls it, credits the sum as gold earned at the clear, with the
+ * land's factor and the Gold gain once, as an opened chest's gold is.
  */
 function payUnopened(state: State, ctx: Ctx): number {
   // The field calls this at every Clear, with or without a gem to settle. The cards own xp.handQueue and drop

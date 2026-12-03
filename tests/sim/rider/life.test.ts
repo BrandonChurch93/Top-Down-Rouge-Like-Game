@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, stepSeconds, stubModules, ticksOf } from '../../../src/sim/contract/index';
-import type { EndRoute, Fixture, InputEvent, RunStart } from '../../../src/sim/contract/index';
+import type { EndRoute, Fixture, InputEvent, Modules, RunStart } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { body, hazard } from './helpers';
@@ -109,9 +109,14 @@ describe('ruling O11: death is decided by the hit', () => {
 });
 
 describe('the revive prompt (exact-rules G1, G2)', () => {
-  function fallen(): { f: Fixture; routes: EndRoute[] } {
+  /** An enemies module from before the contract's revision 1: it holds no push. */
+  function olderEnemies(): Modules['enemies'] {
+    const { push: _none, ...older } = stubModules().enemies;
+    return older;
+  }
+  function fallen(enemies: Modules['enemies'] = olderEnemies()): { f: Fixture; routes: EndRoute[] } {
     const spy = spyField();
-    const f = makeFixture({ modules: { rider, field: spy.module }, start: OWNED });
+    const f = makeFixture({ modules: { rider, field: spy.module, enemies }, start: OWNED });
     lethal(f);
     f.ctx.takeEvents();
     rider.death(f.state, f.ctx);
@@ -148,6 +153,19 @@ describe('the revive prompt (exact-rules G1, G2)', () => {
     expect(routes).toEqual(['death']);
     expect(f.state.rider.hp).toBe(0);
     expect(f.state.rider.reviveLeft).toBe(settingNumber('revive_charges'));
+  });
+
+  it('Rise again asks the push of the enemies module (revision 1): once, from his place, with the two settings, and moves no body itself', () => {
+    const asks: unknown[][] = [];
+    const { f } = fallen({ ...stubModules().enemies, push: (_s, _c, ...ask) => { asks.push(structuredClone(ask)); } });
+    const reach = settingNumber('revive_push_radius_l');
+    const near = body(f, reach / 2, 0);
+    const at = { ...f.state.rider.pos };
+    rider.overlayInput(f.state, f.ctx, answer(f, true, (f.state.run.overlay as { inputFrom: number }).inputFrom));
+    expect(asks).toEqual([[at, reach, settingNumber('revive_push_distance_l')]]);
+    // The push waits in the body's status for its owner's next move: the rider moves nothing.
+    expect(near.pos).toEqual({ x: reach / 2, y: 0 });
+    expect(near.prev).toEqual({ x: reach / 2, y: 0 });
   });
 
   it('Rise again: revive_health of the maximum, a charge spent, shots and tells cleared, near bodies pushed, revive_safety_s', () => {

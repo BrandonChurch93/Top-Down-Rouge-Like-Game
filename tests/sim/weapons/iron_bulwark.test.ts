@@ -1,11 +1,11 @@
 // S3 of work/PHASE-1-MAP.md, 3.8, for the Iron Bulwark (game-plan/BALANCE-weapons.md l.557 to l.601): the
 // `One target` and `Crowd` columns of the plan's check for ranks 1 to 5 and the evolved row; the pulse, the
-// growing wave, the push by class, the evolved Bleed, Area and attack speed; the block (a stand-in of the
-// contract until its revision: `bulwarkBlock` is called here directly). Every expected number is read from
+// growing wave, the push by class, the evolved Bleed, Area and attack speed; the block (`weapons.block` of the
+// contract's revision 1, and this weapon's own answer `bulwarkBlock`). Every expected number is read from
 // the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import type { Fixture } from '../../../src/sim/contract/index';
+import type { Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { checkRows, checkTolerance, crowdReads, rowSetting, run, settled, still, weaponFixture } from './helper';
@@ -146,11 +146,16 @@ describe('the Iron Bulwark: the wave', () => {
   });
 });
 
-describe('the Iron Bulwark: the block (bulwarkBlock, the stand-in of the contract\'s weapons.block)', () => {
-  it('STAND-IN: the contract has no weapons.block yet, so nothing in a run calls bulwarkBlock: the Bulwark fires on its pulse only', () => {
-    // When the contract's revision adds `block` to WeaponsModule this test fails: wire bulwarkBlock there
-    // and delete this test.
-    expect('block' in weapons).toBe(false);
+describe('the Iron Bulwark: the block (weapons.block of the contract\'s revision 1)', () => {
+  it('weapons.block is the Bulwark\'s answer: a charged shield turns a hit away through the module, and a shield with no charge does not', () => {
+    const r = rows[0]!;
+    const fx = weaponFixture(ID, r.rank, r.form);
+    const hit: RiderHit = { class: 'Hit', raw: fx.state.rider.maxHp, attack: 'contact', from: -1, contact: true };
+    for (let i = 0; i < charges(r); i++) {
+      expect(weapons.block?.(fx.state, fx.ctx, hit)).toBe(true);
+      run(fx, fx.ctx.ticks(settingNumber('w_bulwark_block_gap_s')));
+    }
+    expect(weapons.block?.(fx.state, fx.ctx, hit)).toBe(false);
   });
 
   it('answers no when the Bulwark is not carried', () => {
