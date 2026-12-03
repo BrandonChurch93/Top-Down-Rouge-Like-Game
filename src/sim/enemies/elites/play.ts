@@ -62,7 +62,8 @@ export interface EliteBag {
   back: boolean;
 }
 
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean }
+/** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -216,7 +217,19 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
     ownerId: e.id, owner: 'enemies', attack: card.name, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
     own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
+    // CONTRACT 3, H6: the tick its tell began.
+    tellAt: tick,
+    // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
+    ...(m.cls ? {} : { effect: 'none' as const }),
   });
+  // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
+  // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
+  // what landed (`bag.landed`) beside it, so a mark laid after every other of its group is gone is spent by
+  // this hand on the tick it is laid, whatever number it carries.
+  if (m.group > 0) {
+    const mate = bag.hz.find((r) => r.cast === cast && r.g === m.group);
+    h.group = (mate ? hazardOf(state, mate.id)?.group : undefined) ?? h.id;
+  }
   bag.hz.push({ id: h.id, g: m.group, cast, end: endAt });
   const k = keys(e);
   if (toKeys && k.hz === -1) k.hz = h.id;
@@ -365,7 +378,9 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     bag.refreshAt = targets.length > 0 && card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
     // "drives banner-staff upright into the sand, anchoring a fixed ground aura zone" (l.275): where she stands
     // on the strike's first tick, for the card's duration.
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly } : null;
+    // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
+    const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether } : null;
   }
 }
 
@@ -523,14 +538,46 @@ function ready(state: State, e: Enemy, bag: EliteBag, cards: Card[], at: number)
  * he backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
  * ('free'), so that he closes to the Lash's range. To undo: the `idle` line below.
  *
+ * THE TETHER ("Holds 2.80 to 4.60 L range while staying near her planted standard", l.265; "steps free
+ * within 2.50 L of the staff", l.275; "glides sideways inside her 2.50 L tether", l.276): while the zone she
+ * planted stands, the Sun-Priestess is never moved farther from its place than the card's `tether_L`.
+ * PICK (the three lines name the distance and not what she does at its end): a step of the band that would
+ * end beyond it is not taken and she stands; where the module's pursuit would take her beyond it she stands
+ * too ('busy'); found beyond it (a shove, the crowd) she steps straight back toward the staff at her own
+ * gait (the module's separation acts after her step: a crowd that walks into her may still carry her past it).
+ * The tether is over with the zone. "Sideways" (l.276, a pose of the Recovery) is not built: within
+ * the tether she moves as the band has her move. To undo: `leash` below, set null.
+ *
  * NO BAND, the other eleven: `keepClear`, behind `switches.backOffToLeastRange`.
- * NOT BUILT: "while staying near her planted standard" (l.265: the tether of l.275 and l.276 is not named in
- * the data on main).
  */
 function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): HandSays {
   const keep = keepOf(e);
   if (!keep) return 'free';
   const d = dist(e.pos, state.rider.pos);
+  const k = keys(e);
+  // The zone he planted, while it names a tether: its place and how far from it he may stand.
+  const leash = bag.zone && typeof bag.zone.tether === 'number' ? { x: bag.zone.x, y: bag.zone.y, far: bag.zone.tether } : null;
+  /** One step of his own gait along a unit bearing, under the solids' rule; he faces the rider. */
+  const walk = (dir: Vec): HandSays => {
+    const len = host.stride(e, keep.gait);
+    const went = host.step(e, dir.x * len, dir.y * len);
+    const hz = ctx.data.stepHz;
+    e.vel = { x: dir.x * len * went * hz, y: dir.y * len * went * hz };
+    faceRider(state, e);
+    return 'busy';
+  };
+  const stand = (): HandSays => {
+    e.vel = { x: 0, y: 0 };
+    faceRider(state, e);
+    return 'busy';
+  };
+  /** True when a stride along the bearing would end beyond the tether. */
+  const leaves = (dir: Vec): boolean => {
+    if (!leash) return false;
+    const len = host.stride(e, keep.gait);
+    return dist({ x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }, leash) > leash.far;
+  };
+  if (leash && dist(e.pos, leash) > leash.far) return walk(bearing(e.pos, leash, { x: k.fx, y: k.fy }));
   // Where the backing off begins, where it ends, and whether the module takes him once he is clear.
   let begin: number;
   let end: number;
@@ -538,7 +585,7 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   if (keep.band) {
     if (d > keep.band.to) {
       bag.back = false;
-      return 'free';
+      return leaves(bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy })) ? stand() : 'free';
     }
     begin = keep.band.retreat;
     end = keep.band.from;
@@ -555,23 +602,15 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   }
   if (d >= end) bag.back = false;
   else if (d < begin) bag.back = true;
-  const k = keys(e);
   if (bag.back) {
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
-    const len = host.stride(e, keep.gait);
-    const went = host.step(e, away.x * len, away.y * len);
-    const hz = ctx.data.stepHz;
-    e.vel = { x: away.x * len * went * hz, y: away.y * len * went * hz };
-    faceRider(state, e);
-    return 'busy';
+    return leaves(away) ? stand() : walk(away);
   }
   // Clear of the rider. Where the module's pursuit takes him it does so from a stride past the edge on: on
   // the edge itself he stands, or a move that is ready and held (the land's WarningBudget is full) would
   // have him step in and out of it tick by tick.
-  if (pursues && d >= begin + host.stride(e, keep.gait)) return 'free';
-  e.vel = { x: 0, y: 0 };
-  faceRider(state, e);
-  return 'busy';
+  if (pursues && d >= begin + host.stride(e, keep.gait) && !leaves(bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy }))) return 'free';
+  return stand();
 }
 
 /**

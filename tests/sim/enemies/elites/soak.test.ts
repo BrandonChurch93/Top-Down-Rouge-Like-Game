@@ -17,7 +17,7 @@ const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
 const names = [...new Set(all.map((c) => c.elite))];
 const whole = (x: number): boolean => Number.isFinite(x);
 
-interface Ride { hashes: string[]; laid: Set<string>; longest: number; end: Enemy; frozeAt: number; laidAfter: number }
+interface Ride { hashes: string[]; laid: Set<string>; longest: number; end: Enemy; frozeAt: number; laidAfter: number; grouped: number }
 
 /** One ride. `freeze`: on the first tick the body stands in a tell it is frozen for the time of its longest tell. */
 function ride(name: string, freeze: boolean): Ride {
@@ -43,6 +43,9 @@ function ride(name: string, freeze: boolean): Ride {
   let thawAt = -1;
   let laidAfter = 0;
   const seen = new Set<number>();
+  const born = new Map<number, number>();
+  const groups = new Map<string, number>();
+  let grouped = 0;
   bed.step(long + long, () => {
     at += 1;
     const a = turn * at;
@@ -64,6 +67,23 @@ function ride(name: string, freeze: boolean): Ride {
       expect(cards.map((c) => c.name), `${name}: ${h.attack}`).toContain(h.attack);
       expect(h.liveAt, `${name}: ${h.attack} is live before it ends`).toBeLessThanOrEqual(h.endAt);
       expect(JSON.stringify(h.shape), `${name}: ${h.attack}'s shape`).not.toMatch(/null|NaN/);
+      // CONTRACT 3 on every mark of the hand. H6: the tick its tell began. H4: a mark that never hurts says
+      // so, and one that hurts does not. H2: the marks of one cast that share a hit carry one number, a
+      // hazard id; two groups never share one; a mark of no group carries none.
+      if (!born.has(h.id)) born.set(h.id, bed.state.clock.tick);
+      expect(h.tellAt, `${name}: ${h.attack}'s tellAt`).toBe(born.get(h.id));
+      expect(h.effect, `${name}: ${h.attack}'s effect`).toBe(h.own['harm'] === false ? 'none' : undefined);
+      const key = `${String(h.own['cast'])}:${String(h.own['g'])}`;
+      if (h.own['g'] === 0) expect(h.group, `${name}: ${h.attack}, a mark of no group`).toBeUndefined();
+      else {
+        expect(typeof h.group, `${name}: ${h.attack}'s group`).toBe('number');
+        if (!groups.has(key)) {
+          expect([...groups.values()], `${name}: ${h.attack}, a new group's number`).not.toContain(h.group);
+          groups.set(key, h.group!);
+        }
+        expect(h.group).toBe(groups.get(key));
+        grouped += 1;
+      }
     }
     const bag = e.ai['elite'] as { card: number } | undefined;
     busy = bag && bag.card >= 0 ? busy + 1 : 0;
@@ -71,7 +91,7 @@ function ride(name: string, freeze: boolean): Ride {
     // Once a second of the game (the hash of every tick is the same proof at many times the cost).
     if (at % hz === 0) hashes.push(hashState(bed.state));
   });
-  return { hashes, laid, longest, end: e, frozeAt, laidAfter };
+  return { hashes, laid, longest, end: e, frozeAt, laidAfter, grouped };
 }
 
 describe('the named elites against a rider who rides', () => {
@@ -97,5 +117,11 @@ describe('the named elites against a rider who rides', () => {
     expect(one.laidAfter, 'it lays a mark after the thaw').toBeGreaterThan(0);
     // The freeze is in the ride: it is not the ride of no freeze.
     expect(one.hashes).not.toEqual(ride(name, false).hashes);
+  });
+
+  it('the cards whose marks share a hit lay grouped marks in that ride (the proof above is not empty)', () => {
+    const with_ = names.filter((name) => all.some((c) => c.elite === name && c.acts.some((a) => a.marks.some((m) => m.group > 0))));
+    expect(with_.length).toBeGreaterThan(0);
+    for (const name of with_) expect(ride(name, false).grouped, name).toBeGreaterThan(0);
   });
 });

@@ -7,7 +7,7 @@ import { rosters } from '../../../../src/data/index';
 import type { SettingName } from '../../../../src/data/index';
 import { eliteBand, eliteCards, eliteGait, eliteHas, eliteNumber, switches } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { half, idByName, makeEliteBed, NEVER } from './bed';
+import { half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 const probe = makeBed();
@@ -281,6 +281,87 @@ describe('no band: the least range of a card that is ready (the switch)', () => 
     });
     expect(laid.size, 'a card is laid').toBeGreaterThan(0);
     for (const a of laid) expect(cards.map((c) => c.name)).toContain(a);
+  });
+});
+
+// THE TETHER of the Sun-Priestess (l.265 "while staying near her planted standard"; l.275 "steps free within
+// 2.50 L of the staff"; l.276 "inside her 2.50 L tether"): while her zone stands she is never moved farther
+// from the staff than the card's `tether_L`.
+describe('the tether of the planted standard', () => {
+  const NAME = 'Sun-Priestess';
+  const CARD = 'Solar Standard, Sun-Priestess';
+  const n = (key: string): number => eliteNumber(CARD, key);
+  const staff = { x: 0, y: 0 };
+  const off = (bed: EliteBed): number => Math.hypot(bed.e.pos.x - staff.x, bed.e.pos.y - staff.y);
+  /** She has planted the standard at the origin and the card is over; every card waits; the rider `d` to her left. */
+  const planted = (d: number): EliteBed => {
+    const bed = makeEliteBed(NAME);
+    bed.rider(n('reach_L'), 0);
+    bed.regular(half(n('reach_L')), 0);
+    runOut(bed, start(bed, CARD));
+    expect(bed.bag().zone).not.toBeNull();
+    const bag = bed.bag();
+    bag.cds = bag.cds.map(() => NEVER);
+    bed.e.pos = { x: 0, y: 0 };
+    bed.rider(-d, 0);
+    return bed;
+  };
+
+  it('the card names the tether, shorter than her band\'s near edge and than the zone\'s reach', () => {
+    expect(n('tether_L')).toBeGreaterThan(0);
+    expect(n('tether_L')).toBeLessThan(band(NAME).from);
+    expect(n('tether_L')).toBeLessThan(n('reach_L'));
+  });
+
+  it('a rider at the staff: she backs off to the tether\'s end and stands there while the zone stands, then goes on to her band', () => {
+    const b = band(NAME);
+    const bed = planted(half(stride(makeEliteBed(NAME), eliteGait(NAME)!)));
+    const pace = stride(bed, eliteGait(NAME)!);
+    const until = bed.bag().zone!.until;
+    let farthest = 0;
+    bed.step(Math.ceil(n('tether_L') / pace) + bed.ctx.ticks(1), () => { farthest = Math.max(farthest, off(bed)); });
+    expect(bed.state.clock.tick).toBeLessThan(until);
+    expect(farthest).toBeLessThanOrEqual(n('tether_L'));
+    expect(off(bed)).toBeGreaterThan(n('tether_L') - pace);
+    expect(bed.says).toBe('busy');
+    expect(bed.e.vel).toEqual({ x: 0, y: 0 });
+    // The zone ends ("for `SolarStandardDuration` 5.00 s", l.275) and the tether with it.
+    bed.step(until - bed.state.clock.tick + Math.ceil(b.from / pace));
+    expect(bed.bag().zone).toBeNull();
+    expect(far(bed)).toBeGreaterThanOrEqual(b.from);
+  });
+
+  it('a rider beyond her band: where the module\'s pursuit would take her past the tether she stands; inside it she is the module\'s', () => {
+    const b = band(NAME);
+    const bed = planted(b.to + n('tether_L') + n('tether_L'));
+    bed.step();
+    expect(bed.says).toBe('free');
+    const pace = stride(bed, eliteGait(NAME)!);
+    bed.e.pos = { x: -(n('tether_L') - half(pace)), y: 0 };
+    bed.step();
+    expect(bed.says).toBe('busy');
+    expect(bed.e.pos).toEqual({ x: -(n('tether_L') - half(pace)), y: 0 });
+  });
+
+  it('found beyond the tether (a shove, the crowd) she steps straight back toward the staff', () => {
+    const b = band(NAME);
+    const bed = planted(half(b.from + b.to));
+    const pace = stride(bed, eliteGait(NAME)!);
+    bed.e.pos = { x: n('tether_L') + pace + pace + pace, y: 0 };
+    bed.step();
+    expect(bed.says).toBe('busy');
+    expect(bed.e.pos.x).toBeCloseTo(n('tether_L') + pace + pace);
+    expect(bed.e.pos.y).toBeCloseTo(0);
+    bed.step(bed.ctx.ticks(1));
+    expect(off(bed)).toBeLessThanOrEqual(n('tether_L'));
+    expect(off(bed)).toBeGreaterThan(n('tether_L') - pace);
+  });
+
+  it('no zone, no tether: she keeps her band alone', () => {
+    const b = band(NAME);
+    const bed = idle(NAME, half(b.retreat));
+    bed.step(Math.ceil(b.from / stride(bed, eliteGait(NAME)!)));
+    expect(far(bed)).toBeGreaterThanOrEqual(b.from);
   });
 });
 

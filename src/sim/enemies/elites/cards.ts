@@ -478,7 +478,7 @@ function build(ticks: Ticks): Card[] {
   {
     const s = 'Solar Standard, Sun-Priestess';
     rallyCard(s, 270, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), false, -1, 'rally, a zone that stays',
-      ['the links that break as a regular leaves the zone (l.275): the Host ends every link of a body or none', 'her step free of the planted staff (l.275): the module moves her'], true);
+      [], true);
     const h = 'Sunburst Split-Orb, Sun-Priestess';
     const n = (k: string): number => eliteNumber(h, k);
     const split = (side: number): Mark => mark({

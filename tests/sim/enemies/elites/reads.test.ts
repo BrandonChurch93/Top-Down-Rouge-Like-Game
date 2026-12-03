@@ -1,9 +1,9 @@
-// The reads of the elites' cards (src/sim/enemies/elites/reads.ts): every number is read by name, from the
-// data's two views or by the measure's own name in the card's field; no read by place or by words is left
-// for a number, and the one kind of stand-in left is a second class the data does not name.
+// The reads of the elites' cards (src/sim/enemies/elites/reads.ts): every number is read by name from the
+// data's views (DV15, DV16); no read by place or by words and no stand-in is left.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { enemyCardNumber, views } from '../../../../src/data/index';
-import { eliteCards, eliteClass, eliteNumber, namedReads, standIns } from '../../../../src/sim/enemies/elites/index';
+import { attackCard, eliteBodyHas, eliteBodyNumber, views } from '../../../../src/data/index';
+import { eliteBand, eliteCards, eliteClass, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { makeEliteBed } from './bed';
 
 const bed = makeEliteBed('Ironclad Captain');
@@ -21,16 +21,31 @@ describe('the reads of the elites\' cards', () => {
     }
   });
 
-  it('a number the views do not hold is read by its own name in the card\'s field, never by place or by words', () => {
-    for (const r of namedReads()) {
-      expect(r.read).toMatch(/^[A-Za-z -]+\.[A-Za-z_]+$/);
-      const dot = r.read.indexOf('.');
-      expect(eliteNumber(r.heading, r.key)).toBe(enemyCardNumber(r.heading, r.read.slice(0, dot), r.read.slice(dot + 1)));
+  it('a second class is the data\'s `strikeClasses`, and null where the data names none', () => {
+    for (const c of cards) {
+      const named = attackCard('elites', c.heading).strikeClasses;
+      expect(eliteClass(c.heading, 1), c.heading).toBe(named ? named[1] : null);
+    }
+    // The two cards of this folder that lay a thing of a second class have one.
+    for (const h of ['Sunburst Split-Orb, Sun-Priestess', 'Glacial Cleave, Frost Giant Jarl']) expect(eliteClass(h, 1), h).not.toBeNull();
+  });
+
+  it('a band is the view\'s by the elite\'s name', () => {
+    for (const name of new Set(cards.map((c) => c.elite))) {
+      const b = eliteBand(name);
+      if (!eliteBodyHas(name, 'bandFrom_L')) {
+        expect(b, name).toBeNull();
+        continue;
+      }
+      expect(b!.from).toBe(eliteBodyNumber(name, 'bandFrom_L'));
+      expect(b!.to).toBe(eliteBodyNumber(name, 'bandTo_L'));
+      expect(b!.retreat).toBe(eliteBodyHas(name, 'retreatInside_L') ? eliteBodyNumber(name, 'retreatInside_L') : b!.from);
     }
   });
 
-  it('the stand-ins left are second classes alone', () => {
-    for (const s of standIns()) expect(s.key).toBe('strikeClasses[1]');
+  it('the file of the reads asks the views alone: no card\'s words, no measure by its place', () => {
+    const source = readFileSync(new URL('../../../../src/sim/enemies/elites/reads.ts', import.meta.url), 'utf8');
+    for (const word of ['enemyCards', 'enemyCardNumber', 'enemyCardMeasures', '.raw', 'matchAll', '.measures']) expect(source, word).not.toContain(word);
   });
 
   it('a key no card names throws by the card\'s name', () => {
