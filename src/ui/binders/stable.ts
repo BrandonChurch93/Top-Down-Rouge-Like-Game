@@ -114,12 +114,18 @@ export function formOf(view: StableView): Form {
 /**
  * The composed moment of a view (research/round7/compose/list/SCREENS-menus.md, stable): the mount ridden in
  * its stall, with a line previewed or none; a mount won and not ridden with EQUIP; a mount under its lord.
+ * The horse cloth's row is a stepper in one moment alone, `horse_cloth_stepper` (the composer's own fixture,
+ * research/round7/compose/screens/stable.py: "the cloth strip is a stepper among the cloths owned (M64)"; in
+ * every other a fact row, "no arrows (M64, P2-4)"): the mount ridden with no line previewed, shown where the
+ * view may wear more than one cloth. With a line previewed, or another mount in the stall, no composed file
+ * holds the stepper, and the row tells the cloth worn.
  */
 export function momentOf(view: StableView): string {
   const form = formOf(view);
   if (form === 'locked') return 'locked_mount';
   if (form === 'won') return 'earned_mount';
-  return Object.keys(LINES).some((line) => stageOf(view, line) > 0) ? 'mutation_preview' : 'stall_save_a';
+  if (Object.keys(LINES).some((line) => stageOf(view, line) > 0)) return 'mutation_preview';
+  return clothsOf(view).length > 1 ? 'horse_cloth_stepper' : 'stall_save_a';
 }
 
 type Loose = LayoutElement & Record<string, unknown>;
@@ -220,11 +226,14 @@ export function show(elements: LayoutElement[], view: StableView, sibling: (mome
   const back = standTurned(elements, turnOf(view), sibling, STANDS.stable);
   if (back !== null && back.picture !== undefined && shownArt !== undefined) { back.picture = stem(back.picture, shownArt); back.name = `${ART}${shownArt}`; }
 
-  // The horse cloth worn.
-  const cloth = clothOf(view);
+  // The horse cloth worn; its stepper stands at an end where the cloth worn is the first or the last the view may wear.
+  const cloth = clothOf(view), cloths = clothsOf(view), at = cloths.indexOf(cloth ?? '');
   for (const el of each(elements)) {
     if (el.name_id !== undefined && cloth !== undefined && ITEMS.some((i) => i.id === el.name_id)) el.name_id = cloth;
-    if (el.role === 'stepper') el.control = CLOTH;
+    if (el.role !== 'stepper') continue;
+    el.control = CLOTH;
+    if (at <= 0) el.at_start = true; else delete el.at_start;
+    if (at < 0 || at === cloths.length - 1) el.at_end = true; else delete el.at_end;
   }
 
   // Under the stall: Equipped, EQUIP, or the lord that holds the mount and where he stands.
@@ -286,8 +295,9 @@ export function viewOf(account: Kept, was?: StableView): StableView {
  * ridden. PICKS (game-plan/SCREENS-menus.md l.584, "Stable opens previews and equips", LR441, which names no
  * order of the previews and no walk of the cloths): a line's row previews its next stage, from none through
  * its last and to none again, and the legend tells that line; an arrow of the horse cloth asks the account to
- * wear the cloth before or after the one worn, among those the view may wear and round their ends, and where
- * there is no other the cloth worn stays.
+ * wear the cloth before or after the one worn, among those the view may wear, and stops at their ends (the
+ * composed stepper is marked `at_start` at its first cloth, as the steppers of ./settings are): where there
+ * is no cloth that way the cloth worn stays.
  */
 export function press(view: StableView, control: string): Step<StableView> | null {
   if (control === EQUIP) {
@@ -299,9 +309,9 @@ export function press(view: StableView, control: string): Step<StableView> | nul
   const end = STEPPER_ENDS.findIndex((e) => control === `${CLOTH}:${e}`);
   if (end >= 0) {
     const cloths = clothsOf(view), kind = kindOf(CLOTH_TAB ?? ''), at = cloths.indexOf(clothOf(view) ?? '');
-    // One cloth alone: the arrows are drawn live, and the cloth worn stays.
-    if (kind === undefined || at < 0 || cloths.length <= 1) return { kind: 'stay', view };
-    const look = cloths[(at + (end === 0 ? cloths.length - 1 : 1)) % cloths.length]!;
+    const look = at < 0 ? undefined : cloths[end === 0 ? at - 1 : at + 1];
+    // No cloth that way (one cloth alone, or the stepper at its end): the cloth worn stays.
+    if (kind === undefined || look === undefined) return { kind: 'stay', view };
     return { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look }, then: 'stay' };
   }
   const mount = MOUNTS.find((m) => mountControl(m.id) === control);

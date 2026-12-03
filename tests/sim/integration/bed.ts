@@ -17,6 +17,8 @@ import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts } from './fills';
 import { newRingFacts, newRingWatch, notePushes, ringLine, watchRing } from './ring';
 import type { RingFacts } from './ring';
+import { newWayFacts, noteWay, wayLine } from './way';
+import type { WayFacts } from './way';
 
 export const data = buildData();
 export const start: RunStart = firstRideStart(data);
@@ -403,6 +405,8 @@ export interface Facts {
   ring: RingFacts;
   /** Contract 3's fills as the run showed them (fills.ts). */
   fills: FillFacts;
+  /** The starts that asked a way out, as the rider and the enemies count them (way.ts). */
+  way: WayFacts;
 }
 
 function newFacts(): Facts {
@@ -421,6 +425,7 @@ function newFacts(): Facts {
     landed: 0,
     ring: newRingFacts(),
     fills: newFillFacts(),
+    way: newWayFacts(),
   };
 }
 
@@ -475,6 +480,7 @@ function countEvents(facts: Facts, events: readonly SimEvent[]): void {
 }
 
 function closeFacts(facts: Facts, state: State, steps: number, spy: Spy, firstHazard: number): void {
+  noteWay(facts.way, state);
   facts.loop.steps = steps;
   facts.loop.worldTicks = state.clock.tick;
   facts.loop.end = state.run.end === null ? 'cap' : state.run.end.route;
@@ -568,6 +574,7 @@ export function factLines(name: string, real: readonly string[], f: Facts): stri
     `  calls between modules: ${list(f.nested)}`,
     ringLine(f.ring),
     fillLine(f.fills),
+    wayLine(f.way),
   ];
 }
 
@@ -909,6 +916,7 @@ export function bedRun(name: string, seed: number, rider: BedRider, options: Bed
     countEvents(facts, report.events);
     fightFacts(facts, report.events, state);
     watchRing(facts.ring, ringWatch, state, report.worldTick);
+    noteWay(facts.way, state);
     for (const e of report.events) if (e.type === 'runEnded') ended += 1;
     facts.rider.ridden += hypot(state.rider.pos.x - before.x, state.rider.pos.y - before.y);
     if (state.rider.hp < facts.rider.lowestHp) facts.rider.lowestHp = state.rider.hp;
