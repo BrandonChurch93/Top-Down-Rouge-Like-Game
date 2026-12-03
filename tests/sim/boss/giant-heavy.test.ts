@@ -324,6 +324,13 @@ describe('the Bulwark Slam (card G4)', () => {
     // The shield faced the rider as the tell locked: the front is the half on his side then.
     for (const a of [0, Math.PI / 2 - turn, -(Math.PI / 2 - turn)]) expect(dealt({ kind: 'direct', from: at(from, a, bothRange()) }), `from ${a}`).toBeCloseTo(amount);
     for (const a of [Math.PI, Math.PI / 2 + turn, -(Math.PI / 2 + turn)]) expect(dealt({ kind: 'direct', from: at(from, a, bothRange()) }), `from ${a}`).toBeCloseTo(amount * (1 + bonus));
+    // A place straight abeam, on the line across the giant's centre, is in front, on either side, however
+    // the cosine of a quarter turn is rounded.
+    const aim = own(f).aim;
+    for (const side of [Math.PI / 2, -Math.PI / 2]) {
+      expect(dealt({ kind: 'direct', from: at(b.pos, aim + side, bothRange()) }), `abeam ${side}`).toBeCloseTo(amount);
+      expect(dealt({ kind: 'direct', from: { x: b.pos.x - Math.sin(aim) * Math.sign(side) * bothRange(), y: b.pos.y + Math.cos(aim) * Math.sign(side) * bothRange() } }), `abeam ${side}, exact`).toBeCloseTo(amount);
+    }
     // An area hit is read by its place as a direct one is.
     expect(dealt({ kind: 'area', from: at(from, 0, bothRange()) })).toBeCloseTo(amount);
     expect(dealt({ kind: 'area', from: at(from, Math.PI, bothRange()) })).toBeCloseTo(amount * (1 + bonus));

@@ -7,7 +7,7 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, inGuardArc, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, hitOrigin, moveRound, noteDeparture, placeFree, shapeBox, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
@@ -1480,7 +1480,9 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
  * land on the planted shield at normal damage"). The front is the half of the ground on the side of the aim
  * the tell locked, where the shield faced the rider; the hit's place is the contract's (hitOrigin).
  * PICK (l.662 names a half and no line between the two; a place on the line across the giant's centre is in
- * neither): that place is in front, as the contract reads a frontal arc (inGuardArc, its edge in front).
+ * neither): that place is in front. The half is measured here, along the locked aim, with the arithmetic's
+ * own slack: the contract's inGuardArc at a quarter turn reads its edge by the rounding of a cosine, and a
+ * place straight abeam fell behind by it (A's finding of Dec 3, 2026, 7:20 AM MT, measured).
  * PICK (l.662 names hits "from" a half, and no line a strike with no place on the ground, a bolt from the
  * sky): it does not land on the shield and takes the bonus, as the contract's guard lets it pass (hits.ts,
  * hitGuarded). To undo: one line here.
@@ -1488,7 +1490,10 @@ function departs(state: State, enemy: Enemy, credit: boolean, weapon: DataId | n
 function onShield(state: State, own: BossOwn, boss: Enemy, hit: EnemyHit): boolean {
   if (own.kind !== 'giant' || own.attack !== 'bulwark' || own.phase !== 'recovery') return false;
   const from = hitOrigin(state, hit);
-  return from !== null && inGuardArc(boss.pos, cos(own.aim), sin(own.aim), Math.PI / 2, from);
+  if (from === null) return false;
+  const dx = from.x - boss.pos.x;
+  const dy = from.y - boss.pos.y;
+  return dx * cos(own.aim) + dy * sin(own.aim) >= -EDGE * hypot(dx, dy);
 }
 
 /** A tell starts: the aim locks, the mark is laid as a hazard that cannot hurt yet (l.152). */
