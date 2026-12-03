@@ -183,6 +183,30 @@ describe('the soft shove off a solid body', () => {
     });
   }
 
+  for (const kind of SOLID) {
+    it(`steering straight at the centre of ${kind.name} from clear ground, outside the hit grace, gets him no deeper: he comes to its edge, is never over it, and stands there for as long as he steers in`, () => {
+      const f = fixture();
+      // Clear of it by his own body's radius, the body dead ahead.
+      const e = over(f, -BODY, 1, 0, kind.over);
+      expect(phasing(f.state)).toBe(false);
+      steer(f, 1, 0);
+      // Long enough to be up to speed and to ride through the whole body, were it not solid.
+      const long = ticksOf(settingNumber('rider_accel_s')) + Math.ceil((BODY + REACH + REACH) / (FULL * DT));
+      let was = apart(f, e);
+      for (let i = 0; i < long; i++) {
+        tick(f);
+        const now = apart(f, e);
+        expect(now).toBeGreaterThanOrEqual(REACH - SMALL);
+        expect(now).toBeLessThanOrEqual(was + SMALL);
+        expect(f.state.rider.pos.y).toBe(0);
+        was = now;
+      }
+      expect(apart(f, e)).toBeCloseTo(REACH, 9);
+      expect(f.state.rider.vel.x).toBeCloseTo(0, 9);
+      expect(phasing(f.state)).toBe(false);
+    });
+  }
+
   it('he can always steer out, no pin: deep inside a giant, whichever way he steers he is never nearer its centre than the tick before, the part of his speed along its flank is whole, and he is out by the time the soft pace alone would take', () => {
     for (const [sx, sy] of WAYS) {
       const f = fixture();
