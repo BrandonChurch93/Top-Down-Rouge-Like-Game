@@ -1,0 +1,417 @@
+#!/usr/bin/env node
+// The interface kit's path from the approved kit (`UI17-1`) to the files the screens load.
+//
+//   node pipeline/art/ui_kit.mjs             the parts the three screens name, out of assets-src/ui-kit/
+//                                            into public/assets/ui/ with one index, kit/register.json
+//   node pipeline/art/ui_kit.mjs --check     writes nothing; exit 0 only when what lies in public/assets/ui/
+//                                            is whole and was made from the sources as they are now
+//   node pipeline/art/ui_kit.mjs --list      the parts, the parts made by code and the parts the kit lacks
+//   node pipeline/art/ui_kit.mjs --take      renews assets-src/ui-kit/ (kit.json, original/) from the planning
+//        [--rev origin/main]                 record: the slicing record and the kit's own files, read from git
+//                                            one file at a time (references/ and research/ are never checked out)
+//
+// WHAT IT TAKES. The names: every `part` (with its `state`) and every `icon` of the layouts of the three
+// screens under src/ui/layouts/ (hud, level_up, chest: the first run's HUD, Level up and chest opening).
+// The slices: the row of that name in the compose tool's record, research/round7/compose/parts/parts.json,
+// "the slices the game is built from" (game-plan/LEAD-RULINGS.md l.638, LR479 (c)). No slice, cap, size or
+// colour is worked out or typed here: each is the record's own number, and the size is checked against the
+// picture's header. The pictures: the kit's own files (references/kit/parts/), byte for byte.
+//
+// WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file; the face under
+// public/assets/ui/fonts/ with its licence; and public/assets/ui/kit/register.json in the shape the screens'
+// painter reads (src/ui/kit-register.ts of the build team: `parts{}` by the layout's name with `file`, `size`,
+// `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
+// `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
+// on its file), what the record says more of the part (`floor`, `floor_inset_pt`, `floor_fill`,
+// `inner_shadow_pt`, `px_per_pt`, `run`, `way`, `well`, `clear_from`, `fixed`, `middle`, `ink`, `status`;
+// the words of a fault stay in assets-src/ui-kit/kit.json), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
+// ask and the kit does not hold, each with the screens that ask it).
+//
+// It reads no clock and no random number: the same sources give the same bytes.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/** The three screens of the order (the lead's package Q8: the HUD, the Level up screen, the chest opening). */
+export const SCREENS = ['hud', 'level_up', 'chest'];
+export const LAYOUTS = 'src/ui/layouts';
+/** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
+export const RECORD = 'research/round7/compose/parts/parts.json';
+export const KIT_FILES = 'references/kit/parts/';
+/** The face (kit/06-ASSETS.md l.366: the file and its licence beside the compose tool). */
+export const FACE = { role: 'display', from: 'research/round7/compose/fonts/Vollkorn-wght.ttf', licence: 'research/round7/compose/fonts/Vollkorn-OFL.txt' };
+/** My folder and what ships. */
+export const SRC = 'assets-src/ui-kit';
+export const OUT = 'public/assets/ui';
+/** The shape of the register. Raised when a reader of an older register would read it wrong. */
+export const VERSION = 1;
+/** The states the kit makes by code from the one painted piece: the rows of `states` of the styles (LR239; styles.json, `states`: a filter, an effect, a label's treatment). */
+const STYLES = 'src/data/ui/styles.json';
+/** The row of what ships for `npm run marks` (tools/marks.mjs, rule 3): a pack.json whose packer is a word is another script's than `npm run art` (Q1, efb9453e). */
+export const PACKER = 'ui_kit';
+/** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
+const MADE = 'made/part.json';
+/** What a row of the register carries over from the record as it stands. */
+const CARRIED = ['slice_pt', 'floor', 'floor_inset_pt', 'floor_fill', 'inner_shadow_pt', 'px_per_pt', 'run', 'way', 'well', 'clear_from', 'fixed', 'middle', 'status'];
+/** The record's kinds by the register's three: how the painter lays the picture. */
+const KIND = { frame: 'frame', plate: 'plate', piece: 'piece', floor: 'piece' };
+/** The record's kinds that have no picture: drawn by code. */
+const BY_CODE = ['ramp', 'dashed'];
+
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+const json = (o) => `${JSON.stringify(o, null, 2)}\n`;
+const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
+
+/** The size of a PNG or a WebP, read from its header. */
+export function sizeOf(bytes, name = 'the picture') {
+  const b = Buffer.from(bytes);
+  if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (b.length > 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return [1 + (v & 0x3fff), 1 + ((v >> 14) & 0x3fff)]; }
+    if (kind === 'VP8 ') return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+  }
+  throw new Error(`${name}: neither a PNG nor a WebP by its header`);
+}
+
+/** The family's name and the weights of a variable face, read from the file's own `name` and `fvar` tables. */
+export function faceOf(bytes) {
+  const b = Buffer.from(bytes);
+  const tables = {};
+  for (let i = 0, n = b.readUInt16BE(4); i < n; i++) tables[b.toString('latin1', 12 + i * 16, 16 + i * 16)] = { at: b.readUInt32BE(20 + i * 16), length: b.readUInt32BE(24 + i * 16) };
+  let family = null;
+  if (tables.name) {
+    const t = tables.name.at, strings = t + b.readUInt16BE(t + 4);
+    for (let i = 0, n = b.readUInt16BE(t + 2); i < n; i++) {
+      const r = t + 6 + i * 12;
+      if (b.readUInt16BE(r + 6) !== 1 || b.readUInt16BE(r) !== 3) continue; // name 1, the family, of the Windows rows (UTF-16)
+      family = Buffer.from(b.subarray(strings + b.readUInt16BE(r + 10), strings + b.readUInt16BE(r + 10) + b.readUInt16BE(r + 8))).swap16().toString('utf16le');
+      break;
+    }
+  }
+  let weights = null;
+  if (tables.fvar) {
+    const t = tables.fvar.at, axes = t + b.readUInt16BE(t + 4), size = b.readUInt16BE(t + 10);
+    for (let i = 0, n = b.readUInt16BE(t + 8); i < n; i++) {
+      const a = axes + i * size;
+      if (b.toString('latin1', a, a + 4) === 'wght') weights = `${b.readInt32BE(a + 4) / 65536} ${b.readInt32BE(a + 12) / 65536}`;
+    }
+  }
+  return { family, weights };
+}
+
+/**
+ * What the three screens name: every `part` with the states it is asked in, and every `icon`, with the
+ * screens that ask it. Every family and Text size of every moment is read.
+ * @returns {Map<string, { name: string, what: 'part' | 'icon', states: string[], screens: string[] }>}
+ */
+export function asksOf(root = ROOT) {
+  const asks = new Map();
+  const add = (name, what, state, screen) => {
+    const a = asks.get(name) ?? { name, what, states: [], screens: [] };
+    if (state !== undefined && !a.states.includes(state)) a.states.push(state);
+    if (!a.screens.includes(screen)) a.screens.push(screen);
+    asks.set(name, a);
+  };
+  for (const screen of SCREENS) {
+    const dir = join(root, LAYOUTS, screen);
+    for (const f of readdirSync(dir).filter((n) => n.endsWith('.json')).sort()) {
+      const walk = (e) => {
+        if (typeof e.part === 'string') add(e.part, 'part', typeof e.state === 'string' ? e.state : undefined, screen);
+        if (typeof e.icon === 'string') add(e.icon, 'icon', undefined, screen);
+        for (const c of e.children ?? []) walk(c);
+      };
+      for (const e of readJson(join(dir, f)).elements ?? []) walk(e);
+    }
+  }
+  for (const a of asks.values()) a.states.sort();
+  return new Map([...asks].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
+}
+
+/** A file of the planning record: from the tree where it is checked out, else from git, one blob. */
+function recordFile(root, rev, path) {
+  const here = join(root, path);
+  if (existsSync(here)) return readFileSync(here);
+  return execFileSync('git', ['show', `${rev}:${path}`], { cwd: root, maxBuffer: 1 << 28 });
+}
+
+/**
+ * --take: renew assets-src/ui-kit/ from the planning record. For every name the screens ask, the record's
+ * row, the rows it leans on (the states of a row of states, the piece a tinted copy is made of, the floor of
+ * a hollow frame) and the kit's file of each, byte for byte, under original/ by its own name.
+ */
+export function take(root = ROOT, rev = 'origin/main') {
+  const recordBytes = recordFile(root, rev, RECORD);
+  const record = JSON.parse(recordBytes.toString('utf8'));
+  const want = new Set();
+  const lean = (name) => {
+    const row = record[name];
+    if (!row || want.has(name)) return;
+    want.add(name);
+    for (const to of Object.values(row.states ?? {})) lean(to);
+    if (typeof row.copy_of === 'string') lean(row.copy_of);
+    if (typeof row.floor === 'string') lean(row.floor);
+  };
+  const asks = asksOf(root);
+  for (const a of asks.values()) {
+    const row = record[a.name];
+    if (!row) continue;
+    if (row.states) {
+      // Of a row of states: the states the screens ask and the one it shows with none.
+      want.add(a.name);
+      for (const s of new Set([...a.states, row.default_state])) if (row.states[s]) lean(row.states[s]);
+    } else lean(a.name);
+  }
+  const rows = {};
+  const files = new Map();
+  for (const name of [...want].sort()) {
+    const { file, made: _made, ...row } = record[name];
+    if (row.states) row.states = sorted(Object.fromEntries(Object.entries(row.states).filter(([, to]) => want.has(to))));
+    if (typeof file === 'string') {
+      // The record names its files by the path of the machine it was made on; the repo's path begins at `references/`.
+      const at = file.indexOf('references/');
+      if (at >= 0 && !row.placeholder) {
+        const source = file.slice(at);
+        const original = source.startsWith(KIT_FILES) ? `original/${source.slice(KIT_FILES.length)}` : `original/drafts/${source.slice(source.lastIndexOf('/') + 1)}`;
+        const bytes = recordFile(root, rev, source);
+        files.set(original, bytes);
+        row.source = source;
+        row.original = original;
+        row.sha256 = sha256(bytes);
+      } else row.no_kit_file = file; // a placeholder the compose tool drew for itself: no piece of the kit
+    }
+    rows[name] = row;
+  }
+  const face = recordFile(root, rev, FACE.from), licence = recordFile(root, rev, FACE.licence);
+  const name = (p) => p.slice(p.lastIndexOf('/') + 1);
+  files.set(`fonts/${name(FACE.from)}`, face);
+  files.set(`fonts/${name(FACE.licence)}`, licence);
+  const kit = {
+    note: 'Written by `node pipeline/art/ui_kit.mjs --take`; never by hand. The rows are those of the slicing record as they stand (the machine path of `file` cut to the repo path `source`, the history `made` left out); `original` is the kit\'s file, byte for byte, under this folder.',
+    record: { path: RECORD, sha256: sha256(recordBytes) },
+    screens: SCREENS,
+    fonts: { [FACE.role]: { source: FACE.from, file: `fonts/${name(FACE.from)}`, sha256: sha256(face), licence_source: FACE.licence, licence: `fonts/${name(FACE.licence)}`, licence_sha256: sha256(licence) } },
+    rows,
+  };
+  const dir = join(root, SRC);
+  rmSync(join(dir, 'original'), { recursive: true, force: true });
+  for (const [path, bytes] of files) { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), bytes); }
+  writeFileSync(join(dir, 'kit.json'), json(kit));
+  return { rows: Object.keys(rows).length, files: files.size };
+}
+
+/**
+ * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
+ * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number }}
+ */
+export function build(root = ROOT) {
+  const faults = [];
+  const kit = readJson(join(root, SRC, 'kit.json'));
+  const codeStates = Object.keys(readJson(join(root, STYLES)).states ?? {}).filter((k) => !k.startsWith('_'));
+  const asks = asksOf(root);
+  const files = new Map();
+  const originals = {};
+  const parts = {};
+  const byCode = {};
+  const lacking = [];
+  const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
+
+  /** The picture of a row: copied once, its header's size held to the record's. */
+  const picture = (name) => {
+    const row = kit.rows[name];
+    const from = `${SRC}/${row.original}`;
+    const out = `kit/${name}${row.original.slice(row.original.lastIndexOf('.')).toLowerCase()}`;
+    if (!files.has(out)) {
+      const path = join(root, from);
+      if (!existsSync(path)) { faults.push(`${name}: its original ${from} is not there (run --take)`); return null; }
+      const bytes = readFileSync(path);
+      if (sha256(bytes) !== row.sha256) faults.push(`${name}: ${from} is not the file kit.json holds (sha256)`);
+      const size = sizeOf(bytes, from);
+      if (size[0] !== row.size?.[0] || size[1] !== row.size?.[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${row.size?.join(' x ')}`);
+      files.set(out, bytes);
+      originals[from] = row.sha256;
+    }
+    return { file: out, from };
+  };
+
+  /** The register's row of a row of the record that has a picture; null (with the reason) where it cannot be laid. */
+  const rowOf = (name) => {
+    const row = kit.rows[name];
+    const kind = KIND[row.kind];
+    if (!kind) return { why: `the record's kind "${row.kind}" is none the painter lays` };
+    if (kind === 'frame' && !(row.slice && row.slice_pt > 0)) return { why: 'a frame with no slice or no slice_pt in the record' };
+    if (kind === 'plate' && !Array.isArray(row.caps)) return { why: 'a plate with no caps in the record' };
+    const pic = picture(name);
+    if (!pic) return { why: 'its original is not there' };
+    const out = { file: pic.file, size: row.size, frame: { x: 0, y: 0, w: row.size[0], h: row.size[1] }, kind };
+    if (kind === 'frame') out.slice = row.slice;
+    if (kind === 'plate') out.caps = row.caps;
+    for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    if (row.kind !== kind) out.kit_kind = row.kind;
+    out.from = pic.from;
+    return { row: out };
+  };
+
+  const lay = (name) => {
+    if (parts[name] || byCode[name]) return true;
+    const row = kit.rows[name];
+    if (!row) return false;
+    if (BY_CODE.includes(row.kind)) { const { status: _s, by_code: _b, ...rest } = row; byCode[name] = rest; return true; }
+    if (typeof row.copy_of === 'string') {
+      // The same picture in another colour: one file, the colour given by the code (`ink`).
+      const base = kit.rows[row.copy_of];
+      if (!base?.original) return false;
+      const made = rowOf(row.copy_of);
+      if (!made.row) return false;
+      parts[name] = { ...made.row, copy_of: row.copy_of, ...(row.ink !== undefined ? { ink: true, ink_colour: row.ink } : {}) };
+      return true;
+    }
+    if (!row.original) return false;
+    const made = rowOf(name);
+    if (!made.row) { faults.push(`${name}: ${made.why}`); return false; }
+    parts[name] = made.row;
+    if (typeof row.floor === 'string' && !lay(row.floor)) faults.push(`${name}: its floor ${row.floor} has no picture`);
+    return true;
+  };
+
+  for (const a of asks.values()) {
+    const row = kit.rows[a.name];
+    if (!row) { lack(a, 'the slicing record holds no row of this name'); continue; }
+    if (row.states) {
+      // A row of states has no picture of its own: it shows its default state's, and names the others.
+      const states = {};
+      for (const [state, to] of Object.entries(row.states)) if (lay(to)) states[state] = to;
+      const first = parts[row.states[row.default_state]];
+      const missing = a.states.filter((s) => !states[s] && !codeStates.includes(s));
+      if (!first || missing.length) { lack({ ...a, states: missing.length ? missing : a.states }, !first ? `its default state "${row.default_state}" has no picture` : 'the record holds no picture of these states'); if (!first) continue; }
+      parts[a.name] = { ...first, states: sorted(states), default_state: row.default_state };
+      continue;
+    }
+    if (!lay(a.name)) { lack(a, row.placeholder ? 'the record holds only a placeholder the compose tool drew by code, no piece of the kit' : row.copy_of ? `the piece it is a copy of, ${row.copy_of}, has no picture` : 'the record names no file of the kit for it'); continue; }
+    // A state the layouts ask that is neither a picture nor a state the kit makes by code.
+    const odd = a.states.filter((s) => !codeStates.includes(s));
+    if (odd.length) lack({ ...a, states: odd }, 'a state that is neither a picture of the record nor a state the styles make by code (src/data/ui/styles.json, states)');
+  }
+
+  // The face.
+  const fonts = {};
+  for (const [role, f] of Object.entries(kit.fonts ?? {})) {
+    const path = join(root, SRC, f.file), lic = join(root, SRC, f.licence);
+    if (!existsSync(path) || !existsSync(lic)) { faults.push(`the face ${f.file} or its licence is not there (run --take)`); continue; }
+    const bytes = readFileSync(path), text = readFileSync(lic);
+    if (sha256(bytes) !== f.sha256 || sha256(text) !== f.licence_sha256) faults.push(`the face ${f.file} or its licence is not the file kit.json holds (sha256)`);
+    const { family, weights } = faceOf(bytes);
+    if (!family) { faults.push(`the face ${f.file} names no family`); continue; }
+    files.set(f.file, bytes);
+    files.set(f.licence, text);
+    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), licence: f.licence, from: `${SRC}/${f.file}`, sha256: f.sha256 };
+  }
+
+  const asked = (name) => asks.get(name)?.screens;
+  for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; }
+  const register = {
+    version: VERSION,
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The interface kit\'s parts for the HUD, the Level up screen and the chest opening: each row is a part by the layout\'s name, its file under assets/ui/, its box on that file (`frame`), how it is laid (`kind`, `slice` with `slice_pt`, `caps`), and the original it is a byte copy of (`from`, with its sha256 under `originals`). The numbers are those of the slicing record.',
+    record: kit.record,
+    screens: kit.screens,
+    originals: sorted(originals),
+    fonts,
+    parts: sorted(parts),
+    by_code: sorted(byCode),
+    lacking,
+  };
+  files.set('kit/register.json', Buffer.from(json(register)));
+
+  // The row of what ships, in the shape `npm run marks` reads (rule 3): every file by name, each with the
+  // original it is a byte copy of; the register is made by code and says so through its manifest.
+  const made = readJson(join(root, SRC, MADE));
+  const sheets = [];
+  const frames = {};
+  const packOriginals = { ...originals };
+  for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
+    const at = sheets.length;
+    sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes) });
+    if (path === 'kit/register.json') { frames[`${made.part}/whole`] = { sheet: at }; continue; }
+    const font = Object.values(kit.fonts ?? {}).find((f) => f.file === path || f.licence === path);
+    if (font) {
+      const from = `${SRC}/${path}`;
+      frames[`${path.slice(path.lastIndexOf('/') + 1)}/whole`] = { sheet: at, from: [from] };
+      packOriginals[from] = path === font.file ? font.sha256 : font.licence_sha256;
+      continue;
+    }
+    const name = path.slice('kit/'.length, path.lastIndexOf('.'));
+    const [w, h] = kit.rows[name].size;
+    frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[name].original}`] };
+  }
+  const pack = {
+    packer: PACKER,
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of. The screens read kit/register.json, not this file.',
+    sources: { [`${SRC}/${MADE}`]: sha256(readFileSync(join(root, SRC, MADE))), [`${SRC}/kit.json`]: sha256(readFileSync(join(root, SRC, 'kit.json'))) },
+    originals: sorted(packOriginals),
+    sheets,
+    frames,
+  };
+  files.set('pack.json', Buffer.from(json(pack)));
+  let bytes = 0;
+  for (const b of files.values()) bytes += b.length;
+  return { register, files, faults, bytes };
+}
+
+const walk = (dir, under = '') => (existsSync(dir) ? readdirSync(dir).sort().flatMap((n) => (statSync(join(dir, n)).isDirectory() ? walk(join(dir, n), `${under}${n}/`) : [`${under}${n}`])) : []);
+
+/** --check: what lies in public/assets/ui/ against what the sources give now. The faults by name; none when whole. */
+export function check(root = ROOT, out = join(root, OUT)) {
+  const made = build(root);
+  const faults = [...made.faults];
+  const have = walk(out);
+  for (const [path, bytes] of made.files) {
+    if (!have.includes(path)) faults.push(`${OUT}/${path} is not there`);
+    else if (!Buffer.from(bytes).equals(readFileSync(join(out, path)))) faults.push(`${OUT}/${path} is not what the sources give now`);
+  }
+  for (const path of have) if (!made.files.has(path)) faults.push(`${OUT}/${path} is a file the kit did not write`);
+  return { ...made, faults };
+}
+
+/** Write public/assets/ui/ whole: what was there and is no longer made goes. */
+export function write(root = ROOT, out = join(root, OUT)) {
+  const made = build(root);
+  if (made.faults.length) return made;
+  rmSync(out, { recursive: true, force: true });
+  for (const [path, bytes] of made.files) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), bytes); }
+  return made;
+}
+
+/** The list a reader wants: what is laid, what is by code, what the kit lacks. */
+export function listOf(register) {
+  const lines = [];
+  const rows = Object.entries(register.parts);
+  lines.push(`PARTS (${rows.length}):`);
+  for (const [name, r] of rows) lines.push(`  ${name}: ${r.kind}${r.kit_kind ? ` (${r.kit_kind})` : ''}, ${r.size.join(' x ')}${r.slice ? `, slice ${r.slice.left} ${r.slice.top} ${r.slice.right} ${r.slice.bottom} at ${r.slice_pt} pt` : ''}${r.caps ? `, caps ${r.caps.join(' ')}` : ''}${r.states ? `, states ${Object.keys(r.states).join(', ')}` : ''}${r.copy_of ? `, ${r.copy_of} in another ink` : ''}, ${r.status ?? 'no status'}${r.asked_by ? `; asked by ${r.asked_by.join(', ')}` : '; leaned on'}`);
+  const code = Object.keys(register.by_code);
+  lines.push(`BY CODE (${code.length}): ${code.join(', ')}`);
+  lines.push(`LACKING (${register.lacking.length}):`);
+  for (const l of register.lacking) lines.push(`  ${l.name}${l.states ? ` [${l.states.join(', ')}]` : ''} (${l.what}; asked by ${l.screens.join(', ')}): ${l.why}`);
+  return lines.join('\n');
+}
+
+function main(argv) {
+  const has = (flag) => argv.includes(flag);
+  const value = (flag) => (argv.includes(flag) ? argv[argv.indexOf(flag) + 1] : undefined);
+  if (has('--take')) {
+    const t = take(ROOT, value('--rev') ?? 'origin/main');
+    console.log(`ui kit: took ${t.rows} rows of ${RECORD} and ${t.files} files into ${SRC}/`);
+  }
+  const made = has('--check') || has('--list') ? check(ROOT) : write(ROOT);
+  if (has('--list')) console.log(listOf(made.register));
+  const pictures = [...made.files.keys()].filter((p) => /\.(png|webp)$/.test(p)).length;
+  console.log(`ui kit: ${Object.keys(made.register.parts).length} parts on ${pictures} pictures, ${Object.keys(made.register.by_code).length} by code, ${made.register.lacking.length} lacking, ${made.files.size} files, ${made.bytes} bytes${has('--check') ? made.faults.length ? '' : ', whole' : ''}`);
+  for (const f of made.faults) console.error(`ui kit: FAULT: ${f}`);
+  if (made.faults.length && !has('--list')) process.exitCode = 1;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main(process.argv.slice(2));

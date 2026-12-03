@@ -1,0 +1,146 @@
+// The interface kit's script (pipeline/art/ui_kit.mjs): every name the three screens ask has a part of the
+// register, is drawn by code, or is listed as lacking with the screens that ask it; every row has its file,
+// byte for byte its original; the slices are the record's and lie inside the picture; the same sources give
+// the same bytes; and the check names what moved.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+
+type Sides = { left: number; top: number; right: number; bottom: number };
+type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[] };
+type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
+type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; licence: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
+
+const WORK = join(ROOT, 'out/work/kit-vitest');
+const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+const made = build(ROOT);
+const register = made.register as Register;
+const files = made.files as Map<string, Uint8Array>;
+const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')).states).filter((k) => !k.startsWith('_'));
+
+afterAll(() => rmSync(WORK, { recursive: true, force: true }));
+
+describe('the interface kit, sliced for the HUD, the Level up screen and the chest opening', () => {
+  it('builds with no fault and lays parts', () => {
+    expect(made.faults).toEqual([]);
+    expect(Object.keys(register.parts).length).toBeGreaterThan(0);
+    expect(SCREENS).toEqual(['hud', 'level_up', 'chest']);
+  });
+
+  it('every part and icon the three layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
+    const asks = asksOf(ROOT);
+    expect(asks.size).toBeGreaterThan(0);
+    const unanswered: string[] = [];
+    for (const a of asks.values()) {
+      const lacks = register.lacking.filter((l) => l.name === a.name);
+      for (const l of lacks) expect(l.screens, a.name).toEqual(a.screens);
+      const row = register.parts[a.name];
+      const whole = lacks.some((l) => l.states === undefined);
+      if (row === undefined && register.by_code[a.name] === undefined && !whole) unanswered.push(a.name);
+      if (row === undefined) continue;
+      // A state is a picture of its own (the row's `states`), a state the styles make by code, or listed.
+      for (const s of a.states) if (row.states?.[s] === undefined && !codeStates.includes(s) && !lacks.some((l) => l.states?.includes(s))) unanswered.push(`${a.name} | ${s}`);
+    }
+    expect(unanswered).toEqual([]);
+    // Nothing is listed as lacking that no screen asks, and none both laid whole and listed whole.
+    for (const l of register.lacking) {
+      expect(asks.has(l.name), l.name).toBe(true);
+      expect(l.screens.length, l.name).toBeGreaterThan(0);
+      for (const s of l.screens) expect(SCREENS).toContain(s);
+      expect(l.why.length, l.name).toBeGreaterThan(0);
+      if (l.states === undefined) expect(register.parts[l.name], l.name).toBeUndefined();
+    }
+  });
+
+  it('writes a row only with its file, a byte copy of the original its `from` names', () => {
+    for (const [name, row] of Object.entries(register.parts)) {
+      // The painter's rule of a file (src/ui/kit-register.ts): under assets/ui/, no way out of it.
+      expect(/^[a-z0-9][A-Za-z0-9._/-]*$/.test(row.file) && !row.file.includes('..'), name).toBe(true);
+      const bytes = files.get(row.file);
+      expect(bytes, `${name}: ${row.file}`).toBeDefined();
+      expect(register.originals[row.from], `${name}: ${row.from}`).toBe(sha(bytes!));
+      expect(sha(readFileSync(join(ROOT, row.from))), name).toBe(register.originals[row.from]);
+      expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
+    }
+  });
+
+  it('gives the size of the picture itself and slices that lie inside it', () => {
+    for (const [name, row] of Object.entries(register.parts)) {
+      const [w, h] = sizeOf(files.get(row.file)!, row.file);
+      expect(row.size, name).toEqual([w, h]);
+      expect(row.frame, name).toEqual({ x: 0, y: 0, w, h });
+      expect(['frame', 'plate', 'piece'], name).toContain(row.kind);
+      if (row.kind === 'frame') {
+        const s = row.slice!;
+        expect(s.left > 0 && s.top > 0 && s.right > 0 && s.bottom > 0, name).toBe(true);
+        expect(s.left + s.right < w && s.top + s.bottom < h, name).toBe(true);
+        expect(row.slice_pt! > 0, name).toBe(true);
+      }
+      if (row.kind === 'plate') {
+        const [l, r] = row.caps!;
+        expect(l > 0 && r > 0 && l + r < w, name).toBe(true);
+      }
+      for (const [state, to] of Object.entries(row.states ?? {})) expect(register.parts[to], `${name} | ${state}`).toBeDefined();
+      if (row.floor !== undefined) expect(register.parts[row.floor], `${name}: floor`).toBeDefined();
+      if (row.copy_of !== undefined) expect(register.parts[row.copy_of]?.file, name).toBe(row.file);
+    }
+  });
+
+  it('ships the face with its licence, the family and the weights read from the file', () => {
+    const face = register.fonts.display;
+    expect(face).toBeDefined();
+    const bytes = files.get(face!.file)!;
+    expect(faceOf(bytes)).toEqual({ family: face!.family, weights: face!.weights ?? null });
+    expect(face!.family.length).toBeGreaterThan(0);
+    expect(new TextDecoder().decode(files.get(face!.licence)!)).toContain('SIL OPEN FONT LICENSE');
+  });
+
+  it('names every shipped file in the row that npm run marks reads, each with its original or as made by code', () => {
+    const pack = JSON.parse(new TextDecoder().decode(files.get('pack.json')!));
+    expect(pack.packer).toBe(PACKER);
+    expect(pack.sheets.map((s: { file: string }) => s.file).sort()).toEqual([...files.keys()].filter((p) => p !== 'pack.json').sort());
+    for (const [key, f] of Object.entries(pack.frames as Record<string, { sheet: number; from?: string[] }>)) {
+      expect(pack.sheets[f.sheet], key).toBeDefined();
+      if (f.from === undefined) { expect(key.split('/')[0], key).toBe(JSON.parse(readFileSync(join(ROOT, SRC, 'made/part.json'), 'utf8')).part); continue; }
+      for (const o of f.from) expect(pack.originals[o], `${key}: ${o}`).toBe(sha(readFileSync(join(ROOT, o))));
+    }
+  });
+
+  it('gives the same bytes from the same sources', () => {
+    const again = build(ROOT).files as Map<string, Uint8Array>;
+    expect([...again].map(([p, b]) => `${p} ${sha(b)}`)).toEqual([...files].map(([p, b]) => `${p} ${sha(b)}`));
+  });
+
+  it('keeps every file under the repo\'s limit of a file', () => {
+    for (const [path, b] of files) expect(b.length, path).toBeLessThan(50 * 1024 * 1024);
+  });
+
+  it('checks what it wrote as whole, and names a file that moved, one that is missing and one it did not write', () => {
+    rmSync(WORK, { recursive: true, force: true });
+    write(ROOT, WORK);
+    expect(check(ROOT, WORK).faults).toEqual([]);
+    const first = Object.values(register.parts)[0]!.file;
+    const kept = readFileSync(join(WORK, first));
+    writeFileSync(join(WORK, first), Buffer.concat([kept, Buffer.from([0])]));
+    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not what the sources give now`]);
+    rmSync(join(WORK, first));
+    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/${first} is not there`]);
+    writeFileSync(join(WORK, first), kept);
+    writeFileSync(join(WORK, 'kit/stray.png'), kept);
+    expect(check(ROOT, WORK).faults).toEqual([`${OUT}/kit/stray.png is a file the kit did not write`]);
+  });
+
+  it('holds what lies in public/assets/ui/, where it lies there, to the sources as they are now', () => {
+    if (!existsSync(join(ROOT, OUT))) return; // public/assets/ is committed by the packs' owner alone; a tree without it has nothing to hold
+    expect(check(ROOT).faults).toEqual([]);
+  });
+
+  it('prints the list of parts, of parts by code and of parts lacking', () => {
+    const list = listOf(register);
+    expect(list).toContain(`PARTS (${Object.keys(register.parts).length})`);
+    expect(list).toContain(`LACKING (${register.lacking.length})`);
+    for (const l of register.lacking) expect(list).toContain(l.name);
+  });
+});
