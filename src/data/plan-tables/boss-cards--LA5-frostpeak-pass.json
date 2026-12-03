@@ -452,7 +452,7 @@
           "STATED: Corpsehound and Mega Devourer charge without blind-side positioning counterplay",
           "Holding inside the bald blind head's marked 120 deg left-flank sector for 1.5 s makes the two heads fight over the pine club for a 1.8 s open stagger",
           "Turns the Ettin's two-headed body into a readable flank-holding play distinct from wall stuns and prop-baiting",
-          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+          "`game-plan/ENEMIES-bosses.md` (citing The Clashify)"
         ],
         [
           "Wall-shatter rebound stuns Frostbow Draugr (`frostbow.shard_tell_s` = 0.90, `frostbow.rebound_stun_s` = 1.6)",
@@ -460,7 +460,7 @@
           "STATED: Manager throws phones that bounce off walls and leaves a brief punish window",
           "Arrow wall-impact triggers two reflected 0.90 s Bolt lines (meeting the boss tell floor); angling a shot near the wall lets the Draugr's own shard snap its bowstring for a 1.6 s open stagger",
           "Turns a kiting archer's wall hazard into a skill play the rider can aim back at the boss, instead of passive extra bullets",
-          "`game-plan/ENEMIES-bosses.md` (citing [AppGamer, Chapter 11](https://www.appgamer.com/survivorio/chapter-11-armory-warning))"
+          "`game-plan/ENEMIES-bosses.md` (citing AppGamer, Chapter 11)"
         ],
         [
           "Crag Wyvern Matriarch S3 Frost Breath Cone replaces 360 deg Shockwave ring (`matriarch.s3_tell_s` = 1.0)",
@@ -468,7 +468,7 @@
           "STATED: Queen Papillon sprays projectiles and spawns mobs without a flank-interrupt rule",
           "Forward 90 deg 3.0 L Cone (1.0 s tell, Hit) leaves her back open; striking her flanks during the inhale cancels the summon and earns a 1.8 s open stagger",
           "Rewards bold flanking behind a grounded flier instead of forcing the rider to wait out an unavoidable ring and summon",
-          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+          "`game-plan/ENEMIES-bosses.md` (citing The Clashify)"
         ],
         [
           "Icebound Mortarman Ice-Spike Box-In (`mortarman.spike_life_s` = 4.0, `mortarman.box_radius_L` = 3.0, `mortarman.boxed_open_s` = 1.8)",
@@ -476,7 +476,7 @@
           "STATED: Chairman hops and explodes without shell-placement box-in counterplay",
           "Circling tight during Bo1 so all three aimed shells land within 3.0 L of him hems his stone mortar in with three solid ice-spike clusters for a 1.8 s open stagger, separate from self-blast",
           "Flips normal Bombardier kiting into tight close-in shell placement and gives a signature distinct from the kit's self-blast counter",
-          "`game-plan/ENEMIES-bosses.md` (citing [The Clashify](https://theclashify.com/survivor-io-chapter-guide))"
+          "`game-plan/ENEMIES-bosses.md` (citing The Clashify)"
         ],
         [
           "Mammoth Bull Platform Crew rattle stagger (`mammoth.platform_stagger_s` = 1.5)",

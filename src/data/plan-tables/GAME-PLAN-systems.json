@@ -1170,8 +1170,8 @@
         [
           "D1",
           "Weapons fire on their own",
-          "Weapons fire on their own cooldowns ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon); Steam pointer in research/systems/feature_gap_researcher.md)",
-          "`Standard attacks fire automatically` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Weapons fire on their own cooldowns (VS wiki, Weapons; Steam pointer in research/systems/feature_gap_researcher.md)",
+          "`Standard attacks fire automatically` (MiniReview)",
           "Same",
           "Both games; the player's skill is the route he rides."
         ],
@@ -1186,8 +1186,8 @@
         [
           "D3",
           "Facing kept when still; starts facing right",
-          "Knife and others fire `in the faced direction`; Flames of Misspell in the moving or last moved direction (found by the auditor) ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
-          "Shotgun, sword and bat attack in the direction the survivor is moving ([App Store story](https://apps.apple.com/us/mac/story/id1641743438)); facing when still UNKNOWN",
+          "Knife and others fire `in the faced direction`; Flames of Misspell in the moving or last moved direction (found by the auditor) (VS wiki, Weapons)",
+          "Shotgun, sword and bat attack in the direction the survivor is moving (App Store story); facing when still UNKNOWN",
           "Last ridden direction, kept when still; right at the start",
           "Lance couch and Frost Horn need a stable facing; a fixed start means the first swing goes where the knight is drawn looking."
         ],
@@ -1210,7 +1210,7 @@
         [
           "D6",
           "Contact damage and safety windows",
-          "Brief invulnerability after a card pick and after Floor Chicken (found by the auditor; [VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up), [Pickups](https://vampire.survivors.wiki/w/Pickups)); a window after a hit is UNKNOWN",
+          "Brief invulnerability after a card pick and after Floor Chicken (found by the auditor; VS wiki, Level up, Pickups); a window after a hit is UNKNOWN",
           "UNKNOWN",
           "Short safety after a hit and after a hand or chest closes (LR60), outline pulse and a recoil on the picture only, never moved (LR69), passes heavies while safe",
           "Stops chain deaths in a crowd, which reads as unfair; agreed with the enemies file. No competitor is claimed as the model."
@@ -1218,71 +1218,71 @@
         [
           "D7",
           "Revive",
-          "Revival PowerUp, 1 rank, permanent: `Revives once with 50% health` ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
-          "Older main-chapter reports list an ad, coins or gems to revive, with nearby enemies cleared ([Reddit thread](https://www.reddit.com/r/Survivorio/comments/13680ls/anyone_know_how_the_revive_system_works/), found by the auditor); current price and limit UNKNOWN. Survivor Showdown players complain about gem revives (research/systems/feature_gap_researcher.md, line 117)",
+          "Revival PowerUp, 1 rank, permanent: `Revives once with 50% health` (VS wiki, PowerUps)",
+          "Older main-chapter reports list an ad, coins or gems to revive, with nearby enemies cleared (Reddit thread, found by the auditor); current price and limit UNKNOWN. Survivor Showdown players complain about gem revives (research/systems/feature_gap_researcher.md, line 117)",
           "Bought once with gold and kept for good: one revive in every run, share of health, attacks in flight removed, pushback, safety (LR21, LR34)",
           "VS model, no toll per death. The clearing matches S.io's, so rising is not an instant second death. A whole second life, in a lord fight as anywhere; lands 4 to 8 are tuned for the rider who owns it, and a rider who skips it is not promised the same band (LR87)."
         ],
         [
           "D8",
           "Aim rules never random",
-          "Magic Wand `Fires at the nearest enemy`, Knife `in the faced direction`, King Bible `Orbits around the character`, Cross `Aims at nearest enemy, has boomerang effect`, Runetracer `bounces around`, Peachone `Bombards in a circling zone`; but Lightning Ring `Strikes at random enemies` and Fire Wand fires at a random enemy ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
-          "Lightning Emitter: `Lightning shower on random target area` ([S.io wiki](https://survivorio.fandom.com/wiki/Lightning_Emitter)); Kunai attacks one zombie at a time, Guardian tops `spin around you`, Drill Shot bounces off the screen edges, Revolver fires the way the survivor faces ([AppGamer](https://www.appgamer.com/survivorio/best-weapons-tier-list)); Sharkmaw is one example of random aim (research/systems/weapon_system_researcher.md, line 79)",
+          "Magic Wand `Fires at the nearest enemy`, Knife `in the faced direction`, King Bible `Orbits around the character`, Cross `Aims at nearest enemy, has boomerang effect`, Runetracer `bounces around`, Peachone `Bombards in a circling zone`; but Lightning Ring `Strikes at random enemies` and Fire Wand fires at a random enemy (VS wiki, Weapons)",
+          "Lightning Emitter: `Lightning shower on random target area` (S.io wiki); Kunai attacks one zombie at a time, Guardian tops `spin around you`, Drill Shot bounces off the screen edges, Revolver fires the way the survivor faces (AppGamer); Sharkmaw is one example of random aim (research/systems/weapon_system_researcher.md, line 79)",
           "Every weapon has one of six rules (Aim column). Closest pairs: Greatsword with Whip and S.io's bat; Knight's Lance and Cinder Hatchets with Knife and Revolver; Longbow with Magic Wand and Kunai; Spiked Flail, Censer and Iron Bulwark with King Bible and Guardian; Rime Glaive with Cross; Rune Stones with Runetracer and Drill Shot; Thunder Bell with Lightning Ring and Lightning Emitter, made nearest instead of random",
           "AppGamer's writer turns down the Lightning Emitter's random spot, and players in the repo file complain of unreliable aim. A rule the player can learn lets him steer the crowd into it. The Thunder Bell keeps the lightning feel and S.io's boss value, since a boss near the knight is struck first."
         ],
         [
           "D9",
           "18 weapons, ranks 1 to 5",
-          "Many weapons max at level 8 ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
-          "Active skills have 5 levels, then an Evo; passives level to 5 but do not evolve themselves ([S.io wiki, Skills](https://survivorio.fandom.com/wiki/Skills), [One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Many weapons max at level 8 (VS wiki, Weapons)",
+          "Active skills have 5 levels, then an Evo; passives level to 5 but do not evolve themselves (S.io wiki, Skills, One Chilled Gamer)",
           "Weapons: five ranks, then evolve. Relics: five ranks, never evolve",
           "S.io's shape. Five steps fit a 10 minute level; every pick is a visible step. 18 is Brandon's approved count (spine)."
         ],
         [
           "D10",
           "Evolution rule",
-          "Max weapon plus counterpart plus chest; most evolution chests come at or after 10:00, with stage exceptions such as an early Mad Forest chest (found by the auditor) ([VS wiki, Evolution](https://vampire.survivors.wiki/w/Evolution))",
-          "5 stars plus the passive at level 1; AllClash reports a chest then gives it for sure ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)); LevelWinner says some EVOs are also offered as a level-up choice ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Max weapon plus counterpart plus chest; most evolution chests come at or after 10:00, with stage exceptions such as an early Mad Forest chest (found by the auditor) (VS wiki, Evolution)",
+          "5 stars plus the passive at level 1; AllClash reports a chest then gives it for sure (AllClash); LevelWinner says some EVOs are also offered as a level-up choice (LevelWinner)",
           "Rank 5 plus the relic at any rank; only a chest evolves, at any time; two ready changes are a visible choice with Not now (LR25)",
           "A deliberate milestone, not a copy: the chest is the moment the player waits for (UI13, UI14), and a card among cards would waste it. VS's 10:00 gate would block evolutions in a 10 minute level. The first run is aimed so the Greatsword can evolve."
         ],
         [
           "D11",
           "Fusion rule",
-          "Union: base weapons fully levelled, removed, one slot ([VS wiki, Evolution](https://vampire.survivors.wiki/w/Evolution))",
-          "Combination skills such as Type-A plus Type-B Drone make Destroyer ([S.io wiki](https://survivorio.fandom.com/wiki/Weapon_Skill_Evolution_Guide))",
+          "Union: base weapons fully levelled, removed, one slot (VS wiki, Evolution)",
+          "Combination skills such as Type-A plus Type-B Drone make Destroyer (S.io wiki)",
           "Two rank 5 weapons plus a chest; one slot freed",
           "Both games have a two-into-one join; the freed slot is the reward a player feels. Not a claim that every union in either game works this way."
         ],
         [
           "D12",
           "Pickups: heal, magnet, bomb, freeze; never time out",
-          "Floor Chicken, Vacuum, Rosary, Orologion from light sources ([VS wiki, Pickups](https://vampire.survivors.wiki/w/Pickups))",
-          "Crates drop money, meat, magnets, bombs; pickups vanish if off screen too long ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Floor Chicken, Vacuum, Rosary, Orologion from light sources (VS wiki, Pickups)",
+          "Crates drop money, meat, magnets, bombs; pickups vanish if off screen too long (LevelWinner)",
           "Roast Haunch, Rallying Horn, Powder Keg, Stillwater Phial, from props; they stay",
-          "All four come from the two games. Keeping them lets a player save a heal for later, as the S.io beginner guide advises ([YouTube guide](https://www.youtube.com/watch?v=drcN7iXly00)). Not claimed unique."
+          "All four come from the two games. Keeping them lets a player save a heal for later, as the S.io beginner guide advises (YouTube guide). Not claimed unique."
         ],
         [
           "D13",
           "Three cards, no repeats",
-          "Base hand of 3; a 4th only by Luck ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
-          "3 random choices ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Base hand of 3; a 4th only by Luck (VS wiki, Level up)",
+          "3 random choices (One Chilled Gamer)",
           "Three legal picks when three exist, else the fallbacks (LR24); side by side on computer and iPad, stacked rows on an upright phone",
           "Both games' base hand is three. Dusk Knight has Luck (Gambler's Bones) but it raises critical hits and chest quality, not hand size, so the hand stays three on every device (LR9)."
         ],
         [
           "D14",
           "Which weapons are open; found, lent, bought",
-          "Seven base weapons start unlocked; others open by deeds such as `Find a Rosary`, `Destroy 20 light sources`, `Survive 10 minutes with any character` ([VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon)); a late base weapon comes after the final stage (found by the auditor)",
-          "Skills open by chapter in a 2024 player log ([Reddit](https://www.reddit.com/r/Survivorio/comments/1bl2krx/when_things_unlock_guide/), found by the auditor); exact gates UNKNOWN",
+          "Seven base weapons start unlocked; others open by deeds such as `Find a Rosary`, `Destroy 20 light sources`, `Survive 10 minutes with any character` (VS wiki, Weapons); a late base weapon comes after the final stage (found by the auditor)",
+          "Skills open by chapter in a 2024 player log (Reddit, found by the auditor); exact gates UNKNOWN",
           "Ten open from run 1; eight found, two in LA1 and one in each of LA2 to LA7, none in LA8; on loan in every run of that level until bought; FOUND badge; revealed when shown; never a starter; no blocking screen (LR23)",
           "Neither game saves its weapons for the end. Two in the first land keep its second half fresh; one a land after that means every land but the last brings a new weapon, and the last is played with the whole kit. A loan that repeats lets a player try before paying, and a lost run never wastes the find."
         ],
         [
           "D15",
           "No rarity shown; badges for kind and state",
-          "Hidden selection weight per item ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up)); a NEW mark, the level and the partner on cards (LR8)",
+          "Hidden selection weight per item (VS wiki, Level up); a NEW mark, the level and the partner on cards (LR8)",
           "NEW, the level and the partner (LR8)",
           "Border is the Card Frame cosmetic; badges Weapon or Relic, NEW, EVOLVE READY, MUTATION, FOUND",
           "Items have fixed ranks, so a rarity says nothing. A bought frame cannot also be a code. Labels, not colour alone, read for colour-blind players."
@@ -1290,10 +1290,10 @@
         [
           "D16",
           "Reroll, Banish, Hold, Skip",
-          "Reroll, Skip, Banish bought as PowerUps, two per rank ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps)); Banish can remove a carried item and does not use up the pick (LR38)",
-          "Reroll bought in the Evolution tree in an older guide ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); current prices and limits UNKNOWN",
+          "Reroll, Skip, Banish bought as PowerUps, two per rank (VS wiki, PowerUps); Banish can remove a carried item and does not use up the pick (LR38)",
+          "Reroll bought in the Evolution tree in an older guide (LevelWinner); current prices and limits UNKNOWN",
           "One each per run free; Skip free; extra Reroll bought with gold; each button shows its count and what it does (exact rules C6)",
-          "Spine counts. A new player has all four from run 1. Hold follows Brotato's free lock ([Brotato wiki, Shop](https://brotato.wiki.spellsandguns.com/Shop))."
+          "Spine counts. A new player has all four from run 1. Hold follows Brotato's free lock (Brotato wiki, Shop)."
         ],
         [
           "D17",
@@ -1306,80 +1306,80 @@
         [
           "D18",
           "Early guarantees",
-          "Fills out with extra items when fewer than 3 are available; this is a fallback, not a new-weapon guarantee ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
+          "Fills out with extra items when fewer than 3 are available; this is a fallback, not a new-weapon guarantee (VS wiki, Level up)",
           "UNKNOWN",
           "New weapon in hands 1 and 2 while a slot is free, a FOUND loan counting; a carried rank from hand 3; Reroll keeps the guarantee (exact rules B2, B4)",
-          "Brotato guarantees `Exactly 2 Weapons` in its first two shops ([Brotato wiki, Shop](https://brotato.wiki.spellsandguns.com/Shop)). The build takes shape in the first minute."
+          "Brotato guarantees `Exactly 2 Weapons` in its first two shops (Brotato wiki, Shop). The build takes shape in the first minute."
         ],
         [
           "D19",
           "Three gem tiers; merging",
-          "Blue, green and red gems; red also carries the overflow (found by the auditor; [VS wiki, Experience Gem](https://vampire.survivors.wiki/w/Experience_Gem))",
-          "Green, blue, gold crystals ([Pocket Gamer](https://pocketgamer.io/tips-and-tricks/))",
+          "Blue, green and red gems; red also carries the overflow (found by the auditor; VS wiki, Experience Gem)",
+          "Green, blue, gold crystals (Pocket Gamer)",
           "Three tiers by size and colour (PA3); past a gem count, new gems join the nearest large gem",
           "Both games. Colour plus size reads for colour-blind players; merging keeps an endless field from throwing experience away."
         ],
         [
           "D20",
           "Chest sources and 1, 3, 5",
-          "Chests mostly from bosses; 1 item, or 3 or 5 by Luck ([VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
-          "Minibosses and bosses drop chests with 1, 3 or 5 items plus gold ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Chests mostly from bosses; 1 item, or 3 or 5 by Luck (VS wiki, Treasure Chest)",
+          "Minibosses and bosses drop chests with 1, 3 or 5 items plus gold (LevelWinner)",
           "Elites on kill and middle bosses: at most six (levels 1 and 2) or seven; a caught Runner's war chest (3 or 5) replaces its chest; 1, 3 or 5 plus gold",
           "Both games. Up to seven chests in 10 minutes keeps the big moments coming, and each must be earned by a kill. These are the most a level gives, not a count every run gets."
         ],
         [
           "D21",
           "Slots 6 weapons and 6 relics",
-          "Six weapons and six passive items from level-ups ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up), [VS wiki, Weapons](https://vampire.survivors.wiki/w/Weapon))",
-          "6 active and 6 passive ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "Six weapons and six passive items from level-ups (VS wiki, Level up, VS wiki, Weapons)",
+          "6 active and 6 passive (One Chilled Gamer)",
           "6 and 6, a play-review setting; 6+4 is a test option",
           "Both games use 6+6, which keeps partner freedom. Six of the 12 relics fit in one run, so choosing which six is a real build choice. Brandon is torn (spine) and judges it at the play review (LR37)."
         ],
         [
           "D22",
           "Fallback cards",
-          "Extra gold or Floor Chicken when nothing is left ([VS wiki, Level up](https://vampire.survivors.wiki/w/Level_up))",
-          "Healing or gold skills once slots are full ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/))",
+          "Extra gold or Floor Chicken when nothing is left (VS wiki, Level up)",
+          "Healing or gold skills once slots are full (AllClash)",
           "Heal, then gold, whenever fewer than three legal picks exist (LR24)",
           "Both games agree. Covers a part-full build too, not only a maxed one."
         ],
         [
           "D23",
           "Chests wait; open on touch; arrow",
-          "Chests are not drawn to the player; marked by a yellow or golden arrow, arcana chests purple ([VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
-          "Guides advise leaving boss chests until an evolution is ready ([AllClash](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)); chest markers UNKNOWN",
+          "Chests are not drawn to the player; marked by a yellow or golden arrow, arcana chests purple (VS wiki, Treasure Chest)",
+          "Guides advise leaving boss chests until an evolution is ready (AllClash); chest markers UNKNOWN",
           "Waits on the ground; off-screen arrow",
           "VS's arrow, not claimed unique; keeps the timing trick S.io players use."
         ],
         [
           "D24",
           "Chest redraw and Quick Chests",
-          "Quick Treasures opens later; early chests play in full (found by the auditor; [VS wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
-          "A player reports tapping to skip the chest show ([Reddit](https://www.reddit.com/r/Survivorio/comments/17a1sx2/does_anyone_just_leave_this_chest_because_it/), found by the auditor)",
+          "Quick Treasures opens later; early chests play in full (found by the auditor; VS wiki, Treasure Chest)",
+          "A player reports tapping to skip the chest show (Reddit, found by the auditor)",
           "Redraw bought once and kept: one redraw charge in every run, shown as Redraw (1); it changes which items get the rank places and never the count, the gold or a chosen change (LR21); skip from the first chest",
           "Redraws in Halls of Torment and Brotato are a few charges a run; one on every chest would turn each reward into a chore (LR21). Quick Chests respects a player who has seen the show."
         ],
         [
           "D25",
           "Lands and levels open in order; lords give mounts",
-          "Stages unlock by achievement, such as reaching level 20 in Mad Forest ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
-          "`Completing a chapter unlocks the next` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Stages unlock by achievement, such as reaching level 20 in Mad Forest (VS wiki, Stages)",
+          "`Completing a chapter unlocks the next` (MiniReview)",
           "Win a level to open the next; beat a lord to open a land and win a mount",
           "S.io rule. Clear, and the mount gives every land a prize the player sees."
         ],
         [
           "D26",
           "World map with fog",
-          "Stage list, not a map ([VS wiki, Stage Selection](https://vampire.survivors.wiki/w/Stage_Selection))",
-          "The Battle page is a chapter hub with the chapter's art, Longest Survived and the Chapter Chest ([MedievalFun screenshot](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg), found by the auditor)",
+          "Stage list, not a map (VS wiki, Stage Selection)",
+          "The Battle page is a chapter hub with the chapter's art, Longest Survived and the Chapter Chest (MedievalFun screenshot, found by the auditor)",
           "Map of the realm, idea A; fog over locked lands and unopened levels with locks still readable; each level shows Longest survived, then Cleared",
           "HIS. The realm shows how far the player has come, which a list or a one-chapter hub does not."
         ],
         [
           "D27",
           "Level length, boss times, warning",
-          "30, 20 or 15 minute stages ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
-          "In S.io's Chapter 1, bosses every 5 minutes and a final boss at 15:00 ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Legacy chapters ran 8 minutes on square maps or 15 on open and vertical maps, with five elites at different times ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys), found by the auditor)",
+          "30, 20 or 15 minute stages (VS wiki, Stages)",
+          "In S.io's Chapter 1, bosses every 5 minutes and a final boss at 15:00 (LevelWinner). Legacy chapters ran 8 minutes on square maps or 15 on open and vertical maps, with five elites at different times (Phasecast video, found by the auditor)",
           "10 minutes, 15 for level 10; spine boss times; 3 second warning; length a play-review setting",
           "HIS times. Shorter than VS and closest to S.io's short square maps, so a phone run fits a break; two or three bosses keep a peak every few minutes. The warning gives time to steer before the ring shuts."
         ],
@@ -1387,7 +1387,7 @@
           "D28",
           "Boss arena and the stopped clock",
           "UNKNOWN",
-          "Bosses at 5, 10, 15 `kill everything on the screen`; the cage walls `dissolve and turn into ability energy` ([YouTube beginner guide](https://www.youtube.com/watch?v=drcN7iXly00)); fights in a boss zone ([AppGamer](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); older players report that the clock stops in fights and on choices and chests ([Reddit](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/), found by the auditor); current footage UNKNOWN",
+          "Bosses at 5, 10, 15 `kill everything on the screen`; the cage walls `dissolve and turn into ability energy` (YouTube beginner guide); fights in a boss zone (AppGamer); older players report that the clock stops in fights and on choices and chests (Reddit, found by the auditor); current footage UNKNOWN",
           "Ordinary enemies die and leave gems with no kill credit (LR33); ring closes (LR29); clock stops; called helpers pay nothing; the kill pays once as the ring breaks into gems (LR1); a live elite withdraws (LR4)",
           "Follows S.io's reported stopped clock; not claimed unique. A long fight never eats the level's time, and paying once on the kill means leaving the boss alive to farm helpers gains nothing."
         ],
@@ -1419,14 +1419,14 @@
           "D32",
           "Mounts cosmetic, same stats",
           "Characters differ in stats (research/systems/feature_gap_researcher.md, line 133)",
-          "Survivors differ in abilities ([AllClash](https://www.allclash.com/best-survivor-in-survivor-io-guide/)); mounts add stats and are unlocked with shards (repo line 102); whether shards are bought or earned is not settled there",
+          "Survivors differ in abilities (AllClash); mounts add stats and are unlocked with shards (repo line 102); whether shards are bought or earned is not settled there",
           "Same stats; pick for looks; earned, never sold",
           "Spine. No mount is a must-have; mutations give the change in play. A lord's prize keeps its weight only if it cannot be bought."
         ],
         [
           "D33",
           "Levels differ by map shape, enemies, event",
-          "Open and confined stages, walls and corridors ([VS wiki, Stage Selection](https://vampire.survivors.wiki/w/Stage_Selection))",
+          "Open and confined stages, walls and corridors (VS wiki, Stage Selection)",
           "Square, open and vertical maps (research/systems/enemy_spawn_researcher.md)",
           "Open Field, Walled Courtyard, Bridge by level number; enemy set; a featured event; bridge wide enough for the ring",
           "Both games use shapes. Ten levels of one land need more than new numbers, and a fixed pattern lets the player know what the next level holds."
@@ -1434,8 +1434,8 @@
         [
           "D34",
           "Gold kept on death",
-          "All gold kept on death or quit ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/3734079155585481570/), [PCMag](https://www.pcmag.com/reviews/vampire-survivors-for-pc))",
-          "One tester's six short lost runs each paid 2,500 gold, and a 2:13 screenshot in the same report shows 2,520 ([DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); a general rule is UNKNOWN",
+          "All gold kept on death or quit (Steam discussion, PCMag)",
+          "One tester's six short lost runs each paid 2,500 gold, and a 2:13 screenshot in the same report shows 2,520 (DumbGameLab); a general rule is UNKNOWN",
           "A share kept (setting), plus survival bonuses earned and a floor",
           "HIS that a share is lost (Nov 27, LR22). VS keeps all; Dusk Knight keeps a share, and the survival bonuses mean a near win still pays for the time put in."
         ],
@@ -1443,7 +1443,7 @@
           "D35",
           "Leave, Restart, Abandon",
           "Quitting counts as a death and keeps all gold (same Steam discussion)",
-          "The quit dialog warns that quitting gives no rewards ([DumbGameLab screenshot](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp), found by the auditor)",
+          "The quit dialog warns that quitting gives no rewards (DumbGameLab screenshot, found by the auditor)",
           "Save and leave keeps the run (LR59); End the run, Restart and Abandon pay the death share only, no bonuses and no floor; the confirm shows the amount",
           "Between the two: leaving is never better than dying, so it is not a trick, and not a total loss as in S.io."
         ],
@@ -1451,23 +1451,23 @@
           "D36",
           "Replays pay base; first-clear bonus",
           "UNKNOWN",
-          "Chapter rewards tied to milestones, usually bosses ([TheClashify](https://theclashify.com/survivor-io-wiki))",
+          "Chapter rewards tied to milestones, usually bosses (TheClashify)",
           "Base on replay; bonus once",
           "Gives a reason to push forward and still pays for practice."
         ],
         [
           "D37",
           "Gold from props, carriers, chests, bonuses",
-          "Coin bags from light sources; chest gold ([VS wiki, Pickups](https://vampire.survivors.wiki/w/Pickups), [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
-          "Gold from kills and from surviving, coins and sacks from crates, a lump sum in chests ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Coin bags from light sources; chest gold (VS wiki, Pickups, Treasure Chest)",
+          "Gold from kills and from surviving, coins and sacks from crates, a lump sum in chests (LevelWinner)",
           "Props, the Plunderer's pile, chests, bonuses; not every kill",
           "VS model, not S.io's per-kill gold. Gold that drops at chosen places keeps a detour worth taking, and the screen is not littered with coins."
         ],
         [
           "D38",
           "Permanent upgrades",
-          "27 PowerUps, ranks 1 to 10; refund returns all gold, with small rounding exceptions (found by the auditor) ([VS wiki, PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
-          "Evolve nodes cost gold, and the number of upgrades is limited by Adventure Level ([MedievalFun guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/); [MedievalFun Evolve screenshot](https://medievalfun.com/wp-content/uploads/2023/04/Evolve-upgrades-and-Adventure-level.jpg), found by the auditor); special nodes use another currency (auditor); refunds UNKNOWN",
+          "27 PowerUps, ranks 1 to 10; refund returns all gold, with small rounding exceptions (found by the auditor) (VS wiki, PowerUps)",
+          "Evolve nodes cost gold, and the number of upgrades is limited by Adventure Level (MedievalFun guide; MedievalFun Evolve screenshot, found by the auditor); special nodes use another currency (auditor); refunds UNKNOWN",
           "Ten stat kinds, five ranks, bought with gold, all open from the start; the three single purchases; free full refund of all of it (LR61)",
           "VS's free refund and gold price. No S.io-style Adventure Level gate, since Dusk Knight has no account level, so a stuck player can always buy power."
         ],
@@ -1475,15 +1475,15 @@
           "D39",
           "Starters bought with gold",
           "Characters bring their own starting weapon (repo line 133)",
-          "The equipped weapon gives the first skill ([One Chilled Gamer](https://onechilledgamer.com/survivor-io-skill-guide/))",
+          "The equipped weapon gives the first skill (One Chilled Gamer)",
           "Greatsword free; three bought",
           "Spine. The first purchases change how a run opens."
         ],
         [
           "D40",
           "Store layout B and tabs",
-          "Selected item and Buy together below the PowerUp grid ([PowerUps wiki](https://vampire.survivors.wiki/w/PowerUps); [Recovery purchase screenshot](https://www.setreadygame.com/wp-content/uploads/2022/03/Recovery-Powerup-1024x638.jpg))",
-          "Stock and purchase actions together in the shop ([Survivor.io guide](https://medievalfun.com/survivor-io-guide-tips-and-tricks-for-beginners/))",
+          "Selected item and Buy together below the PowerUp grid (PowerUps wiki; Recovery purchase screenshot)",
+          "Stock and purchase actions together in the shop (Survivor.io guide)",
           "Six tabs: Weapons, Armour, Dyes, Banners, Card Frames, Horse Cloth (LR7)",
           "Project Planner's Round 5 recommendation was approved with the report on Nov 29. B is the Store; A is comparison only. Screen sizes and the fixed action are in SCREENS-menus, Round 6 Store, Loadout and prompts."
         ],
@@ -1491,14 +1491,14 @@
           "D41",
           "Prices up front, no random buys, no ads",
           "Phone version: ads only as an after-run offer, no pop-ups (research/systems/ui_ux_menu_researcher.md, line 124)",
-          "Ad-unlocked chests, gem packages, daily free crates ([Pocket Gamer](https://pocketgamer.io/tips-and-tricks/))",
+          "Ad-unlocked chests, gem packages, daily free crates (Pocket Gamer)",
           "Gold only, fixed prices, no ads",
           "Spine: free with gold only. The player is never asked to watch or pay, which S.io asks; close to VS's after-run offer, with none at all. Read with LR513: this stands for the showcase and for store version 1.0; from store version 1.1 one ad a run may be chosen at death for an extra try, and there is still no ad for gold (`STORES.md` section 11)."
         ],
         [
           "D42",
           "Codex: Armoury and Bestiary",
-          "Collection marks unknown items with a question mark ([VS wiki, Collection](https://vampire.survivors.wiki/w/Collection)); Bestiary shows kills, unseen entries hidden, a description, then HP and stats ([VS wiki, Bestiary](https://vampire.survivors.wiki/w/Bestiary)); recipes sit in a separate Grim Grimoire (found by the auditor; [VS wiki, Grim Grimoire](https://vampire.survivors.wiki/w/Grim_Grimoire))",
+          "Collection marks unknown items with a question mark (VS wiki, Collection); Bestiary shows kills, unseen entries hidden, a description, then HP and stats (VS wiki, Bestiary); recipes sit in a separate Grim Grimoire (found by the auditor; VS wiki, Grim Grimoire)",
           "A comparable in-game bestiary with recipes is UNKNOWN",
           "Dark shapes with a hint; paintings; lore, then stats, kills and lands; recipes on the weapon's own entry, linked from the relic",
           "VS model. The one change: the recipe sits on the item's own entry, from both sides, so there is one place to look."
@@ -1506,7 +1506,7 @@
         [
           "D43",
           "Achievements give looks; full list",
-          "Achievements, shown as Unlocks, open characters, items and stages; tasks read as short deeds with the number in them: `Get King Bible to Level 4.`, `Survive 5 minutes with Pasqualina.`, `Defeat a total of 3000 Skeletons.` Whether live progress shows is not stated (UNKNOWN) ([VS wiki, Unlocks](https://vampire.survivors.wiki/w/Unlocks))",
+          "Achievements, shown as Unlocks, open characters, items and stages; tasks read as short deeds with the number in them: `Get King Bible to Level 4.`, `Survive 5 minutes with Pasqualina.`, `Defeat a total of 3000 Skeletons.` Whether live progress shows is not stated (UNKNOWN) (VS wiki, Unlocks)",
           "Milestones grant currencies or open systems (repo line 104)",
           "Achievements pay only the prestige sets and the special dyes (the list is `GAME-PLAN-catalogue.md`'s); tasks in VS's wording; each shows its count on its row, its reward tile and Results",
           "VS's wording, narrowed to looks so no stat or weapon waits on a side task. Showing the count everywhere goes past VS, so a player always knows how far he is."
@@ -1514,71 +1514,71 @@
         [
           "D44",
           "HUD contents",
-          "Kill count top right beside gold; a short health bar under the character ([survivorslikes UI walkthrough](https://survivorslikes.com/videogame/vampire-survivors/), [Game Design Lab UI](https://teemo.dev/game-design/vampire-survivors/systems/ui-ux-design/), from SCREENS-run.md DR-3, DR-4)",
-          "Pause left, clock centre, gold and kills right, health under the survivor, no build rows on the field; skills on pause ([S.io HUD capture](https://dumbgamelab.com/ref/img/survivor-io/first-run.t.webp), found by the auditor)",
+          "Kill count top right beside gold; a short health bar under the character (survivorslikes UI walkthrough, Game Design Lab UI, from SCREENS-run.md DR-3, DR-4)",
+          "Pause left, clock centre, gold and kills right, health under the survivor, no build rows on the field; skills on pause (S.io HUD capture, found by the auditor)",
           "What Brandon passed, plus kill count, thin health bar under the mount (setting hides it), rank pips, Ready mark (LR10, LR35)",
-          "Halls of Torment shows kills and numeric health ([survivorslikes](https://survivorslikes.com/videogame/halls-of-torment/)). The two rows stay on the field, unlike S.io, because the pips and the Ready mark tell the player when the next chest matters; the phone layout is checked with a full build so tells, the mount and the boss bar stay readable."
+          "Halls of Torment shows kills and numeric health (survivorslikes). The two rows stay on the field, unlike S.io, because the pips and the Ready mark tell the player when the next chest matters; the phone layout is checked with a full build so tells, the mount and the boss bar stay readable."
         ],
         [
           "D45",
           "Five elites per level, three schedules",
           "UNKNOWN",
-          "Five elites per chapter on both 8 and 15 minute maps, at different times ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys), found by the auditor); minibosses with a red aura ([LevelWinner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Five elites per chapter on both 8 and 15 minute maps, at different times (Phasecast video, found by the auditor); minibosses with a red aura (LevelWinner)",
           "Five at fixed clock times in three schedules (levels 1 and 2, levels 3 to 9, level 10; `elite_times_s` in `BALANCE.md`), a thin steady gold rim with a dark outer line (LR70, EN11, EN27); the first chest on LA1 level 1 is a target, not a clock promise",
           "S.io count, ROUND3-DECISIONS. Spaced chest moments between bosses; the schedule changes with the boss count so no elite lands just before a boss."
         ],
         [
           "D46",
           "Six status effects",
-          "Concrete examples: Clock Lancet freezes; bosses resist or are immune to freeze ([VS wiki, Freeze](https://vampire.survivors.wiki/w/Freeze)); a general one-per-element rule is UNKNOWN",
-          "Concrete examples: Forcefield slows, the bat bleeds (search excerpts, [WhatIfGaming](https://whatifgaming.com/survivor-io-tier-list-best-weapons-and-skills/)); a general rule is UNKNOWN",
+          "Concrete examples: Clock Lancet freezes; bosses resist or are immune to freeze (VS wiki, Freeze); a general one-per-element rule is UNKNOWN",
+          "Concrete examples: Forcefield slows, the bat bleeds (search excerpts, WhatIfGaming); a general rule is UNKNOWN",
           "One status per element, each with source, rank, length, stacking, boss rule and icon in the status table",
           "A build reads at a glance: one element, one mark (weapons_relics_mutations_v2.md). Bosses taking freeze at half follows VS's boss resistance and keeps boss fights from being frozen flat."
         ],
         [
           "D47",
           "Main menu layout B, approved (LR123; was the working pick, LR15)",
-          "Basic PC menu: Start, then Collection, Power Up, Unlocks, Credits, gold and Options at the top ([VS menu screenshot](https://vampire.survivors.wiki/images/Main_menu_-_basic.png), found by the auditor)",
-          "Portrait lobby with Start on the chapter, and tabs Shop, Equipment, Battle, Trials, Evolve; some tabs locked on a fresh account ([S.io lobby](https://dumbgamelab.com/ref/img/survivor-io/lobby.t.webp), found by the auditor)",
+          "Basic PC menu: Start, then Collection, Power Up, Unlocks, Credits, gold and Options at the top (VS menu screenshot, found by the auditor)",
+          "Portrait lobby with Start on the chapter, and tabs Shop, Equipment, Battle, Trials, Evolve; some tabs locked on a fresh account (S.io lobby, found by the auditor)",
           "UI10-3; Resume only with a saved run; locked entries show with a lock",
           "Spine pick. Resume first when it exists, so a phone player is back in one tap; locks as in S.io tell the player what comes next."
         ],
         [
           "D48",
           "First launch: Ride and gear, then straight in",
-          "Home, then Start, then the character pick; the stage pick is skipped until a second stage opens ([VS wiki, Stages](https://vampire.survivors.wiki/w/Stages))",
-          "Fresh account goes into a first run with locked tabs (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Home, then Start, then the character pick; the stage pick is skipped until a second stage opens (VS wiki, Stages)",
+          "Fresh account goes into a first run with locked tabs (found by the auditor; DumbGameLab)",
           "Title with Ride and a gear; first Ride starts LA1 level 1; reduce motion read from the first frame (LR28)",
           "Dusk Knight has one knight, so the first tap is play, and a player who needs sound, flashing or controls set can do it before any fight."
         ],
         [
           "D49",
           "Comfort settings",
-          "Damage numbers, flashing effects, screen shake options ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
-          "Sound and music, vibration, effects, damage numbers, joystick and quality on the panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Damage numbers, flashing effects, screen shake options (VS wiki, Options)",
+          "Sound and music, vibration, effects, damage numbers, joystick and quality on the panel inspected (found by the auditor; DumbGameLab)",
           "Those plus effect brightness, text size, colour-safe marks",
           "About 1 in 12 men have a colour vision deficiency (research/systems/ui_ux_menu_researcher.md, line 93). Settings named as seen, not as a full list of either game's."
         ],
         [
           "D50",
           "Blood on, with an off switch",
-          "`Disable blood` option ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
-          "No blood option on the settings panel inspected (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); elsewhere UNKNOWN",
+          "`Disable blood` option (VS wiki, Options)",
+          "No blood option on the settings panel inspected (found by the auditor; DumbGameLab); elsewhere UNKNOWN",
           "On by default, Off turns sprays to dust with the same signal",
           "Mature tone (spine); the switch as in VS."
         ],
         [
           "D51",
           "Touch stick, keys, controller",
-          "Touch stick with two joystick types ([VS wiki, Options](https://vampire.survivors.wiki/w/Options))",
-          "`A simple virtual joystick` ([MiniReview](https://minireview.io/arcade/survivor-io))",
+          "Touch stick with two joystick types (VS wiki, Options)",
+          "`A simple virtual joystick` (MiniReview)",
           "Floating stick, remappable keys, controller, dead zone default, menus walked by keys or D-pad, Back on Escape or B",
           "Both games, plus remapping and full keyboard and controller menus."
         ],
         [
           "D52",
           "Saving",
-          "Local slots, Steam Cloud, manual cross-platform upload (research/systems/feature_gap_researcher.md, line 56); cross-platform progress through a Poncle Account (found by the auditor; [Poncle](https://poncle.games/accounts))",
+          "Local slots, Steam Cloud, manual cross-platform upload (research/systems/feature_gap_researcher.md, line 56); cross-platform progress through a Poncle Account (found by the auditor; Poncle)",
           "Same-system restore; cross-system needs support (same file, line 107)",
           "On-device save, one saved run, the same hand and chest on resume, export code with a preview before import (LR27)",
           "HIS: a browser save may be lost. The export code is better than a support ticket, and a phone call never costs a run."
@@ -1586,8 +1586,8 @@
         [
           "D53",
           "Language",
-          "14 interface languages on Steam ([Steam](https://store.steampowered.com/app/1794680/Vampire_Survivors/), found by the auditor)",
-          "5 languages on the US App Store listing ([App Store](https://apps.apple.com/us/app/survivor-io/id1528941310), found by the auditor)",
+          "14 interface languages on Steam (Steam, found by the auditor)",
+          "5 languages on the US App Store listing (App Store, found by the auditor)",
           "Built for translation from the first day; English in the browser build; other languages decided with the store release (LR36)",
           "The player gains a translation that has been checked; one nobody can check is worse than none. Long labels are tested from the start so a later language fits."
         ],
@@ -1595,15 +1595,15 @@
           "D54",
           "Pause shows the build",
           "Pause shows the build with stats and the map, and recipes once unlocked (found by the auditor)",
-          "Pause shows skills and damage (found by the auditor; [DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "Pause shows skills and damage (found by the auditor; DumbGameLab)",
           "Ranks, partners, damage per weapon, total stats, hits taken",
           "Both games; lets a player plan the next pick without the card screen."
         ],
         [
           "D55",
           "Results show each gold line",
-          "Results show time, kills, level and damage per weapon (found by the auditor; [VS wiki, Results](https://vampire.survivors.wiki/w/Results))",
-          "Lost runs show a gold reward ([DumbGameLab](https://dumbgamelab.com/ref/en/survivor-io/)); line-by-line breakdown UNKNOWN",
+          "Results show time, kills, level and damage per weapon (found by the auditor; VS wiki, Results)",
+          "Lost runs show a gold reward (DumbGameLab); line-by-line breakdown UNKNOWN",
           "VS's lines plus each gold line apart, gold lost, chest gold, reveals and achievement counts",
           "The player sees why a win pays more and what a loss still bought."
         ],
@@ -1618,8 +1618,8 @@
         [
           "D57",
           "The record shown for a level",
-          "Stage Selection shows the stage's time limit, not a personal best ([VS Stage Selection screenshot](https://vampire.survivors.wiki/images/Stage_Selection_UI.jpg), found by the auditor)",
-          "The chapter shows Longest Survived, for example 6m 28s ([MedievalFun screenshot](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg), found by the auditor)",
+          "Stage Selection shows the stage's time limit, not a personal best (VS Stage Selection screenshot, found by the auditor)",
+          "The chapter shows Longest Survived, for example 6m 28s (MedievalFun screenshot, found by the auditor)",
           "Before the first clear, `Longest survived` with the wave-clock time; after, a tick and `Cleared` (LR14); a lord level also keeps the best a lord fight got (LR68)",
           "S.io's record. A fastest time means nothing on a fixed clock, and the wave clock leaves out pause and stopped boss fights, so it measures what the player survived."
         ]

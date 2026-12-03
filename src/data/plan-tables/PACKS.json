@@ -127,7 +127,7 @@
           "Stage 2, once the shell runs on his Mac (`STORES.md` section 3)",
           "The store adapter, and the plugin's proof on an iPhone in Xcode with a local StoreKit file (section 11)",
           "Store chat writes it. Brandon runs it on his Mac",
-          "a Mac with Xcode. No paid developer account and nothing set up in App Store Connect. What account Xcode itself asks to put a build on his phone is UNKNOWN (looked on [Apple Developer Documentation: Setting up StoreKit Testing in Xcode](https://developer.apple.com/documentation/xcode/setting-up-storekit-testing-in-xcode)); `STORES.md` section 8 speaks of it"
+          "a Mac with Xcode. No paid developer account and nothing set up in App Store Connect. What account Xcode itself asks to put a build on his phone is UNKNOWN (looked on Apple Developer Documentation: Setting up StoreKit Testing in Xcode); `STORES.md` section 8 speaks of it"
         ],
         [
           "Stage 2, after the Google Play developer account exists",
@@ -158,25 +158,25 @@
       "rows": [
         [
           "The order of the list",
-          "The oldest pack on top, in three captures; one capture at a launch shows the new pack above an older one (MEASURED by `menu_practice_reader`, [Cant Select New DLC?, Reddit r/VampireSurvivors](https://www.reddit.com/r/VampireSurvivors/comments/1oiiqow/cant_select_new_dlc/))",
+          "The oldest pack on top, in three captures; one capture at a launch shows the new pack above an older one (MEASURED by `menu_practice_reader`, Cant Select New DLC?, Reddit r/VampireSurvivors)",
           "The newest first (P2C-185 d)",
           "Nothing else in the game makes a new pack known (section 3). The top of the list is the one place a returning player meets it without scrolling. The order is a field of the pack list, so it is turned without code"
         ],
         [
           "The wallet",
-          "Its gold counter stands in the pack list's header (MEASURED by Project Planner in the captures, P2C-185 f; the reader read the same, MEASURED by `menu_practice_reader`, [Expansions, Vampire Survivors Wiki](https://vampire.survivors.wiki/w/Expansions))",
+          "Its gold counter stands in the pack list's header (MEASURED by Project Planner in the captures, P2C-185 f; the reader read the same, MEASURED by `menu_practice_reader`, Expansions, Vampire Survivors Wiki)",
           "No wallet (P2C-184 d)",
           "Gold buys nothing on these pages"
         ],
         [
           "A page for each pack",
-          "None found. A row holds the picture, the name and the price, and nothing says what is inside (STATED, [Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games](https://primagames.com/tips/is-vampire-survivors-dlc-legacy-of-the-moonlight-available-on-mobile-android-and-ios-answered))",
+          "None found. A row holds the picture, the name and the price, and nothing says what is inside (STATED, Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games)",
           "A page for each pack with what is inside (section 5)",
           "The player sees what a pack gives before the store's sheet opens"
         ],
         [
           "After a purchase",
-          "The app restarts to load the pack (STATED, [Vampire Survivors Legacy of the Moonspell DLC Is Out Now on iOS and Android, TouchArcade](https://toucharcade.com/2023/03/14/vampire-survivors-legacy-of-the-moonspell-dlc-mobile-download-release-date-price-iphone-android-ios-poncle/), STATED, [Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games](https://primagames.com/tips/is-vampire-survivors-dlc-legacy-of-the-moonlight-available-on-mobile-android-and-ios-answered))",
+          "The app restarts to load the pack (STATED, Vampire Survivors Legacy of the Moonspell DLC Is Out Now on iOS and Android, TouchArcade, STATED, Is Vampire Survivors DLC Legacy of the Moonspell available on Mobile, Prima Games)",
           "No restart and no download (section 6, state 5)",
           "The restart stands in Vampire Survivors players' fault reports (P2C-184 f)"
         ]
@@ -199,67 +199,67 @@
           "1. The price is not yet read",
           "A waiting mark in the price's place. It cannot be pressed",
           "Asks the store for the price strings",
-          "Apple: `Display the total billing price for each in-app purchase you offer, regardless of type. People need to know the total billing amount for every purchase they consider.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)). Google: `Developers must clearly and accurately inform users about the terms and pricing of their app or any in-app features or subscriptions offered for purchase.` (STATED, read by me, [Google, Play Console Help: Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en))"
+          "Apple: `Display the total billing price for each in-app purchase you offer, regardless of type. People need to know the total billing amount for every purchase they consider.` (STATED, read by me, Apple, Human Interface Guidelines: In-App Purchase). Google: `Developers must clearly and accurately inform users about the terms and pricing of their app or any in-app features or subscriptions offered for purchase.` (STATED, read by me, Google, Play Console Help: Payments)"
         ],
         [
           "2. The store cannot be reached, or returns no product",
           "`Cannot reach the store.` and `TRY AGAIN`. The cards, the pictures and the contents still show, from the game's own pack list. An owned pack still reads `Owned`",
           "Asks the store again on `TRY AGAIN`",
-          "Google, of a billing fault: `you could show an error message specifying something went wrong and offer a Try again button to give the user the option of a manual retry after they address the issue.` (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors)). Apple names a network error among the errors of a purchase (STATED, [Apple Developer Documentation: StoreKitError](https://developer.apple.com/documentation/storekit/storekiterror)) and gives no words for the player: UNKNOWN (looked on [Apple Developer Documentation: Product.PurchaseError](https://developer.apple.com/documentation/storekit/product/purchaseerror))"
+          "Google, of a billing fault: `you could show an error message specifying something went wrong and offer a Try again button to give the user the option of a manual retry after they address the issue.` (STATED, read by me, Android Developers: Handle BillingResult response codes). Apple names a network error among the errors of a purchase (STATED, Apple Developer Documentation: StoreKitError) and gives no words for the player: UNKNOWN (looked on Apple Developer Documentation: Product.PurchaseError)"
         ],
         [
           "3. Purchases are not allowed on the phone",
           "`Purchases are turned off on this device.` The price is shown and the button is dimmed",
           "Asks the store whether payments can be made, before it offers the button",
-          "Apple: `consider hiding your store or displaying UI that explains why the store isnʼt available.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)); and `a person can’t authorize payments, so don’t offer Apple In-App Purchases or external purchases.` (STATED, read by me, [Apple Developer Documentation: canMakePayments](https://developer.apple.com/documentation/storekit/appstore/canmakepayments))"
+          "Apple: `consider hiding your store or displaying UI that explains why the store isnʼt available.` (STATED, read by me, Apple, Human Interface Guidelines: In-App Purchase); and `a person can’t authorize payments, so don’t offer Apple In-App Purchases or external purchases.` (STATED, read by me, Apple Developer Documentation: canMakePayments)"
         ],
         [
           "4. Pressed",
           "The button waits while the store's sheet lies over the game",
           "Starts one purchase through `PurchaseService`. Shows no prompt of its own",
-          "Apple: `Use the default confirmation sheet. When someone makes a purchase using Apple In-App Purchase, the system displays a confirmation sheet to help prevent accidental purchases. Don’t modify or replicate this sheet.` (STATED, read by me, [Apple, Human Interface Guidelines: In-App Purchase](https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase)). Google: `In-app pricing must match the pricing displayed in the user-facing Play billing interface.` (STATED, read by me, [Google, Play Console Help: Payments](https://support.google.com/googleplay/android-developer/answer/9858738?hl=en))"
+          "Apple: `Use the default confirmation sheet. When someone makes a purchase using Apple In-App Purchase, the system displays a confirmation sheet to help prevent accidental purchases. Don’t modify or replicate this sheet.` (STATED, read by me, Apple, Human Interface Guidelines: In-App Purchase). Google: `In-app pricing must match the pricing displayed in the user-facing Play billing interface.` (STATED, read by me, Google, Play Console Help: Payments)"
         ],
         [
           "5. Bought",
           "The page stays and reads `Owned`. One notice: `{pack} added.` The things can be worn at once. No restart and no download",
           "Grants the things. Then it finishes the purchase (Apple) or acknowledges it (Google, within three days)",
-          "Apple: `Call finish() to complete a transaction after you deliver the purchased content or enable the purchased service.` (STATED, read by me, [Apple Developer Documentation: finish()](https://developer.apple.com/documentation/storekit/transaction/finish())). Google: `You should grant entitlement only when the state is PURCHASED.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate)); and the purchase is acknowledged `within three days so that the purchase isn't automatically refunded and entitlement revoked` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+          "Apple: `Call finish() to complete a transaction after you deliver the purchased content or enable the purchased service.` (STATED, read by me, Apple Developer Documentation: finish()). Google: `You should grant entitlement only when the state is PURCHASED.` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app); and the purchase is acknowledged `within three days so that the purchase isn't automatically refunded and entitlement revoked` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app)"
         ],
         [
           "6. Cancelled",
           "The price again. No message",
           "Nothing",
-          "Apple gives a cancel its own result: `The user canceled the purchase.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult](https://developer.apple.com/documentation/storekit/product/purchaseresult)). Google: `This is informational only and can fail gracefully.` (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors))"
+          "Apple gives a cancel its own result: `The user canceled the purchase.` (STATED, read by me, Apple Developer Documentation: Product.PurchaseResult). Google: `This is informational only and can fail gracefully.` (STATED, read by me, Android Developers: Handle BillingResult response codes)"
         ],
         [
           "7. Failed",
           "The notice `Purchase not completed.` and the price again. Nothing is said about a charge",
           "Nothing is granted",
-          "Apple lists the errors and gives no words for the player: UNKNOWN (looked on [Apple Developer Documentation: Product.PurchaseError](https://developer.apple.com/documentation/storekit/product/purchaseerror)). Google: as in state 2 (STATED, read by me, [Android Developers: Handle BillingResult response codes](https://developer.android.com/google/play/billing/errors))"
+          "Apple lists the errors and gives no words for the player: UNKNOWN (looked on Apple Developer Documentation: Product.PurchaseError). Google: as in state 2 (STATED, read by me, Android Developers: Handle BillingResult response codes)"
         ],
         [
           "8. Waiting for approval (Ask to Buy, a pending payment)",
           "The notice `Waiting for approval. The pack arrives when the purchase is approved.` Where the store's record lets the game read that a purchase waits, the action place reads `Pending` and cannot be pressed",
           "Grants nothing. Listens for changes from launch on. The approval arrives while the game runs or at a later launch, and then the pack is granted with the notice of state 5",
-          "Apple: `The purchase is pending, and requires action from the customer.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult.pending](https://developer.apple.com/documentation/storekit/product/purchaseresult/pending)); `If a pending purchase succeeds, StoreKit delivers the resulting Transaction in the transaction updates.` (STATED, read by me, [Apple Developer Documentation: Product.PurchaseResult.pending](https://developer.apple.com/documentation/storekit/product/purchaseresult/pending)); `Create a Task to iterate through the transactions from the listener as soon as your app launches.` (STATED, read by me, [Apple Developer Documentation: updates](https://developer.apple.com/documentation/storekit/transaction/updates)). Google: `Your app must enable and support pending transactions for one-time products.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate)); `If the purchase is in PENDING state, your app should notify the user that they still need to complete actions to complete the purchase before entitlement is granted.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+          "Apple: `The purchase is pending, and requires action from the customer.` (STATED, read by me, Apple Developer Documentation: Product.PurchaseResult.pending); `If a pending purchase succeeds, StoreKit delivers the resulting Transaction in the transaction updates.` (STATED, read by me, Apple Developer Documentation: Product.PurchaseResult.pending); `Create a Task to iterate through the transactions from the listener as soon as your app launches.` (STATED, read by me, Apple Developer Documentation: updates). Google: `Your app must enable and support pending transactions for one-time products.` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app); `If the purchase is in PENDING state, your app should notify the user that they still need to complete actions to complete the purchase before entitlement is granted.` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app)"
         ],
         [
           "9. Already owned by the account",
           "The page reads `Owned`",
           "Reads what the account owns at launch and at every return to the game, during a run too, with no press",
-          "Apple's list of what is owned holds `A transaction for each non-consumable Apple In-App Purchase` (STATED, read by me, [Apple Developer Documentation: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements)). Google: `Your app should also call queryPurchasesAsync() in your app's onResume() method to handle purchases that have transitioned to the PURCHASED state while your app was not running.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+          "Apple's list of what is owned holds `A transaction for each non-consumable Apple In-App Purchase` (STATED, read by me, Apple Developer Documentation: currentEntitlements). Google: `Your app should also call queryPurchasesAsync() in your app's onResume() method to handle purchases that have transitioned to the PURCHASED state while your app was not running.` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app)"
         ],
         [
           "10. Refunded or revoked",
           "One notice: `{pack} is no longer owned and was removed.` The pack's things leave. What was worn falls back to the base thing",
           "Takes the pack out of the owned set at the next read",
-          "Apple: `Products that the App Store has refunded or revoked don’t appear in the current entitlements.` (STATED, read by me, [Apple Developer Documentation: currentEntitlements](https://developer.apple.com/documentation/storekit/transaction/currententitlements)). Google tells of a refund through a tool for a server (STATED, read by me, [Android Developers: One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time)). With no server it is UNKNOWN whether a refunded pack leaves what Google returns (UNKNOWN, looked on [One-time purchase lifecycle](https://developer.android.com/google/play/billing/lifecycle/one-time))"
+          "Apple: `Products that the App Store has refunded or revoked don’t appear in the current entitlements.` (STATED, read by me, Apple Developer Documentation: currentEntitlements). Google tells of a refund through a tool for a server (STATED, read by me, Android Developers: One-time purchase lifecycle). With no server it is UNKNOWN whether a refunded pack leaves what Google returns (UNKNOWN, looked on One-time purchase lifecycle)"
         ],
         [
           "11. A new phone or a reinstall",
           "As state 9",
           "As state 9",
-          "Apple: `When users reinstall your app or download it on a new device, the app automatically has all transactions available to it upon initial launch.` (STATED, read by me, [Apple Developer Documentation: sync()](https://developer.apple.com/documentation/storekit/appstore/sync())). Google: as state 9, and `you must call BillingClient.queryPurchasesAsync() to ensure your app processes all purchases.` (STATED, read by me, [Android Developers: Integrate the Google Play Billing Library into your app](https://developer.android.com/google/play/billing/integrate))"
+          "Apple: `When users reinstall your app or download it on a new device, the app automatically has all transactions available to it upon initial launch.` (STATED, read by me, Apple Developer Documentation: sync()). Google: as state 9, and `you must call BillingClient.queryPurchasesAsync() to ensure your app processes all purchases.` (STATED, read by me, Android Developers: Integrate the Google Play Billing Library into your app)"
         ],
         [
           "12. No network",
@@ -321,25 +321,25 @@
           "Apple's product id",
           "The id of the product in App Store Connect",
           "Letters, numbers, hyphens, periods and underscores, up to 100 characters. It cannot be edited afterwards",
-          "STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information); STATED, read by me, [Apple, App Store Connect Help: View and edit In-App Purchase information](https://developer.apple.com/help/app-store-connect/manage-in-app-purchases/view-and-edit-in-app-purchase-information)"
+          "STATED, read by me, Apple, App Store Connect Help: In-App Purchase information; STATED, read by me, Apple, App Store Connect Help: View and edit In-App Purchase information"
         ],
         [
           "Google's product id",
           "The id of the product in Play Console",
           "It starts with a number or a lowercase letter and holds numbers, lowercase letters, underscores and periods. It cannot be changed or used again",
-          "STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en); STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en)"
+          "STATED, read by me, Google, Play Console Help: Create an in-app product; STATED, read by me, Google, Play Console Help: Create an in-app product"
         ],
         [
           "name",
           "The pack's name. It is also the name typed into both consoles",
           "2 to 25 characters",
-          "Apple's display name is 2 to 30 characters (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). Google allows 55 and advises 25 (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "Apple's display name is 2 to 30 characters (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information). Google allows 55 and advises 25 (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "line",
           "The pack's one line. It is also the description typed into both consoles",
           "45 characters at most",
-          "Apple's description (STATED, read by me, [Apple, App Store Connect Help: In-App Purchase information](https://developer.apple.com/help/app-store-connect/reference/in-app-purchases-and-subscriptions/in-app-purchase-information)). Google allows 200 (STATED, read by me, [Google, Play Console Help: Create an in-app product](https://support.google.com/googleplay/android-developer/answer/1153481?hl=en))"
+          "Apple's description (STATED, read by me, Apple, App Store Connect Help: In-App Purchase information). Google allows 200 (STATED, read by me, Google, Play Console Help: Create an in-app product)"
         ],
         [
           "picture",
@@ -417,63 +417,63 @@
       "rows": [
         [
           "Capacitor today",
-          "8.0.0 and up declared; 9 not named (MEASURED by me, [npm registry: @revenuecat/purchases-capacitor](https://registry.npmjs.org/@revenuecat/purchases-capacitor); MEASURED by me, [Package.swift in @revenuecat/purchases-capacitor 15.0.0](https://unpkg.com/@revenuecat/purchases-capacitor@15.0.0/Package.swift))",
-          "6, 7 and 8; not 9 (MEASURED by me, [npm registry: capacitor-plugin-cdv-purchase](https://registry.npmjs.org/capacitor-plugin-cdv-purchase))",
-          "9, since Dec 1, 2026 (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+          "8.0.0 and up declared; 9 not named (MEASURED by me, npm registry: @revenuecat/purchases-capacitor; MEASURED by me, Package.swift in @revenuecat/purchases-capacitor 15.0.0)",
+          "6, 7 and 8; not 9 (MEASURED by me, npm registry: capacitor-plugin-cdv-purchase)",
+          "9, since Dec 1, 2026 (MEASURED by me, npm registry: @capgo/native-purchases)"
         ],
         [
           "StoreKit 2",
-          "Yes, by default (STATED, [CHANGELOG of RevenueCat/purchases-capacitor on GitHub](https://github.com/RevenueCat/purchases-capacitor/blob/main/CHANGELOG.md))",
-          "StoreKit 1 unless a second plugin is added (STATED, read by me, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
-          "Yes (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+          "Yes, by default (STATED, CHANGELOG of RevenueCat/purchases-capacitor on GitHub)",
+          "StoreKit 1 unless a second plugin is added (STATED, read by me, README of j3k0/cordova-plugin-purchase on GitHub)",
+          "Yes (STATED, read by me, README of @capgo/native-purchases 9.0.0)"
         ],
         [
           "Play Billing Library",
-          "9.1.0 (STATED, [CHANGELOG of RevenueCat/purchases-capacitor on GitHub](https://github.com/RevenueCat/purchases-capacitor/blob/main/CHANGELOG.md))",
-          "9.0.0 (MEASURED by `ads_and_purchases_researcher`, [plugin.xml in cordova-plugin-purchase 13.20.0](https://unpkg.com/cordova-plugin-purchase@13.20.0/plugin.xml))",
-          "9.1.0 (MEASURED by me, [android/build.gradle in @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/android/build.gradle))"
+          "9.1.0 (STATED, CHANGELOG of RevenueCat/purchases-capacitor on GitHub)",
+          "9.0.0 (MEASURED by `ads_and_purchases_researcher`, plugin.xml in cordova-plugin-purchase 13.20.0)",
+          "9.1.0 (MEASURED by me, android/build.gradle in @capgo/native-purchases 9.0.0)"
         ],
         [
           "Pending and Ask to Buy",
-          "An error with advice for the player (STATED, read by me, [RevenueCat docs: Error Handling](https://www.revenuecat.com/docs/test-and-launch/errors))",
-          "UNKNOWN (looked on [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
-          "Named codes on Android (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+          "An error with advice for the player (STATED, read by me, RevenueCat docs: Error Handling)",
+          "UNKNOWN (looked on README of j3k0/cordova-plugin-purchase on GitHub)",
+          "Named codes on Android (STATED, read by me, README of @capgo/native-purchases 9.0.0)"
         ],
         [
           "Restore",
-          "A call for the button and a silent call (STATED, read by me, [RevenueCat docs: Restoring Purchases](https://www.revenuecat.com/docs/getting-started/restoring-purchases))",
-          "Yes (STATED, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
-          "Yes (STATED, read by me, [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+          "A call for the button and a silent call (STATED, read by me, RevenueCat docs: Restoring Purchases)",
+          "Yes (STATED, README of j3k0/cordova-plugin-purchase on GitHub)",
+          "Yes (STATED, read by me, README of @capgo/native-purchases 9.0.0)"
         ],
         [
           "Owned when offline",
-          "Kept on the phone (STATED, read by me, [RevenueCat docs: Getting Subscription Status](https://www.revenuecat.com/docs/customers/customer-info))",
-          "By checking receipts with a server (STATED, read by me, [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
-          "UNKNOWN (looked on [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+          "Kept on the phone (STATED, read by me, RevenueCat docs: Getting Subscription Status)",
+          "By checking receipts with a server (STATED, read by me, README of j3k0/cordova-plugin-purchase on GitHub)",
+          "UNKNOWN (looked on README of @capgo/native-purchases 9.0.0)"
         ],
         [
           "Price",
-          "Free up to a line of income (STATED, read by me, [RevenueCat, Pricing](https://www.revenuecat.com/pricing))",
-          "Free, MIT licence (MEASURED by `ads_and_purchases_researcher`, [npm registry: cordova-plugin-purchase](https://registry.npmjs.org/cordova-plugin-purchase))",
-          "Free, MPL-2.0 licence (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+          "Free up to a line of income (STATED, read by me, RevenueCat, Pricing)",
+          "Free, MIT licence (MEASURED by `ads_and_purchases_researcher`, npm registry: cordova-plugin-purchase)",
+          "Free, MPL-2.0 licence (MEASURED by me, npm registry: @capgo/native-purchases)"
         ],
         [
           "Data and the stores' privacy forms",
-          "Purchase history goes to RevenueCat; a line on both forms (STATED, read by me, [RevenueCat docs: Apple App Privacy](https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy); STATED, read by me, [RevenueCat docs: Google Play's Data Safety](https://www.revenuecat.com/docs/platform-resources/google-platform-resources/google-plays-data-safety))",
-          "UNKNOWN (looked on [README of j3k0/cordova-plugin-purchase on GitHub](https://github.com/j3k0/cordova-plugin-purchase))",
-          "UNKNOWN (looked on [README of @capgo/native-purchases 9.0.0](https://unpkg.com/@capgo/native-purchases@9.0.0/README.md))"
+          "Purchase history goes to RevenueCat; a line on both forms (STATED, read by me, RevenueCat docs: Apple App Privacy; STATED, read by me, RevenueCat docs: Google Play's Data Safety)",
+          "UNKNOWN (looked on README of j3k0/cordova-plugin-purchase on GitHub)",
+          "UNKNOWN (looked on README of @capgo/native-purchases 9.0.0)"
         ],
         [
           "Newest release",
-          "15.0.0 on Nov 26, 2026 (MEASURED by me, [npm registry: @revenuecat/purchases-capacitor](https://registry.npmjs.org/@revenuecat/purchases-capacitor))",
-          "13.20.0 on Oct 27, 2026 (MEASURED by `ads_and_purchases_researcher`, [npm registry: cordova-plugin-purchase](https://registry.npmjs.org/cordova-plugin-purchase))",
-          "9.0.0 on Dec 1, 2026 (MEASURED by me, [npm registry: @capgo/native-purchases](https://registry.npmjs.org/@capgo/native-purchases))"
+          "15.0.0 on Nov 26, 2026 (MEASURED by me, npm registry: @revenuecat/purchases-capacitor)",
+          "13.20.0 on Oct 27, 2026 (MEASURED by `ads_and_purchases_researcher`, npm registry: cordova-plugin-purchase)",
+          "9.0.0 on Dec 1, 2026 (MEASURED by me, npm registry: @capgo/native-purchases)"
         ],
         [
           "Downloads from npm, week of Nov 24 to 30, 2026",
-          "390,343 (MEASURED by me, [npm downloads: @revenuecat/purchases-capacitor](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/@revenuecat/purchases-capacitor))",
-          "64,925 (MEASURED by me, [npm downloads: cordova-plugin-purchase](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/cordova-plugin-purchase))",
-          "138,520 (MEASURED by me, [npm downloads: @capgo/native-purchases](https://api.npmjs.org/downloads/point/2026-11-24:2026-11-30/@capgo/native-purchases))"
+          "390,343 (MEASURED by me, npm downloads: @revenuecat/purchases-capacitor)",
+          "64,925 (MEASURED by me, npm downloads: cordova-plugin-purchase)",
+          "138,520 (MEASURED by me, npm downloads: @capgo/native-purchases)"
         ]
       ],
       "section": [

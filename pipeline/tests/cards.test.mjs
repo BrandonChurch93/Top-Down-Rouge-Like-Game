@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, loadData } from './helpers.mjs';
 import { measuresIn, behavioursOf } from '../lib/cards.mjs';
+import { dropAddresses } from '../lib/util.mjs';
 
 const data = loadData('enemy-cards.json');
 const prov = loadData('provenance/enemy-cards.json');
@@ -14,7 +15,7 @@ const rosters = loadData('rosters.json');
 const settings = loadData('settings.json');
 const manifest = loadData('MANIFEST.json');
 const lines = new Map();
-const planLines = (file) => { if (!lines.has(file)) lines.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n')); return lines.get(file); };
+const planLines = (file) => { if (!lines.has(file)) lines.set(file, fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n').map(dropAddresses)); return lines.get(file); };
 
 test('every labelled bullet of the enemies, elites and lords files is one field of one card, the plan\'s text on the plan\'s line', () => {
   assert.equal(data.cards.length, prov.cards.length);
