@@ -15,7 +15,7 @@ scratch and mail me one line: squares formed, guards with a post"). roles.ts of 
   straight), each with the knight's health as it falls and again with it filled before every tick (KEPT).
 - MEASURED, the bed's riders, 16 rides (2 forms x 4 riders x kept or not):
   - in EVERY ride: `warlord.la8` is in the fight's own state; a place for the standard was found (never
-    null); 1 SQUARE FORMED (about 5.2 s into the fight) and it stood to the ride's end (never broken: no
+    null); 1 SQUARE FORMED (5.1 to 6.2 s into the fight, read as the fight's seconds less the seconds formed) and it stood to the ride's end (never broken: no
     bed rider rides in through the open side); 6 posts; 6 GUARDS CARRIED A POST (`Enemy.post`), 6 at once;
     all 6 STOOD ON THEIR POST (the guard's middle on the post's place).
   - turns of the square by the rider's place: 0 to 6 in 120 s (0 for the rider pressed on the wall).
