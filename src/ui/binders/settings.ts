@@ -119,17 +119,15 @@ function lay(row: LayoutElement, plan: SettingRow, view: SettingsView): void {
     const forcedForm = word?.text_key === SHAKE.words;
     // The forced row says its own words and stands at none: it is the file's, whole. So is a forced row no sibling could change for the plain one.
     if (forcedForm) return;
-    if (off) {
-      // PICK (the lead's ruling of Dec 3, 2026, 1:37 AM MT on a thing with no composed form; GAME-PLAN-settings.md l.93):
-      // no composed forced row for this list (see shakeList): the plain row, dim, at none, with the forced row's words, in its own boxes.
-      dim(row, true); dim(slider, true);
-      slider.value = shareOf(plan, plan.least);
-      if (word !== null) { delete word.text; delete word.vars; delete word.free; word.text_key = SHAKE.words; }
-      return;
-    }
-    slider.value = shareOf(plan, Number(value));
+    // PICK (GAME-PLAN-settings.md l.93: "Slider shows `0 (Reduce Motion)`"; the lead's ruling of Dec 3, 2026, 1:37 AM MT
+    // on a thing with no composed form): a list with no composed forced row (see shakeList) shows the plain row dim and
+    // at none, its value in the row's own form. The forced row's words are not laid there: MEASURED, they fit the plain
+    // row's value box in none of those files at any Text size (tests/ui/binders/settings.test.ts, OWED).
+    if (off) { dim(row, true); dim(slider, true); }
+    const at = off ? plan.least : Number(value);
+    slider.value = shareOf(plan, at);
     // A value the sample already says stays the sample's own element, key and all.
-    if (word !== null) { const said = rangeWords(plan, Number(value), word); if (said !== shownOn(word)) { delete word.text_key; delete word.vars; word.text = said; word.free = true; } }
+    if (word !== null) { const said = rangeWords(plan, at, word); if (said !== shownOn(word)) { delete word.text_key; delete word.vars; word.text = said; word.free = true; } }
   }
 }
 
@@ -154,7 +152,7 @@ const sameShape = (a: ListPart, b: ListPart): boolean => a.content_h === b.conte
  * laid on those rows after. It does so only where the list is, box for box, the list of the moment of its
  * own kind: a list of another shape (the list beside a touch device's key legend) has no composed forced row,
  * and with no sibling given (a test that binds a file by hand) nothing is known of either; there `lay` dims
- * the row it has.
+ * the row it has, at none.
  */
 function shakeList(elements: LayoutElement[], view: SettingsView, ctx: BindContext): void {
   const list: ListPart | null = listOf(elements, SHAKE.setting);
